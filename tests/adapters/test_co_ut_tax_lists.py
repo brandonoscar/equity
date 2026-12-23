@@ -23,6 +23,7 @@ from .test_liens import _client
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
 # source: county, amount field, parcel field, characters dropped from it, the list's date
 LISTS: dict[str, tuple[str, str, str, str, date]] = {
+    "az.greenlee.tax_lien_sale": ("04011", "amount", "pin", "", date(2026, 2, 19)),
     "az.mohave.tax_deed_auction": ("04015", "total_due", "pin", "", date(2026, 3, 6)),
     "co.adams.tax_lien_sale": ("08001", "total_due", "pin", "", date(2026, 11, 6)),
     "co.archuleta.tax_lien_sale": ("08007", "total_due", "pin", "", date(2026, 11, 5)),
@@ -35,6 +36,7 @@ LISTS: dict[str, tuple[str, str, str, str, date]] = {
     "ut.beaver.delinquent_taxes": ("49001", "amount", "parcel", "", date(2025, 12, 12)),
     "ut.emery.delinquent_taxes": ("49015", "amount", "parcel", "", date(2025, 12, 30)),
     "ut.millard.delinquent_taxes": ("49027", "amount", "parcel", "", date(2025, 12, 31)),
+    "ut.tooele.delinquent_taxes": ("49045", "amount", "parcel", "", date(2026, 1, 31)),
     "ut.utah.delinquent_taxes": ("49049", "balance_due", "serial", ":", date(2026, 12, 23)),
 }  # fmt: skip
 

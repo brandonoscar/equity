@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "account": "R006094",
+   "amount": "36.02",
+   "first_year": "2025",
+   "owner": "TESTOWNER 994962 LLC",
+   "parcel": "0102700007"
+  },
+  {
+   "account": "R103040",
+   "amount": "218.11",
+   "first_year": "2025",
+   "owner": "TESTOWNER 68AFCB",
+   "parcel": "0109200052"
+  },
+  {
+   "account": "R015586",
+   "amount": "1,132.48",
+   "first_year": "2025",
+   "owner": "TESTOWNER 89A3C9",
+   "parcel": "0610100017"
+  }
+ ],
+ "url": "https://tooeleco.gov/Document%20Center/Department/Administration/Treasurer/Delinquent%20List%202025.pdf"
+}

@@ -1,0 +1,41 @@
+source_id: ut.tooele.delinquent_taxes
+state: UT
+county_fips: "49045"
+# Tooele County UT Treasurer '2025 Delinquent Property Taxes': accounts with unpaid real property
+# taxes, balances as of January 31, 2026: a text PDF, one block per account: account id, parcel
+# number, owner, total due, then the amount of each unpaid tax year. A few accounts are printed in
+# two blocks with different totals; each block is loaded as its own record. The county posts one
+# file a year at a new address; the 2026 list was not up on 2026-12-23.
+api: pdf
+url: https://tooeleco.gov/Document%20Center/Department/Administration/Treasurer/Delinquent%20List%202025.pdf
+header: Account ID
+pdf_blocks:
+  start: '^\s*[A-Z][0-9]{6}\s*[0-9]'
+  run_sep: ' '
+  drop: '^\s*(Account ID|Account Balance|Sorted by owner)|Page [0-9]+ of'
+  unwrap: true
+  regions: {left: [0, 250], owner: [250, 450], money: [450, 612]}
+  fields:
+    account: {region: left, pattern: '^\s*([A-Z][0-9]{6})\b'}
+    parcel: {region: left, pattern: '^\s*[A-Z][0-9]{6}\s+(\S+)'}
+    owner: {region: owner, pattern: '^\s*(.+?)(?:\s+COUNTY TREASURER\b.*)?\s*$'}   # the last block runs on into the closing notice
+    amount: {region: money, pattern: '^\s*Total Due\s*\$([0-9][0-9,]*\.[0-9]{2})'}
+    first_year: {region: money, pattern: '^\s*Total Due\s*\$[0-9,.]+\s*(20[0-9]{2})\b'}
+  require: [account, amount]
+listed_on: listed_on
+list_date: "2026-01-31"
+date_field: listed_on
+uid: [account, first_year, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Tooele County 2025 delinquent property tax list
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Tooele County Treasurer}
+parcel: {kind: pin, field: parcel, county_fips: "49045"}
+terms:
+  url: https://tooeleco.gov/Document%20Center/Policy_Docs/Privacy_Policy_Rev030424.pdf
+  summary: "Tooele County UT public file linked from the treasurer's page, no login, CAPTCHA or fee. The privacy policy covers visitor data only; no other site terms were linked from the treasurer's page. The list says it is for information only and is not an attempt to collect a debt. robots.txt is 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

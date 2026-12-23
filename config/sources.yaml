@@ -680,6 +680,12 @@ co.mesa.last_sale:
 co.douglas.tax_liens:
   min_interval_s: 2.5
 
+az.greenlee.tax_lien_sale:
+  min_interval_s: 2.5
+
+ut.tooele.delinquent_taxes:
+  min_interval_s: 2.5
+
 co.gunnison.tax_lien_sale:
   min_interval_s: 2.5
 

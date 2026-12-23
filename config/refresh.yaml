@@ -136,6 +136,7 @@ rules:
             co.archuleta.tax_lien_sale, co.clear_creek.tax_lien_sale, co.eagle.tax_lien_sale,
             co.el_paso.tax_lien_sale, co.gunnison.tax_lien_sale,
             co.boulder.tax_lien_sale, co.douglas.tax_liens,
+            az.greenlee.tax_lien_sale, ut.tooele.delinquent_taxes,
             co.jefferson.tax_lien_sale, ut.emery.delinquent_taxes,
             ut.beaver.delinquent_taxes, ut.millard.delinquent_taxes,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
