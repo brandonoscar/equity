@@ -204,46 +204,77 @@ STREET_SUFFIXES = frozenset({
 })  # fmt: skip
 _DIRECTIONS = frozenset({"N", "S", "E", "W", "NE", "NW", "SE", "SW"})
 _UNITS = frozenset({"APT", "UNIT", "STE", "SUITE", "#", "LOT", "BLDG", "FL"})
+# A line that ends in a number, not a suffix: a numbered road ('1175 TWP RD 1996', '100 N US
+# ROUTE 23 S') or a post office box.
+_NUMBERED_LINE = re.compile(
+    r"^(?:\d\S*\s+)?(?:[NSEW]\.?\s+)?"
+    r"(?:(?:US|STATE|ST|COUNTY|CO|CTY|TOWNSHIP|TWP|TOWN)\.?\s+"
+    r"(?:ROUTE|RTE?|HWY|HIGHWAY|ROAD|RD)\.?|US|SR|CR|TR)"
+    r"\s+\d+[A-Z]?(?:\s+(?:[NSEW]|[NS][EW]))?(?=\s|$)"
+    r"|^P\.?\s*O\.?\s*BOX\s+\d+[A-Z]?(?=\s|$)", re.IGNORECASE)  # fmt: skip
+# Suffixes that follow another suffix word on one street name ('OAK VIEW RD') and start no city.
+_LAST_SUFFIXES = frozenset({"RD", "ROAD", "LN", "LANE", "DR", "DRIVE"})
 
 
 def parse_line_city_zip(text: str) -> tuple[str, str | None, str | None]:
     """'20 22 JACK ROUSH WY MANCHESTER 45144' -> ('20 22 JACK ROUSH WY', 'MANCHESTER', '45144').
     The street line ends at the first street suffix after the street name (a suffix right
     after the house number is the name: '12 COURT ST', '9 ST CLAIR AVE'); a direction and a
-    unit after it stay on the line, the rest is the city. With no trailing ZIP, or no suffix,
-    the text stays whole as the line (with the ZIP split off when there is one)."""
+    unit after it stay on the line, the rest is the city. A numbered road or a PO box ends at its
+    number ('1175 TWP RD 1996 ASHLAND 44805'), and no city starts with a digit. With no trailing
+    ZIP, or no suffix, the text stays whole as the line (with the ZIP split off if there is one)."""
     words = " ".join(text.split())
     m = _TRAILING_ZIP.match(words)
     if m is None:
         return words, None, None
-    tokens, zip5 = m.group("rest").split(" "), m.group("zip")
+    line, city = _split_line_city(m.group("rest"))
+    return line, city, m.group("zip")
+
+
+def _split_line_city(rest: str) -> tuple[str, str | None]:
+    """The street line and the city of one 'STREET CITY' text (rules: parse_line_city_zip)."""
+    tokens = rest.split(" ")
+    if numbered := _NUMBERED_LINE.match(rest):
+        end = len(numbered.group(0).split(" "))
+        if end + 1 < len(tokens) and tokens[end].upper() in _UNITS:
+            end += 2
+        return " ".join(tokens[:end]), " ".join(tokens[end:]) or None
     first = 1 if tokens and tokens[0][:1].isdigit() else 0
     while first < len(tokens) and tokens[first][:1].isdigit():  # '20 22 ...', '1/2'
         first += 1
     end = next((i for i in range(first + 1, len(tokens)) if tokens[i].upper() in STREET_SUFFIXES),
-               None)  # fmt: skip
-    if end is None:
-        return m.group("rest"), None, zip5
+               -1)  # fmt: skip
+    if end < 0:
+        return rest, None
     end += 1
+    if end + 1 < len(tokens) and tokens[end].upper() in _LAST_SUFFIXES:
+        end += 1
     if end < len(tokens) and tokens[end].upper() in _DIRECTIONS:
         end += 1
     if end + 1 < len(tokens) and tokens[end].upper() in _UNITS:
         end += 2
-    line, city = " ".join(tokens[:end]), " ".join(tokens[end:]) or None
-    return line, city, zip5
+    while end < len(tokens) and tokens[end][:1].isdigit():
+        end += 1
+    return " ".join(tokens[:end]), " ".join(tokens[end:]) or None
 
 
 _TRAILING_STATE_ZIP = re.compile(
     r"^(?P<rest>.*\S)\s+(?P<st>[A-Za-z]{2})\s+(?P<zip>\d{5}(?:-\d{4})?)\s*$")  # fmt: skip
 
 
-def parse_line_city_state_zip(text: str) -> tuple[str, str | None, str | None, str | None]:
+def parse_line_city_state_zip(
+    text: str, state: str | None = None
+) -> tuple[str, str | None, str | None, str | None]:
     """'748 GEORGE ST BELPRE OH 45714' -> ('748 GEORGE ST', 'BELPRE', 'OH', '45714'): the state
     and ZIP come off the end, the rest is split like parse_line_city_zip. Without a trailing
-    state and ZIP the text stays whole as the line."""
+    state and ZIP the text stays whole as the line, unless it ends in the given state (a county
+    that prints no ZIP: '145 SCOTCH HILL RD OH')."""
     words = " ".join(text.split())
     m = _TRAILING_STATE_ZIP.match(words)
     if m is None:
+        if state and words.upper().endswith(f" {state}"):
+            line, city = _split_line_city(words[: -len(state)].rstrip())
+            return line, city, state, None
         return words, None, None, None
     line, city, zip5 = parse_line_city_zip(f"{m.group('rest')} {m.group('zip')}")
     return line, city, m.group("st").upper(), zip5
@@ -1077,7 +1108,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             if city is None and self.config.situs_form == "line_city_zip":
                 line, city, zip5 = parse_line_city_zip(full)
             elif city is None and self.config.situs_form == "line_city_state_zip":
-                line, city, st, zip5 = parse_line_city_state_zip(full)
+                line, city, st, zip5 = parse_line_city_state_zip(full, self.config.state)
         if not (line or city or zip5):
             return None
         return normalized_address(line, city, st or self.config.state, zip5)

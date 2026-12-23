@@ -158,6 +158,12 @@ class DeedAdapter(LienAdapter):
             clauses.append(f"({f} LIKE '%/{year} %' OR {f} LIKE '%/{year}')")
         return " AND ".join(clauses)
 
+    def _possible_date(self, day: date, retrieved: date) -> bool:
+        """A deed dated after the day it was read is a typing error at the source ('2/12/2037'):
+        no date, so no row, as in state_parcels. Kept, it would read as a transfer made after
+        any debt."""
+        return self.config.get("doc_type") != "DEED" or day <= retrieved
+
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
         out = dict(row)
         pivot = int(self.config.get("century_pivot", 0))

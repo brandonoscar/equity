@@ -483,6 +483,18 @@ instrument (same parcel and sale date).
 | SC | `sc.williamsburg.last_sale` | `sc.williamsburg.parcels` | 18,927 (28,824) | `taxSaleDat` (M/D/YYYY text) | `taxSalesPr` | `taxDeedBoo`, `taxDeedPag` | none | `SC` |
 | SC | `sc.kershaw.last_sale` | `sc.kershaw.parcels` | 40,294 (42,968) | `taxSaleDat` (date field) | `taxSalePri` | `taxDeedBoo`, `taxSaleTyp` | `taxGrantor` | `SC` |
 | SC | `sc.edgefield.last_sale` | `sc.edgefield.parcels` | 19,400 (19,438) | `Instrmnt_D` (YYYYMMDD number) | `Considerat` | `Deed_Book`, `Deed_Page` | `Prev_Owner` | `SC` |
+| OH | `oh.ashland.last_sale` | `oh.ashland.parcels` | 2,958 (36,231) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.champaign.last_sale` | `oh.champaign.parcels` | 2,091 (26,588) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.hocking.last_sale` | `oh.hocking.parcels` | 2,427 (23,158) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.jackson.last_sale` | `oh.jackson.parcels` | 2,594 (32,635) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.lawrence.last_sale` | `oh.lawrence.parcels` | 3,303 (55,944) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.marion.last_sale` | `oh.marion.parcels` | 2,410 (34,805) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.mercer.last_sale` | `oh.mercer.parcels` | 2,456 (25,786) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.morrow.last_sale` | `oh.morrow.parcels` | 3,305 (28,525) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.paulding.last_sale` | `oh.paulding.parcels` | 1,678 (17,963) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.perry.last_sale` | `oh.perry.parcels` | 2,439 (30,500) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.ross.last_sale` | `oh.ross.parcels` | 3,295 (45,164) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
+| OH | `oh.ashtabula.last_sale` | `oh.ashtabula.parcels` | 16,876 (16,876) | `Sale_Date` (date field) | `Sale_Price_Int` | none | none | `OH` |
 
 `va.chesapeake_city.last_sale`: its fixture was recorded on 2026-12-10, but the live fetch later that day got HTTP 503 "User couldn't access this resource" from the City's MapServer for every query, the parcel layer `va.chesapeake_city.parcels` reads included; not counted.
 

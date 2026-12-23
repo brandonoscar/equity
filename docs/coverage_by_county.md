@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1816). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1842). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1816). Adapters never log in or pa
 | NM | 33 | 9 | 10 | 1 | parcels (7), sales (1), tax (1), other (1) | tax (1) |
 | NV | 17 | 7 | 18 | 0 | parcels (3), recorder (3), sales (3), court (2), tax (1), other (6) | — |
 | NY | 62 | 9 | 38 | 51 | recorder (3), sales (1), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 50 | 137 | 3 | parcels (43), recorder (4), sales (37), court (10), tax (19), liens (3), other (21) | parcels (1), other (2) |
+| OH | 88 | 62 | 163 | 3 | parcels (55), recorder (4), sales (49), court (10), tax (21), liens (3), other (21) | parcels (1), other (2) |
 | OK | 77 | 7 | 12 | 5 | parcels (6), recorder (1), sales (3), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 20 | 32 | 9 | parcels (9), recorder (12), sales (8), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 34 | 81 | 6 | parcels (16), recorder (3), sales (20), court (16), tax (16), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -1187,6 +1187,10 @@ Cost model as the source rows state it: free (1816). Adapters never log in or pa
 | Allen County | 39003 | Parcels / owners | `oh.allen.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Allen County | 39003 | Court cases | `oh.allen.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Allen County | 39003 | Court cases | `oh.allen.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Ashland County | 39005 | Parcels / owners | `oh.ashland.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Ashland County | 39005 | Sales / transfers | `oh.ashland.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Ashtabula County | 39007 | Parcels / owners | `oh.ashtabula.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Ashtabula County | 39007 | Sales / transfers | `oh.ashtabula.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Athens County | 39009 | Parcels / owners | `oh.athens.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Auglaize County | 39011 | Parcels / owners | `oh.auglaize.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Auglaize County | 39011 | Sales / transfers | `oh.auglaize.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1194,6 +1198,8 @@ Cost model as the source rows state it: free (1816). Adapters never log in or pa
 | Butler County | 39017 | Parcels / owners | `oh.butler.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 39017 | Sales / transfers | `oh.butler.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Carroll County | 39019 | Parcels / owners | `oh.carroll.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Champaign County | 39021 | Parcels / owners | `oh.champaign.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Champaign County | 39021 | Sales / transfers | `oh.champaign.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 39023 | Parcels / owners | `oh.clark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 39023 | Sales / transfers | `oh.clark.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Clermont County | 39025 | Parcels / owners | `oh.clermont.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1261,9 +1267,15 @@ Cost model as the source rows state it: free (1816). Adapters never log in or pa
 | Harrison County | 39067 | Sales / transfers | `oh.harrison.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Highland County | 39071 | Parcels / owners | `oh.highland.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Highland County | 39071 | Sales / transfers | `oh.highland.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Hocking County | 39073 | Parcels / owners | `oh.hocking.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Hocking County | 39073 | Sales / transfers | `oh.hocking.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Holmes County | 39075 | Parcels / owners | `oh.holmes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Holmes County | 39075 | Sales / transfers | `oh.holmes.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Jackson County | 39079 | Parcels / owners | `oh.jackson.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Jackson County | 39079 | Sales / transfers | `oh.jackson.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 39085 | Parcels / owners | `oh.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lawrence County | 39087 | Parcels / owners | `oh.lawrence.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lawrence County | 39087 | Sales / transfers | `oh.lawrence.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Licking County | 39089 | Parcels / owners | `oh.licking.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Logan County | 39091 | Sales / transfers | `oh.logan.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lorain County | 39093 | Parcels / owners | `oh.lorain.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1282,22 +1294,36 @@ Cost model as the source rows state it: free (1816). Adapters never log in or pa
 | Mahoning County | 39099 | Tax | `oh.mahoning.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Mahoning County | 39099 | Other | `oh.mahoning.land_bank` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Mahoning County | 39099 | Other | `oh.youngstown.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
+| Marion County | 39101 | Parcels / owners | `oh.marion.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Marion County | 39101 | Sales / transfers | `oh.marion.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Medina County | 39103 | Court cases | `oh.medina.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Medina County | 39103 | Tax | `oh.medina.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Meigs County | 39105 | Recorder index | `oh.meigs.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Meigs County | 39105 | Court cases | `oh.meigs.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
+| Mercer County | 39107 | Parcels / owners | `oh.mercer.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Mercer County | 39107 | Sales / transfers | `oh.mercer.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Miami County | 39109 | Parcels / owners | `oh.miami.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Miami County | 39109 | Sales / transfers | `oh.miami.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Miami County | 39109 | Tax | `oh.miami.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Monroe County | 39111 | Parcels / owners | `oh.monroe.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Monroe County | 39111 | Sales / transfers | `oh.monroe.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Morrow County | 39117 | Parcels / owners | `oh.morrow.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Morrow County | 39117 | Sales / transfers | `oh.morrow.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Muskingum County | 39119 | Parcels / owners | `oh.muskingum.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Muskingum County | 39119 | Sales / transfers | `oh.muskingum.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Muskingum County | 39119 | Tax | `oh.muskingum.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Noble County | 39121 | Parcels / owners | `oh.noble.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Noble County | 39121 | Recorder index | `oh.noble.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Noble County | 39121 | Tax | `oh.noble.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Paulding County | 39125 | Parcels / owners | `oh.paulding.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Paulding County | 39125 | Sales / transfers | `oh.paulding.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Perry County | 39127 | Parcels / owners | `oh.perry.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Perry County | 39127 | Sales / transfers | `oh.perry.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pickaway County | 39129 | Parcels / owners | `oh.pickaway.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Putnam County | 39137 | Parcels / owners | `oh.putnam.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Putnam County | 39137 | Sales / transfers | `oh.putnam.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Ross County | 39141 | Parcels / owners | `oh.ross.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Ross County | 39141 | Sales / transfers | `oh.ross.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Seneca County | 39147 | Parcels / owners | `oh.seneca.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Seneca County | 39147 | Other | `oh.seneca.valid_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Shelby County | 39149 | Parcels / owners | `oh.shelby.parcels` | arcgis | free | by hand |  |  |  |  |  |

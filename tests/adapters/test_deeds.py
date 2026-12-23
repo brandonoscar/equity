@@ -156,6 +156,17 @@ def test_rows_get_iso_dates_and_rewritten_parcel_ids(tmp_path: Path) -> None:
     assert sorted(r["role"] for t, r in out if t == "instrument_party") == ["grantee", "grantor"]
 
 
+def test_a_deed_dated_after_the_day_it_was_read_is_no_deed(tmp_path: Path) -> None:
+    rows = [{"doc": "D1", "rec": int(f"{AT:%Y%m%d}"), "span": "78625010932"},
+            {"doc": "D2", "rec": 20990212, "span": "78625010932"}]  # fmt: skip
+    kept = lambda cls: sorted(  # noqa: E731
+        r["instrument_number"] for t, r in _facts(cls, rows) if t == "instrument")  # fmt: skip
+    assert kept(deed_adapter_for(load_deed_config(_cfg(tmp_path)))) == ["D1"]
+    # Another list may date its rows ahead: an auction, a hearing.
+    ahead = deed_adapter_for(load_deed_config(_cfg(tmp_path, doc_type="LIS_PENDENS")))
+    assert kept(ahead) == ["D1", "D2"]
+
+
 def test_real_deed_configs_load() -> None:
     ids = {a.source_id for a in all_deed_adapters()}
     assert {"ct.cama.sales", "vt.tax.property_transfers", "co.denver.property_sales"} <= ids

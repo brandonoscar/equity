@@ -539,3 +539,15 @@ Not built:
 | NY | NYC water-only lien-sale notices | already in `ny.nyc.tax_lien_sale` (above). |
 | CA | Other counties' secured-roll direct assessments (sewer, trash and weed-abatement charges) | none found as open data beyond LA County by these searches. |
 | LA, NJ, MI, GA, AL, TX, NC, SC | — | no machine-readable list of water, sewer or trash liens found by the searches above. In NJ and MI unpaid municipal utility charges are generally collected through the municipal tax sale or the tax roll [UNVERIFIED], so they may already sit inside tax-sale lists where built (`nj.north_bergen.tax_sale`, `mi.wayne.forfeited_property`) without being broken out. |
+
+## Owner parcel layers looked at and not used (ArcGIS Online sweep, 2026-12-23)
+
+| State | Candidate | Reason |
+|---|---|---|
+| CA | San Luis Obispo parcel layer with owners | its licence text (ParcelQuest data) forbids this use. |
+| VA | Madison County parcel layer | marked "For Internal Use Only". |
+| GA, PA, SD, SC, OK, KS | Hall and Troup GA, Beaver PA, Lawrence SD, Chesterfield SC, Pittsburg and Muskogee OK, Osage, Logan and Cloud KS | the only layer with owners sits in a vendor's or consultant's account, not the county's. |
+| CA, MI, VA | Tuolumne and Yuba CA, Delta and Leelanau MI, Hampton VA | copies in a student's, association's or university's account. |
+| MI, PA, OK | Marquette MI (2023), Lackawanna PA (2018), Payne OK (2016), Calhoun MI (August 2024) | stale owners. |
+| SC | Fairfield | the layer has no owner names. |
+| MI, MO, UT, KS, NC, TX | Midland MI delinquent (273) and foreclosures (14), Franklin MO tax sales 2023 and 2024, Sevier UT, McPherson, Harvey and Franklin KS, Burke and Rocky Mount NC, Paris TX | tax-sale layers of a few rows, or years old. |

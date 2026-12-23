@@ -827,6 +827,34 @@ def test_line_city_zip_situs_form_splits_after_the_street_suffix(tmp_path: Path)
     assert plain._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] is None  # opt-in only
 
 
+@pytest.mark.parametrize(("text", "expected"), [
+    ("1175 TWP RD 1996 ASHLAND OH 44805", ("1175 TWP RD 1996", "ASHLAND", "OH", "44805")),
+    ("100 N. US ROUTE 23 S WAVERLY OH 45690", ("100 N. US ROUTE 23 S", "WAVERLY", "OH", "45690")),
+    ("20 ST RT 36 APT 2 URBANA OH 43078", ("20 ST RT 36 APT 2", "URBANA", "OH", "43078")),
+    ("PO BOX 126 CALEDONIA OH 43314-0126", ("PO BOX 126", "CALEDONIA", "OH", "43314")),
+    ("8 OAK VIEW RD CELINA OH 45822", ("8 OAK VIEW RD", "CELINA", "OH", "45822")),
+    ("5 MAIN ST 716A CELINA OH 45822", ("5 MAIN ST 716A", "CELINA", "OH", "45822")),
+])  # fmt: skip
+def test_no_city_starts_with_a_road_or_box_number(
+    text: str, expected: tuple[str, str, str, str]
+) -> None:
+    from equity.adapters.state_parcels import parse_line_city_state_zip
+
+    line, city, st, zip5 = parse_line_city_state_zip(text)
+    assert (line, city, st, zip5) == expected
+
+
+def test_a_situs_that_ends_in_the_state_without_a_zip_is_split() -> None:
+    from equity.adapters.state_parcels import parse_line_city_state_zip
+
+    assert parse_line_city_state_zip("7 LAKE RD CELINA OH", "OH") == (
+        "7 LAKE RD", "CELINA", "OH", None)  # fmt: skip
+    assert parse_line_city_state_zip("5345 COUNTY RD 39 OH", "OH") == (
+        "5345 COUNTY RD 39", None, "OH", None)  # fmt: skip
+    assert parse_line_city_state_zip("7 LAKE RD OH", "OH") == ("7 LAKE RD", None, "OH", None)
+    assert parse_line_city_state_zip("7 LAKE RD OH") == ("7 LAKE RD OH", None, None, None)
+
+
 def test_columns_listed_for_a_pii_field_are_all_pii(tmp_path: Path) -> None:
     """situs_line1: [A1, A2] joins two columns; both must be scrubbed from fixtures."""
     fields = {"parcel_id": "PID", "owner1": "OWN", "situs_line1": ["A1", "A2"],
@@ -976,7 +1004,9 @@ def test_line_city_state_zip_forms_split_an_address_without_commas(tmp_path: Pat
     assert split("12 ELM RD NEW MADISON OH 45346-1234") == ("12 ELM RD", "NEW MADISON", "OH",
                                                             "45346")  # fmt: skip
     # No street suffix: the state and ZIP are certain, the city is not, so it stays on the line.
-    assert split("PO BOX 7 BELPRE OH 45714") == ("PO BOX 7 BELPRE", None, "OH", "45714")
+    assert split("8 PARK CENTER BELPRE OH 45714") == ("8 PARK CENTER BELPRE", None, "OH", "45714")
+    # A box number ends the line as surely as a suffix does.
+    assert split("PO BOX 7 BELPRE OH 45714") == ("PO BOX 7", "BELPRE", "OH", "45714")
     assert split("748 GEORGE ST") == ("748 GEORGE ST", None, None, None)
     fields = {"parcel_id": "PID", "mail_full": "MF", "situs_full": "SF"}
     form = "line_city_state_zip"

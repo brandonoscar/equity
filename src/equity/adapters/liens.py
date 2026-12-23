@@ -1889,6 +1889,11 @@ class LienAdapter(Adapter):
             return None if not any(parts) else "-".join(p or "" for p in parts)
         return _join(row, spec)
 
+    def _possible_date(self, day: date, retrieved: date) -> bool:
+        """Whether the source can have meant this date. A lien list may date its rows ahead (an
+        auction, a hearing), so every date stands here; deeds.py is stricter."""
+        return True
+
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         """Rows sharing a uid are one lien: status versions (NY warrants), one row per debtor
         (CT), or one per docket entry or lot (foreclosures, evictions). They are merged: all
@@ -1916,6 +1921,8 @@ class LienAdapter(Adapter):
                 and (due > fetched.retrieved_at.date() - timedelta(days=int(grace)))
             ):
                 continue  # a current bill, not yet delinquent: a balance, not a debt
+            if due is not None and not self._possible_date(due, fetched.retrieved_at.date()):
+                continue
             if uid_raw and due is not None:
                 groups.setdefault(uid_raw, []).append(row)  # no key or no date: skipped
         for uid_raw in sorted(groups):
