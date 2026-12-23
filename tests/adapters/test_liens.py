@@ -1982,3 +1982,26 @@ def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
 def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(LienConfigError, match=message):
         load_lien_config(_land_use_cfg(tmp_path, **over))
+
+
+@pytest.mark.parametrize(
+    ("source", "row", "uids"),
+    [
+        # the same key as the county's own parcel layer; made-up numbers
+        ("oh.guernsey.delinquent_taxes", {"property_number": "99-0001234.500"},
+         ["39059-990001234500"]),
+        ("oh.guernsey.delinquent_taxes", {"property_number": "99-0012"}, [None]),
+        ("oh.marion.sheriff_sales", {"parcel": "99-000123.4500", "parcel_2": "990001234600"},
+         ["39101-99-000123.4500", "39101-99-000123.4600", None, None]),
+        ("tn.montgomery.tax_sale_results", {"map_parcel": "099Z A 001.00"},
+         ["47125-063099ZA00100"]),
+        ("tn.chattanooga.delinquent_tax_suit_2024", {"map_parcel": "999Z Z 016"},
+         ["47065-033999ZZ01600"]),
+    ],
+)  # fmt: skip
+def test_list_parcel_numbers_use_the_parcel_layers_key(
+    source: str, row: dict[str, str], uids: list[str | None]
+) -> None:
+    path = Path(__file__).parents[2] / "config" / "liens" / f"{source}.yaml"
+    adapter = lien_adapter_for(load_lien_config(path))()
+    assert [uid for uid, _ in adapter._parcels(row)] == uids

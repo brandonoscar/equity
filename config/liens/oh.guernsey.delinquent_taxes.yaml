@@ -30,7 +30,9 @@ parties:
     name: owner_name
     address: {line1: location_address, state_const: OH}   # the property
   - {role: creditor, const: Guernsey County Treasurer, person_names: false}
-parcel: {kind: pin, field: property_number, county_fips: "39059"}
+# oh.guernsey.parcels key: twelve digits. The short numbers (about a fifth of the list) are in
+# no county parcel layer and link no parcel; the number stays on the row.
+parcel: {kind: pin, field: property_number, county_fips: "39059", strip: "-.", match: "[0-9]{12}"}
 extra_pii: [location_address]
 terms:
   url: https://treasurer.guernseycounty.gov/Disclaimer

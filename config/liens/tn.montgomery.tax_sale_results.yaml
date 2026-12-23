@@ -25,7 +25,12 @@ parties:
   - {role: other, name: who_purchased}
   - {role: creditor, const: Montgomery County TN Trustee, person_names: false}
 property_address: {line1: parcel_address, state_const: TN}
-parcel: {kind: pin, field: map_parcel, county_fips: "47125", strip: " -."}
+parcel:
+  kind: pin
+  field: map_parcel
+  county_fips: "47125"
+  strip: " -."
+  rewrite: {pattern: "^(?=[0-9]{3})", replace: "063"}   # tn.montgomery.parcels key: county 063 first
 extra_pii: [primary_owner, who_purchased, parcel_address]
 terms:
   url: https://montgomerytn.gov/chancery/tax-sale
