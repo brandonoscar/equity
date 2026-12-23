@@ -511,6 +511,17 @@ def test_a_closed_connection_is_opened_again_once(monkeypatch: pytest.MonkeyPatc
         t.get(URL, {}, 5)
 
 
+def test_a_307_is_followed_with_the_same_request(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Angelina County TX moves its robots.txt this way; unfollowed, it read as "disallow all".
+    t, made = _transport(monkeypatch, [
+        _Reply(307, Location="https://court.example.gov/PublicAccess/robots.txt"), _Reply(404),
+        _Reply(308, Location="Search.aspx"), _Reply(200, b"found"),
+    ])  # fmt: skip
+    assert t.get("https://court.example.gov/robots.txt", {}, 5)[0] == 404
+    assert t.post(URL, {}, b"a=1", 5)[1] == b"found"
+    assert made[0].sent[-1][:3] == ("POST", "/PublicAccess/Search.aspx", b"a=1")
+
+
 def test_redirects_end_and_never_leave_https(monkeypatch: pytest.MonkeyPatch) -> None:
     loop: list[_Reply | Exception] = [_Reply(302, Location=URL) for _ in range(9)]
     t, _ = _transport(monkeypatch, loop)

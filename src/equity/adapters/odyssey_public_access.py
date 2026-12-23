@@ -71,6 +71,8 @@ from equity.schema.enums import JUDGMENT_EVENTS, VOCABULARIES
 from equity.schema.ids import stable_id
 
 PLATFORM = "odyssey_public_access"
+# Challenges of these portals beyond the shared list: Tyler's own CAPTCHA and the AWS WAF page.
+PORTAL_CHALLENGES = ("LanapCaptcha", "awswaf", "gokuProps", "AwsWafIntegration")
 COURTS_DIR = CONFIG_DIR / "courts_state"
 RULES = CONFIG_DIR / "odyssey_public_access.yaml"
 # The site answers from more than one server and now and then loses the session between two
@@ -421,6 +423,9 @@ class SessionTransport:
             if resp.status in (301, 302, 303) and target:
                 url, data = self.follow(url, target), None
                 continue
+            if resp.status in (307, 308) and target:  # the same request, at the new address
+                url = self.follow(url, target)
+                continue
             body = decode_body(raw, resp.headers.get("Content-Encoding"))
             self.landed = url
             return resp.status, body, str(resp.headers.get("Content-Type", ""))
@@ -490,7 +495,7 @@ class OdysseyPublicAccess(Adapter):
 
     def _page(self, url: str, resp: Response) -> str:
         body = resp.content.decode("utf-8", errors="replace")
-        marker = challenge_marker(body) or ("LanapCaptcha" if "LanapCaptcha" in body else None)
+        marker = challenge_marker(body) or next((m for m in PORTAL_CHALLENGES if m in body), None)
         if marker is not None:
             raise RuntimeError(f"{self.source_id}: {url} carries a challenge ({marker}); "
                                "not attempted")  # fmt: skip
