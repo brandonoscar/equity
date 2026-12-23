@@ -139,6 +139,8 @@ and no term bars automated reading:
 | Benton AR assessor parcels | 176,878 rows with owner, mailing address and values | **Built:** `ar.benton.parcels` |
 | San Miguel NM assessor parcels | 29,804 polygons with owner | Not built here: storage already holds `nm.san_miguel.parcels` (25,186 parcels, uploaded 2026-12-23) with no config on any branch |
 | Cape May NJ (PRESS, `press.capemaycountynj.gov`) | The home page answers again; the clerk search behind it answers HTTP 403, and the public land records host closes robots.txt | **Out** |
+| Leon FL Official Records (`lforms.leonclerk.com/official_records/`, county-built ASP) | Answers. Free, no login, robots.txt 404, an indemnity disclaimer only; verified 1945 to 2026-12-20. A search takes a document type and a date range with no name (the end date is exclusive), at most 250 party rows an answer; a rough estimate is 20 hours for ten years. The county has commented its reCAPTCHA out of the page ("needed to add back robot but debugging will be needed"), the search sends no CAPTCHA value, and the leftover code still trips `challenge_marker` | **Held**: the owner decides whether disabled CAPTCHA code counts as a CAPTCHA |
+| Leon FL court search (`search_by_name.asp`) | Every search needs a name; the clerk's other search host (`cvweb.leonclerk.com`) answers HTTP 403 | **Out** |
 | Westmoreland PA Recorder (DTS Public Access) | Answers again, with a username and password form | **Out** |
 | Cambria PA Tax Claim | The page answers but links no sale list | Nothing to load |
 | Wayne NC tax foreclosure sales | The page links each sale's notice (the latest 2026-12-09) under `/CivicAlerts.aspx`; robots.txt closes that path to a list of AI crawlers and sets a 10 s crawl delay for all others | **Out**: the notices were not read |
@@ -151,7 +153,7 @@ and no term bars automated reading:
 | Chesapeake VA (Logan Systems) | Answers now; a Blazor app that runs over a live connection the polite client cannot hold | **Out** without a browser |
 | Carbon WY (ArcaSearch) | "Temporary Service Interruption" | Recheck |
 | searchiqs.com (ME, NJ, NY counties) | HTTP 403 with a Cloudflare challenge | **Out** |
-| Canyon ID daily files, Darlington SC, Lawrence OH clerk, Cambria PA and Berks PA prothonotaries | robots.txt does not answer | Unreachable; recheck |
+| Canyon ID daily files, Darlington SC, Lawrence, Richland and Van Wert OH clerks, Cambria, Berks and Elk PA prothonotaries | robots.txt does not answer or is not readable (tried again hours later, 2026-12-23) | Unreachable; recheck |
 | Clearfield, Westmoreland PA; White Pine NV | A web search found no published 2026 delinquent list | Nothing found |
 | West Virginia State Auditor delinquent land search | Back, robots.txt gives no rules, no CAPTCHA; the terms say the data is "for individual use only" and may not be resold | **Out** unless the owner rules otherwise |
 | Nevada statewide parcel layer (`arcgis.water.nv.gov`) | No owner field; the layer says its parcel data cannot be shared outside the department | **Out** |
