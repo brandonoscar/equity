@@ -1,0 +1,160 @@
+{
+ "cases": [
+  {
+   "amounts": [
+    {
+     "Amount": "2894.28",
+     "Cost": "162.00",
+     "Interest": "3.00%",
+     "Per": "ANNUM"
+    }
+   ],
+   "docket_released": [
+    "09/17/2026"
+   ],
+   "filed": "06/06/2022",
+   "lien": {
+    "Court": "LIMA MUNICIPAL COURT",
+    "Rendered Date": "04/29/2022"
+   },
+   "number": "JD 2022 0211",
+   "parties": [
+    {
+     "address": [
+      "8687 TEST ST",
+      "2822 TEST ST",
+      "SAN DIEGO , CA 92108"
+     ],
+     "name": "TESTOWNER 6F6589 INC",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "8159 TEST ST",
+      "LIMA , OH 45801"
+     ],
+     "name": "TESTOWNER 8F6D92",
+     "role": "debtor"
+    }
+   ],
+   "status": "CASE CLOSED",
+   "type": "CERTIFICATE OF JUDGEMENT"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "2157.43",
+     "Cost": "44.42",
+     "Interest": "4.000%",
+     "Per": "ANNUM"
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/06/2022",
+   "lien": {
+    "Court": "AUGLAIZE COUNTY MUNICIPAL COURT",
+    "Rendered Date": "07/21/2017"
+   },
+   "number": "JD 2022 0212",
+   "parties": [
+    {
+     "address": [
+      "7713 TEST ST",
+      "SOUTHFIELD , MI 48037"
+     ],
+     "name": "TESTOWNER 9AA216 CORP",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "570 TEST ST",
+      "DELPHOS , OH 45833"
+     ],
+     "name": "TESTOWNER DB8FFA",
+     "role": "debtor"
+    }
+   ],
+   "status": "OPEN",
+   "type": "CERTIFICATE OF JUDGEMENT"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "6679.97",
+     "Cost": "115.00",
+     "Interest": "0.00%",
+     "Per": "ANNUM"
+    }
+   ],
+   "docket_released": [
+    "01/16/2025"
+   ],
+   "filed": "06/06/2022",
+   "lien": {
+    "Court": "LIMA MUNICIPAL COURT",
+    "Rendered Date": "10/13/2017"
+   },
+   "number": "JD 2022 0213",
+   "parties": [
+    {
+     "address": [
+      "6204 TEST ST",
+      "COLUMBUS , OH 43220"
+     ],
+     "name": "TESTOWNER A10032 LLC",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "7327 TEST ST",
+      "LIMA , OH 45804"
+     ],
+     "name": "TESTOWNER 83CF49",
+     "role": "debtor"
+    }
+   ],
+   "status": "CASE CLOSED",
+   "type": "CERTIFICATE OF JUDGEMENT"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "914.90",
+     "Cost": "162.00",
+     "Interest": "3.00%",
+     "Per": "ANNUM"
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/06/2022",
+   "lien": {
+    "Court": "LIMA MUNICIPAL COURT",
+    "Rendered Date": "03/23/2022"
+   },
+   "number": "JD 2022 0214",
+   "parties": [
+    {
+     "address": [
+      "1458 TEST ST",
+      "6297 TEST ST",
+      "COLUMBUS , OH 43218"
+     ],
+     "name": "TESTOWNER C59A09 LLC",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "4916 TEST ST",
+      "LIMA , OH 45801"
+     ],
+     "name": "TESTOWNER F6E1B1",
+     "role": "debtor"
+    }
+   ],
+   "status": "OPEN",
+   "type": "CERTIFICATE OF JUDGEMENT"
+  }
+ ],
+ "day": "2022-06-06",
+ "listed": 5
+}

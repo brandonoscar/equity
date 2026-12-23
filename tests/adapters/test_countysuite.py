@@ -36,7 +36,8 @@ AT = datetime(2026, 12, 17, 12, tzinfo=UTC)
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "adapters"
 COUNTIES = {
     "pa.butler.civil_judgments": "42019", "pa.centre.civil_judgments": "42027",
-    "pa.dauphin.civil_judgments": "42043", "pa.indiana.civil_judgments": "42063",
+    "pa.dauphin.civil_judgments": "42043", "pa.greene.civil_judgments": "42059",
+    "pa.indiana.civil_judgments": "42063",
     "pa.lancaster.civil_judgments": "42071", "pa.lebanon.civil_judgments": "42075",
     "pa.lycoming.civil_judgments": "42081", "pa.york.civil_judgments": "42133",
 }  # fmt: skip

@@ -1,0 +1,133 @@
+{
+ "cases": [
+  {
+   "amounts": [
+    {
+     "Amount": "$437.75",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/08/2022",
+   "lien": {
+    "Court": "COMMON PLEAS",
+    "Rendered Date": "05/24/2022"
+   },
+   "number": "22JL000351",
+   "parties": [
+    {
+     "address": [],
+     "name": "TESTOWNER 0D1287",
+     "role": "creditor"
+    },
+    {
+     "address": [],
+     "name": "TESTOWNER 4B6034",
+     "role": "debtor"
+    }
+   ],
+   "status": "Open",
+   "type": "JUDGMENT LIEN"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "$472.91",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/08/2022",
+   "lien": {
+    "Court": "COMMON PLEAS",
+    "Rendered Date": "05/24/2022"
+   },
+   "number": "22JL000352",
+   "parties": [
+    {
+     "address": [],
+     "name": "TESTOWNER 618443",
+     "role": "creditor"
+    },
+    {
+     "address": [],
+     "name": "TESTOWNER 8EE8B8",
+     "role": "debtor"
+    }
+   ],
+   "status": "Open",
+   "type": "JUDGMENT LIEN"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "$1,123.58",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [
+    "01/13/2025"
+   ],
+   "filed": "06/08/2022",
+   "lien": {
+    "Court": "COMMON PLEAS",
+    "Released": "01/13/2025",
+    "Rendered Date": "05/24/2022"
+   },
+   "number": "22JL000353",
+   "parties": [
+    {
+     "address": [],
+     "name": "TESTOWNER 006639",
+     "role": "creditor"
+    },
+    {
+     "address": [],
+     "name": "TESTOWNER 48BE9A",
+     "role": "debtor"
+    }
+   ],
+   "status": "Closed",
+   "type": "JUDGMENT LIEN"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "$533.00",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/08/2022",
+   "lien": {
+    "Court": "COMMON PLEAS",
+    "Rendered Date": "05/24/2022"
+   },
+   "number": "22JL000354",
+   "parties": [
+    {
+     "address": [],
+     "name": "TESTOWNER 0D1287",
+     "role": "creditor"
+    },
+    {
+     "address": [],
+     "name": "TESTOWNER 7FAC94",
+     "role": "debtor"
+    }
+   ],
+   "status": "Open",
+   "type": "JUDGMENT LIEN"
+  }
+ ],
+ "day": "2022-06-08",
+ "listed": 25
+}

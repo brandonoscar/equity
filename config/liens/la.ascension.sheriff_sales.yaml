@@ -9,6 +9,11 @@ county_fips: "22005"
 # scheduled sale date, with the writ amount as its amount and the status as its raw type. The
 # page lists current sales only, so it is refreshed whole and snapshotted daily (config/refresh).
 # Same page family and terms as the other CivilView configs. Debt kind: foreclosure.
+# Each sale is also a forced_sale row (adapter_version 2, the shared CivilView preset in
+# equity.adapters.liens): dated the sale date as printed, status from the page's printed
+# status where it shows one, else scheduled; type other (the page does not say which lien
+# each sale forecloses). The case number stays the instrument number; no bid or buyer.
+adapter_version: "2"
 api: html
 url: https://salesweb.civilview.com/Sales/SalesSearch?countyId=55
 table: 1   # the second table on the page; the first is the page banner
@@ -20,6 +25,7 @@ uid: court_case
 doc_type: EXECUTION
 doc_type_raw: {field: property_status}
 amount: writ_amount
+forced_sale: {preset: civilview, status: {field: property_status}}
 parties:
   - role: debtor
     name: caption_defendant

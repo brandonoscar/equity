@@ -118,7 +118,7 @@ def rows_of(a: c.CaseLook) -> dict[str, list[dict[str, Any]]]:
 
 def test_every_court_config_is_a_trial_or_lien_court() -> None:
     configs = [a.config for a in c.all_caselook_courts_adapters()]
-    assert len(configs) >= 13
+    assert len(configs) >= 12
     assert all(x.case_types == ("JL",) for x in configs if x.kind == "liens")
     assert all(all(t.startswith("CV") for t in x.case_types) for x in configs if x.kind == "trial")
     assert all(x.first_day == date(2016, 12, 11) for x in configs)

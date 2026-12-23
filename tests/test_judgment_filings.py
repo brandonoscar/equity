@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator, Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -9,6 +10,7 @@ from typing import Any, ClassVar
 
 import duckdb
 import pytest
+import yaml
 
 from equity import ingest, judgment_filings
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -295,3 +297,85 @@ def test_the_shipped_citing_kinds_are_judgment_documents() -> None:
     assert cfg["ca.san_mateo.recorder_index"]["APPLIC FOR & RENEWAL OF JDGMT"] == "renewal"
     # A generic RENEWAL or ASSIGNMENT code (mortgages, leases too) is never listed.
     assert not {"RENEWAL", "ASSIGNMENT", "ASG"} & {r for c in cfg.values() for r in c}
+
+
+_JUDGMENT_ASSIGNMENT = r"\bASS?IGN|\bASGMT\b|\bASGT\b"
+_JUDGMENT_WORD = r"JUDG|JDG|JDMT"
+
+
+def _stored_raws(platform: str, code: str, spec: Mapping[str, Any]) -> set[str]:
+    """What the adapter stores as doc_type_raw for a code: Tyler Self-Service the printed
+    description; the day-index platforms (Helion) the type's name, else the code."""
+    if platform == "tyler_selfservice":
+        return {judgment_filings.norm(str(spec.get("desc") or ""))}
+    return {judgment_filings.norm(str(spec.get("name") or code))}
+
+
+def test_every_judgment_assignment_with_a_ref_is_listed_as_an_assignment() -> None:
+    """Each recorder code whose type list names an assignment of a judgment and that loads
+    with ref assigns is listed as `assignment` under the value the adapter stores; partial
+    assignments are not (the vocabulary has no partial kind)."""
+    cfg = judgment_filings.load()
+    missing, seen = [], []
+    for path in sorted((CONFIG_DIR / "recorders").rglob("*.yaml")):
+        data = yaml.safe_load(path.read_text())
+        if not isinstance(data, dict) or not isinstance(data.get("codes"), dict):
+            continue
+        source_id, platform = str(data.get("source_id")), str(data.get("platform"))
+        for code, spec in data["codes"].items():
+            if not isinstance(spec, dict) or spec.get("ref") != "assigns":
+                continue
+            label = f"{code} {spec.get('desc') or spec.get('name') or ''}".upper()
+            if not (re.search(_JUDGMENT_ASSIGNMENT, label) and re.search(_JUDGMENT_WORD, label)):
+                continue
+            if "PARTIAL" in label or "PTL" in label:
+                continue
+            raws = _stored_raws(platform, str(code), spec)
+            listed = {cfg.get(source_id, {}).get(r) for r in raws}
+            (seen if listed == {"assignment"} else missing).append((source_id, code))
+    assert not missing
+    for source_id in ("az.yuma.recorder_index", "id.ada.recorder_index",
+                      "ny.orleans.recorder_index", "or.klamath.recorder_index",
+                      "or.polk.recorder_index", "tx.ector.recorder_index"):  # fmt: skip
+        assert any(s == source_id for s, _ in seen), source_id
+    # Partial assignments stay out.
+    assert "PARTIAL ASSIGNMENT OF JUDGMENT" not in cfg["tx.ector.recorder_index"]
+
+
+def test_a_tyler_assignment_of_judgment_is_a_filing_of_the_abstract_it_cites() -> None:
+    """Ector ASJ (stored as its description) citing an abstract: one assignment filing of the
+    abstract; the abstract is a filing of itself."""
+    cfg = judgment_filings.load()
+    src = "tx.ector.recorder_index"
+    rows = [
+        _inst(f"{src}:1", "ABSTRACT OF JUDGMENT", source=src, county="48135"),
+        _inst(
+            f"{src}:2", "ASSIGNMENT OF JUDGMENT", source=src, county="48135", on=date(2026, 11, 20)
+        ),
+        _inst(f"{src}:3", "PARTIAL ASSIGNMENT OF JUDGMENT", source=src, county="48135"),
+    ]
+    refs = judgment_filings.cited(
+        [
+            {"from_uid": f"{src}:2", "to_uid": f"{src}:1", "ref_type": "assigns"},
+            {"from_uid": f"{src}:3", "to_uid": f"{src}:1", "ref_type": "assigns"},
+        ]
+    )
+    got = sorted((r["judgment_uid"], r["instrument_uid"], r["filing_kind"])
+                 for r in judgment_filings.filings(rows, cfg, refs))  # fmt: skip
+    assert got == [(f"{src}:1", f"{src}:1", "abstract"),
+                   (f"{src}:1", f"{src}:2", "assignment")]  # fmt: skip
+
+
+def test_a_helion_assignment_of_judgment_is_stored_by_name_and_listed() -> None:
+    """Oregon Helion counties store the type's name (Polk ASJ: ASSIGNMENT OF JUDGEMENT)."""
+    cfg = judgment_filings.load()
+    src = "or.polk.recorder_index"
+    rows = [_inst(f"{src}:2", "ASSIGNMENT OF JUDGEMENT", source=src, county="41053")]
+    refs = judgment_filings.cited(
+        [{"from_uid": f"{src}:2", "to_uid": f"{src}:1", "ref_type": "assigns"}]
+    )
+    got = [(r["judgment_uid"], r["filing_kind"])
+           for r in judgment_filings.filings(rows, cfg, refs)]  # fmt: skip
+    assert got == [(f"{src}:1", "assignment")]
+    # Without the cited record there is no row: the document is not tied by its name.
+    assert list(judgment_filings.filings(rows, cfg, {})) == []

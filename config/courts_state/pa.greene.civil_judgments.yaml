@@ -1,0 +1,66 @@
+# Greene County (PA) Prothonotary: judgments on the county's CountySuite public case search
+# (https://www.greenecountypa.gov/CivilSearch/). Read by src/equity/adapters/countysuite.py (see
+# its docstring).
+#
+# The search page calls its own JSON API (POST api/v2/Case/Search, one day of cases opened, only
+# cases with a judgment); no login, key, CAPTCHA or fee (checked 2026-12-22). The page shows no
+# terms of use or disclaimer. About 40 to 85 cases a month; May 1998 answers, May 1988 has none.
+platform: countysuite
+source_id: pa.greene.civil_judgments
+county: Greene
+fips: "42059"
+base_url: https://www.greenecountypa.gov/CivilSearch/
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
+# too. TODO(Brandon): confirm for judgments.
+first_day: 2016-12-11
+index_lag_days: 3
+# The county's case categories (case_type) and how each is read. opens_with_judgment: the case
+# is the judgment's filing, so the judgment was entered when the case opened; any other category's
+# judgment date comes from the judgment's own record. Categories not listed are read like a civil
+# action, with a data_issue 'case_category_unmapped'. Read from 1,680 cases of 2017 to 2026.
+# TODO(Brandon): "Judgment: General" also holds judgments whose creditor is the county's Clerk of
+# Courts (criminal costs): the category does not tell them apart, so they load.
+categories:
+  "Judgment: General": {}
+  "Judgment: Transcript of Judgment from J.P.": {opens_with_judgment: true, court_level: justice, filing_kind: transcript}
+  "Judgment: Confession of Judgment": {opens_with_judgment: true, entry_method: confession}
+  "Judgment: Foreign Judgment": {opens_with_judgment: true, filing_kind: certified_copy}
+  "Judgment: Exemplified Record of Judgment": {opens_with_judgment: true, filing_kind: certified_copy}
+  "Liens: Certified Copy of Lien (Commonwealth)": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "Liens: Certified Copy of Lien": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "Liens: Commonwealth Lien Civil Penalties": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "Liens: United States Federal Tax Lien (Initial Filing - No Fee)": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "United States Federal Tax Lien": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "Liens: Municipal Lien": {opens_with_judgment: true, judgment_type: other}
+  "Revival: Writ of Revival": {filing_kind: revival}
+  "Writ: Execution": {}
+  "Writ: Possession": {}
+  "Civil: Complaint": {}
+  "Civil: Complaint (Writ of Summons)": {}
+  "Civil: Contract": {}
+  "Civil: Real Property": {}
+  "Civil: Tort": {}
+  "Civil: Miscellaneous": {}
+  "Civil: Appeals (MDJ)": {}
+# Left out. Clerk of Courts (criminal) cost, fine and restitution judgments: TODO(Brandon), as
+# in.hamilton leaves criminal judgments out. Financing statements, no-lien agreements and lien
+# waivers are not judgments. Domestic relations by word (repo policy).
+excluded: ["CLERK OF COURTS JUDGMENT", "CLERK OF COURTS JUDGMENT (PRE 2026)", "SECURED TRANSACTIONS", "LIENS: NO LIEN AGREEMENT", "LIENS: RELEASE AND WAIVER", "DOCKET ENTRIES (CERTIFIED COPY)", "SUGGESTION / NON-PAYMENT"]
+excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM ABUSE", "PFA", "ADOPTION", "MARRIAGE", "PATERNITY", "SEXUAL VIOLENCE"]
+# Judgment dispositions -> judgment_event (satisfied, vacated, partial_satisfaction) or ignore.
+# Few judgments carry one (22 of 1,552 read), so an open judgment here is weak evidence that it
+# is unpaid. "Opened" and "Release" (4 judgments) are left unmapped: an opened judgment is not
+# vacated yet. TODO(Brandon).
+dispositions:
+  "Satisfaction": satisfied
+  "Vacated": vacated
+  "K - Stricken": vacated
+  "VOID": vacated
+terms:
+  url: https://www.greenecountypa.gov/CivilSearch/
+  summary: "Greene County PA Prothonotary CountySuite public case search: the page's own JSON API (case search by opened date, only cases with judgments; a judgment's own record for its filing date), free, no login, CAPTCHA, key or account; the page shows no terms of use or disclaimer. www.greenecountypa.gov/robots.txt disallows /manager/ and /files/ only. Domestic relations and criminal cost judgments are not read; sealed cases and participants marked private are skipped."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+# TODO(Brandon): the UJS Case Records Public Access Policy (204 Pa. Code 213.71-213.81) was not
+# reviewed against daily reads of a county's own portal.
