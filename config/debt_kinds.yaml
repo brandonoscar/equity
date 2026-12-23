@@ -633,6 +633,7 @@ sources:
   il.lake.delinquent_taxes_townships: tax_delinquency
   il.rock_island.delinquent_taxes: tax_delinquency
   mn.dor.revoked_sales_tax_permits: tax_delinquency   # the page does not say a lien was filed
+  mn.brown.delinquent_taxes: tax_delinquency
   mn.carlton.delinquent_taxes: tax_delinquency
   mn.goodhue.delinquent_taxes: tax_delinquency
   mn.washington.delinquent_taxes: tax_delinquency
