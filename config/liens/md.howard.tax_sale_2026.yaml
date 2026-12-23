@@ -13,14 +13,14 @@ listed_on: listed_on
 date_field: listed_on
 positive_amount: true
 single_partition: true
-uid: account
+uid: parcel
 doc_type: TAX_LIEN_STATE
 doc_type_raw: Howard County 2026 tax sale lien
 amount: sale_amt
 parties:
   - {role: creditor, const: Howard County Office of Finance, person_names: false}
 # '01-008153' -> the SDAT account id md.statewide.parcels keys (county 14, district, account).
-parcel: {kind: pin, field: account, county_fips: "24027", rewrite: {pattern: '^([0-9]{2})-?([0-9]{6})$', replace: '14\1\2'}}
+parcel: {kind: pin, field: parcel, county_fips: "24027", rewrite: {pattern: '^([0-9]{2})-?([0-9]{6})$', replace: '14\1\2'}}
 extra_pii: [biddername]
 terms:
   url: https://www.howardcountymd.gov/terms-use
