@@ -112,6 +112,7 @@ Verdict key:
 | SD | None [UNVERIFIED] | — | NONE |
 | TN | None (Shelby Register is search only) | — | NONE |
 | TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
+| TX | County-hosted **Odyssey Public Access** portals (checked 2026-12-22): anonymous civil search by filing day, then one page per case with parties, dispositions and events. **Denton** justice courts (`tx.denton.jp_civil_judgments`): amount, awarded to and against. **Montgomery** district courts (`tx.montgomery.district_civil_judgments`): mailing addresses, judgment kind and date, an amount now and then. **Wise** justice, county and district courts (`tx.wise.civil_judgments`): kind and date only. A day is read 150 days after filing. Other hosts: `vendor-platforms.md` | Denton, Montgomery and Wise counties | BUILT |
 | UT | None. Xchange is a subscription; bulk fee is set by the State Court Administrator | — | NONE (paid) |
 | VT | None [UNVERIFIED] | — | NONE |
 | VA | None (OES publishes aggregate caseload statistics; GDC search only) | — | NONE |

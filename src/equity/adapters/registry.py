@@ -133,6 +133,7 @@ from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
+from equity.adapters.odyssey_public_access import all_odyssey_public_access_adapters
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
@@ -268,6 +269,7 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
+    *all_odyssey_public_access_adapters(),  # court judgments on county Odyssey portals
     *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     # Vendor-platform recorder indexes: one config per county in config/recorders/

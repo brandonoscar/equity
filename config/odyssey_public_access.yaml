@@ -1,0 +1,51 @@
+# What the case pages of Tyler Odyssey Public Access portals print, and what each name means
+# (src/equity/adapters/odyssey_public_access.py). One table for every portal
+# (config/courts_state/<source_id>.yaml with `platform: odyssey_public_access`), because the
+# names are typed by each court and vary in wording more than in meaning.
+#
+# Patterns are searched in the upper-cased name; the first match wins. Names seen on
+# 2026-12-22 in samples of 45 to 50 cases each from Denton, Montgomery and Wise counties.
+
+# A disposition that is a judgment: judgment.judgment_type and judgment_detail.entry_method.
+# No type: the name mentions a judgment but is not one against a party (dismissal, vacatur,
+# release, take-nothing). A judgment printed without an amount is typed by the adapter
+# (docstring).
+judgments:
+  - {match: 'TAKE.NOTHING|VACAT|SET(TING)? ASIDE|RELEASE|SATISF|NISI|DISMISS|DENIED|DENYING'}
+  - {match: 'NOTICE|MOTION|ABSTRACT|ASSIGN|RENEW|(FOR|TO) DEFENDANT'}
+  - {match: 'DEFAULT JUDGMENT|JUDGMENT BY DEFAULT', type: default, entry: default}
+  - {match: 'AGREED.*JUDGMENT|CONSENT JUDGMENT|JUDGMENT BY AGREEMENT', type: consent, entry: agreed}
+  - {match: 'SUMMARY JUDGMENT', type: money, entry: summary}
+  - {match: 'JUDGMENT.*(TRIAL|VERDICT|NON.?JURY)|(TRIAL|VERDICT).*JUDGMENT|^FINAL NON.?JURY', type: money, entry: trial}
+  - {match: 'JUDGMENT', type: money, entry: unknown}
+
+# An event that is itself the court's judgment code: the Texas Office of Court Administration
+# reporting codes ("JUDGMENT DEFAULT (OCA)"). Read only where the portal's config says
+# event_judgments, and only for a case with no judgment disposition.
+event_judgments:
+  - {match: 'NISI|NOTICE|MOTION|DISMISS|POST.JUDGMENT|TAKE.NOTHING'}
+  - {match: '^JUDGMENT DEFAULT \(OCA\)$|^DEFAULT JUDGMENT \(OCA\)$', type: default, entry: default}
+  - {match: '^JUDGMENT AGREED \(OCA\)$|^AGREED JUDGMENT \(OCA\)$', type: consent, entry: agreed}
+  - {match: '^JUDGMENT SUMMARY \(OCA\)$|^SUMMARY JUDGMENT \(OCA\)$', type: money, entry: summary}
+  - {match: '^(FINAL )?JUDGMENT \(OCA\)$', type: money, entry: unknown}
+
+# judgment_event, tied to the case's latest judgment on or before the event's date. No event:
+# asked for, mailed or refused, so nothing happened to the judgment. "Release of Judgment or
+# Lien" (Denton) does not say which of the two was released and is left out.
+events:
+  - {match: 'MOTION|REQUEST|APPLICATION|PROPOSED|UNSIGNED|DENIED|DENYING|LETTER|MAILED'}
+  - {match: 'PARTIAL.*(RELEASE|SATISFACTION).*JUDGMENT', event: partial_satisfaction}
+  - {match: '^RELEASE OF JUDGMENT$|SATISFACTION (AND RELEASE )?OF JUDGMENT|JUDGMENT SATISFACTION|RELEASE AND SATISFACTION OF JUDGMENT|SATISFACTION AND RELEASE OF JUDGMENT', event: satisfied}
+  - {match: '^(AMENDED )?ORDER.*(VACAT|SET(TING)? ASIDE).*JUDGMENT|^JUDGMENT (VACATED|SET ASIDE)', event: vacated}
+  - {match: '^ABSTRACT OF JUDGMENT( ISSUED)?$', event: abstracted}
+  - {match: '^WRIT OF EXECUTION( ISSUED)?$', event: execution_issued}
+  - {match: '^ASSIGNMENT OF JUDGMENT', event: assigned}
+
+# judgment_detail.court_level from the court's name; a name not matched is 'other'.
+court_levels:
+  - {match: 'JUSTICE OF THE PEACE|JUSTICE COURT|PRECINCT|^JP ?\d', level: justice}
+  - {match: 'COUNTY COURT|COUNTY CIVIL', level: county}
+  - {match: 'DISTRICT', level: district}
+
+# Listed statuses of cases that ended without a judgment: counted, not opened.
+skip_statuses: '^(DISMISSED|NON-?SUIT)'

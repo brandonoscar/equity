@@ -73,6 +73,15 @@ pa.lancaster.civil_judgments:
   min_interval_s: 4.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Court judgments on county-hosted Odyssey Public Access portals (src/equity/adapters/
+# odyssey_public_access.py; terms in config/courts_state/<source_id>.yaml): one search per filing
+# day, then one page per case of a kept type. The portals state no rate.
+tx.denton.jp_civil_judgments:
+  min_interval_s: 2.0
+tx.montgomery.district_civil_judgments:
+  min_interval_s: 2.0
+tx.wise.civil_judgments:
+  min_interval_s: 2.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:

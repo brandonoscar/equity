@@ -1,0 +1,120 @@
+{
+ "cases": [
+  {
+   "case_id": "9000001",
+   "court": "JP3",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "08/06/2024",
+     "label": "Agreed Judgment"
+    }
+   ],
+   "events": [
+    {
+     "date": "09/20/2024",
+     "label": "RELEASE OF JUDGMENT"
+    }
+   ],
+   "filed": "04/08/2024",
+   "number": "TEST-0001",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER C5A178",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 4C120F INC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Debt Claim"
+  },
+  {
+   "case_id": "9000002",
+   "court": "271st Judicial District Court",
+   "dispositions": [],
+   "events": [
+    {
+     "date": "07/29/2024",
+     "label": "JUDGMENT AGREED (OCA)"
+    },
+    {
+     "date": "04/16/2026",
+     "label": "RELEASE OF JUDGMENT"
+    }
+   ],
+   "filed": "04/08/2024",
+   "number": "TEST-0002",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 86473A",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 2642D5 NA",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "01 - Accounts, Contracts, Notes"
+  },
+  {
+   "case_id": "9000003",
+   "court": "JP1",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "12/12/2024",
+     "label": "Default Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "04/08/2024",
+   "number": "TEST-0003",
+   "parties": [
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER 891528",
+     "role": "Defendant"
+    },
+    {
+     "address": "",
+     "city_state_zip": "",
+     "name": "TESTOWNER C917DD LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Debt Claim"
+  }
+ ],
+ "day": "2024-04-08",
+ "kept": 3,
+ "listed": {
+  "All Courts": 9
+ },
+ "skipped_statuses": {
+  "Dismissed": 1
+ },
+ "skipped_types": {
+  "06 - Injury or Damage - Other": 1,
+  "AG - Support Order": 2,
+  "Divorce With Children": 1,
+  "Letters of Independent Administration": 1
+ }
+}

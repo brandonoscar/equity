@@ -1,0 +1,34 @@
+# Montgomery County (TX) District Clerk: civil cases and their judgments from the county's Tyler
+# Odyssey Public Access (src/equity/adapters/odyssey_public_access.py). Case pages print the
+# parties' mailing addresses and the judgment's kind and date; an amount only now and then.
+platform: odyssey_public_access
+source_id: tx.montgomery.district_civil_judgments
+county: Montgomery
+county_fips: "48339"
+base_url: https://odyssey.mctx.org/Unsecured/
+search_id: 200
+# The County Clerk's own portal (odyssey.mctx.org/County) is not read: one suit on a debt among
+# 44 cases in a week (2024-12-02..06), the rest probate, condemnation and eviction appeals.
+locations: [All Courts]
+uid_prefix: tx.montgomery.district
+result_cap: 200  # a twelve-day search stopped at exactly 200 (2026-12-22)
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 150
+# Case types as the search lists them ("Commerical" is the site's spelling).
+case_types:
+  Consumer/Commercial Debt - Under $250,000: money
+  Consumer/Commercial Debt - Over $250,000: money
+  Consumer/Commerical Debt - Under $250,000: money
+  Consumer/Commerical Debt - Over $250,000: money
+  Other Contract - Under $250,000: money
+  Other Contract - Over $250,000: money
+  Tax Case: tax
+  Historical Tax Case: tax
+  Foreclosure - Other Foreclosure: foreclosure
+  Foreclosure Home Equity - Expedited: foreclosure
+terms:
+  url: https://odyssey.mctx.org/Unsecured/default.aspx
+  summary: "Montgomery County TX District Clerk public case search (Tyler Odyssey Public Access): anonymous, no login, account, CAPTCHA or fee. The page shows a Tyler copyright line and no terms of use; the District Clerk's page on www.mctx.org states no clause on automated access, scraping, bulk or commercial use (checked 2026-12-22). robots.txt is 404 on odyssey.mctx.org (RFC 9309: no restrictions). Family and protective-order cases are never opened."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
