@@ -611,6 +611,7 @@ sources:
   pa.perry.sheriff_sales: foreclosure
   pa.york.sheriff_sales: foreclosure
   pa.mercer.sheriff_sales: foreclosure
+  pa.lawrence.sheriff_sales: foreclosure
   pa.chester.sheriff_sales: foreclosure
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency

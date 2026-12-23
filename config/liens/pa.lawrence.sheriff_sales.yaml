@@ -1,0 +1,65 @@
+source_id: pa.lawrence.sheriff_sales
+state: PA
+county_fips: "42073"
+# Lawrence County (New Castle) PA Sheriff: the current "Board Sale List", one PDF replaced for each
+# sale: sale number, docket, plaintiff, defendants, address, parcel, judgment, and for a continued
+# sale the dates it moved from and to. The file of 2026-12-23 has 54 sales for January 13, 2027,
+# mortgage foreclosures and municipal claims of New Castle, Ellwood City and its school district.
+# Only a continued sale prints its own date (13, five of them moved on to March), so only those get a
+# scheduled date; every row carries the list's sale day (its first "Continued from ... to" date).
+# Sale numbers repeat between sections, so the docket is the key. Debt kind: foreclosure.
+api: pdf
+url: https://lawrencecountypa.gov/getmedia/3a0b85f1-b09d-44e7-a9de-d41031abade4/January-2026-Board-Sale-List.pdf
+link_from:
+  page: https://lawrencecountypa.gov/departments/sheriff
+  pattern: '/getmedia/[0-9a-f-]+/[A-Za-z]+-20[0-9]{2}-Board-Sale-List\.pdf'
+header: Sale No.
+pdf_blocks:
+  start: '^\s*Sale No\. ?[0-9]'
+  fields:
+    sale_number: '^Sale No\. ?([0-9]+)'
+    docket_seq: '^Sale No\. ?[0-9]+ ?No\. ?([0-9]{5}) ?- ?20[0-9]{2}'
+    docket_year: '^Sale No\. ?[0-9]+ ?No\. ?[0-9]{5} ?- ?(20[0-9]{2})'
+    plaintiff: '^Sale No\. ?[0-9]+ ?No\. ?[0-9]{5} ?- ?20[0-9]{2} ?[.;]? ?(.+?)(?:, ?Plaintiffs?)? ?vs\.'
+    defendant: '\bvs\. ?(.+?),? ?(?:Defendants?\b|own?er ?\(s\)|\(s\) ?of|Being ?:)'
+    sale_address: '(?:Being|Property address) ?: ?(.+?(?:PA|Pennsylvania),? ?[0-9]{5})'
+    sale_zip: '(?:Being|Property address) ?: ?.+?(?:PA|Pennsylvania),? ?([0-9]{5})'
+    parcel: 'Parcel (?:No\.?|ID ?:) ?#? ?([0-9]{2}- ?[0-9]{6})'
+    judgment_thousands: '(?:Debt|Judgment amount) ?:? ?\$ ?([0-9,]+,)(?= ?[0-9]{3})'
+    judgment_rest: '(?:Debt|Judgment amount) ?:? ?\$ ?(?:[0-9,]+, ?)?([0-9]+\.[0-9]{2})'
+    continued_to: 'Continued from ?.+? ?to ?([A-Z][a-z]+ [0-9]{1,2}, ?20[0-9]{2})'
+  doc_fields:
+    list_sale_date: 'Continued from ?[A-Z][a-z]+ [0-9]{1,2}, ?20[0-9]{2} ?to ?([A-Z][a-z]+ [0-9]{1,2}, ?20[0-9]{2})'
+  require: [docket_seq, docket_year, plaintiff, defendant, judgment_rest, list_sale_date]
+join_fields:
+  judgment: {fields: [judgment_thousands, judgment_rest], sep: ""}   # one prints '$128, 623.63'
+min_interval_s: 2.0
+text_dates: [list_sale_date, continued_to]
+date_field: list_sale_date
+uid: [docket_year, docket_seq]
+doc_type: EXECUTION
+doc_type_raw: Lawrence County PA sheriff board sale list
+amount: judgment
+forced_sale:
+  sale_type: other
+  date: continued_to
+  status: {default: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    split: [";", " and "]
+    cut_at: [", Deceased", ", known Heir", ", Administrat", ", Execut", " a/k/a ", ", a/k/a ", " t/d/b/a "]
+    address: {line1: sale_address, zip: sale_zip, state_const: PA}
+  - {role: creditor, name: plaintiff}
+extra_pii: [sale_address]
+parcel:
+  kind: pin
+  field: parcel
+  county_fips: "42073"
+  rewrite: {pattern: ' ', replace: ''}
+terms:
+  url: https://lawrencecountypa.gov/departments/sheriff
+  summary: "Lawrence County PA Sheriff's current sale list, a free PDF on the county site, no login, CAPTCHA or fee. No terms-of-use, copying or automated-access clause found on the home page, the Sheriff's page, their footers or the sitemap (read 2026-12-23). lawrencecountypa.gov/robots.txt holds only a sitemap line. The county's online auction site (realforeclose.com) is not used."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
