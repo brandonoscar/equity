@@ -634,6 +634,10 @@ sources:
   pa.cambria.unsold_tax_properties: tax_delinquency
   pa.centre.upset_sale_results: tax_delinquency
   pa.york.delinquent_taxes: tax_delinquency
+  pa.luzerne.tax_sale_results: tax_delinquency
+  pa.lehigh.tax_sale_results: tax_delinquency
+  pa.schuylkill.tax_sale_results: tax_delinquency
+  pa.scranton.treasurer_sale_results: tax_delinquency
   pa.lancaster.delinquent_taxes: tax_delinquency
   pa.bucks.tax_sale_results: tax_delinquency
   pa.warren.upset_sale: tax_delinquency

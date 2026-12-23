@@ -58,6 +58,7 @@ from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.edoctec_webforms import edoctec_webforms_adapters
+from equity.adapters.elite_tax_sales import elite_tax_sale_adapters
 from equity.adapters.fayette_transfers import FayettePropertyTransfers
 from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
@@ -327,6 +328,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
     *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
     *missoula_research_adapters(),  # Missoula MT Land Records Research
+    *elite_tax_sale_adapters(),  # PA tax sale results (Elite Revenue Solutions)
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
