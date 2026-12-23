@@ -2360,7 +2360,8 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels"],
            "courts": FEDERAL_COURTS},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
-    "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
+    "AR": {"debtors": ["ar.cosl.unsold_tax_parcels", "ar.craighead.delinquent_real_estate",
+                       "ar.craighead.delinquent_personal_property"],
            "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},
@@ -2402,7 +2403,9 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ak.anchorage.parcels", "ak.fairbanks_north_star.parcels",
                       "ak.juneau.parcels", "ak.kenai_peninsula.parcels",
                       "ak.matanuska_susitna.parcels"]},
-    "AL": {"debtors": ["al.dor.state_held_tax_land", "al.shelby.tax_sale_parcels"],
+    # Mobile and Houston: the newest year's list only (older lists' liens may be long redeemed).
+    "AL": {"debtors": ["al.dor.state_held_tax_land", "al.shelby.tax_sale_parcels",
+                       "al.mobile.tax_lien_auction_2025", "al.houston.tax_lien_auction_2025"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["al.blount.parcels", "al.cullman.parcels", "al.dekalb.parcels",

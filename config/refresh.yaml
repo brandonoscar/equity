@@ -110,7 +110,13 @@ rules:
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds]
+            fl.osceola.excess_funds, fl.volusia.excess_funds, ga.chatham.excess_funds,
+            # Craighead AR: the year's published lists, replaced each November;
+            # Mobile and Houston AL: the newest auction list; DeSoto MS: the newest sale report,
+            # which is reprinted as parcels are redeemed (older years are closed)
+            ar.craighead.delinquent_real_estate, ar.craighead.delinquent_personal_property,
+            al.mobile.tax_lien_auction_2025, al.houston.tax_lien_auction_2025,
+            ms.desoto.tax_sale_2026]
     every_hours: 168
     mode: listing
     listing_table: instrument

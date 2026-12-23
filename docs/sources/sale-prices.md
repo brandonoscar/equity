@@ -140,6 +140,31 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | VA | `va.spotsylvania.last_sale` | `va.spotsylvania.parcels` | 69,550 (69,550) | `TRANSFERDATE` (M/D/YYYY text) | `SALEPRICE` | `BOOKNUM`, `PAGE` | none | `VA-COUNTIES` |
 | WA | `wa.thurston.last_sale` | `wa.thurston.parcels` | 82,564 (131,382) | `SALE_DATE` (M/D/YYYY text) | `SALE_PRICE` | none | seller | `WA` |
 
+## Assessor layers' last sales, southern counties (2026-12-23)
+
+Thirteen more county parcel layers in Alabama, Georgia and Louisiana, read the same way: one DEED
+per parcel and sale date, the price as printed, no parties unless named. Two differences from the
+tables above: only sales dated 2016-12-11 on are read (the project's data window), and, except in
+Sumter, Douglas and Effingham, only rows with a price above zero. No run reads them yet: their
+parcel keys are those of configs on branch `claude/county-parcels-r2-1797615061`, not on main.
+Counts were taken on 2026-12-23.
+
+| State | Source id | Rows with a price in the window (of all) | Date | Price | Reference | Parties |
+|---|---|---|---|---|---|---|
+| AL | `al.calhoun.last_sale` | 26,430 (75,194); many nominal prices | `SALE_DATE` | `SALE_PRICE` | `LAST_DEED_BOOK`, `LAST_DEED_PAGE` | none |
+| AL | `al.st_clair.last_sale` | 19,323 (61,242) | `SALE_DATE` | `SALE_PRICE` | `LAST_DEED_`, `LAST_DEED1` | none |
+| GA | `ga.columbia.last_sale` | 41,458 (69,013) | `Tax_Last_Sale_Date` (M/D/YYYY text) | `Tax_SaleAmount` | `Tax_Deed_Book`, `Tax_Deed_Page` | none |
+| GA | `ga.douglas.last_sale` | 33,591 priced, any date (55,769); last edited 2024-02-13 | `DEED_DATE` ('Mon D YYYY' text, id windows) | `SALEPRICE` | none | none |
+| GA | `ga.effingham.last_sale` | no price published (34,373) | `SalesDate` | none | `DEEDPAGE` | none |
+| GA | `ga.sumter.last_sale` | 8,461 priced, any date (16,367) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | seller, buyer |
+| LA | `la.acadia.last_sale` | 15,933 priced, any date (46,684) | `transfer_date` | `purchase_price` | `instru_no` | none |
+| LA | `la.de_soto.last_sale` | 3,882 (42,019) | `SaleDate` | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
+| LA | `la.jefferson_davis.last_sale` | 3,602 (24,797) | `SaleDate` (M/D/YYYY text) | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
+| LA | `la.st_james.last_sale` | 3,536 priced, any date (10,489) | `TransferDa` | `Purchase_P` | `Instrument`, `Book`, `Page` | none |
+| LA | `la.terrebonne.last_sale` | 13,061 (55,552) | `SaleDate` | `SalesPrice` | `Book`, `Page` | none |
+| LA | `la.west_baton_rouge.last_sale` | 1,867 (13,181) | `AISSaleDat` | `AISSalesPr` | `AISDeedNum`, `AISBook`, `AISPage` | none |
+| LA | `la.west_feliciana.last_sale` | 1,670 (6,611) | `SaleDate` | `SalesPrice` | `Book`, `Page` | none |
+
 ## Added in batch 1
 
 One live fetch per source on 2026-12-10 (the partition named), normalized with the adapter:

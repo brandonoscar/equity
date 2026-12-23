@@ -669,3 +669,63 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+@pytest.mark.parametrize(
+    ("source_id", "county", "listed", "doc_type"),
+    [
+        ("al.houston.tax_lien_auction_2025", "01069", "2026-04-30", "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2021", "01097", None, "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2022", "01097", None, "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2023", "01097", None, "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2024", "01097", None, "TAX_LIEN_STATE"),
+        ("al.mobile.tax_lien_auction_2025", "01097", None, "TAX_LIEN_STATE"),
+        ("ar.craighead.delinquent_personal_property", "05031", None, "TAX_LIEN_STATE"),
+        ("ar.craighead.delinquent_real_estate", "05031", "2026-11-20", "TAX_LIEN_STATE"),
+        ("ga.chatham.excess_funds", "13051", None, "OTHER"),
+        ("ms.desoto.tax_sale_2022", "28033", "2022-08-29", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2023", "28033", "2023-08-28", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2024", "28033", "2024-08-26", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2025", "28033", "2025-08-25", "TAX_LIEN_STATE"),
+        ("ms.desoto.tax_sale_2026", "28033", "2026-08-31", "TAX_LIEN_STATE"),
+    ],
+)
+def test_southern_county_lists(
+    source_id: str, county: str, listed: str | None, doc_type: str
+) -> None:
+    """One instrument per list row, dated, with an amount, the county and a named debtor."""
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument" and not r["instrument_number"].endswith("-SAT")]
+    assert len(inst) == 15 and len({r["instrument_uid"] for r in inst}) == 15
+    assert {r["doc_type"] for r in inst} == {doc_type}
+    assert {r["jurisdiction"] for r in inst} == {county}
+    dates = {str(r["recorded_on"]) for r in inst}
+    assert dates == {listed} if listed else "None" not in dates
+    if doc_type == "OTHER":  # the surplus is on the sale, not a lien amount
+        assert len([1 for t, _ in out if t == "forced_sale"]) == 15
+    else:
+        assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    names = [r["raw_name"] for t, r in out if t == "party"]
+    assert sum(n.startswith("TESTOWNER") for n in names) >= 5
+
+
+def test_pdf_blocks_tight_regions_join_a_wrapped_amount() -> None:
+    """tight: an amount too wide for its cell ('$12,345.6' then '7') reads as one number, and
+    the other regions keep their lines apart."""
+    lines = [(45, 700, "100000001"), (136, 700, "DOE JANE"), (606, 700, "$12,345.6"),
+             (45, 690, "0000001"), (136, 690, "5 OAK"), (606, 690, "7")]  # fmt: skip
+    spec = {
+        "start": r"^[0-9]{9}.*\$[0-9]",
+        "line_sep": " // ",
+        "regions": {"id": [40, 130], "owner": [130, 220], "total": [600, 650]},
+        "tight": ["total"],
+        "fields": {
+            "parcel": {"region": "id", "pattern": "^(.+)$"},
+            "owner": {"region": "owner", "pattern": "^(.+)$"},
+            "total": {"region": "total", "pattern": r"^\$([0-9,]+\.[0-9]{2})$"},
+        },
+    }
+    assert pdf_block_rows(_pdf(lines), spec) == [
+        ["parcel", "owner", "total"],
+        ["100000001 // 0000001", "DOE JANE // 5 OAK", "12,345.67"],
+    ]

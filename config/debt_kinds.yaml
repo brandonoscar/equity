@@ -478,6 +478,14 @@ sources:
   ak.fairbanks_north_star.tax_foreclosures: tax_delinquency
   az.coconino.tax_liens: tax_lien
   az.yavapai.tax_sale: tax_delinquency
+  al.houston.tax_lien_auction_2025: tax_lien
+  al.mobile.tax_lien_auction_2021: tax_lien
+  al.mobile.tax_lien_auction_2022: tax_lien
+  al.mobile.tax_lien_auction_2023: tax_lien
+  al.mobile.tax_lien_auction_2024: tax_lien
+  al.mobile.tax_lien_auction_2025: tax_lien
+  ar.craighead.delinquent_personal_property: tax_delinquency
+  ar.craighead.delinquent_real_estate: tax_delinquency
   ga.albany.delinquent_taxes: tax_delinquency
   ga.gwinnett.delinquent_taxes: tax_delinquency
   in.delaware.tax_sale: tax_delinquency
@@ -486,6 +494,11 @@ sources:
   mi.kalamazoo.forfeited_parcels: tax_delinquency
   mi.lenawee.tax_sale: tax_delinquency
   mo.st_louis_county.post_third_sale: tax_delinquency
+  ms.desoto.tax_sale_2022: tax_delinquency
+  ms.desoto.tax_sale_2023: tax_delinquency
+  ms.desoto.tax_sale_2024: tax_delinquency
+  ms.desoto.tax_sale_2025: tax_delinquency
+  ms.desoto.tax_sale_2026: tax_delinquency
   ms.harrison.tax_sale_2026: tax_delinquency
   ne.dor.delinquent_real_property: tax_delinquency
   oh.cuyahoga.delinquent_taxes: tax_delinquency
