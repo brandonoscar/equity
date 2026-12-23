@@ -51,7 +51,7 @@ FIELDS = ("Account", "Status", "Type", "Owner", "Mail Street", "Mail City", "Mai
 _DUE = FIELDS[FIELDS.index("Past Due") :]
 PAGE_ROWS = 50
 _STATUS = re.compile(r"(Paid|Current|Delinquent)\b.*")
-ASSIGNED = "assignment has been taken"
+ASSIGNED = "has been taken on this property"  # an assignment, or a certificate of purchase
 MAX_CLOSED = 0.05  # share of a slice's delinquent accounts whose own page may not open (or 2)
 PAYOFF = ["Tax Year", "Due Date", "Statement#", "Half", "Tax Amount", "Interest", "Penalty",
           "Discount", "Total Due"]  # fmt: skip

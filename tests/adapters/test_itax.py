@@ -76,7 +76,7 @@ class Site:
                 return self._resp(
                     url,
                     _span("lblUnpaidheader", "Total payoff amount as of 12/22/2026:")
-                    + "An assignment has been taken on this property.",
+                    + f"{self.odd.get('sold', 'An assignment')} has been taken on this property.",
                 )
             return self._resp(url, _payoff(self.odd.get("payoff", self.opened[-1])))
         name = self.odd.get("box", "txtOwnerName")
@@ -163,8 +163,9 @@ def test_an_account_is_its_past_due_halves() -> None:
     assert mobile["Geocodes"] == ""  # the land under a mobile home is someone else's
 
 
-def test_an_assigned_tax_lien_has_no_amount() -> None:
-    (row,) = _export(Site(60, {8: "RE"}, assigned=("8",)))
+@pytest.mark.parametrize("sold", ["An assignment", "A Certificate of Purchase"])
+def test_an_assigned_tax_lien_has_no_amount(sold: str) -> None:
+    (row,) = _export(Site(60, {8: "RE"}, assigned=("8",), sold=sold))
     assert (row["Status"], row["Past Due"]) == ("Delinquent, Assignment Taken", "")
     assert row["As Of"] == "2026-12-22"
 
