@@ -575,6 +575,8 @@ sources:
   de.new_castle.sheriff_sales: foreclosure
   de.sussex.sheriff_sales: foreclosure
   ks.linn.tax_sale: tax_delinquency
+  mo.butler.tax_sale: tax_delinquency
+  mo.macon.tax_sale: tax_delinquency
   mo.pettis.tax_sale: tax_delinquency
   mo.saline.tax_sale: tax_delinquency
   la.ebr.adjudicated_parcels: tax_delinquency

@@ -177,6 +177,45 @@ def test_mo_pettis_tax_sale_keeps_a_name_that_runs_on_and_leaves_the_description
     assert len(inst) == 3 and {str(r["recorded_on"]) for r in inst} == {"2026-08-24"}
 
 
+def test_mo_butler_and_macon_tax_sales_read_the_owner_before_the_parcel_number() -> None:
+    cfg = load_lien_config(LIENS_DIR / "mo.butler.tax_sale.yaml")
+    number, end = "(01-02-03.0-004-005-006.000)", ["SEC: 1 TWN: 2 RNG: 3", "Total Due: $1,010.00"]
+    page = [(36, 740, "Dated 23rd"), (90, 740, "day of July 2026")]
+    for x, lines in ((36, ["Tract No. 1 1st Adv.", "JOHN DOE", number, "LOT 1 (S 1/2)", *end]),
+                     (302, ["Tract No. 2 4th Adv.", "ANN ROE & RICHARD", "ROE", number, *end]),
+                     (36, ["Tract No. 3", "ACME LLC " + number, *end])):  # fmt: skip
+        top = 700 if lines[0] != "Tract No. 3" else 600
+        page += [(x, top - 10 * i, line) for i, line in enumerate(lines)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["tract"], r["advertised"], r["owner"]) for r in got] == [
+        ("1", "1st", "JOHN DOE"), ("3", "", "ACME LLC"), ("2", "4th", "ANN ROE & RICHARD ROE"),
+    ]  # fmt: skip
+    assert {(r["parcel_number"], r["total"], r["dated"]) for r in got} == {
+        ("01-02-03.0-004-005-006.000", "1,010.00", "July 23 2026")}  # fmt: skip
+
+    cfg = load_lien_config(LIENS_DIR / "mo.macon.tax_sale.yaml")
+    costs = "+ advertising $9.99& certified letter $8.88"
+    lines = ["Dated July 13, 2026",
+             "1 ACME HOMES, LLC. TAX ID #012345678901234567890. (9 W. MAIN ST.) .E",
+             f"1/2 LOT 1.Aggregate total for all years $1,010.00{costs}",
+             "DOE, JOHN & ANN-Tax ID # 012345-6789-01234-567890(9 E. 2ND ST.) LOT 1",
+             f"Aggregate total for all years $20.00{costs}",
+             "ROE, ANN 012345-6789-01234-567891 LOT 2",
+             f"Aggregate total for all years $30.00{costs}"]  # fmt: skip
+    page = [(27, 700 - 10 * i, line) for i, line in enumerate(lines)]
+    head, *rows = pdf_block_rows(_pdf(page), cfg["pdf_blocks"])
+    got = [dict(zip(head, r, strict=True)) for r in rows]
+    assert [(r["owner"], r["situs"], r["total"]) for r in got] == [
+        ("ACME HOMES, LLC", "9 W. MAIN ST.", "1,010.00"),
+        ("DOE, JOHN & ANN", "9 E. 2ND ST.", "20.00"), ("ROE, ANN", "", "30.00"),
+    ]  # fmt: skip
+    for sid, day in (("mo.butler.tax_sale", "2026-07-23"), ("mo.macon.tax_sale", "2026-07-13")):
+        inst = [r for t, r in _fixture_rows(sid) if t == "instrument"]
+        assert len(inst) == 3 and {str(r["recorded_on"]) for r in inst} == {day}
+        assert {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+
+
 def test_rowspan_cells_fill_the_rows_below() -> None:
     """A taxpayer's rank, tax type and total are printed once over its warrants (rowspan);
     each warrant row gets them, and abbreviated month names read as dates."""
