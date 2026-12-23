@@ -21,6 +21,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 |---|---|---|---|---|---|---|---|
 | AL | `al.houston.last_deed` | Houston County | latest sale | as the roll | not counted | seller, owner | `AL` |
 | AL | `al.lauderdale.last_deed` | Lauderdale County | latest sale | as the roll | not counted | seller, owner | `AL` |
+| AZ | `az.santa_cruz.property_sales` | Santa Cruz County (Nogales) | every sale, one row per parcel and document | 1930 on | 101,485 (61,794 with a price) | none (the county's name columns hold one repeated value) | `AZ-COUNTIES` |
 | AZ | `az.maricopa.last_sale` (new) | Maricopa County | latest deed and sale | DEED_DATE, all years | 1,760,318 deeds, 871,170 with a price | none | `AZ-MARICOPA` |
 | CO | `co.statewide.last_sale` (new) | 22 of the 44 public counties send a sale | latest sale | all years | 1,414,187 dated sales | none | `CO` |
 | CO | `co.adams.property_sales` | Adams County | every sale | 1901 on | 770,885 | seller, buyer | `CO` |
@@ -34,6 +35,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
+| FL | `fl.orange.property_sales` | Orange County (Orlando) | every sale, one row per parcel | 2022 on | 218,688 (136,709 above $100) | seller, buyer | `FL` |
 | ID | `id.bear_lake.property_transfers` | Bear Lake County | every transfer | most from 2000 on | 32,652 (718 priced) | seller, buyer | `ID` |
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
@@ -43,6 +45,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MA | `ma.statewide.last_sale` (new) | statewide (351 towns) | latest sale | all years | 2,183,537 with a price | none | `MA` |
 | MD | `md.sdat.transfers_1`, `_2`, `_3` | statewide | three latest transfers per account | 1950 on | 2.43M accounts | seller | `MD-BALTIMORE`, `MD-COUNTIES` |
 | MI | `mi.detroit.property_sales` | Detroit | every sale | 2011 on | 545,455 | seller, buyer | `MI-DETROIT` |
+| MI | `mi.sault_ste_marie.transfers_1`, `_2`, `_3` | Sault Ste. Marie (Chippewa County) | latest three sales, one source each | 1931 on | 5,411; 3,977; 2,667 | seller, buyer | `MI-COUNTIES` |
 | MN | `mn.statewide.last_sale` (new) | 60 of 87 counties (open-data opt-in) | latest sale | all years | 1,020,097 dated, 970,668 priced | none | `MN` |
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
@@ -148,6 +151,7 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | OH | `oh.lorain.last_sale` | `oh.lorain.parcels` | 152,607 (202,027) | `LASTSALEDATE` (date field) | `LASTSALEPRICE` | `INSTRUMENTNUM` | none | `OH-COUNTIES` |
 | OH | `oh.mahoning.last_sale` | `oh.mahoning.parcels` | 159,000 (160,739) | `SALEDATE` (date field) | `SALEAMOUNT` | `DEEDNUMBER` | none | `OH`, `OH-COUNTIES` |
 | OH | `oh.tuscarawas.last_sale` | `oh.tuscarawas.parcels` | 60,765 (60,765) | `Date_Conve` (M/D/YYYY text) | `Considerat` | `Deed_Volum`, `Deed_Page` | none | `OH-COUNTIES` |
+| OK | `ok.cleveland.last_sale` | `ok.cleveland.parcels` | 111,464 (122,153) | `SaleDate` (date field) | `SalePrice` | `LegalReference` | seller, buyer | `OK` |
 | OK | `ok.tulsa.last_sale` | `ok.tulsa.parcels` | 194,132 (285,168) | `SaleDate` (MM-DD-YYYY text (id windows)) | `SalePrice` | `DocumentDate`, `SaleConfirmation` | none | `OK` |
 | OR | `or.clackamas.last_sale` | `or.clackamas.parcels` | 154,755 | `SALEDATE` (YYYYMM text, month only, stored as the 1st (id windows)) | `SALEPRICE` | none | none | not read yet |
 | OR | `or.josephine.last_sale` | `or.josephine.parcels` | 30,160 (41,768) | `SALE_DATE` (date field) | `SALE_PRICE` | `SALE_TYPE` | none | `OR` |
@@ -281,6 +285,7 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `va.virginia_beach.property_sales` | `VA-COUNTIES` | GPIN ('24251321530000') = `va.virginia_beach_city.parcels` PARCELID |
 | `va.lynchburg.last_sale` | `VA-COUNTIES` | the owner layer itself |
 | `dc.otr.property_sales` | `DC` | SSL = `dc.statewide.parcels` SSL |
+| `pa.hampton_twp.property_sales` (Hampton Township, 25,287 deeds 1931 to 2026 with seller and buyer) | `PA-ALLEGHENY` | PARCELID '618-H-228' written as `pa.allegheny.parcels` PIN '0618H00228000000' (195 of 200 sampled parcels are in that layer) |
 | `pa.allegheny.property_sales` | `PA-ALLEGHENY` | PARID = `pa.allegheny.parcels` PIN (16 characters, '0102P00193000000') |
 | `wa.grant.parcel_sales` | `WA` | PARCELNUMBER = `wa.grant.parcels` PARCEL (9 digits) |
 | `fl.dor.sdf` | `FL` | `<FIPS5>-<PARCEL_ID>`, the key of `fl.dor.nal` (the same DOR roll) |

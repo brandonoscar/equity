@@ -2136,8 +2136,9 @@ STATES: dict[str, dict[str, Any]] = {
                      "owners": ["pa.allegheny.parcels", "pa.allegheny.assessments"],
                      "registries": ["pa.dos.business"], "parcel_on_lien": True,
                      "courts": FEDERAL_COURTS,
-                     # OPA sale transactions since 2012 (prices, no names), keyed by PARID.
-                     "deeds": ["pa.allegheny.property_sales"],
+                     # OPA sale transactions since 2012 (prices, no names), keyed by PARID;
+                     # Hampton Township's own deed table names seller and buyer.
+                     "deeds": ["pa.allegheny.property_sales", "pa.hampton_twp.property_sales"],
                      "record_owners": ["pa.pittsburgh.pli_permits",
                                        "pa.pittsburgh.condemned_properties"]},
     "CT": {"debtors": ["ct.sots.liens"], "owners": ["ct.statewide.parcels"], "street_town": True,
@@ -2261,7 +2262,8 @@ STATES: dict[str, dict[str, Any]] = {
            "writs": ["fl.hillsborough.garnishment"], "parcel_on_lien": True,
            # DOR's sale data file: every sale of the roll year in all 67 counties (prices,
            # no names), keyed <FIPS5>-<PARCEL_ID> as the NAL roll is.
-           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf"],
+           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf",
+                     "fl.orange.property_sales"],
            "record_owners": ["fl.cape_coral.building_permits", "fl.miami_dade.building_permits",
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
@@ -2429,7 +2431,9 @@ STATES: dict[str, dict[str, Any]] = {
                                "az.yavapai.parcels", "az.yuma.parcels", "az.apache.parcels",
                                "az.gila.parcels", "az.graham.parcels", "az.greenlee.parcels",
                                "az.la_paz.parcels", "az.navajo.parcels",
-                               "az.santa_cruz.parcels"]},
+                               "az.santa_cruz.parcels"],
+                    # every sale of a parcel, with its price and document number (no names)
+                    "deeds": ["az.santa_cruz.property_sales"]},
     "GA": {"debtors": ["ga.cobb.delinquent_taxes", "ga.albany.delinquent_taxes",
                        "ga.gwinnett.delinquent_taxes", "ga.dekalb.delinquent_taxes",
                        "ga.richmond.delinquent_taxes"],
@@ -2501,7 +2505,9 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["mi.barry.parcels", "mi.eaton.parcels", "mi.genesee.parcels",
                                "mi.ingham.parcels", "mi.kalamazoo.parcels", "mi.lenawee.parcels",
                                "mi.macomb.parcels", "mi.ottawa.parcels", "mi.allegan.parcels",
-                               "mi.grand_traverse.parcels"]},
+                               "mi.grand_traverse.parcels", "mi.sault_ste_marie.parcels"],
+                    "deeds": ["mi.sault_ste_marie.transfers_1", "mi.sault_ste_marie.transfers_2",
+                              "mi.sault_ste_marie.transfers_3"]},
     "MO": {"debtors": ["mo.st_louis_county.post_third_sale"], "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
@@ -2518,7 +2524,8 @@ STATES: dict[str, dict[str, Any]] = {
     "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
                        "ok.otc.top100_delinquencies"],
            "courts": FEDERAL_COURTS,
-           "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels"]},
+           "owners": ["ok.canadian.parcels", "ok.cleveland.parcels", "ok.oklahoma.parcels",
+                      "ok.tulsa.parcels"]},
     "OR": {"debtor_doc_types": {"or.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "debtors": ["or.sos.ucc", "or.dor.delinquent_taxpayers", "or.deschutes.sheriff_sales",
                        "or.josephine.sheriff_sales", "or.ossa.sheriff_sales"],
@@ -2715,7 +2722,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "OH": ["oh.mahoning.last_sale"],
     "OH-COUNTIES": ["oh.fairfield.last_sale", "oh.greene.last_sale", "oh.holmes.last_sale",
                     "oh.lorain.last_sale", "oh.mahoning.last_sale", "oh.tuscarawas.last_sale"],
-    "OK": ["ok.tulsa.last_sale"],
+    "OK": ["ok.cleveland.last_sale", "ok.tulsa.last_sale"],
     "OR": ["or.josephine.last_sale", "or.klamath.last_sale", "or.multnomah.last_sale",
            "or.yamhill.last_sale"],
     "PA": ["pa.berks.last_sale", "pa.chester.last_sale", "pa.cumberland.last_sale",

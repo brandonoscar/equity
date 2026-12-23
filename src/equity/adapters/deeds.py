@@ -23,9 +23,12 @@ equity.adapters.liens) plus:
                   columns, joined into a new ISO date field (century is optional: 19 and 83
                   read 1983; a blank, zero or impossible part gives no date). The source must
                   be read whole
+  first_of        {name: [field, ...]}: a new field holding the first of these fields that is
+                  not blank, e.g. a sale date the source moved to another column
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
-                  ('78625010932' -> '786-250-10932') so the id matches the owner layer
+                  ('78625010932' -> '786-250-10932') so the id matches the owner layer. A list
+                  of them is applied in order (one adds zeros, the next cuts to width)
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -59,6 +62,12 @@ DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
 MONTHS = {m: i + 1 for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL",
                                           "AUG", "SEP", "OCT", "NOV", "DEC"))}  # fmt: skip
+
+
+def _rewrites(spec: Any) -> list[tuple[str, Any]]:
+    """The config's rewrite steps as (field, step), a field's list of steps in order."""
+    return [(field, step) for field, steps in (spec or {}).items()
+            for step in (steps if isinstance(steps, list) else [steps])]  # fmt: skip
 
 
 def ymd_date(value: Any) -> str | None:
@@ -149,7 +158,10 @@ def load_deed_config(path: Path) -> LienConfig:
             raise LienConfigError(f"{path.name}: date_parts {field} needs year, month and day")
         if not whole:
             raise LienConfigError(f"{path.name}: date_parts {field}: read the source whole")
-    for field, spec in (cfg.get("rewrite") or {}).items():
+    for name, fields in (cfg.get("first_of") or {}).items():
+        if not isinstance(fields, list) or len(fields) < 2:
+            raise LienConfigError(f"{path.name}: first_of {name} needs two or more fields")
+    for field, spec in _rewrites(cfg.get("rewrite")):
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")
         re.compile(str(spec["pattern"]))
@@ -183,8 +195,10 @@ class DeedAdapter(LienAdapter):
                           else text_date(value, fmt))  # fmt: skip
         for field, spec in (self.config.get("date_parts") or {}).items():
             out[field] = parts_date(row, spec)
-        for field, spec in (self.config.get("rewrite") or {}).items():
-            value = row.get(field)
+        for name, fields in (self.config.get("first_of") or {}).items():
+            out[name] = next((row[f] for f in fields if str(row.get(f) or "").strip()), None)
+        for field, spec in _rewrites(self.config.get("rewrite")):
+            value = out.get(field)
             if value is not None:
                 text = str(value).strip()
                 out[field] = re.sub(str(spec["pattern"]), str(spec["replace"]), text, count=1)

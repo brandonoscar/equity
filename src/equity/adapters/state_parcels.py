@@ -13,6 +13,7 @@ Config keys (see config/states/README.md):
            each value a source field name, {const: value}, {year_of: date field},
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
            or {first_of: [fields]} (the first non-empty one);
+           or {undouble: field} (a street line printing its house number twice, read once);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -321,6 +322,8 @@ class StateConfig:
                   if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
         names |= {str(v["positive"]) for v in self.fields.values()
                   if isinstance(v, dict) and "positive" in v}  # fmt: skip
+        names |= {str(v["undouble"]) for v in self.fields.values()
+                  if isinstance(v, dict) and "undouble" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
         for i in range(self.layer_count):
@@ -336,8 +339,10 @@ class StateConfig:
             spec = self.fields.get(c)
             if isinstance(spec, list):  # several columns joined, e.g. [PropAddr1, PropAddr2]
                 mapped |= {str(x) for x in spec}
-            elif isinstance(spec, dict) and "join" in spec:
-                mapped |= {str(x) for x in spec["join"]}
+            elif isinstance(spec, dict):
+                mapped |= {str(x) for k in ("join", "first_of") for x in spec.get(k) or ()}
+                if "undouble" in spec:
+                    mapped.add(str(spec["undouble"]))
         # a named "lender" is sometimes the owner or another person
         if self.lender_listing is not None and self.lender_listing.values == "names":
             mapped.add(self.lender_listing.field)
@@ -819,6 +824,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             # says nothing about whether the owner lives there.
             amount = _money(attrs.get(str(spec["positive"])))
             return "Y" if amount is not None and float(amount) > 0 else None
+        if isinstance(spec, dict) and "undouble" in spec:
+            # A street line whose house number the layer prints twice ('301 301 N BROADWAY ST').
+            line = _text(attrs.get(str(spec["undouble"]))) or ""
+            return re.sub(r"^\s*(\d+\S*) \1 ", r"\1 ", line)
         if isinstance(spec, dict) and "lookup" in spec:
             # The publisher's code table (NY's STAR exemption codes in ten exemption columns,
             # Maryland's owner-occupancy code): only listed codes say anything.

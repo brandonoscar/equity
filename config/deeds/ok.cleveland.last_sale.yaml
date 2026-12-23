@@ -1,0 +1,42 @@
+source_id: ok.cleveland.last_sale
+state: OK
+county_fips: "40027"
+# Cleveland County OK (Norman, Moore), the assessor's parcel layer ok.cleveland.parcels reads:
+# each account's latest sale, with seller, buyer, price, deed type and the clerk's book and page
+# (111,464 of 122,153 rows have a date on 2026-12-23, 1983 to 2026; 70,333 a price above $100).
+# Instrument labels are cut short as the layer prints them ('QCDF - Quit Claim D'). The seller
+# 'SELLER' is the layer's placeholder on 5,492 rows and is left blank.
+api: arcgis
+layer_url: https://services1.arcgis.com/kxHJSF07PF5lbQ3z/arcgis/rest/services/ClevelandTaxParcelsJune2026/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, UserAccount, SaleDate, SalePrice, InstrumentType, Grantor, Grantee, LegalReference]
+where: "UserAccount IS NOT NULL"
+date_field: SaleDate
+partition: year
+first_year: 1983
+rewrite:
+  Grantor: {pattern: '^\s*SELLER\s*$', replace: ''}
+uid: [UserAccount, SaleDate]
+doc_type:
+  field: InstrumentType
+  map: {"DAF - DEATH AFFIDA": AFFIDAVIT, "AFF - AFFIDAVIT": AFFIDAVIT, "CO - COURT ORDER": COURT_ORDER,
+        "DEC - COURT DECREE": COURT_ORDER, "DD - DIVORCE DECR": COURT_ORDER,
+        "CON - CONTRACT": LAND_CONTRACT, "INL - INSTALLMENT": LAND_CONTRACT,
+        "DTJT - DEED OF TRUS": OTHER, "DT - DEED OF TRUS": OTHER, "LLA - LOT LINE ADJ": OTHER,
+        "CP - CERTIFICATE": OTHER, "DTH - DEATH CERTIF": OTHER, "MHT - MH TITLE SAL": OTHER,
+        "PLT - PLAT": OTHER, "MI - MISCELLANEOU": OTHER, "SA - SUPPLEMENTAL": OTHER,
+        "SOS - SECRETARY OF STATE CERTIFICATE": OTHER, "MC - MINING CLAIM": OTHER,
+        "DED - DEDICATIONS": OTHER}
+  default: DEED
+doc_type_raw: {field: InstrumentType}
+consideration: SalePrice
+parties:
+  - {role: grantor, name: Grantor}
+  - {role: grantee, name: Grantee}
+parcel: {kind: pin, field: UserAccount, county_fips: "40027", evidence: [LegalReference]}   # = ok.cleveland.parcels UserAccount
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a0b7946cceaf499f963e0a9ce9946cb3
+  summary: "Cleveland County Assessor (OK) ArcGIS Online item 'ClevelandTaxParcelsJune2026', public hosted feature service, free, no login, token or fee; no license, description or use-constraint text on the item. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
