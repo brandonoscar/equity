@@ -1,0 +1,102 @@
+{
+ "layer": "https://services3.arcgis.com/8RrO0ekquQVFmkUS/arcgis/rest/services/CAMA_Sept2026_parcels_w_newCama_view/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 6,
+   "SLH_BOOK": "223",
+   "SLH_PAGE": "357",
+   "SLH_PRICE": 10,
+   "SLH_RECORD_DATE": 1739404800000,
+   "parcel_id": "17/0079"
+  },
+  {
+   "OBJECTID": 27,
+   "SLH_BOOK": "226",
+   "SLH_PAGE": "429",
+   "SLH_PRICE": 0,
+   "SLH_RECORD_DATE": 1765756800000,
+   "parcel_id": "22/0021-A"
+  },
+  {
+   "OBJECTID": 31,
+   "SLH_BOOK": "224",
+   "SLH_PAGE": "62",
+   "SLH_PRICE": 1,
+   "SLH_RECORD_DATE": 1745798400000,
+   "parcel_id": "16/0024"
+  },
+  {
+   "OBJECTID": 59,
+   "SLH_BOOK": "225",
+   "SLH_PAGE": "281",
+   "SLH_PRICE": 575000,
+   "SLH_RECORD_DATE": 1756339200000,
+   "parcel_id": "16/0042"
+  },
+  {
+   "OBJECTID": 128,
+   "SLH_BOOK": "224",
+   "SLH_PAGE": "386",
+   "SLH_PRICE": 1,
+   "SLH_RECORD_DATE": 1747612800000,
+   "parcel_id": "14/0045"
+  },
+  {
+   "OBJECTID": 136,
+   "SLH_BOOK": "225",
+   "SLH_PAGE": "1092",
+   "SLH_PRICE": 3750000,
+   "SLH_RECORD_DATE": 1761782400000,
+   "parcel_id": "17/0047-AN"
+  },
+  {
+   "OBJECTID": 144,
+   "SLH_BOOK": "224",
+   "SLH_PAGE": "802",
+   "SLH_PRICE": 1,
+   "SLH_RECORD_DATE": 1751846400000,
+   "parcel_id": "18/0039-A"
+  },
+  {
+   "OBJECTID": 165,
+   "SLH_BOOK": "224",
+   "SLH_PAGE": "605",
+   "SLH_PRICE": 670763,
+   "SLH_RECORD_DATE": 1750636800000,
+   "parcel_id": "09/0022"
+  },
+  {
+   "OBJECTID": 179,
+   "SLH_BOOK": "226",
+   "SLH_PAGE": "165",
+   "SLH_PRICE": 170000,
+   "SLH_RECORD_DATE": 1763337600000,
+   "parcel_id": "03/0016-D"
+  },
+  {
+   "OBJECTID": 186,
+   "SLH_BOOK": "226",
+   "SLH_PAGE": "118",
+   "SLH_PRICE": 0,
+   "SLH_RECORD_DATE": 1762732800000,
+   "parcel_id": "20/0039"
+  },
+  {
+   "OBJECTID": 256,
+   "SLH_BOOK": "225",
+   "SLH_PAGE": "783",
+   "SLH_PRICE": 525000,
+   "SLH_RECORD_DATE": 1759708800000,
+   "parcel_id": "17/0018"
+  },
+  {
+   "OBJECTID": 260,
+   "SLH_BOOK": "225",
+   "SLH_PAGE": "195",
+   "SLH_PRICE": 10,
+   "SLH_RECORD_DATE": 1756080000000,
+   "parcel_id": "12/0029-E"
+  }
+ ],
+ "where": "(SLH_RECORD_DATE >= DATE '2016-12-11') AND SLH_RECORD_DATE >= DATE '2025-01-01' AND SLH_RECORD_DATE < DATE '2026-01-01'"
+}
