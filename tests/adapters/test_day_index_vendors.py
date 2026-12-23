@@ -326,7 +326,7 @@ def test_bis_search_reads_the_day_and_merges_party_rows() -> None:
                                                                              "POST"]  # fmt: skip
 
 
-def test_bis_refuses_a_challenge_and_a_missing_count() -> None:
+def test_bis_refuses_a_challenge_and_a_missing_count(monkeypatch: pytest.MonkeyPatch) -> None:
     a, _ = _adapter(bis.BisLookup, lambda m, u, f: (200, '<div class="g-recaptcha"></div>'))
     with pytest.raises(ChallengeError):
         a.search(DAY)
@@ -334,9 +334,19 @@ def test_bis_refuses_a_challenge_and_a_missing_count() -> None:
     def no_count(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
         return 200, BIS_MENU if "index.php" in url else "<table></table>"
 
+    sleeps: list[float] = []
+    monkeypatch.setattr(bis.time, "sleep", sleeps.append)
     a, _ = _adapter(bis.BisLookup, no_count)
-    with pytest.raises(di.SearchRefused):
+    with pytest.raises(bis.MissingCount):
         a.search(DAY)
+    assert sleeps == [30.0, 120.0]  # asked three times, then refused
+    answers = ["<table></table>", _bis_answer(3)]
+
+    def once(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, BIS_MENU if "index.php" in url else answers.pop(0)
+
+    b, _ = _adapter(bis.BisLookup, once)
+    assert b.search(DAY).total == 3 and sleeps == [30.0, 120.0, 30.0]
 
 
 # --- eDocTec ------------------------------------------------------------------------------

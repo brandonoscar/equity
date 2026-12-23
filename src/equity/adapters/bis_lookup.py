@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import html
 import re
+import time
 from datetime import date
 from typing import Any, ClassVar
 
@@ -88,12 +89,30 @@ def parse_rows(page: str) -> list[dict[str, Any]]:
     return rows
 
 
+class MissingCount(SearchRefused):
+    """A day's answer printed no result count."""
+
+
 class BisLookup(DayIndexAdapter):
     """Base class: bis_lookup_adapters() makes one subclass per county config."""
 
     source_id: ClassVar[str] = PLATFORM
 
+    # The site now and then answers a day with a page that carries no count, and the same
+    # search a moment later answers normally (Avery, 2026-12-23): ask again after each wait.
+    MISSING_COUNT_WAITS: ClassVar[tuple[float, ...]] = (30.0, 120.0)
+
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        for wait in (*self.MISSING_COUNT_WAITS, None):
+            try:
+                return self._search_once(day)
+            except MissingCount:
+                if wait is None:
+                    raise
+                time.sleep(wait)
+        raise AssertionError("unreachable")  # pragma: no cover
+
+    def _search_once(self, day: date) -> DaySearch:
         base = self.config.base_url
         self.page(base, self.client.get(base + "index.php"))
         menu = self.page(base, self.client.post_form(base + "index.php", {"Accept": "Accept"}))
@@ -109,7 +128,7 @@ class BisLookup(DayIndexAdapter):
         answer = self.page(url, self.client.post_form(url, fields))
         total = parse_total(answer)
         if total is None:
-            raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
+            raise MissingCount(f"{self.source_id}: no result count in the answer to {day}")
         rows = parse_rows(answer)
         return DaySearch(total=total, unit="party rows", read=len(rows), cap=ANSWER_CAP,
                          pages=1, docs=merge_party_rows(rows))  # fmt: skip
