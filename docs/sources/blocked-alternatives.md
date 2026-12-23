@@ -701,3 +701,37 @@ Not built:
 | OH | Marion 'DelinquentTax' Master List (34,414) and mcogis 'Delinquent_Foreclosure_Dashboard' / 'Delq_Parcels' (34,650) | the whole county parcel file with a land-bank program's working columns (contacts, notes); the Auditor's delinquent-only layer is read instead. |
 | OH | Ashtabula, Union delinquent tax lists | PDF (newspaper proof) or page no longer served. |
 
+
+### Code-enforcement, demolition, nuisance, weed and utility liens, catalog pass (2026-12-23)
+
+Discovery through catalog APIs only: the Socrata discovery API (`lien`, `liens`, `code
+enforcement lien`, `demolition lien`, `nuisance abatement`, `weed lien`, `water lien`,
+`abatement lien`, `mowing lien`, `municipal lien`, `special assessment lien`, `lot clearing`,
+`abatement`, `utility liens` and others), ArcGIS Hub dataset search (the same terms, first 500
+hits for `lien`, `liens`, `demolition`, `mowing`, `abatement`) and the ArcGIS Online search API
+(title and tag searches, items modified 2025-2026). Each candidate was read live (fields, row
+count, latest row, publisher, licence, robots.txt).
+
+Built: `mo.independence.code_assessment_liens` (City of Independence MO code-enforcement,
+vacant-structure and dangerous-building special assessments, which the City states are
+"collected as a lien on the property": 391 parcels, 442 cases, $331,516 current balance on
+2026-12-23, by Jackson County APN = `mo.jackson.parcels` PARID without dashes, 150/150; creditor
+the City as publisher; no date published, so dated as read; MO run, weekly listing snapshot).
+
+Not built:
+
+| Candidate | Reason |
+|---|---|
+| City of Tyler TX "Unpaid Liens" (ArcGIS Online, edited 2026-07) | 47 parcels with a total lien amount by Smith CAD id, but the layer and item do not say what the liens are for (demolition, mowing, paving or other): not classifiable without inference. |
+| City of Denton TX "LienDataAGO_gdb" (mowing liens: admin charge, mowing cost, county recording number) | Last lien filed 2024-09-27, layer last edited 2025-01: no 2025-2026 rows. |
+| Hopkinsville KY "LienProperty" (City GIS account, edited 2026-03; 509 parcels, Year 2026, Amount_Due) | No description: the kind of lien (city tax bill or code charge) is not stated. |
+| City of Thomasville NC "Geocoded_Liens" (lot cleaning and demolition liens) | 66 rows, latest 2024-03; address only. |
+| City of Boynton Beach FL "Active Liens version 2" | Code case ids and addresses only: no date or amount, edited 2024-11. |
+| Coolidge AZ "Property_Liens" | 232 polygons with no parcel id; latest lien 2024-12. |
+| Ocala FL "Lien_Data_Update" | A 2018 planning extract of code-lien parcels. |
+| Paducah / McCracken KY "Liened and Condemned Properties" | The layer holds no rows. |
+| City of Decatur IL "Liens" (code enforcement) | The service on maps.decaturil.gov does not answer; item last modified 2023. |
+| NYC DOF "Property Charges Balance" (`scjx-j6np`) | Outstanding balances by generic charge code (CHG, SAC, SAF ...) whose meaning is only in an attached data dictionary; HPD emergency repair charges are already loaded (`ny.nyc.hpd_omo_charges`, `ny.nyc.hpd_hwo_charges`). |
+| San Jose CA "Weed Abatement Lots", weed-abatement survey and inspection layers (Fresno, Merced, Elk Grove, Hemet, Temecula, San Bernardino County) | City-owned lots or inspection records, not liens. |
+| Lawrence KS, Raleigh NC, Houghton Lake MI special-assessment layers | Improvement-district assessments, not code, demolition, nuisance, weed or utility charges. |
+| Bloomington IN delinquent utility accounts (`bzzd-26re`) | Monthly counts only (as before). |

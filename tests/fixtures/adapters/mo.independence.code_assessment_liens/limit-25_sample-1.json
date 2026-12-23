@@ -1,0 +1,181 @@
+{
+ "layer": "https://gisportal.indepmo.org/giscoi/rest/services/ComDev/Special_Assessments_Public_Lyr/FeatureServer/8",
+ "rows": [
+  {
+   "Name": "33-910-09-56-00-0-00-000",
+   "OBJECTID": 902,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005264\nType: Code Enforcement\nTotal Current Balance: $391.65\nPrincipal Remaining: $385.74\nActual Interest: $5.91\n14-Day Interest: $1.2\nCase Status: City Assessed\n\n\nAssessment # 2:\nInvoice #: 260005588\nType: Code Enforcement\nTotal Current Balance: $391.12\nPrincipal Remaining: $391.12\nActual Interest: $0.0\n14-Day Interest: $0.0\nCase Status: City Assessed\n\n",
+   "total_current_balance": "782.77",
+   "total_principal_remaining": "776.86"
+  },
+  {
+   "Name": "26-620-16-10-00-0-00-000",
+   "OBJECTID": 1066,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005378\nType: Dangerous Building\nTotal Current Balance: $8392.84\nPrincipal Remaining: $8392.84\nActual Interest: $0.0\n14-Day Interest: $0.0\nCase Status: City Assessed\n\n",
+   "total_current_balance": "8392.84",
+   "total_principal_remaining": "8392.84"
+  },
+  {
+   "Name": "33-110-11-78-00-0-00-000",
+   "OBJECTID": 1129,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005314\nType: Code Enforcement\nTotal Current Balance: $432.91\nPrincipal Remaining: $427.4\nActual Interest: $5.51\n14-Day Interest: $1.33\nCase Status: City Assessed\n\n",
+   "total_current_balance": "432.91",
+   "total_principal_remaining": "427.4"
+  },
+  {
+   "Name": "14-940-03-05-00-0-00-000",
+   "OBJECTID": 1135,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005269\nType: Code Enforcement\nTotal Current Balance: $628.66\nPrincipal Remaining: $619.3\nActual Interest: $9.36\n14-Day Interest: $1.93\nCase Status: City Assessed\n\n",
+   "total_current_balance": "628.66",
+   "total_principal_remaining": "619.3"
+  },
+  {
+   "Name": "26-920-15-23-00-0-00-000",
+   "OBJECTID": 1256,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005315\nType: Code Enforcement\nTotal Current Balance: $852.35\nPrincipal Remaining: $841.5\nActual Interest: $10.85\n14-Day Interest: $2.62\nCase Status: City Assessed\n\n",
+   "total_current_balance": "852.35",
+   "total_principal_remaining": "841.5"
+  },
+  {
+   "Name": "15-830-11-03-00-0-00-000",
+   "OBJECTID": 1519,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005216\nType: Code Enforcement\nTotal Current Balance: $835.12\nPrincipal Remaining: $820.53\nActual Interest: $14.59\n14-Day Interest: $2.55\nCase Status: City Assessed\n\n",
+   "total_current_balance": "835.12",
+   "total_principal_remaining": "820.53"
+  },
+  {
+   "Name": "26-510-15-25-00-0-00-000",
+   "OBJECTID": 1692,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005520\nType: Code Enforcement\nTotal Current Balance: $402.15\nPrincipal Remaining: $402.15\nActual Interest: $0.0\n14-Day Interest: $0.0\nCase Status: City Assessed\n\n",
+   "total_current_balance": "402.15",
+   "total_principal_remaining": "402.15"
+  },
+  {
+   "Name": "26-210-13-03-00-0-00-000",
+   "OBJECTID": 2112,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005521\nType: Code Enforcement\nTotal Current Balance: $492.75\nPrincipal Remaining: $492.75\nActual Interest: $0.0\n14-Day Interest: $0.0\nCase Status: City Assessed\n\n",
+   "total_current_balance": "492.75",
+   "total_principal_remaining": "492.75"
+  },
+  {
+   "Name": "27-140-21-02-00-0-00-000",
+   "OBJECTID": 2230,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005601\nType: Vacant Structure\nTotal Current Balance: $500.0\nPrincipal Remaining: $500.0\nActual Interest: $0.0\n14-Day Interest: $0.0\nCase Status: City Assessed\n\n",
+   "total_current_balance": "500",
+   "total_principal_remaining": "500"
+  },
+  {
+   "Name": "15-830-12-20-00-0-00-000",
+   "OBJECTID": 2333,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005147\nType: Code Enforcement\nTotal Current Balance: $864.37\nPrincipal Remaining: $845.03\nActual Interest: $19.34\n14-Day Interest: $2.63\nCase Status: City Assessed\n\n\nAssessment # 2:\nInvoice #: 260005298\nType: Vacant Structure\nTotal Current Balance: $101.31\nPrincipal Remaining: $100.0\nActual Interest: $1.31\n14-Day Interest: $0.31\nCase Status: City Assessed\n\n",
+   "total_current_balance": "965.68",
+   "total_principal_remaining": "945.03"
+  },
+  {
+   "Name": "32-120-17-30-00-0-00-000",
+   "OBJECTID": 2472,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005223\nType: Code Enforcement\nTotal Current Balance: $684.02\nPrincipal Remaining: $672.22\nActual Interest: $11.8\n14-Day Interest: $2.09\nCase Status: City Assessed\n\n",
+   "total_current_balance": "684.02",
+   "total_principal_remaining": "672.22"
+  },
+  {
+   "Name": "14-730-16-01-00-0-00-000",
+   "OBJECTID": 2483,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005608\nType: Vacant Structure\nTotal Current Balance: $150.0\nPrincipal Remaining: $150.0\nActual Interest: $0.0\n14-Day Interest: $0.0\nCase Status: City Assessed\n\n",
+   "total_current_balance": "150",
+   "total_principal_remaining": "150"
+  },
+  {
+   "Name": "27-210-11-08-00-0-00-000",
+   "OBJECTID": 2513,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005197\nType: Code Enforcement\nTotal Current Balance: $2117.4\nPrincipal Remaining: $2079.51\nActual Interest: $37.89\n14-Day Interest: $6.47\nCase Status: City Assessed\n\n",
+   "total_current_balance": "2117.4",
+   "total_principal_remaining": "2079.51"
+  },
+  {
+   "Name": "26-330-10-08-00-0-00-000",
+   "OBJECTID": 2542,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005348\nType: Code Enforcement\nTotal Current Balance: $352.32\nPrincipal Remaining: $348.37\nActual Interest: $3.95\n14-Day Interest: $1.08\nCase Status: City Assessed\n\n",
+   "total_current_balance": "352.32",
+   "total_principal_remaining": "348.37"
+  },
+  {
+   "Name": "32-110-11-28-00-0-00-000",
+   "OBJECTID": 2663,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005513\nType: Vacant Structure\nTotal Current Balance: $350.7\nPrincipal Remaining: $350.0\nActual Interest: $0.7\n14-Day Interest: $1.09\nCase Status: City Assessed\n\n",
+   "total_current_balance": "350.7",
+   "total_principal_remaining": "350"
+  },
+  {
+   "Name": "27-840-19-08-00-0-00-000",
+   "OBJECTID": 2684,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005328\nType: Code Enforcement\nTotal Current Balance: $499.53\nPrincipal Remaining: $493.61\nActual Interest: $5.92\n14-Day Interest: $1.54\nCase Status: City Assessed\n\n",
+   "total_current_balance": "499.53",
+   "total_principal_remaining": "493.61"
+  },
+  {
+   "Name": "26-240-22-03-00-0-00-000",
+   "OBJECTID": 2796,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005100\nType: Code Enforcement\nTotal Current Balance: $607.15\nPrincipal Remaining: $592.53\nActual Interest: $14.62\n14-Day Interest: $1.84\nCase Status: City Assessed\n\n",
+   "total_current_balance": "607.15",
+   "total_principal_remaining": "592.53"
+  },
+  {
+   "Name": "26-420-15-19-00-0-00-000",
+   "OBJECTID": 3455,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005322\nType: Code Enforcement\nTotal Current Balance: $825.83\nPrincipal Remaining: $815.32\nActual Interest: $10.51\n14-Day Interest: $2.54\nCase Status: City Assessed\n\n",
+   "total_current_balance": "825.83",
+   "total_principal_remaining": "815.32"
+  },
+  {
+   "Name": "26-340-02-05-00-0-00-000",
+   "OBJECTID": 3481,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005212\nType: Code Enforcement\nTotal Current Balance: $711.0\nPrincipal Remaining: $698.58\nActual Interest: $12.42\n14-Day Interest: $2.17\nCase Status: City Assessed\n\n",
+   "total_current_balance": "711",
+   "total_principal_remaining": "698.58"
+  },
+  {
+   "Name": "26-520-17-17-00-0-00-000",
+   "OBJECTID": 3547,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005237\nType: Code Enforcement\nTotal Current Balance: $563.49\nPrincipal Remaining: $554.25\nActual Interest: $9.24\n14-Day Interest: $1.72\nCase Status: City Assessed\n\n",
+   "total_current_balance": "563.49",
+   "total_principal_remaining": "554.25"
+  },
+  {
+   "Name": "33-230-14-11-00-0-00-000",
+   "OBJECTID": 3729,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005550\nType: Code Enforcement\nTotal Current Balance: $513.25\nPrincipal Remaining: $513.25\nActual Interest: $0.0\n14-Day Interest: $0.0\nCase Status: City Assessed\n\n",
+   "total_current_balance": "513.25",
+   "total_principal_remaining": "513.25"
+  },
+  {
+   "Name": "33-130-01-13-00-0-00-000",
+   "OBJECTID": 3957,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005289\nType: Code Enforcement\nTotal Current Balance: $1243.27\nPrincipal Remaining: $1225.3\nActual Interest: $17.97\n14-Day Interest: $3.81\nCase Status: City Assessed\n\n",
+   "total_current_balance": "1243.27",
+   "total_principal_remaining": "1225.3"
+  },
+  {
+   "Name": "26-420-24-07-00-0-00-000",
+   "OBJECTID": 4093,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005330\nType: Code Enforcement\nTotal Current Balance: $683.51\nPrincipal Remaining: $675.41\nActual Interest: $8.1\n14-Day Interest: $2.1\nCase Status: City Assessed\n\n",
+   "total_current_balance": "683.51",
+   "total_principal_remaining": "675.41"
+  },
+  {
+   "Name": "27-840-22-16-00-0-00-000",
+   "OBJECTID": 4420,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005467\nType: Code Enforcement\nTotal Current Balance: $596.43\nPrincipal Remaining: $593.4\nActual Interest: $3.03\n14-Day Interest: $1.85\nCase Status: City Assessed\n\n",
+   "total_current_balance": "596.43",
+   "total_principal_remaining": "593.4"
+  },
+  {
+   "Name": "27-740-10-12-00-0-00-000",
+   "OBJECTID": 4548,
+   "assessment_details": "Assessment # 1:\nInvoice #: 260005511\nType: Vacant Structure\nTotal Current Balance: $350.7\nPrincipal Remaining: $350.0\nActual Interest: $0.7\n14-Day Interest: $1.09\nCase Status: City Assessed\n\n",
+   "total_current_balance": "350.7",
+   "total_principal_remaining": "350"
+  }
+ ],
+ "where": "(total_current_balance IS NOT NULL)"
+}

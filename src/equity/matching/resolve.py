@@ -2554,7 +2554,10 @@ STATES: dict[str, dict[str, Any]] = {
                                "mi.ingham.parcels", "mi.kalamazoo.parcels", "mi.lenawee.parcels",
                                "mi.macomb.parcels", "mi.ottawa.parcels", "mi.allegan.parcels",
                                "mi.grand_traverse.parcels"]},
-    "MO": {"debtors": ["mo.st_louis_county.post_third_sale"], "courts": FEDERAL_COURTS,
+    # Independence: city code-enforcement special assessments by Jackson APN (no names: the
+    # parcel's owner).
+    "MO": {"debtors": ["mo.st_louis_county.post_third_sale",
+                       "mo.independence.code_assessment_liens"], "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
                       "mo.jefferson.parcels", "mo.st_charles.parcels", "mo.st_louis_city.parcels"]},

@@ -1,0 +1,43 @@
+source_id: mo.independence.code_assessment_liens
+state: MO
+county_fips: "29095"   # Jackson County (City of Independence)
+# City of Independence, Missouri "Special Assessment Fees" (item on the City's portal, owner
+# COI_AGO; service Special_Assessments_Public_Lyr on gisportal.indepmo.org, rebuilt twice a day
+# from Cityworks). The item states: "Special Assessment code enforcement fees collected by the
+# city for violations of the city code. Special Assessment fees are assessed against the
+# property where the violation occurred and are collected as a lien on the property", for
+# general code enforcement violations, vacant structures and dangerous buildings.
+# Layer 8 'Special Assessment Fee Parcels' is every Jackson County parcel in the city (73,154)
+# with the city-assessed cases on it aggregated; the 391 parcels with a balance
+# (total_current_balance not null) are read, one lien per parcel: 442 cases on 2026-12-23
+# (262 Code Enforcement, 167 Vacant Structure, 10 Dangerous Building, 3 legacy), all 'City
+# Assessed', $331,516 current balance. Invoice numbers start 26 (440) or 23 (2). No case or
+# assessment date is published, so each lien is dated the day it is read (a current list);
+# a parcel drops off once paid. The case list (type, invoice, principal, interest, status)
+# is kept as printed in assessment_details. Owner columns are the county's owner of record
+# joined by the City, not a named debtor: not read (the match run names the parcel's owner).
+# Name is the Jackson County APN with dashes ('33-910-09-56-00-0-00-000'); without them it is
+# mo.jackson.parcels' PARID (150/150 sampled parcels found on 2026-12-23).
+# Debt kind: code_enforcement_lien.
+api: arcgis
+layer_url: https://gisportal.indepmo.org/giscoi/rest/services/ComDev/Special_Assessments_Public_Lyr/FeatureServer/8
+where: total_current_balance IS NOT NULL   # a balance comparison (> 0) fails on this text field
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, Name, assessment_details, total_current_balance, total_principal_remaining]
+listed_on: listed_on
+date_field: listed_on
+uid: Name                 # one parcel; the layer's GlobalID is rebuilt with the layer
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Independence special assessment (code enforcement fees collected as a lien on the property)
+amount: total_current_balance
+parcel: {kind: pin, field: Name, county_fips: "29095", strip: "-"}   # = mo.jackson.parcels PARID
+parties:
+  - role: creditor
+    const: City of Independence
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d3145092fe7f4d5884fb7e4aea24c4de
+  summary: "City of Independence, MO public ArcGIS item (accessInformation 'City of Independence Missouri (2023)'), free, no login, token or CAPTCHA; no licenseInfo or use constraint (no use, redistribution or commercial restriction). gisportal.indepmo.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

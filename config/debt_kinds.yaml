@@ -369,6 +369,7 @@ sources:
   ky.louisville.code_liens: code_enforcement_lien
   ar.hot_springs.housing_liens: code_enforcement_lien     # city demolition and lot clean-up liens
   tx.longview.code_liens: code_enforcement_lien           # city liens by CAD property id, no amount
+  mo.independence.code_assessment_liens: code_enforcement_lien   # city code-enforcement special assessments (a lien on the parcel)
   fl.lee.nuisance_liens: code_enforcement_lien
   fl.miami_dade.code_liens: code_enforcement_lien
   fl.miami_dade.code_collections: code_enforcement_lien
