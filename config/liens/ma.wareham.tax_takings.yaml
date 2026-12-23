@@ -46,6 +46,7 @@ doc_type_raw: Town of Wareham notice of tax taking (G.L. c. 60 s. 53)
 amount: [tax, cpa, wareham_fire, onset_fire, sewer_lien, sewer_lien_interest, trash_lien, trash_lien_interest, sewer_betterment, sewer_betterment_interest, water_betterment, water_betterment_interest, ie]
 parties:
   - {role: debtor, name: owner}
+  - {role: other, name: present_owner}
   - {role: creditor, const: Town of Wareham Collector of Taxes, person_names: false}
 parcel: {kind: pin, field: parcel_number, rewrite: {pattern: '^([^-]+)-\s*([^-]+)$', replace: '310-\1_\2'}}
 extra_pii: [location, present_owner]
