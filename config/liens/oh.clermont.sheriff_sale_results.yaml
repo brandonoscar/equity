@@ -1,0 +1,70 @@
+source_id: oh.clermont.sheriff_sale_results
+state: OH
+county_fips: "39025"   # Clermont County OH (Batavia)
+# Clermont County OH Sheriff's Office "Sheriff Sales Results for a Year" (PDF, 8 pages, updated
+# monthly): every sheriff's sale of real estate of the last twelve months, foreclosures sold
+# online and the treasurer's tax sales held in person: court case number, auction date,
+# plaintiff, defendant, address and parcel number ('PPN'), buyer (or 'Plaintiff') and price (or
+# 'Cancelled'). One EXECUTION per case and sale date: the defendant (', ET AL' cut) as debtor at
+# the property, the plaintiff as creditor, the buyer (other; the address printed after the name
+# is cut), the price as consideration, up to two parcels as oh.clermont.parcels' PIN (six digits,
+# a dot or letter, three digits, a letter or a closing dot, which the list often leaves off). A tax sale prints 'Tax Sale' for an address. Each row is also a
+# forced_sale. A rolling year, so each poll is kept (append_polls). Debt kind: foreclosure.
+api: pdf
+url: https://clermontsheriff.org/media/2026/12/Sheriff%20Sales%20Results%20for%20a%20Year.pdf
+link_from: {page: "https://www.clermontsheriff.org/sheriffs-sales", pattern: '(?i)sales(?:%20|[ -])results(?:%20|[ -])for(?:%20|[ -])a(?:%20|[ -])year[^/]*\.pdf$'}
+header: Case#
+pdf_blocks:
+  start: '^20\d\d-CV[A-Z]-\d{4}'
+  drop: '^Case#|^Auction Date|Page \d+ of \d+|^Results$'
+  regions:
+    case: [20, 95]
+    plaintiff: [95, 222]
+    defendant: [222, 338]
+    property: [338, 430]
+    buyer: [430, 520]
+    price: [520, 9999]
+  fields:
+    case_number: {region: case, pattern: '^(20\d\d-CV[A-Z]-\d{4})'}
+    sale_date: {region: case, pattern: '(\d{1,2}/\d{1,2}/\d{4})'}
+    plaintiff: {region: plaintiff, pattern: '^\s*(.+?)\s*$'}
+    defendant: {region: defendant, pattern: '^\s*(.+?)\s*$'}
+    address: {region: property, pattern: '^\s*(.+?)(?:,?\s+[A-Z]{2}\s+\d{5})'}
+    property_zip: {region: property, pattern: '[A-Z]{2}\s+(\d{5})\b'}
+    parcel: {region: property, pattern: '(?:\b[A-Z]{2}\s+\d{5}|Tax Sale)\s+(\S+?),?(?:\s.*)?$'}
+    second_parcel: {region: property, pattern: '\d\S*(?:,|\s+and)\s+(\d\S+)\s*$'}
+    buyer: {region: buyer, pattern: '^\s*(.+?)\s*$'}
+    price: {region: price, pattern: '(\$\s*[0-9][0-9,]*\.[0-9]{2})'}
+    outcome: {region: price, pattern: '^\s*(.+?)\s*$'}
+  require: [case_number, sale_date]
+us_dates: [sale_date]
+regex_fields: {buyer_name: {field: buyer, pattern: '^(\D.*?)\s+(?:\d|P\.?\s?O\.? ).*$'}}
+append_polls: true
+date_field: sale_date
+uid: [case_number, sale_date]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Clermont County OH sheriff's sale
+consideration: price
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: outcome, map: {'^\$': held, 'cancel': cancelled, 'withdrawn': cancelled}, default: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    cut_at: [", ET AL", " ET AL"]
+    address: {line1: address, state_const: OH, zip: property_zip}
+  - role: creditor
+    name: plaintiff
+  - {role: other, name: buyer_name}
+skip_names: [Plaintiff, PLAINTIFF]
+parcel: {kind: pin, field: [parcel, second_parcel], county_fips: "39025", strip: "-",
+         rewrite: {pattern: '^(\d{6}[.A-Z]\d{3})$', replace: '\1.'}, match: '\d{6}[.A-Z]\d{3}[.A-Z]?'}
+extra_pii: [address, buyer, buyer_name]
+terms:
+  url: https://www.clermontsheriff.org/security-and-privacy-policy
+  summary: "Clermont County OH Sheriff's Office list, a free PDF linked from the Sheriff's Sales page, no login, token, CAPTCHA or fee. Security and Privacy Policy (read 2026-12-23 before the download): 'Information presented on these pages is considered public information and may be distributed or copied unless otherwise specified'; only unauthorized uploads and changes are barred. robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

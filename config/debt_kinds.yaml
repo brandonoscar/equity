@@ -478,6 +478,8 @@ sources:
   mn.st_louis.sheriff_sales: foreclosure
   oh.lorain.sheriff_sales: foreclosure
   oh.medina.sheriff_sales: foreclosure
+  oh.clermont.sheriff_sale_results: foreclosure
+  oh.harrison.sheriff_sales: foreclosure
   oh.allen.sheriff_sales: foreclosure
   ia.pottawattamie.sheriff_sales: foreclosure
   ia.story.sheriff_sales: foreclosure

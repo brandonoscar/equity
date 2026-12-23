@@ -79,7 +79,8 @@ rules:
     listing_table: court_case
   # Sheriff sale lists that show upcoming sales only (a sale drops off once held): polled
   # weekly in append mode so each judgment stays in the lake after its sale.
-  - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
+  - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales,
+            oh.clermont.sheriff_sale_results]
     every_hours: 168
     mode: append
   # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
@@ -162,7 +163,7 @@ rules:
     mode: listing
     listing_table: instrument
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
-  - match: [ky.jefferson.commissioner_sale_results]
+  - match: [ky.jefferson.commissioner_sale_results, oh.harrison.sheriff_sales]
     every_hours: 168
     mode: rebuild
   # Fulton Superior Court pending civil cases: a case drops out when it closes, so the list is
