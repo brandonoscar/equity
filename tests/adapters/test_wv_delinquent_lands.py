@@ -12,6 +12,7 @@ from typing import Any
 from urllib.parse import parse_qs
 
 import pytest
+import yaml
 
 from equity.adapters import wv_delinquent_lands as wv
 from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
@@ -161,8 +162,20 @@ def test_a_continued_sheriff_sale_takes_its_latest_day() -> None:
     assert parcels == {"42095-N662A-6"}  # map, block and lot run together
 
 
-def test_date_parts_make_one_date() -> None:
-    cfg = load_deed_config(ROOT / "config" / "deeds" / "pa.somerset.last_sale.yaml")
+def test_date_parts_make_one_date(tmp_path: Path) -> None:
+    text = (ROOT / "config" / "deeds" / "pa.pike.last_sale.yaml").read_text()
+    raw = yaml.safe_load(text) | {
+        "date_field": "SALE_DATE",
+        "date_format": {},
+        "date_parts": {"SALE_DATE": ["SYR", "SMTH", "SDAY"]},
+        "uid": ["MAPNUM", "SALE_DATE"],
+        "consideration": "SPRICE",
+        "parties": [{"role": "grantor", "name": "GRANTR"}],
+        "parcel": {"kind": "pin", "field": "MAPNUM", "county_fips": "42103"},
+    }
+    path = tmp_path / "pa.pike.last_sale.yaml"
+    path.write_text(yaml.safe_dump(raw))
+    cfg = load_deed_config(path)
     a = deed_adapter_for(cfg)()
     base = {"FID": 1, "MAPNUM": "S21-004-023-00", "SPRICE": 1000, "GRANTR": "TESTOWNER A"}
     rows = [{**base, "SYR": 2019, "SMTH": 7, "SDAY": 5}, {**base, "SYR": 0, "SMTH": 0, "SDAY": 0}]
