@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import urllib.parse
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +20,7 @@ from equity.adapters.liens import (
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
+    us_short_date,
 )
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
@@ -611,6 +612,26 @@ def test_xlsx_banner_date_header_row_and_county_alias(tmp_path: Path) -> None:
     addrs = {r["line1"]: r for t, r in out if t == "address"}
     assert (addrs["1 MAIN ST"]["city"], addrs["1 MAIN ST"]["zip5"]) == ("OPA LOCKA", "33054")
     assert addrs["2 ELM ST MIAMI"]["city"] is None and addrs["2 ELM ST MIAMI"]["zip5"] == "33101"
+
+
+def test_csv_title_row_above_the_header_dates_every_row(tmp_path: Path) -> None:
+    """as_of on a csv: the date printed in the title row, above header_row, is every row's date."""
+    cfg = _cfg(tmp_path, api="csv", url="https://f.test/list.csv", portal=None, dataset=None,
+               parcel=None, county_fips="51187", state="VA", released_on=None, header_row=1,
+               as_of={"field": "listed", "after": "as of"}, date_field="listed",
+               uid="account", amount="owed",
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    body = b'"Delinquent list as of 10/07/2026",,\nAccount,Owner,Owed\nA1,DOE JANE,5.00\n'
+    inst = [r for t, r in _rows_of(cls, {"list.csv": body}) if t == "instrument"]
+    assert [(r["instrument_number"], str(r["recorded_on"])) for r in inst] == [
+        ("A1", "2026-10-07")]  # fmt: skip
+
+
+def test_us_short_date_reads_dots_like_slashes() -> None:
+    today = date(2026, 12, 23)
+    assert us_short_date("11.30.26", today) == us_short_date("11/30/26", today) == "2026-11-30"
+    assert us_short_date("13.30.26", today) is None and us_short_date("1130.26", today) is None
 
 
 def test_csv_source_with_us_dates_and_city_only_addresses(tmp_path: Path) -> None:

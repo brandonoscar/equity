@@ -285,6 +285,18 @@ def test_pdf_blocks_read_only_the_pages_asked_for() -> None:
     assert pdf_block_rows(_pdf(lines), {**spec, "pages": "tax liens"})[1:] == []
 
 
+def test_pdf_blocks_join_an_entry_that_runs_on() -> None:
+    """runs_on: an entry whose first line has no amount ends on the next line, so its name is
+    read whole and the next line is not a row of its own."""
+    lines = [(40, 750, "DOE JANE"), (300, 750, "10.00"),
+             (40, 730, "ROE RICHARD & ROE"),
+             (40, 710, "MARY"), (300, 710, "20.00")]  # fmt: skip
+    spec = {"start": r"[0-9]\.[0-9]{2}$", "runs_on": r"^[^0-9]+$", "run_sep": " ",
+            "fields": {"owner": r"^(.+?) [0-9.]+$", "due": r"([0-9.]+)$"}}  # fmt: skip
+    assert pdf_block_rows(_pdf(lines), spec)[1:] == [
+        ["DOE JANE", "10.00"], ["ROE RICHARD & ROE MARY", "20.00"]]  # fmt: skip
+
+
 def test_erie_in_rem_fixture_links_parcels_by_swis_sbl() -> None:
     out = _fixture_rows("ny.erie.in_rem_delinquent_taxes")
     inst = [r for t, r in out if t == "instrument"]

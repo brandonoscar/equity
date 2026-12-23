@@ -71,7 +71,10 @@ Config keys:
                       [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
                       line_sep, as another text: a field written {region, pattern} is read
                       from it), join_wrapped (true: a line whose text ends in a space ran
-                      over onto the next, so the two are joined with a space),
+                      over onto the next, so the two are joined with a space), runs_on (a
+                      regex: a line matching it is the first part of an entry that ends on
+                      the next line, so the two are one block, e.g. a long name whose
+                      amount is printed on its second line),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
@@ -112,7 +115,7 @@ Config keys:
   date_is_text        arcgis: date_field is ISO text, so windows compare strings, not DATEs
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
-  us_short_dates      file apis: fields holding M/D/YY dates (a two-digit year), turned into
+  us_short_dates      file apis: fields holding M/D/YY or M.D.YY dates (a two-digit year), into
                       ISO dates: 20YY, or 19YY when 20YY would be more than a year after the
                       fetch (a list of past sales); a M/D/YYYY date in the same field (a list
                       that prints four-digit years on its newer rows) is read as printed
@@ -152,8 +155,8 @@ Config keys:
                       the file
   positive_amount     file apis: true drops rows whose amount is blank or zero (a list that
                       keeps paid-off parcels at 0.00)
-  as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
-                      date after the text `after` in the title rows above header_row (xlsx) or
+  as_of               file apis: {field, after}: a list with no per-row date. The first date
+                      after the text `after` in the title rows above header_row (xlsx, csv) or
                       in the page or document text (html, pdf) is put in `field` on every row
   select              optional field list: fetch only these (keeps free text out)
   date_field          the lien date (docketed / filed); rows without it are skipped
@@ -923,6 +926,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
+    runs_on = re.compile(str(spec["runs_on"])) if spec.get("runs_on") else None
     spaced = bool(spec.get("keep_spaces"))
     lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")), spec.get("pages"))
 
@@ -942,6 +946,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    open_line = False  # the line before runs on into this one
     for runs in lines:
         line = "".join(t.text for t in runs)
         if drop is not None and drop.search(line):
@@ -950,8 +955,10 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         if heads:
             held.update(heads)
             continue
-        if start.search(line):
+        partial = runs_on is not None and runs_on.search(line) is not None
+        if not open_line and (partial or start.search(line)):
             blocks.append(([], dict(held)))
+        open_line = partial
         if blocks:
             blocks[-1][0].append(runs)
     names = [*fields, *carry, *docs]
@@ -1078,7 +1085,7 @@ def us_date(value: Any) -> str | None:
     return text_date(m.group(1)) if m else None
 
 
-US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})")
+US_SHORT_DATE = re.compile(r"(\d{1,2})[/.](\d{1,2})[/.](\d{4}|\d{2})")
 
 
 def us_short_date(value: Any, today: date) -> str | None:
@@ -1624,7 +1631,8 @@ class LienAdapter(Adapter):
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)
         elif self.api == "csv":
-            table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
+            table = csv_table(content, str(cfg.get("delimiter", ",")))
+            banner = " ".join(c for r in table[:head] for c in r if c)
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
             banner = " ".join(c for r in table[:head] for c in r if c)
