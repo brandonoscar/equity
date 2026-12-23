@@ -1,0 +1,35 @@
+source_id: nv.lander.excess_proceeds
+state: NV
+county_fips: "32015"   # Lander County
+# Lander County (NV) Treasurer '2026 Excess Proceeds' (XLSX, 28 parcels on 2026-12-23): every
+# parcel sold at the September 8-9, 2026 delinquent tax auction: parcel number, former owner,
+# buyer, winning bid and the excess left over. One deed-recorded date (9/23/2026) is printed
+# above the table for the whole list; claims are due within one year of it (NRS 361.610).
+# SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is OTHER (amount =
+# the excess, consideration = the winning bid) and the former owner is the creditor, as in
+# nv.washoe.excess_proceeds. Parcels printed with an excess of 0 owe nothing and are not loaded.
+api: xlsx
+url: https://www.landercountynv.org/EXCESS%20PROCEEDS.xlsx
+sheet: 0
+header_row: 4
+as_of: {field: deed_recorded, after: "DATE DEED RECORDED"}
+date_field: deed_recorded
+uid: [parcel_number, deed_recorded]
+doc_type: OTHER
+doc_type_raw: Lander County tax auction excess proceeds
+amount: excess_proceeds
+positive_amount: true
+consideration: winning_bid
+surplus: {sale_type: tax_deed, holder: county, winning_bid: winning_bid}
+parties:
+  - {role: creditor, name: former_owner}
+  - {role: other, name: successful_bidder}
+  - {role: other, const: Lander County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "32015"}
+append_polls: true   # one list an auction, always at the same address: earlier ones are kept
+terms:
+  url: https://www.landercountynv.org/government/treasurer/index.php
+  summary: "Lander County NV Treasurer's excess proceeds workbook, a free file linked from the Treasurer page; no license or reuse restriction on that page or the home page, which link no terms of use; no login, CAPTCHA or fee. www.landercountynv.org/robots.txt answers HTTP 404, so no rules are set (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "20661.05",
+   "former_owner": "TESTOWNER 8D5AFB",
+   "parcel_number": "002-073-08",
+   "successful_bidder": "TESTOWNER 8CA4DB",
+   "winning_bid": "30700"
+  },
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "11065.96",
+   "former_owner": "TESTOWNER F72714",
+   "parcel_number": "003-051-04",
+   "successful_bidder": "TESTOWNER F0906B",
+   "winning_bid": "13800"
+  },
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "1032.15",
+   "former_owner": "TESTOWNER 8EB4CF",
+   "parcel_number": "003-071-18",
+   "successful_bidder": "TESTOWNER 556B6F",
+   "winning_bid": "2260"
+  },
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "3166.03",
+   "former_owner": "TESTOWNER FDE506",
+   "parcel_number": "003-082-27",
+   "successful_bidder": "TESTOWNER 14B7D6",
+   "winning_bid": "4500"
+  },
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "873.89",
+   "former_owner": "TESTOWNER 618A74",
+   "parcel_number": "003-111-02",
+   "successful_bidder": "TESTOWNER 225962",
+   "winning_bid": "1900"
+  },
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "739.42",
+   "former_owner": "TESTOWNER 4FA8BD",
+   "parcel_number": "003-111-15",
+   "successful_bidder": "TESTOWNER 556B6F",
+   "winning_bid": "1601"
+  },
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "218.08",
+   "former_owner": "TESTOWNER D83588",
+   "parcel_number": "003-112-17",
+   "successful_bidder": "TESTOWNER 556B6F",
+   "winning_bid": "1100"
+  },
+  {
+   "deed_recorded": "2026-09-23",
+   "excess_proceeds": "354.94",
+   "former_owner": "TESTOWNER 3FF887",
+   "parcel_number": "003-191-44",
+   "successful_bidder": "TESTOWNER 63F9DD",
+   "winning_bid": "1000"
+  }
+ ],
+ "url": "https://www.landercountynv.org/EXCESS%20PROCEEDS.xlsx"
+}

@@ -96,7 +96,7 @@ rules:
     mode: append
   # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
   # and Fresno County excess proceeds lists, King County WA excess funds lists, and Santa Cruz,
-  # Shasta and San Luis Obispo CA and Lincoln and Nye NV tax lists (one file a year): each page
+  # Shasta, San Luis Obispo and San Diego CA and Lander, Lincoln and Nye NV tax sale lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
   # already stored dropped).
@@ -105,9 +105,10 @@ rules:
             ca.fresno.excess_proceeds, wa.king.excess_proceeds,
             ca.santa_cruz.delinquent_taxes, ca.santa_cruz.impending_power_to_sell,
             ca.shasta.defaulted_tax, ca.shasta.tax_auction, ca.shasta.excess_proceeds,
-            nv.lincoln.delinquent_taxes, nv.lincoln.excess_proceeds,
+            nv.lincoln.excess_proceeds, nv.lander.excess_proceeds,
             nv.nye.delinquent_taxes, nv.nye.excess_proceeds,
-            ca.san_luis_obispo.defaulted_tax, ca.inyo.tax_auction]
+            ca.san_luis_obispo.defaulted_tax, ca.inyo.tax_auction,
+            ca.san_diego.tax_deeds, ca.san_diego.excess_proceeds]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or

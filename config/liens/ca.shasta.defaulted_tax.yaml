@@ -25,7 +25,7 @@ amount: amount
 parties:
   - {role: debtor, name: assessee}
   - {role: creditor, const: Shasta County Tax Collector, person_names: false}
-parcel: {kind: pin, field: apn, county_fips: "06089"}
+parcel: {kind: pin, field: apn, strip: "-", county_fips: "06089"}   # = ca.shasta.parcels APN
 tax_sale_events:
   - {stage: delinquent, date: listed, amount: amount}
 append_polls: true   # one list a year: earlier ones are kept

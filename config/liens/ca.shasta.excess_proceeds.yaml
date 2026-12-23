@@ -29,7 +29,7 @@ surplus: {sale_type: tax_deed, holder: county, winning_bid: sale_price}
 parties:
   - {role: other, name: assessee}
   - {role: other, const: Shasta County Tax Collector, person_names: false}
-parcel: {kind: pin, field: apn, county_fips: "06089"}
+parcel: {kind: pin, field: apn, strip: "-", county_fips: "06089"}   # = ca.shasta.parcels APN
 append_polls: true   # one list a year: earlier ones are kept
 terms:
   url: https://www.shastacounty.gov/328/Legal-Disclaimers

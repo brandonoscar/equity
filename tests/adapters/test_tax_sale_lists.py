@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -674,11 +675,10 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
 
 def test_california_and_nevada_default_lists_fixtures() -> None:
     want = {
-        "ca.santa_cruz.delinquent_taxes": ("06087-00505328", "2023-07-01"),
-        "ca.santa_cruz.impending_power_to_sell": ("06087-00231108", "2026-07-01"),
-        "nv.lincoln.delinquent_taxes": ("32017-002-221-04", "2026-05-12"),
+        "ca.santa_cruz.delinquent_taxes": ("06087-005-053-28", "2023-07-01"),
+        "ca.santa_cruz.impending_power_to_sell": ("06087-002-311-08", "2026-07-01"),
         "nv.nye.delinquent_taxes": ("32023-021-211-01", "2026-05-13"),
-        "ca.shasta.defaulted_tax": ("06089-042-330-008-000", "2026-07-01"),
+        "ca.shasta.defaulted_tax": ("06089-042330008000", "2026-07-01"),
         "ca.san_luis_obispo.defaulted_tax": ("06079-001-106-003", "2025-07-01"),
     }
     for sid, (lot, day) in want.items():
@@ -733,3 +733,30 @@ def test_inyo_auction_list_keeps_no_half_read_names() -> None:
     assert len(inst) == 8 and {r["doc_type"] for r in inst} == {"NOTICE_OF_SALE"}
     assert {r["role"] for t, r in out if t == "instrument_party"} == {"creditor"}
     assert {r["status_raw"] for t, r in out if t == "tax_sale_event"} == {"delinquent", "offered"}
+
+
+def test_san_diego_tax_sale_reports_fixtures() -> None:
+    """One record of several lines per parcel; only sold ones, each with its recorded deed."""
+    out = _fixture_rows("ca.san_diego.tax_deeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and {r["doc_type"] for r in inst} == {"DEED"}
+    assert all(r["consideration"] > 0 and r["principal_amount"] is None for r in inst)
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert roles.count("grantor") == roles.count("grantee") == len(inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert all(re.fullmatch(r"06073-[0-9]{10}", lot) for lot in lots)
+    out = _fixture_rows("ca.san_diego.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and all(r["consideration"] > r["principal_amount"] > 0 for r in inst)
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
+
+
+def test_lander_excess_proceeds_fixture() -> None:
+    """One deed-recorded date above the table; parcels with an excess of 0 are left out."""
+    out = _fixture_rows("nv.lander.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and all(r["consideration"] > r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-09-23"}
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert all(re.fullmatch(r"32015-[0-9]{3}-[0-9]{3}-[0-9]{2}", lot) for lot in lots)
+    assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}

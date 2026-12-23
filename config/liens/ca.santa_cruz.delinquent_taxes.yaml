@@ -25,7 +25,11 @@ amount: amount
 parties:
   - {role: debtor, name: assessee}
   - {role: creditor, const: Santa Cruz County Tax Collector, person_names: false}
-parcel: {kind: pin, field: apn, county_fips: "06087"}
+parcel:   # = ca.santacruz.parcels APN, '001-141-35'
+  kind: pin
+  field: apn
+  county_fips: "06087"
+  rewrite: {pattern: '^([0-9]{3})([0-9]{3})([0-9]{2})$', replace: '\1-\2-\3'}
 tax_sale_events:
   - {stage: delinquent, date: listed, amount: amount}
 append_polls: true   # one list a year: earlier ones are kept

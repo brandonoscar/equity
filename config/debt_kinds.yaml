@@ -466,7 +466,6 @@ sources:
   ca.sonoma.defaulted_tax: tax_delinquency
   ca.santa_cruz.delinquent_taxes: tax_delinquency
   ca.santa_cruz.impending_power_to_sell: tax_delinquency
-  nv.lincoln.delinquent_taxes: tax_delinquency
   nv.nye.delinquent_taxes: tax_delinquency
   ca.shasta.defaulted_tax: tax_delinquency
   ca.shasta.tax_auction: tax_delinquency

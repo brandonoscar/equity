@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "apn": "188-223-21-00",
+   "deed_no": "2026-0176698",
+   "deed_on": "2026-06-18",
+   "default_doc": "2025-0313684",
+   "excess_proceeds": "$78,401.34",
+   "last_assessee": "TESTOWNER 132534",
+   "purchaser": "TESTBUYER LP",
+   "redemption_amount": "$9,598.71",
+   "sale_no": "7102B",
+   "sale_price": "$90,500.00"
+  },
+  {
+   "apn": "188-223-22-00",
+   "deed_no": "2026-0176699",
+   "deed_on": "2026-06-18",
+   "default_doc": "2025-0313685",
+   "excess_proceeds": "$73,736.71",
+   "last_assessee": "TESTOWNER BED14A",
+   "purchaser": "TESTBUYER LP",
+   "redemption_amount": "$9,657.10",
+   "sale_no": "7102B",
+   "sale_price": "$85,900.00"
+  },
+  {
+   "apn": "188-223-23-00",
+   "deed_no": "2026-0176700",
+   "deed_on": "2026-06-18",
+   "default_doc": "2025-0313686",
+   "excess_proceeds": "$135,002.63",
+   "last_assessee": "TESTOWNER 132534",
+   "purchaser": "TESTBUYER LP",
+   "redemption_amount": "$12,259.62",
+   "sale_no": "7102B",
+   "sale_price": "$150,100.00"
+  },
+  {
+   "apn": "293-114-04-00",
+   "deed_no": "2026-0176715",
+   "deed_on": "2025-06-18",
+   "default_doc": "2025-0314127",
+   "excess_proceeds": "$23.85",
+   "last_assessee": "TESTOWNER DE38F1",
+   "purchaser": "TESTOWNER 9449F9",
+   "redemption_amount": "$502.52",
+   "sale_no": "7102B",
+   "sale_price": "$2,000.00"
+  },
+  {
+   "apn": "293-114-24-00",
+   "deed_no": "2026-0176716",
+   "deed_on": "2026-06-18",
+   "default_doc": "2025-0314128",
+   "excess_proceeds": "$1,215.95",
+   "last_assessee": "TESTOWNER DE38F1",
+   "purchaser": "TESTOWNER 4AEDC7 TRUST",
+   "redemption_amount": "$791.32",
+   "sale_no": "7102B",
+   "sale_price": "$3,500.00"
+  },
+  {
+   "apn": "430-300-20-00",
+   "deed_no": "2026-0176717",
+   "deed_on": "2026-06-18",
+   "default_doc": "2025-0313782",
+   "excess_proceeds": "$531.35",
+   "last_assessee": "TESTOWNER 45D451",
+   "purchaser": "TESTOWNER 80FDB1",
+   "redemption_amount": "$1,480.84",
+   "sale_no": "7102B",
+   "sale_price": "$3,600.00"
+  },
+  {
+   "apn": "439-532-14-00",
+   "deed_no": "2026-0176718",
+   "deed_on": "2026-06-18",
+   "default_doc": "2025-0313785",
+   "excess_proceeds": "$236.78",
+   "last_assessee": "TESTOWNER B1E450",
+   "purchaser": "TESTOWNER 80FDB1",
+   "redemption_amount": "$311.07",
+   "sale_no": "7102B",
+   "sale_price": "$2,000.00"
+  },
+  {
+   "apn": "298-272-08-23",
+   "deed_no": "2026-0176403",
+   "deed_on": "2026-06-18",
+   "default_doc": "2025-0312956",
+   "excess_proceeds": "$849.51",
+   "last_assessee": "TESTOWNER C3EB15",
+   "purchaser": "TESTOWNER F04A4C",
+   "redemption_amount": "$577.52",
+   "sale_no": "7102B",
+   "sale_price": "$2,900.00"
+  }
+ ],
+ "url": "https://www.sdttc.com/content/dam/ttc/docs/taxcollection/Final-Report-Of-Sale-PA-7102B.pdf"
+}
