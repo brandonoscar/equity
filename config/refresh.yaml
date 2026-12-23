@@ -611,6 +611,9 @@ publisher_updates:
   nc.forsyth.recorder_index: null
   # mtcounty.com Document Search (Lincoln MT): no cadence checked yet.
   mt.lincoln.recorder_index: null
+  # ClerkTrack Web (NM): no cadence checked yet.
+  nm.hidalgo.recorder_index: null
+  nm.otero.recorder_index: null
   # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
   tn.shelby.recorder_index: null
   # Missoula County Land Records Research (MT): no cadence checked yet.

@@ -23,6 +23,7 @@ from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.caselook import all_caselook_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
+from equity.adapters.clerktrack import clerktrack_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.cogov_index import cogov_index_adapters
@@ -287,6 +288,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
+    *clerktrack_adapters(),  # ClerkTrack Web county clerks (NM)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)

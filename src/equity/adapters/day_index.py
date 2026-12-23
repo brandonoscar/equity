@@ -77,6 +77,12 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
         r"|N(?:ORTH)?\.? ?C(?:AROLINA)?\.? DEP(?:ARTMEN)?T OF REVENUE"
         r"|EMPLOYMENT SECURITY COMMISSION|DIVISION OF EMPLOYMENT SECURITY"
     ),
+    "new_mexico_state": re.compile(
+        r"\bSTATE OF NEW MEXICO\b|\bNEW MEXICO,? STATE OF\b|\bN\.?M\.? STATE\b"
+        r"|(?:NEW MEXICO|\bN\.?M\.?) (?:STATE )?(?:DEP(?:ARTMEN)?T|TAX)"
+        r"|\bTAX(?:ATION)? ?(?:&|AND) ?REV"
+        r"|WORKFORCE SOLUTIONS"
+    ),
     "tennessee_state": re.compile(
         r"\bSTATE OF TENNESSEE\b|\bTENNESSEE,? STATE OF\b|TENNESSEE DEP(?:ARTMEN)?T OF REVENUE"
         r"|TENNESSEE DEP(?:ARTMEN)?T OF LABOR"
@@ -132,8 +138,8 @@ class DayIndexConfig:
 
 
 STATE_FIPS = {
-    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36", "OK": "40",
-    "OR": "41",    "SC": "45", "TN": "47", "TX": "48", "WA": "53",
+    "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NM": "35", "NV": "32", "NY": "36",
+    "OK": "40", "OR": "41", "SC": "45", "TN": "47", "TX": "48", "WA": "53",
 }  # fmt: skip
 
 

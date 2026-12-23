@@ -32,6 +32,7 @@ from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
 from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
 from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
 from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
+from equity.adapters.clerktrack import PLATFORM as CLERKTRACK_PLATFORM
 from equity.adapters.cogov_index import PLATFORM as COGOV_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
@@ -121,6 +122,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         LASERFICHE_PLATFORM,
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,
+        CLERKTRACK_PLATFORM,
         WA_ARCHIVES_PLATFORM,
     )
     for d in platform_configs(platform)

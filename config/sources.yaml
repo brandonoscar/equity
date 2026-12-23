@@ -360,6 +360,13 @@ nc.forsyth.recorder_index:
 mt.lincoln.recorder_index:
   min_interval_s: 3.0
 
+# ClerkTrack Web (src/equity/adapters/clerktrack.py; NM): one search a day, one request per
+# further page of 25 documents and one per document whose party cells are ambiguous.
+nm.hidalgo.recorder_index:
+  min_interval_s: 2.0
+nm.otero.recorder_index:
+  min_interval_s: 2.0
+
 # BIS The Lookup, Tennessee form (src/equity/adapters/bis_davidson.py; Shelby TN): three
 # requests a day, the last about 3 MB (more on a day over the 1000-row cap); one request
 # every 3 seconds.
