@@ -95,7 +95,7 @@ rules:
     every_hours: 168
     mode: append
   # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
-  # and Fresno County excess proceeds lists, Imperial and San Diego County CA power-to-sell,
+  # and Fresno County excess proceeds lists, Imperial, San Diego and Humboldt County CA power-to-sell,
   # tax default and excess proceeds lists and King County WA excess funds lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
@@ -104,7 +104,7 @@ rules:
             ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
             ca.fresno.excess_proceeds, wa.king.excess_proceeds, ca.imperial.excess_proceeds,
             ca.imperial.impending_power_to_sell, ca.imperial.tax_default_list,
-            ca.san_diego.impending_power_to_sell]
+            ca.san_diego.impending_power_to_sell, ca.humboldt.excess_proceeds]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
