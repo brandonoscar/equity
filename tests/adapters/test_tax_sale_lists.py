@@ -843,6 +843,27 @@ def test_pdf_blocks_join_uneven_cells_and_squeeze_a_split_number() -> None:
             liens.pdf_block_rows(b"", {"fields": {}})
 
 
+def test_nj_sheriff_pages_without_civilview() -> None:
+    warren = _fixture_rows("nj.warren.sheriff_sales")
+    inst = {r["instrument_uid"]: r for t, r in warren if t == "instrument"}
+    sales = [r for t, r in warren if t == "forced_sale"]
+    assert len(sales) == len(inst) > 5
+    assert {s["status"] for s in sales} == {"unknown"} and all(s["scheduled_on"] for s in sales)
+    sussex = _fixture_rows("nj.sussex.sheriff_sales")
+    lists = [r for t, r in sussex if t == "instrument"]
+    assert len(lists) == 10 and all(r["principal_amount"] for r in lists)
+    assert {r["doc_type"] for r in lists} == {"EXECUTION"}
+    assert {r["status"] for t, r in sussex if t == "forced_sale"} == {"scheduled", "postponed"}
+
+
+def test_text_blocks_cut_the_page_text_into_notices() -> None:
+    text = "Menu NOTICE # 1 Bank vs. TESTOWNER A end NOTICE # 2 cut short"
+    spec = {"start": "NOTICE #", "fields": {"n": "# ([0-9]+)", "debtor": r"vs\. (.+?) end"}}
+    assert liens.text_blocks(text, spec) == [["n", "debtor"], ["1", "TESTOWNER A"]]
+    loose = liens.text_blocks(text, {**spec, "require": ["n"]})
+    assert loose[2:] == [["2", ""]]
+
+
 def test_ny_sbl_and_map_fields() -> None:
     assert ny_sbl("104.00-1-26.5") == "10400000010260050000"
     assert ny_sbl("95.00-3-27./0001") == "09500000030270000001"

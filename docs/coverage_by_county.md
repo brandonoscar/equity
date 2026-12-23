@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1618). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1620). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -43,7 +43,7 @@ Cost model as the source rows state it: free (1618). Adapters never log in or pa
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
-| NJ | 21 | 20 | 62 | 9 | parcels (1), recorder (4), court (16), tax (41) | parcels (1), sales (1), tax (2), liens (2), other (3) |
+| NJ | 21 | 21 | 64 | 9 | parcels (1), recorder (4), court (18), tax (41) | parcels (1), sales (1), tax (2), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 11 | 45 | 51 | recorder (3), sales (1), court (2), tax (16), liens (5), other (18) | parcels (5), recorder (2), tax (1), business (1), other (42) |
@@ -988,9 +988,11 @@ Cost model as the source rows state it: free (1618). Adapters never log in or pa
 | Salem County | 34033 | Court cases | `nj.salem.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Salem County | 34033 | Tax | `nj.alloway.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Somerset County | 34035 | Tax | `nj.warren_twp.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Sussex County | 34037 | Court cases | `nj.sussex.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Union County | 34039 | Recorder index | `nj.union.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Union County | 34039 | Court cases | `nj.union.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Union County | 34039 | Tax | `nj.kenilworth.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Warren County | 34041 | Court cases | `nj.warren.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Warren County | 34041 | Tax | `nj.mansfield_warren.tax_sale` | bulk | free | every 168 h, listing |  |  |  |  |  |
 
 ## NM

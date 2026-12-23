@@ -89,6 +89,11 @@ Config keys:
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
+  text_blocks         html: {start, fields, require}: notices printed one after another with no
+                      table. The page's text (tags dropped, spaces collapsed) is cut before
+                      every match of `start`; `fields` maps each column to a regex (its first
+                      group that matched, blank when none did), and a block is a row when every
+                      column of `require` (default: all) is filled
   fill_down           file apis: fields printed only on the first row of a group (a sale date
                       over the sales held that day): an empty cell takes the value above it
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
@@ -898,6 +903,19 @@ def html_blocks(content: bytes, names: list[str],
     return [list(names), *rows]
 
 
+def text_blocks(text: str, spec: Mapping[str, Any]) -> list[list[str]]:
+    """text_blocks: a header row and one row per notice (see the module docstring)."""
+    fields = {str(k): re.compile(str(v), re.IGNORECASE) for k, v in spec["fields"].items()}
+    need = [str(n) for n in spec.get("require") or fields]
+    starts = [m.start() for m in re.finditer(str(spec["start"]), text)]
+    out = [list(fields)]
+    for a, b in pairwise([*starts, len(text)]):
+        row = {k: _groups(rx.search(text[a:b])) for k, rx in fields.items()}
+        if all(row[n] for n in need):
+            out.append(list(row.values()))
+    return out
+
+
 def notice_text(pdf: bytes) -> str:
     """A PDF's text line by line, the runs of a line joined with no space added: a word
     processor splits words across runs ('Regardin' 'g: ') and prints its own spaces."""
@@ -1692,6 +1710,8 @@ class LienAdapter(Adapter):
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
                                     blocks.get("require"))  # fmt: skip
+            if cfg.get("text_blocks"):
+                table = text_blocks(banner, cfg["text_blocks"])
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)

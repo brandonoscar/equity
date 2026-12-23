@@ -592,6 +592,8 @@ sources:
   nj.passaic.sheriff_sales: foreclosure
   nj.salem.sheriff_sales: foreclosure
   nj.union.sheriff_sales: foreclosure
+  nj.sussex.sheriff_sales: foreclosure
+  nj.warren.sheriff_sales: foreclosure
   nm.valencia.tax_auction: tax_delinquency
   nv.las_vegas.foreclosure_notices_2020: foreclosure
   ny.nyc.hpd_hwo_charges: code_enforcement_charge
