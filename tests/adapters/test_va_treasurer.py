@@ -166,3 +166,8 @@ def test_partitions_cover_every_number_and_the_last_is_open() -> None:
     assert partitions(1200) == [
         {"from": "1", "to": "500"}, {"from": "501", "to": "1000"},
         {"from": "1001", "to": ""}]  # fmt: skip
+
+
+def test_a_credit_in_brackets_is_not_owed() -> None:
+    rows = [_row(2024, "12/5/2024", "$12.00"), _row(2025, "12/5/2025", "($1,714.10)")]
+    assert [r["Balance"] for r in _export(Site({7: rows}))] == ["12.00"]

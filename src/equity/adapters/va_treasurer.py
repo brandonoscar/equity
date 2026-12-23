@@ -121,7 +121,8 @@ def tickets(page: str, account: int) -> list[Ticket]:
             raise VaTreasurerError(f"asked for account {account}, got {cells[3]}")
         try:
             due = datetime.strptime(cells[4], "%m/%d/%Y").replace(tzinfo=UTC).date()
-            balance = Decimal(re.sub(r"[$,\s]", "", cells[at]))
+            shown = re.sub(r"[$,\s]", "", cells[at])  # "($1,714.10)" is a credit
+            balance = Decimal(re.sub(r"^\((.+)\)$", r"-\1", shown))
         except (ValueError, InvalidOperation) as err:
             raise VaTreasurerError(f"account {account}: ticket {cells[:3]} reads {err}") from err
         out.append({"Ticket": "-".join(cells[:3]), "Department": cells[0][:-4],
