@@ -176,7 +176,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 35
+    assert len(COUNTIES) == 39
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -218,7 +218,7 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                     "HEALTH DIRECTIVE",
                     # As in ok.canadian: child support (Oklahoma Human Services judgments), the
                     # report of physician, tort claims, bail and cash bonds; conservatorships,
-                    # living wills and Rio Arriba's bare "Discharge" (military).
+                    # living wills and a bare "Discharge" (military: Rio Arriba NM, Potter TX).
                     "(DHS)",
                     "PHYSICIAN",
                     "TORT CLAIM",
@@ -229,7 +229,7 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                     "LIVING WILL",
                 )
             )
-            or desc == "Discharge"
+            or desc.upper() == "DISCHARGE"
         ), desc
     feds = [s for s in cfg.codes.values() if s.doc_type == "TAX_LIEN_FEDERAL"]
     assert all(s.creditor_side == "us_government" for s in feds)

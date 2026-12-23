@@ -364,6 +364,20 @@ def test_a_captcha_on_the_disclaimer_is_never_attempted() -> None:
     assert not any(post for _, post in fake.calls)
 
 
+def test_a_search_linked_from_the_menu_itself_is_read() -> None:
+    # Lancaster PA: no groups, the one search linked straight from the menu; a marriage search
+    # linked the same way is left out by its heading.
+    menu = ('<a href="/web/search/DOCSEARCH144S1">Search</a>'
+            '<a href="/web/search/DOCSEARCH7S1">Marriage Licenses</a>')  # fmt: skip
+    marriage = form("DOCSEARCH7S1").replace("<h1>", "<h1>Marriage License ")
+    fake = site(
+        **{BASE + "homeActions": (200, menu), BASE + "search/DOCSEARCH7S1": (200, marriage)}
+    )
+    found = run(fake)
+    assert [f.search_id for f in found.forms] == ["DOCSEARCH144S1"]
+    assert found.choose(None).search_id == "DOCSEARCH144S1"
+
+
 def test_a_site_without_a_records_search_is_refused() -> None:
     found = run(site(**{BASE + "homeActions": (200, "")}))
     with pytest.raises(ts.Refused, match="no records search"):

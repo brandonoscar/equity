@@ -1,0 +1,177 @@
+# Lackawanna, PA: Lackawanna County Recorder of Deeds official records index on Tyler Technologies
+# Self-Service (https://lackawannacountypa-web.tylerhost.net/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-22 from the
+# site's own lists: search DOCSEARCH138S1 (of 1 search form(s)
+# linked from the records menu) and its 125 document types
+# (POST search/documentTypes/DOCSEARCH138S1).
+# How each type was mapped: default 77, excluded 1, lexicon 38, lexicon_neutral 1, rule 8 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+#  - hand-mapped 2026-12-22 by description, where the draft left them OTHER: deeds by kind
+#    (sheriff, tax claim, judicial sale, corrective...), satisfactions as releases of the cited
+#    mortgage (roles neutral until sampled), mortgage modifications and postponements,
+#    easements, memoranda of lease, installment sales agreements (land contracts), UCC
+#    originating statements (fixture filings) and their terminations;
+#  - a Pennsylvania recorder of deeds holds deeds, mortgages and satisfactions: judgments and
+#    municipal liens are filed with the Prothonotary, not here.
+#  - PA: which recorded documents are judgment liens under PA law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+platform: tyler_selfservice
+source_id: pa.lackawanna.recorder_index
+name: Lackawanna County Recorder of Deeds official public records index (Tyler Self-Service)
+state: PA
+county_name: Lackawanna
+fips: "42069"
+base_url: https://lackawannacountypa-web.tylerhost.net/web/
+search_id: DOCSEARCH138S1
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://lackawannacountypa-web.tylerhost.net/web/user/disclaimer
+  summary: "Lackawanna County Recorder of Deeds disclaimer (read in full 2026-12-22): This search site is provided as a service to our customers. All data contained herein is subject to change without notice.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "ACTION": {desc: "ACTION TO QUIET TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "ADD": {desc: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFID": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGMT": {desc: "AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "AGMTSALE": {desc: "AGREEMENT OF SALE", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "AGSECAGMT": {desc: "AG SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND": {desc: "AMENDMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTINC": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTMERG": {desc: "ARTICLES OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNTAX": {desc: "ASSIGNMENT TAXABLE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSL": {desc: "ASSIGNMENT OF LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSNMTGE": {desc: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSNRENT": {desc: "ASSIGNMENT RENTS & LEASES", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "ASSNRENT30": {desc: "ASSIGNMENT RENTS & LEASES 30 YEARS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ASSUMAGMT": {desc: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BILLSALE": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTAMEND": {desc: "CERTIFICATION OF AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTAWARD": {desc: "CERTIFICATION OF AWARD OF REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTCOMP": {desc: "CERTIFICATE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTLTDPT": {desc: "CERTIFICATION OF LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "CLEAN": {desc: "CLEAN AND GREEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CLEANAMEND": {desc: "CLEAN AND GREEN AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CLEANROLL": {desc: "CLEAN AND GREEN ROLLBACK", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTCONSLO": {desc: "CONTRACTUAL CONSENT OF LANDOWNER", doc_type: OTHER, grantors: other, grantees: other}
+  "CTORDER": {desc: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DECL": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLACQ": {desc: "DECLARATION OF ACQUISITION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLAMEND": {desc: "DECLARATION OF AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLCOND": {desc: "DECLARATION OF CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLEASE": {desc: "DECLARATION EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DECLPROCOV": {desc: "DECLARATION OF PROTECTIVE COVENANTS/RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLREST": {desc: "DECLARATION RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLTAK": {desc: "DECLARATION OF TAKING", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLTRUST": {desc: "DECLARATION TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDADVP": {desc: "DEED - ADVERSE POSSESSION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDAGR": {desc: "DEED - AGR CONS EASE", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DEEDCOND": {desc: "DEED - CONDEMNATION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDCORR": {desc: "DEED - CORRECTIVE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDDED": {desc: "DEED - DEDICATION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDEASE": {desc: "DEED - EASEMENT AND R/W", doc_type: EASEMENT, grantors: other, grantees: other}
+  "DEEDFORE": {desc: "DEED - FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDJUDI": {desc: "DEED - JUDICIAL SALE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDLAND": {desc: "DEED - LAND BANK", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDMARS": {desc: "DEED - MARSHALLS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDRED": {desc: "DEED - REDETERMINATION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDREPO": {desc: "DEED - REPOSITORY", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDSHER": {desc: "DEED - SHERIFF", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDSUBS": {desc: "DEED - SUBSURFACE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDTAX": {desc: "DEED - TAX CLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDTRE": {desc: "DEED - TREASURER", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEEDTRUS": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DISCLAIM": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DRTT": {desc: "REALTY TRANSFER TAX ADJUSTMENT - DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "EASE": {desc: "EASEMENTS", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEAGMT": {desc: "EASEMENT AGREEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASECONS": {desc: "EASEMENTS CONSERVATION", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASETAX": {desc: "EASEMENT AGREEMENT TAXABLE", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASETERM": {desc: "EASEMENT TERMINATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ELECTOFF": {desc: "ELECTED OFFICIAL COMMISSION AND BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "ENVICOVT": {desc: "ENVIRONMENTAL COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "HWYMAP": {desc: "HIGHWAY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "HWYPERM": {desc: "HIGHWAY PERMITS", doc_type: OTHER, grantors: other, grantees: other}
+  "INSTLDCONT": {desc: "INSTALLMENT LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "INSTSALEAG": {desc: "INSTALLMENT SALES AGREEMENT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LEASE": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE30": {desc: "LEASE - 30 YEARS", doc_type: LEASE, grantors: other, grantees: other}
+  "LEASEAGMT": {desc: "LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
+  "MAP": {desc: "MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMO": {desc: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMO30": {desc: "MEMORANDUM OF LEASE 30 YEARS", doc_type: LEASE, grantors: other, grantees: other}
+  "MEMOLEASE": {desc: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MORT": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTFD": {desc: "MORTGAGE FRONT DOOR AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTMOD": {desc: "MORTGAGE MODIFICATION/AGREEMENT", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}
+  "MORTPOST": {desc: "MORTGAGE POSTPONEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "MORTPROV": {desc: "MORTGAGE PROVISION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTSEC": {desc: "MORTGAGE & SECURITY AGREEMENT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NONDISTA": {desc: "NON DIST AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTADD": {desc: "NOTARY ADDRESS CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTARY": {desc: "NOTARY BOND AND OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTNAME": {desc: "NOTARY NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOVATION": {desc: "NOVATION", doc_type: OTHER, grantors: other, grantees: other}
+  "NTASSESS": {desc: "NOTICE OF ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OATHEMPL": {desc: "OATH EMPLOYEE", doc_type: OTHER, grantors: other, grantees: other}
+  "OATHPOL": {desc: "OATH OF POLICEMAN", doc_type: OTHER, grantors: other, grantees: other}
+  "OILGAS": {desc: "OIL AND GAS LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "ORD": {desc: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "OTHER": {desc: "OTHER/MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTREL": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTRELMORT": {desc: "PARTIAL RELEASE OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PARTTERM": {desc: "PARTIAL TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "PERMIT": {desc: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PRAECIPELP": {desc: "PRAECIPE", doc_type: OTHER, grantors: other, grantees: other}
+  "PTNASSESS": {desc: "PARTIAL NOTICE OF ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PUBLUTIL": {desc: "PUBLIC UTILITY DOCKET", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {desc: "RELEASES", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELMORT": {desc: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "REPUD": {desc: "REPUDIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REVMORT": {desc: "REVERSE MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "REVPOA": {desc: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHTREF": {desc: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHTWAY": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SAT": {desc: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "STATCLAIM": {desc: "STATEMENT OF CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORD": {desc: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "TERM": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMAGMT": {desc: "TERMINATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMASSNRENT": {desc: "TERMINATION ASSIGNMENT RENTS & LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMDECL": {desc: "TERMINATION OF DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMLEASE": {desc: "TERMINATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMOIL": {desc: "TERMINATION OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {desc: "UCC", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "UCCAMEN": {desc: "UCC AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCASSN": {desc: "UCC ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCCONT": {desc: "UCC CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCCORR": {desc: "UCC CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCTERM": {desc: "UCC TERMINATION", doc_type: RELEASE, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {desc: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "CERTADOPT": "CERTIFICATION OF ADOPTION"
+
