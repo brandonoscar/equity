@@ -34,6 +34,9 @@ Config keys:
                       or taxsifter (+ url: a county's TaxSifter assessor site, first_day): its
                       Sales Search, one search per calendar year
                       (equity.adapters.taxsifter)
+                      or itax (+ url: a county's Tyler iTax site, slices: how many partitions its
+                      account list is cut in): the accounts marked delinquent, with what is past
+                      due (equity.adapters.itax)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -339,6 +342,7 @@ from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, N
 from equity.adapters.gsa_search import SEARCH as GSA_SEARCH
 from equity.adapters.gsa_search import export_csv, session_client
 from equity.adapters.http import USER_AGENT, PoliteClient
+from equity.adapters.itax import export_delinquent
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
@@ -364,10 +368,12 @@ API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
             "listing": ("url", "parser"), "gsa_export": ("url", "export"),
-            "taxsifter": ("url", "first_day")}  # fmt: skip
+            "taxsifter": ("url", "first_day"), "itax": ("url", "slices")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
+SEARCH_APIS = ("gsa_export", "taxsifter", "itax")  # a search read whole, session by session
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
-          "listing": "html", "gsa_export": "html", "taxsifter": "html"}  # fmt: skip
+          "listing": "html", "gsa_export": "html", "taxsifter": "html",
+          "itax": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1160,7 +1166,7 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        if client is None and self.api in ("gsa_export", "taxsifter"):
+        if client is None and self.api in SEARCH_APIS:
             client = session_client(ua)
         self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
 
@@ -1195,7 +1201,7 @@ class LienAdapter(Adapter):
             return f"{self.config['portal']}/datastore/{self.config['resource_id']}"
         if self.api == "arcgis":
             return str(self.config.get("layer_url") or self.config["layer_urls"][0])
-        if self.api in (*FILE_APIS, "listing", "gsa_export", "taxsifter"):
+        if self.api in (*FILE_APIS, *SEARCH_APIS, "listing"):
             return str(self.config["url"])
         if self.api == "carto":
             return f"{self.config['carto']}?table={self.config['table']}"
@@ -1250,7 +1256,11 @@ class LienAdapter(Adapter):
         if self.api == "gsa_export" and not self.config.get("date_fields"):
             yield {"file": "all"}
             return
-        if self.api in ("gsa_export", "taxsifter"):
+        if self.api == "itax":
+            for i in range(int(self.config["slices"])):
+                yield {"slice": str(i), "slices": str(self.config["slices"])}
+            return
+        if self.api in SEARCH_APIS:
             start = date.fromisoformat(str(self.config["first_day"]))
             for y in range(start.year, datetime.now(UTC).year + 1):
                 yield {"from": str(max(start, date(y, 1, 1))), "to": f"{y + 1}-01-01"}
@@ -1587,7 +1597,7 @@ class LienAdapter(Adapter):
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)
-        elif self.api in ("csv", "gsa_export", "taxsifter"):
+        elif self.api in ("csv", *SEARCH_APIS):
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
@@ -1703,7 +1713,7 @@ class LienAdapter(Adapter):
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
             return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
                            "application/json")  # fmt: skip
-        if self.api in ("gsa_export", "taxsifter"):
+        if self.api in SEARCH_APIS:
             return self._gsa_export(request.params)
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
@@ -1760,8 +1770,8 @@ class LienAdapter(Adapter):
                        "application/json")  # fmt: skip
 
     def _gsa_export(self, params: Mapping[str, str]) -> Fetched:
-        """One search of a GSA records or TaxSifter site, whole: the config's filters and, for a
-        year's partition, its first and last day. Only the `select` columns are kept."""
+        """One search of a GSA records, TaxSifter or iTax site, whole: the config's filters
+        and, for a year's partition, its first and last day. Only the `select` columns are kept."""
         cfg, limit = self.config, params.get("limit")
         search = {str(k): str(v) for k, v in (cfg.get("search") or {}).items()}
         if cfg.get("date_fields") and "from" in params:
@@ -1776,6 +1786,9 @@ class LienAdapter(Adapter):
             found = export_sales(
                 self.client, self.base_url, date.fromisoformat(params["from"]), end
             )
+        elif self.api == "itax":
+            search = dict(params)
+            found = export_delinquent(self.client, self.base_url, params)
         else:
             found = export_csv(self.client, self.base_url, str(cfg["export"]), search,
                                pages=cfg.get("read") == "pages")  # fmt: skip

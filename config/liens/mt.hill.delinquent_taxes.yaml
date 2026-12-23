@@ -1,0 +1,40 @@
+source_id: mt.hill.delinquent_taxes
+state: MT
+county_fips: "30041"   # Hill County
+# Hill County tax accounts the treasurer's Tyler iTax site marks delinquent, out of 11,841
+# accounts listed on 2026-12-22 (updated each evening). past_due is what is owed on half-years
+# already due, with interest and penalty, as of as_of; the half not due yet is left out.
+# '... Assignment Taken' (also on accounts otherwise current): someone has bought the county's
+# tax lien; no amount is shown.
+# Taxes fall due about 30 November and 31 May: a December list holds many accounts only weeks
+# late, told apart by oldest_due_date and tax_years.
+# type RE (real estate) carries the parcel's geocode (= mt.statewide.parcels parcel_id); MH
+# (mobile homes), PP (personal property) and others name no parcel and link to none.
+# A current list: dated the day read.
+# Debt kind: tax_delinquency.
+api: itax
+url: https://itax.tylertech.com/HillMT
+slices: 6
+select: [account, status, type, owner, mail_street, mail_city, mail_state, mail_zip,
+         site_address, site_city, site_zip, geocodes, past_due, tax, interest, penalty,
+         oldest_due_date, tax_years, as_of]
+listed_on: listed_on
+date_field: listed_on
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Hill County delinquent property tax
+amount: past_due
+property_address: {line1: site_address, city: site_city, zip: site_zip, state_const: MT}
+parties:
+  - role: debtor
+    name: owner
+    split: " | "
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Hill County Treasurer, person_names: false}
+parcel: {kind: pin, field: geocodes, split: " ", county_fips: "30041", match: "[0-9]{17}"}
+terms:
+  url: https://itax.tylertech.com/HillMT/
+  summary: "Hill County MT property tax search (Tyler iTax); free, no login or CAPTCHA, robots.txt answers 404 (no rules). The only notice is that the accuracy of the data is not guaranteed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

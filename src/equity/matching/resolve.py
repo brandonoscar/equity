@@ -2355,9 +2355,15 @@ STATES: dict[str, dict[str, Any]] = {
     # federal court judgments and the national debt lists against WV owners.
     "WV": {"debtors": ["wv.bluefield.tax_delinquent"], "owners": ["wv.statewide.parcels"],
            "courts": FEDERAL_COURTS},
+    # Montana's delinquent tax accounts name the parcel by geocode, the statewide layer's key.
+    "MT": {"debtors": ["mt.big_horn.delinquent_taxes", "mt.cascade.delinquent_taxes",
+                       "mt.fergus.delinquent_taxes", "mt.hill.delinquent_taxes",
+                       "mt.lewis_and_clark.delinquent_taxes", "mt.park.delinquent_taxes",
+                       "mt.powell.delinquent_taxes", "mt.silver_bow.delinquent_taxes",
+                       "mt.sweet_grass.delinquent_taxes", "mt.teton.delinquent_taxes"],
+           "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     # States and counties whose parcel layers carry owner names and that have no county debt
     # list yet: federal court judgments and the national debt lists (SBA) against their owners.
-    "MT": {"debtors": [], "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS},
     "ID": {"debtors": ["id.canyon.sheriff_sales"],
            "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels"],
            "courts": FEDERAL_COURTS},

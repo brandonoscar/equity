@@ -185,6 +185,16 @@ rules:
             nv.humboldt.assessor_roll, nv.lander.assessor_roll]
     every_hours: 720
     mode: rebuild
+  # Delinquent tax accounts from Montana's Tyler iTax sites (equity.adapters.itax): every page of a
+  # county's account list and two pages an account, hours for a large county. Dated monthly copies.
+  - match: [mt.big_horn.delinquent_taxes, mt.cascade.delinquent_taxes,
+            mt.fergus.delinquent_taxes, mt.hill.delinquent_taxes,
+            mt.lewis_and_clark.delinquent_taxes, mt.park.delinquent_taxes,
+            mt.powell.delinquent_taxes, mt.silver_bow.delinquent_taxes,
+            mt.sweet_grass.delinquent_taxes, mt.teton.delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
   # Illinois parcel lists from DEVNET wEdge searches (equity.adapters.devnet_wedge): a few requests.
   - match: [il.coles.parcels, il.ogle.parcels]
     every_hours: 720
