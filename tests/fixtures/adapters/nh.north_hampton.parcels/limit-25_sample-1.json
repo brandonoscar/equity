@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "address1": "8898 TEST ST",
+   "address2": null,
+   "city": "HAMPTON",
+   "co_own_name": "TESTOWNER 3BDB1F",
+   "own_name": "TESTOWNER C2C1BA",
+   "rem_pid": 88,
+   "rem_prcl_locn": "TESTOWNER 2F05FC",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03842"
+  },
+  {
+   "OBJECTID": 2,
+   "address1": "5607 TEST ST",
+   "address2": "",
+   "city": "NORTH HAMPTON",
+   "co_own_name": "TESTOWNER 9B8059",
+   "own_name": "TESTOWNER CB6DCF",
+   "rem_pid": 72,
+   "rem_prcl_locn": "TESTOWNER C9A671",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 3,
+   "address1": "2309 TEST ST",
+   "address2": null,
+   "city": "DOVER",
+   "co_own_name": null,
+   "own_name": "TESTOWNER 819575",
+   "rem_pid": 74,
+   "rem_prcl_locn": "TESTOWNER DF6F4F",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03820"
+  },
+  {
+   "OBJECTID": 4,
+   "address1": "5167 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER 56A4A4",
+   "rem_pid": 73,
+   "rem_prcl_locn": "TESTOWNER 92E73F",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 5,
+   "address1": "1951 TEST ST",
+   "address2": null,
+   "city": "HAMPTON",
+   "co_own_name": "TESTOWNER 9E99C1",
+   "own_name": "TESTOWNER 9DAB30",
+   "rem_pid": 116,
+   "rem_prcl_locn": "TESTOWNER 6C8C26",
+   "rem_use_code": "1310",
+   "state": "NH",
+   "zip": "03842"
+  },
+  {
+   "OBJECTID": 6,
+   "address1": "332 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": "TESTOWNER 139EA3",
+   "own_name": "TESTOWNER 8A8FF2",
+   "rem_pid": 117,
+   "rem_prcl_locn": "TESTOWNER D6A96C",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 7,
+   "address1": "7402 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER 20E616",
+   "rem_pid": 118,
+   "rem_prcl_locn": "TESTOWNER D6AD04",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 8,
+   "address1": "7079 TEST ST",
+   "address2": null,
+   "city": "CONCORD",
+   "co_own_name": null,
+   "own_name": "TESTOWNER 8B9993",
+   "rem_pid": 151,
+   "rem_prcl_locn": "TESTOWNER 616F7C",
+   "rem_use_code": "901V",
+   "state": "NH",
+   "zip": "03301"
+  },
+  {
+   "OBJECTID": 9,
+   "address1": "5567 TEST ST",
+   "address2": null,
+   "city": "NORTH HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER 15074A",
+   "rem_pid": 160,
+   "rem_prcl_locn": "TESTOWNER C5C03B",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 10,
+   "address1": "6585 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": "TESTOWNER B38707",
+   "own_name": "TESTOWNER 876593",
+   "rem_pid": 76,
+   "rem_prcl_locn": "TESTOWNER 85EC27",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 11,
+   "address1": "3301 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": "TESTOWNER C0FE5E",
+   "own_name": "TESTOWNER 52D452",
+   "rem_pid": 119,
+   "rem_prcl_locn": "TESTOWNER A8B444",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 12,
+   "address1": "3495 TEST ST",
+   "address2": null,
+   "city": "NORTH HAMPTON",
+   "co_own_name": "TESTOWNER 9F0D11",
+   "own_name": "TESTOWNER B33FB7",
+   "rem_pid": 2193,
+   "rem_prcl_locn": "TESTOWNER 56F76A",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 13,
+   "address1": "5656 TEST ST",
+   "address2": null,
+   "city": "DOVER",
+   "co_own_name": null,
+   "own_name": "TESTOWNER F296DD",
+   "rem_pid": 174,
+   "rem_prcl_locn": "TESTOWNER 554359",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03820"
+  },
+  {
+   "OBJECTID": 14,
+   "address1": "8910 TEST ST",
+   "address2": null,
+   "city": "HAMPTON FALLS",
+   "co_own_name": null,
+   "own_name": "TESTOWNER 1F305C LLC",
+   "rem_pid": 152,
+   "rem_prcl_locn": "TESTOWNER 2D5EDE",
+   "rem_use_code": "3520",
+   "state": "NH",
+   "zip": "03844"
+  },
+  {
+   "OBJECTID": 15,
+   "address1": "5592 TEST ST",
+   "address2": null,
+   "city": "NORTH HAMPTON",
+   "co_own_name": "TESTOWNER 4D6654",
+   "own_name": "TESTOWNER A4DE29",
+   "rem_pid": 120,
+   "rem_prcl_locn": "TESTOWNER 9BB855",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 16,
+   "address1": "5306 TEST ST",
+   "address2": "",
+   "city": "NORTH HAMPTON",
+   "co_own_name": "TESTOWNER DC1EBB",
+   "own_name": "TESTOWNER 64D001",
+   "rem_pid": 175,
+   "rem_prcl_locn": "TESTOWNER EF7DA6",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 17,
+   "address1": "5652 TEST ST",
+   "address2": null,
+   "city": "WEARE",
+   "co_own_name": null,
+   "own_name": "TESTOWNER B9B908 LLC",
+   "rem_pid": 2165,
+   "rem_prcl_locn": "TESTOWNER 91AA38",
+   "rem_use_code": "0322",
+   "state": "NH",
+   "zip": "03281"
+  },
+  {
+   "OBJECTID": 18,
+   "address1": "258 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER B5EA55",
+   "rem_pid": 176,
+   "rem_prcl_locn": "TESTOWNER EE2A2E",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 19,
+   "address1": "2564 TEST ST",
+   "address2": null,
+   "city": "NORTH HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER A993D6",
+   "rem_pid": 100042,
+   "rem_prcl_locn": "TESTOWNER 2E1C6C",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 20,
+   "address1": "7079 TEST ST",
+   "address2": null,
+   "city": "CONCORD",
+   "co_own_name": null,
+   "own_name": "TESTOWNER 8B9993",
+   "rem_pid": 143,
+   "rem_prcl_locn": "TESTOWNER 616F7C",
+   "rem_use_code": "901V",
+   "state": "NH",
+   "zip": "03301"
+  },
+  {
+   "OBJECTID": 21,
+   "address1": "8088 TEST ST",
+   "address2": "8215 TEST ST",
+   "city": "CONCORD",
+   "co_own_name": "TESTOWNER A64BF0",
+   "own_name": "TESTOWNER 8B9993",
+   "rem_pid": 102918,
+   "rem_prcl_locn": "TESTOWNER 98C841",
+   "rem_use_code": "901V",
+   "state": "NH",
+   "zip": "03302"
+  },
+  {
+   "OBJECTID": 22,
+   "address1": "3924 TEST ST",
+   "address2": null,
+   "city": "CONCORD",
+   "co_own_name": null,
+   "own_name": "TESTOWNER C7A652 INC",
+   "rem_pid": 144,
+   "rem_prcl_locn": "TESTOWNER 0401E3",
+   "rem_use_code": "3220",
+   "state": "MA",
+   "zip": "01742"
+  },
+  {
+   "OBJECTID": 23,
+   "address1": "8323 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER CB256C",
+   "rem_pid": 177,
+   "rem_prcl_locn": "TESTOWNER 0FC12A",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 24,
+   "address1": "4322 TEST ST",
+   "address2": null,
+   "city": "NO HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER B637A2",
+   "rem_pid": 121,
+   "rem_prcl_locn": "TESTOWNER F9A73C",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  },
+  {
+   "OBJECTID": 25,
+   "address1": "6020 TEST ST",
+   "address2": null,
+   "city": "NORTH HAMPTON",
+   "co_own_name": null,
+   "own_name": "TESTOWNER FE2B34",
+   "rem_pid": 122,
+   "rem_prcl_locn": "TESTOWNER 913544",
+   "rem_use_code": "1010",
+   "state": "NH",
+   "zip": "03862"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/gsGDFl1P9pL76TRG/arcgis/rest/services/NHamptonParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.8243319,
+    42.9624488
+   ]
+  },
+  {
+   "centroid": [
+    -70.8271246,
+    42.9583192
+   ]
+  },
+  {
+   "centroid": [
+    -70.8270183,
+    42.9585551
+   ]
+  },
+  {
+   "centroid": [
+    -70.8263727,
+    42.9584125
+   ]
+  },
+  {
+   "centroid": [
+    -70.828968,
+    42.9588056
+   ]
+  },
+  {
+   "centroid": [
+    -70.8282342,
+    42.9588694
+   ]
+  },
+  {
+   "centroid": [
+    -70.8279423,
+    42.9591423
+   ]
+  },
+  {
+   "centroid": [
+    -70.8343276,
+    42.9592612
+   ]
+  },
+  {
+   "centroid": [
+    -70.835726,
+    42.9595015
+   ]
+  },
+  {
+   "centroid": [
+    -70.827099,
+    42.9595341
+   ]
+  },
+  {
+   "centroid": [
+    -70.8279134,
+    42.9594835
+   ]
+  },
+  {
+   "centroid": [
+    -70.8288209,
+    42.9595842
+   ]
+  },
+  {
+   "centroid": [
+    -70.8363192,
+    42.9597435
+   ]
+  },
+  {
+   "centroid": [
+    -70.8347721,
+    42.959655
+   ]
+  },
+  {
+   "centroid": [
+    -70.8278704,
+    42.9600121
+   ]
+  },
+  {
+   "centroid": [
+    -70.8368219,
+    42.9599558
+   ]
+  },
+  {
+   "centroid": [
+    -70.8350822,
+    42.9602237
+   ]
+  },
+  {
+   "centroid": [
+    -70.837214,
+    42.9601113
+   ]
+  },
+  {
+   "centroid": [
+    -70.8243103,
+    42.960119
+   ]
+  },
+  {
+   "centroid": [
+    -70.8335131,
+    42.9592473
+   ]
+  },
+  {
+   "centroid": [
+    -70.8321741,
+    42.9619358
+   ]
+  },
+  {
+   "centroid": [
+    -70.8334713,
+    42.9598739
+   ]
+  },
+  {
+   "centroid": [
+    -70.8377981,
+    42.9603587
+   ]
+  },
+  {
+   "centroid": [
+    -70.8278479,
+    42.9602903
+   ]
+  },
+  {
+   "centroid": [
+    -70.8283254,
+    42.9603982
+   ]
+  }
+ ],
+ "where": "(rem_pid IS NOT NULL AND own_name > ' ') AND (1=1)"
+}

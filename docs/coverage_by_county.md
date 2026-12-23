@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1848). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1873). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -42,7 +42,7 @@ Cost model as the source rows state it: free (1848). Adapters never log in or pa
 | NC | 100 | 19 | 30 | 2 | parcels (1), recorder (8), sales (3), tax (9), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 1 | 1 | 2 | sales (1) | parcels (1), other (1) |
 | NE | 93 | 64 | 69 | 4 | parcels (5), recorder (61), sales (1), tax (1), other (1) | parcels (1), sales (1), tax (2) |
-| NH | 10 | 2 | 2 | 4 | recorder (1), sales (1) | parcels (3), other (1) |
+| NH | 10 | 5 | 6 | 20 | recorder (1), sales (5) | parcels (19), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 9 | 10 | 1 | parcels (7), sales (1), tax (1), other (1) | tax (1) |
 | NV | 17 | 7 | 18 | 0 | parcels (3), recorder (3), sales (3), court (2), tax (1), other (6) | — |
@@ -51,7 +51,7 @@ Cost model as the source rows state it: free (1848). Adapters never log in or pa
 | OK | 77 | 7 | 12 | 5 | parcels (6), recorder (1), sales (3), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 20 | 32 | 9 | parcels (9), recorder (12), sales (8), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 34 | 81 | 6 | parcels (16), recorder (3), sales (20), court (16), tax (16), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
-| RI | 5 | 2 | 3 | 7 | parcels (1), sales (1), other (1) | parcels (5), business (1), other (1) |
+| RI | 5 | 2 | 4 | 11 | parcels (1), sales (2), other (1) | parcels (9), business (1), other (1) |
 | SC | 46 | 25 | 45 | 0 | parcels (21), recorder (3), sales (17), tax (3), other (1) | — |
 | SD | 66 | 12 | 14 | 1 | parcels (6), sales (3), other (5) | tax (1) |
 | TN | 95 | 9 | 19 | 2 | parcels (5), recorder (1), sales (7), tax (2), other (4) | parcels (2) |
@@ -1009,11 +1009,31 @@ Cost model as the source rows state it: free (1848). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (state) | 33 | Parcels / owners | `nh.bedford.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.bristol.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.dover.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.durham.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.goffstown.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.hanover.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.kingston.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.londonderry.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.meredith.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.new_boston.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.newport.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.north_hampton.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 33 | Parcels / owners | `nh.nrpc.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.peterborough.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 33 | Parcels / owners | `nh.rochester.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.rye.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.somersworth.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 33 | Parcels / owners | `nh.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 33 | Parcels / owners | `nh.windham.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 33 | Other | `nh.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
+| Grafton County | 33009 | Sales / transfers | `nh.bristol.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Hillsborough County | 33011 | Sales / transfers | `nh.peterborough.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Merrimack County | 33013 | Recorder index | `nh.merrimack.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Rockingham County | 33015 | Sales / transfers | `nh.londonderry.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Strafford County | 33017 | Sales / transfers | `nh.dover.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Strafford County | 33017 | Sales / transfers | `nh.rochester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 
 ## NJ
@@ -1518,14 +1538,19 @@ Cost model as the source rows state it: free (1848). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 44 | Parcels / owners | `ri.cranston.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 44 | Parcels / owners | `ri.glocester.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 44 | Parcels / owners | `ri.new_shoreham.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.north_kingstown.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.portsmouth.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 44 | Parcels / owners | `ri.south_kingstown.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.warwick.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 44 | Parcels / owners | `ri.west_greenwich.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Business registry | `ri.sos.business` | bulk | free | by hand | every 168 h |  |  |  |  |
 | (state) | 44 | Other | `ri.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
 | Newport County | 44005 | Sales / transfers | `ri.portsmouth.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Parcels / owners | `ri.providence.parcels` | api | free | by hand |  |  |  |  |  |
+| Providence County | 44007 | Sales / transfers | `ri.glocester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Other | `ri.providence.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 
 ## SC

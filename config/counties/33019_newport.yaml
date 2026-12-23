@@ -1,0 +1,26 @@
+source_id: nh.newport.parcels
+state: NH
+# Town of Newport (NH, Sullivan County) parcels with the assessor's records (3,442 rows with an
+# owner on 2026-12-23, edited 2026-12-20): owner; no mailing address, property address.
+# nh.statewide.parcels has no owner names.
+layer_url: https://services6.arcgis.com/cRyTgPp3pGnV8vMZ/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+filter: "CamaFullNumber IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "019"}
+# CamaFullNumber is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "NEWPORT "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName
+  situs_line1: PropertyAddress
+  situs_state: {const: NH}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1e23ba61a6ff4538a0ec460d0e2a0ba1
+  summary: "Town of Newport, NH ArcGIS Online account, item 'AxisGISDataSync', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

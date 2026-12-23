@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "201-001-000-000-0000",
+   "CoOwnerName": "TESTOWNER BFD410",
+   "OBJECTID": 1,
+   "OwnerAddress": "9065 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEARE",
+   "OwnerName": "TESTOWNER 06DE54",
+   "OwnerState": "NH",
+   "OwnerZip": "03281",
+   "PropertyAddress": "5117 TEST ST"
+  },
+  {
+   "CamaFullNumber": "201-002-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 2,
+   "OwnerAddress": "2484 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "GOFFSTOWN",
+   "OwnerName": "TESTOWNER 7A7848",
+   "OwnerState": "NH",
+   "OwnerZip": "03045",
+   "PropertyAddress": "8528 TEST ST"
+  },
+  {
+   "CamaFullNumber": "201-003-000-000-0000",
+   "CoOwnerName": "TESTOWNER 24C75B",
+   "OBJECTID": 3,
+   "OwnerAddress": "5094 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "GOFFSTOWN",
+   "OwnerName": "TESTOWNER F96EB2",
+   "OwnerState": "NH",
+   "OwnerZip": "03045",
+   "PropertyAddress": "7923 TEST ST"
+  },
+  {
+   "CamaFullNumber": "201-004-000-000-0000",
+   "CoOwnerName": "TESTOWNER 435A94",
+   "OBJECTID": 4,
+   "OwnerAddress": "2040 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "GOFFSTOWN, NH",
+   "OwnerName": "TESTOWNER 4EEF38",
+   "OwnerState": "NH",
+   "OwnerZip": "03045",
+   "PropertyAddress": "2859 TEST ST"
+  },
+  {
+   "CamaFullNumber": "201-005-000-000-0000",
+   "CoOwnerName": "TESTOWNER 435A94",
+   "OBJECTID": 5,
+   "OwnerAddress": "2040 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "GOFFSTOWN, NH",
+   "OwnerName": "TESTOWNER 4EEF38",
+   "OwnerState": "NH",
+   "OwnerZip": "03045",
+   "PropertyAddress": "8554 TEST ST"
+  },
+  {
+   "CamaFullNumber": "201-006-000-000-0000",
+   "CoOwnerName": "TESTOWNER 385D45",
+   "OBJECTID": 6,
+   "OwnerAddress": "7931 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEARE",
+   "OwnerName": "TESTOWNER 8914B3",
+   "OwnerState": "NH",
+   "OwnerZip": "03821",
+   "PropertyAddress": "8554 TEST ST"
+  },
+  {
+   "CamaFullNumber": "201-007-000-000-0000",
+   "CoOwnerName": "TESTOWNER A57782",
+   "OBJECTID": 7,
+   "OwnerAddress": "4466 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEARE",
+   "OwnerName": "TESTOWNER 812A49",
+   "OwnerState": "NH",
+   "OwnerZip": "03281",
+   "PropertyAddress": "567 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-001-000-000-0000",
+   "CoOwnerName": "TESTOWNER A1C71C",
+   "OBJECTID": 8,
+   "OwnerAddress": "3777 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER 832A63",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "8998 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-010-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 9,
+   "OwnerAddress": "7742 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ALTON BAY",
+   "OwnerName": "TESTOWNER A68141 LLC",
+   "OwnerState": "NH",
+   "OwnerZip": "03810",
+   "PropertyAddress": "2929 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-100-000-000-0000",
+   "CoOwnerName": "TESTOWNER A76430",
+   "OBJECTID": 10,
+   "OwnerAddress": "8737 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER E903A9",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "347 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-101-000-000-0000",
+   "CoOwnerName": "TESTOWNER 2A728F",
+   "OBJECTID": 11,
+   "OwnerAddress": "2586 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER 8ED379",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "5158 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-102-000-000-0000",
+   "CoOwnerName": "TESTOWNER 5A0D50",
+   "OBJECTID": 12,
+   "OwnerAddress": "4807 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER F84809",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "1642 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-103-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 13,
+   "OwnerAddress": "7185 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER BB19B5",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "4765 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-104-000-000-0000",
+   "CoOwnerName": "TESTOWNER 58F198",
+   "OBJECTID": 14,
+   "OwnerAddress": "3838 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "DUNBARTON",
+   "OwnerName": "TESTOWNER 430637",
+   "OwnerState": "NH",
+   "OwnerZip": "03046",
+   "PropertyAddress": "652 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-011-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 15,
+   "OwnerAddress": "5572 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER 912659",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "8359 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-012-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 16,
+   "OwnerAddress": "2075 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "CANTERBURY",
+   "OwnerName": "TESTOWNER 72879E",
+   "OwnerState": "NH",
+   "OwnerZip": "03224",
+   "PropertyAddress": "7116 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-013-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 17,
+   "OwnerAddress": "6854 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "GOFFSTOWN",
+   "OwnerName": "TESTOWNER F9CA5E",
+   "OwnerState": "NH",
+   "OwnerZip": "03045",
+   "PropertyAddress": "1835 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-014-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 18,
+   "OwnerAddress": "7742 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ALTON BAY",
+   "OwnerName": "TESTOWNER A68141 LLC",
+   "OwnerState": "NH",
+   "OwnerZip": "03810",
+   "PropertyAddress": "6400 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-015-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 19,
+   "OwnerAddress": "7742 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ALTON BAY",
+   "OwnerName": "TESTOWNER A68141 LLC",
+   "OwnerState": "NH",
+   "OwnerZip": "03810",
+   "PropertyAddress": "2281 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-016-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 20,
+   "OwnerAddress": "8424 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "REHOBOTH",
+   "OwnerName": "TESTOWNER 78267F",
+   "OwnerState": "MA",
+   "OwnerZip": "02769",
+   "PropertyAddress": "6623 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-017-000-000-0000",
+   "CoOwnerName": "TESTOWNER 47EE7B",
+   "OBJECTID": 21,
+   "OwnerAddress": "6130 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER 841D44",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "2484 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-018-000-000-0000",
+   "CoOwnerName": "TESTOWNER 8A1D30",
+   "OBJECTID": 22,
+   "OwnerAddress": "116 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER 5CC41C",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "1397 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-019-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 23,
+   "OwnerAddress": "7742 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ALTON BAY",
+   "OwnerName": "TESTOWNER A68141 LLC",
+   "OwnerState": "NH",
+   "OwnerZip": "03810",
+   "PropertyAddress": "4236 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-002-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 24,
+   "OwnerAddress": "7298 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NEW BOSTON",
+   "OwnerName": "TESTOWNER 1B01D1",
+   "OwnerState": "NH",
+   "OwnerZip": "03070",
+   "PropertyAddress": "1303 TEST ST"
+  },
+  {
+   "CamaFullNumber": "202-020-000-000-0000",
+   "CoOwnerName": "",
+   "OBJECTID": 25,
+   "OwnerAddress": "7742 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "ALTON BAY",
+   "OwnerName": "TESTOWNER A68141 LLC",
+   "OwnerState": "NH",
+   "OwnerZip": "03810",
+   "PropertyAddress": "7394 TEST ST"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/b7rv76T70sQ4OL8F/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.6436798,
+    43.0319534
+   ]
+  },
+  {
+   "centroid": [
+    -71.6445408,
+    43.0317277
+   ]
+  },
+  {
+   "centroid": [
+    -71.6434821,
+    43.0312617
+   ]
+  },
+  {
+   "centroid": [
+    -71.643279,
+    43.0289612
+   ]
+  },
+  {
+   "centroid": [
+    -71.645842,
+    43.031537
+   ]
+  },
+  {
+   "centroid": [
+    -71.6455851,
+    43.0319387
+   ]
+  },
+  {
+   "centroid": [
+    -71.647665,
+    43.030767
+   ]
+  },
+  {
+   "centroid": [
+    -71.63181,
+    43.0217493
+   ]
+  },
+  {
+   "centroid": [
+    -71.633081,
+    43.0223086
+   ]
+  },
+  {
+   "centroid": [
+    -71.6438797,
+    43.0280094
+   ]
+  },
+  {
+   "centroid": [
+    -71.6424283,
+    43.0262427
+   ]
+  },
+  {
+   "centroid": [
+    -71.6392798,
+    43.0242429
+   ]
+  },
+  {
+   "centroid": [
+    -71.6370082,
+    43.0236926
+   ]
+  },
+  {
+   "centroid": [
+    -71.6352022,
+    43.0239867
+   ]
+  },
+  {
+   "centroid": [
+    -71.6333292,
+    43.0219586
+   ]
+  },
+  {
+   "centroid": [
+    -71.6334742,
+    43.0215752
+   ]
+  },
+  {
+   "centroid": [
+    -71.6335748,
+    43.021002
+   ]
+  },
+  {
+   "centroid": [
+    -71.6341812,
+    43.0208752
+   ]
+  },
+  {
+   "centroid": [
+    -71.6338651,
+    43.0205522
+   ]
+  },
+  {
+   "centroid": [
+    -71.6345394,
+    43.02023
+   ]
+  },
+  {
+   "centroid": [
+    -71.634722,
+    43.0207876
+   ]
+  },
+  {
+   "centroid": [
+    -71.6348256,
+    43.0210966
+   ]
+  },
+  {
+   "centroid": [
+    -71.6346149,
+    43.0213555
+   ]
+  },
+  {
+   "centroid": [
+    -71.6318257,
+    43.0209168
+   ]
+  },
+  {
+   "centroid": [
+    -71.6343754,
+    43.0215613
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

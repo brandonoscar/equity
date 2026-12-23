@@ -496,6 +496,11 @@ instrument (same parcel and sale date).
 | OH | `oh.ross.last_sale` | `oh.ross.parcels` | 3,295 (45,164) | `PPSaleDate` (date field) | `PPAmount` | none | none | `OH` |
 | OH | `oh.ashtabula.last_sale` | `oh.ashtabula.parcels` | 16,876 (16,876) | `Sale_Date` (date field) | `Sale_Price_Int` | none | none | `OH` |
 | NH | `nh.rochester.last_sale` | `nh.rochester.parcels` | 13,328 (13,748) | `LegalRefDate` (date field) | `SalePrice` | `LegalReference`, `Salecode` | `Grantor` | `NH` |
+| NH | `nh.bristol.last_sale` | `nh.bristol.parcels` | 1,333 (2,971) | `SALEDATE` (date field) | `SALEPRICE` | none | none | `NH` |
+| NH | `nh.londonderry.last_sale` | `nh.londonderry.parcels` | 10,582 (10,870) | `SaleDate` (date field) | none | `BookPage` | none | `NH` |
+| NH | `nh.dover.last_sale` | `nh.dover.parcels` | 8,235 (8,755) | `DEED_DATE` (YYYYMMDD number) | none | `DEED_BOOK`, `DEED_PAGE` | none | `NH` |
+| NH | `nh.peterborough.last_sale` | `nh.peterborough.parcels` | 3,004 (3,083) | `SLH_SALE_DATE` (ISO text) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE`, `SLH_QUALIFIED` | none | `NH` |
+| RI | `ri.glocester.last_sale` | `ri.glocester.parcels` | 4,105 (5,138) | `RDate` (date field) | `SaleP` | `Book`, `Page` | none | `RI` |
 
 `va.chesapeake_city.last_sale`: its fixture was recorded on 2026-12-10, but the live fetch later that day got HTTP 503 "User couldn't access this resource" from the City's MapServer for every query, the parcel layer `va.chesapeake_city.parcels` reads included; not counted.
 
