@@ -57,6 +57,9 @@ LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.a
                "ut.utah.recorder_index",
                "ny.nyc.acris.personal", "mi.kalamazoo.foreclosed_*",
                "mi.kalamazoo.forfeited_20*", "il.cook.recorder_foreclosures_201*",
+               # Layer taken down by its owner (HTTP 400 "Invalid URL", 2026-12-22): the last
+               # copy, read 2026-11-30, is kept.
+               "co.saguache.tax_lien_sale",
                "nv.las_vegas.foreclosure_notices_2020")  # fmt: skip
 
 

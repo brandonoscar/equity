@@ -1,0 +1,43 @@
+# Recorded deeds linked to parcels by the deed book and page the parcel roll prints for each
+# parcel (equity.deed_links, rule deed_link.book_page, table instrument_parcel, method
+# book_page_xref). Exact comparisons only; nothing is scored or guessed.
+#
+# recorders: {recorder source_id: spec}
+#   parcels    the parcel source whose owner_snapshot carries deed_book and deed_page
+#   doc_types  the recorded documents that can be a parcel's deed
+# A link needs: the same county, the same book and the same page (leading zeros ignored), the
+# only document of the recorder source at that book and page, and a recording date on or before
+# the day the parcel roll was read.
+#
+# Read 2026-12-22. "Agree": the deed's grantee shares a name word with the parcel's owner (a
+# check of the rule, not part of it); "random": the same with deeds and parcels paired at random.
+#   county (recorded dates loaded)              deed and parcel pairs  agree   random
+#   Surry 37171 (2016-12-12 .. 2026-12-08)                     19,113  97.1%     0.2%
+#   Forsyth 37067 (2016-12-12 .. 2017-01-30)                      658  99.5%     1.4%
+#   Avery 37011 (2016-12-12 .. 2017-07-06; read 2026-12-23)       307  96.1%     1.6%
+#   Columbus 37047 (2016-12-12 .. 2016-12-30)                     123  100%      3.3%
+#   McDowell 37111 (2016-12-12 .. 2016-12-16)                      27  100%      4.3%
+#   Transylvania 37175 (2016-12-12 .. 2016-12-19)                  23  100%      4.3%
+# No two documents loaded for these counties share a book and page.
+# Avery's count leaves out 10 pairs whose grantee was not loaded yet.
+# Not listed: Yancey 37199 (5 pairs from 329 deeds), until enough of its deeds match to test;
+# Robeson 37155, whose roll prints the parcel id, not the deed.
+recorders:
+  nc.avery.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]
+  nc.columbus.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]
+  nc.forsyth.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]
+  nc.mcdowell.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]
+  nc.surry.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]
+  nc.transylvania.recorder_index:
+    parcels: nc.statewide.parcels
+    doc_types: [DEED]
