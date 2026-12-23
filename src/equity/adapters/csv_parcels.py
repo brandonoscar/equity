@@ -24,8 +24,17 @@ config as one of these:
       key: parcel_id         #   (after any {match} form) = the member's key column; the
       columns: [instr_cd]    #   first row of a key wins, an unmatched parcel gets blanks;
       fixed_width: {...}     #   optional: the member is fixed-width (positions as above)
+      key_pattern: "R0*(..)" #   optional: the key is the regex's one group when the whole
+                             #   key value matches (the {match} rule; other keys are skipped):
+                             #   a member keyed 'R000012345' joins parcel_id {match} '12345'
       keep: last             #   optional: the last row of a key wins instead (a history file
-                             #   sorted oldest first per parcel; default first)
+                             #   sorted oldest first per parcel; default first), or
+                             #   {latest: sale_dt}: the row with the greatest date in that
+                             #   column (one of columns), read with fields.deed_date's form
+                             #   ({mdyyyy} etc.; a history in no date order). A tie goes to the
+                             #   later row; a date that does not parse, or is after the day the
+                             #   file was read, never wins (a key with no such date keeps its
+                             #   first row)
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -52,10 +61,11 @@ from __future__ import annotations
 import csv
 import io
 import math
+import re
 import zipfile
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from itertools import pairwise
 from pathlib import Path
 from typing import Any, ClassVar
@@ -72,6 +82,8 @@ from equity.adapters.state_parcels import (
     StateParcelAdapter,
     _text,
     load_config,
+    parse_deed_date,
+    with_date_column,
 )
 from equity.config import CONFIG_DIR
 
@@ -97,6 +109,8 @@ class CsvJoin:
     columns: tuple[str, ...]
     fixed_width: Columns | None = None
     keep_last: bool = False  # csv.join.keep: last (the last row of a key wins)
+    latest: Any = None  # csv.join.keep: {latest: column}: the deed_date spec that ranks rows
+    key_pattern: re.Pattern[str] | None = None  # csv.join.key_pattern
 
 
 @dataclass(frozen=True)
@@ -199,8 +213,8 @@ def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin | Non
         return None
     if member is None:
         raise StateConfigError(f"{name}: csv.join reads another member of the zip: set member")
-    required = {"member", "key", "columns"}
-    if not isinstance(spec, dict) or set(spec) - {"fixed_width", "keep"} != required:
+    required, optional = {"member", "key", "columns"}, {"fixed_width", "keep", "key_pattern"}
+    if not isinstance(spec, dict) or set(spec) - optional != required:
         raise StateConfigError(f"{name}: csv.join needs exactly member, key and columns")
     other, key, columns = spec["member"], spec["key"], spec["columns"]
     if not (isinstance(other, str) and other.strip() and "/" not in other and other != member):
@@ -215,10 +229,35 @@ def _join(name: str, spec: Any, member: Any, base: StateConfig) -> CsvJoin | Non
     layout = _layout(name, "csv.join.fixed_width", spec.get("fixed_width"))
     if layout is not None:
         _positioned(name, "csv.join.fixed_width", layout, {key, *columns})
+    key_pattern = _key_pattern(name, spec.get("key_pattern"))
     keep = spec.get("keep", "first")
+    if isinstance(keep, dict):
+        column = keep.get("latest")
+        if set(keep) != {"latest"} or not (isinstance(column, str) and column in columns):
+            raise StateConfigError(f"{name}: csv.join.keep.latest is one of csv.join.columns")
+        form = base.fields.get("deed_date")
+        if form is None or (isinstance(form, dict) and "date_of" in form):
+            raise StateConfigError(
+                f"{name}: csv.join.keep.latest reads dates with fields.deed_date's text form: "
+                "map deed_date"
+            )
+        return CsvJoin(other, key, tuple(columns), layout, latest=with_date_column(form, column),
+                       key_pattern=key_pattern)  # fmt: skip
     if keep not in ("first", "last"):
-        raise StateConfigError(f"{name}: csv.join.keep is first or last")
-    return CsvJoin(other, key, tuple(columns), layout, keep == "last")
+        raise StateConfigError(f"{name}: csv.join.keep is first or last, or {{latest: column}}")
+    return CsvJoin(other, key, tuple(columns), layout, keep == "last", key_pattern=key_pattern)
+
+
+def _key_pattern(name: str, spec: Any) -> re.Pattern[str] | None:
+    if spec is None:
+        return None
+    try:
+        pattern = re.compile(spec) if isinstance(spec, str) else None
+    except re.error as exc:
+        raise StateConfigError(f"{name}: csv.join.key_pattern: {exc}") from exc
+    if pattern is None or pattern.groups != 1:
+        raise StateConfigError(f"{name}: csv.join.key_pattern is a regex with exactly one group")
+    return pattern
 
 
 class CsvParcelAdapter(StateParcelAdapter):
@@ -366,20 +405,35 @@ class CsvParcelAdapter(StateParcelAdapter):
         return frozenset((*join.columns, join.key))
 
     def _join_table(self) -> dict[str, dict[str, str]]:
-        """The join member's columns by key (the first row of a key wins, or the last with
-        keep: last)."""
+        """The join member's columns by key (the first row of a key wins, the last with
+        keep: last, the latest dated with keep: {latest: column})."""
         join = self.csv_config.join
         if join is None:
             return {}
-        data, _ = self._read(member=join.member)
+        data, at = self._read(member=join.member)
         required = self._join_required(join)
         table: dict[str, dict[str, str]] = {}
+        dated: dict[str, date] = {}  # keep: latest: the date of the row kept for a key
         for rec in self._records(data, required, join.member, join.fixed_width):
             if rec is None:
                 continue
             key = rec[join.key].strip()
-            if key and (join.keep_last or key not in table):
-                table[key] = {c: rec[c] for c in join.columns}
+            if join.key_pattern is not None:
+                m = join.key_pattern.fullmatch(key)
+                key = (m.group(1) or "") if m else ""
+            if not key:
+                continue
+            if join.latest is not None:
+                day = parse_deed_date(join.latest, rec)
+                if day is None or day > at.date():
+                    table.setdefault(key, {c: rec[c] for c in join.columns})
+                    continue
+                if key in dated and day < dated[key]:
+                    continue
+                dated[key] = day
+            elif key in table and not join.keep_last:
+                continue
+            table[key] = {c: rec[c] for c in join.columns}
         return table
 
     def _rows(self, data: bytes, table: Mapping[str, Mapping[str, str]] | None = None

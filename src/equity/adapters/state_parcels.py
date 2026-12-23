@@ -585,6 +585,41 @@ def parse_mdyyyy(text: Any) -> date | None:
     return _ymd(int(m.group(3)), int(m.group(1)), int(m.group(2)))
 
 
+def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
+    """The date a deed_date spec (a field name or one of the date forms above) reads from the
+    attributes `a`; None when it reads none."""
+    if isinstance(spec, str):
+        m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(a.get(spec) or ""))
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+        except ValueError:
+            return None
+    if isinstance(spec, dict) and "date_of" in spec:
+        ms = a.get(str(spec["date_of"]))
+        if not isinstance(ms, int | float) or isinstance(ms, bool):
+            return None
+        return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
+    if isinstance(spec, dict) and "mmddyy" in spec:
+        return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
+    if isinstance(spec, dict) and "yymmdd" in spec:
+        return parse_yymmdd(a.get(str(spec["yymmdd"])), int(spec["century_pivot"]))
+    if isinstance(spec, dict) and "yyyymmdd" in spec:
+        return parse_yyyymmdd(a.get(str(spec["yyyymmdd"])))
+    if isinstance(spec, dict) and "mmddyyyy" in spec:
+        return parse_mmddyyyy(a.get(str(spec["mmddyyyy"])))
+    if isinstance(spec, dict) and "mdyyyy" in spec:
+        return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
+    return None
+
+
+def with_date_column(spec: Any, column: str) -> Any:
+    """The same date form as `spec`, read from `column` instead."""
+    if isinstance(spec, dict):
+        form = next(k for k in _DATE_FORMS if k in spec)
+        return {**spec, form: column}
+    return column
+
+
 def _text(value: Any) -> str | None:
     if value is None:
         return None
@@ -1080,29 +1115,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         return book, page
 
     def _deed_date(self, a: Mapping[str, Any]) -> date | None:
-        spec = self.config.fields.get("deed_date")
-        if isinstance(spec, str):
-            m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(a.get(spec) or ""))
-            try:
-                return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
-            except ValueError:
-                return None
-        if isinstance(spec, dict) and "date_of" in spec:
-            ms = a.get(str(spec["date_of"]))
-            if not isinstance(ms, int | float) or isinstance(ms, bool):
-                return None
-            return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
-        if isinstance(spec, dict) and "mmddyy" in spec:
-            return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
-        if isinstance(spec, dict) and "yymmdd" in spec:
-            return parse_yymmdd(a.get(str(spec["yymmdd"])), int(spec["century_pivot"]))
-        if isinstance(spec, dict) and "yyyymmdd" in spec:
-            return parse_yyyymmdd(a.get(str(spec["yyyymmdd"])))
-        if isinstance(spec, dict) and "mmddyyyy" in spec:
-            return parse_mmddyyyy(a.get(str(spec["mmddyyyy"])))
-        if isinstance(spec, dict) and "mdyyyy" in spec:
-            return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
-        return None
+        return parse_deed_date(self.config.fields.get("deed_date"), a)
 
     def _last_deed(
         self, ctx: RecordContext, a: Mapping[str, Any], uid: str, local_id: str, observed: date

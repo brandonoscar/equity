@@ -318,6 +318,109 @@ def test_join_keep_last_takes_the_last_row_of_a_key(tmp_path: Path) -> None:
         load_csv_config(_join_cfg(tmp_path, keep="newest"))
 
 
+def _history_zip() -> bytes:
+    """A sale history in no date order, dated M/D/YYYY (Prodigy CAD web exports)."""
+    nal = (
+        "ACCOUNT\tNAME\tMKT\r\n"
+        "R000000100\tANN LEE\t1000\r\n"
+        "R000000200\tBOB RAY\t2000\r\n"
+        "R000000300\tCAL DOE\t3000\r\n"
+        "R000000400\tDEE FOX\t4000\r\n"
+        "R000000500\tEVE ORR\t5000\r\n"
+    )
+    sale = (
+        "parcel_id\tinstr_cd\tsale_date\tinstr_num\r\n"
+        "100\tWARRANTY D\t3/1/2020 12:00:00 AM\t2020-1\r\n"
+        "100\tWARRANTY D\t9/29/2022 12:00:00 AM\t2022-2\r\n"  # the newest, mid-history
+        "100\tQUIT CLAIM\t1/5/2021 12:00:00 AM\t2021-3\r\n"
+        "200\tWARRANTY D\t5/5/2021\t2021-4\r\n"
+        "200\tQUIT CLAIM\t5/5/2021\t2021-5\r\n"  # a tie: the later row wins
+        "300\tWARRANTY D\tUNKNOWN\t2023-6\r\n"  # no date: never wins
+        "300\tWARRANTY D\t1/2/1990\t1990-7\r\n"
+        "300\tWARRANTY D\t1/5/5201\t5201-8\r\n"  # after the day read: never wins
+        "300\tWARRANTY D\t2/30/2024\t2024-9\r\n"  # not a date
+        "400\tWARRANTY D\t\t2019-10\r\n"  # no dated row: its first row stays
+        "400\tQUIT CLAIM\t2019-01-01\t2019-11\r\n"  # ISO is not the M/D/YYYY form
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("externalnal.tab", nal)
+        zf.writestr("externalsale.tab", sale)
+    return buf.getvalue()
+
+
+def _latest_cfg(tmp_path: Path, keep: Any = None, deed_date: Any = None) -> Path:
+    path = _join_cfg(tmp_path, keep={"latest": "sale_date"} if keep is None else keep)
+    data = yaml.safe_load(path.read_text())
+    data["fields"]["deed_date"] = {"mdyyyy": "sale_date"} if deed_date is None else deed_date
+    if deed_date == "-":  # no deed_date; sale_date still read (for the roll year)
+        del data["fields"]["deed_date"]
+        data["fields"]["tax_year"] = {"year_of": "sale_date"}
+    path.write_text(yaml.safe_dump(data))
+    return path
+
+
+def test_join_keep_latest_takes_the_row_with_the_greatest_date(tmp_path: Path) -> None:
+    """keep: {latest: column}, for a history in no date order: the greatest date wins, read
+    with fields.deed_date's form; a tie goes to the later row; no date never wins."""
+    a = _adapter(_latest_cfg(tmp_path), {ZIP_URL: _history_zip()}, tmp_path)
+    join = a.csv_config.join
+    assert join is not None and join.latest == {"mdyyyy": "sale_date"} and not join.keep_last
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert [(r["ACCOUNT"], r["instr_num"]) for r in rows] == [
+        ("R000000100", "2022-2"), ("R000000200", "2021-5"), ("R000000300", "1990-7"),
+        ("R000000400", "2019-10"), ("R000000500", ""),
+    ]  # fmt: skip
+    inst = [(r.row["instrument_number"], r.row["recorded_on"])
+            for r in a.normalize(a.fetch(FetchRequest())) if r.table == "instrument"]  # fmt: skip
+    assert inst == [("2022-2", date(2022, 9, 29)), ("2021-5", date(2021, 5, 5)),
+                    ("1990-7", date(1990, 1, 2))]  # fmt: skip
+    # A plain deed_date field reads ISO dates: then only 400's ISO row has a date.
+    iso = _adapter(_latest_cfg(tmp_path, deed_date="sale_date"), {ZIP_URL: _history_zip()},
+                   tmp_path)  # fmt: skip
+    assert iso.csv_config.join is not None and iso.csv_config.join.latest == "sale_date"
+    assert [r["instr_num"] for r in _attrs(iso.fetch(FetchRequest()))][3] == "2019-11"
+
+
+def test_join_key_pattern_reads_the_members_key_like_match(tmp_path: Path) -> None:
+    """key_pattern: a member keyed by the whole account ('R000000100') joins the stripped
+    parcel id; a key the pattern does not match joins nothing."""
+    with zipfile.ZipFile(io.BytesIO(_history_zip())) as zf:
+        nal, sale = zf.read("externalnal.tab"), zf.read("externalsale.tab").decode()
+    sale = sale.replace("\n100\t", "\nR000000100\t").replace("\n200\t", "\nX200\t")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("externalnal.tab", nal)
+        zf.writestr("externalsale.tab", sale)
+    path = _latest_cfg(tmp_path)
+    data = yaml.safe_load(path.read_text())
+    data["csv"]["join"]["key_pattern"] = "R0*([1-9][0-9]*)"
+    path.write_text(yaml.safe_dump(data))
+    a = _adapter(path, {ZIP_URL: buf.getvalue()}, tmp_path)
+    assert [r["instr_num"] for r in _attrs(a.fetch(FetchRequest()))][:3] == ["2022-2", "", ""]
+    for bad in ("R0*[1-9][0-9]*", "R(0*)([0-9]+)", "("):
+        data["csv"]["join"]["key_pattern"] = bad
+        path.write_text(yaml.safe_dump(data))
+        with pytest.raises(StateConfigError, match="key_pattern"):
+            load_csv_config(path)
+
+
+@pytest.mark.parametrize(
+    ("keep", "deed_date", "message"),
+    [
+        ({"latest": "or_book"}, None, "keep.latest is one of csv.join.columns"),
+        ({"latest": "sale_date", "ties": "last"}, None, "keep.latest is one of"),
+        ({"newest": "sale_date"}, None, "keep.latest is one of"),
+        (None, "-", "map deed_date"),
+        (None, {"date_of": "sale_date"}, "map deed_date"),
+    ],
+)
+def test_join_keep_latest_validation(tmp_path: Path, keep: Any, deed_date: Any, message: str
+                                     ) -> None:  # fmt: skip
+    with pytest.raises(StateConfigError, match=message):
+        load_csv_config(_latest_cfg(tmp_path, keep, deed_date))
+
+
 def test_default_quoting_reads_a_stray_quote_as_the_start_of_a_field(tmp_path: Path) -> None:
     path = _join_cfg(tmp_path)
     spec = yaml.safe_load(path.read_text())

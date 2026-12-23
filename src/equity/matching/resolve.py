@@ -3017,6 +3017,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "tx.wichita.cad_roll",
                                "tx.atascosa.parcels",
                                "tx.brown.parcels",
+                               "tx.midland.parcels",
+                               "tx.hood.parcels",
                                "tx.williamson.parcels", "tx.travis.parcels",
                                "tx.jefferson.parcels",
                                "tx.cameron.parcels",
