@@ -304,7 +304,7 @@ Config keys:
   append_polls        true: a rolling list (e.g. last month's filings) that drops old rows:
                       refresh.yaml polls it in append mode, each poll a new part, rows already
                       stored dropped (equity.lake.drop_known), so no month is lost
-  min_interval_s      optional seconds between requests to a host (default 1.0)
+  min_interval_s      optional seconds between requests to a host (default 2.0)
   user_agent          optional identifying User-Agent for a host whose firewall refuses the
                       default one (it still names this project; robots.txt is still obeyed)
   terms               {url, summary, checked_on, cost_model, robots_checked_on (default
@@ -1257,7 +1257,7 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        gap = float(self.config.get("min_interval_s") or 1.0)
+        gap = float(self.config.get("min_interval_s") or 2.0)
         self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
