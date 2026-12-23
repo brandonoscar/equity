@@ -15,7 +15,7 @@ MT: "Statewide cadastral exists but robots.txt disallows /arcgis/*. Needs Montan
 NJ: "Owner names redacted at source (Daniel's Law); values only; tax year unconfirmed."
 NM: "Statewide parcel services require a token. Santa Fe County's server disallows all crawling in robots.txt. More counties: to do."
 NV: "State copy not redistributable (NRS 250). Clark comes from the City of Las Vegas copy of the assessor roll (Las Vegas Valley only, no Henderson; internal use only)."
-OH: "Statewide public view withholds owner names (a placeholder) and values: county by county."
+OH: "Statewide public view withholds owner names (a placeholder) and values: county by county (49 county configs carry owner names). Portage: robots.txt disallows all. Trumbull: owner layer stops in 2020. Richland: owner columns are empty. Ashtabula: the county server blanked its owner column on 2026-12-23, check again. Belmont, Brown, Crawford, Hancock, Huron, Paulding, Warren: only copies held by third parties found."
 OK: "No statewide layer. Comanche: no public owner layer found."
 OR: "Statewide program in progress. County by county; Washington and Clackamas owner names are only in the paid Metro RLIS data."
 RI: "RIDEM statewide layer has plat-lot ids only. Owners: Providence (tax roll), Cranston, Warwick and Portsmouth (town layers). No owner layer found for Pawtucket, East Providence, Woonsocket, Coventry or North Providence; West Warwick and Bristol publish the same CAI AxisGIS service as Warwick but without owner fields (2026-12-02)."

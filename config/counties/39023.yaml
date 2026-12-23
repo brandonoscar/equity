@@ -1,0 +1,27 @@
+source_id: oh.clark.parcels
+state: OH
+# Clark County (OH) parcels joined to the Auditor's property records (64,002 rows with an owner on 2026-12-23, data
+# last edited 2026-12, sales up to January 2026): owner, tax-bill address, site address, appraised values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/parcel_joined/FeatureServer/0
+filter: "PPOwner IS NOT NULL"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+situs_form: line_city_state_zip
+min_interval_s: 1.0
+county: {constant: "023"}
+fields:
+  parcel_id: PIN             # '0100500027000078'
+  owner1: PPOwner            # 'LAST FIRST M & FIRST M'
+  mail_line1: TaxPayerStreet
+  mail_city_state_zip: TaxPayerCityStateZip   # 'NEW CARLISLE OH 45344'
+  situs_full: PPAddress      # '0 W NATIONAL RD NEW CARLISLE OH 45344': see situs_form
+  land_use_code: PPClassNumber
+value_basis: "PPLandValue / PPImprValue / PPTotalValue are present without a tax year and the newest sale is from January 2026, so no values or tax_year are mapped and no assessment facts are emitted. The mailing address is the tax bill's; the owner's own address columns are blank."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4f306d9db8ea4d2e8138b4997adbbd92
+  summary: "Clark County (OH) ArcGIS Online organization, item 'parcel_joined', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,32 @@
+source_id: oh.medina.parcels
+state: OH
+# Medina County (OH) Auditor parcels (85,374 rows on 2026-12-23, sales up to 2026-12-18): owner, site address, class,
+# market values. No owner mailing address. oh.medina.delinquent_taxes and oh.medina.sheriff_sales name the same
+# parcels.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services5.arcgis.com/m37BbrYBtVXq1nb8/arcgis/rest/services/Medina_Parcels_Pivot_Point/FeatureServer/0
+filter: "Owner IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "103"}
+fields:
+  parcel_id: IdentificationNumber   # '001-02C-21-014'
+  owner1: Owner
+  situs_line1: Address
+  situs_city: City
+  situs_zip: ZIP
+  land_use_code: ClassCode
+  land_value: Market_Land_Value
+  bldg_value: Market_Improve_Value
+  total_value: Total_Market_Value
+  assessed_value: TotalCurrentAssess
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Market_Land_Value / Market_Improve_Value / Total_Market_Value = Auditor market (100%) values, TotalCurrentAssess = assessed value (35% in Ohio). The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6d6975e957e744e29b49988631ed01d4
+  summary: "Medina County (OH) Auditor ArcGIS Online organization, item 'Medina Parcels Pivot Point', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

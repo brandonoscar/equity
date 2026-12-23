@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "GRANTEES": "TESTOWNER ABDE12",
+   "PIN": "I34000534320200"
+  },
+  {
+   "FID": 2,
+   "GRANTEES": "TESTOWNER 8003B6",
+   "PIN": "I34000534320000"
+  },
+  {
+   "FID": 3,
+   "GRANTEES": "TESTOWNER D77DFC",
+   "PIN": "I34000535680000"
+  },
+  {
+   "FID": 4,
+   "GRANTEES": "TESTOWNER 7AD500",
+   "PIN": "I34000530200200"
+  },
+  {
+   "FID": 5,
+   "GRANTEES": "TESTOWNER D77DFC",
+   "PIN": "I34000535640000"
+  },
+  {
+   "FID": 6,
+   "GRANTEES": "TESTOWNER D86435",
+   "PIN": "I34000547320000"
+  },
+  {
+   "FID": 7,
+   "GRANTEES": "TESTOWNER D994EC",
+   "PIN": "I34000534280100"
+  },
+  {
+   "FID": 8,
+   "GRANTEES": "TESTOWNER 46E3F8",
+   "PIN": "I34000534280000"
+  },
+  {
+   "FID": 9,
+   "GRANTEES": "TESTOWNER ADF8A9",
+   "PIN": "I34000556440200"
+  },
+  {
+   "FID": 10,
+   "GRANTEES": "TESTOWNER 9DADB1",
+   "PIN": "I34000556440000"
+  },
+  {
+   "FID": 11,
+   "GRANTEES": "TESTOWNER 9CCE80",
+   "PIN": "I34000556520100"
+  },
+  {
+   "FID": 12,
+   "GRANTEES": "TESTOWNER 528195",
+   "PIN": "I34000534840000"
+  },
+  {
+   "FID": 13,
+   "GRANTEES": "TESTOWNER 09F87B",
+   "PIN": "I34000556600000"
+  },
+  {
+   "FID": 14,
+   "GRANTEES": "TESTOWNER 09F87B",
+   "PIN": "I34000556320000"
+  },
+  {
+   "FID": 15,
+   "GRANTEES": "TESTOWNER 9CCE80",
+   "PIN": "I34000556520000"
+  },
+  {
+   "FID": 16,
+   "GRANTEES": "TESTOWNER 24158B",
+   "PIN": "I34000530320000"
+  },
+  {
+   "FID": 17,
+   "GRANTEES": "TESTOWNER 9F7899",
+   "PIN": "I34000533640000"
+  },
+  {
+   "FID": 18,
+   "GRANTEES": "TESTOWNER 2F5C7B",
+   "PIN": "I34000556560000"
+  },
+  {
+   "FID": 19,
+   "GRANTEES": "TESTOWNER BE474F",
+   "PIN": "I34000529880000"
+  },
+  {
+   "FID": 20,
+   "GRANTEES": "TESTOWNER 1755C0",
+   "PIN": "F20005341780000"
+  },
+  {
+   "FID": 21,
+   "GRANTEES": "TESTOWNER 6DF304",
+   "PIN": "F20000313000000"
+  },
+  {
+   "FID": 22,
+   "GRANTEES": "TESTOWNER 451AFE CO",
+   "PIN": "F20005341820000"
+  },
+  {
+   "FID": 23,
+   "GRANTEES": "TESTOWNER 2A1137",
+   "PIN": "F20000336560000"
+  },
+  {
+   "FID": 24,
+   "GRANTEES": "TESTOWNER 9B232B LLC",
+   "PIN": "F20000320160000"
+  },
+  {
+   "FID": 25,
+   "GRANTEES": "TESTOWNER BDA84F",
+   "PIN": "F20000321840000"
+  }
+ ],
+ "layer": "https://services.arcgis.com/b8eHPJ5KRnX3dHNa/arcgis/rest/services/Seneca_County_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.3252461,
+    41.143996
+   ]
+  },
+  {
+   "centroid": [
+    -83.3303894,
+    41.143261
+   ]
+  },
+  {
+   "centroid": [
+    -83.3363154,
+    41.1435402
+   ]
+  },
+  {
+   "centroid": [
+    -83.3235388,
+    41.1451294
+   ]
+  },
+  {
+   "centroid": [
+    -83.3380785,
+    41.1459202
+   ]
+  },
+  {
+   "centroid": [
+    -83.3293999,
+    41.1521487
+   ]
+  },
+  {
+   "centroid": [
+    -83.3163214,
+    41.1522759
+   ]
+  },
+  {
+   "centroid": [
+    -83.3166533,
+    41.1497766
+   ]
+  },
+  {
+   "centroid": [
+    -83.3132643,
+    41.1507645
+   ]
+  },
+  {
+   "centroid": [
+    -83.3114639,
+    41.1507755
+   ]
+  },
+  {
+   "centroid": [
+    -83.3097381,
+    41.153136
+   ]
+  },
+  {
+   "centroid": [
+    -83.3363213,
+    41.1542227
+   ]
+  },
+  {
+   "centroid": [
+    -83.3067643,
+    41.1552796
+   ]
+  },
+  {
+   "centroid": [
+    -83.3066195,
+    41.1589252
+   ]
+  },
+  {
+   "centroid": [
+    -83.3116795,
+    41.1563292
+   ]
+  },
+  {
+   "centroid": [
+    -83.3325969,
+    41.1560598
+   ]
+  },
+  {
+   "centroid": [
+    -83.3268484,
+    41.1633142
+   ]
+  },
+  {
+   "centroid": [
+    -83.3317527,
+    41.1633102
+   ]
+  },
+  {
+   "centroid": [
+    -83.334196,
+    41.1616093
+   ]
+  },
+  {
+   "centroid": [
+    -83.286247,
+    41.1281843
+   ]
+  },
+  {
+   "centroid": [
+    -83.2764109,
+    41.131123
+   ]
+  },
+  {
+   "centroid": [
+    -83.2812008,
+    41.131825
+   ]
+  },
+  {
+   "centroid": [
+    -83.2823541,
+    41.1318797
+   ]
+  },
+  {
+   "centroid": [
+    -83.2825933,
+    41.13189
+   ]
+  },
+  {
+   "centroid": [
+    -83.2831909,
+    41.1319211
+   ]
+  }
+ ],
+ "where": "(GRANTEES IS NOT NULL) AND (1=1)"
+}

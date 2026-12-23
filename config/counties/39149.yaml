@@ -1,0 +1,33 @@
+source_id: oh.shelby.parcels
+state: OH
+# Shelby County (OH) Auditor / tax map parcels (31,536 rows with an owner on 2026-12-23, deeds up to October 2026,
+# tax year 2025): owner and address, site address, land use, appraised values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services6.arcgis.com/fzPZZJiNVtryYcsC/arcgis/rest/services/Parcels/FeatureServer/0
+filter: "Tax_Year IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "149"}
+fields:
+  parcel_id: Parcel_Number_U # '090528351002', the statewide layer's form
+  owner1: Owner_Contact_Name
+  mail_line1: Owner_Contact_Address
+  mail_city: Owner_Contact_City
+  mail_state: Owner_Contact_State
+  mail_zip: Owner_Contact_ZipCode
+  situs_line1: Location_Address
+  land_use_code: Land_Use_Code
+  land_use_desc: Land_Use_Name
+  land_value: Appraised_Land_100
+  bldg_value: Appraised_Improvement_100
+  total_value: Appraised_Total_100
+  tax_year: Tax_Year
+value_basis: "Appraised_Land_100 / Appraised_Improvement_100 / Appraised_Total_100 = Auditor appraised (100%) land / improvement / total for the row's tax year (2025). The Taxable_* columns repeat them and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d309a10db601491a9f94c3a155e54473
+  summary: "Shelby County (OH) Engineer's GIS ArcGIS Online account, item 'Parcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

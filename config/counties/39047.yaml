@@ -1,0 +1,33 @@
+source_id: oh.fayette.parcels
+state: OH
+# Fayette County (OH) GIS tax parcels (18,702 rows on 2026-12-23, deeds up to December 2026, tax year 2025): owner
+# and address, site address, land use, appraised values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services8.arcgis.com/CJpiu5T88EYxY793/arcgis/rest/services/Fayette_County_Ohio_GIS_Tax_Parcels/FeatureServer/0
+filter: "Tax_Year > 0"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "047"}
+fields:
+  parcel_id: Parcel_ID       # '21100610004100'
+  owner1: Owner_Cont
+  mail_line1: Owner_Co_1
+  mail_city: Owner_Co_2
+  mail_state: Owner_Co_3
+  mail_zip: Owner_Co_4
+  situs_line1: Location_A
+  land_use_code: Land_Use_C
+  land_use_desc: Land_Use_N
+  land_value: Appraised_
+  bldg_value: Appraised1
+  total_value: Appraise_1
+  tax_year: Tax_Year
+value_basis: "Appraised_ / Appraised1 / Appraise_1 = Auditor appraised (100%) land / improvement / total for the row's tax year (2025). The shapefile cut the column names; order and sums (land + improvement = total) were checked against the full names in the Carroll and Shelby layers from the same export. The Taxable_* columns repeat them and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ded9b45c03a846acb69194c2bd4d8ac1
+  summary: "Fayette County Ohio GIS ArcGIS Online organization, item 'Fayette County Ohio GIS Tax Parcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

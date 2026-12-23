@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "Appraised_Improvement_100": 149320,
+   "Appraised_Land_100": 29130,
+   "Appraised_Total_100": 178450,
+   "Land_Use_Code": 511,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Location_Address": "5669 TEST ST",
+   "OBJECTID": 1,
+   "Owner_Contact_Address": "4491 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 6E6D7C",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000001000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 98720,
+   "Appraised_Total_100": 98720,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "1172 TEST ST",
+   "OBJECTID": 2,
+   "Owner_Contact_Address": "1960 TEST ST",
+   "Owner_Contact_City": "SANTA BARBARA",
+   "Owner_Contact_Name": "TESTOWNER 6EAAD7",
+   "Owner_Contact_State": "CA",
+   "Owner_Contact_ZipCode": "93108",
+   "PIN": "010000004000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 66820,
+   "Appraised_Land_100": 386860,
+   "Appraised_Total_100": 453680,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "934 TEST ST",
+   "OBJECTID": 3,
+   "Owner_Contact_Address": "1960 TEST ST",
+   "Owner_Contact_City": "SANTA BARBARA",
+   "Owner_Contact_Name": "TESTOWNER 6EAAD7",
+   "Owner_Contact_State": "CA",
+   "Owner_Contact_ZipCode": "93108",
+   "PIN": "010000005000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 398220,
+   "Appraised_Land_100": 447700,
+   "Appraised_Total_100": 845920,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "1985 TEST ST",
+   "OBJECTID": 4,
+   "Owner_Contact_Address": "3605 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 006DA2",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000010000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 412040,
+   "Appraised_Total_100": 412040,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "3717 TEST ST",
+   "OBJECTID": 5,
+   "Owner_Contact_Address": "6897 TEST ST",
+   "Owner_Contact_City": "MAGNOLIA",
+   "Owner_Contact_Name": "TESTOWNER 28C7E3",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44643-0312",
+   "PIN": "010000010001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 27880,
+   "Appraised_Land_100": 26500,
+   "Appraised_Total_100": 54380,
+   "Land_Use_Code": 511,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Location_Address": "5518 TEST ST",
+   "OBJECTID": 6,
+   "Owner_Contact_Address": "1630 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 4B4D51",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615-9742",
+   "PIN": "010000011000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 90,
+   "Appraised_Total_100": 90,
+   "Land_Use_Code": 500,
+   "Land_Use_Name": "RESIDENTIAL VACANT LAND",
+   "Location_Address": "8374 TEST ST",
+   "OBJECTID": 7,
+   "Owner_Contact_Address": "2028 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 07A1EA",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615-9739",
+   "PIN": "010000012000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 9810,
+   "Appraised_Total_100": 9810,
+   "Land_Use_Code": 499,
+   "Land_Use_Name": "OTHER COMMERCIAL STRUCTURES",
+   "Location_Address": "3414 TEST ST",
+   "OBJECTID": 8,
+   "Owner_Contact_Address": "5358 TEST ST",
+   "Owner_Contact_City": "AUGUSTA",
+   "Owner_Contact_Name": "TESTOWNER E56144",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44607",
+   "PIN": "010000013000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 118360,
+   "Appraised_Land_100": 31250,
+   "Appraised_Total_100": 149610,
+   "Land_Use_Code": 511,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Location_Address": "5769 TEST ST",
+   "OBJECTID": 9,
+   "Owner_Contact_Address": "9060 TEST ST",
+   "Owner_Contact_City": "MINERVA",
+   "Owner_Contact_Name": "TESTOWNER 952A41",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44657-9738",
+   "PIN": "010000014000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 63000,
+   "Appraised_Total_100": 63000,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "9005 TEST ST",
+   "OBJECTID": 10,
+   "Owner_Contact_Address": "3795 TEST ST",
+   "Owner_Contact_City": "MINERVA",
+   "Owner_Contact_Name": "TESTOWNER 210EE3",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44657-9723",
+   "PIN": "010000014001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 11460,
+   "Appraised_Land_100": 6750,
+   "Appraised_Total_100": 18210,
+   "Land_Use_Code": 401,
+   "Land_Use_Name": "APARTMENTS - 4 TO 19 RENTAL UNITS",
+   "Location_Address": "938 TEST ST",
+   "OBJECTID": 11,
+   "Owner_Contact_Address": "3365 TEST ST",
+   "Owner_Contact_City": "AUGUSTA",
+   "Owner_Contact_Name": "TESTOWNER 75A820",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44607-0053",
+   "PIN": "010000015000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 105080,
+   "Appraised_Land_100": 12980,
+   "Appraised_Total_100": 118060,
+   "Land_Use_Code": 510,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING",
+   "Location_Address": "1025 TEST ST",
+   "OBJECTID": 12,
+   "Owner_Contact_Address": "1459 TEST ST",
+   "Owner_Contact_City": "AUGUSTA",
+   "Owner_Contact_Name": "TESTOWNER C8D967",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44607-0144",
+   "PIN": "010000016000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 7130,
+   "Appraised_Land_100": 82400,
+   "Appraised_Total_100": 89530,
+   "Land_Use_Code": 101,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM",
+   "Location_Address": "2353 TEST ST",
+   "OBJECTID": 13,
+   "Owner_Contact_Address": "5987 TEST ST",
+   "Owner_Contact_City": "FOREST GROVE",
+   "Owner_Contact_Name": "TESTOWNER 559306",
+   "Owner_Contact_State": "OR",
+   "Owner_Contact_ZipCode": "97116-3342",
+   "PIN": "010000017000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 112120,
+   "Appraised_Land_100": 9730,
+   "Appraised_Total_100": 121850,
+   "Land_Use_Code": 510,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING",
+   "Location_Address": "965 TEST ST",
+   "OBJECTID": 14,
+   "Owner_Contact_Address": "976 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 4EC2E1",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000019000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 7300,
+   "Appraised_Total_100": 7300,
+   "Land_Use_Code": 500,
+   "Land_Use_Name": "RESIDENTIAL VACANT LAND",
+   "Location_Address": "2710 TEST ST",
+   "OBJECTID": 15,
+   "Owner_Contact_Address": "976 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 4EC2E1",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000020000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 7300,
+   "Appraised_Total_100": 7300,
+   "Land_Use_Code": 500,
+   "Land_Use_Name": "RESIDENTIAL VACANT LAND",
+   "Location_Address": "2710 TEST ST",
+   "OBJECTID": 16,
+   "Owner_Contact_Address": "976 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 4EC2E1",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000021000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 7300,
+   "Appraised_Total_100": 7300,
+   "Land_Use_Code": 500,
+   "Land_Use_Name": "RESIDENTIAL VACANT LAND",
+   "Location_Address": "2710 TEST ST",
+   "OBJECTID": 17,
+   "Owner_Contact_Address": "976 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 4EC2E1",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000022000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 740,
+   "Appraised_Total_100": 740,
+   "Land_Use_Code": 500,
+   "Land_Use_Name": "RESIDENTIAL VACANT LAND",
+   "Location_Address": "2710 TEST ST",
+   "OBJECTID": 18,
+   "Owner_Contact_Address": "976 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 4EC2E1",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000023000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 3650,
+   "Appraised_Total_100": 3650,
+   "Land_Use_Code": 500,
+   "Land_Use_Name": "RESIDENTIAL VACANT LAND",
+   "Location_Address": "4206 TEST ST",
+   "OBJECTID": 19,
+   "Owner_Contact_Address": "976 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER 4EC2E1",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000024000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 167440,
+   "Appraised_Land_100": 125890,
+   "Appraised_Total_100": 293330,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "7105 TEST ST",
+   "OBJECTID": 20,
+   "Owner_Contact_Address": "5216 TEST ST",
+   "Owner_Contact_City": "CARROLLTON",
+   "Owner_Contact_Name": "TESTOWNER C07EEB",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44615",
+   "PIN": "010000025000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 139520,
+   "Appraised_Land_100": 41130,
+   "Appraised_Total_100": 180650,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "889 TEST ST",
+   "OBJECTID": 21,
+   "Owner_Contact_Address": "6016 TEST ST",
+   "Owner_Contact_City": "EAST CANTON",
+   "Owner_Contact_Name": "TESTOWNER 1D6864",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44730",
+   "PIN": "010000026000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 100330,
+   "Appraised_Land_100": 97490,
+   "Appraised_Total_100": 197820,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "2415 TEST ST",
+   "OBJECTID": 22,
+   "Owner_Contact_Address": "3359 TEST ST",
+   "Owner_Contact_City": "AKRON",
+   "Owner_Contact_Name": "TESTOWNER 28D516",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44333-3912",
+   "PIN": "010000026001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 276710,
+   "Appraised_Land_100": 66690,
+   "Appraised_Total_100": 343400,
+   "Land_Use_Code": 511,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Location_Address": "5041 TEST ST",
+   "OBJECTID": 23,
+   "Owner_Contact_Address": "4406 TEST ST",
+   "Owner_Contact_City": "MINERVA",
+   "Owner_Contact_Name": "TESTOWNER 4106EF",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44657-9725",
+   "PIN": "010000026002",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 25010,
+   "Appraised_Total_100": 25010,
+   "Land_Use_Code": 100,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND",
+   "Location_Address": "1172 TEST ST",
+   "OBJECTID": 24,
+   "Owner_Contact_Address": "5745 TEST ST",
+   "Owner_Contact_City": "MINERVA",
+   "Owner_Contact_Name": "TESTOWNER E833BD",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44657-9725",
+   "PIN": "010000026003",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 114540,
+   "Appraised_Land_100": 50630,
+   "Appraised_Total_100": 165170,
+   "Land_Use_Code": 511,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING - UNPLATTED 0 - 9.99 ACRES",
+   "Location_Address": "6834 TEST ST",
+   "OBJECTID": 25,
+   "Owner_Contact_Address": "5984 TEST ST",
+   "Owner_Contact_City": "MINERVA",
+   "Owner_Contact_Name": "TESTOWNER E2A208",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "44657",
+   "PIN": "010000026004",
+   "Tax_Year": 2025
+  }
+ ],
+ "layer": "https://services8.arcgis.com/dZSJY7MSQPhysZUz/arcgis/rest/services/Carroll_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.0230353,
+    40.6538139
+   ]
+  },
+  {
+   "centroid": [
+    -81.0730238,
+    40.6497403
+   ]
+  },
+  {
+   "centroid": [
+    -81.0748859,
+    40.6526625
+   ]
+  },
+  {
+   "centroid": [
+    -81.0330879,
+    40.6590876
+   ]
+  },
+  {
+   "centroid": [
+    -81.0361876,
+    40.6577691
+   ]
+  },
+  {
+   "centroid": [
+    -81.0591007,
+    40.6560179
+   ]
+  },
+  {
+   "centroid": [
+    -81.0215991,
+    40.6864057
+   ]
+  },
+  {
+   "centroid": [
+    -81.0226197,
+    40.6876568
+   ]
+  },
+  {
+   "centroid": [
+    -81.060547,
+    40.6905927
+   ]
+  },
+  {
+   "centroid": [
+    -81.0625,
+    40.6900368
+   ]
+  },
+  {
+   "centroid": [
+    -81.0213624,
+    40.6863332
+   ]
+  },
+  {
+   "centroid": [
+    -81.0174594,
+    40.6855974
+   ]
+  },
+  {
+   "centroid": [
+    -81.0139865,
+    40.6983769
+   ]
+  },
+  {
+   "centroid": [
+    -81.0166669,
+    40.6855703
+   ]
+  },
+  {
+   "centroid": [
+    -81.0164507,
+    40.6855629
+   ]
+  },
+  {
+   "centroid": [
+    -81.0162346,
+    40.6855556
+   ]
+  },
+  {
+   "centroid": [
+    -81.0160248,
+    40.6855603
+   ]
+  },
+  {
+   "centroid": [
+    -81.0158802,
+    40.68569
+   ]
+  },
+  {
+   "centroid": [
+    -81.016829,
+    40.6855758
+   ]
+  },
+  {
+   "centroid": [
+    -81.0672105,
+    40.6559383
+   ]
+  },
+  {
+   "centroid": [
+    -81.0738945,
+    40.6570902
+   ]
+  },
+  {
+   "centroid": [
+    -81.0779338,
+    40.6607213
+   ]
+  },
+  {
+   "centroid": [
+    -81.0801897,
+    40.657577
+   ]
+  },
+  {
+   "centroid": [
+    -81.0792951,
+    40.6556509
+   ]
+  },
+  {
+   "centroid": [
+    -81.0686092,
+    40.6605372
+   ]
+  }
+ ],
+ "where": "(Tax_Year IS NOT NULL) AND (1=1)"
+}

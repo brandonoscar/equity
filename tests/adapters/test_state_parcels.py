@@ -967,3 +967,34 @@ def test_deed_book_without_deed_date_stays_on_owner_rows_only(tmp_path: Path) ->
 def test_deed_date_and_type_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(StateConfigError, match=message):
         load_config(_cfg(tmp_path, **over))
+
+
+def test_line_city_state_zip_forms_split_an_address_without_commas(tmp_path: Path) -> None:
+    from equity.adapters.state_parcels import parse_line_city_state_zip as split
+
+    assert split("748 GEORGE ST BELPRE OH 45714") == ("748 GEORGE ST", "BELPRE", "OH", "45714")
+    assert split("12 ELM RD NEW MADISON OH 45346-1234") == ("12 ELM RD", "NEW MADISON", "OH",
+                                                            "45346")  # fmt: skip
+    # No street suffix: the state and ZIP are certain, the city is not, so it stays on the line.
+    assert split("PO BOX 7 BELPRE OH 45714") == ("PO BOX 7 BELPRE", None, "OH", "45714")
+    assert split("748 GEORGE ST") == ("748 GEORGE ST", None, None, None)
+    fields = {"parcel_id": "PID", "mail_full": "MF", "situs_full": "SF"}
+    form = "line_city_state_zip"
+    a = {"MF": "9 OAK ST ERIE PA 16501", "SF": "748 GEORGE ST BELPRE OH 45714"}
+    county = {"constant": "001"}
+    with_form = adapter_for(load_config(_cfg(tmp_path, fields=fields, situs_form=form,
+                                             mail_form=form, county=county)))()  # fmt: skip
+    mail, situs = with_form._address(a), with_form._situs(a)
+    assert mail is not None
+    assert (mail["city"], mail["state"], mail["zip5"]) == ("ERIE", "PA", "16501")
+    assert situs is not None and situs["zip5"] == "45714"
+    plain = adapter_for(load_config(_cfg(tmp_path, fields=fields, county=county)))()
+    assert plain._address(a)["zip5"] is None  # opt-in only
+
+
+def test_undashed_parcel_id_equals_the_plain_form(tmp_path: Path) -> None:
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": {"undashed": "PIN"}, "owner1": "OWN"}))
+    adapter = adapter_for(cfg)()
+    assert "PIN" in cfg.source_fields
+    assert adapter._get({"PIN": "05-00184.000"}, "parcel_id") == "0500184000"
+    assert adapter._get({"PIN": " - "}, "parcel_id") is None

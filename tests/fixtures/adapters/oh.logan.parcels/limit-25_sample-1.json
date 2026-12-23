@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 1440,
+   "Appraised": 1440,
+   "FID": 1,
+   "Land_Use_C": 501,
+   "Land_Use_N": "RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
+   "Location_A": "TESTOWNER 081D4A",
+   "Owner_Co_1": "TESTOWNER EE6EF9",
+   "Owner_Co_2": "FORT MYERS",
+   "Owner_Co_3": "FL",
+   "Owner_Co_4": "33919-8229",
+   "Owner_Cont": "TESTOWNER 1131B0",
+   "PIN": "360071301002000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 35360,
+   "Appraise_2": 57600,
+   "Appraised": 22240,
+   "FID": 2,
+   "Land_Use_C": 560,
+   "Land_Use_N": "HOUSE TRAILERS OR MOBILE HOMES AFFIXED TO REAL ESTATE",
+   "Location_A": "TESTOWNER 1866F6",
+   "Owner_Co_1": "TESTOWNER 959A44",
+   "Owner_Co_2": "BELLE CENTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43310-9758",
+   "Owner_Cont": "TESTOWNER 3219D8",
+   "PIN": "360071301008000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 174160,
+   "Appraise_2": 196030,
+   "Appraised": 21870,
+   "FID": 3,
+   "Land_Use_C": 510,
+   "Land_Use_N": "SINGLE FAMILY DWELLING",
+   "Location_A": "TESTOWNER 8176E5",
+   "Owner_Co_1": "TESTOWNER AA715D",
+   "Owner_Co_2": "BELLE CENTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43310-9758",
+   "Owner_Cont": "TESTOWNER 4FA80D",
+   "PIN": "360071301007000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 135410,
+   "Appraise_2": 157470,
+   "Appraised": 22060,
+   "FID": 4,
+   "Land_Use_C": 510,
+   "Land_Use_N": "SINGLE FAMILY DWELLING",
+   "Location_A": "TESTOWNER 6DDBFE",
+   "Owner_Co_1": "TESTOWNER B0B483",
+   "Owner_Co_2": "BELLE CENTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43310-9758",
+   "Owner_Cont": "TESTOWNER 98C4A7",
+   "PIN": "360071301006000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 177440,
+   "Appraise_2": 199500,
+   "Appraised": 22060,
+   "FID": 5,
+   "Land_Use_C": 510,
+   "Land_Use_N": "SINGLE FAMILY DWELLING",
+   "Location_A": "TESTOWNER 41F7B8",
+   "Owner_Co_1": "TESTOWNER E3AC4B",
+   "Owner_Co_2": "BELLE CENTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43310-9758",
+   "Owner_Cont": "TESTOWNER E55620",
+   "PIN": "360071301005000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 147420,
+   "Appraise_2": 167780,
+   "Appraised": 20360,
+   "FID": 6,
+   "Land_Use_C": 510,
+   "Land_Use_N": "SINGLE FAMILY DWELLING",
+   "Location_A": "TESTOWNER 1890DC",
+   "Owner_Co_1": "TESTOWNER 5D0040",
+   "Owner_Co_2": "BELLE CENTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43310-9758",
+   "Owner_Cont": "TESTOWNER B56ED8",
+   "PIN": "360071301004000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 122500,
+   "Appraise_2": 173320,
+   "Appraised": 50820,
+   "FID": 7,
+   "Land_Use_C": 454,
+   "Land_Use_N": "AUTOMOBILE CAR SALES AND SERVICES",
+   "Location_A": "TESTOWNER 695D63",
+   "Owner_Co_1": "TESTOWNER 856D26",
+   "Owner_Co_2": "MINSTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "45865-9404",
+   "Owner_Cont": "TESTOWNER B85EB5",
+   "PIN": "360071301003000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 613760,
+   "Appraised": 613760,
+   "FID": 8,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER C14F18",
+   "Owner_Co_1": "TESTOWNER 46736D",
+   "Owner_Co_2": "BELLE CENTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43310-9335",
+   "Owner_Cont": "TESTOWNER F90506",
+   "PIN": "360070000004000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 217000,
+   "Appraised": 217000,
+   "FID": 9,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 081D4A",
+   "Owner_Co_1": "TESTOWNER BA8537",
+   "Owner_Co_2": "BELLE CENTER",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43310-9559",
+   "Owner_Cont": "TESTOWNER B707E5",
+   "PIN": "360070000014000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 134490,
+   "Appraised": 134490,
+   "FID": 10,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 081D4A",
+   "Owner_Co_1": "TESTOWNER 62F7E3",
+   "Owner_Co_2": "BELLEFONTAINE",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43311-1455",
+   "Owner_Cont": "TESTOWNER 1131B0",
+   "PIN": "360060000019000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 967290,
+   "Appraised": 967290,
+   "FID": 11,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 40624E",
+   "Owner_Co_1": "TESTOWNER B8EA45",
+   "Owner_Co_2": "WEST MANSFIELD",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43358-9546",
+   "Owner_Cont": "TESTOWNER 9BF95A",
+   "PIN": "040690000020000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 4000,
+   "Appraised": 4000,
+   "FID": 12,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 187BE3",
+   "Owner_Co_1": "TESTOWNER B8EA45",
+   "Owner_Co_2": "WEST MANSFIELD",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43358-9546",
+   "Owner_Cont": "TESTOWNER 9BF95A",
+   "PIN": "040690000020001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 2270,
+   "Appraise_2": 324650,
+   "Appraised": 322380,
+   "FID": 13,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER D98C01",
+   "Owner_Co_1": "TESTOWNER A880DC",
+   "Owner_Co_2": "MARYSVILLE",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43040-1023",
+   "Owner_Cont": "TESTOWNER 154F53",
+   "PIN": "321110000003000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 18720,
+   "Appraised": 18720,
+   "FID": 14,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER D98C01",
+   "Owner_Co_1": "TESTOWNER A880DC",
+   "Owner_Co_2": "MARYSVILLE",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43040-1023",
+   "Owner_Cont": "TESTOWNER 9C77E8",
+   "PIN": "321110000006000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 54580,
+   "Appraise_2": 71470,
+   "Appraised": 16890,
+   "FID": 15,
+   "Land_Use_C": 199,
+   "Land_Use_N": "OTHER AGRICULTURAL USE \"QUALIFIED FOR CURRENT USE VALUE\"",
+   "Location_A": "TESTOWNER C87749",
+   "Owner_Co_1": "TESTOWNER A880DC",
+   "Owner_Co_2": "MARYSVILLE",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43040-1023",
+   "Owner_Cont": "TESTOWNER 5AA478",
+   "PIN": "321110000006001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 451720,
+   "Appraise_2": 865920,
+   "Appraised": 414200,
+   "FID": 16,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 76C987",
+   "Owner_Co_1": "TESTOWNER 0DC4F7",
+   "Owner_Co_2": "EAST LIBERTY",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43319-9401",
+   "Owner_Cont": "TESTOWNER 75D809",
+   "PIN": "321110000005000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 692000,
+   "Appraised": 692000,
+   "FID": 17,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER D98C01",
+   "Owner_Co_1": "TESTOWNER 0DC4F7",
+   "Owner_Co_2": "EAST LIBERTY",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43319-9401",
+   "Owner_Cont": "TESTOWNER 75D809",
+   "PIN": "321110000004000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 232720,
+   "Appraised": 232720,
+   "FID": 18,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER D98C01",
+   "Owner_Co_1": "TESTOWNER F4C985",
+   "Owner_Co_2": "EAST LIBERTY",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43319-9403",
+   "Owner_Cont": "TESTOWNER 3E6F1A",
+   "PIN": "320960000058000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 70140,
+   "Appraised": 70140,
+   "FID": 19,
+   "Land_Use_C": 502,
+   "Land_Use_N": "RESIDENTIAL VACANT LAND - UNPLATTED 10 - 19.99 ACRES",
+   "Location_A": "TESTOWNER D98C01",
+   "Owner_Co_1": "TESTOWNER D2B07F",
+   "Owner_Co_2": "RUSHSYLVANIA",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43347-0096",
+   "Owner_Cont": "TESTOWNER D125B8",
+   "PIN": "320960000058002",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 1100,
+   "Appraised": 1100,
+   "FID": 20,
+   "Land_Use_C": 501,
+   "Land_Use_N": "RESIDENTIAL VACANT LAND - UNPLATTED 0 - 9.99 ACRES",
+   "Location_A": "TESTOWNER D98C01",
+   "Owner_Co_1": "TESTOWNER D2B07F",
+   "Owner_Co_2": "RUSHSYLVANIA",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43347-0096",
+   "Owner_Cont": "TESTOWNER D125B8",
+   "PIN": "320960000057001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 114000,
+   "Appraised": 114000,
+   "FID": 21,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER D98C01",
+   "Owner_Co_1": "TESTOWNER F4C985",
+   "Owner_Co_2": "EAST LIBERTY",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43319-9403",
+   "Owner_Cont": "TESTOWNER 3E6F1A",
+   "PIN": "320960000057000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 9710,
+   "Appraise_2": 825720,
+   "Appraised": 816010,
+   "FID": 22,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 2938CC",
+   "Owner_Co_1": "TESTOWNER 616F2D",
+   "Owner_Co_2": "DUBLIN",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43016-3271",
+   "Owner_Cont": "TESTOWNER 78681B LLC",
+   "PIN": "320960000056000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 67760,
+   "Appraised": 67760,
+   "FID": 23,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 4EA6FF",
+   "Owner_Co_1": "TESTOWNER 04FB8A",
+   "Owner_Co_2": "LEWISTOWN",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43333-9726",
+   "Owner_Cont": "TESTOWNER C38818",
+   "PIN": "320830000056000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 290000,
+   "Appraised": 290000,
+   "FID": 24,
+   "Land_Use_C": 101,
+   "Land_Use_N": "CASH-GRAIN OR GENERAL FARM",
+   "Location_A": "TESTOWNER 52DEF4",
+   "Owner_Co_1": "TESTOWNER 04FB8A",
+   "Owner_Co_2": "LEWISTOWN",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43333-9726",
+   "Owner_Cont": "TESTOWNER C38818",
+   "PIN": "320830000055000",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraise_1": 0,
+   "Appraise_2": 30230,
+   "Appraised": 30230,
+   "FID": 25,
+   "Land_Use_C": 499,
+   "Land_Use_N": "OTHER COMMERCIAL STRUCTURES",
+   "Location_A": "TESTOWNER 39D336",
+   "Owner_Co_1": "TESTOWNER 202BFE",
+   "Owner_Co_2": "BELLEFONTAINE",
+   "Owner_Co_3": "OH",
+   "Owner_Co_4": "43311-1646",
+   "Owner_Cont": "TESTOWNER FBA778",
+   "PIN": "150912009011000",
+   "Tax_Year": 2025
+  }
+ ],
+ "layer": "https://services7.arcgis.com/GDh5B8c0QIrErtao/arcgis/rest/services/Logan_County_Parcels/FeatureServer/60",
+ "shapes": [
+  {
+   "centroid": [
+    -83.8282056,
+    40.518973
+   ]
+  },
+  {
+   "centroid": [
+    -83.829489,
+    40.5185786
+   ]
+  },
+  {
+   "centroid": [
+    -83.8290174,
+    40.5186432
+   ]
+  },
+  {
+   "centroid": [
+    -83.8285547,
+    40.5186839
+   ]
+  },
+  {
+   "centroid": [
+    -83.8280905,
+    40.5187267
+   ]
+  },
+  {
+   "centroid": [
+    -83.8276447,
+    40.5187678
+   ]
+  },
+  {
+   "centroid": [
+    -83.8269531,
+    40.5187793
+   ]
+  },
+  {
+   "centroid": [
+    -83.8305087,
+    40.5214554
+   ]
+  },
+  {
+   "centroid": [
+    -83.8270685,
+    40.5126032
+   ]
+  },
+  {
+   "centroid": [
+    -83.8314657,
+    40.5168265
+   ]
+  },
+  {
+   "centroid": [
+    -83.5621828,
+    40.4117729
+   ]
+  },
+  {
+   "centroid": [
+    -83.5611721,
+    40.4081568
+   ]
+  },
+  {
+   "centroid": [
+    -83.5944732,
+    40.3469887
+   ]
+  },
+  {
+   "centroid": [
+    -83.588987,
+    40.3473435
+   ]
+  },
+  {
+   "centroid": [
+    -83.5875961,
+    40.3480873
+   ]
+  },
+  {
+   "centroid": [
+    -83.5865712,
+    40.3456167
+   ]
+  },
+  {
+   "centroid": [
+    -83.5923134,
+    40.3426854
+   ]
+  },
+  {
+   "centroid": [
+    -83.5893884,
+    40.3490257
+   ]
+  },
+  {
+   "centroid": [
+    -83.5912984,
+    40.3509531
+   ]
+  },
+  {
+   "centroid": [
+    -83.5929572,
+    40.3499275
+   ]
+  },
+  {
+   "centroid": [
+    -83.5933413,
+    40.3490099
+   ]
+  },
+  {
+   "centroid": [
+    -83.597448,
+    40.3514085
+   ]
+  },
+  {
+   "centroid": [
+    -83.5662001,
+    40.373701
+   ]
+  },
+  {
+   "centroid": [
+    -83.5648938,
+    40.3759832
+   ]
+  },
+  {
+   "centroid": [
+    -83.7643441,
+    40.3490052
+   ]
+  }
+ ],
+ "where": "(Tax_Year > 0) AND (1=1)"
+}

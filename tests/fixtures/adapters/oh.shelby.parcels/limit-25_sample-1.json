@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 117740,
+   "Appraised_Total_100": 117740,
+   "Land_Use_Code": 400,
+   "Land_Use_Name": "COMMERCIAL - VACANT LAND",
+   "Location_Address": "2396 TEST ST",
+   "OBJECTID": 10,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131100001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 47410,
+   "Appraised_Total_100": 47410,
+   "Land_Use_Code": 400,
+   "Land_Use_Name": "COMMERCIAL - VACANT LAND",
+   "Location_Address": "2396 TEST ST",
+   "OBJECTID": 11,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131100002",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 3481730,
+   "Appraised_Land_100": 48140,
+   "Appraised_Total_100": 3529870,
+   "Land_Use_Code": 419,
+   "Land_Use_Name": "OTHER COMMERCIAL HOUSING",
+   "Location_Address": "6980 TEST ST",
+   "OBJECTID": 12,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131100003",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 5015800,
+   "Appraised_Land_100": 137290,
+   "Appraised_Total_100": 5153090,
+   "Land_Use_Code": 480,
+   "Land_Use_Name": "COMMERCIAL WAREHOUSES",
+   "Location_Address": "789 TEST ST",
+   "OBJECTID": 13,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131100004",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 335900,
+   "Appraised_Total_100": 335900,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "5570 TEST ST",
+   "OBJECTID": 14,
+   "Owner_Contact_Address": "6443 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 114B73",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9705",
+   "Parcel_Number_U": "560131100005",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 3306060,
+   "Appraised_Land_100": 417650,
+   "Appraised_Total_100": 3723710,
+   "Land_Use_Code": 499,
+   "Land_Use_Name": "OTHER COMMERCIAL STRUCTURES",
+   "Location_Address": "537 TEST ST",
+   "OBJECTID": 15,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131100006",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 163350,
+   "Appraised_Total_100": 163350,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "5570 TEST ST",
+   "OBJECTID": 16,
+   "Owner_Contact_Address": "6443 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 114B73",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9705",
+   "Parcel_Number_U": "560131200001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 25640,
+   "Appraised_Land_100": 159330,
+   "Appraised_Total_100": 184970,
+   "Land_Use_Code": 199,
+   "Land_Use_Name": "OTHER AGRICULTURAL USE \"QUALIFIED FOR CURRENT USE VALUE\"",
+   "Location_Address": "123 TEST ST",
+   "OBJECTID": 17,
+   "Owner_Contact_Address": "3463 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 0EC8CA",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9533",
+   "Parcel_Number_U": "560131200003",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 49410,
+   "Appraised_Total_100": 49410,
+   "Land_Use_Code": 400,
+   "Land_Use_Name": "COMMERCIAL - VACANT LAND",
+   "Location_Address": "123 TEST ST",
+   "OBJECTID": 18,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131200004",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 133620,
+   "Appraised_Land_100": 22720,
+   "Appraised_Total_100": 156340,
+   "Land_Use_Code": 510,
+   "Land_Use_Name": "SINGLE FAMILY DWELLING",
+   "Location_Address": "8945 TEST ST",
+   "OBJECTID": 19,
+   "Owner_Contact_Address": "3463 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 7C9214",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9533",
+   "Parcel_Number_U": "560131200005",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 200360,
+   "Appraised_Total_100": 200360,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "123 TEST ST",
+   "OBJECTID": 20,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131200006",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 264780,
+   "Appraised_Land_100": 560130,
+   "Appraised_Total_100": 824910,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "2248 TEST ST",
+   "OBJECTID": 21,
+   "Owner_Contact_Address": "3463 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 388C2D",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9533",
+   "Parcel_Number_U": "560131200007",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 175180,
+   "Appraised_Land_100": 130120,
+   "Appraised_Total_100": 305300,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "3576 TEST ST",
+   "OBJECTID": 22,
+   "Owner_Contact_Address": "4635 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 3D47F8",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871",
+   "Parcel_Number_U": "560131200008",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 324570,
+   "Appraised_Land_100": 59290,
+   "Appraised_Total_100": 383860,
+   "Land_Use_Code": 499,
+   "Land_Use_Name": "OTHER COMMERCIAL STRUCTURES",
+   "Location_Address": "8106 TEST ST",
+   "OBJECTID": 23,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131300001",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 5126890,
+   "Appraised_Land_100": 19360,
+   "Appraised_Total_100": 5146250,
+   "Land_Use_Code": 499,
+   "Land_Use_Name": "OTHER COMMERCIAL STRUCTURES",
+   "Location_Address": "123 TEST ST",
+   "OBJECTID": 24,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131300002",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 16170,
+   "Appraised_Total_100": 16170,
+   "Land_Use_Code": 400,
+   "Land_Use_Name": "COMMERCIAL - VACANT LAND",
+   "Location_Address": "2396 TEST ST",
+   "OBJECTID": 25,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131300003",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 104750,
+   "Appraised_Total_100": 104750,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "2396 TEST ST",
+   "OBJECTID": 26,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131300004",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 322000,
+   "Appraised_Land_100": 44330,
+   "Appraised_Total_100": 366330,
+   "Land_Use_Code": 499,
+   "Land_Use_Name": "OTHER COMMERCIAL STRUCTURES",
+   "Location_Address": "4941 TEST ST",
+   "OBJECTID": 27,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131300005",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 537100,
+   "Appraised_Land_100": 109530,
+   "Appraised_Total_100": 646630,
+   "Land_Use_Code": 499,
+   "Land_Use_Name": "OTHER COMMERCIAL STRUCTURES",
+   "Location_Address": "123 TEST ST",
+   "OBJECTID": 28,
+   "Owner_Contact_Address": "3915 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 976A8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-0328",
+   "Parcel_Number_U": "560131300006",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 195630,
+   "Appraised_Total_100": 195630,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "2396 TEST ST",
+   "OBJECTID": 29,
+   "Owner_Contact_Address": "783 TEST ST",
+   "Owner_Contact_City": "NEW BREMEN",
+   "Owner_Contact_Name": "TESTOWNER EC48BA",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45869-9607",
+   "Parcel_Number_U": "560131300007",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 205220,
+   "Appraised_Total_100": 205220,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "5505 TEST ST",
+   "OBJECTID": 30,
+   "Owner_Contact_Address": "783 TEST ST",
+   "Owner_Contact_City": "NEW BREMEN",
+   "Owner_Contact_Name": "TESTOWNER EC48BA",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45869-9607",
+   "Parcel_Number_U": "560131300008",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 384870,
+   "Appraised_Total_100": 384870,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "123 TEST ST",
+   "OBJECTID": 31,
+   "Owner_Contact_Address": "2099 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER D33DA1 LLC",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9550",
+   "Parcel_Number_U": "560131300009",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 185460,
+   "Appraised_Land_100": 410670,
+   "Appraised_Total_100": 596130,
+   "Land_Use_Code": 111,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "3099 TEST ST",
+   "OBJECTID": 32,
+   "Owner_Contact_Address": "4160 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER 59ED8B",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871",
+   "Parcel_Number_U": "560131300010",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 174030,
+   "Appraised_Land_100": 57420,
+   "Appraised_Total_100": 231450,
+   "Land_Use_Code": 101,
+   "Land_Use_Name": "CASH-GRAIN OR GENERAL FARM",
+   "Location_Address": "2770 TEST ST",
+   "OBJECTID": 33,
+   "Owner_Contact_Address": "2099 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER E9B22C",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9550",
+   "Parcel_Number_U": "560131300012",
+   "Tax_Year": 2025
+  },
+  {
+   "Appraised_Improvement_100": 0,
+   "Appraised_Land_100": 258240,
+   "Appraised_Total_100": 258240,
+   "Land_Use_Code": 110,
+   "Land_Use_Name": "AGRICULTURAL VACANT LAND \"QUALIFIED FOR CURRENT AGRICULTURAL USE VALUE\"",
+   "Location_Address": "123 TEST ST",
+   "OBJECTID": 34,
+   "Owner_Contact_Address": "2099 TEST ST",
+   "Owner_Contact_City": "NEW KNOXVILLE",
+   "Owner_Contact_Name": "TESTOWNER D33DA1 LLC",
+   "Owner_Contact_State": "OH",
+   "Owner_Contact_ZipCode": "45871-9550",
+   "Parcel_Number_U": "560131400001",
+   "Tax_Year": 2025
+  }
+ ],
+ "layer": "https://services6.arcgis.com/fzPZZJiNVtryYcsC/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.3359218,
+    40.4792395
+   ]
+  },
+  {
+   "centroid": [
+    -84.3359288,
+    40.476917
+   ]
+  },
+  {
+   "centroid": [
+    -84.3359317,
+    40.4759885
+   ]
+  },
+  {
+   "centroid": [
+    -84.3359359,
+    40.474596
+   ]
+  },
+  {
+   "centroid": [
+    -84.3298026,
+    40.479234
+   ]
+  },
+  {
+   "centroid": [
+    -84.329613,
+    40.4755802
+   ]
+  },
+  {
+   "centroid": [
+    -84.3242502,
+    40.47889
+   ]
+  },
+  {
+   "centroid": [
+    -84.3195746,
+    40.4749659
+   ]
+  },
+  {
+   "centroid": [
+    -84.3240104,
+    40.4756426
+   ]
+  },
+  {
+   "centroid": [
+    -84.3192471,
+    40.4740613
+   ]
+  },
+  {
+   "centroid": [
+    -84.3240104,
+    40.4756426
+   ]
+  },
+  {
+   "centroid": [
+    -84.3194406,
+    40.4785673
+   ]
+  },
+  {
+   "centroid": [
+    -84.3257372,
+    40.4801816
+   ]
+  },
+  {
+   "centroid": [
+    -84.3375243,
+    40.4727878
+   ]
+  },
+  {
+   "centroid": [
+    -84.3354816,
+    40.4727098
+   ]
+  },
+  {
+   "centroid": [
+    -84.3375243,
+    40.4727878
+   ]
+  },
+  {
+   "centroid": [
+    -84.337521,
+    40.4709274
+   ]
+  },
+  {
+   "centroid": [
+    -84.3354816,
+    40.4727098
+   ]
+  },
+  {
+   "centroid": [
+    -84.3341821,
+    40.4717016
+   ]
+  },
+  {
+   "centroid": [
+    -84.335928,
+    40.4690199
+   ]
+  },
+  {
+   "centroid": [
+    -84.3359234,
+    40.4671621
+   ]
+  },
+  {
+   "centroid": [
+    -84.329711,
+    40.4717922
+   ]
+  },
+  {
+   "centroid": [
+    -84.3295683,
+    40.4681813
+   ]
+  },
+  {
+   "centroid": [
+    -84.3284464,
+    40.4727213
+   ]
+  },
+  {
+   "centroid": [
+    -84.3239904,
+    40.4717457
+   ]
+  }
+ ],
+ "where": "(Tax_Year IS NOT NULL) AND (1=1)"
+}

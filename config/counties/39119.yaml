@@ -1,0 +1,33 @@
+source_id: oh.muskingum.parcels
+state: OH
+# Muskingum County (OH) GIS parcels (57,710 rows on 2026-12-23, deeds up to December 2026, tax year 2025): owner and
+# address, site address, land use, appraised values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Parcel/FeatureServer/0
+filter: "TaxYear > 0"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "119"}
+fields:
+  parcel_id: {undashed: PARCELNUM}   # '53-50-21-03-000' -> '53502103000', the statewide layer's form
+  owner1: OwnerConta
+  mail_line1: OwnerCon_1
+  mail_city: OwnerCon_2
+  mail_state: OwnerCon_3
+  mail_zip: OwnerCon_4
+  situs_line1: LocationAd
+  land_use_code: LandUseCod
+  land_use_desc: LandUseNam
+  land_value: AppraisedL
+  bldg_value: AppraisedI
+  total_value: AppraisedT
+  tax_year: TaxYear
+value_basis: "AppraisedL / AppraisedI / AppraisedT = Auditor appraised (100%) land / improvement / total for the row's tax year (2025). The Taxable_* columns repeat them and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aad4c1fd3f5f408499a748b84d245180
+  summary: "Muskingum County GIS ArcGIS Online organization, item 'Parcel', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
