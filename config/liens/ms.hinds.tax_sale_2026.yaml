@@ -8,7 +8,7 @@ county_fips: "28049"   # Hinds County (Jackson, Clinton)
 # 2025, for the online sale of August 31, 2026. Unpaid Mississippi property tax is a lien on the
 # land; a senior lien, not a judgment. The notice does not say which parcels were paid before the
 # sale, sold, or redeemed since. Columns break words with a hyphen, so a rejoined name can lose a
-# hyphen of its own. The county's own spreadsheet is in a folder its robots.txt closes. One-off:
+# hyphen of its own; an entry the page break ran into another (two LOCATION labels) is left out. The county's own spreadsheet is in a folder its robots.txt closes. One-off:
 # next year's notice is a new set of files. Debt kind: tax_delinquency.
 api: pdf
 pdf_engine: pdfminer
@@ -29,7 +29,7 @@ pdf_blocks:
     tax_year: '[0-9]-[0-9A-Z-]+ ?/ ?(20[0-9]{2})'
     item: '/ ?20[0-9]{2} (?:- )?([0-9]+) ?(?:•|LOCATION)'
     location: 'LOCATION: ?0*([1-9][0-9]* [^•]+?) ?•'
-    total: 'TOTAL TAX & ?FEES ?\$ ?([0-9,]+\.[0-9]{2})'
+    total: '^(?!.*LOCATION:.*LOCATION:).*?TOTAL TAX & ?FEES ?\$ ?([0-9,]+\.[0-9]{2})'
   require: [parcel_id, tax_year, total]
 listed_on: list_on
 list_date: 2026-08-05   # the Tax Collector's date on the notice
