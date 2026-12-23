@@ -70,7 +70,7 @@ _PAY = re.compile(
     r"&(?:amp;)?PAY=\d{5}([A-Z]{3})(\d{9})(\d{9})\d{9}(.*?)(?=<tr\b|</table>)"
 )
 _DUE = re.compile(r"([\d,.]+) If paid by: (\d\d/\d\d/\d{4})")
-_NO_HALF = re.compile(r"Must pay Total Due|Lien Sale Pending")
+_NO_HALF = re.compile(r"Must pay Total Due|Lien Sale Pending|Suspended from Certification")
 _CITY = re.compile(r"(.*?),?\s+([A-Z]{2})\s+(\d{5})(?:[ -]?(\d{4}))?")
 
 Ticket = dict[str, str]
@@ -188,7 +188,8 @@ def ticket(
     """One ticket's row from its own page, or None when it is cancelled, not overdue or now the
     State Auditor's to collect. A page that takes no half (the full year must be paid, or the lien
     is about to be sold) keeps that wording as Due Status, and the halves are the payment list's;
-    without them, Overdue is the total the page asks for, or blank when it shows none."""
+    without them, Overdue is the total the page asks for, or blank when it shows none. A wording
+    not seen before is kept only when the payment list says what is owed."""
     number = _text(_cell(page, "Ticket Number"))
     if not number or number.split()[0].lstrip("0") != row["number"].lstrip("0"):
         raise WvSheriffError(f"asked for ticket {row['year']}-{row['number']}, got {number!r}")
@@ -199,8 +200,9 @@ def ticket(
     shown = [_text(_cell(page, k)) for k in ("First Half", "Second Half")]
     if any("Certified to State Auditor" in s for s in shown):
         return None
-    status = shown[0] if shown[0] == shown[1] and _NO_HALF.match(shown[0]) else ""
     dues = [_DUE.fullmatch(s) for s in shown]
+    worded = shown[0] == shown[1] not in ("", "none due") and dues == [None, None]
+    status = shown[0] if worded and (listed or _NO_HALF.match(shown[0])) else ""
     total = None
     if status:
         total = _DUE.fullmatch(_text(_cell(page, "Total Due")))

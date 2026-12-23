@@ -252,3 +252,12 @@ def test_a_ticket_that_takes_no_half_keeps_the_wording() -> None:
         _ticket(9, page_due=("Must pay Total Due",) * 2, total="490.46 If paid by: 12/31/2026"),
     ], cap=0))  # fmt: skip
     assert [(r["Overdue"], r["First Half Due"]) for r in alone] == [("", ""), ("490.46", "")]
+
+
+def test_a_new_wording_needs_an_amount_on_the_payment_list() -> None:
+    odd = _ticket(8, page_due=("Under Review",) * 2)
+    assert [(r["Due Status"], r["Overdue"]) for r in _export(Site([odd]))] == [
+        ("Under Review", "251.06")
+    ]
+    with pytest.raises(WvSheriffError, match="Under Review"):
+        _export(Site([odd], cap=0))
