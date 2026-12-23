@@ -36,7 +36,6 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
 | IL | `il.dekalb.parcel_sales` | DeKalb County | every sale | 2023 to 2026-09 | 3,518 | none | not read (`il.ptax.transfers` carries the same sales with names) |
-| IL | `il.whiteside.parcel_sales` | Whiteside County | every sale | 2023-11 to 2026-10 | 2,252 | none | not read (same reason) |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
 | IN | `in.st_joseph.transfer_history` | St. Joseph County | every transfer | per config | 473,210 | seller, buyer | `IN`, `IN-STJOSEPH` |
 | MA | `ma.statewide.last_sale` (new) | statewide (351 towns) | latest sale | all years | 2,183,537 with a price | none | `MA` |
