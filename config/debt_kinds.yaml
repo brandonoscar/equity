@@ -600,6 +600,7 @@ sources:
   pa.allegheny.sheriff_sales: foreclosure
   pa.lehigh.sheriff_sales: foreclosure
   pa.montgomery.sheriff_sales: foreclosure
+  pa.northampton.sheriff_sales: foreclosure
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency
   wa.king.tax_foreclosure_parcels: tax_delinquency
@@ -609,6 +610,9 @@ sources:
   pa.pittsburgh.pli_violation_citations: housing_court_case
   pa.pike.judicial_sale: tax_delinquency
   pa.carbon.judicial_sale: tax_delinquency
+  pa.carbon.repository_parcels: tax_delinquency
+  pa.lycoming.judicial_sale: tax_delinquency
+  wv.sao.certified_lands: tax_delinquency
   # Bexar County Clerk foreclosure notices; King County unpaid real-property tax receivables
   tx.bexar.mortgage_foreclosures: foreclosure
   tx.bexar.tax_foreclosures: tax_delinquency

@@ -1,0 +1,88 @@
+{
+ "rows": [
+  {
+   "case_number": "K23L-06-001",
+   "county": "Kent",
+   "held_amount": "20,542.80",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER 032FF3 LLC",
+   "sale_address": "8516 TEST ST",
+   "sale_date": "2024-04-04"
+  },
+  {
+   "case_number": "K24L-01-034",
+   "county": "Kent",
+   "held_amount": "16,694.41",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER 9C32CC LLC",
+   "sale_address": "8692 TEST ST",
+   "sale_date": "2024-11-07"
+  },
+  {
+   "case_number": "K98T-07-006",
+   "county": "Kent",
+   "held_amount": "4.65",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER 206155",
+   "sale_address": "8644 TEST ST",
+   "sale_date": "2005-01-25"
+  },
+  {
+   "case_number": "K19J-01202",
+   "county": "Kent",
+   "held_amount": "1,739.67",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER 898399",
+   "sale_address": "1355 TEST ST",
+   "sale_date": "2019-07-30"
+  },
+  {
+   "case_number": "K26J-00732",
+   "county": "Kent",
+   "held_amount": "18,849.51",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER EC7FCF",
+   "sale_address": "5126 TEST ST",
+   "sale_date": "2026-07-28"
+  },
+  {
+   "case_number": "K17L-03-007",
+   "county": "Kent",
+   "held_amount": "619.96",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER 4B62A0",
+   "sale_address": "1386 TEST ST",
+   "sale_date": "2018-04-05"
+  },
+  {
+   "case_number": "K15J-00072",
+   "county": "Kent",
+   "held_amount": "4,412.88",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER 767A0D LLC",
+   "sale_address": "4654 TEST ST",
+   "sale_date": "2015-04-28"
+  },
+  {
+   "case_number": "K16J-01609",
+   "county": "Kent",
+   "held_amount": "1,894.46",
+   "listing_url": "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+   "owner": "TESTOWNER 3F90BB LLC",
+   "sale_address": "1253 TEST ST",
+   "sale_date": "2017-01-31"
+  }
+ ],
+ "site": "kent",
+ "urls": [
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_c_d1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_e_f1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_g_i1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_j_k1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_l_m1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_n_p1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_q_t1.aspx",
+  "https://courts.delaware.gov/superior/rightfulowner/kent_sale_u_z1.aspx"
+ ]
+}

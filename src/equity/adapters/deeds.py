@@ -16,6 +16,9 @@ equity.adapters.liens) plus:
                     mmddyyyy     '05222023', eight digits (Baltimore City's SALEDATE)
                     dd-mon-yyyy  '22-DEC-1999' (York County PA's SALEDT)
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
+  date_parts      {new field: [year field, month field, day field]}: a sale date published as
+                  three numbers (Somerset County PA), made one ISO date; parts that are not a
+                  date (0 / 0 / 0) give none. Such a source is read whole (partition oid or none)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
@@ -143,6 +146,10 @@ class DeedAdapter(LienAdapter):
             value = row.get(field)
             out[field] = (ymd_date(value) if fmt == "ymd" else mdy_date(value) if fmt == "mdy"
                           else text_date(value, fmt))  # fmt: skip
+        for field, parts in (self.config.get("date_parts") or {}).items():
+            year, month, day = (str(row.get(p) or "0").strip() for p in parts)
+            ok = year.isdigit() and month.isdigit() and day.isdigit()
+            out[field] = _iso(year, int(month), day) if ok else None
         for field, spec in (self.config.get("rewrite") or {}).items():
             value = row.get(field)
             if value is not None:

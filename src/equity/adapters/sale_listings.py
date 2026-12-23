@@ -1010,6 +1010,25 @@ def label_tables(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+def rightful_owner(content: bytes) -> list[dict[str, Any]]:
+    """Delaware Superior Court 'Project Rightful Owner' (courts.delaware.gov): sheriff's sale
+    money held for former owners, one table row each: last and first name (or one business name
+    across both columns), sale property, court-held amount, sale date, case number."""
+    out: list[dict[str, Any]] = []
+    for body in re.findall(r"<tr[^>]*>(.*?)</tr>", content.decode("utf-8", "replace"), re.S):
+        cells = re.findall(r"<td([^>]*)>(.*?)</td>", body, re.S)
+        text = [_clean(html.unescape(re.sub(r"<[^>]+>", " ", c))) for _, c in cells]
+        if len(cells) == 5 and 'colspan="2"' in cells[0][0]:
+            text.insert(1, "")  # a business name fills both name columns
+        if len(text) != 6 or first_date(text[4]) is None:
+            continue  # the header and the letter headings
+        last, first, address, amount, sold, case = text
+        out.append({"owner": f"{last}, {first}" if first else last, "case_number": case,
+                    "sale_address": None if address in ("", "N/A") else address,
+                    "held_amount": amount, "sale_date": first_date(sold)})  # fmt: skip
+    return out
+
+
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okcounties": okcounties,
     "county_sales": county_sales,
@@ -1018,5 +1037,6 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "accordion": accordion,
     "wp_listings": wp_listings,
     "label_tables": label_tables,
+    "rightful_owner": rightful_owner,
     "volusia_surplus": volusia_surplus,
 }

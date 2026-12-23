@@ -1,0 +1,27 @@
+source_id: pa.carbon.last_sale
+state: PA
+county_fips: "42025"
+# Carbon County PA parcel layer (the layer pa.carbon.parcels reads): each parcel's latest deed as
+# the layer carries it: DeedDate, SalePrice and DeedBook (book-page). No seller or buyer is
+# published. One DEED instrument per parcel and deed date.
+api: arcgis
+layer_url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
+where: "DeedDate IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, DeedDate, SalePrice, DeedBook]
+date_field: DeedDate
+partition: oid       # object id windows, no date window on the server
+oid_window: 2000
+min_interval_s: 2.0
+uid: [ParcelID, DeedDate]
+doc_type: DEED
+doc_type_raw: Carbon County PA assessor last sale
+consideration: SalePrice
+parties: []
+parcel: {kind: pin, field: ParcelID, county_fips: "42025"}   # = pa.carbon.parcels parcel_id
+terms:
+  url: https://www.carboncountypa.gov/how_do_i/view/terms_of_use.php
+  summary: "No login, token or fee. Carbon County PA GIS ArcGIS Server map service, public. The county website Terms of Use (read 2026-12-23) are a warranty disclaimer and site copyright notice with no automated-access, copying or data-use clause. gis.carboncounty.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

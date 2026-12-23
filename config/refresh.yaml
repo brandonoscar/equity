@@ -117,12 +117,14 @@ rules:
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds]
+            fl.osceola.excess_funds, fl.volusia.excess_funds,
+            de.superior_court.sheriff_sale_surplus]
     every_hours: 168
     mode: listing
     listing_table: instrument
   # Government sale lists: daily dated snapshot of what is listed.
-  - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
+  - match: [pa.washington.sheriff_sales, pa.northampton.sheriff_sales,
+            pa.carbon.repository_parcels, pa.lycoming.judicial_sale, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
@@ -314,7 +316,7 @@ rules:
   # New Jersey SR1A: the year-to-date file is replaced as counties report (the page said
   # 'Last Updated 11/05/26' on 2026-12-10), so monthly.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
-            nj.treasury.sr1a,
+            nj.treasury.sr1a, wv.sao.certified_lands,
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,

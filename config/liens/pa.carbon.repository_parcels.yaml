@@ -1,0 +1,36 @@
+source_id: pa.carbon.repository_parcels
+state: PA
+county_fips: "42025"
+# Carbon County PA Tax Claim Bureau repository parcels: the parcels the county's parcel layer
+# (the layer pa.carbon.parcels reads) flags Repository = -1 (true; 435 on 2026-12-23): unsold at
+# the upset and judicial tax sales for delinquent property taxes and held for a repository sale
+# (72 P.S. 5860.626-627), with the owner of record and mailing address. No amount or list date
+# is published, so each is dated by the day the list was read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0
+where: "Repository = -1"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, Id_Code, Location, Owner, SecondOwner, Address1, Address2, City,
+         State, Zip_Code, Repository]
+min_interval_s: 2.0
+listed_on: listed_on
+date_field: listed_on
+uid: ParcelID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Carbon County PA tax claim repository parcel
+parties:
+  - role: debtor
+    name: Owner
+    address: {line1: [Address1, Address2], city: City, state: State, zip: Zip_Code}
+  - role: debtor
+    name: SecondOwner
+  - {role: creditor, const: Carbon County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: ParcelID, county_fips: "42025"}   # = pa.carbon.parcels parcel_id
+extra_pii: [Location]
+terms:
+  url: https://www.carboncountypa.gov/how_do_i/view/terms_of_use.php
+  summary: "Carbon County PA GIS ArcGIS Server map service, public, no login, token or fee. The county website Terms of Use (read 2026-12-23) are a warranty disclaimer and site copyright notice with no automated-access, copying or data-use clause; repository lists are statutory public lists. gis.carboncounty.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

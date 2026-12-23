@@ -1,0 +1,62 @@
+{
+ "layer": "https://gis.carboncounty.com/arcgis/rest/services/Parcels_Universal/MapServer/0",
+ "rows": [
+  {
+   "DeedBook": "780-290",
+   "DeedDate": 904780800000,
+   "OBJECTID": 156526685,
+   "ParcelID": "123A-24-J37.30",
+   "SalePrice": 15500.0
+  },
+  {
+   "DeedBook": "2209-215",
+   "DeedDate": 1453334400000,
+   "OBJECTID": 156526688,
+   "ParcelID": "42A-47-F39",
+   "SalePrice": 1.0
+  },
+  {
+   "DeedBook": "3054-311",
+   "DeedDate": 1784678400000,
+   "OBJECTID": 156526689,
+   "ParcelID": "122A3-22-B17",
+   "SalePrice": 1.0
+  },
+  {
+   "DeedBook": "2071-430",
+   "DeedDate": 1379635200000,
+   "OBJECTID": 156526690,
+   "ParcelID": "7-32-A48.02",
+   "SalePrice": 1.0
+  },
+  {
+   "DeedBook": "1647-346",
+   "DeedDate": 1194220800000,
+   "OBJECTID": 156526691,
+   "ParcelID": "21A-21-C216",
+   "SalePrice": 100.0
+  },
+  {
+   "DeedBook": "2750-453",
+   "DeedDate": 1666310400000,
+   "OBJECTID": 156526692,
+   "ParcelID": "105B2-41-F37",
+   "SalePrice": 145000.0
+  },
+  {
+   "DeedBook": "1887-385",
+   "DeedDate": 1292976000000,
+   "OBJECTID": 156526693,
+   "ParcelID": "22A-51-EV587",
+   "SalePrice": 12000.0
+  },
+  {
+   "DeedBook": "2179-610",
+   "DeedDate": 1437955200000,
+   "OBJECTID": 156526694,
+   "ParcelID": "12A-51-MV2202",
+   "SalePrice": 4000.0
+  }
+ ],
+ "where": "(DeedDate IS NOT NULL)"
+}

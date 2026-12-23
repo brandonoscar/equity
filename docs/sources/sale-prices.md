@@ -116,6 +116,9 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | OR | `or.multnomah.last_sale` | `or.multnomah.parcels` | 166,886 (284,560) | `SALE_DATE` (date field) | `SALE_PRICE` | `DEED_DATE` | none | `OR` |
 | OR | `or.yamhill.last_sale` | `or.yamhill.parcels` | 42,399 (51,333) | `saledate` (MM-DD-YYYY text (id windows)) | `saleprice` | none | none | `OR` |
 | PA | `pa.berks.last_sale` | `pa.berks.parcels` | 156,838 (156,838) | `DEED_DATE` (date field) | `DEEDAMOUNT` | `DEEDBOOK`, `DEEDPAGE` | none | `PA` |
+| PA | `pa.carbon.last_sale` | `pa.carbon.parcels` | 43,250 | `DeedDate` (date field) | `SalePrice` | `DeedBook` | none | none |
+| PA | `pa.pike.last_sale` | `pa.pike.parcels` | 61,527 | `StebDate` (id windows) | `StebCon` | `DeedBook`, `DeedPage` | seller | none |
+| PA | `pa.potter.last_sale` | `pa.potter.parcels` | 15,747 | `Sale_Date` (date field, id windows) | `Sale_Amount` | `SALE_DEED_REFERENCE` | none | none |
 | PA | `pa.chester.last_sale` | `pa.chester.parcels` | 194,771 (194,771) | `DEED_REC_D` (ISO text) | `LAST_SALE_` | `BOOK`, `PAGE` | none | `PA` |
 | PA | `pa.cumberland.last_sale` | `pa.cumberland.parcels` | 100,222 (104,605) | `SALEDATE` (date field) | `SALEPRICE` | `DB_PG` | none | `PA` |
 | PA | `pa.franklin.last_sale` | `pa.franklin.parcels` | 69,098 (69,390) | `SALE_DATE` (date field) | `SLH_PRICE` | `SLH_DEED_B`, `Conveyance` | none | `PA` |

@@ -1,0 +1,62 @@
+{
+ "layer": "https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/WyomingCountyParcels/FeatureServer/0",
+ "rows": [
+  {
+   "Deed_Book_": "2019-3408",
+   "FID": 1,
+   "Pin": "03-036.0-030-01-00-00",
+   "Sale_Date": 1577059200000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book_": "531-1254",
+   "FID": 2,
+   "Pin": "01-086.0-061-00-00-00",
+   "Sale_Date": 1128988800000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book_": "531-1254",
+   "FID": 3,
+   "Pin": "01-086.0-062-00-00-00",
+   "Sale_Date": 1128988800000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book_": "2025-0170",
+   "FID": 4,
+   "Pin": "01-087.0-062-00-00-00",
+   "Sale_Date": 1737936000000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book_": "2013-2077",
+   "FID": 5,
+   "Pin": "01-087.0-063-00-00-00",
+   "Sale_Date": 1367280000000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book_": "2017-1953",
+   "FID": 6,
+   "Pin": "01-087.0-064-00-00-00",
+   "Sale_Date": 1499385600000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book_": "2016-2980",
+   "FID": 7,
+   "Pin": "01-087.0-065-00-00-00",
+   "Sale_Date": 1477612800000,
+   "Sale_Price": 1
+  },
+  {
+   "Deed_Book_": "2022-2606",
+   "FID": 8,
+   "Pin": "01-087.0-066-00-00-00",
+   "Sale_Date": 1661126400000,
+   "Sale_Price": 1
+  }
+ ],
+ "where": "(Deed_Book_ <> '0' AND Sale_Date IS NOT NULL)"
+}

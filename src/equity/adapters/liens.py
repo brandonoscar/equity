@@ -201,12 +201,17 @@ Config keys:
                       sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
                       [forced_sale.status]; not with surplus. status.field may be left out (a
                       list that prints no status: every sale is default); status.unmatched is
-                      the status of a printed text no map regex matches (default: default).
+                      the status of a printed text no map regex matches (default: default);
+                      status.latest: true reads it from the rows of the latest `date` only (a
+                      list kept per sale day, where a continued sale has a row for each day).
                       {preset: civilview} fills what is not set from FORCED_SALE_PRESETS: the
                       CivilView sheriff's sale pages (salesweb.civilview.com), date = the
                       config's date_field, status field `status` (a page with no Status column:
                       every sale scheduled) mapped by CIVILVIEW_STATUS, default scheduled (a
                       page of sales set to be held), unmatched unknown
+  latest_first        a date field: where rows sharing a uid differ (a sale continued from day
+                      to day), the row with the latest date gives the amount and doc type
+  min_interval_s      seconds between requests to the host (default 1.0)
   adapter_version     optional: the source's adapter version (default "1"), raised when a
                       change to this module or the config changes the rows the source writes
   tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
@@ -1194,7 +1199,9 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        self.client = client or PoliteClient(
+            min_interval_s=float(self.config.get("min_interval_s", 1.0)), user_agent=ua
+        )
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -1920,6 +1927,9 @@ class LienAdapter(Adapter):
                 groups.setdefault(uid_raw, []).append(row)  # no key or no date: skipped
         for uid_raw in sorted(groups):
             rows = sorted(groups[uid_raw], key=canonical_json)
+            if cfg.get("latest_first"):  # the row of the latest date leads (stable sort)
+                rows.sort(key=lambda r: _date(r.get(cfg["latest_first"])) or date.min,
+                          reverse=True)  # fmt: skip
             first = rows[0]
             recorded = min(d for d in (_date(r.get(cfg["date_field"])) for r in rows) if d)
             lots = sorted({lot for r in rows for lot in self._parcels(r) if lot[0]})
@@ -2021,6 +2031,8 @@ class LienAdapter(Adapter):
         docstring)."""
         spec = self.config["forced_sale"]
         dates = [d for d in (_date(r.get(spec["date"])) for r in rows) if d is not None]
+        if spec["status"].get("latest") and dates:  # each sale day has its own row
+            rows = [r for r in rows if _date(r.get(spec["date"])) == max(dates)]
         found = {self._sale_status(r) for r in rows}
         return ctx.fact(
             "forced_sale", sale_uid=uid, sale_type=spec["sale_type"], parcel_uid=lot,

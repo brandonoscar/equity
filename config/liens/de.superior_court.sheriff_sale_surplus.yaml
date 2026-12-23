@@ -1,0 +1,73 @@
+source_id: de.superior_court.sheriff_sale_surplus
+state: DE
+county_fips: "10"
+# Delaware Superior Court 'Project Rightful Owner': the money left over from sheriff's sales that
+# the court holds for the people who owned the property at the sale, for all three counties, nine
+# pages a county (by the owner's first letter). Each row prints the owner ('Last' and 'First', or
+# a business name; several owners and their roles run together in one cell, so the name is kept as
+# printed), the property sold, the court-held amount, the sale date and the Superior Court case.
+# 'See: ...' rows point at another entry and are not read. SURPLUS FUNDS: no doc type holds money
+# owed back to an owner, so each row is OTHER (amount = the money held) and also a held
+# forced_sale. No parcel is printed, and the owner lost the property at the sale, so rows link by
+# name and address only.
+api: listing
+parser: rightful_owner
+url: https://courts.delaware.gov/superior/rightfulowner/
+min_interval_s: 2.5
+sites:
+  new_castle:
+    county: New Castle
+    urls:
+      - https://courts.delaware.gov/superior/rightfulowner/sale_a_b1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_c_d1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_e_f1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_g_i1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_j_k1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_l_m1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_n_p1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_q_t1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sale_u_z1.aspx
+  kent:
+    county: Kent
+    urls:
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_a_b1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_c_d1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_e_f1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_g_i1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_j_k1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_l_m1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_n_p1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_q_t1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/kent_sale_u_z1.aspx
+  sussex:
+    county: Sussex
+    urls:
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_a_b1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_c_d1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_e_f1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_g_i1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_j_k1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_l_m1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_n_p1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_q_t1.aspx
+      - https://courts.delaware.gov/superior/rightfulowner/sussex_sale_u_z1.aspx
+county_name_field: county
+date_field: sale_date
+uid: [county, case_number, owner]
+doc_type: OTHER
+doc_type_raw: Delaware Superior Court sheriff's sale excess proceeds
+amount: held_amount
+positive_amount: true
+surplus: {sale_type: sheriff_execution, holder: court_registry, held_on: sale_date}
+parties:
+  - role: other
+    name: owner
+    address: {line1: sale_address, state_const: DE}
+  - {role: other, const: Superior Court of Delaware, person_names: false}
+extra_pii: [owner, sale_address]
+terms:
+  url: https://courts.delaware.gov/terms.aspx
+  summary: "Delaware Courts website, public pages, no login, token, CAPTCHA or fee. Terms of Use (read 2026-12-23): a disclaimer of accuracy and liability, links, cookies and visitor information; no clause on copying, automated access or reuse. courts.delaware.gov/robots.txt disallows single opinion downloads and /_declt, not /superior/rightfulowner/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

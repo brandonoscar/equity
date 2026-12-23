@@ -194,6 +194,7 @@ from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
 from equity.adapters.wv.statewide_parcels import WVStatewideParcels
+from equity.adapters.wv_delinquent_lands import WvCertifiedLands
 from equity.adapters.zoning import LocalZoningAdapter, all_zoning_adapters
 
 _ALL: tuple[type[Adapter], ...] = (
@@ -231,6 +232,7 @@ _ALL: tuple[type[Adapter], ...] = (
     PhiladelphiaRTT,
     IndianaSalesDisclosures,
     NewJerseySR1A,
+    WvCertifiedLands,
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,
