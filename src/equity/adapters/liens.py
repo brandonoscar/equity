@@ -1199,7 +1199,7 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        self.client = client or PoliteClient(min_interval_s=2.0, user_agent=ua)
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
