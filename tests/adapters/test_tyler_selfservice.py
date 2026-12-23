@@ -4,6 +4,7 @@ Offline: a fake site answers the disclaimer, search and result requests."""
 from __future__ import annotations
 
 import dataclasses
+import http.cookiejar
 import json
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
@@ -26,6 +27,7 @@ from equity.adapters.tyler_selfservice import (
     CodeSpec,
     ConfigError,
     SearchRefused,
+    SessionLost,
     SessionTransport,
     TylerClient,
     TylerSelfService,
@@ -176,7 +178,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 41
+    assert len(COUNTIES) == 62
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -234,6 +236,15 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                     "NUPTIAL",
                     "GRDN",
                     "LTRS CONSERV",
+                    # The counties built on claude/clever-pasteur-uotygw (2026-12-15).
+                    "BIRTH",
+                    "PROTECTION",
+                    "CONSERVAT",
+                    "HEALTH CARE",
+                    "DISSOLUTION",
+                    "SUPPORT",
+                    "CHILD",
+                    "WELFARE",
                 )
             )
             or desc.upper() == "DISCHARGE"
@@ -342,6 +353,30 @@ def test_an_expired_session_accepts_the_disclaimer_again() -> None:
     body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
     assert body["rows"] == [] and body["pages"] == 0
     assert site.requests().count("POST /web/user/disclaimer") == 2
+
+
+def test_a_lost_session_reads_the_day_again_once() -> None:
+    related = "/web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2 POST"
+    site = FakeSite({related: [(405, "Method Not Allowed"), (200, RELATED)]})
+    site.jar.set_cookie(_cookie())
+    a, _ = _adapter(site)
+    body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    assert len(body["rows"]) == 5 and body["rows"][1]["related"]
+    assert site.requests().count("POST /web/user/disclaimer") == 2
+    assert site.requests().count("POST /web/searchPost/DOCSEARCH402S1") == 2
+    assert not list(site.jar)  # the old session's cookies were dropped
+    site = FakeSite({related: (405, "Method Not Allowed")})
+    a, _ = _adapter(site)
+    with pytest.raises(SessionLost, match="HTTP 405"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+    assert site.requests().count("POST /web/user/disclaimer") == 2
+
+
+def _cookie() -> http.cookiejar.Cookie:
+    return http.cookiejar.Cookie(
+        0, "ASP.NET_SessionId", "old", None, False, "example.test", False, False, "/", True,
+        False, None, False, None, None, {},
+    )  # fmt: skip
 
 
 def test_a_refused_disclaimer_raises() -> None:
@@ -457,6 +492,34 @@ def test_normalize_roles_refs_and_issues() -> None:
     assert _rows(a, a.fetch(FetchRequest({"day": "2025-06-02"})).content) == _rows(
         a, a.fetch(FetchRequest({"day": "2025-06-02"})).content
     )
+
+
+def test_one_number_with_several_titles_is_one_instrument_typed_by_its_lien() -> None:
+    a, _ = _adapter(sid="ca.lake.recorder_index")
+
+    def row(number: str, docid: str, desc: str) -> dict[str, Any]:
+        cols = {"Grantor": {"count": 1, "values": ["TESTOWNER A"]},
+                "Grantee": {"count": 1, "values": ["TESTOWNER B BANK"]},
+                "Recording Date": {"count": 1, "values": ["06/02/2025 04:24 PM"]}}  # fmt: skip
+        return {"number": number, "docid": docid, "desc": desc, "stamp": None, "volref": None,
+                "related": [], "cols": cols}  # fmt: skip
+
+    rows = [row("2025000001", "D2", "ASSIGNMENT"), row("2025000001", "D1", "DEED OF TRUST"),
+            row("2025000002", "D3", "ABSTRACT OF JUDGMENT"),
+            row("2025000002", "D4", "ABSTRACT OF JUDGMENT CHILD SUPPORT"),
+            row("2025000003", "D5", "REQUEST FOR NOTICE OF DEFAULT")]  # fmt: skip
+    body = {"day": "2025-06-02", "limited": False, "listed": 5, "total": 5, "rows": rows}
+    out = _rows(a, json.dumps(body).encode())
+    inst = {i["instrument_number"]: i for i in _of(out, "instrument")}
+    # the deed of trust types the document, listed second; the assignment of rents is reported
+    assert set(inst) == {"2025000001", "2025000003"}  # a child support title drops the whole doc
+    assert inst["2025000001"]["doc_type"] == "DEED_OF_TRUST"
+    assert inst["2025000001"]["doc_type_raw"] == "DEED OF TRUST"
+    (issue,) = [i for i in _of(out, "data_issue") if i["issue_code"] == "conflicting_doc_types"]
+    assert issue["detail"]["doc_types"] == ["ASSIGNMENT", "DEED OF TRUST"]
+    roles = {p["role"] for p in _of(out, "instrument_party")
+             if p["instrument_uid"] == inst["2025000001"]["instrument_uid"]}  # fmt: skip
+    assert roles == {"borrower", "lender"}
 
 
 def test_a_release_without_a_linked_lien_is_reported() -> None:

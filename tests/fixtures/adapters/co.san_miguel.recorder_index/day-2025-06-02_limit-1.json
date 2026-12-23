@@ -1,0 +1,468 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 23,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A2D180"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 3C9C60",
+      "TESTOWNER 9E64A9"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:03 PM"
+     ]
+    }
+   },
+   "desc": "MODIFICATION DEED OF TRUST",
+   "docid": "DOCC497423",
+   "number": "489410",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "470341",
+     "recorded": "05/26/2021"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 6,
+     "values": [
+      "TESTOWNER AECA13",
+      "TESTOWNER 9B3939 LLC",
+      "TESTOWNER C52D44 LTD",
+      "TESTOWNER CB03B9 LLC",
+      "TESTOWNER B2A1A5 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 6,
+     "values": [
+      "TESTOWNER AECA13",
+      "TESTOWNER CB03B9 LLC",
+      "TESTOWNER B2A1A5 LLC",
+      "TESTOWNER 9B3939 LLC",
+      "TESTOWNER C52D44 LTD"
+     ]
+    },
+    "Legal": {
+     "count": 6,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:26 PM"
+     ]
+    }
+   },
+   "desc": "EASEMENT",
+   "docid": "DOCC497422",
+   "number": "489409",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 75A486",
+      "TESTOWNER 2C2535"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B48D9D",
+      "TESTOWNER 1A8440"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:16 PM"
+     ]
+    }
+   },
+   "desc": "SPECIAL WARRANTY DEED",
+   "docid": "DOCC497419",
+   "number": "489406",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2D01FD"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 682C9B LLC"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:54 PM"
+     ]
+    }
+   },
+   "desc": "LOCATION CERTIFICATE",
+   "docid": "DOCC497418",
+   "number": "489405",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 86862F"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4D17F7",
+      "TESTOWNER FEDA4C"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:57 AM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOCC497415",
+   "number": "489402",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 99415A"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER DCCCA7",
+      "TESTOWNER 5E605D LLC",
+      "TESTOWNER 99415A",
+      "TESTOWNER 3C5E64"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:27 AM"
+     ]
+    }
+   },
+   "desc": "DECREE",
+   "docid": "DOCC497413",
+   "number": "489400",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9E0D77",
+      "TESTOWNER 079813"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 9112A4",
+      "TESTOWNER 045A5B INC",
+      "TESTOWNER ECEBC2"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:40 AM"
+     ]
+    }
+   },
+   "desc": "FIRST RIGHT OF REFUSAL",
+   "docid": "DOCC497410",
+   "number": "489398",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER ABF142",
+      "TESTOWNER EE2AB8"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4E9304",
+      "TESTOWNER D08C98"
+     ]
+    },
+    "Legal": {
+     "count": 4,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:32 AM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED",
+   "docid": "DOCC497407",
+   "number": "489396",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER FD2C54",
+      "TESTOWNER 5005AC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B34FB7"
+     ]
+    },
+    "Legal": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:16 AM"
+     ]
+    }
+   },
+   "desc": "SUPPLEMENTAL AFFIDAVIT",
+   "docid": "DOCC497403",
+   "number": "489393",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 757281",
+      "TESTOWNER D15E75 CO"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B55301"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:32 AM"
+     ]
+    }
+   },
+   "desc": "STATEMENT OF AUTHORITY",
+   "docid": "DOCC497400",
+   "number": "489391",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6C1D51"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 328C4C"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:24 AM"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED",
+   "docid": "DOCC497399",
+   "number": "489390",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 86D28E LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 808C93"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:22 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT DEED OF TRUST",
+   "docid": "DOCC497398",
+   "number": "489389",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "ASSIGNMENT OF RENTS",
+     "number": "444236",
+     "recorded": "09/30/2016"
+    },
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "444235",
+     "recorded": "09/30/2016"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH422S1",
+ "total": 23
+}

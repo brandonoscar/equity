@@ -582,6 +582,27 @@ publisher_updates:
   tx.lavaca.recorder_index: null
   ca.humboldt.recorder_index: null
   ca.inyo.recorder_index: null
+  al.shelby.recorder_index: null
+  az.gila.recorder_index: null
+  ca.del_norte.recorder_index: null
+  ca.lake.recorder_index: null
+  ca.san_benito.recorder_index: null
+  ca.trinity.recorder_index: null
+  co.costilla.recorder_index: null
+  co.ouray.recorder_index: null
+  co.rio_grande.recorder_index: null
+  co.san_miguel.recorder_index: null
+  fl.okaloosa.recorder_index: null
+  ia.cerro_gordo.recorder_index: null
+  ia.hamilton.recorder_index: null
+  ks.reno.recorder_index: null
+  mn.mille_lacs.recorder_index: null
+  mt.gallatin.recorder_index: null
+  mt.lake.recorder_index: null
+  pa.beaver.recorder_index: null
+  pa.cambria.recorder_index: null
+  pa.lackawanna.recorder_index: null
+  pa.lancaster.recorder_index: null
   # Day-index recorder searches (BIS NC, eDocTec TX, DuProcess MS): no cadence checked yet.
   nc.avery.recorder_index: null
   nc.columbus.recorder_index: null

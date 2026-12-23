@@ -1,0 +1,472 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 45,
+ "pages": 2,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER AD796D",
+      "TESTOWNER C66148",
+      "TESTOWNER 84C4E0"
+     ]
+    },
+    "Grantor": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:30 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE",
+   "docid": "DOC670S86",
+   "number": "2025-0003374",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B25B12"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E3EAA1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:29 PM"
+     ]
+    }
+   },
+   "desc": "ABSTRACT OF JUDGMENT",
+   "docid": "DOC670S85",
+   "number": "2025-0003373",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER F01508",
+      "TESTOWNER 6F16FE",
+      "TESTOWNER FDC7BC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER F01508",
+      "TESTOWNER FDC7BC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:12 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC670S79",
+   "number": "2025-0003369",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 456B73"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 992914",
+      "TESTOWNER E95AB4"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:06 PM"
+     ]
+    }
+   },
+   "desc": "ORDER",
+   "docid": "DOC670S78",
+   "number": "2025-0003368",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 3A1940",
+      "TESTOWNER 46A54C"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 9D4EB3"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:29 PM"
+     ]
+    }
+   },
+   "desc": "RECONVEYANCE",
+   "docid": "DOC670S77",
+   "number": "2025-0003367",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "2023-0003665",
+     "recorded": "06/09/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 9D4EB3"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 3A1940",
+      "TESTOWNER 46A54C",
+      "TESTOWNER 9D4EB3"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:29 PM"
+     ]
+    }
+   },
+   "desc": "SUBSTITUTION OF TRUSTEE",
+   "docid": "DOC670S74",
+   "number": "2025-0003367",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "2023-0003665",
+     "recorded": "06/09/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4220B6"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 17B0CA"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:42 PM"
+     ]
+    }
+   },
+   "desc": "PARTIAL RECONVEYANCE",
+   "docid": "DOC670S72",
+   "number": "2025-0003365",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 712E9B CO",
+      "TESTOWNER 794F87 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 0E1B66",
+      "TESTOWNER 939E03"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:42 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC670S69",
+   "number": "2025-0003364",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4220B6"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:42 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF COMPLETION",
+   "docid": "DOC670S66",
+   "number": "2025-0003361",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER B69042",
+      "TESTOWNER D6FDD2",
+      "TESTOWNER BB96EC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:04 PM"
+     ]
+    }
+   },
+   "desc": "ANNEXATION PETITION",
+   "docid": "DOC670S65",
+   "number": "2025-0003360",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E0F4B1",
+      "TESTOWNER 62656D"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:59 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT OF DEATH",
+   "docid": "DOC670S63",
+   "number": "2025-0003358",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DC41ED"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 84E011"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:42 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE",
+   "docid": "DOC670S41",
+   "number": "2025-0003349",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "ABSTRACT OF JUDGMENT",
+     "number": "2012-0011372",
+     "recorded": "11/26/2012"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3CEDB5 CO"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 275FB3",
+      "TESTOWNER DA4018",
+      "TESTOWNER E63442"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:41 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT",
+   "docid": "DOC670S37",
+   "number": "2025-0003348",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "2005-0000846",
+     "recorded": "01/19/2005"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 89D270"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DBBCC0"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:25 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF JUDGMENT",
+   "docid": "DOC670S42",
+   "number": "2025-0003342",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "ABSTRACT OF JUDGMENT",
+     "number": "2015-0004716",
+     "recorded": "05/18/2015"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 886025",
+      "TESTOWNER 5CD510"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:11 AM"
+     ]
+    }
+   },
+   "desc": "NOTARY BOND",
+   "docid": "DOC670S16",
+   "number": "2025-0003333",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH395S2",
+ "total": 45
+}
