@@ -199,6 +199,7 @@ def test_a_name_the_town_blanked_stays_blank() -> None:
 def test_keys() -> None:
     assert split_key("  264  02    6  02           ") == ("264.02", "6.02", "")
     assert split_key("   56  16    2       C0326   ") == ("56.16", "2", "C0326")
+    assert split_key(" 3201        1 1-2           ") == ("3201", "1.1-2", "")
     assert block_key("264.02") == "  264  02" + " " * 20
     with pytest.raises(WippError, match="not a block"):
         split_key("264 6")

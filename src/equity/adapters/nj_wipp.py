@@ -66,7 +66,9 @@ OWNER_AT, LINE1_AT, LINE2_AT, CITY_AT, ZIP_AT = 21, 22, 23, 20, 24
 KEY_AT, BILLS_AT, LIENS_AT, CLASS_AT, PLACE_AT = 5, 6, 14, 26, 27
 BANKRUPT_AT, IN_SALE_AT = 4, 39
 YES = 89  # 'Y'
-_KEY = re.compile(r"(?=.{29}$)([ \w]{5})([ .\w]{4})([ \w]{5})([ .\w]{4})(.{11})")
+# Block, its suffix, lot, its suffix, qualifier. A few suffixes are the town's own (Vineland's
+# "1-2" for a second address on a lot); they are kept, and name no lot of the State's.
+_KEY = re.compile(r"(?=.{29}$)([ \w]{5})(.{4})([ \w]{5})(.{4})(.{11})")
 
 
 class WippError(ValueError):
