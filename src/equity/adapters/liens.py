@@ -20,7 +20,9 @@ Config keys:
                       whose first cell begins with `header`, columns split at its x positions;
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
-                      two-line headers) and kept when each `require` column matches its regex)
+                      two-line headers) and kept when each `require` column matches its regex;
+                      wrap_around: the column whose long text wraps onto the line above its row,
+                      or above and below it)
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
@@ -2183,7 +2185,8 @@ class LienAdapter(Adapter):
         elif cols:
             names = [str(n) for n in cols["names"]]
             found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
-                             str(cfg["header"]), require=cols.get("require"))  # fmt: skip
+                             str(cfg["header"]), require=cols.get("require"),
+                             wrap_around=cols.get("wrap_around"))  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))

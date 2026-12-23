@@ -1,0 +1,35 @@
+source_id: ca.imperial.excess_proceeds
+state: CA
+county_fips: "06025"   # Imperial County
+# Imperial County CA Treasurer-Tax Collector list of excess proceeds of the 2026-02-20 public
+# auction of tax-defaulted property (a text PDF): assessment number, last assessee, taxes and
+# fees paid out, and the amount that can be claimed until 2027-03-19 (Revenue and Taxation
+# Code 4675). The money is owed to former owners and lienholders, so each row is OTHER with the
+# assessee as role 'other'. One file per auction: point url and list_date at the next one.
+api: pdf
+url: https://treasurer-taxcollector.imperialcounty.org/wp-content/uploads/2026/06/Excess-Proceeds-Public-6-1-26.pdf
+header: Assessment No.
+pdf_columns:
+  names: [parcel, assessee, d1, taxes_paid, d2, fees_paid, d3, excess_proceeds]
+  cuts: [90, 305, 330, 390, 410, 460, 485]
+  wrap_around: assessee   # a long name starts on the line above its row
+  require: {parcel: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}$', excess_proceeds: '^[0-9,]+\.[0-9]{2}$'}
+listed_on: listed_on
+list_date: 2026-02-20   # the auction
+date_field: listed_on
+uid: parcel
+doc_type: OTHER
+doc_type_raw: Imperial County CA tax sale excess proceeds
+amount: excess_proceeds
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county, held_on: listed_on}
+parties:
+  - {role: other, name: assessee}
+  - {role: other, const: Imperial County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel, strip: "-", county_fips: "06025"}
+terms:
+  url: https://treasurer-taxcollector.imperialcounty.org/tax-collector/
+  summary: "Imperial County CA Treasurer-Tax Collector excess proceeds list, a free text PDF linked from the Tax Collector page, no login, CAPTCHA or fee; no terms of use or reuse restriction stated on the page or in the file (read 2026-12-23). robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

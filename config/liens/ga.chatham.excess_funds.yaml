@@ -1,0 +1,49 @@
+source_id: ga.chatham.excess_funds
+state: GA
+county_fips: "13051"   # Chatham County (Savannah)
+# Chatham County GA Tax Commissioner 'Excess Funds Report' (a text PDF, updated 2026-11-30
+# when read): what is left of each tax sale bid after the taxes, held for the owner and
+# lienholders (O.C.G.A. 48-4-5): parcel, the tax fi. fa.'s file name (the owner, or 'in rem
+# against the property known as ..., formerly in the name of ...'), sale date, winning bidder
+# and remaining balance. The money is owed to former owners, so each row is OTHER with the
+# owner as role 'other' (a possible claimant, not a debtor); the bidder is kept in the raw
+# row. A row whose name wraps prints its date and balance on the next line. The report is
+# replaced at the same media address; paid rows leave it.
+api: pdf
+url: https://cms.chathamcountyga.gov/api/assets/taxcommissioner/b08ae9d4-b7b1-4f71-8e0a-feea83b81639?download=0
+link_from:
+  page: https://tax.chathamcountyga.gov/ExcessFunds
+  pattern: '/api/assets/taxcommissioner/b08ae9d4-b7b1-4f71-8e0a-feea83b81639'
+header: PIN
+pdf_blocks:
+  start: '^[0-9]{5}[ A-Z][0-9A-Z]{5}'
+  drop: '^OFFICE OF THE TAX COMMISSIONER|Tax Commissioner\s*$|^Excess Funds as of|^PIN'
+  regions: {pin: [0, 90], name: [90, 490], date: [490, 545], bidder: [545, 680], balance: [680, 900]}
+  fields:
+    pin: {region: pin, pattern: '^([0-9]{5}[ A-Z][0-9A-Z]{5}\S*)'}
+    file_name: {region: name, pattern: '^(.+)$'}
+    sale_date: {region: date, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    bidder: {region: bidder, pattern: '^(.+)$'}
+    balance: {region: balance, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+  require: [pin, file_name, sale_date, balance]
+regex_fields:
+  owner: {field: file_name, pattern: '(?i)(?:^.*IN THE NAMES?(?: OF)? |^(?:IN REM )?)(\S.*)$'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [pin, sale_date, balance]
+doc_type: OTHER
+doc_type_raw: Chatham County GA tax sale excess funds
+amount: balance
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Chatham County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: pin, strip: " ", county_fips: "13051"}
+extra_pii: [file_name, bidder]
+terms:
+  url: https://chathamcountyga.gov/Meta/Terms
+  summary: "Chatham County GA Tax Commissioner excess funds report, a free text PDF linked from the Excess Funds page, no login, CAPTCHA or fee. The county's Terms of Use bar interfering with the site and getting materials by means not made available through it, and in their forum section harvesting information about others; nothing on automated access or commercial use (read 2026-12-23). cms.chathamcountyga.gov/robots.txt allows /api/assets/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

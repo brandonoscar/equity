@@ -745,3 +745,39 @@ def test_lake_oh_excess_funds_are_held_by_the_clerk_for_the_named_debtor() -> No
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("other", "clerk")}
     assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+
+
+@pytest.mark.parametrize(
+    ("source_id", "fips", "rows", "lot"),
+    [("ga.chatham.excess_funds", "13051", 12, r"[0-9]{5}[A-Z]?[0-9A-Z]{5}"),
+     ("ca.santa_cruz.excess_proceeds", "06087", 9, r"[0-9]{8}"),
+     ("ca.imperial.excess_proceeds", "06025", 12, r"[0-9]{12}")],
+)  # fmt: skip
+def test_ga_and_ca_excess_lists_name_the_former_owner_and_the_parcel(
+    source_id: str, fips: str, rows: int, lot: str
+) -> None:
+    out = _fixture_rows(source_id)
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == rows
+    assert {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] > 0 for r in inst)
+    lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(lots) == rows and all(re.fullmatch(rf"{fips}-{lot}", p) for p in lots)
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+    roles = [r["role"] for t, r in out if t == "instrument_party"]
+    assert set(roles) == {"other"} and len(roles) == 2 * rows  # the owner and the holder
+
+
+def test_chatham_ga_owner_is_read_out_of_an_in_rem_file_name() -> None:
+    cfg = load_lien_config(LIENS_DIR / "ga.chatham.excess_funds.yaml")
+    rx = re.compile(cfg["regex_fields"]["owner"]["pattern"])
+    known = "In Rem against the property known as 1 TEST ST SAVANNAH GA 31410, SAID PROPERTY"
+    for name in (
+        f"{known} BEING FORMERLY IN THE NAME OF DOE JANE",
+        f"{known} BEING FORMERLY IN THE NAME DOE JANE",
+        "IN REM DOE JANE",
+        "DOE JANE",
+    ):
+        m = rx.search(name)
+        assert m and m.group(1) == "DOE JANE"

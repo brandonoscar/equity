@@ -8,6 +8,9 @@ the columns are cut at configured x positions instead (`cuts`: the x where each 
 the first begins). On each page, lines down to and including the header line (whose first
 cell is `header`) are dropped, as are lines repeating the header. A line holding only the
 `wrap` column continues the previous row's cell (a long holder name printed on two lines).
+With `wrap_around` instead, a line holding only that column belongs to the row printed after
+it (the cell is bottom aligned: 'DOE JANE &' over the row whose cell is 'DOE JOHN'), except
+the first one after a row whose own cell is empty (centered: one line above, one below).
 """
 
 from __future__ import annotations
@@ -41,6 +44,7 @@ def pdf_rows(
     header: str,
     wrap: str | None = None,
     require: Mapping[str, str] | None = None,
+    wrap_around: str | None = None,
 ) -> list[dict[str, str]]:
     """One dict per printed row, keyed by `columns` (len(cuts) + 1 names). A row is kept when
     every `require` column matches its regex (default: the first column is non-empty)."""
@@ -48,6 +52,10 @@ def pdf_rows(
         raise ValueError("pdf columns need one more name than cuts")
     want = {k: re.compile(v) for k, v in (require or {columns[0]: r"\S"}).items()}
     wrap_at = columns.index(wrap) if wrap else None
+    around = columns.index(wrap_around) if wrap_around else None
+    above = ""  # wrap_around: text waiting for the row under it
+    below: dict[str, str] | None = None  # wrap_around: a row whose cell was empty
+    on_page = -1
     lines = pdf_lines(pdf)
     header_pages = {p for p, runs in lines if runs[0].text.strip().upper() == header.upper()}
     out: list[dict[str, str]] = []
@@ -69,7 +77,21 @@ def pdf_rows(
             row = last[1]
             row[columns[wrap_at]] = f"{row[columns[wrap_at]]} {cells[wrap_at]}".strip()
             continue
+        if around is not None:
+            if page != on_page:
+                above, below, on_page = "", None, page
+            name = columns[around]
+            if filled == [around]:
+                if below is not None:
+                    below[name] = f"{below[name]} {cells[around]}".strip()
+                    below = None
+                else:
+                    above = f"{above} {cells[around]}".strip()
+                continue
         row = dict(zip(columns, cells, strict=True))
+        if around is not None:
+            below = None if cells[around] else row
+            row[name], above = f"{above} {row[name]}".strip(), ""
         if all(p.search(row.get(k, "")) for k, p in want.items()):
             out.append(row)
             last = (page, row)
