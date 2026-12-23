@@ -25,6 +25,7 @@ equity.adapters.liens) plus:
                     epoch_ms     milliseconds since 1970, every value: the plain reader skips
                                  numbers under 10**11 (1966-11-01 to 1973-03-03), which other
                                  layers use for things that are not dates
+                    m/d/yy       '11/03/17': 20yy, or 19yy when that is over a year away
   century_field   {field: number field}: for mmddyy, the document number whose first four
                   digits are the recording year (202413302)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
@@ -54,13 +55,14 @@ from equity.adapters.liens import (
     LienConfigError,
     _date,
     load_lien_config,
+    us_short_date,
 )
 from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
 DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy", "js", "mmddyy",
-                "epoch_ms")  # fmt: skip
+                "epoch_ms", "m/d/yy")  # fmt: skip
 WHOLE_ONLY_FORMATS = (
     "mmddyyyy",
     "dd-mon-yyyy",
@@ -68,6 +70,7 @@ WHOLE_ONLY_FORMATS = (
     "js",
     "mmddyy",
     "epoch_ms",
+    "m/d/yy",
 )  # no year window is written
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
@@ -118,7 +121,8 @@ def _iso(year: str, month: int, day: str) -> str | None:
 def text_date(value: Any, fmt: str) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
     (dd-mon-yyyy), 'May 15 2017 12:00AM' (mon d yyyy), a JavaScript date (js),
-    milliseconds since 1970 (epoch_ms); anything else (blank, another form) -> None."""
+    milliseconds since 1970 (epoch_ms), '11/03/17' (m/d/yy); anything
+    else (blank, another form) -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
     if fmt == "epoch_ms":
         if not re.fullmatch(r"-?[0-9]+(\.0+)?", text):
@@ -131,6 +135,8 @@ def text_date(value: Any, fmt: str) -> str | None:
             )
         except OverflowError:
             return None
+    if fmt == "m/d/yy":
+        return us_short_date(text, datetime.now(UTC).date())
     if fmt == "js":
         try:
             at = datetime.strptime(text.split(" (")[0].strip(), "%a %b %d %Y %H:%M:%S GMT%z")

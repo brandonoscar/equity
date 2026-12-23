@@ -71,6 +71,9 @@ def test_read_whole_text_dates() -> None:
     assert text_date(9158400000, "epoch_ms") == "1970-04-17"  # too small for the plain reader
     assert text_date(-3542400000, "epoch_ms") == "1969-11-21" and text_date(0, "epoch_ms")
     assert text_date(None, "epoch_ms") is None and text_date("x", "epoch_ms") is None
+    assert text_date("11/03/17", "m/d/yy") == "2017-11-03"
+    assert text_date("11/03/98", "m/d/yy") == "1998-11-03"
+    assert text_date("13/03/17", "m/d/yy") is None and text_date(None, "m/d/yy") is None
     assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
     assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
     assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None
@@ -295,3 +298,40 @@ def test_first_district_sd_last_deeds() -> None:
         lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
         assert lots and all(u.startswith(f"{fips}-") and "." not in u for u in lots)
         assert not [t for t, _ in out if t == "party"]
+
+
+def test_minnehaha_sd_sales_layers() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    sids = sorted(s for s in by_id if s.startswith("sd.minnehaha."))
+    assert len(sids) == 7
+    for sid in sids:
+        (path,) = (FIXTURES / sid).glob("*.json")
+        rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+        out = _facts(by_id[sid], rows)
+        deeds = [r for t, r in out if t == "instrument"]
+        assert deeds and all(d["consideration"] and d["recorded_on"] for d in deeds)
+        lots = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+        assert len(lots) == len(deeds) and all(u.startswith("46099-") for u in lots)
+        assert not [t for t, _ in out if t == "party"]  # the layers name the owner, not the sale
+
+
+def test_first_district_sd_codes_follow_the_state_list() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    for county in ("beadle", "deuel", "edmunds", "hamlin", "hand", "kingsbury"):
+        kinds = by_id[f"sd.{county}.last_deed"].config["doc_type"]["map"]
+        assert kinds["TD"] == kinds["PD"] == kinds["CR"] == "DEED"
+        assert kinds["DD"] == "TRANSFER_ON_DEATH_DEED"
+        assert not {"CD", "C", "PR", "TJ", "TR", "OT", "AT", "TL"} & set(kinds)
+
+
+def test_cass_nd_sales_name_both_sides() -> None:
+    by_id = {a.source_id: a for a in all_deed_adapters()}
+    cls = by_id["nd.cass.property_sales"]
+    (path,) = (FIXTURES / cls.source_id).glob("*.json")
+    out = _facts(cls, json.loads(path.read_text(encoding="utf-8"))["rows"])
+    deeds = [r for t, r in out if t == "instrument"]
+    assert deeds and all(d["recorded_on"] for d in deeds)
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"grantor", "grantee"}
+    assert all(r["parcel_uid"].startswith("38017-") for t, r in out if t == "instrument_parcel")
+    kinds = cls.config["doc_type"]["map"]
+    assert kinds["PRD"] == kinds["SHFD"] == "DEED" and not {"CD", "TODD", "COD"} & set(kinds)

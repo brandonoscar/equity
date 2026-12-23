@@ -7,8 +7,12 @@ county_fips: "46057"
 # book and page, the instrument's own date and the assessor's sale number. Rows without a filing
 # date are not loaded. SALE_PR is read as the price only when the sale number (SALE_SEQUE,
 # '24-0431') is of the filing year: some rows keep an earlier sale's price beside a later deed.
-# DEED_TYPE is typed by hand and has no published key: the plain deed names below load as DEED,
-# every other code (TD, PD, CD, CR, AT, OT, blank and so on) as OTHER with its text kept. The
+# DEED_TYPE is typed by hand, mostly with the codes of the state's "Deed Types and Codes for
+# Sales Ratio" (https://dor.sd.gov/media/hnfdhdtu/deed-types-and-codes.pdf, read 2026-12-23):
+# its deed codes and the plain deed names below load as DEED, DD (transfer on death deed) as
+# its own type. The rest load as OTHER with their text kept, among them CD (contract for deed),
+# C (contract), PR (probate), TJ (termination of joint tenancy), TR (trust deed), MD (mineral
+# deed), P (patent), OT (other), blanks, and AT and TL, which the list does not have. The
 # layer names the current owner, not the parties to the deed, so no party is loaded.
 api: arcgis
 layer_url: https://www.1stdistrict.org/arcgis/rest/services/Hamlin/hamlinmapnetpro/FeatureServer/9
@@ -26,7 +30,9 @@ uid: [RECORD, FILED_DATE, BOOK, PAGE]   # a parcel drawn as several shapes repea
 doc_type:
   field: DEED_TYPE
   default: OTHER
-  map: {"WD": DEED, "W/D": DEED, "QD": DEED, "QCD": DEED, "QC": DEED, "QT CL": DEED,
+  map: {"TD": DEED, "PD": DEED, "CR": DEED, "CP": DEED, "SD": DEED, "SW": DEED,
+        "TX": DEED, "ED": DEED, "AD": DEED, "GD": DEED, "DD": TRANSFER_ON_DEATH_DEED,
+        "WD": DEED, "W/D": DEED, "QD": DEED, "QCD": DEED, "QC": DEED, "QT CL": DEED,
         "QTCL": DEED, "WARRANTY DEED": DEED, "QUIT CLAIM": DEED, "QUIT CLAIM DEED": DEED,
         "QC DEED": DEED, "PR DEED": DEED, "P/R DEED": DEED, "PER REP DEED": DEED,
         "PER REPS DEED": DEED, "PERS REP DEED": DEED, "TRUSTEE DEED": DEED,

@@ -1,0 +1,34 @@
+source_id: sd.minnehaha.property_sales_2018
+state: SD
+county_fips: "46099"
+# Minnehaha County SD sales, late 2017 and 2018 (3,934 rows on 2026-12-23).
+# The Director of Equalization's sales layers, one per year: each parcel sold with the day of the
+# instrument and the price; no seller, buyer, book or page (the owner columns are the parcel's
+# owner when the layer was made, not the buyer, and are not read). The kind of
+# instrument is a two-letter code of the state's sales ratio list.
+# TAG is the county parcel number, the key of sd.minnehaha.parcels (which holds only the parcels
+# inside Sioux Falls). A sale of several parcels has one row per parcel. There is no 2022 layer:
+# 2022 has only the sales of its last months, in the 2023 layers.
+api: arcgis
+layer_url: https://gis.minnehahacounty.gov/minnemap/rest/services/Equalization/RealEstateSales/MapServer/2
+order_by: [SalesSpreadsheetBothYearsValues__ID]
+select: [SalesSpreadsheetBothYearsValues__ID, MergedParcels_TAG, SalesSpreadsheetBothYearsValues__INSTR_DATE, SALE_PRICE, SalesSpreadsheetBothYearsValues__INST_TYPE, SalesSpreadsheetBothYearsValues__AG_NA]
+date_field: SalesSpreadsheetBothYearsValues__INSTR_DATE
+date_format: {SalesSpreadsheetBothYearsValues__INSTR_DATE: m/d/yy}   # '11/03/17'
+single_partition: true
+uid: [MergedParcels_TAG, SalesSpreadsheetBothYearsValues__INSTR_DATE, SALE_PRICE]
+doc_type:   # the state's "Deed Types and Codes for Sales Ratio" (dor.sd.gov, read 2026-12-23)
+  field: SalesSpreadsheetBothYearsValues__INST_TYPE
+  default: OTHER   # PR = probate, CD = contract for deed, OT = other
+  map: {"WD": DEED, "TD": DEED, "QD": DEED, "PD": DEED, "SD": DEED, "SW": DEED, "TX": DEED,
+        "ED": DEED, "AD": DEED, "GD": DEED, "CP": DEED, "CR": DEED}
+doc_type_raw: {field: SalesSpreadsheetBothYearsValues__INST_TYPE}
+consideration: SALE_PRICE
+parties: []
+parcel: {kind: pin, field: MergedParcels_TAG, county_fips: "46099"}   # = sd.minnehaha.parcels TAG
+terms:
+  url: https://gis.minnehahacounty.gov/minnemap/rest/services/Equalization/RealEstateSales/MapServer
+  summary: "Minnehaha County SD public ArcGIS Server, free, no login, token or CAPTCHA. The services' copyright and description text are empty and no terms of use were found on them; the county's main website answers HTTP 403 to this client, so any terms page there was not read. gis.minnehahacounty.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

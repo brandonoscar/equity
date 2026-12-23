@@ -47,6 +47,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
 | NV | `nv.clark.property_sales` | Clark County | every sale | 1950 on | 1,971,674 | seller, buyer | `NV-COUNTIES` |
+| ND | `nd.cass.property_sales` | Cass County, outside Fargo | every sale | 1981 on, mostly 2014 on | 23,832 (loaded 2026-12-23) | seller, buyer | none (no parcel layer here) |
 | NY | `ny.nyc.acris.real` | New York City | every recorded document | per adapter | not counted | grantor, grantee | `NY` |
 | OH | `oh.cuyahoga.last_transfer` | Cuyahoga County | latest transfer | all years | 560,993 | seller, buyer | `OH-COUNTIES` |
 | OH | `oh.cuyahoga.parcel_sales` | Cuyahoga County | every sale | 2021 on | 138,445 | none | `OH-COUNTIES` |
@@ -60,6 +61,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | SD | `sd.beadle.last_deed`, `sd.deuel.last_deed`, `sd.edmunds.last_deed`, `sd.hamlin.last_deed`, `sd.hand.last_deed`, `sd.kingsbury.last_deed` | 6 counties | deed of record of each parcel | as the roll | 13,716; 4,649; 6,171; 6,710; 8,154; 6,570 (loaded 2026-12-23; prices only where the sale number is of the filing year, none in Deuel and Edmunds) | none | `SD` (Beadle) |
 | SD | `sd.grant.property_sales` | Grant County | recent sales | 2024 and 2025 | 250 (loaded 2026-12-23) | seller, buyer | not read (no run has a Grant owner layer) |
 | SD | `sd.pennington.last_deed` | Pennington County | last instrument of each parcel | 1927 on | 41,663 (loaded 2026-12-23; no price) | grantee | `SD` |
+| SD | `sd.minnehaha.property_sales`, `sd.minnehaha.residential_sales_2025`, `sd.minnehaha.commercial_sales_2025`, `sd.minnehaha.property_sales_2021`, `sd.minnehaha.property_sales_2020`, `sd.minnehaha.property_sales_2019`, `sd.minnehaha.property_sales_2018` | Minnehaha County | sales the assessor lists by year | November 2017 to October 2025, less November 2021 to October 2022 (no layer) | 5,517; 2,637; 112; 3,609; 3,747; 3,850; 3,932 (loaded 2026-12-23) | none | `SD` |
 | SD | `sd.lincoln.property_sales` | Lincoln County | every transfer | 1990 on | 96,098 (loaded 2026-12-23) | seller, buyer | `SD` |
 | TN | `tn.rutherford.last_sale` | Rutherford County | latest sale | as the roll | 123,418 | seller, buyer | `TN` |
 | VA | `va.fairfax.real_estate_sales` | Fairfax County | every sale | 1867 on | 1,448,305 | none | not read (no run has a Fairfax owner layer) |
@@ -242,6 +244,8 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `mo.st_louis_city.property_sales` | `MO` | parcelnumber = `mo.st_louis_city.parcels` HANDLE (11 digits) |
 | `sd.beadle.last_deed` | `SD` | RECORD = `sd.beadle.parcels` PARCEL_ID (40 of 40 tested, 2026-12-23) |
 | `sd.pennington.last_deed` | `SD` | the owner layer itself |
+| `nd.cass.property_sales` | none | GISPIN, 14 digits; no Cass County parcel layer is loaded on this branch |
+| `sd.minnehaha.*` sales (7) | `SD` | TAG = `sd.minnehaha.parcels` TAG inside Sioux Falls (26 to 36 of 40 tested per layer, 2026-12-23), `sd.minnehaha_county.parcels` TAG outside it |
 | `sd.lincoln.property_sales` | `SD` | PARCEL_ID = `sd.lincoln.parcels` Parcel_ID (45 of the 51 newest parcel ids tested were on the layer, 2026-12-23) |
 | `wa.grant.parcel_sales` | `WA` | PARCELNUMBER = `wa.grant.parcels` PARCEL (9 digits) |
 | `fl.dor.sdf` | `FL` | `<FIPS5>-<PARCEL_ID>`, the key of `fl.dor.nal` (the same DOR roll) |

@@ -1,0 +1,45 @@
+source_id: nd.cass.property_sales
+state: ND
+county_fips: "38017"
+# Cass County ND sales outside the City of Fargo, from the Director of Tax Equalization's sales
+# layer on the county's ArcGIS Server ("Recent Improved Sales", the data of the county's Property
+# Sales Application; "excludes Fargo"): 23,832 sales on 2026-12-23, mostly 2014 on, with
+# grantor, grantee, price, instrument type and the recorder's document number. Rows without a sale
+# date (parcels with no sale) are not read, nor the 252 mobile homes, which have no parcel number. The date is the sale date, not the recording date. A
+# sale of several parcels has one row per parcel, each with the whole price. Grantee is the buyer:
+# on 284 of the 300 newest sales tested the present owner shares its name.
+# Sale_Type is typed by hand or by code, without a published key: the plain deed names, WD, QCD
+# and the codes whose name is spelled out in the same column load as DEED, and so do the codes the
+# grantors settle: PRD (personal representative or estate on 191 of 198), SHFD (the sheriff on 38
+# of 42) and AUDTD (the county on 54 of 54). Every other value (CD, PRDLT, COD, TODD, "IMPORTED
+# SALE" and so on) loads as OTHER with its text kept.
+# The smaller Public/CassSales layer is not read: 11,101 of its 11,112 documents are here.
+api: arcgis
+layer_url: https://gisweb.casscountynd.gov/arcgis/rest/services/TaxEqualization/PropertySalesResidential/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, GISPIN, Sale_Type, Sale_Date, DocNo, Sale_Amnt, Grantor, Grantee, NUTC]
+where: "Sale_Date >= DATE '1901-01-01'"   # 4 rows hold 1899-12-30, an empty date
+date_field: Sale_Date
+single_partition: true
+uid: [DocNo, GISPIN, Sale_Date, Sale_Amnt, Grantor, Grantee]
+doc_type:
+  field: Sale_Type
+  default: OTHER
+  map: {"DEED": DEED, "WD": DEED, "QCD": DEED, "QUIT CLAIM": DEED, "TRUSD": DEED,
+        "TRUSTEES DEED": DEED, "SPWD": DEED, "SPECIAL WARRANTY DEED": DEED,
+        "SPECIAL CORP WARRANTY": DEED, "LTWD": DEED, "LIMITED WARRANTY": DEED,
+        "PRD": DEED, "PERSONAL REP": DEED, "SHFD": DEED, "AUDTD": DEED}
+doc_type_raw: {field: Sale_Type}
+consideration: Sale_Amnt
+parties:
+  - role: grantor
+    name: Grantor
+  - role: grantee
+    name: Grantee
+parcel: {kind: pin, field: GISPIN, county_fips: "38017"}   # 14 digits, the county's PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=48f8a7fbc873429397a8a2cd33c623d8
+  summary: "Cass County ND GIS public ArcGIS Server, free, no login, token or CAPTCHA. The county's Property Sales Application item (licenseInfo read 2026-12-23): 'Information on this site is in the public domain and may be copied without permission; citation of the source is appreciated'; reference only, no warranty. gisweb.casscountynd.gov/robots.txt ends in HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
