@@ -83,6 +83,9 @@ _CAPPED = re.compile(r"more than 1000 \(please specify additional criteria\)")
 # A capped day's other cases are asked for by case number, outward from the listed ones, until
 # this many numbers in a row are not cases of the day.
 MISSES = 25
+# Seconds waited before each new try at case data that came without its detail (Bradford's
+# server answers so for a few minutes now and then; the same case reads whole later).
+DETAIL_WAITS_S = (0.0, 60.0, 240.0)
 _NUMBER = re.compile(r"(\d{4})-(\d{5})$")
 WRIT = "WRIT OF EXECUTION"
 HEADERS = {"Content-Type": "application/json;charset=utf-8", "Accept": "application/json"}
@@ -446,15 +449,22 @@ class PsiProthonotary(Adapter):
 
     def case_data(self, case_id: str) -> dict[str, Any]:
         """One case's kept fields. The answer is an error, or has no case detail, when the
-        session has lapsed: the case's own page renews it, then the data is asked for again."""
+        session has lapsed or the server is unwell: the case's own page renews the session, then
+        the data is asked for again (DETAIL_WAITS_S)."""
         url = f"{self.config.base_url}detail/Case/{int(case_id)}"
         resp = self.client.post_bytes(f"{url}/data", b"{}", HEADERS)
-        if resp.status != 200 or b'"Detail"' not in resp.content:
+        for wait in DETAIL_WAITS_S:
+            if resp.status == 200 and b'"Detail"' in resp.content:
+                break
+            if wait:
+                self.client.sleep(wait)
             self._body(self.client.get(url), f"case {case_id}")
             resp = self.client.post_bytes(f"{url}/data", b"{}", HEADERS)
         data = json.loads(self._body(resp, f"case {case_id} data"))
         if "Detail" not in data:
-            raise RuntimeError(f"{self.source_id}: no detail in case {case_id}'s data")
+            raise RuntimeError(
+                f"{self.source_id}: no detail in case {case_id}'s data, only {sorted(data)}"
+            )
         return read_case(data)
 
     def fetch(self, request: FetchRequest) -> Fetched:

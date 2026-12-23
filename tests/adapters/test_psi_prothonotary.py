@@ -259,9 +259,9 @@ def test_a_day_with_more_cases_than_the_site_lists_is_completed_by_number() -> N
         _adapter(portal).search(date(2025, 6, 3))
 
 
-def test_data_without_its_detail_is_asked_for_once_more() -> None:
+def test_data_without_its_detail_is_asked_for_again() -> None:
     class Partial(FakePortal):
-        bad = 1
+        bad = 3
 
         def post(self, url: str, headers: Mapping[str, str], body: bytes,
                  timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
@@ -273,8 +273,8 @@ def test_data_without_its_detail_is_asked_for_once_more() -> None:
     f = _adapter(Partial(cases)).fetch(FetchRequest({"day": "2025-06-03"}))
     assert len(json.loads(f.content)["cases"]) == 1
     worse = Partial(cases)
-    worse.bad = 2
-    with pytest.raises(RuntimeError, match="no detail in case 10"):
+    worse.bad = 4
+    with pytest.raises(RuntimeError, match=r"no detail in case 10's data, only \['Relates'\]"):
         _adapter(worse).fetch(FetchRequest({"day": "2025-06-03"}))
 
 
