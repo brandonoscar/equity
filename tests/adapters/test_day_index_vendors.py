@@ -33,6 +33,7 @@ from equity.adapters import ims_probate as ims
 from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import missoula_research as mr
 from equity.adapters import mtcounty_webx as mtw
+from equity.adapters import tyler_research as tr
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
@@ -181,6 +182,7 @@ FACTORIES = (
     cr.clatsop_records_adapters,
     gw.greenwood_docsearch_adapters,
     ims.ims_probate_adapters,
+    tr.tyler_research_adapters,
     lf.laserfiche_weblink_adapters,
     cg.cogov_index_adapters,
     ewf.edoctec_webforms_adapters,

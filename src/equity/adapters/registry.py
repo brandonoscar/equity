@@ -184,6 +184,7 @@ from equity.adapters.tx.tarrant_taxroll import (
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
 from equity.adapters.tyler_eagleweb import all_tyler_eagleweb_adapters
+from equity.adapters.tyler_research import tyler_research_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
@@ -300,6 +301,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
     *ims_probate_adapters(),  # DeKalb AL Judge of Probate records (IMS)
+    *tyler_research_adapters(),  # Dougherty GA superior court clerk (Tyler RE Search)
     *greenwood_docsearch_adapters(),  # Greenwood SC Register of Deeds Document Search
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
     *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)

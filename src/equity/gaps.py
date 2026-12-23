@@ -49,6 +49,7 @@ from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
+from equity.adapters.tyler_research import PLATFORM as TYLER_RESEARCH_PLATFORM
 from equity.adapters.wa_digital_archives import PLATFORM as WA_ARCHIVES_PLATFORM
 from equity.config import CONFIG_DIR
 from equity.coverage import STATES
@@ -120,6 +121,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CLATSOP_PLATFORM,
         GREENWOOD_PLATFORM,
         IMS_PROBATE_PLATFORM,
+        TYLER_RESEARCH_PLATFORM,
         LASERFICHE_PLATFORM,
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,

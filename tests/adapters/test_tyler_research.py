@@ -1,0 +1,133 @@
+"""Tyler RE Search (Dougherty County GA): the token and one search per type and quarter, the
+Description's three parts, keys by book and page, writs with their amount and citations, private
+documents dropped, and the recorded fixture."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from typing import Any
+
+import duckdb
+import pytest
+
+from equity.adapters import tyler_research as tr
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.day_index import SearchRefused
+from equity.adapters.http import Response
+from equity.adapters.registry import by_source_id
+
+from ..test_adapter_contract import ADAPTER_FIXTURES, check_contract
+
+SID = "ga.dougherty.recorder_index"
+NOW = datetime(2026, 12, 22, tzinfo=UTC)
+PERSON, BANK = ["ANN TESTOWNER"], ["TESTOWNER BANK NA"]
+
+
+def _row(number: str, page: str, remarks: str = "", cited: str = "", **over: Any) -> dict[str, Any]:
+    return {"IndexedInstrumentID": 0, "Grantors": "TESTOWNER ANN", "Grantees": "TESTOWNER BANK NA",
+            "FiledDate": "/Date(1748923200000)/", "Book": "614", "StartPage": page,
+            "Description": f"<sd></sd><d>{remarks}</d><cr>{cited}</cr>", "CaseNo": number,
+            **over}  # fmt: skip
+
+
+class _Client:
+    def __init__(self, answers: dict[str, Any]) -> None:
+        self.answers = answers
+        self.asked: list[tuple[str, str, str, str]] = []
+
+    def now(self) -> datetime:
+        return NOW
+
+    def get(self, url: str) -> Response:
+        page = '<input name="__RequestVerificationToken" type="hidden" value="tok" />'
+        return Response(url, 200, page.encode(), "text/html", NOW)
+
+    def post_bytes(self, url: str, body: bytes, headers: dict[str, str]) -> Response:
+        m = json.loads(body)["oModel"]
+        sub = m["InstrumentSubType"]
+        code = f"{sub['SubTypeCode']}-{sub['InstrumentTypeCode']}"
+        self.asked.append((code, m["fromDateFile"][:10], m["toDateFile"][:10],
+                           headers["__RequestVerificationToken"]))  # fmt: skip
+        rows = self.answers.get(code, [])
+        answer = rows if isinstance(rows, dict) else {"iTotalRecords": len(rows), "data": rows}
+        return Response(url, 200, json.dumps(answer).encode(), "application/json", NOW)
+
+
+def _adapter(answers: dict[str, Any]) -> tuple[Any, _Client]:
+    client = _Client(answers)
+    return by_source_id(SID)(client=client), client  # type: ignore[call-arg]
+
+
+def _rows(a: Any, body: bytes) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    fetched = Fetched(SID, "https://x.test/", NOW, 200, body, "application/json")
+    for r in a.normalize(fetched):
+        out.setdefault(r.table, []).append(dict(r.row))
+    return out
+
+
+def test_quarters_cover_the_window_without_gaps() -> None:
+    parts = list(_adapter({})[0].partitions())
+    assert parts[0] == {"day": "2016-12-11", "to": "2016-12-31"}
+    assert parts[1] == {"day": "2017-01-01", "to": "2017-03-31"}
+    assert parts[-1] == {"day": "2026-10-01", "to": "2026-12-08"} and len(parts) == 41
+
+
+def test_fetch_asks_for_every_type_with_the_pages_token() -> None:
+    a, client = _adapter({"FIFA-L": [_row("L2", "1"), _row("L2", "1"), _row("L1", "1")]})
+    f = a.fetch(FetchRequest({"day": "2025-04-01", "to": "2025-06-30"}))
+    assert [x[0] for x in client.asked] == list(a.config.codes)
+    assert {x[1:] for x in client.asked} == {("2025-04-01", "2025-06-30", "tok")}
+    assert not {c for c in a.config.codes if c[-1] in "HPT"} and "NOT-L" not in a.config.codes
+    body = json.loads(f.content)
+    assert (body["total"], body["read"]) == (3, 2)  # a repeated row is one short of the count
+    assert [d["key"] for d in body["docs"]] == ["L-614-1", "L-614-1-L2"]
+    assert [i["issue_code"] for i in _rows(a, f.content)["data_issue"]] == ["search_rows_missing"]
+
+
+def test_a_writ_loads_its_amount_direction_and_earlier_recording() -> None:
+    row = _row("L2025000001000", "492", "MAGISTRATE COURT OF TEST 201319CC $7,164.26 NULLA BONA",
+               "LIEN BK 428 PG 553^^PLAT BK 9 PG 1^^")  # fmt: skip
+    a, _ = _adapter({"FIFA-L": [row]})
+    f = a.fetch(FetchRequest({"day": "2025-04-01", "to": "2025-06-30"}))
+    out = _rows(a, f.content)
+    inst = out["instrument"][0]
+    assert (inst["doc_type"], inst["principal_amount"], inst["recorded_on"]) == (
+        "EXECUTION", Decimal("7164.26"), date(2025, 6, 3))  # fmt: skip
+    assert inst["instrument_uid"] == f"{SID}:L-614-492" and "201319CC" in inst["legal_desc_raw"]
+    refs = [(r["to_uid"], r["ref_type"]) for r in out["instrument_ref"]]
+    assert refs == [(f"{SID}:L-428-553", "re_records")]
+    names = {p["party_id"]: p["raw_name"] for p in out["party"]}
+    roles = {p["role"]: names[p["party_id"]] for p in out["instrument_party"]}
+    assert roles == {"debtor": "TESTOWNER ANN", "creditor": "TESTOWNER BANK NA"}
+
+
+def test_two_dollar_figures_give_no_amount() -> None:
+    doc = tr.to_doc("FIFA-L", _row("L1", "1", "$5.00 AND $6.00"))
+    assert doc is not None and doc["amount"] is None
+
+
+def test_private_lien_documents_are_dropped() -> None:
+    hospital = ["TEST MEMORIAL HOSPITAL INC"]
+    assert tr.is_private("CANC-L", PERSON, hospital, "$10.00")
+    assert not tr.is_private("CANC-L", PERSON, hospital, "2022269CC $10.00")  # a court's writ
+    assert not tr.is_private("FIFA-L", PERSON, hospital, "$10.00")
+    assert not tr.is_private("CANC-L", BANK, hospital, "$10.00")
+    assert not tr.is_private("SD-D", PERSON, hospital, "")
+    assert tr.is_private("FIFA-L", PERSON, BANK, "CHILD SUPPORT $10.00")
+
+
+def test_an_error_answer_is_refused() -> None:
+    a, _ = _adapter({"WD-D": {"error": "x"}})
+    with pytest.raises(SearchRefused, match="WD-D"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_recorded_fixture_loads(empty_db: duckdb.DuckDBPyConnection) -> None:
+    files = sorted((ADAPTER_FIXTURES / SID).glob("*.json"))
+    check_contract(by_source_id(SID), files, empty_db)
+    for d in json.loads(files[0].read_text(encoding="utf-8"))["docs"]:
+        assert all(n.startswith("TESTOWNER ") for n in d["grantors"] + d["grantees"])
+        assert set(d["legal"]) <= {"LOT 1 TEST SUBDIVISION"}

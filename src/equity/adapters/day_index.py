@@ -90,7 +90,7 @@ TITLE_RULES = ("first", "first_typed")
 PRICED_TYPES = frozenset({"DEED"})
 SECURED_TYPES = frozenset({
     "MORTGAGE", "DEED_OF_TRUST", "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "MECHANICS_LIEN",
-    "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL",
+    "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL", "EXECUTION",
 })  # fmt: skip
 
 # Fields of a document: what every vendor's parser returns for one instrument.
@@ -132,8 +132,8 @@ class DayIndexConfig:
 
 
 STATE_FIPS = {
-    "AL": "01", "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36",
-    "OK": "40", "OR": "41", "SC": "45", "TN": "47", "TX": "48", "WA": "53",
+    "AL": "01", "GA": "13", "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32",
+    "NY": "36", "OK": "40", "OR": "41", "SC": "45", "TN": "47", "TX": "48", "WA": "53",
 }  # fmt: skip
 
 
