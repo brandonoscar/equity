@@ -115,6 +115,7 @@ rules:
             ia.johnson.delinquent_taxes,
             ia.woodbury.delinquent_taxes,
             il.dekalb.tax_judgments,
+            il.ogle.tax_judgments,
             il.lake.delinquent_taxes,
             il.lake.delinquent_taxes_townships,
             il.rock_island.delinquent_taxes,
