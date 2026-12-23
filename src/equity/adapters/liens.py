@@ -20,7 +20,8 @@ Config keys:
                       whose first cell begins with `header`, columns split at its x positions;
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
-                      two-line headers) and kept when each `require` column matches its regex)
+                      two-line headers) and kept when each `require` column matches its regex;
+                      with `files`, cuts and require may each be keyed by file)
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
@@ -84,6 +85,9 @@ Config keys:
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
+  html_tables         html: {names, require}: a list printed as many tables of one layout (one
+                      a month, under a heading row): the rows of every table on the page that
+                      have len(names) cells and whose `require` columns match their regexes
   fill_down           file apis: fields printed only on the first row of a group (a sale date
                       over the sales held that day): an empty cell takes the value above it
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
@@ -891,6 +895,16 @@ def html_blocks(content: bytes, names: list[str],
     return [list(names), *rows]
 
 
+def html_joined_tables(tables: list[list[list[str]]], names: list[str],
+                       require: Mapping[str, str] | None = None) -> list[list[str]]:  # fmt: skip
+    """A header row (`names`) and the rows of every table with exactly len(names) cells whose
+    `require` columns match their regexes (config html_tables)."""
+    want = {names.index(k): re.compile(v) for k, v in (require or {}).items()}
+    rows = [r for t in tables for r in t if len(r) == len(names)
+            and all(rx.search(r[i]) for i, rx in want.items())]  # fmt: skip
+    return [list(names), *rows]
+
+
 def notice_text(pdf: bytes) -> str:
     """A PDF's text line by line, the runs of a line joined with no space added: a word
     processor splits words across runs ('Regardin' 'g: ') and prints its own spaces."""
@@ -1642,7 +1656,7 @@ class LienAdapter(Adapter):
         rows: list[dict[str, Any]] = json.loads(resp.content).get("rows") or []
         return rows
 
-    def _file_rows(self, content: bytes) -> list[dict[str, Any]]:
+    def _file_rows(self, content: bytes, name: str | None = None) -> list[dict[str, Any]]:
         """Rows of a downloaded workbook, text file or page with Excel and M/D/YYYY dates as
         ISO text, split addresses and the list's as-of date, so normalize reads them like any
         other source."""
@@ -1665,9 +1679,13 @@ class LienAdapter(Adapter):
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
                                     blocks.get("require"))  # fmt: skip
+            joined = cfg.get("html_tables")
+            if joined:
+                table = html_joined_tables(tables, [str(n) for n in joined["names"]],
+                                           joined.get("require"))  # fmt: skip
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
-                table, banner = self._pdf_table(content)
+                table, banner = self._pdf_table(content, name)
         elif self.api == "csv":
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
@@ -1789,9 +1807,10 @@ class LienAdapter(Adapter):
             resp = self.client.get(url)
             if resp.status != 200:
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
-            rows_x = self._file_rows(resp.content)
-            if self.config.get("files"):
-                name = str(request.params.get("file") or next(iter(self.config["files"])))
+            files = self.config.get("files")
+            name = str(request.params.get("file") or next(iter(files))) if files else None
+            rows_x = self._file_rows(resp.content, name)
+            if name is not None:
                 rows_x = [{**r, "file": name} for r in rows_x]
             rows_x = rows_x[: int(limit)] if limit else rows_x
             body_x = canonical_json({"url": url, "rows": rows_x})
@@ -2231,7 +2250,7 @@ class LienAdapter(Adapter):
             return row
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
 
-    def _pdf_table(self, content: bytes) -> tuple[list[list[str]], str]:
+    def _pdf_table(self, content: bytes, name: str | None = None) -> tuple[list[list[str]], str]:
         """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_columns or header) and
         its whole text, read with the config's pdf_engine."""
         cfg = self.config
@@ -2242,8 +2261,13 @@ class LienAdapter(Adapter):
             table = pdf_block_rows(content, cfg["pdf_blocks"])
         elif cols:
             names = [str(n) for n in cols["names"]]
-            found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
-                             str(cfg["header"]), require=cols.get("require"))  # fmt: skip
+            cuts, require = cols["cuts"], cols.get("require")
+            if isinstance(cuts, dict):
+                cuts = cuts[name]
+            if require and all(isinstance(v, dict) for v in require.values()):
+                require = require[name]
+            found = pdf_rows(content, names, [float(c) for c in cuts],
+                             str(cfg["header"]), require=require)  # fmt: skip
             table = [names, *([r[n] for n in names] for r in found)]
         else:
             table = pdf_table(content, str(cfg["header"]))
