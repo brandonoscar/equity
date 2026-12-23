@@ -212,9 +212,11 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     source never share domain keys, so per-partition loading equals a whole-source load.)
 
     A partition that fails with one of the adapter's skip_errors (none by default) is left
-    unfinished and the build goes on; MAX_SKIPS_IN_A_ROW such failures stop it. A build with
-    partitions left ends in PartitionsLeft and writes no _counts.json, so it is never taken for
-    a finished source."""
+    unfinished and the build goes on; MAX_SKIPS_IN_A_ROW such failures of neighbouring
+    partitions stop it (days left by earlier builds, with finished days between them, do not
+    add up, or the days after them would never be reached). A build with partitions left ends
+    in PartitionsLeft and writes no _counts.json, so it is never taken for a finished
+    source."""
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions, run
 
@@ -246,6 +248,7 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         part = f"{i:05d}"
         marker = done_dir / f"{part}.json"
         if marker.exists():
+            in_a_row = 0  # a finished partition between two failures: not in a row
             continue
         work_db = WORK / f"{source_id}-{part}.duckdb"
         work_db.unlink(missing_ok=True)

@@ -93,6 +93,52 @@ def test_build_leaves_a_failed_partition_for_the_next_run(
     assert lake.build("test.tiny", raw_dir=tmp_path / "raw")["parcel"] == 3
 
 
+def test_days_left_by_earlier_builds_do_not_stop_the_next_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import json
+
+    from .test_ingest import Planned
+
+    class Refused(RuntimeError):
+        pass
+
+    class Stuck(Planned):
+        skip_errors = (Refused,)
+
+        def fetch(self, request):  # type: ignore[no-untyped-def]
+            if request.params.get("stuck"):
+                raise Refused("no answer")
+            return super().fetch(request)
+
+    first, second = Planned().partitions()
+    stuck = {**first, "stuck": "1"}
+    monkeypatch.setattr(lake, "LAKE", tmp_path / "lake")
+    monkeypatch.setattr(lake, "WORK", tmp_path / "work")
+    monkeypatch.setattr(lake, "MAX_SKIPS_IN_A_ROW", 2)
+    monkeypatch.setattr("equity.adapters.registry.by_source_id", lambda sid: Stuck)
+    out = tmp_path / "lake" / "test.tiny"
+    (out / "_parts").mkdir(parents=True)
+
+    def finished(part: str) -> Path:
+        return out / "_parts" / f"{part}.json"
+
+    # Stuck, finished, stuck, new: the finished one between them keeps the count at one.
+    (out / "_plan.json").write_text(json.dumps([stuck, first, stuck, second]))
+    finished("00001").write_text('{"counts": {}}')
+    with pytest.raises(lake.PartitionsLeft, match="2 partitions left: 00000, 00002"):
+        lake.build("test.tiny", raw_dir=tmp_path / "raw")
+    assert finished("00003").exists()
+    # Two neighbours failing still stop the build before the one after them.
+    finished("00003").unlink()
+    (out / "_plan.json").write_text(json.dumps([first, stuck, stuck, second]))
+    finished("00000").write_text('{"counts": {}}')
+    finished("00001").unlink()
+    with pytest.raises(Refused):
+        lake.build("test.tiny", raw_dir=tmp_path / "raw")
+    assert not finished("00003").exists()
+
+
 def test_plan_orders_by_priority() -> None:
     order = lake.plan(["zz.x.parcels", "fl.statewide.parcels", "wv.statewide.parcels",
                        "ga.fulton.parcels"])  # fmt: skip
