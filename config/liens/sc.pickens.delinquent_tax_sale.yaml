@@ -1,0 +1,32 @@
+source_id: sc.pickens.delinquent_tax_sale
+state: SC
+county_fips: "45077"   # Pickens County
+# Pickens County GIS layer 'DELQ_TAX_WEEK1_2026' (801 parcels, edited 2026-09-18): the first
+# week's 2026 delinquent tax advertisement drawn on the parcels: PIN, owner and the amount
+# owed. Delinquent
+# South Carolina property tax is a first lien on the property (S.C. Code 12-49-10); a senior
+# lien, not a judgment. No date per row: the day the layer was read is used; parcels paid since stay on it.
+# The PIN is the sc.pickens.parcels key. A new layer is published each year: the url is set by
+# hand. Debt kind: tax_delinquency.
+min_interval_s: 2.0
+api: arcgis
+layer_url: https://services1.arcgis.com/59960rq18IxUcAVI/arcgis/rest/services/DELQ_TAX_WEEK1_2026/FeatureServer/0
+single_partition: true
+order_by: [FID]
+select: [FID, T_WEEK_1__, T_WEEK_1_1, T_WEEK_1_2]
+listed_on: listed_on
+date_field: listed_on
+uid: T_WEEK_1__
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Pickens County delinquent tax advertisement (2026, week 1)
+amount: T_WEEK_1_2
+parties:
+  - {role: debtor, name: T_WEEK_1_1}
+  - {role: creditor, const: Pickens County Delinquent Tax Collector, person_names: false}
+parcel: {kind: pin, field: T_WEEK_1__, county_fips: "45077"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2a485998280f4ed392017c8e4578824f
+  summary: "Pickens County, SC Gov GIS Mapping Dept ArcGIS Online item 'DELQ_TAX_WEEK1_2026', public hosted feature layer, no login, token or fee. licenseInfo, description and credits are empty (read 2026-12-23); no use restriction found. services1.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

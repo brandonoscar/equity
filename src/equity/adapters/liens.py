@@ -290,6 +290,7 @@ Config keys:
                       stored dropped (equity.lake.drop_known), so no month is lost
   user_agent          optional identifying User-Agent for a host whose firewall refuses the
                       default one (it still names this project; robots.txt is still obeyed)
+  min_interval_s      seconds between requests to the host (default 1.0)
   terms               {url, summary, checked_on, cost_model, robots_checked_on (default
                       checked_on), use_restrictions}
   terms_approved      optional: present and not true (null, with a TODO(Brandon) question
@@ -1194,7 +1195,9 @@ class LienAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
-        self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        self.client = client or PoliteClient(
+            min_interval_s=float(self.config.get("min_interval_s", 1.0)), user_agent=ua
+        )
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]

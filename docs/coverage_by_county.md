@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1564). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1575). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -21,7 +21,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
-| FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 24 | 43 | 11 | recorder (12), court (7), tax (6), liens (5), other (13) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 9 | 16 | 3 | parcels (9), sales (2), court (4), tax (1) | court (1), liens (1), business (1) |
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
-| NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
+| NC | 100 | 20 | 28 | 2 | parcels (1), recorder (8), tax (10), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
@@ -52,7 +52,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
-| SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
+| SC | 46 | 18 | 34 | 0 | parcels (13), recorder (3), sales (10), tax (7), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
@@ -345,6 +345,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Lee County | 12071 | Liens / other debts | `fl.lee.nuisance_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Lee County | 12071 | Other | `fl.cape_coral.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Lee County | 12071 | Other | `fl.lee.surplus_lands` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Madison County | 12079 | Other | `fl.madison.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Martin County | 12085 | Recorder index | `fl.martin.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Miami-Dade County | 12086 | Liens / other debts | `fl.miami_dade.building_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Miami-Dade County | 12086 | Liens / other debts | `fl.miami_dade.code_collections` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -367,6 +368,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Putnam County | 12107 | Recorder index | `fl.putnam.or` | bulk | free | by hand | every 168 h |  |  |  |  |
 | Santa Rosa County | 12113 | Recorder index | `fl.santa_rosa.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sarasota County | 12115 | Tax | `fl.sarasota.county_held_certificates` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Taylor County | 12123 | Other | `fl.taylor.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Volusia County | 12127 | Other | `fl.volusia.excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
 | Wakulla County | 12129 | Recorder index | `fl.wakulla.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 
@@ -799,6 +801,7 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Buncombe County | 37021 | Tax | `nc.buncombe.unpaid_bills` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Columbus County | 37047 | Recorder index | `nc.columbus.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cumberland County | 37051 | Other | `nc.fayetteville.code_enforcement` | arcgis | free | every 168 h, append |  |  |  |  |  |
+| Davie County | 37059 | Tax | `nc.davie.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Durham County | 37063 | Other | `nc.durham.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Forsyth County | 37067 | Recorder index | `nc.forsyth.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Forsyth County | 37067 | Tax | `nc.forsyth.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -806,10 +809,12 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 | Guilford County | 37081 | Tax | `nc.guilford.tax_foreclosures` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Guilford County | 37081 | Other | `nc.greensboro.code_compliance_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | McDowell County | 37111 | Recorder index | `nc.mcdowell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| McDowell County | 37111 | Tax | `nc.mcdowell.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Mecklenburg County | 37119 | Liens / other debts | `nc.charlotte.municipal_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.charlotte.code_enforcement_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.charlotte.demolition_orders` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Mecklenburg County | 37119 | Other | `nc.mecklenburg.building_permits` | arcgis | free | by hand |  |  |  |  |  |
+| Nash County | 37127 | Tax | `nc.nash.tax_liens_2024` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Orange County | 37135 | Tax | `nc.orange.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Pitt County | 37147 | Tax | `nc.pitt.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Randolph County | 37151 | Tax | `nc.randolph.tax_liens_2025` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1322,27 +1327,33 @@ Cost model as the source rows state it: free (1564). Adapters never log in or pa
 
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Anderson County | 45007 | Sales / transfers | `sc.anderson.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Beaufort County | 45013 | Parcels / owners | `sc.beaufort.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Beaufort County | 45013 | Sales / transfers | `sc.beaufort.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Beaufort County | 45013 | Tax | `sc.beaufort.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Berkeley County | 45015 | Parcels / owners | `sc.berkeley.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Berkeley County | 45015 | Sales / transfers | `sc.berkeley.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Charleston County | 45019 | Parcels / owners | `sc.charleston.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Colleton County | 45029 | Tax | `sc.colleton.delinquent_tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Dorchester County | 45035 | Parcels / owners | `sc.dorchester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dorchester County | 45035 | Sales / transfers | `sc.dorchester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Georgetown County | 45043 | Parcels / owners | `sc.georgetown.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Georgetown County | 45043 | Sales / transfers | `sc.georgetown.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Georgetown County | 45043 | Tax | `sc.georgetown.delinquent_tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Greenville County | 45045 | Parcels / owners | `sc.greenville.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Greenville County | 45045 | Sales / transfers | `sc.greenville.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Greenville County | 45045 | Tax | `sc.greenville.delinquent_tax_sale` | html | free | every 24 h, listing |  |  |  |  |  |
 | Greenwood County | 45047 | Recorder index | `sc.greenwood.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Horry County | 45051 | Parcels / owners | `sc.horry.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Horry County | 45051 | Recorder index | `sc.horry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Horry County | 45051 | Tax | `sc.horry.delinquent_tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Lancaster County | 45057 | Parcels / owners | `sc.lancaster.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Laurens County | 45059 | Sales / transfers | `sc.laurens.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lexington County | 45063 | Parcels / owners | `sc.lexington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lexington County | 45063 | Sales / transfers | `sc.lexington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pickens County | 45077 | Parcels / owners | `sc.pickens.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pickens County | 45077 | Recorder index | `sc.pickens.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Pickens County | 45077 | Tax | `sc.pickens.delinquent_tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Richland County | 45079 | Other | `sc.columbia.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Spartanburg County | 45083 | Parcels / owners | `sc.spartanburg.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spartanburg County | 45083 | Sales / transfers | `sc.spartanburg.last_deed` | arcgis | free | by hand |  |  |  |  |  |

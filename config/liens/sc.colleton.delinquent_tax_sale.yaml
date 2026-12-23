@@ -1,0 +1,39 @@
+source_id: sc.colleton.delinquent_tax_sale
+state: SC
+county_fips: "45029"   # Colleton County (Walterboro)
+# Colleton County Delinquent Tax office '2026 Tax Sale Listing' (PDF, 34 pages; the 2026-12-09
+# edition for the sale of 2026-12-11 held 1,535 rows on 2026-12-23): owner name, tax map
+# number, legal description, acres and total tax due. Delinquent
+# South Carolina property tax is a first lien on the property (S.C. Code 12-49-10); a senior
+# lien, not a judgment. The list prints no date per row, so the
+# day it was read is used; parcels paid or sold since stay on it. A row with a digit after the
+# map number's last dot is often a mobile home on that lot (its description is the home's year,
+# make and serial). The map number is the Colleton parcel layer's PIN. Debt kind: tax_delinquency.
+min_interval_s: 2.0
+api: pdf
+url: https://www.colletoncounty.org/delinquent-tax
+link_from:
+  page: https://www.colletoncounty.org/delinquent-tax
+  pattern: '/uploads/del_tax/taxsale-[0-9.-]+\.pdf$'
+header: Owner Name
+pdf_columns:
+  names: [owner, map_number, description, acres, total_tax_due]
+  cuts: [285, 370, 636, 666]
+  require: {map_number: '^[0-9]{3}-[0-9]{2}-[0-9]{2}-[0-9]{3}', total_tax_due: '^[0-9][0-9,]*(\.[0-9]+)?$'}
+listed_on: listed_on
+date_field: listed_on
+uid: map_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Colleton County delinquent tax sale listing
+amount: total_tax_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Colleton County Delinquent Tax Office, person_names: false}
+parcel: {kind: pin, field: map_number, county_fips: "45029"}
+extra_pii: [description]
+terms:
+  url: https://www.colletoncounty.org/delinquent-tax
+  summary: "Colleton County SC Delinquent Tax page (colletoncounty.org), the current tax sale listing as a free PDF, no login, CAPTCHA or fee. No terms of use, license or reuse restriction found; the GIS page's disclaimer only says as is, without warranty (read 2026-12-23). robots.txt disallows only Drupal admin, search and user paths for all agents."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

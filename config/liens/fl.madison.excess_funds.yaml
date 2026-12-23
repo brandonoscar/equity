@@ -1,0 +1,37 @@
+source_id: fl.madison.excess_funds
+state: FL
+county_fips: "12079"   # Madison County
+# Madison County Clerk 'FY25-26 Madison County Tax Deed Surplus List' (a one-sheet workbook, 8
+# cases on 2026-12-23): money left over after a tax deed sale, held by the Clerk for
+# lienholders and the former titleholder who claim it (Fla. Stat. 197.582): tax deed case,
+# certificate, parcel id, property address, surplus and owners. A case fills four lines; only
+# its first holds the case number and the owner name (the others hold the owner's mailing
+# address), so lines without a case number are skipped. No sale date is printed: rows are dated
+# 2025-10-15, the day the file was posted (its upload path; the file name says 10-2025), and the
+# list may be out of date. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each
+# row is OTHER and also a held forced_sale; the owner has role 'other' (a possible claimant).
+api: xlsx
+min_interval_s: 2.0
+url: https://madison-clerk.s3.amazonaws.com/uploads/2025/10/15161426/FY25-26-Madison-County-Tax-Deed-Surplus-List-10-2025.xlsx
+header_row: 1
+skip_rows: {tax_deed_case: '^\s*$'}
+listed_on: listed_on
+list_date: 2025-10-15
+date_field: listed_on
+uid: tax_deed_case
+doc_type: OTHER
+doc_type_raw: Madison County Clerk tax deed surplus list
+amount: tax_deed_surplus
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: clerk}
+parties:
+  - {role: other, name: owners}
+  - {role: other, const: Madison County Clerk of Court, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "12079"}
+extra_pii: [property_address]
+terms:
+  url: https://www.madisonclerk.com/departments-services/property-sales/tax-deed-sales/
+  summary: "Madison County FL Clerk of Court tax deed sales page (madisonclerk.com), which links the surplus list as a free workbook on the Clerk's public file storage (madison-clerk.s3.amazonaws.com), no login, CAPTCHA or fee. The page links no terms of use or disclaimer and states no reuse restriction (read 2026-12-23). www.madisonclerk.com/robots.txt disallows only /wordpress/wp-admin/; the storage host's answers 403 (4xx = no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

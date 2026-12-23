@@ -1,0 +1,34 @@
+source_id: fl.taylor.excess_funds
+state: FL
+county_fips: "12123"   # Taylor County (Perry)
+# Taylor County Clerk of Court 'Tax Deeds Surplus' page (one HTML table, 41 rows on
+# 2026-12-23): money left over after a tax deed sale, held by the Clerk for lienholders and
+# the former titleholder who claim it (Fla. Stat. 197.582): tax deed application number,
+# owner's name, parcel number, tax certificate, amount, sale date and a note. SURPLUS FUNDS:
+# no doc type holds money owed back to an owner, so each row is OTHER (amount = the amount
+# listed) and also a held forced_sale dated by its sale; the owner is named with role 'other'
+# (a possible claimant, not a debtor). The parcel number ('R05725-553') is
+# expected to be fl.statewide.parcels PARCEL_ID for Taylor (not checked yet). One row (25-036)
+# prints its amount as '$ 4 ,209.12', which does not parse, so it is not loaded: 40 rows. Replaced in place as funds are paid out.
+min_interval_s: 2.0
+api: html
+url: https://taylorclerk.com/departments/tax-deeds-surplus/
+us_dates: [sale_date]
+date_field: sale_date
+uid: tda
+doc_type: OTHER
+doc_type_raw: Taylor County Clerk tax deed surplus
+amount: amount
+positive_amount: true
+surplus: {sale_type: tax_deed, holder: clerk, held_on: sale_date}
+parties:
+  - {role: other, name: owner_s_name}
+  - {role: other, const: Taylor County Clerk of Court, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "12123"}
+extra_pii: [owner_s_name, note]
+terms:
+  url: https://taylorclerk.com/departments/tax-deeds-surplus/
+  summary: "Taylor County FL Clerk of Court tax deed surplus page (taylorclerk.com), a public web page, no login, CAPTCHA or fee; the site links a privacy policy only and states no license or reuse restriction (read 2026-12-23). taylorclerk.com/robots.txt disallows /wp-admin/ only. The Clerk's court search on another host answers robots.txt with 5xx and is not used."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

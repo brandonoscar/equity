@@ -1,0 +1,30 @@
+source_id: sc.anderson.property_sales
+state: SC
+county_fips: "45007"   # Anderson County
+# Anderson County's 'Parcel_Sales' layer on the county's own ArcGIS Server (behind its Property
+# Viewer; 43,886 rows on 2026-12-23, sale dates 2022-01 to 2026-12, a date on every row and a
+# price above 0 on 43,883): every sale of a parcel in the last five years, not just the last
+# one: tax map number, sale date, price, deed book and page and whether the land was vacant or
+# improved (SATYPE). The owner fields (TAXOWN, SAOWN_) are blank, so no party is named. One DEED
+# instrument per parcel, sale date, book and page. TMS ('1720801023', no dashes) is the key of
+# the county's parcel layer (sc.anderson.parcels, built on another branch).
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://propertyviewer.andersoncountysc.org/arcgis/rest/services/Parcel_Sales/MapServer/0
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, TMS, SALEDATE, SAPRIC, SADEBK, SADEPG, SATYPE]
+date_field: SALEDATE
+partition: year
+first_year: 2022
+uid: [TMS, SALEDATE, SADEBK, SADEPG]
+doc_type: DEED
+doc_type_raw: Anderson County SC assessor sale
+consideration: SAPRIC
+parties: []   # the layer's owner fields are blank
+parcel: {kind: pin, field: TMS, county_fips: "45007"}
+terms:
+  url: https://propertyviewer.andersoncountysc.org/arcgis/rest/services/Parcel_Sales/MapServer
+  summary: "Anderson County (SC) public ArcGIS Server behind the county's Property Viewer, service Parcel_Sales, no login, token or fee. The service and layer metadata carry no licence, use constraint or disclaimer (read 2026-12-23); no resale, redistribution or automated-access clause found. propertyviewer.andersoncountysc.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -433,6 +433,9 @@ sources:
   nc.orange.tax_liens_2025: tax_delinquency
   nc.forsyth.tax_liens_2025: tax_delinquency
   nc.randolph.tax_liens_2025: tax_delinquency
+  nc.nash.tax_liens_2024: tax_delinquency
+  nc.mcdowell.tax_liens_2025: tax_delinquency
+  nc.davie.tax_liens_2025: tax_delinquency
   ga.cobb.delinquent_taxes: tax_delinquency
   ny.nassau.delinquent_general_taxes: tax_delinquency
   ny.nassau.delinquent_school_taxes: tax_delinquency
@@ -498,6 +501,10 @@ sources:
   oh.stark.foreclosures: foreclosure
   sc.horry.delinquent_tax_sale: tax_delinquency
   sc.york.tax_sale: tax_delinquency
+  sc.colleton.delinquent_tax_sale: tax_delinquency
+  sc.georgetown.delinquent_tax_sale: tax_delinquency
+  sc.greenville.delinquent_tax_sale: tax_delinquency
+  sc.pickens.delinquent_tax_sale: tax_delinquency
   tx.tabc.credit_law_delinquent: administrative_order
   va.fauquier.delinquent_taxes: tax_delinquency
   wv.bluefield.tax_delinquent: tax_delinquency

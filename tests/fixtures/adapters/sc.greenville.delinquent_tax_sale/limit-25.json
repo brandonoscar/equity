@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "amount_due": "$1,680.27",
+   "item": "32",
+   "map": "0153000700200",
+   "name": "TESTOWNER 44FA69"
+  },
+  {
+   "amount_due": "$7,971.78",
+   "item": "56",
+   "map": "0540030101714",
+   "name": "TESTOWNER 5648BB"
+  },
+  {
+   "amount_due": "$26,658.32",
+   "item": "132",
+   "map": "0292000101500",
+   "name": "TESTOWNER DE2356"
+  },
+  {
+   "amount_due": "$5,310.83",
+   "item": "176",
+   "map": "0239040100702",
+   "name": "TESTOWNER 2BC718"
+  },
+  {
+   "amount_due": "$5,253.29",
+   "item": "184",
+   "map": "0339000200500",
+   "name": "TESTOWNER 86515B"
+  },
+  {
+   "amount_due": "$7,807.10",
+   "item": "296",
+   "map": "0143000100105",
+   "name": "TESTOWNER 3EAA8D"
+  },
+  {
+   "amount_due": "$10,830.80",
+   "item": "300",
+   "map": "0646050100800",
+   "name": "TESTOWNER B31C4B LLC"
+  },
+  {
+   "amount_due": "$2,301.35",
+   "item": "356",
+   "map": "0243000300215",
+   "name": "TESTOWNER D9394D"
+  },
+  {
+   "amount_due": "$1,791.63",
+   "item": "384",
+   "map": "0501040100401",
+   "name": "TESTOWNER D7C3C6"
+  },
+  {
+   "amount_due": "$4,895.53",
+   "item": "440",
+   "map": "0125000301600",
+   "name": "TESTOWNER 7B24B0"
+  },
+  {
+   "amount_due": "$4,481.05",
+   "item": "472",
+   "map": "0384000105000",
+   "name": "TESTOWNER 485465"
+  },
+  {
+   "amount_due": "$2,806.97",
+   "item": "496",
+   "map": "B009020100300",
+   "name": "TESTOWNER 18DD0C"
+  },
+  {
+   "amount_due": "$2,948.39",
+   "item": "500",
+   "map": "0646040102300",
+   "name": "TESTOWNER 18DD0C"
+  },
+  {
+   "amount_due": "$3,566.24",
+   "item": "588",
+   "map": "0620010100101",
+   "name": "TESTOWNER 9C0E20"
+  },
+  {
+   "amount_due": "$2,310.21",
+   "item": "672",
+   "map": "0167000601400",
+   "name": "TESTOWNER 1EEB56"
+  },
+  {
+   "amount_due": "$5,150.92",
+   "item": "676",
+   "map": "0243000300214",
+   "name": "TESTOWNER 178A8D"
+  },
+  {
+   "amount_due": "$85,857.39",
+   "item": "724",
+   "map": "B013020100702",
+   "name": "TESTOWNER C8C778"
+  },
+  {
+   "amount_due": "$1,977.37",
+   "item": "736",
+   "map": "0646060102700",
+   "name": "TESTOWNER 4FC80D"
+  },
+  {
+   "amount_due": "$5,909.69",
+   "item": "788",
+   "map": "0609020112400",
+   "name": "TESTOWNER 5D7F21 LLC"
+  },
+  {
+   "amount_due": "$2,283.02",
+   "item": "792",
+   "map": "0568050105900",
+   "name": "TESTOWNER 04C76F LLC"
+  },
+  {
+   "amount_due": "$7,627.89",
+   "item": "912",
+   "map": "0240040101001",
+   "name": "TESTOWNER 18FA34"
+  },
+  {
+   "amount_due": "$5,241.93",
+   "item": "1056",
+   "map": "0664170101300",
+   "name": "TESTOWNER D964C3"
+  },
+  {
+   "amount_due": "$5,770.52",
+   "item": "1108",
+   "map": "0623020101903",
+   "name": "TESTOWNER 9F7515"
+  },
+  {
+   "amount_due": "$6,058.36",
+   "item": "1156",
+   "map": "WG02060101300",
+   "name": "TESTOWNER 1914A4 LLC"
+  },
+  {
+   "amount_due": "$2,277.30",
+   "item": "1276",
+   "map": "B009010301900",
+   "name": "TESTOWNER 65601B"
+  }
+ ],
+ "url": "https://www.greenvillecounty.org/appsAS400/Taxsale/"
+}

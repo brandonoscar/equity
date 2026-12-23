@@ -1,0 +1,31 @@
+source_id: sc.laurens.last_sale
+state: SC
+county_fips: "45059"   # Laurens County
+# Laurens County SC parcel layer joined to the Assessor's records, on the county's own ArcGIS
+# Server (rebuilt nightly; 43,131 rows with a sale date on 2026-12-23, 25,883 since 2016-12-11):
+# each parcel's last sale. Sale_Date is 'YYYYMMDD' text, Sale_Price text, Deed_Book / Deed_Page
+# the deed's book and page. The layer names the current owner, not the parties to the sale, so
+# no party is named. Small prices ('15') are nominal consideration, kept as published. One DEED
+# instrument per parcel and sale date. TMS ('148-00-00-006') is the county parcel key.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://www.laurenscountygis.org/arcgis/rest/services/Baselayers/MapServer/84
+order_by: [OBJECTID]
+select: [OBJECTID, TMS, Sale_Date, Sale_Price, Deed_Book, Deed_Page]
+date_field: Sale_Date
+date_format: {Sale_Date: ymd}
+date_is_text: true
+partition: year
+first_year: 1901
+uid: [TMS, Sale_Date]
+doc_type: DEED
+doc_type_raw: Laurens County SC assessor last sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TMS, county_fips: "45059"}
+terms:
+  url: https://www.laurenscountygis.org/arcgis/rest/services/Baselayers/MapServer
+  summary: "Laurens County (SC) GIS public ArcGIS Server (laurenscountygis.org, behind the county's parcel viewer), service Baselayers, no login, token or fee. No licence, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-23); no resale, redistribution or automated-access clause found. www.laurenscountygis.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
