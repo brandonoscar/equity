@@ -1,0 +1,55 @@
+source_id: ga.grady.excess_funds
+state: GA
+county_fips: "13131"   # Grady County (Cairo)
+# Grady County, GA, 'Excess Funds' from tax sales (one page, posted November 2025, 59 rows whose amounts add up to its
+# printed total, $225,730.22): sale
+# date, map-parcel, owner, purchaser and the amount held. The date is printed once, on
+# the first row of each sale (June 2019 to December 2024), and fills down. The list carries no date of
+# its own, so each row is dated by its sale; it does not say what was claimed after it was
+# posted. Georgia sends funds unclaimed for five years to the Department of Revenue.
+# No doc type holds money owed back to an owner, so each row is OTHER (amount = the excess), as
+# ga.gwinnett.excess_funds; the owner is named with role 'other' (a possible claimant, not a debtor)
+# and the purchaser is kept as a field. A later list will have a new address: update `url`.
+api: pdf
+url: https://gradycountyga.gov/wp-content/uploads/2025/11/Excess-Funds-2025-Excess.pdf
+header: sale_date
+pdf_blocks:
+  start: '^ *(?:[0-9]{1,2}/[0-9]{1,2}/[0-9]{4})? *(?:[A-Z]{0,2}[0-9]+[A-Z]?-[0-9A-Z]|MH[0-9])'
+  drop: '^ *TOTAL'
+  run_sep: " "
+  line_sep: " "
+  regions:
+    sale_date: [0, 78]
+    parcel_number: [78, 107]
+    owner: [107, 250]
+    purchaser: [250, 338]
+    excess: [338, 9999]
+  fields:
+    sale_date: {region: sale_date, pattern: '^([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    parcel_number: {region: parcel_number, pattern: '^([^ ]+)'}
+    lot: {region: parcel_number, pattern: '^((?!MH)[^ ]+)'}   # a mobile home account names no parcel
+    owner: {region: owner, pattern: '^(.+)$'}
+    purchaser: {region: purchaser, pattern: '^(.+)$'}
+    excess: {region: excess, pattern: '^(\$[0-9,]+\.[0-9]{2})'}
+  require: [parcel_number, owner, excess]
+fill_down: [sale_date]
+us_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_number, sale_date]
+doc_type: OTHER
+doc_type_raw: Grady County GA tax sale excess funds
+amount: excess
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - role: other
+    name: owner
+  - {role: other, const: Grady County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: lot, county_fips: "13131"}
+extra_pii: [owner, purchaser]
+min_interval_s: 30.0   # robots.txt asks 30 seconds
+terms:
+  url: https://gradycountyga.gov/
+  summary: "Grady County GA's excess funds list, a free PDF on the county's website, no login, CAPTCHA or fee; the list states no license or use restriction and the home page links no terms (read 2026-12-23). robots.txt: Crawl-delay 30, no path disallowed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
