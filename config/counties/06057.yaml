@@ -1,7 +1,7 @@
 source_id: ca.nevada.parcels
 state: CA
 # Nevada County CA 'Parcel Information' (the county GIS office's open data layer; 64,406 rows for
-# 64,353 APNs on 2026-12-23): the Assessor's 2026 roll values, use code, exemption and year built,
+# 64,353 APNs on 2026-12-23): the Assessor's 2026 roll values, use code and homeowners' exemption,
 # with the owner's mailing address. NO OWNER NAMES ('Owner name is not included') and no situs
 # (published in a separate layer). Rows sharing an APN keep the lowest OBJECTID.
 layer_url: https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County_1/FeatureServer/200
