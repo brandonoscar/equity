@@ -20,7 +20,9 @@ first grantee (to_party), the county's parcel id, and
 the subdivision, lot, block and section-township-range. The other parties of a many-party
 instrument are on its detail page, which is not read (one more request per instrument). A
 config's codes are the county's type names in capitals, from its type list (names cut at 20
-characters) and from live rows; a row's name not in the config is tried cut at 20. The
+characters) and from live rows; a row's name not in the config is tried cut at 20. A
+config with `related: true` (Madison) also reads the documents a row cites
+(related_instrument); they become references for the types whose config names a `ref`. The
 legal fields and the parcel id are kept as legal description text. The clerk's user field
 (status_user) is never stored.
 """
@@ -28,13 +30,13 @@ legal fields and the parcel id are kept as legal description text. The clerk's u
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping
 from datetime import date
 from typing import Any, ClassVar
 
-from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
-from equity.adapters.day_index import platform_adapters as _platform_adapters
-from equity.adapters.recorder_platform import ChallengeError
+from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, load_config
+from equity.adapters.recorder_platform import ChallengeError, platform_configs
 
 PLATFORM = "duprocess"
 # The county's type list (Lookup/InstrumentTypeLookup) cuts names at this many characters;
@@ -100,6 +102,16 @@ def instrument_number(r: Mapping[str, Any]) -> str:
     return f"GIN {gin}" if gin.strip("0") else ""
 
 
+def cited_numbers(r: Mapping[str, Any]) -> list[str]:
+    """The instrument numbers of related_instrument ("<number> bk:<book>/<page>", one a line).
+    The site lists a pair on both documents, so a later number is the document citing this
+    one and is left out; numbers of another length are another series and are kept."""
+    own = _s(r.get("inst_num"))
+    found = re.findall(r"(?m)^\s*(\d+) bk:", str(r.get("related_instrument") or ""))
+    return [n for n in dict.fromkeys(found)
+            if n != own and not (len(n) == len(own) and n > own)]  # fmt: skip
+
+
 def parse_rows(rows: list[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Documents: number, filed (MM/DD/YYYY), code (type name), book, page, legal, parties."""
     docs = []
@@ -123,6 +135,7 @@ class DuProcess(DayIndexAdapter):
 
     source_id: ClassVar[str] = PLATFORM
     access_method: ClassVar[str] = "api"
+    related: ClassVar[bool] = False
 
     def code_key(self, name: str) -> str:
         """A row's type name as the config knows it: the name itself, or, when only the
@@ -158,12 +171,19 @@ class DuProcess(DayIndexAdapter):
         if not isinstance(rows, list):
             raise SearchRefused(f"{self.source_id}: the answer to {day} is not a list")
         docs = parse_rows(rows)
-        for d in docs:
+        for d, r in zip(docs, rows, strict=True):
             d["code"] = self.code_key(d["code"])
+            if self.related:
+                d["refs"] = cited_numbers(r)
         return DaySearch(total=total, unit="documents", read=len(docs), cap=cap, pages=1,
                          docs=docs)  # fmt: skip
 
 
 def duprocess_adapters() -> tuple[type[DayIndexAdapter], ...]:
     """One adapter class per config/recorders/*.yaml with platform: duprocess."""
-    return _platform_adapters(PLATFORM, DuProcess, "DuProcess_")
+    out = []
+    for d in platform_configs(PLATFORM):
+        cfg = load_config(d)
+        attrs = {"source_id": cfg.source_id, "config": cfg, "related": bool(d.get("related"))}
+        out.append(type("DuProcess_" + cfg.source_id.replace(".", "_"), (DuProcess,), attrs))
+    return tuple(out)

@@ -302,6 +302,10 @@ nv.white_pine.recorder_index:
 ms.marion.recorder_index:
   min_interval_s: 2.0
 
+# The site answers "Too many requests" after about 40 requests at 2 s (2026-12-23).
+ms.madison.recorder_index:
+  min_interval_s: 10.0
+
 co.garfield.recorder_index:
   min_interval_s: 2.0
 

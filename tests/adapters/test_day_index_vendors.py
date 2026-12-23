@@ -466,6 +466,16 @@ def test_duprocess_numbers_a_row_without_inst_num_by_its_record_id() -> None:
     assert [d["number"] for d in dup.parse_rows(rows)] == ["GIN 1835313", "GIN 1835314", ""]
 
 
+def test_duprocess_reads_the_documents_a_row_cites_where_the_config_asks() -> None:
+    cites = "124001 bk:3999/768\n2017013591 bk:13   /591\n124001 bk:3999/768\n124900 bk:4/655"
+    row = dict(_dup_row(0, "RELEASE"), related_instrument=cites + "\nbk:2232/397")
+    # The later number (124900) is the document citing this one; a bare book/page has no number.
+    assert dup.cited_numbers(row) == ["124001", "2017013591"]
+    assert dup.cited_numbers(_dup_row(1, "RELEASE")) == []
+    flags = {a.source_id: a.related for a in dup.duprocess_adapters()}  # type: ignore[attr-defined]
+    assert flags["ms.madison.recorder_index"] and not flags["ms.lowndes.recorder_index"]
+
+
 def test_duprocess_stops_where_the_county_requires_a_login() -> None:
     calls: list[str] = []
 

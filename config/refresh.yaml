@@ -592,6 +592,7 @@ publisher_updates:
   nv.esmeralda.recorder_index: null
   nv.white_pine.recorder_index: null
   ms.marion.recorder_index: null
+  ms.madison.recorder_index: null
   # Tyler EagleWeb result lists (Garfield CO, Washington UT): no cadence checked yet.
   co.garfield.recorder_index: null
   ut.washington.recorder_index: null

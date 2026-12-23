@@ -254,6 +254,7 @@ sources:
   nv.esmeralda.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   nv.white_pine.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   ms.marion.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
+  ms.madison.recorder_index: recorded_judgment_or_lien  # DuProcess Web Inquiry
   co.garfield.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb result list
   ut.washington.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb result list
   or.benton.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
