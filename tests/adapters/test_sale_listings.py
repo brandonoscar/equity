@@ -310,6 +310,29 @@ def test_listing_sites_pages_and_instruments(tmp_path: Path) -> None:
         a.fetch(FetchRequest({"site": "nowhere"}))
 
 
+def test_listing_reads_a_form_post() -> None:
+    """The Massachusetts DOR lists: one form POST answers with the whole list as JSON."""
+    from equity.adapters.http import PoliteClient
+    from equity.adapters.registry import by_source_id
+
+    posts: list[bytes] = []
+
+    def post(url: str, headers: Mapping[str, str], body: bytes, timeout: float) -> Any:
+        posts.append(body)
+        doc = {"typeId": "B", "businessList": [{"name": "TEST CO INC", "city": "BOSTON",
+               "state": "MA", "zip": "021110000", "amount": 25001}]}  # fmt: skip
+        return 200, json.dumps(doc).encode(), "application/json"
+
+    a = by_source_id("ma.dor.tax_delinquent_businesses")(PoliteClient(  # type: ignore[call-arg]
+        min_interval_s=0, transport=lambda u, h, t: (404, b"", ""), post_transport=post,
+        sleep=lambda s: None))  # fmt: skip
+    out = [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest({"site": "all"})))]
+    assert posts == [b"TypeId=B&Name=&CityName=&IsHomePage=false"]
+    (inst,) = [r for t, r in out if t == "instrument"]
+    assert inst["principal_amount"] == 25001
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"debtor", "creditor"}
+
+
 def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, parser="json", rows_key="allSales", url="https://j.test/Read.php",
                sites=None, site_urls=None, row_key=None, county_name_field=None,

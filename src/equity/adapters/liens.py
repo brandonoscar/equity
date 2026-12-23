@@ -31,6 +31,8 @@ Config keys:
                       from). site_urls: the pages read for each site, '{site}' standing for the
                       key; a url holding '{page}' is read for page 1, 2, ... until a page has no
                       rows or repeats the one before (at most max_pages, default 100)
+  post                listing: {form field: value}: the page is read with a form POST of these
+                      fields instead of a GET (a search button that answers with the whole list)
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
                       every one of them is filled (a uid that never falls back to a partial key)
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
@@ -1673,7 +1675,11 @@ class LienAdapter(Adapter):
         return county, [str(u).replace("{site}", key) for u in templates]
 
     def _listing_page(self, url: str) -> list[dict[str, Any]]:
-        resp = self.client.get(url)
+        form = self.config.get("post")
+        if form is None:
+            resp = self.client.get(url)
+        else:
+            resp = self.client.post_form(url, {str(k): str(v) for k, v in form.items()})
         if resp.status != 200:
             raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
         parser = str(self.config["parser"])
