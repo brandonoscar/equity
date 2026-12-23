@@ -1,0 +1,289 @@
+"""Burlington County (NJ) Clerk's Public Records Electronic Search System (PRESS): one
+adapter, one config (config/recorders/*.yaml with platform: burlington_press).
+
+PRESS (press.burlingtoncountynj.gov/Press/clerk/ClerkHome.aspx?op=basic) is an ASP.NET page
+with no CAPTCHA and robots.txt 404; a login exists but searching needs none. Its terms of use
+are a security notice and a disclaimer of warranty, and its disclaimer calls the index
+information-only; neither forbids automation. The name search needs a last name, and the
+block-and-lot search with no block returns only part of a day, so the adapter uses the
+"By Document Type" search: municipality COUNTY WIDE, one document type, a date range.
+
+    GET   ClerkHome.aspx?op=basic                the form: its hidden ASP.NET fields and the
+                                                 211 document types (code and name).
+    POST  the form, once per type                every row of that type in the range, 100 a
+                                                 page, at most 2000 rows ("Total Records").
+                                                 A search posted from a results page answers
+                                                 HTTP 500, so every type is posted with the
+                                                 form page's own fields (seen 2026-12-18).
+    POST  the results page, __EVENTTARGET = the  the next page of rows (links 1..10, then
+          pager link                             "..." for the next ten).
+
+A row is one direct party (grantor) and one indirect party (grantee) of one instrument: type
+name, the two parties, instrument number, recorded date, town, block, lot, qualifier, book
+(OR-13769) and page. Rows with the same instrument number are one document; its town, block
+and lot lines are its legal lines.
+
+A partition is one calendar month (the first one starts at first_day): a type that holds
+nothing that month costs one POST, so a month is one GET and about 211 POSTs, plus pages
+(June 2025: see docs/sources/vendor-platforms.md). A type that reaches the 2000-row cap in a
+range is searched again in two halves, down to one day; a day that still reaches it marks the
+partition search_capped. The site shows no count of its own: total is the rows read.
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from collections.abc import Iterator
+from datetime import UTC, date, timedelta
+from typing import Any, ClassVar
+
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, load_config
+from equity.adapters.recorder_platform import platform_configs
+from equity.adapters.rows import canonical_json
+
+PLATFORM = "burlington_press"
+# The most rows one search returns (the form's largest "Total Records" choice).
+ANSWER_CAP = 2000
+PAGE_SIZE = 100
+
+_FORM = "ClerkHome.aspx?op=basic"
+_P = "ctl00$ContentPlaceHolder1$"
+_HIDDEN = re.compile(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"')
+_TYPES = re.compile(r'<select[^>]*name="ctl00\$ContentPlaceHolder1\$ddlDocTypeTab2"[^>]*>(.*?)'
+                    r"</select>", re.S)  # fmt: skip
+_OPTION = re.compile(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)')
+_GRID = re.compile(r'<table[^>]*id="ctl00_ContentPlaceHolder1_dgdDeedMort"[^>]*>(.*?)</table>',
+                   re.S)  # fmt: skip
+_TR = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
+_TD = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+_TAG = re.compile(r"<[^>]+>")
+_PAGER_LINK = re.compile(
+    r"__doPostBack\(&#39;(ctl00\$ContentPlaceHolder1\$dgdDeedMort\$ctl01\$ctl\d+)&#39;,"
+    r"&#39;&#39;\)\"><font[^>]*>([^<]*)</font>"
+)
+_HEADER = ("Type", "Direct Party", "Indirect Party", "Instrument #", "Recorded")
+
+
+def _text(fragment: str) -> str:
+    return " ".join(html.unescape(_TAG.sub(" ", fragment)).replace("\xa0", " ").split())
+
+
+def hidden_fields(page: str) -> dict[str, str]:
+    return {n: html.unescape(v) for n, v in _HIDDEN.findall(page)}
+
+
+def type_codes(page: str) -> list[tuple[str, str]]:
+    """The form's document types, (code, name), the blank choice left out."""
+    m = _TYPES.search(page)
+    if m is None:
+        return []
+    return [(v.strip(), _text(n)) for v, n in _OPTION.findall(m.group(1)) if v.strip()]
+
+
+def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
+    """(pager row, rows) of a results page; ('', []) when the search found nothing (the form
+    comes back with no grid); None when the grid's header is not the one read here."""
+    m = _GRID.search(page)
+    if m is None:
+        return "", []
+    trs = _TR.findall(m.group(1))
+    if len(trs) < 2 or tuple(_text(c) for c in _TD.findall(trs[1]))[:5] != _HEADER:
+        return None
+    rows = []
+    for tr in trs[2:]:
+        cells = [_text(c) for c in _TD.findall(tr)]
+        if len(cells) < 11 or not cells[3]:
+            continue
+        filed = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", cells[4])
+        town, block, lot, qual = cells[5:9]
+        legal = " ".join(x for x in (town, f"BLOCK {block}" if block else "",
+                                     f"LOT {lot}" if lot else "",
+                                     f"QUAL {qual}" if qual else "") if x)  # fmt: skip
+        book = re.fullmatch(r"([A-Z]+)-(\d+)", cells[9])
+        rows.append({
+            "name": cells[0].upper(),
+            "grantor": cells[1],
+            "grantee": cells[2],
+            "number": cells[3],
+            "filed": (f"{int(filed.group(1)):02d}/{int(filed.group(2)):02d}/{filed.group(3)}"
+                      if filed else None),
+            "legal": legal,
+            "book_type": book.group(1) if book else None,
+            "book": book.group(2) if book else (cells[9] or None),
+            "page": cells[10] or None,
+        })  # fmt: skip
+    return trs[0], rows
+
+
+def next_page(pager: str, current: int) -> str | None:
+    """The postback target of the page after `current`: the first link after the current
+    page's marker, if it is that page's number or the "..." that opens the next ten (a "..."
+    before the marker leads back)."""
+    marker = re.search(rf"<span>{current}</span>", pager)
+    if marker is None:
+        return None
+    for target, label in _PAGER_LINK.findall(pager[marker.end() :]):
+        if label.strip() in (str(current + 1), "..."):
+            return str(target)
+        return None
+    return None
+
+
+def merge_rows(rows: list[dict[str, Any]], code: str) -> list[dict[str, Any]]:
+    """Documents from the pair rows of one type: grantors are the direct parties, grantees the
+    indirect ones, legal lines the town, block and lot of each row."""
+    docs: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        doc = docs.get(r["number"])
+        if doc is None:
+            doc = {"number": r["number"], "filed": r["filed"], "code": code,
+                   "book_type": r["book_type"], "book": r["book"], "page": r["page"],
+                   "legal": [], "grantors": [], "grantees": []}  # fmt: skip
+            docs[r["number"]] = doc
+        for side, value in (("grantors", r["grantor"]), ("grantees", r["grantee"]),
+                            ("legal", r["legal"])):  # fmt: skip
+            if value and value not in doc[side]:
+                doc[side].append(value)
+    return list(docs.values())
+
+
+def month_partitions(first_day: date, last_day: date) -> Iterator[dict[str, str]]:
+    """One partition per calendar month from first_day's through the last whole month that
+    ends on or before last_day."""
+    month = first_day.replace(day=1)
+    while True:
+        nxt = (month + timedelta(days=32)).replace(day=1)
+        if nxt - timedelta(days=1) > last_day:
+            return
+        yield {"month": month.strftime("%Y-%m")}
+        month = nxt
+
+
+class BurlingtonPress(DayIndexAdapter):
+    """Base class: burlington_press_adapters() makes one subclass per config."""
+
+    source_id: ClassVar[str] = PLATFORM
+
+    @property
+    def search_url(self) -> str:
+        return self.config.base_url + _FORM
+
+    def partitions(self) -> Iterator[dict[str, str]]:
+        cfg = self.config
+        if cfg.first_day is None:
+            raise RuntimeError(f"{self.source_id}: first_day is not set")
+        today = self.client.now().astimezone(UTC).date()
+        yield from month_partitions(cfg.first_day, today - timedelta(days=cfg.index_lag_days))
+
+    def _range(self, request: FetchRequest) -> tuple[date, date]:
+        if "month" in request.params:
+            first = date.fromisoformat(request.params["month"] + "-01")
+            last = (first + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+            if self.config.first_day is not None:
+                first = max(first, self.config.first_day)
+            return first, last
+        day = date.fromisoformat(request.params["day"])
+        return day, day
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        """params: month (YYYY-MM) or day (YYYY-MM-DD); limit (fixtures): read only the first
+        page of each type and keep at most N documents of each type."""
+        first, last = self._range(request)
+        limit = request.params.get("limit")
+        self.new_session()
+        found = self.search_range(first, last, all_pages=limit is None)
+        kept = [d for d in found.docs if d["code"] not in self.config.excluded]
+        if limit is not None:
+            seen: dict[str, int] = {}
+            capped = []
+            for d in kept:
+                seen[d["code"]] = seen.get(d["code"], 0) + 1
+                if seen[d["code"]] <= int(limit):
+                    capped.append(d)
+            kept = capped
+        body = {"day": first.isoformat(), "last": last.isoformat(), "total": found.total,
+                "unit": found.unit, "read": found.read, "cap": found.cap,
+                "pages": found.pages, "partial": limit is not None, "docs": kept}  # fmt: skip
+        return Fetched(
+            source_id=self.source_id,
+            request=f"{self.search_url}#from={first.isoformat()}&to={last.isoformat()}",
+            retrieved_at=self.client.now(),
+            http_status=200,
+            content=canonical_json(body),
+            content_type="application/json",
+        )
+
+    def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        return self.search_range(day, day, all_pages)
+
+    def _type_rows(
+        self, form: str, code: str, first: date, last: date, all_pages: bool
+    ) -> tuple[list[dict[str, Any]], int]:
+        """Every row of one type in [first, last], and the requests it took."""
+        url = self.search_url
+        fields = hidden_fields(form)
+        fields.update({
+            _P + "ddlMunTab2": "COUNTY WIDE", _P + "ddlDocTypeTab2": code,
+            _P + "txtFromTab2": first.strftime("%m/%d/%Y"),
+            _P + "txtToTab2": last.strftime("%m/%d/%Y"),
+            _P + "ddlShowRecTab2": str(PAGE_SIZE), _P + "ddlTotalRecTab2": str(ANSWER_CAP),
+            _P + "btnSearchTab2": "Search", "hidCurrTab": "2",
+        })  # fmt: skip
+        page = self.page(url, self.client.post_form(url, fields))
+        requests, current = 1, 1
+        parsed = parse_grid(page)
+        if parsed is None:
+            raise SearchRefused(f"{self.source_id}: {code} {first}..{last} is not a results page")
+        pager, rows = parsed
+        while all_pages and rows:
+            target = next_page(pager, current)
+            if target is None:
+                break
+            fields = {**hidden_fields(page), "__EVENTTARGET": target, "__EVENTARGUMENT": ""}
+            page = self.page(url, self.client.post_form(url, fields))
+            requests += 1
+            current += 1
+            parsed = parse_grid(page)
+            if parsed is None or not parsed[1]:
+                raise SearchRefused(f"{self.source_id}: page {current} of {code} {first}..{last}"
+                                    " is not a results page")  # fmt: skip
+            pager = parsed[0]
+            rows = rows + parsed[1]
+        return rows, requests
+
+    def search_range(self, first: date, last: date, all_pages: bool = True) -> DaySearch:
+        url = self.search_url
+        form = self.page(url, self.client.get(url))
+        codes = [c for c, _ in type_codes(form) if c not in self.config.excluded]
+        if not codes:
+            raise SearchRefused(f"{self.source_id}: the form names no document types")
+        requests, capped, read = 1, False, 0
+        docs: list[dict[str, Any]] = []
+        for code in codes:
+            ranges = [(first, last)]
+            while ranges:
+                a, b = ranges.pop(0)
+                rows, n = self._type_rows(form, code, a, b, all_pages)
+                requests += n
+                if all_pages and len(rows) >= ANSWER_CAP and a < b:
+                    mid = a + (b - a) // 2
+                    ranges[:0] = [(a, mid), (mid + timedelta(days=1), b)]
+                    continue
+                capped = capped or (all_pages and len(rows) >= ANSWER_CAP)
+                read += len(rows)
+                docs.extend(merge_rows(rows, code))
+        return DaySearch(total=read, unit="party rows", read=read,
+                         cap=ANSWER_CAP if capped else None, pages=requests,
+                         docs=docs)  # fmt: skip
+
+
+def burlington_press_adapters() -> tuple[type[DayIndexAdapter], ...]:
+    """One adapter class per config/recorders/*.yaml with platform: burlington_press."""
+    out = []
+    for d in platform_configs(PLATFORM):
+        cfg = load_config(d)
+        name = "BurlingtonPress_" + cfg.source_id.replace(".", "_")
+        out.append(type(name, (BurlingtonPress,), {"source_id": cfg.source_id, "config": cfg}))
+    return tuple(out)

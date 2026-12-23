@@ -181,7 +181,6 @@ codes:
   "PROOF OF LABOR": {name: "PROOF OF LABOR", doc_type: OTHER, grantors: other, grantees: other}
   "PROPERTY TAX SALE": {name: "PROPERTY TAX SALE", doc_type: OTHER, grantors: other, grantees: other}
   "PROTECTION ZONE": {name: "PROTECTION ZONE", doc_type: OTHER, grantors: other, grantees: other}
-  "PROTECTION ZONE": {name: "PROTECTION ZONE", doc_type: OTHER, grantors: other, grantees: other}
   "PROTEST OF SALE": {name: "PROTEST OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RATIFICATION": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}

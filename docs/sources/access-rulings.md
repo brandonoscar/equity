@@ -31,7 +31,8 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 - Logins of any kind: free or shared accounts, passwords and registered-user searches. Free
   guest sessions are allowed under the 2026-12-22 ruling above.
 - CAPTCHAs of any kind (reCAPTCHA v2 or v3, hCaptcha, Turnstile), whether or not a person could
-  pass them.
+  pass them. One exception, by the 2026-12-22 ruling above: the link-click script on the WA
+  Digital Archives results tables.
 - Bot walls: Cloudflare, Akamai, F5 and Incapsula challenges or blocks.
 - robots.txt that disallows the paths used, including a group naming Claude crawlers that
   disallows them (2026-12-17 ruling above).
@@ -114,6 +115,11 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   account, so it is not built. The old RODLookup (`apps.sarpy.gov/RODLookup/`) still answers
   but is now titled "Historical" and reads "Indexed Thru: 3/11/2026": a closed archive (Daily
   Filings postback after a "Continue" click). Building it would load history only.
+  Rechecked 2026-12-18: every page carries a ~460 KB ViewState (the subdivision list), so each
+  postback sends and receives about 1 MB; a Daily Filings postback with the Infragistics date
+  pickers' client state written by hand answered the unchanged search page. Held: reading it
+  needs the date picker's request traced in a browser, for history to 2026-03-11 only (owner's
+  call).
 - **Sacramento Superior Court (CA) dockets**: not built. Civil, probate and small-claims cases
   moved from the Public Case Access System to a Journal Technologies portal
   (`prod-portal-sacramento-ca.journaltech.com/public-portal/`), whose Terms of Use read "To

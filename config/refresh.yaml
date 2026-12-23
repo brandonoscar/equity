@@ -212,6 +212,14 @@ rules:
   - match: [us.federalregister.realty_notices, us.federalregister.loan_sales]
     every_hours: 24
     mode: rebuild
+  # Austin land-use cases (zoning, site plans, subdivisions, Board of Adjustment): about 60-75
+  # new cases a month and status changes on open ones every business day; the four tables
+  # (about 50k rows) are read whole daily. Each rebuild also reads the Travis parcel layer's
+  # geo_id to PROP_ID crosswalk once (about 190 pages), shared by the four in one run.
+  - match: [tx.austin.zoning_cases, tx.austin.site_plan_cases, tx.austin.subdivision_cases,
+            tx.austin.board_of_adjustment_cases]
+    every_hours: 24
+    mode: rebuild
   # Midwest city and county feeds updated daily to monthly: permits, code cases, rental and
   # vacancy registries, sales and transfers (read weekly). One-time or retired extracts
   # (Cook Recorder 2011-2015, Kansas City permit listings, older Minneapolis and Lancaster
@@ -420,6 +428,7 @@ publisher_updates:
   nj.union.recorder_index: null
   ny.erie.clerk_index: null
   oh.hamilton.recorder_index: null
+  pa.chester.recorder_index: null
   sc.horry.recorder_index: null
   tx.aransas.recorder_index: null
   tx.burnet.recorder_index: null
@@ -610,6 +619,35 @@ publisher_updates:
   nc.forsyth.recorder_index: null
   # mtcounty.com Document Search (Lincoln MT): no cadence checked yet.
   mt.lincoln.recorder_index: null
+  # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
+  tn.shelby.recorder_index: null
+  # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
+  nj.burlington.recorder_index: null
+  # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
+  ny.dutchess.clerk_index: null
+  # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
+  wa.cowlitz.recorder_index: null
+  # WA State Archives land records: yearly partitions, a year loaded 90 days after it ends.
+  wa.adams.archive_land_records: null
+  wa.klickitat.archive_land_records: null
+  wa.benton.archive_land_records: null
+  wa.clallam.archive_land_records: null
+  wa.clark.archive_land_records: null
+  wa.franklin.archive_land_records: null
+  wa.grays_harbor.archive_land_records: null
+  wa.island.archive_land_records: null
+  wa.jefferson.archive_land_records: null
+  wa.lewis.archive_land_records: null
+  wa.mason.archive_land_records: null
+  wa.okanogan.archive_land_records: null
+  wa.pacific.archive_land_records: null
+  wa.pierce.archive_land_records: null
+  wa.snohomish.archive_land_records: null
+  wa.spokane.archive_land_records: null
+  wa.thurston.archive_land_records: null
+  wa.walla_walla.archive_land_records: null
+  wa.whatcom.archive_land_records: null
+  wa.whitman.archive_land_records: null
   # -- Recorded-transfer and sales files -------------------------------------------------------
   # Illinois PTAX-203 declarations "updated weekly" (docs/sources/recorder-sources.md):
   # https://data.illinois.gov/d/it54-y4c6

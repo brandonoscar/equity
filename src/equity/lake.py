@@ -28,6 +28,7 @@ from typing import Any
 
 import duckdb
 
+from equity.lake_sync import START_FAILED
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
@@ -138,8 +139,11 @@ def export_part(work_db: Path, out_dir: Path, part: str) -> dict[str, int]:
 def drop_known(work_db: Path, out_dir: Path) -> dict[str, int]:
     """For a polled feed (append_polls: each poll is a new part of the same source): delete
     from the new poll's scratch DB every fact row already stored, unchanged, in an earlier
-    part (same domain key and fact_hash), then the source records nothing points at any more.
+    part (same domain key and fact_hash; from the parts themselves or, for parts not local,
+    from equity.poll_index's keys), then the source records nothing points at any more.
     The fetch_log row stays, so every poll is on record. Returns rows dropped per table."""
+    from equity.poll_index import known_file
+
     con = duckdb.connect(str(work_db))
     dropped: dict[str, int] = {}
     try:
@@ -154,6 +158,8 @@ def drop_known(work_db: Path, out_dir: Path) -> dict[str, int]:
             prior = (
                 sorted((out_dir / table).glob("*.parquet")) if (out_dir / table).is_dir() else []
             )
+            if (known := known_file(out_dir, table)) is not None:
+                prior.append(known)  # the keys of parts that need not be local
             if not prior:
                 continue
             cols = ["source_id", *spec.domain_key, "fact_hash"]
@@ -508,7 +514,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     """Build sources in priority order, at most one per host at a time, stopping new builds
     when free disk drops below min_free_gb."""
     queue = plan(only or parcel_sources())
-    queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()]
+    queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()
+             and not (LAKE / s / START_FAILED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
     busy_hosts: set[str] = set()
     hosts = {s: _host(s) for s in queue}

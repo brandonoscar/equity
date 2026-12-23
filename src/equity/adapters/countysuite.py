@@ -10,7 +10,12 @@ returns every unsealed case opened that day that has a judgment entered on it, w
 caption, category (the county's own case type words), opened time, parties (plaintiff,
 defendant) and judgments: the amount, debtors, creditors and disposition (e.g. "S - Satisfied")
 with its date. Two answer shapes are read: v2 (Lancaster, Dauphin, Butler: judgment "Debtors" and
-"Creditors" lists) and v1 (York: one "DebtorName" and "CreditorName" with counts).
+"Creditors" lists) and v1 (York: one "DebtorName" and "CreditorName" with counts). The search
+reports at most SEARCH_CAP cases and ignores times, so a day at the cap (York 2026-04-21: one
+bulk filing of municipal tax claims) is searched again with SearchText set to each case-number
+stem seen ("2026-MT-"), then that stem plus one more digit, until every search is under the cap.
+A number stem not among the first SEARCH_CAP cases is not searched; a prefix still at the cap
+after its last digit is a data_issue 'search_capped'.
 
 When the judgment was entered is not in the search answer. A case whose category is itself the
 judgment filing (config opens_with_judgment: an MDJ transcript, a confession, a certified copy of
@@ -65,6 +70,11 @@ from equity.schema.ids import stable_id
 PLATFORM = "countysuite"
 COURTS_DIR = CONFIG_DIR / "courts_state"
 PAGE_SIZE = 500
+# The case search reports at most this many cases ("Total" stops there and later rows come back
+# empty), and it filters by date only (times are ignored). A day at the cap is searched again by
+# case-number prefix ("2026-MT-", then "2026-MT-0", ...) until every search is under it.
+SEARCH_CAP = 2000
+NUMBER_STEM = re.compile(r"^(.*?-)\d")
 HEALTH_DAY = date(2026, 12, 1)
 # judgment_detail and judgment_lien_filing values a category may set (V0025/V0026 CHECKs).
 COURT_LEVELS = ("small_claims", "justice", "municipal", "county", "district", "circuit",
@@ -238,10 +248,10 @@ class CountySuite(Adapter):
                 url, {**h, "Content-Type": "application/json"}, data, self.client.timeout_s),
         )  # fmt: skip
 
-    def search(self, day: date, start: int) -> dict[str, Any]:
+    def search(self, day: date, start: int, text: str = "") -> dict[str, Any]:
         stamp = day.isoformat()
         body = {
-            "SearchText": "", "SearchType": "Auto", "StartDate": f"{stamp}T00:00:00",
+            "SearchText": text, "SearchType": "Auto", "StartDate": f"{stamp}T00:00:00",
             "EndDate": f"{stamp}T23:59:59", "RequestCategoryId": None, "ContactCategoryId": None,
             "OnlyWithJudgments": True, "IncludeAttorneys": False, "UseLeadingWildcard": True,
             "LimitToMostRecent": False, "MaxRows": PAGE_SIZE, "StartRow": start,
@@ -256,6 +266,23 @@ class CountySuite(Adapter):
         if not isinstance(data, dict) or not isinstance(data.get("Items"), list):
             raise RuntimeError(f"{self.source_id}: search {stamp} has no Items")
         return data
+
+    def _listing(self, day: date, prefix: str,
+                 limit: int | None) -> tuple[int, int, list[dict[str, Any]]]:  # fmt: skip
+        """Every page of one search: (reported total, pages read, items)."""
+        first = self.search(day, 0, prefix)
+        total = int(first.get("TotalAvailable") or first.get("Total") or 0)
+        items: list[dict[str, Any]] = list(first["Items"])
+        pages = 1
+        for page in range(1, math.ceil(min(total, SEARCH_CAP) / PAGE_SIZE)):
+            if limit is not None and len(items) >= limit:
+                break
+            more = self.search(day, page * PAGE_SIZE, prefix)["Items"]
+            pages += 1
+            items.extend(more)
+            if not more:
+                break
+        return total, pages, items
 
     def judgment_record(self, case_id: Any, judgment_id: Any) -> dict[str, Any]:
         """A judgment's own record, cut to its filing date, amount and disposition."""
@@ -279,18 +306,24 @@ class CountySuite(Adapter):
         p = request.params
         day = date.fromisoformat(p["day"])
         limit = int(p["limit"]) if p.get("limit") else None
-        first = self.search(day, 0)
-        total = int(first.get("TotalAvailable") or first.get("Total") or 0)
-        items: list[dict[str, Any]] = list(first["Items"])
-        pages = 1
-        for page in range(1, math.ceil(total / PAGE_SIZE)):
-            if limit is not None and len(items) >= limit:
-                break
-            more = self.search(day, page * PAGE_SIZE)["Items"]
-            pages += 1
-            items.extend(more)
-            if not more:
-                break
+        total, pages, items = self._listing(day, "", limit)
+        capped: list[str] = []
+        if total >= SEARCH_CAP and limit is None:
+            found = {it.get("CaseId"): it for it in items}
+            longest = max((len(text(it.get("CaseNumber"))) for it in items), default=0)
+            todo = sorted({m.group(1) for it in items
+                           if (m := NUMBER_STEM.match(text(it.get("CaseNumber"))))})  # fmt: skip
+            while todo:
+                prefix = todo.pop(0)
+                n, more_pages, more = self._listing(day, prefix, None)
+                pages += more_pages
+                found.update((it.get("CaseId"), it) for it in more)
+                if n >= SEARCH_CAP:
+                    if len(prefix) < longest:
+                        todo.extend(prefix + d for d in "0123456789")
+                    else:
+                        capped.append(prefix)
+            items = list(found.values())
         kept: list[dict[str, Any]] = []
         for it in sorted(
             items, key=lambda i: (text(i.get("CaseNumber")), int(i.get("CaseId") or 0))
@@ -315,7 +348,7 @@ class CountySuite(Adapter):
         if limit is not None:
             url += f"&limit={limit}"
         body = {"day": day.isoformat(), "total": total, "pages": pages, "listed": len(items),
-                "cases": kept, "judgment_records": records}  # fmt: skip
+                "capped": capped, "cases": kept, "judgment_records": records}  # fmt: skip
         return Fetched(self.source_id, url, self.client.now(), 200, canonical_json(body),
                        "application/json")  # fmt: skip
 
@@ -362,6 +395,13 @@ class CountySuite(Adapter):
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         data = json.loads(fetched.content)
         records: Mapping[str, Mapping[str, Any]] = data.get("judgment_records") or {}
+        if data.get("capped"):
+            day = {"day": data.get("day"), "capped": data["capped"]}
+            ctx = RecordContext(fetched, self.config.fips, f"day-{data.get('day')}",
+                                "countysuite_day", day)  # fmt: skip
+            yield ctx.source_record()
+            yield ctx.fact("data_issue", issue_code="search_capped", target_table="court_case",
+                           detail=day)  # fmt: skip
         for it in data.get("cases") or []:
             number = text(it.get("CaseNumber"))
             if number:

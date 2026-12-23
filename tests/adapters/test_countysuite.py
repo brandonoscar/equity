@@ -186,6 +186,52 @@ def test_fetch_pages_and_errors() -> None:
         _adapter(FakePortal([], status=500)).fetch(FetchRequest({"day": "2026-12-01"}))
 
 
+class CappedPortal(FakePortal):
+    """Like the York portal: Total stops at 2,000, later rows are empty, and SearchText keeps the
+    cases whose number contains it."""
+
+    def post(self, url: str, headers: Mapping[str, str], body: bytes,
+             timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
+        payload = json.loads(body)
+        self.posts.append(payload)
+        hits = [i for i in self.items if payload["SearchText"] in i["CaseNumber"]][:2000]
+        start, size = payload["StartRow"], payload["MaxRows"]
+        answer = {"Total": len(hits), "Items": hits[start : start + size]}
+        return 200, json.dumps(answer).encode(), "application/json"
+
+
+def test_a_day_at_the_search_cap_is_searched_again_by_case_number() -> None:
+    tax = [_item(i, f"2026-MT-{i:06d}", "JUDGMENT - MDJ", [_v2(i, 1.0)]) for i in range(4100)]
+    suits = [_item(9000 + i, f"2026-SU-{i:06d}", "JUDGMENT - MDJ", [_v2(9000 + i, 1.0)])
+             for i in range(3)]  # fmt: skip
+    portal = CappedPortal(suits + tax)
+    adapter = _adapter(portal)
+    fetched = adapter.fetch(FetchRequest({"day": "2026-04-21"}))
+    data = json.loads(fetched.content)
+    assert len(data["cases"]) == 4103 and data["capped"] == []
+    texts = [p["SearchText"] for p in portal.posts if p["StartRow"] == 0]
+    # The day, then each stem seen, then one more digit where a stem is still at the cap.
+    assert texts[:3] == ["", "2026-MT-", "2026-SU-"]
+    assert "2026-MT-0" in texts and "2026-MT-00" in texts and "2026-MT-004" in texts
+    # "2026-MT-001" holds 1,000 cases, under the cap, so it is not split again.
+    assert "2026-MT-001" in texts and not any(t.startswith("2026-MT-0010") for t in texts)
+    assert all(p["StartRow"] < 2000 for p in portal.posts)
+    assert not [r for r in _rows(adapter, fetched) if r.table == "data_issue"
+                and r.row["issue_code"] == "search_capped"]  # fmt: skip
+
+
+def test_a_prefix_still_at_the_cap_is_an_issue() -> None:
+    same = [_item(i, "2026-MT-1", "JUDGMENT - MDJ", [_v2(i, 1.0)]) for i in range(2001)]
+    portal = CappedPortal(same)
+    adapter = _adapter(portal)
+    fetched = adapter.fetch(FetchRequest({"day": "2026-04-21"}))
+    data = json.loads(fetched.content)
+    assert data["capped"] == ["2026-MT-1"] and len(data["cases"]) == 2000
+    issues = [r.row for r in _rows(adapter, fetched) if r.table == "data_issue"
+              and r.row["issue_code"] == "search_capped"]  # fmt: skip
+    assert issues and issues[0]["detail"]["capped"] == ["2026-MT-1"]
+
+
 def test_normalize_rows_from_a_fake_day() -> None:
     items = [
         _item(10, "CI-26-1", "JUDGMENT - MDJ", [_v2(100, 6913.92)]),

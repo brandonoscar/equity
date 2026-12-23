@@ -63,7 +63,8 @@ in.hamilton.judgment_dockets:
   poll_days: 35
 # Pennsylvania prothonotaries on CountySuite (src/equity/adapters/countysuite.py; categories and
 # terms in config/courts_state/pa.<county>.civil_judgments.yaml): one search POST per day of cases
-# opened, plus one GET per judgment whose date is not the case's own. The portals state no rate.
+# opened (more for a day at the 2,000-case search cap: one per case-number prefix), plus one GET
+# per judgment whose date is not the case's own. The portals state no rate.
 pa.butler.civil_judgments:
   min_interval_s: 4.0
 pa.dauphin.civil_judgments:
@@ -95,6 +96,13 @@ nj.union.recorder_index:
   max_searches_per_day: 450
   results_per_page: 100
   max_pages_per_search: 10
+# Pennsylvania recorder index on Tyler EagleWeb (src/equity/adapters/tyler_eagleweb.py, one config
+# per county in config/recorders/). A day costs 4 requests to open the session (once), one search
+# post and one request per further 100 results.
+
+pa.chester.recorder_index:
+  min_interval_s: 4.0
+
 # County clerk and recorder official records indexes on Tyler Technologies Self-Service
 # (Texas, Arizona, Colorado, Idaho, Michigan, New York, Washington)
 # (src/equity/adapters/tyler_selfservice.py, one config per county in config/recorders/).
@@ -435,6 +443,72 @@ nc.forsyth.recorder_index:
 # day plus a detail page per release or assignment; one request every 3 seconds.
 mt.lincoln.recorder_index:
   min_interval_s: 3.0
+
+# BIS The Lookup, Tennessee form (src/equity/adapters/bis_davidson.py; Shelby TN): three
+# requests a day, the last about 3 MB (more on a day over the 1000-row cap); one request
+# every 3 seconds.
+tn.shelby.recorder_index:
+  min_interval_s: 3.0
+
+# Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
+# form GET and one search POST per document type (211), plus 100-row pages; the site notes a
+# limited number of concurrent connections, so one connection and one request every 3
+# seconds.
+nj.burlington.recorder_index:
+  min_interval_s: 3.0
+
+# Dutchess County NY Clerk Document Search (src/equity/adapters/dutchess_clerk.py): a day is
+# about 5 GET result pages of 100 party rows; one request every 2 seconds.
+ny.dutchess.clerk_index:
+  min_interval_s: 2.0
+
+# Cowlitz County WA Auditor's Public Record Search (Laserfiche WebLink; src/equity/adapters/
+# laserfiche_weblink.py): one JSON post a day, 500 documents a page.
+wa.cowlitz.recorder_index:
+  min_interval_s: 2.0
+
+# Washington State Archives Digital Archives land records (src/equity/adapters/
+# wa_digital_archives.py): one search and its results pages per year and name prefix.
+wa.adams.archive_land_records:
+  min_interval_s: 2.0
+wa.klickitat.archive_land_records:
+  min_interval_s: 2.0
+wa.benton.archive_land_records:
+  min_interval_s: 2.0
+wa.clallam.archive_land_records:
+  min_interval_s: 2.0
+wa.clark.archive_land_records:
+  min_interval_s: 2.0
+wa.franklin.archive_land_records:
+  min_interval_s: 2.0
+wa.grays_harbor.archive_land_records:
+  min_interval_s: 2.0
+wa.island.archive_land_records:
+  min_interval_s: 2.0
+wa.jefferson.archive_land_records:
+  min_interval_s: 2.0
+wa.lewis.archive_land_records:
+  min_interval_s: 2.0
+wa.mason.archive_land_records:
+  min_interval_s: 2.0
+wa.okanogan.archive_land_records:
+  min_interval_s: 2.0
+wa.pacific.archive_land_records:
+  min_interval_s: 2.0
+wa.pierce.archive_land_records:
+  min_interval_s: 2.0
+wa.snohomish.archive_land_records:
+  min_interval_s: 2.0
+wa.spokane.archive_land_records:
+  min_interval_s: 2.0
+wa.thurston.archive_land_records:
+  min_interval_s: 2.0
+wa.walla_walla.archive_land_records:
+  min_interval_s: 2.0
+wa.whatcom.archive_land_records:
+  min_interval_s: 2.0
+wa.whitman.archive_land_records:
+  min_interval_s: 2.0
 
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
 # config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.

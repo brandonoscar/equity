@@ -15,9 +15,12 @@ from equity.adapters.assessment_ratios import (
 # REGISTRY is re-exported: importing it from here guarantees every adapter below is registered.
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
+from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
+from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
+from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
@@ -34,6 +37,7 @@ from equity.adapters.death_records import (
 )
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
+from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.eagleweb import eagleweb_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
@@ -113,6 +117,7 @@ from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
 from equity.adapters.landmarkweb import landmarkweb_adapters
+from equity.adapters.laserfiche_weblink import laserfiche_weblink_adapters
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
@@ -175,6 +180,7 @@ from equity.adapters.tx.tarrant_taxroll import (
 from equity.adapters.tx.williamson_jp import WilliamsonJpCivil
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
+from equity.adapters.tyler_eagleweb import all_tyler_eagleweb_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
 from equity.adapters.ut_judgments import UtWeeklyJudgments
@@ -182,6 +188,7 @@ from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.wa_digital_archives import wa_digital_archives_adapters
 from equity.adapters.wa_judgments import WaSuperiorJudgments
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
@@ -268,6 +275,7 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
+    *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     # Vendor-platform recorder indexes: one config per county in config/recorders/
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
@@ -285,6 +293,12 @@ _ALL: tuple[type[Adapter], ...] = (
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
+    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
+    *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (no county configured)
+    *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
+    *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
+    *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
+    *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),

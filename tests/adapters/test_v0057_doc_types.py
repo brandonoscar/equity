@@ -28,10 +28,10 @@ NEW_TYPES = (
 )  # fmt: skip
 
 # doc_type -> (a label that names the document, a label that names something else about it:
-# its revocation, release, amendment, correction, termination or waiver, a deed that only
-# carries it, a lien, loan or affidavit that only mentions it, a non-homestead affidavit or a
-# covenant not to compete). Labels matching the first and not the second must map to the
-# doc_type.
+# its revocation, release, amendment or modification, correction, termination or waiver, a
+# deed that only carries it, a lien, loan or affidavit that only mentions it, a non-homestead
+# affidavit or a covenant not to compete). Labels matching the first and not the second must
+# map to the doc_type.
 LABELS: dict[str, tuple[str, str]] = {
     "TRANSFER_ON_DEATH_DEED": (r"TRANSFER ON DEATH", r"REVOCATION|\bREV\.? OF\b|REVOKE"),
     "LIEN_RELEASE_BOND": (r"BOND TO INDEMNIFY|BOND TO REL ML|LIEN SURETY BOND", r"$^"),
@@ -43,8 +43,8 @@ LABELS: dict[str, tuple[str, str]] = {
     "AFFIDAVIT_OF_AFFIXATION": (r"AFFIXATION|AFFIX\. AFFID|AFF CONVERSION REAL EST", r"$^"),
     "RESTRICTIVE_COVENANT": (
         r"RESTRICT|COVENANT",
-        r"CORR|RELEASE|\bREL\b|AMEND|\bAMD\b|AMDMNT|PET TO ALTER|^DEED WITH|\bTERM|WAIV|WAVIER"
-        r"|REPEAL|CANCEL|REVO|VARIANCE|NOT TO (?:COMPETE|SUE)",
+        r"CORR|RELEASE|\bREL\b|AMEND|\bAMD\b|AMDMNT|MODIF|PET TO ALTER|^DEED WITH|\bTERM|WAIV"
+        r"|WAVIER|REPEAL|CANCEL|REVO|VARIANCE|NOT TO (?:COMPETE|SUE)",
     ),
 }
 

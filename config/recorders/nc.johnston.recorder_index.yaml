@@ -56,7 +56,6 @@ codes:
   "HIGHWAY RIGHT OF WAY": {name: "HIGHWAY RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
   "HISTORICAL INDEX": {name: "HISTORICAL INDEX", doc_type: OTHER, grantors: other, grantees: other}
   "HISTORICAL SEE INSTRUMENT": {name: "HISTORICAL SEE INSTRUMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "HISTORICAL SEE INSTRUMENT": {name: "HISTORICAL SEE INSTRUMENT", doc_type: OTHER, grantors: other, grantees: other}
   "HISTORICAL": {name: "HISTORICAL", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGEMENT": {name: "JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
   # JUDGMENT: listed on 2025-06-02 though not in the search's type select (added 2026-12-23)

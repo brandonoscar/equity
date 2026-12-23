@@ -1,0 +1,370 @@
+{
+ "cap": null,
+ "day": "2026-12-01",
+ "docs": [
+  {
+   "book": null,
+   "book_type": null,
+   "code": "RECON, SUB",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER E1C66D",
+    "TESTOWNER DF0431 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 83A015",
+    "TESTOWNER DF0431 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800571",
+   "page": null,
+   "refs": [
+    "3749880"
+   ]
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "LISPEN",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER E479A2 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 692BEC LLC",
+    "TESTOWNER 1E828A LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800569",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "QCD",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER AD477F"
+   ],
+   "grantors": [
+    "TESTOWNER AD477F",
+    "TESTOWNER AAAEAC",
+    "TESTOWNER 9F524B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800568",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "DTRUST",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 823E9B CO",
+    "TESTOWNER 0E3958",
+    "TESTOWNER 869C7C LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7205D3",
+    "TESTOWNER 99ED8E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800567",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "DEED",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 7205D3",
+    "TESTOWNER 99ED8E"
+   ],
+   "grantors": [
+    "TESTOWNER 33B3DB",
+    "TESTOWNER 091DD4",
+    "TESTOWNER C3D3FE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800566",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "DTRUST",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 84A1FB CO",
+    "TESTOWNER 68EDC6"
+   ],
+   "grantors": [
+    "TESTOWNER C17369",
+    "TESTOWNER 55B5ED"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800565",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "DEED",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER C17369",
+    "TESTOWNER 55B5ED"
+   ],
+   "grantors": [
+    "TESTOWNER E7E14E",
+    "TESTOWNER 419FE7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800563",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "RECON",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 1B9F46"
+   ],
+   "grantors": [
+    "TESTOWNER 7C4FE8",
+    "TESTOWNER 088FDD"
+   ],
+   "legal": [],
+   "number": "3800562",
+   "page": null,
+   "refs": [
+    "3743412"
+   ]
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "BILLSL",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 8A2166",
+    "TESTOWNER 789558"
+   ],
+   "grantors": [
+    "TESTOWNER 16D58A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800558",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "QCD",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 6F67BF",
+    "TESTOWNER 60652D",
+    "TESTOWNER 81E6B7"
+   ],
+   "grantors": [
+    "TESTOWNER D03CA1",
+    "TESTOWNER 61090F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800557",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "RECON",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 6FF620",
+    "TESTOWNER 4F77F7"
+   ],
+   "grantors": [
+    "TESTOWNER B8F9CF LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800556",
+   "page": null,
+   "refs": [
+    "3438847"
+   ]
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "SUB",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 6FF620",
+    "TESTOWNER 4F77F7",
+    "TESTOWNER B8F9CF LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 2642D5 NA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800555",
+   "page": null,
+   "refs": [
+    "3438847"
+   ]
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "REL",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER C93A1B"
+   ],
+   "grantors": [
+    "TESTOWNER 99A516",
+    "TESTOWNER FB7EF9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800550",
+   "page": null,
+   "refs": [
+    "3642540"
+   ]
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "POA",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 4D223A"
+   ],
+   "grantors": [
+    "TESTOWNER C1C5F9",
+    "TESTOWNER 78732E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800537",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "SUB",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER B8F9CF LLC",
+    "TESTOWNER 3B5FF0",
+    "TESTOWNER 499F20"
+   ],
+   "grantors": [
+    "TESTOWNER C39EFA LLC",
+    "TESTOWNER 46CE40 LLC",
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800535",
+   "page": null,
+   "refs": [
+    "3187061"
+   ]
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "RECON, SUB",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER E7ECBC",
+    "TESTOWNER C18C69",
+    "TESTOWNER E6E709 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 712E9B CO",
+    "TESTOWNER 0C4ADE LLC",
+    "TESTOWNER 0E3958",
+    "TESTOWNER E6E709 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800524",
+   "page": null,
+   "refs": [
+    "3645683"
+   ]
+  },
+  {
+   "book": null,
+   "book_type": null,
+   "code": "APP",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER E4C18D LLC",
+    "TESTOWNER 7D99F5"
+   ],
+   "grantors": [
+    "TESTOWNER 19E485 CORP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3800518",
+   "page": null,
+   "refs": [
+    "3699206"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 54,
+ "total": 54,
+ "unit": "documents"
+}

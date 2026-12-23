@@ -482,6 +482,16 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "dwelling_units",
         "units_added",
         "units_removed",
+        # V0060: what a land-use case (rezoning, site plan, plat, variance) says about itself.
+        "case_status",
+        "case_status_on",
+        "case_approved_on",
+        "hearing_on",
+        "zoning_from",
+        "zoning_requested",
+        "variance_type",
+        "lots_proposed",
+        "units_proposed",
     ),
     # V0037: where a parcel's point came from (adapters/parcel_location.py).
     ("parcel_geometry", "location_method"): LOCATION_METHODS,

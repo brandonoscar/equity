@@ -58,7 +58,6 @@ codes:
   "DISCONTINUANCE": {name: "DISCONTINUANCE", doc_type: OTHER, grantors: other, grantees: other}
   "DISSOLUTION": {name: "DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "DO NOT USE (FOR RECEIPTING ONLY)": {name: "DO NOT USE (FOR RECEIPTING ONLY)", doc_type: OTHER, grantors: other, grantees: other}
-  "DO NOT USE (FOR RECEIPTING ONLY)": {name: "DO NOT USE (FOR RECEIPTING ONLY)", doc_type: OTHER, grantors: other, grantees: other}
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "ERROR CORRECTION": {name: "ERROR CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
   "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}

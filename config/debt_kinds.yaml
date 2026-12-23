@@ -268,6 +268,8 @@ sources:
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
+  tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
+  nj.burlington.recorder_index: recorded_judgment_or_lien   # Burlington NJ County Clerk PRESS
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
@@ -291,6 +293,28 @@ sources:
   ca.nevada.recorder_index: recorded_judgment_or_lien
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
+  ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
+  wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
+  wa.adams.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.klickitat.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.benton.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.clallam.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.clark.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.franklin.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.grays_harbor.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.island.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.jefferson.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.lewis.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.mason.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.okanogan.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.pacific.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.pierce.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.snohomish.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.spokane.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.thurston.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.walla_walla.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.whatcom.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
+  wa.whitman.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
   ca.san_mateo.recorder_index: recorded_judgment_or_lien
   ca.orange.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien

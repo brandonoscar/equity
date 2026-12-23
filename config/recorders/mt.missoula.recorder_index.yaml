@@ -176,7 +176,7 @@ codes:
   "TI": {name: "Trust Indenture", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "VAR": {name: "Variance", doc_type: OTHER, grantors: other, grantees: other}
   "WD": {name: "Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "ZO": {name: "Zoning Restriction", doc_type: OTHER, grantors: other, grantees: other}
+  "ZO": {name: "Zoning Restriction", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "ZVN": {name: "Zoning Violation Notice", doc_type: OTHER, grantors: other, grantees: other}
 exclude_codes:
   - VBC   # Birth Certificate

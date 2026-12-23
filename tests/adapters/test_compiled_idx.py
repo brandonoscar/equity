@@ -9,6 +9,7 @@ import json
 import zipfile
 from collections.abc import Mapping, Sequence
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs
@@ -550,6 +551,52 @@ def test_normalize_groups_party_pairs_into_instruments() -> None:
     assert not {"TESTOWNER K", "TESTOWNER M", "TESTOWNER N"} & {n for _, n, _ in roles}
     assert not any(n == "PUBLIC" for _, n, _ in roles)
     assert [i["issue_code"] for i in _of(out, "data_issue")] == ["unknown_doc_code"]
+
+
+def _amount(r: dict[str, str], description: str) -> dict[str, str]:
+    return {**r, "description": description}
+
+
+def test_description_amounts() -> None:
+    assert ci.description_amounts("AMOUNT 1,234.56") == {Decimal("1234.56")}
+    assert ci.description_amounts("DEED BOOK 419 PAGE 2106 AMOUNT 75.00") == {Decimal("75.00")}
+    assert ci.description_amounts("12 TEST ST AMOUNT: $ 250000") == {Decimal("250000")}
+    assert ci.description_amounts("Amount 12,500.00") == {Decimal("12500.00")}
+    assert ci.description_amounts("AMOUNT 1.00 AMOUNT 2.00") == {Decimal("1.00"), Decimal("2.00")}
+    for none in ("LOT 1 TEST SUBDIVISION 12.50 ACRES", "AMOUNT 0.00", "AMOUNT", "",
+                 "AMOUNTS DUE 5.00", "AMOUNT 1,23.00", "AMOUNT 9999999999999.00"):  # fmt: skip
+        assert ci.description_amounts(none) == set(), none
+
+
+def test_normalize_amounts() -> None:
+    a, _ = _adapter()
+    out = _norm(a, _body([
+        _amount(_r("202600000010", "JUDGMENT", "DEBTOR", "TESTOWNER A", "CREDITOR",
+                   "TESTOWNER LLC"), "AMOUNT 4,512.08"),
+        _amount(_r("202600000010", "JUDGMENT", "DEBTOR", "TESTOWNER B", "CREDITOR",
+                   "TESTOWNER LLC"), "AMOUNT 4,512.08"),
+        _amount(_r("202600000011", "MORTGAGE", "GRANTOR", "TESTOWNER C", "GRANTEE",
+                   "TESTOWNER BANK"), "12 TEST ST AMOUNT 150,000.00"),
+        _amount(_r("202600000012", "DEED", "GRANTOR", "TESTOWNER D", "GRANTEE",
+                   "TESTOWNER E"), "AMOUNT 90,000.00"),  # not an amount type
+        _amount(_r("202600000013", "JUDGMENT", "DEBTOR", "TESTOWNER F", "CREDITOR",
+                   "TESTOWNER LLC"), "AMOUNT 10.00"),
+        _amount(_r("202600000013", "JUDGMENT", "DEBTOR", "TESTOWNER G", "CREDITOR",
+                   "TESTOWNER LLC"), "AMOUNT 20.00"),
+        _r("202600000014", "JUDGMENT", "DEBTOR", "TESTOWNER H", "CREDITOR", "TESTOWNER LLC"),
+    ]))  # fmt: skip
+    got = {i["instrument_number"]: (i["principal_amount"], i["amount_source"])
+           for i in _of(out, "instrument")}  # fmt: skip
+    assert got == {
+        "202600000010": (Decimal("4512.08"), "index"),
+        "202600000011": (Decimal("150000.00"), "index"),
+        "202600000012": (None, None),
+        "202600000013": (None, None),
+        "202600000014": (None, None),
+    }
+    issues = [i for i in _of(out, "data_issue") if i["issue_code"] == "amount_ambiguous"]
+    assert len(issues) == 1 and issues[0]["detail"]["amounts"] == ["10.00", "20.00"]
+    assert issues[0]["detail"]["number"] == "202600000013"
 
 
 def test_normalize_issues() -> None:

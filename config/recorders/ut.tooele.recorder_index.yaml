@@ -141,8 +141,6 @@ codes:
   "GREENBELT WITHDRAWAL": {name: "GREENBELT WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
   "HISTORICAL MAPS": {name: "HISTORICAL MAPS", doc_type: OTHER, grantors: other, grantees: other}
   "HISTORICAL NAME CARDS": {name: "HISTORICAL NAME CARDS", doc_type: OTHER, grantors: other, grantees: other}
-  "HISTORICAL NAME CARDS": {name: "HISTORICAL NAME CARDS", doc_type: OTHER, grantors: other, grantees: other}
-  "HISTORICAL TAX CARD": {name: "HISTORICAL TAX CARD", doc_type: OTHER, grantors: other, grantees: other}
   "HISTORICAL TAX CARD": {name: "HISTORICAL TAX CARD", doc_type: OTHER, grantors: other, grantees: other}
   "JOINT TENANCY DEED": {name: "JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JUDGEMENT": {name: "JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}

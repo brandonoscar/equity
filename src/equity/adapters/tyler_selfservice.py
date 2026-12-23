@@ -220,12 +220,12 @@ def norm_desc(desc: str) -> str:
     return " ".join(html.unescape(desc).upper().split())
 
 
-def load_config(path: Path) -> TylerConfig:
+def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
     import yaml
 
     d = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if d.get("platform") != PLATFORM:
-        raise ConfigError(f"{path.name}: platform is not {PLATFORM}")
+    if d.get("platform") != platform:
+        raise ConfigError(f"{path.name}: platform is not {platform}")
     sid = str(d["source_id"])
     if path.name != f"{sid}.yaml":
         raise ConfigError(f"{path.name}: file name must be {sid}.yaml")
@@ -297,13 +297,13 @@ def load_config(path: Path) -> TylerConfig:
     )
 
 
-def config_paths(directory: Path = RECORDERS_DIR) -> list[Path]:
+def config_paths(directory: Path = RECORDERS_DIR, platform: str = PLATFORM) -> list[Path]:
     """Recorder configs on this platform (other recorder files have their own adapters)."""
     out = []
     for p in sorted(directory.glob("*.yaml")):
         with p.open(encoding="utf-8") as fh:
             head = fh.read(8192)
-        if re.search(rf"^platform:\s*{PLATFORM}\s*$", head, re.M):
+        if re.search(rf"^platform:\s*{platform}\s*$", head, re.M):
             out.append(p)
     return out
 
@@ -560,11 +560,12 @@ def _column(row: Mapping[str, Any], prefix: str) -> dict[str, Any]:
 # --- adapter -----------------------------------------------------------------------------
 
 
-class TylerSelfService(Adapter):
-    """Base class; adapter_for() makes one subclass per county config."""
+class TylerIndexBase(Adapter):
+    """Shared code of the Tyler recorder platforms (Self-Service here, EagleWeb in
+    tyler_eagleweb.py): sessions, challenge checks, row normalization."""
 
     config: ClassVar[TylerConfig]
-    source_id: ClassVar[str] = "tyler_selfservice.base"
+    source_id: ClassVar[str] = "tyler.base"
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
@@ -1003,6 +1004,12 @@ class TylerSelfService(Adapter):
         return HealthReport(
             self.source_id, True, datetime.now(UTC), f"ok ({pages} result pages)", shape
         )
+
+
+class TylerSelfService(TylerIndexBase):
+    """Base class; adapter_for() makes one subclass per county config."""
+
+    source_id: ClassVar[str] = "tyler_selfservice.base"
 
 
 def adapter_for(cfg: TylerConfig) -> type[TylerSelfService]:

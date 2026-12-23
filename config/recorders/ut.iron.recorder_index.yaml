@@ -127,7 +127,6 @@ codes:
   "NOTICE OF ASSESSMENT": {name: "NOTICE OF ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF BOUNDARY LINE ADJUSTMENT": {name: "NOTICE OF BOUNDARY LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF CONTRACT": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICE OF CONTRACT": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF DEFAULT": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTICE OF FORFEITURE": {name: "NOTICE OF FORFEITURE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF INTENT TO HOLD": {name: "NOTICE OF INTENT TO HOLD", doc_type: OTHER, grantors: other, grantees: other}

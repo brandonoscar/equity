@@ -1,0 +1,613 @@
+{
+ "docs": [
+  {
+   "code": "DEED OF TRUST",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 8F41B3",
+     "party_type": "Grantee/Trustee"
+    },
+    {
+     "name": "TESTOWNER 76DB69",
+     "party_type": "Grantor"
+    },
+    {
+     "name": "TESTOWNER 7C2ED2 CO",
+     "party_type": "Grantee/Trustee"
+    }
+   ],
+   "record_id": "TEST346DA738F70329C6",
+   "year": "2025"
+  },
+  {
+   "code": "DEED OF TRUST",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 93EF5C LLC",
+     "party_type": "Grantee/Trustee"
+    }
+   ],
+   "record_id": "TEST95DBEA0E208281D3",
+   "year": "2025"
+  },
+  {
+   "code": "FULL RECONVEYANCE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 9D8FDA",
+     "party_type": "Beneficiary"
+    }
+   ],
+   "record_id": "TESTAF9F29937102209F",
+   "year": "2025"
+  },
+  {
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 9D8FDA",
+     "party_type": "Grantor/Trustee"
+    }
+   ],
+   "record_id": "TESTB4F0FAC68B79FEFE",
+   "year": "2025"
+  },
+  {
+   "code": "DEED",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER D07BEF",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTBDA91795E0D2FDD5",
+   "year": "2025"
+  },
+  {
+   "code": "DEED",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 7186BD",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTDC378E951909035E",
+   "year": "2025"
+  },
+  {
+   "code": "EASEMENT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 5FE4C1",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TESTD91E97FB3363F9AB",
+   "year": "2025"
+  },
+  {
+   "code": "FULL RECONVEYANCE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 5FE4C1",
+     "party_type": "Grantors"
+    },
+    {
+     "name": "TESTOWNER A763B5",
+     "party_type": "Grantors"
+    }
+   ],
+   "record_id": "TESTA0666DEB88184D4E",
+   "year": "2025"
+  },
+  {
+   "code": "BARGAIN SALE DEED",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER E89885",
+     "party_type": "Beneficiary/Trustee"
+    },
+    {
+     "name": "TESTOWNER 973DF8",
+     "party_type": "Beneficiary/Trustee"
+    }
+   ],
+   "record_id": "TESTF4989CEF0D900617",
+   "year": "2025"
+  },
+  {
+   "code": "SHORT PLAT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER E46644",
+     "party_type": "Property Owner-Surveyor"
+    }
+   ],
+   "record_id": "TEST2202B34CB49EE59A",
+   "year": "2025"
+  },
+  {
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 25765A CORP",
+     "party_type": "Grantor/Trustee"
+    }
+   ],
+   "record_id": "TESTB0E99802B6A97E23",
+   "year": "2025"
+  },
+  {
+   "code": "ASSIGNMENT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 16D1E8 INC",
+     "party_type": "Grantor/Signature"
+    }
+   ],
+   "record_id": "TEST11D99B0C46C0EE4D",
+   "year": "2025"
+  },
+  {
+   "code": "LIS PENDEN",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 9BD774",
+     "party_type": "Defendant"
+    },
+    {
+     "name": "TESTOWNER 6BC603",
+     "party_type": "Defendant"
+    }
+   ],
+   "record_id": "TESTF974694465CC9D28",
+   "year": "2025"
+  },
+  {
+   "code": "DSHS LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 863A08",
+     "party_type": "Grantor"
+    },
+    {
+     "name": "TESTOWNER FDCEAB",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTDA79E258CA679C9C",
+   "year": "2025"
+  },
+  {
+   "code": "MORTGAGE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 3C0DD2",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST199B39B5CFC69484",
+   "year": "2025"
+  },
+  {
+   "code": "MORTGAGE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 3C0DD2",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST6F384A1CD3A9E6E4",
+   "year": "2025"
+  },
+  {
+   "code": "PARTIAL RECONVEYANCE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 818856",
+     "party_type": "Beneficiary"
+    }
+   ],
+   "record_id": "TEST245206BF3DCA292A",
+   "year": "2025"
+  },
+  {
+   "code": "PARTIAL RECONVEYANCE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 818856",
+     "party_type": "Beneficiary"
+    }
+   ],
+   "record_id": "TEST0BE1C01672C5544F",
+   "year": "2025"
+  },
+  {
+   "code": "RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 818856",
+     "party_type": "Claimant"
+    },
+    {
+     "name": "TESTOWNER BB3575",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTA88DC5DF4337F21E",
+   "year": "2025"
+  },
+  {
+   "code": "RELEASE",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 818856",
+     "party_type": "Claimant"
+    },
+    {
+     "name": "TESTOWNER BB3575",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST3755875E7C76A425",
+   "year": "2025"
+  },
+  {
+   "code": "PARTIAL RELEASE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 8C5441",
+     "party_type": "Signatures"
+    }
+   ],
+   "record_id": "TESTE5EF847934C5F794",
+   "year": "2025"
+  },
+  {
+   "code": "MODIFY/MODIFICATION",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER A9EF6B",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTC04E7775DA598BAC",
+   "year": "2025"
+  },
+  {
+   "code": "ASSIGNMENT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 02CBB1",
+     "party_type": "Grantor/Signature"
+    }
+   ],
+   "record_id": "TEST5699B6E36AC7EA2F",
+   "year": "2025"
+  },
+  {
+   "code": "SHORT PLAT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 059CAA LLC",
+     "party_type": "Property Owner-Surveyor"
+    }
+   ],
+   "record_id": "TEST14DCEE6F2A89531A",
+   "year": "2025"
+  },
+  {
+   "code": "DSHS LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 2D723C",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TESTF6BB3877588CB53A",
+   "year": "2025"
+  },
+  {
+   "code": "BARGAIN SALE DEED",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 7B5406",
+     "party_type": "Beneficiary/Trustee"
+    },
+    {
+     "name": "TESTOWNER 7B5406",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST5937DF520C15477C",
+   "year": "2025"
+  },
+  {
+   "code": "MEMORANDUM",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 8529F9 LLC",
+     "party_type": "Grantor/Grantee"
+    }
+   ],
+   "record_id": "TESTABDAD7B783F39945",
+   "year": "2025"
+  },
+  {
+   "code": "MEMORANDUM",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 4D68A3",
+     "party_type": "Grantor/Grantee"
+    },
+    {
+     "name": "TESTOWNER C68580",
+     "party_type": "Grantor/Grantee"
+    }
+   ],
+   "record_id": "TESTE98326D825546A78",
+   "year": "2025"
+  },
+  {
+   "code": "NOTE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER B0A978",
+     "party_type": "Lender"
+    },
+    {
+     "name": "TESTOWNER C410AF",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TESTD3713760570B20E4",
+   "year": "2025"
+  },
+  {
+   "code": "REAL ESTATE CONTRACT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER FFC604",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TESTA11C50B53E0307FE",
+   "year": "2025"
+  },
+  {
+   "code": "TRUSTEES SALE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER A9C004 INC",
+     "party_type": "Public"
+    }
+   ],
+   "record_id": "TEST06DE7B499F896C00",
+   "year": "2025"
+  },
+  {
+   "code": "TRUSTEES SALE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER A9C004 INC",
+     "party_type": "Public"
+    }
+   ],
+   "record_id": "TEST68EE12FED54F79E6",
+   "year": "2025"
+  },
+  {
+   "code": "MODIFY/MODIFICATION",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 8DB2FE LLC",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TEST1530EA89BED6DC01",
+   "year": "2025"
+  },
+  {
+   "code": "EASEMENT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 920A47",
+     "party_type": "Signature"
+    }
+   ],
+   "record_id": "TEST3ACF60493FB76D2D",
+   "year": "2025"
+  },
+  {
+   "code": "REAL ESTATE CONTRACT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER EBF632",
+     "party_type": "Buyer"
+    },
+    {
+     "name": "TESTOWNER 02E69C",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TEST909BE0EAF5FB0FA8",
+   "year": "2025"
+  },
+  {
+   "code": "FEDERAL TAX LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 39CD29",
+     "party_type": "Taxpayer"
+    },
+    {
+     "name": "TESTOWNER 193048",
+     "party_type": "Taxpayer"
+    }
+   ],
+   "record_id": "TEST1A7D415ED864DC48",
+   "year": "2025"
+  },
+  {
+   "code": "FEDERAL TAX LIEN",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 0F1E66",
+     "party_type": "Taxpayer"
+    }
+   ],
+   "record_id": "TESTFC2AF3253222C944",
+   "year": "2025"
+  },
+  {
+   "code": "TRANSFER ON DEATH DEED",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 1C3993",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTDB4E852362BF616F",
+   "year": "2025"
+  },
+  {
+   "code": "TRANSFER ON DEATH DEED",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 351620",
+     "party_type": "Grantee"
+    }
+   ],
+   "record_id": "TESTCC256349676D0A3A",
+   "year": "2025"
+  },
+  {
+   "code": "LEASE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER E99355",
+     "party_type": "Lessee"
+    }
+   ],
+   "record_id": "TEST403AEC96E20935C2",
+   "year": "2025"
+  },
+  {
+   "code": "BILL SALE",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 5901CF",
+     "party_type": "Buyer"
+    }
+   ],
+   "record_id": "TEST5CE29FBE3604DE98",
+   "year": "2025"
+  },
+  {
+   "code": "LIEN",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER B465C4 INC",
+     "party_type": "Claimant"
+    }
+   ],
+   "record_id": "TEST13E334BF6CB4A1DB",
+   "year": "2025"
+  },
+  {
+   "code": "SUPPLEMENTAL",
+   "legal": "",
+   "parties": [
+    {
+     "name": "TESTOWNER 588BDA CORP",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST858441735554ED82",
+   "year": "2025"
+  },
+  {
+   "code": "SATISFACTION",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER 2327B7 CO",
+     "party_type": "Grantor"
+    }
+   ],
+   "record_id": "TEST5B6A4891C64007EC",
+   "year": "2025"
+  },
+  {
+   "code": "JUDGEMENT",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER A2606D",
+     "party_type": "Debtor"
+    }
+   ],
+   "record_id": "TESTABE4CFBEDA92FC97",
+   "year": "2025"
+  },
+  {
+   "code": "MOBILE HOME TITLE ELIMINATION",
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "parties": [
+    {
+     "name": "TESTOWNER FF4CD0",
+     "party_type": "State"
+    }
+   ],
+   "record_id": "TESTD1FDBB0FAE2A3B72",
+   "year": "2025"
+  }
+ ],
+ "partial": true,
+ "requests": 2,
+ "rows": 625,
+ "unresolved": [],
+ "year": 2025
+}

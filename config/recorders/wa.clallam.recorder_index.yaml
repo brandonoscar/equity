@@ -136,7 +136,6 @@ codes:
   "SEWER WATER LIEN": {name: "SEWER WATER LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "SEWER WATER RELEASE OF LIEN": {name: "SEWER WATER RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "SHORT PLAT": {name: "SHORT PLAT", doc_type: OTHER, grantors: other, grantees: other}
-  "SHORT PLAT": {name: "SHORT PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "STATEMENT": {name: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SUBDIVISION": {name: "SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORD AGREE": {name: "SUBORD AGREE", doc_type: OTHER, grantors: other, grantees: other}

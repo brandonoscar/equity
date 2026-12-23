@@ -71,7 +71,6 @@ codes:
   "AMENDED CERTIFICATE OF SALE": {name: "AMENDED CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED CERTIFICATE": {name: "AMENDED CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED CONDOMINIUM": {name: "AMENDED CONDOMINIUM", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDED CONDOMINIUM": {name: "AMENDED CONDOMINIUM", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED CONTRACT": {name: "AMENDED CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED COVENANTS": {name: "AMENDED COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED DECLARATION": {name: "AMENDED DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -79,8 +78,6 @@ codes:
   "AMENDED DEED": {name: "AMENDED DEED", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED DT W/FIXTURE FILING": {name: "AMENDED DT W/FIXTURE FILING", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED EASEMENT": {name: "AMENDED EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDED FEDERAL TAX LIEN": {name: "AMENDED FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDED FEDERAL TAX LIEN": {name: "AMENDED FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED FEDERAL TAX LIEN": {name: "AMENDED FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED FINANCIAL RECOVERY LIEN": {name: "AMENDED FINANCIAL RECOVERY LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED FIRST RIGHT OF REFUSAL": {name: "AMENDED FIRST RIGHT OF REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
@@ -100,7 +97,6 @@ codes:
   "AMENDED NOTICE OF TRUSTEE SALE": {name: "AMENDED NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "AMENDED NOTICE": {name: "AMENDED NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED ORDER": {name: "AMENDED ORDER", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDED PLAT": {name: "AMENDED PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED PLAT": {name: "AMENDED PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED POWER OF ATTORNEY": {name: "AMENDED POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED RELEASE OF LIEN": {name: "AMENDED RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -162,9 +158,7 @@ codes:
   "AUTHORIZATION": {name: "AUTHORIZATION", doc_type: OTHER, grantors: other, grantees: other}
   "BANKRUPTCY": {name: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
   "BENEFICIARYS ELECTION": {name: "BENEFICIARYS ELECTION", doc_type: OTHER, grantors: other, grantees: other}
-  "BENEFICIARYS ELECTION": {name: "BENEFICIARYS ELECTION", doc_type: OTHER, grantors: other, grantees: other}
   "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "BINDING SITE PLAN": {name: "BINDING SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
   "BINDING SITE PLAN": {name: "BINDING SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
   "BOND": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
   "BOUNDARY LINE ADJUSTMENT": {name: "BOUNDARY LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -281,7 +275,6 @@ codes:
   "LETTER": {name: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
   "LETTERS OF ADMINISTRATION": {name: "LETTERS OF ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
   "LETTERS OF TESTAMENTARY": {name: "LETTERS OF TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
-  "LETTERS OF TESTAMENTARY": {name: "LETTERS OF TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
   "LEVY": {name: "LEVY", doc_type: OTHER, grantors: other, grantees: other}
   "LICENSE": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
   "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -378,7 +371,6 @@ codes:
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "PRENUPTUAL AGMT": {name: "PRENUPTUAL AGMT", doc_type: OTHER, grantors: other, grantees: other}
-  "PROCESS SERVER": {name: "PROCESS SERVER", doc_type: OTHER, grantors: other, grantees: other}
   "PROCESS SERVER": {name: "PROCESS SERVER", doc_type: OTHER, grantors: other, grantees: other}
   "PROPERTY SETTLEMENT AGREEMENT": {name: "PROPERTY SETTLEMENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "PUBLIC DISCLOSURE FORM": {name: "PUBLIC DISCLOSURE FORM", doc_type: OTHER, grantors: other, grantees: other}
@@ -552,8 +544,6 @@ codes:
   "WITHDRAWAL": {name: "WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
   "WR": {name: "WR", doc_type: OTHER, grantors: other, grantees: other}
   "WRIT": {name: "WRIT", doc_type: OTHER, grantors: other, grantees: other}
-  "Z": {name: "Z", doc_type: OTHER, grantors: other, grantees: other}
-  "Z": {name: "Z", doc_type: OTHER, grantors: other, grantees: other}
   "Z": {name: "Z", doc_type: OTHER, grantors: other, grantees: other}
 exclude_codes:
   "ADOPTION": "ADOPTION"

@@ -1,0 +1,148 @@
+# Cowlitz County, WA: Auditor's Public Record Search (Laserfiche WebLink 10.2, repository
+# CCIMAGES, template "AUD - Recorded Documents") (https://www.cowlitzinfo.net/WLAudPublic/).
+# Read by the generic adapter src/equity/adapters/laserfiche_weblink.py (platform:
+# laserfiche_weblink).
+#
+# Drafted on 2026-12-18 from the 85 document types seen on 40 weekdays sampled from
+# 2016-12-12 to 2026-12-10 (3,610 documents, 164 at most on one day; the site publishes no
+# type list, so a type not seen yet loads as OTHER with an unknown_doc_code issue). A
+# document's type is the template's Document Type field, which joins two or more types with
+# ", " when one document is several (RECON, SUB); those keys are typed by what the document
+# is. Party directions were read from live rows (each side classed as government,
+# organization or person, no names kept): LIEN 2025-2026 debtor > government 72 of 80;
+# FTLIEN taxpayer > the United States 60 of 60; RFTL and REL the creditor first (60 of 60,
+# 48 of 60); SWL debtor > sewer or water district 54 of 60 and SWRL its release, the
+# district first 50 of 60; JMT the debtor first 36 of 60 (person > organization), person
+# > person 18; LISPEN and SMTG mixed.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - WA: which recorded documents are judgment liens under WA law is not settled here (no
+#    judgment_filings.yaml entry; RCW 4.56.190-.200). JMT (Judgement) is COURT_ORDER
+#    (debtor, creditor), as wa.chelan maps JUDGE; LIEN and SWL (Sewer Water Lien) are
+#    STATUTORY_LIEN (debtor, creditor), as wa.chelan maps LIEN.
+#  - combined keys: RECON, SUB and APP, RECON are reconveyances (RELEASE, other/other: the
+#    sides mix the lender, the trustee and the borrower); the keys holding DTRUST are deeds
+#    of trust; AGRMT, ESMT is an easement; the rest stay OTHER.
+#  - the repository's Related AFN field is kept as citations when the cited number is
+#    lower (earlier); written as instrument_ref where the code has a ref.
+#  - exclude_codes: marriage applications and certificates, death certificates and orders
+#    changing a name are dropped before anything is stored (data minimization); the adapter
+#    also drops any type whose name says death, marriage, military discharge or birth.
+#  - the repository also holds other county offices' templates (assessor, human resources,
+#    juvenile, probation); the adapter searches only the recorder template.
+platform: laserfiche_weblink
+source_id: wa.cowlitz.recorder_index
+name: "Cowlitz County WA recorder index (Auditor's Public Record Search, Laserfiche WebLink)"
+state: WA
+county_name: Cowlitz
+county_fips: "53015"
+base_url: https://www.cowlitzinfo.net/WLAudPublic/
+repository: CCIMAGES
+template: "AUD - Recorded Documents"
+fields:
+  number: "Rec Doc AFN"
+  date: "Rec Doc Recording Date"
+  type: "Rec Doc Document Type"
+  type_desc: "Rec Doc Type Desc"
+  grantor: "Rec Doc Grantor"
+  grantee: "Rec Doc Grantee"
+  related: "Rec Doc Related AFN"
+  parcel: "Rec Doc Parcel"
+  section: "Rec Doc Section"
+  township: "Rec Doc Township"
+  range: "Rec Doc Range"
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.co.cowlitz.wa.us/1302/Search-Auditors-Records
+  summary: "Cowlitz County's Auditor's Public Record Search (Laserfiche WebLink) opens with no login, no CAPTCHA and no disclaimer; www.cowlitzinfo.net serves no robots.txt (404). The county's page that links it states no terms of use. The adapter posts the page's own template search (the recorder template's recording-date field, one day, no name) to SearchService.aspx/GetSearchListing, 500 documents a page; document images and other offices' templates are not read. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Search Auditor's Records Online. The Auditor's Office provides access to most recorded documents online. Auditor's Public Record Search. We also upload documents to Washington State Digital Archives. You can search, select, and order documents with a credit or debit card through Digital Archives. Not all counties in Washington utilize the digital archives database, and not all of the Cowlitz County Auditor's records are available."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA)"
+exclude_codes: ["MARRA", "MARRC", "DEATH", "DCDD", "NAME"]
+codes:
+  "ADDEN": {name: "Addendum", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "AFDT": {name: "Affidavit", doc_type: AFFIDAVIT, grantors: other, grantees: other}  # 4
+  "AGRMT": {name: "Agreement", doc_type: OTHER, grantors: other, grantees: other}  # 19
+  "AGRMT, ASGREN, DTRUST, FIX": {name: "Agreement, Assignment Of Rents & Leases, Deed Of Trust, Fixture Filing", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}  # 1
+  "AGRMT, CERT": {name: "Agreement, Certificate", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "AGRMT, DTRUST": {name: "Agreement, Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}  # 3
+  "AGRMT, ESMT": {name: "Agreement, Easement", doc_type: EASEMENT, grantors: other, grantees: other}  # 4
+  "ALP": {name: "Affidavit Lack of Probate", doc_type: AFFIDAVIT, grantors: other, grantees: other}  # 14
+  "AMEAGR": {name: "Amendment To Agreement", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "AMEEAS": {name: "Amendment To Easement", doc_type: EASEMENT, grantors: other, grantees: other}  # 1
+  "AMEND": {name: "Amendment", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "AMEND, ASGCON": {name: "Amendment, Assignment Of Contract", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "AMENDT": {name: "Amendment Of Deed Of Trust", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}  # 2
+  "APP": {name: "Appointment", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}  # 82
+  "APP, RECON": {name: "Appointment, Reconveyance", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}  # 1
+  "ASGMTG": {name: "Assignment Of Mortgage", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}  # 1
+  "ASGN": {name: "Assignment", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "ASGNDT": {name: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}  # 83
+  "ASGREN": {name: "Assignment Of Rents & Leases", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}  # 13
+  "ASGREN, DTRUST, FIX": {name: "Assignment Of Rents & Leases, Deed Of Trust, Fixture Filing", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}  # 4
+  "ASSUM": {name: "Assumption", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "ASSUM, REL": {name: "Assumption, Release", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "BLA": {name: "Boundary Line Agreement", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "CERT": {name: "Certificate", doc_type: OTHER, grantors: other, grantees: other}  # 5
+  "CONTR": {name: "Contract", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "COV": {name: "Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}  # 21
+  "COV, REST, RMA": {name: "Covenants, Restrictions, Road Maintenance Agreement", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}  # 1
+  "CPA": {name: "Community Property Agrmt", doc_type: OTHER, grantors: other, grantees: other}  # 5
+  "DEED": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}  # 444
+  "DISTRS": {name: "Discont Of Trustees Sale", doc_type: OTHER, grantors: other, grantees: other}  # 9
+  "DTRUST": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}  # 769
+  "ESMT": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}  # 60
+  "FILED": {name: "Filed", doc_type: OTHER, grantors: other, grantees: other}  # 13
+  "FS": {name: "Uniform Commercial Code", doc_type: FIXTURE_FILING, grantors: other, grantees: other}  # 17
+  "FSASGN": {name: "Ucc-assignment", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "FSCONT": {name: "Ucc-continuation", doc_type: OTHER, grantors: other, grantees: other}  # 9
+  "FSTERM": {name: "Ucc-termination", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}  # 24
+  "FTLIEN": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}  # 15
+  "JMT": {name: "Judgement", doc_type: COURT_ORDER, grantors: debtor, grantees: creditor}  # 9
+  "LALOSU": {name: "Large Lot Subdivision", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "LEASE": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}  # 1
+  "LIEN": {name: "Lien", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}  # 123
+  "LISPEN": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}  # 3
+  "MEMO": {name: "Memorandum", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "MISC": {name: "Miscellaneous Document", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "MOD": {name: "Modification", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}  # 16
+  "MODAGR": {name: "Modification Of Agreement", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "MODDT": {name: "Modification Of Deed Of Trust", doc_type: MODIFICATION, grantors: other, grantees: other, ref: modifies}  # 2
+  "MTG": {name: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}  # 8
+  "NOTCON": {name: "Notice Of Continuance", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "NOTICE": {name: "Notice", doc_type: OTHER, grantors: other, grantees: other}  # 9
+  "NOTICE, ORDER": {name: "Notice, Order", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "NTTRUS": {name: "Notice Of Trustees Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}  # 23
+  "ORDER": {name: "Order", doc_type: COURT_ORDER, grantors: other, grantees: other}  # 14
+  "ORDIN": {name: "Ordinance", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "POA": {name: "Power Of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}  # 12
+  "PRECON": {name: "Partial Recon", doc_type: PARTIAL_RELEASE, grantors: trustee, grantees: borrower, ref: releases}  # 10
+  "QCD": {name: "Quit Claim Deed", doc_type: DEED, grantors: grantor, grantees: grantee}  # 201
+  "REC": {name: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}  # 8
+  "RECON": {name: "Reconveyance", doc_type: RELEASE, grantors: trustee, grantees: borrower, ref: releases}  # 518
+  "RECON, SUB": {name: "Reconveyance, Substitution Of Trustee", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}  # 126
+  "REL": {name: "Release", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}  # 178
+  "REMCL": {name: "Removal Of Land Class", doc_type: OTHER, grantors: other, grantees: other}  # 23
+  "REQ": {name: "Request", doc_type: OTHER, grantors: other, grantees: other}  # 4
+  "REST": {name: "Restrictions", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}  # 2
+  "REVPOA": {name: "Revocation Of Power Of Attorney", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "RFTL": {name: "Rel Fed Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}  # 6
+  "RMA": {name: "Road Maintenance Agreement", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "RODD": {name: "Revocation of Death Deed", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "RTE": {name: "Remove Title Elimination", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "SITEP": {name: "Site Plan", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "SMTG": {name: "Satisfaction Of Mortgage", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}  # 3
+  "SUB": {name: "Substitution Of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}  # 343
+  "SURVEY": {name: "Survey", doc_type: OTHER, grantors: other, grantees: other}  # 22
+  "SURVEYBLA": {name: "Survey - BLA", doc_type: OTHER, grantors: other, grantees: other}  # 2
+  "SWL": {name: "Sewer Water Lien", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}  # 4
+  "SWRL": {name: "Sewer Water Release of Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}  # 3
+  "TEF": {name: "Title Elimination Form", doc_type: OTHER, grantors: other, grantees: other}  # 9
+  "TEREAS": {name: "Termination Of Easement", doc_type: OTHER, grantors: other, grantees: other}  # 1
+  "TODD": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}  # 22

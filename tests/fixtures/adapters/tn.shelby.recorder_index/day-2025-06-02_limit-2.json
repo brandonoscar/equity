@@ -1,0 +1,884 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "MTG",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4D1F0D",
+    "TESTOWNER DD9A37"
+   ],
+   "grantors": [
+    "TESTOWNER 6ACEE0",
+    "TESTOWNER BB0F19"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042876",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MTG",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DEFFC7",
+    "TESTOWNER 57527D"
+   ],
+   "grantors": [
+    "TESTOWNER 35CDA7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042877",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 282675"
+   ],
+   "grantors": [
+    "TESTOWNER E57676 LLC",
+    "TESTOWNER 6169E8"
+   ],
+   "legal": [],
+   "number": "25042878",
+   "page": null,
+   "refs": [
+    "21068049"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A3A1FB",
+    "TESTOWNER 333F0B CO"
+   ],
+   "grantors": [
+    "TESTOWNER 862C9E",
+    "TESTOWNER 83697F",
+    "TESTOWNER B1E820",
+    "TESTOWNER D8AE7A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042880",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 51A4A5"
+   ],
+   "grantors": [
+    "TESTOWNER 7676A0"
+   ],
+   "legal": [],
+   "number": "25042881",
+   "page": null,
+   "refs": [
+    "18072808"
+   ]
+  },
+  {
+   "book": null,
+   "code": "WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CC4163",
+    "TESTOWNER 279216"
+   ],
+   "grantors": [
+    "TESTOWNER 51A4A5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042882",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 01D313"
+   ],
+   "grantors": [
+    "TESTOWNER 08CE10 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042884",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3C3633",
+    "TESTOWNER A8191C CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 01D313"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042885",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "APPT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 793E1C"
+   ],
+   "grantors": [
+    "TESTOWNER BA0341 LLC",
+    "TESTOWNER 3890CC"
+   ],
+   "legal": [],
+   "number": "25042888",
+   "page": null,
+   "refs": [
+    "21078450"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MOD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FC34AB"
+   ],
+   "grantors": [
+    "TESTOWNER E9079F LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042893",
+   "page": null,
+   "refs": [
+    "25051684",
+    "25033056"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RFS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 99178E CO"
+   ],
+   "grantors": [
+    "TESTOWNER AB5083",
+    "TESTOWNER C054C3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042894",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 92F784"
+   ],
+   "grantors": [
+    "TESTOWNER 9FA347"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042896",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RFS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6427BB LLC"
+   ],
+   "grantors": [
+    "TESTOWNER F4AB7D",
+    "TESTOWNER 2B45DD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042900",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASGN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CD86EB",
+    "TESTOWNER F3A39E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 1F0C06"
+   ],
+   "legal": [],
+   "number": "25042906",
+   "page": null,
+   "refs": [
+    "17117655"
+   ]
+  },
+  {
+   "book": null,
+   "code": "QC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EEA6D8"
+   ],
+   "grantors": [
+    "TESTOWNER 695EDD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042907",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MISC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FA9026"
+   ],
+   "grantors": [
+    "TESTOWNER DCF27E",
+    "TESTOWNER 27480A"
+   ],
+   "legal": [],
+   "number": "25042910",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MOD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BA0341 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 4DA0ED",
+    "TESTOWNER B7318E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042912",
+   "page": null,
+   "refs": [
+    "21081539"
+   ]
+  },
+  {
+   "book": null,
+   "code": "APPT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B7D0BB"
+   ],
+   "grantors": [
+    "TESTOWNER 7DF203",
+    "TESTOWNER 9FF6BC",
+    "TESTOWNER 79D449"
+   ],
+   "legal": [],
+   "number": "25042914",
+   "page": null,
+   "refs": [
+    "18015370"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASGN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD",
+    "TESTOWNER D0CABD",
+    "TESTOWNER 4438D5"
+   ],
+   "grantors": [
+    "TESTOWNER 5107E2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25042925",
+   "page": null,
+   "refs": [
+    "07175676"
+   ]
+  },
+  {
+   "book": null,
+   "code": "CRTD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D856E6"
+   ],
+   "grantors": [
+    "TESTOWNER 4FE88F"
+   ],
+   "legal": [],
+   "number": "25042940",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CRTD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D54E51"
+   ],
+   "grantors": [
+    "TESTOWNER E46F68"
+   ],
+   "legal": [],
+   "number": "25042941",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MISC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C3934A",
+    "TESTOWNER 78B583"
+   ],
+   "grantors": [
+    "TESTOWNER 78B583"
+   ],
+   "legal": [],
+   "number": "25042975",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "PAR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 68D050"
+   ],
+   "grantors": [
+    "TESTOWNER 62D35A"
+   ],
+   "legal": [],
+   "number": "25043014",
+   "page": null,
+   "refs": [
+    "22038694"
+   ]
+  },
+  {
+   "book": null,
+   "code": "PAR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B46096 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 62D35A"
+   ],
+   "legal": [],
+   "number": "25043015",
+   "page": null,
+   "refs": [
+    "24072393"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RFST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8FAC4D INC"
+   ],
+   "grantors": [
+    "TESTOWNER E39934"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043056",
+   "page": null,
+   "refs": [
+    "20036381"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AFFH",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6BDB2F"
+   ],
+   "grantors": [
+    "TESTOWNER 5B4BDA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043082",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFH",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6BDB2F"
+   ],
+   "grantors": [
+    "TESTOWNER 5B4BDA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043083",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TNTX",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 85C45E"
+   ],
+   "grantors": [
+    "TESTOWNER 1EC95D",
+    "TESTOWNER 68969A"
+   ],
+   "legal": [],
+   "number": "25043090",
+   "page": null,
+   "refs": [
+    "15060947"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TXRL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 434A93"
+   ],
+   "grantors": [
+    "TESTOWNER 85C45E"
+   ],
+   "legal": [],
+   "number": "25043091",
+   "page": null,
+   "refs": [
+    "25036436"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TXRL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D496E2 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 85C45E"
+   ],
+   "legal": [],
+   "number": "25043092",
+   "page": null,
+   "refs": [
+    "25025769"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TNTX",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 85C45E"
+   ],
+   "grantors": [
+    "TESTOWNER 603EA9"
+   ],
+   "legal": [],
+   "number": "25043095",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ESMT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4F6C09"
+   ],
+   "grantors": [
+    "TESTOWNER 4F6C09"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043120",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SURR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B7076B"
+   ],
+   "grantors": [
+    "TESTOWNER C64B0C LLC"
+   ],
+   "legal": [],
+   "number": "25043180",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "POA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 24C1B5"
+   ],
+   "grantors": [
+    "TESTOWNER 7206D9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043195",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RFST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D406E0 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER E93103"
+   ],
+   "legal": [],
+   "number": "25043198",
+   "page": null,
+   "refs": [
+    "25018403"
+   ]
+  },
+  {
+   "book": null,
+   "code": "IRS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2C2121"
+   ],
+   "grantors": [
+    "TESTOWNER 830B91"
+   ],
+   "legal": [],
+   "number": "25043203",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "IRS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2C2121"
+   ],
+   "grantors": [
+    "TESTOWNER 2DE026 INC"
+   ],
+   "legal": [],
+   "number": "25043204",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "IRSR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 76E862 LLC",
+    "TESTOWNER 758DFF"
+   ],
+   "grantors": [
+    "TESTOWNER 2C2121"
+   ],
+   "legal": [],
+   "number": "25043261",
+   "page": null,
+   "refs": [
+    "15079463"
+   ]
+  },
+  {
+   "book": null,
+   "code": "IRSR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 76E862 LLC",
+    "TESTOWNER 758DFF"
+   ],
+   "grantors": [
+    "TESTOWNER 2C2121"
+   ],
+   "legal": [],
+   "number": "25043262",
+   "page": null,
+   "refs": [
+    "15128002"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RFSC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A168C7"
+   ],
+   "grantors": [
+    "TESTOWNER 5DF01F LLC"
+   ],
+   "legal": [],
+   "number": "25043307",
+   "page": null,
+   "refs": [
+    "20107869"
+   ]
+  },
+  {
+   "book": null,
+   "code": "LLC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 301124"
+   ],
+   "grantors": [
+    "TESTOWNER D4113F LLC"
+   ],
+   "legal": [],
+   "number": "25043375",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LLC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 301124"
+   ],
+   "grantors": [
+    "TESTOWNER CB751D LLC"
+   ],
+   "legal": [],
+   "number": "25043376",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "STR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 47F2B9 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7FACBE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043380",
+   "page": null,
+   "refs": [
+    "22027502"
+   ]
+  },
+  {
+   "book": null,
+   "code": "POA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 02F3A2"
+   ],
+   "grantors": [
+    "TESTOWNER 713FCB"
+   ],
+   "legal": [],
+   "number": "25043487",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3C31DA"
+   ],
+   "grantors": [
+    "TESTOWNER 94DC8F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043499",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "STR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 38D075",
+    "TESTOWNER D72AE9"
+   ],
+   "grantors": [
+    "TESTOWNER 786D1B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043514",
+   "page": null,
+   "refs": [
+    "25024784"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASRL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 529108"
+   ],
+   "grantors": [
+    "TESTOWNER D138E9",
+    "TESTOWNER AB37F6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043521",
+   "page": null,
+   "refs": [
+    "25043520"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASRL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 459EA9"
+   ],
+   "grantors": [
+    "TESTOWNER AFC283"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "25043564",
+   "page": null,
+   "refs": [
+    "25043563"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 728,
+ "total": 728,
+ "unit": "documents"
+}

@@ -342,7 +342,6 @@ codes:
   "TERM WAT SVC CT": {name: "TERM WAT SVC CT", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATE EASE": {name: "TERMINATE EASE", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATE LEASE": {name: "TERMINATE LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "TERMINATE LEASE": {name: "TERMINATE LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATE UCC1": {name: "TERMINATE UCC1", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATE UCC2": {name: "TERMINATE UCC2", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATION": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}

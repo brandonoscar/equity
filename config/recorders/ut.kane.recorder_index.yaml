@@ -161,7 +161,6 @@ codes:
   "FINAL WEB PERSONAL PROPERTY INVENTORY DOCUMENT": {name: "FINAL WEB PERSONAL PROPERTY INVENTORY DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
   "GIFT DEED": {name: "GIFT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "GRANT DEED": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "GRANT DEED": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "GRANT OF ACCESS": {name: "GRANT OF ACCESS", doc_type: OTHER, grantors: other, grantees: other}
   "GRANT, BARGAIN, SALE DEED": {name: "GRANT, BARGAIN, SALE DEED", doc_type: OTHER, grantors: other, grantees: other}
   "HAZARDOUS SUBSTANCE CERTIF": {name: "HAZARDOUS SUBSTANCE CERTIF", doc_type: OTHER, grantors: other, grantees: other}
@@ -197,7 +196,6 @@ codes:
   "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
   "MODIFICATION AGREEMENT": {name: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "MORTGAGE SATISFACTION": {name: "MORTGAGE SATISFACTION", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
-  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NON-PAYMENT/PRODUCTION": {name: "NON-PAYMENT/PRODUCTION", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF ASSESS INT": {name: "NOTICE OF ASSESS INT", doc_type: OTHER, grantors: other, grantees: other}
@@ -265,7 +263,6 @@ codes:
   "RELEASE OF JUDGMENT": {name: "RELEASE OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE OF LEASE": {name: "RELEASE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF LIEN": {name: "RELEASE OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "RELEASE OF LIS PENDENS": {name: "RELEASE OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE OF LIS PENDENS": {name: "RELEASE OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE OF MORTGAGE": {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "RELEASE OF OIL AND GAS LEASE": {name: "RELEASE OF OIL AND GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}

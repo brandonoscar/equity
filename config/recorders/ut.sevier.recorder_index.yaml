@@ -326,7 +326,6 @@ codes:
   "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "ORDERS, DECREES OF DISTRIBUTION": {name: "ORDERS, DECREES OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
   "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
-  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL ASSIGNMENT": {name: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RECONVEYANCE OF WATER": {name: "PARTIAL RECONVEYANCE OF WATER", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}

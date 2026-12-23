@@ -38,6 +38,13 @@ and rows with a vital-records side (GROOM, BRIDE, DECEASED, INFANT) are dropped 
 is stored. A type not in the config loads as OTHER with the name kept (an unknown_doc_code
 data_issue). The index has no parcel id; descriptions are kept as legal text.
 
+Amounts: the clerk writes an amount into the description after the word AMOUNT ("AMOUNT
+1,234.56", also after an address or "DEED BOOK n PAGE n"). On AMOUNT_DOC_TYPES (deeds of trust,
+mortgages and the judgment, execution and lien types) it is the instrument's principal_amount
+(amount_source "index"); a document whose rows show two different amounts keeps none and gets
+an amount_ambiguous data_issue. Releases, modifications and every other type keep the text
+only: their amount is not what the document secures or orders paid.
+
 Pacing: min_interval_s (2 s or more) between requests; the session is opened once per
 adapter instance and reused for every window.
 """
@@ -54,6 +61,7 @@ from collections import defaultdict
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from typing import Any, ClassVar
 from xml.etree import ElementTree
 
@@ -84,6 +92,14 @@ MAX_SPAN_DAYS = 31
 HEALTH_SPAN = (date(2026, 11, 30), date(2026, 12, 4))
 # The legal text a fixture's descriptions become (they can locate a home).
 TEST_LEGAL = "LOT 1 TEST SUBDIVISION"
+# The amount the clerk writes after the word AMOUNT in a description (checked 2026-12-18 on
+# four weeks of Cabell and Tyler: deeds of trust, judgments, state and federal tax liens).
+_AMOUNT = re.compile(r"\bAMOUNT\s*:?\s*\$?\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?)(?![\d,.])")
+AMOUNT_DOC_TYPES = frozenset(
+    ("DEED_OF_TRUST", "MORTGAGE", "COURT_ORDER", "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT",
+     "EXECUTION", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL", "STATUTORY_LIEN", "MECHANICS_LIEN",
+     "HOA_LIEN")
+)  # fmt: skip
 
 _TOOL = "CallFormPanel$contentSplitter$CallToolPanel"
 _DATES = _TOOL + "$rc$T0G0I0_ITC$DateLayout$"
@@ -374,6 +390,13 @@ def xlsx_rows(content: bytes) -> list[dict[str, str]]:
         raise SearchRefused(f"export columns changed: {sorted(table[0].values())}")
     return [{key: " ".join(r.get(col, "").split()) for col, key in header.items()}
             for r in table[1:]]  # fmt: skip
+
+
+def description_amounts(value: str) -> set[Decimal]:
+    """Every amount written after AMOUNT in a description ("AMOUNT 1,234.56"), but zero and
+    any too large for the instrument table."""
+    found = {Decimal(m.replace(",", "")) for m in _AMOUNT.findall(value.upper())}
+    return {a for a in found if 0 < a < Decimal(10) ** 12}
 
 
 def book_page(value: str) -> tuple[str | None, str | None]:
@@ -671,6 +694,13 @@ class CompiledIdx(Adapter):
         uid = f"{self.source_id}:{key}"
         legal = list(dict.fromkeys(x["description"] for x in rows if x["description"].strip()))
         number = r["instrument"].strip() or None
+        principal = None
+        if spec.doc_type in AMOUNT_DOC_TYPES:
+            amounts = set().union(*(description_amounts(x) for x in legal))
+            if len(amounts) == 1:
+                principal = amounts.pop()
+            elif amounts:
+                yield issue("amount_ambiguous", amounts=sorted(str(a) for a in amounts))
         yield ctx.fact(
             "instrument",
             instrument_uid=uid,
@@ -685,10 +715,10 @@ class CompiledIdx(Adapter):
             recorded_seq=None if number is None else digits(number),
             executed_on=None,
             consideration=None,
-            principal_amount=None,
+            principal_amount=principal,
             max_secured_amount=None,
             maturity_date=None,
-            amount_source=None,
+            amount_source=None if principal is None else "index",
             legal_desc_raw=" | ".join(legal) or None,
         )
         sides = sides_of(rows)

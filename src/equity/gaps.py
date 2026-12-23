@@ -26,15 +26,20 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
+from equity.adapters.bis_davidson import PLATFORM as BIS_DAVIDSON_PLATFORM
 from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
 from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
+from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
+from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
 from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
+from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
+from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
 from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
 from equity.adapters.nc_nwpub import PLATFORM as NC_NWPUB_PLATFORM
@@ -42,6 +47,7 @@ from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
+from equity.adapters.wa_digital_archives import PLATFORM as WA_ARCHIVES_PLATFORM
 from equity.config import CONFIG_DIR
 from equity.coverage import STATES
 from equity.geo import counties
@@ -72,7 +78,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "mi.wexford.recorder_index", "ny.orleans.recorder_index",
            "wa.garfield.recorder_index", "wa.lincoln.recorder_index",
            "ca.san_luis_obispo.recorder_index", "ok.cleveland.recorder_index",
-           "de.sussex.recorder_index",
+           "de.sussex.recorder_index", "pa.chester.recorder_index",
            "fl.indian_river.recorder_index", "fl.martin.recorder_index",
            "fl.wakulla.recorder_index", "ny.erie.clerk_index",
            "fl.okeechobee.recorder_index", "nh.merrimack.recorder_index",
@@ -91,7 +97,9 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "fl.duval.recorder_index")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
-# and NV, Computer Arts ID, mtcounty.com MT).
+# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
+# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Clatsop OR records,
+# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State Archives land records).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -107,6 +115,12 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         COMPUTER_ARTS_PLATFORM,
         BIS_NAMEPICK_PLATFORM,
         MTCOUNTY_WEBX_PLATFORM,
+        BIS_DAVIDSON_PLATFORM,
+        CCS_ASP_PLATFORM,
+        BURLINGTON_PLATFORM,
+        DUTCHESS_PLATFORM,
+        LASERFICHE_PLATFORM,
+        WA_ARCHIVES_PLATFORM,
     )
     for d in platform_configs(platform)
 )

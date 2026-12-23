@@ -8,7 +8,7 @@
 # 2026-11-02..2026-11-13 (1599 rows), index sides:
 # GRANTOR, GRANTEE, CREDITOR, DEBTOR, GROOM, BRIDE, DECEASED, INFANT.
 # How each type was mapped:
-#   default 118, excluded 28, idx_rule 23, idx_rule_checked 2, lexicon 29, rule 3
+#   default 117, excluded 28, idx_rule 24, idx_rule_checked 2, lexicon 29, rule 3
 # (idx_rule = an Ohio / West Virginia clerk name; ne_rule = a Nebraska name pattern;
 # lexicon = same name in a reviewed Tyler config; rule = a Tyler pattern; default =
 # OTHER; _checked / _neutral / _unsampled = GRANTOR-GRANTEE direction checked on the
@@ -112,7 +112,7 @@ codes:
   "COURT ORDER": {name: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CURATOR BOND": {name: "CURATOR BOND", doc_type: OTHER, grantors: other, grantees: other}
-  "DEATH DEED": {name: "DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEATH DEED": {name: "DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "DEATH DEED REVOCATION": {name: "DEATH DEED REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "DECLARATION OF TRUST": {name: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

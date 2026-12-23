@@ -110,7 +110,6 @@ codes:
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "OATH OF OFFICE - RECORDED": {name: "OATH OF OFFICE - RECORDED", doc_type: OTHER, grantors: other, grantees: other}
   "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
-  "OATH OF OFFICE": {name: "OATH OF OFFICE", doc_type: OTHER, grantors: other, grantees: other}
   "OBJECTION TO DECLARATION OF PAYMENT": {name: "OBJECTION TO DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
   "ORDINANCE-THURSTON COUNTY": {name: "ORDINANCE-THURSTON COUNTY", doc_type: OTHER, grantors: other, grantees: other}

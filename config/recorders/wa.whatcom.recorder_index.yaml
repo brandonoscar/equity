@@ -28,7 +28,7 @@
 #  - exclude_codes: vital, family, guardianship, child-support (DSHS), wage-lien, name-change,
 #    community-property, will, military-discharge, oath and process-server records are dropped
 #    before anything is stored (data minimization; wa.chelan drops the same kinds).
-platform: helion_drr).
+#  platform: helion_drr).
 #
 # Drafted on 2026-12-18 from the county's type list (the advanced search's document subtypes, by name). Each type was mapped with
 # equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler

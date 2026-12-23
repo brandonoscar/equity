@@ -1842,3 +1842,127 @@ def test_also_datasets_rows_join_the_fetch_renamed(tmp_path: Path) -> None:
     ref = next(r.row for r in out if r.table == "instrument_ref")
     assert (ref["from_uid"], ref["to_uid"], ref["ref_type"]) == (
         inst["100-4"]["instrument_uid"], inst["100"]["instrument_uid"], "modifies")  # fmt: skip
+
+
+def _land_use_cfg(tmp_path: Path, **over: Any) -> Path:
+    """A land-use case list keyed by an appraisal district's map id (Austin's shape): the id
+    is looked up in the county's parcel layer for the roll's property id."""
+    base: dict[str, Any] = dict(
+        state="TX", date_field="filed", uid="folder", doc_type="OTHER",
+        doc_type_raw={"field": ["sub_type", "case_type"]}, amount=None, released_on=None,
+        parties=[], single_partition=True,
+        facts={"case_status": "status", "case_status_on": "status_date",
+               "case_approved_on": "approved", "zoning_from": "zone_now",
+               "zoning_requested": "zone_asked", "lots_proposed": "lots"},
+        enrich={"arcgis": "https://e.test/MapServer/0", "key": "geo_id", "field": "tcad",
+                "columns": ["PROP_ID"], "unique": True},
+        parcel={"kind": "pin", "field": ["PROP_ID", "tcad"], "county_fips": "48453",
+                "match": "R?\\d{1,7}", "rewrite": {"pattern": "^R0*", "replace": ""}},
+    )  # fmt: skip
+    base.update(over)
+    return _cfg(tmp_path, **base)
+
+
+LAND_USE_ROWS = [
+    {"folder": "1", "filed": "2026-03-02T00:00:00.000", "case_type": "Zoning",
+     "sub_type": "Zoning/Rezoning", "status": "Approved", "status_date": "2026-11-04T00:00:00.000",
+     "approved": "2026-11-04T00:00:00.000", "zone_now": "SF-3", "zone_asked": "MF-4",
+     "lots": "12", "tcad": "0133380125"},
+    {"folder": "2", "filed": "2026-03-03", "case_type": "Zoning", "status": "In Review",
+     "status_date": "not recorded", "approved": "", "tcad": "R063380"},
+    {"folder": "3", "filed": "2026-03-04", "case_type": "Zoning", "status": "Closed",
+     "tcad": "0999999999"},
+    {"folder": "4", "filed": "2026-03-05", "case_type": "Zoning", "status": "Closed",
+     "tcad": "0555555555"},
+]  # fmt: skip
+CROSSWALK = {"features": [
+    {"attributes": {"geo_id": "0133380125", "PROP_ID": 129534}},
+    {"attributes": {"geo_id": "0999999999", "PROP_ID": 700001}},
+    {"attributes": {"geo_id": "0999999999", "PROP_ID": 700002}},
+]}  # fmt: skip
+
+
+def test_land_use_cases_tie_through_a_crosswalk_and_keep_their_facts(tmp_path: Path) -> None:
+    cls = lien_adapter_for(load_lien_config(_land_use_cfg(tmp_path)))
+    out = _rows_of(cls, {"resource/abcd-1234": json.dumps(LAND_USE_ROWS).encode(),
+                         "e.test/MapServer/0/query": json.dumps(CROSSWALK).encode()})  # fmt: skip
+    inst = {r["instrument_number"]: r for t, r in out if t == "instrument"}
+    lots = {(r["record_key"], r["parcel_uid"]) for t, r in out if t == "instrument_parcel"}
+    # the map id names one property; 'R' + the property id ties directly; a map id naming two
+    # properties, or none, ties no lot
+    assert lots == {("1", "48453-129534"), ("2", "48453-63380")}
+    assert {k: v["doc_type_raw"] for k, v in inst.items()} == {
+        "1": "Zoning/Rezoning", "2": "Zoning", "3": "Zoning", "4": "Zoning"}  # fmt: skip
+    assert {v["doc_type"] for v in inst.values()} == {"OTHER"}
+    facts = {(r["record_key"], r["fact"]): (r["value_text"], r["value_num"], r["value_date"])
+             for t, r in out if t == "instrument_fact"}  # fmt: skip
+    from datetime import date
+
+    assert facts[("1", "case_status_on")] == (None, None, date(2026, 11, 4))
+    assert facts[("1", "case_approved_on")][2] == date(2026, 11, 4)
+    assert facts[("1", "zoning_requested")][0] == "MF-4"
+    assert facts[("1", "lots_proposed")][1] == 12
+    assert facts[("2", "case_status")][0] == "In Review"
+    assert ("2", "case_status_on") not in facts  # not a date: no row
+    assert ("2", "case_approved_on") not in facts  # blank: no row
+
+
+def test_enrich_without_unique_keeps_the_first_match(tmp_path: Path) -> None:
+    spec = {"arcgis": "https://e.test/MapServer/0", "key": "geo_id", "field": "tcad",
+            "columns": ["PROP_ID"]}  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(_land_use_cfg(tmp_path, enrich=spec)))
+    out = _rows_of(cls, {"resource/abcd-1234": json.dumps(LAND_USE_ROWS).encode(),
+                         "e.test/MapServer/0/query": json.dumps(CROSSWALK).encode()})  # fmt: skip
+    lots = {(r["record_key"], r["parcel_uid"]) for t, r in out if t == "instrument_parcel"}
+    assert ("3", "48453-700001") in lots
+
+
+def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.adapters import liens
+
+    monkeypatch.setattr(liens, "ENRICH_LOOKUP_MAX", 1)
+    monkeypatch.setattr(liens, "_ARCGIS_TABLES", {})
+    spec = {"arcgis": "https://e.test/MapServer/0", "key": "geo_id", "field": "tcad",
+            "columns": ["PROP_ID"], "unique": True, "whole_layer": True}  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(_land_use_cfg(tmp_path, enrich=spec)))
+    seen: list[str] = []
+    rows = json.dumps(LAND_USE_ROWS).encode()
+
+    def client() -> Any:
+        from equity.adapters.http import PoliteClient
+
+        def transport(url: str, headers: Mapping[str, str], timeout: float) -> Any:
+            if url.endswith("robots.txt"):
+                return 404, b"", ""
+            seen.append(url)
+            if "resource/abcd-1234" in url:
+                return 200, rows, ""
+            assert "where=1%3D1" in url and "resultOffset=0" in url  # the layer, read whole
+            return 200, json.dumps(CROSSWALK).encode(), ""
+
+        return PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None)
+
+    for _ in range(2):  # a second source in the same process reads no layer page
+        a = cls(client())
+        out = [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest({"file": "all"})))]
+        lots = {(r["record_key"], r["parcel_uid"]) for t, r in out if t == "instrument_parcel"}
+        assert lots == {("1", "48453-129534"), ("2", "48453-63380")}
+    assert sum("e.test" in u for u in seen) == 1
+
+
+@pytest.mark.parametrize(
+    ("over", "message"),
+    [
+        ({"parcel": {"kind": "pin", "field": "x", "county_fips": "48453", "match": "R(\\d"}},
+         "parcel match is not a regex"),
+        ({"enrich": {"arcgis": "https://e.test/0", "key": "k", "field": "f", "columns": ["c"],
+                     "unique": "yes"}}, "true/false"),
+        ({"enrich": {"carto": "https://c.test/sql", "table": "t", "key": "k", "field": "f",
+                     "columns": ["c"], "whole_layer": True}}, "whole_layer needs an arcgis"),
+    ],
+)  # fmt: skip
+def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
+    with pytest.raises(LienConfigError, match=message):
+        load_lien_config(_land_use_cfg(tmp_path, **over))

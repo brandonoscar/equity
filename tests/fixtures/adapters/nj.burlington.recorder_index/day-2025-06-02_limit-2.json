@@ -1,0 +1,608 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "ASA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FD7F70"
+   ],
+   "grantors": [
+    "TESTOWNER 056686"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958878",
+   "page": "4994"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "ASLR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 453988"
+   ],
+   "grantors": [
+    "TESTOWNER 132CDC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958852",
+   "page": "4748"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "ASLR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2E92FE"
+   ],
+   "grantors": [
+    "TESTOWNER E5CC80"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958751",
+   "page": "4019"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "ASM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 34A961"
+   ],
+   "grantors": [
+    "TESTOWNER BA6A7D INC",
+    "TESTOWNER C7CF59",
+    "TESTOWNER DBD923 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958905",
+   "page": "5112"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "ASM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FAC30F CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 92F2D2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958904",
+   "page": "5108"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "CTSL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2561A5"
+   ],
+   "grantors": [
+    "TESTOWNER 921EF4",
+    "TESTOWNER 826A61"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958889",
+   "page": "5048"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "CTSL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2561A5"
+   ],
+   "grantors": [
+    "TESTOWNER 35597D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958864",
+   "page": "4846"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "COR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8D2BFC",
+    "TESTOWNER C905DE"
+   ],
+   "grantors": [
+    "TESTOWNER C905DE",
+    "TESTOWNER 8D2BFC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958903",
+   "page": "5105"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "COR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8D2BFC",
+    "TESTOWNER 9808BC",
+    "TESTOWNER 4D776A"
+   ],
+   "grantors": [
+    "TESTOWNER 9808BC",
+    "TESTOWNER 4D776A",
+    "TESTOWNER 8D2BFC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958902",
+   "page": "5102"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "CLN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CF4C86 INC"
+   ],
+   "grantors": [
+    "TESTOWNER EB1052"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958863",
+   "page": "4842"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 787D2E"
+   ],
+   "grantors": [
+    "TESTOWNER 787D2E",
+    "TESTOWNER 74745D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958882",
+   "page": "5015"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 056686"
+   ],
+   "grantors": [
+    "TESTOWNER 4BCD10",
+    "TESTOWNER 43901C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958876",
+   "page": "4958"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "DIS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CC4AED",
+    "TESTOWNER BA6A7D INC",
+    "TESTOWNER C7CF59"
+   ],
+   "grantors": [
+    "TESTOWNER 57BA88",
+    "TESTOWNER 9ABE1C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958900",
+   "page": "5094"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "DIS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CC4AED",
+    "TESTOWNER BA6A7D INC",
+    "TESTOWNER C7CF59"
+   ],
+   "grantors": [
+    "TESTOWNER 7CF210",
+    "TESTOWNER 2A1BB0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958898",
+   "page": "5086"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "FTL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 004F48"
+   ],
+   "grantors": [
+    "TESTOWNER 35025B",
+    "TESTOWNER 4E67D3"
+   ],
+   "legal": [],
+   "number": "5958831",
+   "page": "4645"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "FTL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 004F48"
+   ],
+   "grantors": [
+    "TESTOWNER 3C0471"
+   ],
+   "legal": [],
+   "number": "5958830",
+   "page": "4643"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "FTLR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 004F48"
+   ],
+   "grantors": [
+    "TESTOWNER F7E378"
+   ],
+   "legal": [],
+   "number": "5958841",
+   "page": "4665"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "FTLR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 004F48"
+   ],
+   "grantors": [
+    "TESTOWNER F7E378"
+   ],
+   "legal": [],
+   "number": "5958840",
+   "page": "4663"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "ITW",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CA4461"
+   ],
+   "grantors": [
+    "TESTOWNER 31C8E0"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958789",
+   "page": "4343"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "ITW",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CA4461"
+   ],
+   "grantors": [
+    "TESTOWNER 0E7B78"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958773",
+   "page": "4245"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "LSE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DD7432"
+   ],
+   "grantors": [
+    "TESTOWNER 8EF928"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958739",
+   "page": "3942"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "LIS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 30D78D"
+   ],
+   "grantors": [
+    "TESTOWNER E949E6",
+    "TESTOWNER 12C67E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958883",
+   "page": "5022"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "LPD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8EA4A5"
+   ],
+   "grantors": [
+    "TESTOWNER C02C83"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958671",
+   "page": "3452"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "LPD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E9E098"
+   ],
+   "grantors": [
+    "TESTOWNER 6C4A2F",
+    "TESTOWNER 93D209"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958670",
+   "page": "3449"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "MOD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BA6A7D INC"
+   ],
+   "grantors": [
+    "TESTOWNER 9A8AAD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958865",
+   "page": "4852"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "MOD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5D36D9 CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 79B665"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958727",
+   "page": "3840"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "MTG",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FD7F70"
+   ],
+   "grantors": [
+    "TESTOWNER 056686"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958877",
+   "page": "4966"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "MTG",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C92FFD"
+   ],
+   "grantors": [
+    "TESTOWNER 1D21BD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958868",
+   "page": "4876"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "NSM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 67615A",
+    "TESTOWNER 713B83"
+   ],
+   "grantors": [
+    "TESTOWNER 878892"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958885",
+   "page": "5032"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "NSM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 878892"
+   ],
+   "grantors": [
+    "TESTOWNER 0D5A4F",
+    "TESTOWNER 05F371",
+    "TESTOWNER 9FC239"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958884",
+   "page": "5028"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "RLM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 01A6DD"
+   ],
+   "grantors": [
+    "TESTOWNER 2871FE",
+    "TESTOWNER 24C93E",
+    "TESTOWNER 98C6F5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958744",
+   "page": "3966"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "SEC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2E92FE"
+   ],
+   "grantors": [
+    "TESTOWNER E5CC80"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958752",
+   "page": "4032"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "SEC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 28CEAD INC"
+   ],
+   "grantors": [
+    "TESTOWNER 9E441C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958710",
+   "page": "3729"
+  },
+  {
+   "book": "13769",
+   "book_type": "OR",
+   "code": "SAGR",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2E92FE"
+   ],
+   "grantors": [
+    "TESTOWNER 2E92FE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5958749",
+   "page": "3994"
+  }
+ ],
+ "last": "2025-06-02",
+ "pages": 206,
+ "partial": true,
+ "read": 489,
+ "total": 489,
+ "unit": "party rows"
+}

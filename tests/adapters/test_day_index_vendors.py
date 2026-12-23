@@ -14,13 +14,18 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 import yaml
 
+from equity.adapters import bis_davidson as bd
 from equity.adapters import bis_lookup as bis
 from equity.adapters import bis_namepick as bnp
+from equity.adapters import burlington_press as bp
+from equity.adapters import ccs_asp as ccs
 from equity.adapters import computer_arts as ca
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
+from equity.adapters import dutchess_clerk as dc
 from equity.adapters import edoctec_records as edt
 from equity.adapters import helion_drr as hel
+from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
@@ -78,6 +83,8 @@ class FakeSite:
 
     def post(self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
              ) -> tuple[int, bytes, str]:  # fmt: skip
+        if body.startswith(b"{"):  # a JSON body reaches the handler as one "json" field
+            return self._answer("POST", url, {"json": body.decode()})
         form = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
         return self._answer("POST", url, form)
 
@@ -160,6 +167,10 @@ FACTORIES = (
     ca.computer_arts_adapters,
     bnp.bis_namepick_adapters,
     mtw.mtcounty_webx_adapters,
+    bd.bis_davidson_adapters,
+    bp.burlington_press_adapters,
+    dc.dutchess_clerk_adapters,
+    lf.laserfiche_weblink_adapters,
 )
 
 
@@ -942,3 +953,608 @@ def test_helion_reads_grantor_labels_and_pages_with_the_form_that_has_start() ->
     assert (found.total, found.read, found.pages) == (60, 60, 2)
     d = found.docs[0]
     assert d["grantors"] == ["TESTOWNER G0"] and d["grantees"] == ["TESTOWNER E0"]
+
+
+# --- BIS The Lookup, Tennessee form ---------------------------------------------------------
+
+BD_BASE = "https://search.test/search/"
+
+
+def _bd_menu(codes: list[str]) -> str:
+    cats = '<input type="checkbox" name="instType[ALL]" value="ALL" checked="checked"/>'
+    cats += '<input type="checkbox" name="instType[$k][WD]" value="WD"\n id="WD" checked/>'
+    types = "".join(f'<input type="checkbox" name="instDocType[$k][{c}]" value="{c}"/> {c}'
+                    for c in codes)  # fmt: skip
+    return ('<html><form method="post" target="content_frame" action="content.php?random=42" '
+            f'id="davidson_form" name="davidson_form">{cats}{types}</form></html>')  # fmt: skip
+
+
+def _bd_row(n: int, code: str, refs: tuple[str, ...] = ()) -> str:
+    cell = f'<td id="{n}" onclick="loadDetailsScreen(\'{n}\');">'
+    xref = "".join(f"<a href='javascript: x(\"{r}\")'>{r}-TD</a><br/>" for r in refs)
+    return (f'<tr id="{n}" class="row">{cell}{n}</td>{cell}2025/06/02</td>'
+            f"{cell}TESTOWNER ANNE<br/><br/>TESTOWNER BOB<br/><br/></td>"
+            f"{cell}TESTOWNER BANK<br/><br/></td>{cell}{code.lower()}</td>"
+            f"{cell}LOT 1 TEST SUBDIVISION<br/>SEC 2<br/><br/></td>"
+            f"<td>{xref}<a href='javascript: x(\"{n}\")'>{n}-{code}</a></td>"
+            f"<td>100.00</td><td>TIFF</td></tr>")  # fmt: skip
+
+
+def _bd_answer(rows: list[str]) -> str:
+    head = '<tr id="showHideChecks"><td><input type="checkbox"/></td></tr>'
+    empty = "" if rows else "No results found."
+    return (
+        f'<html><div id="content_container" class="content_container">{empty}'
+        f'<table id="results">{head}{"".join(rows)}</table></div>{_bd_menu([])}</html>'
+    )
+
+
+def _bd_adapter(handler: Handler, codes: list[str]) -> tuple[di.DayIndexAdapter, FakeSite]:
+    def site(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url == BD_BASE:
+            return 200, '<html><iframe src="content.php?state=tn&county=testcounty"></html>'
+        if method == "GET":
+            assert url == BD_BASE + "content.php?state=tn&county=testcounty"
+            return 200, _bd_menu(codes)
+        assert url == BD_BASE + "content.php?random=42"
+        return handler(method, url, form)
+
+    fake = FakeSite(site)
+    config = dataclasses.replace(CONFIG, platform=bd.PLATFORM, base_url=BD_BASE, state="TN",
+                                 county_fips="47157")  # fmt: skip
+    cls = type("T", (bd.BisDavidson,), {"source_id": config.source_id, "config": config,
+                                        "county_key": "testcounty"})  # fmt: skip
+    client = PoliteClient(min_interval_s=0, retries=0, transport=fake.get,
+                          post_transport=fake.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), fake
+
+
+def test_bis_davidson_reads_the_day_with_every_category() -> None:
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert form["start_date"] == form["end_date"] == "06/02/2025"
+        assert form["searchType"] == "davidson" and form["InstGroupSelect"] == "DocType"
+        assert form["instType[ALL]"] == "ALL" and form["instType[$k][WD]"] == "WD"
+        assert form["instDocType[ALL]"] == "ALL" and form["instDocType[$k][D/T]"] == "D/T"
+        assert form["both_last_name"] == "" and "grantor_last_name" in form
+        return 200, _bd_answer([_bd_row(25000001, "D/T", ("25000001", "24999999")),
+                                _bd_row(25000002, "DEED")])  # fmt: skip
+
+    a, _ = _bd_adapter(handler, ["D/T", "DEED", "MARR"])
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap, found.pages) == (
+        2, "documents", 2, None, 1)  # fmt: skip
+    dot, deed = found.docs
+    assert (dot["number"], dot["filed"], dot["code"]) == ("25000001", "06/02/2025", "D/T")
+    assert dot["grantors"] == ["TESTOWNER ANNE", "TESTOWNER BOB"]
+    assert dot["grantees"] == ["TESTOWNER BANK"]
+    assert dot["legal"] == ["LOT 1 TEST SUBDIVISION", "SEC 2"]
+    assert dot["refs"] == ["24999999"] and deed["refs"] == []  # its own number is not a ref
+    assert (dot["book"], dot["page"]) == (None, None)
+
+
+def test_bis_davidson_splits_a_capped_day_by_halves_of_the_types(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(bd, "ANSWER_CAP", 2)
+    rows = {"A": [1], "B": [2, 3], "C": [4, 5], "MARR": [6]}
+    asked: list[tuple[str, ...]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        types = tuple(
+            k[len("instDocType[$k][") : -1] for k in form if k.startswith("instDocType[$k]")
+        )
+        if "instDocType[ALL]" not in form:
+            asked.append(types)
+        numbers = sorted(n for t in types for n in rows[t])
+        return 200, _bd_answer([_bd_row(n, "D/T") for n in numbers[:2]])
+
+    a, _ = _bd_adapter(handler, ["A", "B", "C", "MARR"])
+    found = a.search(DAY)
+    # The whole list is cut at 2: its halves (the excluded type left out) are searched, and
+    # the half that is cut again is split down to single types; C alone still reaches 2.
+    assert asked == [("A",), ("B", "C"), ("B",), ("C",)]
+    assert sorted(int(d["number"]) for d in found.docs) == [1, 2, 3, 4, 5]
+    assert (found.total, found.cap, found.pages) == (5, 2, 5)
+    first, _ = _bd_adapter(handler, ["A", "B", "C", "MARR"])
+    assert first.search(DAY, all_pages=False).pages == 1  # fixtures read one answer
+
+
+def test_bis_davidson_reads_an_empty_day_and_refuses_other_pages() -> None:
+    a, _ = _bd_adapter(lambda m, u, f: (200, _bd_answer([])), ["D/T"])
+    found = a.search(DAY)
+    assert (found.total, found.docs, found.cap) == (0, [], None)
+    b, _ = _bd_adapter(lambda m, u, f: (200, "<html><p>Search</p></html>"), ["D/T"])
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        b.search(DAY)
+    c, _ = _bd_adapter(lambda m, u, f: (200, _bd_answer([]).replace("No results found.", "")),
+                       ["D/T"])  # fmt: skip
+    with pytest.raises(di.SearchRefused, match="not a results page"):
+        c.search(DAY)
+    d, _ = _bd_adapter(lambda m, u, f: (200, ""), [])
+    with pytest.raises(di.SearchRefused, match="no type form"):
+        d.search(DAY)
+
+
+def test_bis_davidson_config_needs_a_county_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    raw = _raw(platform=bd.PLATFORM, state="TN", county_fips="47157", county_key="Shelby 1")
+    monkeypatch.setattr(bd, "platform_configs", lambda _p: [raw])
+    with pytest.raises(ValueError, match="county_key must be a-z"):
+        bd.bis_davidson_adapters()
+    raw["county_key"] = "shelby"
+    (cls,) = bd.bis_davidson_adapters()
+    assert cls.county_key == "shelby"  # type: ignore[attr-defined]
+
+
+def test_tennessee_state_is_the_creditor_on_a_state_tax_lien() -> None:
+    spec = CodeSpec("TAX_LIEN_STATE", "other", "other", None, "TNTX")
+    roles = di.side_roles("tennessee_state", spec, ["TESTOWNER ANNE"],
+                          ["TENNESSEE DEPARTMENT OF REVENUE"])  # fmt: skip
+    assert roles == ("debtor", "creditor")
+    assert di.side_roles("tennessee_state", spec, ["TESTOWNER ANNE"], ["TESTOWNER BANK"]) == (
+        "other", "other")  # fmt: skip
+
+
+def _mr_row(
+    n: int, code: str, page: int, cites: tuple[tuple[str, int], ...] = ()
+) -> dict[str, Any]:
+    related = [{"Book": "MICRO", "Volume": b, "Page": str(p), "Link": f"ByBookPage?bkpg={b}|{p}"}
+               for b, p in cites]  # fmt: skip
+    related.append({"Book": None, "Volume": None, "Page": None, "Link": "ByBookPage?bkpg=|"})
+    return {"DocumentTitle": str(n), "DocumentNumber": None, "DateFiled": "2025-06-02",
+            "DateFiledDT": "2025-06-02T09:00:00", "DocumentType": code, "BookType": "MICRO",
+            "Book": "1112", "Page": str(page), "Grantor": "TESTOWNER ANNE|TESTOWNER BOB",
+            "Grantee": "TESTOWNER BANK", "DocumentLegalSummary": "LOT 1 TEST SUBDIVISION|SEC 2",
+            "LegalRemarks": "", "Parcel": "", "RelatedDocuments": related,
+            "RelatedDocumentNumbers": "", "Error": None}  # fmt: skip
+
+
+CCS_BASE = "http://search.test/surryncnwpub/"
+CCS_SERVICE = CCS_BASE + "SearchService.asp?"
+
+
+def _ccs_count(rows: int, docs: int) -> str:
+    return (f"<SearchResponse><recordcount>{rows}</recordcount><primarySortField>DATE"
+            f"</primarySortField><doccount>{docs}</doccount></SearchResponse>")  # fmt: skip
+
+
+def _ccs_row(n: int, code: str, page: int, grantor: tuple[str, str], grantee: tuple[str, str],
+             cite: tuple[str, str, str] = ("", "", "")) -> str:  # fmt: skip
+    rki, rbk, rpg = cite
+    return (f"<r><sn>1</sn><ed>0</ed><im>I</im><da>06/02/2025</da><tm>08:24:00</tm>"
+            f"<or><![CDATA[{grantor[0]}]]></or><or1><![CDATA[{grantor[1]}]]></or1><or2></or2>"
+            f"<orc>I</orc><ee><![CDATA[{grantee[0]}]]></ee><ee1><![CDATA[{grantee[1]}]]></ee1>"
+            f"<eec>F</eec><ki><![CDATA[{code}]]></ki><bk><![CDATA[1934]]></bk>"
+            f"<pg><![CDATA[{page}]]></pg><de><![CDATA[LOT 1 TEST SUBDIVISION]]></de>"
+            f"<dn><![CDATA[{n}]]></dn><rki><![CDATA[{rki}]]></rki><rbk><![CDATA[{rbk}]]></rbk>"
+            f"<rpg><![CDATA[{rpg}]]></rpg><mo>$0.00</mo><it>1</it><ad>0</ad>"
+            f"<pk>1-{n}</pk></r>")  # fmt: skip
+
+
+def _ccs_page(rows: list[str]) -> str:
+    return "<GetPageResponse><PageResults>" + "".join(rows) + "</PageResults></GetPageResponse>"
+
+
+def _ccs_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "CAN": CodeSpec("RELEASE", "other", "other", "releases", "CAN"),
+             "PLAT": CodeSpec("OTHER", "other", "other", None, "PLAT")}  # fmt: skip
+    a, site = _adapter(ccs.CcsAsp, handler, platform=ccs.PLATFORM, base_url=CCS_BASE,
+                       codes=codes)  # fmt: skip
+    type(a).book_codes = {"PLAT": "PB"}
+    return a, site
+
+
+def test_ccs_merges_pair_rows_into_documents_keyed_by_book_and_page() -> None:
+    bank = ("TESTOWNER BANK", "")
+    rows = [
+        _ccs_row(724990, "D/T", 990, ("TESTOWNER", "ANNE"), bank),
+        _ccs_row(724990, "D/T", 990, ("TESTOWNER", "BOB"), bank),
+        _ccs_row(724991, "CAN", 995, ("TESTOWNER", "ANNE"), bank, ("RBK", "1894", "0458")),
+        _ccs_row(724991, "CAN", 995, ("TESTOWNER", "ANNE"), ("TESTOWNER TRUSTEE", ""),
+                 ("RBK", "1934", "995")),
+        _ccs_row(724992, "PLAT", 118, ("TESTOWNER", "ANNE"), ("TESTOWNER", "ANNE")),
+    ]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert method == "GET" and url.startswith(CCS_SERVICE)
+        if form["cmd"] == "search":
+            assert (form["fromdate"], form["todate"]) == ("06/02/2025", "06/02/2025")
+            assert form["maxrecordcount"] == "10000" and "last=&given=&" in url
+            return 200, _ccs_count(5, 3)
+        assert (form["cmd"], form["pagenumber"], form["recordsperpage"]) == (
+            "getpage", "1", "500")  # fmt: skip
+        return 200, _ccs_page(rows)
+
+    a, _ = _ccs_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.unit, found.read, found.cap, found.pages) == (
+        5, "party rows", 5, 10000, 2)  # fmt: skip
+    dot, can, plat = found.docs
+    assert (dot["number"], dot["key"], dot["filed"], dot["code"]) == (
+        "724990", "RBK-1934-990", "06/02/2025", "D/T")  # fmt: skip
+    assert dot["grantors"] == ["TESTOWNER, ANNE", "TESTOWNER, BOB"]
+    assert dot["grantees"] == ["TESTOWNER BANK"] and dot["legal"] == ["LOT 1 TEST SUBDIVISION"]
+    assert can["refs"] == ["RBK-1894-458"]  # its own book and page is not a ref
+    assert can["grantees"] == ["TESTOWNER BANK", "TESTOWNER TRUSTEE"]
+    assert plat["key"] == "PB-1934-118"
+    out = _norm(a, _body(found.docs))
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert inst["724990"]["instrument_uid"] == "nc.testcounty.recorder_index:RBK-1934-990"
+    (ref,) = _of(out, "instrument_ref")
+    assert ref["from_uid"].endswith(":RBK-1934-995") and ref["ref_type"] == "releases"
+    assert ref["to_uid"] == "nc.testcounty.recorder_index:RBK-1894-458"
+
+
+def test_ccs_reads_every_page_and_marks_a_day_at_the_cap(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ccs, "PAGE_SIZE", 2)
+    monkeypatch.setattr(ccs, "ANSWER_CAP", 5)
+    rows = [_ccs_row(n, "DEED", n, ("TESTOWNER", "ANNE"), ("TESTOWNER", "BOB"))
+            for n in range(1, 6)]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if form["cmd"] == "search":
+            assert form["maxrecordcount"] == "5"
+            return 200, _ccs_count(5, 5)
+        n = int(form["pagenumber"])
+        return 200, _ccs_page(rows[(n - 1) * 2 : n * 2])
+
+    a, _ = _ccs_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, len(found.docs)) == (5, 5, 4, 5)
+    out = _norm(a, _body(found.docs, total=5, unit="party rows", read=5, cap=5))
+    assert [r["issue_code"] for r in _of(out, "data_issue")] == ["search_capped"]
+    first, _ = _ccs_adapter(handler)
+    assert first.search(DAY, all_pages=False).pages == 2
+
+
+def test_ccs_reads_an_empty_day_and_refuses_other_answers() -> None:
+    def empty(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _ccs_count(0, 0)
+
+    a, _ = _ccs_adapter(empty)
+    found = a.search(DAY)
+    assert (found.total, found.docs, found.pages) == (0, [], 1)
+    b, _ = _ccs_adapter(lambda m, u, f: (200, "<html>An XML parsing error occured</html>"))
+    with pytest.raises(di.SearchRefused, match="not a count"):
+        b.search(DAY)
+
+    def bad_page(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _ccs_count(1, 1) if form["cmd"] == "search" else "<html>Session</html>"
+
+    c, _ = _ccs_adapter(bad_page)
+    with pytest.raises(di.SearchRefused, match=r"page 1 .* not a results page"):
+        c.search(DAY)
+    assert ccs.book_key("RBK", "0799", "523") == "RBK-799-523"
+    assert ccs.book_key("", "1934", "x") is None and ccs.parse_counts("<x/>") is None
+
+
+BP_BASE = "https://search.test/Press/clerk/"
+BP_FORM = BP_BASE + "ClerkHome.aspx?op=basic"
+
+
+def _bp_form(types: tuple[str, ...] = ("DEED", "FTL", "CRIM")) -> str:
+    options = "".join(f'<option value="{t}">{t} NAME</option>' for t in types)
+    return ('<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="form" />'
+            '<select name="ctl00$ContentPlaceHolder1$ddlDocTypeTab2" id="x">'
+            f'<option value="">Select Document Type</option>{options}</select>')  # fmt: skip
+
+
+def _bp_row(n: int, name: str, direct: str, indirect: str, lot: str = "1") -> str:
+    cells = [name, direct, indirect, str(n), "6/2/2025", "TEST TWP", "100", lot, "",
+             "OR-13769", "4948", "View"]  # fmt: skip
+    return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+
+def _bp_page(rows: list[str], pager: str = "<span>1</span>", state: str = "res") -> str:
+    names = (*bp._HEADER, "Town Name", "Block", "Lot", "Qualifier", "Book", "Page", "Action")
+    header = "".join(f"<td>{h}</td>" for h in names)
+    return (f'<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="{state}" />'
+            '<table id="ctl00_ContentPlaceHolder1_dgdDeedMort">'
+            f'<tr><td colspan="12">{pager}</td></tr><tr>{header}</tr>'
+            f'{"".join(rows)}</table>')  # fmt: skip
+
+
+def _bp_link(i: int, label: str) -> str:
+    target = f"ctl00$ContentPlaceHolder1$dgdDeedMort$ctl01$ctl{i:02d}"
+    return (f'<a href="javascript:__doPostBack(&#39;{target}&#39;,&#39;&#39;)">'
+            f'<font color="#0C1D5A">{label}</font></a>')  # fmt: skip
+
+
+def _bp_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    return _adapter(bp.BurlingtonPress, handler, platform=bp.PLATFORM, base_url=BP_BASE,
+                    state="NJ", county_fips="34005", excluded=frozenset({"CRIM"}))  # fmt: skip
+
+
+def test_burlington_searches_each_type_and_merges_pair_rows() -> None:
+    posted: list[dict[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert url == BP_FORM
+        if method == "GET":
+            return 200, _bp_form()
+        posted.append(form)
+        if form.get("__EVENTTARGET"):
+            assert form["__VIEWSTATE"] == "res"  # paging posts the results page's fields
+            return 200, _bp_page([_bp_row(3, "DEED", "TESTOWNER CAL", "TESTOWNER DEE")],
+                                 pager=_bp_link(0, "1") + "<span>2</span>")  # fmt: skip
+        assert form["__VIEWSTATE"] == "form"  # every type posts the form page's own fields
+        code = form["ctl00$ContentPlaceHolder1$ddlDocTypeTab2"]
+        assert form["ctl00$ContentPlaceHolder1$ddlMunTab2"] == "COUNTY WIDE"
+        assert form["ctl00$ContentPlaceHolder1$txtFromTab2"] == "06/02/2025"
+        if code == "FTL":
+            return 200, "<html>form again: nothing found</html>"
+        rows = [_bp_row(1, "DEED", "TESTOWNER ANN", "TESTOWNER BOB"),
+                _bp_row(1, "DEED", "TESTOWNER ANN", "TESTOWNER BEA", lot="2")]  # fmt: skip
+        return 200, _bp_page(rows, pager="<span>1</span>" + _bp_link(1, "2"))
+
+    a, _ = _bp_adapter(handler)
+    found = a.search(DAY)
+    assert [f.get("ctl00$ContentPlaceHolder1$ddlDocTypeTab2") for f in posted] == [
+        "DEED", None, "FTL"]  # the excluded type is never asked  # fmt: skip
+    assert (found.total, found.unit, found.read, found.cap, found.pages) == (
+        3, "party rows", 3, None, 4)  # fmt: skip
+    one, three = found.docs
+    assert (one["number"], one["filed"], one["code"], one["book_type"], one["book"]) == (
+        "1", "06/02/2025", "DEED", "OR", "13769")  # fmt: skip
+    assert one["grantors"] == ["TESTOWNER ANN"]
+    assert one["grantees"] == ["TESTOWNER BOB", "TESTOWNER BEA"]
+    assert one["legal"] == ["TEST TWP BLOCK 100 LOT 1", "TEST TWP BLOCK 100 LOT 2"]
+    assert three["number"] == "3"
+    out = _norm(a, _body(found.docs, unit="party rows", total=3, read=3))
+    inst = {r["instrument_number"]: r for r in _of(out, "instrument")}
+    assert inst["1"]["instrument_uid"] == "nc.testcounty.recorder_index:1"
+    assert (inst["1"]["book_type"], inst["1"]["page"]) == ("OR", "4948")
+
+
+def test_burlington_splits_a_capped_range_and_marks_a_capped_day(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(bp, "ANSWER_CAP", 2)
+    asked: list[tuple[str, str]] = []
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET":
+            return 200, _bp_form(("DEED",))
+        a_, b_ = form[bp._P + "txtFromTab2"], form[bp._P + "txtToTab2"]
+        asked.append((a_, b_))
+        rows = [_bp_row(n, "DEED", "TESTOWNER A", "TESTOWNER B") for n in (1, 2)]
+        if a_ != b_ or a_ == "06/01/2025":
+            return 200, _bp_page(rows)  # every range, and June 1 alone, reaches the cap
+        return 200, _bp_page(rows[:1])
+
+    a, _ = _bp_adapter(handler)
+    found = a.search_range(date(2025, 6, 1), date(2025, 6, 3))  # type: ignore[attr-defined]
+    assert asked == [("06/01/2025", "06/03/2025"), ("06/01/2025", "06/02/2025"),
+                     ("06/01/2025", "06/01/2025"), ("06/02/2025", "06/02/2025"),
+                     ("06/03/2025", "06/03/2025")]  # fmt: skip
+    assert (found.cap, found.read) == (2, 4)
+
+
+def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
+    assert list(bp.month_partitions(date(2016, 12, 11), date(2017, 2, 27))) == [
+        {"month": "2016-12"}, {"month": "2017-01"}]  # fmt: skip
+    assert str(bp.next_page("<span>9</span>" + _bp_link(9, "10") + _bp_link(10, "..."), 9)
+               ).endswith("ctl09")  # fmt: skip
+    assert str(bp.next_page("<span>10</span>" + _bp_link(10, "..."), 10)).endswith("ctl10")
+    # page 20 of 20: the only "..." comes before the marker and leads back
+    assert bp.next_page(_bp_link(0, "...") + _bp_link(1, "11") + "<span>20</span>", 20) is None
+    assert bp.next_page("<span>1</span>", 1) is None
+    a, _ = _bp_adapter(lambda m, u, f: (200, "<html>no form</html>"))
+    with pytest.raises(di.SearchRefused, match="names no document types"):
+        a.search(DAY)
+    bad = '<table id="ctl00_ContentPlaceHolder1_dgdDeedMort"><tr></tr><tr><td>Odd</td></tr>' + (
+        "</table>"
+    )
+    b, _ = _bp_adapter(lambda m, u, f: (200, _bp_form() if m == "GET" else bad))
+    with pytest.raises(di.SearchRefused, match=r"DEED .* is not a results page"):
+        b.search(DAY)
+
+
+DC_BASE = "https://search.test/County-Clerk-Document-Search/"
+DC_IDS = {"DEED": "4", "TRANSCRIPT OF JUDGMENT": "19", "CLERK'S MINUTES": "5",
+          "CONVICTION": "12"}  # fmt: skip
+
+
+def _dc_row(kind: str, year: str, num: str, name: str, party: str, sat: str = "",
+            comment: str = "") -> str:  # fmt: skip
+    cells = [name, sat, "", kind, year, num, "", "", "Red Hook", party, "6/2/2025", comment,
+             "TESTOWNER OTHER", "", "", ""]  # fmt: skip
+    return "<tr>" + "".join(f'<td class="x">{c}</td>' for c in cells) + "</tr>"
+
+
+def _dc_page(rows: list[str], pages: int) -> str:
+    head = "".join(f'<th class="c"><span>{h}</span></th>' for h in dc._HEADER)
+    return (f'<input type="hidden" name="x" id="TotalPageCount" value="{pages}" />'
+            f'<table><thead><tr>{head.replace("class=\"c\"", "class=\"party-name\"", 1)}'
+            f"</tr></thead><tbody>{''.join(rows)}</tbody></table>")  # fmt: skip
+
+
+def _dc_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "19": CodeSpec("JUDGMENT_LIEN", "debtor", "creditor", None,
+                                     "Transcript of Judgment")}  # fmt: skip
+    a, site = _adapter(dc.DutchessClerk, handler, platform=dc.PLATFORM, base_url=DC_BASE,
+                       state="NY", county_fips="36027", codes=codes,
+                       excluded=frozenset({"12"}))  # fmt: skip
+    type(a).type_ids = DC_IDS
+    return a, site
+
+
+def test_dutchess_reads_every_page_and_merges_party_rows_by_type_year_and_number() -> None:
+    pages = {
+        "1": [_dc_row("Deed", "2025", "1472", "TESTOWNER ANN", "Grantor"),
+              _dc_row("Deed", "2025", "1472", "TESTOWNER BOB", "Grantee"),
+              _dc_row("Transcript of Judgment", "2025", "1472", "TESTOWNER ANN", "Debtor",
+                      sat="S"),
+              _dc_row("Clerk&#39;s Minutes", "2025", "52564", "TESTOWNER CAL", "Plaintiff",
+                      comment="Court: SUPREME;")],
+        "2": [_dc_row("Transcript of Judgment", "2025", "1472", "TESTOWNER BANK", "Creditor"),
+              _dc_row("Clerk&#39;s Minutes", "2025", "52565", "TESTOWNER DEE", "Defendant",
+                      comment="Court: SUPREME; Type: Divorce"),
+              _dc_row("Conviction", "2025", "9", "TESTOWNER EVE", "Defendant"),
+              _dc_row("Oath of Office", "2025", "3", "TESTOWNER FAY", "Person Name")],
+    }  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert method == "GET" and url.startswith(DC_BASE + "Search.aspx?q=")
+        assert "startdate%253D06%25252F02%25252F2025%2526enddate%253D06%25252F02%25252F2025" in url
+        return 200, _dc_page(pages[form["page"]], 2)
+
+    a, site = _dc_adapter(handler)
+    found = a.search(DAY)
+    assert (found.total, found.read, found.pages, found.cap) == (8, 8, 2, None)
+    docs = {d["key"]: d for d in found.docs}
+    # the deed and the transcript share a number: the type keeps them apart
+    assert docs["4-2025-1472"]["grantors"] == ["TESTOWNER ANN"]
+    assert docs["4-2025-1472"]["grantees"] == ["TESTOWNER BOB"]
+    tj = docs["19-2025-1472"]
+    assert (tj["grantors"], tj["grantees"], tj["satisfied"]) == (
+        ["TESTOWNER ANN"], ["TESTOWNER BANK"], ["TESTOWNER ANN"])  # fmt: skip
+    assert docs["5-2025-52564"]["legal"] == ["Red Hook", "Court: SUPREME;"]
+    assert "5-2025-52565" not in docs  # a divorce case is dropped
+    assert docs["12-2025-9"]["code"] == "12"  # an excluded type is recognised by its name
+    assert docs["Oath of Office-2025-3"]["grantors"] == ["TESTOWNER FAY"]
+    assert [c[2]["page"] for c in site.calls if "page" in c[2]] == ["1", "2"]
+    out = _norm(a, _body(found.docs, total=8, unit="party rows", read=8))
+    roles = {(p["instrument_uid"].split(":")[1], p["role"])
+             for p in _of(out, "instrument_party")}  # fmt: skip
+    assert {("19-2025-1472", "debtor"), ("19-2025-1472", "creditor")} <= roles
+    numbers = {r["instrument_number"] for r in _of(out, "instrument")}
+    assert "2025-9" not in numbers and "2025-1472" in numbers
+
+
+def test_dutchess_reads_an_empty_day_and_refuses_other_answers() -> None:
+    a, _ = _dc_adapter(lambda m, u, f: (200, _dc_page([], 1)))
+    found = a.search(DAY)
+    assert (found.total, found.docs, found.pages) == (0, [], 1)
+    b, _ = _dc_adapter(lambda m, u, f: (200, "<html>Server Error</html>"))
+    with pytest.raises(di.SearchRefused, match=r"page 1 .* not a results page"):
+        b.search(DAY)
+    row = _dc_row("Deed", "2025", "1", "TESTOWNER ANN", "Grantor")
+
+    def grows(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        return 200, _dc_page([row], 2 if form["page"] == "1" else 3)
+
+    c, _ = _dc_adapter(grows)
+    with pytest.raises(di.SearchRefused, match="changed from 2 to 3 pages"):
+        c.search(DAY)
+    assert dc.parse_page(_dc_page([], 1).replace("Doc #", "Number")) is None
+    assert dc.criteria(date(2016, 12, 12)) == (
+        "startdate%253D12%25252F12%25252F2016%2526enddate%253D12%25252F12%25252F2016"
+    )
+
+
+def _cr_row(n: int, kind: str, name: str, party: str, at: int = 1748855062000,
+            ref: str | None = None) -> dict[str, Any]:  # fmt: skip
+    return {"id": "1", "instrument_id": n, "instrument_type_id": kind,
+            "instrument_description": "Marriage License" if kind == "1011" else "Deed",
+            "recording_description": "", "recording_date": at, "lastname": name,
+            "firstname": "ANN" if party == "Direct" else "", "middlename": None,
+            "party_type": party, "book": "", "page": "", "original_instrument": ref,
+            "original_book": None, "original_page": None,
+            "consideration_amount": None}  # fmt: skip
+
+
+def _cr_answer(rows: list[dict[str, Any]]) -> str:
+    return json.dumps({"data": {"instruments": rows}})
+
+
+def _gw_doc(n: int, kind: str, volume: str, book_page: str, frm: str, to: str = "",
+            related: tuple[tuple[str, str, str], ...] = ()) -> dict[str, Any]:  # fmt: skip
+    return {"instrumentNumber": str(n), "documentType": kind, "volume": volume,
+            "bookPage": book_page, "recorded": "6/2/2025", "amount": "$1,000",
+            "legalDescription": "LOT 1 TEST SUBDIVISION",
+            "fromNames": [{"name": frm}], "toNames": [{"name": to}] if to else [],
+            "related": [{"volume": v, "bookPage": bp_, "recorded": when}
+                        for v, bp_, when in related]}  # fmt: skip
+
+
+def _gw_answer(total: int, docs: list[dict[str, Any]]) -> str:
+    return json.dumps({"totRec": total, "details": docs, "errMsg": ""})
+
+
+# -- Laserfiche WebLink (Cowlitz WA Auditor's Public Record Search) ---------------------------
+
+LF_BASE = "https://weblink.test/WL/"
+LF_FIELDS = {"number": "AFN", "date": "Rec Date", "type": "Doc Type", "type_desc": "Type Desc",
+             "grantor": "Grantor", "grantee": "Grantee", "related": "Related AFN",
+             "parcel": "Parcel", "section": "Sec", "township": "Twp", "range": "Rng"}  # fmt: skip
+
+
+def _lf_entry(n: int, kind: str, frm: str, to: str, related: str = "",
+              desc: str = "") -> dict[str, Any]:  # fmt: skip
+    fields = {"AFN": str(n), "Rec Date": "6/2/2025", "Doc Type": kind, "Type Desc": desc,
+              "Grantor": frm, "Grantee": to, "Related AFN": related, "Parcel": "12345",
+              "Sec": "1", "Twp": "8", "Rng": "2W"}  # fmt: skip
+    return {"name": f"{n}-0", "entryId": n,
+            "metadata": [{"name": k, "values": [v]} for k, v in fields.items() if v]}  # fmt: skip
+
+
+def _lf_answer(hits: int, entries: list[dict[str, Any]]) -> str:
+    return json.dumps({"data": {"hitCount": hits, "results": entries, "failed": False,
+                                "errMsg": None}})  # fmt: skip
+
+
+def _lf_adapter(handler: Handler) -> tuple[di.DayIndexAdapter, FakeSite]:
+    codes = {**CODES, "RECON": CodeSpec("RELEASE", "other", "other", "releases", "RECON")}
+    a, _ = _adapter(lf.LaserficheWeblink, handler, platform=lf.PLATFORM, base_url=LF_BASE,
+                    state="WA", county_fips="53015", codes=codes,
+                    excluded=frozenset({"MARRC"}))  # fmt: skip
+    cls = type("L", (type(a),), {"repository": "REPO", "template": "AUD - Recorded Documents",
+                                 "fields": LF_FIELDS})  # fmt: skip
+    site = FakeSite(handler)
+    client = PoliteClient(min_interval_s=0, retries=0, transport=site.get,
+                          post_transport=site.post, sleep=lambda _s: None,
+                          now=lambda: AT)  # fmt: skip
+    return cls(client=client), site
+
+
+def test_laserfiche_searches_the_template_by_day_and_splits_joined_parties(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(lf, "PAGE_SIZE", 2)
+    asked: list[dict[str, Any]] = []
+    entries = [
+        _lf_entry(3800571, "D/T", "TESTOWNER ANN B, TESTOWNER CARL", "TESTOWNER BANK, N.A."),
+        _lf_entry(3800572, "RECON", "TESTOWNER TRUST CO", "TESTOWNER ANN B",
+                  related="3700001, 3900001"),
+        _lf_entry(3800573, "DC", "TESTOWNER ANN B", "", desc="Death Certificate"),
+    ]  # fmt: skip
+
+    def handler(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        assert (method, url) == ("POST", LF_BASE + "SearchService.aspx/GetSearchListing")
+        body = json.loads(form["json"])
+        asked.append(body)
+        return 200, _lf_answer(3, entries[body["startIdx"] : body["endIdx"]])
+
+    a, _ = _lf_adapter(handler)
+    found = a.search(DAY)
+    assert [(b["startIdx"], b["endIdx"]) for b in asked] == [(0, 2), (2, 4)]
+    assert asked[0]["repoName"] == "REPO" and asked[0]["getNewListing"] is True
+    assert asked[0]["searchSyn"] == '{[AUD - Recorded Documents]:[Rec Date]="6/2/2025"}'
+    assert (found.total, found.read, found.cap, found.pages) == (3, 3, None, 2)
+    by_number = {d["number"]: d for d in found.docs}
+    assert set(by_number) == {"3800571", "3800572"}  # the death certificate is dropped
+    dot = by_number["3800571"]
+    assert dot["grantors"] == ["TESTOWNER ANN B", "TESTOWNER CARL"]
+    assert dot["grantees"] == ["TESTOWNER BANK, N.A."]  # a suffix stays with its name
+    assert dot["legal"] == ["PARCEL 12345", "S1 T8 R2W"] and dot["filed"] == "6/2/2025"
+    assert by_number["3800572"]["refs"] == ["3700001"]  # only the earlier number
+    out = _norm(a, _body(found.docs, total=3, read=3))
+    refs = [(r["from_uid"].rsplit(":", 1)[-1], r["to_uid"].rsplit(":", 1)[-1], r["ref_type"])
+            for r in _of(out, "instrument_ref")]  # fmt: skip
+    assert refs == [("3800572", "3700001", "releases")]
+    roles = sorted(p["role"] for p in _of(out, "instrument_party")
+                   if p["instrument_uid"].endswith(":3800571"))  # fmt: skip
+    assert roles == ["borrower", "borrower", "lender"]
+
+
+def test_laserfiche_reads_an_empty_day_and_refuses_failed_answers() -> None:
+    a, _ = _lf_adapter(lambda m, u, f: (200, _lf_answer(0, [])))
+    empty = a.search(DAY)
+    assert (empty.total, empty.docs, empty.pages) == (0, [], 1)
+    failed = json.dumps({"data": {"hitCount": 0, "results": [], "failed": True}})
+    b, _ = _lf_adapter(lambda m, u, f: (200, failed))
+    with pytest.raises(di.SearchRefused, match="not a listing"):
+        b.search(DAY)
+    assert lf.parse_listing("<html>") is None and lf.parse_listing("[]") is None
+    assert lf.split_names("A B, , C D, INC") == ["A B", "C D, INC"]
