@@ -31,8 +31,21 @@ fields:
   land_value: LandValue
   bldg_value: ImprovementValue
   total_value: MarketValue
+  # Last deed: DeedVolume / DeedPage (the county clerk's volume and page, filled on 27,110 of
+  # 92,803 rows with a property id on 2026-12-23, nearly all recorded before mid-2017, when the
+  # clerk moved to instrument numbers) with DeedDate ('MM/DD/YYYY' text). DeedNumber is empty on
+  # every row, so post-2017 deeds have a date but no reference and write nothing. Only an all-digit
+  # volume and page of up to 5 digits is a reference: the other entries ('OBIT', 'PB', 'DC',
+  # 'WILL', 'UNREC', 'MARRIAGE' ..., blank page) are not recorded deeds, and one 8-digit
+  # volume / page is a date typed into both columns.
+  deed_book: {match: DeedVolume, pattern: '(\d{1,5})'}
+  deed_page: {match: DeedPage, pattern: '(\d{1,5})'}
+  deed_date: {mdyyyy: DeedDate}
+# 01/01/1900 is the district's placeholder (563 rows, 87 with a volume / page); the 5 dated
+# 1883-1898 go with it.
+deed_date_min: 1900-01-02
 extra_pii: [AddressLine1, SitusDisplay]
-value_basis: "LandValue / ImprovementValue / MarketValue = Grayson CAD land, improvement and market value (land + improvement = market on sampled rows; MarketValue 0 on 2 rows). Year reads 2027 on every row on 2026-12-19: the district's working roll year, before the 2027 reappraisal, so the values are not 2027 appraisals and are not assigned to it; tax_year is {as_retrieved: true} (values recorded as observed on the retrieval date). No exemption field, so homestead is not mapped. The last deed (DeedDate as text 'MM/DD/YYYY', DeedNumber, DeedVolume, DeedPage) is not mapped: the adapter reads no such date form."
+value_basis: "LandValue / ImprovementValue / MarketValue = Grayson CAD land, improvement and market value (land + improvement = market on sampled rows; MarketValue 0 on 2 rows). Year reads 2027 on every row on 2026-12-19: the district's working roll year, before the 2027 reappraisal, so the values are not 2027 appraisals and are not assigned to it; tax_year is {as_retrieved: true} (values recorded as observed on the retrieval date). No exemption field, so homestead is not mapped. DeedVolume + DeedPage with DeedDate = the district's last deed of record, written as an instrument linked to the account (no parties, no price, no document type) when the volume and page are all digits and the date is a real date after 01/01/1900 (the placeholder); DeedNumber is empty on every row, so deeds recorded by instrument number (from mid-2017) write nothing."
 terms:
   url: https://www.arcgis.com/home/item.html?id=651a0a80c38249208f1880e4435dda24
   summary: "Grayson Central Appraisal District ArcGIS Online item 'GraysonWebService' (651a0a80c38249208f1880e4435dda24, owner graysoncad), public hosted feature layer, no login, token or fee; item licenseInfo empty, no use constraint, copyright or disclaimer on the item, service or layer (read 2026-12-19). The district's website (graysonappraisal.org, home page and its GIS / map / data pages read 2026-12-19) states no licence, resale, redistribution or commercial-use restriction for its data and has no /terms-and-conditions/ page. The layer schema is the district's vendor BIS Consultants', but it is published in the district's own org, not BIS's. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
