@@ -274,7 +274,8 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
   - URL: https://tap.revenue.wi.gov/RETRHistoric
   - One XML file per month from January 2021 (71 offered on 2026-12-23), every county, in a guest
     session with no login. Sellers, buyers, addresses, parcels, price, document type and
-    financing type. The tool's property search offers older years by report; not used.
+    financing type. The tool's property search holds nothing older either (Pepin County: 27 returns
+    for January 2026, none for June 2018 or June to December 2020).
 
 ### Washington
 
