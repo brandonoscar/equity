@@ -902,7 +902,8 @@ def test_first_of_takes_the_first_non_empty_column(tmp_path: Path) -> None:
 def test_first_of_beside_never_mixes_two_peoples_addresses(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": "OWN",
               "mail_line1": {"first_of": ["O1", "M1"], "beside": ["O2", "M2"]},
-              "mail_city_state_zip": {"first_of": ["O2", "M2"], "beside": ["O1", "M1"]}}  # fmt: skip
+              "mail_city_state_zip": {"first_of": ["O2", "M2"], "beside": ["O1", "M1"]},
+              }  # fmt: skip
     cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
     assert {"O1", "O2", "M1", "M2"} <= set(cls.fields)
     row = {"CO": "061", "OWN": "X", "M1": "9 BILL ST", "M2": "BILLTOWN IL 61349"}
