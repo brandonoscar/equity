@@ -674,6 +674,12 @@ co.gunnison.property_sales:
 co.boulder.recent_sales:
   min_interval_s: 2.5
 
+co.mesa.last_sale:
+  min_interval_s: 2.5
+
+co.douglas.tax_liens:
+  min_interval_s: 2.5
+
 co.gunnison.tax_lien_sale:
   min_interval_s: 2.5
 

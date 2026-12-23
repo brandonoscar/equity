@@ -29,6 +29,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.weld.property_sales` | Weld County | every sale | 2010 on | 244,141 | seller, buyer | `CO` |
 | CO | `co.gunnison.property_sales` | Gunnison County | every sale | 2016-12-11 on | 19,691 | seller, buyer | not read yet |
 | CO | `co.boulder.recent_sales` | Boulder County | every sale with a price | 2022 on | 18,019 | seller, buyer | not read yet |
+| CO | `co.mesa.last_sale` | Mesa County | latest sale | 2016-12-11 on | 35,564 | seller, buyer | not read yet |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |

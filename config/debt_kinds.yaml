@@ -482,6 +482,7 @@ sources:
   co.eagle.tax_lien_sale: tax_delinquency
   co.el_paso.tax_lien_sale: tax_delinquency
   co.gunnison.tax_lien_sale: tax_delinquency
+  co.douglas.tax_liens: tax_lien
   in.st_joseph.tax_sale: tax_delinquency
   ks.wyandotte.tax_sale: tax_delinquency
   ca.sonoma.defaulted_tax: tax_delinquency

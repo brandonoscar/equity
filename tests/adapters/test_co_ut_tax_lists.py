@@ -149,6 +149,25 @@ def test_lists_without_an_owner_an_amount_or_a_parcel(sid: str) -> None:
     )
 
 
+def test_douglas_open_liens_sum_the_later_years_and_name_only_the_county() -> None:
+    sid = "co.douglas.tax_liens"
+    (path,) = (FIXTURES / sid).glob("*.json")
+    f = Fetched(sid, "x", datetime(2026, 12, 23, tzinfo=UTC), 200, path.read_bytes(),
+                "application/json")  # fmt: skip
+    rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    county = [r for r in rows if r["lien_type"] == "County Lien"]
+    assert 0 < len(county) < len(rows)
+    out = [(r.table, r.row) for r in by_source_id(sid)().normalize(f)]
+    insts = [r for t, r in out if t == "instrument"]
+    want = [sum(Decimal(str(v or 0)) for k, v in r.items() if k.endswith("_balance")) for r in rows]
+    assert sorted(i["principal_amount"] for i in insts) == sorted(want)
+    assert any(r["subsequent_tax_year_1_balance"] for r in rows)
+    assert len([r for t, r in out if t == "instrument_party"]) == len(county)
+    stages = sorted(r["status_raw"].split(":")[0] for t, r in out if t == "tax_sale_event")
+    assert stages.count("struck_off") == len(county)
+    assert stages.count("certificate_sale") == len(rows) - len(county)
+
+
 def test_text_off_the_page_is_not_read(monkeypatch: pytest.MonkeyPatch) -> None:
     def block(account: str, owner: str, total: str) -> list[str]:
         return [f"{account} {owner}", "Parcel: 0100000000001", "LOT 1 TEST SUB",
