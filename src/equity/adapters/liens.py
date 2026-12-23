@@ -82,8 +82,8 @@ Config keys:
                       over the sales held that day): an empty cell takes the value above it
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
                       JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
-  skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
-                      line superseded by its reset line further down)
+  skip_rows           file apis, listing: {field: regex}: rows whose field matches are dropped (a
+                      sale line superseded by its reset line further down)
   regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
                       field, or the whole value when it does not match (a case key cut from a
                       reference number that numbers each co-obligor)
@@ -1727,6 +1727,9 @@ class LienAdapter(Adapter):
                 r.update({f"{split['prefix']}{k}": v for k, v in addr.items()})
             for f in self.config.get("us_dates") or ():
                 r[f] = us_date(r.get(f))
+        skip = {str(k): re.compile(str(v)) for k, v in (self.config.get("skip_rows") or {}).items()}
+        rows = [r for r in rows
+                if not any(rx.search(str(r.get(f, ""))) for f, rx in skip.items())]  # fmt: skip
         return rows[:limit] if limit else rows
 
     def fetch(self, request: FetchRequest) -> Fetched:

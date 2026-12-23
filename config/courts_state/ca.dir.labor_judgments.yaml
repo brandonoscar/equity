@@ -1,0 +1,29 @@
+# California Department of Industrial Relations, Labor Commissioner's Office (DLSE): judgments
+# for unpaid wages, penalties and citations entered in the superior courts. The public search
+# (cadir.my.site.com, linked as "Judgment Search" from www.dir.ca.gov/dlse) says it "provides
+# access to all records of Labor Commissioner judgments in all industries, including those that
+# have been paid". Read by src/equity/adapters/ca_labor_judgments.py.
+#
+# A Salesforce site used as its own guest pages use it: GET the page for the framework ids, then
+# POST one search per calendar month of entry dates. The same rows are the page's "Download to
+# Excel" file. No login, key or CAPTCHA (checked 2026-12-23).
+#
+# Not loaded: the superior court's own case number and the worker's name, which are only on a
+# page per judgment. The number kept (J-12345) is the Labor Commissioner's.
+source_id: ca.dir.labor_judgments
+page_url: https://cadir.my.site.com/s/
+first_day: 2016-12-11
+# The page shows 2,000 rows and exports 5,000; a month holds about 350 at most.
+max_rows: 2000
+nature_of_suit: Labor Commissioner judgment
+# TODO(Brandon): the status (Open/Unpaid, Open - Partial Payment/Satisfaction, Closed -
+# Satisfied, Closed-Claimant Judgment, ...) is kept as court_case.status. No satisfaction date is
+# published, so no judgment_event is written. "Closed-Claimant Judgment" does not say paid. The
+# site warns that judgments shown unpaid may have been paid in whole or in part.
+terms:
+  url: https://www.dir.ca.gov/od_pub/conditions.html
+  summary: "Conditions of use linked from the search site: information presented on the site, unless otherwise indicated, is considered in the public domain and may be distributed or copied as permitted by law. No bar on automated access. robots.txt of cadir.my.site.com allows all but the password-reset page; www.dir.ca.gov/robots.txt does not name these paths. No login, CAPTCHA or fee."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: []

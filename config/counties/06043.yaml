@@ -1,0 +1,26 @@
+source_id: ca.mariposa.parcels
+state: CA
+# Mariposa County 'Parcels Public View' (the county's ArcGIS Online org, updated daily from the
+# Assessor's export), table 6 'Parcel_Tax_Roll' (16,038 rows on 2026-12-23): assessment number and
+# land and structure values. NO OWNER NAMES: the county left its owner table out of this view.
+# The table also has billing addresses. They are not loaded: the county's map shows them only for
+# county-owned parcels. Situs addresses (table 2) and outlines (layer 0) are separate tables this
+# adapter cannot join. The sales in table 5 are ca.mariposa.sales.
+layer_url: https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Parcels_Public_View/FeatureServer/6
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "043"}
+fields:
+  parcel_id: Asmt          # '014270002000' (= APN of the parcel layer)
+  land_value: Land
+  bldg_value: Structure
+  tax_year: {as_retrieved: true}
+value_basis: "NO OWNER NAMES. Land / Structure = the Assessor's land and structure values (Proposition 13 assessed values, not market value). The table states no roll year; it is refreshed daily, so tax_year is the year it was read."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e21cc83323ab43a3b1a3cdd929a7f8e7
+  summary: "Mariposa County CA public ArcGIS Online view; free, no login, token or fee. The item's Terms of Use: the data is owned by the county, provided for general reference and informational purposes, not for legal, engineering or surveying use without verification; no warranty or liability. No bar on copying, redistribution, commercial use or automated access (read 2026-12-23). services2.arcgis.com/robots.txt answers 403 with no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: []

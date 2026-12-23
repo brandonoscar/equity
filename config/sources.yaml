@@ -61,6 +61,10 @@ ky.fayette.recorder_index:
 in.hamilton.judgment_dockets:
   min_interval_s: 2.0
   poll_days: 35
+# California Labor Commissioner judgments (src/equity/adapters/ca_labor_judgments.py): one
+# search POST per month of entry dates. The site states no rate.
+ca.dir.labor_judgments:
+  min_interval_s: 2.5
 # Pennsylvania prothonotaries on CountySuite (src/equity/adapters/countysuite.py; categories and
 # terms in config/courts_state/pa.<county>.civil_judgments.yaml): one search POST per day of cases
 # opened (more for a day at the 2,000-case search cap: one per case-number prefix), plus one GET

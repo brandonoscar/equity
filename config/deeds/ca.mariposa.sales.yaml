@@ -1,0 +1,32 @@
+source_id: ca.mariposa.sales
+state: CA
+county_fips: "06043"
+# Mariposa County (CA) 'Parcels Public View' table 5 'Parcel_Sales' (the county's ArcGIS Online
+# org, updated daily from the Assessor's export): sale date, recorder document number and price,
+# one row per parcel and sale. Since 2016-12-11 only, with a price above 0 and a recorder document
+# number (4,490 of the 11,219 rows since then have a price on 2026-12-23). A transfer at 0 does
+# not say what it is (gift, trust, death, correction) and is left out, as are rows numbered
+# 'IPCOR', the Assessor's own corrections, and dates after today (typing errors, e.g. 2120).
+# One DEED instrument per document number, linked to every parcel that names it. No seller or
+# buyer is published. ConfirmationCode (C1, C2, C5, ...) has no published key: not mapped.
+api: arcgis
+layer_url: https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Parcels_Public_View/FeatureServer/5
+where: "SaleDate >= DATE '2016-12-11' AND SaleDate <= CURRENT_TIMESTAMP AND ConfirmedSalesPrice <> '0' AND DocNum LIKE '____R%'"
+order_by: [OBJECTID]
+select: [OBJECTID, Asmt, SaleDate, DocNum, ConfirmedSalesPrice]
+date_field: SaleDate
+partition: year
+first_year: 2016
+min_interval_s: 2.0
+uid: DocNum             # '2026R1085'
+doc_type: DEED
+doc_type_raw: Mariposa County assessor sale
+consideration: ConfirmedSalesPrice
+parties: []
+parcel: {kind: pin, field: Asmt, county_fips: "06043"}   # = ca.mariposa.parcels Asmt
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e21cc83323ab43a3b1a3cdd929a7f8e7
+  summary: "Mariposa County CA public ArcGIS Online view; free, no login, token or fee. The item's Terms of Use: the data is owned by the county, provided for general reference and informational purposes, not for legal, engineering or surveying use without verification; no warranty or liability. No bar on copying, redistribution, commercial use or automated access (read 2026-12-23). services2.arcgis.com/robots.txt answers 403 with no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

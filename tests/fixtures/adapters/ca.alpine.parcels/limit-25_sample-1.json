@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "FULLAPN": "001340021000",
+   "OBJECTID": 1,
+   "Situs": "TESTOWNER 8BEB50"
+  },
+  {
+   "FULLAPN": "001340024000",
+   "OBJECTID": 2,
+   "Situs": " "
+  },
+  {
+   "FULLAPN": "001280015000",
+   "OBJECTID": 3,
+   "Situs": "TESTOWNER 39B6AD"
+  },
+  {
+   "FULLAPN": "001340032000",
+   "OBJECTID": 4,
+   "Situs": " "
+  },
+  {
+   "FULLAPN": "001270008000",
+   "OBJECTID": 5,
+   "Situs": "TESTOWNER 0E2E01"
+  },
+  {
+   "FULLAPN": "001270017000",
+   "OBJECTID": 6,
+   "Situs": "TESTOWNER 2F2748"
+  },
+  {
+   "FULLAPN": "001270011000",
+   "OBJECTID": 7,
+   "Situs": "TESTOWNER 027346"
+  },
+  {
+   "FULLAPN": "001340022000",
+   "OBJECTID": 8,
+   "Situs": "TESTOWNER CC3D40"
+  },
+  {
+   "FULLAPN": "001340023000",
+   "OBJECTID": 9,
+   "Situs": "TESTOWNER BD9CB2"
+  },
+  {
+   "FULLAPN": "001280013000",
+   "OBJECTID": 10,
+   "Situs": "TESTOWNER 4B19A7"
+  },
+  {
+   "FULLAPN": "001270010000",
+   "OBJECTID": 11,
+   "Situs": "TESTOWNER AE91D9"
+  },
+  {
+   "FULLAPN": "001270018000",
+   "OBJECTID": 12,
+   "Situs": "TESTOWNER 4FCE35"
+  },
+  {
+   "FULLAPN": "001270009000",
+   "OBJECTID": 13,
+   "Situs": "TESTOWNER E38025"
+  },
+  {
+   "FULLAPN": "001280016000",
+   "OBJECTID": 14,
+   "Situs": "TESTOWNER 0812D1"
+  },
+  {
+   "FULLAPN": "001190004000",
+   "OBJECTID": 15,
+   "Situs": " "
+  },
+  {
+   "FULLAPN": "001190005000",
+   "OBJECTID": 16,
+   "Situs": " "
+  },
+  {
+   "FULLAPN": "001190006000",
+   "OBJECTID": 17,
+   "Situs": " "
+  },
+  {
+   "FULLAPN": "001150056000",
+   "OBJECTID": 18,
+   "Situs": "TESTOWNER BB9AC9"
+  },
+  {
+   "FULLAPN": "001200004000",
+   "OBJECTID": 19,
+   "Situs": "TESTOWNER 7795E1"
+  },
+  {
+   "FULLAPN": "001080013000",
+   "OBJECTID": 20,
+   "Situs": " "
+  },
+  {
+   "FULLAPN": "001300013000",
+   "OBJECTID": 21,
+   "Situs": "TESTOWNER 5F8DF6"
+  },
+  {
+   "FULLAPN": "001300009000",
+   "OBJECTID": 22,
+   "Situs": "TESTOWNER A1CC58"
+  },
+  {
+   "FULLAPN": "001300006000",
+   "OBJECTID": 23,
+   "Situs": "TESTOWNER 1ACE6D"
+  },
+  {
+   "FULLAPN": "001300005000",
+   "OBJECTID": 24,
+   "Situs": "TESTOWNER 76B497"
+  },
+  {
+   "FULLAPN": "001300001000",
+   "OBJECTID": 25,
+   "Situs": " "
+  }
+ ],
+ "layer": "https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/AlpineCountyParcels_22_23_PublicUpdate/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -119.7931302,
+    38.8022751
+   ]
+  },
+  {
+   "centroid": [
+    -119.7892204,
+    38.802186
+   ]
+  },
+  {
+   "centroid": [
+    -119.8001304,
+    38.8025007
+   ]
+  },
+  {
+   "centroid": [
+    -119.7953763,
+    38.8022517
+   ]
+  },
+  {
+   "centroid": [
+    -119.806105,
+    38.8027175
+   ]
+  },
+  {
+   "centroid": [
+    -119.8026501,
+    38.8026795
+   ]
+  },
+  {
+   "centroid": [
+    -119.8043484,
+    38.8026979
+   ]
+  },
+  {
+   "centroid": [
+    -119.792215,
+    38.8011737
+   ]
+  },
+  {
+   "centroid": [
+    -119.7908437,
+    38.8013974
+   ]
+  },
+  {
+   "centroid": [
+    -119.8010953,
+    38.8021259
+   ]
+  },
+  {
+   "centroid": [
+    -119.8043424,
+    38.8020559
+   ]
+  },
+  {
+   "centroid": [
+    -119.8026295,
+    38.8020416
+   ]
+  },
+  {
+   "centroid": [
+    -119.8060921,
+    38.8020535
+   ]
+  },
+  {
+   "centroid": [
+    -119.8002387,
+    38.8020187
+   ]
+  },
+  {
+   "centroid": [
+    -119.7089856,
+    38.7968324
+   ]
+  },
+  {
+   "centroid": [
+    -119.7054605,
+    38.795549
+   ]
+  },
+  {
+   "centroid": [
+    -119.7491439,
+    38.7963278
+   ]
+  },
+  {
+   "centroid": [
+    -119.7886108,
+    38.7959457
+   ]
+  },
+  {
+   "centroid": [
+    -119.7511815,
+    38.7867062
+   ]
+  },
+  {
+   "centroid": [
+    -119.799175,
+    38.7913954
+   ]
+  },
+  {
+   "centroid": [
+    -119.804984,
+    38.7939863
+   ]
+  },
+  {
+   "centroid": [
+    -119.8080137,
+    38.7941095
+   ]
+  },
+  {
+   "centroid": [
+    -119.8112421,
+    38.7940931
+   ]
+  },
+  {
+   "centroid": [
+    -119.8131472,
+    38.7936922
+   ]
+  },
+  {
+   "centroid": [
+    -119.8177962,
+    38.792639
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -20,6 +20,7 @@ from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
+from equity.adapters.ca_labor_judgments import CaliforniaLaborJudgments
 from equity.adapters.caselook import all_caselook_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
@@ -375,6 +376,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
     HamiltonJudgmentDockets,
+    CaliforniaLaborJudgments,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,

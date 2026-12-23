@@ -6,17 +6,17 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
-| 1 | `money_judgments` Money judgments | yes | 135 | 23 | 3 | — |
+| 1 | `money_judgments` Money judgments | yes | 136 | 23 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 239 | 26 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 362 | 46 | 3 | — |
+| 4 | `tax_liens` Tax liens | yes | 363 | 46 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 43 | 19 | 1 | — |
-| 6 | `surplus_funds` Surplus funds | yes | 25 | 8 | 1 | — |
+| 6 | `surplus_funds` Surplus funds | yes | 27 | 8 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 149 | 17 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
-| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 353 | 40 | 2 | — |
+| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 354 | 40 | 2 | — |
 | 12 | `abandoned_property` Abandoned or vacant property | yes | 92 | 26 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
@@ -35,7 +35,7 @@ A court (or administrative body with a judgment's effect) awarded money against 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `in.hamilton.judgment_dockets`, `la.nola.code_hearing_judgments` and 27 more | FL, IA, IL, IN, LA, MI, NJ, NY, OH, PA, TX, US |
+| `judgment_source` | source_records | ok | `ca.dir.labor_judgments`, `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `in.hamilton.judgment_dockets` and 28 more | CA, FL, IA, IL, IN, LA, MI, NJ, NY, OH, PA, TX, US |
 | `judgment_lien_open` | doc_type | ok | `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.eagle.recorder_index`, `co.grand.recorder_index`, `co.montrose.recorder_index`, `ct.sots.liens`, `fl.brevard.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or` and 94 more | CA, CO, CT, FL, ID, IL, LA, MI, NE, NH, NJ, NV, NY, OH, OK, OR, TX, UT, WA |
 | `judgment_entered` | judgment | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `tx.harris.district.civil_judgments`, `tx.harris.jp.civil_judgments`, `us.epa.echo.judicial_cases`, `us.fjc.idb.civil_judgments`, `us.fjc.idb.direct.civil_judgments` | FL, TX, US |
 
@@ -68,8 +68,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 152 more | AK, AL, AR, AZ, CA, CO, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate` and 328 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 153 more | AK, AL, AR, AZ, CA, CO, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate` and 329 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)
@@ -88,7 +88,7 @@ Excess proceeds of a tax or foreclosure sale held for the former owner or junior
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.san_diego.excess_proceeds`, `ca.shasta.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.osceola.excess_funds`, `fl.pasco.excess_funds`, `fl.volusia.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds` and 13 more | AZ, CA, FL, GA, MD, NV, TX, WA |
+| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.orange.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.san_diego.excess_proceeds`, `ca.shasta.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.osceola.excess_funds`, `fl.pasco.excess_funds`, `fl.volusia.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds` and 15 more | AZ, CA, FL, GA, MD, NV, TX, WA |
 
 Lists published by the holder (county) only; rows often name the parcel, not the former owner. Each list row loads as a forced_sale; the derived facts on it (surplus_minus_junior_liens, winning_bid_minus_debt, days_to_surplus_deadline) need what these lists do not print (the enforced lien, the sale date, a claim deadline), so they are empty for them. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are surplus government land, not money, and are left out.
 
@@ -143,7 +143,7 @@ A deed out of the debtor's name recorded after a debt against the debtor (a reas
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.statewide.last_sale`, `co.weld.property_sales`, `ct.cama.sales`, `dc.otr.property_sales`, `fl.dor.sdf` and 93 more | AL, AZ, CO, CT, DC, FL, GA, IA, IL, IN, KY, LA, MA, MD, MI, MN, NE, NJ, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA |
-| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.yuma.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_diego.tax_deeds`, `ca.san_francisco.last_sale`, `ca.san_mateo.recorder_index` and 338 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA, WV |
+| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `al.morgan.last_sale`, `az.maricopa.last_sale`, `az.yuma.recorder_index`, `ca.mariposa.sales`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_diego.tax_deeds`, `ca.san_francisco.last_sale` and 339 more | AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KY, LA, MA, MD, MI, MN, MS, MT, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, TN, TX, UT, VA, VT, WA, WV |
 
 The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address, grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet, not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists them with the deed badges.
 

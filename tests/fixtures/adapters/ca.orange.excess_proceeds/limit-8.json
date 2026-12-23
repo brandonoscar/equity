@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "address": "8487 TEST ST",
+   "apn": "105-101-10",
+   "assessee": "TESTOWNER C4658F",
+   "deed_on": "2025-07-08",
+   "default_no": "14-001188",
+   "excess_proceeds": "$37,429.25",
+   "item": "026",
+   "minimum_bid": "$6,800.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$46,250.00"
+  },
+  {
+   "address": "8487 TEST ST",
+   "apn": "105-101-11",
+   "assessee": "TESTOWNER C4658F",
+   "deed_on": "2025-07-08",
+   "default_no": "14-001189",
+   "excess_proceeds": "$11,180.97",
+   "item": "027",
+   "minimum_bid": "$4,500.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$17,750.00"
+  },
+  {
+   "address": "4243 TEST ST",
+   "apn": "105-152-16",
+   "assessee": "TESTOWNER 8BE1F5",
+   "deed_on": "2025-07-08",
+   "default_no": "13-001473",
+   "excess_proceeds": "$487,675.05",
+   "item": "029",
+   "minimum_bid": "$6,000.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$495,750.00"
+  },
+  {
+   "address": "8487 TEST ST",
+   "apn": "105-192-33",
+   "assessee": "TESTOWNER 76503D",
+   "deed_on": "2025-07-08",
+   "default_no": "15-001173",
+   "excess_proceeds": "$16,330.42",
+   "item": "030",
+   "minimum_bid": "$5,500.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$23,900.00"
+  },
+  {
+   "address": "4901 TEST ST",
+   "apn": "105-222-71",
+   "assessee": "TESTOWNER 09969F",
+   "deed_on": "2025-07-08",
+   "default_no": "19-001093",
+   "excess_proceeds": "$190,068.17",
+   "item": "031",
+   "minimum_bid": "$19,200.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$211,250.00"
+  },
+  {
+   "address": "2255 TEST ST",
+   "apn": "121-254-30",
+   "assessee": "TESTOWNER 6D5A68",
+   "deed_on": "2025-07-08",
+   "default_no": "17-001130",
+   "excess_proceeds": "$81,811.77",
+   "item": "035",
+   "minimum_bid": "$19,900.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$103,750.00"
+  },
+  {
+   "address": "5617 TEST ST",
+   "apn": "326-021-43",
+   "assessee": "TESTOWNER AF05C7 LLC",
+   "deed_on": "2025-07-08",
+   "default_no": "17-002335",
+   "excess_proceeds": "$259,238.50",
+   "item": "059",
+   "minimum_bid": "$16,000.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$277,250.00"
+  },
+  {
+   "address": "651 TEST ST",
+   "apn": "644-426-08",
+   "assessee": "TESTOWNER 2B42E8",
+   "deed_on": "2025-07-08",
+   "default_no": "19-004356",
+   "excess_proceeds": "$174,843.63",
+   "item": "080",
+   "minimum_bid": "$3,400.00",
+   "property_type": "UNIMPROVED",
+   "sale_price": "$180,250.00"
+  }
+ ],
+ "url": "https://www.octreasurer.gov/sites/ttc/files/2025-07/Tax%20Auction%20June%202025%20Results.pdf"
+}

@@ -751,6 +751,31 @@ def test_san_diego_tax_sale_reports_fixtures() -> None:
     assert {r["surplus_holder"] for t, r in out if t == "forced_sale"} == {"county"}
 
 
+def test_orange_lists_fixtures() -> None:
+    """Two panels side by side, APNs read with spaces; a results page with two-digit years."""
+    out = _fixture_rows("ca.orange.impending_power_to_sell")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and {r["doc_type"] for r in inst} == {"TAX_LIEN_STATE"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-07-01"}
+    assert all(r["principal_amount"] > 0 for r in inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert lots and all(re.fullmatch(r"06059-[0-9]{3}-[0-9]{3}-[0-9]{2}", lot) for lot in lots)
+    out = _fixture_rows("ca.orange.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 8 and {str(r["recorded_on"]) for r in inst} == {"2025-07-08"}
+    assert all(r["consideration"] > r["principal_amount"] > 0 for r in inst)
+
+
+def test_clark_excess_proceeds_fixture() -> None:
+    """A JSON list: the 0.00 rows are skipped, the former owner is the creditor."""
+    out = _fixture_rows("nv.clark.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 8 and {str(r["recorded_on"]) for r in inst} == {"2026-06-04"}
+    assert all(r["consideration"] > r["principal_amount"] > 0 for r in inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert all(re.fullmatch(r"32003-[0-9]{11}", lot) for lot in lots)
+
+
 def test_lander_excess_proceeds_fixture() -> None:
     """One deed-recorded date above the table; parcels with an excess of 0 are left out."""
     out = _fixture_rows("nv.lander.excess_proceeds")

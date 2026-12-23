@@ -68,6 +68,7 @@ sources:
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
+  ca.dir.labor_judgments: court_judgment         # CA Labor Commissioner, superior courts
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
   pa.dauphin.civil_judgments: court_judgment
   pa.lancaster.civil_judgments: court_judgment
@@ -466,6 +467,7 @@ sources:
   ca.sonoma.defaulted_tax: tax_delinquency
   ca.santa_cruz.delinquent_taxes: tax_delinquency
   ca.santa_cruz.impending_power_to_sell: tax_delinquency
+  ca.orange.impending_power_to_sell: tax_delinquency
   nv.nye.delinquent_taxes: tax_delinquency
   ca.shasta.defaulted_tax: tax_delinquency
   ca.shasta.tax_auction: tax_delinquency

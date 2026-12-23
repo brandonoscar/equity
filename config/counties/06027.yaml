@@ -1,0 +1,24 @@
+source_id: ca.inyo.parcels
+state: CA
+# Inyo County 'ParcelsAttributed' (the county's own ArcGIS server; 15,896 rows on 2026-12-23),
+# the layer of the 'GIS Data by Parcel Map' on www.inyocounty.us/services/gis-data-maps: APN,
+# zoning and location. NO OWNER NAMES, situs street, mailing address or values. Its value here
+# is a parcel row with a map point for the county's tax-auction list (ca.inyo.tax_auction),
+# which uses the same 10-digit APN. The ZIP code fields are areas, not addresses: not loaded.
+layer_url: https://gis.inyo.gov/server/rest/services/ParcelsAttributed/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "027"}
+fields:
+  parcel_id: APN           # '0010110600' (PIN '001-011-06' plus two digits)
+  zoning: zn_abbrv
+value_basis: "The layer has no owner, address, value or exemption fields; no assessment facts are emitted."
+terms:
+  url: https://gis.inyo.gov/gis/CountyofInyo_GISDisclaimer.pdf
+  summary: "County of Inyo GIS Department Disclaimer (linked from the GIS Data & Maps page): the county provides GIS data for your use 'as is', for illustration, not suitable for site-specific or financial decisions; no warranty and no liability. No license, resale, copying or automated-access restriction (read 2026-12-23). gis.inyo.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: []

@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "address": "391 TEST ST",
+   "amount": "$767.94",
+   "apn": "036 - 221 - 13",
+   "assessee": "TESTOWNER CEC7D1",
+   "item": "NO.1"
+  },
+  {
+   "address": "5736 TEST ST",
+   "amount": "$13,462.30",
+   "apn": "939 - 630 - 17",
+   "assessee": "TESTOWNER AFEEAE",
+   "item": "NO.2"
+  },
+  {
+   "address": "4275 TEST ST",
+   "amount": "$50,855.08",
+   "apn": "117 - 571 - 03",
+   "assessee": "TESTOWNER 8CF913",
+   "item": "NO.3"
+  },
+  {
+   "address": "1304 TEST ST",
+   "amount": "$68,700.04",
+   "apn": "530 - 651 - 06",
+   "assessee": "TESTOWNER D95461",
+   "item": "NO.4"
+  },
+  {
+   "address": "6054 TEST ST",
+   "amount": "$46,284.13",
+   "apn": "036 - 383 - 04",
+   "assessee": "TESTOWNER 02540B",
+   "item": "NO.8"
+  },
+  {
+   "address": "4109 TEST ST",
+   "amount": "$4,085.04",
+   "apn": "109 - 092 - 05",
+   "assessee": "TESTOWNER 5230DA",
+   "item": "NO.10"
+  },
+  {
+   "address": "5307 TEST ST",
+   "amount": "$39,252.20",
+   "apn": "934 - 310 - 30",
+   "assessee": "TESTOWNER 2C9B1C",
+   "item": "NO.14"
+  },
+  {
+   "address": "4099 TEST ST",
+   "amount": "$12,343.15",
+   "apn": "029 - 021 - 01",
+   "assessee": "TESTOWNER E95C3E",
+   "item": "NO.15"
+  }
+ ],
+ "url": "https://octreasurer.gov/sites/ttc/files/2026-09/PTS-List-Published-June2026.pdf"
+}

@@ -1,0 +1,41 @@
+source_id: ca.orange.impending_power_to_sell
+state: CA
+county_fips: "06059"   # Orange County
+# Orange County Treasurer-Tax Collector 'Notice of Impending Power to Sell Tax Defaulted
+# Property' (Rev. & Tax. Code 3361-3362; a one-page PDF set in two panels, dated May 26, 2026
+# and published June 1, 8 and 15): parcels in default since 2017-2021 that became subject to
+# the power to sell on July 1, 2026: item number, parcel number, last assessee, property
+# location and the amount to redeem by June 30, 2026. Item numbers skip parcels redeemed
+# before the notice; a redemption since is not marked. The year of default is a heading over
+# each group and is not read. Dated by the power to sell. Debt kind: tax_delinquency.
+# The county's 2024 and 2025 notices are also posted; only the current one is read. Its
+# three-year list (section 3371) had four parcels in 2026, as a scan: not read.
+api: pdf
+url: https://octreasurer.gov/sites/ttc/files/2026-09/PTS-List-Published-June2026.pdf
+header: (every line)
+pdf_columns:
+  names: [item, apn, assessee, address, amount]
+  cuts: [19, 47, 180, 312]
+  panels: [[17, 357], [357, 719]]
+  require: {item: '^NO\.[0-9]+$', apn: '^[0-9]{3} ?- ?[0-9]{3} ?- ?[0-9]{2}$', amount: '^\$[0-9,]+\.[0-9]{2}$'}
+listed_on: power_to_sell_on
+list_date: 2026-07-01
+date_field: power_to_sell_on
+uid: [apn, power_to_sell_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Orange County notice of impending power to sell tax-defaulted property
+amount: amount
+parties:
+  - {role: debtor, name: assessee, address: {line1: address, state_const: CA}}
+  - {role: creditor, const: Orange County Treasurer-Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, strip: " ", county_fips: "06059"}   # read as '098 - 381 - 02'
+extra_pii: [address]
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
+terms:
+  url: https://www.ocgov.com/contact-county/acceptable-use
+  summary: "County of Orange CA Acceptable Use policy, linked from the Treasurer-Tax Collector's footer: information on the website, unless otherwise indicated, is considered in the public domain and may be distributed or copied as permitted by law; no clause on automated access or scraping. The Treasurer's own disclaimer (octreasurer.gov/info-contact-us/disclaimer) covers liability and accuracy only. Free PDF, no login, CAPTCHA or fee. octreasurer.gov/robots.txt has one group (*) and does not bar /sites/ttc/files/ (read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

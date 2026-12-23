@@ -1,0 +1,27 @@
+source_id: ca.alpine.parcels
+state: CA
+# Alpine County 'AlpineCountyParcels_22_23_PublicUpdate' (the county's ArcGIS Online org;
+# 3,051 rows on 2026-12-23), the parcel layer of the map on the county's own Parcel Map page
+# (www.alpinecountyca.gov/646/Parcel-Map): APN, and situs street from the 2022-23
+# roll. NO OWNER NAMES, mailing address or values. SITUSCITY holds city and state in one text
+# ('Bear Valley CA'), so only the street line is loaded.
+# Not used: the org's 30-row CountyOfAlpineParcels, which has owner-name fields its public map
+# does not show.
+layer_url: https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/AlpineCountyParcels_22_23_PublicUpdate/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "003"}
+fields:
+  parcel_id: FULLAPN       # '001340021000'
+  situs_line1: Situs
+  situs_state: {const: CA}
+value_basis: "The layer has no owner, mailing, value or exemption fields; no assessment facts are emitted."
+terms:
+  url: https://www.alpinecountyca.gov/646/Parcel-Map
+  summary: "Alpine County CA public ArcGIS Online layer, linked from the county's Parcel Map page; free, no login, token or fee. The page, the web map and the layer items state no license, resale or use restriction, and the county's footer 'Copyright Notices' page has no terms text (read 2026-12-23). services1.arcgis.com/robots.txt does not bar the service path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: []

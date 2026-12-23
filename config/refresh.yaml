@@ -82,6 +82,11 @@ rules:
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
     every_hours: 168
     mode: append
+  # California Labor Commissioner judgments: a status changes in place with no date, so the
+  # whole search (one request per month since 2016) is read again weekly.
+  - match: [ca.dir.labor_judgments]
+    every_hours: 168
+    mode: rebuild
   # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
   # the last poll_days days (config/sources.yaml); a rebuild would download every week since
   # July 2015 again.
@@ -108,7 +113,8 @@ rules:
             nv.lincoln.excess_proceeds, nv.lander.excess_proceeds,
             nv.nye.delinquent_taxes, nv.nye.excess_proceeds,
             ca.san_luis_obispo.defaulted_tax, ca.inyo.tax_auction,
-            ca.san_diego.tax_deeds, ca.san_diego.excess_proceeds]
+            ca.san_diego.tax_deeds, ca.san_diego.excess_proceeds, nv.clark.excess_proceeds,
+            ca.orange.impending_power_to_sell, ca.orange.excess_proceeds]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
@@ -323,7 +329,7 @@ rules:
   # San Francisco roll is replaced once a year.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
             nj.treasury.sr1a,
-            fl.dor.nap, ca.alameda.latest_document, ca.sonoma.last_sale, ca.sonoma.prior_sale,
+            fl.dor.nap, ca.alameda.latest_document, ca.sonoma.last_sale, ca.sonoma.prior_sale, ca.mariposa.sales,
             ca.san_francisco.last_sale, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,

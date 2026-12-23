@@ -1,0 +1,38 @@
+source_id: ca.del_norte.parcels
+state: CA
+# Del Norte County 'Parcels_20240628' (the county's ArcGIS Online org; 16,184 rows on
+# 2026-12-23), the parcel layer of the 'Web GIS' map linked from the Assessor's page: assessment
+# number, mailing address, situs, land and structure values and the homeowners' exemption, as
+# of June 28, 2024 by the layer's name. NO OWNER NAMES. The county's own map pop-up shows
+# every field loaded here ("Owner's Address", "Situs Address", "Assessed Value").
+layer_url: https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Parcels_20240628/FeatureServer/0
+order_by: FID
+location: server_centroid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0
+county: {constant: "015"}
+fields:
+  parcel_id: Asmt          # '122030065000'
+  mail_line1: AddressStr
+  mail_city: AddressCit
+  mail_state: AddressSta
+  mail_zip: AddressZip
+  situs_line1: {join: [StreetNum, StreetDire, Street, StreetType]}   # 'NULL' and blank left out
+  situs_city: Community
+  situs_state: {const: CA}
+  situs_zip: Zip           # 0 = none
+  land_value: Land
+  bldg_value: Structure
+  assessed_value: TotalAsses   # = Land + Structure on the 2,000 rows checked
+  homestead: IsHomeowne    # 'Yes' / 'No'; 'NULL' on most rows
+  # TODO(Brandon): the layer states no roll year. 2024 is the year of the extract in its name
+  # (June 28, 2024); the values could still be those of the roll before (lien date 2023).
+  tax_year: {const: 2024}
+value_basis: "NO OWNER NAMES (the layer has no owner field). Land / Structure = the Assessor's land and structure values (Proposition 13 assessed values, not market value); TotalAsses is their sum. The layer states no roll year: tax_year is the extract's year, 2024."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6cc5170b26024abfb5ff48a23bb74983
+  summary: "Del Norte County CA public ArcGIS Online layer, shown in the county's Web GIS map, linked from the Assessor's page; free, no login, token or fee. The map item says the data 'is for public and private use' with no warranty; the parcel layer's own text adds only accuracy limits. No bar on copying or automated access (read 2026-12-23). services3.arcgis.com/robots.txt answers 403 with no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: []

@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "APN": "0010110600",
+   "OBJECTID": 1,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010110700",
+   "OBJECTID": 2,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010110800",
+   "OBJECTID": 3,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010110802",
+   "OBJECTID": 4,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010110803",
+   "OBJECTID": 5,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010111000",
+   "OBJECTID": 6,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010111100",
+   "OBJECTID": 7,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010111200",
+   "OBJECTID": 8,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010120200",
+   "OBJECTID": 9,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010120300",
+   "OBJECTID": 10,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010200100",
+   "OBJECTID": 11,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010200400",
+   "OBJECTID": 12,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201000",
+   "OBJECTID": 13,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201100",
+   "OBJECTID": 14,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201102",
+   "OBJECTID": 15,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201300",
+   "OBJECTID": 16,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201302",
+   "OBJECTID": 17,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201400",
+   "OBJECTID": 18,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201402",
+   "OBJECTID": 19,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201500",
+   "OBJECTID": 20,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010201600",
+   "OBJECTID": 21,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010300200",
+   "OBJECTID": 22,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010300400",
+   "OBJECTID": 23,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010300700",
+   "OBJECTID": 24,
+   "zn_abbrv": "COB"
+  },
+  {
+   "APN": "0010300702",
+   "OBJECTID": 25,
+   "zn_abbrv": "COB"
+  }
+ ],
+ "layer": "https://gis.inyo.gov/server/rest/services/ParcelsAttributed/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -118.4028068,
+    37.3674693
+   ]
+  },
+  {
+   "centroid": [
+    -118.402807,
+    37.3671945
+   ]
+  },
+  {
+   "centroid": [
+    -118.4037748,
+    37.3672206
+   ]
+  },
+  {
+   "centroid": [
+    -118.4026396,
+    37.3669079
+   ]
+  },
+  {
+   "centroid": [
+    -118.4027285,
+    37.3669084
+   ]
+  },
+  {
+   "centroid": [
+    -118.402644,
+    37.3679202
+   ]
+  },
+  {
+   "centroid": [
+    -118.4026441,
+    37.3677279
+   ]
+  },
+  {
+   "centroid": [
+    -118.4029416,
+    37.367803
+   ]
+  },
+  {
+   "centroid": [
+    -118.4009904,
+    37.3678672
+   ]
+  },
+  {
+   "centroid": [
+    -118.4017138,
+    37.3672617
+   ]
+  },
+  {
+   "centroid": [
+    -118.3957893,
+    37.3684406
+   ]
+  },
+  {
+   "centroid": [
+    -118.3962975,
+    37.3684409
+   ]
+  },
+  {
+   "centroid": [
+    -118.3996084,
+    37.3663019
+   ]
+  },
+  {
+   "centroid": [
+    -118.3982611,
+    37.3677686
+   ]
+  },
+  {
+   "centroid": [
+    -118.3971493,
+    37.3679546
+   ]
+  },
+  {
+   "centroid": [
+    -118.3957269,
+    37.3679178
+   ]
+  },
+  {
+   "centroid": [
+    -118.3956807,
+    37.3678723
+   ]
+  },
+  {
+   "centroid": [
+    -118.3957292,
+    37.3675876
+   ]
+  },
+  {
+   "centroid": [
+    -118.3956737,
+    37.3675239
+   ]
+  },
+  {
+   "centroid": [
+    -118.3977392,
+    37.3667936
+   ]
+  },
+  {
+   "centroid": [
+    -118.3986912,
+    37.3664886
+   ]
+  },
+  {
+   "centroid": [
+    -118.3942437,
+    37.366404
+   ]
+  },
+  {
+   "centroid": [
+    -118.3942467,
+    37.3669092
+   ]
+  },
+  {
+   "centroid": [
+    -118.3942505,
+    37.3673955
+   ]
+  },
+  {
+   "centroid": [
+    -118.3948856,
+    37.3674457
+   ]
+  }
+ ],
+ "where": "1=1"
+}

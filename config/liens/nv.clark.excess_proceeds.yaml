@@ -1,0 +1,34 @@
+source_id: nv.clark.excess_proceeds
+state: NV
+county_fips: "32003"   # Clark County (Las Vegas)
+# Clark County (NV) Treasurer 'Excess Proceeds Available' (the list behind the page is public
+# JSON, read whole in one request): parcels sold at the May 7, 2026 delinquent real property tax
+# auction, with the former owner, property location, winning bid, deed recording date (June 4,
+# 2026) and the excess proceeds. 63 parcels on 2026-12-23; the 13 with 0.00 excess are left out.
+# Claims are due within one year of the deed's recording (NRS 361.610). SURPLUS FUNDS: no doc
+# type holds money owed back to an owner, so each row is OTHER (amount = the excess,
+# consideration = the winning bid) and the former owner is the creditor. The buyer is not shown.
+api: listing
+parser: json
+rows_key: Data
+url: https://treasurer.clarkcountynv.gov/auction/Auction/ExcessProceeds_Read?page=1&pageSize=1000
+skip_rows: {ExcessProceedAmount: '^(0(\.0+)?|None)?$'}   # sold at the minimum: nothing held
+date_field: DeedRecordingDate
+uid: [ParcelNumber, TrusteeAuctionId]
+doc_type: OTHER
+doc_type_raw: Clark County tax auction excess proceeds
+amount: ExcessProceedAmount
+consideration: WinningBidAmount
+surplus: {sale_type: tax_deed, holder: county, winning_bid: WinningBidAmount}
+parties:
+  - {role: creditor, name: Owner}
+  - {role: debtor, const: Clark County Treasurer, person_names: false}
+parcel: {kind: pin, field: ParcelNumber, strip: "-", county_fips: "32003"}   # = nv.clark.parcels
+extra_pii: [PropertyLocation]
+append_polls: true   # the list follows the latest auction; earlier rows are kept
+terms:
+  url: https://www.clarkcountynv.gov/government/elected_officials/county_treasurer/excess-proceeds
+  summary: "Clark County NV Treasurer's public list of excess proceeds, linked from the county site; free, no login, token or CAPTCHA. Neither the list, the auction home page nor the county's Excess Proceeds page links terms of use, a license or a reuse limit (read 2026-12-23), so no terms could be read. treasurer.clarkcountynv.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
