@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1699). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1701). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -43,7 +43,7 @@ Cost model as the source rows state it: free (1699). Adapters never log in or pa
 | ND | 53 | 0 | 0 | 2 | — | parcels (1), other (1) |
 | NE | 93 | 73 | 98 | 4 | parcels (35), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
-| NJ | 21 | 16 | 27 | 7 | parcels (1), recorder (3), court (16), tax (7) | parcels (1), sales (1), liens (2), other (3) |
+| NJ | 21 | 16 | 29 | 7 | parcels (1), recorder (3), court (16), tax (9) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 10 | 30 | 0 | parcels (7), recorder (3), sales (6), court (2), tax (6), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
@@ -975,6 +975,7 @@ Cost model as the source rows state it: free (1699). Adapters never log in or pa
 | (state) | 34 | Other | `nj.treasury.agency_purchasing` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 34 | Other | `nj.treasury.unclaimed_owners` | bulk | free | by hand |  |  |  |  |  |
 | Atlantic County | 34001 | Court cases | `nj.atlantic.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Atlantic County | 34001 | Tax | `nj.atlantic_egg_harbor_township.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |
 | Atlantic County | 34001 | Tax | `nj.hammonton.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |
 | Atlantic County | 34001 | Tax | `nj.pleasantville.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |
 | Bergen County | 34003 | Court cases | `nj.bergen.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
@@ -985,6 +986,7 @@ Cost model as the source rows state it: free (1699). Adapters never log in or pa
 | Cumberland County | 34011 | Court cases | `nj.cumberland.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Cumberland County | 34011 | Tax | `nj.bridgeton.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |
 | Cumberland County | 34011 | Tax | `nj.millville.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |
+| Cumberland County | 34011 | Tax | `nj.vineland.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |
 | Essex County | 34013 | Court cases | `nj.essex.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Essex County | 34013 | Tax | `nj.east_orange.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |
 | Essex County | 34013 | Tax | `nj.irvington.municipal_tax_liens` | html | free | every 720 h, listing |  |  |  |  |  |

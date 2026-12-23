@@ -2729,6 +2729,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "nj.bridgeton.municipal_tax_liens",
                        "nj.east_orange.municipal_tax_liens",
                        "nj.hammonton.municipal_tax_liens",
+                       "nj.atlantic_egg_harbor_township.municipal_tax_liens",
+                       "nj.vineland.municipal_tax_liens",
                        "nj.irvington.municipal_tax_liens",
                        "nj.millville.municipal_tax_liens",
                        "nj.pleasantville.municipal_tax_liens"],

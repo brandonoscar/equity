@@ -706,6 +706,8 @@ sources:
   nj.bridgeton.municipal_tax_liens: tax_lien
   nj.east_orange.municipal_tax_liens: tax_lien
   nj.hammonton.municipal_tax_liens: tax_lien
+  nj.atlantic_egg_harbor_township.municipal_tax_liens: tax_lien
+  nj.vineland.municipal_tax_liens: tax_lien
   nj.irvington.municipal_tax_liens: tax_lien
   nj.millville.municipal_tax_liens: tax_lien
   nj.pleasantville.municipal_tax_liens: tax_lien
