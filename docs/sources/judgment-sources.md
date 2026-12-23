@@ -93,13 +93,13 @@ Verdict key:
 | MA | None. Trial Court publishes only aggregate eviction reports (PDF and Tableau) | — | NONE |
 | MI | None [UNVERIFIED] | — | NONE |
 | MN | None. Court bulk extracts and SOS lien bulk are both paid | — | NONE (paid) |
-| MS | None [UNVERIFIED] | — | NONE |
+| MS | None found free (checked 2026-12-23): judgment rolls are kept by each circuit clerk. The Harrison and Jones county sites answer 403, Hinds disallows its search in robots.txt, and Tippah, Lowndes and DeSoto are described as subscriptions (third-party listings; not opened) | — | NONE |
 | MO | None (Case.net search) | — | NONE |
 | MT | None [UNVERIFIED] | — | NONE |
 | NE | None [UNVERIFIED] | — | NONE |
 | NV | None [UNVERIFIED] | — | NONE |
 | NH | None [UNVERIFIED] | — | NONE |
-| NJ | None free. Civil Judgment and Order Docket bulk reports are sold | — | NONE (paid) |
+| NJ | None free. The public judgment search sits behind a bot challenge (checked 2026-12-23). Civil Judgment and Order Docket bulk reports are sold | — | NONE (paid) |
 | NM | None. Bulk download is prohibited by Supreme Court Orders 10-8500 and 13-8500 | — | NONE |
 | NY | data.ny.gov tax and child-support warrants; data.cityofnewyork.us OATH docketed judgments, Evictions, HPD Housing Litigations (ACRIS already loaded) | Statewide (warrants), NYC | **FREE-BULK** |
 | NY | **Westchester County Clerk** judgment docket (`ny.westchester.civil_judgments`, built 2026-12-23): Westchester Records Online, Legal Records search, no account. Every civil money judgment docketed since at least 2016 and every transcript from another court, by file date, with both sides' names and addresses, amount and satisfactions; four full sample days from 2016 to 2022 kept 33, 45, 3 and 18. Criminal fines, Family Court and state tax warrants are left out | Westchester County (about 1 million people) | **FREE-BULK (built)** |
@@ -107,12 +107,14 @@ Verdict key:
 | NY | Rockland County Clerk (checked 2026-12-23): the site refuses automated visitors (403). Monroe County needs a registration | — | NONE |
 | NY | County clerks on **SearchIQS** (Oneida, Saratoga, Chautauqua and others; checked 2026-12-23): robots.txt disallows us. Erie and Dutchess clerks are already loaded as recorder indexes (`ny.erie.clerk_index`, `ny.dutchess.clerk_index`) | — | NONE (robots) |
 | NC | None free. NCAOC extracts are paid and need a $5,000 bond | — | NONE (paid) |
+| ND | Statewide public search (`publicsearch.ndcourts.gov`, Odyssey Public Access with a Judgments Search; checked 2026-12-23): no login, but the search form has a CAPTCHA, and Administrative Rule 41 sends bulk requests to the state court administrator (the paid file below). No search was run | Statewide | NONE |
 | ND | Court System bulk data (checked 2026-12-23): weekly CSVs of every public case since the early 1990s. The civil file has creditor, debtor, judgment amount, current amount due, interest rate, docketed, renewed, satisfied, vacated and bankruptcy dates, and addresses. $4,200 a year, a signed agreement and a $1M/$2M insurance certificate; no bulk resale and no "commercial solicitation of individuals" ([information](https://www.ndcourts.gov/Media/Default/court-administration/information-technology/bulk-data/Bulk%20Data%20-%20Information.pdf)) | Statewide | PAID (best value seen) |
 | OH | Franklin County Municipal Court eviction CSVs (nightly) | Franklin County Municipal Court | PARTIAL (evictions) |
 | OH | **Thirteen courts on CaseLook v3** (`oh.sandusky.judgment_liens`, `oh.crawford.judgment_liens`, `oh.{sandusky,noble}.county_civil_judgments`, `oh.{perrysburg,coshocton,rocky_river,cambridge,lebanon,gallipolis,hillsboro,portsmouth,south_euclid}.municipal_civil_judgments`; `src/equity/adapters/caselook.py`, built 2026-12-23): no account, search by filing day. The two Common Pleas courts give certificates of judgment (liens on land in the county), the others civil and small-claims judgments, with both sides' names and addresses, amount, interest and satisfaction. On the days sampled: Rocky River 10-23 rows a day (two or more rows per case), Perrysburg 2-8, Sandusky certificates 0-27 rows | Sandusky, Crawford, Noble counties; Perrysburg, Coshocton, Rocky River, Cambridge, Lebanon, Gallipolis, Hillsboro, Portsmouth, South Euclid | **FREE-BULK** (by day) |
 | OH | **Butler County Area Courts 1-3** on the older CaseLook (`oh.butler_area{1,2,3}.county_civil_judgments`; `src/equity/adapters/caselook_forms.py`, built 2026-12-23): no account or CAPTCHA, search by filing day. Civil and small-claims judgments with both sides' names and addresses, amount to the cent, interest and satisfaction. On the days sampled: 1-5 civil cases a day per court. The list also names criminal and traffic cases; those are never opened or kept | Butler County (part-time county courts) | **FREE-BULK** (by day) |
 | OH | Hardin (hCaptcha), Fayette, Monroe, Trumbull Central, Fairfield Municipal and Bryan (CAPTCHA) on CaseLook; checked 2026-12-23 | — | NONE (CAPTCHA) |
 | OH | Hancock County and Washington County (`/eservices/ui/`, a newer court portal; checked 2026-12-23): the public search asks for a reCAPTCHA | — | NONE |
+| OH | Montgomery County (`pro.mcohio.org`) and Cuyahoga County (`cpdocket.cp.cuyahogacounty.gov`): CAPTCHA; Franklin County (`fcdcfcjs.co.franklin.oh.us`): robots.txt answers 403. All three say the site is not a source for bulk downloads; checked 2026-12-23 | — | NONE |
 | OH | Shelby County (`search.shelbyco.net`: robots.txt disallows all) and Guernsey County (403), both with judgment liens; checked 2026-12-23 | — | NONE |
 | OH | Dayton Municipal Court (`clerkofcourt.daytonohio.gov/PA`, checked 2026-12-23): civil search by date, but the terms ban data mining and automated scraping | Dayton | NONE (terms) |
 | OH | Toledo Municipal (terms ban robots and data mining), Cleveland and Akron Municipal (Tyler cloud portals answer 403), Canton Municipal (CAPTCHA); checked 2026-12-23 | — | NONE |
@@ -126,6 +128,7 @@ Verdict key:
 | PA | County prothonotaries on **CountySuite** (`countysuite.py`; one county per `config/courts_state/pa.<county>.civil_judgments.yaml`): judgments, district justice transcripts, tax and municipal liens by case opening day, with parties, amounts and dispositions. Butler, Dauphin, Lancaster, York; added 2026-12-23: **Indiana**, **Lycoming** (public case search) and **Centre**, **Lebanon** (the vendor's older civil portal). Criminal costs (clerk of courts, probation) and domestic relations are left out | 8 counties | **BUILT** |
 | PA | Delaware County (`delcopublicaccess.co.delaware.pa.us`, checked 2026-12-23): a public JSON API with a judgments tab. The API host answers robots.txt with HTTP 500 ("No endpoint GET /robots.txt"), which the adapter rules read as a disallow; not called | Delaware County | HOLD (owner) |
 | PA | Erie County (`courtpro.eriecountypa.gov`, checked 2026-12-23): anonymous search by day, robots.txt 404; the case page names the parties, type, date and status, but no amount before 2026 (0 of 10 cases sampled from 2018-2025) | Erie County | PARKED (no amounts) |
+| PA | Philadelphia Common Pleas civil dockets (`fjdefile.phila.gov`, checked 2026-12-23): CAPTCHA, and the disclaimer bars commercial use | — | NONE |
 | RI | None. The statewide portal answers 403 (checked 2026-12-23) | — | NONE |
 | SC | None. sccourts.org robots.txt disallows the case search (checked 2026-12-23) | — | NONE |
 | SD | None free. The UJS Civil Judgment Query (`ujsjudgmentquery.sd.gov`, statewide, by name and date) is pay as you go behind a login (checked 2026-12-23) | — | NONE (paid) |
