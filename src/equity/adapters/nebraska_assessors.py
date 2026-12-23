@@ -5,7 +5,8 @@
     POST <url>/results.aspx?<token>        the next pages of 20 parcels (__doPostBack)
 
 The answer says how many parcels it found. Every page runs the whole search again, so a long
-answer is slow to read, and one over MAX_FOUND is asked again as smaller ones.
+answer is slow to read, and one over MAX_FOUND is asked again as smaller ones. Where the smaller
+ones miss too much, the long one is read after all.
 
 Each county writes people its own way (`names` in the config, STYLES): 'LAST, FIRST',
 'LAST,FIRST', 'LAST/FIRST', 'LAST/ FIRST' or 'LAST FIRST'. What stands between the names, with each
@@ -53,6 +54,8 @@ WORDS = ("LLC", "INC", "STATE", "TRUST", "COMPANY", "COUNTY", "ENERGY", "L P", "
 STYLES = (", ", ",", "/", "/ ", " ")  # what stands between a person's last and first name
 PAGE = 20
 MAX_FOUND = 400  # parcels in an answer read page by page
+MAX_WORD = 1500  # the same for a company word or a slice cut twice: their parts miss too much
+MAX_PAGED = 4000  # the same where the parts of an answer do not hold it all
 MAX_DEPTH = 6  # characters added to a slice before it is given up
 MAX_LOST = 0.03  # share of a cut slice its parts may miss
 # No '&': the site cuts a search there (', D&' finds what ', D' does, '& LLC' an error page).
@@ -198,13 +201,17 @@ class _County:
             url = f"{self.base}/{html.unescape(action[1])}"
             page = self._page(self.client.post_form(url, fields), f"page {number}")
 
-    def slice(self, term: str, limit: int, depth: int = 0) -> dict[str, dict[str, str]]:
+    def search(self, term: str) -> str:
         fields = {**self.form, "txtName": term, "btnSubmit3": "Search"}
-        page = self._page(self.client.post_form(self.url, fields), f"search {term!r}")
+        return self._page(self.client.post_form(self.url, fields), f"search {term!r}")
+
+    def slice(self, term: str, limit: int, depth: int = 0) -> dict[str, dict[str, str]]:
+        page = self.search(term)
         total, _ = result_rows(page, self.cities, self.style)
         if total == 0:
             return {}
-        if total <= MAX_FOUND or limit < total:
+        most_read = MAX_WORD if term in WORDS or depth > 1 else MAX_FOUND
+        if total <= most_read or limit < total:
             return self.pages(page, total, limit)
         if depth == MAX_DEPTH:
             raise AssessorSearchError(f"{term!r} still finds {total} parcels")
@@ -216,6 +223,8 @@ class _County:
             lost = max(0, total - len(out))
             if lost <= most:
                 break
+        if lost > most and total <= MAX_PAGED:
+            return self.pages(self.search(term), total, limit)  # its pages, not the last part's
         if lost > most:
             raise AssessorSearchError(f"the parts of {term!r} hold {len(out)} of {total} parcels")
         self.hidden += lost if depth == 0 else 0

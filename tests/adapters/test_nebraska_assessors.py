@@ -105,8 +105,13 @@ def test_a_long_answer_is_split_and_its_missing_parcels_counted() -> None:
     assert site.asked[:2] == [", J", ", JA"]
 
 
-def test_parts_that_miss_too_much_are_refused() -> None:
+def test_a_long_answer_whose_parts_miss_too_much_is_read_page_by_page(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     odd = [(f"9{i:09d}", "TESTOWNER], J<br />1 TEST ST") for i in range(100)]
+    rows, hidden = _read(Site([*_people(390), *odd]), ", J")
+    assert (len(rows), hidden) == (490, 0)
+    monkeypatch.setattr("equity.adapters.nebraska_assessors.MAX_PAGED", 489)
     with pytest.raises(AssessorSearchError, match="hold 390 of 490 parcels"):
         _read(Site([*_people(390), *odd]), ", J")
 
