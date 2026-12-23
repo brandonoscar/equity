@@ -1,0 +1,31 @@
+source_id: md.allegany.tax_liens_2026
+state: MD
+county_fips: "24001"   # Allegany County
+# Allegany County (MD) Finance Office, 2026 tax lien sale: liens nobody bought at the sale and the
+# county still offers, as of 12/18/2026: 50 liens, $254,784.37 (our sum: no total is printed). Each
+# row has the tax account, owner, assessment, legal description and opening bid (the taxes and
+# charges due: the amount loaded). Unpaid Maryland property taxes are a lien on the property, sold
+# at the county's tax sale (MD Tax-Property 14-804, 14-808), as in md.washington.tax_sale_2026.
+api: xlsx
+url: https://gov.allconet.org/DocumentCenter/View/10955
+header_row: 1
+as_of: {field: list_as_of, after: "Properties as of"}
+date_field: list_as_of
+positive_amount: true
+single_partition: true
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Allegany County 2026 tax lien held by the county
+amount: open_bid
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Allegany County Office of Finance, person_names: false}
+# '01-008153' -> the SDAT account id md.statewide.parcels keys (county 01, district, account).
+parcel: {kind: pin, field: parcel, county_fips: "24001", rewrite: {pattern: '^([0-9]{2})-?([0-9]{6})$', replace: '01\1\2'}}
+extra_pii: [legal_1, legal_2, legal_3]
+terms:
+  url: https://gov.allconet.org/124/Privacy-Policy
+  summary: "Allegany County MD 2026 tax liens available, free spreadsheet linked from the county's tax sale page, no login, CAPTCHA or fee; robots.txt allows the path. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining or bulk copying."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
