@@ -494,6 +494,7 @@ sources:
   oh.medina.delinquent_taxes: tax_delinquency
   oh.summit.delinquent_taxes: tax_delinquency
   oh.stark.delinquent_taxes: tax_delinquency
+  oh.trumbull.delinquent_taxes: tax_delinquency
   oh.belmont.delinquent_taxes: tax_delinquency
   oh.brown.delinquent_taxes: tax_delinquency
   oh.carroll.delinquent_taxes: tax_delinquency

@@ -5,6 +5,7 @@ county_fips: "39013"
 # on the delinquent land list (ORC 5721.03) with owner and amount owed. Checked 2026-12-23:
 # 2,849 parcels for tax year 2025, $18.60M. A parcel is printed once per taxing subdivision it
 # lies in, each time with the same whole amount: one lien per parcel and tax year.
+# 491 of the 2,849 are on parcel numbers the Auditor has retired, so they link to no current parcel.
 # Delinquent taxes are a lien on the parcel (ORC 5721.10); the file has no date per row, so the
 # date is the day the list was read. Debt kind: tax_delinquency.
 api: xml

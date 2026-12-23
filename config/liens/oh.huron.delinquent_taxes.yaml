@@ -8,6 +8,7 @@ county_fips: "39077"
 # The file also carries the 2023 and 2024 lists (latest_only drops them): checked against the
 # extract's own tax table, most parcels only on an older list owe nothing now, while the
 # amounts on the 2025 list equal today's delinquent balance.
+# 79 of the 483 are on parcel numbers the Auditor has retired, so they link to no current parcel.
 # Delinquent taxes are a lien on the parcel (ORC 5721.10); the file has no date per row, so the
 # date is the day the list was read. Debt kind: tax_delinquency.
 api: xml

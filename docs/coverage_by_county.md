@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1585). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1620). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | NM | 33 | 7 | 8 | 1 | parcels (6), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 28 | 90 | 3 | parcels (20), recorder (4), sales (15), court (10), tax (18), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 40 | 125 | 3 | parcels (33), recorder (4), sales (15), court (10), tax (31), liens (3), other (29) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 22 | 66 | 6 | parcels (16), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -1096,12 +1096,22 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | Allen County | 39003 | Court cases | `oh.allen.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Allen County | 39003 | Court cases | `oh.allen.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Auglaize County | 39011 | Court cases | `oh.auglaize.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
+| Belmont County | 39013 | Parcels / owners | `oh.belmont.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Belmont County | 39013 | Tax | `oh.belmont.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Belmont County | 39013 | Other | `oh.belmont.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Brown County | 39015 | Parcels / owners | `oh.brown.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Brown County | 39015 | Tax | `oh.brown.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Carroll County | 39019 | Parcels / owners | `oh.carroll.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Carroll County | 39019 | Tax | `oh.carroll.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Clermont County | 39025 | Parcels / owners | `oh.clermont.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Clermont County | 39025 | Sales / transfers | `oh.clermont.property_sales` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Clermont County | 39025 | Tax | `oh.clermont.delinquent_utility_assessments` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | Clermont County | 39025 | Tax | `oh.clermont.special_assessments` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | Clermont County | 39025 | Tax | `oh.clermont.tax_delinquent` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Clermont County | 39025 | Other | `oh.clermont.bor_appeals` | api | free | every 720 h, rebuild |  |  |  |  |  |
+| Clinton County | 39027 | Parcels / owners | `oh.clinton.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Clinton County | 39027 | Tax | `oh.clinton.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Clinton County | 39027 | Other | `oh.clinton.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Crawford County | 39033 | Recorder index | `oh.crawford.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Crawford County | 39033 | Court cases | `oh.crawford.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Cuyahoga County | 39035 | Parcels / owners | `oh.cuyahoga.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1119,8 +1129,13 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | Cuyahoga County | 39035 | Other | `oh.cleveland.land_bank` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Cuyahoga County | 39035 | Other | `oh.cleveland.rental_registrations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Delaware County | 39041 | Parcels / owners | `oh.delaware.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Erie County | 39043 | Parcels / owners | `oh.erie.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Erie County | 39043 | Tax | `oh.erie.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Erie County | 39043 | Other | `oh.erie.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Fairfield County | 39045 | Parcels / owners | `oh.fairfield.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfield County | 39045 | Sales / transfers | `oh.fairfield.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Fayette County | 39047 | Parcels / owners | `oh.fayette.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Fayette County | 39047 | Tax | `oh.fayette.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Parcels / owners | `oh.franklin.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Franklin County | 39049 | Sales / transfers | `oh.franklin.transfers_010` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Sales / transfers | `oh.franklin.transfers_020_277` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1131,6 +1146,7 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | Franklin County | 39049 | Other | `oh.columbus.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.auditor_permits` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Other | `oh.franklin.rental_contacts` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Geauga County | 39055 | Parcels / owners | `oh.geauga.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Geauga County | 39055 | Tax | `oh.geauga.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Greene County | 39057 | Parcels / owners | `oh.greene.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Greene County | 39057 | Sales / transfers | `oh.greene.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1145,13 +1161,25 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | Hamilton County | 39061 | Other | `oh.cincinnati.vendor_payments` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | Holmes County | 39075 | Parcels / owners | `oh.holmes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Holmes County | 39075 | Sales / transfers | `oh.holmes.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Holmes County | 39075 | Tax | `oh.holmes.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Holmes County | 39075 | Other | `oh.holmes.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Huron County | 39077 | Parcels / owners | `oh.huron.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Huron County | 39077 | Tax | `oh.huron.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Huron County | 39077 | Other | `oh.huron.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Knox County | 39083 | Parcels / owners | `oh.knox.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Knox County | 39083 | Tax | `oh.knox.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Knox County | 39083 | Other | `oh.knox.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lake County | 39085 | Parcels / owners | `oh.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Licking County | 39089 | Parcels / owners | `oh.licking.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Logan County | 39091 | Parcels / owners | `oh.logan.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Logan County | 39091 | Tax | `oh.logan.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Logan County | 39091 | Other | `oh.logan.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lorain County | 39093 | Parcels / owners | `oh.lorain.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lorain County | 39093 | Sales / transfers | `oh.lorain.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Lorain County | 39093 | Court cases | `oh.lorain.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Lorain County | 39093 | Tax | `oh.lorain.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Lorain County | 39093 | Tax | `oh.lorain.forfeited_land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Lorain County | 39093 | Other | `oh.lorain.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lucas County | 39095 | Parcels / owners | `oh.lucas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lucas County | 39095 | Tax | `oh.lucas.forfeited_land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Lucas County | 39095 | Other | `oh.lucas.land_bank` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1161,13 +1189,20 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | Mahoning County | 39099 | Other | `oh.mahoning.land_bank` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Mahoning County | 39099 | Other | `oh.youngstown.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
 | Medina County | 39103 | Parcels / owners | `oh.medina.parcels` | bulk | free | by hand |  |  |  |  |  |
-| Medina County | 39103 | Sales / transfers | `oh.medina.transfers` | bulk | free | by hand |  |  |  |  |  |
+| Medina County | 39103 | Sales / transfers | `oh.medina.transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Medina County | 39103 | Court cases | `oh.medina.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Medina County | 39103 | Tax | `oh.medina.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Meigs County | 39105 | Recorder index | `oh.meigs.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Meigs County | 39105 | Court cases | `oh.meigs.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
+| Morgan County | 39115 | Parcels / owners | `oh.morgan.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Morgan County | 39115 | Tax | `oh.morgan.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Noble County | 39121 | Recorder index | `oh.noble.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Ottawa County | 39123 | Parcels / owners | `oh.ottawa.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Ottawa County | 39123 | Tax | `oh.ottawa.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Ottawa County | 39123 | Other | `oh.ottawa.auditor_transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Pickaway County | 39129 | Parcels / owners | `oh.pickaway.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Shelby County | 39149 | Parcels / owners | `oh.shelby.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Shelby County | 39149 | Tax | `oh.shelby.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Stark County | 39151 | Parcels / owners | `oh.stark.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Stark County | 39151 | Sales / transfers | `oh.stark.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Stark County | 39151 | Court cases | `oh.stark.civil_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -1176,7 +1211,7 @@ Cost model as the source rows state it: free (1585). Adapters never log in or pa
 | Summit County | 39153 | Parcels / owners | `oh.summit.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Summit County | 39153 | Tax | `oh.summit.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Trumbull County | 39155 | Parcels / owners | `oh.trumbull.parcels` | bulk | free | by hand |  |  |  |  |  |
-| Trumbull County | 39155 | Sales / transfers | `oh.trumbull.transfers` | bulk | free | by hand |  |  |  |  |  |
+| Trumbull County | 39155 | Sales / transfers | `oh.trumbull.transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Trumbull County | 39155 | Tax | `oh.trumbull.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Tuscarawas County | 39157 | Parcels / owners | `oh.tuscarawas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tuscarawas County | 39157 | Sales / transfers | `oh.tuscarawas.last_sale` | arcgis | free | by hand |  |  |  |  |  |
