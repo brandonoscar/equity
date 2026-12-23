@@ -144,6 +144,7 @@ rules:
             sc.horry.delinquent_tax_sale, ms.harrison.tax_sale_2026,
             mo.st_louis_county.post_third_sale, mo.saline.tax_sale, mo.pettis.tax_sale,
             mo.butler.tax_sale, mo.macon.tax_sale, nd.eddy.tax_foreclosure,
+            nd.minot.special_assessments,
             mi.genesee.land_bank, mo.kansas_city.land_bank,
             il.chicago.city_owned_land, wa.seattle.city_properties, fl.lee.surplus_lands,
             ca.los_angeles.defaulted_tax,

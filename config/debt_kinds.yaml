@@ -581,6 +581,7 @@ sources:
   mo.pettis.tax_sale: tax_delinquency
   mo.saline.tax_sale: tax_delinquency
   nd.eddy.tax_foreclosure: tax_delinquency
+  nd.minot.special_assessments: special_assessment
   la.ebr.adjudicated_parcels: tax_delinquency
   la.shreveport.adjudicated_property: tax_delinquency
   nj.atlantic.sheriff_sales: foreclosure

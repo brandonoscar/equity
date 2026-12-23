@@ -802,3 +802,13 @@ def test_a_sale_list_status_map_latest_date_and_disagreement(tmp_path: Path) -> 
         load_lien_config(
             _cfg(tmp_path, forced_sale=sale, surplus={"sale_type": "tax_deed", "holder": "county"})
         )
+
+
+def test_minot_nd_special_assessments_are_unbilled_balances_on_the_county_pin() -> None:
+    out = _fixture_rows("nd.minot.special_assessments")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and {r["doc_type"] for r in inst} == {"STATUTORY_LIEN"}
+    assert all(r["principal_amount"] for r in inst)
+    pins = [r["parcel_uid"] for t, r in out if t == "instrument_parcel"]
+    assert len(pins) == len(inst) and all(p.startswith("38101-MI") and "." not in p for p in pins)
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"creditor"}

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1594). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1595). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -40,7 +40,7 @@ Cost model as the source rows state it: free (1594). Adapters never log in or pa
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
-| ND | 53 | 2 | 2 | 2 | sales (1), tax (1) | parcels (1), other (1) |
+| ND | 53 | 3 | 3 | 2 | sales (1), tax (2) | parcels (1), other (1) |
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
@@ -837,6 +837,7 @@ Cost model as the source rows state it: free (1594). Adapters never log in or pa
 | (state) | 38 | Other | `nd.dmr.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Cass County | 38017 | Sales / transfers | `nd.cass.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Eddy County | 38027 | Tax | `nd.eddy.tax_foreclosure` | html | free | every 24 h, listing |  |  |  |  |  |
+| Ward County | 38101 | Tax | `nd.minot.special_assessments` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
 ## NE
 
