@@ -259,7 +259,8 @@ Config keys:
                          '02-24227' as '224227' does), suffix (optional text appended, e.g.
                          '-000': NC OneMap's parno is the county PIN plus a sub-number),
                          rewrite (optional {pattern, replace}: a regex substitution on the id,
-                         e.g. a list that prints '6835-96-8778.000' for the layer's '.00'),
+                         e.g. a list that prints '6835-96-8778.000' for the layer's '.00';
+                         or a list of them, applied in order),
                          match (optional regex: after strip and zfill, an id that does not
                          match it whole names no lot, e.g. a field that mixes the roll's
                          property ids with another numbering)}
@@ -1843,8 +1844,10 @@ class LienAdapter(Adapter):
             if pin and spec.get("suffix"):  # a PIN the owner layer keys with a suffix ('-000')
                 pin = pin + str(spec["suffix"])
             if pin and spec.get("rewrite"):  # {pattern, replace}: re.sub, applied once
-                rw = spec["rewrite"]
-                pin = re.sub(str(rw["pattern"]), str(rw["replace"]), pin, count=1) or None
+                steps = spec["rewrite"]  # or a list of them, each on what the one before gave
+                for rw in [steps] if isinstance(steps, Mapping) else steps:
+                    pin = re.sub(str(rw["pattern"]), str(rw["replace"]), pin or "", count=1)
+                pin = pin or None
             if pin is None or not pin.strip("0-. "):  # blank or a zeros placeholder
                 return None, None
                 return None, None

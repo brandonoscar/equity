@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1600). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1604). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,14 +47,14 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 38 | 114 | 3 | parcels (18), recorder (4), sales (13), court (12), tax (44), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 39 | 117 | 3 | parcels (18), recorder (4), sales (13), court (14), tax (45), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
-| TN | 95 | 8 | 20 | 2 | parcels (5), recorder (1), sales (4), tax (5), other (5) | parcels (2) |
+| TN | 95 | 9 | 21 | 2 | parcels (5), recorder (1), sales (4), tax (6), other (5) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
@@ -1124,6 +1124,7 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 | Erie County | 39043 | Tax | `oh.erie.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Fairfield County | 39045 | Parcels / owners | `oh.fairfield.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Fairfield County | 39045 | Sales / transfers | `oh.fairfield.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Fairfield County | 39045 | Tax | `oh.fairfield.tax_sale_excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Fayette County | 39047 | Tax | `oh.fayette.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Fayette County | 39047 | Tax | `oh.fayette.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Franklin County | 39049 | Parcels / owners | `oh.franklin.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1174,6 +1175,7 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 | Mahoning County | 39099 | Tax | `oh.mahoning.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Mahoning County | 39099 | Other | `oh.mahoning.land_bank` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Mahoning County | 39099 | Other | `oh.youngstown.code_violations` | arcgis | free | every 168 h, append |  |  |  |  |  |
+| Marion County | 39101 | Court cases | `oh.marion.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Medina County | 39103 | Court cases | `oh.medina.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Medina County | 39103 | Tax | `oh.medina.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Meigs County | 39105 | Recorder index | `oh.meigs.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1197,6 +1199,7 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 | Tuscarawas County | 39157 | Parcels / owners | `oh.tuscarawas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tuscarawas County | 39157 | Sales / transfers | `oh.tuscarawas.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Union County | 39159 | Parcels / owners | `oh.union.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Union County | 39159 | Court cases | `oh.union.sheriff_sales` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 39167 | Court cases | `oh.washington.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Wayne County | 39169 | Parcels / owners | `oh.wayne.parcels` | arcgis | free | by hand |  |  |  |  |  |
 
@@ -1401,6 +1404,7 @@ Cost model as the source rows state it: free (1600). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 47 | Parcels / owners | `tn.owners.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 47 | Parcels / owners | `tn.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cumberland County | 47035 | Tax | `tn.cumberland.delinquent_tax_properties` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Davidson County | 47037 | Parcels / owners | `tn.davidson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Davidson County | 47037 | Sales / transfers | `tn.davidson.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Davidson County | 47037 | Other | `tn.nashville.building_permits` | arcgis | free | by hand |  |  |  |  |  |

@@ -1,0 +1,33 @@
+{
+ "rows": [
+  {
+   "address": "3473 TEST ST",
+   "appraised": "",
+   "case_number": "2025-CV-0050",
+   "defendant": "TESTOWNER EFDE02",
+   "opening_bid": "$136,667.00",
+   "parcel": "",
+   "plaintiff": "TESTOWNER EC50AA LLC",
+   "price": "",
+   "result": "SOLD TO 3RD PARTY",
+   "sale_date": "2025-11-12",
+   "second_parcel": "",
+   "whole": "SOLD"
+  },
+  {
+   "address": "9052 TEST ST",
+   "appraised": "",
+   "case_number": "2025-CV-0041",
+   "defendant": "TESTOWNER 88734F",
+   "opening_bid": "$43,334.00",
+   "parcel": "",
+   "plaintiff": "TESTOWNER 349855",
+   "price": "",
+   "result": "SOLD BACK TO PLAINTIFF",
+   "sale_date": "2025-11-12",
+   "second_parcel": "",
+   "whole": "SOLD"
+  }
+ ],
+ "url": "https://www.unioncountyohio.gov/media/Sheriff/Sheriff%20sale%20Web%20page%20listing/2025/November%2012,%202025%20Sheriff%20Sales%20%20UPDATED.pdf"
+}

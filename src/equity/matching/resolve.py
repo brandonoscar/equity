@@ -2583,6 +2583,7 @@ STATES: dict[str, dict[str, Any]] = {
     # Ohio's statewide Name field is a placeholder: county layers carry the owner names.
     "OH-COUNTIES": {"debtors": ["oh.lorain.sheriff_sales", "oh.medina.sheriff_sales",
                                 "oh.clermont.sheriff_sale_results", "oh.harrison.sheriff_sales",
+                                "oh.marion.sheriff_sales", "oh.union.sheriff_sales",
                                 "oh.allen.sheriff_sales",
                                 "oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",
                                 "oh.franklin.tax_lien_sale", "oh.franklin.delinquent_taxes",

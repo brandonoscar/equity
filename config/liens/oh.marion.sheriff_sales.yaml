@@ -1,0 +1,65 @@
+source_id: oh.marion.sheriff_sales
+state: OH
+county_fips: "39101"   # Marion County OH
+# Marion County OH Sheriff's Office sale lists (one PDF per sale day, posted from about two
+# months before): each property set for a mortgage foreclosure or tax sale: defendant, common pleas
+# case number, address, parcel number(s), appraised value, minimum bid and deposit. One
+# EXECUTION per case and sale day, dated by the sale day in the list's title, the defendant as
+# debtor at the property; the plaintiff is not printed. Each is also a scheduled forced_sale:
+# the lists carry no result, and an unsold property is offered again two weeks later. The
+# mobile home lists (writs on a title, no parcel) are not read. Lists stay up a few weeks
+# after the sale, so each poll adds rows. Parcel = oh.marion.parcels' id ('12-108190.0900' ->
+# '121081900900'). Debt kind: foreclosure.
+api: pdf
+url: https://co.marion.oh.us/elected_offices/sheriff/sheriff_sales/index.php
+link_from:
+  page: https://co.marion.oh.us/elected_offices/sheriff/sheriff_sales/index.php
+  pattern: '(?i)/(?:Sheriff(?:%20|\s)Sale(?:%20|\s)|[^/]*Mortgage(?:%20|\s)Foreclosures)[^/]*\.pdf'
+  all: true
+append_polls: true
+header: DEFENDANT
+pdf_blocks:
+  start: '20\d\d\s+[A-Z]{2}\s+\d{4}'
+  regions:
+    owner: [0, 190]
+    case: [190, 255]
+    place: [255, 452]
+    parcels: [452, 530]
+    appraised: [530, 600]
+    minimum: [600, 700]
+  fields:
+    case_number: {region: case, pattern: '(20\d\d\s+[A-Z]{2}\s+\d{4})'}
+    defendant: {region: owner, pattern: '^\s*(.+?)\s*\**(?:\s+(?:IF THIS|IF THESE|2ND|\*\*).*)?$'}
+    address: {region: place, pattern: '^\s*(.+?)\s*(?:\*\*.*)?$'}
+    parcel: {region: parcels, pattern: '^\s*(?:\d\d-\d{6}\.\d{4}\D+){0}(\d\d-\d{6}\.\d{4})'}
+    parcel_2: {region: parcels, pattern: '^\s*(?:\d\d-\d{6}\.\d{4}\D+){1}(\d\d-\d{6}\.\d{4})'}
+    parcel_3: {region: parcels, pattern: '^\s*(?:\d\d-\d{6}\.\d{4}\D+){2}(\d\d-\d{6}\.\d{4})'}
+    parcel_4: {region: parcels, pattern: '^\s*(?:\d\d-\d{6}\.\d{4}\D+){3}(\d\d-\d{6}\.\d{4})'}
+    appraised: {region: appraised, pattern: '([0-9][0-9,]*\.\d{2})'}
+    minimum_bid: {region: minimum, pattern: '([0-9][0-9,]*\.\d{2})'}
+  doc_fields:
+    sale_date: '((?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d{1,2},\s*\d{4})\s*marion\.sheriff'
+  require: [case_number, sale_date]
+text_dates: [sale_date]
+date_field: sale_date
+uid: [case_number, sale_date, parcel]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Marion County OH sheriff's sale list
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: case_number, map: {'^20': scheduled}, default: scheduled}
+parties:
+  - role: debtor
+    name: defendant
+    cut_at: [", ET AL", " ET AL"]
+    address: {line1: address, state_const: OH}
+parcel: {kind: pin, field: [parcel, parcel_2, parcel_3, parcel_4], county_fips: "39101", strip: "-. "}
+extra_pii: [address]
+terms:
+  url: https://co.marion.oh.us/elected_offices/sheriff/index.php
+  summary: "Marion County OH Sheriff's Office lists, free text PDFs linked from its Sheriff Sales page, no login or fee. The site loads a captcha script for its own web forms; none is met on the list page or the files. No terms of use, licence or copying limit was found (page and footer read 2026-12-23 before any download). robots.txt is not published (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

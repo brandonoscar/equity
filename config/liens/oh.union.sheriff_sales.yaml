@@ -1,0 +1,64 @@
+source_id: oh.union.sheriff_sales
+state: OH
+county_fips: "39159"   # Union County OH (Marysville)
+# Union County OH Sheriff's Office sale lists (one PDF per sale day, November 2025 on): each
+# property offered at a sheriff's sale, as a block of labelled lines: case number, address,
+# plaintiff, defendant, appraised amount, opening bid, second sale date, sale results and sale
+# price; a tax sale also prints parcel numbers and the taxes as the judgment amount. One
+# EXECUTION per case, sale day and address, dated by the sale day in the list's title, the
+# defendant as debtor at the property, the plaintiff as creditor, the sale price as
+# consideration. Each is also a forced_sale. A sale day's file is edited with its results.
+# The April 15, 2026 list still prints April 1 in its title, and is dated by the title.
+# Debt kind: foreclosure.
+api: pdf
+url: https://www.unioncountyohio.gov/sheriff-sales
+link_from:
+  page: https://www.unioncountyohio.gov/sheriff-sales
+  pattern: '(?i)/media/Sheriff[^"]*/([^/"]*20\d\d[^/"]*)\.pdf'
+  all: true
+header: Case
+pdf_blocks:
+  start: '^\s*Case\s*#'
+  line_sep: ' // '
+  fields:
+    case_number: 'Case\s*#\s*((?:20)?\d\d-?\s*[A-Z]{2}-?\s*\d+)'
+    address: 'Address:?\s*(.+?)\s*//'
+    parcel: 'Parcels?\s*#?:?\s*(\d{2}-\d{7}[0-9.]*)'
+    second_parcel: 'Parcels?\s*#?:?\s*\d{2}-\d{7}[0-9.]*\s*(?:&|,|and)\s*(\d{2}-\d{7}[0-9.]*)'
+    plaintiff: 'Plaintiff:\s*(.+?)\s*//'
+    defendant: 'Defendants?:\s*(.+?)\s*//'
+    result: 'Sale Results?:?\s*(\S.*?)\s*//\s*Sale Price'
+    price: 'Sale Price:\s*(\$\s*[0-9][0-9,]*(?:\.[0-9]{2})?)'
+    appraised: 'Appraise\w*\s+Amount:\s*(\$\s*[0-9][0-9,]*(?:\.[0-9]{2})?)'
+    opening_bid: 'Opening Bid:\s*(\$\s*[0-9][0-9,]*(?:\.[0-9]{2})?)'
+    whole: '(SOLD|WITHDRAWN|CANCELL?ED|NO BID\w*)'
+  doc_fields:
+    sale_date: 'for\s+\w+day,?\s+(September|[A-Z][a-z]+)r?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})'
+  require: [case_number, sale_date]
+text_dates: [sale_date]
+date_field: sale_date
+uid: [case_number, sale_date, address]
+number: case_number
+doc_type: EXECUTION
+doc_type_raw: Union County OH sheriff's sale
+consideration: price
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: whole, map: {'^sold': held, 'no bid': held, 'withdrawn|cancel': cancelled}, default: unknown}
+parties:
+  - role: debtor
+    name: defendant
+    cut_at: [", ET AL", " ET AL", ", et al", " et al"]
+    address: {line1: address, state_const: OH}
+  - role: creditor
+    name: plaintiff
+parcel: {kind: pin, field: [parcel, second_parcel], county_fips: "39159", strip: "-.",
+         rewrite: {pattern: '^(\d{11})$', replace: '\g<1>00'}}   # '06-0004081.00' -> '0600040810000' 
+extra_pii: [address]
+terms:
+  url: https://www.unioncountyohio.gov/sheriff-sales
+  summary: "Union County OH Sheriff's Office lists, free text PDFs linked from the county's Sheriff Sales page, no login, token, CAPTCHA or fee. No terms of use, licence or copying limit was found (the page and its footer, which links only an accessibility statement, read 2026-12-23 before any download). robots.txt allows all but search, calendar, meeting and query-string pages."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -80,7 +80,8 @@ rules:
   # Sheriff sale lists that show upcoming sales only (a sale drops off once held): polled
   # weekly in append mode so each judgment stays in the lake after its sale.
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales,
-            oh.clermont.sheriff_sale_results, tn.shelby.tax_sale_parcels]
+            oh.clermont.sheriff_sale_results, oh.marion.sheriff_sales,
+            tn.shelby.tax_sale_parcels]
     every_hours: 168
     mode: append
   # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
@@ -118,7 +119,8 @@ rules:
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds]
+            fl.osceola.excess_funds, fl.volusia.excess_funds,
+            oh.fairfield.tax_sale_excess_funds, tn.cumberland.delinquent_tax_properties]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -163,7 +165,8 @@ rules:
     mode: listing
     listing_table: instrument
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
-  - match: [ky.jefferson.commissioner_sale_results, oh.harrison.sheriff_sales]
+  - match: [ky.jefferson.commissioner_sale_results, oh.harrison.sheriff_sales,
+            oh.union.sheriff_sales]
     every_hours: 168
     mode: rebuild
   # Fulton Superior Court pending civil cases: a case drops out when it closes, so the list is

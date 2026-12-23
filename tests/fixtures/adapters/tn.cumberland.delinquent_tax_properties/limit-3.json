@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "added": "4/1/2025",
+   "added_on": "2025-04-01",
+   "address": "4406 TEST ST",
+   "group": "L",
+   "location": "FFG",
+   "map": "77M",
+   "parcel": "35.00"
+  },
+  {
+   "added": "4/1/2025",
+   "added_on": "2025-04-01",
+   "address": "6751 TEST ST",
+   "group": "C",
+   "location": "FFG",
+   "map": "77O",
+   "parcel": "43.00"
+  },
+  {
+   "added": "4/1/2025",
+   "added_on": "2025-04-01",
+   "address": "1649 TEST ST",
+   "group": "B",
+   "location": "FFG",
+   "map": "77G",
+   "parcel": "40.00"
+  }
+ ],
+ "url": "https://cumberlandcountytn.gov/wp-content/uploads/2019/07/DELINQUENT-TAX-PROPERTIES-AS-OF-12-07-2026.pdf"
+}

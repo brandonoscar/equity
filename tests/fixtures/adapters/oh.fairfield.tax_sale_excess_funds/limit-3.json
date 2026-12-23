@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount": "$2,913.22",
+   "case_number": "2023 CV 51",
+   "last_known": "TESTOWNER C71E91",
+   "owner": "TESTOWNER 944423",
+   "paid_in": "2023-12-18",
+   "parcel": "046-10125-00",
+   "property": "TESTOWNER 5B0114",
+   "sale_date": "2023-07-21",
+   "second_parcel": "",
+   "to_land_bank": "2026-12-19"
+  },
+  {
+   "amount": "$4,254.33",
+   "case_number": "2022 CV 675",
+   "last_known": "TESTOWNER 0D1B90",
+   "owner": "TESTOWNER E91D9C",
+   "paid_in": "2024-02-09",
+   "parcel": "046-11314-00",
+   "property": "TESTOWNER 162D3F",
+   "sale_date": "2023-09-01",
+   "second_parcel": "",
+   "to_land_bank": "2027-02-10"
+  },
+  {
+   "amount": "$8,780.61",
+   "case_number": "2021 CV 407",
+   "last_known": "TESTOWNER E286CA",
+   "owner": "TESTOWNER 3491FF",
+   "paid_in": "2024-08-16",
+   "parcel": "047-02157-00",
+   "property": "TESTOWNER 5A3C82",
+   "sale_date": "2024-01-12",
+   "second_parcel": "047-02157-10",
+   "to_land_bank": "2027-08-17"
+  }
+ ],
+ "url": "https://www.co.fairfield.oh.us/TREASURER/pdf/EXCESS-FUNDS-FROM-TAX-FORECLOSURES-November2026.pdf"
+}

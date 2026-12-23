@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "address": "4774 TEST ST",
+   "appraised": "275,000.00",
+   "case_number": "2026 CV 0137",
+   "defendant": "TESTOWNER FFBD5B",
+   "minimum_bid": "183,334.00",
+   "parcel": "02-008000.0300",
+   "parcel_2": "",
+   "parcel_3": "",
+   "parcel_4": "",
+   "sale_date": "2027-01-13"
+  },
+  {
+   "address": "1360 TEST ST",
+   "appraised": "40,000.00",
+   "case_number": "2022 CV 0351",
+   "defendant": "TESTOWNER E01F43",
+   "minimum_bid": "26,667.00",
+   "parcel": "12-205001.0300",
+   "parcel_2": "",
+   "parcel_3": "",
+   "parcel_4": "",
+   "sale_date": "2027-01-13"
+  },
+  {
+   "address": "5161 TEST ST",
+   "appraised": "60,000.00",
+   "case_number": "2026 CV 0255",
+   "defendant": "TESTOWNER 2F4A11",
+   "minimum_bid": "40,000.00",
+   "parcel": "12-123000.5000",
+   "parcel_2": "",
+   "parcel_3": "",
+   "parcel_4": "",
+   "sale_date": "2027-01-13"
+  }
+ ],
+ "url": "https://co.marion.oh.us/Documents/Elected%20Offices/Sheriff/Sheriff%20Sales/1.13.27%20Mortgage%20Foreclosures.pdf?t=202612180840270"
+}
