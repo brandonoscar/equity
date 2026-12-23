@@ -38,8 +38,10 @@ answer_cap, which turns on the strict reading: a range whose answer reaches the 
 an exact multiple of 500 rows, is halved; a single day like that is searched town by town; and
 a day one town's answer still cuts is completed number by number: the form's "By Instrument
 Number" search is asked for every number of the day that no answer has shown (one deed of
-2026-11-19 fills 1000 rows by itself and hides the town's other deeds). A day that still cannot
-be read whole stops the build.
+2026-11-19 fills 1000 rows by itself and hides the town's other deeds). The documents of a cut
+answer are read again by number too, since the cut may have taken some of their own rows; one
+whose own answer is cut as well keeps the parties and lots read and gets a document_rows_cut
+data_issue. A day that still cannot be read whole stops the build.
 """
 
 from __future__ import annotations
@@ -191,6 +193,8 @@ def merge_rows(rows: list[dict[str, Any]], code: str) -> list[dict[str, Any]]:
                             ("legal", r["legal"])):  # fmt: skip
             if value and value not in doc[side]:
                 doc[side].append(value)
+        if r.get("cut"):
+            doc["rows_cut"] = True
     return list(docs.values())
 
 
@@ -324,14 +328,15 @@ class BurlingtonPress(DayIndexAdapter):
         no answer."""
         rows: list[dict[str, Any]] = []
         requests = 0
-        town_cut = False
+        doubtful: set[str] = set()  # numbers in a cut answer: their own rows may be cut off
         for town in municipalities(form):
             got, n, _ = self._type_rows(form, code, day, day, True, town=town)
             requests += n
-            town_cut = town_cut or self._maybe_cut(len(got))
+            if self._maybe_cut(len(got)):
+                doubtful |= {r["number"] for r in got}
             rows += got
-        if town_cut:
-            got, n = self._by_number(form, code, day, rows, seen)
+        if doubtful:
+            got, n = self._by_number(form, code, day, rows, seen, doubtful)
             requests += n
             rows += got
         lost = {r["number"] for r in county} - {r["number"] for r in rows}
@@ -341,11 +346,18 @@ class BurlingtonPress(DayIndexAdapter):
         return rows, requests
 
     def _by_number(
-        self, form: str, code: str, day: date, shown: list[dict[str, Any]], seen: set[str]
+        self,
+        form: str,
+        code: str,
+        day: date,
+        shown: list[dict[str, Any]],
+        seen: set[str],
+        doubtful: set[str],
     ) -> tuple[list[dict[str, Any]], int]:
-        """The rows of one type and day that no answer has shown: each number between the
-        first and last one `shown` is looked up, and the numbers before and after them until
-        one of another day, or EMPTY_RUN numbers that show nothing."""
+        """The rows of one type and day that no answer has shown in full: the `doubtful`
+        numbers, each number between the first and last one `shown`, and the numbers before
+        and after them until one of another day, or EMPTY_RUN numbers that show nothing.
+        Refused if a doubtful number's own search does not show it."""
         names, known = {r["name"] for r in shown}, {r["number"] for r in shown}
         if not known or not all(n.isdigit() for n in known):
             raise SearchRefused(f"{self.source_id}: {code} {day} is cut and has no plain numbers")
@@ -362,11 +374,19 @@ class BurlingtonPress(DayIndexAdapter):
             })  # fmt: skip
             got, n, _ = self._answer(fields, f"number {number}", True)
             requests += n
+            if self._maybe_cut(len(got)):  # one document longer than an answer
+                got = [{**r, "cut": True} for r in got]
             rows.extend(r for r in got
                         if r["name"] in names and r["filed"] == wanted)  # fmt: skip
             return next((str(r["filed"]) for r in got if r["filed"]), None)
 
         wanted = day.strftime("%m/%d/%Y")
+        for doubt in sorted(doubtful):
+            look(int(doubt))
+        lost = doubtful - {r["number"] for r in rows}
+        if lost:
+            raise SearchRefused(f"{self.source_id}: {code} {day} is cut and {len(lost)} of its"
+                                " documents are not found by number")  # fmt: skip
         low, high = min(map(int, known)), max(map(int, known))
         for number in range(low + 1, high):
             if str(number) not in known and str(number) not in seen:
@@ -390,6 +410,7 @@ class BurlingtonPress(DayIndexAdapter):
         requests, capped, read = 1, False, 0
         docs: list[dict[str, Any]] = []
         cap = self.config.answer_cap
+        cut_days: list[tuple[str, date, list[dict[str, Any]]]] = []
         full = cap // PAGE_SIZE if cap is not None and all_pages else None
         for code in codes:
             ranges = [(first, last)]
@@ -404,12 +425,17 @@ class BurlingtonPress(DayIndexAdapter):
                     ranges[:0] = [(a, mid), (mid + timedelta(days=1), b)]
                     continue
                 if cut and cap is not None:
-                    rows, n = self._by_town(form, code, a, rows, {d["number"] for d in docs})
-                    requests += n
-                    cut = False
+                    cut_days.append((code, a, rows))
+                    continue
                 capped = capped or cut
                 read += len(rows)
                 docs.extend(merge_rows(rows, code))
+        # last, so that _by_number need not ask for numbers the other types have shown
+        for code, a, rows in cut_days:
+            rows, n = self._by_town(form, code, a, rows, {d["number"] for d in docs})
+            requests += n
+            read += len(rows)
+            docs.extend(merge_rows(rows, code))
         return DaySearch(total=read, unit="party rows", read=read,
                          cap=ANSWER_CAP if capped else None, pages=requests,
                          docs=docs)  # fmt: skip

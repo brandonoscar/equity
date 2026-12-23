@@ -1464,6 +1464,24 @@ def test_burlington_press_finds_by_number_what_one_large_document_hides() -> Non
     found = a.search(day)
     want = [str(n) for n in [*range(5000, 5011), *range(5030, 5040)]]
     assert sorted(d["number"] for d in found.docs) == want and found.cap is None
+    # 5010's own search is cut as well: flagged. 5009, whole by number, is not.
+    assert [d["number"] for d in found.docs if d.get("rows_cut")] == ["5010"]
+    out = a.normalize(a.fetch(FetchRequest({"day": "2025-06-03"})))
+    issues = [r.row for r in out if r.table == "data_issue"]
+    issues = [r for r in issues if r["issue_code"] == "document_rows_cut"]
+    assert len(issues) == 1 and "5010" in str(issues[0]["detail"])
+
+
+def test_burlington_press_reads_a_cut_document_again_by_number() -> None:
+    # 5010 has 60 rows of which the town's answer shows 50: the rest come from its own search
+    day = date(2025, 6, 3)
+    docs = {day: [(n, "ONE") for n in range(5000, 5010) for _ in range(95)]
+            + [(5010, "ONE")] * 60}  # fmt: skip
+    a, _ = _bp_monmouth(_bp_capped_site(docs, 1000))
+    form = a.page(a.search_url, a.client.get(a.search_url))
+    rows, _n = a._by_town(form, "DEED", day, [], set())  # type: ignore[attr-defined]
+    assert sum(r["number"] == "5010" for r in rows) == 50 + 60
+    assert not any(r.get("cut") for r in rows)
 
 
 def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:

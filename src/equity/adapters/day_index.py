@@ -379,6 +379,9 @@ class DayIndexAdapter(Adapter):
         if not number or not code or recorded_on is None:
             yield issue("missing_doc_type_or_recorded_date", code=code, filed=d["filed"])
             return
+        if d.get("rows_cut"):  # the site cut this document's own rows: parties, lots may lack
+            yield issue("document_rows_cut", grantors=len(d["grantors"]),
+                        grantees=len(d["grantees"]), legal=len(d["legal"]))  # fmt: skip
         if recorded_on > today:
             yield issue("recorded_after_retrieval", recorded=str(recorded_on))
             return
