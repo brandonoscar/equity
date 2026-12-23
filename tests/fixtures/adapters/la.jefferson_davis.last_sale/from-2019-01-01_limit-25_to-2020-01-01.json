@@ -1,0 +1,256 @@
+{
+ "layer": "https://gis3.totaland.com/arcgis/rest/services/AEDC/JDPE_Parcels/MapServer/1",
+ "rows": [
+  {
+   "Book": null,
+   "DeedNumber": "710056              ",
+   "OBJECTID": 15476,
+   "Page": null,
+   "ParcelNumber": "220105975",
+   "Qualified": "True",
+   "SaleDate": "1/2/2019 12:00:00 AM",
+   "SalesPrice": 100000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "710174              ",
+   "OBJECTID": 15480,
+   "Page": null,
+   "ParcelNumber": "660341686",
+   "Qualified": "True",
+   "SaleDate": "1/10/2019 12:00:00 AM",
+   "SalesPrice": 132500
+  },
+  {
+   "Book": null,
+   "DeedNumber": "710442              ",
+   "OBJECTID": 15580,
+   "Page": null,
+   "ParcelNumber": "220736255",
+   "Qualified": "False",
+   "SaleDate": "1/28/2019 12:00:00 AM",
+   "SalesPrice": 61500
+  },
+  {
+   "Book": null,
+   "DeedNumber": "711083              ",
+   "OBJECTID": 15590,
+   "Page": null,
+   "ParcelNumber": "221597950",
+   "Qualified": "True",
+   "SaleDate": "3/11/2019 12:00:00 AM",
+   "SalesPrice": 57050
+  },
+  {
+   "Book": null,
+   "DeedNumber": "711934              ",
+   "OBJECTID": 15785,
+   "Page": null,
+   "ParcelNumber": "110541360",
+   "Qualified": "True",
+   "SaleDate": "4/26/2019 12:00:00 AM",
+   "SalesPrice": 17000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "711802              ",
+   "OBJECTID": 15786,
+   "Page": null,
+   "ParcelNumber": "600303752",
+   "Qualified": "True",
+   "SaleDate": "4/18/2019 12:00:00 AM",
+   "SalesPrice": 4000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "712253              ",
+   "OBJECTID": 15879,
+   "Page": null,
+   "ParcelNumber": "221621138",
+   "Qualified": "True",
+   "SaleDate": "5/15/2019 12:00:00 AM",
+   "SalesPrice": 170000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "713068              ",
+   "OBJECTID": 15884,
+   "Page": null,
+   "ParcelNumber": "400000450",
+   "Qualified": "False",
+   "SaleDate": "6/28/2019 12:00:00 AM",
+   "SalesPrice": 263.36
+  },
+  {
+   "Book": null,
+   "DeedNumber": "713072              ",
+   "OBJECTID": 15886,
+   "Page": null,
+   "ParcelNumber": "300267307",
+   "Qualified": "False",
+   "SaleDate": "6/28/2019 12:00:00 AM",
+   "SalesPrice": 226.26
+  },
+  {
+   "Book": null,
+   "DeedNumber": "712616              ",
+   "OBJECTID": 15890,
+   "Page": null,
+   "ParcelNumber": "100324180",
+   "Qualified": "True",
+   "SaleDate": "6/3/2019 12:00:00 AM",
+   "SalesPrice": 87550
+  },
+  {
+   "Book": null,
+   "DeedNumber": "712681              ",
+   "OBJECTID": 15891,
+   "Page": null,
+   "ParcelNumber": "8220578701",
+   "Qualified": "True",
+   "SaleDate": "6/6/2019 12:00:00 AM",
+   "SalesPrice": 119000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "710328              ",
+   "OBJECTID": 15924,
+   "Page": null,
+   "ParcelNumber": "800538642",
+   "Qualified": "True",
+   "SaleDate": "1/22/2019 12:00:00 AM",
+   "SalesPrice": 155000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "710222              ",
+   "OBJECTID": 15925,
+   "Page": null,
+   "ParcelNumber": "300219600",
+   "Qualified": "True",
+   "SaleDate": "1/14/2019 12:00:00 AM",
+   "SalesPrice": 30000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "711126              ",
+   "OBJECTID": 16024,
+   "Page": null,
+   "ParcelNumber": "800478344",
+   "Qualified": "True",
+   "SaleDate": "3/12/2019 12:00:00 AM",
+   "SalesPrice": 220000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "710960              ",
+   "OBJECTID": 16028,
+   "Page": null,
+   "ParcelNumber": "900061181",
+   "Qualified": "True",
+   "SaleDate": "2/28/2019 12:00:00 AM",
+   "SalesPrice": 122000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "711067              ",
+   "OBJECTID": 16029,
+   "Page": null,
+   "ParcelNumber": "800414835",
+   "Qualified": "True",
+   "SaleDate": "3/7/2019 12:00:00 AM",
+   "SalesPrice": 30000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "713976              ",
+   "OBJECTID": 16034,
+   "Page": null,
+   "ParcelNumber": "221010700",
+   "Qualified": "False",
+   "SaleDate": "8/12/2019 12:00:00 AM",
+   "SalesPrice": 1003
+  },
+  {
+   "Book": null,
+   "DeedNumber": "713041              ",
+   "OBJECTID": 16038,
+   "Page": null,
+   "ParcelNumber": "600002240",
+   "Qualified": "True",
+   "SaleDate": "6/28/2019 12:00:00 AM",
+   "SalesPrice": 1500
+  },
+  {
+   "Book": null,
+   "DeedNumber": "713767              ",
+   "OBJECTID": 16135,
+   "Page": null,
+   "ParcelNumber": "200298790",
+   "Qualified": "True",
+   "SaleDate": "8/1/2019 12:00:00 AM",
+   "SalesPrice": 5000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "710308              ",
+   "OBJECTID": 16139,
+   "Page": null,
+   "ParcelNumber": "800265532",
+   "Qualified": "False",
+   "SaleDate": "1/18/2019 12:00:00 AM",
+   "SalesPrice": 76995
+  },
+  {
+   "Book": null,
+   "DeedNumber": "711029              ",
+   "OBJECTID": 16230,
+   "Page": null,
+   "ParcelNumber": "660361790",
+   "Qualified": "True",
+   "SaleDate": "3/4/2019 12:00:00 AM",
+   "SalesPrice": 157000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "711508              ",
+   "OBJECTID": 16238,
+   "Page": null,
+   "ParcelNumber": "660117900",
+   "Qualified": "False",
+   "SaleDate": "4/2/2019 12:00:00 AM",
+   "SalesPrice": 6000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "712677              ",
+   "OBJECTID": 16240,
+   "Page": null,
+   "ParcelNumber": "220267750",
+   "Qualified": "False",
+   "SaleDate": "6/5/2019 12:00:00 AM",
+   "SalesPrice": 8000
+  },
+  {
+   "Book": null,
+   "DeedNumber": "713053              ",
+   "OBJECTID": 16245,
+   "Page": null,
+   "ParcelNumber": "700271806",
+   "Qualified": "False",
+   "SaleDate": "6/28/2019 12:00:00 AM",
+   "SalesPrice": 218.47
+  },
+  {
+   "Book": null,
+   "DeedNumber": "710611              ",
+   "OBJECTID": 16252,
+   "Page": null,
+   "ParcelNumber": "600432000",
+   "Qualified": "True",
+   "SaleDate": "2/6/2019 12:00:00 AM",
+   "SalesPrice": 30000
+  }
+ ],
+ "where": "(SalesPrice > 0 AND (SaleDate NOT LIKE '%/2016%' OR SaleDate LIKE '12/11/2016%' OR SaleDate LIKE '12/12/2016%' OR SaleDate LIKE '12/13/2016%' OR SaleDate LIKE '12/14/2016%' OR SaleDate LIKE '12/15/2016%' OR SaleDate LIKE '12/16/2016%' OR SaleDate LIKE '12/17/2016%' OR SaleDate LIKE '12/18/2016%' OR SaleDate LIKE '12/19/2016%' OR SaleDate LIKE '12/20/2016%' OR SaleDate LIKE '12/21/2016%' OR SaleDate LIKE '12/22/2016%' OR SaleDate LIKE '12/23/2016%' OR SaleDate LIKE '12/24/2016%' OR SaleDate LIKE '12/25/2016%' OR SaleDate LIKE '12/26/2016%' OR SaleDate LIKE '12/27/2016%' OR SaleDate LIKE '12/28/2016%' OR SaleDate LIKE '12/29/2016%' OR SaleDate LIKE '12/30/2016%' OR SaleDate LIKE '12/31/2016%')) AND (SaleDate LIKE '%/2019 %' OR SaleDate LIKE '%/2019')"
+}
