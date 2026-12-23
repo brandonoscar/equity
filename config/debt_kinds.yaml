@@ -512,6 +512,7 @@ sources:
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
   in.hancock.sheriff_sales: foreclosure
+  mn.lake.foreclosure_sales: foreclosure
   mn.sherburne.foreclosure_sales: foreclosure
   mn.winona.foreclosure_sales: foreclosure
   mn.wright.foreclosure_sales: foreclosure

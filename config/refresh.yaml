@@ -159,6 +159,7 @@ rules:
             mi.eaton.tax_foreclosure_sale, mi.detroit.dlba_auction_sales,
             az.navajo.back_tax_auction, az.yavapai.tax_sale, az.coconino.tax_liens,
             in.delaware.tax_sale, in.delaware.tax_sale_results, mn.dakota.sheriff_sales,
+            in.hancock.sheriff_sales, mn.lake.foreclosure_sales,
             mn.sherburne.foreclosure_sales, mn.winona.foreclosure_sales,
             mn.wright.foreclosure_sales, il.adams.sheriff_sales, il.kane.sheriff_sales,
             wi.columbia.sheriff_sales, wi.manitowoc.sheriff_sales, wi.ozaukee.sheriff_sales,

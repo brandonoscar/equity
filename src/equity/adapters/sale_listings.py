@@ -312,7 +312,9 @@ class _SaleBlocks(HTMLParser):
 
 def _first_number(text: str | None) -> str | None:
     """The first money figure in text, digits only: '71,942.76 plus interest' -> '71942.76';
-    a bare '$' -> None."""
+    a bare '$' or a figure with a misplaced point ('$123.456.78') -> None."""
+    if re.search(r"[0-9]\.[0-9]{3}\.[0-9]", text or ""):
+        return None
     m = re.search(r"[0-9][0-9,]*(?:\.[0-9]{1,2})?", text or "")
     return m.group(0).replace(",", "") if m else None
 
@@ -371,6 +373,8 @@ def county_sales(content: bytes) -> list[dict[str, Any]]:
                        if m), None)  # fmt: skip
         result = " ".join(f.get("result") or [])
         date_iso = first_date(" ".join(date_lines)) or first_date(" ".join(b["strike"]))
+        if date_iso and date_iso >= "2060":  # Mahaska: 12/31/2069 stands for no date set
+            date_iso = None
         cancelled = re.search(r"cancel", text + " " + " ".join(b["strike"]), re.IGNORECASE)
         key = case or (re.sub(r".*/", "", notice) if notice else None)
         out.append({

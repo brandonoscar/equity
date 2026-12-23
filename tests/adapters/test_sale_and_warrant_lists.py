@@ -252,7 +252,9 @@ def test_pdf_columns_may_move_from_file_to_file(tmp_path: Path) -> None:
     ("source_id", "count", "doc_type", "debtors"),
     [
         ("il.adams.sheriff_sales", 7, "EXECUTION", True),
+        ("in.hancock.sheriff_sales", None, "EXECUTION", True),
         ("il.kane.sheriff_sales", 15, "EXECUTION", False),
+        ("mn.lake.foreclosure_sales", 15, "LIS_PENDENS", True),
         ("mn.sherburne.foreclosure_sales", 15, "LIS_PENDENS", True),
         ("mn.winona.foreclosure_sales", 15, "LIS_PENDENS", True),
         ("mn.wright.foreclosure_sales", 15, "LIS_PENDENS", True),

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1612). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1615). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -24,10 +24,10 @@ Cost model as the source rows state it: free (1612). Adapters never log in or pa
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
-| IA | 99 | 19 | 29 | 3 | parcels (10), sales (4), court (4), tax (11) | court (1), liens (1), business (1) |
+| IA | 99 | 19 | 29 | 4 | parcels (10), sales (4), court (4), tax (11) | court (2), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
 | IL | 102 | 20 | 60 | 6 | parcels (10), recorder (8), sales (2), court (4), tax (16), liens (3), other (17) | sales (1), other (5) |
-| IN | 92 | 9 | 15 | 4 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1), tax (1) |
+| IN | 92 | 10 | 16 | 4 | parcels (3), sales (1), court (4), tax (5), other (3) | parcels (2), sales (1), tax (1) |
 | KS | 105 | 6 | 10 | 1 | parcels (5), court (1), tax (4) | other (1) |
 | KY | 120 | 6 | 17 | 1 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | other (1) |
 | LA | 64 | 8 | 27 | 0 | parcels (7), sales (2), court (2), tax (2), liens (1), other (13) | — |
@@ -35,7 +35,7 @@ Cost model as the source rows state it: free (1612). Adapters never log in or pa
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
-| MN | 87 | 24 | 35 | 5 | parcels (7), sales (7), court (6), tax (10), other (5) | parcels (2), sales (1), tax (1), other (1) |
+| MN | 87 | 25 | 36 | 5 | parcels (7), sales (7), court (7), tax (10), other (5) | parcels (2), sales (1), tax (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
@@ -421,6 +421,7 @@ Cost model as the source rows state it: free (1612). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 19 | Court cases | `ia.county_sites.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| (state) | 19 | Court cases | `ia.more_county_sites.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | (state) | 19 | Liens / other debts | `ia.dnr.ust_liens` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 19 | Business registry | `ia.sos.business` | bulk | free | by hand | every 720 h |  |  |  |  |
 | Benton County | 19011 | Tax | `ia.benton.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -550,6 +551,7 @@ Cost model as the source rows state it: free (1612). Adapters never log in or pa
 | Delaware County | 18035 | Tax | `in.delaware.tax_sale_results` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Grant County | 18053 | Court cases | `in.grant.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Hamilton County | 18057 | Court cases | `in.hamilton.judgment_dockets` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Hancock County | 18059 | Court cases | `in.hancock.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Lake County | 18089 | Parcels / owners | `in.lake.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lake County | 18089 | Tax | `in.hammond.tax_sale_2027` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Marion County | 18097 | Parcels / owners | `in.marion.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -760,6 +762,7 @@ Cost model as the source rows state it: free (1612). Adapters never log in or pa
 | Isanti County | 27059 | Sales / transfers | `mn.isanti.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Kandiyohi County | 27067 | Parcels / owners | `mn.kandiyohi.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Koochiching County | 27071 | Tax | `mn.koochiching.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Lake County | 27075 | Court cases | `mn.lake.foreclosure_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Mille Lacs County | 27095 | Tax | `mn.mille_lacs.tax_forfeited_land` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Norman County | 27107 | Tax | `mn.norman.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Polk County | 27119 | Sales / transfers | `mn.polk.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |

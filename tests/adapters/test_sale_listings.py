@@ -335,3 +335,16 @@ def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
         bad(_client({"https://delaware.sites.test/sales": b"x"})).fetch(
             FetchRequest({"site": "delaware"})
         )
+
+
+def test_county_sales_typo_amount_and_placeholder_date() -> None:
+    """Benton County IA's '$123.456.78' is not read as $123.45, and Mahaska's 12/31/2069 is no
+    date."""
+    page = b"".join(
+        b'<div class="sheriffSalesRow"><div class="salesDate">%s</div>'
+        b'<div class="salesAddress">1 Main St<br>Vinton, IA 52349</div>'
+        b'<div class="salesAmount">%s</div></div>' % (d, a)
+        for d, a in ((b"1/5/2027", b"$123.456.78"), (b"12/31/2069", b"$1,234.56"))
+    )
+    assert [(r["sale_date"], r["judgment_amount"]) for r in county_sales(page)] == [
+        ("2027-01-05", None), (None, "1234.56")]  # fmt: skip
