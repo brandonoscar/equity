@@ -919,7 +919,7 @@ def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
         "('oh.cuyahoga.liens', 'i1', 'parcels_in_sale', 2, NULL, 'NUMBER_OF_PARCELS')"
     )
     cat.execute("INSERT INTO lender_listings VALUES ('oh.franklin.parcels', '39049-010-1', "
-                "'LERETA', 'tax_service', 2024, DATE '2025-06-01')")  # fmt: skip
+                "'LERETA', NULL, 'tax_service', 2024, DATE '2025-06-01')")  # fmt: skip
     p = show_parcel(cat, "39049-010-1")[0]
     # an instrument's published facts ride on the document, as the source gives them
     assert [d["facts"] for d in p["documents"]] == [
@@ -993,7 +993,7 @@ def test_fact_sheet_names_a_roll_lender_with_no_open_mortgage(
     assert plain is not None and "lender_listing" not in plain["parcels"][0]
     assert not any("the tax roll names" in g for g in plain["gaps"])
     cat.execute("INSERT INTO lender_listings VALUES ('oh.franklin.parcels', '39049-010-1', "
-                "'NO LENDER', 'none_stated', 2024, DATE '2025-06-01')")  # fmt: skip
+                "'NO LENDER', NULL, 'none_stated', 2024, DATE '2025-06-01')")  # fmt: skip
     none = fact_sheet(cat, lead_id)
     assert none is not None and none["parcels"][0]["lender_listing"][0]["listed_as"] == "NO LENDER"
     assert not any("the tax roll names" in g for g in none["gaps"])
