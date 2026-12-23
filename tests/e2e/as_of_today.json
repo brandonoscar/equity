@@ -1092,6 +1092,7 @@
     "holder_of_record": [],
     "instrument_uid": "m1",
     "kind": "mortgage",
+    "linked_cases": [],
     "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
@@ -1124,6 +1125,7 @@
     "holder_of_record": [],
     "instrument_uid": "m2",
     "kind": "mortgage",
+    "linked_cases": [],
     "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
@@ -1155,6 +1157,7 @@
     "holder_of_record": [],
     "instrument_uid": "i9",
     "kind": "debt",
+    "linked_cases": [],
     "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [],
@@ -1184,6 +1187,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp2",
     "kind": "debt",
+    "linked_cases": [],
     "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
@@ -1228,6 +1232,7 @@
     ],
     "instrument_uid": "i1",
     "kind": "debt",
+    "linked_cases": [],
     "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
@@ -1260,6 +1265,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp1",
     "kind": "debt",
+    "linked_cases": [],
     "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
@@ -1291,6 +1297,7 @@
     "holder_of_record": [],
     "instrument_uid": "m3",
     "kind": "mortgage",
+    "linked_cases": [],
     "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [

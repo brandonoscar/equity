@@ -28,6 +28,11 @@ Two views come from outside the run folder (a search lists them in requires like
              'unverified' when confirmed_by says the values are unverified research (every
              entry promoted from config/sol_proposed.yaml says so), else 'confirmed'.
              Read when the search runs, never stored: a deadline is a search's arithmetic.
+  court_land the lake's court_land rule rows (equity.court_land: rule_output files
+             court_land.parquet beside each court source, current rows): source_id (the court
+             source), row_id, rule_id, rule_version, judgment_uid, result and citations (the
+             rule's JSON, as text). A two-letter run sees its state's court sources only.
+             The lake is <derived>/../lake (data/lake beside data/derived).
 
 Results: <derived>/<run>/searches/<name>.parquet (git-ignored with the rest of the run).
 
@@ -66,7 +71,12 @@ _TABLE = re.compile(r"[a-z][a-z0-9_]*")
 _PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
 KEYS = {"name", "description", "requires", "params", "sql", "over"}
 OVER = ("run", "index")
-BUILTIN = ("run_info", "sol_rule")
+BUILTIN = ("run_info", "sol_rule", "court_land")
+COURT_LAND_FILE = "court_land.parquet"
+COURT_LAND_COLUMNS = (
+    "source_id VARCHAR, row_id VARCHAR, rule_id VARCHAR, rule_version VARCHAR, "
+    "judgment_uid VARCHAR, result VARCHAR, citations VARCHAR"
+)
 SOL_COLUMNS = (
     "state VARCHAR, judgment_enforceable_years DOUBLE, lien_years DOUBLE, renewable BOOLEAN, "
     "renewal_years DOUBLE, renewal_keeps_priority BOOLEAN, statute VARCHAR, "
@@ -90,8 +100,39 @@ def sol_rules(config_dir: Path | None = None) -> list[tuple[Any, ...]]:
     return out
 
 
-def _builtin_views(con: duckdb.DuckDBPyConnection, run: str, skip: set[str]) -> None:
-    """run_info and sol_rule (module docstring), unless the run folder has a table so named."""
+def _state_of(source_id: str) -> str:
+    """The state of a source id (equity.search_index._state_of: the first segment, or the
+    district's state for a federal us.<district>.rss source)."""
+    head = source_id.split(".")
+    if head[0] == "us" and len(head) > 2 and head[2] == "rss":
+        return head[1][:2].upper()
+    return head[0].upper()
+
+
+def court_land_rows(lake: Path, state: str | None) -> list[tuple[Any, ...]]:
+    """The court_land view's rows (module docstring): every court source's rule_output
+    court_land.parquet in the lake, or only the state's sources when state is given."""
+    files = [p for p in sorted(lake.glob(f"*/rule_output/{COURT_LAND_FILE}"))
+             if state is None or _state_of(p.parent.parent.name) == state]  # fmt: skip
+    out: list[tuple[Any, ...]] = []
+    con = duckdb.connect()
+    for f in files:
+        have = {r[0] for r in con.execute("DESCRIBE SELECT * FROM read_parquet(?)",
+                                          [f.as_posix()]).fetchall()}  # fmt: skip
+        where = "WHERE superseded_at IS NULL AND " if "superseded_at" in have else "WHERE "
+        out += con.execute(f"""
+            SELECT ?, row_id, rule_id, rule_version, subject_id, CAST(result AS VARCHAR),
+                   CAST(citations AS VARCHAR)
+            FROM read_parquet(?) {where} rule_id LIKE 'court_land.%'
+            ORDER BY row_id""", [f.parent.parent.name, f.as_posix()]).fetchall()  # noqa: S608  # fmt: skip
+    con.close()
+    return out
+
+
+def _builtin_views(con: duckdb.DuckDBPyConnection, run: str, skip: set[str],
+                   lake: Path | None = None) -> None:  # fmt: skip
+    """run_info, sol_rule and court_land (module docstring), unless the run folder has a
+    table so named."""
     if "run_info" not in skip:
         state = run.upper() if re.fullmatch(r"[A-Za-z]{2}", run) else None
         con.execute("CREATE TABLE run_info AS SELECT ? AS run, ? AS state", [run.upper(), state])
@@ -100,6 +141,12 @@ def _builtin_views(con: duckdb.DuckDBPyConnection, run: str, skip: set[str]) -> 
         rows = sol_rules()
         if rows:
             con.executemany("INSERT INTO sol_rule VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", rows)
+    if "court_land" not in skip:
+        con.execute(f"CREATE TABLE court_land ({COURT_LAND_COLUMNS})")
+        state = run.upper() if re.fullmatch(r"[A-Za-z]{2}", run) else None
+        land = court_land_rows(lake, state) if lake is not None else []
+        if land:
+            con.executemany("INSERT INTO court_land VALUES (?, ?, ?, ?, ?, ?, ?)", land)
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -147,8 +194,10 @@ def over(spec: dict[str, Any]) -> str:
     return str(spec.get("over") or "run")
 
 
-def run_search(spec: dict[str, Any], run: str, derived: Path = DERIVED) -> dict[str, Any]:
-    """Run one search on one run; write its rows and return counts."""
+def run_search(spec: dict[str, Any], run: str, derived: Path = DERIVED,
+               lake: Path | None = None) -> dict[str, Any]:  # fmt: skip
+    """Run one search on one run; write its rows and return counts. lake (for the court_land
+    view) defaults to the lake folder beside derived."""
     name, sql, params, requires = validate(spec)
     if over(spec) == "index":
         return {"search": name, "run": run.upper(),
@@ -162,7 +211,7 @@ def run_search(spec: dict[str, Any], run: str, derived: Path = DERIVED) -> dict[
     for table, path in tables.items():
         src = path.as_posix().replace("'", "''")
         con.execute(f"CREATE VIEW {table} AS SELECT * FROM read_parquet('{src}')")  # noqa: S608
-    _builtin_views(con, run, set(tables))
+    _builtin_views(con, run, set(tables), lake if lake is not None else derived.parent / "lake")
     # Null parameters are typed by their use; DuckDB binds an untyped NULL fine.
     con.execute(f"CREATE TEMP TABLE result AS {sql}", params)
     out = folder / "searches"

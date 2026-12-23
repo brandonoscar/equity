@@ -12,6 +12,7 @@ A scenario (tests/e2e/scenarios/*.yaml) is:
         ...
     then:                               # optional: rows added after a first check (watch)
       oh.testcounty.liens: {instrument: [...]}
+    rules: [court_land]                 # optional: lake rules run before indexing
     expect:
       - grade: {debtor: <ref>, owner: <ref>, grade: A, rule: name_address}
       - ...
@@ -111,6 +112,21 @@ COLUMNS: dict[str, dict[str, str]] = {
     "value_estimate": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "basis": "VARCHAR",
                        "provider": "VARCHAR", "as_of": "DATE", "value": "DECIMAL(14,2)",
                        "superseded_at": "TIMESTAMPTZ"},
+    # court events and the rule-written links equity.court_land reads (rules: [court_land])
+    "judgment_event": {"row_id": "VARCHAR", "source_id": "VARCHAR", "judgment_uid": "VARCHAR",
+                       "event": "VARCHAR", "event_date": "DATE",
+                       "superseded_at": "TIMESTAMPTZ"},
+    "clock_event": {"row_id": "VARCHAR", "source_id": "VARCHAR", "judgment_uid": "VARCHAR",
+                    "event": "VARCHAR", "event_date": "DATE", "superseded_at": "TIMESTAMPTZ"},
+    "judgment_lien_filing": {"row_id": "VARCHAR", "source_id": "VARCHAR",
+                             "judgment_uid": "VARCHAR", "venue": "VARCHAR",
+                             "filing_kind": "VARCHAR", "filed_on": "DATE",
+                             "instrument_uid": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
+    "instrument_case": {"row_id": "VARCHAR", "rule_version": "VARCHAR",
+                        "instrument_uid": "VARCHAR", "instrument_source_id": "VARCHAR",
+                        "recorded_on": "DATE", "case_number_norm": "VARCHAR",
+                        "case_uid": "VARCHAR", "case_source_id": "VARCHAR",
+                        "court_id": "VARCHAR", "case_filed_on": "DATE"},
     "house_price_index": {"source_id": "VARCHAR", "geo_level": "VARCHAR", "geo_id": "VARCHAR",
                           "year": "INTEGER", "period": "INTEGER", "index_value": "DOUBLE",
                           "annual_change_pct": "DOUBLE", "superseded_at": "TIMESTAMPTZ"},
@@ -122,6 +138,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "instrument_parcel": {"method": "index_parcel_id"},
     "judgment_obligor": {"role": "principal", "liability": "unknown"},
     "forced_sale": {"sale_type": "sheriff_execution", "status": "scheduled"},
+    "instrument_case": {"rule_version": "3"},
 }
 
 
@@ -139,6 +156,10 @@ def _fill(source_id: str, table: str, row: dict[str, Any]) -> dict[str, Any]:
         out["parid_raw"] = str(out["parcel_uid"]).split("-", 1)[-1]
     if table == "instrument" and out.get("doc_type_raw") is None:
         out["doc_type_raw"] = out["doc_type"]
+    if table == "instrument_case" and out.get("instrument_source_id") is None:
+        out["instrument_source_id"] = source_id
+    if "row_id" in cols and out.get("row_id") is None:
+        out["row_id"] = "|".join(str(row[k]) for k in sorted(row))
     return out
 
 

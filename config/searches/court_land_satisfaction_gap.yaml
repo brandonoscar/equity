@@ -1,0 +1,46 @@
+# Linked judgments whose satisfaction dates differ between court and land records
+# (docs/definitions.md "Searches"): only the court shows a satisfaction ('court_only'), only
+# the land records do ('land_only'), or both do and the recorded one is more than
+# max_gap_days from the court's, either way ('both'). Rows come from rule
+# court_land.satisfaction_dates (equity.court_land), written only for judgments with a
+# recorded judgment or a recorded satisfaction. A side with no date is "none loaded", not
+# "none happened": court_source_satisfied_events = 0 says the court source loads no
+# satisfactions at all. max_gap_days is a search setting, not a fact; unset (null) it lists
+# only the one-sided rows. Nothing here says which side is right.
+name: court_land_satisfaction_gap
+description: Linked judgments satisfied on one side only, or with dates more than a set gap apart
+requires: [court_land]
+params:
+  max_gap_days: null   # owner's setting: days between the court and recorded satisfaction
+  side: ''             # '' for all, or one of court_only, land_only, both
+sql: |
+  WITH r AS (
+      SELECT source_id, judgment_uid, rule_version, CAST(result AS JSON) AS j, citations
+      FROM court_land WHERE rule_id = 'court_land.satisfaction_dates'
+  ), s AS (
+      SELECT source_id, judgment_uid, rule_version, citations,
+             CAST(j->>'court_satisfied_on' AS DATE) AS court_satisfied_on,
+             CAST(j->>'land_satisfied_on' AS DATE) AS land_satisfied_on,
+             CAST(j->>'land_minus_court_days' AS INTEGER) AS land_minus_court_days,
+             CAST(j->>'court_satisfactions' AS INTEGER) AS court_satisfactions,
+             CAST(j->>'land_satisfactions' AS INTEGER) AS land_satisfactions,
+             CAST(j->>'court_source_satisfied_events' AS INTEGER)
+               AS court_source_satisfied_events,
+             from_json(j->'land_instrument_uids', '["VARCHAR"]') AS land_instrument_uids,
+             from_json(j->'recorded_judgment_uids', '["VARCHAR"]') AS recorded_judgment_uids
+      FROM r
+  ), sided AS (
+      SELECT *, CASE WHEN court_satisfied_on IS NOT NULL AND land_satisfied_on IS NULL
+                     THEN 'court_only'
+                     WHEN land_satisfied_on IS NOT NULL AND court_satisfied_on IS NULL
+                     THEN 'land_only'
+                     WHEN abs(land_minus_court_days) > $max_gap_days THEN 'both' END AS side
+      FROM s
+  )
+  SELECT judgment_uid, source_id, side, court_satisfied_on, land_satisfied_on,
+         land_minus_court_days, court_satisfactions, land_satisfactions,
+         court_source_satisfied_events, land_instrument_uids, recorded_judgment_uids,
+         rule_version, citations
+  FROM sided
+  WHERE side IS NOT NULL AND ($side = '' OR side = $side)
+  ORDER BY side, source_id, judgment_uid

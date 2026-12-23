@@ -72,6 +72,8 @@ def lake(tmp_path: Path) -> Path:
          "event_date": "2026-02-01", "source_id": "zz.court"},
         {"row_id": "e7", "judgment_uid": "j7", "event": "revived", "event_date": "2026-07-01",
          "source_id": "zz.court"},
+        {"row_id": "e8", "judgment_uid": "j2", "event": "renewed", "event_date": "2026-08-01",
+         "source_id": "zz.court"},  # renewed in court, nothing recorded for it
     ])  # fmt: skip
     _part(lake, "zz.court", "clock_event", [
         {"row_id": "c1", "judgment_uid": "j1", "event": "renewal_granted",
@@ -93,6 +95,7 @@ def lake(tmp_path: Path) -> Path:
             _inst("zz.rec:E2", "EXTENSION", "2026-06-15"),
             _inst("zz.rec:L7", "JUDGMENT_LIEN", "2016-01-01"),
             _inst("zz.rec:E7", "EXTENSION", "2026-07-20"),
+            _inst("zz.rec:E3", "EXTENSION", "2026-09-01"),
         ],
     )
     _part(
@@ -123,6 +126,7 @@ def lake(tmp_path: Path) -> Path:
             _ic("3", "zz.rec:S3", "k3", "2026-05-05"),  # a satisfaction printing the case number
             _ic("5", "zz.rec:S5", "k5", "2026-05-06"),  # a case with two judgments: not attached
             _ic("6", "zz.rec:E1", "k1", "2026-06-10"),  # a renewal printing the case number
+            _ic("7", "zz.rec:E3", "k3", "2026-09-01"),  # recorded renewal, none in court
         ],
     )
     return lake
@@ -185,20 +189,56 @@ def test_renewal_pairs(lake: Path) -> None:
                             "land_link": "judgment_lien_filing"}]  # fmt: skip
 
 
+def test_renewal_dates_of_each_side(lake: Path) -> None:
+    con = duckdb.connect()
+    court_land.build(con, lake)
+    got = court_land.rows(con, ON)
+    ren = _results(got, court_land.RENEWAL_DATES_RULE)
+    assert sorted(ren) == ["j1", "j2", "j3", "j7"]
+    j1 = ren["j1"][0]
+    assert (j1["court_renewal_dates"], j1["land_renewal_dates"]) == (
+        ["2026-06-01"],
+        ["2026-06-10", "2026-06-15"],
+    )
+    assert (j1["court_renewals"], j1["land_renewals"], j1["court_events"]) == (
+        1,
+        2,
+        ["renewal_granted"],
+    )
+    assert j1["land_links"] == ["instrument_case", "judgment_lien_filing"]
+    assert j1["court_source_renewal_events"] == 3  # c1, e7, e8
+    # j2: renewed in court, its recorded judgment R2 has no renewal recorded
+    j2 = ren["j2"][0]
+    assert (j2["court_renewal_dates"], j2["land_renewal_dates"], j2["land_renewals"]) == (
+        ["2026-08-01"],
+        [],
+        0,
+    )
+    assert j2["recorded_judgment_uids"] == ["zz.rec:R2"]
+    # j3: a recorded extension printing its case number, no court renewal loaded
+    j3 = ren["j3"][0]
+    assert (j3["court_renewals"], j3["land_instrument_uids"]) == (0, ["zz.rec:E3"])
+    row = next(r for r in got if r["subject_id"] == "j2"
+               and r["rule_id"] == court_land.RENEWAL_DATES_RULE)  # fmt: skip
+    assert {"judgment:jr-j2", "judgment_event:e8"} <= set(json.loads(row["citations"]))
+
+
 def test_run_writes_beside_the_court_source(lake: Path, capsys: pytest.CaptureFixture[str]) -> None:
     stale = lake / "zz.gone" / "rule_output" / court_land.FILE
     stale.parent.mkdir(parents=True)
     stale.write_bytes(b"stale")
-    assert court_land.run(lake, log=lambda _: None, computed_on=ON) == {"zz.court": 6}
+    assert court_land.run(lake, log=lambda _: None, computed_on=ON) == {"zz.court": 10}
     assert not stale.exists()
     got = duckdb.connect().execute(
         "SELECT rule_id, count(*), min(run_id) FROM read_parquet(?) GROUP BY 1 ORDER BY 1",
         [str(lake / "zz.court" / "rule_output" / court_land.FILE)]).fetchall()  # fmt: skip
     assert got == [
+        ("court_land.renewal_dates", 4, "court_land.renewal_dates@1:2026-12-15"),
         ("court_land.renewal_pair", 3, "court_land.renewal_pair@1:2026-12-15"),
         ("court_land.satisfaction_dates", 3, "court_land.satisfaction_dates@1:2026-12-15"),
     ]
     assert court_land.counts(lake) == [
+        ("court_land.renewal_dates", "zz.court", 4, 4),
         ("court_land.renewal_pair", "zz.court", 3, 2),
         ("court_land.satisfaction_dates", "zz.court", 3, 3),
     ]
@@ -212,3 +252,24 @@ def test_an_empty_lake_writes_nothing(tmp_path: Path) -> None:
     assert court_land.run(tmp_path / "lake", log=lines.append, computed_on=ON) == {}
     assert court_land.counts(tmp_path / "lake") == []
     assert lines and lines[0].startswith("no court judgment")
+
+
+def test_saved_searches_read_the_states_court_land_rows(tmp_path: Path) -> None:
+    """equity.rules.searches' court_land view: current court_land rows of the run's state's
+    court sources (a federal us.<district>.rss source by its district's state)."""
+    from equity.rules import searches
+
+    lake = tmp_path / "lake"
+    for source, extra in (("fl.x.court", ", NULL::TIMESTAMPTZ AS superseded_at"),
+                          ("us.flmb.rss", ""), ("oh.y.court", "")):  # fmt: skip
+        out = lake / source / "rule_output"
+        out.mkdir(parents=True)
+        duckdb.connect().execute(
+            f"COPY (SELECT 'r-{source}' AS row_id, 'court_land.renewal_dates' AS rule_id, "
+            f"'1' AS rule_version, 'j1' AS subject_id, '{{}}' AS result, '[]' AS citations"
+            f"{extra}) TO '{(out / court_land.FILE).as_posix()}' (FORMAT parquet)"
+        )
+    fl = searches.court_land_rows(lake, "FL")
+    assert [r[0] for r in fl] == ["fl.x.court", "us.flmb.rss"]
+    assert len(searches.court_land_rows(lake, None)) == 3
+    assert searches.court_land_rows(tmp_path / "none", "FL") == []

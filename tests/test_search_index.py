@@ -856,6 +856,49 @@ def test_supplements_load_by_their_own_version(lake: Path, tmp_path: Path) -> No
         "oh.cuyahoga.liens", "oh.franklin.parcels", "oh.sos.business", bk]  # fmt: skip
 
 
+def test_rule_outputs_reload_when_their_files_change(lake: Path, tmp_path: Path) -> None:
+    """instrument_case and court_land rows are written after a source's build (not in its
+    _counts.json or version): they load with the supplements, take the folder's source when
+    the rule writes none, keep only court_land files and rules, and reload when a rule rewrites
+    their files."""
+    from equity.search_index import index_supplements
+
+    rec, court = "fl.testcounty.recorder", "fl.testcounty.court"
+    _write(lake, rec, "instrument", [
+        {"instrument_uid": "R1", "doc_type": "ABSTRACT_OF_JUDGMENT", "recorded_on": "2024-07-01",
+         "source_id": rec, "superseded_at": None}])  # fmt: skip
+    _finish(lake, rec, {"instrument": 1})
+    _write(lake, court, "judgment", [
+        {"judgment_uid": "j1", "case_uid": "c1", "entered_on": "2024-06-01", "principal": 1.0,
+         "source_id": court, "superseded_at": None}])  # fmt: skip
+    _finish(lake, court, {"judgment": 1})
+    con = connect(tmp_path / "s.duckdb")
+    src = FileSource(lake)
+    index_supplements(con, src, log=lambda _m: None)
+    assert con.execute("SELECT count(*) FROM instrument_cases").fetchone() == (0,)
+    _write(lake, rec, "instrument_case", [
+        {"row_id": "ic1", "rule_version": "3", "instrument_uid": "R1", "recorded_on": "2024-07-01",
+         "case_number_norm": "2024-CA-1", "case_uid": "c1", "case_source_id": court,
+         "court_id": "fl.test.civil", "case_filed_on": None}])  # fmt: skip
+    out = lake / court / "rule_output"
+    out.mkdir(parents=True)
+    con.execute("COPY (SELECT * FROM (VALUES ('r1', 'court_land.satisfaction_dates', '1', "
+                "'j1', '{}', '[]'), ('r2', 'other.rule', '1', 'j1', '{}', '[]')) "
+                "t(row_id, rule_id, rule_version, subject_id, result, citations)) "
+                f"TO '{out / 'court_land.parquet'}' (FORMAT parquet)")  # fmt: skip
+    con.execute(f"COPY (SELECT 'x' AS row_id, 'substation.rule' AS rule_id) "
+                f"TO '{out / 'substation-12017.parquet'}' (FORMAT parquet)")  # fmt: skip
+    assert set(index_supplements(con, src, log=lambda _m: None)) == {rec, court}
+    assert con.execute("SELECT source_id, instrument_uid, case_uid FROM instrument_cases"
+                       ).fetchall() == [(rec, "R1", "c1")]  # fmt: skip
+    assert con.execute("SELECT source_id, row_id, subject_id FROM court_land").fetchall() == [
+        (court, "r1", "j1")]  # fmt: skip
+    assert index_supplements(con, src, log=lambda _m: None) == []  # unchanged
+    (out / "court_land.parquet").unlink()  # the rule's rerun wrote no rows
+    assert index_supplements(con, src, log=lambda _m: None) == [court]
+    assert con.execute("SELECT count(*) FROM court_land").fetchone() == (0,)
+
+
 def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
     from equity.search import show_parcel
 

@@ -15,8 +15,8 @@ import pytest
 from equity.adapters import day_index as di
 from equity.adapters import wa_digital_archives as wa
 from equity.adapters.base import Fetched
-from equity.adapters.http import PoliteClient
-from equity.adapters.recorder_platform import CodeSpec
+from equity.adapters.http import PoliteClient, Response
+from equity.adapters.recorder_platform import ChallengeError, CodeSpec
 from equity.adapters.registry import REGISTRY
 from equity.adapters.rows import canonical_json
 
@@ -188,6 +188,9 @@ def test_partitions_by_whole_years_and_refuses_other_answers() -> None:
     with pytest.raises(di.SearchRefused, match="not a results table"):
         b.search_year(2025)
     assert wa.parse_results(_table([], 1, 0)) == wa.Answer(0, False, [])
+    none_found = (' <div class="noSearchResults"> <h6>No search results found.</h6> <p> Not '
+                  "finding what you are looking for? </p> </div>")  # fmt: skip
+    assert wa.parse_results(none_found) == wa.Answer(0, False, [])
     late = {"year": 2025, "rows": 1, "requests": 2, "unresolved": [], "partial": False,
             "docs": [{"record_id": "ZZ", "code": "JUDGEMENT", "year": "2027", "legal": "",
                       "parties": []}]}  # fmt: skip
@@ -195,9 +198,43 @@ def test_partitions_by_whole_years_and_refuses_other_answers() -> None:
     assert issues == ["recorded_after_retrieval"]
 
 
-def test_no_county_title_is_registered_while_the_archive_is_held() -> None:
-    # Held (docs/sources/vendor-platforms.md): the results page loads reCAPTCHA v3, which the
-    # challenge detector refuses, so no county config is in config/recorders/ yet.
-    assert not [c for c in REGISTRY if issubclass(c, wa.WADigitalArchives)]
-    assert wa.wa_digital_archives_adapters() == ()
+def test_each_county_title_config_is_registered() -> None:
+    ids = {c.source_id for c in REGISTRY if issubclass(c, wa.WADigitalArchives)}
+    assert {"wa.adams.archive_land_records", "wa.klickitat.archive_land_records"} <= ids
+    assert len(ids) == 20 and "wa.cowlitz.archive_land_records" not in ids  # a daily source
+    for cls in wa.wa_digital_archives_adapters():
+        assert issubclass(cls, wa.WADigitalArchives) and cls.config.state == "WA"
+        assert cls.config.base_url == f"https://{wa.ARCHIVE_HOST}/"
     assert dataclasses.is_dataclass(CONFIG)
+
+
+# The results page's own script, as the archive serves it (site key replaced).
+LINK_SCRIPT = (
+    "<script> { let links = Array.from(document.querySelectorAll('a')); links.forEach(a => { "
+    "a.addEventListener('click', function() { grecaptcha.execute('TESTKEY-1_a', "
+    '{ action: "detailSearchGridLink" }); }); }); } </script>'
+)
+
+
+def test_allows_only_the_link_click_recaptcha_on_the_archive_results_page() -> None:
+    a, _ = _adapter(lambda m, u, f: (200, ""))
+    table = _table([_row("AA01", "TESTOWNER", "ANN", "Grantor", "DEED OF TRUST")], 1, 1)
+    results = f"https://{wa.ARCHIVE_HOST}{wa.RESULTS_PATH}?id=1&page=1"
+
+    def page(url: str, body: str) -> str:
+        return a.page(url, Response(url, 200, body.encode(), "text/html", AT))
+
+    body = LINK_SCRIPT + table
+    assert page(results, body) == body
+    assert wa.parse_results(page(results, body)) is not None
+    refused = [
+        ("https://archives.test/Search/ResultsTable/?id=1", body),  # another host
+        (f"https://{wa.ARCHIVE_HOST}/Search/Other/?id=1", body),  # another page
+        (results, LINK_SCRIPT.replace("detailSearchGridLink", "search") + table),
+        (results, body + '<div class="g-recaptcha" data-sitekey="x"></div>'),
+        (results, body + "<script src='https://www.google.com/recaptcha/api.js'></script>"),
+        (results, LINK_SCRIPT + LINK_SCRIPT + table),  # a second copy is not allowed
+    ]
+    for url, text in refused:
+        with pytest.raises(ChallengeError):
+            page(url, text)

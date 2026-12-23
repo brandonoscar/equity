@@ -17,7 +17,7 @@ import duckdb
 import pytest
 import yaml
 
-from equity import facts, forensic, search, title_report, watch
+from equity import court_land, facts, forensic, search, title_report, watch
 from equity.rules import searches
 from equity.search_index import (
     FileSource,
@@ -64,6 +64,15 @@ def _same(got: Any, want: Any) -> bool:
     return bool(got == want)
 
 
+def _step(got: Any, part: str) -> Any:
+    """One part of a dotted path: a dict key, or a list index (0, 1, ...)."""
+    if isinstance(got, dict):
+        return got.get(part)
+    if isinstance(got, list) and part.isdigit():
+        return got[int(part)] if int(part) < len(got) else None
+    return None
+
+
 def _check_fields(where: str, got: dict[str, Any], want: dict[str, Any]) -> list[str]:
     return [f"{where}.{k}: got {got.get(k)!r}, want {v!r}" for k, v in want.items()
             if not _same(got.get(k), v)]  # fmt: skip
@@ -79,6 +88,15 @@ def _walk(got: Any, path: str) -> Any:
         else:
             return None
     return got
+
+
+RULES = {"court_land": lambda lake: court_land.run(lake, log=lambda _m: None, computed_on=AS_OF)}
+
+
+def _rules(lake: Path, names: list[str]) -> None:
+    """Lake rules a scenario asks for (its `rules`), run on its lake before indexing."""
+    for name in names:
+        RULES[name](lake)
 
 
 def _index(lake: Path, db: Path) -> duckdb.DuckDBPyConnection:
@@ -222,7 +240,7 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         for path, want in x.get("fields", {}).items():
             got: Any = asdict(e)
             for part in path.split("."):
-                got = got.get(part) if isinstance(got, dict) else None
+                got = _step(got, part)
             if not _same(got, want):
                 out.append(f"show {x['ref']}.{path}: got {got!r}, want {want!r}")
         return out
@@ -347,6 +365,7 @@ def test_scenario(path: Path, tmp_path: Path) -> None:
     lake, db = tmp_path / "lake", tmp_path / "index.duckdb"
     write_sources(lake, sc["sources"])
     write_derived(lake, sc.get("derived", {}))
+    _rules(lake, sc.get("rules", []))
     cfg = _config(tmp_path, sc.get("config", {}))
     con = _index(lake, db)
     baselines: dict[int, Path] = {}
@@ -357,6 +376,7 @@ def test_scenario(path: Path, tmp_path: Path) -> None:
     if sc.get("then"):
         con.close()
         write_sources(lake, sc["then"])
+        _rules(lake, sc.get("rules", []))
         con = _index(lake, db)
     failures = [f for i, e in enumerate(sc["expect"]) for f in check(con, e, cfg, baselines, i)]
     con.close()

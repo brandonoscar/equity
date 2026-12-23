@@ -302,6 +302,13 @@ only that table, and never re-indexes the core tables.
 | `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |
 | `parcel_points` | each parcel's current point (`parcel_geometry` lon, lat, `location_method`) | `--parcel` `context.nearest` |
 | `listing_numbers` | the number a listing prints (registration, licence, permit), for the sources `config/parcel_context.yaml` lists only | `--parcel` `context.listings`, `--show` `listings_same_name` |
+| `instrument_cases` | rule output `instrument_case` (`equity.case_links`): a recorded judgment, lis pendens, release, assignment or extension linked to its court case by the case number its recorder's index prints; `source_id` is the recorder source | `--show` documents (`linked_cases`) and cases (`recorded_documents`), `--judgments` (`linked_cases`, `recorded_documents`), the title report, `judgment_totals`, `v_instrument_case` |
+| `court_land` | rule output `rule_output` rows of rules `court_land.*` (`equity.court_land`: `satisfaction_dates`, `renewal_dates`, `renewal_pair`) from each court source's `court_land.parquet`: `subject_id` the court judgment_uid, `result` the rule's JSON | with each linked case and court judgment row (`court_land`: each side's satisfaction and renewal dates), `v_court_land` |
+
+The two rule outputs are written into a source's lake folder after its build (by `case_links
+run` and `court_land run`), so they are not in its version: they reload whenever the files
+they read change (names, sizes and times locally, names and sizes in the bucket), without a
+rebuild of the source.
 
 ## Forensic tracing
 
@@ -360,8 +367,11 @@ correction.
 **Not loaded, so not shown** (each report lists them under `not_loaded`): registry-of-court
 deposits (no source); surplus claims and whether a surplus was claimed, paid or escheated
 (`forced_sale`, `surplus_claim` are lake tables only); garnishment rows (`judgment_event`) and
-garnishment answers outside courts with a `docket_events` table; the lis pendens to case links
-(`instrument_case`), so a case is tied to the parcel only by a holder's name.
+garnishment answers outside courts with a `docket_events` table. A recorded document is tied to
+its court case only where its recorder's index prints the case number (`instrument_case`) or
+the court names it as its judgment's lien instrument; the report lists those links under the
+encumbrances, with each side's satisfaction and renewal dates (`court_land`). Any other case is
+tied to the parcel only by a holder's name.
 
 ## Judgments and their collectability
 
@@ -406,8 +416,19 @@ says where: a court row's `judgment`, `judgment_terms` or `docket_text`, a recor
 opens with a totals line that counts each claim once: rows with the same `judgment_ref` are one
 claim, and a recorded judgment that corrects or re-records another listed one joins it, at the
 latest member's stated amount (`--totals --json` gives `{"totals", "rows"}`; MCP
-`with_totals`). Recorded judgments are not yet tied to their court cases in the index, so an
-abstract and the court judgment it abstracts can count as two claims.
+`with_totals`). A recorded judgment tied to a court case (`v_instrument_case`: the case number
+its index prints, or the court naming it as its judgment's lien instrument) joins the case's
+court judgment row when that row is listed; two recorded judgments tied to one case join when
+the case holds exactly one judgment (`judgment_ids`). So an abstract and the court judgment it
+abstracts count once; `merge_basis` names the rule that joined each merged row
+(`same_claim_ref`, `instrument_case`, `judgment.lien_instrument_uid`).
+
+Each recorded judgment row carries `linked_cases` (case ref, number, `link`, `link_ref`, and
+the case's `court_land` entries: per judgment, `satisfaction` and `renewals` as the rules
+wrote them, null where no row was written), and each court judgment row
+`recorded_documents` (the documents tied to the case) and `court_land`. `--show` adds the same
+to a party's documents and cases. A document with no link is not shown to have no case: only
+the recorders `config/case_links.yaml` lists are read.
 
 ### Collect grade (A-F, DRAFT)
 
@@ -648,6 +669,8 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_party_cases` | party → court case → judgment |
 | `v_judgment_obligors` | each obligor of a court judgment (`judgment_obligors`): ref, name, name key, role, liability, the judgment's case, date, amount and type, and how many obligors it has. Filter on `party_id`, `name_key` or `case_uid` |
 | `v_creditor_debtor_judgments` | several judgments of one creditor against one debtor: one row per debtor name key, creditor name key and state, with `judgment_count`, `case_count`, `total_amount` (judgments that state one), `judgments_without_amount`, first and last dates and the judgments (judgment and case refs, date, amount). Each judgment counts once per pair however many of its obligors or creditors share the keys. Debtors are the judgment's obligors, else (a source that writes none) the case's debtors, or its defendants on a default, money, deficiency or consent judgment in a case that names no debtor or creditor; creditors are the case's creditors, else its plaintiffs. Same name key is a lead, not proof of one person; two judgments of one case (a judgment and its amended judgment) can be one debt, so read the list. Filter on `debtor_key` or `creditor_key`; `judgment_count >= 2` for repeats |
+| `v_instrument_case` | each recorded document tied to a court case: `instrument_source_id`, `instrument_uid`, `case_ref`, court and case number, `link` (`instrument_case`, or `judgment.lien_instrument_uid` where the court names the document; its source is then not given) and `link_ref`. Filter on `instrument_uid` or `case_uid` |
+| `v_court_land` | the `court_land` rule rows with the judgment's `case_uid` / `case_ref` (`judgment_ids`); `result` is the rule's JSON (`docs/definitions.md`, "Court record beside land record"). Filter on `case_ref` or `judgment_uid` |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
 | `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
 | `v_value_history` | every value of a parcel, one row per value: basis, source, year, `source_field` (roll totals, land and improvement, a period's stated sale price, value estimates; deed prices are added by `--parcel`). Filter on `parcel_uid` (`docs/definitions.md`, "Value history") |

@@ -1,0 +1,46 @@
+{
+ "cases": [
+  {
+   "amounts": [
+    {
+     "Amount": "$4,450.13",
+     "Cost": "$44.91",
+     "Interest": "0.00",
+     "Per": ""
+    }
+   ],
+   "docket_released": [
+    "05/21/2026"
+   ],
+   "filed": "06/15/2022",
+   "lien": {
+    "Court": "MUNICIPAL",
+    "Released": "05/21/2026",
+    "Rendered Date": "02/03/2022"
+   },
+   "number": "2022 CJ 0053",
+   "parties": [
+    {
+     "address": [
+      "3338 TEST ST",
+      "COLUMBUS , OH 43215"
+     ],
+     "name": "TESTOWNER 46C1DF NA",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "324 TEST ST",
+      "WAPAKONETA , OH 45895"
+     ],
+     "name": "TESTOWNER 05371C",
+     "role": "debtor"
+    }
+   ],
+   "status": "Closed",
+   "type": "CERTIFICATE OF JUDGMENT"
+  }
+ ],
+ "day": "2022-06-15",
+ "listed": 1
+}

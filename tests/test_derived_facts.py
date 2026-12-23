@@ -1076,6 +1076,39 @@ LAND_USE_CASES: dict[str, list[tuple[str, tuple[bool, bool] | None]]] = {
                          ("403", None)],
     "ny.statewide.parcels": [("210", (True, False)), ("270", (True, True)),
                              ("271", (True, True)), ("311", (False, False))],
+    "pa.york.parcels": [("101", (True, False)), ("114", (True, True)), ("111", (True, True)),
+                        ("601", (True, False)), ("117", (False, False)),
+                        ("220", (False, False)), ("110", None), ("199", None), ("800", None)],
+    "pa.cumberland.parcels": [("Residential 1 Family (101)", (True, False)),
+                              ("Mobile Home (108)", (True, True)),
+                              ("Mobile Home Park (302)", (False, False)),
+                              ("Residential Vacant Land (100)", (False, False)),
+                              ("Mixed Residential/Commercial (105)", None), ("101", None)],
+    "ga.clayton.parcels": [("101", (True, False)), ("2A1", (True, False)),
+                           ("213", (False, False)), ("100", (False, False)),
+                           ("301", None), ("9999", None), ("108", None)],
+    "ga.gwinnett.parcels": [("101", (True, False)), ("108", (True, True)),
+                            ("213", (False, False)), ("111", None), ("677", None),
+                            ("999", None)],
+    "sc.lexington.parcels": [("1001", (True, False)), ("1085", (True, True)),
+                             ("1072", (True, True)), ("1037", (False, False)),
+                             ("0001", (False, False)), ("1101", None), ("1002", None)],
+    "sc.york.parcels": [("RI", (True, False)), ("RIO", (True, False)), ("RV", (False, False)),
+                        ("CI", (False, False)), ("FUV", None), ("RIL", None), ("XX", None)],
+    "ca.alameda.parcels": [("1100", (True, False)), ("0700", (True, True)),
+                           ("1900", (True, True)), ("1901", (True, False)),
+                           ("7300", (True, False)), ("9100", (False, False)),
+                           ("1000", (False, False)), ("1950", None), ("700", None),
+                           ("1234", None)],
+    "ca.losangeles.parcels": [("0100", (True, False)), ("010C", (True, False)),
+                              ("0500", (True, False)), ("0700", (True, True)),
+                              ("070P", (True, True)), ("010V", (False, False)),
+                              ("0800", (False, False)), ("0900", (False, False)),
+                              ("2100", (False, False)), ("01T0", None), ("0600", None),
+                              ("010", None)],
+    "la.lafayette.parcels": [("R,", (True, False)), ("T,", (True, False)),
+                             ("V,", (False, False)), ("A,", (False, False)),
+                             ("M,", None), ("Z,", None)],
 }  # fmt: skip
 
 
@@ -1110,7 +1143,8 @@ def test_every_land_use_table_is_well_formed() -> None:
         assert t.table is not None or source.startswith("ny.nyc."), source
     # Every state with a published table is listed by its owner sources.
     states = {s.split(".")[0] for s in tables}
-    assert states >= {"ny", "oh", "in", "fl", "tx", "nj", "wa", "ma", "mi"}
+    assert states >= {"ny", "oh", "in", "fl", "tx", "nj", "wa", "ma", "mi", "pa", "ga", "sc", "ca",
+                      "la"}  # fmt: skip
 
 
 @pytest.mark.parametrize(("entry", "error"), [
@@ -1409,6 +1443,8 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "bankruptcy_dismissed_open_claims": "missing bankruptcy_flags",  # no bankruptcy run
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "creditors_per_debtor": 0,  # one creditor of record per debtor
+        "court_land_satisfaction_gap": 0,  # court_land has not run on this lake
+        "court_renewal_unrecorded": 0,
         "days_left_bands": 0,  # run ZZ is no state with a clock in config/sol.yaml
         "debtor_is_plaintiff": 0,  # no debtor is a judgment's creditor or plaintiff
         "commercial_judgments": 0,  # j1 is satisfied and under $30K
