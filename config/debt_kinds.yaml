@@ -646,6 +646,8 @@ sources:
   ca.imperial.impending_power_to_sell: tax_delinquency
   ca.imperial.tax_default_list: tax_delinquency
   ca.san_diego.impending_power_to_sell: tax_delinquency
+  ca.san_joaquin.impending_power_to_sell: tax_delinquency
+  ca.san_joaquin.tax_default_list: tax_delinquency
   ks.sedgwick.delinquent_real_estate: tax_delinquency
   ks.sedgwick.delinquent_personal_property: tax_delinquency
   nj.north_bergen.tax_sale: tax_lien
