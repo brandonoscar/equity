@@ -104,6 +104,12 @@ rules:
             ca.fresno.excess_proceeds, wa.king.excess_proceeds]
     every_hours: 168
     mode: append
+  # Berks County PA weekly deed reports (the page keeps the last four weeks), monthly sales
+  # workbooks and sheriff's sale results: polled weekly in append mode so a week or month that leaves the page is kept.
+  - match: [pa.berks.deed_transactions, pa.berks.property_sales,
+            pa.berks.sheriff_sale_results]
+    every_hours: 168
+    mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
   # address (Sedgwick KS real estate and personal property, North Bergen NJ, Gwinnett GA
   # excess funds, Dallas TX excess funds, a new file monthly, Fort Bend TX excess proceeds,
@@ -261,7 +267,8 @@ rules:
             oh.columbus.code_enforcement, oh.cuyahoga.parcel_sales, oh.franklin.auditor_permits,
             oh.franklin.rental_contacts, oh.franklin.transfers_010,
             oh.franklin.transfers_020_277, oh.franklin.transfers_410_610,
-            oh.stark.property_sales, il.chicago.building_violations,
+            oh.stark.property_sales, pa.fayette.property_transfers,
+            il.chicago.building_violations,
             oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
             mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
             mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,

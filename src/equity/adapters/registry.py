@@ -15,6 +15,11 @@ from equity.adapters.assessment_ratios import (
 # REGISTRY is re-exported: importing it from here guarantees every adapter below is registered.
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
+from equity.adapters.berks_deeds import (
+    BerksDeedTransactions,
+    BerksPropertySales,
+    BerksSheriffSaleResults,
+)
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
@@ -45,6 +50,7 @@ from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.edoctec_webforms import edoctec_webforms_adapters
+from equity.adapters.fayette_transfers import FayettePropertyTransfers
 from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
 from equity.adapters.federal.cms_nppes import CMSNPPES
@@ -236,6 +242,10 @@ _ALL: tuple[type[Adapter], ...] = (
     NewJerseySR1A,
     WvCertifiedLands,
     *countysuite_sale_adapters(),
+    BerksDeedTransactions,  # Berks County PA recorder's weekly deed reports
+    BerksPropertySales,  # Berks County PA assessment office's monthly sales workbooks
+    BerksSheriffSaleResults,  # Berks County PA sheriff's sale results
+    FayettePropertyTransfers,  # Fayette County PA recorder's weekly deed transfers
     *wayne_sale_list_adapters(),  # Wayne County PA repository and private tax sale lists
     AlleghenyAssessments,
     ProvidenceTaxRoll,

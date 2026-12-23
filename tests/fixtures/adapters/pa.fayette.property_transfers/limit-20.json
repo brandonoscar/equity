@@ -1,0 +1,206 @@
+{
+ "reports_withheld": 12,
+ "rows": [
+  {
+   "consideration": "$15,000",
+   "grantee": "TESTOWNER 9D58E6",
+   "grantor": "TESTOWNER 08603A",
+   "municipality": "TESTOWNER D14BB5",
+   "printed_date": "12/23/2022",
+   "recorded_date": "2022-12-23",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-23-9d68acce7ef541c9"
+  },
+  {
+   "consideration": "$808,000",
+   "grantee": "TESTOWNER 70C991",
+   "grantor": "TESTOWNER 5B88C4",
+   "municipality": "TESTOWNER D22052",
+   "printed_date": "12/28/2022",
+   "recorded_date": "2022-12-28",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-28-2f5ef13984aa587e"
+  },
+  {
+   "consideration": "$28,000",
+   "grantee": "TESTOWNER B89FFD",
+   "grantor": "TESTOWNER 896534",
+   "municipality": "TESTOWNER B612AB",
+   "printed_date": "12/29/2022",
+   "recorded_date": "2022-12-29",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-29-f52bab0ddf70e317"
+  },
+  {
+   "consideration": "$249,900",
+   "grantee": "TESTOWNER CE8903",
+   "grantor": "TESTOWNER 7AAE78",
+   "municipality": "TESTOWNER D22052",
+   "printed_date": "12/27/2022",
+   "recorded_date": "2022-12-27",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-27-338bd562e27d4e0a"
+  },
+  {
+   "consideration": "$33,470",
+   "grantee": "TESTOWNER 81CB1A",
+   "grantor": "TESTOWNER 8C9324",
+   "municipality": "TESTOWNER 62F6F0",
+   "printed_date": "10/25/2022",
+   "recorded_date": "2022-10-25",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-10-25-65ecf986dcda0e84"
+  },
+  {
+   "consideration": "$70,000",
+   "grantee": "TESTOWNER 07AD79",
+   "grantor": "TESTOWNER 5D66A1",
+   "municipality": "TESTOWNER D69BC7",
+   "printed_date": "12/20/2022",
+   "recorded_date": "2022-12-20",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-20-d2c3e876304a7b69"
+  },
+  {
+   "consideration": "$52,000",
+   "grantee": "TESTOWNER 129ACF LLC",
+   "grantor": "TESTOWNER F27464",
+   "municipality": "TESTOWNER 20F333",
+   "printed_date": "12/30/2022",
+   "recorded_date": "2022-12-30",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-30-28a320fbe0917252"
+  },
+  {
+   "consideration": "$25,000",
+   "grantee": "TESTOWNER C82F76",
+   "grantor": "TESTOWNER AF1B9E",
+   "municipality": "TESTOWNER 737353",
+   "printed_date": "11/29/2022",
+   "recorded_date": "2022-11-29",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-11-29-cf9aa00405a428f8"
+  },
+  {
+   "consideration": "$15,000",
+   "grantee": "TESTOWNER 25944E",
+   "grantor": "TESTOWNER 4BDEB8",
+   "municipality": "TESTOWNER 20F333",
+   "printed_date": "12/29/2022",
+   "recorded_date": "2022-12-29",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-29-ccb3f68d180f33fa"
+  },
+  {
+   "consideration": "$49,000",
+   "grantee": "TESTOWNER A57CE8",
+   "grantor": "TESTOWNER D9024D",
+   "municipality": "TESTOWNER AE2D7B",
+   "printed_date": "12/29/2022",
+   "recorded_date": "2022-12-29",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-29-6f59985cb2f5d031"
+  },
+  {
+   "consideration": "$74,000",
+   "grantee": "TESTOWNER BEE401",
+   "grantor": "TESTOWNER 19297F",
+   "municipality": "TESTOWNER C589C8",
+   "printed_date": "12/13/2022",
+   "recorded_date": "2022-12-13",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-13-40dc97f78cc92122"
+  },
+  {
+   "consideration": "$3,000",
+   "grantee": "TESTOWNER C78013",
+   "grantor": "TESTOWNER 098C8F",
+   "municipality": "TESTOWNER 90A28B",
+   "printed_date": "12/22/2022",
+   "recorded_date": "2022-12-22",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-22-e61ca10ab93bd0fb"
+  },
+  {
+   "consideration": "$189,900",
+   "grantee": "TESTOWNER 157822",
+   "grantor": "TESTOWNER 5C292F",
+   "municipality": "TESTOWNER C1F0D3",
+   "printed_date": "1/3/2023",
+   "recorded_date": "2023-01-03",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2023-01-03-674edb7913d61be4"
+  },
+  {
+   "consideration": "$5,000",
+   "grantee": "TESTOWNER 2B488D",
+   "grantor": "TESTOWNER 4587B3",
+   "municipality": "TESTOWNER C589C8",
+   "printed_date": "1/3/2023",
+   "recorded_date": "2023-01-03",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2023-01-03-cf5a426b38a51f23"
+  },
+  {
+   "consideration": "$80,000",
+   "grantee": "TESTOWNER D4F816",
+   "grantor": "TESTOWNER 8A5C89",
+   "municipality": "TESTOWNER AE2D7B",
+   "printed_date": "12/14/2022",
+   "recorded_date": "2022-12-14",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-14-8cb194d5a61e1872"
+  },
+  {
+   "consideration": "$109,900",
+   "grantee": "TESTOWNER 6E6FFA",
+   "grantor": "TESTOWNER B6CCFE",
+   "municipality": "TESTOWNER 756927",
+   "printed_date": "12/20/2022",
+   "recorded_date": "2022-12-20",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-20-d87c8d1e973f15ce"
+  },
+  {
+   "consideration": "$58,050",
+   "grantee": "TESTOWNER FCA44F",
+   "grantor": "TESTOWNER EA2D33",
+   "municipality": "TESTOWNER 36805A",
+   "printed_date": "12/31/2022",
+   "recorded_date": "2022-12-31",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-12-31-da468aa0c7ac7836"
+  },
+  {
+   "consideration": "$109,084",
+   "grantee": "TESTOWNER C2D1F5 LLC",
+   "grantor": "TESTOWNER A36E37 LLC",
+   "municipality": "TESTOWNER B55360",
+   "printed_date": "1/5/2023",
+   "recorded_date": "2023-01-05",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2023-01-05-437ad91a208eaadf"
+  },
+  {
+   "consideration": "$75,000",
+   "grantee": "TESTOWNER 3B2E20",
+   "grantor": "TESTOWNER 45C921",
+   "municipality": "TESTOWNER F65536",
+   "printed_date": "11/8/2022",
+   "recorded_date": "2022-11-08",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2022-11-08-fe5289e3e863e944"
+  },
+  {
+   "consideration": "$10,000",
+   "grantee": "TESTOWNER 513530",
+   "grantor": "TESTOWNER D3DE20",
+   "municipality": "TESTOWNER C5209B",
+   "printed_date": "1/5/2023",
+   "recorded_date": "2023-01-05",
+   "report_week": "January 2\u201313, 2023",
+   "transfer_uid": "2023-01-05-29f59d3beabbe401"
+  }
+ ],
+ "url": "https://fayettecorecorderpa.gov/weekly-property-transfers/"
+}
