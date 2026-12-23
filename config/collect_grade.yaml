@@ -48,6 +48,10 @@ unlimited_homestead_states: [FL, TX, IA, KS, OK, SD, AR]
 # Identity grade (matcher rules) -> best collect grade it allows.
 identity_cap: {A: A, B: C, C: D}
 
+# No bankruptcy case under the debtor's name passes only when every bankruptcy court of the state
+# was checked to within this many days of today; otherwise the check is unknown.
+bankruptcy_max_age_days: 30
+
 # Unknown checks allowed for each grade (after any fail and the identity cap).
 max_unknown: {A: 0, B: 2, C: 5}   # more than C's -> D
 

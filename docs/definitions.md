@@ -694,6 +694,18 @@ the list row: more than one is stated, never resolved). No fuzzy or partial name
 a list row with no link may be recorded under another name or amount, or where no index with
 amounts is loaded.
 
+### Recorded deed ↔ parcel by book and page (`instrument_parcel`, `equity.deed_links`)
+Rule `deed_link.book_page` v1 (`config/deed_links.yaml`), written to
+`data/lake/<recorder source>/instrument_parcel/deed_links.parquet` with `method`
+`book_page_xref`. A current instrument of a listed recorder source and doc_type links to a
+parcel when the parcel roll's current `owner_snapshot` row prints the same deed book and page
+(leading zeros ignored) in the same county, no other document of that source and county has
+that book and page, and the instrument was recorded on or before the day the roll was read.
+Provenance is the instrument's; `evidence` holds `rule`, `book`, `page`, `parcel_source_id`,
+`parcel_source_record_id` and `parcel_observed_on`. The roll prints one deed per parcel, its
+latest, so an earlier deed (or a mortgage, lien or release) has no such link: that says nothing
+about the parcel it concerns. Rewritten by each run; run it again after each recorder build.
+
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 
 | Column | Definition |
@@ -843,6 +855,24 @@ every same-name link is a lead, never proof. An alias in a caption ("AKA") is no
 | `co_owner_in_bankruptcy` | parcel × case | text (the owner's name as printed) | a parcel with two or more owners of record by name (distinct name keys among its `owners`; a joint owner string printed as one party counts once), one of whom has the name of the debtor of a bankruptcy case of the roll's state; cites the matching owner records, the other owners, the debtor record and the case. A lead that a co-owner may be in bankruptcy, not proof; the action gate does not read it (`--parcel` and fact sheets show it) |
 Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
 `derived_fact`'s CHECK list: moving them there needs a migration that adds the six.
+
+### Same-name bankruptcies (`same_name_bankruptcies`, search index `bankruptcy_coverage`)
+The count on `leads` and `court_judgments`: distinct bankruptcy cases in the state's bankruptcy
+courts whose debtor has the lead's name key, from the national docket file and the court feeds,
+whether or not the petition itself was seen; joint captions and aliases (AKA, DBA) are split. A
+trustee or creditor of that name is not counted. An organization also counts under the same name
+with another legal form or none (`org_key`). A lead to check, never proof.
+
+A count of 0 means "none" only as far as the courts were checked. `bankruptcy_coverage` notes
+that per court and per stored table with counts (`counted`), as of the start of that table's
+build; the check reads the oldest. Per court,
+`checked_through` is the end of its unbroken feed run (only weekends and federal holidays
+missing) when that run holds a petition (some courts' feeds never print one) and reaches
+back to the end of the national history (`history_to`: the court's last filing, no later than
+the median court's); otherwise it is `history_to`; NULL when
+no history is loaded. The feeds hold about a day, so days when they were not read are a gap
+until the next quarterly national file covers them. The collect check passes a 0 only when the
+state's earliest `checked_through` is within `bankruptcy_max_age_days` of today.
 
 ### Docket events (search index `docket_events`; `clock_event`, `judgment_event`, `judgment_detail`)
 A docket entry is classified only by what its text prints, by the keyword table of its court's

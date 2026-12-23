@@ -47,6 +47,8 @@ from typing import Any
 
 import duckdb
 
+from equity import bankruptcy_facts
+
 MAX_PARCELS = 25
 # A docket entry that satisfies a judgment only in part: it says partial, or it names whom it
 # satisfies the judgment as to ("SATISFACTION OF JUDGMENT AS TO <one defendant> ONLY"), unless
@@ -256,12 +258,7 @@ WITH cred AS (
     WHERE n.name_key IN (SELECT name_key FROM _cj_debtors)
     GROUP BY ALL
 ), bk AS (
-    SELECT n.name_key, s.state, count(DISTINCT b.case_uid) AS cases
-    FROM names n JOIN sources s ON s.source_id = n.source_id
-    JOIN case_parties cp ON cp.source_id = n.source_id AND cp.party_id = n.party_id
-    JOIN bankruptcies b ON b.source_id = cp.source_id AND b.case_uid = cp.case_uid
-    WHERE n.name_key IN (SELECT name_key FROM _cj_debtors)
-    GROUP BY ALL
+    SELECT name_key, state, cases FROM _bk_same
 )
 SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
        cj.state, CAST(NULL AS BIGINT) AS lead_id, r.source_id, 'court_judgment' AS debt_kind,
@@ -370,9 +367,12 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
         con.execute(stmt)
     log("court judgments: matched to owners")
     debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)
+    bankruptcy_facts.begin_coverage(con, "court_judgments")
+    bankruptcy_facts.same_name_counts(con, "SELECT name_key FROM _cj_debtors")
     con.execute(_STORE.replace("__DEBT__", debt).replace("$max_parcels", str(MAX_PARCELS))
                 .replace("__SENIOR_KIND__", SENIOR_KIND_SQL)
                 .replace("__SENIOR_ITEMS__", SENIOR_ITEMS_SQL)
                 .replace("$gov", "'" + GOVERNMENT.replace("'", "''") + "'"))  # fmt: skip
+    bankruptcy_facts.finish_coverage(con, "court_judgments")
     row = con.execute("SELECT count(*) FROM court_judgments").fetchone()
     return int(row[0]) if row else 0

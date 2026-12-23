@@ -110,7 +110,7 @@ codes:
   "RELEASE FEDERAL TAX LIEN": {name: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
   "RELEASE HOSPITAL LIEN": {name: "RELEASE HOSPITAL LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
   "RELEASE JUDGMENT": {name: "RELEASE JUDGMENT", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
-  "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE STATE TAX LIEN": {name: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
   "REVOCABLE TRANSFER ON DEATH DEED": {name: "REVOCABLE TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -129,7 +129,7 @@ codes:
   "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
   "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "WARRANTY DEED/VENDOR'S LIEN": {name: "WARRANTY DEED/VENDOR'S LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED/VENDOR'S LIEN": {name: "WARRANTY DEED/VENDOR'S LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
   "WD/LF/ES": {name: "WD/LF/ES", doc_type: OTHER, grantors: other, grantees: other}
 exclude_codes:
   "DIVORCE DECREE": "DIVORCE DECREE"

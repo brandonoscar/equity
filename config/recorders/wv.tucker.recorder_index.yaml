@@ -88,7 +88,7 @@ codes:
   "INDENTURE": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGMENT LIEN": {name: "JUDGMENT LIEN", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEASE AGREEMENT": {name: "LEASE AGREEMENT", doc_type: LEASE, grantors: grantor, grantees: grantee}
-  "LIEN/STATE": {name: "LIEN/STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN/STATE": {name: "LIEN/STATE", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LIST OF HEIRS": {name: "LIST OF HEIRS", doc_type: OTHER, grantors: other, grantees: other}
   "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}

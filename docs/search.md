@@ -460,7 +460,7 @@ read; unknown means the fact is not collected yet, never that it is fine.
 | title | the debtor is the only owner of record | | co-owners (tenancy by the entireties possible) |
 | homestead | no exemption on the roll | exemption in an unlimited-homestead state | exemption elsewhere, or not on the roll |
 | transfers | no deed out after the debt | a deed out after the debt | the county's deeds are not loaded |
-| bankruptcy | no bankruptcy with this name | linked by the matcher | same-name bankruptcy records |
+| bankruptcy | no bankruptcy case with this name, and every bankruptcy court of the state checked to within `bankruptcy_max_age_days` (30) of today (`bankruptcy_coverage`) | linked by the matcher | same-name bankruptcy cases; a court's history or recent filings are not all loaded (the fact gives the date checked to and the courts); the record holds several names or an alias |
 | deceased | no death record matched | | a death record matched, or not checked |
 | licensing | the action gate allows it | the gate blocks it | licensing not set (`config/action_gate.yaml`) |
 
@@ -681,6 +681,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_instrument_case` | each recorded document tied to a court case: `instrument_source_id`, `instrument_uid`, `case_ref`, court and case number, `link` (`instrument_case`, or `judgment.lien_instrument_uid` where the court names the document; its source is then not given) and `link_ref`. Filter on `instrument_uid` or `case_uid` |
 | `v_court_land` | the `court_land` rule rows with the judgment's `case_uid` / `case_ref` (`judgment_ids`); `result` is the rule's JSON (`docs/definitions.md`, "Court record beside land record"). Filter on `case_ref` or `judgment_uid` |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
+| `bankruptcy_coverage` | stored with `leads` and `court_judgments`: one row per bankruptcy court with the end of its national docket history, the last unbroken run of its own feed and the date it is checked through. Where that date is old, a `same_name_bankruptcies` of 0 is not "no bankruptcy" (`docs/definitions.md`, "Same-name bankruptcies") |
 | `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
 | `v_value_history` | every value of a parcel, one row per value: basis, source, year, `source_field` (roll totals, land and improvement, a period's stated sale price, value estimates; deed prices are added by `--parcel`). Filter on `parcel_uid` (`docs/definitions.md`, "Value history") |
 | `trust_facts` | stored by `compact` and `pull` (`compact --only trust_facts` rebuilds it): per indexed name that prints them, its trust name, revocability and trust date, with the text read, `source_field` and `rule_version`; filter on `party_id` (`docs/definitions.md`, "Trust facts") |

@@ -36,7 +36,8 @@ description: Shortlist debtors who own property in a state from the stored, rank
    unknown, not zero. `deeds_after_debt` > 0 means a deed was recorded against an owned parcel
    after the first debt: check it (`--parcel`) before counting the equity.
    `same_name_bankruptcies` is the same name on a bankruptcy case in the state: a lead to
-   check, not a match. `gate_eligible` / `gate_blocks` are the action gate's verdict
+   check, not a match; 0 is not "no bankruptcy" unless `bankruptcy_coverage` shows the state's
+   courts checked to a recent date (the collect check says so). `gate_eligible` / `gate_blocks` are the action gate's verdict
    (`equity.matching.gate`; NULL when no gate has run for the state): blocks list every
    reason not to act yet, and an unknown blocks. Report them; never drop a lead for a block. `deceased_flag` means a debtor record's name is on a death list (a name match
    from `equity.matching.deaths`, not a confirmed identity): say so on the lead. If `leads` is missing, run `uv run python -m equity.search_index

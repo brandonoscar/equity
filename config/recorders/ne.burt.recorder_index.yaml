@@ -79,7 +79,7 @@ codes:
   "BCR": {name: "BURT COUNTY RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "BOND": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "BTD": {name: "BANKRUPTCY TRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BTD": {name: "BANKRUPTCY TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CA": {name: "CORRECTED AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "CAD": {name: "CORRECTIVE ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
   "CASSI": {name: "CORRECTED ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -88,7 +88,7 @@ codes:
   "CCP": {name: "CORRECTED CERTIFICATE/PROCEED", doc_type: OTHER, grantors: other, grantees: other}
   "CD": {name: "CORRECTION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CDOD": {name: "CORRECTED DEED OF DIST", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOT": {name: "CORRECTED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTED DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CDR": {name: "CORRECTED - DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
   "CEMD": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CER": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
@@ -124,7 +124,7 @@ codes:
   "CSA": {name: "CANCELL SUBORDINATION AGMT", doc_type: OTHER, grantors: other, grantees: other}
   "CSOT": {name: "CORRECTIVE SUB. OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "CSPWD": {name: "CORP SPECIAL WAR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "CTD": {name: "CORRECTED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CTD": {name: "CORRECTED TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CUP": {name: "CONDITIONAL USE PERMIT", doc_type: OTHER, grantors: other, grantees: other}
   "CWD": {name: "CORP WARRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEC": {name: "DECLARATION TRUST", doc_type: OTHER, grantors: other, grantees: other}
@@ -158,7 +158,7 @@ codes:
   "FTR": {name: "FEDERAL TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
   "FTT": {name: "FEDERAL TAX TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
   "GD": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "HSPLEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HSPLEN": {name: "HOSPITAL LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "IND": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "IRL": {name: "IRREVOCABLE LICENSE", doc_type: OTHER, grantors: other, grantees: other}
   "IRTR": {name: "IRREVOCABLE TRUST", doc_type: OTHER, grantors: other, grantees: other}
@@ -170,7 +170,7 @@ codes:
   "JUDG": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEAS": {name: "LEASES", doc_type: OTHER, grantors: other, grantees: other}
   "LIC": {name: "LICENSE TO FARM", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LLCWD": {name: "LLC WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LMA": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "LMOD": {name: "LOAN MODIFICATION AGMT", doc_type: OTHER, grantors: other, grantees: other}
@@ -261,7 +261,7 @@ codes:
   "REVTOD": {name: "REVOCATION OF DEATH TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "RIDER": {name: "RIDER", doc_type: OTHER, grantors: other, grantees: other}
   "RLS": {name: "RELEASE -MISC.", doc_type: OTHER, grantors: other, grantees: other}
-  "RLSASS": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "RLSASS": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: RELEASE, grantors: other, grantees: other}
   "RLSCON": {name: "RELEASE OF CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
   "RLSDOT": {name: "RELEASE DEED OF TRUST", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "RLSLE": {name: "RELEASE OF LIFE ESTATE", doc_type: OTHER, grantors: other, grantees: other}
@@ -280,11 +280,11 @@ codes:
   "RSLCOL": {name: "RELEASE OF COLLATERAL INTEREST", doc_type: OTHER, grantors: other, grantees: other}
   "RSLFL": {name: "RELEASE OF FARM LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "RSP": {name: "RELEASE SPECIAL ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "RTODD": {name: "REVOCABLE TRANSFER/DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RTODD": {name: "REVOCABLE TRANSFER/DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SAFF": {name: "SCRIVENERS AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "SARL": {name: "SAT OF ASSIGN RENT & LEASES", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SB MTG": {name: "SUBORDINATE MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SCSA": {name: "SUBORDINATE CHILD SUPP AGMT", doc_type: OTHER, grantors: other, grantees: other}

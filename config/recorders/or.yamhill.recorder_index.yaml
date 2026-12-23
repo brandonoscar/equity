@@ -70,7 +70,7 @@ codes:
   "CONTINUATION OF LIEN/UCC": {name: "CONTINUATION OF LIEN/UCC", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "COUNTY TAX LIEN": {name: "COUNTY TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "COUNTY TAX LIEN SATISFACTION": {name: "COUNTY TAX LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY TAX LIEN SATISFACTION": {name: "COUNTY TAX LIEN SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "COURT RECORD": {name: "COURT RECORD", doc_type: OTHER, grantors: other, grantees: other}
   "COURT RECORD/ABSTRACT": {name: "COURT RECORD/ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "COVENANT & RESTRICTIONS": {name: "COVENANT & RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
@@ -99,7 +99,7 @@ codes:
   "HOMEOWNERS ASSOC STATEMENT": {name: "HOMEOWNERS ASSOC STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "INDIVIDUAL CONTRACT": {name: "INDIVIDUAL CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "INDIVIDUAL STATEMENT OF TERMINATION": {name: "INDIVIDUAL STATEMENT OF TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
-  "IRS TAX LIEN": {name: "IRS TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "IRS TAX LIEN": {name: "IRS TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
   "IRS TAX LIEN SATISFACTION": {name: "IRS TAX LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGEMENT/ABSTRACT": {name: "JUDGEMENT/ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGEMENT/ABSTRACT SATISFACTION": {name: "JUDGEMENT/ABSTRACT SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -107,7 +107,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LEASE TERMINATION": {name: "LEASE TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "LICENSE (REAL PROPERTY)": {name: "LICENSE (REAL PROPERTY)", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIEN CERTIFICATE": {name: "LIEN CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "M 37/49": {name: "M 37/49", doc_type: OTHER, grantors: other, grantees: other}
   "MASTER FORMS": {name: "MASTER FORMS", doc_type: OTHER, grantors: other, grantees: other}
@@ -131,8 +131,8 @@ codes:
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL RELEASE LIEN": {name: "PARTIAL RELEASE LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE OF LIEN": {name: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
-  "PARTIAL SATISFACTION OF LIEN": {name: "PARTIAL SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL SATISFACTION OF LIEN": {name: "PARTIAL SATISFACTION OF LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTITION": {name: "PARTITION", doc_type: OTHER, grantors: other, grantees: other}
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
@@ -141,7 +141,7 @@ codes:
   "PROOF OF SERVICE": {name: "PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
   "PROOF OF SERVICE MEDIATION": {name: "PROOF OF SERVICE MEDIATION", doc_type: OTHER, grantors: other, grantees: other}
   "REAL PROP ABSTRACT": {name: "REAL PROP ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE OF HOMEOWNERS ASSOC LIEN/ASSESSMENT": {name: "RELEASE OF HOMEOWNERS ASSOC LIEN/ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF LIEN": {name: "RELEASE OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
@@ -152,11 +152,11 @@ codes:
   "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION POWER OF ATTORNEY": {name: "REVOCATION POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION OF LIEN": {name: "SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SATISFACTION OF LIEN": {name: "SATISFACTION OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SHERIFF'S RECORDS": {name: "SHERIFF'S RECORDS", doc_type: OTHER, grantors: other, grantees: other}
   "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
-  "STATE TAX LIEN SATISFACTION": {name: "STATE TAX LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "STATE TAX LIEN SATISFACTION": {name: "STATE TAX LIEN SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "STATEMENT OF ACCOUNT": {name: "STATEMENT OF ACCOUNT", doc_type: OTHER, grantors: other, grantees: other}
   "STATEMENT OF CLAIM": {name: "STATEMENT OF CLAIM", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}

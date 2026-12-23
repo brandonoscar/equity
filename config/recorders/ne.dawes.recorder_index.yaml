@@ -58,8 +58,8 @@ codes:
   "CDEDIC": {name: "CORRECT DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
   "CDOD": {name: "CORRECTED DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CDOR": {name: "CORRECTED DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
-  "CDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "CDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CE": {name: "CORRECTIVE GRANT OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CL": {name: "CONST LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
@@ -124,7 +124,7 @@ codes:
   "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LDPOA": {name: "LIMITED DURABLE POWER OF ATTOR", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LPOA": {name: "LIMITED POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "LSG": {name: "LIMITED SUBORDINATION TO GOV", doc_type: OTHER, grantors: other, grantees: other}
@@ -146,7 +146,7 @@ codes:
   "NOC": {name: "NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOD": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOF": {name: "NOTICE OF FORCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOL": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOL": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOS": {name: "NOTICE OF SUIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTRIG": {name: "NOTICE OF RIGHT", doc_type: OTHER, grantors: other, grantees: other}
@@ -168,7 +168,7 @@ codes:
   "PR": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PRDEED": {name: "PERSONAL REP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "QCD": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "RAR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "RAR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: RELEASE, grantors: other, grantees: other}
   "RDOR": {name: "REQUEST FOR DEED OF RECONVEYAN", doc_type: OTHER, grantors: other, grantees: other}
   "RDOT": {name: "REAL ESTATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "RECON": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
@@ -189,7 +189,7 @@ codes:
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "RTDD": {name: "REVO TRANSFER ON DEATH DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -197,7 +197,7 @@ codes:
   "SMM": {name: "SUPPLEMENTAL MASTER MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "SOC": {name: "STATEMENT OF CLAIM", doc_type: OTHER, grantors: other, grantees: other}
   "SOT": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
-  "SOTDOR": {name: "SUB OF TRUSTEE/DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "SOTDOR": {name: "SUB OF TRUSTEE/DEED OF RECON", doc_type: RELEASE, grantors: other, grantees: other}
   "SPECWD": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SPOA": {name: "SPECIAL POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "SST": {name: "STATEMENT SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}

@@ -31,9 +31,9 @@ reach the raw store, the lake or a fixture (`tests/test_hmda_candidates.py` chec
 |---|---|---|
 | `us.ffiec.hmda_lar` | `https://ffiec.cfpb.gov/v2/data-browser-api/view/csv?years=YYYY&counties=CCCCC&actions_taken=1` and `/view/filers?years=YYYY&counties=CCCCC` (LEI to name) | one activity year and county; counties and years in `config/hmda.yaml` |
 
-Counties: those whose loaded recorder index names the lender (33 on 2026-12-14: the five NYC
-boroughs, Utah County, Harris, Orange CA, Philadelphia, Erie, Hamilton and the other
-recorder-index counties listed in `config/hmda.yaml`). Years: 2018 (the first year of the
+Counties: those whose recorder index names the lender (205 on 2026-12-22, listed in
+`config/hmda.yaml`; 33 before). All US counties would be about 73 million loans and roughly
+15 GB (measured on Utah County 2023: 17,074 loans, 3.3 MB, 13 s): not loaded, the owner's call. Years: 2018 (the first year of the
 current record format, with interest rate and term) to 2025. Utah County 2023: 17,074
 originations. Refreshed quarterly (`config/refresh.yaml`): a year's records are revised when
 the snapshot is replaced by the one-year and three-year datasets.

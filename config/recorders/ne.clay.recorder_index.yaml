@@ -71,8 +71,8 @@ codes:
   "CD": {name: "CONTACT FOR DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CDD": {name: "CORRECTED DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CDDPR": {name: "CORRECTIVE DEED DIST PER REP", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: RELEASE, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CEASE": {name: "CORRECTIVE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CJTQCD": {name: "CORP JOINT TENANCY QCD", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -105,7 +105,7 @@ codes:
   "CSOT": {name: "CORRECT SUBSTITUTION TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "CSVWD": {name: "CORP SURVIVOR WD", doc_type: OTHER, grantors: other, grantees: other}
   "CSWD": {name: "CORP SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "CTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CTDOT": {name: "CONSENT TO DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "CTQCD": {name: "CORRECTED TRUSTEES QCD", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CTRD": {name: "CORRECTIVE TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -152,8 +152,8 @@ codes:
   "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JWD": {name: "JOINT WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LA": {name: "LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
-  "LDOT": {name: "LEASEHOLD DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LDOT": {name: "LEASEHOLD DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LGC": {name: "LETTERS GARDIANSHIP/CONSERVATO", doc_type: OTHER, grantors: other, grantees: other}
   "LMA": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "LP": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
@@ -245,7 +245,7 @@ codes:
   "RPOA": {name: "REVOCATION OF PLENARY POA", doc_type: OTHER, grantors: other, grantees: other}
   "RSDOT": {name: "RLSE SUBORD OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SBDOT": {name: "SUBORDINATION OF DOT", doc_type: OTHER, grantors: other, grantees: other}
   "SCS": {name: "SUBORDINATION OF CHILD SUPPORT", doc_type: OTHER, grantors: other, grantees: other}
@@ -266,7 +266,7 @@ codes:
   "SQCD": {name: "SURVIVORSHIP QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SSWD": {name: "SPEC SURVIVORSHIP W D", doc_type: OTHER, grantors: other, grantees: other}
   "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
-  "STLC": {name: "STATE TAX LIEN CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STLC": {name: "STATE TAX LIEN CONTINUATION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STT": {name: "STATE TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "SUR": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "SWD": {name: "SURVIVORSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

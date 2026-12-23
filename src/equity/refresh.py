@@ -16,6 +16,11 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
                      build drops rows already stored (equity.lake.drop_known), read from the
                      small key files `pull` downloads (equity.poll_index), not every old part.
 A source that cannot be prepared is logged and skipped; `finish` does not record it.
+Until `finish` accepts the new build, `lake_sync push` stores nothing of it and storage keeps the
+last good one (lake_sync.UNACCEPTED). `finish` refuses a build that did not complete, whose main
+table (or any other of 50 rows or more) came back empty, or (rebuild mode) with fewer than half
+its rows; see `refusal`. A refused
+source is tried again after a growing wait (retry_at), and _refresh_failed.json counts the tries.
 `finish` writes, for a source whose build completed:
   _refreshed.json              when and how it was last refreshed, with the counts before
                                ("previous"); synced with the state, read by health_history
@@ -51,7 +56,18 @@ import duckdb
 
 from equity import change_gate, poll_index, tax_balances
 from equity.config import _load
-from equity.lake_sync import DEFAULT_URL, PULLED, START_FAILED, Store, pull_parts
+from equity.lake_sync import (
+    ADDS,
+    DEFAULT_URL,
+    FAILED,
+    PULLED,
+    START_FAILED,
+    UNACCEPTED,
+    Store,
+    pull_parts,
+    write_whole,
+)
+from equity.schema.catalog import FACT_TABLES
 
 LAKE = Path("data") / "lake"
 DERIVED = Path("data") / "derived"
@@ -61,6 +77,14 @@ BEFORE = "_before_refresh.json"  # counts as they stood when the refresh started
 SNAPSHOTS = "_snapshots"
 # The change gate carries an unchanged source at most this long after its last full build.
 REBUILD_AT_LEAST = timedelta(days=28)
+# A rebuilt source's main table may fall to this share of its rows, not lower (from MIN_ROWS up).
+KEEP_SHARE = 0.5
+MIN_ROWS = 50
+# A sale list can truly be empty. It is believed once it has come back empty this many times in a
+# row over at least this long; its dated copies are kept whatever happens.
+EMPTY_TRIES = 3
+EMPTY_FOR = timedelta(hours=48)
+FIRST_RETRY = timedelta(hours=5)  # then doubled each time, up to the source's own cadence
 
 
 @dataclass(frozen=True)
@@ -131,12 +155,71 @@ def last_refresh(src: Path) -> datetime | None:
     return datetime.fromisoformat(json.loads(f.read_text())["at"])
 
 
+def failed_try(src: Path) -> dict[str, Any] | None:
+    """The record of tries since the last good build. An unreadable one counts as none: it only
+    sets when to try again, and must not stop the other sources."""
+    try:
+        rec: dict[str, Any] = json.loads((src / FAILED).read_text())
+    except (FileNotFoundError, ValueError):
+        return None
+    return rec
+
+
+def record_failure(src: Path, now: datetime, reason: str, detail: str) -> dict[str, Any]:
+    """Count a refresh that was not accepted. `since` is when this same reason was first seen
+    in a row and `same` how often; `tries` counts every failure since the last good build."""
+    at = now.astimezone(UTC).isoformat(timespec="seconds")
+    old = failed_try(src) or {}
+    again = old.get("reason") == reason
+    rec = {"at": at, "reason": reason, "detail": detail, "tries": old.get("tries", 0) + 1,
+           "since": old["since"] if again else at,
+           "same": old["same"] + 1 if again else 1}  # fmt: skip
+    write_whole(src / FAILED, json.dumps(rec, sort_keys=True))
+    return rec
+
+
+def retry_at(rec: dict[str, Any], rule: Rule) -> datetime:
+    doublings: int = min(rec["tries"] - 1, 10)
+    return datetime.fromisoformat(rec["at"]) + min(FIRST_RETRY * (1 << doublings), rule.every)
+
+
+def may_shrink(source_id: str, config_dir: Path | None = None) -> bool:
+    """refresh.yaml `may_shrink`: sources whose smaller or empty rebuild the owner accepts."""
+    patterns = _load("refresh.yaml", config_dir).get("may_shrink") or []
+    return any(fnmatch.fnmatchcase(source_id, str(p)) for p in patterns)
+
+
+def refusal(
+    source_id: str, rule: Rule, before: dict[str, int], after: dict[str, int]
+) -> tuple[str, str] | None:
+    """(reason, detail) when a completed rebuild must not replace the last good one: its main
+    table (the listing table, or else the fact table that had most rows) or any fact table of
+    MIN_ROWS or more came back empty, or, in rebuild mode, under KEEP_SHARE of its rows. A poll
+    only adds rows, so it is never refused; nor is a listing that shrinks (sales are held and
+    drop off)."""
+    facts = {t: n for t, n in before.items() if t in FACT_TABLES and t != "data_issue" and n}
+    if rule.mode == "append" or not facts:
+        return None
+    order = sorted(facts, key=lambda t: (t != rule.listing_table, -facts[t], t))
+    checked = [t for t in order if t == order[0] or facts[t] >= MIN_ROWS]
+    empty = [t for t in checked if not after.get(t)]
+    shrank = [t for t in checked if rule.mode == "rebuild" and facts[t] >= MIN_ROWS
+              and after.get(t, 0) < facts[t] * KEEP_SHARE]  # fmt: skip
+    bad = empty or shrank
+    if not bad or may_shrink(source_id):
+        return None
+    detail = f"{bad[0]}: {facts[bad[0]]:,} -> {after.get(bad[0], 0):,} rows"
+    return "empty" if empty else "shrank", detail
+
+
 def due(
     lake: Path, now: datetime, rule_list: list[Rule], source_ids: list[str] | None = None
 ) -> list[str]:
     """Sources whose refresh is due, never-refreshed first, then oldest refresh first.
     A rebuild/listing source that has not finished its first load is left to `lake run`;
-    a polled feed is due from the start (its first poll is its first load)."""
+    a polled feed is due from the start (its first poll is its first load). A source whose last
+    try was refused waits until retry_at and is ordered by that try, so one that can never
+    finish does not take a place in every run."""
     found: list[tuple[datetime, str]] = []
     floor = datetime.min.replace(tzinfo=UTC)
     for sid in source_ids if source_ids is not None else registered():
@@ -149,6 +232,10 @@ def due(
             continue
         last = last_refresh(src)
         if last is None or now - last >= rule.every or (rule.mode == "append" and not built):
+            if rule.mode != "append" and (rec := failed_try(src)) is not None:
+                if now < retry_at(rec, rule):
+                    continue
+                last = max(last or floor, datetime.fromisoformat(rec["at"]))
             found.append((last or floor, sid))
     return [sid for _, sid in sorted(found)]
 
@@ -193,6 +280,7 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule) -> str:
             )
         if not built:
             return "poll pending"
+        write_whole(src / UNACCEPTED, ADDS)
         plan = json.loads(plan_path.read_text())
         plan.append({"poll": now.astimezone(UTC).isoformat(timespec="seconds")})
         plan_path.write_text(json.dumps(plan, indent=1))
@@ -206,6 +294,7 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule) -> str:
     old = json.loads(plan_path.read_text()) if plan_path.exists() else []
     fresh = list(partitions(by_source_id(source_id)()))
     extra = shared_extra(old, fresh)
+    write_whole(src / UNACCEPTED, rule.mode)
     _clear_parts(src)
     plan_path.write_text(json.dumps([{**p, **extra} for p in fresh], indent=1))
     return f"re-planned {len(fresh)} partitions"
@@ -218,13 +307,30 @@ def _listing_tables(listing_table: str) -> list[str]:
 
 
 def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, Any] | None:
-    """Record a completed refresh build (None when the build has not finished)."""
+    """Record a completed refresh build. None when it is not accepted: the build has not
+    finished, or `refusal` holds (why is in _refresh_failed.json)."""
     src = lake / source_id
     counts_path = src / "_counts.json"
-    if not counts_path.exists() or (src / START_FAILED).exists():
+    if (src / START_FAILED).exists():
+        record_failure(src, now, "not started", (src / START_FAILED).read_text().strip())
+        return None
+    if not counts_path.exists():
+        if (src / UNACCEPTED).exists():
+            done = len(list((src / "_parts").glob("*.json")))
+            planned = len(json.loads((src / "_plan.json").read_text()))
+            record_failure(src, now, "build not finished", f"{done:,} of {planned:,} parts built")
         return None
     counts = json.loads(counts_path.read_text())
+    if (src / BEFORE).exists():
+        before = json.loads((src / BEFORE).read_text())["counts"]
+        if (no := refusal(source_id, rule, before, counts)) is not None:
+            rec = record_failure(src, now, *no)
+            believed = (rule.mode == "listing" and rec["same"] >= EMPTY_TRIES
+                        and now - datetime.fromisoformat(rec["since"]) >= EMPTY_FOR)  # fmt: skip
+            if not believed:
+                return None
     if rule.mode == "append":
+        (src / UNACCEPTED).unlink(missing_ok=True)  # a finished poll only adds rows: store it
         poll_index.update(src)
     day = now.astimezone(UTC).date().isoformat()
     record: dict[str, Any] = {
@@ -263,7 +369,8 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
             registry_history.snapshot(src, day)
             registry_history.write_lake(src)
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
-    (src / BEFORE).unlink(missing_ok=True)
+    for name in (BEFORE, FAILED, UNACCEPTED):
+        (src / name).unlink(missing_ok=True)
     return record
 
 
@@ -304,6 +411,7 @@ def carry(
     snaps.mkdir(parents=True, exist_ok=True)
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
+    (src / FAILED).unlink(missing_ok=True)
     return record  # _change_marker.json keeps the last build's markers and read time
 
 
@@ -505,10 +613,17 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 rec = finish(sid, args.lake, now, rule)
                 refreshed += rec is not None
-                print(f"{sid}: " + ("build not finished" if rec is None else "refreshed"))
+                why = failed_try(args.lake / sid) if rec is None else None
+                if why:
+                    print(f"::warning::{sid}: refresh not accepted, last good build kept: "
+                          f"{why['reason']}: {why['detail']} (try {why['tries']})")  # fmt: skip
+                else:
+                    print(f"{sid}: " + ("build not finished" if rec is None else "refreshed"))
         except Exception as exc:
             if args.cmd == "start" and failed.parent.is_dir():
                 failed.write_text(f"{exc}\n")
+            elif args.cmd == "finish" and failed.parent.is_dir():
+                record_failure(failed.parent, now, "not recorded", str(exc))
             print(f"::warning::{sid}: {args.cmd} failed: {exc}")
     # Skipping one source is fine; a run that refreshed none of them must show as failed.
     return 1 if args.cmd == "finish" and not refreshed else 0

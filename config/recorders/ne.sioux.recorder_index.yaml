@@ -87,7 +87,7 @@ codes:
   "CONT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CONTIN": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
   "COP": {name: "CERTIFICATE OF PENDENCY", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COSD": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CP": {name: "CERTIFICATE/PROCEED", doc_type: OTHER, grantors: other, grantees: other}
   "CRRD": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -129,7 +129,7 @@ codes:
   "LA": {name: "LIENHOLDER AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LAND": {name: "LANDLORDS CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "LEA": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LET": {name: "LETTERS OF TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
   "LETTER": {name: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
   "LIS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
@@ -194,7 +194,7 @@ codes:
   "RLS": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "RML": {name: "RELEASE OF MINING LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "ROA": {name: "RETURN OF APPRAISERS", doc_type: OTHER, grantors: other, grantees: other}
-  "ROAOR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ROAOR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: RELEASE, grantors: other, grantees: other}
   "RODR": {name: "RELEASE OF DEED AND RECONVEYAN", doc_type: OTHER, grantors: other, grantees: other}
   "ROGL": {name: "RELEASE OIL AND GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "ROM": {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower}
@@ -203,7 +203,7 @@ codes:
   "ROWEAS": {name: "ROW EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SBL": {name: "SUBORDINATION BY LENDER", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

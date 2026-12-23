@@ -136,7 +136,7 @@ codes:
   "LANLE": {name: "LAND LSE & RESTRICT USE AGREE", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LEASE1": {name: "LEASE- NO LAND TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LMAGR": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "LOT": {name: "LETTERS OF TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
@@ -209,7 +209,7 @@ codes:
   "RPMHPA": {name: "REAL PROP MFG HOME LTD POA", doc_type: OTHER, grantors: other, grantees: other}
   "RPMOR": {name: "REAL PROPERTY MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

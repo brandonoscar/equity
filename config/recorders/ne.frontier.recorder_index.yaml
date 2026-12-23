@@ -45,17 +45,17 @@ codes:
   "AFF": {name: "AFFIDAVITS", doc_type: OTHER, grantors: other, grantees: other}
   "AGMT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AM DOT": {name: "AMENDMENT DOT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMEN": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMFS": {name: "AMENDMENT FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AOC": {name: "ARTICLES OF CORP", doc_type: OTHER, grantors: other, grantees: other}
   "AOD": {name: "ASSUMPTION OF DEBT", doc_type: OTHER, grantors: other, grantees: other}
   "AOM": {name: "ARTICLES OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
-  "APPOT": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOT": {name: "APPOINTMENT OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "ART": {name: "ARTICLES", doc_type: OTHER, grantors: other, grantees: other}
   "AS": {name: "ADMIN SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "ASSI": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
-  "AST": {name: "APPOINTMENT SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "AST": {name: "APPOINTMENT SUCCESSOR TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "BARCOU": {name: "BANKRUPTCY COURT", doc_type: OTHER, grantors: other, grantees: other}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "CAN": {name: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -68,7 +68,7 @@ codes:
   "CLP": {name: "COUNTY LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "CND": {name: "CANCELLATION NOTICE OF DEFAUL", doc_type: OTHER, grantors: other, grantees: other}
   "CO": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
-  "COD": {name: "COUNTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "COD": {name: "COUNTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CODO": {name: "COUNTY DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
   "COM": {name: "CERTIFICATE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
   "CON": {name: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
@@ -115,10 +115,10 @@ codes:
   "IOD": {name: "INSTRUMENT OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
   "JE": {name: "JOURNAL ENTRY", doc_type: OTHER, grantors: other, grantees: other}
   "JTD": {name: "JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "LC": {name: "LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "LC": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "LEA": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LEASE": {name: "LEASE UNDER 1 YEAR", doc_type: OTHER, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LET": {name: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
   "LP": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MAR D": {name: "MARSHALLS DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -175,7 +175,7 @@ codes:
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SAD": {name: "SPECIAL ADMINISTRATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

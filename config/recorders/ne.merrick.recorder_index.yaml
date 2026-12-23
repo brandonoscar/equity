@@ -73,7 +73,7 @@ codes:
   "AMMELE": {name: "AMENDMENT MEMORANDUM OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AMTG": {name: "ADDENDUM,MTG", doc_type: OTHER, grantors: other, grantees: other}
   "ANOD": {name: "AMENDED NOTICE DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
-  "APP TR": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APP TR": {name: "APPOINTMENT OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "APSUTR": {name: "APPT SUCC TRUSTEE TRUST AMEN", doc_type: OTHER, grantors: other, grantees: other}
   "ARENTS": {name: "ASSGN OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "ART": {name: "ARTICLES OF AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -139,7 +139,7 @@ codes:
   "CORRNC": {name: "CORRECTION NO CHARGE ROD", doc_type: OTHER, grantors: other, grantees: other}
   "CORSUB": {name: "CORRECTIVE SUBORDINATION DOT", doc_type: OTHER, grantors: other, grantees: other}
   "CORSWD": {name: "CORRECTIVE SWD", doc_type: OTHER, grantors: other, grantees: other}
-  "CORTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORWD": {name: "CORRECTIVE WD", doc_type: OTHER, grantors: other, grantees: other}
   "COTRD": {name: "CORRECTIVE TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COVN": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
@@ -202,7 +202,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LICEAS": {name: "LICENSE AND EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LICFAR": {name: "LICENSE TO FARM", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIENMC": {name: "LIEN MISC", doc_type: OTHER, grantors: other, grantees: other}
   "LLCQCD": {name: "LIMITED LIABILITY COMPANY QCD", doc_type: OTHER, grantors: other, grantees: other}
   "LLCWD": {name: "LIMITED LIABILITY CO WD", doc_type: OTHER, grantors: other, grantees: other}
@@ -297,7 +297,7 @@ codes:
   "RSVA": {name: "RESERVATION FOR ACCESS", doc_type: OTHER, grantors: other, grantees: other}
   "RUTLN": {name: "RELEASE UTILITY LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBTR": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
   "SBTRDR": {name: "SUBSTITUTION/DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
   "SCORWD": {name: "2ND CORRECTIVE WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}

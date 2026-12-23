@@ -482,6 +482,25 @@ def test_a_day_without_documents_echoes_the_search_form() -> None:
         _adapter(sid, t, empty_day_echoes_form=False).fetch(FetchRequest({"day": "2026-12-01"}))
 
 
+def test_desoto_empty_day_echoes_both_dates() -> None:
+    # DeSoto (Sunday 2016-12-11): the document type form again, From and To filled in, no grid.
+    sid = "ms.desoto.recorder_index"
+    cfg = _cfg(sid)
+
+    def echo(start: str, end: str) -> str:
+        return (f'<form action="/AcclaimWeb/{cfg.search_path}" id="schfrm" method="post">'
+                f'<input class="t-input" id="RecordDateFrom" name="RecordDateFrom" type="text" '
+                f'value="{start}" /><input class="t-input" id="RecordDateTo" '
+                f'name="RecordDateTo" type="text" value="{end}" /></form>')  # fmt: skip
+
+    t = FakeAcclaim(cfg, [], search_page=echo("12/11/2016", "12/11/2016"))
+    body = json.loads(_adapter(sid, t).fetch(FetchRequest({"day": "2016-12-11"})).content)
+    assert body["total"] == 0 and body["rows"] == []
+    t = FakeAcclaim(cfg, [], search_page=echo("12/11/2016", "12/12/2016"))
+    with pytest.raises(RuntimeError, match="no results grid"):
+        _adapter(sid, t).fetch(FetchRequest({"day": "2016-12-11"}))
+
+
 def test_duval_excludes_criminal_and_family_records() -> None:
     sid = "fl.duval.recorder_index"
     cfg = _cfg(sid)
@@ -943,3 +962,24 @@ def test_captcha_switches_and_released_dates() -> None:
     assert acclaim.released_through("Released through date: 12/9/2026 |") == date(2026, 12, 9)
     assert acclaim.released_through("Verified through: 12/16/2026 | Last CFN") == date(2026, 12, 16)
     assert acclaim.released_through("As of 12/17/2026") is None
+
+
+def test_a_build_leaves_an_unreadable_day_but_never_a_captcha() -> None:
+    skip = acclaim.AcclaimRecorderIndex.skip_errors
+    assert issubclass(acclaim.DayRefused, skip)
+    assert not issubclass(acclaim.CaptchaRequired, skip)
+    assert not issubclass(RuntimeError, skip)
+
+
+def test_an_old_midnight_read_under_daylight_saving_keeps_its_day() -> None:
+    def ms(*at: int) -> str:
+        return f"/Date({int(datetime(*at, tzinfo=UTC).timestamp() * 1000)})/"  # type: ignore[misc, arg-type]
+
+    la = "America/Los_Angeles"
+    # Midnight on 1913-10-25 as a server at UTC-7 sends it; the zone was at UTC-8 that year.
+    assert acclaim.record_time(ms(1913, 10, 25, 7), la) == "1913/10/25 00:00:00"
+    assert (
+        acclaim.record_time(ms(1913, 10, 25, 12), la) == "1913/10/25 04:00:00"
+    )  # other hours stay
+    assert acclaim.record_time(ms(1913, 11, 3, 8), la) == "1913/11/03 00:00:00"
+    assert acclaim.record_time(ms(2026, 12, 2, 7), la) == "2026/12/01 23:00:00"  # a real 11 pm

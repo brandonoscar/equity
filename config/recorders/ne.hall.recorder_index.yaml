@@ -69,7 +69,7 @@ codes:
   "CONSUV": {name: "CONSERVATOR SUV DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CONT": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRA": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDEC": {name: "COURT DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDEC": {name: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "CSWD": {name: "CORP SURV WAR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CWSD": {name: "CORP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DECLAR": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -103,7 +103,7 @@ codes:
   "JUDGE": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LICAGR": {name: "LICENSE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "MARSHD": {name: "MARSHALS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "MASCD": {name: "MASTER COMM DEED", doc_type: OTHER, grantors: other, grantees: other}
   "MASCSD": {name: "MASTER COMM SURV DEE", doc_type: OTHER, grantors: other, grantees: other}
@@ -118,7 +118,7 @@ codes:
   "MODIF": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MORTG": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NOL": {name: "- PRIOR - NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "NOLIEN": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOLIEN": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOSALE": {name: "NOTICE OF SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTCOM": {name: "NOTICE COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCON": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
@@ -142,7 +142,7 @@ codes:
   "PTDOR": {name: "PARTIAL DEED RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "QCD": {name: "- PRIOR - QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "QCSUD": {name: "QUIT CLAIM SURV DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "REDOT": {name: "RELEASE DEED TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "REDOT": {name: "RELEASE DEED TRUST", doc_type: RELEASE, grantors: other, grantees: other}
   "REEASE": {name: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "REFDE": {name: "REFEREE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REFSD": {name: "REFEREE SURV DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -160,7 +160,7 @@ codes:
   "RESTLI": {name: "REAL ESTATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "RIDE": {name: "RIDER", doc_type: OTHER, grantors: other, grantees: other}
   "ROWGRT": {name: "RIGHT OF WAY GRANT", doc_type: OTHER, grantors: other, grantees: other}
-  "SATIFA": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATIFA": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SECMGT": {name: "SECOND MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "SECSTM": {name: "SECURITY AGRMT/FIN STMT", doc_type: OTHER, grantors: other, grantees: other}
   "SEVAGR": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

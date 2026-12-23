@@ -72,10 +72,10 @@ codes:
   "ASEMT": {name: "ASSIGNMENT/EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSCON": {name: "ASSESSMENT CONTRACT-MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGN": {name: "ASSIGNMENT/DEEDS", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSN": {name: "ASSIGNMENT/MORT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSN": {name: "ASSIGNMENT/MORT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSNAG": {name: "ASSIGNMENT OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSNLR": {name: "ASSIGNMENT OF LEASES & RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
-  "ASTR": {name: "APPOINTMENT TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASTR": {name: "APPOINTMENT TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "ATREA": {name: "AFFIDAVIT OF AFFIXTURE - TREAS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "ATWOP": {name: "AFFIDAVIT TRANSFER W/O PROBATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
@@ -99,7 +99,7 @@ codes:
   "CONSEN": {name: "CONSENT-DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CONTNC": {name: "CONT NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CONW": {name: "CONSENT & WAIVER", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORPRD": {name: "CORRECTIVE PERS REP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORQCD": {name: "CORRECTIVE QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRDC": {name: "CORRECTIVE DECLARATION COV", doc_type: OTHER, grantors: other, grantees: other}
@@ -152,9 +152,9 @@ codes:
   "JUDGMT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "JUDPR": {name: "JUDICIAL PROCEEDINGS", doc_type: OTHER, grantors: other, grantees: other}
   "LAA": {name: "LOST ASSIGNMENT AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
-  "LCON": {name: "LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "LCON": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "LEACAN": {name: "LEASE CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LETTRS": {name: "LETTERS", doc_type: OTHER, grantors: other, grantees: other}
   "LICEN": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
@@ -204,14 +204,14 @@ codes:
   "PTNRWD": {name: "PARTNERSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "PTRALR": {name: "PT REL ASSIGN OF LEASES & RENT", doc_type: OTHER, grantors: other, grantees: other}
   "PTREAL": {name: "PARTIAL RELEASE DEEDS", doc_type: OTHER, grantors: other, grantees: other}
-  "PTSAT": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PTSAT": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PTTNOC": {name: "PT TERMINATION NOC", doc_type: OTHER, grantors: other, grantees: other}
   "QCD": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "QCDNF": {name: "QUITCLAIM DEED - NO FEE", doc_type: OTHER, grantors: other, grantees: other}
   "QCMIND": {name: "QCLAIM MINERAL DEED", doc_type: OTHER, grantors: other, grantees: other}
   "RAT": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "RDOR": {name: "REQUEST FOR DEED OF RECONVEYAN", doc_type: OTHER, grantors: other, grantees: other}
-  "RECDED": {name: "RECEIVERS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RECDED": {name: "RECEIVERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REFDIP": {name: "REFEREES DEED IN PARTITION", doc_type: OTHER, grantors: other, grantees: other}
   "REL-D": {name: "RELEASE-DEEDS", doc_type: OTHER, grantors: other, grantees: other}
   "RELINQ": {name: "RELINQUISHMENT OF LEASEHOLD RI", doc_type: OTHER, grantors: other, grantees: other}
@@ -238,7 +238,7 @@ codes:
   "SAEAGR": {name: "SUBORD ATTORNMENT ESTOPPEL AGR", doc_type: OTHER, grantors: other, grantees: other}
   "SAL": {name: "SATISFACTION ASSIGNMENT LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "SANIMP": {name: "SANITARY & IMPROVEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SATLHD": {name: "SATISFACTION OF LEASE HOLD EST", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SDOT": {name: "SUBORDINATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
@@ -246,7 +246,7 @@ codes:
   "SEV": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SOT": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
   "STCONT": {name: "STL CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
-  "STCORR": {name: "STATE TAX LIEN CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "STCORR": {name: "STATE TAX LIEN CORRECTION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STIPU": {name: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
   "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "STMT": {name: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}

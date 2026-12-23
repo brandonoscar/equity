@@ -42,7 +42,7 @@ codes:
   "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDMENT TO DEED OF TRUST": {name: "AMENDMENT TO DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "AMENDMENT TO LEASE AGREEMENT": {name: "AMENDMENT TO LEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "APPOINTMENT SUB TRUSTEE": {name: "APPOINTMENT SUB TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT SUB TRUSTEE": {name: "APPOINTMENT SUB TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "ASSIGN DEED/TRUST": {name: "ASSIGN DEED/TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASSUMED NAME CERTIFICATE": {name: "ASSUMED NAME CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}

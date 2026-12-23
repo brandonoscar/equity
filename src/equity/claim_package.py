@@ -504,7 +504,12 @@ def markdown(p: dict[str, Any]) -> str:
     )
     b, h = beat["bankruptcy"], beat["homestead"]
     lines += [
-        f"- Bankruptcy: matcher {b['matcher']}, same-name cases {b['same_name_bankruptcies']}",
+        f"- Bankruptcy: matcher {b['matcher']}, same-name cases {b['same_name_bankruptcies']}; "
+        + next(
+            f"check {c['status']}: {c['fact']}"
+            for c in q["7_net"]["collect_grade"]["checks"]
+            if c["check"] == "bankruptcy"
+        ),
         f"- Homestead on the parcel {h['on_parcel']}, owner-occupied {h['owner_occupied_any']}",
         f"- Deeds after the debt {beat['deeds_after_debt']} (last {beat['last_deed_on']});"
         f" deceased flag {beat['deceased_flag']}; action gate {beat['gate_eligible']}",

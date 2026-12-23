@@ -1,0 +1,218 @@
+"""Recorded deeds linked to parcels by the deed book and page the parcel roll prints:
+instrument_parcel rows (method book_page_xref) written beside the recorder source's own
+tables, so every reader of parcel links sees them. Exact comparisons, no AI.
+
+    uv run python -m equity.lake_sync pull-parts nc.statewide.parcels --tables owner_snapshot
+    uv run python -m equity.deed_links run                    # every recorder configured
+    uv run python -m equity.deed_links run --source nc.forsyth.recorder_index
+    uv run python -m equity.lake_sync push --only nc.forsyth.recorder_index
+
+Rule deed_link.book_page, version 1 (config/deed_links.yaml):
+  * A deed is a current instrument of a listed recorder source with a doc_type listed for it,
+    a recording date, and a book and page that no other current document of that source and
+    county has (two documents at one book and page: neither is linked).
+  * A parcel reference is a current owner_snapshot row of the recorder's parcel source with a
+    deed_book and a deed_page.
+  * They link when the county (instrument.jurisdiction = the first five digits of parcel_uid),
+    the book and the page are equal, leading zeros ignored, and the deed was recorded on or
+    before the day the parcel roll was read (observed_on).
+  * One row per deed and parcel. A deed of several parcels links to each. Provenance is the
+    deed's; evidence names the rule, the book and page, and the parcel roll's source, source
+    record and date.
+  * The roll prints one deed per parcel, its latest: an earlier deed has no link here, which
+    says nothing about the parcel it conveyed.
+
+Output: data/lake/<recorder source>/instrument_parcel/deed_links.parquet (rewritten each run;
+no rows, no file). When the recorder's build is finished, _counts.json counts these rows, which
+is how the search index learns the table is there: run this again after each build.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections.abc import Mapping
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+import duckdb
+
+from equity.config import _load
+from equity.court_land import _files
+from equity.schema.enums import DOC_TYPES
+
+CONFIG = "deed_links.yaml"
+LAKE = Path("data/lake")
+TABLE = "instrument_parcel"
+FILE = "deed_links.parquet"
+METHOD = "book_page_xref"
+RULE_ID = "deed_link.book_page"
+RULE_VERSION = "1"
+PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "source_uri",
+              "retrieved_at", "content_sha256")  # fmt: skip
+
+
+@dataclass(frozen=True)
+class RecorderSpec:
+    parcels: str
+    doc_types: tuple[str, ...]
+
+
+def parse(data: Mapping[str, Any]) -> dict[str, RecorderSpec]:
+    recorders = data.get("recorders")
+    if not isinstance(recorders, dict) or not recorders:
+        raise ValueError(f"{CONFIG}: recorders must be a non-empty mapping")
+    out: dict[str, RecorderSpec] = {}
+    for source_id, d in recorders.items():
+        if not isinstance(d, dict) or not isinstance(d.get("parcels"), str) or not d["parcels"]:
+            raise ValueError(f"{CONFIG}: {source_id}: parcels must be a parcel source_id")
+        types = d.get("doc_types")
+        if not isinstance(types, list) or not types or not set(types) <= set(DOC_TYPES):
+            raise ValueError(f"{CONFIG}: {source_id}: doc_types must be a non-empty list of "
+                             "instrument doc_types")  # fmt: skip
+        out[str(source_id)] = RecorderSpec(d["parcels"], tuple(str(t) for t in types))
+    return out
+
+
+@cache
+def load(config_dir: Path | None = None) -> dict[str, RecorderSpec]:
+    return parse(_load(CONFIG, config_dir))
+
+
+def _current(con: duckdb.DuckDBPyConnection, files: list[str]) -> str:
+    paths = ", ".join("'" + f.replace("'", "''") + "'" for f in files)
+    src = f"read_parquet([{paths}], union_by_name=true)"
+    have = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {src}").fetchall()}  # noqa: S608
+    where = " WHERE superseded_at IS NULL" if "superseded_at" in have else ""
+    return f"(SELECT * FROM {src}{where})"  # noqa: S608
+
+
+def _absent(src: Path) -> list[str]:
+    """Finished parts with documents whose instrument Parquet is not here (a fresh machine):
+    a run without them would replace the stored links with fewer."""
+    return [m.stem for m in sorted((src / "_parts").glob("*.json"))
+            if json.loads(m.read_text())["counts"].get("instrument")
+            and not (src / "instrument" / f"{m.stem}.parquet").exists()]  # fmt: skip
+
+
+def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]]:
+    """The instrument_parcel rows of one recorder source (module docstring). Raises when the
+    parcel source holds no deed reference for the recorder's county: that is parcel data not
+    downloaded here, or built before the reference was read, not a county without links."""
+    docs, owners = _files(lake, "instrument", [source_id]), _files(lake, "owner_snapshot",
+                                                                   [spec.parcels])  # fmt: skip
+    if not docs:
+        raise RuntimeError(f"{source_id}: no instrument parts in {lake}")
+    absent = _absent(lake / source_id)
+    if absent:
+        raise RuntimeError(f"{source_id}: {len(absent)} finished parts are not in {lake} "
+                           f"({absent[0]} first); pull them first")  # fmt: skip
+    if not owners:
+        raise RuntimeError(f"{spec.parcels}: no owner_snapshot parts in {lake}; pull them first")
+    con = duckdb.connect()
+    try:
+        con.execute("CREATE MACRO dl_ref(v) AS nullif(ltrim(trim(v), '0'), '')")
+        con.execute(f"""CREATE TEMP TABLE dl_docs AS
+            SELECT instrument_uid, doc_type, recorded_on, {", ".join(PROVENANCE)},
+                   dl_ref(book) AS bk, dl_ref(page) AS pg,
+                   count(*) OVER (PARTITION BY jurisdiction, dl_ref(book), dl_ref(page)) AS n
+            FROM {_current(con, docs)}
+            WHERE dl_ref(book) IS NOT NULL AND dl_ref(page) IS NOT NULL""")  # noqa: S608
+        con.execute(f"""CREATE TEMP TABLE dl_refs AS
+            SELECT parcel_uid, left(parcel_uid, 5) AS county, dl_ref(deed_book) AS bk,
+                   dl_ref(deed_page) AS pg, min(source_record_id) AS roll_record,
+                   min(observed_on) AS observed_on
+            FROM {_current(con, owners)}
+            WHERE left(parcel_uid, 5) IN (SELECT DISTINCT jurisdiction FROM dl_docs)
+              AND dl_ref(deed_book) IS NOT NULL AND dl_ref(deed_page) IS NOT NULL
+            GROUP BY ALL""")  # noqa: S608
+        missing = con.execute("""SELECT DISTINCT jurisdiction FROM dl_docs
+            WHERE jurisdiction NOT IN (SELECT county FROM dl_refs) ORDER BY 1""").fetchall()
+        if missing:
+            raise RuntimeError(f"{source_id}: {spec.parcels} here has no deed reference for "
+                               f"county {', '.join(m[0] for m in missing)}")  # fmt: skip
+        prov = ", ".join("d." + c for c in PROVENANCE)
+        sql = f"""
+            SELECT d.instrument_uid, r.parcel_uid, d.bk, d.pg, r.roll_record,
+                   min(r.observed_on) AS observed_on, {prov}
+            FROM dl_docs d JOIN dl_refs r
+              ON r.county = d.jurisdiction AND r.bk = d.bk AND r.pg = d.pg
+            WHERE d.n = 1 AND d.doc_type IN (SELECT unnest(?)) AND d.recorded_on <= r.observed_on
+            GROUP BY ALL ORDER BY ALL"""  # noqa: S608
+        got = con.execute(sql, [list(spec.doc_types)]).fetchall()
+    finally:
+        con.close()
+    return [{"instrument_uid": uid, "parcel_uid": parcel, "method": METHOD,
+             "evidence": {"rule": f"{RULE_ID}@{RULE_VERSION}", "book": book, "page": page,
+                          "parcel_source_id": spec.parcels, "parcel_source_record_id": record,
+                          "parcel_observed_on": seen.isoformat()},
+             **dict(zip(PROVENANCE, own, strict=True))}
+            for uid, parcel, book, page, record, seen, *own in got]  # fmt: skip
+
+
+def write(rows: list[dict[str, Any]], src: Path) -> int:
+    """Check the rows against the schema (an in-memory migrated database), write them as one
+    zstd Parquet file in place of an earlier run's, and count them in a finished build's
+    _counts.json. No rows: no file."""
+    from equity.schema.bulk import load_bulk
+    from equity.schema.clock import system_clock
+    from equity.schema.migrate import migrate
+
+    out = src / TABLE / FILE
+    con = duckdb.connect()
+    try:
+        if rows:
+            migrate(con, system_clock)
+            load_bulk(con, TABLE, rows, system_clock)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            tmp = out.with_suffix(".parquet.tmp")
+            con.execute(f"COPY (SELECT * FROM {TABLE} ORDER BY row_id) TO '{tmp.as_posix()}' "  # noqa: S608
+                        "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+            tmp.replace(out)
+        else:
+            out.unlink(missing_ok=True)
+    finally:
+        con.close()
+    counts_path = src / "_counts.json"
+    if counts_path.exists():
+        counts = json.loads(counts_path.read_text())
+        built = sum(json.loads(m.read_text())["counts"].get(TABLE, 0)
+                    for m in (src / "_parts").glob("*.json"))  # fmt: skip
+        counts[TABLE] = built + len(rows)
+        if not counts[TABLE]:
+            del counts[TABLE]
+        counts_path.write_text(json.dumps(counts, indent=2, sort_keys=True))
+    return len(rows)
+
+
+def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print) -> dict[str, int]:
+    specs = load()
+    written: dict[str, int] = {}
+    for source_id in sorted(only or specs):
+        if source_id not in specs:
+            raise SystemExit(f"{source_id}: not in config/{CONFIG}")
+        rows = links(lake, source_id, specs[source_id])
+        written[source_id] = write(rows, lake / source_id)
+        deeds, parcels = ({r[k] for r in rows} for k in ("instrument_uid", "parcel_uid"))
+        state = "" if (lake / source_id / "_counts.json").exists() else (
+            " (build not finished: run again when it is)")  # fmt: skip
+        log(f"{source_id}: {len(rows)} links, {len(deeds)} deeds, {len(parcels)} parcels{state}")
+    return written
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="equity.deed_links")
+    ap.add_argument("command", choices=("run",))
+    ap.add_argument("--lake", type=Path, default=LAKE)
+    ap.add_argument("--source", action="append", default=None,
+                    help="a source_id from config/deed_links.yaml (repeatable)")  # fmt: skip
+    args = ap.parse_args(argv)
+    run(args.lake, args.source)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
