@@ -118,6 +118,7 @@ rules:
             mn.carlton.delinquent_taxes,
             mn.chippewa.delinquent_taxes,
             mn.goodhue.delinquent_taxes,
+            wi.sawyer.in_rem_tax_liens,
             mn.washington.delinquent_taxes,
             mn.dor.revoked_sales_tax_permits,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
