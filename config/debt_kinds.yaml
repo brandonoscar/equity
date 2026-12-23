@@ -506,6 +506,8 @@ sources:
   oh.miami.delinquent_taxes: tax_delinquency
   oh.williams.delinquent_taxes: tax_delinquency
   mn.clay.delinquent_taxes: tax_delinquency
+  mn.morrison.delinquent_taxes: tax_delinquency
+  mo.dunklin.tax_sale_2026: tax_delinquency
   oh.summit.delinquent_taxes: tax_delinquency
   oh.stark.delinquent_taxes: tax_delinquency
   oh.stark.civil_sales: foreclosure

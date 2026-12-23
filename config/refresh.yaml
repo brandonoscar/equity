@@ -129,7 +129,8 @@ rules:
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
             fl.osceola.excess_funds, fl.volusia.excess_funds, md.frederick.excess_proceeds,
             md.carroll.surplus_funds, md.harford.surplus_funds, md.caroline.surplus_funds,
-            md.queen_annes.excess_funds, md.calvert.surplus_checks]
+            md.queen_annes.excess_funds, md.calvert.surplus_checks,
+            mn.morrison.delinquent_taxes]
     every_hours: 168
     mode: listing
     listing_table: instrument
