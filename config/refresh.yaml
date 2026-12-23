@@ -116,7 +116,6 @@ rules:
             il.franklin.tax_sale_certificates,
             il.jefferson.tax_sale_certificates,
             il.stclair.tax_sale_certificates,
-            in.county_sites.tax_sale_ads,
             il.madison.tax_sale_certificates,
             ia.des_moines.delinquent_taxes,
             ia.louisa.delinquent_taxes,
