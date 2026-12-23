@@ -1,0 +1,173 @@
+# Oklahoma, OK: Oklahoma County Clerk official records index on Tyler Technologies
+# Self-Service (https://getrecords.oklahomacounty.org/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-22 from the
+# site's own lists: search DOCSEARCH25S5 (of 2 search form(s)
+# linked from the records menu) and its 121 document types
+# (POST search/documentTypes/DOCSEARCH25S5).
+# How each type was mapped: default 43, excluded 3, lexicon 60, lexicon_conflict 1, lexicon_neutral 8, rule 5, rule_neutral 1 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization). As in ok.canadian: child-support
+#    judgments and their renewals (JUDGMENT (DHS): Oklahoma Human Services), the report of
+#    physician, tort claims and bail/cash bonds (appearance bond, notice of cash bond and its
+#    refund) are dropped too. Proof of death & heirship is AFFIDAVIT (heirship precedent).
+#  - OK: which recorded documents are judgment liens under OK law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+# ok.oklahoma.deed_filings (the Assessor's yearly deed layers: deeds only, dated by year, no
+# grantor) stays as it is; this index adds the clerk's mortgages, liens, judgments and releases.
+# Result size (checked 2026-12-22): 2025-06-02 listed exactly 1,000 rows, all of the day (its
+# lowest number, 2025060201078612, follows 2025-05-30's last, 2025053001078611); a three-day
+# search answered 2,533 rows in 26 pages, so the site does not stop at 1,000.
+platform: tyler_selfservice
+source_id: ok.oklahoma.recorder_index
+name: Oklahoma County Clerk official public records index (Tyler Self-Service)
+state: OK
+county_name: Oklahoma
+fips: "40109"
+base_url: https://getrecords.oklahomacounty.org/web/
+search_id: DOCSEARCH25S5
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://getrecords.oklahomacounty.org/web/user/disclaimer
+  summary: "Oklahoma County Clerk disclaimer (read in full 2026-12-22): This search site is provided as a service to our customers. All data contained herein is subject to change without notice.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "ACC": {desc: "ACCEPTANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "AEASE": {desc: "ASSIGNMENT OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFSJT": {desc: "AFFIDAVIT SURVIVING JOINT TENANT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFS": {desc: "ASSIGNMENT OF FINANCING STATEM", doc_type: OTHER, grantors: other, grantees: other}
+  "AGRE": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AJDG": {desc: "ASSIGNMENT OF JUDGMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "AL": {desc: "ASSESSMENT LIEN", doc_type: HOA_LIEN, grantors: other, grantees: other}
+  "ALIEN": {desc: "ASSIGNMENT OF LIEN", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "AMEN": {desc: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMML": {desc: "AMENDED MECHANICS LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMMTG": {desc: "AMENDMENT TO MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "AOGL": {desc: "ASSIGNMENT OF OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "AORRI": {desc: "ASSIGNMENT OVERRIDING ROY INT", doc_type: OTHER, grantors: other, grantees: other}
+  "APP": {desc: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "AROW": {desc: "ASSIGNMENT OF RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "ART": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASMTG": {desc: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGN": {desc: "ASSIGNMENT - ROD", doc_type: OTHER, grantors: other, grantees: other}
+  "ATR": {desc: "APPOINTMENT OF TRUSTEES", doc_type: OTHER, grantors: other, grantees: other}
+  "BID": {desc: "BID", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "CAV": {desc: "CAVEAT", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {desc: "CONTRACT FOR DEED", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "CERTIF": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTTX": {desc: "CERTTX", doc_type: OTHER, grantors: other, grantees: other}
+  "CFN": {desc: "CERTIFICATE OF FICTITIOUS NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "COD": {desc: "COUNTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CON": {desc: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONT": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONV": {desc: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEC": {desc: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DECL": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DIS": {desc: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISC": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DP": {desc: "DISSOLUTION OF PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "EASE": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FR": {desc: "FINAL RECEIPT", doc_type: OTHER, grantors: other, grantees: other}
+  "FS": {desc: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "IND": {desc: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "JDG": {desc: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JE": {desc: "JOURNAL ENTRY", doc_type: OTHER, grantors: other, grantees: other}
+  "LE": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LT": {desc: "LITIGATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LTR": {desc: "LETTER", doc_type: OTHER, grantors: other, grantees: other}
+  "MASTFORM": {desc: "MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
+  "MD": {desc: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MEMO": {desc: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MIN": {desc: "MINUTES", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "ML": {desc: "MECHANIC LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MOD": {desc: "MODIFICATION OF MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MOG": {desc: "MORTGAGE OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MTG": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOUF": {desc: "NOTICE OF UNDERGROUND FACILITI", doc_type: OTHER, grantors: other, grantees: other}
+  "NRJ": {desc: "NOTICE OF RENEWAL OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NSB": {desc: "NOTICE OF SURETY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH": {desc: "OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "OGL": {desc: "OIL & GAS LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "ORDER": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDIN": {desc: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PASS": {desc: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PAT": {desc: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PET": {desc: "PETITION", doc_type: OTHER, grantors: other, grantees: other}
+  "PFL": {desc: "PROFESSIONAL BUSINESS LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {desc: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "PN": {desc: "PROMISSORY NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "POD": {desc: "PROOF OF DEATH & HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "PPL": {desc: "PERSONAL PROPERTY LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PREL": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRJD": {desc: "PARTIAL RELEASE JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRML": {desc: "PARTIAL RELEASE MECHANICS LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PRMTG": {desc: "PARTIAL RELEASE MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PRTL": {desc: "PARTIAL RELEASE TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RBOND": {desc: "RELEASE OF SURETY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "RCOM": {desc: "REPORT OF COMMISSIONERS", doc_type: OTHER, grantors: other, grantees: other}
+  "REASE": {desc: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "REL": {desc: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REMTG": {desc: "REFILE MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "RES": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTR": {desc: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "RETL": {desc: "RELEASE OF ESTATE TAX", doc_type: OTHER, grantors: other, grantees: other}
+  "REV": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RJD": {desc: "RELEASE OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RLIEN": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RML": {desc: "RELEASE OF MECHANICS LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RMTG": {desc: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RNOT": {desc: "RELEASE OF NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "ROGL": {desc: "RELEASE OF OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "RSTL": {desc: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SD": {desc: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "STIP": {desc: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STL": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
+  "SUR": {desc: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "TD": {desc: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TL": {desc: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TR": {desc: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANS": {desc: "TRANSCRIPT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCUC": {desc: "UCC UPLOAD COUNTY (MUST CHANGE)", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "VAC": {desc: "VACATION", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIV": {desc: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL": {desc: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "WSTL": {desc: "WITHDRAWL OF STATE TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "XAPR": {desc: "EXECUTION OF APPRAISAL", doc_type: OTHER, grantors: other, grantees: other}
+  "XJDG": {desc: "EXECUTION OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "AB": "APPEARANCE BOND"
+  "AMD": "AMENDED MEDICAL LIEN"
+  "ARCB": "APPLICATION FOR REFUND CASH BD"
+  "JDGDHS": "JUDGMENT (DHS)"
+  "MED": "MEDICAL LIEN"
+  "NCB": "NOTICE OF CASH BOND"
+  "NRJDHS": "NOTICE OF RENEWAL OF JUDGMENT (DHS)"
+  "RMD": "RELEASE OF MEDICAL LIEN"
+  "RP": "REPORT OF PHYSICIAN"
+  "TC": "TORT CLAIM"

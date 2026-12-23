@@ -364,6 +364,20 @@ def test_a_captcha_on_the_disclaimer_is_never_attempted() -> None:
     assert not any(post for _, post in fake.calls)
 
 
+def test_a_search_linked_from_the_menu_itself_is_read() -> None:
+    # Lancaster PA: no groups, the one search linked straight from the menu; a marriage search
+    # linked the same way is left out by its heading.
+    menu = ('<a href="/web/search/DOCSEARCH144S1">Search</a>'
+            '<a href="/web/search/DOCSEARCH7S1">Marriage Licenses</a>')  # fmt: skip
+    marriage = form("DOCSEARCH7S1").replace("<h1>", "<h1>Marriage License ")
+    fake = site(
+        **{BASE + "homeActions": (200, menu), BASE + "search/DOCSEARCH7S1": (200, marriage)}
+    )
+    found = run(fake)
+    assert [f.search_id for f in found.forms] == ["DOCSEARCH144S1"]
+    assert found.choose(None).search_id == "DOCSEARCH144S1"
+
+
 def test_a_site_without_a_records_search_is_refused() -> None:
     found = run(site(**{BASE + "homeActions": (200, "")}))
     with pytest.raises(ts.Refused, match="no records search"):
@@ -399,6 +413,20 @@ def test_the_draft_loads_as_an_adapter_config(tmp_path: Path) -> None:
     assert "robots.txt is 404" in raw["terms"]["summary"]
     assert "owner allowed search-form postbacks" in raw["terms"]["owner_decision"]
     assert "TODO(Brandon): confirm every mapping" in text
+
+
+def test_a_heading_with_a_colon_still_drafts_valid_yaml() -> None:
+    # Calaveras CA's search heading carries the office's phone ("... Phone: (209)...").
+    heading = "Test County Clerk-Recorder Phone: (000)000-0000 Fax: (000)000-0001 "
+    page = form("DOCSEARCH144S1").replace("<h1>", "<h1>" + heading)
+    found = run(site(**{BASE + "search/DOCSEARCH144S1": (200, page)}))
+    chosen = found.choose(None)
+    mapped = ts.map_types(chosen.types, "CA", ts.load_lexicon())
+    text = ts.render(
+        found, chosen, mapped, state="CA", county="Test", fips="06999",
+        checked_on=date(2026, 12, 23), terms_read=True,
+    )  # fmt: skip
+    assert "Phone: (000)000-0000" in yaml.safe_load(text)["name"]
 
 
 def test_an_unread_disclaimer_is_marked_and_other_states_get_a_todo() -> None:

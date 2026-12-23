@@ -83,6 +83,7 @@
      }
     },
     "last_deed_on": null,
+    "mortgages_between_recordings": [],
     "partial_satisfaction_text": null,
     "partial_satisfied_on": null,
     "releases_or_satisfactions": [],
@@ -298,6 +299,7 @@
     "holder_of_record": [],
     "instrument_uid": "m1",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -308,6 +310,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -329,6 +332,7 @@
     "holder_of_record": [],
     "instrument_uid": "m2",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -338,6 +342,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -359,6 +364,7 @@
     "holder_of_record": [],
     "instrument_uid": "i9",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -366,6 +372,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -387,6 +394,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp2",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -396,6 +404,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -430,6 +439,7 @@
     ],
     "instrument_uid": "i1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -440,6 +450,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -461,6 +472,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -470,6 +482,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -491,6 +504,7 @@
     "holder_of_record": [],
     "instrument_uid": "m3",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -500,6 +514,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -512,6 +527,17 @@
       "valid_to": null
      }
     ]
+   }
+  ],
+  "equity_by_value": [
+   {
+    "basis": "appraised",
+    "open_mortgage_principal_known": 30000.0,
+    "open_mortgages_without_amount": 0,
+    "source_id": "fl.testcounty.parcels",
+    "tax_year": 2025,
+    "value": 200000.0,
+    "value_less_open_mortgages": 170000.0
    }
   ],
   "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
@@ -536,6 +562,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -574,6 +601,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -614,6 +642,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -651,7 +680,17 @@
    }
   ],
   "value": 200000.0,
-  "value_tax_year": 2025
+  "value_tax_year": 2025,
+  "values_by_source": [
+   {
+    "appraised_total": 200000.0,
+    "assessed_value": null,
+    "basis": "appraised",
+    "source_id": "fl.testcounty.parcels",
+    "tax_year": 2025,
+    "value": 200000.0
+   }
+  ]
  },
  "stack_lien": {
   "encumbrances": [
@@ -663,6 +702,7 @@
     "holder_of_record": [],
     "instrument_uid": "m1",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -673,6 +713,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -694,6 +735,7 @@
     "holder_of_record": [],
     "instrument_uid": "m2",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -703,6 +745,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -724,6 +767,7 @@
     "holder_of_record": [],
     "instrument_uid": "i9",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -731,6 +775,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -752,6 +797,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp2",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -761,6 +807,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -795,6 +842,7 @@
     ],
     "instrument_uid": "i1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -805,6 +853,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -826,6 +875,7 @@
     "holder_of_record": [],
     "instrument_uid": "lp1",
     "kind": "debt",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -835,6 +885,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -856,6 +907,7 @@
     "holder_of_record": [],
     "instrument_uid": "m3",
     "kind": "mortgage",
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -865,6 +917,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -877,6 +930,17 @@
       "valid_to": null
      }
     ]
+   }
+  ],
+  "equity_by_value": [
+   {
+    "basis": "appraised",
+    "open_mortgage_principal_known": 30000.0,
+    "open_mortgages_without_amount": 0,
+    "source_id": "fl.testcounty.parcels",
+    "tax_year": 2025,
+    "value": 200000.0,
+    "value_less_open_mortgages": 170000.0
    }
   ],
   "note": "priority here is recording order; state and property tax liens count as senior whatever their date, federal tax liens by their filing date (26 U.S.C. 6323(a)), same-day recordings as senior (their order is unknown), and a purchase-money mortgage can outrank an earlier judgment lien: confirm the order with a title search. Delinquent property tax counts as senior at an unknown amount; the owner share is an equal split unless a deed states one. A land contract ahead counts only at an amount its record states; one with none is listed (land_contracts_ahead_amount_unstated), not subtracted",
@@ -895,6 +959,7 @@
     "m3"
    ],
    "lien": "i1",
+   "mortgages_between_recordings": [],
    "rank": 2,
    "recorded_on": "2022-03-01",
    "same_day_as_lien": [],
@@ -922,6 +987,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -960,6 +1026,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1000,6 +1067,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "land_contracts_ahead_amount_unstated": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1037,7 +1105,17 @@
    }
   ],
   "value": 200000.0,
-  "value_tax_year": 2025
+  "value_tax_year": 2025,
+  "values_by_source": [
+   {
+    "appraised_total": 200000.0,
+    "assessed_value": null,
+    "basis": "appraised",
+    "source_id": "fl.testcounty.parcels",
+    "tax_year": 2025,
+    "value": 200000.0
+   }
+  ]
  },
  "title_markdown": "# Title report: 12017-0001\n\nAs of TODAY. Records in the index only; see Gaps.\n\n## Parcel\n\n| Source | Situs | Value | Tax year | Homestead |\n|---|---|---|---|---|\n| fl.testcounty.parcels | 1 ELM TEST ST TESTVILLE | $200,000 appraised | 2025 | None |\n\n## Vesting\n\n- TESTOWNER ALPHA SMITH (`fl.testcounty.parcels:o1`, observed 2024-01-01)\n- Last deed by TODAY: `d1` (2015-04-01) to TESTOWNER ALPHA SMITH\n- By the deed chain on TODAY: TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) from 2015-04-01 to no later deed loaded, by `fl.testcounty.or:d1`\n\nSole-owner windows (one grantee name on the deed):\n\n- TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) from 2015-04-01 to no later deed loaded, by `fl.testcounty.or:d1`\n\n## Chain of title\n\n| Recorded | Deed | Subtype | Grantors | Grantees | Price |\n|---|---|---|---|---|---|\n| 2015-04-01 | `fl.testcounty.or:d1` DEED |  | TESTOWNER OMEGA SELLER | TESTOWNER ALPHA SMITH | $120,000 |\n\n## Encumbrances\n\n| Recorded | Document | Type | Amount | Release | Assignments | Vested in (deed chain) |\n|---|---|---|---|---|---|---|\n| 2016-05-01 | `fl.testcounty.or:m1` | MORTGAGE | $80,000 | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2019-07-01 | `fl.testcounty.or:m2` | MORTGAGE | $40,000 | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2020-02-01 | `fl.testcounty.or:i9` | MECHANICS_LIEN | $3,000 | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2021-01-01 | `fl.testcounty.or:lp2` | LIS_PENDENS |  | found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2022-03-01 | `fl.testcounty.or:i1` | JUDGMENT_LIEN | $25,000 | none found | a1 to TESTOWNER BUYER LLC | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2023-10-01 | `fl.testcounty.or:lp1` | LIS_PENDENS |  | none found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n| 2025-03-01 | `fl.testcounty.or:m3` | MORTGAGE | $30,000 | none found |  | TESTOWNER ALPHA SMITH (`fl.testcounty.or:d1`) |\n\n## Judgments against holders' names (leads)\n\n| Holder | Judgment | Dated | Period of holding |\n|---|---|---|---|\n| TESTOWNER ALPHA SMITH | `fl.testcounty.or:i1` | 2022-03-01 | during |\n| TESTOWNER ALPHA SMITH | `fl.testcounty.or:i1` | 2022-03-01 | holding dates unknown |\n\n## Tax delinquency\n\n- fl.testcounty.parcels: C-1 DELINQUENT (observed 2025-10-01)\n\n## Gaps\n\n- documents recorded after each source's last load, and in sources not loaded, are not in this report\n",
  "title_report": {
@@ -1072,6 +1150,7 @@
     "instrument_uid": "m1",
     "kind": "mortgage",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)",
@@ -1082,6 +1161,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -1104,6 +1184,7 @@
     "instrument_uid": "m2",
     "kind": "mortgage",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1113,6 +1194,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -1135,6 +1217,7 @@
     "instrument_uid": "i9",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [],
     "recorded_on": "2020-02-01",
@@ -1142,6 +1225,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -1164,6 +1248,7 @@
     "instrument_uid": "lp2",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1173,6 +1258,7 @@
     "released": true,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -1208,6 +1294,7 @@
     "instrument_uid": "i1",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER CREDIT LLC (creditor)",
@@ -1218,6 +1305,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -1240,6 +1328,7 @@
     "instrument_uid": "lp1",
     "kind": "debt",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (debtor)"
@@ -1249,6 +1338,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,
@@ -1271,6 +1361,7 @@
     "instrument_uid": "m3",
     "kind": "mortgage",
     "linked_cases": [],
+    "mortgages_between_recordings": [],
     "partial_releases": [],
     "parties": [
      "TESTOWNER ALPHA SMITH (borrower)"
@@ -1280,6 +1371,7 @@
     "released": false,
     "renewal_links": [],
     "source_id": "fl.testcounty.or",
+    "subordination_links": [],
     "vesting_at_recording": [
      {
       "closed_by": null,

@@ -41,6 +41,7 @@ import hashlib
 import html
 import json
 import re
+import time
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -66,6 +67,12 @@ from equity.adapters.recorder_platform import (
 from equity.adapters.rows import RecordContext, canonical_json
 
 PLATFORM = "wa_digital_archives"
+
+
+class EmptyAnswer(SearchRefused):
+    """A results table answered 200 with no body."""
+
+
 PAGE_SIZE = 1000
 ANSWER_CAP = 5000
 MAX_PREFIX = 6
@@ -197,7 +204,26 @@ class WADigitalArchives(DayIndexAdapter):
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         raise NotImplementedError(f"{self.source_id}: the archive is searched by year")
 
+    # Seconds to wait before asking again after an empty results table (HTTP 200, no body):
+    # the archive gives one now and then for a search after the session's first; asking the
+    # same search again gets the table.
+    EMPTY_RETRY_WAITS: ClassVar[tuple[float, ...]] = (30.0, 120.0, 300.0)
+
     def _ask(self, prefix: str, year: int, page: int, search_id: str | None) -> tuple[str, Answer]:
+        """One results page; an empty answer is asked again (a fresh search when the page
+        was the first) after each of EMPTY_RETRY_WAITS, then refused."""
+        for wait in (*self.EMPTY_RETRY_WAITS, None):
+            try:
+                return self._ask_once(prefix, year, page, search_id)
+            except EmptyAnswer:
+                if wait is None:
+                    raise
+                time.sleep(wait)
+        raise AssertionError("unreachable")
+
+    def _ask_once(
+        self, prefix: str, year: int, page: int, search_id: str | None
+    ) -> tuple[str, Answer]:
         if search_id is None:
             form = {"TitleID": str(self.title_id), "RecordSeriesID": str(self.record_series_id),
                     "SearchType": "DetailedSearch", "LastName": prefix, "FirstName": "",
@@ -214,7 +240,10 @@ class WADigitalArchives(DayIndexAdapter):
         url = f"{self.config.base_url}Search/ResultsTable/?" + urlencode(
             {"id": search_id, "sortColumn": "-1", "direction": "", "pageSize": PAGE_SIZE,
              "page": page})  # fmt: skip
-        parsed = parse_results(self.page(url, self.client.get(url)))
+        text = self.page(url, self.client.get(url))
+        if not text.strip():
+            raise EmptyAnswer(f"{self.source_id}: {url} answered with an empty page")
+        parsed = parse_results(text)
         if parsed is None:
             raise SearchRefused(f"{self.source_id}: {url} is not a results table")
         return search_id, parsed

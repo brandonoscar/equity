@@ -238,6 +238,69 @@ ca.san_luis_obispo.recorder_index:
 ok.cleveland.recorder_index:
   min_interval_s: 3.0
 
+ok.oklahoma.recorder_index:
+  min_interval_s: 3.0
+
+nm.rio_arriba.recorder_index:
+  min_interval_s: 3.0
+tx.potter.recorder_index:
+  min_interval_s: 3.0
+id.bonneville.recorder_index:
+  min_interval_s: 3.0
+nv.nye.recorder_index:
+  min_interval_s: 3.0
+tx.lavaca.recorder_index:
+  min_interval_s: 3.0
+ca.humboldt.recorder_index:
+  min_interval_s: 3.0
+ca.inyo.recorder_index:
+  min_interval_s: 3.0
+ca.calaveras.recorder_index:
+  min_interval_s: 3.0
+# Built on claude/clever-pasteur-uotygw (2026-12-15) and loaded into the shared lake there.
+al.shelby.recorder_index:
+  min_interval_s: 3.0
+az.gila.recorder_index:
+  min_interval_s: 3.0
+ca.del_norte.recorder_index:
+  min_interval_s: 3.0
+ca.lake.recorder_index:
+  min_interval_s: 3.0
+ca.san_benito.recorder_index:
+  min_interval_s: 3.0
+ca.trinity.recorder_index:
+  min_interval_s: 3.0
+co.costilla.recorder_index:
+  min_interval_s: 3.0
+co.ouray.recorder_index:
+  min_interval_s: 3.0
+co.rio_grande.recorder_index:
+  min_interval_s: 3.0
+co.san_miguel.recorder_index:
+  min_interval_s: 3.0
+fl.okaloosa.recorder_index:
+  min_interval_s: 3.0
+ia.cerro_gordo.recorder_index:
+  min_interval_s: 3.0
+ia.hamilton.recorder_index:
+  min_interval_s: 3.0
+ks.reno.recorder_index:
+  min_interval_s: 3.0
+mn.mille_lacs.recorder_index:
+  min_interval_s: 3.0
+mt.gallatin.recorder_index:
+  min_interval_s: 3.0
+mt.lake.recorder_index:
+  min_interval_s: 3.0
+pa.beaver.recorder_index:
+  min_interval_s: 3.0
+pa.cambria.recorder_index:
+  min_interval_s: 3.0
+pa.lackawanna.recorder_index:
+  min_interval_s: 3.0
+pa.lancaster.recorder_index:
+  min_interval_s: 3.0
+
 # Recorder indexes searched one recording day at a time with no name (src/equity/adapters/
 # day_index.py and its vendors bis_lookup.py (NC), edoctec_records.py (TX) and duprocess.py (MS);
 # one config per county in config/recorders/). min_interval_s: seconds between requests to the
@@ -551,6 +614,9 @@ fl.indian_river.recorder_index:
   min_interval_s: 3.0
 
 fl.martin.recorder_index:
+  min_interval_s: 3.0
+
+fl.walton.recorder_index:
   min_interval_s: 3.0
 
 fl.wakulla.recorder_index:

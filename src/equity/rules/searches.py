@@ -35,11 +35,24 @@ Two views come from outside the run folder (a search lists them in requires like
              The lake is <derived>/../lake (data/lake beside data/derived).
 
 Results: <derived>/<run>/searches/<name>.parquet (git-ignored with the rest of the run).
+
+A search with `over: index` runs over the search index instead of a run (its requires name
+index tables: instruments, cases, leads, parcel_values, forced_sales, ...), for screens that
+need records no run carries (cases with no judgment, a mortgage's lender, scheduled sales):
+
+    uv run python -m equity.rules.searches --index --search lender_sued_mortgagor --param state=OH
+
+It reads the index read-only (equity.search_index.connect), binds its params the same way
+(--param name=value sets one, read as YAML), and writes
+<derived>/index/searches/<name>.parquet (git-ignored). Run mode skips it, and index mode skips
+run searches. An index search leaves out restricted debt kinds (restricted_sources) itself,
+as every search across people does.
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import re
 import sys
@@ -56,7 +69,8 @@ SEARCH_DIR = CONFIG_DIR / "searches"
 _NAME = re.compile(r"[A-Za-z0-9_-]+")
 _TABLE = re.compile(r"[a-z][a-z0-9_]*")
 _PARAM = re.compile(r"\$([A-Za-z_][A-Za-z0-9_]*)")
-KEYS = {"name", "description", "requires", "params", "sql"}
+KEYS = {"name", "description", "requires", "params", "sql", "over"}
+OVER = ("run", "index")
 BUILTIN = ("run_info", "sol_rule", "court_land")
 COURT_LAND_FILE = "court_land.parquet"
 COURT_LAND_COLUMNS = (
@@ -170,7 +184,14 @@ def validate(spec: dict[str, Any]) -> tuple[str, str, dict[str, Any], list[str]]
     requires = [str(t) for t in spec.get("requires") or []]
     if not all(_TABLE.fullmatch(t) for t in requires):
         raise ValueError(f"{name}: requires must name run tables")
+    if over(spec) not in OVER:
+        raise ValueError(f"{name}: over must be one of {', '.join(OVER)}")
     return name, sql, params, requires
+
+
+def over(spec: dict[str, Any]) -> str:
+    """What a search reads: 'run' (a match run's tables, the default) or 'index'."""
+    return str(spec.get("over") or "run")
 
 
 def run_search(spec: dict[str, Any], run: str, derived: Path = DERIVED,
@@ -178,6 +199,9 @@ def run_search(spec: dict[str, Any], run: str, derived: Path = DERIVED,
     """Run one search on one run; write its rows and return counts. lake (for the court_land
     view) defaults to the lake folder beside derived."""
     name, sql, params, requires = validate(spec)
+    if over(spec) == "index":
+        return {"search": name, "run": run.upper(),
+                "skipped": "over the search index (equity.rules.searches --index)"}  # fmt: skip
     folder = derived / run.lower()
     tables = {p.stem: p for p in sorted(folder.glob("*.parquet")) if _TABLE.fullmatch(p.stem)}
     missing = sorted(set(requires) - set(tables) - set(BUILTIN))
@@ -197,13 +221,55 @@ def run_search(spec: dict[str, Any], run: str, derived: Path = DERIVED,
     return {"search": name, "run": run.upper(), "rows": row[0] if row else 0}
 
 
+def run_index_search(spec: dict[str, Any], con: duckdb.DuckDBPyConnection, out: Path,
+                     params: dict[str, Any] | None = None) -> dict[str, Any]:  # fmt: skip
+    """Run one `over: index` search on an open search index (read-only is fine: the result
+    is a temp table); write <out>/<name>.parquet and return counts. `params` override the
+    file's (a name the file does not have is an error)."""
+    name, sql, given, requires = validate(spec)
+    if over(spec) != "index":
+        return {"search": name, "skipped": "over a match run (equity.rules.searches --run)"}
+    unknown = set(params or {}) - set(given)
+    if unknown:
+        raise ValueError(f"{name}: no such parameters {sorted(unknown)}")
+    given = {**given, **(params or {})}
+    have = {str(r[0]) for r in con.execute(
+        "SELECT table_name FROM duckdb_tables() UNION SELECT view_name FROM duckdb_views()"
+    ).fetchall()}  # fmt: skip
+    missing = sorted(set(requires) - have)
+    if missing:
+        return {"search": name, "skipped": f"missing {', '.join(missing)}"}
+    con.execute(f"CREATE OR REPLACE TEMP TABLE _search_result AS {sql}", given)
+    out.mkdir(parents=True, exist_ok=True)
+    dest = (out / f"{name}.parquet").as_posix().replace("'", "''")
+    con.execute(f"COPY _search_result TO '{dest}' (FORMAT PARQUET)")
+    row = con.execute("SELECT count(*) FROM _search_result").fetchone()
+    con.execute("DROP TABLE _search_result")
+    return {"search": name, "rows": row[0] if row else 0}
+
+
+def _param(text: str) -> tuple[str, Any]:
+    key, sep, value = text.partition("=")
+    if not sep or not _PARAM.fullmatch("$" + key):
+        raise argparse.ArgumentTypeError(f"--param {text!r}: expected name=value")
+    got = yaml.safe_load(value)
+    # a date stays text, as in the search files ('today' or YYYY-MM-DD)
+    return key, got.isoformat() if isinstance(got, dt.date) else got
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.rules.searches")
-    ap.add_argument("--run", action="append", required=True, help="a match run, e.g. NY")
+    ap.add_argument("--run", action="append", help="a match run, e.g. NY")
+    ap.add_argument("--index", action="store_true", help="run the `over: index` searches")
+    ap.add_argument("--db", type=Path, help="search index (default data/search_index.duckdb)")
+    ap.add_argument("--param", action="append", type=_param, default=[],
+                    help="with --index: name=value (YAML), overrides the file's")  # fmt: skip
     ap.add_argument("--search", action="append", help="search names (default: every one)")
     ap.add_argument("--dir", type=Path, default=SEARCH_DIR, help="folder of search files")
     ap.add_argument("--derived", type=Path, default=DERIVED)
     args = ap.parse_args(argv)
+    if not args.run and not args.index:
+        ap.error("give --run RUN or --index")
     files = sorted(args.dir.glob("*.yaml"))
     if args.search:
         files = [f for f in files if f.stem in set(args.search)]
@@ -213,9 +279,23 @@ def main(argv: list[str] | None = None) -> int:
     if not files:
         print(f"no searches in {args.dir}", file=sys.stderr)
         return 0
-    for run in args.run:
+    for run in args.run or []:
         for f in files:
             print(json.dumps(run_search(load(f), run, args.derived)))
+    if args.index:
+        from equity.search_index import DEFAULT_DB, connect
+
+        con = connect(args.db or DEFAULT_DB, read_only=True)
+        try:
+            for f in files:
+                spec = load(f)
+                if over(spec) != "index":
+                    continue
+                mine = {k: v for k, v in args.param if k in (spec.get("params") or {})}
+                print(json.dumps(run_index_search(spec, con, args.derived / "index" / "searches",
+                                                  mine), default=str))  # fmt: skip
+        finally:
+            con.close()
     return 0
 
 

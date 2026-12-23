@@ -1,0 +1,433 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 48,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER FCBAEF",
+      "TESTOWNER 3E387A"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 81D5D7"
+     ]
+    },
+    "Platted Legal": {
+     "count": 2,
+     "values": [
+      "Subdivision RIO GRANDE RANCHES Lot 105 Block 0 Unit: 9",
+      "Subdivision RIO GRANDE RANCHES Lot 106 Block 0 Unit: 9"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:34 PM"
+     ]
+    }
+   },
+   "desc": "Warranty Deed",
+   "docid": "DOC1000S43",
+   "number": "329364",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0934"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 42754E"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FE17B4"
+     ]
+    },
+    "Platted Legal": {
+     "count": 1,
+     "values": [
+      "Subdivision RIO GRANDE RIVER RANCHES Lot 874 Block 5 Unit: 1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:29 PM"
+     ]
+    }
+   },
+   "desc": "Special Warranty Deed",
+   "docid": "DOC1000S42",
+   "number": "329363",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0932"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER CC5AE6",
+      "TESTOWNER 01A4F3"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F00837"
+     ]
+    },
+    "Platted Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:20 PM"
+     ]
+    }
+   },
+   "desc": "Power Of Attorney",
+   "docid": "DOC1000S40",
+   "number": "329361",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0925"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 28A9E5"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER A7F19C",
+      "TESTOWNER F00837"
+     ]
+    },
+    "Platted Legal": {
+     "count": 1,
+     "values": [
+      "Subdivision FORBES PARK Lot 1622 Block 85 Unit: G1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:20 PM"
+     ]
+    }
+   },
+   "desc": "Quit Claim Deed",
+   "docid": "DOC1000S38",
+   "number": "329359",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0922"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 500E56 LLC",
+      "TESTOWNER 7C233C"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 500E56 LLC",
+      "TESTOWNER 7C233C"
+     ]
+    },
+    "Platted Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:14 PM"
+     ]
+    }
+   },
+   "desc": "Statement Of Authority",
+   "docid": "DOC1000S27",
+   "number": "329358",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0921"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A81E87"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A81E87"
+     ]
+    },
+    "Platted Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:14 PM"
+     ]
+    }
+   },
+   "desc": "Affidavit",
+   "docid": "DOC1000S25",
+   "number": "329356",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0917"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 547CCB"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 547CCB",
+      "TESTOWNER D4110C"
+     ]
+    },
+    "Platted Legal": {
+     "count": 1,
+     "values": [
+      "Subdivision RIO GRANDE RANCHES Lot 87 Unit: 26"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:34 PM"
+     ]
+    }
+   },
+   "desc": "Pers. Rep.'s Deed",
+   "docid": "DOC1000S31",
+   "number": "329349",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0905"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 770D8A"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2C57A8"
+     ]
+    },
+    "Platted Legal": {
+     "count": 1,
+     "values": [
+      "Subdivision FORBES PARK Lot 1991 Block 105 Unit: H1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:14 PM"
+     ]
+    }
+   },
+   "desc": "Beneficiary Deed",
+   "docid": "DOC1000S22",
+   "number": "329343",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0896"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 11AEE9"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 60EC9C LLC"
+     ]
+    },
+    "Platted Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:16 AM"
+     ]
+    }
+   },
+   "desc": "Release Of Deed Of Trust",
+   "docid": "DOC1000S13",
+   "number": "329334",
+   "related": [
+    {
+     "book_page": "B: 527 P: 0175",
+     "desc": "Certificate",
+     "number": "320308",
+     "recorded": "06/01/2023"
+    },
+    {
+     "book_page": "B: 526 P: 0987",
+     "desc": "Deed Of Trust",
+     "number": "320208",
+     "recorded": "05/24/2023"
+    },
+    {
+     "book_page": "B: 526 P: 987",
+     "desc": "",
+     "number": "",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "B: 546 P: 0880"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER B25E8C",
+      "TESTOWNER 5F3724",
+      "TESTOWNER 1F18BA"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER CA2854 LLC",
+      "TESTOWNER EDB10B LLC"
+     ]
+    },
+    "Platted Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:42 AM"
+     ]
+    }
+   },
+   "desc": "Satisfaction Of Judgment",
+   "docid": "DOC1000S12",
+   "number": "329333",
+   "related": [],
+   "stamp": null,
+   "volref": "B: 546 P: 0878"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2F412A LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CB2C72"
+     ]
+    },
+    "Platted Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:34 AM"
+     ]
+    }
+   },
+   "desc": "Correction Deed",
+   "docid": "DOC1000S2",
+   "number": "329331",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0874"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AED2E2 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8351FB"
+     ]
+    },
+    "Platted Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:32 AM"
+     ]
+    }
+   },
+   "desc": "Deed Of Trust",
+   "docid": "DOC1000S10",
+   "number": "329326",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 546 P: 0857"
+  }
+ ],
+ "search_id": "DOCSEARCH862S2",
+ "total": 48
+}
