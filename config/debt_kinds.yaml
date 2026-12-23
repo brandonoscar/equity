@@ -272,6 +272,11 @@ sources:
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
   tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
   ky.henderson.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (KY layout)
+  oh.adams.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.delaware.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.lucas.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.trumbull.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
+  oh.union.recorder_index: recorded_judgment_or_lien   # DTS PAXWorld
   mi.muskegon.recorder_index: recorded_judgment_or_lien   # Tyler EagleWeb, liber and page rows
   mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
   nc.surry.recorder_index: recorded_judgment_or_lien   # Courthouse Computer Systems ASP index

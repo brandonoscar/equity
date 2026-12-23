@@ -39,6 +39,7 @@ from equity.adapters.death_records import (
     CookUnclaimedPersons,
 )
 from equity.adapters.deeds import all_deed_adapters
+from equity.adapters.dts_paxworld import dts_paxworld_adapters
 from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
 from equity.adapters.eagleweb_liber import eagleweb_liber_adapters
@@ -289,6 +290,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *dts_paxworld_adapters(),  # DTS PAXWorld recorders (OH)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)

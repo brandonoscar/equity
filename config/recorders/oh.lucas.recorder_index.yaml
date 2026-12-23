@@ -1,0 +1,141 @@
+# Lucas County, OH: Recorder index on DTS PAXWorld ("Public Access"), read by
+# src/equity/adapters/dts_paxworld.py.
+#
+# Checked 2026-12-23: loginRequired is 'False' ("While registering an account is not needed, it is
+# highly recommended"), robots.txt is 404, no CAPTCHA. One recording day is one search with no name.
+#
+# Mapped from the page's own type list (103 types) and 8,385 documents of 39 days, 2016-12 to 2026-09
+# (the rows read equal the site's count on every day). A release names the lender first.
+#  the lender is labelled "Mortagee" (sic) and an assignment's borrower "3rd Party" (role other).
+#  LIEN covers mechanics, unemployment and association liens under one type: an association's
+#  loads as HOA_LIEN by its name, the rest as STATUTORY_LIEN.
+#  JUDGEMENT is a court entry in a foreclosure (62 of 63 cite the mortgage or deed, with the lender
+#  and the county sheriff first): COURT_ORDER, not a judgment lien.
+#  Deeds print no price (one of 2,662 had a figure): fee_codes keeps it out.
+#  The legal text has a subdivision and a transfer number (TransNo), no parcel number.
+platform: dts_paxworld
+source_id: oh.lucas.recorder_index
+name: "Lucas County OH recorder index (DTS PAXWorld)"
+state: OH
+county_name: Lucas
+county_fips: "39095"
+base_url: https://lucas.dts-oh.com/PaxWorld5/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://lucas.dts-oh.com/PaxWorld5/
+  summary: "Entry page read 2026-12-23: the disclaimer page only announces the new address of the site. No clause on automated access, scraping or bulk copying."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-22: free guest sessions with no account and no CAPTCHA are allowed"
+cited_codes: ["MORTGAGE", "MORT", "LIEN", "JFS LIEN", "BUREAU WORKERS COMP", "FEDERAL TAX LIEN", "FTL", "FED TX LIEN2", "NOTICE OF LIEN FOR FINE/RESTITUTION", "COUNTY TAX LIEN CREDIT", "CTLC"]
+fee_codes: ["DEED"]
+retype:
+  "LIEN": {pattern: "HOME ?OWNERS?\\b|CONDO|\\bOWNERS ASS|\\bHOA\\b", code: "LIEN (ASSOCIATION)"}
+codes:
+  "ASSIGNMENT": {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT AND ASSUMPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY TAX LIEN CREDIT": {doc_type: OTHER, grantors: other, grantees: other}
+  "COUNTY TAX LIEN RELEASE": {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "DEED": {doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED -CLAIM OF INTEREST": {doc_type: OTHER, grantors: other, grantees: other}
+  "DRIVEWAY AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "EASEMENT AND RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "FENCE AGREEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF EASEMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "Partial Release Right of Way": {doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE RIGHT OF WAY": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE RIGHT OF WAY": {doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "RIGHT OF WAY (R/W)": {doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "CERT OF NONATTACHMENT FTL": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION FTL": {doc_type: OTHER, grantors: other, grantees: other}
+  "DISCHARGE PROPERTY": {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "FED TX LIEN2": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "NOTICE FTL": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN FOR FINE/RESTITUTION": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "PARTIAL RELEASE FTL": {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "REFILE FTL": {doc_type: OTHER, grantors: other, grantees: other}
+  "REINSTATEMENT FTL": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE FTL": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "REVOCATION OF FEDERAL TAX LIEN": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION FTL": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "WITHDRAWAL FTL": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "AMEND INITIAL FINANCE": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT/CONTINUATION UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNED FINANCE UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMPTION UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUATION UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTION UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "FINANCING STATEMENT": {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  "LAPSED UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "REINSTATEMENT UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "RENEWAL OF FINANCE": {doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER UCC": {doc_type: OTHER, grantors: other, grantees: other}
+  "LAND CONTRACT": {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LEASE": {doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE AND ASSIGNMENT/ASSUMPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "BUREAU WORKERS COMP": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "JFS LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "LIEN": {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "Lien-Renewal": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF BWC": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELEASE OF JOB AND FAMILY SERVICES": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RENEWAL OF BWC": {doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "canceled/voided": {doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGEMENT": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "MISCELLANEOUS": {doc_type: OTHER, grantors: other, grantees: other}
+  "MOTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF PERSONAL PROPERTY TRANSFER P": {doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF PERSONAL PROPERTY TRANSFER R": {doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "RECEIVERS BOND": {doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION": {doc_type: OTHER, grantors: other, grantees: other}
+  "ZONING AMENDMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "ZONING RESOLUTIONS": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT/ASSUMPTION AND RELEASE": {doc_type: OTHER, grantors: other, grantees: other}
+  "ASSUMPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUATION OF BWC": {doc_type: OTHER, grantors: other, grantees: other}
+  "MASTER MORTGAGE": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MORTGAGE AND ASSIGNMENT/ASSUMPTION": {doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE SUBORDINATION": {doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "NOTICE": {doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTION": {doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "PARTNERSHIP": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT 18x24": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT 22x34": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT 24X36": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT AMEN 18x24": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT AMEND": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT AMEND 22X34": {doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT AMEND 24X36": {doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "MEDICAID RELEASE": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "RELEASE": {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELEASE PERSONAL TAX LIEN": {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RELEASE-ASSIGNMENT": {doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DESIGNATION": {doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "OTHER CHANGES IN SURETY BOND": {doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF SURETY BOND": {doc_type: OTHER, grantors: other, grantees: other}
+  "SURETY BOND": {doc_type: OTHER, grantors: other, grantees: other}
+  "SURETY LIENS2": {doc_type: OTHER, grantors: other, grantees: other}
+  "SURETY LIENS3": {doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN (ASSOCIATION)": {name: "LIEN", doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
+exclude_codes:
+  - "CSEA CHILD SUPPORT LIEN"
+  - "CSEA DISCHARGE OF LIEN"
+  - "GRAVE REGISTRATION"

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1630). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1635). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -47,7 +47,7 @@ Cost model as the source rows state it: free (1630). Adapters never log in or pa
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 45 | 134 | 3 | parcels (20), recorder (4), sales (14), court (22), tax (51), liens (3), other (20) | parcels (1), other (2) |
+| OH | 88 | 47 | 139 | 3 | parcels (20), recorder (9), sales (14), court (22), tax (51), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 7 | 5 | parcels (3), recorder (1), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
@@ -1085,6 +1085,7 @@ Cost model as the source rows state it: free (1630). Adapters never log in or pa
 | (state) | 39 | Parcels / owners | `oh.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 39 | Other | `oh.commerce.unclaimed_funds_owners` | bulk | free | by hand |  |  |  |  |  |
 | (state) | 39 | Other | `oh.odnr.oil_gas_wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| Adams County | 39001 | Recorder index | `oh.adams.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Allen County | 39003 | Court cases | `oh.allen.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Allen County | 39003 | Court cases | `oh.allen.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Athens County | 39009 | Tax | `oh.athens.tax_sale_excess_funds` | html | free | every 168 h, listing |  |  |  |  |  |
@@ -1127,6 +1128,7 @@ Cost model as the source rows state it: free (1630). Adapters never log in or pa
 | Cuyahoga County | 39035 | Other | `oh.cleveland.land_bank` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Cuyahoga County | 39035 | Other | `oh.cleveland.rental_registrations` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Delaware County | 39041 | Parcels / owners | `oh.delaware.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Delaware County | 39041 | Recorder index | `oh.delaware.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Erie County | 39043 | Tax | `oh.erie.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Erie County | 39043 | Tax | `oh.erie.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Fairfield County | 39045 | Parcels / owners | `oh.fairfield.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1184,6 +1186,7 @@ Cost model as the source rows state it: free (1630). Adapters never log in or pa
 | Lorain County | 39093 | Tax | `oh.lorain.manufactured_home_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lorain County | 39093 | Tax | `oh.lorain.special_assessments` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lucas County | 39095 | Parcels / owners | `oh.lucas.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Lucas County | 39095 | Recorder index | `oh.lucas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lucas County | 39095 | Tax | `oh.lucas.forfeited_land_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Lucas County | 39095 | Other | `oh.lucas.land_bank` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Mahoning County | 39099 | Parcels / owners | `oh.mahoning.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1212,10 +1215,12 @@ Cost model as the source rows state it: free (1630). Adapters never log in or pa
 | Stark County | 39151 | Tax | `oh.stark.forfeited_land_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Summit County | 39153 | Parcels / owners | `oh.summit.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Summit County | 39153 | Tax | `oh.summit.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| Trumbull County | 39155 | Recorder index | `oh.trumbull.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Tuscarawas County | 39157 | Parcels / owners | `oh.tuscarawas.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Tuscarawas County | 39157 | Sales / transfers | `oh.tuscarawas.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Tuscarawas County | 39157 | Court cases | `oh.tuscarawas.sheriff_sales` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Union County | 39159 | Parcels / owners | `oh.union.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Union County | 39159 | Recorder index | `oh.union.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Union County | 39159 | Court cases | `oh.union.sheriff_sales` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 39167 | Court cases | `oh.washington.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Wayne County | 39169 | Parcels / owners | `oh.wayne.parcels` | arcgis | free | by hand |  |  |  |  |  |

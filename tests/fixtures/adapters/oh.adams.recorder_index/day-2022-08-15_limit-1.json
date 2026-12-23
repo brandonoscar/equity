@@ -1,0 +1,263 @@
+{
+ "cap": null,
+ "day": "2022-08-15",
+ "docs": [
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "RELEASE",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER FD4486"
+   ],
+   "grantors": [
+    "TESTOWNER E03553",
+    "TESTOWNER 5D2A0D"
+   ],
+   "key": "OR 603 221",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2905",
+   "page": "221",
+   "parcels": [],
+   "refs": [
+    "OR 319 599"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": "$172,859.00",
+   "book": "603",
+   "book_type": "OR",
+   "code": "MORTGAGE",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER 9D70D6"
+   ],
+   "grantors": [
+    "TESTOWNER B39521",
+    "TESTOWNER 485D77"
+   ],
+   "key": "OR 603 223",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2907",
+   "page": "223",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "ASSGN RENTS",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER 9D70D6"
+   ],
+   "grantors": [
+    "TESTOWNER B39521",
+    "TESTOWNER 485D77"
+   ],
+   "key": "OR 603 242",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2908",
+   "page": "242",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "EASEMENT",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER D5032E"
+   ],
+   "grantors": [
+    "TESTOWNER C2E7DF",
+    "TESTOWNER 94E8B4",
+    "TESTOWNER 0E593D"
+   ],
+   "key": "OR 603 263",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2911",
+   "page": "263",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "POW OF ATT",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER CC4AED"
+   ],
+   "grantors": [
+    "TESTOWNER A9782D"
+   ],
+   "key": "OR 603 269",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2914",
+   "page": "269",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "CTAX LN REL",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER CE7900 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 80A1FD",
+    "TESTOWNER CDA3B4"
+   ],
+   "key": "OR 603 275",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2916",
+   "page": "275",
+   "parcels": [],
+   "refs": [
+    "OR 515 890"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "DEED",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER 099E86",
+    "TESTOWNER 2EBCE7",
+    "TESTOWNER 4F4017",
+    "TESTOWNER A80EA0"
+   ],
+   "grantors": [
+    "TESTOWNER 5B3B98",
+    "TESTOWNER FC7DBC",
+    "TESTOWNER 0CEE2E"
+   ],
+   "key": "OR 603 277",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2918",
+   "page": "277",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "ASSIGNMENT",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER 0F4CE8",
+    "TESTOWNER 36387C"
+   ],
+   "grantors": [
+    "TESTOWNER 0FA883",
+    "TESTOWNER 0D4793",
+    "TESTOWNER 56E17A"
+   ],
+   "key": "OR 603 285",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2920",
+   "page": "285",
+   "parcels": [],
+   "refs": [
+    "OR 306 509"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "AFFIDAVIT",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 789D65",
+    "TESTOWNER 1FFFB3",
+    "TESTOWNER F6B2BB",
+    "TESTOWNER BFF8F0"
+   ],
+   "key": "OR 603 287",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2921",
+   "page": "287",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "603",
+   "book_type": "OR",
+   "code": "AMENDMENT",
+   "executed": "",
+   "filed": "08/15/2022",
+   "grantees": [
+    "TESTOWNER 95024C LLC"
+   ],
+   "grantors": [
+    "TESTOWNER BFBF3B",
+    "TESTOWNER DBF1EA"
+   ],
+   "key": "OR 603 289",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2022-2922",
+   "page": "289",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 23,
+ "total": 23,
+ "unit": "documents"
+}

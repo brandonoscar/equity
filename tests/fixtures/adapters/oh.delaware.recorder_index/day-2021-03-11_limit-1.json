@@ -1,0 +1,704 @@
+{
+ "cap": null,
+ "day": "2021-03-11",
+ "docs": [
+  {
+   "amount": "$517,500.00",
+   "book": "1835",
+   "book_type": "OFF",
+   "code": "MORTGAGE",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 60C872",
+    "TESTOWNER EB8481",
+    "TESTOWNER C7CF59",
+    "TESTOWNER ACFFBA"
+   ],
+   "grantors": [
+    "TESTOWNER 54BF86",
+    "TESTOWNER B975FE"
+   ],
+   "key": "OFF 1835 2559",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011528",
+   "page": "2559",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1835",
+   "book_type": "OFF",
+   "code": "NOT OF COMM",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 2824B6"
+   ],
+   "grantors": [
+    "TESTOWNER 54BF86"
+   ],
+   "key": "OFF 1835 2572",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011529",
+   "page": "2572",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1835",
+   "book_type": "OFF",
+   "code": "DISCHARGE",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 144170",
+    "TESTOWNER 9B8718",
+    "TESTOWNER 8E7ECE",
+    "TESTOWNER 849015"
+   ],
+   "grantors": [
+    "TESTOWNER BD24D2",
+    "TESTOWNER 33F82E"
+   ],
+   "key": "OFF 1835 2638",
+   "legal": [],
+   "number": "202100011536",
+   "page": "2638",
+   "parcels": [],
+   "refs": [
+    "OFF 666 17"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1835",
+   "book_type": "OFF",
+   "code": "NOTC RELEAS",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 2824B6"
+   ],
+   "grantors": [
+    "TESTOWNER 743D6D",
+    "TESTOWNER 4D18F6"
+   ],
+   "key": "OFF 1835 2667",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011539",
+   "page": "2667",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1835",
+   "book_type": "OFF",
+   "code": "MORTG AFVDT",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER C97EA7",
+    "TESTOWNER EB8481",
+    "TESTOWNER C7CF59",
+    "TESTOWNER ACFFBA"
+   ],
+   "grantors": [
+    "TESTOWNER 6D6244"
+   ],
+   "key": "OFF 1835 2732",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011543",
+   "page": "2732",
+   "parcels": [],
+   "refs": [
+    "OFF 1808 2807"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "EASEMENT",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER A8F3D7",
+    "TESTOWNER 294441"
+   ],
+   "grantors": [
+    "TESTOWNER EE3204",
+    "TESTOWNER 75EED2"
+   ],
+   "key": "OFF 1836 20",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011574",
+   "page": "20",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "DEED",
+   "executed": "",
+   "fee": "$30.00",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 9CFB20",
+    "TESTOWNER FE1873"
+   ],
+   "grantors": [
+    "TESTOWNER 045D9E"
+   ],
+   "key": "OFF 1836 70",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011582",
+   "page": "70",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "ASSIGN RTS",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 418740"
+   ],
+   "grantors": [
+    "TESTOWNER F206DA LTD",
+    "TESTOWNER 11DF52"
+   ],
+   "key": "OFF 1836 99",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011585",
+   "page": "99",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "FIN STATE",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 418740"
+   ],
+   "grantors": [
+    "TESTOWNER F206DA LTD"
+   ],
+   "key": "OFF 1836 114",
+   "legal": [],
+   "number": "202100011586",
+   "page": "114",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "TR ON DEATH",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 35296C",
+    "TESTOWNER 2C7DD4",
+    "TESTOWNER DBAA60",
+    "TESTOWNER 9CC62E",
+    "TESTOWNER C89B2C",
+    "TESTOWNER F830C0",
+    "TESTOWNER DC290C"
+   ],
+   "grantors": [
+    "TESTOWNER 35296C",
+    "TESTOWNER DBAA60"
+   ],
+   "key": "OFF 1836 146",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011593",
+   "page": "146",
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "TRUST MEM",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER D40CE2",
+    "TESTOWNER 756B83",
+    "TESTOWNER AE77DD",
+    "TESTOWNER FB63AA",
+    "TESTOWNER 318EDE"
+   ],
+   "grantors": [
+    "TESTOWNER 2B3C62",
+    "TESTOWNER 31C35A"
+   ],
+   "key": "OFF 1836 283",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011624",
+   "page": "283",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "MTG ASSIGN",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER B25B12"
+   ],
+   "grantors": [
+    "TESTOWNER 6E6593 INC",
+    "TESTOWNER 4E10AC",
+    "TESTOWNER BE23C2",
+    "TESTOWNER 37D206 CORP"
+   ],
+   "key": "OFF 1836 285",
+   "legal": [],
+   "number": "202100011625",
+   "page": "285",
+   "parcels": [],
+   "refs": [
+    "OFF 8 1775"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": "$60,000.00",
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "JUDG ENT NF",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 9067E7",
+    "TESTOWNER 01417E"
+   ],
+   "grantors": [
+    "TESTOWNER 695648",
+    "TESTOWNER EBCB2A",
+    "TESTOWNER 3F234B"
+   ],
+   "key": "OFF 1836 354",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011636",
+   "page": "354",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$12,155.61",
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "MECH LN",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 134D43 INC",
+    "TESTOWNER FCF1BD"
+   ],
+   "grantors": [
+    "TESTOWNER 2C07C4"
+   ],
+   "key": "OFF 1836 414",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011659",
+   "page": "414",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "CERTIF",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER AF3C85"
+   ],
+   "grantors": [
+    "TESTOWNER 7F7AF6"
+   ],
+   "key": "OFF 1836 420",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011660",
+   "page": "420",
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "MTG SUBORD",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER D020F9"
+   ],
+   "grantors": [
+    "TESTOWNER CDF8E4",
+    "TESTOWNER FB48F5",
+    "TESTOWNER B9A431",
+    "TESTOWNER D020F9"
+   ],
+   "key": "OFF 1836 470",
+   "legal": [],
+   "number": "202100011664",
+   "page": "470",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "WAIV PRIORI",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 56DAE0"
+   ],
+   "grantors": [
+    "TESTOWNER 1F5FA4",
+    "TESTOWNER E5445A",
+    "TESTOWNER 56DAE0"
+   ],
+   "key": "OFF 1836 477",
+   "legal": [],
+   "number": "202100011667",
+   "page": "477",
+   "parcels": [],
+   "refs": [
+    "OFF 1757 1730"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "LND CNT REL",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER F0F879",
+    "TESTOWNER DC89C5",
+    "TESTOWNER 3FB32E",
+    "TESTOWNER FED304",
+    "TESTOWNER E5909F"
+   ],
+   "grantors": [
+    "TESTOWNER 184F40",
+    "TESTOWNER 7D3C09"
+   ],
+   "key": "OFF 1836 771",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011699",
+   "page": "771",
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "AFFIDAVIT",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER C4A0BB"
+   ],
+   "grantors": [
+    "TESTOWNER AE9F6F",
+    "TESTOWNER 175DED"
+   ],
+   "key": "OFF 1836 790",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011702",
+   "page": "790",
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "POW OF ATY",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 480877"
+   ],
+   "grantors": [
+    "TESTOWNER EF8D6B"
+   ],
+   "key": "OFF 1836 811",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011705",
+   "page": "811",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$960.00",
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "LIEN (ASSOCIATION)",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 98654B"
+   ],
+   "grantors": [
+    "TESTOWNER CAA0A3"
+   ],
+   "key": "OFF 1836 924",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011721",
+   "page": "924",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$934.00",
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "LIEN CONT",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 67943E INC"
+   ],
+   "grantors": [
+    "TESTOWNER FBA618"
+   ],
+   "key": "OFF 1836 926",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011722",
+   "page": "926",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "MTG PAR REL",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 92D0E3 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 5B23AD",
+    "TESTOWNER AA3787",
+    "TESTOWNER 0307D8"
+   ],
+   "key": "OFF 1836 945",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011733",
+   "page": "945",
+   "parcels": [],
+   "refs": [
+    "OFF 1461 1241"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "ASSN RTS RL",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 1100CC CO"
+   ],
+   "grantors": [
+    "TESTOWNER 750B15"
+   ],
+   "key": "OFF 1836 1045",
+   "legal": [],
+   "number": "202100011750",
+   "page": "1045",
+   "parcels": [],
+   "refs": [
+    "OFF 1485 2401"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "LIEN REL",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER EEFCD7"
+   ],
+   "grantors": [
+    "TESTOWNER EEFCD7",
+    "TESTOWNER D98E17 INC"
+   ],
+   "key": "OFF 1836 1116",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011767",
+   "page": "1116",
+   "parcels": [],
+   "refs": [
+    "OFF 1782 652"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "RESTRICT",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER F62644",
+    "TESTOWNER DDB5D5"
+   ],
+   "grantors": [
+    "TESTOWNER F62644",
+    "TESTOWNER DDB5D5"
+   ],
+   "key": "OFF 1836 1247",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011799",
+   "page": "1247",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": "1836",
+   "book_type": "OFF",
+   "code": "DECLAR SUPP",
+   "executed": "",
+   "filed": "03/11/2021",
+   "grantees": [
+    "TESTOWNER 8E8630"
+   ],
+   "grantors": [
+    "TESTOWNER C851C0"
+   ],
+   "key": "OFF 1836 1277",
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202100011802",
+   "page": "1277",
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 289,
+ "total": 289,
+ "unit": "documents"
+}

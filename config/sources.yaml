@@ -374,6 +374,23 @@ tn.shelby.recorder_index:
 ky.henderson.recorder_index:
   min_interval_s: 2.0
 
+# DTS PAXWorld recorder indexes (src/equity/adapters/dts_paxworld.py; OH): one request a day.
+
+oh.adams.recorder_index:
+  min_interval_s: 3.0
+
+oh.delaware.recorder_index:
+  min_interval_s: 3.0
+
+oh.lucas.recorder_index:
+  min_interval_s: 3.0
+
+oh.trumbull.recorder_index:
+  min_interval_s: 3.0
+
+oh.union.recorder_index:
+  min_interval_s: 3.0
+
 # Tyler EagleWeb with liber and page rows (src/equity/adapters/eagleweb_liber.py; Muskegon MI):
 # one request per 100 documents a day (held out: its document pages answered with a reCAPTCHA on 2026-12-23).
 mi.muskegon.recorder_index:

@@ -652,6 +652,12 @@ publisher_updates:
   tn.shelby.recorder_index: null
   # BIS The Lookup, Kentucky layout (Henderson KY): no cadence checked yet.
   ky.henderson.recorder_index: null
+  # DTS PAXWorld recorders (OH): no cadence checked yet.
+  oh.adams.recorder_index: null
+  oh.delaware.recorder_index: null
+  oh.lucas.recorder_index: null
+  oh.trumbull.recorder_index: null
+  oh.union.recorder_index: null
   # Missoula County Land Records Research (MT): no cadence checked yet.
   mt.missoula.recorder_index: null
   # Courthouse Computer Systems ASP land index (Surry NC): no cadence checked yet.
