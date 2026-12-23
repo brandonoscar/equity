@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "account": "100001250403",
+   "assessment": "442,000",
+   "bid_amount": "282,217.00",
+   "bidder_name": "TESTOWNER 061E79 LLC",
+   "list_as_of": "2026-06-09",
+   "owner": "TESTOWNER CC8EB2",
+   "sale_amount": "6,008.63"
+  },
+  {
+   "account": "100002784600",
+   "assessment": "976,333",
+   "bid_amount": "553,102.00",
+   "bidder_name": "TESTOWNER F4FA02",
+   "list_as_of": "2026-06-09",
+   "owner": "TESTOWNER 1951E8",
+   "sale_amount": "10,173.92"
+  },
+  {
+   "account": "100002976850",
+   "assessment": "392,867",
+   "bid_amount": "311,000.00",
+   "bidder_name": "TESTOWNER A947DD LLC",
+   "list_as_of": "2026-06-09",
+   "owner": "TESTOWNER 7E1F15",
+   "sale_amount": "3,265.96"
+  },
+  {
+   "account": "100003221400",
+   "assessment": "363,233",
+   "bid_amount": "261,528.00",
+   "bidder_name": "TESTOWNER F4FA02",
+   "list_as_of": "2026-06-09",
+   "owner": "TESTOWNER 8AB118",
+   "sale_amount": "10,448.37"
+  },
+  {
+   "account": "100003714900",
+   "assessment": "335,600",
+   "bid_amount": "75,256.66",
+   "bidder_name": "TESTOWNER 267C8D LLC",
+   "list_as_of": "2026-06-09",
+   "owner": "TESTOWNER 04DB33",
+   "sale_amount": "4,053.60"
+  },
+  {
+   "account": "100003915205",
+   "assessment": "207,500",
+   "bid_amount": "120,121.00",
+   "bidder_name": "TESTOWNER ECC734 INC",
+   "list_as_of": "2026-06-09",
+   "owner": "TESTOWNER 7D2BD1",
+   "sale_amount": "2,533.06"
+  }
+ ],
+ "url": "https://www.aacounty.org/sites/default/files/2026-06/2026-tax-sale-results.pdf"
+}
