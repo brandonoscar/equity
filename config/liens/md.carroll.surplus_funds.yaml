@@ -1,8 +1,8 @@
 source_id: md.carroll.surplus_funds
 state: MD
 county_fips: "24013"   # Carroll County
-# Carroll County (MD) Comptroller 'Tax Sale Surplus Funds List' (an HTML table, 25 rows,
-# $212,507.40 on 2026-12-23): money left over from tax sales of 1972 to 2025 after the holder
+# Carroll County (MD) Comptroller 'Tax Sale Surplus Funds List' (an HTML table, 26 rows
+# adding up to $276,587.14 on 2026-12-23; the page's own total, $212,507.40, is lower): money left over from tax sales of 1972 to 2025 after the holder
 # took the deed, held for the owner before the tax deed: account number, that owner, the sale
 # and transfer dates, the bid, the balance owed to the owner, the tax deed's liber and folio,
 # the property and its present owner. Each row is OTHER with the former owner as role 'other'
