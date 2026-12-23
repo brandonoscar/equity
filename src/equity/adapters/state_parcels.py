@@ -58,12 +58,17 @@ The last recorded document (deed) of a parcel:
                          three fields holding the year (four digits), month and day as whole
                          numbers or digit text (Chatham GA's Sale_YY / Sale_MM / Sale_DD). A
                          missing part, a year before 1000 or a date that does not exist is no date.
+                         The year may instead be [century, year_in_century], two fields read
+                         as century * 100 + year (Pennsylvania county CAMA layers' SaleCn 20 +
+                         SaleYr 16 = 2016); a year_in_century outside 0-99 is no date.
   deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
     (documented by the publisher) with the canonical doc_type and a label for doc_type_raw;
     a code that is not listed (unrecorded, blank) writes no instrument.
   deed_label: doc_type_raw for a config without deed_type (default 'last deed of record').
   deed_date_min: ISO date; earlier dates are the source's placeholder (Henrico's 1800-01-01)
     and write nothing. A number, book or page of only zeros ('0', '0000') is no reference.
+  deed_date_exclude: ISO dates the source writes for a year-only or unknown date (Winchester
+    VA's 2000-01-01 on sales known only by year); a deed on one of them writes nothing.
   deed_number_pattern: regex the whole deed_number must match (e.g. the deed-type prefixes of a
     number that carries the document type, 'WD 12345'); a row whose number does not match, or
     that has none, writes no instrument (no number, no date).
@@ -296,6 +301,7 @@ class StateConfig:
     deed_types: Mapping[str, tuple[str, str]] = field(default_factory=dict)
     deed_label: str = "last deed of record"
     deed_date_min: date | None = None
+    deed_date_exclude: frozenset[date] = frozenset()
     # Parcel location from the layer's geometry: server_centroid | rings | point (module
     # docstring); None = none requested (or lat/lon/point columns, which need no request).
     location: str | None = None
@@ -342,8 +348,8 @@ class StateConfig:
                   for x in _match_columns(v["match"])}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in _DATE_FORMS if k in v}  # fmt: skip
-        names |= {str(x) for v in self.fields.values()
-                  if isinstance(v, dict) and "ymd_parts" in v for x in v["ymd_parts"]}  # fmt: skip
+        names |= {str(y) for v in self.fields.values() if isinstance(v, dict) and "ymd_parts" in v
+                  for x in v["ymd_parts"] for y in (x if isinstance(x, list) else [x])}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -459,6 +465,7 @@ def load_config(path: Path) -> StateConfig:
         deed_types=deed_types,
         deed_label=str(data.get("deed_label", "last deed of record")),
         deed_date_min=_iso_date(path.name, data.get("deed_date_min")),
+        deed_date_exclude=_iso_dates(path.name, data.get("deed_date_exclude")),
         location=data.get("location"),
         keep_polygon=bool(data.get("keep_polygon", False)),
     )
@@ -502,6 +509,20 @@ def _iso_date(name: str, value: Any) -> date | None:
         raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
 
 
+def _iso_dates(name: str, value: Any) -> frozenset[date]:
+    if value is None:
+        return frozenset()
+    if not isinstance(value, list):
+        raise StateConfigError(f"{name}: deed_date_exclude must be a list of ISO dates")
+    out: set[date] = set()
+    for x in value:
+        try:
+            out.add(x if isinstance(x, date) else date.fromisoformat(str(x)))
+        except ValueError as exc:
+            raise StateConfigError(f"{name}: deed_date_exclude must be ISO dates") from exc
+    return frozenset(out)
+
+
 _DATE_FORMS = ("date_of", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy")
 
 
@@ -510,10 +531,18 @@ def _check_deed_date(name: str, spec: Any) -> None:
         return
     if isinstance(spec, dict) and "ymd_parts" in spec:
         parts = spec["ymd_parts"]
+        year_ok = isinstance(parts, list) and parts and (
+            isinstance(parts[0], str)
+            or (isinstance(parts[0], list) and len(parts[0]) == 2
+                and all(isinstance(x, str) for x in parts[0]))
+        )  # fmt: skip
         if set(spec) != {"ymd_parts"} or not (
-            isinstance(parts, list) and len(parts) == 3 and all(isinstance(x, str) for x in parts)
+            year_ok and len(parts) == 3 and all(isinstance(x, str) for x in parts[1:])
         ):
-            raise StateConfigError(f"{name}: deed_date ymd_parts is [year, month, day] fields")
+            raise StateConfigError(
+                f"{name}: deed_date ymd_parts is [year, month, day] fields (year may be "
+                "[century, year_in_century])"
+            )
         return
     forms = [k for k in _DATE_FORMS if isinstance(spec, dict) and k in spec]
     if len(forms) != 1 or not isinstance(spec[forms[0]], str):
@@ -650,8 +679,22 @@ def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
     if isinstance(spec, dict) and "mdyyyy" in spec:
         return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
     if isinstance(spec, dict) and "ymd_parts" in spec:
-        return parse_ymd_parts(*(a.get(str(x)) for x in spec["ymd_parts"]))
+        year_spec, month, day = spec["ymd_parts"]
+        if isinstance(year_spec, list):
+            year = century_year(a.get(str(year_spec[0])), a.get(str(year_spec[1])))
+        else:
+            year = a.get(str(year_spec))
+        return parse_ymd_parts(year, a.get(str(month)), a.get(str(day)))
     return None
+
+
+def century_year(century: Any, year_in_century: Any) -> int | None:
+    """(20, 16) -> 2016; (19, 89) -> 1989. A missing or non-numeric part, or a year in the
+    century outside 0-99, is None (the four-digit check is parse_ymd_parts')."""
+    c, y = _whole(century), _whole(year_in_century)
+    if c is None or y is None or not 0 <= y <= 99:
+        return None
+    return c * 100 + y
 
 
 def with_date_column(spec: Any, column: str) -> Any:
@@ -1172,6 +1215,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return  # no date, or one the source cannot have recorded yet: not guessed
         if cfg.deed_date_min is not None and recorded < cfg.deed_date_min:
             return  # the source's placeholder date
+        if recorded in cfg.deed_date_exclude:
+            return  # the source's stand-in for a year-only or unknown date
         raw = (_text(self._get(a, "deed_number")), *self._deed(a))
         number, book, page = (None if x is None or not x.strip("0") else x for x in raw)
         if not (number or (book and page)):

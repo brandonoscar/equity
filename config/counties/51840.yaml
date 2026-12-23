@@ -32,8 +32,17 @@ fields:
   zoning: MZONE
   deed_book: MDBOOK
   deed_page: MDPAGE
+  # The last transfer's deed book and page (from about 2000 on, book = the instrument year and
+  # page = its number: MDBOOK matches the DATESOLD year on 9,439 of 9,675 four-digit books) dated
+  # by DATESOLD, the sale date the Commissioner lists, not documented as the recording date.
+  # Written as an instrument (DEED, no parties, no price) linked to the parcel: 9,804 rows
+  # (1919-10-08 to 2026-11-30, read 2026-12-23). 2000-01-01 (478 rows, MYRSLD 2000: sales known only
+  # by year) and one 1900-01-01 are left out as stand-ins.
+  deed_date: {date_of: DATESOLD}
+deed_date_exclude: ["2000-01-01", "1900-01-01"]
+deed_label: "last deed of record (MDBOOK / MDPAGE; dated by DATESOLD, the sale date)"
 extra_pii: [MFNAM, MADD2, MDESC1, MSTRT, MHSE_, MGRNTR]
-value_basis: "MTOTLD / MIMPRV / MTOTPR = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (METXYR reads 2023 on every filled row and is not a roll year of the current values). MASSLU (land-use value), MSELLP / DATESOLD (last sale price and date) and the building fields are not mapped. MDBOOK / MDPAGE = the deed book and page of the last transfer, carried on owner rows; DATESOLD is a sale date, not a recording date, so no instrument is written."
+value_basis: "MTOTLD / MIMPRV / MTOTPR = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (METXYR reads 2023 on every filled row and is not a roll year of the current values). MASSLU (land-use value), MSELLP (last sale price) and the building fields are not mapped. MDBOOK / MDPAGE = the deed book and page of the last transfer, carried on owner rows and written as an instrument dated by DATESOLD (a sale date, not documented as the recording date), as the Henrico and Chatham configs do."
 terms:
   url: https://www.arcgis.com/home/item.html?id=ac5bf0f241864124a4ed112864d94d4b
   summary: "City of Winchester, Virginia ArcGIS Online organization (urlKey winchestercity, item owner cwpublisher, the City's open data hub publisher) item 'Parcels' (parcel boundaries 'with real estate assessment information attached ... maintained by the City's Commissioner of the Revenue'), public MapServer on the City's own server, no login, token or fee. Item licenseInfo (read 2026-12-22): 'This work is licensed under a Creative Commons Attribution 4.0 International License', plus a no-warranty and Va. Code 54.1-402 survey disclaimer. Attribution: City of Winchester, Virginia. gis.winchesterva.gov/robots.txt answers 404 (no rules)."

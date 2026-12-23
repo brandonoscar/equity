@@ -24,9 +24,19 @@ fields:
   tax_year: {const: "2023"}   # the PASDA release 202307 (July 2023): the 2023 roll values
   assessed_value: TOT_VAL
   land_use_code: LAND_USE_1
+  # The last deed's Recorder book and page, dated by the sale date the county lists with it
+  # (SALE_MTH / SALE_DAY, year = SALE_CENTU * 100 + SALE_YEAR), not documented as the
+  # recording date. Written as an instrument (DEED, no parties, no price) linked to the
+  # parcel. Before December 1998 the day is 1 on almost every row (1997: 541 of 551), so those
+  # dates carry only a month: deed_date_min 1999-01-01 leaves them out (8,254 rows,
+  # including the 527 1900-01-01 placeholders). 24,798 rows give a date (1999-01-04 to 2023-03-17, the
+  # July 2023 release) and a book and page (2026-12-23); dates after the day read are left out.
   deed_book: DEED_BOOK
   deed_page: DEED_PAGE
-value_basis: "LAND_VAL / IMPROV_VAL / TOT_VAL = Bedford County assessed land, improvement and total values (not market value) in the July 2023 release; there is no roll-year field, so tax_year is the constant 2023 (the release year), not the retrieval year. DEED_BOOK / DEED_PAGE = recorder book and page of the last deed. The sale fields (SALE_AMT, SALE_MTH/DAY/CENTU/YEAR) are not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+  deed_date: {ymd_parts: [[SALE_CENTU, SALE_YEAR], SALE_MTH, SALE_DAY]}
+deed_date_min: "1999-01-01"
+deed_label: "last deed of record (DEED_BOOK / DEED_PAGE; dated by the sale date SALE_MTH/SALE_DAY/SALE_CENTU+SALE_YEAR)"
+value_basis: "LAND_VAL / IMPROV_VAL / TOT_VAL = Bedford County assessed land, improvement and total values (not market value) in the July 2023 release; there is no roll-year field, so tax_year is the constant 2023 (the release year), not the retrieval year. DEED_BOOK / DEED_PAGE = recorder book and page of the last deed. DEED_BOOK / DEED_PAGE are written as an instrument dated by the sale date (SALE_MTH / SALE_DAY / SALE_CENTU + SALE_YEAR, not documented as the recording date) from 1999 on; SALE_AMT is not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
 terms:
   url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0
   summary: "Bedford County PA parcels served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 34,225 polygons on 2026-12-18. No description, licence or use-restriction text on the service or layer (read 2026-12-18). The county's own ArcGIS Online parcel viewer layer (OnlineParcelViewer_WFL1) is a May 2018 copy and is not used. mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."

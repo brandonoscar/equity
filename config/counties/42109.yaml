@@ -27,10 +27,20 @@ fields:
   land_value: CurLandVal
   bldg_value: CurImprVal
   assessed_value: CurTotlVal
+  # The last deed's Recorder book and page, dated by the sale date the county lists with it
+  # (SaleMo / SaleDa, year = SaleCn century * 100 + SaleYr: 20 + 15 = 2015), not documented as
+  # the recording date. Written as an instrument (DEED, no parties, no price) linked to the
+  # parcel. 15,406 rows give a date (1948-06-28 to 2025-12-31) and a book and page
+  # (2026-12-23); book numbers rise with the sale year (2022 sales: books 1291-1333). Left
+  # out: SaleCn 2 or 10 (years 2xx and 1022, by deed_date_min) and rows without a
+  # book and page. 97 parcels share 2006-12-15 (one multi-parcel transfer, kept).
   deed_book: DeedBook
   deed_page: DeedPage
+  deed_date: {ymd_parts: [[SaleCn, SaleYr], SaleMo, SaleDa]}
   land_use_code: LandUseCod   # 'R', 'F', 'C', ...
-value_basis: "CurLandVal / CurImprVal / CurTotlVal = the county's current assessed land, improvement and total values (Pennsylvania county assessed values, not market value); CurMinlVal (mineral value, 0 on sampled rows) is not mapped. CurTotlVal is 0 or null on 233 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (a July 2025 snapshot), not a guessed roll year. The sale fields (SaleAmt, SaleMo/SaleDa/SaleYr) and ClnGreen are not mapped; DeedBook / DeedPage are the latest deed reference as published."
+deed_date_min: "1900-01-01"
+deed_label: "last deed of record (DeedBook / DeedPage; dated by the sale date SaleMo/SaleDa/SaleCn+SaleYr)"
+value_basis: "CurLandVal / CurImprVal / CurTotlVal = the county's current assessed land, improvement and total values (Pennsylvania county assessed values, not market value); CurMinlVal (mineral value, 0 on sampled rows) is not mapped. CurTotlVal is 0 or null on 233 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (a July 2025 snapshot), not a guessed roll year. DeedBook / DeedPage (the latest deed reference as published) are written as an instrument dated by the sale date (SaleMo / SaleDa / SaleCn + SaleYr), not documented as the recording date; SaleAmt and ClnGreen are not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=a8313d01a1f045359c57d2fab98e6d6d
   summary: "ArcGIS Online item 'SnyderOnlineParcels_July302025' (owner lsmith_unioncounty, the Union County PA organization, which publishes Snyder County's parcel data). Public hosted feature service, no login, token or fee. Layer copyright: 'Union County Geospatial Information & Technology Department (2025). Data is for informational purposes and should not be considered a legal document.' The item's description and licenseInfo are empty (read 2026-12-22): no resale, redistribution, commercial-use or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

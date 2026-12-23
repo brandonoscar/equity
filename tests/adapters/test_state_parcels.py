@@ -1017,6 +1017,56 @@ def test_ymd_parts_deed_dates_are_read(tmp_path: Path) -> None:
                              county={"constant": "061"}))
 
 
+def test_century_year() -> None:
+    from equity.adapters.state_parcels import century_year
+
+    assert century_year(20, 16) == 2016
+    assert century_year("19", "05") == 1905
+    assert century_year(20.0, 0) == 2000
+    for bad in ((None, 16), (20, None), (20, 100), (20, -1), ("2O", 16)):
+        assert century_year(*bad) is None, bad
+
+
+def test_ymd_parts_century_year_deed_dates(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "deed_book": "BK", "deed_page": "PG",
+              "deed_date": {"ymd_parts": [["CN", "YR"], "MO", "DA"]}}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"}))
+    assert {"CN", "YR", "MO", "DA"} <= set(cfg.source_fields)
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "BK": "1042", "PG": "930", "CN": 20, "YR": 15, "MO": 4, "DA": 24},
+        {"OID": 2, "PID": "2", "BK": "548", "PG": "22", "CN": 19, "YR": 89, "MO": 10, "DA": 1},
+        {"OID": 3, "PID": "3", "BK": "12", "PG": "3", "CN": 2, "YR": 5, "MO": 1, "DA": 29},  # 205
+        {"OID": 4, "PID": "4", "BK": "12", "PG": "4", "CN": 0, "YR": 0, "MO": 0, "DA": 0},
+        {"OID": 5, "PID": "5", "BK": "12", "PG": "5", "CN": 20, "YR": 106, "MO": 1, "DA": 2},
+    ])  # fmt: skip
+    assert [(r["book"], r["recorded_on"]) for t, r in out if t == "instrument"] == [
+        ("1042", date(2015, 4, 24)), ("548", date(1989, 10, 1))]
+    for bad in ({"ymd_parts": [["CN"], "MO", "DA"]}, {"ymd_parts": [["CN", 1], "MO", "DA"]},
+                {"ymd_parts": [["CN", "YR"], ["MO"], "DA"]}):
+        with pytest.raises(StateConfigError, match="ymd_parts"):
+            load_config(_cfg(tmp_path, fields={**fields, "deed_date": bad},
+                             county={"constant": "061"}))
+
+
+def test_deed_date_exclude_drops_stand_in_dates(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "deed_book": "BK", "deed_page": "PG",
+              "deed_date": {"mdyyyy": "DD"}}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                           deed_date_exclude=["2000-01-01"]))  # fmt: skip
+    assert cfg.deed_date_exclude == frozenset({date(2000, 1, 1)})
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "BK": "2013", "PG": "1472", "DD": "5/29/2013"},
+        {"OID": 2, "PID": "2", "BK": "2000", "PG": "15", "DD": "1/1/2000"},  # year-only sale
+        {"OID": 3, "PID": "3", "BK": "2000", "PG": "16", "DD": "1/2/2000"},
+    ])  # fmt: skip
+    assert [r["recorded_on"] for t, r in out if t == "instrument"] == [
+        date(2013, 5, 29), date(2000, 1, 2)]
+    for bad in ("2000-01-01", ["2000-13-01"]):
+        with pytest.raises(StateConfigError, match="deed_date_exclude"):
+            load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                             deed_date_exclude=bad))  # fmt: skip
+
+
 def test_mdyyyy_deed_date_config_is_checked(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_date": {"mdyyyy": "DD"}}
     cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"}))

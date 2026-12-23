@@ -25,6 +25,16 @@ fields:
   land_use_code: StateCodeClass
   assessed_value: TotalAssessedValue
   tax_year: TaxYear
+  # The last sale's Recorder document number (DocumentNumber, '2021R-1443') dated by SaleDate,
+  # the sale date the assessor lists, not documented as the recording date; the number's year
+  # equals the sale year on 4,831 of 4,864 rows. Written as an instrument (DEED, no parties,
+  # no price) linked to the parcel: 4,856 rows (2006-06-06 to 2023-12-20, read 2026-12-23).
+  # Only 'YYYYR-N' numbers count: 'NULL', 'N/A', 'Will' and '99-P-99' (probate) entries are
+  # left out, and so are the 2,256 dated rows that give only a BookPage (1992-2018).
+  deed_number: DocumentNumber
+  deed_date: {date_of: SaleDate}
+deed_number_pattern: '[0-9]{4}[Rr]-[0-9]+'
+deed_label: "last sale deed (DocumentNumber; dated by SaleDate, the sale date)"
 value_basis: "TotalAssessedValue = total assessed value (non-farm land + non-farm improvements + farm land + farm improvements + mineral; Illinois assesses non-farm property at one third of market value, farmland on its farmland assessment) for the roll year in TaxYear (2023 on every row that has one, read 2026-12-18), at the assessment level in AssessmentLevelCode ('TA', the township assessor's level). Exemptions and equalization are not applied. Values are as published, not adjusted; the layer has not been updated since 2023-03-31."
 terms:
   url: https://www.arcgis.com/home/item.html?id=1be3d50c37f449ffb4b511eabf0d298e
