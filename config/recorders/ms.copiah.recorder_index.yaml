@@ -89,7 +89,7 @@ codes:
   "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "FIN STATE & ASSIGN": {name: "FIN STATE & ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
   "FINANCING STATEMENT": {name: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "GARBAGE LIEN": {name: "GARBAGE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "GARBAGE LIEN": {name: "GARBAGE LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "GENERAL SUB OF TRUST": {name: "GENERAL SUB OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "HEALTH CARE": {name: "HEALTH CARE", doc_type: OTHER, grantors: other, grantees: other}
   "HOMESTEAD CHARGE CRT": {name: "HOMESTEAD CHARGE CRT", doc_type: OTHER, grantors: other, grantees: other}
@@ -154,14 +154,14 @@ codes:
   "SCRIVNERS AFFIDAVIT-OIL": {name: "SCRIVNERS AFFIDAVIT-OIL", doc_type: OTHER, grantors: other, grantees: other}
   "SECURITY AGREEMENT": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SPECIAL MASTERS DEED": {name: "SPECIAL MASTERS DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "SPECIAL WARRANT DEED": {name: "SPECIAL WARRANT DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL WARRANT DEED": {name: "SPECIAL WARRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUB TRUSTEES DEED": {name: "SUB TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
-  "SUBSTITUTE OF TRUSTE": {name: "SUBSTITUTE OF TRUSTE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBSTITUTE OF TRUSTE": {name: "SUBSTITUTE OF TRUSTE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "SUPERVISOR BD ORDER": {name: "SUPERVISOR BD ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "SUPPLEMENT INDENTURE": {name: "SUPPLEMENT INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "TAX RELEASE": {name: "TAX RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX RELEASE": {name: "TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "TAX SALE": {name: "TAX SALE", doc_type: OTHER, grantors: other, grantees: other}
   "TAX SALE DISCLAIMER": {name: "TAX SALE DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "TEMPORARY POWER OF ATTORNEY": {name: "TEMPORARY POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}

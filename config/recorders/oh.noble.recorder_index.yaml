@@ -120,7 +120,7 @@ codes:
   "FAIL/FORFEI": {name: "FAIL/FORFEI", doc_type: OTHER, grantors: other, grantees: other}
   "FED TAX L": {name: "FED TAX L", doc_type: OTHER, grantors: other, grantees: other}
   "FGN LTD PTR": {name: "FGN LTD PTR", doc_type: OTHER, grantors: other, grantees: other}
-  "FID DEED": {name: "FID DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "FID DEED": {name: "FID DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "FIN STAT": {name: "FIN STAT", doc_type: OTHER, grantors: other, grantees: other}
   "FIN STMT": {name: "FIN STMT", doc_type: OTHER, grantors: other, grantees: other}
   "GRDN DEED": {name: "GRDN DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -133,7 +133,7 @@ codes:
   "LAND CONTR": {name: "LAND CONTR", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LEASE EXT": {name: "LEASE EXT", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIEN REL": {name: "LIEN REL", doc_type: OTHER, grantors: other, grantees: other}
   "LSE TO MTG": {name: "LSE TO MTG", doc_type: OTHER, grantors: other, grantees: other}
   "MAR NOTE": {name: "MAR NOTE", doc_type: OTHER, grantors: other, grantees: other}
@@ -223,14 +223,14 @@ codes:
   "REV RES COV": {name: "REV RES COV", doc_type: OTHER, grantors: other, grantees: other}
   "ROYLTY CONV": {name: "ROYLTY CONV", doc_type: OTHER, grantors: other, grantees: other}
   "SAT MTG": {name: "SAT MTG", doc_type: OTHER, grantors: other, grantees: other}
-  "SHER DEED": {name: "SHER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SHER DEED": {name: "SHER DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SLDRS DSCH": {name: "SLDRS DSCH", doc_type: OTHER, grantors: other, grantees: other}
-  "SUB AGREE": {name: "SUB AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB AGREE": {name: "SUB AGREE", doc_type: SUBORDINATION, grantors: other, grantees: other}
   "SUB MTG": {name: "SUB MTG", doc_type: SUBORDINATION, grantors: other, grantees: other}
   "SUB OF LEAS": {name: "SUB OF LEAS", doc_type: OTHER, grantors: other, grantees: other}
   "SURV DEED": {name: "SURV DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TBR CNTRCT": {name: "TBR CNTRCT", doc_type: OTHER, grantors: other, grantees: other}
-  "TF ON DEATH": {name: "TF ON DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "TF ON DEATH": {name: "TF ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "TRACT 01": {name: "TRACT 01", doc_type: OTHER, grantors: other, grantees: other}
   "TRST ASN D": {name: "TRST ASN D", doc_type: OTHER, grantors: other, grantees: other}
   "TRST ASN LS": {name: "TRST ASN LS", doc_type: OTHER, grantors: other, grantees: other}

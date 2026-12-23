@@ -42,9 +42,9 @@ codes:
   "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGREEMENT (DEED)": {name: "AGREEMENT (DEED)", doc_type: OTHER, grantors: other, grantees: other}
   "AGREEMENT (MORT)": {name: "AGREEMENT (MORT)", doc_type: OTHER, grantors: other, grantees: other}
-  "AMEND.DEED OF TRUST": {name: "AMEND.DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND.DEED OF TRUST": {name: "AMEND.DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGN DEED OF TRUST-MORT": {name: "ASSIGN DEED OF TRUST-MORT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN DEED OF TRUST-MORT": {name: "ASSIGN DEED OF TRUST-MORT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASSIGN RENTS DEED-DEED": {name: "ASSIGN RENTS DEED-DEED", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGN RENTS DT BOOK-MORT": {name: "ASSIGN RENTS DT BOOK-MORT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENTS DEEDS-DEED": {name: "ASSIGNMENTS DEEDS-DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -87,7 +87,7 @@ codes:
   "EXECUTOR'S DEED": {name: "EXECUTOR'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "FEDERAL TAX LIEN SEARCH": {name: "FEDERAL TAX LIEN SEARCH", doc_type: OTHER, grantors: other, grantees: other}
-  "FINAL JUDGEMENT": {name: "FINAL JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FINAL JUDGEMENT": {name: "FINAL JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "FLOOD AFFIDAVIT": {name: "FLOOD AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "FORECLOSURE DEED": {name: "FORECLOSURE DEED", doc_type: OTHER, grantors: other, grantees: other}
   "HEIRSHIP AFFIDAVITS": {name: "HEIRSHIP AFFIDAVITS", doc_type: OTHER, grantors: other, grantees: other}
@@ -98,7 +98,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LEASE 16TH RENEWAL": {name: "LEASE 16TH RENEWAL", doc_type: OTHER, grantors: other, grantees: other}
   "LEASEHOLD DEED": {name: "LEASEHOLD DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIFE ESTATE WARRANTY": {name: "LIFE ESTATE WARRANTY", doc_type: OTHER, grantors: other, grantees: other}
   "LIMITED PARTNERSHIP": {name: "LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS CANCELLA": {name: "LIS PENDENS CANCELLA", doc_type: OTHER, grantors: other, grantees: other}
@@ -154,16 +154,16 @@ codes:
   "REVOKE OF POA": {name: "REVOKE OF POA", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "ROAD MAINTENANCE AGREEMENT": {name: "ROAD MAINTENANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SCRIVENER'S AFFIDAVIT (DEED)": {name: "SCRIVENER'S AFFIDAVIT (DEED)", doc_type: OTHER, grantors: other, grantees: other}
   "SCRIVENERS AFFIDAVIT (MORTGAGE)": {name: "SCRIVENERS AFFIDAVIT (MORTGAGE)", doc_type: OTHER, grantors: other, grantees: other}
   "SECURITY AGREEMENT": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SPECIAL WARRANT DEED": {name: "SPECIAL WARRANT DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL WARRANT DEED": {name: "SPECIAL WARRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUB TRUSTEES DEED": {name: "SUB TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
-  "SUBSTITUTE OF TRUSTE": {name: "SUBSTITUTE OF TRUSTE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBSTITUTE OF TRUSTE": {name: "SUBSTITUTE OF TRUSTE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "TAX RELEASE": {name: "TAX RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX RELEASE": {name: "TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "TIMBER DEED": {name: "TIMBER DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "TRUST AGREEMENT": {name: "TRUST AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

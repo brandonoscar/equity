@@ -69,15 +69,15 @@ codes:
   "CCQCD": {name: "CEMETERY CERT QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CD": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CDCCMA": {name: "CROSS DEFAULT CROSS COLL.", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: RELEASE, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CDP": {name: "CERT DISCHARGING PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
   "CE": {name: "CORRECTIVE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CEMC": {name: "CEMETERY CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CERTCO": {name: "CERTIFIED COPIES", doc_type: OTHER, grantors: other, grantees: other}
   "CJTQCD": {name: "CORP. JT. TEN. QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CJTWD": {name: "CORP. JT TENANCY WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CJTWD": {name: "CORP. JT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CLTDP": {name: "CERT OF LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
   "CLTERM": {name: "CONSTRUCTION LIEN TERMINATION", doc_type: RELEASE, grantors: other, grantees: other}
   "CMREDT": {name: "COMMERCIAL REAL ESTATE DOT", doc_type: OTHER, grantors: other, grantees: other}
@@ -88,7 +88,7 @@ codes:
   "CORASS": {name: "CORRECTIVE ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CORCTM": {name: "IN OFFICE CORRECTION -MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "CORPD": {name: "CORPORATION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRWD": {name: "CORRECTIVE WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COSD": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COT": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
@@ -127,10 +127,10 @@ codes:
   "LED": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LEXA": {name: "LOAN EXTENSION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LICAGR": {name: "LICENSE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LMODAG": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "LMW": {name: "LANDLORD & MORTGAGE WAIVER", doc_type: OTHER, grantors: other, grantees: other}
-  "LR": {name: "LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LR": {name: "LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "LTDWD": {name: "LIMITED WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LW": {name: "LIVING WILL", doc_type: OTHER, grantors: other, grantees: other}
   "LWT": {name: "LAST WILL & TESTAMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -201,7 +201,7 @@ codes:
   "RLS": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "RLSNOD": {name: "RELEASE NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "RMDOT": {name: "RELEASE OF MODIFICATION OF DOT", doc_type: OTHER, grantors: other, grantees: other}
-  "ROAR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ROAR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: RELEASE, grantors: other, grantees: other}
   "ROCW&I": {name: "REL CONTRCT FOR WATER & IRRIG", doc_type: OTHER, grantors: other, grantees: other}
   "ROFR": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "ROLP": {name: "RELEASE OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
@@ -210,7 +210,7 @@ codes:
   "ROWLA": {name: "RIGHT OF WAY LEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RREM": {name: "RELEASE OF REAL ESTATE MTGE", doc_type: OTHER, grantors: other, grantees: other}
   "RTUGW": {name: "RIGHT TO USE GROUND WATER", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SECAMT": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SEVAMT": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -224,13 +224,13 @@ codes:
   "SUBAGR": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SUBDOT": {name: "SUBORDINATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "SUBGOV": {name: "SUBORDINATION - GOVERNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SUBTDR": {name: "SUB OF TRUSTEE & DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBTDR": {name: "SUB OF TRUSTEE & DEED OF RECON", doc_type: RELEASE, grantors: other, grantees: other}
   "SUBTTE": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
   "SURCOR": {name: "SURVEY - IN OFFICE CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
   "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "SURVWD": {name: "SURVIVORSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TD": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "TDAR": {name: "TRUST DEED & ASSIGN OF RENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TDAR": {name: "TRUST DEED & ASSIGN OF RENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TDEA": {name: "TRUST DEED EXTENSION AGREEMENT", doc_type: EXTENSION, grantors: borrower, grantees: lender}
   "TDMOD": {name: "TRUST DEED MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "TDOC": {name: "TRUSTEES DEED OF CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}

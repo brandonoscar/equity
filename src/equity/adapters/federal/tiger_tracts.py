@@ -39,6 +39,10 @@ BASE = "https://www2.census.gov/geo/tiger/TIGER{year}/TRACT/"
 FILE = "tl_{year}_{state}_tract.zip"
 
 
+# The U.S. Minor Outlying Islands (74) have county codes but no tract file (HTTP 404).
+NO_TRACT_FILE = frozenset({"74"})
+
+
 class TigerError(RuntimeError):
     pass
 
@@ -93,7 +97,7 @@ class TigerTracts(Adapter):
     def partitions(self) -> Iterator[dict[str, str]]:
         from equity.geo import counties
 
-        for st in sorted({c.state_fips for c in counties()}):
+        for st in sorted({c.state_fips for c in counties()} - NO_TRACT_FILE):
             yield {"state": st}
 
     def fetch(self, request: FetchRequest) -> Fetched:

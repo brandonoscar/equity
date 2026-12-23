@@ -64,7 +64,7 @@ codes:
   "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LETTERS": {name: "LETTERS", doc_type: OTHER, grantors: other, grantees: other}
-  "LIENS": {name: "LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "LIENS": {name: "LIENS", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS PENDEN": {name: "LIS PENDEN", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MOD/AGREE": {name: "MOD/AGREE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}

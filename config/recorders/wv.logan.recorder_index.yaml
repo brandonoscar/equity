@@ -51,7 +51,7 @@ codes:
   "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AIR FORCE": {name: "AIR FORCE", doc_type: OTHER, grantors: other, grantees: other}
   "APPRAISEMENTS": {name: "APPRAISEMENTS", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENTS": {name: "ASSIGNMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENTS": {name: "ASSIGNMENTS", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSUMED NAME": {name: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
   "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "BONDS": {name: "BONDS", doc_type: OTHER, grantors: other, grantees: other}
@@ -65,9 +65,9 @@ codes:
   "FIDUCIARY INDEX": {name: "FIDUCIARY INDEX", doc_type: OTHER, grantors: other, grantees: other}
   "INTERNAL REVENUE": {name: "INTERNAL REVENUE", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
-  "JUDGNOFEE": {name: "JUDGNOFEE", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGNOFEE": {name: "JUDGNOFEE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LIST OF HEIRS": {name: "LIST OF HEIRS", doc_type: OTHER, grantors: other, grantees: other}
   "MAP": {name: "MAP", doc_type: OTHER, grantors: other, grantees: other}

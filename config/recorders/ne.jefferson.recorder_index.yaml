@@ -109,7 +109,7 @@ codes:
   "JTD": {name: "JOIN TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JUDGE": {name: "DEFAULT JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LHC": {name: "LIEN HOLDERS CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIENS", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LON": {name: "LETTER OF NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "LOPR": {name: "LETTER OF PERSONAL REP", doc_type: OTHER, grantors: other, grantees: other}
   "LP": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
@@ -158,7 +158,7 @@ codes:
   "RTOA": {name: "RETURN OF APPRAISERS", doc_type: OTHER, grantors: other, grantees: other}
   "RV POA": {name: "REVOCATIOIN OF POA", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
