@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER FADE1F",
+   "parcel": "002-221-04",
+   "penalty": "237.52",
+   "taxes": "1,561.96",
+   "total": "1,803.44"
+  },
+  {
+   "costs": "5.72",
+   "owner": "TESTOWNER EC599D",
+   "parcel": "004-121-06",
+   "penalty": "164.02",
+   "taxes": "1,077.04",
+   "total": "1,246.78"
+  },
+  {
+   "costs": "45.17",
+   "owner": "TESTOWNER A26161",
+   "parcel": "013-030-89",
+   "penalty": "85.22",
+   "taxes": "541.06",
+   "total": "671.45"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER A610A8",
+   "parcel": "002-112-01",
+   "penalty": "493.58",
+   "taxes": "3,505.42",
+   "total": "4,002.96"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 36AF4B",
+   "parcel": "013-180-05",
+   "penalty": "73.02",
+   "taxes": "480.82",
+   "total": "557.80"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 36AF4B",
+   "parcel": "013-180-06",
+   "penalty": "95.95",
+   "taxes": "633.39",
+   "total": "733.30"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 36AF4B",
+   "parcel": "013-180-11",
+   "penalty": "128.30",
+   "taxes": "849.17",
+   "total": "981.43"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 515E3A",
+   "parcel": "001-111-22",
+   "penalty": "4.52",
+   "taxes": "113.00",
+   "total": "121.48"
+  },
+  {
+   "costs": "129.30",
+   "owner": "TESTOWNER 8F6BF3",
+   "parcel": "001-072-04",
+   "penalty": "442.31",
+   "taxes": "2,897.56",
+   "total": "3,469.17"
+  },
+  {
+   "costs": "14.60",
+   "owner": "TESTOWNER 21C3A1",
+   "parcel": "009-012-33",
+   "penalty": "10.92",
+   "taxes": "49.68",
+   "total": "75.20"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER CC4DC9",
+   "parcel": "003-075-07",
+   "penalty": "9.68",
+   "taxes": "242.00",
+   "total": "255.64"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 836C45",
+   "parcel": "009-012-13",
+   "penalty": "26.92",
+   "taxes": "173.27",
+   "total": "204.15"
+  },
+  {
+   "costs": "103.00",
+   "owner": "TESTOWNER 456081",
+   "parcel": "001-332-14",
+   "penalty": "389.69",
+   "taxes": "2,605.58",
+   "total": "3,098.27"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 1EBE9A",
+   "parcel": "001-331-86",
+   "penalty": "73.60",
+   "taxes": "690.00",
+   "total": "767.56"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 517B91",
+   "parcel": "003-078-19",
+   "penalty": "21.90",
+   "taxes": "174.52",
+   "total": "200.38"
+  },
+  {
+   "costs": "241.11",
+   "owner": "TESTOWNER 86D412",
+   "parcel": "013-090-04",
+   "penalty": "370.47",
+   "taxes": "2,455.23",
+   "total": "3,066.81"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 98A9E2",
+   "parcel": "006-041-69",
+   "penalty": "57.46",
+   "taxes": "244.00",
+   "total": "305.42"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 98A9E2",
+   "parcel": "006-041-70",
+   "penalty": "57.46",
+   "taxes": "244.00",
+   "total": "305.42"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 98A9E2",
+   "parcel": "006-041-71",
+   "penalty": "57.46",
+   "taxes": "244.00",
+   "total": "305.42"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 98A9E2",
+   "parcel": "006-041-72",
+   "penalty": "57.46",
+   "taxes": "244.00",
+   "total": "305.42"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER 94C03F",
+   "parcel": "002-083-04",
+   "penalty": "93.23",
+   "taxes": "378.00",
+   "total": "475.19"
+  },
+  {
+   "costs": "19.20",
+   "owner": "TESTOWNER 82D8D6",
+   "parcel": "010-111-14",
+   "penalty": "31.41",
+   "taxes": "1,045.82",
+   "total": "1,096.43"
+  },
+  {
+   "costs": "16.00",
+   "owner": "TESTOWNER 82D8D6",
+   "parcel": "010-124-14",
+   "penalty": "18.76",
+   "taxes": "85.25",
+   "total": "120.01"
+  },
+  {
+   "costs": "14.60",
+   "owner": "TESTOWNER A96F18",
+   "parcel": "001-095-31",
+   "penalty": "10.88",
+   "taxes": "49.44",
+   "total": "74.92"
+  },
+  {
+   "costs": "3.96",
+   "owner": "TESTOWNER BB026F",
+   "parcel": "001-046-07",
+   "penalty": "89.58",
+   "taxes": "1,606.39",
+   "total": "1,699.93"
+  }
+ ],
+ "url": "https://lincolncountynv.org/wp-content/uploads/2026/05/NEWSPAPER-LISTING-FINAL.pdf"
+}

@@ -1,0 +1,44 @@
+source_id: nv.lincoln.delinquent_taxes_fy2026
+state: NV
+county_fips: "32017"   # Lincoln County NV
+# Lincoln County NV Treasurer "Delinquent Tax List" for 2025-07-01 to 2026-06-30 (the newspaper
+# notice under NRS 361.565, dated 2026-05-12): every parcel with taxes or special assessments
+# still delinquent, with the assessed owner and the total, taxes, penalty and costs due: 224
+# parcels, $761,842.93 (the rows add up to the printed total). An annual list: a parcel paid since May is still on it, so the date is
+# the notice's, not the day read. The PDF's text runs a row together as
+# parcel, taxes, penalty, total, owner, costs, so it is read as blocks; a '*' printed after a
+# parcel in redemption is not read. Unpaid Nevada
+# property tax is a perpetual lien on the property (NRS 361.450). Debt kind: tax_delinquency.
+api: pdf
+url: https://lincolncountynv.org/wp-content/uploads/2026/05/NEWSPAPER-LISTING-FINAL.pdf
+header: Parcel
+pdf_blocks:
+  start: '^[0-9]{3}-[0-9]{3}-[0-9]{2}\$'
+  drop: '^(?:\*|Parcel #|\$[0-9]|TOTAL)'
+  line_sep: ' // '
+  fields:
+    parcel: '^([0-9]{3}-[0-9]{3}-[0-9]{2})\$'
+    taxes: '^[0-9-]{10}\$([0-9,]+\.[0-9]{2})'
+    penalty: '^[0-9-]{10}\$[0-9,]+\.[0-9]{2}\$([0-9,]+\.[0-9]{2})'
+    total: '^[0-9-]{10}(?:\$[0-9,]+\.[0-9]{2}){2}\$([0-9,]+\.[0-9]{2})'
+    owner: '^[0-9-]{10}(?:\$[0-9,]+\.[0-9]{2}){3} ?(.+?) ?\$[0-9,]+\.[0-9]{2}'
+    costs: '^[0-9-]{10}(?:\$[0-9,]+\.[0-9]{2}){3}[^$]+\$([0-9,]+\.[0-9]{2})'
+  require: [parcel, total, owner]
+listed_on: listed_on
+list_date: 2026-05-12
+date_field: listed_on
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lincoln County NV delinquent real property tax, fiscal year 2025-2026
+amount: total
+parties:
+  - role: debtor
+    name: owner
+  - {role: creditor, const: Lincoln County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel, strip: "-", county_fips: "32017"}
+terms:
+  url: https://lincolncountynv.org/treasurers-office/tax-auction/
+  summary: "Lincoln County NV Treasurer's published notice of delinquent taxes, a free text PDF on lincolncountynv.org; no login or CAPTCHA on the file. The site's linked Terms of Service page answers HTTP 404 (2026-12-23), so no site terms could be read; the notice itself states no use limit. robots.txt disallows /wp-admin/ only."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
