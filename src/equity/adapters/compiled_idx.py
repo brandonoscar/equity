@@ -69,6 +69,7 @@ from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, N
 from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import USER_AGENT, PoliteClient, Response
 from equity.adapters.recorder_platform import (
+    ALWAYS_EXCLUDED,
     OTHER,
     ChallengeError,
     CodeSpec,
@@ -143,14 +144,6 @@ FIXED_SIDES = {"CREDITOR": ("creditor", "lender"), "DEBTOR": ("debtor", "borrowe
 # Sides of the vital-records indexes (marriages, births, deaths): a row with one is dropped
 # before anything is stored, whatever its type (data minimization).
 VITAL_SIDES = frozenset({"GROOM", "BRIDE", "DECEASED", "INFANT"})
-# Type names dropped on every county even if its config misses them: vital, family,
-# child-support, criminal, medical and military records.
-ALWAYS_EXCLUDED = re.compile(
-    r"\b(BIRTH|MARRIAGE|DIVORCE|ADOPTION|CHILD SUPPORT|CHILD ADVOCATE|CUSTODY|CRIMINAL"
-    r"|EXPUNGE\w*|PROTECTIVE ORDER|DOMESTIC VIOLENCE|LIVING WILL|MEDICAL|MEDICAID|HEALTH CARE"
-    r"|MILITARY|DD ?214|VITALS?)\b|^DEATH( CERTIFICATE| RECORD.*| OUT OF COUNTY.*)?$",
-    re.I,
-)
 
 
 class SearchRefused(RuntimeError):
@@ -424,6 +417,41 @@ def sides_of(rows: Sequence[Mapping[str, str]]) -> dict[str, list[str]]:
     return dict(out)
 
 
+# The tax lien types that do not say whose lien it is ("TAX LIEN", "NOTICE OF TAX LIEN", "TAX
+# LIEN NO FEE"), and the names that do. Checked 2026-12-22 on 3,400 of them in eight counties:
+# all but a few name the state tax department or the IRS.
+PLAIN_TAX_LIEN = re.compile(r"^(?:NOTICE OF )?TAX LIENS?(?: NO (?:FEE|CHARGE|CHRG))?$", re.I)
+TAX_CREDITORS = {
+    "TAX_LIEN_FEDERAL": re.compile(r"INTERNAL REVENUE|\bIRS\b|^UNITED STATES\b", re.I),
+    "TAX_LIEN_STATE": re.compile(
+        r"\bSTATE TAX\b|\b(?:WEST VIRGINIA|WV) (?:DEP(?:ARTMEN)?T OF )?(?:TAX|REVENUE)\b"
+        r"|^STATE OF (?:WEST VIRGINIA|WV)$|^(?:WEST VIRGINIA|WV),? STATE OF$",
+        re.I,
+    ),
+}
+
+
+def tax_lien_spec(name: str, spec: CodeSpec, sides: Mapping[str, Sequence[str]]) -> CodeSpec:
+    """The spec of a tax lien whose type names no government: the one its creditor side names.
+    Where the index has grantor and grantee sides, the side naming it is the creditor. A lien
+    that names no tax office, or both, or on both sides, keeps its own spec."""
+    if spec.doc_type != "OTHER" or not PLAIN_TAX_LIEN.match(name):
+        return spec
+    found = {
+        (doc_type, side)
+        for doc_type, pat in TAX_CREDITORS.items()
+        for side, names in sides.items()
+        if side in ("CREDITOR", "GRANTOR", "GRANTEE") and any(pat.search(n) for n in names)
+    }
+    if len(found) != 1:
+        return spec
+    ((doc_type, side),) = found
+    if side == "CREDITOR":
+        return CodeSpec(doc_type, "other", "other", spec.ref, spec.name)
+    first, second = ("creditor", "debtor") if side == "GRANTOR" else ("debtor", "creditor")
+    return CodeSpec(doc_type, first, second, spec.ref, spec.name)
+
+
 def dropped(r: Mapping[str, str], excluded: Mapping[str, str]) -> bool:
     """A row never stored: an excluded type, or a vital-records side."""
     t = r["type"].strip()
@@ -690,6 +718,8 @@ class CompiledIdx(Adapter):
         if spec is None:
             yield issue("unknown_doc_code", code=name)
             spec = OTHER
+        sides = sides_of(rows)
+        spec = tax_lien_spec(name, spec, sides)
         book, page = book_page(r["book_page"])
         uid = f"{self.source_id}:{key}"
         legal = list(dict.fromkeys(x["description"] for x in rows if x["description"].strip()))
@@ -721,7 +751,6 @@ class CompiledIdx(Adapter):
             amount_source=None if principal is None else "index",
             legal_desc_raw=" | ".join(legal) or None,
         )
-        sides = sides_of(rows)
         yield from party_rows(
             ctx,
             self.source_id,

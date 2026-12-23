@@ -49,7 +49,7 @@ codes:
   "APPOINT OF TRUSTEE": {name: "APPOINT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "BANKRUPTCY PROCEEDINGS": {name: "BANKRUPTCY PROCEEDINGS", doc_type: OTHER, grantors: other, grantees: other}
-  "BARGAIN & SALE DEED": {name: "BARGAIN & SALE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BARGAIN & SALE DEED": {name: "BARGAIN & SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "BOUNDARY LINE AGREEMENT": {name: "BOUNDARY LINE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CERTIFICATE": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
@@ -79,13 +79,13 @@ codes:
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EMPLOYMENT DEPT LIEN": {name: "EMPLOYMENT DEPT LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "EMPLOYMENT DEPT LIEN RELEASE": {name: "EMPLOYMENT DEPT LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ESTOPPEL DEED": {name: "ESTOPPEL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTOPPEL DEED": {name: "ESTOPPEL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "EXTENSION": {name: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "FEDERAL TAX LIEN RELEASE": {name: "FEDERAL TAX LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "FIRST RIGHT OF REF": {name: "FIRST RIGHT OF REF", doc_type: OTHER, grantors: other, grantees: other}
   "GRUBSTAKING CONTRACT (REQUIRED COPARTNERSHIP CONTRACTS...)": {name: "GRUBSTAKING CONTRACT (REQUIRED COPARTNERSHIP CONTRACTS...)", doc_type: OTHER, grantors: other, grantees: other}
-  "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "INDENTURE": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "INST OF SURRENDER": {name: "INST OF SURRENDER", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGEMENT": {name: "JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -146,11 +146,11 @@ codes:
   "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RESTRICTIVE COVENANT": {name: "RESTRICTIVE COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "SALE OF CORP STOCK": {name: "SALE OF CORP STOCK", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SECOND MORTGAGE": {name: "SECOND MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "SHERIFF'S DEED": {name: "SHERIFF'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SHERIFFS DEED": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "SPECIAL DEED": {name: "SPECIAL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL DEED": {name: "SPECIAL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STANDARD DEEDS-HISTORICAL": {name: "STANDARD DEEDS-HISTORICAL", doc_type: OTHER, grantors: other, grantees: other}
   "SUB DIVISION": {name: "SUB DIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "SUBDIVISION": {name: "SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}

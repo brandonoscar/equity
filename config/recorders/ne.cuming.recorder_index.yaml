@@ -62,13 +62,13 @@ codes:
   "APPT": {name: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ARTORG": {name: "ARTICLES OF ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
   "ASMT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
-  "ASSIGN": {name: "ASSIGN MTG", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN": {name: "ASSIGN MTG", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "C DEED": {name: "CORRECTED DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "C DOFD": {name: "CORRECTIVE DEED OF DIST., PR", doc_type: OTHER, grantors: other, grantees: other}
   "CANCEL": {name: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
-  "CCRPWD": {name: "CORRECTION CORP. WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CD T": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CCRPWD": {name: "CORRECTION CORP. WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CD T": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CEM D": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CERMTG": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
@@ -214,9 +214,9 @@ codes:
   "ROFREF": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "ROWGRT": {name: "RIGHT OF WAY GRANT", doc_type: OTHER, grantors: other, grantees: other}
   "RPLAT": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBT TR": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
-  "SBTRCE": {name: "SUBSTITUTION/RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "SBTRCE": {name: "SUBSTITUTION/RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other}
   "SCRAFD": {name: "SCRIVENER AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "SCRIV": {name: "SCRIVENENERS ERROR", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SURVIVORSHIP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

@@ -21,8 +21,9 @@
 # a document that cites nothing gives no row. Today Erie (138, 10A, 103: detail page links),
 # the Tyler Self-Service counties' ASSIGNMENT OF JUDGMENT codes (Delta ASSIGNJDG, Ector,
 # Kaufman, Lamar, Randall, Winkler and Navarro ASJ, Mills JUDGE, Yuma JDA, Ada 335, Orleans
-# JUDGASGN, Garfield ASJUDGE) and the Helion Oregon counties' (Harney, Klamath, Lincoln,
-# Polk, Wasco, Yamhill) write those refs (ref assigns: the document's related documents);
+# JUDGASGN, Garfield ASJUDGE), the Helion counties' (Harney, Klamath, Lincoln, Polk, Wasco,
+# Yamhill OR; Whatcom WA), Canadian OK (cogov.net) and Fayette TX (eDocTec) write those refs
+# (ref assigns: the document's related documents);
 # Orange and San Mateo do not (their codes carry no ref), so their renewals and assignments
 # are listed but give no row yet. Partial assignments (Ector, Kaufman, Lamar, Randall,
 # Winkler PAJ) stay out (below).

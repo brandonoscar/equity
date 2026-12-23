@@ -58,6 +58,18 @@ def challenge_marker(text: str) -> str | None:
     return None if m is None else m.group(0)
 
 
+# Type names dropped on every county even if its config misses them: vital, family,
+# child-support, criminal, medical and military records (data minimization). A deed that passes
+# on death ("TRANSFER ON DEATH DEED") is a land record and stays.
+ALWAYS_EXCLUDED = re.compile(
+    r"\b(BIRTH|MARRIAGE|DIVORCE|ADOPTION|CHILD SUPPORT|CHILD ADVOCATE|CUSTODY|CRIMINAL"
+    r"|SEARCH WARRANT|EXPUNGE\w*|PROTECTIVE ORDER|DOMESTIC VIOLENCE|LIVING WILL|MEDICAL"
+    r"|MEDICAID|HEALTH CARE|MILITARY|DD[ -]?214|VITALS?|DEATH CERT\w*|DISSOLUTION OF MARR\w*)\b"
+    r"|^(OUT OF COUNTY )?DEATH( CERTIFICATE| RECORD.*| OUT OF COUNTY.*)?$",
+    re.I,
+)
+
+
 @dataclass(frozen=True)
 class CodeSpec:
     """One index code: its doc type, the roles of the index's two sides (BrowserView: the

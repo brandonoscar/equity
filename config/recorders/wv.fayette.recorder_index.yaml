@@ -172,7 +172,7 @@ codes:
   "SSI RELEASE": {name: "SSI RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STATE TAX RELEASE": {name: "STATE TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
-  "SUBSTITUE TRUSTEE": {name: "SUBSTITUE TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBSTITUE TRUSTEE": {name: "SUBSTITUE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "SUBSTITUTE APPRAISER": {name: "SUBSTITUTE APPRAISER", doc_type: OTHER, grantors: other, grantees: other}
   "SUPPLEMENTAL INDENTURE": {name: "SUPPLEMENTAL INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

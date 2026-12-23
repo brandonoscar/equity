@@ -82,8 +82,8 @@ codes:
   "MDF": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MECH": {name: "MECHANICS", doc_type: OTHER, grantors: other, grantees: other}
   "MELIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
-  "MEPREL": {name: "MECHANICS PART RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "MEREL": {name: "MECHANICS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MEPREL": {name: "MECHANICS PART RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "MEREL": {name: "MECHANICS RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "METERM": {name: "MECHANICS TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "MICERT": {name: "MISCELLANEOUS CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "MICODE": {name: "MISCELLANEOUS CODE VIOLATIONS", doc_type: OTHER, grantors: other, grantees: other}
@@ -101,7 +101,7 @@ codes:
   "MMDM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
   "MOAFDT": {name: "MORTGAGE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "MOAMDT": {name: "MORTGAGE AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "MOPREC": {name: "MORTGAGE PT RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "MOPREC": {name: "MORTGAGE PT RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "MOPREL": {name: "MORTGAGE PT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "MOPSTF": {name: "MORTGAGE PT SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "MOREL": {name: "MORTGAGE RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
@@ -117,7 +117,7 @@ codes:
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "POA": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "RECDTH": {name: "RECORD OF DEATH", doc_type: OTHER, grantors: other, grantees: other}
-  "RECON": {name: "MORTGAGE RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECON": {name: "MORTGAGE RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other}
   "RECREL": {name: "RECONVEYANCE/RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "RELCOV": {name: "RELEASE COVENANT", doc_type: OTHER, grantors: other, grantees: other}
   "RELLPN": {name: "RELEASE LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
@@ -136,7 +136,7 @@ codes:
   "RTNAPR": {name: "RETURN OF APPRAISERS", doc_type: OTHER, grantors: other, grantees: other}
   "SBAGMT": {name: "SUBORDINATION/SUB AGMT", doc_type: OTHER, grantors: other, grantees: other}
   "SBT TR": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
-  "SBTREC": {name: "SUBSTITUTION/RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "SBTREC": {name: "SUBSTITUTION/RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other}
   "SBTREL": {name: "SUBSTITUTION/RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "SEVAGM": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SEVREL": {name: "SEVERANCE RELEASE", doc_type: OTHER, grantors: other, grantees: other}

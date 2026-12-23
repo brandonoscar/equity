@@ -81,7 +81,7 @@ codes:
   "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DEED OF TRUST MODIFICATION": {name: "DEED OF TRUST MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "DEED OF TRUST NOTICE": {name: "DEED OF TRUST NOTICE", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED OF TRUST WITH ASSIGNMENT": {name: "DEED OF TRUST WITH ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST WITH ASSIGNMENT": {name: "DEED OF TRUST WITH ASSIGNMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
