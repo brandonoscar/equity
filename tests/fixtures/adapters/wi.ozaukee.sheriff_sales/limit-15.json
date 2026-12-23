@@ -1,0 +1,68 @@
+{
+ "rows": [
+  {
+   "address": "5141 TEST ST",
+   "case_number": "26 CV 13",
+   "prop_city": "Mequon",
+   "prop_line1": "TESTOWNER 649063",
+   "prop_zip": "53092",
+   "sale_date": "2026-12-10",
+   "status": "Cancelled"
+  },
+  {
+   "address": "9066 TEST ST",
+   "case_number": "18 CV 182",
+   "prop_city": "Mequon",
+   "prop_line1": "TESTOWNER EA2503",
+   "prop_zip": "53092",
+   "sale_date": "2026-12-10",
+   "status": "OPEN"
+  },
+  {
+   "address": "7189 TEST ST",
+   "case_number": "24 CV 463",
+   "prop_city": "Port Washington",
+   "prop_line1": "TESTOWNER A1440C",
+   "prop_zip": "53074",
+   "sale_date": "2026-12-17",
+   "status": "OPEN"
+  },
+  {
+   "address": "1476 TEST ST",
+   "case_number": "26 CV 273",
+   "prop_city": "Cedarburg",
+   "prop_line1": "TESTOWNER 71FA84",
+   "prop_zip": "53012",
+   "sale_date": "2026-12-17",
+   "status": "CANCELLED"
+  },
+  {
+   "address": "6955 TEST ST",
+   "case_number": "26 CV 89",
+   "prop_city": "Mequon",
+   "prop_line1": "TESTOWNER E5DBDB",
+   "prop_zip": "53092",
+   "sale_date": "2027-01-07",
+   "status": "OPEN"
+  },
+  {
+   "address": "2189 TEST ST",
+   "case_number": "25 CV 170",
+   "prop_city": "Grafton",
+   "prop_line1": "TESTOWNER 9149AB",
+   "prop_zip": null,
+   "sale_date": "2027-01-07",
+   "status": "OPEN"
+  },
+  {
+   "address": "8963 TEST ST",
+   "case_number": "25 CV 496",
+   "prop_city": "Port Washington",
+   "prop_line1": "TESTOWNER AB8884",
+   "prop_zip": "53074",
+   "sale_date": "2027-01-21",
+   "status": "OPEN"
+  }
+ ],
+ "url": "https://www.co.ozaukee.wi.us/1005/Sheriff-Sales"
+}
