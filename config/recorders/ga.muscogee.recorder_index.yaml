@@ -27,6 +27,11 @@
 # Related gives the earlier document's book and page. Lien books run to 3 digits and deed books to
 # 5, so a book and page names one document (2,077 keys sampled, none shared).
 #
+# Days without documents: 41 weekdays from 2016-12-11 to 2026-12-09. 39 are holidays or the days
+# offices close for them. 2025-11-25 and 2025-11-26 are neither: the site was asked again on
+# 2026-12-23 and shows 0 documents for both (2 on 2025-11-24, 319 on 2025-12-01), so they are
+# empty at the source; why is not stated.
+#
 # TODO(Brandon): confirm every mapping. In particular:
 #  - FI FA is EXECUTION, as in ga.dougherty. No judgment_filings.yaml entry: whether a recorded
 #    Georgia fi. fa. counts as a judgment lien is the owner's call;
