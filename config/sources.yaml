@@ -565,6 +565,8 @@ nh.merrimack.recorder_index:
 
 nv.churchill.recorder_index:
   min_interval_s: 3.0
+nv.clark.justice_civil_judgments:
+  min_interval_s: 2.0
 
 nv.elko.recorder_index:
   min_interval_s: 3.0

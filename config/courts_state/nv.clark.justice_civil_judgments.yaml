@@ -1,0 +1,44 @@
+# Clark County (NV) justice courts outside Las Vegas township: civil and small-claims judgments, on
+# the county's CourtView public access site. Read by src/equity/adapters/nv_clark_justice.py.
+platform: nv_clark_justice
+source_id: nv.clark.justice_civil_judgments
+name: Clark County Justice Courts
+county_fips: "32003"  # Clark County
+base_url: https://cvpublicaccess.clarkcountynv.gov/eservices/
+court: ALL
+kind: trial
+court_level: justice
+# Case type codes: civil C?, confessions of judgment C?CONF, transfers from district court C?DCTRN,
+# small claims A?. Second letter: H Henderson, N North Las Vegas, B Boulder, L Laughlin,
+# Q Mesquite, R Bunkerville, G Goodsprings, M Moapa, V Moapa Valley, S Searchlight.
+# Landlord-tenant cases are not asked for. TODO(Brandon): whether evictions are kept is open.
+case_types: [CH, CN, CB, CL, CQ, CR, CG, CM, CV, CS,
+             CHCONF, CNCONF, CBCONF, CLCONF, CQCONF, CRCONF, CGCONF, CMCONF, CVCONF, CSCONF,
+             CHDCTRN, CRDCTRN, AH, AFH, AN, AB, AL, AQ, AR, AG, AM, AV, AS]
+# The site takes at most five types in one search and lists at most 250 rows: the two large courts
+# are asked for alone.
+searches:
+  - [CH]
+  - [CN]
+  - [CB, CL, CQ, CR, CG]
+  - [CM, CV, CS, CHDCTRN, CRDCTRN]
+  - [CHCONF, CNCONF, CBCONF, CLCONF, CQCONF]
+  - [CRCONF, CGCONF, CMCONF, CVCONF, CSCONF]
+  - [AH, AFH, AN, AB, AL]
+  - [AQ, AR, AG, AM, AV]
+  - [AS]
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 1
+# Creditors whose judgments are counted, not kept (data minimization): child support, and court
+# costs and fines of criminal cases.
+excluded_creditors:
+  - '\bCHILD\s+SUPPORT|\bSUPPORT\s+ENFORCEMENT'
+  - '^(THE\s+)?STATE\s+OF\s+NEVADA$'
+  - '\bCLERK\s+OF\s+(THE\s+)?COURTS?\b'
+  - '\bVICTIMS?\b|\bPROBATION\b'
+terms:
+  url: https://www.clarkcountynv.gov/government/departments/justice_courts/justice_courts_epayments_disclaimer.php
+  summary: "Clark County's public access site for ten justice courts: free, no login or account, and no CAPTCHA on the search. Its front page says a visitor who goes on accepts the terms, which are about paying citations online (no liability, a fee, PayPal and reCAPTCHA for payments); they name no limit on automated access, reuse or commercial use. cvpublicaccess.clarkcountynv.gov/robots.txt answers with a server page that holds no rules. The adapter stops if a page carries a CAPTCHA."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

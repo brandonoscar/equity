@@ -371,11 +371,13 @@ def test_recorded_fixtures_hold_only_plain_docket_words() -> None:
     from equity.adapters.benchmark_courts import all_benchmark_courts_adapters
     from equity.adapters.caselook_forms import all_caselook_forms_adapters
     from equity.adapters.courtview_municipal import all_courtview_municipal_adapters
+    from equity.adapters.nv_clark_justice import all_nv_clark_justice_adapters
 
     checked = 0
     for cls in (
         *c.all_caselook_courts_adapters(), *all_caselook_forms_adapters(),
         *all_courtview_municipal_adapters(), *all_benchmark_courts_adapters(),
+        *all_nv_clark_justice_adapters(),
     ):  # fmt: skip
         for path in (ADAPTER_FIXTURES / cls.source_id).glob("*.json"):
             for case in json.loads(path.read_bytes())["cases"]:

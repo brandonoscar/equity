@@ -139,6 +139,7 @@ from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
 from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
 from equity.adapters.nj_sr1a import NewJerseySR1A
+from equity.adapters.nv_clark_justice import all_nv_clark_justice_adapters
 from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
@@ -285,6 +286,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
     *all_caselook_forms_adapters(),  # Butler County OH Area Courts, on the older CaseLook
     *all_courtview_municipal_adapters(),  # Auglaize County OH Municipal Court
+    *all_nv_clark_justice_adapters(),  # Clark County NV justice courts on CourtView
     *all_infocon_adapters(),  # Pennsylvania prothonotary on INFOCON: Lackawanna
     *all_benchmark_courts_adapters(),  # Ohio courts on Benchmark: Columbiana, Warren, Wayne
     *all_caselook_courts_adapters(),  # more Ohio courts on CaseLook

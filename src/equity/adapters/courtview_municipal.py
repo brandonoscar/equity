@@ -104,7 +104,7 @@ _DOCKET = re.compile(
     r'(?s)<td>\s*(\d{1,2}/\d{1,2}/\d{4})\s*</td><td class="formattedText">(.*?)</td>'
 )
 _ATTORNEY = re.compile(r"(?m)^.*\(Attorney\) on behalf of .*$")
-_SATISFIED = re.compile(
+SATISFIED = re.compile(
     r"^(?:OFFICIAL\s+|NOTICE\s+OF\s+)?SATISFACTION(?:\s+OF\s+JUDGE?MENT)?\s+FILED\b", re.IGNORECASE
 )
 
@@ -268,6 +268,13 @@ class CourtViewMunicipal(CaseLook):
     def read_case(self, number: str, link: str) -> dict[str, Any]:
         return case_page(number, self._get(self._url(RESULTS + link)))
 
+    def small_claims(self, number: str) -> bool:
+        return self.case_type(number) == "CVI"
+
+    def method(self, judgment_type: str) -> str:
+        """judgment_detail.entry_method for a judgment's printed type."""
+        return entry_method([judgment_type])
+
     def excluded(self, case: Mapping[str, Any]) -> bool:
         owed_to = [p["name"] for p in case["parties"]
                    if p["side"].upper() in ("PLAINTIFF",)]  # fmt: skip
@@ -318,12 +325,12 @@ class CourtViewMunicipal(CaseLook):
                     yield row
             jids.append(jid)
             yield from self._money(ctx, case, jid, entered, amount, money(j["costs"]), None)
-            small = self.case_type(case["number"]) == "CVI"
+            small = self.small_claims(case["number"])
             yield self._detail(ctx, jid, "small_claims" if small else self.config.court_level,
-                               entry_method([j["type"]]))  # fmt: skip
+                               self.method(j["type"]))  # fmt: skip
         done = [day_of(j["day"]) for j in case["judgments"] if j["type"] == "SATISFACTION"]
         for x in case["docket"]:
-            if _SATISFIED.search(x["text"]) and "PARTIAL" not in x["text"].upper():
+            if SATISFIED.search(x["text"]) and "PARTIAL" not in x["text"].upper():
                 done.append(day_of(x["day"]))
         if done and len(jids) == 1:
             yield ctx.fact("judgment_event", judgment_uid=jids[0], event="satisfied",

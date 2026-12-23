@@ -21,8 +21,14 @@ from tests.test_adapter_contract import ADAPTER_FIXTURES, check_contract
 LIENS, NO_ADDRESS = "oh.columbiana.judgment_liens", "oh.warren.judgment_liens"
 CIVIL = "oh.wayne.municipal_civil_judgments"
 MIXED = "oh.wayne.judgment_liens"  # certificates among other miscellaneous cases
-TYPES = ("JUDGMENT LIEN", "CERT OF JUDG", "CIVIL (MUNI)", "SMALL CLAIMS", "CRIMINAL (MUNI)",
-         "MISC CIVIL CP")
+TYPES = (
+    "JUDGMENT LIEN",
+    "CERT OF JUDG",
+    "CIVIL (MUNI)",
+    "SMALL CLAIMS",
+    "CRIMINAL (MUNI)",
+    "MISC CIVIL CP",
+)
 LIBRARY = '<script src="https://www.google.com/recaptcha/api.js"></script>'
 BOX = '<div class="g-recaptcha" data-sitekey="x"></div>'
 FORM = (

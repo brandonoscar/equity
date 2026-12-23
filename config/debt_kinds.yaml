@@ -83,6 +83,7 @@ sources:
   # Ohio courts on CaseLook: municipal and county courts, and certificates of judgment
   oh.cambridge.municipal_civil_judgments: court_judgment
   oh.coshocton.municipal_civil_judgments: court_judgment
+  nv.clark.justice_civil_judgments: court_judgment
   oh.auglaize.municipal_civil_judgments: court_judgment
   oh.butler_area1.county_civil_judgments: court_judgment
   oh.butler_area2.county_civil_judgments: court_judgment
