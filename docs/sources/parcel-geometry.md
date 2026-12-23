@@ -51,8 +51,8 @@ the Arkansas sample below.
 | Statewide ArcGIS, `server_centroid` | 19: AR, CT, DE, FL, ID, IN, MA, MN metro, MT, NC, NE, NJ, NY, TN owners, UT, UT LIR, VT, WA, WI | server centroid |
 | Statewide ArcGIS, `rings` | 8: CO, HI, MN, MS, NH, RI, TN, WY | computed centroid |
 | Statewide ArcGIS, `point` | MD (a point layer) | source point |
-| County ArcGIS, `server_centroid` | 139 | server centroid |
-| County ArcGIS, `rings` | 111 | computed centroid |
+| County ArcGIS, `server_centroid` | 163 | server centroid |
+| County ArcGIS, `rings` | 112 | computed centroid |
 | County ArcGIS, `point` | pa.philadelphia.parcels | source point |
 | County ArcGIS tables with coordinate columns | ca.losangeles (`CENTER_LAT`/`CENTER_LON`), la.livingston (`SV_LAT`/`SV_LON`), nh.nrpc (`ParLat_DD`/`ParLon_DD`) | source point |
 | Socrata | ca.san_jose (`latitude`/`longitude`), tx.dallas_city (`the_geom` point) | source point |

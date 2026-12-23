@@ -343,6 +343,8 @@ class StateConfig:
                 mapped |= {str(x) for x in spec}
             elif isinstance(spec, dict) and "join" in spec:
                 mapped |= {str(x) for x in spec["join"]}
+            elif isinstance(spec, dict) and "first_of" in spec:
+                mapped |= {str(x) for x in spec["first_of"]}
         return tuple(sorted(mapped | set(self.extra_pii)))
 
 

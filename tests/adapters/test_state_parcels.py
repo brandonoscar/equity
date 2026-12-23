@@ -402,6 +402,37 @@ def test_parse_full_address(text: str, parsed: tuple[str | None, ...]) -> None:
     assert parse_full_address(text) == parsed
 
 
+@pytest.mark.parametrize(
+    ("text", "parsed"),
+    [
+        ("PO BOX 100 \r\nANYTOWN, KS 67502-3108", ("PO BOX 100", "ANYTOWN", "KS", "67502")),
+        ("C/O X\n1 MAIN ST\nANYTOWN, NM 88310", ("C/O X 1 MAIN ST", "ANYTOWN", "NM", "88310")),
+        ("1 MAIN ST ANYTOWN, KS 67502", None),
+        ("1 MAIN ST\nUNIT 2", None),
+        ("", None),
+    ],
+)
+def test_parse_address_lines(text: str, parsed: tuple[str | None, ...] | None) -> None:
+    from equity.adapters.state_parcels import parse_address_lines
+
+    assert parse_address_lines(text) == parsed
+
+
+def test_first_of_owner_columns_are_personal_data(tmp_path: Path) -> None:
+    """The fixture recorder masks pii_fields: every column of a first_of owner must be there."""
+    fields = {"parcel_id": "PID", "owner1": {"first_of": ["FULL", "SHORT"]}}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"FULL", "SHORT"} <= set(cls.pii_fields)
+
+
+def test_mail_full_on_separate_lines_gets_its_city(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "ADDR"}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    out = _rows(cls, [{"OID": 1, "PID": "1", "CO": "061", "OWN": "X",
+                       "ADDR": "1 MAIN ST\r\nANYTOWN, KS 67502"}])  # fmt: skip
+    assert [r["norm_key"] for t, r in out if t == "address"] == ["1 MAIN ST|ANYTOWN|KS|67502"]
+
+
 def test_mail_full_used_when_no_split_fields(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "ADDR", "total_value": "TV",
               "tax_year": {"const": 2025}}  # fmt: skip
