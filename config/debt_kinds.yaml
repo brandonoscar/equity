@@ -346,6 +346,9 @@ sources:
   wi.racine.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
   wi.iron.delinquent_taxes: tax_delinquency  # Ascent Counter Book, municipality prefix
   oh.trumbull.delinquent_taxes: tax_delinquency  # Trumbull County GIS, $1,000 and over
+  oh.marion.delinquent_taxes: tax_delinquency  # Marion County Auditor GIS layer
+  oh.tuscarawas.delinquent_taxes: tax_delinquency  # Auditor delinquent land list CSV
+  tx.tyler.delinquent_properties: tax_delinquency  # City of Tyler layer, Smith CAD id, no owner
   oh.hamilton.delinquent_taxes: tax_delinquency
   dc.otr.delinquent_taxes: tax_delinquency
   az.maricopa.unsold_tax_liens: tax_lien

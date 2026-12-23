@@ -1,0 +1,39 @@
+source_id: tx.tyler.delinquent_properties
+state: TX
+county_fips: "48423"   # Smith County (City of Tyler)
+api: arcgis
+layer_url: https://services5.arcgis.com/RmXXW3PwBZGOxlSe/arcgis/rest/services/Delinquent_Properties/FeatureServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, AccountNumber, PIN, BLOCK, LOT, ADDRESS, Type, STATUS, TotalAmountDue,
+         YearsDelinquent]
+listed_on: listed_on
+date_field: listed_on
+uid: AccountNumber        # one tax account; a property drawn as several polygons repeats it
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Tyler delinquent property (property tax account delinquent 5 or more years)
+amount: TotalAmountDue
+parcel: {kind: pin, field: PIN, county_fips: "48423"}   # Smith CAD id = tx.statewide.parcels PROP_ID
+parties: []              # the layer names no creditor and no owner
+extra_pii: [ADDRESS]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3265dc82b6414bccbca3ac7ecc452b11
+  summary: "City of Tyler, TX public ArcGIS Online layer (org 'City of Tyler'), free, no login, account or CAPTCHA. No licenseInfo, accessInformation or description on the item; no use, purpose, redistribution or commercial restriction. services5.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+# City of Tyler 'Delinquent Properties' (public ArcGIS Online layer of the City of Tyler org,
+# last edited 2026-07-21; rows last updated 2026-01-15 by their LASTUPDATE stamp): properties
+# in the city whose property tax account is delinquent, one row per parcel polygon with the
+# Smith County tax account number (AccountNumber, 18 digits = StratMap GEO_ID), the Smith CAD
+# property id (PIN 'R064386' = tx.statewide.parcels PROP_ID), block, lot, situs address,
+# Residential / Commercial, a status note (TIRZ1, TIRZ3, TIRZ4, UTILITY, Current, mostly
+# blank; kept as printed in the raw row), the total amount due and the years delinquent (5 to
+# 40). 468 rows on 2026-12-23: 438 accounts on 438 properties (30 properties drawn as two to
+# four polygons repeat the same row), $3.30M due. 150 of 150 sampled PINs (all 438) found as
+# PROP_ID in the 2026 StratMap Smith County file (48423).
+# No owner name is published, so the match run names the parcel's owner of record (as
+# tx.longview.code_liens). No list date: each account is dated the day the layer is read. The
+# layer does not name the creditor, so none is recorded (the account numbers are Smith County
+# Tax Office accounts, but which taxing units are owed is not stated). Texas
+# property taxes are a lien on the property (Tax Code 32.01). Debt kind: tax_delinquency.

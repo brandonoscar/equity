@@ -2184,6 +2184,11 @@ STATES: dict[str, dict[str, Any]] = {
     "TX-GREGG": {"debtors": ["tx.longview.code_liens"],
                  "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
                  "courts": FEDERAL_COURTS},
+    # City of Tyler delinquent property tax accounts by Smith CAD property id (no names: the
+    # parcel's owner).
+    "TX-SMITH": {"debtors": ["tx.tyler.delinquent_properties"],
+                 "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
+                 "courts": FEDERAL_COURTS},
     "TX-TRAVIS": {"debtors": ["tx.travis.tax_delinquent"],
                   "owners": ["tx.statewide.parcels", "tx.travis.cad_roll"],
                   "courts": FEDERAL_COURTS},
@@ -2321,7 +2326,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "oh.cincinnati.lot_abatement", "oh.clermont.tax_delinquent",
                        "oh.hamilton.delinquent_taxes", "oh.lucas.forfeited_land_sale",
                        "oh.mahoning.delinquent_taxes", "oh.medina.delinquent_taxes",
-                       "oh.trumbull.delinquent_taxes"],
+                       "oh.trumbull.delinquent_taxes", "oh.marion.delinquent_taxes",
+                       "oh.tuscarawas.delinquent_taxes"],
            "owners": ["oh.clermont.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                       "oh.statewide.parcels"],
            "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},

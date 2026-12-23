@@ -163,7 +163,7 @@ rows of Pitt's table, owner joined from its parcel table) and `sc.beaufort.delin
 | Pittsburgh URA city_tax_delinquent_3yr (12,313) | Same data as `pa.pittsburgh.tax_delinquency` (WPRDC). |
 | LA County TTC "Secured Property Taxes Liens" (2.4M) | The current year's direct assessments on every parcel (water, flood control, lighting), not delinquencies. |
 | Lake County CO 2021-2025 "Tax Liens" | Prior years' tax lien sales; the current 2026 sale is loaded (`co.lake.tax_lien_sale`); redemption is not shown. |
-| Gregg TX delinquent accounts (403), Tyler TX delinquent properties (468) | City copies of county lists (Longview, Tyler), small; Tyler's has no owner. Not in any run's counties. |
+| Gregg TX delinquent accounts (403), Tyler TX delinquent properties (468) | City copies of county lists (Longview, Tyler), small; Tyler's has no owner. Not in any run's counties. Tyler built 2026-12-23 (`tx.tyler.delinquent_properties`, TX-SMITH run). |
 | Harrison MS, Midland, Elgin/Shorb, Tax_Delinquent (MSIDesign, Censeo) and similar | Student, consultant or planning copies; or already loaded (Harrison). |
 | Brooklyn 2024 tax lien maps | Borough President's maps of the 2024 NYC lien sale (water debt by block and lot, no owner). |
 
@@ -658,6 +658,46 @@ Not built:
 | OH | Washington Township (Montgomery County) 'Twp Tax Delinquencies 08_26' (340 parcels) | a township fire district's copy of county treasurer data for one township; not the publisher. |
 | PA | Centre County 'TaxDelinquency' / upset sale layers | 8 and 40 rows, last edited 2026-07. |
 | LA | Bossier City 'Adjudicated_Property' (157 parcels) | adjudicated to the city: the debtor no longer holds title; small. |
-| TX | City of Tyler 'Delinquent Properties' (468) | the same city's earlier lien layer was judged a one-off; not re-checked here (time). |
+| TX | City of Tyler 'Delinquent Properties' (468) | re-checked and built the same day: `tx.tyler.delinquent_properties` (next section). |
 | FL | Hernando County county-held certificates (BIDCERAUTO.TXT) | served only by anonymous FTP; adapters read HTTP. |
 | IN, CO, KS, MS, MO, CA, FL | Delaware IN unsold, Lake CO 2026 lien sale, Wyandotte 2026 tax sale, Harrison MS auctions, St. Louis County post-third, LA County defaulted, Miami-Dade waste judgments layers | already configured (same layers or their successors). |
+
+### Ohio county delinquent lists, Tyler TX and remaining Ascent counties (2026-12-23)
+
+Searched: ArcGIS Online (titles and text 'delinquent', 'delinquency', 'delq', 'dlq',
+'forfeited', 'tax due', 'back taxes'; and every ArcGIS Online org found for 'County Ohio parcels'
+and 'County Ohio auditor', 87 counties, for services named delinquent/delq/dlq/forfeit/tax),
+county ArcGIS Server roots probed under 15 host patterns (12 answered: Adams, Auglaize, Erie,
+Fairfield, Holmes, Lake, Licking, Marion, Ottawa, Tuscarawas, Warren, Wayne; layers and fields
+scanned for delinquent/amount-due columns), and the auditor real estate platform that serves
+Geauga's list (`/DelinquentList/Polsub`, CSV export) under 30 host patterns. Built:
+
+- `oh.marion.delinquent_taxes`: Marion County Auditor's Office ArcGIS Online layer
+  'DelqTaxDownload' (2,523 parcels, $8.56M, years delinquent, foreclosure and prosecutor
+  referral status); 150/150 sampled PINs are `oh.statewide.parcels` LocalParcelID. `OH` run.
+- `oh.tuscarawas.delinquent_taxes`: Tuscarawas County Auditor delinquent land list CSV
+  (619 real property parcels, $2.03M, tax year 2025; manufactured-home rows dropped); 147/150
+  sampled, dashes removed. `OH` run.
+- `tx.tyler.delinquent_properties`: City of Tyler 'Delinquent Properties' (438 accounts on
+  438 parcels, $3.30M, 5 to 40 years delinquent; no owner name: the parcel's owner of record);
+  150/150 sampled Smith CAD ids are `tx.statewide.parcels` PROP_ID. New `TX-SMITH` run.
+
+No Wisconsin county beyond those configured or already tried serves the Ascent Counter Book
+(72 counties, 15 host patterns, `/LandRecords/` and `/AscentLandRecords/`).
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| OH | Logan, Fayette, Holmes, Morgan, Ottawa, Seneca, Greene auditor Delinquent List exports | the export answers with the header row only (no rows) on 2026-12-23. Greene is loaded from its GIS layer. |
+| OH | Belmont and Knox auditor Delinquent List | the list redirects to a disclaimer page that must be accepted first (click-through): not used. |
+| OH | Brown, Clinton, Muskingum, Erie auditor sites (same platform) | no Delinquent List page (redirects to the home page). |
+| OH | Lucas Auditor 'Vacant Delinquent >$100' (705 parcels, tax year 2025) | vacant parcels only, last edited 2025-11-14: a planning subset, not the delinquent list. |
+| OH | Miami County 'Delinquent Properties' (868) and parcels 'Delinquent' column (534 of 54,002) on the City of Troy's server | a city's copy of county data with no date; the county publishes no list. |
+| OH | Logan 'Delinquent Parcels' (services7, 2026-06) | published by a sewer district's account, not the auditor or treasurer; the auditor's own export is empty. |
+| OH | Logan 'Delinquent_Parcels' (services9) | token required. |
+| OH | Williams County 'Delinquent Property Tax' / 'Delinquent Special Tax' layers (26,262 parcels) | last edited 2023-03-22: not current. |
+| OH | Montgomery 'DelinquentParcels' 2021-2022 layers, Muskingum '2020DelinquentPar' | 2020-2022 snapshots: not current. Montgomery's Treasurer offers a search tool only. |
+| OH | Marion 'DelinquentTax' Master List (34,414) and mcogis 'Delinquent_Foreclosure_Dashboard' / 'Delq_Parcels' (34,650) | the whole county parcel file with a land-bank program's working columns (contacts, notes); the Auditor's delinquent-only layer is read instead. |
+| OH | Ashtabula, Union delinquent tax lists | PDF (newspaper proof) or page no longer served. |
+
