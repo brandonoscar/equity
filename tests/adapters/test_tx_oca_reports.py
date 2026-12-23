@@ -235,7 +235,6 @@ FOLDER = "/Assets/uploads/docs/county-clerk/monthly-reporting"
 LINKS = [f"{FOLDER}/2026/October-2026-CC-Combined.pdf",
          f"{FOLDER}/2026/September-2026-OCA-Combined.pdf",
          f"{FOLDER}/2026/August-2026-CC-Combined-2.pdf",
-         "/Assets/uploads/docs/intranet/it-services/forms/December-2025-CC-Combined.pdf",
          f"{FOLDER}/2025/August-2025-County-Clerk-Courts-at-Law-Combined.pdf"]  # fmt: skip
 
 
@@ -246,7 +245,12 @@ def _dallas(pages: dict[str, bytes]) -> Any:
 def test_partitions_are_the_listed_reports() -> None:
     index = load_config(next(p for p in config_paths() if p.stem == DALLAS)).index
     assert index is not None
-    other = ["/Assets/uploads/docs/county-clerk/vital-records/Request%202021.pdf", LINKS[0]]
+    # The December 2025 link points into a folder that answers 403.
+    other = [
+        "/Assets/uploads/docs/intranet/it-services/forms/December-2025-CC-Combined.pdf",
+        "/Assets/uploads/docs/county-clerk/vital-records/Request%202021.pdf",
+        LINKS[0],
+    ]
     page = "".join(f'<a href="{h}">x</a>' for h in LINKS + other).encode()
     assert [p["file"] for p in _dallas({index: page}).partitions()] == [SITE + h for h in LINKS]
     assert _dallas({index: page}).health().ok

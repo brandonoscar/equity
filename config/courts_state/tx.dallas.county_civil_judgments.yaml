@@ -8,8 +8,9 @@ county_fips: "48113"
 court_level: county
 uid_prefix: tx.dallas.county
 index: https://www.dallascounty.org/government/county-clerk/administration/oca-statutory.php
-# December 2025 sits in another folder than the rest.
-link: '(?i)/[a-z]+-20\d\d-(cc|oca|county-clerk)[a-z-]*combined(-\d)?\.pdf$'
+# Only the clerk's own report folder: the December 2025 link points into an intranet folder that
+# answers 403 (2026-12-23), so that month is not read.
+link: '(?i)/county-clerk/monthly-reporting/20\d\d/[a-z]+-20\d\d-(cc|oca|county-clerk)[a-z-]*combined(-\d)?\.pdf$'
 money_kinds: [Consumer/Commercial/Debt, Other Contract, Motor Vehicle, Other Injury or Damage]
 skip_kinds: []
 terms:
