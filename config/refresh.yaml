@@ -216,7 +216,8 @@ rules:
             sc.kershaw.delinquent_taxes, sc.laurens.delinquent_taxes, sc.lee.delinquent_taxes,
             sc.lexington.delinquent_taxes, sc.mccormick.delinquent_taxes, sc.newberry.delinquent_taxes,
             sc.orangeburg.delinquent_taxes, sc.saluda.delinquent_taxes, sc.union.delinquent_taxes,
-            sc.williamsburg.delinquent_taxes]
+            sc.williamsburg.delinquent_taxes,
+            sc.edgefield.delinquent_taxes, sc.sumter.delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument
