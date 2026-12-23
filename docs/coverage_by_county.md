@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1947). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1952). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -55,7 +55,7 @@ Cost model as the source rows state it: free (1947). Adapters never log in or pa
 | SC | 46 | 19 | 32 | 0 | parcels (18), recorder (2), sales (8), tax (3), other (1) | — |
 | SD | 66 | 17 | 17 | 1 | parcels (17) | tax (1) |
 | TN | 95 | 8 | 18 | 2 | parcels (8), sales (4), tax (2), other (4) | parcels (2) |
-| TX | 254 | 61 | 108 | 23 | parcels (31), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
+| TX | 254 | 65 | 113 | 23 | parcels (36), recorder (33), court (9), tax (14), other (21) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 49 | 72 | 4 | parcels (48), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -1777,12 +1777,14 @@ Cost model as the source rows state it: free (1947). Adapters never log in or pa
 | Andrews County | 48003 | Recorder index | `tx.andrews.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Aransas County | 48007 | Recorder index | `tx.aransas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Archer County | 48009 | Parcels / owners | `tx.archer.parcels` | bulk | free | by hand |  |  |  |  |  |
+| Atascosa County | 48013 | Parcels / owners | `tx.atascosa.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Bell County | 48027 | Court cases | `tx.bell.eviction_cases` | arcgis | free | by hand |  |  |  |  |  |
 | Bexar County | 48029 | Court cases | `tx.bexar.mortgage_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Bexar County | 48029 | Tax | `tx.bexar.tax_foreclosures` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Brazos County | 48041 | Other | `tx.college_station.liquor_licenses` | api | free | by hand |  |  |  |  |  |
 | Brazos County | 48041 | Other | `tx.college_station.permits` | api | free | by hand |  |  |  |  |  |
 | Brazos County | 48041 | Other | `tx.college_station.unclaimed_property` | api | free | by hand |  |  |  |  |  |
+| Brown County | 48049 | Parcels / owners | `tx.brown.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Burnet County | 48053 | Recorder index | `tx.burnet.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Calhoun County | 48057 | Recorder index | `tx.calhoun.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Cameron County | 48061 | Parcels / owners | `tx.cameron.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1821,6 +1823,7 @@ Cost model as the source rows state it: free (1947). Adapters never log in or pa
 | Fort Bend County | 48157 | Other | `tx.fort_bend.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Galveston County | 48167 | Parcels / owners | `tx.galveston.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grayson County | 48181 | Parcels / owners | `tx.grayson.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Gregg County | 48183 | Parcels / owners | `tx.gregg.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Guadalupe County | 48187 | Parcels / owners | `tx.guadalupe.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Guadalupe County | 48187 | Court cases | `tx.guadalupe.constable_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Hardeman County | 48197 | Recorder index | `tx.hardeman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1838,6 +1841,7 @@ Cost model as the source rows state it: free (1947). Adapters never log in or pa
 | Kaufman County | 48257 | Recorder index | `tx.kaufman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lamar County | 48277 | Recorder index | `tx.lamar.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lampasas County | 48281 | Recorder index | `tx.lampasas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Liberty County | 48291 | Parcels / owners | `tx.liberty.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Llano County | 48299 | Recorder index | `tx.llano.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Matagorda County | 48321 | Other | `tx.matagorda.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | McLennan County | 48309 | Parcels / owners | `tx.mclennan.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1873,6 +1877,7 @@ Cost model as the source rows state it: free (1947). Adapters never log in or pa
 | Travis County | 48453 | Other | `tx.austin.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 | Washington County | 48477 | Recorder index | `tx.washington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Webb County | 48479 | Parcels / owners | `tx.webb.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Wichita County | 48485 | Parcels / owners | `tx.wichita.cad_roll` | bulk | free | by hand |  |  |  |  |  |
 | Wichita County | 48485 | Parcels / owners | `tx.wichita.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Williamson County | 48491 | Parcels / owners | `tx.williamson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Williamson County | 48491 | Recorder index | `tx.williamson.recorder_index` | html | free | by hand | not stated |  |  |  |  |

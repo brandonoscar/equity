@@ -1,0 +1,88 @@
+# Gregg County, TX parcels: Gregg Appraisal District's 2026 certified real appraisal data, a zip of
+# 12 tab-delimited files on the district's Downloads page (https://gcad.org/downloads/, '2026
+# Certified Real Appraisal Data', posted 2026-10). Read by src/equity/adapters/csv_parcels.py from
+# externalnal.tab (one row per account: owner, mailing, situs, values), with three columns of
+# externalsale.tab (the district's sale history: instrument type code, date, number) joined on
+# the parcel id: the same export as tx.johnson.parcels. The other 10 members are not read. Point
+# layer_url at next year's file.
+#
+# Why a separate source: StratMap 2026 (tx.statewide.parcels) already has Gregg's parcels with
+# owners and values, keyed on PROP_ID = this file's PARCEL ID; parcel_uid (48183-<id>) is the
+# same in both: 57,428 of the 61,708 parcel ids here are StratMap PROP_IDs (StratMap has 58,018,
+# 2026-12-23). This source adds what StratMap lacks: each parcel's last deed, linked to it.
+#
+# Checked 2026-12-23: externalnal.tab has 63,870 rows, 63,754 distinct PARCEL IDs (105 repeated:
+# the first row wins). PARCEL USE CD (Comptroller category) M (mobile homes, 2,046 rows) is
+# dropped; 61,708 parcels kept. NAME is blank on 14 (no owner). Unlike Johnson's,
+# externalsale.tab is a history: 224,112 rows for 56,716 parcels, sorted oldest first within
+# each parcel on every parcel (46,993 with two or more rows), so join keep: last takes the
+# newest. RECD DATE / INSTRUMENT NUM in externalnal.tab have no type and are not used.
+# Deeds: instr_cd has no published code table; only codes that plainly name a deed are kept.
+# Codes on the newest sale row of the 56,716 parcels (mobile homes included):
+#   kept: WD 34,160, WDVL 7,921 (Veterans Land Board), QCD 747, DEED 264, CWD 146, WDLE 86,
+#     WDFC 8
+#   dropped: Conv 6,181 (converted history), blank 2,703, PB 1,007, HA 808, SD 559, GIFT 331,
+#     DC 286, TD 228, AD 197, LISTING 183, BS 166, SOL 151, CS 134, PD 71, MERG 61, CWC 56,
+#     EXEC 50, JUDG 42, ...: codes whose document is not certain (SD, TD, GIFT, ELED...) are
+#     dropped, not guessed.
+# instr_num is kept when it is one number or 'N-N' (deed_number_pattern; 'YYYYNNNNN' on most);
+# or_book / or_page are not mapped. sale_date 1900-01-01 is the placeholder (deed_date_min).
+# Written: 34,690 deeds (WD 26,706, WDVL 7,361, QCD 441, CWD 83, DEED 79, WDLE 12, WDFC 8),
+# dated 1940s to 2026.
+#
+# Not mapped: NAME2, SITUS UNIT, SITUS STREET SFX, the second situs, the agent block, APPRAISED
+# VAL (after the caps), ASSESSED VALUE and the taxing-unit values; no homestead code in this
+# member (exemptions are in externalexemptions.tab).
+source_id: tx.gregg.parcels
+state: TX
+layer_url: "https://gcad.org/wp-content/uploads/sites/24/2026/10/2026-Certified-Real-Appraisal-Data.zip"
+order_by: _row                 # a duplicated parcel id's first row wins
+min_interval_s: 1.0
+county: {constant: "183"}      # FIPS 48183
+csv:
+  member: externalnal.tab
+  delimiter: "\t"
+  quoting: none
+  encoding: cp1252
+  exclude_prefix:
+    PARCEL USE CD: [M]         # Comptroller category M: mobile homes (not land parcels)
+  join:
+    member: externalsale.tab
+    key: parcel_id
+    columns: [instr_cd, sale_date, instr_num]
+    keep: last                 # the sale history is sorted oldest first per parcel
+fields:
+  parcel_id: PARCEL ID
+  owner1: NAME
+  mail_line1: MAIL ADDRESS LINE 1
+  mail_line2: MAIL ADDRESS LINE 2
+  mail_city: MAIL CITY
+  mail_state: MAIL STATE
+  mail_zip: MAIL ZIP
+  situs_line1: [SITUS STREET NUM, SITUS STREET NAME]
+  situs_city: SITUS CITY
+  land_value: LAND MKT VALUE
+  bldg_value: TOTAL BUILDING VALUE
+  total_value: MKT VAL
+  tax_year: {const: 2026}
+  land_use_code: PARCEL USE CD
+  deed_number: instr_num
+  deed_date: sale_date
+  deed_type: instr_cd
+deed_types:
+  "WD": [DEED, "Warranty deed"]
+  "WDVL": [DEED, "Warranty deed, Veterans Land Board"]
+  "WDLE": [DEED, "Warranty deed (WDLE)"]
+  "WDFC": [DEED, "Warranty deed (WDFC)"]
+  "CWD": [DEED, "Deed (CWD)"]
+  "QCD": [DEED, "Quitclaim deed"]
+  "DEED": [DEED, "Deed"]
+deed_number_pattern: "[0-9]+(-[0-9]+)?"
+deed_date_min: "1900-01-02"
+value_basis: "MKT VAL = Gregg Appraisal District 2026 certified market value, stored as appraised total; LAND MKT VALUE and TOTAL BUILDING VALUE (building plus extra features) are its parts. APPRAISED VAL (after the homestead and circuit-breaker caps), ASSESSED VALUE, the productivity and common land values and the per-unit taxable values are not mapped. tax_year = 2026 from the file (the 2026 certified roll, no year column); Texas appraises as of January 1."
+terms:
+  url: https://gcad.org/downloads/
+  summary: "Gregg Appraisal District Downloads page: '2026 Certified Roll & Appraisal Data', '2026 Certified Real Appraisal Data' (zip of tab-delimited files), free, no login. The only condition on the page is the shapefiles': 'This product is for informational purposes and may not have been prepared for or be suitable for legal, engineering or surveying purposes ... GCAD cannot provide technical support for downloaded shapefile functionality.' Home page: 'All information contained herein, is distributed without warranty of any kind ... expressly disclaims liability for any errors and omissions. The Gregg Appraisal District is not an abstract company'. The district's 'General Policy & Procedures For Public Access' (2021) has no data-use clause. Footer: 'Copyright © 2026 GREGG COUNTY. All rights reserved.' No license, reuse, redistribution, commercial-use or automated-access clause and no paid tier (read 2026-12-23). gcad.org/robots.txt: HTTP 200 with an empty body (everything allowed). The host serves byte ranges (only the two members are read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

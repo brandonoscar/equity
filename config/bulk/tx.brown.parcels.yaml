@@ -1,0 +1,91 @@
+# Brown County, TX parcels: Brown County Appraisal District's 2026 certified real estate export, a
+# zip of True Automation PACS 8.0 appraisal export files on the district's Downloads page
+# (https://brown-cad.org/downloads/, 'Brown CAD 2026 Certified Real Estate Export', export of
+# 2026-07-17). Point layer_url and csv.member (its name carries the export date) at next year's file.
+#
+# Read by src/equity/adapters/csv_parcels.py like tx.guadalupe.parcels (same True Automation PACS
+# 8.0 appraisal export, the same 9,714-character APPRAISAL_INFO.TXT record; positions from the
+# 'Appraisal Export Layout - 8.0.34'): the other members of the zip are not read. Owner, mailing,
+# situs, market value, homestead flag and state category are mapped exactly as there, and so are
+# the deed rules: deed_dt 'MMDDYYYY', the instrument number only when it is one number or 'N-N',
+# volume and page only as 1-4 digits each and together, dates before 1900-01-02 left out, no type
+# column (the label is 'last deed of record'). prop_type_cd P (business personal), M (mobile
+# home, mineral) and A rows are dropped, and sup_action 'D' rows. Confidential owners (Tax Code
+# 25.025) have a blank current-owner block, so they read as no owner; parcel, value and deed stay.
+# The file is cp1252 (accented letters in a few names; one byte per character, as the layout
+# counts). The parcel id is prop_id without its leading zeros, as StratMap 2026 PROP_ID
+# (tx.statewide.parcels) writes it, so parcel_uid is the same in both; this source adds what
+# StratMap lacks: each parcel's deed of record, linked to the parcel.
+#
+# Checked 2026-12-23: 31,631 records, all prop_val_yr 2026: R 31,576 kept (one per prop_id), MH 55
+# dropped. Owner name blank on none. deed_dt is set on 26,541 kept records, blank on 5,035.
+# deed_num holds the clerk's number in several forms (7-digit 'YYNNNNN' 15,216, 4-digit yearly
+# numbers 5,864 with volume and page, 'N & N' / 'N / N' lists ~500, not read); volume holds text
+# on some ('PROBATE', 'UNRECORDED': not a volume). Written: 24,813 deeds (22,054 by number, 2,759
+# by volume/page only), dated from the 1900s to 2026. 30,638 of the 31,576 parcel ids are StratMap PROP_IDs
+# (StratMap has 30,995). TODO(Brandon): 70 kept records carry a January 1 deed date; kept as
+# written (the district does not say they are placeholders; no 1/1/1900 in this file).
+source_id: tx.brown.parcels
+state: TX
+layer_url: "https://brown-cad.org/wp-content/uploads/2026/07/Brown-CAD-2026-Certified-Real-Estate-Export.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "049"}      # FIPS 48049
+csv:
+  member: 2026-07-17_000328_APPRAISAL_INFO.TXT
+  encoding: cp1252           # one byte per character (the layout counts bytes); accented names
+  fixed_width:                 # [start, length], 1-based (Appraisal Export Layout 8.0.34)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_book_id: [1994, 20]
+    deed_book_page: [2014, 20]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: deed_num, pattern: "([0-9]+(?:-[0-9]+)?)"}
+  deed_ref: [deed_book_id, deed_book_page]   # volume and page, both or neither (pattern below)
+  deed_date: {mmddyyyy: deed_dt}
+deed_ref_pattern: "^(?P<book>[0-9]{1,4})-(?P<page>[0-9]{1,4})$"
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Brown County Appraisal District 2026 market value (land, improvements, ag and timber market value; the layout's 'Property market value'), stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every kept record); Texas appraises as of January 1."
+terms:
+  url: https://brown-cad.org/downloads/
+  summary: "Brown County Appraisal District Downloads page: 'Some of the most commonly requested files are available here for download ... If you need a custom file or list, please call us.' Zips of the PACS appraisal export, free, no login. No license, use, redistribution, commercial-use or automated-access clause on the page or the home page, and no paid tier (read 2026-12-23); footer '© Copyright 2024 Brown County Appraisal District – Official Site'. brown-cad.org/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

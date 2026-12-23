@@ -304,6 +304,20 @@ def test_join_adds_another_members_columns_by_parcel_id(tmp_path: Path) -> None:
         bad.fetch(FetchRequest())
 
 
+def test_join_keep_last_takes_the_last_row_of_a_key(tmp_path: Path) -> None:
+    """keep: last, for a sale history sorted oldest first per parcel: the newest row wins."""
+    a = _adapter(_join_cfg(tmp_path, keep="last"), {ZIP_URL: _two_members()}, tmp_path)
+    assert a.csv_config.join is not None and a.csv_config.join.keep_last
+    rows = _attrs(a.fetch(FetchRequest()))
+    assert [(r["ACCOUNT"], r["instr_cd"], r["instr_num"]) for r in rows][3] == (
+        "R000000300", "QUIT CLAIM", "10")  # fmt: skip
+    inst = [(r.row["instrument_number"], r.row["recorded_on"])
+            for r in a.normalize(a.fetch(FetchRequest())) if r.table == "instrument"]  # fmt: skip
+    assert inst == [("2022-123", date(2022, 9, 29)), ("10", date(2020, 1, 2))]
+    with pytest.raises(StateConfigError, match="keep is first or last"):
+        load_csv_config(_join_cfg(tmp_path, keep="newest"))
+
+
 def test_default_quoting_reads_a_stray_quote_as_the_start_of_a_field(tmp_path: Path) -> None:
     path = _join_cfg(tmp_path)
     spec = yaml.safe_load(path.read_text())

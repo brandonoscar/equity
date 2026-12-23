@@ -840,6 +840,20 @@ def test_match_reads_an_id_in_another_sources_form(tmp_path: Path) -> None:
             load_config(_cfg(tmp_path, fields={"parcel_id": spec}))
 
 
+def test_match_over_a_list_of_columns_takes_the_first_full_match(tmp_path: Path) -> None:
+    fields = {"parcel_id": {"match": ["NUM", "VOL"], "pattern": "([0-9]{6})"}, "owner1": "OWN"}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"NUM", "VOL"} <= set(cls.fields)
+    rows = [{"OID": 1, "NUM": "123456", "VOL": "654321", "CO": "061", "OWN": "A"},
+            {"OID": 2, "NUM": "0", "VOL": "222222", "CO": "061", "OWN": "B"},  # NUM no match
+            {"OID": 3, "NUM": None, "VOL": "1234", "CO": "061", "OWN": "C"}]  # fmt: skip
+    uids = sorted(r["parcel_uid"] for t, r in _rows(cls, rows) if t == "parcel")
+    assert uids == ["54061-123456", "54061-222222"]
+    for bad in ([], ["NUM", ""], ["NUM", 3]):
+        with pytest.raises(StateConfigError, match="needs a field and a pattern"):
+            load_config(_cfg(tmp_path, fields={"parcel_id": {"match": bad, "pattern": "(x)"}}))
+
+
 def test_nyc_bbl10_builds_the_acris_parcel_key() -> None:
     from equity.adapters.liens import BOROUGHS
     from equity.adapters.state_parcels import NYC_SWIS, nyc_parcel_id
