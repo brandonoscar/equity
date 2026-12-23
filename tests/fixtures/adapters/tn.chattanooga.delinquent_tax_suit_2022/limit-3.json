@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount": "11,629.91",
+   "docket": "11255",
+   "item": "1",
+   "location": "TESTOWNER EC0CAF",
+   "mail_address": "4551 TEST ST",
+   "mail_csz": "CHATTANOOGA TN 37407",
+   "map_parcel": "PSMC020230",
+   "owner": "TESTOWNER F6B533 CO"
+  },
+  {
+   "amount": "105.19",
+   "docket": "11255",
+   "item": "2",
+   "location": "TESTOWNER EC0CAF",
+   "mail_address": "8675 TEST ST",
+   "mail_csz": "CHATTANOOGA TN 37415",
+   "map_parcel": "PSMC011550",
+   "owner": "TESTOWNER 820FFC"
+  },
+  {
+   "amount": "3,141.02",
+   "docket": "11255",
+   "item": "3",
+   "location": "TESTOWNER EC0CAF",
+   "mail_address": "5826 TEST ST",
+   "mail_csz": "NEW ALBANY IN 47150",
+   "map_parcel": "PSBL000115",
+   "owner": "TESTOWNER F6B09F"
+  }
+ ],
+ "url": "https://chattanooga.gov/sites/default/files/2025-04/2022-CITY-TAX---EXHIBIT-A--REAL-PROPERTY-.pdf"
+}

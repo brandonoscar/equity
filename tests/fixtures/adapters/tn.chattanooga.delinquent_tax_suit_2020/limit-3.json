@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount": "418.97",
+   "docket": "11249",
+   "item": "16",
+   "location": "TESTOWNER 3EC73F",
+   "mail_address": "4107 TEST ST",
+   "mail_csz": "OOLTEWAH TN 37363",
+   "map_parcel": "131P A 015",
+   "owner": "TESTOWNER 5857C2 INC"
+  },
+  {
+   "amount": "1,610.29",
+   "docket": "11249",
+   "item": "17",
+   "location": "TESTOWNER 3DEE2C",
+   "mail_address": "4107 TEST ST",
+   "mail_csz": "OOLTEWAH TN 37363",
+   "map_parcel": "139D A 001",
+   "owner": "TESTOWNER 5857C2 INC"
+  },
+  {
+   "amount": "344.40",
+   "docket": "11249",
+   "item": "18",
+   "location": "TESTOWNER DAA7D8",
+   "mail_address": "6727 TEST ST",
+   "mail_csz": "CHATTANOOGA TN 37421",
+   "map_parcel": "157C P 009",
+   "owner": "TESTOWNER 4BF562"
+  }
+ ],
+ "url": "https://chattanooga.gov/sites/default/files/2024-10/2020-CITY-TAX---EXHIBIT-A--REAL-PROPERTY-.pdf"
+}

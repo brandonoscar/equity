@@ -46,6 +46,9 @@ Config keys:
                       line with no space added inside a line (a word processor splits words
                       across runs and prints its own spaces); a file missing a required field
                       (a scan with no text layer) gives no row
+  pdf_centered        pdf: a table whose cells are centred up and down on their row, so a wrapped
+                      name starts above its own row (equity.adapters.pdf_centered has the
+                      keys); a page that can be read more than one way raises
   pdf_blocks          pdf: {start, fields: {name: regex}, doc_fields, min_x, require}: a list
                       printed as labelled blocks ('Case: 123', 'Delinquent Owner: ...'), one
                       record per block: a block begins at each line matching `start` and runs
@@ -334,6 +337,7 @@ from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
+from equity.adapters.pdf_centered import centered_rows
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
@@ -2178,7 +2182,8 @@ class LienAdapter(Adapter):
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
 
     def _pdf_table(self, content: bytes) -> tuple[list[list[str]], str]:
-        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_columns or header) and
+        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_centered, pdf_columns or
+        header) and
         its whole text, read with the config's pdf_engine."""
         cfg = self.config
         cols = cfg.get("pdf_columns")
@@ -2186,6 +2191,8 @@ class LienAdapter(Adapter):
             table = pdf_field_rows(content, cfg["pdf_fields"])
         elif cfg.get("pdf_blocks"):
             table = pdf_block_rows(content, cfg["pdf_blocks"])
+        elif cfg.get("pdf_centered"):
+            table = centered_rows(content, cfg["pdf_centered"])
         elif cols:
             names = [str(n) for n in cols["names"]]
             found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
