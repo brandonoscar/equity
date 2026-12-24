@@ -489,6 +489,8 @@ sources:
   sd.meade.delinquent_taxes: tax_delinquency
   de.kent.sheriff_sale_results: foreclosure
   va.northampton.unpaid_bills: tax_delinquency
+  ms.jackson.tax_sale: tax_delinquency
+  tx.real.delinquent_taxes: tax_delinquency
   ri.pawtucket.tax_sale: tax_delinquency
   mn.lac_qui_parle.delinquent_taxes: tax_delinquency
   ny.steuben.delinquent_taxes: tax_delinquency

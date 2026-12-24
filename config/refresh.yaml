@@ -310,7 +310,8 @@ rules:
             ca.modoc.impending_power_to_sell, ct.enfield.delinquent_taxes,
             ri.east_providence.tax_sale, ri.pawtucket.tax_sale, co.pueblo.tax_lien_sale,
             sd.meade.delinquent_taxes, ca.el_dorado.tax_sale,
-            de.kent.sheriff_sale_results, va.northampton.unpaid_bills]
+            de.kent.sheriff_sale_results, va.northampton.unpaid_bills,
+            ms.jackson.tax_sale, tx.real.delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument

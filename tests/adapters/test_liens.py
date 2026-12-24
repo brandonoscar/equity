@@ -1002,6 +1002,19 @@ def test_link_from_finds_the_current_file(tmp_path: Path) -> None:
         cls(_client({})).file_url()
 
 
+def test_link_from_text_picks_a_link_by_its_words(tmp_path: Path) -> None:
+    link = {"page": "https://d.test/tax/", "pattern": "/View/[0-9]+", "text": "^Sale List for 20"}
+    cfg = _cfg(tmp_path, api="csv", url="https://d.test/old.csv", portal=None, dataset=None,
+               parcel=None, county_fips="10", released_on=None, date_field="d", uid="n",
+               link_from=link, parties=[{"role": "debtor", "name": "n"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    page = (b'<a href="/View/1">Bidder rules</a> <a href="/View/2" target="_blank">'
+            b"<b>Sale List</b>\n for&nbsp;2025 Taxes</a>")  # fmt: skip
+    assert cls(_client({"d.test/tax/": page})).file_url() == "https://d.test/View/2"
+    with pytest.raises(LienConfigError, match="no link"):
+        cls(_client({"d.test/tax/": b'<a href="/View/1">Bidder rules</a>'})).file_url()
+
+
 def test_link_from_all_makes_one_partition_per_file(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="csv", url="https://d.test/old.csv", portal=None, dataset=None,
                parcel=None, county_fips="39049", released_on=None, date_field="d", uid="n",
