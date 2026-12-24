@@ -440,6 +440,13 @@ sources:
   il.lake.sheriff_sales: foreclosure
   il.kane.sheriff_sales: foreclosure
   il.adams.sheriff_sales: foreclosure
+  mn.big_lake.unpaid_utility_charges: utility_lien
+  mn.big_lake.weed_snow_charges: code_enforcement_charge
+  mn.hopkins.certified_charges: code_enforcement_charge
+  mn.hopkins.unpaid_utility_charges: utility_lien
+  mn.mendota_heights.unpaid_utility_charges: utility_lien
+  mn.west_st_paul.abatement_charges: code_enforcement_charge
+  mn.west_st_paul.administrative_citations: code_enforcement_charge
   mn.stearns.sheriff_sales: foreclosure
   mn.st_louis.sheriff_sales: foreclosure
   oh.lorain.sheriff_sales: foreclosure

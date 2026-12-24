@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "certified": "39.73",
+   "file": "2020-11-12",
+   "parcel_number": "65-492-0220",
+   "service_address": "4816 TEST ST",
+   "service_dates": "11/2/19"
+  },
+  {
+   "certified": "40.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-507-0145",
+   "service_address": "3591 TEST ST",
+   "service_dates": "12/3/19"
+  },
+  {
+   "certified": "90.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0418",
+   "service_address": "5851 TEST ST",
+   "service_dates": ""
+  },
+  {
+   "certified": "203.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-515-0655",
+   "service_address": "7452 TEST ST",
+   "service_dates": "12/3/19"
+  },
+  {
+   "certified": "90.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-520-0208",
+   "service_address": "7712 TEST ST",
+   "service_dates": "1/6/20"
+  },
+  {
+   "certified": "203.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0122",
+   "service_address": "1921 TEST ST",
+   "service_dates": "12/17/19"
+  },
+  {
+   "certified": "90.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0614",
+   "service_address": "8740 TEST ST",
+   "service_dates": "1/6/20"
+  },
+  {
+   "certified": "203.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-524-0622",
+   "service_address": "115 TEST ST",
+   "service_dates": "12/3/19"
+  },
+  {
+   "certified": "203.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-529-0320",
+   "service_address": "3893 TEST ST",
+   "service_dates": "12/3/19"
+  },
+  {
+   "certified": "194.25",
+   "file": "2020-11-12",
+   "parcel_number": "65-534-0205",
+   "service_address": "7578 TEST ST",
+   "service_dates": "12/3/19"
+  },
+  {
+   "certified": "194.25",
+   "file": "2020-11-12",
+   "parcel_number": "65-534-0205",
+   "service_address": "7578 TEST ST",
+   "service_dates": "12/17/19"
+  },
+  {
+   "certified": "81.25",
+   "file": "2020-11-12",
+   "parcel_number": "65-534-0205",
+   "service_address": "7578 TEST ST",
+   "service_dates": "1/6/20"
+  },
+  {
+   "certified": "601.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-534-0205",
+   "service_address": "7578 TEST ST",
+   "service_dates": "1/21/20"
+  },
+  {
+   "certified": "203.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-540-0614",
+   "service_address": "2565 TEST ST",
+   "service_dates": ""
+  },
+  {
+   "certified": "203.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0420",
+   "service_address": "6125 TEST ST",
+   "service_dates": "12/3/19"
+  },
+  {
+   "certified": "203.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0420",
+   "service_address": "6125 TEST ST",
+   "service_dates": "12/17/19"
+  },
+  {
+   "certified": "90.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0420",
+   "service_address": "6125 TEST ST",
+   "service_dates": "1/6/20"
+  },
+  {
+   "certified": "636.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-541-0420",
+   "service_address": "6125 TEST ST",
+   "service_dates": "1/21/20"
+  },
+  {
+   "certified": "90.00",
+   "file": "2020-11-12",
+   "parcel_number": "65-547-0104",
+   "service_address": "6482 TEST ST",
+   "service_dates": "1/21/20"
+  }
+ ],
+ "url": "https://www.biglakemn.org/AgendaCenter/ViewFile/Agenda/_11122020-746"
+}

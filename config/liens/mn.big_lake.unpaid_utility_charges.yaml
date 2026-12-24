@@ -1,0 +1,53 @@
+source_id: mn.big_lake.unpaid_utility_charges
+state: MN
+county_fips: "27141"   # Sherburne County
+# City of Big Lake MN: delinquent utility accounts the City Council certified to the Sherburne County
+# auditor to be collected with the next year's property tax. Exhibit A of each November resolution,
+# read from that council packet. The amount is the one certified, from 2021 with the city's 6% and
+# $20.00 included. Each list adds up to its printed total within a cent (2023 prints none).
+# They are the lists the council was asked to certify; a later payment is not read. The list names
+# nobody; eight lines give an account number and no address. The five water availability charges of the 2020 packet are left out.
+# Debt kind: utility_lien.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.biglakemn.org/AgendaCenter
+files:
+  "2020-11-12": https://www.biglakemn.org/AgendaCenter/ViewFile/Agenda/_11122020-746
+  "2021-11-10": https://www.biglakemn.org/AgendaCenter/ViewFile/Agenda/_11102021-842
+  "2022-11-09": https://www.biglakemn.org/AgendaCenter/ViewFile/Agenda/_11092022-929
+  "2023-11-08": https://www.biglakemn.org/AgendaCenter/ViewFile/Agenda/_11082023-1012
+pdf_pages:   # the roll's pages in each council packet
+  "2020-11-12": [85, 88]
+  "2021-11-10": [86, 92]
+  "2022-11-09": [86, 86]
+  "2023-11-08": [283, 284]
+header: PID
+pdf_blocks:
+  start: '^\s*[0-9]{2}-[0-9]{3}-[0-9]{4}.*[0-9]\.[0-9]{2}\s*$'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '^\s*([0-9]{2}-[0-9]{3}-[0-9]{4})'
+    service_address: '^\s*[0-9]{2}-[0-9]{3}-[0-9]{4}[\s|]*(?:[0-9]-[0-9]+-[0-9]+[\s|]*)?([0-9]{2,5}[\s|]+[^|]*?[A-Za-z][^|]*?)\s*\|'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=[\s|]*(?: // |$))'
+  require: [parcel_number, certified]
+date_field: file
+uid: [file, parcel_number, service_address, certified]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Big Lake delinquent utility charges for certification to property taxes
+amount: certified
+parties:
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: Big Lake, state_const: MN}
+  - {role: creditor, const: City of Big Lake, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27141"}
+extra_pii: [service_address]
+terms:
+  url: https://www.biglakemn.org/copyright
+  summary: "City of Big Lake MN council packets, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy pages (read 2026-12-23) do not bar automated access, copying or reuse; no separate terms of use were found. www.biglakemn.org/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

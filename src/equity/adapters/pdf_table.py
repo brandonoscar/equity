@@ -20,7 +20,7 @@ import base64
 import io
 import re
 import zlib
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
@@ -307,19 +307,26 @@ class _Resources:
 
 ENGINES = ("builtin", "pdfminer")
 _ENGINE: ContextVar[str] = ContextVar("pdf_engine", default="builtin")
+_PAGES: ContextVar[tuple[int, ...] | None] = ContextVar("pdf_pages", default=None)
 
 
 @contextmanager
-def pdf_engine(name: str) -> Iterator[None]:
+def pdf_engine(name: str, pages: Sequence[int] | None = None) -> Iterator[None]:
     """Read PDFs with `name` inside the block: 'builtin' (this module's reader, the default)
     or 'pdfminer' (pdfminer.six, for fonts and encodings the built-in reader cannot decode).
-    A source picks one with the `pdf_engine` config key; every function here follows it."""
+    A source picks one with the `pdf_engine` config key; every function here follows it.
+    `pages` (pdfminer only, counted from 1) reads just those pages, for a list inside a meeting
+    packet of hundreds of pages."""
     if name not in ENGINES:
         raise ValueError(f"pdf_engine must be one of {ENGINES}, not {name!r}")
+    if pages is not None and (name != "pdfminer" or not pages or min(pages) < 1):
+        raise ValueError(f"pages needs pdf_engine pdfminer and numbers from 1, not {pages!r}")
     token = _ENGINE.set(name)
+    chosen = _PAGES.set(None if pages is None else tuple(sorted({n - 1 for n in pages})))
     try:
         yield
     finally:
+        _PAGES.reset(chosen)
         _ENGINE.reset(token)
 
 
@@ -342,7 +349,9 @@ def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> list[T
             for child in item:
                 yield from glyphs(child)
 
-    for page_no, page in enumerate(extract_pages(io.BytesIO(pdf), laparams=None)):
+    only = _PAGES.get()
+    for n, page in enumerate(extract_pages(io.BytesIO(pdf), page_numbers=only, laparams=None)):
+        page_no = n if only is None else only[n]
         run: list[LTChar] = []
         for ch in glyphs(page):
             if run:

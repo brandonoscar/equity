@@ -1563,6 +1563,21 @@ def test_pdfminer_engine_reads_the_same_table() -> None:
         pass
 
 
+def test_pdfminer_reads_only_the_pages_asked_for() -> None:
+    from equity.adapters.pdf_table import page_texts, pdf_engine
+
+    pdf = _trailed(_pdf([(36, 680, "ONE")]))
+    with pdf_engine("pdfminer", [1]):
+        assert [(t.text, t.page) for t in page_texts(pdf)] == [("ONE", 0)]
+    with pdf_engine("pdfminer", [2, 3]):
+        assert page_texts(pdf) == []
+    with pdf_engine("pdfminer"):  # the choice ends with its block
+        assert len(page_texts(pdf)) == 1
+    for name, pages in (("builtin", [1]), ("pdfminer", [0]), ("pdfminer", [])):
+        with pytest.raises(ValueError, match="pages"), pdf_engine(name, pages):
+            pass
+
+
 def test_glyph_runs_split_at_gaps_and_add_spaces() -> None:
     from types import SimpleNamespace
 

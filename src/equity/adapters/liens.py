@@ -41,6 +41,8 @@ Config keys:
                       (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
                       the two can split text into runs differently, so a source switches only
                       after its rows are checked
+  pdf_pages           pdf: {file: [first, last]}: read only these pages (from 1) of that file of
+                      `files`, for a list inside a long meeting packet; pdfminer only
   pdf_fields          pdf: {fields: {name: regex}, require: [names]}: a notice printed one per
                       file (a sheriff's sale notice), read as one row: each field is the
                       regex's first group in the document text, whose runs are joined line by
@@ -1728,7 +1730,9 @@ class LienAdapter(Adapter):
                 table = html_joined_tables(tables, [str(n) for n in joined["names"]],
                                            joined.get("require"))  # fmt: skip
         elif self.api == "pdf":
-            with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
+            span = (cfg.get("pdf_pages") or {}).get(name)
+            pages = range(int(span[0]), int(span[1]) + 1) if span else None
+            with pdf_engine(str(cfg.get("pdf_engine", "builtin")), pages):
                 table, banner = self._pdf_table(content, name)
         elif self.api == "csv":
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
