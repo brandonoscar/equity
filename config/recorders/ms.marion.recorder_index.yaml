@@ -15,8 +15,14 @@
 #  - MS: which recorded documents are judgment liens is not settled here (MS judgments are
 #    enrolled by the circuit clerk); no judgment_filings.yaml entry. JUDGMENT loads as
 #    COURT_ORDER; the federal civil judgment types load as OTHER.
-#  - CANCELLATION (28 of 259 sampled) stays OTHER, as in ms.lowndes and ms.copiah: the name
-#    does not say what is cancelled.
+#  - CANCELLATION (3,771 of 41,708 loaded 2026-12-23) stays OTHER, as in ms.lowndes and
+#    ms.copiah: the name does not say what is cancelled. Evidence that most cancel a deed of
+#    trust: 1,433 of 3,783 run from an organization to a person against 211 the other way, the
+#    pattern of the bare RELEASE (1,127 against 90), and there are about 400 a year against
+#    about 700 deeds of trust.
+#  - set by hand from the name and all loaded rows: ASSIGN DEED OF TRUST (organization to
+#    organization 488 of 794), MODIFICATION DT (person to organization 345 of 394: borrower to
+#    lender), SUBSTITUTE OF TRUSTE (no steady direction: neutral roles).
 #  - live rows print type names without '/' and '&' (RENEWAL DEEDTRUST), so each such name is
 #    listed both ways.
 #  - DISCHARGE is left out: the name does not say whether it is a military discharge.
@@ -63,7 +69,7 @@ codes:
   "APP AD VALOREM T EXP": {name: "APP AD VALOREM T EXP", doc_type: OTHER, grantors: other, grantees: other}
   "APPOINT OF TRUSTEE": {name: "APPOINT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "ARTICLES DISSOLUTION": {name: "ARTICLES DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGN DEED OF TRUST": {name: "ASSIGN DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN DEED OF TRUST": {name: "ASSIGN DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASSIGN OF PRODUCTION": {name: "ASSIGN OF PRODUCTION", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGN OF RENTS OF L": {name: "ASSIGN OF RENTS OF L", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGN OIL LEASE": {name: "ASSIGN OIL LEASE", doc_type: OTHER, grantors: other, grantees: other}
@@ -159,7 +165,7 @@ codes:
   "MINERAL QUITCLAIM": {name: "MINERAL QUITCLAIM", doc_type: OTHER, grantors: other, grantees: other}
   "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
   "MOD FIRST RIGHR REFU": {name: "MOD FIRST RIGHR REFU", doc_type: OTHER, grantors: other, grantees: other}
-  "MODIFICATION DT": {name: "MODIFICATION DT", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION DT": {name: "MODIFICATION DT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE CONSTRUC LIEN": {name: "NOTICE CONSTRUC LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE LIS PENDENS": {name: "NOTICE LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
@@ -257,7 +263,7 @@ codes:
   "STRICKEN LAND SALE": {name: "STRICKEN LAND SALE", doc_type: OTHER, grantors: other, grantees: other}
   "SUB TRUSTEES DEED": {name: "SUB TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
-  "SUBSTITUTE OF TRUSTE": {name: "SUBSTITUTE OF TRUSTE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBSTITUTE OF TRUSTE": {name: "SUBSTITUTE OF TRUSTE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "SUPPLEMENT INDENTURE": {name: "SUPPLEMENT INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "SUPPLEMT TIMBER DEED": {name: "SUPPLEMT TIMBER DEED", doc_type: OTHER, grantors: other, grantees: other}
   "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}

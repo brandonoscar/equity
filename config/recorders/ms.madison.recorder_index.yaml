@@ -95,7 +95,7 @@ codes:
   "ENVIRONMENTAL PROTEC - [DEED O": {name: "ENVIRONMENTAL PROTEC - [DEED O", doc_type: OTHER, grantors: other, grantees: other}
   "FEDERAL TAX LIEN - [DEED OF TR": {name: "FEDERAL TAX LIEN - [DEED OF TR", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "FEDERAL TAX LIEN - [FEDERAL TA": {name: "FEDERAL TAX LIEN - [FEDERAL TA", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
-  "FEDERAL TAX LIEN PARTIAL RELEA": {name: "FEDERAL TAX LIEN PARTIAL RELEA", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN PARTIAL RELEA": {name: "FEDERAL TAX LIEN PARTIAL RELEA", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "FEDERAL TAX LIEN RELEASE - [FE": {name: "FEDERAL TAX LIEN RELEASE - [FE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
   "FINANCING STATEMENT - [DEED OF": {name: "FINANCING STATEMENT - [DEED OF", doc_type: OTHER, grantors: other, grantees: other}
   "HEIRSHIP - [DEED 96W]": {name: "HEIRSHIP - [DEED 96W]", doc_type: OTHER, grantors: other, grantees: other}
