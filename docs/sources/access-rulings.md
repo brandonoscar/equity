@@ -72,6 +72,13 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   45-220(c)(2) that name and address lists will not be used to sell or offer anything to the
   people listed. Indiana's 2026 HEA 1360 and the Indiana Rules on Access to Court Records apply to
   `in.hamilton.judgment_dockets` and have not been reviewed.
+- **South Carolina personal-information use (S.C. Code 30-2, Family Privacy Protection Act).**
+  30-2-50 bars obtaining or using personal information from public records for commercial
+  solicitation directed to people in South Carolina. `reports/Legal reads needed.md` reads
+  internal matching without solicitation as likely allowed, "needs confirmation before any
+  outreach"; the statute's definitions and penalties were not read. Lancaster County's
+  deed-search disclaimer cites it (2026-12-24). An earlier session held Florence, Lancaster and
+  Oconee over it (not written down until now); new SC sources that name people wait for the owner's answer before any load.
 - **Third-party republications of housing records** (Bexar TX evictions, Alaska eviction
   filings).
 - **State law on commercial use of public-record lists** (Washington RCW 42.56.070(8) for the WA
