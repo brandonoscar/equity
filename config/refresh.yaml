@@ -408,6 +408,7 @@ publisher_updates:
   ca.san_mateo.recorder_index: null
   de.sussex.recorder_index: null
   fl.duval.recorder_index: null
+  fl.citrus.recorder_index: null
   fl.indian_river.recorder_index: null
   fl.martin.recorder_index: null
   fl.santa_rosa.recorder_index: null

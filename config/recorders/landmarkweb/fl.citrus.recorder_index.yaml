@@ -1,0 +1,62 @@
+# Citrus County (FL) Clerk of the Circuit Court & Comptroller, LandmarkWeb Official Records
+# search (search.citrusclerk.org/LandmarkWeb). Read by src/equity/adapters/landmarkweb.py.
+#
+# Live-checked 2026-12-24: the Home page title is "Landmark Web Official Records" and its
+# disclaimerUrl is /LandmarkWeb/Search/SetDisclaimer; no reCAPTCHA on the search page;
+# robots.txt returned HTTP 404 (no rules). Directions follow the other FL LandmarkWeb
+# configs (deeds direct = grantor; mortgages direct = borrower, reverse = lender; civil
+# judgments / liens direct = creditor, reverse = debtor; satisfactions and releases direct =
+# the releasing creditor). Doc types seen in the recorded fixture are mapped; any other loads
+# as OTHER with the description in doc_type_raw.
+#
+# TODO(Brandon): confirm every mapping against the Clerk's doc-type guide, as on the other FL
+# LandmarkWeb counties.
+source_id: fl.citrus.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-24 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "12017"
+base_url: https://search.citrusclerk.org/LandmarkWeb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 2000
+page_size: 500
+parcel_pattern: null
+# Citrus uses abbreviated doc-type codes (seen in the 2026-12-01 fixture). Vital, family and
+# sealed records are excluded (data minimization). Any code not mapped below loads as OTHER.
+exclude: [DTH CTF, MARRIAGE, INJUNCTION FOR PROTECTION OF A MINOR, SEALED_DATA_AND_IMAGES]
+doc_types:
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  # CCJUDG = certified copy of a judgment (recorded judgment lien). JUDGMENT PUBLIC is left
+  # OTHER pending confirmation it is a civil (not criminal/family) judgment.
+  CCJUDG: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  SATISFCN: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  ASSGNMNT: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  FIN STMT: {doc_type: FIXTURE_FILING, direct: other, reverse: other}
+  PWR ATTY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  RESTRCTN: {doc_type: RESTRICTIVE_COVENANT, direct: other, reverse: other}
+  NOT COMM: {doc_type: OTHER, direct: other, reverse: other}
+  TERMNTN: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE CONTEST LIEN: {doc_type: OTHER, direct: other, reverse: other}
+  AGREEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  CERTIFCT: {doc_type: OTHER, direct: other, reverse: other}
+  PROBATE: {doc_type: OTHER, direct: other, reverse: other}
+  CRT PPR: {doc_type: OTHER, direct: other, reverse: other}
+  COURT PAPER PUBLIC: {doc_type: OTHER, direct: other, reverse: other}
+  ORDER PUBLIC: {doc_type: OTHER, direct: other, reverse: other}
+  # JUDGMENT / JUDGMENT PUBLIC left as OTHER pending confirmation they are civil (not
+  # criminal/family) judgments; CCJUDG (certified copy of judgment) is the mapped lien.
+  JUDGMENT: {doc_type: OTHER, direct: other, reverse: other}
+  JUDGMENT PUBLIC: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://search.citrusclerk.org/LandmarkWeb
+  summary: "Citrus County Clerk LandmarkWeb Official Records search, no login, no fee, no CAPTCHA. Disclaimer accepted by the site's Accept button (a POST to Search/SetDisclaimer). Nothing forbids automated access, data mining or bulk download. Access to public records is governed by Fla. Stat. ch. 119. search.citrusclerk.org/robots.txt: HTTP 404 (no rules), read 2026-12-24. One request every 3 seconds."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

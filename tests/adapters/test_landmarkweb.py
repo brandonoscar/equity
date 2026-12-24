@@ -40,7 +40,8 @@ from equity.schema.enums import DOC_TYPES, REF_TYPES
 AT = datetime(2026, 12, 11, 20, tzinfo=UTC)
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
 CONFIG_DIR = Path(__file__).parents[2] / "config"
-ENABLED = ("de.sussex.recorder_index", "fl.indian_river.recorder_index",
+ENABLED = ("de.sussex.recorder_index", "fl.citrus.recorder_index",
+           "fl.indian_river.recorder_index",
            "fl.martin.recorder_index", "fl.okeechobee.recorder_index",
            "fl.wakulla.recorder_index", "fl.walton.recorder_index",
            "nh.merrimack.recorder_index",
@@ -206,8 +207,8 @@ def test_every_county_config_is_valid_and_mapped_to_the_ontology() -> None:
         assert {"url", "summary", "checked_on", "robots_checked_on", "cost_model",
                 "owner_decision"} <= set(cfg.terms)  # fmt: skip
         assert "disclaimer click-throughs" in cfg.terms["owner_decision"]
-        # Vital records are never loaded.
-        assert any("DEATH" in x for x in cfg.exclude), cfg.source_id
+        # Vital records are never loaded ("DTH" is the standard abbreviation some counties use).
+        assert any("DEATH" in x or "DTH" in x for x in cfg.exclude), cfg.source_id
 
 
 def test_per_county_mapping() -> None:
