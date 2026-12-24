@@ -698,10 +698,10 @@
   "county": "Pulaski County",
   "record_type": "deeds",
   "status": "not_buildable",
-  "why": "BIS 'The Lookup': accuracy-only disclaimer, robots.txt 404, no login or CAPTCHA, but the name search answers HTTP 500 with an empty body (technical; recheck later).",
-  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/vendor-platforms.md",
+  "why": "BIS 'The Lookup' (same platform as the bis_lookup adapter): accuracy-only disclaimer, robots.txt 404, no login or CAPTCHA, but the blank-name day search answers HTTP 500 with an empty body (again on 2026-12-24) and the by-type day search returns no rows. Technical; recheck later.",
+  "link": "https://pulaskideeds.com/search/index.php",
   "page_link": "https://pulaskideeds.com/search/index.php",
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  {
   "fips": "05119",
@@ -709,10 +709,10 @@
   "county": "Pulaski County",
   "record_type": "mortgages",
   "status": "not_buildable",
-  "why": "BIS 'The Lookup': accuracy-only disclaimer, robots.txt 404, no login or CAPTCHA, but the name search answers HTTP 500 with an empty body (technical; recheck later).",
-  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/vendor-platforms.md",
+  "why": "BIS 'The Lookup' (same platform as the bis_lookup adapter): accuracy-only disclaimer, robots.txt 404, no login or CAPTCHA, but the blank-name day search answers HTTP 500 with an empty body (again on 2026-12-24) and the by-type day search returns no rows. Technical; recheck later.",
+  "link": "https://pulaskideeds.com/search/index.php",
   "page_link": "https://pulaskideeds.com/search/index.php",
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  {
   "fips": "05119",
