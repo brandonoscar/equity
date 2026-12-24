@@ -159,6 +159,8 @@ tx.wise.civil_judgments:
 # up to 16 MB a month. No rate is stated.
 tx.angelina.district_civil_judgments:
   min_interval_s: 3.0
+tx.calhoun.district_civil_judgments:
+  min_interval_s: 3.0
 tx.dallas.county_civil_judgments:
   min_interval_s: 3.0
   poll_days: 35

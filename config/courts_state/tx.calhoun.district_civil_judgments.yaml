@@ -1,0 +1,46 @@
+# Calhoun County (TX, Port Lavaca) District Clerk: civil judgments of the 24th, 135th and 267th
+# District Courts, from the clerk's monthly activity reports to the state (src/equity/adapters/
+# tx/oca_reports.py). The clerk's page (https://www.calhouncotx.org/calhoun-county-district-oca-
+# reports/) lists a page per year back to 2017; March and April 2025 and every month checked
+# before September 2024 are scanned images, which are not read. Add a month here when the clerk
+# posts it. No amounts and no addresses.
+platform: tx_oca_reports
+source_id: tx.calhoun.district_civil_judgments
+name: Calhoun County District Courts
+county_fips: "48057"
+court_level: district
+uid_prefix: tx.calhoun.district
+files:
+  - https://www.calhouncotx.org/dc/November%202026%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/October%202026%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/September%202026%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/August%202026%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/July%202026%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/June%202026%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/May%202026%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/April%202026%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/March%202026%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/February%202026%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/January%202026%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/December%202025%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/November%202025%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/Oca%20October%20Civil%202025..pdf
+  - https://www.calhouncotx.org/dc/Sept%202025%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/Aug%202025%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/OCA-%20July%202025%20CIVIL.pdf
+  - https://www.calhouncotx.org/dc/June%202025%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/May%202025%20OCA%20Civil%20Report.pdf
+  - https://www.calhouncotx.org/dc/February%20Civil%20Oca%20%20%20Monthly%20Report..pdf
+  - https://www.calhouncotx.org/dc/January%202025%20Civil%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/CivilDecember2024.pdf
+  - https://www.calhouncotx.org/dc/CivilNovember2024.pdf
+  - https://www.calhouncotx.org/dc/CivilOctober2024%20OCA%20Report.pdf
+  - https://www.calhouncotx.org/dc/OCA%20CIVIL%20REPORT%20SEPTEMBER%202024.pdf
+money_kinds: [Consumer/Commercial/Debt, Other Contract, Motor Vehicle, Medical Malpractice, Other Professional Malpractice, Product Liability, Other Injury or Damage]
+skip_kinds: [Other Civil Cases Related to Criminal Matters, Civil Cases Relating to Criminal Matters]
+terms:
+  url: https://www.calhouncotx.org/privacy-policy-2/
+  summary: "Calhoun County District Clerk monthly reports to the Office of Court Administration (Government Code 71.035): public PDF files, no login, fee or CAPTCHA. The site's privacy policy states no clause on automated access, scraping or reuse (checked 2026-12-24). robots.txt allows the files. Family, criminal and juvenile reports are not read."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

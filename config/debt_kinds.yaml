@@ -68,6 +68,7 @@ sources:
   tx.travis.jp_civil_judgments: court_judgment
   tx.wise.civil_judgments: court_judgment
   tx.angelina.district_civil_judgments: court_judgment   # Texas clerks' monthly activity reports
+  tx.calhoun.district_civil_judgments: court_judgment
   tx.dallas.county_civil_judgments: court_judgment
   tx.tarrant.county_civil_judgments: court_judgment
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments

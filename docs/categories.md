@@ -6,7 +6,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
-| 1 | `money_judgments` Money judgments | yes | 196 | 27 | 3 | — |
+| 1 | `money_judgments` Money judgments | yes | 197 | 27 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 274 | 31 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 380 | 46 | 3 | — |
@@ -35,9 +35,9 @@ A court (or administrative body with a judgment's effect) awarded money against 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `in.hamilton.judgment_dockets`, `la.nola.code_hearing_judgments` and 65 more | FL, IA, IL, IN, LA, MI, NJ, NV, NY, OH, PA, TX, US |
+| `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `in.hamilton.judgment_dockets`, `la.nola.code_hearing_judgments` and 66 more | FL, IA, IL, IN, LA, MI, NJ, NV, NY, OH, PA, TX, US |
 | `judgment_lien_open` | doc_type | ok | `al.shelby.recorder_index`, `az.gila.recorder_index`, `ca.calaveras.recorder_index`, `ca.del_norte.recorder_index`, `ca.humboldt.recorder_index`, `ca.inyo.recorder_index`, `ca.lake.recorder_index`, `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_benito.recorder_index`, `ca.san_mateo.recorder_index` and 117 more | AL, AZ, CA, CO, CT, FL, IA, ID, IL, KS, LA, MI, NE, NH, NJ, NM, NV, NY, OH, OK, OR, TX, UT, WA |
-| `judgment_entered` | judgment | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `ny.westchester.civil_judgments`, `oh.allen.judgment_liens`, `oh.auglaize.judgment_liens`, `oh.auglaize.municipal_civil_judgments`, `oh.butler_area1.county_civil_judgments`, `oh.butler_area2.county_civil_judgments`, `oh.butler_area3.county_civil_judgments`, `oh.cambridge.municipal_civil_judgments`, `oh.columbiana.judgment_liens` and 45 more | FL, NY, OH, PA, TX, US |
+| `judgment_entered` | judgment | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `ny.westchester.civil_judgments`, `oh.allen.judgment_liens`, `oh.auglaize.judgment_liens`, `oh.auglaize.municipal_civil_judgments`, `oh.butler_area1.county_civil_judgments`, `oh.butler_area2.county_civil_judgments`, `oh.butler_area3.county_civil_judgments`, `oh.cambridge.municipal_civil_judgments`, `oh.columbiana.judgment_liens` and 46 more | FL, NY, OH, PA, TX, US |
 
 "Uncollected" is not proven by a listing: open_only drops recorded judgment liens with a matched release, and the gate's `released` block (satisfaction, vacatur) shows on --show.
 

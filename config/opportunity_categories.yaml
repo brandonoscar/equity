@@ -64,7 +64,7 @@ categories:
         open_only: true
       - rule: judgment_entered
         kind: judgment
-        feeds: [fl.citrus.civil, fl.hillsborough.civil.*, ny.westchester.civil_judgments, oh.*.judgment_liens, oh.*_civil_judgments, pa.*.civil_judgments, tx.harris.*civil_judgments, tx.angelina.district_civil_judgments, tx.dallas.county_civil_judgments, tx.tarrant.county_civil_judgments, tx.denton.county_civil_judgments, tx.denton.jp_civil_judgments, tx.montgomery.district_civil_judgments, tx.travis.jp_civil_judgments, tx.wise.civil_judgments, us.fjc.idb.*, us.epa.echo.judicial_cases]
+        feeds: [fl.citrus.civil, fl.hillsborough.civil.*, ny.westchester.civil_judgments, oh.*.judgment_liens, oh.*_civil_judgments, pa.*.civil_judgments, tx.harris.*civil_judgments, tx.angelina.district_civil_judgments, tx.calhoun.district_civil_judgments, tx.dallas.county_civil_judgments, tx.tarrant.county_civil_judgments, tx.denton.county_civil_judgments, tx.denton.jp_civil_judgments, tx.montgomery.district_civil_judgments, tx.travis.jp_civil_judgments, tx.wise.civil_judgments, us.fjc.idb.*, us.epa.echo.judicial_cases]
     note: >-
       "Uncollected" is not proven by a listing: open_only drops recorded judgment liens with a
       matched release, and the gate's `released` block (satisfaction, vacatur) shows on --show.

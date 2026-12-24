@@ -29,7 +29,8 @@ from equity.adapters.tx.oca_reports import (
 from ..test_adapter_contract import ADAPTER_FIXTURES, check_contract
 
 DALLAS = "tx.dallas.county_civil_judgments"
-SOURCES = [DALLAS, "tx.tarrant.county_civil_judgments", "tx.angelina.district_civil_judgments"]
+SOURCES = [DALLAS, "tx.tarrant.county_civil_judgments", "tx.angelina.district_civil_judgments",
+           "tx.calhoun.district_civil_judgments"]  # fmt: skip
 AT = datetime(2026, 12, 23, tzinfo=UTC)
 
 
