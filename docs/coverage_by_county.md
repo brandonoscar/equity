@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1790). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1793). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -24,7 +24,7 @@ Cost model as the source rows state it: free (1790). Adapters never log in or pa
 | FL | 67 | 25 | 45 | 11 | recorder (12), sales (4), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 15 | 30 | 0 | parcels (14), sales (2), tax (5), other (9) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
-| IA | 99 | 10 | 17 | 3 | parcels (9), sales (2), court (4), tax (2) | court (1), liens (1), business (1) |
+| IA | 99 | 11 | 18 | 3 | parcels (9), sales (2), court (4), tax (3) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
 | IL | 102 | 13 | 46 | 6 | parcels (12), recorder (8), sales (1), court (2), tax (4), liens (3), other (16) | sales (1), other (5) |
 | IN | 92 | 9 | 15 | 3 | parcels (3), sales (1), court (3), tax (5), other (3) | parcels (2), sales (1) |
@@ -51,7 +51,7 @@ Cost model as the source rows state it: free (1790). Adapters never log in or pa
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 20 | 66 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (10) | tax (1), liens (2), business (1), other (2) |
-| RI | 5 | 2 | 5 | 6 | parcels (1), sales (1), tax (2), other (1) | parcels (4), business (1), other (1) |
+| RI | 5 | 2 | 5 | 8 | parcels (1), sales (1), tax (2), other (1) | parcels (4), tax (2), business (1), other (1) |
 | SC | 46 | 33 | 49 | 0 | parcels (13), recorder (3), sales (8), tax (24), other (1) | — |
 | SD | 66 | 8 | 8 | 1 | parcels (6), tax (2) | tax (1) |
 | TN | 95 | 23 | 34 | 2 | parcels (5), recorder (1), sales (4), tax (20), other (4) | parcels (2) |
@@ -447,6 +447,7 @@ Cost model as the source rows state it: free (1790). Adapters never log in or pa
 | (state) | 19 | Business registry | `ia.sos.business` | bulk | free | by hand | every 720 h |  |  |  |  |
 | Black Hawk County | 19013 | Parcels / owners | `ia.blackhawk.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Dubuque County | 19061 | Parcels / owners | `ia.dubuque.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Grundy County | 19075 | Tax | `ia.grundy.delinquent_tax_list` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Johnson County | 19103 | Parcels / owners | `ia.johnson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Johnson County | 19103 | Court cases | `ia.johnson.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Linn County | 19113 | Parcels / owners | `ia.linn.parcels` | arcgis | free | by hand |  |  |  |  |  |
@@ -1439,6 +1440,8 @@ Cost model as the source rows state it: free (1790). Adapters never log in or pa
 | (state) | 44 | Parcels / owners | `ri.portsmouth.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.statewide.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | (state) | 44 | Parcels / owners | `ri.warwick.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| (state) | 44 | Tax | `ri.taxation.delinquent_businesses` | html | free | every 720 h, listing |  |  |  |  |  |
+| (state) | 44 | Tax | `ri.taxation.delinquent_individuals` | html | free | every 720 h, listing |  |  |  |  |  |
 | (state) | 44 | Business registry | `ri.sos.business` | bulk | free | by hand | every 168 h |  |  |  |  |
 | (state) | 44 | Other | `ri.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
 | Newport County | 44005 | Sales / transfers | `ri.portsmouth.last_sale` | arcgis | free | by hand |  |  |  |  |  |

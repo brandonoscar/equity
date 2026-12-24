@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,666.00",
+   "item": "1",
+   "legal": "TESTOWNER FDCCDD",
+   "listed_on": "2026-05-26",
+   "owner": "TESTOWNER D39104",
+   "parcel": "891623400004",
+   "public_bidder": "",
+   "tax_years": "2024 Tax"
+  },
+  {
+   "amount_due": "209.00",
+   "item": "2",
+   "legal": "TESTOWNER 49795F",
+   "listed_on": "2026-05-26",
+   "owner": "TESTOWNER 8C95E2",
+   "parcel": "891631226002",
+   "public_bidder": "",
+   "tax_years": "2024 Tax"
+  }
+ ],
+ "url": "https://grundycountyiowa.gov/images/departments/treasurer/pdf/Tax%20Sale%20Publication%20List%202026%20v1.pdf"
+}

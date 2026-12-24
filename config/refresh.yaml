@@ -329,7 +329,8 @@ rules:
             pa.carbon.excess_funds, mo.platte.excess_funds, sd.perkins.delinquent_taxes,
             ms.lauderdale.delinquent_garbage_fees, mo.greene.excess_proceeds,
             ny.franklin.excess_proceeds, wa.island.excess_proceeds,
-            ga.hall.excess_funds]
+            ga.hall.excess_funds, ia.grundy.delinquent_tax_list,
+            ri.taxation.delinquent_businesses, ri.taxation.delinquent_individuals]
     every_hours: 720
     mode: listing
     listing_table: instrument

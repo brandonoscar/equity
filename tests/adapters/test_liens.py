@@ -1810,6 +1810,19 @@ def test_html_rowspan_repeats_down_and_text_dates_read_months(tmp_path: Path) ->
     assert {r["raw_name"] for t, r in out if t == "party"} >= {"ANN LEE", "BOB LEE", "ACME INC"}
 
 
+def test_html_row_left_open_ends_at_the_next_row() -> None:
+    from equity.adapters.liens import html_tables
+
+    page = (b"<table><thead><tr><th>Name</th><th>Amount</th><tbody>"
+            b"<tr><td>ACME INC</td><td>$2.00</td></tr><tr></tr>"
+            b"<tr><td>BETA LLC</td><td>$1.00</td></tr></table>")  # fmt: skip
+    (table,), _ = html_tables(page)
+    assert table == [["Name", "Amount"], ["ACME INC", "$2.00"], [], ["BETA LLC", "$1.00"]]
+    # a table inside an open row's cell: the outer row's cells never join the inner table
+    nested = b"<table><tr><td>OUTER</td><td><table><tr><td>INNER</td></tr></table></td></tr>"
+    assert html_tables(nested)[0] == [[], [["INNER"]]]
+
+
 def _trailed(pdf: bytes) -> bytes:
     """The test PDF with the trailer every real file has (pdfminer needs its /Root)."""
     return pdf.replace(b"\n%%EOF", b"\ntrailer <</Root 1 0 R/Size 8>>\n%%EOF")

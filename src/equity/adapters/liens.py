@@ -872,7 +872,8 @@ def one_per(rows: list[dict[str, Any]], spec: Mapping[str, Any]) -> list[dict[st
         groups.setdefault(tuple(str(r.get(f) or "") for f in spec["by"]), []).append(r)
     out = []
     for lines in groups.values():
-        row = dict(max(lines, key=lambda r: str(r.get(spec["latest"]) or "")))
+        latest: dict[str, Any] = max(lines, key=lambda r: str(r.get(spec["latest"]) or ""))
+        row = dict(latest)
         for name, fields in (spec.get("sum") or {}).items():
             total = Decimal(0)
             for r in lines:
@@ -921,13 +922,15 @@ def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
 class _TableParser(HTMLParser):
     """Every <table> on a page as rows of cell text (th and td), plus the page's text. A cell
     with rowspan=N is repeated in its column on the N - 1 rows below it (a list that prints a
-    taxpayer's rank and total once over that taxpayer's warrants)."""
+    taxpayer's rank and total once over that taxpayer's warrants). A row left open (no </tr>)
+    ends where the table's next row starts, as in a browser."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.tables: list[list[list[str]]] = []
         self.text: list[str] = []
         self._row: list[tuple[str, int]] | None = None
+        self._row_table = 0  # how many tables had started when the open row did
         self._cell: list[str] | None = None
         self._span = 1
         self._down: dict[int, tuple[int, str]] = {}  # column -> (rows still to fill, text)
@@ -940,7 +943,9 @@ class _TableParser(HTMLParser):
             self.tables.append([])
             self._down = {}
         elif tag == "tr" and self.tables:
-            self._row = []
+            if self._row and self._row_table == len(self.tables):
+                self.tables[-1].append(self._place(self._row))
+            self._row, self._row_table = [], len(self.tables)
         elif tag in ("td", "th") and self._row is not None:
             self._cell = []
             span = dict(attrs).get("rowspan") or "1"
