@@ -685,6 +685,9 @@ sources:
   mn.arden_hills.unpaid_utility_charges: utility_lien
   mn.faribault_city.unpaid_utility_charges: utility_lien
   mn.lake_elmo.unpaid_utility_charges: utility_lien
+  mn.le_sueur.unpaid_utility_charges: utility_lien
+  mn.maple_grove.unpaid_utility_charges: utility_lien
   mn.monticello.unpaid_utility_charges: utility_lien
   mn.otsego.unpaid_utility_charges: utility_lien
   mn.roseville.unpaid_utility_charges: utility_lien
+  mn.vadnais_heights.unpaid_utility_charges: utility_lien
