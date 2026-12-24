@@ -3,9 +3,9 @@
   "fips": "39007",
   "county": "Ashtabula County",
   "record_type": "judgments",
-  "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "access": "free_search_bars_automation",
+  "evidence": "Free CourtView eAccess case search for common pleas and county courts. robots.txt disallows /eservices/ and /pa/, and the Terms of Use say: 'The automated and/or systematic collection of data from this website is prohibited.' No login or price seen.",
+  "link": "https://courts.ashtabulacounty.gov/Terms_of_Use.htm",
   "checked": "2026-12-24"
  },
  {
@@ -13,26 +13,26 @@
   "county": "Carroll County",
   "record_type": "judgments",
   "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "evidence": "The county's Clerk of Courts page (robots allows all) shows no online case search link; none found in search results either. Ohio R.C. 2303.12(D) requires each common pleas clerk to post the general docket online, with case documents, for civil cases filed on or after 2023-04-06, so a free public docket should exist; certificates of judgment are filed with the clerk, not the recorder.",
+  "link": "https://carrollcountyohio.us/agencies-and-departments/courts/clerk-of-courts",
   "checked": "2026-12-24"
  },
  {
   "fips": "39069",
   "county": "Henry County",
   "record_type": "judgments",
-  "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "access": "free_search_robots_blocked",
+  "evidence": "The Clerk of Courts page links a CourtView eServices search at eservices.henrycountyohio.gov; that host's robots.txt is 'Disallow: /' for all agents. No login or price seen on the front page.",
+  "link": "https://eservices.henrycountyohio.gov/",
   "checked": "2026-12-24"
  },
  {
   "fips": "39091",
   "county": "Logan County",
   "record_type": "judgments",
-  "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "access": "free_search_robots_blocked",
+  "evidence": "The Clerk of Courts 'Record Search' link goes to CourtView eServices at eservices.logancountycourts.com; its robots.txt is 'Disallow: /' for all agents. No login or price seen.",
+  "link": "https://eservices.logancountycourts.com/eservices/home.page.2",
   "checked": "2026-12-24"
  },
  {
@@ -57,9 +57,9 @@
   "fips": "39115",
   "county": "Morgan County",
   "record_type": "judgments",
-  "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "access": "free_search_robots_blocked",
+  "evidence": "morgancocourtsoh.gov links 'Court View Records Search' at cpccourtview.morgancountyohio.gov/eservices; that host's robots.txt is 'Disallow: /' for all agents. No login or price seen.",
+  "link": "https://cpccourtview.morgancountyohio.gov/eservices/",
   "checked": "2026-12-24"
  },
  {
@@ -84,9 +84,9 @@
   "fips": "39141",
   "county": "Ross County",
   "record_type": "judgments",
-  "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "access": "free_search_robots_blocked",
+  "evidence": "The Clerk of Courts page points to eaccess.co.ross.oh.us for common pleas records; its robots.txt is 'Disallow: /' for all agents. No login or price seen.",
+  "link": "https://eaccess.co.ross.oh.us/",
   "checked": "2026-12-24"
  },
  {
@@ -94,8 +94,8 @@
   "county": "Shelby County",
   "record_type": "judgments",
   "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "evidence": "The county's Clerk of Courts page shows no case search link; older directories name search.shelbyco.net eservices, not opened. Ohio R.C. 2303.12(D) requires each common pleas clerk to post the general docket online, with case documents, for civil cases filed on or after 2023-04-06, so a free public docket should exist; certificates of judgment are filed with the clerk, not the recorder.",
+  "link": "https://www.co.shelby.oh.us/217/Clerk-of-Courts",
   "checked": "2026-12-24"
  },
  {
@@ -103,8 +103,8 @@
   "county": "Williams County",
   "record_type": "judgments",
   "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "evidence": "The county's 'Domestic and General Courts Records Search' page opened, but no search link was readable in its HTML. Ohio R.C. 2303.12(D) requires each common pleas clerk to post the general docket online, with case documents, for civil cases filed on or after 2023-04-06, so a free public docket should exist; certificates of judgment are filed with the clerk, not the recorder.",
+  "link": "https://www.williamscountyoh.gov/769/Domestic-and-General-Courts-Records-Sear",
   "checked": "2026-12-24"
  },
  {
@@ -129,9 +129,9 @@
   "fips": "39175",
   "county": "Wyandot County",
   "record_type": "judgments",
-  "access": "not_confirmed",
-  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
-  "link": null,
+  "access": "free_search_captcha",
+  "evidence": "CaseLook record search behind an agreement page; the page loads a 'recordSearchCaptcha' stylesheet, so a CAPTCHA is likely (not tested past the agreement). No login or price seen. robots.txt 404 (allowed).",
+  "link": "https://wyandotcountyclerk.org/recordSearch.php",
   "checked": "2026-12-24"
  }
 ]
