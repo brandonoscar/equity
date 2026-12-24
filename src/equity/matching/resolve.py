@@ -738,11 +738,17 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     """Debtor parties of court judgments in the owners' counties or states (the judgment's
     jurisdiction is a county FIPS when the court record names one, else a state FIPS, as in
     EPA ICIS; state-level debtors can match only by address, never by org_name_county).
-    A 'satisfied' judgment event releases it."""
+    A 'satisfied' judgment event releases it, or a satisfaction paper filed in its case."""
+    from equity.matching.claim_events import paper_events
+
     _view(con, "c_party", lake, sources, "party")
     _view(con, "c_cp", lake, sources, "case_party")
     _view(con, "c_judg", lake, sources, "judgment")
-    _view(con, "c_event", lake, sources, "judgment_event")
+    _view(con, "c_event_row", lake, sources, "judgment_event")
+    paper_events(con, "c_paper", lake, sources)
+    con.execute("""CREATE TEMP VIEW c_event AS
+        SELECT judgment_uid, event FROM c_event_row
+        UNION ALL SELECT judgment_uid, event FROM c_paper""")
     _view(con, "c_jd", lake, sources, "judgment_detail")
     _view(con, "c_holder", lake, sources, "claim_holder")
     _view(con, "c_case_raw", lake, sources, "court_case")

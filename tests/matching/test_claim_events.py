@@ -12,6 +12,7 @@ from equity.matching import claim_events
 HILLS = "fl.hillsborough.or"
 PUTNAM = "fl.putnam.or"
 COURT = "xx.test.court"
+PAID, RENEWED = "Satisfaction of judgment", "Renewal of judgment"
 
 
 def _write(con: duckdb.DuckDBPyConnection, lake: Path, sid: str, table: str, sql: str) -> None:
@@ -115,3 +116,30 @@ def test_build_with_no_tables(tmp_path: Path) -> None:
     con = duckdb.connect()
     claim_events.build(con, tmp_path / "lake", [COURT])
     assert con.execute("SELECT count(*) FROM claim_event").fetchone() == (0,)
+
+
+def test_a_satisfaction_filed_alone_is_joined_by_its_case_number(tmp_path: Path) -> None:
+    lake, con, sid = tmp_path / "lake", duckdb.connect(), "ut.courts.judgment_documents"
+    papers = {  # paper: (case number, day of a judgment, (day, text) of a later paper)
+        "paid": ("1", "2026-07-01", None), "paid-s": ("1", None, ("2026-08-01", PAID)),
+        "open": ("2", "2026-07-01", None), "open-d": ("2", None, ("2026-08-01", "Order")),
+        "after": ("3", "2026-09-01", None), "after-s": ("3", None, ("2026-08-01", PAID)),
+        "two-a": ("4", "2026-07-01", None), "two-b": ("4", "2026-07-02", None),
+        "two-s": ("4", None, ("2026-08-01", PAID)),
+        "kept": ("5", "2026-07-01", None), "kept-r": ("5", None, ("2026-08-01", RENEWED)),
+    }  # fmt: skip
+    _write(con, lake, sid, "court_case", " UNION ALL ".join(
+        f"SELECT '{u}' case_uid, '{sid}' source_id, 'ut.district' court_id, '{n}' case_number_norm"
+        for u, (n, _, _) in papers.items()))  # fmt: skip
+    _write(con, lake, sid, "judgment", " UNION ALL ".join(
+        f"SELECT '{u}' judgment_uid, '{u}' case_uid, '{sid}' source_id, DATE '{on}' entered_on"
+        for u, (_, on, _) in papers.items() if on))  # fmt: skip
+    _write(con, lake, sid, "docket_entry", " UNION ALL ".join(
+        f"SELECT '{u}' case_uid, '{sid}' source_id, DATE '{p[0]}' entry_date, '{p[1]}' AS text"
+        for u, (_, _, p) in papers.items() if p))  # fmt: skip
+    claim_events.build(con, lake, [sid], "ev")
+    got = con.execute("SELECT uid, kind, origin, CAST(event_on AS VARCHAR) FROM ev ORDER BY 1")
+    assert got.fetchall() == [
+        ("kept", "renewed", "docket_entry", "2026-08-01"),
+        ("paid", "released", "docket_entry", "2026-08-01"),
+    ]

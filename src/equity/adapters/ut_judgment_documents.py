@@ -25,7 +25,8 @@ How it is read:
     from the sum of its printed parts is kept with a data_issue (total_not_sum_of_parts).
   - The day entered is the court's stamp, or the day of the zip when there is none.
   - A satisfaction, dismissal, renewal or other order is a docket_entry of its case. The judgment
-    it is about was mostly filed on another day, so no judgment_event is written.
+    it is about was mostly filed on another day, so no judgment_event is written; the matcher
+    joins the two by case number (equity.matching.claim_events.PAPER_EVENTS).
   - A judgment here is not a lien on land: in Utah it becomes one when recorded with the county
     recorder, which these papers do not show. No judgment_lien_filing is written.
   - Scans without text and papers whose caption or amount does not read are counted in a
