@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1789). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1790). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (1789). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 7 | 11 | parcels (3), recorder (1), court (3) | parcels (1), tax (2), other (8) |
 | FL | 67 | 25 | 45 | 11 | recorder (12), sales (4), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 14 | 29 | 0 | parcels (14), sales (2), tax (5), other (8) | — |
+| GA | 159 | 15 | 30 | 0 | parcels (14), sales (2), tax (5), other (9) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 10 | 17 | 3 | parcels (9), sales (2), court (4), tax (2) | court (1), liens (1), business (1) |
 | ID | 44 | 8 | 8 | 1 | parcels (2), recorder (5), court (1) | parcels (1) |
@@ -421,6 +421,7 @@ Cost model as the source rows state it: free (1789). Adapters never log in or pa
 | Gwinnett County | 13135 | Parcels / owners | `ga.gwinnett.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Gwinnett County | 13135 | Tax | `ga.gwinnett.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Gwinnett County | 13135 | Other | `ga.gwinnett.excess_funds` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Hall County | 13139 | Other | `ga.hall.excess_funds` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Lowndes County | 13185 | Parcels / owners | `ga.lowndes.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Richmond County | 13245 | Parcels / owners | `ga.richmond.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Richmond County | 13245 | Tax | `ga.richmond.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |

@@ -328,7 +328,8 @@ rules:
             md.montgomery.excess_proceeds, ny.broome.excess_proceeds,
             pa.carbon.excess_funds, mo.platte.excess_funds, sd.perkins.delinquent_taxes,
             ms.lauderdale.delinquent_garbage_fees, mo.greene.excess_proceeds,
-            ny.franklin.excess_proceeds, wa.island.excess_proceeds]
+            ny.franklin.excess_proceeds, wa.island.excess_proceeds,
+            ga.hall.excess_funds]
     every_hours: 720
     mode: listing
     listing_table: instrument
