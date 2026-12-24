@@ -64,6 +64,12 @@
     }
    },
    "desc": "DEED OF TRUST",
+   "detail": {
+    "fields": {
+     "Amount": "77900.00"
+    },
+    "parties": []
+   },
    "docid": "DOC584S3",
    "number": "1790083",
    "related": null,
@@ -258,6 +264,12 @@
     }
    },
    "desc": "JUDGMENT, ABSTRACT OF",
+   "detail": {
+    "fields": {
+     "Amount": "2357.67"
+    },
+    "parties": []
+   },
    "docid": "DOC584S35",
    "number": "1790113",
    "related": null,

@@ -59,6 +59,10 @@ first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.ut
 # A day is loaded once it is this many days old (names and related documents are indexed
 # after recording; a built day is not re-read).
 index_lag_days: 14
+# The document page prints a mortgage's amount as "Consideration" (read 2026-12-24: 4 of 4
+# sampled in 2025, 0 of 3 in 2018, which load with no amount and a lien_amount_missing issue).
+detail_doc_types: [MORTGAGE]
+detail_amount_fields: [Consideration]
 terms:
   url: https://renocountyks-web.tylerhost.net/web/user/disclaimer
   summary: "Reno County Register of Deeds Self-Service disclaimer (read in full 2026-12-15): Kansas Open Records Act statement: 'By accessing this site, the user makes the following certification pursuant to K.S.A. 45-220(c)(2): the requester does not intend to, and will not: (A) Use any list of names or addresses contained in or derived from the records or information for the purpose of selling or offering for sale any property or service to any person listed or to any person who resides at any address listed; or (B) sell, give or otherwise make available to any person any list of names or addresses ... for the purpose of allowing that person to sell or offer for sale any property or service to any person listed', citing K.S.A. 21-3914; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
@@ -165,8 +169,8 @@ codes:
   "MISCAR": {desc: "MISC ASSN OR REL", doc_type: OTHER, grantors: other, grantees: other}
   "MTG": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "MTGAMEND": {desc: "AMENDMENT TO MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
-  "MTGASG": {desc: "MORTGAGE ASSIGNMENT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
-  "MTGASG2": {desc: "SECOND MORTGAGE ASSIGNMENT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTGASG": {desc: "MORTGAGE ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "MTGASG2": {desc: "SECOND MORTGAGE ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "MTGASGPREL": {desc: "MORTGAGE ASSIGNMENT PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "MTGASGR": {desc: "MORTGAGE ASSIGNMENT RELEASED", doc_type: OTHER, grantors: other, grantees: other}
   "MTGCAP": {desc: "MORTGAGE CAP", doc_type: MORTGAGE, grantors: borrower, grantees: lender}

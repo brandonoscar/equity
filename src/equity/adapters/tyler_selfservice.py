@@ -58,9 +58,11 @@ Two settings a county can add:
 
 - detail_doc_types: the doc types whose own document page is read too (one GET each). Wayne
   NY's clerk docket shows a judgment's or tax lien's creditor and debtor with their addresses,
-  the court, the dates rendered and docketed, and the damages, costs and total. The total is
-  stored as principal_amount, the date rendered as executed_on, and an address goes to the
-  party of the same name; the rest stays in the source record.
+  the court, the dates rendered and docketed, and the damages, costs and total; other counties
+  show a mortgage's loan amount or a deed's price. detail_amount_fields names the labels that
+  hold the amount, in order ("Total" when not given): a lien's amount is stored as
+  principal_amount, a deed's as consideration, the date rendered as executed_on, and an
+  address goes to the party of the same name; the rest stays in the source record.
 - ca_intermediate: a certificate in config/ca_intermediates/ that the site's server leaves out
   of its TLS chain. It only completes the chain: verification still has to reach a trusted
   root (tls_context).
@@ -79,6 +81,7 @@ from collections import defaultdict
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, ClassVar
 from urllib.parse import urlencode
@@ -183,7 +186,17 @@ _DOC_TYPE = re.compile(r'role="heading"[^>]*>\s*Document Type\s*</li>\s*<li[^>]*
 # several values (two creditors, their address lines) are list items, in the same order.
 _FIELD = re.compile(r"<strong\s*>([^<]*?):?\s*</strong>\s*</div>\s*<div[^>]*>(.*?)</div>", re.S)
 _ITEM = re.compile(r"<li\s*>(.*?)</li>", re.S)
-DETAIL_PARTIES = ("Creditor", "Debtor")
+# The parties, as the counties label them: the side each is.
+DETAIL_SIDES = {"Creditor": "Creditor", "Debtor": "Debtor",
+                "Petitioner": "Creditor", "Respondent": "Debtor"}  # fmt: skip
+# Orleans NY lists the parties in tables: a label and a value per cell.
+_TR = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S)
+_CELL = re.compile(
+    r'class="ui-block-a-uneven"\s*>(.*?)</span>\s*<span class="ui-block-b-uneven"\s*>(.*?)</span>',
+    re.S,
+)
+# A mortgage "for one dollar" (or ten) states no loan amount: it is the customary nominal sum.
+NOMINAL = Decimal(10)
 DETAIL_FIELDS = ("County Docketed", "Court Rendered", "Date Rendered", "Date Docketed", "Damages",
                  "Interest", "Costs", "Attorney Fee/Pen", "Total",
                  "Warrant ID/Serial #")  # fmt: skip
@@ -241,6 +254,7 @@ class TylerConfig:
     excluded_desc: frozenset[str]
     row_layout: str = "columns"
     detail_doc_types: frozenset[str] = frozenset()
+    detail_amount_fields: tuple[str, ...] = ("Total",)
     ca_intermediate: Path | None = None
 
     def key(self, desc: str) -> str:
@@ -287,6 +301,7 @@ def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
     detail = frozenset(str(t) for t in d.get("detail_doc_types") or ())
     if detail - set(DOC_TYPES):
         raise ConfigError(f"{path.name}: detail_doc_types has an unknown value: {sorted(detail)}")
+    amounts = tuple(str(x) for x in d.get("detail_amount_fields") or ("Total",))
     ca = d.get("ca_intermediate")
     if ca is not None and not (CA_DIR / str(ca)).is_file():
         raise ConfigError(f"{path.name}: no {ca} in {CA_DIR}")
@@ -346,6 +361,7 @@ def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
         excluded_desc=frozenset(norm_desc(v) for v in excluded.values()),
         row_layout=layout,
         detail_doc_types=detail,
+        detail_amount_fields=amounts,
         ca_intermediate=None if ca is None else CA_DIR / str(ca),
     )
 
@@ -554,7 +570,7 @@ def parse_doc_type(page: str) -> str | None:
     return (_text(m.group(1)) or None) if m else None
 
 
-def parse_detail(page: str) -> dict[str, Any]:
+def parse_detail(page: str, amount_fields: Sequence[str] = ()) -> dict[str, Any]:
     """A judgment's or lien's document page: its labelled fields, and its creditors and debtors
     with their address lines. A party gets an address only when every address label above it
     lists one value per name; a shorter list does not say whose line is missing."""
@@ -563,7 +579,7 @@ def parse_detail(page: str) -> dict[str, Any]:
     for label, body in _FIELD.findall(page):
         name = _text(label)
         values = [v for v in (_text(x) for x in _ITEM.findall(body) or [body]) if v]
-        if name in DETAIL_FIELDS:
+        if name in DETAIL_FIELDS or name in amount_fields:
             if values:
                 fields.setdefault(name, " ".join(values))
         elif re.fullmatch(r"Add\d", name):
@@ -573,12 +589,20 @@ def parse_detail(page: str) -> dict[str, Any]:
             blocks.append((name, values, {}))
     parties = []
     for side, names, lines in blocks:
-        if side not in DETAIL_PARTIES:
+        if side not in DETAIL_SIDES:
             continue
         aligned = all(len(v) == len(names) for v in lines.values())
         for i, name in enumerate(names):
             adr = [lines[k][i] for k in sorted(lines)] if aligned else []
-            parties.append({"side": side, "name": name, "address": adr})
+            parties.append({"side": DETAIL_SIDES[side], "name": name, "address": adr})
+    for row in _TR.findall(page):
+        cells = {_text(k).rstrip(": "): _text(v) for k, v in _CELL.findall(row)}
+        for label, side in DETAIL_SIDES.items():
+            if cells.get(label):
+                last = " ".join(cells.get(k, "") for k in ("City", "State", "Zip")).strip()
+                adr = [cells.get("Address 1", ""), cells.get("Address 2", ""), last]
+                parties.append({"side": side, "name": cells[label], "address": [
+                    x for x in adr if x]})  # fmt: skip
     return {"fields": fields, "parties": parties}
 
 
@@ -783,8 +807,12 @@ class TylerIndexBase(Adapter):
         if accepted.strip() != "true":
             raise SearchRefused(f"{url}: disclaimer accept returned {accepted[:80]!r}")
         form_url = self._url(f"search/{self.cfg.search_id}")
+        date_input = f'name="field_{self.cfg.date_field}_DOT_StartDate"'
         form = self._checked(self.client.get_with(form_url, {}), form_url)
-        if f'name="field_{self.cfg.date_field}_DOT_StartDate"' not in form:
+        if date_input not in form:
+            # Rockwall TX answers the first request without it now and then (2026-12-24).
+            form = self._checked(self.client.get_with(form_url, {}), form_url)
+        if date_input not in form:
             raise SearchRefused(f"{form_url}: no field_{self.cfg.date_field} date field")
         if self.cfg.row_layout == "parties_heading":
             missing = [f for f in NAME_FIELDS.values() if f'name="{f}"' not in form]
@@ -897,7 +925,8 @@ class TylerIndexBase(Adapter):
                 r["related"] = parse_related(page)
             if spec is not None and spec.doc_type in cfg.detail_doc_types and r.get("docid"):
                 url = self._url(f"document/{r['docid']}?search={cfg.search_id}")
-                r["detail"] = parse_detail(self._checked(self.client.get_with(url, {}), url))
+                page = self._checked(self.client.get_with(url, {}), url)
+                r["detail"] = parse_detail(page, cfg.detail_amount_fields)
         if cfg.row_layout == "parties_heading":
             for r in kept:
                 self._resolve_side(day, r)
@@ -1069,9 +1098,15 @@ class TylerIndexBase(Adapter):
         digits = re.sub(r"\D", "", number or "")
         detail = r.get("detail") or {"fields": {}, "parties": []}
         # A page that prints $0.00 states no amount.
-        amount = money(detail["fields"].get("Total")) or None
-        if r.get("detail") is not None and amount is None:
-            yield issue("lien_amount_missing", "instrument", desc=desc)
+        amount = next((m for k in cfg.detail_amount_fields
+                       if (m := money(detail["fields"].get(k))) is not None), None)  # fmt: skip
+        price = spec.doc_type == "DEED"
+        if r.get("detail") is not None and not price:
+            if amount is None:
+                yield issue("lien_amount_missing", "instrument", desc=desc)
+            elif amount <= NOMINAL and spec.doc_type in ("MORTGAGE", "DEED_OF_TRUST"):
+                yield issue("lien_amount_nominal", "instrument", desc=desc, amount=str(amount))
+                amount = None
         rendered = detail_date(detail["fields"].get("Date Rendered"))
         yield ctx.fact(
             "instrument",
@@ -1086,8 +1121,8 @@ class TylerIndexBase(Adapter):
             # Document numbers run in recording order within a county's year prefix.
             recorded_seq=int(digits) if digits and len(digits) <= 18 else None,
             executed_on=us_date(doc_col[0]) if doc_col else rendered,
-            consideration=None,
-            principal_amount=amount,
+            consideration=amount if price else None,
+            principal_amount=None if price else amount,
             max_secured_amount=None,
             maturity_date=None,
             amount_source=None if amount is None else "index",

@@ -38,6 +38,12 @@
     }
    },
    "desc": "DEED OF TRUST",
+   "detail": {
+    "fields": {
+     "Amount": "$4,850,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOC582S27",
    "number": "2500518",
    "related": null,

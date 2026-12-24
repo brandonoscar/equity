@@ -63,7 +63,7 @@ COUNTIES = sorted(c.source_id for c in all_tyler_selfservice_adapters())
 
 # Outside Texas, the counties whose creditor and debtor sides were read off live rows and their
 # document pages (the config says how many).
-SAMPLED_DIRECTIONS = frozenset({"ny.wayne.recorder_index"})
+SAMPLED_DIRECTIONS = frozenset({"ny.orleans.recorder_index", "ny.wayne.recorder_index"})
 
 
 def _col(label: str, values: list[str], count: int | None = None) -> str:
@@ -474,6 +474,12 @@ def test_a_form_without_the_date_field_stops_the_fetch() -> None:
         a.fetch(FetchRequest({"day": "2025-06-02"}))
 
 
+def test_a_form_that_misses_its_date_field_once_is_read_again() -> None:
+    a, _ = _adapter(FakeSite({"/web/search/DOCSEARCH402S1 GET": [
+        (200, "<form></form>"), (200, FORM)]}))  # fmt: skip
+    assert json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)["total"] == 6
+
+
 def test_limit_keeps_n_rows_of_each_type() -> None:
     a, _ = _adapter()
     body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02", "limit": "1"})).content)
@@ -557,6 +563,76 @@ def test_a_short_address_list_is_given_to_nobody_and_a_zero_total_is_no_amount()
     (inst,) = _of(rows, "instrument")
     assert inst["principal_amount"] is None and inst["amount_source"] is None
     assert [r["issue_code"] for r in _of(rows, "data_issue")] == ["lien_amount_missing"]
+
+
+def _cells(**cells: str) -> str:
+    return "<tr >" + "".join(
+        f'<td ><span class="ui-block-a-uneven" >{k.replace("_", " ")}: </span> '
+        f'<span class="ui-block-b-uneven" >{v} </span> </td>' for k, v in cells.items()
+    ) + "</tr>"  # fmt: skip
+
+
+def test_parties_listed_in_tables_are_read_with_their_side() -> None:
+    page = parse_detail(
+        _cells(Petitioner="TESTOWNER BANK", Address_1="1 TEST ST", City="TESTTOWN", State="NY",
+               Zip="14411")
+        + _cells(Respondent="TESTOWNER AA")
+        + _cells(Plaintiff_Attorney="TESTOWNER LAW")
+    )  # fmt: skip
+    assert page["parties"] == [
+        {"side": "Creditor", "name": "TESTOWNER BANK",
+         "address": ["1 TEST ST", "TESTTOWN NY 14411"]},
+        {"side": "Debtor", "name": "TESTOWNER AA", "address": []},
+    ]  # fmt: skip
+
+
+def _priced(sid: str, desc: str, label: str, amount: str) -> list[NormalizedRow]:
+    row = {"docid": "DOC9", "number": "2025000900", "volref": "", "desc": desc,
+           "stamp": "06/10/2025 09:00 AM", "cols": {}, "related": None,
+           "detail": parse_detail(_field(label, amount), (label,))}  # fmt: skip
+    body = {"day": "2025-06-10", "total": 1, "listed": 1, "limited": False, "rows": [row]}
+    a, _ = _adapter(sid=sid)
+    return _rows(a, json.dumps(body).encode())
+
+
+def test_a_loan_is_principal_a_price_is_consideration_and_a_dollar_loan_is_neither() -> None:
+    beaver = "pa.beaver.recorder_index"
+    got = []
+    for desc, amount in (("MORTGAGE", "$50,000.00"), ("DEED", "$197,054.00"), ("DEED", "$1.00"),
+                         ("MORTGAGE", "$1.00"), ("MORTGAGE", "$0.00")):  # fmt: skip
+        rows = _priced(beaver, desc, "Consideration", amount)
+        (i,) = _of(rows, "instrument")
+        codes = {r["issue_code"] for r in _of(rows, "data_issue")} - {"no_parties_indexed"}
+        got.append((str(i["principal_amount"]), str(i["consideration"]), codes))
+    assert got == [
+        ("50000.00", "None", set()),
+        ("None", "197054.00", set()),
+        ("None", "1.00", set()),
+        ("None", "None", {"lien_amount_nominal"}),
+        ("None", "None", {"lien_amount_missing"}),
+    ]
+
+
+@pytest.mark.parametrize(("sid", "label", "desc"), [
+    ("id.bonneville.recorder_index", "Amount", "DEED OF TRUST"),
+    ("ks.reno.recorder_index", "Consideration", "MORTGAGE"),
+    ("nm.rio_arriba.recorder_index", "Loan Amount", "Mortgage"),
+    ("ny.orleans.recorder_index", "Mtg/Consid Amt", "MORTGAGE"),
+    ("pa.cambria.recorder_index", "Consideration", "MORTGAGE"),
+    ("pa.lackawanna.recorder_index", "Consideration", "MORTGAGE"),
+    ("tx.mills.recorder_index", "Amount", "DEED OF TRUST"),
+])  # fmt: skip
+def test_each_county_reads_its_own_amount_label(sid: str, label: str, desc: str) -> None:
+    (i,) = _of(_priced(sid, desc, label, "152000.00"), "instrument")
+    assert str(i["principal_amount"]) == "152000.00"
+
+
+def test_types_that_are_not_new_loans_do_not_load_as_loans() -> None:
+    codes = load_config(CONFIG_DIR / "recorders" / "pa.lackawanna.recorder_index.yaml").by_desc
+    assert codes["DEED OF TRUST"].doc_type == "DEED"
+    codes = load_config(CONFIG_DIR / "recorders" / "ks.reno.recorder_index.yaml").by_desc
+    assert codes["MORTGAGE ASSIGNMENT"].doc_type == "ASSIGNMENT"
+    assert codes["SECOND MORTGAGE ASSIGNMENT"].doc_type == "ASSIGNMENT"
 
 
 def test_detail_dates_and_addresses() -> None:
