@@ -1,0 +1,30 @@
+source_id: pr.ponce.parcels
+state: PR
+# Ponce, Puerto Rico: the municipality's CRIM parcel map with the tax roll joined on (65,185
+# parcels, 58,347 with a roll account; layer edited July 2026): owner, property address and
+# assessed values. No mailing address, sale or roll year is published. Only Ponce's own accounts
+# are read. The property address is one string that ends in the city ('URB X C9 CALLE 2 PONCE PR').
+layer_url: https://services7.arcgis.com/QzuqnWYL9YGM618L/arcgis/rest/services/GEO_PONCE_gdb/FeatureServer/3
+order_by: OBJECTID
+filter: "MUNICIPIO = 'Ponce' AND CATASTRO IS NOT NULL AND CATASTRO <> ' '"
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "113"}
+fields:
+  parcel_id: CATASTRO      # '389-006-316-70-000'
+  owner1: CONTACT
+  situs_line1: {part_of: DIRECCION_, pattern: '^(.*?)(?:[ ,]+PONCE)?(?:[ ,]+PR)?(?:[ ,]+\d{5}(?:-\d{4})?)?\s*$'}
+  situs_city: MUNICIPIO
+  situs_state: {const: PR}
+  land_value: LAND
+  bldg_value: STRUCTURE
+  assessed_value: TOTALVAL
+  tax_year: {as_retrieved: true}
+value_basis: "TOTALVAL = LAND + STRUCTURE + MACHINERY, the CRIM's assessed value. Puerto Rico assesses real property at a fraction of 1957 replacement cost, so it is far below market value; no market value is published in the layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a2729468b751488eb7855d488a20c250
+  summary: "Municipality of Ponce (PR) ArcGIS Online item 'GEO_PONCE', public hosted feature service, free, no login, token or fee. Its license text says the information was created for property tax collection and disclaims accuracy and liability (not suitable for engineering, property transfers or high-precision uses); it sets no limit on use or reuse. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

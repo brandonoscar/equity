@@ -1,0 +1,28 @@
+source_id: va.charles_city.property_sales
+state: VA
+county_fips: "51036"
+# Charles City County VA assessment sales history (3,459 rows on 2026-12-23, 1,333 with a price):
+# date, price, instrument, book/page and buyer. No seller. Instrument '0-0' and book/page '1/1'
+# are the roll's blanks, kept as printed. Mistyped years (before 1900 or after 2026) are left out.
+api: arcgis
+layer_url: https://services5.arcgis.com/7ELQsoO4nWXrJNri/arcgis/rest/services/Parcels_with_Sales_Valuation_and_Reports/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, Acct_Num, Sale_Date, Sale_Price, Instrument, Instrument_Book_Page, Grantee]
+single_partition: true
+date_field: Sale_Date
+date_format: {Sale_Date: mdy}
+rewrite:
+  Sale_Date: {pattern: '^(?!19\d\d|20[01]\d|202[0-6]).*$', replace: ''}
+uid: [Acct_Num, Sale_Date, Instrument, Instrument_Book_Page]
+doc_type: DEED
+doc_type_raw: Charles City County VA assessment sales history
+consideration: Sale_Price
+parties:
+  - {role: grantee, name: Grantee}
+parcel: {kind: pin, field: Acct_Num, county_fips: "51036", evidence: [Instrument, Instrument_Book_Page]}   # = va.charles_city.parcels Acct_Num
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8ce4cc615c9c4569a60c9625342d6a70
+  summary: "Charles City County VA ArcGIS Online item 'Parcels with Sales Valuation and Reports', published in the county organization by its GIS contractor (Axim), public hosted feature service, free, no login or fee; license, access and description text are empty. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

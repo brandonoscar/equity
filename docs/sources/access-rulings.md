@@ -65,7 +65,9 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   another gate applies: robots.txt disallows the search (Barbour, Calhoun, McDowell, Morgan,
   Upshur, Wyoming WV); login (Hampshire, Kanawha, Mercer, Raleigh WV); paid subscription
   (Berkeley WV); no recording-date search offered (Monroe, Wetzel WV, and Harrison and
-  Monongalia WV behind a reCAPTCHA slider); Cloudflare (Gallia OH).
+  Monongalia WV behind a reCAPTCHA slider). Gallia OH was held here for Cloudflare; rechecked
+  2026-12-24 it serves no challenge (robots.txt 404), so it is built under the "serves no
+  challenge" ruling above and stops if one appears.
 - **Judgment liens in Ohio and West Virginia.** The IDX indexes carry judgment types
   (WV: JUDGMENT, JUDGEMENT, JUDGMENT NO FEE, STATE JUDGEMENTS, JUDG/LN, ABSTRACT OF EXECUTION,
   EXECUTION, EXECUTION LIEN, IRS JUDGMNT, JUDGEMENT ORDER; Meigs OH: JUDGMENT, JUDGE ENTRY,

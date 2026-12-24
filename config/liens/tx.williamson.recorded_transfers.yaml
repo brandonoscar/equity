@@ -1,0 +1,91 @@
+source_id: tx.williamson.recorded_transfers
+state: TX
+county_fips: "48491"   # Williamson County
+# Williamson Central Appraisal District "Sale - Preliminary" (data.wcad.org 8p3y-6p23, 1,052,798
+# rows on 2026-12-23, refreshed nightly): one row per property and ownership transfer. Loaded are
+# the 640,327 rows that print both the county clerk's document number and its recording date:
+# 521,569 recorded documents, nearly all from October 2003 on, 280,604 of them since 2016-12-11.
+# The rest are left out: conversion rows from the district's old system and rows with only a
+# volume and page or only a deed date (no recording date to give).
+# A document over several properties is one instrument with one instrument_parcel row each
+# (23,674 documents). instrument_number is the clerk's number as printed, the same number
+# tx.williamson.recorder_index gives, which has the parties and no parcel; this table has the
+# parcels and no names, no price (Texas is a non-disclosure state) and no mortgages.
+# doc_type_raw is the district's instrument code. The codes are read with the names the
+# district's own "Recent Sales" table (wdp6-f3zg, instrumenttypedesc) prints for the same
+# transfers; a code it never names, and a will, probate, divorce decree, name change or title
+# paper, is OTHER. VL codes are deeds that keep a vendor's lien for the purchase loan.
+# TODO(Brandon): confirm the map.
+portal: https://data.wcad.org
+dataset: 8p3y-6p23
+order_by: [instrumentnumber, propertyid, ownershiptransferid, ":id"]
+select: [propertyid, ownershiptransferid, instrumentnumber, instrumenttypecode, recordeddate,
+         deeddate, transferchangereasoncode, transfervaliditycode, saletypecode, causenumber]
+where: "instrumentnumber is not null and recordeddate is not null and propertyid is not null"
+date_field: recordeddate
+# the whole table at once: 238 documents print two recording dates, some in different years, and
+# a year window would store such a document twice
+single_partition: true
+uid: instrumentnumber
+doc_type:
+  field: instrumenttypecode
+  map:
+    SWD: DEED       # Special Warranty Deed
+    GWD: DEED       # General Warranty Deed
+    WD: DEED        # Warranty Deed
+    GWDVL: DEED     # General Warranty Deed With Vendors Lien
+    SWDVL: DEED     # Special Warranty Deed Vendors Lien
+    WDVL: DEED      # Warranty Deed Vendors Lien
+    SWDWVL: DEED    # Special Warranty Deed with Vendors Lien
+    DWL: DEED       # Deed With Vendors Lien
+    STD: DEED       # Substitute Trustee Deed (foreclosure)
+    TD: DEED        # Trustee Deed
+    D: DEED         # Deed
+    CASHSWD: DEED   # Cash Special Warranty Deed
+    CASHGWD: DEED   # Cash General Warranty Deed
+    CASHWD: DEED    # Cash Warranty Deed
+    CASHD: DEED     # Cash Deed
+    QCD: DEED       # Quitclaim Deed
+    DWW: DEED       # Deed Without Warranty
+    GD: DEED        # Gift Deed
+    EXD: DEED       # Executors Deed
+    DISTD: DEED     # Distribution Deed
+    PD: DEED        # Partition Deed
+    OD: DEED        # Owelty Deed
+    DILF: DEED      # Deed In Lieu Of Foreclosure
+    CONSD: DEED     # Constables Deed
+    SD: DEED        # Sheriffs Deed
+    TXD: DEED       # Tax Deed
+    AWD: DEED       # Assumption Warranty Deed
+    AD: DEED        # Assumption Deed
+    ASWD: DEED      # Assumption Special Warranty Deed
+    AWDVL: DEED     # Assumption WDVL
+    AGWD: DEED      # Assumption GWD
+    CD: DEED        # Correction Deed
+    CWD: DEED       # Correction Warranty Deed
+    CSWD: DEED      # Correction SWD
+    CGWD: DEED      # Correction GWD
+    CWDVL: DEED     # Correction WDVL
+    CSWDVL: DEED    # Correction SWDVL
+    CGWDVL: DEED    # Correction GWDVL
+    EWD: DEED       # Exchange Warranty Deed
+    DED: DEED       # Dedication Deed
+    CORPD: DEED     # Corporation Deed
+    TOD: TRANSFER_ON_DEATH_DEED
+    AH: AFFIDAVIT          # Affidavit Of Heirship
+    AFF: AFFIDAVIT
+    AFFIDAVIT: AFFIDAVIT
+    CFD: LAND_CONTRACT     # Contract For Deed
+    CS: LAND_CONTRACT      # Contract Of Sale
+    DD: COURT_ORDER        # Divorce Decree
+  default: OTHER
+doc_type_raw: {field: instrumenttypecode}
+facts: {sale_validity: transfervaliditycode}
+parties: []   # no names in the table
+parcel: {kind: pin, field: propertyid, county_fips: "48491"}   # = tx.williamson.parcels parcel_id
+terms:
+  url: https://data.wcad.org/d/8p3y-6p23
+  summary: "Williamson Central Appraisal District open data (data.wcad.org, Socrata), free, no login; no license set on the dataset. robots.txt allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

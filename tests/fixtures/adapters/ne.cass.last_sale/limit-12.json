@@ -1,0 +1,102 @@
+{
+ "layer": "https://services3.arcgis.com/oIhWXTph9P1clNT3/arcgis/rest/services/Tax_Parcels_(Cass_County)/FeatureServer/0",
+ "rows": [
+  {
+   "DeedBook": null,
+   "DeedPage": null,
+   "OBJECTID": 3,
+   "PID": "130000027",
+   "SaleAmount": 0,
+   "SaleDate": null
+  },
+  {
+   "DeedBook": null,
+   "DeedPage": null,
+   "OBJECTID": 4,
+   "PID": "130000035",
+   "SaleAmount": 0,
+   "SaleDate": null
+  },
+  {
+   "DeedBook": "190",
+   "DeedPage": "118",
+   "OBJECTID": 233,
+   "PID": "130002968",
+   "SaleAmount": 2311,
+   "SaleDate": 1210136400000
+  },
+  {
+   "DeedBook": "184",
+   "DeedPage": "452",
+   "OBJECTID": 234,
+   "PID": "130002976",
+   "SaleAmount": 2507,
+   "SaleDate": 1129266000000
+  },
+  {
+   "DeedBook": null,
+   "DeedPage": null,
+   "OBJECTID": 236,
+   "PID": "130002992",
+   "SaleAmount": 0,
+   "SaleDate": null
+  },
+  {
+   "DeedBook": "182",
+   "DeedPage": "256",
+   "OBJECTID": 1894,
+   "PID": "130022624",
+   "SaleAmount": 74000,
+   "SaleDate": 1101103200000
+  },
+  {
+   "DeedBook": null,
+   "DeedPage": null,
+   "OBJECTID": 1895,
+   "PID": "130022632",
+   "SaleAmount": 0,
+   "SaleDate": null
+  },
+  {
+   "DeedBook": "2021",
+   "DeedPage": "2214",
+   "OBJECTID": 1896,
+   "PID": "130022659",
+   "SaleAmount": 1832942,
+   "SaleDate": 1616562000000
+  },
+  {
+   "DeedBook": "2024",
+   "DeedPage": "0805",
+   "OBJECTID": 1897,
+   "PID": "130022667",
+   "SaleAmount": 265500,
+   "SaleDate": 1710133200000
+  },
+  {
+   "DeedBook": "2020",
+   "DeedPage": "7704",
+   "OBJECTID": 1898,
+   "PID": "130022675",
+   "SaleAmount": 185000,
+   "SaleDate": 1609308000000
+  },
+  {
+   "DeedBook": "2023",
+   "DeedPage": "2133",
+   "OBJECTID": 1899,
+   "PID": "130022683",
+   "SaleAmount": 0,
+   "SaleDate": 1684126800000
+  },
+  {
+   "DeedBook": "188",
+   "DeedPage": "489",
+   "OBJECTID": 1901,
+   "PID": "130022705",
+   "SaleAmount": 170000,
+   "SaleDate": 1188882000000
+  }
+ ],
+ "where": "1=1"
+}

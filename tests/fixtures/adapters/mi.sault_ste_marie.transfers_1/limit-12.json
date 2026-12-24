@@ -1,0 +1,126 @@
+{
+ "layer": "https://services3.arcgis.com/IjGOQocTRPiKhCCK/arcgis/rest/services/ParcelsWebService_4326_view/FeatureServer/78",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PIN": "17-051-065-013-00",
+   "Sale1Grantee": "TESTOWNER 0B280E",
+   "Sale1Grantor": "TESTOWNER 6FAE21",
+   "Sale1Inst": "QC",
+   "Sale1Price": 0,
+   "Sale1Terms": "18-LIFE ESTATE 1413/244",
+   "Sales1Date": "8/2/2024"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "17-051-064-029-00",
+   "Sale1Grantee": "TESTOWNER 240FBA",
+   "Sale1Grantor": "TESTOWNER 348961",
+   "Sale1Inst": "WD",
+   "Sale1Price": 42000,
+   "Sale1Terms": "03-ARM'S LENGTH 1068/255",
+   "Sales1Date": "4/20/2009"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "17-051-064-021-00",
+   "Sale1Grantee": null,
+   "Sale1Grantor": null,
+   "Sale1Inst": "WD",
+   "Sale1Price": 10000,
+   "Sale1Terms": "03-ARM'S LENGTH 695:715",
+   "Sales1Date": "3/1/1997"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "17-051-064-021-50",
+   "Sale1Grantee": null,
+   "Sale1Grantor": null,
+   "Sale1Inst": "WD",
+   "Sale1Price": 15000,
+   "Sale1Terms": "03-ARM'S LENGTH 697:534",
+   "Sales1Date": "3/1/1997"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "17-051-064-033-10",
+   "Sale1Grantee": "TESTOWNER 5B7B06 INC",
+   "Sale1Grantor": "TESTOWNER 086A45",
+   "Sale1Inst": "WD",
+   "Sale1Price": 575000,
+   "Sale1Terms": "03-ARM'S LENGTH 1397/1312",
+   "Sales1Date": "10/30/2023"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "17-051-577-015-00",
+   "Sale1Grantee": "TESTOWNER AC000E",
+   "Sale1Grantor": "TESTOWNER A1572D",
+   "Sale1Inst": "QC",
+   "Sale1Price": 0,
+   "Sale1Terms": "21-NOT USED/OTHER 1371/1158",
+   "Sales1Date": "7/8/2022"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "17-051-048-040-40",
+   "Sale1Grantee": "TESTOWNER 663C71 LLC",
+   "Sale1Grantor": "TESTOWNER BC8C96 LLC",
+   "Sale1Inst": "WD",
+   "Sale1Price": 215000,
+   "Sale1Terms": "03-ARM'S LENGTH 1110/1048",
+   "Sales1Date": "5/16/2011"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "17-051-577-018-00",
+   "Sale1Grantee": "TESTOWNER FAB646",
+   "Sale1Grantor": "TESTOWNER 2129CF",
+   "Sale1Inst": "WD",
+   "Sale1Price": 0,
+   "Sale1Terms": "20-MULTI PARCEL SALE REF 1328/448",
+   "Sales1Date": "9/4/2020"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "17-051-577-026-00",
+   "Sale1Grantee": "TESTOWNER 28C71A",
+   "Sale1Grantor": "TESTOWNER 6968F3",
+   "Sale1Inst": "WD",
+   "Sale1Price": 98000,
+   "Sale1Terms": "03-ARM'S LENGTH 1310/158",
+   "Sales1Date": "10/8/2019"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "17-051-745-001-00",
+   "Sale1Grantee": "TESTOWNER 78DA6D",
+   "Sale1Grantor": "TESTOWNER 2F4060",
+   "Sale1Inst": "WD",
+   "Sale1Price": 624000,
+   "Sale1Terms": "03-ARM'S LENGTH 1331/1041",
+   "Sales1Date": "10/19/2020"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "17-051-067-014-00",
+   "Sale1Grantee": "TESTOWNER 807BFA",
+   "Sale1Grantor": "TESTOWNER 7D2F0A",
+   "Sale1Inst": "QC",
+   "Sale1Price": 0,
+   "Sale1Terms": "21-NOT USED/OTHER 1211/851",
+   "Sales1Date": "7/24/2015"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "17-051-577-008-00",
+   "Sale1Grantee": "TESTOWNER FAB646",
+   "Sale1Grantor": "TESTOWNER 2129CF",
+   "Sale1Inst": "WD",
+   "Sale1Price": 156000,
+   "Sale1Terms": "19-MULTI PARCEL ARM'S LENGTH 1328/448",
+   "Sales1Date": "9/4/2020"
+  }
+ ],
+ "where": "(PIN <> '' AND Sales1Date <> '')"
+}

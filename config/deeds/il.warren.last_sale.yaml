@@ -1,0 +1,25 @@
+source_id: il.warren.last_sale
+state: IL
+county_fips: "17187"
+# Warren County IL (Monmouth) parcel layer, tax year 2023 copy: each parcel's latest sale with
+# the recorder's document number and the net consideration (7,276 rows dated 1973-12-17 to
+# 2023-12-20, 5,067 with a price on 2026-12-23). 0 = no price printed.
+api: arcgis
+layer_url: https://services9.arcgis.com/RIfeUk3WiZQO2Wv1/arcgis/rest/services/parcels/FeatureServer/0
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, ParcelNumber, DocumentNumber, SaleDate, NetConsideration]
+date_field: SaleDate
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [ParcelNumber, SaleDate, DocumentNumber]
+doc_type: DEED
+doc_type_raw: Warren County IL latest sale
+consideration: NetConsideration
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "17187", evidence: [DocumentNumber]}   # = il.warren.parcels parcel_id
+terms:
+  url: https://services9.arcgis.com/RIfeUk3WiZQO2Wv1/arcgis/rest/services/parcels/FeatureServer
+  summary: "Warren County IL assessment office ArcGIS Online item 'parcels' (owner WARRENCOCCAOIL), public hosted feature service, free, no login, token or fee; licenseInfo and accessInformation empty. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

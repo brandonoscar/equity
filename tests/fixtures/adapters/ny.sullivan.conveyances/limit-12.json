@@ -1,0 +1,150 @@
+{
+ "layer": "https://gis.sullivanny.us/arcgis/rest/services/Parcels/MapServer/6",
+ "rows": [
+  {
+   "Comments": null,
+   "Date_Recorded": 1200459600000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3437",
+   "OBJECTID": 1,
+   "Owner_1": "TESTOWNER 1792DC",
+   "Owner_2": "TESTOWNER 81B7CC",
+   "Page": "61",
+   "SBL": "22.-1-48",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200459600000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3437",
+   "OBJECTID": 2,
+   "Owner_1": "TESTOWNER F843C7",
+   "Owner_2": null,
+   "Page": "400",
+   "SBL": "5.-1-14",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200459600000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3437",
+   "OBJECTID": 3,
+   "Owner_1": "TESTOWNER F843C7",
+   "Owner_2": null,
+   "Page": "400",
+   "SBL": "5.-1-15",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200546000000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3434",
+   "OBJECTID": 4,
+   "Owner_1": "TESTOWNER 535636",
+   "Owner_2": "TESTOWNER A3656C",
+   "Page": "521",
+   "SBL": "13.-1-6.1",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200546000000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3433",
+   "OBJECTID": 8,
+   "Owner_1": "TESTOWNER 948A5B",
+   "Owner_2": "TESTOWNER C3CA12",
+   "Page": "367",
+   "SBL": "45.-10-1.1",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200546000000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3433",
+   "OBJECTID": 9,
+   "Owner_1": "TESTOWNER 948A5B",
+   "Owner_2": "TESTOWNER C3CA12",
+   "Page": "367",
+   "SBL": "45.-10-1.2",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200546000000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3433",
+   "OBJECTID": 10,
+   "Owner_1": "TESTOWNER 948A5B",
+   "Owner_2": "TESTOWNER C3CA12",
+   "Page": "367",
+   "SBL": "45.-10-1.3",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200546000000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3378",
+   "OBJECTID": 11,
+   "Owner_1": "TESTOWNER 3A9C22",
+   "Owner_2": "TESTOWNER 90318D",
+   "Page": "530",
+   "SBL": "49.-14-5",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1200546000000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3213",
+   "OBJECTID": 12,
+   "Owner_1": "TESTOWNER A325E1",
+   "Owner_2": null,
+   "Page": "220",
+   "SBL": "7.-1-26",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1201064400000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3439",
+   "OBJECTID": 13,
+   "Owner_1": "TESTOWNER 8A4BFB",
+   "Owner_2": "TESTOWNER 5448EC",
+   "Page": "403",
+   "SBL": "47.-24-14",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1201064400000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3439",
+   "OBJECTID": 14,
+   "Owner_1": "TESTOWNER 6E127A",
+   "Owner_2": "TESTOWNER 55CD06",
+   "Page": "149",
+   "SBL": "50.-20-17",
+   "SWIScode": 482000
+  },
+  {
+   "Comments": null,
+   "Date_Recorded": 1201064400000,
+   "INSTRUMENT_NO_": null,
+   "Liber": "3439",
+   "OBJECTID": 15,
+   "Owner_1": "TESTOWNER 6E127A",
+   "Owner_2": "TESTOWNER 55CD06",
+   "Page": "149",
+   "SBL": "50.-20-18",
+   "SWIScode": 482000
+  }
+ ],
+ "where": "((INSTRUMENT_NO_ IS NOT NULL OR Liber IS NOT NULL) AND (Comments IS NULL OR (Comments NOT LIKE '%eference only%' AND Comments NOT LIKE '%eference Only%' AND Comments NOT LIKE '%asement%' AND Comments NOT LIKE '%ot a conveyance%' AND Comments NOT LIKE '%o conveyance%')))"
+}

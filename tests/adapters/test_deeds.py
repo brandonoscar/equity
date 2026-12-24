@@ -16,10 +16,12 @@ from equity.adapters.deeds import (
     deed_adapter_for,
     load_deed_config,
     mdy_date,
+    parts_date,
     text_date,
     ymd_date,
 )
 from equity.adapters.liens import LienConfigError
+from equity.config import CONFIG_DIR
 
 from ..test_adapter_contract import check_contract
 
@@ -66,6 +68,11 @@ def test_read_whole_text_dates() -> None:
     assert text_date("22-DEC-1999", "dd-mon-yyyy") == text_date("22-Dec-1999", "dd-mon-yyyy")
     assert text_date("6-AUG-2025", "dd-mon-yyyy") == "2025-08-06"
     assert text_date("31-FEB-2025", "dd-mon-yyyy") is None
+    # A two-digit year is never a day still to come (Onslow County NC's SALEDATE).
+    assert text_date("31-MAY-07", "dd-mon-yy") == "2007-05-31"
+    assert text_date("30-Nov-88", "dd-mon-yy") == "1988-11-30"
+    assert text_date("31-FEB-07", "dd-mon-yy") is None and text_date("", "dd-mon-yy") is None
+    assert text_date("31-MAY-2007", "dd-mon-yy") is None
     assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
     assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
     assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None
@@ -81,6 +88,43 @@ def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
     assert inst["recorded_on"] == date(2023, 5, 22)
 
 
+def test_dates_split_over_number_columns(tmp_path: Path) -> None:
+    parts = {"century": "cc", "year": "yy", "month": "mm", "day": "dd"}
+
+    def on(cc: Any, yy: Any, mm: Any, dd: Any) -> str | None:
+        return parts_date({"cc": cc, "yy": yy, "mm": mm, "dd": dd}, parts)
+
+    assert on(19, 83, 7, 1) == "1983-07-01" and on(20, 5, 3, 2) == "2005-03-02"
+    assert on("20", "18", "05", "7.0") == "2018-05-07"
+    assert on(20, 23, 2, 30) is None and on(20, 23, 0, 1) is None  # no such day or month
+    assert on(None, 23, 2, 3) is None and on(20, " ", 2, 3) is None and on(20, 2023, 2, 3) is None
+    whole = {"year": "yy", "month": "mm", "day": "dd"}
+    assert parts_date({"yy": 2022, "mm": 4, "dd": 11}, whole) == "2022-04-11"
+    assert parts_date({"yy": 0, "mm": 0, "dd": 0}, whole) is None
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={}, date_field="sold", date_parts={"sold": parts},
+        partition="oid")))  # fmt: skip
+    rows = [{"doc": "D1", "cc": 19, "yy": 83, "mm": 7, "dd": 1, "span": "78625010932"},
+            {"doc": "D2", "cc": 0, "yy": 0, "mm": 0, "dd": 0, "span": "78625010932"}]  # fmt: skip
+    (inst,) = [r for t, r in _facts(cls, rows) if t == "instrument"]  # D2 has no date
+    assert inst["recorded_on"] == date(1983, 7, 1)
+
+
+def test_first_filled_date_and_rewrites_in_order(tmp_path: Path) -> None:
+    pad = [{"pattern": r"^(\d+)-([A-Z])$", "replace": r"000\1\2"},
+           {"pattern": r"^\d*(\d{4}[A-Z])$", "replace": r"\1"}]  # fmt: skip
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={}, date_field="day", first_of={"day": ["sold", "rec"]},
+        partition="oid", rewrite={"span": pad})))  # fmt: skip
+    rows = [{"doc": "D1", "sold": None, "rec": "2019-05-06", "span": "618-H"},
+            {"doc": "D2", "sold": "2001-02-03", "rec": "2019-05-06", "span": "1210-K"},
+            {"doc": "D3", "sold": " ", "rec": None, "span": "no lot"}]  # fmt: skip
+    facts = _facts(cls, rows)
+    days = [r["recorded_on"] for t, r in facts if t == "instrument"]
+    assert days == [date(2019, 5, 6), date(2001, 2, 3)]  # D3 has no date
+    assert [cls()._derive(r)["span"] for r in rows] == ["0618H", "1210K", "no lot"]
+
+
 @pytest.mark.parametrize(
     ("over", "message"),
     [
@@ -88,6 +132,16 @@ def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
         ({"date_format": {"rec": "mdy"}, "partition": "month"}, "mdy date windows"),
         ({"date_format": {"rec": "mmddyyyy"}}, "read the source whole"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
+        (
+            {"rewrite": {"span": [{"pattern": "x", "replace": "y"}, {"pattern": "x"}]}},
+            "pattern and replace",
+        ),
+        ({"first_of": {"sold": ["a"]}}, "two or more fields"),
+        ({"date_parts": {"sold": {"year": "yy", "month": "mm"}}}, "year, month and day"),
+        (
+            {"date_parts": {"sold": {"year": "yy", "month": "mm", "day": "dd"}}},
+            "read the source whole",
+        ),
     ],
 )
 def test_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
@@ -240,3 +294,32 @@ def test_a_row_with_several_sales_is_one_deed_per_sale(tmp_path: Path) -> None:
             load_deed_config(_cfg(tmp_path, **{**over, "sales_per_row": bad}))
     with pytest.raises(LienConfigError, match="read the source whole"):
         load_deed_config(_cfg(tmp_path, **{**over, "partition": "year"}))
+
+
+def test_santa_cruz_reads_priced_records_as_deeds_and_drops_placeholder_dates() -> None:
+    cls = deed_adapter_for(load_deed_config(
+        CONFIG_DIR / "deeds" / "az.santa_cruz.property_sales.yaml"))  # fmt: skip
+    base = {"OBJECTID_1": 1, "PARCELNO": "10134002A"}
+    rows = [
+        {**base, "RECEPTIONNO": "20110000001", "SALEDATE": "2011-09-01", "SALEPRICE": 54900},
+        {**base, "RECEPTIONNO": "20120000002", "SALEDATE": "2012-03-27", "SALEPRICE": 0},
+        {**base, "RECEPTIONNO": "20080000003", "SALEDATE": "1800-01-01", "SALEPRICE": 0},
+        {**base, "RECEPTIONNO": "20080000004", "SALEDATE": "8200-01-12", "SALEPRICE": 5},
+    ]
+    facts = _facts(cls, rows)
+    got = [(r["recorded_on"], r["doc_type"], r["consideration"]) for t, r in facts
+           if t == "instrument"]  # fmt: skip
+    assert sorted(got, key=lambda g: g[0]) == [
+        (date(2011, 9, 1), "DEED", 54900), (date(2012, 3, 27), "OTHER", None)]  # fmt: skip
+    assert {r["parcel_uid"] for t, r in facts if t == "instrument_parcel"} == {"04023-10134002A"}
+
+
+def test_cleveland_blanks_the_placeholder_seller() -> None:
+    cls = deed_adapter_for(load_deed_config(CONFIG_DIR / "deeds" / "ok.cleveland.last_sale.yaml"))
+    row = {"OBJECTID": 1, "UserAccount": "R0000001", "SaleDate": 1651536000000,
+           "SalePrice": 1000, "InstrumentType": "DAF - Death Affida", "Grantor": "SELLER ",
+           "Grantee": "TESTOWNER B", "LegalReference": "1-2"}  # fmt: skip
+    facts = _facts(cls, [row, {**row, "UserAccount": "R0000002", "Grantor": "TESTOWNER SELLER"}])
+    assert sorted({r["raw_name"] for t, r in facts if t == "party"}) == [
+        "TESTOWNER B", "TESTOWNER SELLER"]  # fmt: skip
+    assert {r["doc_type"] for t, r in facts if t == "instrument"} == {"AFFIDAVIT"}

@@ -36,6 +36,8 @@ Config keys:
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
+  difference_fields   {name: [field, field]}: a derived field, the first amount less the second
+                      (billed less paid); blank when either is not an amount
   pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
                       (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
                       the two can split text into runs differently, so a source switches only
@@ -113,6 +115,7 @@ Config keys:
                       fetch (a list of past sales); a M/D/YYYY date in the same field (a list
                       that prints four-digit years on its newer rows) is read as printed
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
+  number_dates        fields holding a YYYYMMDD number (20211130), turned into ISO dates
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
                       (tax_year >= 2025 AND tax_year < 2026), not dates
@@ -247,7 +250,12 @@ Config keys:
                                address: {line1: field|[fields], city | city_const, state |
                                state_const, zip}, when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
-                               list with one row per party and a party-type column)}
+                               list with one row per party and a party-type column),
+                               role_by_type (optional {DOC_TYPE: role}: the party's role on
+                               those doc types, `role` on every other: a whole recorder
+                               index's first side is the borrower on a deed of trust and
+                               the debtor on a lien), comma_list (true: names separated by
+                               ',', a comma inside a name written '\\,': 'DOE\\, JANE,ROE\\, JOHN')}
   parcel              {kind: nyc_bbl, borough, block, lot} | {kind: nyc_bbl10, field, strip
                          (optional characters removed first, e.g. '-': '1-01553-0104')}
                       | {kind: pin, field (or a list of fields, one lot each), county_fips
@@ -262,7 +270,9 @@ Config keys:
                          e.g. a list that prints '6835-96-8778.000' for the layer's '.00'),
                          match (optional regex: after strip and zfill, an id that does not
                          match it whole names no lot, e.g. a field that mixes the roll's
-                         property ids with another numbering)}
+                         property ids with another numbering), evidence (optional fields
+                         kept in the link's evidence, e.g. how the county itself matched the
+                         document to the lot)}
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
@@ -583,7 +593,8 @@ def _check_amendments(path: Path, spec: Any) -> None:
 # instrument_fact.value_num: dollars, a sale's parcel count, a permit's square feet and units
 FACT_NUMBER = frozenset({"penalty_imposed", "paid_amount", "outstanding_mortgage",
                          "parcels_in_sale", "square_feet", "dwelling_units", "units_added",
-                         "units_removed", "lots_proposed", "units_proposed"})  # fmt: skip
+                         "units_removed", "lots_proposed", "units_proposed",
+                         "sale_mortgage", "down_payment"})  # fmt: skip
 FACT_DATE = frozenset({"case_status_on", "case_approved_on", "hearing_on"})
 
 
@@ -624,7 +635,9 @@ def _date(value: Any) -> date | None:
         v = int(value)
         if 1800 <= v <= 2200:
             return date(v, 1, 1)
-        if abs(v) > 10**11:  # epoch milliseconds; negative before 1970 (deeds back to 1880)
+        # Epoch milliseconds, negative before 1970 (deeds back to 1880). Under a day of them is no
+        # date: a YYYYMMDD number, an Excel serial day or a 0 that stands for none.
+        if abs(v) >= 86_400_000:
             try:
                 return (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(milliseconds=v)).date()
             except (OverflowError, OSError, ValueError):
@@ -1964,7 +1977,8 @@ class LienAdapter(Adapter):
             for parcel_uid, _county in lots:
                 yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=parcel_uid,
                                method="index_parcel_id",
-                               evidence={"source_fields": cfg["parcel"]})  # fmt: skip
+                               evidence={"source_fields": cfg["parcel"],
+                                         **self._link_evidence(rows, parcel_uid)})  # fmt: skip
             yield from self._facts(ctx, uid, rows)
             if cfg.get("tax_sale_events"):
                 read_on = fetched.retrieved_at.date()
@@ -2016,6 +2030,16 @@ class LienAdapter(Adapter):
                                method="index_xref")  # fmt: skip
         for number in sorted(amended):
             yield from self._amendment(fetched, number, amended[number])
+
+    def _link_evidence(
+        self, rows: list[Mapping[str, Any]], parcel_uid: str | None
+    ) -> dict[str, Any]:
+        """Config parcel.evidence: those fields of the first row that names the lot."""
+        fields = (self.config.get("parcel") or {}).get("evidence")
+        if not fields:
+            return {}
+        row = next(r for r in rows if any(p == parcel_uid for p, _c in self._parcels(r)))
+        return {"row": {f: _text(row.get(f)) for f in fields if _text(row.get(f))}}
 
     def _forced_sale(
         self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]], lot: str | None
@@ -2160,12 +2184,18 @@ class LienAdapter(Adapter):
                 parts = [p for p in (_text(row.get(f)) for f in spec["fields"]) if p]
                 full = len(parts) == len(spec["fields"])
                 row[name] = str(spec.get("sep", "")).join(parts) if full else None
+        for name, (total, less) in (self.config.get("difference_fields") or {}).items():
+            a, b = _amount(row.get(total)), _amount(row.get(less))
+            row = {**row, name: None if a is None or b is None else str(a - b)}
         years = self.config.get("year_dates") or ()
         if years:
             row = dict(row)
             for f in years:
                 y = str(row.get(f) or "").strip()[:4]
                 row[f] = f"{y}-01-01" if y.isdigit() and len(y) == 4 else None
+        for f in self.config.get("number_dates") or ():
+            n = str(row.get(f) or "").strip()
+            row = {**row, f: f"{n[:4]}-{n[4:6]}-{n[6:]}" if n.isdigit() and len(n) == 8 else None}
         field = self.config.get("caption_field")
         if not field:
             return row
@@ -2219,6 +2249,9 @@ class LienAdapter(Adapter):
                     spec if isinstance(spec, list) else [spec or ""])) if s]  # fmt: skip
                 splitter = "|".join(re.escape(s) for s in seps)
                 names = [n.strip() for n in re.split(splitter, raw)] if raw and seps else [raw]
+                if p.get("comma_list") and raw:  # 'DOE\\, JANE,ROE\\, JOHN'
+                    names = [" ".join(n.replace("\\,", ",").split())
+                             for n in re.split(r"(?<!\\),", raw)]  # fmt: skip
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
                 cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
@@ -2240,7 +2273,8 @@ class LienAdapter(Adapter):
                     zip5 = zip5 or csz["zip"]
                 addr = normalized_address(_join(row, a.get("line1")), city, state,
                                           zip5) if a else None  # fmt: skip
-                by_name = found.setdefault(p["role"], {})
+                role = (p.get("role_by_type") or {}).get(self._doc_type(row), p["role"])
+                by_name = found.setdefault(role, {})
                 for name in names:
                     if not name or name.upper() in skip:
                         continue

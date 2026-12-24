@@ -1,0 +1,36 @@
+source_id: va.newport_news.delinquent_taxes
+state: VA
+county_fips: "51700"
+# City of Newport News VA delinquent real estate tax list (the city's map server,
+# Operational/DelinquentPropertyTax, layer 1 vacant lots and layer 2 improved lots; 354 + 1,041
+# rows on 2026-12-23): one row per parcel with the owner, the past-due amount with penalty and
+# interest (PAST_DUE_AMOUNT) and the property address. Delinquent real estate taxes are a lien
+# on the parcel (Va. Code 58.1-3340), senior to other liens. No owner mailing address.
+# The amounts come to $14,108,860.20. A current list with no date of its own: dated on the day it is read.
+# PARCELID is va.newport_news_city.parcels PARCELID (checked 301020445). Debt kind: tax_delinquency.
+api: arcgis
+layer_urls:
+  - https://maps.nnva.gov/gis/rest/services/Operational/DelinquentPropertyTax/MapServer/1
+  - https://maps.nnva.gov/gis/rest/services/Operational/DelinquentPropertyTax/MapServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, OWN1, PAST_DUE_AMOUNT, PAST_DUE_TAX_ONLY, SITEADDRESS]
+where: "PAST_DUE_AMOUNT IS NOT NULL"
+listed_on: listed_on
+date_field: listed_on
+single_partition: true
+uid: PARCELID
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Newport News delinquent real estate tax
+amount: PAST_DUE_AMOUNT
+property_address: {line1: SITEADDRESS, city_const: NEWPORT NEWS, state_const: VA}
+parties:
+  - {role: debtor, name: OWN1}
+  - {role: creditor, const: City of Newport News Treasurer}
+parcel: {kind: pin, field: PARCELID, county_fips: "51700"}
+extra_pii: [SITEADDRESS]
+terms:
+  url: https://maps.nnva.gov/gis/rest/services/Operational/DelinquentPropertyTax/MapServer
+  summary: "City of Newport News VA public ArcGIS Server map service, free, no login, token or fee; no use restriction in its description, copyrightText empty. maps.nnva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
