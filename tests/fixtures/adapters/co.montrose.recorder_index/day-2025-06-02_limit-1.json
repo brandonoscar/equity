@@ -105,6 +105,12 @@
     }
    },
    "desc": "QUIT CLAIM DEED",
+   "detail": {
+    "fields": {
+     "Consideration": "$1.00"
+    },
+    "parties": []
+   },
    "docid": "DOCC1566069",
    "number": "981554",
    "related": null,
@@ -211,6 +217,12 @@
     }
    },
    "desc": "SPECIAL WARRANTY DEED",
+   "detail": {
+    "fields": {
+     "Consideration": "$625,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOCC1566038",
    "number": "981548",
    "related": null,
@@ -465,6 +477,12 @@
     }
    },
    "desc": "WARRANTY DEED",
+   "detail": {
+    "fields": {
+     "Consideration": "$580,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOCC1566020",
    "number": "981530",
    "related": null,
