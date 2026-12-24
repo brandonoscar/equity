@@ -500,6 +500,8 @@ sources:
   ia.grundy.delinquent_tax_list: tax_delinquency
   ri.taxation.delinquent_businesses: tax_delinquency
   ri.taxation.delinquent_individuals: tax_delinquency
+  ma.weymouth.tax_titles: tax_lien
+  co.arapahoe.delinquent_personal_property: tax_delinquency
   mt.chouteau.delinquent_taxes: tax_delinquency
   sd.perkins.delinquent_taxes: tax_delinquency
   # county garbage fees, a lien on the property served (Miss. Code 19-5-22)

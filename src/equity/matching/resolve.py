@@ -2219,7 +2219,8 @@ STATES: dict[str, dict[str, Any]] = {
     # sheriff's sale notices name the judgment debtors (defendants) and the judgment amount.
     "CO": {"debtors": ["co.douglas.tax_lien_sale", "co.lake.tax_lien_sale",
                        "co.saguache.tax_lien_sale", "co.sos.ucc", "co.douglas.sheriff_sales",
-                       "co.larimer.sheriff_sales", "co.pueblo.tax_lien_sale"],
+                       "co.larimer.sheriff_sales", "co.pueblo.tax_lien_sale",
+                       "co.arapahoe.delinquent_personal_property"],
            "debtor_doc_types": {"co.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "owners": ["co.statewide.parcels", "co.chaffee.parcels"],
            "registries": ["co.sos.business"],
@@ -2467,7 +2468,8 @@ STATES: dict[str, dict[str, Any]] = {
                      "mn.minneapolis.property_sales_2002_2016",
                      "mn.minneapolis.property_sales_2014_2015",
                      "mn.minneapolis.property_sales_2017"]},
-    "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
+    "MA": {"debtors": ["ma.boston.tax_takings", "ma.weymouth.tax_titles"],
+           "owners": ["ma.statewide.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only). Clark

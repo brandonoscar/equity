@@ -1,0 +1,27 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-04-27",
+   "location": "TESTOWNER 6271DB",
+   "owner": "TESTOWNER 03909E",
+   "parcel_number": "10122096",
+   "per_diem": "13.87",
+   "title_amount": "31,688.76",
+   "title_number": "20200050",
+   "title_year": "2020",
+   "total_due": "48,714.54"
+  },
+  {
+   "as_of": "2026-04-27",
+   "location": "TESTOWNER FD4C2E",
+   "owner": "TESTOWNER B1ED11",
+   "parcel_number": "10125009",
+   "per_diem": "5.41",
+   "title_amount": "26,644.76",
+   "title_number": "2013032",
+   "title_year": "2013",
+   "total_due": "25,077.61"
+  }
+ ],
+ "url": "https://www.weymouth.ma.us/DocumentCenter/View/13624"
+}

@@ -330,7 +330,8 @@ rules:
             ms.lauderdale.delinquent_garbage_fees, mo.greene.excess_proceeds,
             ny.franklin.excess_proceeds, wa.island.excess_proceeds,
             ga.hall.excess_funds, ia.grundy.delinquent_tax_list,
-            ri.taxation.delinquent_businesses, ri.taxation.delinquent_individuals]
+            ri.taxation.delinquent_businesses, ri.taxation.delinquent_individuals,
+            ma.weymouth.tax_titles, co.arapahoe.delinquent_personal_property]
     every_hours: 720
     mode: listing
     listing_table: instrument
