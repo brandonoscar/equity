@@ -38,13 +38,23 @@ terms:
   robots_checked_on: 2026-12-24
   cost_model: free
   owner_decision: "2026-12-22: owner allowed free guest sessions (no password, no account, no CAPTCHA) where no terms ban automation; 2026-12-11: search-form posts and disclaimer click-throughs"
+# Added 2026-12-24 after the first loaded day (2016-12-12): REL LIENS, REL SUBOR DT, EXT DT, EASE,
+# P/ATTY, AFFT*, ASSESS LIEN; TAX LIEN TRANSFER, NOTICE, NOTICE OPR, ASSUMED NAME and REJECTION
+# LETTER are OTHER as in the reviewed Texas configs. Days 2016-12-11 and 2016-12-12 were loaded
+# before this and keep those types as OTHER (built days are not re-read).
 codes:
   "ADMINISTRATORS DEED": {name: "ADMINISTRATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "AFFIDAVIT OF FRAUD FILING": {name: "AFFIDAVIT OF FRAUD FILING", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFIDAVIT OF LOST ASSIGNMENT": {name: "AFFIDAVIT OF LOST ASSIGNMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "AJ STATE FILING": {name: "AJ STATE FILING", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "AFFT": {name: "AFFT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFT HEIR": {name: "AFFT HEIR", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFT HOMESTEAD/NONHOME": {name: "AFFT HOMESTEAD/NONHOME", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFT ML": {name: "AFFT ML", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AJ": {name: "AJ", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "AJ STATE FILING": {name: "AJ STATE FILING", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
   "APPT SUB TRUSTEE": {name: "APPT SUB TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  "ASSESS LIEN": {name: "ASSESS LIEN", doc_type: HOA_LIEN, grantors: other, grantees: other}
+  "ASSUMED NAME": {name: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
   "BOND TO INDEMNIFY": {name: "BOND TO INDEMNIFY", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
   "C/C AJ": {name: "C/C AJ", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
   "C/C JUDGMENT": {name: "C/C JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
@@ -58,8 +68,10 @@ codes:
   "DISTRIBUTION DEED": {name: "DISTRIBUTION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DT": {name: "DT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DT-ML": {name: "DT-ML", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EASE": {name: "EASE", doc_type: EASEMENT, grantors: other, grantees: other}
   "ENVIRO RESTRICT COVENANT": {name: "ENVIRO RESTRICT COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "EXECUTORS DEED": {name: "EXECUTORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EXT DT": {name: "EXT DT", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "EXT LIEN": {name: "EXT LIEN", doc_type: EXTENSION, grantors: other, grantees: other, ref: extends}
   "EXT LIENS": {name: "EXT LIENS", doc_type: EXTENSION, grantors: other, grantees: other, ref: extends}
   "FED TAX LIEN": {name: "FED TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
@@ -73,18 +85,22 @@ codes:
   "ML": {name: "ML", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "MODIFY DT": {name: "MODIFY DT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF DEFAULT": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTICE OF RESTRICTIONS": {name: "NOTICE OF RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "NOTICE OPR": {name: "NOTICE OPR", doc_type: OTHER, grantors: other, grantees: other}
   "Notice of Trustee Sale": {name: "Notice of Trustee Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "OWELTY DEED": {name: "OWELTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "P/ATTY": {name: "P/ATTY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "PARTIAL REL FED TAX LIEN": {name: "PARTIAL REL FED TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL REL JUDGMENT": {name: "PARTIAL REL JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "PARTIAL RELEASE OF LIEN": {name: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PARTIAL RELEASE OF LIEN": {name: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PARTITION DEED": {name: "PARTITION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "QC DEED": {name: "QC DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "QUITCLAIM": {name: "QUITCLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "REJECTION LETTER": {name: "REJECTION LETTER", doc_type: OTHER, grantors: other, grantees: other}
   "REL AJ": {name: "REL AJ", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REL CHILD SUPPORT LIEN": {name: "REL CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REL CORR DT": {name: "REL CORR DT", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
@@ -95,11 +111,13 @@ codes:
   "REL HOSP LIEN": {name: "REL HOSP LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REL JUDGEMENT": {name: "REL JUDGEMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REL JUDGMENT": {name: "REL JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REL LIENS": {name: "REL LIENS", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "REL LIS PENDENS": {name: "REL LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
   "REL ML": {name: "REL ML", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REL MTG": {name: "REL MTG", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "REL SECURITY INSTRUMENT": {name: "REL SECURITY INSTRUMENT", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "REL STATE TAX LIEN": {name: "REL STATE TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REL SUBOR DT": {name: "REL SUBOR DT", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "REL TAX LIEN": {name: "REL TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "REMOVE RESTRICTIONS": {name: "REMOVE RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
@@ -115,6 +133,7 @@ codes:
   "SUBSTITUTION OF TRUSTEE": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TAX LIEN": {name: "TAX LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "TAX LIEN TRANSFER": {name: "TAX LIEN TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "TRANS AJ": {name: "TRANS AJ", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
   "TRANS DT": {name: "TRANS DT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "TRANS DT-ML": {name: "TRANS DT-ML", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
