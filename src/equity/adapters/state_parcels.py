@@ -146,7 +146,7 @@ _FULL = re.compile(
 
 
 # A ZIP+4 slot left empty ('70043-', St. Bernard Parish) still ends the ZIP.
-_CSZ = re.compile(r"^(?P<city>.+?)[,\s]+(?P<st>[A-Za-z]{2})\s+(?P<zip>\d{5})(?:-?\d{4}|-)?\s*$")
+_CSZ = re.compile(r"^(?P<city>.+?)[,\s]+(?P<st>[A-Za-z]{2})\s*(?P<zip>\d{5})(?:-?\d{4}|-)?\s*$")
 
 
 def parse_city_state_zip(text: str) -> tuple[str | None, str | None, str | None]:
@@ -172,8 +172,9 @@ def normalized_address(
 
 
 def parse_full_address(text: str) -> tuple[str, str | None, str | None, str | None]:
-    """-> (line, city, state, zip5)."""
-    m = _FULL.match(text)
+    """-> (line, city, state, zip5). A line break ends a line of the address as a comma does
+    ('PO BOX 1\\nHOPE, KS 67449', Dickinson County KS)."""
+    m = _FULL.match(re.sub(r"[\s,]*[\r\n]+\s*", ", ", text.strip()))
     if m is None:
         return " ".join(text.split()), None, None, None
     return (" ".join(m.group("line").split()), " ".join(m.group("city").split()),

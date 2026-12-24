@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "account": "R0036201",
+   "amount_due": "362.46",
+   "care_of": "",
+   "description": "TESTOWNER 1304F3",
+   "kind": "RE",
+   "owner": "TESTOWNER 0D080E LLC",
+   "parcelnb": "01559991112009",
+   "tax_district": "0101",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0001690",
+   "amount_due": "568.06",
+   "care_of": "",
+   "description": "TESTOWNER 1FC7E6",
+   "kind": "RE",
+   "owner": "TESTOWNER 744567 LLC",
+   "parcelnb": "01559907702003",
+   "tax_district": "0101",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0003529",
+   "amount_due": "992.68",
+   "care_of": "TESTOWNER 4267AC",
+   "description": "TESTOWNER B2A730",
+   "kind": "RE",
+   "owner": "TESTOWNER AD3296",
+   "parcelnb": "02000110915001",
+   "tax_district": "0102",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0003545",
+   "amount_due": "647.14",
+   "care_of": "TESTOWNER 4267AC",
+   "description": "TESTOWNER 573AB2",
+   "kind": "RE",
+   "owner": "TESTOWNER AD3296",
+   "parcelnb": "02000111102001",
+   "tax_district": "0102",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0003084",
+   "amount_due": "599.92",
+   "care_of": "TESTOWNER 4267AC",
+   "description": "TESTOWNER 6ED69E",
+   "kind": "RE",
+   "owner": "TESTOWNER AD3296",
+   "parcelnb": "02000103903001",
+   "tax_district": "0102",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0002796",
+   "amount_due": "616.54",
+   "care_of": "TESTOWNER 4267AC",
+   "description": "TESTOWNER 0E1DC4",
+   "kind": "RE",
+   "owner": "TESTOWNER AD3296",
+   "parcelnb": "02000100617001",
+   "tax_district": "0102",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0003107",
+   "amount_due": "710.74",
+   "care_of": "",
+   "description": "TESTOWNER E21B0F",
+   "kind": "RE",
+   "owner": "TESTOWNER 1377CA LLC",
+   "parcelnb": "02000104210003",
+   "tax_district": "0102",
+   "tax_year": "2025"
+  },
+  {
+   "account": "3108",
+   "amount_due": "208.20",
+   "care_of": "",
+   "description": "TESTOWNER 0E98DE",
+   "kind": "IR",
+   "owner": "TESTOWNER 52C893",
+   "parcelnb": null,
+   "tax_district": "4920",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0003735",
+   "amount_due": "2,893.38",
+   "care_of": "",
+   "description": "TESTOWNER ABD95B",
+   "kind": "RE",
+   "owner": "TESTOWNER C909BA",
+   "parcelnb": "02000800007001",
+   "tax_district": "0102",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0009983",
+   "amount_due": "567.19",
+   "care_of": "",
+   "description": "TESTOWNER D0C451",
+   "kind": "RE",
+   "owner": "TESTOWNER 1083FE",
+   "parcelnb": "05530107912146",
+   "tax_district": "0605",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0038090",
+   "amount_due": "5,211.69",
+   "care_of": "",
+   "description": "TESTOWNER F254F9",
+   "kind": "RE",
+   "owner": "TESTOWNER 0052CF",
+   "parcelnb": "01569991239002",
+   "tax_district": "0101",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0009020",
+   "amount_due": "1,729.66",
+   "care_of": "",
+   "description": "TESTOWNER 6AACD1",
+   "kind": "RE",
+   "owner": "TESTOWNER 4F20F7",
+   "parcelnb": "05043500029001",
+   "tax_district": "0605",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0007000",
+   "amount_due": "1,110.31",
+   "care_of": "",
+   "description": "TESTOWNER 5B6A97",
+   "kind": "RE",
+   "owner": "TESTOWNER 0FFDA0",
+   "parcelnb": "05010200213001",
+   "tax_district": "0605",
+   "tax_year": "2025"
+  },
+  {
+   "account": "2944",
+   "amount_due": "208.20",
+   "care_of": "",
+   "description": "TESTOWNER B2BCB8",
+   "kind": "IR",
+   "owner": "TESTOWNER 582174",
+   "parcelnb": null,
+   "tax_district": "4920",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0006343",
+   "amount_due": "2,739.91",
+   "care_of": "TESTOWNER F95CBD",
+   "description": "TESTOWNER 968870",
+   "kind": "RE",
+   "owner": "TESTOWNER 322061",
+   "parcelnb": "05003707156001",
+   "tax_district": "0605",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0038470",
+   "amount_due": "187.94",
+   "care_of": "",
+   "description": "TESTOWNER 19CAC8",
+   "kind": "IR",
+   "owner": "TESTOWNER 0C6484",
+   "parcelnb": null,
+   "tax_district": "4950",
+   "tax_year": "2025"
+  },
+  {
+   "account": "4145",
+   "amount_due": "208.20",
+   "care_of": "",
+   "description": "TESTOWNER A72C8E",
+   "kind": "IR",
+   "owner": "TESTOWNER F4AE29",
+   "parcelnb": null,
+   "tax_district": "4920",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0023342",
+   "amount_due": "808.67",
+   "care_of": "",
+   "description": "TESTOWNER 144476",
+   "kind": "RE",
+   "owner": "TESTOWNER 1C316E",
+   "parcelnb": "03570201231002",
+   "tax_district": "0103",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0007705",
+   "amount_due": "330.86",
+   "care_of": "",
+   "description": "TESTOWNER AC7378",
+   "kind": "RE",
+   "owner": "TESTOWNER C956B1",
+   "parcelnb": "05021400422001",
+   "tax_district": "0605",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0012706",
+   "amount_due": "3,314.79",
+   "care_of": "",
+   "description": "TESTOWNER 1716DB",
+   "kind": "RE",
+   "owner": "TESTOWNER 94B143",
+   "parcelnb": "06540190350031",
+   "tax_district": "0606",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0039326",
+   "amount_due": "632.62",
+   "care_of": "TESTOWNER B8792D",
+   "description": "TESTOWNER 73BBC4",
+   "kind": "RE",
+   "owner": "TESTOWNER 9719F4",
+   "parcelnb": "01559990352030",
+   "tax_district": "0101",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0019607",
+   "amount_due": "2,509.32",
+   "care_of": "",
+   "description": "TESTOWNER EB08D2",
+   "kind": "RE",
+   "owner": "TESTOWNER 1E2705",
+   "parcelnb": "01559990779001",
+   "tax_district": "0101",
+   "tax_year": "2025"
+  },
+  {
+   "account": "R0006304",
+   "amount_due": "2,766.54",
+   "care_of": "",
+   "description": "TESTOWNER 2403EA",
+   "kind": "RE",
+   "owner": "TESTOWNER 7F9B83",
+   "parcelnb": "05003707103000",
+   "tax_district": "0605",
+   "tax_year": "2025"
+  },
+  {
+   "account": "2787",
+   "amount_due": "208.20",
+   "care_of": "",
+   "description": "TESTOWNER A0BE12",
+   "kind": "IR",
+   "owner": "TESTOWNER 7F9B83",
+   "parcelnb": null,
+   "tax_district": "4920",
+   "tax_year": "2025"
+  },
+  {
+   "account": "2896",
+   "amount_due": "208.20",
+   "care_of": "",
+   "description": "TESTOWNER B0F110",
+   "kind": "IR",
+   "owner": "TESTOWNER DD4D80",
+   "parcelnb": null,
+   "tax_district": "4920",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://parkcounty-wy.gov/wp-content/uploads/Documents/Treasurer/Documents/2026/2025%20PROPERTY%20TAX%20SALE%20TO%20THE%20PAPER.pdf"
+}

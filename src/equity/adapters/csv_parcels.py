@@ -9,7 +9,24 @@ config as one of these:
   csv:
     member: 2025.csv         # a zip archive: the member to read, matched by file name
                              # (omit for a plain CSV)
+                             # A member named *.xlsx is read as its first worksheet.
+    xml_row: Parcel          # the member is XML: the elements that are its rows, each read
+                             # from its attributes (liens.xml_table), here as columns
+    latest_only: Tax_Year    # keep only the rows with this column's largest value (a file that
+                             # also carries earlier years' rolls)
     encoding: utf-8-sig      # default utf-8-sig (a byte-order mark is dropped)
+    delimiter: "|"           # default ","
+    split: {columns: [DeededOwner, OwnName], at: " J/S ", into: [Owner_1, Owner_2]}
+                             # co-owners printed in one cell: the first filled column's text,
+                             # cut at each `at`, into new columns (text left over after the
+                             # last one stays in it; an `at` the text ends with is dropped)
+    street: {from: Owner Address, into: Owner Street}
+                             # an address printed on several lines of one cell, usually a
+                             # care-of name above or a unit below: the first line that starts
+                             # with a house number or a P.O. box, plus any unit line after it,
+                             # goes into a new column (a cell with no such line stays whole)
+    drop_ending: {Listed Name: [TOD]}   # words after the name that are not part of it (an
+                             # Ohio transfer-on-death designation), cut off its end
     exclude_prefix:          # rows dropped when a column starts with one of the prefixes
       Account: [BP, SI]      #   (e.g. business personal property accounts: not parcels)
     null_values: ["*** CONFIDENTIAL OWNER ***"]   # cell texts that name nobody: read as empty
@@ -34,9 +51,10 @@ from __future__ import annotations
 import csv
 import io
 import math
+import re
 import zipfile
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any, ClassVar
@@ -45,6 +63,7 @@ import yaml
 
 from equity.adapters.base import Fetched, FetchRequest, HealthReport
 from equity.adapters.federal.bulk_files import BulkClient, remote_zip
+from equity.adapters.liens import xlsx_table, xml_table
 from equity.adapters.rows import canonical_json
 from equity.adapters.state_parcels import (
     StateConfig,
@@ -58,7 +77,11 @@ CSV_DIR = CONFIG_DIR / "bulk"
 ROW = "_row"  # record index in the file, added by the adapter
 FIXTURE_BYTES = 262_144  # a fixture (limit=N) reads this much of the file
 HEAD_BYTES = 65_536  # health reads this much: the header line
-_KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows"})
+_KEYS = frozenset({"member", "encoding", "exclude_prefix", "null_values", "slice_rows",
+                   "delimiter", "split", "street", "drop_ending",
+                   "xml_row", "latest_only"})  # fmt: skip
+_STREET = re.compile(r"\d|P\.?\s*O\.?\s*B", re.IGNORECASE)
+_UNIT = re.compile(r"(APT|UNIT|STE|SUITE|BLDG|LOT|FL|RM)\b|#", re.IGNORECASE)
 
 
 class CsvParcelError(RuntimeError):
@@ -73,6 +96,37 @@ class CsvParcelConfig:
     exclude_prefix: Mapping[str, tuple[str, ...]]
     null_values: frozenset[str]
     slice_rows: int | None
+    delimiter: str = ","
+    split: tuple[tuple[str, ...], str, tuple[str, ...]] | None = None  # columns, at, into
+    street: tuple[str, str] | None = None  # from, into
+    drop_ending: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    xml_row: str | None = None
+    latest_only: str | None = None
+
+
+def street_line(text: str) -> str:
+    """'C/O ANN LEE\\n12 OAK ST\\nAPT 3' -> '12 OAK ST APT 3'."""
+    lines = [x.strip() for x in text.splitlines() if x.strip()]
+    first = next((i for i, x in enumerate(lines) if _STREET.match(x)), None)
+    if first is None:
+        return " ".join(lines)
+    return " ".join([lines[first], *(x for x in lines[first + 1 :] if _UNIT.match(x))])
+
+
+def csv_bytes(table: list[list[str]]) -> bytes:
+    """A workbook's or an XML file's rows as CSV bytes."""
+    out = io.StringIO(newline="")
+    csv.writer(out, lineterminator="\n").writerows(table)
+    return out.getvalue().encode("utf-8")
+
+
+def split_cell(text: str, at: str, n: int) -> list[str]:
+    """'ANN LEE J/S BO LEE' cut at ' J/S ' into n texts, '' where there are fewer parts."""
+    text = text.strip()
+    if text.endswith(at.rstrip()):
+        text = text[: -len(at.rstrip())].rstrip()
+    parts = [p.strip() for p in text.split(at, n - 1)]
+    return parts + [""] * (n - len(parts))
 
 
 def is_csv_config(path: Path) -> bool:
@@ -105,6 +159,21 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
     slice_rows = spec.get("slice_rows")
     if slice_rows is not None and int(slice_rows) < 1:
         raise StateConfigError(f"{path.name}: csv.slice_rows must be positive")
+    delimiter = str(spec.get("delimiter", ","))
+    if len(delimiter) != 1:
+        raise StateConfigError(f"{path.name}: csv.delimiter is one character")
+    split = spec.get("split")
+    if split is not None and (
+        not isinstance(split, dict)
+        or set(split) != {"columns", "at", "into"}
+        or not split["columns"]
+        or len(split["into"]) < 2
+        or not str(split["at"]).strip()
+    ):
+        raise StateConfigError(f"{path.name}: csv.split needs columns, at and two or more into")
+    street = spec.get("street")
+    if street is not None and (not isinstance(street, dict) or set(street) != {"from", "into"}):
+        raise StateConfigError(f"{path.name}: csv.street needs from and into")
     return CsvParcelConfig(
         base=base,
         member=None if member is None else str(member),
@@ -112,6 +181,17 @@ def load_csv_config(path: Path) -> CsvParcelConfig:
         exclude_prefix={str(k): tuple(v) for k, v in sorted(exclude.items())},
         null_values=frozenset(str(v).strip().upper() for v in spec.get("null_values") or ()),
         slice_rows=None if slice_rows is None else int(slice_rows),
+        delimiter=delimiter,
+        split=None
+        if split is None
+        else (tuple(map(str, split["columns"])), str(split["at"]), tuple(map(str, split["into"]))),
+        drop_ending={
+            str(k): frozenset(str(w).upper() for w in v)
+            for k, v in (spec.get("drop_ending") or {}).items()
+        },
+        xml_row=None if spec.get("xml_row") is None else str(spec["xml_row"]),
+        latest_only=None if spec.get("latest_only") is None else str(spec["latest_only"]),
+        street=None if street is None else (str(street["from"]), str(street["into"])),
     )
 
 
@@ -137,8 +217,21 @@ class CsvParcelAdapter(StateParcelAdapter):
         return tuple(f for f in self.fields if f != ROW)
 
     @property
+    def _made(self) -> tuple[str, ...]:
+        """The columns the adapter makes from others (split, street)."""
+        cfg = self.csv_config
+        return (*(cfg.split[2] if cfg.split else ()), *(cfg.street[1:] if cfg.street else ()))
+
+    @property
     def _required(self) -> frozenset[str]:
-        return frozenset(self._columns) | set(self.csv_config.exclude_prefix)
+        split, street = self.csv_config.split, self.csv_config.street
+        return (
+            frozenset(self._columns) - set(self._made)
+            | set(self.csv_config.exclude_prefix)
+            | set(split[0] if split else ())
+            | set(street[:1] if street else ())
+            | ({self.csv_config.latest_only} if self.csv_config.latest_only else set())
+        )
 
     # -- reading the file ---------------------------------------------------------------
     def _member_name(self, zf: zipfile.ZipFile) -> str:
@@ -163,8 +256,15 @@ class CsvParcelAdapter(StateParcelAdapter):
         line, when given) and when they were retrieved."""
         url = self.config.layer_url
         if self.csv_config.member is not None:
+            xlsx = self.csv_config.member.lower().endswith(".xlsx")
+            table = xlsx or self.csv_config.xml_row is not None
             with self._zip() as zf, zf.open(self._member_name(zf)) as f:
-                data = f.read() if prefix is None else f.read(prefix)
+                data = f.read() if prefix is None or table else f.read(prefix)
+            # A table format is CSV from here on (the encoding key's default reads it).
+            if xlsx:
+                data = csv_bytes(xlsx_table(data))[:prefix]
+            elif self.csv_config.xml_row is not None:
+                data = csv_bytes(xml_table(data, self.csv_config.xml_row))[:prefix]
             at = self.client.now()
         else:
             resp = (
@@ -211,7 +311,8 @@ class CsvParcelAdapter(StateParcelAdapter):
     def _rows(self, data: bytes) -> list[dict[str, str]]:
         """Kept rows, mapped columns only, in file order. Blank lines and excluded rows are
         dropped; `_row` stays the record's index in the file either way."""
-        reader = csv.reader(io.StringIO(data.decode(self.csv_config.encoding), newline=""))
+        reader = csv.reader(io.StringIO(data.decode(self.csv_config.encoding), newline=""),
+                            delimiter=self.csv_config.delimiter)  # fmt: skip
         header = self._header(reader)
         at = {h: i for i, h in reversed(list(enumerate(header)))}  # first column of a name
 
@@ -222,12 +323,28 @@ class CsvParcelAdapter(StateParcelAdapter):
         exclude = [(col, tuple(p.upper() for p in pre))
                    for col, pre in self.csv_config.exclude_prefix.items()]  # fmt: skip
         rows: list[dict[str, str]] = []
-        for n, rec in enumerate(reader):
+        newest = self.csv_config.latest_only
+        records = list(reader)
+        top = max((cell(rec, newest) for rec in records), default="") if newest else ""
+        for n, rec in enumerate(records):
             if not any(v.strip() for v in rec):
+                continue
+            if newest and cell(rec, newest) != top:
                 continue
             if any(cell(rec, col).strip().upper().startswith(pre) for col, pre in exclude):
                 continue
-            row = {c: cell(rec, c) for c in self._columns}
+            row = {c: cell(rec, c) for c in self._columns if c not in self._made}
+            if self.csv_config.split:
+                cols, sep, into = self.csv_config.split
+                text = next((v for v in (cell(rec, c) for c in cols) if v.strip()), "")
+                row.update(zip(into, split_cell(text, sep, len(into)), strict=True))
+            for col, endings in self.csv_config.drop_ending.items():
+                words = row[col].split()
+                if len(words) > 2 and words[-1].upper() in endings:
+                    row[col] = " ".join(words[:-1])
+            if self.csv_config.street:
+                source, made = self.csv_config.street
+                row[made] = street_line(cell(rec, source))
             row[ROW] = str(n)
             rows.append(row)
         return rows
@@ -276,7 +393,8 @@ class CsvParcelAdapter(StateParcelAdapter):
         try:
             data, _ = self._read(HEAD_BYTES)
             text = data.decode(self.csv_config.encoding, "replace")
-            self._header(iter(csv.reader(io.StringIO(text, newline=""))))
+            self._header(iter(csv.reader(io.StringIO(text, newline=""),
+                                         delimiter=self.csv_config.delimiter)))  # fmt: skip
         except (CsvParcelError, ValueError, OSError, RuntimeError, zipfile.BadZipFile) as exc:
             return HealthReport(self.source_id, False, self.client.now(), repr(exc))
         return HealthReport(self.source_id, True, self.client.now(), "ok",

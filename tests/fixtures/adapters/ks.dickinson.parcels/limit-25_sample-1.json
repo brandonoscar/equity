@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "2393100000002000",
+   "PartyAddress": "4950 TEST ST",
+   "PartyName": "TESTOWNER 3C4113",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "1931 TEST ST"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "2393100000003000",
+   "PartyAddress": "3939 TEST ST",
+   "PartyName": "TESTOWNER 04FBB5",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "2949 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "2483400000002000",
+   "PartyAddress": "5678 TEST ST",
+   "PartyName": "TESTOWNER 458D74",
+   "PropTypeDesc": "Exempt",
+   "SitusAddress": "6649 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "2473600000004000",
+   "PartyAddress": "3742 TEST ST",
+   "PartyName": "TESTOWNER E79C7C",
+   "PropTypeDesc": "Farm Homesite",
+   "SitusAddress": "1827 TEST ST"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "2573600000005000",
+   "PartyAddress": "3015 TEST ST",
+   "PartyName": "TESTOWNER 9911C1",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "687 TEST ST"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "2393100000002000",
+   "PartyAddress": "4950 TEST ST",
+   "PartyName": "TESTOWNER 3C4113",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "1931 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "2393100000003000",
+   "PartyAddress": "3939 TEST ST",
+   "PartyName": "TESTOWNER 04FBB5",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "2949 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "2683300000007010",
+   "PartyAddress": "946 TEST ST",
+   "PartyName": "TESTOWNER 948B3F LLC",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "8949 TEST ST"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "2673500000004010",
+   "PartyAddress": "666 TEST ST",
+   "PartyName": "TESTOWNER C0C16A LLC",
+   "PropTypeDesc": "Utility",
+   "SitusAddress": "8040 TEST ST"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "2473500000004000",
+   "PartyAddress": "5960 TEST ST",
+   "PartyName": "TESTOWNER E49D6A",
+   "PropTypeDesc": "Farm Homesite",
+   "SitusAddress": "236 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "2493200000004000",
+   "PartyAddress": "5611 TEST ST",
+   "PartyName": "TESTOWNER 21B5EA",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "8404 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "2483300000004000",
+   "PartyAddress": "6431 TEST ST",
+   "PartyName": "TESTOWNER F1FAB6",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "5528 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "2483400000001010",
+   "PartyAddress": "5464 TEST ST",
+   "PartyName": "TESTOWNER BF030F",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "233 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "2593100000004000",
+   "PartyAddress": "8744 TEST ST",
+   "PartyName": "TESTOWNER C9AC64",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "8097 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "2583400000005000",
+   "PartyAddress": "1494 TEST ST",
+   "PartyName": "TESTOWNER 0843F4 INC",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "6639 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "2573600000005000",
+   "PartyAddress": "3015 TEST ST",
+   "PartyName": "TESTOWNER 9911C1",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "687 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "2683300000005000",
+   "PartyAddress": "4877 TEST ST",
+   "PartyName": "TESTOWNER 1E82CF",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "9059 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "2683300000007010",
+   "PartyAddress": "946 TEST ST",
+   "PartyName": "TESTOWNER 948B3F LLC",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "8949 TEST ST"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "2673500000003000",
+   "PartyAddress": "4877 TEST ST",
+   "PartyName": "TESTOWNER A97A81",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "2868 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "2483400000001000",
+   "PartyAddress": "5464 TEST ST",
+   "PartyName": "TESTOWNER BF030F",
+   "PropTypeDesc": "Farm Homesite",
+   "SitusAddress": "5658 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "2393200000004000",
+   "PartyAddress": "4773 TEST ST",
+   "PartyName": "TESTOWNER 862757",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "2949 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "2393200000005000",
+   "PartyAddress": "9019 TEST ST",
+   "PartyName": "TESTOWNER 9B3543",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "8883 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "2383300000002000",
+   "PartyAddress": "9019 TEST ST",
+   "PartyName": "TESTOWNER 9B3543",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "7166 TEST ST"
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "2383400000003000",
+   "PartyAddress": "6695 TEST ST",
+   "PartyName": "TESTOWNER 63D61D",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "8820 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "2383300000002010",
+   "PartyAddress": "4891 TEST ST",
+   "PartyName": "TESTOWNER B24320",
+   "PropTypeDesc": "Agricultural Use",
+   "SitusAddress": "2663 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/XBUaJ9z59sKeDhyY/arcgis/rest/services/Data_Dictionary/FeatureServer/15",
+ "shapes": [
+  {
+   "centroid": [
+    -97.363056,
+    38.609276
+   ]
+  },
+  {
+   "centroid": [
+    -97.3589438,
+    38.609267
+   ]
+  },
+  {
+   "centroid": [
+    -97.2057152,
+    38.6098828
+   ]
+  },
+  {
+   "centroid": [
+    -97.1541565,
+    38.6098659
+   ]
+  },
+  {
+   "centroid": [
+    -97.0410529,
+    38.6093079
+   ]
+  },
+  {
+   "centroid": [
+    -97.3670431,
+    38.6129536
+   ]
+  },
+  {
+   "centroid": [
+    -97.3575425,
+    38.6111625
+   ]
+  },
+  {
+   "centroid": [
+    -96.9856564,
+    38.6100769
+   ]
+  },
+  {
+   "centroid": [
+    -96.9531539,
+    38.609999
+   ]
+  },
+  {
+   "centroid": [
+    -97.1774487,
+    38.6104185
+   ]
+  },
+  {
+   "centroid": [
+    -97.2295941,
+    38.6112115
+   ]
+  },
+  {
+   "centroid": [
+    -97.215461,
+    38.6112847
+   ]
+  },
+  {
+   "centroid": [
+    -97.2015722,
+    38.6113522
+   ]
+  },
+  {
+   "centroid": [
+    -97.1464881,
+    38.6114023
+   ]
+  },
+  {
+   "centroid": [
+    -97.0892644,
+    38.6111721
+   ]
+  },
+  {
+   "centroid": [
+    -97.045538,
+    38.6109532
+   ]
+  },
+  {
+   "centroid": [
+    -96.9994015,
+    38.6110469
+   ]
+  },
+  {
+   "centroid": [
+    -96.9856887,
+    38.6121203
+   ]
+  },
+  {
+   "centroid": [
+    -96.9623182,
+    38.6112881
+   ]
+  },
+  {
+   "centroid": [
+    -97.206069,
+    38.6144316
+   ]
+  },
+  {
+   "centroid": [
+    -97.3482923,
+    38.6129077
+   ]
+  },
+  {
+   "centroid": [
+    -97.3391131,
+    38.6129213
+   ]
+  },
+  {
+   "centroid": [
+    -97.3276215,
+    38.6129378
+   ]
+  },
+  {
+   "centroid": [
+    -97.3022919,
+    38.6128647
+   ]
+  },
+  {
+   "centroid": [
+    -97.318396,
+    38.612918
+   ]
+  }
+ ],
+ "where": "1=1"
+}

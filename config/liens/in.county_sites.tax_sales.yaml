@@ -1,0 +1,61 @@
+source_id: in.county_sites.tax_sales
+state: IN
+county_fips: "18"   # several counties; each row's county comes from its site
+# Indiana county auditors' 2026 'Notice of Real Property Tax Sale' (IC 6-1.1-24-3), read 2026-12-23
+# from the counties' own websites: every property the auditor was to ask the court for a tax sale
+# judgment on, with the sale number, the parcel, the amount that must be paid (delinquent taxes,
+# special assessments, penalties, costs) and the owner's name run on with the legal description
+# and address. One form for every county, so one parser (equity.adapters.sale_listings.in_tax_sale);
+# each notice's count is checked against the 'Total Properties' it prints.
+# Dated by the notice ('Dated:'): a parcel redeemed or sold since stays on it. Where a county
+# posted several, the latest (Kosciusko 09/16, Franklin 09/23). Delinquent Indiana property taxes
+# are a lien on the parcel (IC 6-1.1-22-13); a senior lien, not a judgment.
+# The owner is read only where the text shows where the name ends; the other rows (about 1 in 5) have
+# no debtor, and the parcel's owner of record answers for them. Cass, Fulton, Kosciusko, Noble and
+# Randolph print the county's local parcel number, which no loaded Indiana layer carries: those
+# rows are not linked to a lot. Scott's and the others' 18-digit state number is
+# in.dlgf.parcels' and in.statewide.parcels'. Next year's notice has a new address: update `urls`.
+# Not read: Wayne (robots.txt disallows the file), Howard, Daviess and Monroe (page gone), Pike and
+# Johnson (no answer to a plain request), Hamilton (no list on the page). Vanderburgh, Delaware,
+# St. Joseph and Hammond (Lake) are their own sources. Debt kind: tax_delinquency.
+api: listing
+parser: in_tax_sale
+url: https://www.in.gov/counties/grant/files/Grant-County-2026-Tax-Sale-Advertisement.pdf
+sites:
+  carroll: {county: Carroll, urls: ["https://www.in.gov/counties/carroll/files/Carroll-County-2026-Tax-Sale-Ad.pdf"]}
+  cass: {county: Cass, urls: ["https://secure.in.gov/counties/cass/files/Cass-County-2026-Tax-Sale-Advertisement-07.13.2026.pdf"]}
+  crawford: {county: Crawford, urls: ["https://www.in.gov/counties/crawford/tax-sale-properties"]}
+  decatur: {county: Decatur, urls: ["https://decaturcounty.in.gov/wp-content/uploads/2026/08/2nd-Advertisement-08-18-26.pdf"]}
+  franklin: {county: Franklin, urls: ["https://www.franklincounty.in.gov/wp-content/uploads/2026/09/Franklin-2026-Ad-3.pdf"]}
+  fulton: {county: Fulton, urls: ["https://co.fulton.in.us/DocumentCenter/View/1434/Fulton-County-2026-Advertisement"]}
+  grant: {county: Grant, urls: ["https://www.in.gov/counties/grant/files/Grant-County-2026-Tax-Sale-Advertisement.pdf"]}
+  hancock: {county: Hancock, urls: ["https://hancockin.gov/DocumentCenter/View/3305/Revised-Hancock-County-2026-Tax-Sale-Advertisement-1-1"]}
+  harrison: {county: Harrison, urls: ["https://www.in.gov/counties/harrison/files/Harrison-County-2026-Tax-Sale-Ad.pdf"]}
+  kosciusko: {county: Kosciusko, urls: ["https://www.kosciusko.in.gov/egov/documents/1789560173_13263.pdf"]}
+  noble: {county: Noble, urls: ["https://secure.in.gov/counties/noble/files/public-notices/Noble-County-2026-Tax-Sale-Ad.pdf"]}
+  owen: {county: Owen, urls: ["https://www.owencounty.in.gov/wp-content/uploads/Owen-County-2026-Tax-Sale-Ad-3.pdf"]}
+  perry: {county: Perry, urls: ["https://perrycounty.in.gov/wp-content/uploads/2026/07/Notice-of-Real-Property-Tax-Sale.pdf"]}
+  randolph: {county: Randolph, urls: ["https://www.in.gov/counties/randolph/files/Randolph-County-Advertisement-2026.pdf"]}
+  scott: {county: Scott, urls: ["https://scottcounty.in.gov/DocumentCenter/View/1222/Tax-Sale-Ad-09092026"]}
+  whitley: {county: Whitley, urls: ["https://www.whitleycounty.in.gov/egov/documents/1787141035_69368.pdf"]}
+county_name_field: county
+date_field: listed_on
+uid: sale_no              # '272600012': county, year, item
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Indiana county tax sale notice (delinquent property tax)
+amount: amount
+parties:
+  - role: debtor
+    name: owner
+    address: {state_const: IN, zip: prop_zip}   # the property; street and city are not told apart
+  - {role: creditor, const: Indiana county treasurer (delinquent property tax), person_names: false}
+parcel: {kind: pin, field: state_parcel}   # county from the row (county_name_field)
+extra_pii: [description]
+use_restrictions: [no_commercial_name_address_lists]
+min_interval_s: 5.0       # Decatur's robots.txt asks 5 seconds
+terms:
+  url: https://www.in.gov/counties/grant/files/Grant-County-2026-Tax-Sale-Advertisement.pdf
+  summary: "Statutory public notices on Indiana county websites, no login, token or fee; robots.txt of each host allows the path (read 2026-12-23). The notices state no terms of use. Indiana IC 5-14-3-3(f) limits commercial use of agency name and address lists; tagged as the other Indiana sources are (owner's decision of 2026-11-28)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

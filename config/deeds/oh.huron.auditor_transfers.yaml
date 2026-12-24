@@ -1,0 +1,57 @@
+source_id: oh.huron.auditor_transfers
+state: OH
+county_fips: "39077"
+# Huron County, OH Auditor full real estate extract, table 'Parcel Transfer' (155,728 rows on
+# 2026-12-23): one row per parcel per conveyance the Auditor processed: date, price, instrument
+# name, deed volume and page, seller, and buyer with the buyer's mailing address. These are the
+# Auditor's transfer records, not the County Recorder's documents: no mortgages.
+# Rows dated January 1 (nearly all 1990: the filler dates of the Auditor's older history) have
+# no real date and are dropped.
+api: xml
+url: https://huron-auditor-public.issg.io/api/Document/PublicRecords.zip
+zip_member: Parcel Transfer.xml
+xml_row: Parcel_Transfer
+select: [property_id, parcel_number_u, conveyance_id, date_conveyed, number_of_parcels, consideration,
+         instrument, deed_volume, deed_page, deeded_name, owner_contact_address,
+         owner_contact_city, owner_contact_state, owner_contact_zipcode, seller_deeded_name]
+skip_rows: {date_conveyed: '^1/1/|/0[0-9]{3} '}
+us_dates: [date_conveyed]
+date_field: date_conveyed
+uid: [conveyance_id, property_id]
+# An instrument whose name says it is not a deed maps to that type; every other name stays
+# DEED, with the published name in doc_type_raw.
+doc_type:
+  field: instrument
+  default: DEED
+  map:
+    "AFFIDAVIT": AFFIDAVIT
+    "ANNEXATION": OTHER
+    "DEATH CERTIFICATE": OTHER
+    "EASEMENT": EASEMENT
+    "JUDGEMENT ENTRY": COURT_ORDER
+    "MARRIAGE CERT": OTHER
+    "OTHER": OTHER
+    "PLAT": OTHER
+    "VACATION": OTHER
+doc_type_raw: {field: instrument}
+consideration: consideration      # 0 = an exempt or unpriced transfer
+facts: {parcels_in_sale: number_of_parcels}
+# The volume column holds the Recorder's instrument number on newer rows ('201703140001432').
+instrument_number: deed_volume
+instrument_number_match: '[0-9]{14,15}'
+book: deed_volume
+page: deed_page
+book_type: DEED
+parties:
+  - {role: grantor, name: seller_deeded_name}
+  - role: grantee
+    name: deeded_name
+    address: {line1: owner_contact_address, city: owner_contact_city,
+              state: owner_contact_state, zip: owner_contact_zipcode}
+parcel: {kind: pin, field: parcel_number_u, county_fips: "39077"}   # = oh.huron.parcels
+terms:
+  url: https://www.huroncountyauditor.org/
+  summary: "Huron County, OH Auditor (ISSG platform), full real estate data download (CAMA and tax), free, no login, fee or captcha. The Auditor's site (www.huroncountyauditor.org) links the extract from its home page and states no terms on it. huron-auditor-public.issg.io/robots.txt answers 404 (RFC 9309: no rules, allowed); huroncountyauditor.org/robots.txt likewise."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

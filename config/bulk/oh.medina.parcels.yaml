@@ -1,0 +1,45 @@
+# Medina County, OH (Medina, Brunswick, Wadsworth) parcels: the Auditor's tax-roll extract
+# ('Governmax Extract', one pipe-delimited text file in a zip) on the Auditor's open-data hub.
+# Read by src/equity/adapters/csv_parcels.py. The Auditor re-uploads the item under the same id
+# within a tax year ('GovernMaxExtract2025p2026') and makes a new item for the next one.
+#
+# Checked 2026-12-23 (file of 2026-12-19): 87,676 rows, one per parcel, every one with an owner
+# and a tax mailing street; market value above 0 on 83,824, homestead on 11,758.
+source_id: oh.medina.parcels
+state: OH
+layer_url: https://www.arcgis.com/sharing/rest/content/items/a2ad473fc83d42d18492800ade250d50/data
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "103"}      # FIPS 39103
+csv:
+  member: GovernmaxExtract.txt
+  encoding: latin-1
+  delimiter: "|"
+  exclude_prefix: {Par_Deleted: [Y]}
+fields:
+  parcel_id: mpropertyNumber   # '016-03D-15-063', the id of oh.medina.delinquent_taxes
+  owner1: DeededOwner          # OwnName is the same text cut by width
+  # The tax bill's address (Taxp*), the one bills go to.
+  mail_line1: [TaxpStreetNumber, TaxpStreetDirection, TaxpStreetName, TaxpStreetSuffix,
+               TaxpStreetSuffixDir]
+  mail_line2: TaxpSecondaryAddress
+  mail_city: TaxpCity
+  mail_state: TaxpState
+  mail_zip: TaxpZipcode
+  situs_line1: [mlocStrNo, mlocStrDir, mlocStrName, mlocStrSuffix, mlocStrSuffixDir]
+  situs_city: mlocCity
+  situs_state: {const: OH}
+  situs_zip: mlocZipCode
+  land_value: MKT_Land_Value
+  bldg_value: MKT_Impr_Value
+  total_value: MKT_Total_Value
+  tax_year: {as_retrieved: true}
+  homestead: Hmstd_Flag        # Y / N: the homestead exemption (ORC 323.152)
+  land_use_code: mClassificationId   # state use code, '510' = one-family dwelling
+value_basis: "MKT_Land_Value / MKT_Impr_Value / MKT_Total_Value = the Auditor's appraised market value (100 percent). LandVal / ImproveVal are the 35 percent taxable values, not mapped. The item is named for tax year 2025, payable 2026; the file has no year column, so values are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a2ad473fc83d42d18492800ade250d50
+  summary: "Medina County (Ohio) Auditor GIS Data hub (auditor-medinacounty.opendata.arcgis.com), public CSV item 'GovernMaxExtract2025p2026', free, no login. No licenseInfo on the item; the hub's disclaimer (read 2026-12-23) presents the data 'as is', as reference only and subject to daily change, with no redistribution, commercial-use or automated-access clause. www.arcgis.com/robots.txt (the file's host) disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

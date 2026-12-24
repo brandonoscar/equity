@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "APN": "125-200-020",
+   "HomeOwEx": 0,
+   "LandUse": "SERVICE STATIONS",
+   "LandValue": 641839,
+   "NetSecVal": 1414688,
+   "OBJECTID": 1,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER BF69F4",
+   "StrImpr": 772849
+  },
+  {
+   "APN": "125-200-032",
+   "HomeOwEx": 0,
+   "LandUse": "PROFESSIONAL BUILDINGS",
+   "LandValue": 647329,
+   "NetSecVal": 1311662,
+   "OBJECTID": 2,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 64CF9E",
+   "StrImpr": 664333
+  },
+  {
+   "APN": "125-200-035",
+   "HomeOwEx": 0,
+   "LandUse": "PARKING LOTS",
+   "LandValue": 61523,
+   "NetSecVal": 78840,
+   "OBJECTID": 3,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER F673AE",
+   "StrImpr": 17317
+  },
+  {
+   "APN": "125-200-034",
+   "HomeOwEx": 0,
+   "LandUse": "MORTUARIES,CEMETERIES,MAUSOLEUMS",
+   "LandValue": 138958,
+   "NetSecVal": 1306524,
+   "OBJECTID": 4,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER F673AE",
+   "StrImpr": 1167566
+  },
+  {
+   "APN": "125-200-024",
+   "HomeOwEx": 0,
+   "LandUse": "PROFESSIONAL BUILDINGS",
+   "LandValue": 687704,
+   "NetSecVal": 1681749,
+   "OBJECTID": 5,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 09CD90",
+   "StrImpr": 994045
+  },
+  {
+   "APN": "125-200-042",
+   "HomeOwEx": 0,
+   "LandUse": "RESTAURANTS,BARS",
+   "LandValue": 892002,
+   "NetSecVal": 2600339,
+   "OBJECTID": 6,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER D5EAF2",
+   "StrImpr": 1708337
+  },
+  {
+   "APN": "125-200-031",
+   "HomeOwEx": 0,
+   "LandUse": "CHURCHES, RECTORY",
+   "LandValue": 96502,
+   "NetSecVal": 208168,
+   "OBJECTID": 7,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 23C402",
+   "StrImpr": 3151349
+  },
+  {
+   "APN": "125-200-043",
+   "HomeOwEx": 0,
+   "LandUse": "COMMERCIAL (MISC)",
+   "LandValue": 85901,
+   "NetSecVal": 85901,
+   "OBJECTID": 8,
+   "RollYear": 2026,
+   "SCity": " ",
+   "SZip": " ",
+   "Situs1": "",
+   "StrImpr": 0
+  },
+  {
+   "APN": "125-200-027",
+   "HomeOwEx": 0,
+   "LandUse": "CHURCHES, RECTORY",
+   "LandValue": 49980,
+   "NetSecVal": 0,
+   "OBJECTID": 9,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER B992C2",
+   "StrImpr": 3916059
+  },
+  {
+   "APN": "125-200-026",
+   "HomeOwEx": 0,
+   "LandUse": "CHURCHES, RECTORY",
+   "LandValue": 93746,
+   "NetSecVal": 0,
+   "OBJECTID": 10,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER B992C2",
+   "StrImpr": 15966
+  },
+  {
+   "APN": "125-200-014",
+   "HomeOwEx": 0,
+   "LandUse": "INSTITUTIONAL (MISC)",
+   "LandValue": 0,
+   "NetSecVal": 0,
+   "OBJECTID": 11,
+   "RollYear": 2026,
+   "SCity": " ",
+   "SZip": " ",
+   "Situs1": "",
+   "StrImpr": 0
+  },
+  {
+   "APN": "125-200-028",
+   "HomeOwEx": 0,
+   "LandUse": "INDUSTRIAL CONDOS,PUDS",
+   "LandValue": 0,
+   "NetSecVal": 0,
+   "OBJECTID": 12,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 2B1827",
+   "StrImpr": 0
+  },
+  {
+   "APN": "125-200-046",
+   "HomeOwEx": 0,
+   "LandUse": "COMMERCIAL (MISC)",
+   "LandValue": 0,
+   "NetSecVal": 0,
+   "OBJECTID": 13,
+   "RollYear": 2026,
+   "SCity": " ",
+   "SZip": " ",
+   "Situs1": "",
+   "StrImpr": 0
+  },
+  {
+   "APN": "125-200-037",
+   "HomeOwEx": 0,
+   "LandUse": "CLUBS, LODGE HALLS",
+   "LandValue": 104751,
+   "NetSecVal": 256017,
+   "OBJECTID": 14,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 82AD53",
+   "StrImpr": 151266
+  },
+  {
+   "APN": "125-200-036",
+   "HomeOwEx": 0,
+   "LandUse": "WAREHOUSING",
+   "LandValue": 3048276,
+   "NetSecVal": 4439234,
+   "OBJECTID": 15,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 50E3B3",
+   "StrImpr": 1390958
+  },
+  {
+   "APN": "125-200-047",
+   "HomeOwEx": 0,
+   "LandUse": "HIGHWAYS AND STREETS",
+   "LandValue": 0,
+   "NetSecVal": 0,
+   "OBJECTID": 16,
+   "RollYear": 2026,
+   "SCity": " ",
+   "SZip": " ",
+   "Situs1": "",
+   "StrImpr": 0
+  },
+  {
+   "APN": "125-200-045",
+   "HomeOwEx": 0,
+   "LandUse": "APARTMENTS, 5 OR MORE UNITS",
+   "LandValue": 7639805,
+   "NetSecVal": 49078096,
+   "OBJECTID": 17,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 6B1F4E",
+   "StrImpr": 40894291
+  },
+  {
+   "APN": "125-200-029",
+   "HomeOwEx": 0,
+   "LandUse": "WAREHOUSING",
+   "LandValue": 2132685,
+   "NetSecVal": 4265370,
+   "OBJECTID": 18,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER DFBFD7",
+   "StrImpr": 2132685
+  },
+  {
+   "APN": "125-200-005",
+   "HomeOwEx": 0,
+   "LandUse": "SCHOOLS",
+   "LandValue": 0,
+   "NetSecVal": 0,
+   "OBJECTID": 19,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER BEC173",
+   "StrImpr": 0
+  },
+  {
+   "APN": "125-150-005",
+   "HomeOwEx": 0,
+   "LandUse": "INDUSTRIAL, MISC",
+   "LandValue": 0,
+   "NetSecVal": 0,
+   "OBJECTID": 20,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 916390",
+   "StrImpr": 0
+  },
+  {
+   "APN": "125-246-001",
+   "HomeOwEx": 7000,
+   "LandUse": "SINGLE FAMILY RESIDENCE",
+   "LandValue": 115297,
+   "NetSecVal": 204378,
+   "OBJECTID": 21,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 7EE46D",
+   "StrImpr": 96081
+  },
+  {
+   "APN": "125-246-002",
+   "HomeOwEx": 0,
+   "LandUse": "SINGLE FAMILY RESIDENCE",
+   "LandValue": 94699,
+   "NetSecVal": 343293,
+   "OBJECTID": 22,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER C329EC",
+   "StrImpr": 248594
+  },
+  {
+   "APN": "125-246-003",
+   "HomeOwEx": 7000,
+   "LandUse": "SINGLE FAMILY RESIDENCE",
+   "LandValue": 130672,
+   "NetSecVal": 281788,
+   "OBJECTID": 23,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 7EA681",
+   "StrImpr": 158116
+  },
+  {
+   "APN": "125-246-004",
+   "HomeOwEx": 0,
+   "LandUse": "SINGLE FAMILY RESIDENCE",
+   "LandValue": 107728,
+   "NetSecVal": 197281,
+   "OBJECTID": 24,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 47EF06",
+   "StrImpr": 89553
+  },
+  {
+   "APN": "125-246-005",
+   "HomeOwEx": 7000,
+   "LandUse": "SINGLE FAMILY RESIDENCE",
+   "LandValue": 52810,
+   "NetSecVal": 221196,
+   "OBJECTID": 25,
+   "RollYear": 2026,
+   "SCity": "SANTA MARIA",
+   "SZip": "93454",
+   "Situs1": "TESTOWNER 3F3643",
+   "StrImpr": 175386
+  }
+ ],
+ "layer": "https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/Assessor_Parcels_Public1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -120.4199192,
+    34.9387319
+   ]
+  },
+  {
+   "centroid": [
+    -120.4206271,
+    34.9387355
+   ]
+  },
+  {
+   "centroid": [
+    -120.4211177,
+    34.9387416
+   ]
+  },
+  {
+   "centroid": [
+    -120.4215179,
+    34.9387465
+   ]
+  },
+  {
+   "centroid": [
+    -120.4221621,
+    34.938755
+   ]
+  },
+  {
+   "centroid": [
+    -120.4186623,
+    34.9390572
+   ]
+  },
+  {
+   "centroid": [
+    -120.4198518,
+    34.9396085
+   ]
+  },
+  {
+   "centroid": [
+    -120.4181612,
+    34.9393548
+   ]
+  },
+  {
+   "centroid": [
+    -120.4209929,
+    34.939914
+   ]
+  },
+  {
+   "centroid": [
+    -120.421696,
+    34.9395249
+   ]
+  },
+  {
+   "centroid": [
+    -120.4204572,
+    34.9410956
+   ]
+  },
+  {
+   "centroid": [
+    -120.4300815,
+    34.945339
+   ]
+  },
+  {
+   "centroid": [
+    -120.4217037,
+    34.9457296
+   ]
+  },
+  {
+   "centroid": [
+    -120.424221,
+    34.9461807
+   ]
+  },
+  {
+   "centroid": [
+    -120.4259663,
+    34.9463338
+   ]
+  },
+  {
+   "centroid": [
+    -120.4270221,
+    34.9463603
+   ]
+  },
+  {
+   "centroid": [
+    -120.4283117,
+    34.94617
+   ]
+  },
+  {
+   "centroid": [
+    -120.4267902,
+    34.9453231
+   ]
+  },
+  {
+   "centroid": [
+    -120.4214827,
+    34.9438463
+   ]
+  },
+  {
+   "centroid": [
+    -120.4306856,
+    34.9462332
+   ]
+  },
+  {
+   "centroid": [
+    -120.4246257,
+    34.9414415
+   ]
+  },
+  {
+   "centroid": [
+    -120.4244264,
+    34.9414411
+   ]
+  },
+  {
+   "centroid": [
+    -120.4242262,
+    34.9414394
+   ]
+  },
+  {
+   "centroid": [
+    -120.424026,
+    34.9414377
+   ]
+  },
+  {
+   "centroid": [
+    -120.4238258,
+    34.941436
+   ]
+  }
+ ],
+ "where": "1=1"
+}

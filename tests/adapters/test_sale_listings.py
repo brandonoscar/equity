@@ -24,8 +24,11 @@ from equity.adapters.sale_listings import (
     caption_from_file,
     county_sales,
     first_date,
+    in_tax_sale,
     jcso_pdf,
     json_rows,
+    ks_tax_notice,
+    ks_tax_petition,
     okcounties,
     volusia_surplus,
 )
@@ -335,3 +338,137 @@ def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
         bad(_client({"https://delaware.sites.test/sales": b"x"})).fetch(
             FetchRequest({"site": "delaware"})
         )
+
+
+IN_NOTICE = """<html><style>p</style><p>NOTICE OF REAL PROPERTY TAX SALE Bidders must provide a
+Certificate of Existence or Foreign Registration Statement. Dated: 09/09/2026
+182600001 27-07-08-301- 008.000-001 $7,886.92 Doe, Jane E 1804 S Elm St Marion IN 46953
+182600002 27-07-09-400-020.001-001 $687.93 Doe, Ann & John Wolf Creek Rd Marion IN 46953
+182600004 27-07-09-400-020.002-001 $90.10 Acme Homes LLC Elm Resort Marion IN 46953 27-07-09-400-
+020.002-001 and 27-07-09-400-020.003-001 are to be sold and redeemed together.
+182600005 002-00186-00 $811.60 Roe Mary Lou adj to 648 N Pond Rd
+182600006 002-00187-00 $811.60 Ro er, Mary Lou 14th St
+182600007 002-00188-00 $811.60 Doe, Al 22% & Ann 78% 9 Elm St
+182600008 002-00189-00 $811.60 Doe-Roe, Charles E W 14th St
+Total Properties: {n} I hereby certify that the foregoing is a true list.</p></html>"""
+
+
+def test_in_tax_sale_notice() -> None:
+    """One dict per property; the owner only where the text shows where the name ends."""
+    rows = in_tax_sale(IN_NOTICE.format(n=7).encode())
+    assert [r["sale_no"][-1] for r in rows] == ["1", "2", "4", "5", "6", "7", "8"]
+    assert [r["owner"] for r in rows] == [
+        "Doe, Jane E",
+        None,  # a road without a house number
+        "Acme Homes LLC",
+        "Roe Mary Lou",
+        None,  # a word the file broke
+        None,  # shares
+        "Doe-Roe, Charles E",
+    ]
+    first, third = rows[0], rows[2]
+    assert first["parcel"] == first["state_parcel"] == "27-07-08-301-008.000-001"
+    assert (first["amount"], first["prop_zip"]) == ("7,886.92", "46953")
+    assert first["listed_on"] == "2026-09-09"
+    assert third["prop_zip"] == "46953" and third["together"].endswith("redeemed together.")
+    assert rows[3]["state_parcel"] is None and rows[3]["parcel"] == "002-00186-00"
+    assert rows[-1]["description"] == "Doe-Roe, Charles E W 14th St"
+    # A file that garbles the words every notice prints garbles the names too.
+    garbled = IN_NOTICE.format(n=7).replace("Certificate", "CerNficate")
+    assert {r["owner"] for r in in_tax_sale(garbled.encode())} == {None}
+    with pytest.raises(ValueError, match="lists 40 properties, 7 read"):
+        in_tax_sale(IN_NOTICE.format(n=40).encode())
+
+
+def test_ks_tax_notice() -> None:
+    """One dict per amount, from after the treasurer's signature to the grand total."""
+    page = """<style>p</style><p>BID OFF BY ME, AS COUNTY TREASURER TO TEST COUNTY FOR TAXES.
+    THIS PUBLICATION IS RECORD AS OF JULY 31, 2026. A STATUTORY SALE BETWEEN THE COUNTY TREASURER
+    AND THE COMMISSION.<br>A. CLERK<br>TEST COUNTY TREASURER</p><p>DOE, ANN/AL NC3231 FALLS
+    BLK11 LTS13\u201116<br>200.41</p><p>ROE TRUST C/O AL POE VA4912 VA49121 BLK4 $1,044.44</p>
+    <p>ROE, AL CN5009M1 MN 1/8 INT S7 T25 R16 1.76</p><p>Grand Totals: 1,246.61</p>"""
+    base = {"care_of": None, "listed_on": "2026-07-31"}
+    assert ks_tax_notice(page.encode()) == [
+        {**base, "owner": "DOE, ANN/AL", "parcels": "NC3231",
+         "legal": "FALLS BLK11 LTS13-16", "amount": "200.41"},
+        {**base, "owner": "ROE TRUST", "care_of": "AL POE", "parcels": "VA4912 VA49121",
+         "legal": "BLK4", "amount": "1,044.44"},
+        {**base, "owner": "ROE, AL", "parcels": "CN5009M1", "legal": "MN 1/8 INT S7 T25 R16",
+         "amount": "1.76"},
+    ]  # fmt: skip
+    assert ks_tax_notice(b"<p>nothing listed</p>") == []
+
+
+def _ks_petition(*pages: str) -> bytes:
+    """The pages' lines one under another (on one page: _pdf makes no more)."""
+    lines = [line.strip() for page in pages for line in page.strip().split("\n")]
+    return _pdf([[(40, 780 - 14 * i, line)] for i, line in enumerate(lines)])
+
+
+KS_STAMP = """ELECTRONICALLY FILED
+    2026 May 21 PM 3:22
+    CASE NUMBER: {case}
+    Parcel No. 9
+    Tax ID No. 1-00001
+    Al Roe, 1 Main St"""
+KS_NOTE = """EXIBIT A
+    (All amounts shown are estimates at the time of filing. Please contact the County
+    Treasurer for exact amount due.)"""
+
+
+def test_ks_tax_petition() -> None:
+    """Exhibit A only: one dict per parcel still owing, across page breaks and label variants."""
+    first = f"""{KS_NOTE}
+    Parcel No. 1
+    Tax ID No. 2041904045004000
+    Legal Description: PARK ADDTN, LOT 1, Test
+    County, KS
+    Approximate Location: 604 W 4TH, PITTSBURG, KS 66762
+    Delinquent Years: 2020-2024; Redemption Amount: $4,001.4
+    Current Owners: DOE, ANN &
+    BO ROE
+    Parcel No. 2
+    Tax ID No. 1073603008005000
+    REDEEMED
+    Parcel No: 3
+    Tax ID #: CC2607
+    Legal Description: TRACT SW4NE4 02-32-28 45% INT, Test County, KS
+    Approximate Address: MEADE TWP, KS"""
+    second = f"""{KS_NOTE}
+    Years Delinquent: 2020, 2021
+    Delinquent Amount: 793.35
+    Owner(s): ROE TRUST C/O AL POE
+    The United States of America may have an interest in the following parcels:"""
+    rows = ks_tax_petition(_ks_petition(KS_STAMP.format(case="CRG-2026-CV-000002"), first, second))
+    assert [r["parcel_no"] for r in rows] == ["1", "3"]
+    assert rows[0] == {
+        "case_no": "CRG-2026-CV-000002",
+        "parcel_no": "1",
+        "tax_id": "2041904045004000",
+        "state_parcel": "019-204-19-0-40-45-004.00-0",  # as Crawford County's layer writes it
+        "legal": "PARK ADDTN, LOT 1, Test County, KS",
+        "location": "604 W 4TH, PITTSBURG, KS 66762",
+        "line1": "604 W 4TH",
+        "city": "PITTSBURG",
+        "zip": "66762",
+        "years": "2020-2024",
+        "amount": "4,001.4",
+        "owner": "DOE, ANN & BO ROE",
+        "care_of": None,
+        "listed_on": "2026-05-21",
+    }
+    third = rows[1]
+    assert (third["tax_id"], third["state_parcel"]) == ("CC2607", None)
+    assert third["legal"] == "TRACT SW4NE4 02-32-28 45% INT, Test County, KS"
+    assert (third["years"], third["amount"]) == ("2020, 2021", "793.35")
+    assert (third["owner"], third["care_of"]) == ("ROE TRUST", "AL POE")
+
+    # Another county's layer writes the 16 digits; Harper prints them dashed, with a '-01' more.
+    harper = first.replace("2041904045004000", "074-19-040-07-00600-0-01")
+    stamp = KS_STAMP.format(case="HP-2026-CV-000029")
+    assert ks_tax_petition(_ks_petition(stamp, harper, second))[0]["state_parcel"] == (
+        "0741904007006000"
+    )
+    # A parcel whose amount is not where it should be is an error, not a paid parcel.
+    with pytest.raises(ValueError, match="parcel 3: no amount"):
+        ks_tax_petition(_ks_petition(stamp, first))

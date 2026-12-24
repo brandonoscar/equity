@@ -1,0 +1,53 @@
+source_id: mo.st_francois.delinquent_taxes
+state: MO
+county_fips: "29187"   # St. Francois County (Farmington)
+# St. Francois County Collector's annual 'Notice for Sale of Tax Certificates Due to Delinquent
+# Taxes on Real Estate' (Chapter 140 RSMo), published for the fourth-Monday-in-August tax
+# certificate sale: the delinquent lands and lots offered. Each entry is one parcel with its
+# Parcel No., the owner and mailing address, a brief legal description (not kept), the tax owed
+# for each delinquent year (2023-2025), the sale costs, the total taxes and the total. Text PDF
+# in an eight-column newspaper layout, read column by column at each column's left edge (the
+# parcel number marks it). Unpaid Missouri property tax is a lien on the
+# parcel; the amount kept is the total taxes owed. No St. Francois parcel layer is loaded, so
+# an entry links to none yet and is matched by owner name. One file a year at a new URL.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://stfrancoiscounty.gov/download/collector/TaxSale2026.pdf
+header: DELINQUENT
+pdf_blocks:   # eight columns; an entry runs from its 'Parcel No.' to the next
+  start: '^Parcel\s+No\.'
+  columns: '^[0-9]{15,18}\b'   # the parcel number sits at each column's left edge
+  line_sep: ' | '
+  fields:
+    parcel: 'Parcel\s+No\.\s*\|?\s*([0-9]{15,18})'
+    # Owner: the name's first line (surname), then a continuation line (given names / "& SPOUSE")
+    # before the mailing address (a street number, PO BOX or %). Captured as two fields and
+    # joined, so the ' | ' line separator never stays inside the name (it would be rejected).
+    owner: 'Owner:\s*\|?\s*([^|]+?)\s*\|'
+    owner2: 'Owner:\s*\|?\s*[^|]+\|\s*([^|]+?)\s*\|\s*(?=[0-9]|P\.?\s?O\.?\s?B|PO BOX|%)'
+    addr1: '\|\s*([0-9][^|]*?)\s*\|\s*[A-Z][^|]*,\s*MO\b'
+    city: '\|\s*([A-Z][A-Za-z .''-]+?)\s*,\s*MO\b'
+    zip: ',\s*MO\s*\|\s*([0-9]{5})\b'
+    taxes: 'Total Taxes:\s*\|?\s*\$?\s*([0-9,]+\.[0-9]{2})'
+  require: [parcel, owner, taxes]
+listed_on: list_date
+list_date: "2026-08-24"
+date_field: list_date
+uid: parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: St. Francois County delinquent land tax certificate sale, 2026
+amount: taxes
+parties:
+  - role: debtor
+    name: [owner, owner2]
+    address: {line1: addr1, city: city, state_const: MO, zip: zip}
+  - {role: creditor, const: St. Francois County Collector, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "29187"}
+extra_pii: [addr1, city, zip]
+min_interval_s: 5.0
+terms:
+  url: https://stfrancoiscounty.gov/download/collector/TaxSale2026.pdf
+  summary: "St. Francois County MO Collector's statutory Chapter 140 delinquent-tax certificate sale notice, a free PDF on the county site, no login, CAPTCHA or fee. robots.txt User-agent: * is Allow: / (it closes only /umbraco/ and /county-portal/, and names individual AI crawlers); our records bot is not one."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

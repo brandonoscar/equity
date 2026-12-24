@@ -472,6 +472,14 @@ sources:
   nv.clark.delinquent_taxes_fy2026: tax_delinquency
   ny.albany.delinquent_parcels: tax_delinquency
   in.hammond.tax_sale_2027: tax_delinquency
+  ks.county_courts.tax_foreclosures: tax_delinquency  # 16 counties' 2026 tax foreclosure cases
+  ks.stafford.tax_warrants: tax_delinquency          # 2024 personal property tax warrants
+  al.houston.tax_liens: tax_delinquency             # 2026 tax lien auction list
+  al.mobile.tax_liens: tax_delinquency              # official 2025 tax lien list
+  la.vermilion.delinquent_taxes: tax_delinquency    # sheriff's 2026 list
+  mo.st_francois.delinquent_taxes: tax_delinquency   # Collector Ch.140 certificate sale list
+  ms.warren.unredeemed_tax_sales: tax_delinquency   # sold in 2024, not redeemed by August 2026
+  in.county_sites.tax_sales: tax_delinquency        # 16 county auditors' 2026 tax sale notices
   in.vanderburgh.tax_sale_2026: tax_delinquency
   nc.guilford.tax_foreclosures: tax_delinquency
   nc.orange.tax_liens_2025: tax_delinquency
@@ -539,6 +547,20 @@ sources:
   oh.medina.delinquent_taxes: tax_delinquency
   oh.summit.delinquent_taxes: tax_delinquency
   oh.stark.delinquent_taxes: tax_delinquency
+  oh.trumbull.delinquent_taxes: tax_delinquency
+  oh.belmont.delinquent_taxes: tax_delinquency
+  oh.brown.delinquent_taxes: tax_delinquency
+  oh.carroll.delinquent_taxes: tax_delinquency
+  oh.clinton.delinquent_taxes: tax_delinquency
+  oh.erie.delinquent_taxes: tax_delinquency
+  oh.fayette.delinquent_taxes: tax_delinquency
+  oh.holmes.delinquent_taxes: tax_delinquency
+  oh.huron.delinquent_taxes: tax_delinquency
+  oh.knox.delinquent_taxes: tax_delinquency
+  oh.logan.delinquent_taxes: tax_delinquency
+  oh.morgan.delinquent_taxes: tax_delinquency
+  oh.ottawa.delinquent_taxes: tax_delinquency
+  oh.shelby.delinquent_taxes: tax_delinquency
   oh.stark.civil_sales: foreclosure
   oh.stark.foreclosures: foreclosure
   sc.horry.delinquent_tax_sale: tax_delinquency
@@ -619,6 +641,10 @@ sources:
   # wired into match runs 2026-12-01 (sheriff sales, adjudicated / delinquent lists, NYC HPD charges)
   de.new_castle.sheriff_sales: foreclosure
   de.sussex.sheriff_sales: foreclosure
+  wy.park.tax_sale: tax_delinquency                 # some rows: irrigation district assessments
+  ks.ellis.delinquent_real_estate: tax_delinquency
+  ks.riley.delinquent_real_estate: tax_delinquency
+  ks.woodson.delinquent_real_estate: tax_delinquency
   ks.linn.tax_sale: tax_delinquency
   la.ebr.adjudicated_parcels: tax_delinquency
   la.shreveport.adjudicated_property: tax_delinquency

@@ -1,0 +1,59 @@
+source_id: oh.ottawa.auditor_transfers
+state: OH
+county_fips: "39123"
+# Ottawa County, OH Auditor full real estate extract, table 'Parcel Transfer' (132,209 rows on
+# 2026-12-23): one row per parcel per conveyance the Auditor processed: date, price, instrument
+# name, deed volume and page, seller, and buyer with the buyer's mailing address. These are the
+# Auditor's transfer records, not the County Recorder's documents: no recording number and no
+# mortgages.
+# Rows dated January 1 are dropped: the ISSG extracts use that day as a filler date.
+api: xlsx
+url: https://auditor.co.ottawa.oh.us/api/Document/PublicRecordsExtract.zip
+zip_member: Parcel Transfer.xlsx
+select: [property_id, parcel_number_u, conveyance_id, date_conveyed, number_of_parcels, consideration,
+         instrument, deed_volume, deed_page, deeded_name, owner_contact_address,
+         owner_contact_city, owner_contact_state, owner_contact_zipcode, seller_deeded_name]
+skip_rows: {date_conveyed: '^1/1/|/0[0-9]{3} '}
+us_dates: [date_conveyed]
+date_field: date_conveyed
+uid: [conveyance_id, property_id]
+# An instrument whose name says it is not a deed maps to that type; every other name stays
+# DEED, with the published name in doc_type_raw.
+doc_type:
+  field: instrument
+  default: DEED
+  map:
+    "AFFIDAVIT": AFFIDAVIT
+    "AFFIDAVIT DEED": AFFIDAVIT
+    "AFFIDAVIT OF CONFIRMATION": AFFIDAVIT
+    "AFFIDAVIT OF SUCCESSOR TRUSTEE": AFFIDAVIT
+    "AFFIDAVIT RELATING TO TITLE": AFFIDAVIT
+    "AFFIDAVIT SURVIVORSHIP": AFFIDAVIT
+    "AFFIDAVIT TERMINATION OF LIFE ESTATE": AFFIDAVIT
+    "COURT ENTRY": COURT_ORDER
+    "EASEMENT": EASEMENT
+    "JUDGEMENT ENTRY": COURT_ORDER
+    "LAKESIDE LEASEHOLD": OTHER
+    "MEMORANDUM OF TRUST": OTHER
+    "MEMORANDUM OF TRUST- NO CHARGE": OTHER
+    "PLAT": OTHER
+    "TRANSFER ON DEATH DESIGNATION AFFIDAVIT": AFFIDAVIT
+doc_type_raw: {field: instrument}
+consideration: consideration      # 0 = an exempt or unpriced transfer
+facts: {parcels_in_sale: number_of_parcels}
+book: deed_volume
+page: deed_page
+book_type: DEED
+parties:
+  - {role: grantor, name: seller_deeded_name}
+  - role: grantee
+    name: deeded_name
+    address: {line1: owner_contact_address, city: owner_contact_city,
+              state: owner_contact_state, zip: owner_contact_zipcode}
+parcel: {kind: pin, field: parcel_number_u, county_fips: "39123"}   # = oh.ottawa.parcels
+terms:
+  url: https://auditor.co.ottawa.oh.us/additional-links-property-data-downloads
+  summary: "Ottawa County, OH Auditor (ISSG platform), full real estate data download (CAMA and tax), free, no login, fee or captcha. The site's /Disclaimer and Terms of Service (read 2026-12-23): information 'as is' and for reference only, no warranties; no licence, resale, redistribution, commercial-use or automated-access clause. robots.txt (read 2026-12-23) disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance, not the download path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
