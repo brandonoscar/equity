@@ -698,9 +698,11 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             count = self._count(url)
             if count and (hi - lo + 1) > 4 * count:
                 # Sparse ids: fixed-width windows would be mostly empty. Cut windows from the
-                # actual id list instead (one returnIdsOnly request).
-                yield from ({**base, **w} for w in self._dense_windows(url, window))
-                continue
+                # actual id list instead (one returnIdsOnly request), if the server lists them.
+                ids = self._id_list(url)
+                if ids is not None:
+                    yield from ({**base, **w} for w in _id_windows(ids, window))
+                    continue
             for start in range(lo, hi + 1, window):
                 yield {**base, "oid_min": str(start), "oid_max": str(start + window)}
 
@@ -710,18 +712,18 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         return int(json.loads(resp.content).get("count") or 0)
 
     def _id_list(self, url: str) -> list[int] | None:
-        """Every object id in the layer (one returnIdsOnly request), or None if refused."""
+        """Every object id in the layer (one returnIdsOnly request), or None if refused or if the
+        ids are another field's than order_by."""
         params = {"where": self.config.base_filter or "1=1", "returnIdsOnly": "true", "f": "json"}
         body = get_json(self.client, url + "/query", params)
-        if "error" in body:
+        if "error" in body or not self._is_order_by(body.get("objectIdFieldName")):
             return None
         return sorted(int(i) for i in body.get("objectIds") or [])
 
-    def _dense_windows(self, url: str, window: int) -> Iterator[dict[str, str]]:
-        ids = self._id_list(url)
-        if ids is None:
-            raise StateConfigError(f"id list for {url} refused")
-        yield from _id_windows(ids, window)
+    def _is_order_by(self, field: Any) -> bool:
+        """Whether the server's id field is the one the windows filter on. A list of another
+        field's ids cuts windows that miss rows (Sangamon IL: 8,740 parcels)."""
+        return not field or str(field).lower() == self.config.order_by.lower()
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """Like the base fetch, but on the requested layer and honoring `paginate`."""

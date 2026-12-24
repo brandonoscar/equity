@@ -562,6 +562,18 @@ def test_sparse_object_ids_get_dense_windows(tmp_path: Path) -> None:
     assert "returnIdsOnly" in seen[-1]
 
 
+def test_ids_of_another_field_do_not_cut_the_windows(tmp_path: Path) -> None:
+    """Sangamon IL lists its ESRI_OID, 1 to 104,868, while its order_by field runs to 1,012,316:
+    windows cut from that list missed 8,740 parcels."""
+    cls = adapter_for(load_config(_cfg(tmp_path, county={"constant": "061"})))
+    ids = {"objectIdFieldName": "ESRI_OID", "objectIds": [1, 2, 3]}
+    stats = {"features": [{"attributes": {"LO": 1, "HI": 90}}]}
+    plan = list(cls(_fake_server([stats, {"count": 3}, ids], [])).partitions(window=50))
+    assert plan == [{"oid_min": "1", "oid_max": "51"}, {"oid_min": "51", "oid_max": "101"}]
+    with pytest.raises(StateConfigError, match="id list refused"):
+        list(cls(_fake_server([{"error": {"code": 400}}, ids], [])).partitions())
+
+
 def test_address_rows_are_normalized_value_objects() -> None:
     from equity.adapters.state_parcels import normalized_address
 
