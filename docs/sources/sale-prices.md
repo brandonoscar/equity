@@ -62,6 +62,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | VA | `va.virginia_beach.property_sales` | Virginia Beach | every sale | all years | 598,161 | none | `VA-COUNTIES` |
 | SC | `sc.york.sales_history` | York | every transfer | 1900 on | 453,106 | seller, buyer | `SC` |
 | GA | `ga.dekalb.sales_history` | DeKalb | every sale the assessor keeps | 1901 on | 262,702 | seller, buyer | `GA` |
+| MN | `mn.wright.sales_history` | Wright | every priced sale | 1900 on | 138,562 | seller, buyer | `MN` |
 | OH | `oh.meigs.transfers` | Meigs | every deed reference (no price) | to March 2026 | 116,671 | buyer | `OH` |
 | VA | `va.norfolk.property_transfers` | Norfolk | every transfer | all years | 74,295 | seller, buyer | `VA-COUNTIES` |
 | VA | `va.norfolk.property_transfers_2019_2026` | Norfolk | sales since resold (the current file no longer lists them) | 1911 on, mostly 2012 to 2024 | 46,371 | seller, buyer | `VA-COUNTIES` |
@@ -387,6 +388,7 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `sc.spartanburg.last_deed`, `sc.york.last_deed` | `SC` (York's replaced in the match by `sc.york.sales_history`) | the owner layers themselves |
 | `sc.york.sales_history` | `SC` | the assessor's property number, looked up in the PropMain table = `sc.york.parcels` ParcelID |
 | `ga.dekalb.sales_history` | `GA` | PARID = `ga.dekalb.parcels` PARCELID |
+| `mn.wright.sales_history` | `MN` | PARID = `mn.statewide.parcels` county PIN |
 | `oh.meigs.transfers` | `OH` | Parcel without dashes = `oh.meigs.parcels` ParcelID |
 | `va.virginia_beach.property_sales` | `VA-COUNTIES` | GPIN ('24251321530000') = `va.virginia_beach_city.parcels` PARCELID |
 | `va.lynchburg.last_sale` | `VA-COUNTIES` | the owner layer itself |

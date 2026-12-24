@@ -2910,6 +2910,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
 # Sales histories (every sale, not only the latest) the same runs read as deeds.
 COUNTY_SALES_HISTORY: dict[str, list[str]] = {
     "CA": ["ca.alameda.ownership_transfers"],
+    "MN": ["mn.wright.sales_history"],
     "NC": ["nc.forsyth.property_sales", "nc.burke.property_sales"],
     "NE-COUNTIES": ["ne.lancaster.recent_sales"],
     "OH": ["oh.harrison.property_sales", "oh.lucas.parcel_sales", "oh.meigs.transfers",
