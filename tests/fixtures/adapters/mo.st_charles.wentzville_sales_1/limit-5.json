@@ -1,0 +1,51 @@
+{
+ "layer": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/Wentzville_Parcels/FeatureServer/1",
+ "rows": [
+  {
+   "BookPage1": "06697-001369",
+   "OBJECTID": 2,
+   "Parcel_ID": "2-0026-S001-00-0004.0000000",
+   "PrevOwner1": "TESTOWNER D1D23A LLLP",
+   "SaleCode1": "N",
+   "SaleDate1": 1486512000000,
+   "SalePrice1": 1
+  },
+  {
+   "BookPage1": "02037-001767",
+   "OBJECTID": 3,
+   "Parcel_ID": "2-0025-S005-00-0009.0000000",
+   "PrevOwner1": "TESTOWNER D6B22D",
+   "SaleCode1": "N",
+   "SaleDate1": 888710400000,
+   "SalePrice1": 0
+  },
+  {
+   "BookPage1": "06407-002170",
+   "OBJECTID": 4,
+   "Parcel_ID": "2-0048-S022-00-0010.0000000",
+   "PrevOwner1": "TESTOWNER E05A1A",
+   "SaleCode1": "N",
+   "SaleDate1": 1440028800000,
+   "SalePrice1": 0
+  },
+  {
+   "BookPage1": "02025-043201",
+   "OBJECTID": 5,
+   "Parcel_ID": "2-0048-S022-00-0003.0110000",
+   "PrevOwner1": "TESTOWNER DCB0B2",
+   "SaleCode1": "N",
+   "SaleDate1": 1759190400000,
+   "SalePrice1": 0
+  },
+  {
+   "BookPage1": "02024-003349",
+   "OBJECTID": 6,
+   "Parcel_ID": "2-0048-S022-00-0003.8100000",
+   "PrevOwner1": "TESTOWNER DE6A9B",
+   "SaleCode1": "N",
+   "SaleDate1": 1706486400000,
+   "SalePrice1": 0
+  }
+ ],
+ "where": "(Parcel_ID IS NOT NULL AND SaleDate1 >= DATE '1901-01-01' AND SaleDate1 <= CURRENT_TIMESTAMP)"
+}

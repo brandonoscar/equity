@@ -1,0 +1,34 @@
+source_id: mo.taney.last_deed
+state: MO
+min_interval_s: 2.0
+county_fips: "29213"
+# Taney County MO (Branson) tax parcels, provided by the county's GIS office and hosted by the
+# Missouri Spatial Data Information Service (last edited 2026-12-03; 49,862 rows, 46,766 with
+# DateRecord on 2026-12-23, 30,760 of them since 2016-12-11): the last recorded document of each
+# parcel with its type, date and book and page (the year and number of the document on 1,786 of
+# 2,000 rows sampled). No price, seller or buyer: the row names the owner on the roll.
+# DeedType has no published key. Codes ending in WD or QC (warranty and quitclaim deeds) load as
+# DEED, AFF as AFFIDAVIT, ESMT as EASEMENT and LEASE as LEASE. Every other code (BENE, COLL, TRD,
+# PLAT, JUDG, blank and so on) loads as OTHER with the code kept.
+# Rows dated before 1901 or after today (237, mistyped) are not read.
+api: arcgis
+layer_url: https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0
+where: "PropertyNumber IS NOT NULL AND DateRecord >= DATE '1901-01-01' AND DateRecord <= CURRENT_DATE"
+order_by: [OBJECTID]
+select: [OBJECTID, PropertyNumber, DateRecord, deed_bkpg, DeedType]
+date_field: DateRecord
+single_partition: true
+uid: [PropertyNumber, DateRecord, deed_bkpg, DeedType]   # a parcel drawn as several shapes repeats
+doc_type:
+  field: DeedType
+  default: OTHER
+  map: {"WD": DEED, "SP WD": DEED, "TRWD": DEED, "CRPWD": DEED, "CORWD": DEED, "SPTWD": DEED, "COCWD": DEED, "SPCWD": DEED, "QC": DEED, "TRQC": DEED, "CORQC": DEED, "CRPQC": DEED, "DEED": DEED, "AFF": AFFIDAVIT, "ESMT": EASEMENT, "EASEMENT": EASEMENT, "LEASE": LEASE}
+doc_type_raw: {field: DeedType}
+parties: []   # the layer names the current owner, not the parties to the document
+parcel: {kind: pin, field: PropertyNumber, county_fips: "29213"}   # = mo.taney.parcels PropertyNumber
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7002789c164a4046b642d31f144f607f
+  summary: "Public hosted feature service of the Missouri Spatial Data Information Service (owner MSDISMizzou), free, no login, token or CAPTCHA. The item says the county provided the data 'for the purpose of public mapping, data access, and download'; its licence text is a no-warranty notice (general reference; does not establish ownership) with no bar on automated reading, reuse or commercial use (read 2026-12-23). services2.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

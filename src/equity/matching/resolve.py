@@ -2506,7 +2506,10 @@ STATES: dict[str, dict[str, Any]] = {
            "parcel_on_lien": True,
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
                       "mo.jefferson.parcels", "mo.st_charles.parcels", "mo.st_louis_city.parcels"],
-           "deeds": ["mo.st_louis_city.property_sales"]},
+           "deeds": ["mo.greene.last_sale", "mo.st_charles.wentzville_sales_1",
+                     "mo.st_charles.wentzville_sales_2",
+                     "mo.st_charles.wentzville_sales_3",
+                     "mo.st_charles.wentzville_sales_4", "mo.st_louis_city.property_sales"]},
     "NH": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["nh.nrpc.parcels"]},
     # The PTD auction notices cover Valencia (the same notice as nm.valencia.tax_auction,
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.

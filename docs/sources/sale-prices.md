@@ -43,6 +43,18 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
 | MO | `mo.st_louis_city.property_sales` | St. Louis City | every sale | 2009 to 2026-07 | 111,969 | none | `MO` |
 | MO | `mo.saline.last_deed` | Saline County | last deed of each parcel | 1902 on | 15,573 (loaded 2026-12-23; no price) | none | not read (no run has a Saline owner layer) |
+| MO | `mo.greene.last_sale` | Greene County (Springfield) | last sale of each parcel | 1901 to 2026 | 120,011 (loaded 2026-12-23; no price) | none | `MO` |
+| MO | `mo.st_charles.wentzville_sales_1`, `mo.st_charles.wentzville_sales_2`, `mo.st_charles.wentzville_sales_3`, `mo.st_charles.wentzville_sales_4` | the Wentzville part of St. Charles County | up to four sales of each parcel | to 2026 | 23,786; 17,874; 12,503; 8,238 (loaded 2026-12-23) | seller | `MO` |
+| MO | `mo.osage.property_sales` | Osage County | last sale where the buyer is named | to September 2026 | 1,886 (loaded 2026-12-23; few prices) | seller, buyer | not read (no run has this county's owner layer) |
+| MO | `mo.osage.last_deed` | Osage County | last transfer of the other parcels | to September 2026 | 9,522 (loaded 2026-12-23; no type on most) | none | not read (no run has this county's owner layer) |
+| MO | `mo.buchanan.last_deed` | Buchanan County (St. Joseph) | last deed of each parcel | 1901 to October 2025 | 39,458 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.taney.last_deed` | Taney County (Branson) | last recorded document of each parcel, with its type | 1901 to December 2026 | 45,905 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.bates.last_deed` | Bates County | last deed of each parcel | 1901 on | 13,059 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.cooper.last_deed` | Cooper County | last deed of each parcel | 1901 on | 8,513 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.henry.last_deed` | Henry County | last deed of each parcel | 1901 on | 16,258 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.johnson.last_deed` | Johnson County | last deed of each parcel | 1901 on | 26,457 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.laclede.last_deed` | Laclede County | last deed of each parcel | 1901 on | 19,799 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.lawrence.last_deed` | Lawrence County | last deed of each parcel | 1901 on | 21,586 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
 | NE | `ne.statewide.last_sale` (new) | statewide (93 counties) | latest sale | all years | 824,607 dated, 559,414 priced | none | `NE-COUNTIES`, `NE-DOUGLAS` |
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
@@ -252,6 +264,8 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `va.lynchburg.last_sale` | `VA-COUNTIES` | the owner layer itself |
 | `dc.otr.property_sales` | `DC` | SSL = `dc.statewide.parcels` SSL |
 | `pa.allegheny.property_sales` | `PA-ALLEGHENY` | PARID = `pa.allegheny.parcels` PIN (16 characters, '0102P00193000000') |
+| `mo.greene.last_sale` | `MO` | PIN = `mo.greene.parcels` PIN (12 digits) |
+| `mo.st_charles.wentzville_sales_1` to `_4` | `MO` | Parcel_ID = `mo.st_charles.parcels` Parcel_ID |
 | `mo.st_louis_city.property_sales` | `MO` | parcelnumber = `mo.st_louis_city.parcels` HANDLE (11 digits) |
 | `sd.beadle.last_deed` | `SD` | RECORD = `sd.beadle.parcels` PARCEL_ID (40 of 40 tested, 2026-12-23) |
 | `sd.pennington.last_deed` | `SD` | the owner layer itself |

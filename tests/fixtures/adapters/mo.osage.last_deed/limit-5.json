@@ -1,0 +1,46 @@
+{
+ "layer": "https://services2.arcgis.com/bHCR7EW2rtRWmtnn/arcgis/rest/services/Parcels_9_2026/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 2,
+   "PARCELPIN": "22-50-15-03-026-0008.00",
+   "RECORDING": "580~82",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 1654041600000,
+   "SALE_TYPE": "N/A"
+  },
+  {
+   "FID": 3,
+   "PARCELPIN": "22-50-15-03-026-0009.00",
+   "RECORDING": "246~837",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 836179200000,
+   "SALE_TYPE": "N/A"
+  },
+  {
+   "FID": 4,
+   "PARCELPIN": "19-60-13-00-000-0013.00",
+   "RECORDING": "202~149",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 649468800000,
+   "SALE_TYPE": "N/A"
+  },
+  {
+   "FID": 5,
+   "PARCELPIN": "19-60-13-00-000-0011.01",
+   "RECORDING": "243~435",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 830908800000,
+   "SALE_TYPE": "N/A"
+  },
+  {
+   "FID": 6,
+   "PARCELPIN": "19-50-15-00-000-0014.00",
+   "RECORDING": "584~48",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 1665705600000,
+   "SALE_TYPE": "N/A"
+  }
+ ],
+ "where": "((BUYER IS NULL OR BUYER = '') AND SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP)"
+}
