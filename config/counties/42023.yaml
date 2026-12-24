@@ -28,18 +28,7 @@ fields:
   bldg_value: CurImprVal
   assessed_value: CurTotlVal
   land_use_code: LandUseCod   # 'R', 'V', 'C', ...
-  # The last deed's Recorder book and page dated by the sale date the county lists with it
-  # (SaleMo / SaleDa, year = SaleCn century * 100 + Saleyr: 20 + 16 = 2016), not documented
-  # as the recording date. Written as an instrument (DEED, no parties, no price) linked to the
-  # parcel. 3,603 rows give a date (1924-03-05 to 2025-08-29) and a book and page
-  # (2026-12-23); Saleyr agrees with RecInstYea (the recorded instrument's year) on 3,166 of
-  # 3,216 rows that carry both. Rows with SaleCn 2 (year 2xx, 5 rows), a date after the day
-  # read (1) or no book and page are left out. 187 books carry an 'RB' prefix, kept as given.
-  deed_book: DeedBook
-  deed_page: DeedPage
-  deed_date: {ymd_parts: [[SaleCn, Saleyr], SaleMo, SaleDa]}
-deed_label: "last deed of record (DeedBook / DeedPage; dated by the sale date SaleMo/SaleDa/SaleCn+Saleyr)"
-value_basis: "CurLandVal / CurImprVal / CurTotlVal = the county's current assessed land, improvement and total values (Pennsylvania county assessed values on the county's base year, not market value); 0 or null CurTotlVal on 308 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (a September 2025 snapshot), not a guessed roll year. HomeFarmSt ('H', 'F' or blank) is not mapped as homestead: the layer publishes no code table. DeedBook / DeedPage (last deed) are written as an instrument dated by the sale date (SaleMo / SaleDa / SaleCn + Saleyr), not documented as the recording date; SaleAmt, RecInstNo / RecInstYea, ValidSale and Grantor (the seller's name) are not mapped, nor are the Billing* columns ('0' on most rows)."
+value_basis: "CurLandVal / CurImprVal / CurTotlVal = the county's current assessed land, improvement and total values (Pennsylvania county assessed values on the county's base year, not market value); 0 or null CurTotlVal on 308 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (a September 2025 snapshot), not a guessed roll year. HomeFarmSt ('H', 'F' or blank) is not mapped as homestead: the layer publishes no code table. The sale fields (SaleAmt, SaleMo/SaleDa/Saleyr, RecInstNo, Grantor, DeedBook/DeedPage) and the Billing* columns ('0' on most rows) are not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=8b5ec8a907c94811ad781a33c14f3428
   summary: "ArcGIS Online item 'Parcels (September 2025)' (owner camoes2_cameroncounty, Cameron County's organization, which also publishes the county boundary, municipal boundaries and road centerlines), public hosted feature service, no login, token or fee. The item's description, licenseInfo and accessInformation are empty and the service and layer have no copyright text (read 2026-12-22): no resale, redistribution or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

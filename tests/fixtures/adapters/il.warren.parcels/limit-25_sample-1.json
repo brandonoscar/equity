@@ -1,7 +1,6 @@
 {
  "attributes": [
   {
-   "DocumentNumber": "2020R-0333",
    "MailingAddress1": "1736 TEST ST",
    "MailingCity": "ROSEVILLE",
    "MailingPostalCode": "61473",
@@ -10,13 +9,11 @@
    "Name2": "TESTOWNER E51CD5",
    "OBJECTID_1": 1,
    "ParcelNumber": "11-028-002-00",
-   "SaleDate": 1582588800000,
    "StateCodeClass": "0021",
    "TaxYear": 2023,
    "TotalAssessedValue": 62160
   },
   {
-   "DocumentNumber": "2023R-0175",
    "MailingAddress1": "8638 TEST ST",
    "MailingCity": "MACOMB",
    "MailingPostalCode": "61455",
@@ -25,13 +22,11 @@
    "Name2": "",
    "OBJECTID_1": 2,
    "ParcelNumber": "06-124-552-00",
-   "SaleDate": 1675641600000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 2990
   },
   {
-   "DocumentNumber": "NULL",
    "MailingAddress1": "4278 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -40,13 +35,11 @@
    "Name2": "",
    "OBJECTID_1": 3,
    "ParcelNumber": "01-100-272-00",
-   "SaleDate": 779328000000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 4940
   },
   {
-   "DocumentNumber": "2023R-0175",
    "MailingAddress1": "8638 TEST ST",
    "MailingCity": "MACOMB",
    "MailingPostalCode": "61455",
@@ -55,13 +48,11 @@
    "Name2": "",
    "OBJECTID_1": 4,
    "ParcelNumber": "06-124-551-00",
-   "SaleDate": 1675641600000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 2700
   },
   {
-   "DocumentNumber": "2018R-0243",
    "MailingAddress1": "852 TEST ST",
    "MailingCity": "DIXON",
    "MailingPostalCode": "61021",
@@ -70,13 +61,11 @@
    "Name2": "",
    "OBJECTID_1": 5,
    "ParcelNumber": "06-026-002-00",
-   "SaleDate": 1518393600000,
    "StateCodeClass": "0011",
    "TaxYear": 2023,
    "TotalAssessedValue": 48350
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "8150 TEST ST",
    "MailingCity": "ROSEVILLE",
    "MailingPostalCode": "61473",
@@ -85,13 +74,11 @@
    "Name2": "TESTOWNER 6B0C33",
    "OBJECTID_1": 6,
    "ParcelNumber": "06-452-003-00",
-   "SaleDate": null,
    "StateCodeClass": "0040",
    "TaxYear": 2023,
    "TotalAssessedValue": 7950
   },
   {
-   "DocumentNumber": "2019R-2012",
    "MailingAddress1": "6034 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -100,13 +87,11 @@
    "Name2": "",
    "OBJECTID_1": 7,
    "ParcelNumber": "01-100-270-00",
-   "SaleDate": 1571616000000,
    "StateCodeClass": "0040",
    "TaxYear": 2023,
    "TotalAssessedValue": 65960
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "2710 TEST ST",
    "MailingCity": "PRAIRIE CITY",
    "MailingPostalCode": "61470",
@@ -115,13 +100,11 @@
    "Name2": " ",
    "OBJECTID_1": 8,
    "ParcelNumber": "06-124-550-00",
-   "SaleDate": null,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 920
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "8370 TEST ST",
    "MailingCity": "ROSEVILLE",
    "MailingPostalCode": "61473",
@@ -130,13 +113,11 @@
    "Name2": " ",
    "OBJECTID_1": 9,
    "ParcelNumber": "06-124-531-00",
-   "SaleDate": null,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 920
   },
   {
-   "DocumentNumber": "2019R-1479",
    "MailingAddress1": "1412 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -145,13 +126,11 @@
    "Name2": "",
    "OBJECTID_1": 10,
    "ParcelNumber": "01-100-268-00",
-   "SaleDate": 1565049600000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 7260
   },
   {
-   "DocumentNumber": "2019R-1479",
    "MailingAddress1": "1412 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -160,13 +139,11 @@
    "Name2": "",
    "OBJECTID_1": 11,
    "ParcelNumber": "01-100-269-00",
-   "SaleDate": 1565049600000,
    "StateCodeClass": "0040",
    "TaxYear": 2023,
    "TotalAssessedValue": 75890
   },
   {
-   "DocumentNumber": "2020R-1984",
    "MailingAddress1": "7465 TEST ST",
    "MailingCity": "ROSEVILLE",
    "MailingPostalCode": "61473",
@@ -175,13 +152,11 @@
    "Name2": "TESTOWNER C39BBF",
    "OBJECTID_1": 12,
    "ParcelNumber": "06-404-003-00",
-   "SaleDate": 1600128000000,
    "StateCodeClass": "0040",
    "TaxYear": 2023,
    "TotalAssessedValue": 9380
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "4751 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -190,13 +165,11 @@
    "Name2": " ",
    "OBJECTID_1": 13,
    "ParcelNumber": "06-124-549-00",
-   "SaleDate": null,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 920
   },
   {
-   "DocumentNumber": "2019R-2461",
    "MailingAddress1": "7465 TEST ST",
    "MailingCity": "ROSEVILLE",
    "MailingPostalCode": "61473",
@@ -205,13 +178,11 @@
    "Name2": "TESTOWNER 60EF3D",
    "OBJECTID_1": 14,
    "ParcelNumber": "06-404-001-10",
-   "SaleDate": 1577318400000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 1080
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "4278 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -220,13 +191,11 @@
    "Name2": "",
    "OBJECTID_1": 15,
    "ParcelNumber": "01-100-273-00",
-   "SaleDate": null,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 4940
   },
   {
-   "DocumentNumber": "2022R-1168",
    "MailingAddress1": "7694 TEST ST",
    "MailingCity": "DOWNERS GROVE",
    "MailingPostalCode": "60515",
@@ -235,13 +204,11 @@
    "Name2": "TESTOWNER 6C206F",
    "OBJECTID_1": 16,
    "ParcelNumber": "06-124-548-00",
-   "SaleDate": 1655769600000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 920
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "4751 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -250,13 +217,11 @@
    "Name2": " ",
    "OBJECTID_1": 17,
    "ParcelNumber": "06-124-547-00",
-   "SaleDate": null,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 920
   },
   {
-   "DocumentNumber": "2013R-0581",
    "MailingAddress1": "307 TEST ST",
    "MailingCity": "CANTON",
    "MailingPostalCode": "61520",
@@ -265,13 +230,11 @@
    "Name2": "",
    "OBJECTID_1": 18,
    "ParcelNumber": "01-024-004-10",
-   "SaleDate": 1363564800000,
    "StateCodeClass": "0021",
    "TaxYear": 2023,
    "TotalAssessedValue": 17400
   },
   {
-   "DocumentNumber": "2020R-1730",
    "MailingAddress1": "7668 TEST ST",
    "MailingCity": "MACOMB",
    "MailingPostalCode": "61455",
@@ -280,13 +243,11 @@
    "Name2": "TESTOWNER 00BC7B",
    "OBJECTID_1": 19,
    "ParcelNumber": "01-100-244-00",
-   "SaleDate": 1597795200000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 10720
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "8123 TEST ST",
    "MailingCity": "ROSEVILLE",
    "MailingPostalCode": "61473",
@@ -295,13 +256,11 @@
    "Name2": "",
    "OBJECTID_1": 20,
    "ParcelNumber": "06-026-003-00",
-   "SaleDate": null,
    "StateCodeClass": "0011",
    "TaxYear": 2023,
    "TotalAssessedValue": 93470
   },
   {
-   "DocumentNumber": "NULL",
    "MailingAddress1": "4314 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -310,13 +269,11 @@
    "Name2": " ",
    "OBJECTID_1": 21,
    "ParcelNumber": "01-100-267-00",
-   "SaleDate": 771206400000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 10720
   },
   {
-   "DocumentNumber": null,
    "MailingAddress1": "7465 TEST ST",
    "MailingCity": "ROSEVILLE",
    "MailingPostalCode": "61473",
@@ -325,13 +282,11 @@
    "Name2": "",
    "OBJECTID_1": 22,
    "ParcelNumber": "06-452-002-00",
-   "SaleDate": null,
    "StateCodeClass": "0040",
    "TaxYear": 2023,
    "TotalAssessedValue": 19500
   },
   {
-   "DocumentNumber": "2021R-1978",
    "MailingAddress1": "8316 TEST ST",
    "MailingCity": "KNOXVILLE",
    "MailingPostalCode": "61448",
@@ -340,13 +295,11 @@
    "Name2": "TESTOWNER 163636",
    "OBJECTID_1": 23,
    "ParcelNumber": "06-452-001-00",
-   "SaleDate": 1632096000000,
    "StateCodeClass": "0040",
    "TaxYear": 2023,
    "TotalAssessedValue": 6230
   },
   {
-   "DocumentNumber": "NULL",
    "MailingAddress1": "4314 TEST ST",
    "MailingCity": "AVON",
    "MailingPostalCode": "61415",
@@ -355,13 +308,11 @@
    "Name2": " ",
    "OBJECTID_1": 24,
    "ParcelNumber": "01-100-264-00",
-   "SaleDate": 736473600000,
    "StateCodeClass": "0040",
    "TaxYear": 2023,
    "TotalAssessedValue": 113370
   },
   {
-   "DocumentNumber": "NULL",
    "MailingAddress1": "6972 TEST ST",
    "MailingCity": "GALESBURG",
    "MailingPostalCode": "61401",
@@ -370,7 +321,6 @@
    "Name2": "TESTOWNER BC12DD",
    "OBJECTID_1": 25,
    "ParcelNumber": "06-124-528-00",
-   "SaleDate": 922752000000,
    "StateCodeClass": "0030",
    "TaxYear": 2023,
    "TotalAssessedValue": 920

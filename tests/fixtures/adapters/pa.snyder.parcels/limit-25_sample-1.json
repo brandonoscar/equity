@@ -16,10 +16,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": null,
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -38,10 +34,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17813,
    "PIN": "01-05-001",
-   "SaleCn": 10,
-   "SaleDa": 14,
-   "SaleMo": 10,
-   "SaleYr": 22,
    "SitusDesc": "TESTOWNER 1DAB1D"
   },
   {
@@ -60,10 +52,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17813,
    "PIN": "01-05-002",
-   "SaleCn": 20,
-   "SaleDa": 7,
-   "SaleMo": 3,
-   "SaleYr": 22,
    "SitusDesc": "TESTOWNER 172C74"
   },
   {
@@ -82,10 +70,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": null,
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -104,10 +88,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17813,
    "PIN": "01-05-003",
-   "SaleCn": 20,
-   "SaleDa": 7,
-   "SaleMo": 3,
-   "SaleYr": 22,
    "SitusDesc": "TESTOWNER DBB70E"
   },
   {
@@ -126,10 +106,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": null,
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -148,10 +124,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17813,
    "PIN": "01-05-004",
-   "SaleCn": 20,
-   "SaleDa": 20,
-   "SaleMo": 10,
-   "SaleYr": 25,
    "SitusDesc": "TESTOWNER A53C68"
   },
   {
@@ -170,10 +142,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": null,
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -192,10 +160,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17812,
    "PIN": "01-05-005",
-   "SaleCn": 20,
-   "SaleDa": 27,
-   "SaleMo": 7,
-   "SaleYr": 23,
    "SitusDesc": "TESTOWNER 1AC85E"
   },
   {
@@ -214,10 +178,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": null,
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -236,10 +196,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17813,
    "PIN": "01-05-006",
-   "SaleCn": 20,
-   "SaleDa": 30,
-   "SaleMo": 6,
-   "SaleYr": 25,
    "SitusDesc": "TESTOWNER C9013D"
   },
   {
@@ -258,10 +214,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "\b",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -280,10 +232,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "JUNIATA CO",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -302,10 +250,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -324,10 +268,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -346,10 +286,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": " ",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -368,10 +304,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "JUNIATA CO",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -390,10 +322,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "JUNIATA CO",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -412,10 +340,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -434,10 +358,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -456,10 +376,6 @@
    "OwnerSt": null,
    "OwnerZip": null,
    "PIN": "<Null>",
-   "SaleCn": null,
-   "SaleDa": null,
-   "SaleMo": null,
-   "SaleYr": null,
    "SitusDesc": null
   },
   {
@@ -478,10 +394,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17842,
    "PIN": "01-01-002",
-   "SaleCn": 20,
-   "SaleDa": 23,
-   "SaleMo": 6,
-   "SaleYr": 9,
    "SitusDesc": "TESTOWNER 7F90D6"
   },
   {
@@ -500,10 +412,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17842,
    "PIN": "01-01-002",
-   "SaleCn": 20,
-   "SaleDa": 23,
-   "SaleMo": 6,
-   "SaleYr": 9,
    "SitusDesc": "TESTOWNER 7F90D6"
   },
   {
@@ -522,10 +430,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17813,
    "PIN": "01-01-003",
-   "SaleCn": 20,
-   "SaleDa": 15,
-   "SaleMo": 7,
-   "SaleYr": 22,
    "SitusDesc": "TESTOWNER E33EB6"
   },
   {
@@ -544,10 +448,6 @@
    "OwnerSt": "PA",
    "OwnerZip": 17842,
    "PIN": "01-01-004",
-   "SaleCn": 20,
-   "SaleDa": 17,
-   "SaleMo": 4,
-   "SaleYr": 23,
    "SitusDesc": "TESTOWNER 1A2796"
   }
  ],

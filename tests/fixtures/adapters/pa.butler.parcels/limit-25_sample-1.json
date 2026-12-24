@@ -2,8 +2,6 @@
  "attributes": [
   {
    "AssessedVa": 14100,
-   "Instruno": "201006160013079",
-   "LastSaleDa": 1276646400000,
    "Legal2": "TESTOWNER 49F624",
    "OBJECTID": 1,
    "Own1": "TESTOWNER 9FC9ED",
@@ -15,8 +13,6 @@
   },
   {
    "AssessedVa": 3310,
-   "Instruno": "202010200023523",
-   "LastSaleDa": 1603152000000,
    "Legal2": "TESTOWNER 283F75",
    "OBJECTID": 2,
    "Own1": "TESTOWNER 7745D2 LLC",
@@ -28,8 +24,6 @@
   },
   {
    "AssessedVa": 29750,
-   "Instruno": "201611090023580",
-   "LastSaleDa": 1478649600000,
    "Legal2": "TESTOWNER F3BB16",
    "OBJECTID": 3,
    "Own1": "TESTOWNER 2549FA LLC",
@@ -41,8 +35,6 @@
   },
   {
    "AssessedVa": 2360,
-   "Instruno": "200404210012400",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 82317E",
    "OBJECTID": 4,
    "Own1": "TESTOWNER 5E5A6F",
@@ -54,8 +46,6 @@
   },
   {
    "AssessedVa": 7140,
-   "Instruno": "2404-0619",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER E5C5AF",
    "OBJECTID": 5,
    "Own1": "TESTOWNER 6E7F0C",
@@ -67,8 +57,6 @@
   },
   {
    "AssessedVa": 8280,
-   "Instruno": "201805310010600",
-   "LastSaleDa": 1527724800000,
    "Legal2": "TESTOWNER 6B492B",
    "OBJECTID": 6,
    "Own1": "TESTOWNER F418A4",
@@ -80,8 +68,6 @@
   },
   {
    "AssessedVa": 9420,
-   "Instruno": "200605090011061",
-   "LastSaleDa": 1147132800000,
    "Legal2": "TESTOWNER AF0A6A",
    "OBJECTID": 7,
    "Own1": "TESTOWNER 29F06D",
@@ -93,8 +79,6 @@
   },
   {
    "AssessedVa": 6750,
-   "Instruno": "202303100003198",
-   "LastSaleDa": 1678406400000,
    "Legal2": "TESTOWNER 70307F",
    "OBJECTID": 8,
    "Own1": "TESTOWNER 5960EE",
@@ -106,8 +90,6 @@
   },
   {
    "AssessedVa": 8930,
-   "Instruno": "201704260008697",
-   "LastSaleDa": 1493164800000,
    "Legal2": "TESTOWNER 06AE97",
    "OBJECTID": 9,
    "Own1": "TESTOWNER 4A03CE",
@@ -119,8 +101,6 @@
   },
   {
    "AssessedVa": 13080,
-   "Instruno": "202303230003946",
-   "LastSaleDa": 1679529600000,
    "Legal2": "TESTOWNER E8F1E9",
    "OBJECTID": 10,
    "Own1": "TESTOWNER 4E52BE",
@@ -132,8 +112,6 @@
   },
   {
    "AssessedVa": 10590,
-   "Instruno": "0886-0398",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 7BAC80",
    "OBJECTID": 11,
    "Own1": "TESTOWNER C0A59C",
@@ -145,8 +123,6 @@
   },
   {
    "AssessedVa": 8950,
-   "Instruno": "202206080012471",
-   "LastSaleDa": 1654646400000,
    "Legal2": "TESTOWNER A13A20",
    "OBJECTID": 12,
    "Own1": "TESTOWNER 754C1A",
@@ -158,8 +134,6 @@
   },
   {
    "AssessedVa": 390,
-   "Instruno": "1134-0845",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 1391AB",
    "OBJECTID": 13,
    "Own1": "TESTOWNER 44CB59",
@@ -171,8 +145,6 @@
   },
   {
    "AssessedVa": 18110,
-   "Instruno": "200310150046797",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 110E74",
    "OBJECTID": 14,
    "Own1": "TESTOWNER 6EF92E",
@@ -184,8 +156,6 @@
   },
   {
    "AssessedVa": 25999,
-   "Instruno": "1188-0166",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER D181C6",
    "OBJECTID": 15,
    "Own1": "TESTOWNER E0E2B4",
@@ -197,8 +167,6 @@
   },
   {
    "AssessedVa": 28830,
-   "Instruno": "2168-0215",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER F80085",
    "OBJECTID": 16,
    "Own1": "TESTOWNER 280BFB",
@@ -210,8 +178,6 @@
   },
   {
    "AssessedVa": 780,
-   "Instruno": "2666-0255",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 4DE083",
    "OBJECTID": 17,
    "Own1": "TESTOWNER 6D0BFB",
@@ -223,8 +189,6 @@
   },
   {
    "AssessedVa": 1350,
-   "Instruno": "-",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 4DE083",
    "OBJECTID": 18,
    "Own1": "TESTOWNER FAB0D8",
@@ -236,8 +200,6 @@
   },
   {
    "AssessedVa": 4050,
-   "Instruno": "-",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 4DE083",
    "OBJECTID": 19,
    "Own1": "TESTOWNER FAB0D8",
@@ -249,8 +211,6 @@
   },
   {
    "AssessedVa": 22570,
-   "Instruno": "201307190021048",
-   "LastSaleDa": 1374192000000,
    "Legal2": "TESTOWNER 9E9873",
    "OBJECTID": 20,
    "Own1": "TESTOWNER 1C575F",
@@ -262,8 +222,6 @@
   },
   {
    "AssessedVa": 11270,
-   "Instruno": "201707030013888",
-   "LastSaleDa": 1499040000000,
    "Legal2": "TESTOWNER CFDF53",
    "OBJECTID": 21,
    "Own1": "TESTOWNER ADB4FF",
@@ -275,8 +233,6 @@
   },
   {
    "AssessedVa": 20540,
-   "Instruno": "202110280030346",
-   "LastSaleDa": 1635379200000,
    "Legal2": "TESTOWNER C5B5D2",
    "OBJECTID": 22,
    "Own1": "TESTOWNER DE7FCC",
@@ -288,8 +244,6 @@
   },
   {
    "AssessedVa": 15480,
-   "Instruno": "202208290018544",
-   "LastSaleDa": 1661731200000,
    "Legal2": "TESTOWNER BC64A8",
    "OBJECTID": 23,
    "Own1": "TESTOWNER 4AB713",
@@ -301,8 +255,6 @@
   },
   {
    "AssessedVa": 1950,
-   "Instruno": "200111070031828",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 87A3C4",
    "OBJECTID": 24,
    "Own1": "TESTOWNER 50952B",
@@ -314,8 +266,6 @@
   },
   {
    "AssessedVa": 15860,
-   "Instruno": "2855-0274",
-   "LastSaleDa": 946684800000,
    "Legal2": "TESTOWNER 913EC5",
    "OBJECTID": 25,
    "Own1": "TESTOWNER 10BE0F",
