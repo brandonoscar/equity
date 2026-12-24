@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER C5758A PLLC",
+   "case_note": "TESTOWNER 088FD1",
+   "city": "EVANS CITY",
+   "defendant": "TESTOWNER C5308C",
+   "docket": "2026-21818",
+   "first_listed": "2027-03-19",
+   "judgment": "$329,039.93",
+   "listing_url": "https://civil.co.butler.pa.us/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=35&searchAllSales=false&searchText=",
+   "municipality": "FORWARD TOWNSHIP",
+   "parcels": "160-S8-A113-0000",
+   "plaintiff": "TESTOWNER 788AE1 LLC",
+   "sale_date": "2027-03-19",
+   "sale_no": "2026-30215",
+   "sold_for": null,
+   "status": "Cancelled",
+   "status_date": "2026-11-03",
+   "street": "TESTOWNER F4D766",
+   "upi": "160-S8-A113-0000",
+   "zip": "16033"
+  },
+  {
+   "attorney": "TESTOWNER D11537 LLP",
+   "case_note": null,
+   "city": "BUTLER",
+   "defendant": "TESTOWNER EA1A3C",
+   "docket": null,
+   "first_listed": "2027-03-19",
+   "judgment": "$168,854.62",
+   "listing_url": "https://civil.co.butler.pa.us/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=35&searchAllSales=false&searchText=",
+   "municipality": "FRANKLIN TOWNSHIP",
+   "parcels": "170-S3-A108-0000",
+   "plaintiff": "TESTOWNER 5E194C",
+   "sale_date": "2027-03-19",
+   "sale_no": "2026-30237",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 947808",
+   "upi": "170-S3-A108-0000",
+   "zip": "16001"
+  },
+  {
+   "attorney": "TESTOWNER 575AFB PC",
+   "case_note": "TESTOWNER B47F5D",
+   "city": "BUTLER",
+   "defendant": "TESTOWNER 7A24F6",
+   "docket": "2025-20165",
+   "first_listed": "2027-03-19",
+   "judgment": "$52,347.72",
+   "listing_url": "https://civil.co.butler.pa.us/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=35&searchAllSales=false&searchText=",
+   "municipality": "BUTLER CITY",
+   "parcels": "565-24-14",
+   "plaintiff": "TESTOWNER DF2F0D CO",
+   "sale_date": "2027-03-19",
+   "sale_no": "2025-30063",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER ADB12F",
+   "upi": "565-24-14",
+   "zip": "16001"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://civil.co.butler.pa.us/Sheriff.SaleListing/PropertySales"
+ ]
+}

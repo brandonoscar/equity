@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 189CB4",
+   "case_note": null,
+   "city": "Camp Hill",
+   "defendant": "TESTOWNER 801210",
+   "docket": null,
+   "first_listed": "2027-06-02",
+   "judgment": "$176,394.58",
+   "listing_url": "https://sheriff.cumberlandcountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=227&searchAllSales=false&searchText=",
+   "municipality": "Lower Allen Township",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 158197 LLC",
+   "sale_date": "2027-06-02",
+   "sale_no": "2024-09443",
+   "sold_for": null,
+   "status": "Active (P)",
+   "status_date": null,
+   "street": "TESTOWNER DD45F4",
+   "upi": null,
+   "zip": "17011"
+  },
+  {
+   "attorney": "TESTOWNER 669858",
+   "case_note": null,
+   "city": "Carlisle",
+   "defendant": "TESTOWNER 945F21 LLC",
+   "docket": null,
+   "first_listed": "2027-03-03",
+   "judgment": "$2,103,721.45",
+   "listing_url": "https://sheriff.cumberlandcountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=223&searchAllSales=false&searchText=",
+   "municipality": "Middlesex Township",
+   "parcels": null,
+   "plaintiff": "TESTOWNER E72DC8 LLC",
+   "sale_date": "2027-03-03",
+   "sale_no": "2026-10535",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 3C0FFB",
+   "upi": null,
+   "zip": "17015"
+  },
+  {
+   "attorney": "TESTOWNER 0BF0D5",
+   "case_note": null,
+   "city": "Mechanicsburg",
+   "defendant": "TESTOWNER EE76DC",
+   "docket": null,
+   "first_listed": "2027-03-03",
+   "judgment": "$2,166.86",
+   "listing_url": "https://sheriff.cumberlandcountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=223&searchAllSales=false&searchText=",
+   "municipality": "Silver Spring Township",
+   "parcels": null,
+   "plaintiff": "TESTOWNER B3E44B",
+   "sale_date": "2027-03-03",
+   "sale_no": "2026-01054",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 114C97",
+   "upi": null,
+   "zip": "17050"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://sheriff.cumberlandcountypa.gov/Sheriff.SaleListing/"
+ ]
+}

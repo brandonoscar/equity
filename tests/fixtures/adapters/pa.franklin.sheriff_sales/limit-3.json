@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER E58118 PLLC",
+   "case_note": null,
+   "city": "CHAMBERSBURG",
+   "defendant": "TESTOWNER DCA3F2",
+   "docket": null,
+   "first_listed": "2027-03-12",
+   "judgment": "$278,631.45",
+   "listing_url": "https://sheriffportal.franklincountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=57&searchAllSales=false&searchText=",
+   "municipality": "GUILFORD TOWNSHIP",
+   "parcels": "10-0D05F-113.-EX0000",
+   "plaintiff": "TESTOWNER 471356",
+   "sale_date": "2027-03-12",
+   "sale_no": "2019-710",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER C6C12E",
+   "upi": "10-0D05F-113.-EX0000",
+   "zip": "17202"
+  },
+  {
+   "attorney": "TESTOWNER C33DD5 PC",
+   "case_note": null,
+   "city": "MERCERSBURG",
+   "defendant": "TESTOWNER 3FB601",
+   "docket": null,
+   "first_listed": "2027-03-12",
+   "judgment": "$4,689.75",
+   "listing_url": "https://sheriffportal.franklincountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=57&searchAllSales=false&searchText=",
+   "municipality": "MONTGOMERY TOWNSHIP",
+   "parcels": "17-0J16.-094.-000000",
+   "plaintiff": "TESTOWNER 204EF0",
+   "sale_date": "2027-03-12",
+   "sale_no": "2022-1610",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 75042D",
+   "upi": "17-0J16.-094.-000000",
+   "zip": "17236"
+  },
+  {
+   "attorney": "TESTOWNER 39B046 LLP",
+   "case_note": null,
+   "city": "SHIPPENSBURG",
+   "defendant": "TESTOWNER 11523C",
+   "docket": null,
+   "first_listed": "2027-03-12",
+   "judgment": "$136,089.55",
+   "listing_url": "https://sheriffportal.franklincountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=57&searchAllSales=false&searchText=",
+   "municipality": "SOUTHAMPTON TOWNSHIP",
+   "parcels": "21-0N10D-018.-000000",
+   "plaintiff": "TESTOWNER 567FCC",
+   "sale_date": "2027-03-12",
+   "sale_no": "2023-2690",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 232959",
+   "upi": "21-0N10D-018.-000000",
+   "zip": "17257"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://sheriffportal.franklincountypa.gov/Sheriff.SaleListing/"
+ ]
+}

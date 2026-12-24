@@ -2262,6 +2262,13 @@ STATES: dict[str, dict[str, Any]] = {
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
     "PA": {"debtors": ["pa.lehigh.sheriff_sales", "pa.montgomery.sheriff_sales",
+                       "pa.adams.sheriff_sales", "pa.bradford.sheriff_sales",
+                       "pa.butler.sheriff_sales", "pa.centre.sheriff_sales",
+                       "pa.cumberland.sheriff_sales", "pa.dauphin.sheriff_sales",
+                       "pa.franklin.sheriff_sales", "pa.greene.sheriff_sales",
+                       "pa.lancaster.sheriff_sales", "pa.luzerne.sheriff_sale_listings",
+                       "pa.lycoming.sheriff_sales", "pa.susquehanna.sheriff_sales",
+                       "pa.york.sheriff_sales",
                        "pa.pike.judicial_sale", "pa.carbon.judicial_sale",
                        "pa.philadelphia.sheriff_sales",
                     "pa.berks.upset_sale_unsold", "pa.cumberland.tax_sales",

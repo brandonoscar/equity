@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 86F354 PC",
+   "case_note": null,
+   "city": "MUNCY",
+   "defendant": "TESTOWNER 1C45DB",
+   "docket": null,
+   "first_listed": "2027-05-07",
+   "judgment": "$123,278.03",
+   "listing_url": "https://salelisting.lyco.org/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=41&searchAllSales=false&searchText=",
+   "municipality": "MORELAND TOWNSHIP",
+   "parcels": "36-395-121.B",
+   "plaintiff": "TESTOWNER 471AE2 LLC",
+   "sale_date": "2027-05-07",
+   "sale_no": "24-01187",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER A52C28",
+   "upi": "36-395-121.B",
+   "zip": "17756"
+  },
+  {
+   "attorney": "TESTOWNER BB9738",
+   "case_note": null,
+   "city": "WILLIAMSPORT",
+   "defendant": "TESTOWNER DB43D6",
+   "docket": null,
+   "first_listed": "2027-05-07",
+   "judgment": "$127,254.15",
+   "listing_url": "https://salelisting.lyco.org/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=41&searchAllSales=false&searchText=",
+   "municipality": "WILLIAMSPORT CITY",
+   "parcels": "66-010-119",
+   "plaintiff": "TESTOWNER 5FC4D5",
+   "sale_date": "2027-05-07",
+   "sale_no": "25-00152",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 434B9B",
+   "upi": "66-010-119",
+   "zip": "17701"
+  },
+  {
+   "attorney": "TESTOWNER BDCBFC PC",
+   "case_note": null,
+   "city": "TROUT RUN",
+   "defendant": "TESTOWNER 666C20",
+   "docket": null,
+   "first_listed": "2027-05-07",
+   "judgment": "$59,086.26",
+   "listing_url": "https://salelisting.lyco.org/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=41&searchAllSales=false&searchText=",
+   "municipality": "JACKSON TOWNSHIP",
+   "parcels": "18-168-107",
+   "plaintiff": "TESTOWNER 324AE7 LLC",
+   "sale_date": "2027-05-07",
+   "sale_no": "25-00318",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER D4401E",
+   "upi": "18-168-107",
+   "zip": "17771"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://salelisting.lyco.org/"
+ ]
+}

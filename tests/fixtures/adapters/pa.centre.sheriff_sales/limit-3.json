@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER E9405E PLLC",
+   "case_note": null,
+   "city": "MILESBURG",
+   "defendant": "TESTOWNER B38355",
+   "docket": null,
+   "first_listed": "2027-04-08",
+   "judgment": "$112,766.14",
+   "listing_url": "https://civil.centrecountypa.gov/Sheriff.Salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=10159&searchAllSales=false&searchText=",
+   "municipality": "MILESBURG BOROUGH",
+   "parcels": "28-003-055-0000",
+   "plaintiff": "TESTOWNER 70B11A CORP",
+   "sale_date": "2027-04-08",
+   "sale_no": "2025-CV-2933-CI",
+   "sold_for": null,
+   "status": "Active (P)",
+   "status_date": null,
+   "street": "TESTOWNER 614F49",
+   "upi": "28-003-,055-,0000-;SF;ASP;2BDR;2ST;1950",
+   "zip": "16853"
+  },
+  {
+   "attorney": "TESTOWNER 8B8713 LLC",
+   "case_note": null,
+   "city": "HOWARD",
+   "defendant": "TESTOWNER F61F08",
+   "docket": null,
+   "first_listed": "2027-02-11",
+   "judgment": "$205,572.19",
+   "listing_url": "https://civil.centrecountypa.gov/Sheriff.Salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=10152&searchAllSales=false&searchText=",
+   "municipality": "HOWARD TOWNSHIP",
+   "parcels": "08-004-028H0000",
+   "plaintiff": "TESTOWNER 324AE7 LLC",
+   "sale_date": "2027-02-11",
+   "sale_no": "2026-CV-1877-CI",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 58DEE0",
+   "upi": "08-004-,028H,0000-;SF;ALUM;3BDR;1ST;1964",
+   "zip": "16841"
+  },
+  {
+   "attorney": "TESTOWNER BA0C53",
+   "case_note": null,
+   "city": "BELLEFONTE",
+   "defendant": "TESTOWNER 753577",
+   "docket": null,
+   "first_listed": "2027-02-11",
+   "judgment": "$99,572.83",
+   "listing_url": "https://civil.centrecountypa.gov/Sheriff.Salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=10152&searchAllSales=false&searchText=",
+   "municipality": "BOGGS TOWNSHIP",
+   "parcels": "07-111-069-0000",
+   "plaintiff": "TESTOWNER A0060F",
+   "sale_date": "2027-02-11",
+   "sale_no": "2026-CV-1935-CI",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 3819F1",
+   "upi": "07-111-,069-,0000-;SF;WOOD;3BDR;1ST;1986",
+   "zip": "16823"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://civil.centrecountypa.gov/Sheriff.Salelisting/PropertySales"
+ ]
+}

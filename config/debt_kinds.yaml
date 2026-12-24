@@ -672,6 +672,19 @@ sources:
   ny.nyc.hpd_hwo_charges: code_enforcement_charge
   ny.nyc.hpd_omo_charges: code_enforcement_charge
   pa.allegheny.sheriff_sales: foreclosure
+  pa.adams.sheriff_sales: foreclosure
+  pa.bradford.sheriff_sales: foreclosure
+  pa.butler.sheriff_sales: foreclosure
+  pa.centre.sheriff_sales: foreclosure
+  pa.cumberland.sheriff_sales: foreclosure
+  pa.dauphin.sheriff_sales: foreclosure
+  pa.franklin.sheriff_sales: foreclosure
+  pa.greene.sheriff_sales: foreclosure
+  pa.lancaster.sheriff_sales: foreclosure
+  pa.luzerne.sheriff_sale_listings: foreclosure
+  pa.lycoming.sheriff_sales: foreclosure
+  pa.susquehanna.sheriff_sales: foreclosure
+  pa.york.sheriff_sales: foreclosure
   pa.lehigh.sheriff_sales: foreclosure
   pa.montgomery.sheriff_sales: foreclosure
   pa.philadelphia.sheriff_sales: foreclosure

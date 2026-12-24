@@ -1,0 +1,60 @@
+source_id: pa.centre.sheriff_sales
+state: PA
+county_fips: "42027"   # Centre County (Bellefonte)
+# Centre County (PA) Sheriff's real estate sales, on the public 'Sale Listings' page of
+# CountySuite Sheriff (Teleosoft). Read by countysuite_sales in
+# src/equity/adapters/sale_listings.py; the same page serves pa.adams, pa.bradford, pa.butler, pa.centre,
+# pa.cumberland, pa.dauphin, pa.franklin, pa.greene, pa.lancaster, pa.luzerne, pa.lycoming,
+# pa.susquehanna and pa.york.
+# Each sale prints the court docket number, the plaintiff and defendant, the attorney, the property's
+# address and municipality, the parcel number (UPI), the judgment amount for current
+# sales only
+# and a status: Active, Active (P), Postponed (new sale date) or Cancelled (the day).
+# The page's own drop-down lists the sale dates (from October 2014); each date is
+# one GET, the request the page itself makes. All dates from `since` (the 10-year window the
+# owner chose for the recorder counties, 2026-12-11) are one partition, read in full each refresh.
+#
+# What the list does not say:
+# - No past sale is marked sold: Active on a past date is what the page still prints, so the
+#   sale stays 'scheduled' with its past date and no result is inferred.
+# - It names no lien, so forced_sale.sale_type is 'other', as for Montgomery County.
+#
+# A postponed sale is listed again under its new date: one EXECUTION per number, dated by the
+# first sale date that listed it; the sale is dated by the latest one.
+# A defendant is kept as printed ('DOE, JANE A' or 'DOE, IN HER CAPACITY AS EXECUTRIX ...').
+# No Centre County parcel layer is loaded yet; the parcel ids are kept for when one is.
+api: listing
+parser: countysuite_sales
+url: https://civil.centrecountypa.gov/Sheriff.Salelisting/PropertySales
+options:
+  select: SaleId
+  url: https://civil.centrecountypa.gov/Sheriff.Salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id={option}&searchAllSales=false&searchText=
+  into: sale_date
+  since: "2016-12-11"
+latest_by: {key: sale_no, date: sale_date, first: first_listed}
+date_field: first_listed
+uid: sale_no
+doc_type: EXECUTION
+doc_type_raw: Sheriff's real estate sale
+amount: judgment
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status:
+    field: status
+    map: {'^CANCELL?ED': cancelled, '^POSTPONED': postponed, '^ACTIVE': scheduled}
+    default: unknown
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: street, city: city, state_const: PA, zip: zip}   # the property
+  - role: creditor
+    name: plaintiff
+parcel: {kind: pin, field: parcels, split: " & ", county_fips: "42027"}
+extra_pii: [street, attorney, case_note]
+terms:
+  url: https://civil.centrecountypa.gov/Sheriff.Salelisting/PropertySales
+  summary: "Centre County, PA Sheriff's sale listings on CountySuite Sheriff (civil.centrecountypa.gov), public, no login, token, CAPTCHA or fee; the page shows no terms of use, license or disclaimer (read 2026-12-24). civil.centrecountypa.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

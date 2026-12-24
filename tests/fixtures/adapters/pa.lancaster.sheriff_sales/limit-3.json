@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 8A18F9 LLC",
+   "case_note": null,
+   "city": "REINHOLDS",
+   "defendant": "TESTOWNER 95CC8B",
+   "docket": null,
+   "first_listed": "2027-05-26",
+   "judgment": "$248,576.28",
+   "listing_url": "https://portal.lancaster.pa.countysuite-azuregov.us/sheriff.salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=93&searchAllSales=false&searchText=",
+   "municipality": "ADAMSTOWN BOROUGH",
+   "parcels": "010-13920-0-0000",
+   "plaintiff": "TESTOWNER F1EB45",
+   "sale_date": "2027-05-26",
+   "sale_no": "CI-25-00263",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 24EF44",
+   "upi": "010-13920-0-0000",
+   "zip": "17569"
+  },
+  {
+   "attorney": "TESTOWNER B8FA75 PLLC",
+   "case_note": null,
+   "city": "MARIETTA",
+   "defendant": "TESTOWNER D5ACC4",
+   "docket": null,
+   "first_listed": "2027-05-26",
+   "judgment": "$177,885.76",
+   "listing_url": "https://portal.lancaster.pa.countysuite-azuregov.us/sheriff.salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=93&searchAllSales=false&searchText=",
+   "municipality": "EAST DONEGAL TOWNSHIP",
+   "parcels": "150-72114-0-0000",
+   "plaintiff": "TESTOWNER 70B11A CORP",
+   "sale_date": "2027-05-26",
+   "sale_no": "CI-26-01157",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 767425",
+   "upi": "150-72114-0-0000",
+   "zip": "17547"
+  },
+  {
+   "attorney": "TESTOWNER B8FA75 PLLC",
+   "case_note": null,
+   "city": "LANCASTER",
+   "defendant": "TESTOWNER 80E9AB",
+   "docket": null,
+   "first_listed": "2027-05-26",
+   "judgment": "$467,117.05",
+   "listing_url": "https://portal.lancaster.pa.countysuite-azuregov.us/sheriff.salelisting/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=93&searchAllSales=false&searchText=",
+   "municipality": "LANCASTER CITY",
+   "parcels": "332-01962-0-0000",
+   "plaintiff": "TESTOWNER 0FE9A2",
+   "sale_date": "2027-05-26",
+   "sale_no": "CI-26-00145",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER CBF7AA",
+   "upi": "332-01962-0-0000",
+   "zip": "17602"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://portal.lancaster.pa.countysuite-azuregov.us/sheriff.salelisting/"
+ ]
+}

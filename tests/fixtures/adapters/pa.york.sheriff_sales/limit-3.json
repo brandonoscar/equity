@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 9CAE64 PC",
+   "case_note": null,
+   "city": "DOVER",
+   "defendant": "TESTOWNER 7238DF",
+   "docket": null,
+   "first_listed": "2027-06-07",
+   "judgment": "$205,963.82",
+   "listing_url": "https://attorneyportal.yorkcountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=188&searchAllSales=false&searchText=",
+   "municipality": "DOVER TOWNSHIP",
+   "parcels": null,
+   "plaintiff": "TESTOWNER B7808D",
+   "sale_date": "2027-06-07",
+   "sale_no": "2025-SU-002346",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 910186",
+   "upi": null,
+   "zip": "17315"
+  },
+  {
+   "attorney": "TESTOWNER 64B922 PC",
+   "case_note": null,
+   "city": "MANCHESTER",
+   "defendant": "TESTOWNER 5F13EB",
+   "docket": null,
+   "first_listed": "2027-06-07",
+   "judgment": "$288,937.13",
+   "listing_url": "https://attorneyportal.yorkcountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=188&searchAllSales=false&searchText=",
+   "municipality": "EAST MANCHESTER TOWNSHIP",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 5AF725",
+   "sale_date": "2027-06-07",
+   "sale_no": "2026-SU-004338",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 9F5736",
+   "upi": null,
+   "zip": "17345"
+  },
+  {
+   "attorney": "TESTOWNER C5758A PLLC",
+   "case_note": null,
+   "city": "DOVER",
+   "defendant": "TESTOWNER CA6683",
+   "docket": null,
+   "first_listed": "2027-04-05",
+   "judgment": "$63,263.75",
+   "listing_url": "https://attorneyportal.yorkcountypa.gov/Sheriff.SaleListing/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=189&searchAllSales=false&searchText=",
+   "municipality": "DOVER TOWNSHIP",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 8FEBF3",
+   "sale_date": "2027-04-05",
+   "sale_no": "2026-SU-001940",
+   "sold_for": null,
+   "status": "Cancelled",
+   "status_date": "2026-11-18",
+   "street": "TESTOWNER FC31F0",
+   "upi": null,
+   "zip": "17315"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://attorneyportal.yorkcountypa.gov/Sheriff.SaleListing/"
+ ]
+}
