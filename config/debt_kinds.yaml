@@ -286,6 +286,9 @@ sources:
   tx.washington.recorder_index: recorded_judgment_or_lien   # eDocTec PublicRecords
   ms.copiah.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
   ms.lowndes.recorder_index: recorded_judgment_or_lien   # DuProcess Web Inquiry
+  az.cochise.recorder_index: recorded_judgment_or_lien   # theCountyRecorder.com
+  az.graham.recorder_index: recorded_judgment_or_lien   # theCountyRecorder.com
+  az.greenlee.recorder_index: recorded_judgment_or_lien   # theCountyRecorder.com
   nv.esmeralda.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.benton.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.harney.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room

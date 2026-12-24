@@ -16,6 +16,9 @@
 first_year: 2018
 last_year: 2025
 counties:
+  - "04003"   # AZ Cochise (az.cochise.recorder_index)
+  - "04009"   # AZ Graham (az.graham.recorder_index)
+  - "04011"   # AZ Greenlee (az.greenlee.recorder_index)
   - "04027"   # AZ Yuma (az.yuma.recorder_index)
   - "06049"   # CA Modoc (ca.modoc.recorder_index)
   - "06057"   # CA Nevada (ca.nevada.recorder_index)

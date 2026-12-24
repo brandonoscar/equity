@@ -359,6 +359,19 @@ ms.copiah.recorder_index:
 ms.lowndes.recorder_index:
   min_interval_s: 3.0
 
+# theCountyRecorder.com (src/equity/adapters/thecountyrecorder.py; AZ): six counties on one
+# host (only those whose rows name each party's side are configured); a day costs 4 requests
+# plus one per further 100 documents. Build one county at a time: they share the host.
+
+az.cochise.recorder_index:
+  min_interval_s: 3.0
+
+az.graham.recorder_index:
+  min_interval_s: 3.0
+
+az.greenlee.recorder_index:
+  min_interval_s: 3.0
+
 # Helion Software Digital Research Room (src/equity/adapters/helion_drr.py; OR, NV): one
 # county per host; a day costs 3-4 requests to open the search plus one per 500 documents.
 
