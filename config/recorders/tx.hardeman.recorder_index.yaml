@@ -57,7 +57,7 @@ codes:
   "DEED TO CEMETERY LOT W/PERPETUAL CARE": {name: "DEED TO CEMETERY LOT W/PERPETUAL CARE", doc_type: OTHER, grantors: other, grantees: other}
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EASMENT RIGHT OF WAY": {name: "EASMENT RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
-  "EXECUTOR S DEED": {name: "EXECUTOR S DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTOR S DEED": {name: "EXECUTOR S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "FINANCING STATEMENT": {name: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "GEN WARRANTY DEED": {name: "GEN WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "GIFT MINERAL DEED": {name: "GIFT MINERAL DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -71,19 +71,19 @@ codes:
   "MEMORANDUM OF OIL, GAS AND CONDENSATE LEASE": {name: "MEMORANDUM OF OIL, GAS AND CONDENSATE LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "MINERAL DEED & ASGMT": {name: "MINERAL DEED & ASGMT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOTICE OF TAX LIEN": {name: "NOTICE OF TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "QUIT CLAIM": {name: "QUIT CLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
   "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
-  "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE LIEN": {name: "RELEASE LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE OF LIEN": {name: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "RESLOUTION": {name: "RESLOUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RESTATED MORTGAGE, SECURITY AGREEMENT & FIN STATEMENT": {name: "RESTATED MORTGAGE, SECURITY AGREEMENT & FIN STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
-  "SHERIFF S DEED": {name: "SHERIFF S DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFF S DEED": {name: "SHERIFF S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SPEC WARRANTY DEED": {name: "SPEC WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "SPECIAL WARANTY DEED": {name: "SPECIAL WARANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "SPECIAL WARRANTY DEED": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

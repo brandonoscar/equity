@@ -290,6 +290,11 @@ class BristolNorth(DayIndexAdapter):
             content_type="application/json",
         )
 
+    def searched(self, data: Mapping[str, Any]) -> tuple[date, date]:
+        """The span in the body's label ("2020-01-01 to 2024-12-31, EXECUTION OR SEIZURE")."""
+        first, last = str(data["day"]).split(",", 1)[0].split(" to ")
+        return date.fromisoformat(first), date.fromisoformat(last)
+
     @classmethod
     def scrub_fixture(cls, content: bytes) -> bytes:
         """As every day index, with the site's document ids and numbers replaced too: either

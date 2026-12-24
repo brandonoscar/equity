@@ -1,0 +1,25 @@
+source_id: in.monroe.last_sale
+state: IN
+county_fips: "18105"
+# Monroe County IN (Bloomington) Assessor parcel layer: each parcel's latest sale date and price
+# (32,028 of 65,678 rows dated on 2026-12-23, 29,983 with a price). No document number.
+api: arcgis
+layer_url: https://gis.co.monroe.in.us/server/rest/services/Assessor_Parcels_Dashboard/MapServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, PIN_18, Latest_Sale_Date, Latest_Sale_Price]
+where: "PIN_18 LIKE '53-%'"
+date_field: Latest_Sale_Date
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PIN_18, Latest_Sale_Date, Latest_Sale_Price]
+doc_type: DEED
+doc_type_raw: Monroe County IN latest sale
+consideration: Latest_Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN_18, county_fips: "18105"}   # = in.monroe.parcels parcel_id
+terms:
+  url: https://gis.co.monroe.in.us/server/rest/services/Assessor_Parcels_Dashboard/MapServer
+  summary: "Monroe County IN public ArcGIS MapServer Assessor_Parcels_Dashboard, free, no login, token or fee; no copyright, description, licence or use-constraint text. No owner name or address is read (IC 5-14-3-3(f) limits commercial use of name and address lists). gis.co.monroe.in.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

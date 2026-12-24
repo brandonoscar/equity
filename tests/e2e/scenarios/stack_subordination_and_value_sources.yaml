@@ -1,0 +1,74 @@
+name: stack_subordination_and_value_sources
+doc: 'The stack lists a recorded subordination on the mortgage it names (subordination_links,
+  both directions, order unchanged), gives each value source''s latest value as given
+  (values_by_source: appraised where given, else assessed; never averaged) and each value less
+  the open mortgages'' stated principal (equity_by_value), counting a mortgage with no amount.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - {party_id: o1, raw_name: TESTOWNER ALPHA SMITH}
+    owner_snapshot:
+    - {party_id: o1, parcel_uid: 39001-0001}
+    parcel:
+    - {parcel_uid: 39001-0001, jurisdiction: '39001'}
+    parcel_assessment:
+    - {parcel_uid: 39001-0001, tax_year: 2024, appraised_total: 280000}
+    - {parcel_uid: 39001-0001, tax_year: 2025, appraised_total: 300000}
+  oh.testcounty.auditor:
+    parcel:
+    - {parcel_uid: 39001-0001, jurisdiction: '39001'}
+    parcel_assessment:
+    - {parcel_uid: 39001-0001, tax_year: 2025, assessed_value: 105000}
+  oh.testcounty.recorder:
+    party:
+    - {party_id: b1, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: k1, raw_name: TESTOWNER BANK NA, party_kind: org}
+    - {party_id: k2, raw_name: TESTOWNER LENDING LLC, party_kind: org}
+    instrument:
+    - {instrument_uid: m1, doc_type: MORTGAGE, recorded_on: '2018-01-01',
+       principal_amount: 100000}
+    - {instrument_uid: m2, doc_type: MORTGAGE, recorded_on: '2020-01-01',
+       principal_amount: 50000}
+    - {instrument_uid: m3, doc_type: DEED_OF_TRUST, recorded_on: '2021-01-01'}
+    - {instrument_uid: s1, doc_type: SUBORDINATION, recorded_on: '2020-01-02'}
+    instrument_party:
+    - {instrument_uid: m1, party_id: b1, role: borrower}
+    - {instrument_uid: m1, party_id: k1, role: lender}
+    - {instrument_uid: m2, party_id: b1, role: borrower}
+    - {instrument_uid: m2, party_id: k2, role: lender}
+    - {instrument_uid: m3, party_id: b1, role: grantor}
+    - {instrument_uid: s1, party_id: k1, role: lender}
+    instrument_parcel:
+    - {instrument_uid: m1, parcel_uid: 39001-0001}
+    - {instrument_uid: m2, parcel_uid: 39001-0001}
+    - {instrument_uid: m3, parcel_uid: 39001-0001}
+    - {instrument_uid: s1, parcel_uid: 39001-0001}
+    instrument_ref:
+    - {from_uid: s1, to_uid: m1, ref_type: subordinates}
+expect:
+- stack:
+    parcel: 39001-0001
+    order: [m1, m2, m3]
+    fields:
+      encumbrances.0.subordination_links:
+      - {direction: by, ref_type: subordinates, instrument_uid: s1, recorded_on: '2020-01-02'}
+      encumbrances.1.subordination_links: []
+      values_by_source:
+      - {source_id: oh.testcounty.auditor, tax_year: 2025, appraised_total: null,
+         assessed_value: 105000, basis: assessed, value: 105000}
+      - {source_id: oh.testcounty.parcels, tax_year: 2025, appraised_total: 300000,
+         assessed_value: null, basis: appraised, value: 300000}
+      equity_by_value:
+      - {source_id: oh.testcounty.auditor, tax_year: 2025, basis: assessed, value: 105000,
+         open_mortgage_principal_known: 150000, open_mortgages_without_amount: 1,
+         value_less_open_mortgages: -45000}
+      - {source_id: oh.testcounty.parcels, tax_year: 2025, basis: appraised, value: 300000,
+         open_mortgage_principal_known: 150000, open_mortgages_without_amount: 1,
+         value_less_open_mortgages: 150000}
+- stack:
+    parcel: 39001-0001
+    as_of: '2024-06-30'
+    fields:
+      values_by_source.0.tax_year: 2024
+      values_by_source.0.value: 280000
+      equity_by_value.0.value_less_open_mortgages: 130000

@@ -1,0 +1,70 @@
+{
+ "capped": [],
+ "cases": [
+  {
+   "AgeDays": 564,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 311046,
+   "CaseNumber": "AD-450-2025",
+   "CategoryName": "Civil: Real Property",
+   "EnteredDate": "2025-06-05T14:54:00.0000000",
+   "IsOpen": false,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 21122.18,
+     "CaseJudgmentId": 237450,
+     "Creditors": [
+      {
+       "ContactId": 3844,
+       "Name": "TESTOWNER 048127"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 225579,
+       "Name": "TESTOWNER 7C752F"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 3844,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 048127"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 225579,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 7C752F"
+    }
+   ],
+   "SubCategoryName": "Mortgage Foreclosure: Residential"
+  }
+ ],
+ "day": "2025-06-05",
+ "judgment_records": {
+  "237450": {
+   "Amount": 21122.18,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2025-07-14T14:58:00.0000000"
+  }
+ },
+ "listed": 1,
+ "pages": 1,
+ "total": 1
+}

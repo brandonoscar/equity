@@ -1,0 +1,27 @@
+source_id: va.richmond_city.property_sales
+state: VA
+county_fips: "51760"
+# Richmond City VA assessor, 'Last 3 years of real estate transfers' (13,938 rows, October 2021
+# to October 2024; last refreshed 2024-10-21): each transfer's date, price, deed code (DocNum
+# holds the code, not a number: BS bargain and sale, WD warranty) and the assessor's validity
+# code. No seller or buyer; the owner1 column is the owner when the table was made and is not
+# read. A few parcels have two rows for one date (68): the object id keeps them apart.
+api: arcgis
+layer_url: https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/AssessorProValGPINRecTransPublish/FeatureServer/0
+order_by: [OBJECTID2]
+select: [OBJECTID2, parcel_id, sale_date, sale_price, val_code_1, val_code_2, DocNum]
+date_field: sale_date
+partition: year
+first_year: 2021
+uid: [parcel_id, sale_date, OBJECTID2]
+doc_type: DEED
+doc_type_raw: {field: DocNum}
+consideration: sale_price
+parties: []
+parcel: {kind: pin, field: parcel_id, county_fips: "51760", evidence: [val_code_1]}   # = va.richmond_city.parcels PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d01e530335dd40c689c2a9113ea5d266
+  summary: "City of Richmond VA ArcGIS Online item (owner william.simmons@rva.gov), public hosted feature service, free, no login or fee; license and access text are empty. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

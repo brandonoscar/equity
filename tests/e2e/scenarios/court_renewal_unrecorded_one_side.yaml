@@ -1,0 +1,63 @@
+name: court_renewal_unrecorded_one_side
+doc: 'court_renewal_unrecorded lists a linked judgment renewed in court with no renewal
+  recorded for it (court_only) and one with a recorded extension printing its case number
+  but no court renewal (land_only); a judgment renewed on both sides is not listed.'
+rules: [court_land]
+sources:
+  fl.testcounty.court:
+    court_case:
+    - {case_uid: c1, court_id: fl.test.civil, case_number_raw: 2014-CA-1, filed_on: '2014-01-10'}
+    - {case_uid: c2, court_id: fl.test.civil, case_number_raw: 2014-CA-2, filed_on: '2014-01-11'}
+    - {case_uid: c3, court_id: fl.test.civil, case_number_raw: 2014-CA-3, filed_on: '2014-01-12'}
+    judgment:
+    - {judgment_uid: j1, case_uid: c1, entered_on: '2014-06-01', principal: 30000}
+    - {judgment_uid: j2, case_uid: c2, entered_on: '2014-06-02', principal: 8000}
+    - {judgment_uid: j3, case_uid: c3, entered_on: '2014-06-03', principal: 6000}
+    judgment_event:
+    - {judgment_uid: j1, event: renewed, event_date: '2024-05-01'}
+    - {judgment_uid: j3, event: revived, event_date: '2024-05-03'}
+  fl.testcounty.recorder:
+    instrument:
+    - {instrument_uid: R1, doc_type: ABSTRACT_OF_JUDGMENT, recorded_on: '2014-07-01'}
+    - {instrument_uid: E2, doc_type: EXTENSION, recorded_on: '2024-06-02'}
+    - {instrument_uid: R3, doc_type: ABSTRACT_OF_JUDGMENT, recorded_on: '2014-07-03'}
+    - {instrument_uid: E3, doc_type: EXTENSION, recorded_on: '2024-06-03'}
+    judgment_lien_filing:
+    - {judgment_uid: R1, venue: land_records, filing_kind: abstract, filed_on: '2014-07-01', instrument_uid: R1}
+    - {judgment_uid: R3, venue: land_records, filing_kind: abstract, filed_on: '2014-07-03', instrument_uid: R3}
+    instrument_case:
+    - {instrument_uid: R1, recorded_on: '2014-07-01', case_number_norm: 2014-CA-1, case_uid: c1, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+    - {instrument_uid: E2, recorded_on: '2024-06-02', case_number_norm: 2014-CA-2, case_uid: c2, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+    - {instrument_uid: R3, recorded_on: '2014-07-03', case_number_norm: 2014-CA-3, case_uid: c3, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+    - {instrument_uid: E3, recorded_on: '2024-06-03', case_number_norm: 2014-CA-3, case_uid: c3, case_source_id: fl.testcounty.court, court_id: fl.test.civil}
+expect:
+- saved_search:
+    name: court_renewal_unrecorded
+    run: fl
+    key: judgment_uid
+    rows: [j1, j2]
+    on:
+      j1:
+        side: court_only
+        court_renewal_dates: ['2024-05-01']
+        land_renewal_dates: []
+        court_events: [renewed]
+        recorded_judgment_uids: [R1]
+        court_source_renewal_events: 2
+      j2:
+        side: land_only
+        court_renewal_dates: []
+        land_renewal_dates: ['2024-06-02']
+        land_instrument_uids: [E2]
+- saved_search:
+    name: court_renewal_unrecorded
+    run: fl
+    key: judgment_uid
+    params:
+      side: land_only
+    rows: [j2]
+- saved_search:
+    name: court_renewal_unrecorded
+    run: oh
+    key: judgment_uid
+    rows: []

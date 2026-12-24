@@ -70,6 +70,8 @@ Config keys:
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
+  difference_fields   {name: [field, field]}: a derived field, the first amount less the second
+                      (billed less paid); blank when either is not an amount
   pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
                       (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
                       the two can split text into runs differently, so a source switches only
@@ -177,6 +179,7 @@ Config keys:
   month_dates         file apis: fields holding a month ('Dec-26', 'December 2026'), turned
                       into the ISO date of its first day
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
+  number_dates        fields holding a YYYYMMDD number (20211130), turned into ISO dates
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
                       (tax_year >= 2025 AND tax_year < 2026), not dates
@@ -282,7 +285,14 @@ Config keys:
                       matches, else default, and unknown when its rows disagree. No case,
                       bid, buyer or surplus is written: the lists loaded print none.
                       sale_type is one of VOCABULARIES[forced_sale.sale_type], each status of
-                      [forced_sale.status]; not with surplus
+                      [forced_sale.status]; not with surplus. status.field may be left out (a
+                      list that prints no status: every sale is default); status.unmatched is
+                      the status of a printed text no map regex matches (default: default).
+                      {preset: civilview} fills what is not set from FORCED_SALE_PRESETS: the
+                      CivilView sheriff's sale pages (salesweb.civilview.com), date = the
+                      config's date_field, status field `status` (a page with no Status column:
+                      every sale scheduled) mapped by CIVILVIEW_STATUS, default scheduled (a
+                      page of sales set to be held), unmatched unknown
   adapter_version     optional: the source's adapter version (default "1"), raised when a
                       change to this module or the config changes the rows the source writes
   tax_sale_events     a tax-sale list: [{stage, date, amount, tax_year, certificate, status,
@@ -323,7 +333,12 @@ Config keys:
                                address: {line1: field|[fields], city | city_const, state |
                                state_const, zip}, when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
-                               list with one row per party and a party-type column)}
+                               list with one row per party and a party-type column),
+                               role_by_type (optional {DOC_TYPE: role}: the party's role on
+                               those doc types, `role` on every other: a whole recorder
+                               index's first side is the borrower on a deed of trust and
+                               the debtor on a lien), comma_list (true: names separated by
+                               ',', a comma inside a name written '\\,': 'DOE\\, JANE,ROE\\, JOHN')}
   parcel              {kind: nyc_bbl, borough, block, lot} | {kind: nyc_bbl10, field, strip
                          (optional characters removed first, e.g. '-': '1-01553-0104')}
                       | {kind: pin, field (or a list of fields, one lot each), county_fips
@@ -340,7 +355,9 @@ Config keys:
                          the others for that county's rows, in a statewide list),
                          match (optional regex: after strip and zfill, an id that does not
                          match it whole names no lot, e.g. a field that mixes the roll's
-                         property ids with another numbering)}
+                         property ids with another numbering), evidence (optional fields
+                         kept in the link's evidence, e.g. how the county itself matched the
+                         document to the lot)}
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
@@ -542,6 +559,49 @@ def _fields(spec: Any) -> list[str]:
     return [spec] if isinstance(spec, str) else [str(s) for s in spec]
 
 
+# The CivilView sheriff's sale pages' printed status words (the Status or Property Status
+# column, where a county shows one), first match wins, case-blind. A word the vocabulary has no
+# status for (a bankruptcy hold, Louisiana 'Stopped') is unknown, never guessed.
+CIVILVIEW_STATUS: dict[str, str] = {
+    r"BANKRUP|\bHOLD\b|\bSTAY|STOPPED": "unknown",
+    r"PURCHASED|\bSOLD\b": "held",
+    r"REDEEM": "redeemed",
+    r"CANCELL?ED": "cancelled",
+    r"ADJOURN|POSTPONE|RESCHEDULE": "postponed",
+    r"^SCHEDULED\b": "scheduled",
+}
+# forced_sale presets: {preset: name} fills the keys a config does not set. CivilView sales
+# are sales by the sheriff (Guadalupe TX: a constable) under a court's judgment of foreclosure
+# or decree, as each page says; no page says which lien each forecloses, so sale_type is other
+# (as Grant County IN).
+FORCED_SALE_PRESETS: dict[str, dict[str, Any]] = {
+    "civilview": {
+        "sale_type": "other",
+        "status": {
+            "field": "status",
+            "map": CIVILVIEW_STATUS,
+            "default": "scheduled",
+            "unmatched": "unknown",
+        },
+    },
+}
+
+
+def _expand_forced_sale(data: dict[str, Any]) -> None:
+    """Config forced_sale {preset: name, ...}: the preset's keys under the config's own (the
+    status mapping merged key by key); date defaults to the config's date_field."""
+    spec = data.get("forced_sale")
+    if not isinstance(spec, dict) or "preset" not in spec:
+        return
+    preset = FORCED_SALE_PRESETS.get(str(spec["preset"]))
+    if preset is None:
+        raise LienConfigError(f"forced_sale preset {spec['preset']!r} is not one of "
+                              f"{sorted(FORCED_SALE_PRESETS)}")  # fmt: skip
+    own = {k: v for k, v in spec.items() if k != "preset"}
+    status = {**preset["status"], **(own.pop("status", None) or {})}
+    data["forced_sale"] = {"date": data.get("date_field"), **preset, **own, "status": status}
+
+
 def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
     """Config forced_sale: a known sale_type, a date field, known statuses, no surplus."""
     if spec is None:
@@ -554,13 +614,14 @@ def _check_forced_sale(path: Path, spec: Any, surplus: bool) -> None:
         or spec.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
         or not spec.get("date")
         or not isinstance(status, dict)
-        or not status.get("field")
+        or (status.get("map") and not status.get("field"))
         or status.get("default") not in statuses
+        or status.get("unmatched", status.get("default")) not in statuses
         or not all(v in statuses for v in (status.get("map") or {}).values())
     ):
         raise LienConfigError(f"{path.name}: forced_sale needs a known sale_type, a date, a "
-                              "status field with known statuses and a default, and no "
-                              "surplus")  # fmt: skip
+                              "status field (where it maps) with known statuses and a "
+                              "default, and no surplus")  # fmt: skip
     for pattern in status.get("map") or {}:
         try:
             re.compile(str(pattern))
@@ -622,6 +683,10 @@ def load_lien_config(path: Path) -> LienConfig:
     ):
         raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder "
                               "(and only winning_bid, held_on, paid)")  # fmt: skip
+    try:
+        _expand_forced_sale(data)
+    except LienConfigError as e:
+        raise LienConfigError(f"{path.name}: {e}") from e
     _check_forced_sale(path, data.get("forced_sale"), surplus is not None)
     if "tax_sale_events" in data:
         try:
@@ -661,7 +726,8 @@ def _check_amendments(path: Path, spec: Any) -> None:
 # instrument_fact.value_num: dollars, a sale's parcel count, a permit's square feet and units
 FACT_NUMBER = frozenset({"penalty_imposed", "paid_amount", "outstanding_mortgage",
                          "parcels_in_sale", "square_feet", "dwelling_units", "units_added",
-                         "units_removed", "lots_proposed", "units_proposed"})  # fmt: skip
+                         "units_removed", "lots_proposed", "units_proposed",
+                         "sale_mortgage", "down_payment"})  # fmt: skip
 FACT_DATE = frozenset({"case_status_on", "case_approved_on", "hearing_on"})
 
 
@@ -702,7 +768,9 @@ def _date(value: Any) -> date | None:
         v = int(value)
         if 1800 <= v <= 2200:
             return date(v, 1, 1)
-        if abs(v) > 10**11:  # epoch milliseconds; negative before 1970 (deeds back to 1880)
+        # Epoch milliseconds, negative before 1970 (deeds back to 1880). Under a day of them is no
+        # date: a YYYYMMDD number, an Excel serial day or a 0 that stands for none.
+        if abs(v) >= 86_400_000:
             try:
                 return (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(milliseconds=v)).date()
             except (OverflowError, OSError, ValueError):
@@ -2377,7 +2445,8 @@ class LienAdapter(Adapter):
             for parcel_uid, _county in lots:
                 yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=parcel_uid,
                                method="index_parcel_id",
-                               evidence={"source_fields": cfg["parcel"]})  # fmt: skip
+                               evidence={"source_fields": cfg["parcel"],
+                                         **self._link_evidence(rows, parcel_uid)})  # fmt: skip
             yield from self._facts(ctx, uid, rows)
             if cfg.get("tax_sale_events"):
                 read_on = fetched.retrieved_at.date()
@@ -2430,6 +2499,16 @@ class LienAdapter(Adapter):
         for number in sorted(amended):
             yield from self._amendment(fetched, number, amended[number])
 
+    def _link_evidence(
+        self, rows: list[Mapping[str, Any]], parcel_uid: str | None
+    ) -> dict[str, Any]:
+        """Config parcel.evidence: those fields of the first row that names the lot."""
+        fields = (self.config.get("parcel") or {}).get("evidence")
+        if not fields:
+            return {}
+        row = next(r for r in rows if any(p == parcel_uid for p, _c in self._parcels(r)))
+        return {"row": {f: _text(row.get(f)) for f in fields if _text(row.get(f))}}
+
     def _forced_sale(
         self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]], lot: str | None
     ) -> NormalizedRow:
@@ -2451,11 +2530,13 @@ class LienAdapter(Adapter):
     def _sale_status(self, row: Mapping[str, Any]) -> str:
         """The status a row's printed text maps to (config forced_sale.status)."""
         spec = self.config["forced_sale"]["status"]
-        text = _text(row.get(spec["field"])) or ""
+        text = _text(row.get(spec["field"])) if spec.get("field") else None
+        if not text:
+            return str(spec["default"])
         for pattern, status in (spec.get("map") or {}).items():
-            if text and re.search(str(pattern), text, re.IGNORECASE):
+            if re.search(str(pattern), text, re.IGNORECASE):
                 return str(status)
-        return str(spec["default"])
+        return str(spec.get("unmatched", spec["default"]))
 
     def _is_amendment(self, row: Mapping[str, Any]) -> bool:
         """Config amendments: the row's filing type is not one of the original types."""
@@ -2571,12 +2652,18 @@ class LienAdapter(Adapter):
                 parts = [p for p in (_text(row.get(f)) for f in spec["fields"]) if p]
                 full = len(parts) == len(spec["fields"])
                 row[name] = str(spec.get("sep", "")).join(parts) if full else None
+        for name, (total, less) in (self.config.get("difference_fields") or {}).items():
+            a, b = _amount(row.get(total)), _amount(row.get(less))
+            row = {**row, name: None if a is None or b is None else str(a - b)}
         years = self.config.get("year_dates") or ()
         if years:
             row = dict(row)
             for f in years:
                 y = str(row.get(f) or "").strip()[:4]
                 row[f] = f"{y}-01-01" if y.isdigit() and len(y) == 4 else None
+        for f in self.config.get("number_dates") or ():
+            n = str(row.get(f) or "").strip()
+            row = {**row, f: f"{n[:4]}-{n[4:6]}-{n[6:]}" if n.isdigit() and len(n) == 8 else None}
         field = self.config.get("caption_field")
         if not field:
             return row
@@ -2630,6 +2717,9 @@ class LienAdapter(Adapter):
                     spec if isinstance(spec, list) else [spec or ""])) if s]  # fmt: skip
                 splitter = "|".join(SLASH if s == "/" else re.escape(s) for s in seps)
                 names = [n.strip() for n in re.split(splitter, raw)] if raw and seps else [raw]
+                if p.get("comma_list") and raw:  # 'DOE\\, JANE,ROE\\, JOHN'
+                    names = [" ".join(n.replace("\\,", ",").split())
+                             for n in re.split(r"(?<!\\),", raw)]  # fmt: skip
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
                 cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
@@ -2651,7 +2741,8 @@ class LienAdapter(Adapter):
                     zip5 = zip5 or csz["zip"]
                 addr = normalized_address(_join(row, a.get("line1")), city, state,
                                           zip5) if a else None  # fmt: skip
-                by_name = found.setdefault(p["role"], {})
+                role = (p.get("role_by_type") or {}).get(self._doc_type(row), p["role"])
+                by_name = found.setdefault(role, {})
                 for name in names:
                     if not name or name.upper() in skip:
                         continue

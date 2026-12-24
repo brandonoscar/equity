@@ -69,6 +69,8 @@ pa.butler.civil_judgments:
   min_interval_s: 4.0
 pa.dauphin.civil_judgments:
   min_interval_s: 4.0
+pa.greene.civil_judgments:
+  min_interval_s: 4.0
 pa.lancaster.civil_judgments:
   min_interval_s: 4.0
 pa.york.civil_judgments:
@@ -85,6 +87,27 @@ pa.northampton.suit_judgments:
 # ten years). No rate is stated.
 pa.washington.civil_judgments:
   min_interval_s: 1.0
+# Ohio clerks of courts on CourtView eServices (src/equity/adapters/courtview_eservices.py): one
+# search per day filed (more over 25 parties) plus one page per case. No rate is stated.
+oh.allen.judgment_liens:
+  min_interval_s: 3.0
+oh.auglaize.judgment_liens:
+  min_interval_s: 3.0
+oh.meigs.judgment_liens:
+  min_interval_s: 3.0
+oh.washington.judgment_liens:
+  min_interval_s: 3.0
+# Ohio common pleas clerk on CaseLook (src/equity/adapters/caselook.py): one search per day filed
+# plus two pages per lien. No rate is stated.
+oh.crawford.judgment_liens:
+  min_interval_s: 2.0
+# Pennsylvania prothonotaries on the PSI viewer (src/equity/adapters/psi_prothonotary.py): one
+# search per day of cases opened plus one POST per case with a judgment. No rate is stated;
+# Cumberland's server drops connections now and then.
+pa.bradford.civil_judgments:
+  min_interval_s: 3.0
+pa.cumberland.civil_judgments:
+  min_interval_s: 3.0
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
@@ -221,6 +244,75 @@ wa.garfield.recorder_index:
 wa.lincoln.recorder_index:
   min_interval_s: 3.0
 
+ca.san_luis_obispo.recorder_index:
+  min_interval_s: 3.0
+
+ok.cleveland.recorder_index:
+  min_interval_s: 3.0
+
+ok.oklahoma.recorder_index:
+  min_interval_s: 3.0
+
+nm.rio_arriba.recorder_index:
+  min_interval_s: 3.0
+tx.potter.recorder_index:
+  min_interval_s: 3.0
+id.bonneville.recorder_index:
+  min_interval_s: 3.0
+nv.nye.recorder_index:
+  min_interval_s: 3.0
+tx.lavaca.recorder_index:
+  min_interval_s: 3.0
+ca.humboldt.recorder_index:
+  min_interval_s: 3.0
+ca.inyo.recorder_index:
+  min_interval_s: 3.0
+ca.calaveras.recorder_index:
+  min_interval_s: 3.0
+# Built on claude/clever-pasteur-uotygw (2026-12-15) and loaded into the shared lake there.
+al.shelby.recorder_index:
+  min_interval_s: 3.0
+az.gila.recorder_index:
+  min_interval_s: 3.0
+ca.del_norte.recorder_index:
+  min_interval_s: 3.0
+ca.lake.recorder_index:
+  min_interval_s: 3.0
+ca.san_benito.recorder_index:
+  min_interval_s: 3.0
+ca.trinity.recorder_index:
+  min_interval_s: 3.0
+co.costilla.recorder_index:
+  min_interval_s: 3.0
+co.ouray.recorder_index:
+  min_interval_s: 3.0
+co.rio_grande.recorder_index:
+  min_interval_s: 3.0
+co.san_miguel.recorder_index:
+  min_interval_s: 3.0
+fl.okaloosa.recorder_index:
+  min_interval_s: 3.0
+ia.cerro_gordo.recorder_index:
+  min_interval_s: 3.0
+ia.hamilton.recorder_index:
+  min_interval_s: 3.0
+ks.reno.recorder_index:
+  min_interval_s: 3.0
+mn.mille_lacs.recorder_index:
+  min_interval_s: 3.0
+mt.gallatin.recorder_index:
+  min_interval_s: 3.0
+mt.lake.recorder_index:
+  min_interval_s: 3.0
+pa.beaver.recorder_index:
+  min_interval_s: 3.0
+pa.cambria.recorder_index:
+  min_interval_s: 3.0
+pa.lackawanna.recorder_index:
+  min_interval_s: 3.0
+pa.lancaster.recorder_index:
+  min_interval_s: 3.0
+
 # Recorder indexes searched one recording day at a time with no name (src/equity/adapters/
 # day_index.py and its vendors bis_lookup.py (NC), edoctec_records.py (TX) and duprocess.py (MS);
 # one config per county in config/recorders/). min_interval_s: seconds between requests to the
@@ -318,6 +410,132 @@ or.wheeler.recorder_index:
 or.yamhill.recorder_index:
   min_interval_s: 3.0
 
+wa.whatcom.recorder_index:
+  min_interval_s: 3.0
+
+# Tyler EagleWeb, guest sessions (src/equity/adapters/eagleweb.py; WA, CO, MT, NM, UT, WY, CA):
+# one county per host; a day costs 4 requests to open the search, one per 100 rows and one per
+# document (its detail page).
+
+ca.mendocino.recorder_index:
+  min_interval_s: 3.0
+
+mt.lewis_and_clark.recorder_index:
+  min_interval_s: 3.0
+
+nm.grant.recorder_index:
+  min_interval_s: 3.0
+
+ut.iron.recorder_index:
+  min_interval_s: 3.0
+
+nc.johnston.recorder_index:
+  min_interval_s: 3.0
+
+ut.box_elder.recorder_index:
+  min_interval_s: 3.0
+
+ut.kane.recorder_index:
+  min_interval_s: 3.0
+
+ut.sevier.recorder_index:
+  min_interval_s: 3.0
+
+ut.summit.recorder_index:
+  min_interval_s: 3.0
+
+ut.tooele.recorder_index:
+  min_interval_s: 3.0
+
+wa.benton.recorder_index:
+  min_interval_s: 3.0
+
+wa.clallam.recorder_index:
+  min_interval_s: 3.0
+
+wa.grant.recorder_index:
+  min_interval_s: 3.0
+
+wa.island.recorder_index:
+  min_interval_s: 3.0
+
+wa.jefferson.recorder_index:
+  min_interval_s: 3.0
+
+wa.kitsap.recorder_index:
+  min_interval_s: 3.0
+
+wa.lewis.recorder_index:
+  min_interval_s: 3.0
+
+wa.pacific.recorder_index:
+  min_interval_s: 3.0
+
+wa.spokane.recorder_index:
+  min_interval_s: 3.0
+
+wa.thurston.recorder_index:
+  min_interval_s: 3.0
+
+wa.walla_walla.recorder_index:
+  min_interval_s: 3.0
+
+wa.whitman.recorder_index:
+  min_interval_s: 3.0
+
+wy.fremont.recorder_index:
+  min_interval_s: 3.0
+
+# Washington statewide superior court Judgment Search (src/equity/adapters/wa_judgments.py):
+# one day is two posts plus one detail per judgment of $30,000 or more.
+wa.courts.superior_judgments:
+  min_interval_s: 3.0
+# Utah district court weekly Judgments Report (src/equity/adapters/ut_judgments.py): the
+# two latest weeks only; read at least every two weeks.
+ut.courts.weekly_judgments:
+  min_interval_s: 3.0
+# Williamson County TX justice courts, Odyssey Public Access (src/equity/adapters/tx/
+# williamson_jp.py): civil cases by filing day, one page per case.
+tx.williamson.jp_civil_judgments:
+  min_interval_s: 3.0
+
+# Clatsop County Records (src/equity/adapters/clatsop_records.py; OR): a public GraphQL search
+# that needs a name, so a day is 36 small searches (one per letter and digit): one every 3 s.
+or.clatsop.recorder_index:
+  min_interval_s: 3.0
+
+# Missoula County Land Research (src/equity/adapters/missoula_research.py; MT): one JSON
+# request a recording day: one every 3 s.
+mt.missoula.recorder_index:
+  min_interval_s: 3.0
+
+# Greenwood County Document Search (src/equity/adapters/greenwood_docsearch.py; SC): one JSON
+# request a recording day (300 documents a page): one every 3 s.
+sc.greenwood.recorder_index:
+  min_interval_s: 3.0
+
+# Surry County public records search (src/equity/adapters/nc_nwpub.py; NC): a grantor and a
+# grantee search per day, each a count and a rows request: one every 3 s.
+nc.surry.recorder_index:
+  min_interval_s: 3.0
+
+# Minnesota eCRV public search (src/equity/adapters/mn_ecrv.py): one form post per county and
+# month (more when a month is over the site's maximum): one every 3 s.
+mn.statewide.ecrv:
+  min_interval_s: 3.0
+# Dimensional Concepts county clerk index (src/equity/adapters/cogov_index.py; OK): 4 requests a
+# day, one of them the whole day's documents.
+
+ok.canadian.recorder_index:
+  min_interval_s: 3.0
+
+# eDocTec's older WebForms index (src/equity/adapters/edoctec_webforms.py; TX): 2 requests to open
+# the search plus one per 30 documents. The host is shared with tx.coryell and tx.lampasas
+# (edoctec_records.py): run them one at a time.
+
+tx.fayette.recorder_index:
+  min_interval_s: 5.0
+
 # Computer Arts Recorded Documents (src/equity/adapters/computer_arts.py; ID): one search and
 # one detail page per document a day, on a small county server: one request every 3 seconds.
 id.washington.recorder_index:
@@ -339,18 +557,6 @@ mt.lincoln.recorder_index:
 tn.shelby.recorder_index:
   min_interval_s: 3.0
 
-# Missoula County MT Land Records Research (src/equity/adapters/missoula_research.py): one
-# JSON request a day (about 50 KB; one per type on a day over the 500-document cap); one
-# request every 3 seconds.
-mt.missoula.recorder_index:
-  min_interval_s: 3.0
-
-# Courthouse Computer Systems ASP land index (src/equity/adapters/ccs_asp.py; Surry NC): a
-# count request and one page of up to 500 rows a day (about 170 rows); one request every 3
-# seconds.
-nc.surry.recorder_index:
-  min_interval_s: 3.0
-
 # Northern Bristol County MA Registry of Deeds (src/equity/adapters/bristol_north.py): one
 # document type is 36 searches a span plus a request per further 20 rows, and the site takes 3
 # to 10 seconds to answer each; one request at a time, 2 seconds apart.
@@ -369,19 +575,52 @@ nj.burlington.recorder_index:
 ny.dutchess.clerk_index:
   min_interval_s: 2.0
 
-# Clatsop County OR Records search (src/equity/adapters/clatsop_records.py): one GraphQL
-# request a day, split by time of day when an answer reaches 250 rows.
-or.clatsop.recorder_index:
-  min_interval_s: 2.0
-
-# Greenwood County SC Register of Deeds Document Search (src/equity/adapters/
-# greenwood_docsearch.py): one JSON post a day, 300 documents a page.
-sc.greenwood.recorder_index:
-  min_interval_s: 2.0
-
 # Cowlitz County WA Auditor's Public Record Search (Laserfiche WebLink; src/equity/adapters/
 # laserfiche_weblink.py): one JSON post a day, 500 documents a page.
 wa.cowlitz.recorder_index:
+  min_interval_s: 2.0
+
+# Washington State Archives Digital Archives land records (src/equity/adapters/
+# wa_digital_archives.py): one search and its results pages per year and name prefix.
+wa.adams.archive_land_records:
+  min_interval_s: 2.0
+wa.klickitat.archive_land_records:
+  min_interval_s: 2.0
+wa.benton.archive_land_records:
+  min_interval_s: 2.0
+wa.clallam.archive_land_records:
+  min_interval_s: 2.0
+wa.clark.archive_land_records:
+  min_interval_s: 2.0
+wa.franklin.archive_land_records:
+  min_interval_s: 2.0
+wa.grays_harbor.archive_land_records:
+  min_interval_s: 2.0
+wa.island.archive_land_records:
+  min_interval_s: 2.0
+wa.jefferson.archive_land_records:
+  min_interval_s: 2.0
+wa.lewis.archive_land_records:
+  min_interval_s: 2.0
+wa.mason.archive_land_records:
+  min_interval_s: 2.0
+wa.okanogan.archive_land_records:
+  min_interval_s: 2.0
+wa.pacific.archive_land_records:
+  min_interval_s: 2.0
+wa.pierce.archive_land_records:
+  min_interval_s: 2.0
+wa.snohomish.archive_land_records:
+  min_interval_s: 2.0
+wa.spokane.archive_land_records:
+  min_interval_s: 2.0
+wa.thurston.archive_land_records:
+  min_interval_s: 2.0
+wa.walla_walla.archive_land_records:
+  min_interval_s: 2.0
+wa.whatcom.archive_land_records:
+  min_interval_s: 2.0
+wa.whitman.archive_land_records:
   min_interval_s: 2.0
 
 # LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
@@ -393,6 +632,9 @@ fl.indian_river.recorder_index:
   min_interval_s: 3.0
 
 fl.martin.recorder_index:
+  min_interval_s: 3.0
+
+fl.walton.recorder_index:
   min_interval_s: 3.0
 
 fl.wakulla.recorder_index:

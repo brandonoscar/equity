@@ -44,7 +44,7 @@ codes:
   "AFFIDAVIT OF LIEN": {name: "AFFIDAVIT OF LIEN", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFIDAVIT OF NON-COMMENCEMENT": {name: "AFFIDAVIT OF NON-COMMENCEMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDED DEED OF TRUST": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED DEED OF TRUST": {name: "AMENDED DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "AMENDED DESIGNATION OF UNIT": {name: "AMENDED DESIGNATION OF UNIT", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDED LEASE": {name: "AMENDED LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -63,7 +63,7 @@ codes:
   "CONSTRUCTION AGREEMENT": {name: "CONSTRUCTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRIBUTION DEED": {name: "CONTRIBUTION DEED", doc_type: OTHER, grantors: other, grantees: other}
   "CONVEYANCE": {name: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRECTED DEED": {name: "CORRECTED DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED DEED": {name: "CORRECTED DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRECTED WARRANTY DEED": {name: "CORRECTED WARRANTY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CORRECTION": {name: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
   "CORRECTION AFFIDAVIT": {name: "CORRECTION AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
@@ -92,7 +92,7 @@ codes:
   "HOMESTEAD DESIGNATION": {name: "HOMESTEAD DESIGNATION", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "HOMESTEAD LIEN CONTRACT": {name: "HOMESTEAD LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIFE ESTATE DEED": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "MECHANIC'S LIEN": {name: "MECHANIC'S LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
@@ -106,7 +106,7 @@ codes:
   "NON HOMESTEAD AFFIDAVIT": {name: "NON HOMESTEAD AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "NON PRODUCTION AFFIDAVIT": {name: "NON PRODUCTION AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOTICE OF LIS PENDENS": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "ORDER ABANDONING": {name: "ORDER ABANDONING", doc_type: OTHER, grantors: other, grantees: other}
   "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
@@ -126,7 +126,7 @@ codes:
   "RELINQUISHMENT": {name: "RELINQUISHMENT", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SECURITY INSTRUMENT": {name: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "SPECIAL WARRANTY DEED": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
@@ -139,6 +139,6 @@ codes:
   "TRANSFER": {name: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "TRANSFER & ASSIGNMENT": {name: "TRANSFER & ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
-  "UTILITY LIEN": {name: "UTILITY LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "UTILITY LIEN": {name: "UTILITY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "WAIVER AND RELEASE": {name: "WAIVER AND RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

@@ -110,6 +110,7 @@
   {
    "assessment_total": "1114000",
    "county_name": "Albany",
+   "exemption_code_1": "2523",
    "full_market_value": "1160417",
    "mailing_address_city": "Albany",
    "mailing_address_number": "4932 TEST ST",
@@ -131,6 +132,7 @@
   {
    "assessment_total": "91400",
    "county_name": "Albany",
+   "exemption_code_1": "2523",
    "full_market_value": "930208",
    "mailing_address_city": "Albany",
    "mailing_address_number": "4932 TEST ST",
@@ -150,7 +152,9 @@
   },
   {
    "assessment_total": "145000",
+   "bank": "90",
    "county_name": "Albany",
+   "exemption_code_1": "1335",
    "full_market_value": "151042",
    "mailing_address_city": "Albany",
    "mailing_address_number": "5115 TEST ST",
@@ -172,6 +176,7 @@
   {
    "assessment_total": "1844000",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "1920833",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -191,6 +196,7 @@
   },
   {
    "assessment_total": "1400134",
+   "bank": "81",
    "county_name": "Albany",
    "full_market_value": "1458473",
    "mailing_address_city": "ADDISON",
@@ -210,7 +216,9 @@
   },
   {
    "assessment_total": "17000",
+   "bank": "90",
    "county_name": "Albany",
+   "exemption_code_1": "1335",
    "full_market_value": "17708",
    "mailing_address_city": "Albany",
    "mailing_address_number": "5115 TEST ST",
@@ -255,6 +263,7 @@
   {
    "assessment_total": "26550000",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "27656250",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -298,6 +307,7 @@
   {
    "assessment_total": "2000343",
    "county_name": "Albany",
+   "exemption_code_1": "1400",
    "full_market_value": "2083691",
    "mailing_address_city": "Albany",
    "mailing_address_number": "307 TEST ST",
@@ -317,6 +327,7 @@
   },
   {
    "assessment_total": "1497000",
+   "bank": "54",
    "county_name": "Albany",
    "full_market_value": "1559375",
    "mailing_address_city": "Albany",
@@ -342,6 +353,7 @@
    "additional_owner_1_mi": "TESTOWNER 93622C",
    "additional_owner_1_suffix": "TESTOWNER 2E47F3",
    "assessment_total": "1644000",
+   "bank": "02",
    "county_name": "Albany",
    "deed_book": "2025",
    "full_market_value": "1712500",
@@ -369,6 +381,7 @@
    "additional_owner_1_mi": "TESTOWNER 93622C",
    "additional_owner_1_suffix": "TESTOWNER 2E47F3",
    "assessment_total": "998000",
+   "bank": "02",
    "county_name": "Albany",
    "deed_book": "2025",
    "full_market_value": "1039583",
@@ -393,6 +406,7 @@
   {
    "assessment_total": "6692000",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "6970833",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -414,6 +428,7 @@
   {
    "assessment_total": "55000",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "57292",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -434,6 +449,7 @@
   {
    "assessment_total": "145000",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "151042",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -453,7 +469,9 @@
   },
   {
    "assessment_total": "1910000",
+   "bank": "93",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "1989583",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -474,6 +492,7 @@
   {
    "assessment_total": "88000",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "91667",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -494,6 +513,7 @@
   {
    "assessment_total": "12177000",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "12684375",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",
@@ -512,7 +532,9 @@
   },
   {
    "assessment_total": "2504000",
+   "bank": "93",
    "county_name": "Albany",
+   "exemption_code_1": "1210",
    "full_market_value": "2608333",
    "mailing_address_city": "Albany",
    "mailing_address_number": "2256 TEST ST",

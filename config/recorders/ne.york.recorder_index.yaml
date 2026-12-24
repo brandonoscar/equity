@@ -63,10 +63,10 @@ codes:
   "CANCEL": {name: "CANCELATION", doc_type: OTHER, grantors: other, grantees: other}
   "CAST": {name: "CORRECTIVE APPOINT SUB TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "CCA": {name: "CHANGE COPORATION AGENT", doc_type: OTHER, grantors: other, grantees: other}
-  "CD": {name: "COURT DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {name: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "CDOD": {name: "CORRECTIVE DEED OF DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
   "CDOR": {name: "CORRECTIVE DEED OF RECONVEYANC", doc_type: OTHER, grantors: other, grantees: other}
-  "CDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CEAS": {name: "CORRECTIVE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CERCOM": {name: "CERT OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
   "CEROT": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
@@ -130,7 +130,7 @@ codes:
   "JTD": {name: "JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JUMT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LAND": {name: "LAND CONTRACT/R E AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LES521": {name: "LEASE MORE THAN 1 YEAR", doc_type: OTHER, grantors: other, grantees: other}
   "LESE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LMA": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
@@ -140,7 +140,7 @@ codes:
   "MODT": {name: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MOR": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "MSTD": {name: "MASTER DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "MUD": {name: "MUNICIPAL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MUD": {name: "MUNICIPAL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "NC": {name: "NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
   "NCN": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "NLP": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
@@ -182,7 +182,7 @@ codes:
   "ROA": {name: "RETURN OF APPRAISERS", doc_type: OTHER, grantors: other, grantees: other}
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SCRAFF": {name: "SCRIVENERS (CLERK USE ONLY)", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -190,7 +190,7 @@ codes:
   "SEV": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SHFDOT": {name: "SHORT FORM DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "SOT": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
-  "SOTDOR": {name: "SUB OF TRUSTEE & DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "SOTDOR": {name: "SUB OF TRUSTEE & DEED OF RECON", doc_type: RELEASE, grantors: other, grantees: other}
   "SPWD": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STCONT": {name: "STATE TAX LIEN CONT", doc_type: OTHER, grantors: other, grantees: other}
   "STCORR": {name: "ST TAX LIEN CORRECT", doc_type: OTHER, grantors: other, grantees: other}

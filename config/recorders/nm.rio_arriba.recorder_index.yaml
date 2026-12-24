@@ -1,0 +1,223 @@
+# Rio Arriba, NM: Rio Arriba County official records index on Tyler Technologies
+# Self-Service (https://erecords.rio-arriba.org/web/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-22 from the
+# site's own lists: search DOCSEARCH146S6 (of 5 search form(s)
+# linked from the records menu) and its 171 document types
+# (POST search/documentTypes/DOCSEARCH146S6).
+# How each type was mapped: default 76, excluded 3, lexicon 76, lexicon_neutral 4, rule 10, rule_neutral 2 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization). Conservatorship, living wills, tort claims and
+#    Discharge (military discharges, as in ok.canadian) are dropped too.
+#  - Hand-mapped after the draft: generic and joint-tenancy deeds and the special master's deed
+#    are DEED; real estate, construction and line-of-credit mortgages are MORTGAGE; the notice
+#    of federal lien is TAX_LIEN_FEDERAL like FTL; affidavits are AFFIDAVIT.
+#  - NM: which recorded documents are judgment liens under NM law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+platform: tyler_selfservice
+source_id: nm.rio_arriba.recorder_index
+name: Rio Arriba County official public records index (Tyler Self-Service)
+state: NM
+county_name: Rio Arriba
+fips: "35039"
+base_url: https://erecords.rio-arriba.org/web/
+search_id: DOCSEARCH146S6
+date_field: RecDateID
+# Result headings read "[legal description •] type" (no number), with the document number
+# in a Document Number column (checked on 2025-06-02: ten rows, nine with a legal first):
+# the adapter reads the number from that column and the legal from the heading.
+row_layout: legal_heading
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://erecords.rio-arriba.org/web/user/disclaimer
+  summary: "Rio Arriba County disclaimer (read in full 2026-12-22): This search site is provided as a service to our customers. All data contained herein is subject to change without notice.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "ADD": {desc: "Addendum", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF": {desc: "Affidavits", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFC": {desc: "Affidavits of Corrections", doc_type: OTHER, grantors: other, grantees: other}
+  "AGR": {desc: "Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "AMND": {desc: "Amendment", doc_type: OTHER, grantors: other, grantees: other}
+  "APT": {desc: "Appointment", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN": {desc: "Assignment", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASGNDTR": {desc: "Assignment Of Deed Of Trust", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASGNMTG": {desc: "Assignment of Mortgage", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASGNOG": {desc: "Assignment of Oil & Gas", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGNRNT": {desc: "Assignment of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ASMTLN": {desc: "Assessment Lien", doc_type: HOA_LIEN, grantors: other, grantees: other}
+  "BLLSL": {desc: "Bill of Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {desc: "Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "BURIAL": {desc: "Dedication of Burial Ground", doc_type: OTHER, grantors: other, grantees: other}
+  "BUSLIC": {desc: "Business License", doc_type: OTHER, grantors: other, grantees: other}
+  "BYL": {desc: "By-Laws", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCNLP": {desc: "Cancellation of Notice of Lis Pendens", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT": {desc: "Certificate", doc_type: OTHER, grantors: other, grantees: other}
+  "CHWTRGT": {desc: "Change of Ownership Water Right", doc_type: OTHER, grantors: other, grantees: other}
+  "CLLN": {desc: "Claim Of Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "CNTRT": {desc: "Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRMNT": {desc: "Construction Maintenance", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRMTG": {desc: "Construction Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "CONTIN": {desc: "Continuation/ucc2", doc_type: OTHER, grantors: other, grantees: other}
+  "CONVEY": {desc: "Conveyance", doc_type: OTHER, grantors: other, grantees: other}
+  "CONVNT": {desc: "Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "CORPASIGN": {desc: "Corporation Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "CORR": {desc: "Corrected", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRASIGN": {desc: "Correct Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRDTR": {desc: "Corrected Deed of Trust", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRMTG": {desc: "Corrected Mortgage", doc_type: OTHER, grantors: other, grantees: other}
+  "DECL": {desc: "Declaration", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLDFLT": {desc: "Declaration Of Default", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {desc: "Deeds", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEFLT": {desc: "Default", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLM": {desc: "Disclaimer", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLS": {desc: "Disclosure", doc_type: OTHER, grantors: other, grantees: other}
+  "DLPTXLT": {desc: "Delinquent Property Tax List", doc_type: OTHER, grantors: other, grantees: other}
+  "DTRST": {desc: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EASE": {desc: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EC": {desc: "Election Certificate", doc_type: OTHER, grantors: other, grantees: other}
+  "EP": {desc: "Election Proclamation", doc_type: OTHER, grantors: other, grantees: other}
+  "ER": {desc: "Election Results", doc_type: OTHER, grantors: other, grantees: other}
+  "EX": {desc: "Example", doc_type: OTHER, grantors: other, grantees: other}
+  "Election": {desc: "Election Documents", doc_type: OTHER, grantors: other, grantees: other}
+  "FIN": {desc: "Financing Statement/ucc1", doc_type: OTHER, grantors: other, grantees: other}
+  "FIND": {desc: "Finding/Conclusion", doc_type: OTHER, grantors: other, grantees: other}
+  "FTL": {desc: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "GRNTEASE": {desc: "Grant of Easement", doc_type: OTHER, grantors: other, grantees: other}
+  "HR": {desc: "Hearing", doc_type: OTHER, grantors: other, grantees: other}
+  "Historical": {desc: "Historical", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDG": {desc: "Judgment", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "L": {desc: "Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "LA": {desc: "Letters of Administration", doc_type: OTHER, grantors: other, grantees: other}
+  "LC": {desc: "Land Contract", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "LCM": {desc: "Line of Credit Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "LET": {desc: "Letter", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {desc: "Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "LIQLIC": {desc: "Liquor License", doc_type: OTHER, grantors: other, grantees: other}
+  "LMA": {desc: "Loan Modification Agreement", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "LP": {desc: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LPA": {desc: "Limited Power Of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "LSTWT": {desc: "Last Will & Testament", doc_type: OTHER, grantors: other, grantees: other}
+  "LT": {desc: "Letters of Testamentary", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMO": {desc: "Memorandum", doc_type: OTHER, grantors: other, grantees: other}
+  "MIN": {desc: "Commissioner Minutes", doc_type: OTHER, grantors: other, grantees: other}
+  "MINCLM": {desc: "Mining Claims", doc_type: OTHER, grantors: other, grantees: other}
+  "MINDD": {desc: "Mineral Deed", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MINU": {desc: "Minutes", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD": {desc: "Memorandum Of Default", doc_type: OTHER, grantors: other, grantees: other}
+  "MODI": {desc: "Modification", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MOM": {desc: "Modification Of Mortgage", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MTG": {desc: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "Meeting": {desc: "Meetings", doc_type: OTHER, grantors: other, grantees: other}
+  "Minutes": {desc: "Minutes", doc_type: OTHER, grantors: other, grantees: other}
+  "NCL": {desc: "Notice Of Claim Of Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "NFTL": {desc: "Notice Of Federal Lien", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "NIU": {desc: "Not in Use", doc_type: OTHER, grantors: other, grantees: other}
+  "NLP": {desc: "Notice Of Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "NOP": {desc: "Notice Of Probate", doc_type: OTHER, grantors: other, grantees: other}
+  "NOS": {desc: "Notice of Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOT": {desc: "Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH": {desc: "Oath Of Office", doc_type: OTHER, grantors: other, grantees: other}
+  "OGL": {desc: "Oil & Gas Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "ORD": {desc: "Order", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDIN": {desc: "Rio Arriba County Ordinance", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDRESO": {desc: "Ordinance & Resolutions", doc_type: OTHER, grantors: other, grantees: other}
+  "Ordinance": {desc: "Ordinances", doc_type: OTHER, grantors: other, grantees: other}
+  "PA": {desc: "Purchase Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "PAT": {desc: "Patent", doc_type: OTHER, grantors: other, grantees: other}
+  "PERRD": {desc: "Personal Representative Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PETI": {desc: "Petition", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {desc: "Plats", doc_type: OTHER, grantors: other, grantees: other}
+  "PMIN": {desc: "Public Meeting Minutes", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {desc: "Power of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PR": {desc: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRD": {desc: "Partial Release of Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "PRM": {desc: "Partial Release of Mortgage", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PROC": {desc: "Proclamation", doc_type: OTHER, grantors: other, grantees: other}
+  "PROM NT": {desc: "Promisory Note", doc_type: OTHER, grantors: other, grantees: other}
+  "PROM_NOTE": {desc: "Promisory Note", doc_type: OTHER, grantors: other, grantees: other}
+  "PZM": {desc: "Planning/Zoning Minutes", doc_type: OTHER, grantors: other, grantees: other}
+  "QCD": {desc: "Quit Claim Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "QCDJT": {desc: "Quit Claim Deed (JT)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RACAGR": {desc: "Rio Arriba County Agreements", doc_type: OTHER, grantors: other, grantees: other}
+  "RDS": {desc: "Roads", doc_type: OTHER, grantors: other, grantees: other}
+  "REC": {desc: "Real Estate Contract", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "RECNPB": {desc: "Recordation Notice Pit Burial", doc_type: OTHER, grantors: other, grantees: other}
+  "REM": {desc: "Real Estate Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "RES": {desc: "Rio Arriba County Resolution", doc_type: OTHER, grantors: other, grantees: other}
+  "REV": {desc: "Revocation", doc_type: OTHER, grantors: other, grantees: other}
+  "REVCRNT": {desc: "Revolving Credit Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "REVPOA": {desc: "Revoked Power Of Attorney", doc_type: OTHER, grantors: other, grantees: other}
+  "RJT": {desc: "Joint Resolution", doc_type: OTHER, grantors: other, grantees: other}
+  "RLS": {desc: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RLSD": {desc: "Release of Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "RLSFTL": {desc: "Release Of Federal Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RLSLISPN": {desc: "Release Of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RLSLN": {desc: "Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RLSMTG": {desc: "Release of Mortgage", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RLSREM": {desc: "Release of Real Estate Mortgage", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "ROA": {desc: "Release of Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "ROGL": {desc: "Release Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {desc: "Release Of Warrant", doc_type: OTHER, grantors: other, grantees: other}
+  "ROYASGN": {desc: "Royalty Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "RPTRD": {desc: "Real Property Transfer On Death", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "RTL": {desc: "Release Of Tax Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "RWE": {desc: "Right of Way Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SA": {desc: "Subordination Agreement", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SAT": {desc: "Satisfaction", doc_type: OTHER, grantors: other, grantees: other}
+  "SMD": {desc: "Special Master's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SOJ": {desc: "Satisfaction of Judgment", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SOL": {desc: "Satisfaction Of Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "SOM": {desc: "Satisfaction of Mortgage", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "SPM": {desc: "Special Meeting", doc_type: OTHER, grantors: other, grantees: other}
+  "SPOA": {desc: "Special Power of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "SSP": {desc: "Sole and Separate Property", doc_type: OTHER, grantors: other, grantees: other}
+  "STMT": {desc: "Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "STP": {desc: "Stipulation", doc_type: OTHER, grantors: other, grantees: other}
+  "SWD": {desc: "Special Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SWDJT": {desc: "Special Warranty Deed (JT)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TD": {desc: "Trustee Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TDD": {desc: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TERM": {desc: "Termination (non ucc)", doc_type: OTHER, grantors: other, grantees: other}
+  "TL": {desc: "Tax Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "TLN": {desc: "Transfer Of Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "TOJ": {desc: "Transcript Of Judgement", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "TOP": {desc: "Transcript of Proceedings", doc_type: OTHER, grantors: other, grantees: other}
+  "TOR": {desc: "Transfer Oper/Rights", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANS": {desc: "Transfer", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSOG": {desc: "Transfer Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "TRU": {desc: "Trust", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {desc: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "Unused File Number", doc_type: OTHER, grantors: other, grantees: other}
+  "VOID": {desc: "Voided", doc_type: OTHER, grantors: other, grantees: other}
+  "WD": {desc: "Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WDJT": {desc: "Warranty Deed (JT)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WILL": {desc: "Will", doc_type: OTHER, grantors: other, grantees: other}
+  "WOLL": {desc: "Warrant Of Levy And Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "WR": {desc: "Water Rights", doc_type: OTHER, grantors: other, grantees: other}
+  "WV": {desc: "Waiver", doc_type: OTHER, grantors: other, grantees: other}
+  "WW": {desc: "Water Well", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "CONSER": "Conservatorship"
+  "DISCH": "Discharge"
+  "GUARD": "Guardianship"
+  "HisMA": "Marriage Application- Place Holder"
+  "LW": "Living Will"
+  "MARRIAGES": "Marriage Application"
+  "TORT": "Tort Claim"

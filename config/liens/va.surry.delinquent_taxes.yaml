@@ -12,7 +12,7 @@ county_fips: "51181"   # Surry County
 # 2026-12-23 (the last block reads on past it until 400 numbers in a row are unused).
 api: va_treasurer
 url: https://eservices.surrycountyva.gov/applications
-accounts: 6500
+accounts: 9000   # numbers run past 6,500: the open last block took over 2 hours
 select: [ticket, department, tax_year, ticket_number, sequence, account, due_date, owner,
          current_owner, description, map_number, parcel, balance]
 date_field: due_date

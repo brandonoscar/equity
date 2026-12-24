@@ -1,0 +1,28 @@
+source_id: pa.cameron.last_sale
+state: PA
+county_fips: "42023"
+# Cameron County PA (Emporium) parcel layer of September 2025: each parcel's latest sale with deed
+# book and page, price and the seller (3,604 of 5,425 rows dated on 2026-12-23, 2,936 with a price).
+# The date is in four number columns. The buyer is not published apart from the current owner.
+api: arcgis
+layer_url: https://services5.arcgis.com/NN66N9nlzcCXJ9he/arcgis/rest/services/Parcels_(September_2025)/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SaleCn, Saleyr, SaleMo, SaleDa, DeedBook, DeedPage, Grantor, SaleAmt]
+where: "SaleCn IN (19, 20)"
+date_field: SALE_DATE
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+date_parts: {SALE_DATE: {century: SaleCn, year: Saleyr, month: SaleMo, day: SaleDa}}
+uid: [PIN, SALE_DATE, DeedBook, DeedPage]
+doc_type: DEED
+doc_type_raw: Cameron County PA latest sale
+consideration: SaleAmt
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: PIN, county_fips: "42023", evidence: [DeedBook, DeedPage]}   # = pa.cameron.parcels parcel_id
+terms:
+  url: https://services5.arcgis.com/NN66N9nlzcCXJ9he/arcgis/rest/services/Parcels_(September_2025)/FeatureServer
+  summary: "ArcGIS Online item 'Parcels (September 2025)' (Cameron County PA), public hosted feature service, free, no login, token or fee; description, licenseInfo and accessInformation empty. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

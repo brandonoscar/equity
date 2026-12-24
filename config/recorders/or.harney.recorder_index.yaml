@@ -51,7 +51,7 @@ codes:
   "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASSIGNMENT OF JUDGMENT": {name: "ASSIGNMENT OF JUDGMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASSIGNMENT OF RENTS": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
-  "BARGAIN & SALE DEED": {name: "BARGAIN & SALE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BARGAIN & SALE DEED": {name: "BARGAIN & SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "BOUNDARY LINE ADJUSTMENT": {name: "BOUNDARY LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
   "BY LAWS": {name: "BY LAWS", doc_type: OTHER, grantors: other, grantees: other}
   "BYLAW": {name: "BYLAW", doc_type: OTHER, grantors: other, grantees: other}
@@ -70,7 +70,7 @@ codes:
   "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CORNER MONUMENTATION": {name: "CORNER MONUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
   "CORRECTED B & S DEED": {name: "CORRECTED B & S DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRECTED QUITCLAIM DEED": {name: "CORRECTED QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED QUITCLAIM DEED": {name: "CORRECTED QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRECTED WARRANTY DEED": {name: "CORRECTED WARRANTY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "COUNTY COURT ORDER": {name: "COUNTY COURT ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "COUNTY DEED": {name: "COUNTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -104,7 +104,7 @@ codes:
   "ESTIMATE": {name: "ESTIMATE", doc_type: OTHER, grantors: other, grantees: other}
   "EXEMPT MANUF STRUCTURE": {name: "EXEMPT MANUF STRUCTURE", doc_type: OTHER, grantors: other, grantees: other}
   "EXEMPTIONS": {name: "EXEMPTIONS", doc_type: OTHER, grantors: other, grantees: other}
-  "FEDERAL LIEN": {name: "FEDERAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL LIEN": {name: "FEDERAL LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
   "FEDERAL LIEN PARTIAL RELEASE": {name: "FEDERAL LIEN PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "FEDERAL LIEN RELEASE": {name: "FEDERAL LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "FEDERAL LIEN REVOCATION": {name: "FEDERAL LIEN REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -119,7 +119,7 @@ codes:
   "GRANT DEED": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "HAZARDOUS": {name: "HAZARDOUS", doc_type: OTHER, grantors: other, grantees: other}
   "HISTORICAL": {name: "HISTORICAL", doc_type: OTHER, grantors: other, grantees: other}
-  "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "INSIGNIA & NAMES": {name: "INSIGNIA & NAMES", doc_type: OTHER, grantors: other, grantees: other}
   "INTERGOVERNMENTAL AGMTS": {name: "INTERGOVERNMENTAL AGMTS", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGMENTS": {name: "JUDGMENTS", doc_type: COURT_ORDER, grantors: other, grantees: other}
@@ -128,9 +128,9 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LETTER OF DEFAULT": {name: "LETTER OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "LICENSE": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIEN RECORD ABSTRACT": {name: "LIEN RECORD ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN RELEASE": {name: "LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN RELEASE": {name: "LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "LIMITED JUDGMENT": {name: "LIMITED JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LIMITED WARRANTY": {name: "LIMITED WARRANTY", doc_type: OTHER, grantors: other, grantees: other}
   "LINE OF CREDIT": {name: "LINE OF CREDIT", doc_type: OTHER, grantors: other, grantees: other}
@@ -161,7 +161,7 @@ codes:
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL RELEASE DEPT OF REVENUE": {name: "PARTIAL RELEASE DEPT OF REVENUE", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE JUDGMENT": {name: "PARTIAL RELEASE JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL SATISFACTION JUDGMENT": {name: "PARTIAL SATISFACTION JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTITION": {name: "PARTITION", doc_type: OTHER, grantors: other, grantees: other}
   "PATENT": {name: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -176,7 +176,7 @@ codes:
   "PROBATE/WILLS": {name: "PROBATE/WILLS", doc_type: OTHER, grantors: other, grantees: other}
   "PROOF OF SERVICE": {name: "PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
   "QUITCLAIM DEED": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE COUNTY LIEN": {name: "RELEASE COUNTY LIEN", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE DEPT OF REVENUE": {name: "RELEASE DEPT OF REVENUE", doc_type: OTHER, grantors: other, grantees: other}
@@ -196,7 +196,7 @@ codes:
   "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "ROAD": {name: "ROAD", doc_type: OTHER, grantors: other, grantees: other}
   "ROAD MAINTENANCE AGREEMENT": {name: "ROAD MAINTENANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SATISFACTION DEPT OF REVENUE": {name: "SATISFACTION DEPT OF REVENUE", doc_type: OTHER, grantors: other, grantees: other}
   "SATISFACTION OF BOND": {name: "SATISFACTION OF BOND", doc_type: OTHER, grantors: other, grantees: other}
   "SATISFACTION OF JUDGEMENT": {name: "SATISFACTION OF JUDGEMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}

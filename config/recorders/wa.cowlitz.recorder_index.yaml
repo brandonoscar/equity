@@ -16,8 +16,8 @@
 # > person 18; LISPEN and SMTG mixed.
 #
 # TODO(Brandon): confirm every mapping. In particular:
-#  - WA: which recorded documents are judgment liens under WA law is not settled here (no
-#    judgment_filings.yaml entry; RCW 4.56.190-.200). JMT (Judgement) is COURT_ORDER
+#  - WA: no judgment_filings.yaml entry (owner decision 2026-12-22: a WA judgment is a lien
+#    from entry in the superior court, RCW 4.56.190-.200, not from a recording). JMT (Judgement) is COURT_ORDER
 #    (debtor, creditor), as wa.chelan maps JUDGE; LIEN and SWL (Sewer Water Lien) are
 #    STATUTORY_LIEN (debtor, creditor), as wa.chelan maps LIEN.
 #  - combined keys: RECON, SUB and APP, RECON are reconveyances (RELEASE, other/other: the

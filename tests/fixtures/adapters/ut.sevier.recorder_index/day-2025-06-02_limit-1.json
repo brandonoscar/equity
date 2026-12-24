@@ -1,0 +1,156 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FA9887"
+   ],
+   "grantors": [
+    "TESTOWNER A966A8"
+   ],
+   "legal": [],
+   "number": "00442434",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 12167C LLC",
+    "TESTOWNER 277922",
+    "TESTOWNER C7CF59",
+    "TESTOWNER 794F87 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 5F8FF1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00442435",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3D5444"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER C7CF59"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00442436",
+   "page": null,
+   "refs": [
+    "00430358"
+   ]
+  },
+  {
+   "book": null,
+   "code": "FULL RECONVEYENCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0FEF9A"
+   ],
+   "grantors": [
+    "TESTOWNER 3F00A7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00442437",
+   "page": null,
+   "refs": [
+    "00430358"
+   ]
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF ATTORNEYS LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0A9F94"
+   ],
+   "grantors": [
+    "TESTOWNER C94510"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00442440",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B903C0",
+    "TESTOWNER 7E87F3"
+   ],
+   "grantors": [
+    "TESTOWNER C56005"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00442441",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF DEFAULT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E966BC"
+   ],
+   "grantors": [
+    "TESTOWNER 7DB506"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00442446",
+   "page": null,
+   "refs": [
+    "00399802"
+   ]
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E6B8F0 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 38BA2B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00442448",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 15,
+ "total": 15,
+ "unit": "documents"
+}

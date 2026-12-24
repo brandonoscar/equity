@@ -111,7 +111,7 @@ codes:
   "JTWD": {name: "JT TEN WTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "JUDG": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEAS": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LNAG": {name: "LOAN AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MDOT": {name: "MASTER DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "MEMLSE": {name: "MEMO OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
@@ -159,7 +159,7 @@ codes:
   "RNOD": {name: "REQUEST NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "RSTR": {name: "RESTRICTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RTAG": {name: "RETENTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBAG": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SCHL": {name: "SCHEDULE OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
   "SDAG": {name: "SUBDIV AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

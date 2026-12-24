@@ -1,0 +1,60 @@
+name: bankruptcy_co_owner_on_parcel
+doc: 'co_owner_in_bankruptcy (a stored bankruptcy fact, a lead) ties a parcel to a bankruptcy
+  case of the state whose debtor has the name of one of its two owners of record, cited by
+  both owners, the debtor and the case, on --parcel and on the lead''s fact sheet; a parcel
+  that owner holds alone gets no such fact.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - {party_id: o1, raw_name: TESTOWNER ALPHA SMITH, address_id: a1}
+    - {party_id: o2, raw_name: TESTOWNER BETA SMITH, address_id: a1}
+    - {party_id: o3, raw_name: TESTOWNER ALPHA SMITH, address_id: a1}
+    owner_snapshot:
+    - {party_id: o1, parcel_uid: 39001-0001}
+    - {party_id: o2, parcel_uid: 39001-0001}
+    - {party_id: o3, parcel_uid: 39001-0002}
+    parcel:
+    - {parcel_uid: 39001-0001, jurisdiction: '39001'}
+    - {parcel_uid: 39001-0002, jurisdiction: '39001'}
+    parcel_assessment:
+    - {parcel_uid: 39001-0001, tax_year: 2025, appraised_total: 200000}
+    - {parcel_uid: 39001-0002, tax_year: 2025, appraised_total: 90000}
+    address:
+    - {address_id: a1, line1: 1 ELM TEST ST, city: TESTVILLE, state: OH, zip5: '43001'}
+  oh.testcounty.liens:
+    party:
+    - {party_id: d2, raw_name: TESTOWNER BETA SMITH, address_id: a1}
+    instrument:
+    - {instrument_uid: i1, doc_type: JUDGMENT_LIEN, recorded_on: '2025-01-15',
+       principal_amount: 25000}
+    instrument_party:
+    - {instrument_uid: i1, party_id: d2, role: debtor}
+    address: []
+  us.ohnb.rss:
+    court_case:
+    - {case_uid: 'ohnb:1:25-bk-1', court_id: ohnb, case_number_raw: 25-bk-1, case_type: bk,
+       filed_on: '2025-08-01'}
+    party:
+    - {party_id: k1, raw_name: TESTOWNER ALPHA SMITH}
+    case_party:
+    - {case_uid: 'ohnb:1:25-bk-1', party_id: k1, role: debtor}
+expect:
+- parcel:
+    parcel: 39001-0001
+    fields:
+      bankruptcy_facts.0.fact: co_owner_in_bankruptcy
+      bankruptcy_facts.0.subject_kind: parcel
+      bankruptcy_facts.0.related_id: 'ohnb:1:25-bk-1'
+      bankruptcy_facts.0.value_text: TESTOWNER ALPHA SMITH
+      bankruptcy_facts.0.rule_id: bankruptcy_facts.co_owner_in_bankruptcy.person_name
+      bankruptcy_facts.0.citations: ['oh.testcounty.parcels:o1', 'oh.testcounty.parcels:o2',
+                                     'us.ohnb.rss:k1', 'us.ohnb.rss:ohnb:1:25-bk-1']
+      bankruptcy_facts.1: null
+- parcel:
+    parcel: 39001-0002
+    fields:
+      bankruptcy_facts: []
+- facts:
+    name: TESTOWNER BETA SMITH
+    state: OH
+    bankruptcy_facts: [[co_owner_in_bankruptcy, 39001-0001, 'ohnb:1:25-bk-1']]

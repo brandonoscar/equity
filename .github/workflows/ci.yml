@@ -1,7 +1,10 @@
 name: ci
 
+# Once per change: a pull request's commits run as pull_request (its merge with main), main's as
+# push. A branch without a pull request runs nothing here: use `make check`, or open one.
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:

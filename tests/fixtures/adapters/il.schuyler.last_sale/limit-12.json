@@ -1,0 +1,78 @@
+{
+ "layer": "https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "date_last_sale": "4/21/2011 12:00:00 AM",
+   "gross_sale_price": 12000,
+   "parcel_number": "08-30-407-004"
+  },
+  {
+   "OBJECTID": 7,
+   "date_last_sale": "12/2/2020 12:00:00 AM",
+   "gross_sale_price": 23000,
+   "parcel_number": "08-30-305-004"
+  },
+  {
+   "OBJECTID": 10,
+   "date_last_sale": "11/7/2021 12:00:00 AM",
+   "gross_sale_price": 67500,
+   "parcel_number": "08-30-331-002"
+  },
+  {
+   "OBJECTID": 11,
+   "date_last_sale": "11/18/2026 12:00:00 AM",
+   "gross_sale_price": 1550000,
+   "parcel_number": "14-29-200-002"
+  },
+  {
+   "OBJECTID": 13,
+   "date_last_sale": "3/3/2005 12:00:00 AM",
+   "gross_sale_price": 816000,
+   "parcel_number": "16-15-200-001"
+  },
+  {
+   "OBJECTID": 14,
+   "date_last_sale": "3/3/2005 12:00:00 AM",
+   "gross_sale_price": 816000,
+   "parcel_number": "16-11-400-001"
+  },
+  {
+   "OBJECTID": 16,
+   "date_last_sale": "3/6/2015 12:00:00 AM",
+   "gross_sale_price": 10000,
+   "parcel_number": "13-35-300-003"
+  },
+  {
+   "OBJECTID": 19,
+   "date_last_sale": "11/25/2015 12:00:00 AM",
+   "gross_sale_price": 32153,
+   "parcel_number": "13-21-300-001"
+  },
+  {
+   "OBJECTID": 22,
+   "date_last_sale": "6/29/2022 12:00:00 AM",
+   "gross_sale_price": 107000,
+   "parcel_number": "07-25-477-023"
+  },
+  {
+   "OBJECTID": 24,
+   "date_last_sale": "5/27/2026 12:00:00 AM",
+   "gross_sale_price": 300000,
+   "parcel_number": "13-21-100-002"
+  },
+  {
+   "OBJECTID": 28,
+   "date_last_sale": "3/7/2024 12:00:00 AM",
+   "gross_sale_price": 5000,
+   "parcel_number": "15-17-176-001"
+  },
+  {
+   "OBJECTID": 32,
+   "date_last_sale": "12/22/2017 10:29:21 AM",
+   "gross_sale_price": 80000,
+   "parcel_number": "14-18-251-001"
+  }
+ ],
+ "where": "(date_last_sale LIKE '%/%/%' AND date_last_sale NOT LIKE '1/1/1900%' AND date_last_sale NOT LIKE '%/2060%' AND parcel_number <> '')"
+}

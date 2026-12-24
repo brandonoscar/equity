@@ -1,0 +1,102 @@
+{
+ "layer": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "INSTDATE": null,
+   "INSTNUM": "",
+   "INSTTYPE": "",
+   "OBJECTID": 1,
+   "SALEPRICE": 0,
+   "TAXLOT": "031W32A000100"
+  },
+  {
+   "INSTDATE": 1678752000000,
+   "INSTNUM": "46940110",
+   "INSTTYPE": "B&S",
+   "OBJECTID": 2,
+   "SALEPRICE": 150000,
+   "TAXLOT": "031W32A000200"
+  },
+  {
+   "INSTDATE": 1719187200000,
+   "INSTNUM": "",
+   "INSTTYPE": "DEED",
+   "OBJECTID": 3,
+   "SALEPRICE": 0,
+   "TAXLOT": "031W32A000300"
+  },
+  {
+   "INSTDATE": 1405036800000,
+   "INSTNUM": "36190222",
+   "INSTTYPE": "WD",
+   "OBJECTID": 4,
+   "SALEPRICE": 249000,
+   "TAXLOT": "031W32A000400"
+  },
+  {
+   "INSTDATE": 966988800000,
+   "INSTNUM": "17130760",
+   "INSTTYPE": "WD",
+   "OBJECTID": 5,
+   "SALEPRICE": 0,
+   "TAXLOT": "031W32A000500"
+  },
+  {
+   "INSTDATE": 587260800000,
+   "INSTNUM": "14950655",
+   "INSTTYPE": "DEED",
+   "OBJECTID": 6,
+   "SALEPRICE": 18000,
+   "TAXLOT": "031W32A000600"
+  },
+  {
+   "INSTDATE": 1146700800000,
+   "INSTNUM": "26440301",
+   "INSTTYPE": "WD",
+   "OBJECTID": 7,
+   "SALEPRICE": 150000,
+   "TAXLOT": "031W32A000700"
+  },
+  {
+   "INSTDATE": 782352000000,
+   "INSTNUM": "11990327",
+   "INSTTYPE": "DEED",
+   "OBJECTID": 8,
+   "SALEPRICE": 255000,
+   "TAXLOT": "031W32A000800"
+  },
+  {
+   "INSTDATE": 782352000000,
+   "INSTNUM": "11990327",
+   "INSTTYPE": "DEED",
+   "OBJECTID": 9,
+   "SALEPRICE": 255000,
+   "TAXLOT": "031W32A000900"
+  },
+  {
+   "INSTDATE": null,
+   "INSTNUM": "",
+   "INSTTYPE": "",
+   "OBJECTID": 10,
+   "SALEPRICE": 0,
+   "TAXLOT": "031W32A001000"
+  },
+  {
+   "INSTDATE": 648691200000,
+   "INSTNUM": "07970391",
+   "INSTTYPE": "DEED",
+   "OBJECTID": 11,
+   "SALEPRICE": 166000,
+   "TAXLOT": "031W32A001100"
+  },
+  {
+   "INSTDATE": 1068076800000,
+   "INSTNUM": "22310147",
+   "INSTTYPE": "WD",
+   "OBJECTID": 12,
+   "SALEPRICE": 325000,
+   "TAXLOT": "031W32A001200"
+  }
+ ],
+ "where": "1=1"
+}

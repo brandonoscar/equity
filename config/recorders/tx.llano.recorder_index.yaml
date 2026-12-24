@@ -56,7 +56,7 @@ codes:
   "CERTIFIED COPY OF ORDER": {name: "CERTIFIED COPY OF ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "CERTIFIED COPY OF PROBATE": {name: "CERTIFIED COPY OF PROBATE", doc_type: OTHER, grantors: other, grantees: other}
   "CERTIFIED COPY OF WARRANTY DEED": {name: "CERTIFIED COPY OF WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CLAIM OF LIEN": {name: "CLAIM OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM OF LIEN": {name: "CLAIM OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "COMBINATION OF LOTS": {name: "COMBINATION OF LOTS", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT FOR IMPROVEMENTS W/ TRANSFER OF LIEN": {name: "CONTRACT FOR IMPROVEMENTS W/ TRANSFER OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -108,7 +108,7 @@ codes:
   "INTERNAL REVENUE SERVICE DEED": {name: "INTERNAL REVENUE SERVICE DEED", doc_type: OTHER, grantors: other, grantees: other}
   "JOINT CERTIFICATION FOR RESOLUTIONS": {name: "JOINT CERTIFICATION FOR RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
   "LIFE ESTATE DEED": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "LIS PENDENS RELEASE": {name: "LIS PENDENS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS RELEASE": {name: "LIS PENDENS RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "MECHANIC'S LIEN CONTRACT": {name: "MECHANIC'S LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "MECHANICS LIEN CONTRACT WITH TRANSFER": {name: "MECHANICS LIEN CONTRACT WITH TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "MECHANICS LIEN RELEASE": {name: "MECHANICS LIEN RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
@@ -124,7 +124,7 @@ codes:
   "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "PROPERTY OWNERS ASSOCIATION MANAGEMENT CERTIFICATE": {name: "PROPERTY OWNERS ASSOCIATION MANAGEMENT CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "QUITCLAIM DEED": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REGULATIONS": {name: "REGULATIONS", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "RELEASE OF ABSTRACT OF JUDGMENT": {name: "RELEASE OF ABSTRACT OF JUDGMENT", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}

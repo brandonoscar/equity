@@ -1,0 +1,178 @@
+# Mendocino County, CA: recorder index on Tyler EagleWeb (https://recorder.mendocinocounty.gov/recorder/). Read by the generic
+# adapter src/equity/adapters/eagleweb.py (platform: eagleweb) as a free guest session ("Public
+# Login": no password, no account, no CAPTCHA), allowed by the owner on 2026-12-22.
+#
+# Drafted on 2026-12-22 from the county's own type list (the document search's type select, by
+# name). Each type was mapped with equity.adapters.tyler_scaffold.map_type (lexicon = same name
+# in a reviewed config; rule = a name pattern; default = OTHER; _neutral = other/other roles
+# outside Texas): default 70, lexicon 62, lexicon_conflict 1, lexicon_neutral 2, rule 5, rule_neutral 2.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: Grantors are the grantor side, Grantees the grantee side (detail page);
+#  - CA: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before any detail page is read (data minimization).
+platform: eagleweb
+source_id: ca.mendocino.recorder_index
+name: "Mendocino County CA recorder index (Tyler EagleWeb, guest)"
+state: CA
+county_name: Mendocino
+county_fips: "06045"
+base_url: https://recorder.mendocinocounty.gov/recorder/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://recorder.mendocinocounty.gov/recorder/web/
+  summary: "Mendocino County's EagleWeb disclaimer (read 2026-12-22) limits liability and accuracy; no clause on automated access, robots, scraping, data mining or bulk download. The index is searched in a free guest session (Public Login: no password, no account, no CAPTCHA). robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "DISCLAIMER DISCLAIMER This search site is provided as a service to our customers. We make no warranty or guarantee regarding the accuracy or reliability of the content on this site or other sites to which we are linked. All data contained herein is subject to change without notice. By using this service, in any form, the user agrees to indemnify and hold harmless the Mendocino County County Clerk-Recorder and anyone involved in storing, retrieving, or displaying this information for any damage of any type that may be caused by retrieving this information over the Internet. Users should remember that the index is similar to a library card catalogue; it is a guide to the information contained "
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions (no password, no account, no CAPTCHA) where no terms ban automation; 2026-12-11: search-form posts and disclaimer click-throughs"
+codes:
+  "20 DAY NOTICE (R)": {name: "20 DAY NOTICE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ABANDON HOMESTEAD (R)": {name: "ABANDON HOMESTEAD (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ABANDONMENT (R)": {name: "ABANDONMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ABSTRACT JUDGMENT (NO FEE) (R)": {name: "ABSTRACT JUDGMENT (NO FEE) (R)", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "ABSTRACT OF JUDGMENT (R)": {name: "ABSTRACT OF JUDGMENT (R)", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "ACCEPTANCE (R)": {name: "ACCEPTANCE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT (R)": {name: "AFFIDAVIT (R)", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF DEATH (R)": {name: "AFFIDAVIT OF DEATH (R)", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT TAX LIST (R)": {name: "AFFIDAVIT TAX LIST (R)", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AG PRESERVE CONTRACT (R)": {name: "AG PRESERVE CONTRACT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "AG PRESERVE MAP (R)": {name: "AG PRESERVE MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT (R)": {name: "AGREEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT OF SALE (R)": {name: "AGREEMENT OF SALE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND FINANCE STATEMENT (R)": {name: "AMEND FINANCE STATEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ANNEXATION (R)": {name: "ANNEXATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT (R)": {name: "APPOINTMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLES OF INCORPORATION (R)": {name: "ARTICLES OF INCORPORATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLES OF ORGANIZATION (R)": {name: "ARTICLES OF ORGANIZATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSESSMENT MAP (R)": {name: "ASSESSMENT MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN FINANCE STATEMENT (R)": {name: "ASSIGN FINANCE STATEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT (R)": {name: "ASSIGNMENT (R)", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF DEED OF TRUST (R)": {name: "ASSIGNMENT OF DEED OF TRUST (R)", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "AUTHORIZATION TO EXECUTE (R)": {name: "AUTHORIZATION TO EXECUTE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "BANKRUPTCY PETITION (R)": {name: "BANKRUPTCY PETITION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "BLDG PLANS, SPECS, CONTRACTS (R)": {name: "BLDG PLANS, SPECS, CONTRACTS (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND (R)": {name: "BOND (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "BYLAWS (R)": {name: "BYLAWS (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION (R)": {name: "CANCELLATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION NT OF DEFAULT (R)": {name: "CANCELLATION NT OF DEFAULT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCELLATION OF TAX DEED (R)": {name: "CANCELLATION OF TAX DEED (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE (R)": {name: "CERTIFICATE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF AMOUNT OF TAX (R)": {name: "CERTIFICATE OF AMOUNT OF TAX (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF COMPLETION (R)": {name: "CERTIFICATE OF COMPLETION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF COMPLIANCE (R)": {name: "CERTIFICATE OF COMPLIANCE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF CORRECTION (R)": {name: "CERTIFICATE OF CORRECTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF OCCUPANCY (R)": {name: "CERTIFICATE OF OCCUPANCY (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF RELEASE (R) (10.00)": {name: "CERTIFICATE OF RELEASE (R) (10.00)", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF TRUST (R)": {name: "CERTIFICATE OF TRUST (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT (R)": {name: "CONSENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSERVATION EASEMENT (R)": {name: "CONSERVATION EASEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCT DEED OF TRUST (R)": {name: "CONSTRUCT DEED OF TRUST (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTINUATION FIN STATEMENT (R)": {name: "CONTINUATION FIN STATEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT (R)": {name: "CONTRACT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "CONVERSION": {name: "CONVERSION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION (R)": {name: "DECLARATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION OF HOMESTEAD (R)": {name: "DECLARATION OF HOMESTEAD (R)", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "DECLARATION OF RESTRICTIONS (R)": {name: "DECLARATION OF RESTRICTIONS (R)", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLARATION OF TRUST (R)": {name: "DECLARATION OF TRUST (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "DECREE (R)": {name: "DECREE (R)", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DECREE OF DISTRIBUTION (R)": {name: "DECREE OF DISTRIBUTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED (R)": {name: "DEED (R)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED IN LIEU (R)": {name: "DEED IN LIEU (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST (R)": {name: "DEED OF TRUST (R)", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEFAULT CERTIFICATION": {name: "DEFAULT CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DELINQUENT TAX NOTICE (R)": {name: "DELINQUENT TAX NOTICE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "DETACHMENT (R)": {name: "DETACHMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "DISSOLUTION (R)": {name: "DISSOLUTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT (R)": {name: "EASEMENT (R)", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EXECUTION (R)": {name: "EXECUTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "FICTITIOUS BUSINESS NAME": {name: "FICTITIOUS BUSINESS NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "FICTITIOUS DEED OF TRUST (R)": {name: "FICTITIOUS DEED OF TRUST (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "FINANCE STATEMENT (R)": {name: "FINANCE STATEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "GOVERNMENT RELEASE (8.00)": {name: "GOVERNMENT RELEASE (8.00)", doc_type: OTHER, grantors: other, grantees: other}
+  "GRAPE LICENSE (R)": {name: "GRAPE LICENSE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "HIGHWAY MAP (R)": {name: "HIGHWAY MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "INDENTURE (R)": {name: "INDENTURE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "INJUNCTION (R)": {name: "INJUNCTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "JOINT VENTURE (R)": {name: "JOINT VENTURE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT (R)": {name: "JUDGMENT (R)", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASE (R)": {name: "LEASE (R)", doc_type: LEASE, grantors: other, grantees: other}
+  "LETTERS (R)": {name: "LETTERS (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN (R)": {name: "LIEN (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "LIMITED PARTNERSHIP (R)": {name: "LIMITED PARTNERSHIP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "MAP (R)": {name: "MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "MECHANICS LIEN (R)": {name: "MECHANICS LIEN (R)", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MORTGAGE (R)": {name: "MORTGAGE (R)", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MULTI TITLE (R)": {name: "MULTI TITLE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NO FEE MAP (R)": {name: "NO FEE MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NO FEE": {name: "NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "NON-RENEWAL AG PRESERVE (R)": {name: "NON-RENEWAL AG PRESERVE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE (R)": {name: "NOTICE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF ACTION (R)": {name: "NOTICE OF ACTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF COMPLETION (R)": {name: "NOTICE OF COMPLETION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF DEFAULT (R)": {name: "NOTICE OF DEFAULT (R)", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOTICE OF DETERMINATION (C)": {name: "NOTICE OF DETERMINATION (C)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF DETERMINATION 2007": {name: "NOTICE OF DETERMINATION 2007", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF DETERMINATION 2008": {name: "NOTICE OF DETERMINATION 2008", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF FEDERAL TAX LIEN (R)": {name: "NOTICE OF FEDERAL TAX LIEN (R)", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "NOTICE OF LEVY (R)": {name: "NOTICE OF LEVY (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN (R)": {name: "NOTICE OF LIEN (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF MINING LOCATION (R)": {name: "NOTICE OF MINING LOCATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF POWER TO SELL (R)": {name: "NOTICE OF POWER TO SELL (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF TAX LIEN (NO FEE) (R)": {name: "NOTICE OF TAX LIEN (NO FEE) (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF TAX LIEN (R)": {name: "NOTICE OF TAX LIEN (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEES SALE (R)": {name: "NOTICE OF TRUSTEES SALE (R)", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOTICE OF VIOLATION (R)": {name: "NOTICE OF VIOLATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "OFFER TO DEDICATE (R)": {name: "OFFER TO DEDICATE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION (R)": {name: "OPTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER (R)": {name: "ORDER (R)", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE (R)": {name: "ORDINANCE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "PARCEL MAP (R)": {name: "PARCEL MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTNERSHIP (R)": {name: "PARTNERSHIP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "PATENT (R)": {name: "PATENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY (R)": {name: "POWER OF ATTORNEY (R)", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROOF OF LABOR (R)": {name: "PROOF OF LABOR (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE (R)": {name: "RECONVEYANCE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE (R)": {name: "RELEASE (R)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELEASE FINANCE STATEMENT (R)": {name: "RELEASE FINANCE STATEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE LEVY (R)": {name: "RELEASE LEVY (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE LIEN (17.00) (R)": {name: "RELEASE LIEN (17.00) (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE LIEN (R)": {name: "RELEASE LIEN (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST FOR NT OF DEFAULT (R)": {name: "REQUEST FOR NT OF DEFAULT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RESCISSION (R)": {name: "RESCISSION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RESCISSION OF NT OF DEFAULT (R)": {name: "RESCISSION OF NT OF DEFAULT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RESCISSION OF POWER OF SALE (R)": {name: "RESCISSION OF POWER OF SALE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION": {name: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION (R)": {name: "RESOLUTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION (R)": {name: "REVOCATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY (R)": {name: "RIGHT OF WAY (R)", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SATISFACTION (R)": {name: "SATISFACTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION JUDGMT (11.00) (R)": {name: "SATISFACTION JUDGMT (11.00) (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION OF JUDGMENT (R)": {name: "SATISFACTION OF JUDGMENT (R)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "SATISFACTION OF MORTGAGE (R)": {name: "SATISFACTION OF MORTGAGE (R)", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "SECURITY AGREEMENT (R)": {name: "SECURITY AGREEMENT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "SEWER LATERAL (R)": {name: "SEWER LATERAL (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBDIVISION MAP (R)": {name: "SUBDIVISION MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION (R)": {name: "SUBORDINATION (R)", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBORDINATION AGREEMENT (R)": {name: "SUBORDINATION AGREEMENT (R)", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBSTITUTION OF TRUSTEE (R)": {name: "SUBSTITUTION OF TRUSTEE (R)", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "SURVEY MAP (R)": {name: "SURVEY MAP (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION (R)": {name: "TERMINATION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION FINANCE STATEMT (R)": {name: "TERMINATION FINANCE STATEMT (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER ON DEATH DEED (R)": {name: "TRANSFER ON DEATH DEED (R)", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUSTEES DEED (R)": {name: "TRUSTEES DEED (R)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UNUSED FILE NUMBER": {name: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER (R)": {name: "WAIVER (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "WATER LICENSE (R)": {name: "WATER LICENSE (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL (11.00) (R)": {name: "WITHDRAWAL (11.00) (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL (R)": {name: "WITHDRAWAL (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL NT ACTION (11.00) (R)": {name: "WITHDRAWAL NT ACTION (11.00) (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL NT OF ACTION (R)": {name: "WITHDRAWAL NT OF ACTION (R)", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)": {name: "WITHDRAWAL OF NOTICE OF FEDERAL TAX LIEN (R) (10.00)", doc_type: OTHER, grantors: other, grantees: other}

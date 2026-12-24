@@ -856,6 +856,49 @@ def test_supplements_load_by_their_own_version(lake: Path, tmp_path: Path) -> No
         "oh.cuyahoga.liens", "oh.franklin.parcels", "oh.sos.business", bk]  # fmt: skip
 
 
+def test_rule_outputs_reload_when_their_files_change(lake: Path, tmp_path: Path) -> None:
+    """instrument_case and court_land rows are written after a source's build (not in its
+    _counts.json or version): they load with the supplements, take the folder's source when
+    the rule writes none, keep only court_land files and rules, and reload when a rule rewrites
+    their files."""
+    from equity.search_index import index_supplements
+
+    rec, court = "fl.testcounty.recorder", "fl.testcounty.court"
+    _write(lake, rec, "instrument", [
+        {"instrument_uid": "R1", "doc_type": "ABSTRACT_OF_JUDGMENT", "recorded_on": "2024-07-01",
+         "source_id": rec, "superseded_at": None}])  # fmt: skip
+    _finish(lake, rec, {"instrument": 1})
+    _write(lake, court, "judgment", [
+        {"judgment_uid": "j1", "case_uid": "c1", "entered_on": "2024-06-01", "principal": 1.0,
+         "source_id": court, "superseded_at": None}])  # fmt: skip
+    _finish(lake, court, {"judgment": 1})
+    con = connect(tmp_path / "s.duckdb")
+    src = FileSource(lake)
+    index_supplements(con, src, log=lambda _m: None)
+    assert con.execute("SELECT count(*) FROM instrument_cases").fetchone() == (0,)
+    _write(lake, rec, "instrument_case", [
+        {"row_id": "ic1", "rule_version": "3", "instrument_uid": "R1", "recorded_on": "2024-07-01",
+         "case_number_norm": "2024-CA-1", "case_uid": "c1", "case_source_id": court,
+         "court_id": "fl.test.civil", "case_filed_on": None}])  # fmt: skip
+    out = lake / court / "rule_output"
+    out.mkdir(parents=True)
+    con.execute("COPY (SELECT * FROM (VALUES ('r1', 'court_land.satisfaction_dates', '1', "
+                "'j1', '{}', '[]'), ('r2', 'other.rule', '1', 'j1', '{}', '[]')) "
+                "t(row_id, rule_id, rule_version, subject_id, result, citations)) "
+                f"TO '{out / 'court_land.parquet'}' (FORMAT parquet)")  # fmt: skip
+    con.execute(f"COPY (SELECT 'x' AS row_id, 'substation.rule' AS rule_id) "
+                f"TO '{out / 'substation-12017.parquet'}' (FORMAT parquet)")  # fmt: skip
+    assert set(index_supplements(con, src, log=lambda _m: None)) == {rec, court}
+    assert con.execute("SELECT source_id, instrument_uid, case_uid FROM instrument_cases"
+                       ).fetchall() == [(rec, "R1", "c1")]  # fmt: skip
+    assert con.execute("SELECT source_id, row_id, subject_id FROM court_land").fetchall() == [
+        (court, "r1", "j1")]  # fmt: skip
+    assert index_supplements(con, src, log=lambda _m: None) == []  # unchanged
+    (out / "court_land.parquet").unlink()  # the rule's rerun wrote no rows
+    assert index_supplements(con, src, log=lambda _m: None) == [court]
+    assert con.execute("SELECT count(*) FROM court_land").fetchone() == (0,)
+
+
 def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
     from equity.search import show_parcel
 
@@ -875,6 +918,8 @@ def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
         "'sale_validity', NULL, 'H-UNQUALIFIED - FORCED SALE', 'SALE_VALIDITY'), "
         "('oh.cuyahoga.liens', 'i1', 'parcels_in_sale', 2, NULL, 'NUMBER_OF_PARCELS')"
     )
+    cat.execute("INSERT INTO lender_listings VALUES ('oh.franklin.parcels', '39049-010-1', "
+                "'LERETA', NULL, 'tax_service', 2024, DATE '2025-06-01')")  # fmt: skip
     p = show_parcel(cat, "39049-010-1")[0]
     # an instrument's published facts ride on the document, as the source gives them
     assert [d["facts"] for d in p["documents"]] == [
@@ -882,6 +927,8 @@ def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
     # the index and the ratio stay reference rows; neither is applied to the parcel's value
     # (the buyer's answers Q16: show a value as the source gives it)
     assert "house_price_index" not in p and "assessment_ratio" not in p
+    assert [(x["listed_as"], x["listing_kind"]) for x in p["lender_listing"]] == [
+        ("LERETA", "tax_service")]  # fmt: skip
     assert [d["status_raw"] for d in p["tax_delinquency"]] == ["certified"]
     assert [(v["appraised_land"], v["appraised_bldg"]) for v in p["value_parts"]] == [
         (40000, 140000)]  # fmt: skip
@@ -933,6 +980,30 @@ def test_fact_sheet_for_a_lead(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -
     timed = fact_sheet(cat, lead_id, config_dir=cfg, as_of=date(2026, 1, 1))
     # first debt 2025-06-01; 5 years from it, counted to 2026-01-01
     assert timed is not None and timed["factors"]["sol_years_left"] == 4.41
+
+
+def test_fact_sheet_names_a_roll_lender_with_no_open_mortgage(
+    cat: duckdb.DuckDBPyConnection,
+) -> None:
+    from equity.facts import fact_sheet
+
+    compact(cat)
+    lead_id = cat.execute("SELECT lead_id FROM leads").fetchone()[0]  # type: ignore[index]
+    plain = fact_sheet(cat, lead_id)
+    assert plain is not None and "lender_listing" not in plain["parcels"][0]
+    assert not any("the tax roll names" in g for g in plain["gaps"])
+    cat.execute("INSERT INTO lender_listings VALUES ('oh.franklin.parcels', '39049-010-1', "
+                "'NO LENDER', NULL, 'none_stated', 2024, DATE '2025-06-01')")  # fmt: skip
+    none = fact_sheet(cat, lead_id)
+    assert none is not None and none["parcels"][0]["lender_listing"][0]["listed_as"] == "NO LENDER"
+    assert not any("the tax roll names" in g for g in none["gaps"])
+    cat.execute("UPDATE lender_listings SET listed_as = 'LERETA', listing_kind = 'tax_service'")
+    named = fact_sheet(cat, lead_id)
+    assert named is not None
+    assert not (named["parcels"][0]["equity"] or {}).get("open_mortgages")
+    # a gap to look into, never a deduction: equity is unchanged
+    assert any("the tax roll names" in g for g in named["gaps"])
+    assert named["parcels"][0]["equity"] == plain["parcels"][0]["equity"]
 
 
 def test_watchlist_reports_what_is_new(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:

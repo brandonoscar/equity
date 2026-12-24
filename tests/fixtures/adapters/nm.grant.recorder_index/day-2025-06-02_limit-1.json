@@ -1,0 +1,129 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "MISCELLANEOUS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "THE PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER BF3226"
+   ],
+   "legal": [],
+   "number": "202501659",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SPECIAL WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EB14CC CO"
+   ],
+   "grantors": [
+    "TESTOWNER 5AC585 LLC"
+   ],
+   "legal": [],
+   "number": "202501660",
+   "page": null,
+   "refs": [
+    "202501124",
+    "202501365"
+   ]
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EB14CC CO"
+   ],
+   "grantors": [
+    "TESTOWNER 5AC585 LLC"
+   ],
+   "legal": [],
+   "number": "202501661",
+   "page": null,
+   "refs": [
+    "202501125",
+    "202501366"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "THE PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 7488A0",
+    "TESTOWNER 48A6C1"
+   ],
+   "legal": [],
+   "number": "202501662",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SOLE AND SEPARATE AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 553655"
+   ],
+   "grantors": [
+    "TESTOWNER 1E4A86"
+   ],
+   "legal": [],
+   "number": "202501663",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 553655",
+    "TESTOWNER E5537A",
+    "TESTOWNER 223501"
+   ],
+   "grantors": [
+    "TESTOWNER 7488A0",
+    "TESTOWNER 2D049C"
+   ],
+   "legal": [],
+   "number": "202501664",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 152625 LLC",
+    "TESTOWNER 64718A"
+   ],
+   "grantors": [
+    "TESTOWNER 553655",
+    "TESTOWNER E5537A",
+    "TESTOWNER 223501"
+   ],
+   "legal": [],
+   "number": "202501665",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 9,
+ "total": 9,
+ "unit": "documents"
+}

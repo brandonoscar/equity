@@ -1,0 +1,463 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 99,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 19E485 CORP",
+      "TESTOWNER DA7D0D"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D7F631",
+      "TESTOWNER 5B0DDF"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:12 AM"
+     ]
+    }
+   },
+   "desc": "Mortgage",
+   "docid": "DOC1737S2734",
+   "number": "2851732",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 15585B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1FBB7F"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:56 AM"
+     ]
+    }
+   },
+   "desc": "Deed",
+   "docid": "DOC1738S1595",
+   "number": "2851733",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 3F7745",
+      "TESTOWNER 6BCDA9",
+      "TESTOWNER 52AF18"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 76AC32"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:12 AM"
+     ]
+    }
+   },
+   "desc": "Release",
+   "docid": "DOC1737S2737",
+   "number": "2851736",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Mortgage",
+     "number": "2642680",
+     "recorded": "04/19/2019"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DE2A9A NA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C7B1C7"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:14 AM"
+     ]
+    }
+   },
+   "desc": "UCC (New Filings)",
+   "docid": "DOC1737S2739",
+   "number": "2851738",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 102575 CO"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 5F50AD",
+      "TESTOWNER E02003",
+      "TESTOWNER 86BAA5 NA"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:32 AM"
+     ]
+    }
+   },
+   "desc": "Assignment",
+   "docid": "DOC1737S2740",
+   "number": "2851739",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Mortgage",
+     "number": "2741332",
+     "recorded": "07/14/2021"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 367C8B LLC",
+      "TESTOWNER 43CB62"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 0BBDB0 LLC",
+      "TESTOWNER D2CF38"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:57 AM"
+     ]
+    }
+   },
+   "desc": "Right to Lien",
+   "docid": "DOC1737S2742",
+   "number": "2851741",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER ACCAAD"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DD3692"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:17 AM"
+     ]
+    }
+   },
+   "desc": "Miscellaneous",
+   "docid": "DOC1737S2747",
+   "number": "2851745",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 52E621 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2F2BBC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:41 AM"
+     ]
+    }
+   },
+   "desc": "Partial release of Mortgage",
+   "docid": "DOC1737S2753",
+   "number": "2851751",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 22771C",
+      "TESTOWNER 5D1E4B",
+      "TESTOWNER 7DBBB5",
+      "TESTOWNER 385E32 LLC",
+      "TESTOWNER 0697A0 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER AA379E",
+      "TESTOWNER 858AED",
+      "TESTOWNER 385E32 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:15 PM"
+     ]
+    }
+   },
+   "desc": "Lis Pendens Release",
+   "docid": "DOC1738S1597",
+   "number": "2851768",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Lis Pendens",
+     "number": "2831846",
+     "recorded": "08/13/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 456D2F CO",
+      "TESTOWNER EE1BF8"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E9C70C LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:20 PM"
+     ]
+    }
+   },
+   "desc": "Lien Released (other than Fed tax)",
+   "docid": "DOC1738S1598",
+   "number": "2851769",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Lien (other than Fed)",
+     "number": "2850046",
+     "recorded": "05/07/2025"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 324948"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D61999 INC",
+      "TESTOWNER 924DF8 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:45 PM"
+     ]
+    }
+   },
+   "desc": "Right to Lien Release",
+   "docid": "DOC1738S1606",
+   "number": "2851823",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0740F1 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2C2121"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:45 PM"
+     ]
+    }
+   },
+   "desc": "Federal Tax Lien Released",
+   "docid": "DOC1738S1610",
+   "number": "2851827",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Federal Tax Lien",
+     "number": "2824205",
+     "recorded": "04/18/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH1817S1",
+ "total": 99
+}

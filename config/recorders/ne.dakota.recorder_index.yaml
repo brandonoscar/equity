@@ -68,12 +68,12 @@ codes:
   "CORPWD": {name: "CORP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORQCD": {name: "CORRECTIVE QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRAS": {name: "CORRECTIVE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRPR": {name: "CORRECTIVE PR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRWD": {name: "CORRECTIVE WARR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COVEN": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CTOFFD": {name: "COURT OFFICER DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "DE N/C": {name: "DEED NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DE N/C": {name: "DEED NO CHARGE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DECLAR": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "DECREE": {name: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "DEDICA": {name: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -93,10 +93,10 @@ codes:
   "JTQCDE": {name: "JOINT TENANCY QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JUDGMT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
-  "LEASDT": {name: "LEASEHOLD DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASDT": {name: "LEASEHOLD DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LIEMTG": {name: "LIEN MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIFEDE": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MCDEED": {name: "MASTER COMMISSIONERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -108,7 +108,7 @@ codes:
   "MINS": {name: "MINUTES", doc_type: OTHER, grantors: other, grantees: other}
   "MLEASE": {name: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "MLIEN": {name: "MECHANIC LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
-  "MO N/C": {name: "MORTGAGE NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "MO N/C": {name: "MORTGAGE NO CHARGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "MODAGR": {name: "MODIFICATION AGREE", doc_type: OTHER, grantors: other, grantees: other}
   "MODASN": {name: "MODIFICATION ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MODIDT": {name: "MODIFICATION OF DT", doc_type: OTHER, grantors: other, grantees: other}
@@ -149,7 +149,7 @@ codes:
   "REVOC": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "REVTRD": {name: "REVOCABLE TRANSFER ON DEATH DE", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "RSTRIC": {name: "RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
-  "SATISF": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISF": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SEVAGR": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SHD": {name: "SHERIFF DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SPWD": {name: "SPECIAL WARR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

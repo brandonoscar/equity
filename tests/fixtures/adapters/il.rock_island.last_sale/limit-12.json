@@ -1,0 +1,78 @@
+{
+ "layer": "https://services9.arcgis.com/6FnscPPlUa9DXXOk/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "date_last_sale": null,
+   "gross_sale_price": 0,
+   "parcel_number": "0133300004"
+  },
+  {
+   "OBJECTID": 2,
+   "date_last_sale": 1613260800000,
+   "gross_sale_price": 1,
+   "parcel_number": "0311100001"
+  },
+  {
+   "OBJECTID": 3,
+   "date_last_sale": 1613260800000,
+   "gross_sale_price": 1,
+   "parcel_number": "0311300004"
+  },
+  {
+   "OBJECTID": 4,
+   "date_last_sale": 1443744000000,
+   "gross_sale_price": 1,
+   "parcel_number": "0311400001"
+  },
+  {
+   "OBJECTID": 5,
+   "date_last_sale": 1613260800000,
+   "gross_sale_price": 0,
+   "parcel_number": "0329300007"
+  },
+  {
+   "OBJECTID": 6,
+   "date_last_sale": 1613260800000,
+   "gross_sale_price": 0,
+   "parcel_number": "0329300003"
+  },
+  {
+   "OBJECTID": 7,
+   "date_last_sale": 1778630400000,
+   "gross_sale_price": 0,
+   "parcel_number": "0330400005"
+  },
+  {
+   "OBJECTID": 8,
+   "date_last_sale": 1691366400000,
+   "gross_sale_price": 25000,
+   "parcel_number": "0331123002"
+  },
+  {
+   "OBJECTID": 9,
+   "date_last_sale": 1585180800000,
+   "gross_sale_price": 1,
+   "parcel_number": "0330400001"
+  },
+  {
+   "OBJECTID": 10,
+   "date_last_sale": 1569542400000,
+   "gross_sale_price": 88300,
+   "parcel_number": "0330400002"
+  },
+  {
+   "OBJECTID": 11,
+   "date_last_sale": 1500595200000,
+   "gross_sale_price": 10,
+   "parcel_number": "0330400004"
+  },
+  {
+   "OBJECTID": 12,
+   "date_last_sale": null,
+   "gross_sale_price": 0,
+   "parcel_number": "0330401001"
+  }
+ ],
+ "where": "1=1"
+}

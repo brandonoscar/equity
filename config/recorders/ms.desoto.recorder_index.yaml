@@ -78,6 +78,9 @@ search:
            RecordDateFrom: "{m}/{d}/{yyyy}", RecordDateTo: "{m}/{d}/{yyyy}",
            ShowAllNames: "true", ShowAllLegals: "false", X-Requested-With: XMLHttpRequest}
   results_marker: RsltsGrid
+  # A day with no documents (Sunday 2016-12-11, read 2026-12-22) comes back as the search form
+  # with both dates filled in and no grid: loaded as an empty day.
+  empty_day_echoes_form: true
 grid:
   path: Search/GridResults?Length=6
   fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",

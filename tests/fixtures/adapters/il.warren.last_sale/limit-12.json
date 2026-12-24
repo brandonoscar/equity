@@ -1,0 +1,90 @@
+{
+ "layer": "https://services9.arcgis.com/RIfeUk3WiZQO2Wv1/arcgis/rest/services/parcels/FeatureServer/0",
+ "rows": [
+  {
+   "DocumentNumber": "2020R-0333",
+   "NetConsideration": 1096077,
+   "OBJECTID_1": 1,
+   "ParcelNumber": "11-028-002-00",
+   "SaleDate": 1582588800000
+  },
+  {
+   "DocumentNumber": "2023R-0175",
+   "NetConsideration": 15000,
+   "OBJECTID_1": 2,
+   "ParcelNumber": "06-124-552-00",
+   "SaleDate": 1675641600000
+  },
+  {
+   "DocumentNumber": "NULL",
+   "NetConsideration": 6500,
+   "OBJECTID_1": 3,
+   "ParcelNumber": "01-100-272-00",
+   "SaleDate": 779328000000
+  },
+  {
+   "DocumentNumber": "2023R-0175",
+   "NetConsideration": 15000,
+   "OBJECTID_1": 4,
+   "ParcelNumber": "06-124-551-00",
+   "SaleDate": 1675641600000
+  },
+  {
+   "DocumentNumber": "2018R-0243",
+   "NetConsideration": 0,
+   "OBJECTID_1": 5,
+   "ParcelNumber": "06-026-002-00",
+   "SaleDate": 1518393600000
+  },
+  {
+   "DocumentNumber": null,
+   "NetConsideration": null,
+   "OBJECTID_1": 6,
+   "ParcelNumber": "06-452-003-00",
+   "SaleDate": null
+  },
+  {
+   "DocumentNumber": "2019R-2012",
+   "NetConsideration": 199900,
+   "OBJECTID_1": 7,
+   "ParcelNumber": "01-100-270-00",
+   "SaleDate": 1571616000000
+  },
+  {
+   "DocumentNumber": null,
+   "NetConsideration": null,
+   "OBJECTID_1": 8,
+   "ParcelNumber": "06-124-550-00",
+   "SaleDate": null
+  },
+  {
+   "DocumentNumber": null,
+   "NetConsideration": null,
+   "OBJECTID_1": 9,
+   "ParcelNumber": "06-124-531-00",
+   "SaleDate": null
+  },
+  {
+   "DocumentNumber": "2019R-1479",
+   "NetConsideration": 230000,
+   "OBJECTID_1": 10,
+   "ParcelNumber": "01-100-268-00",
+   "SaleDate": 1565049600000
+  },
+  {
+   "DocumentNumber": "2019R-1479",
+   "NetConsideration": 230000,
+   "OBJECTID_1": 11,
+   "ParcelNumber": "01-100-269-00",
+   "SaleDate": 1565049600000
+  },
+  {
+   "DocumentNumber": "2020R-1984",
+   "NetConsideration": 0,
+   "OBJECTID_1": 12,
+   "ParcelNumber": "06-404-003-00",
+   "SaleDate": 1600128000000
+  }
+ ],
+ "where": "1=1"
+}

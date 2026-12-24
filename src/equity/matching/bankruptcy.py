@@ -23,7 +23,10 @@ A caption that names several debtors or aliases ("JOHN DOE AND JANE DOE", "AKA")
 each name a debtor of the case.
 
 Every flag is `review`: a common name in a large state is not proof. Status, first match wins:
-'dismissed' (a docket entry: an order dismissing the case; a motion to dismiss is not enough),
+'dismissed' (a docket entry: an order dismissing the case, not an adversary proceeding or an
+appeal or one joint debtor; a motion, an objection or a denial is not enough; an entry the same
+day or later that vacates the dismissal or reinstates or reopens the case undoes it, and a
+certificate that the order was mailed does not bring it back),
 'discharged' (a docket entry: an order of discharge of the debtor; discharging a trustee is not
 one), 'closed' (the national docket has a termination date and no entry says why: the data
 does not say discharged or dismissed, so neither is assumed), else 'open'. RSS entries start
@@ -60,12 +63,56 @@ SELECT case_uid, any_value(court_id) AS court_id,
        min(filed_on) AS filed_on, max(closed_on) AS closed_on
 FROM bk_court_case WHERE case_type = 'bk' GROUP BY case_uid;
 CREATE TEMP TABLE bk_status AS
-SELECT case_uid, min(entry_date) AS first_entry, max(entry_date) AS last_entry,
-       bool_or(regexp_matches(text, '(?i)order dismissing|dismissing case|order to dismiss case'))
-           AS dismissed,
-       bool_or(regexp_matches(text,
-               '(?i)order of discharge|discharging debtor|discharge of debtor')) AS discharged
-FROM bk_docket GROUP BY case_uid;
+WITH e AS (
+    SELECT case_uid, entry_date, coalesce(text, '') AS text,
+           -- a paper that asks, opposes or refuses, not an order that acts: the asking word
+           -- comes before any "order" ("Motion for Order Dismissing Case")
+           regexp_matches(text, '(?i)den(y|ied|ying)\\b')
+             OR (regexp_matches(regexp_replace(text, '(?i)\\border\\b.*$', ''),
+                   __ASKS__)
+                 AND NOT regexp_matches(text, '(?i)\\bgrant(ed|ing)\\b')) AS no_act,
+           -- a certificate that an order was mailed is dated after the order
+           regexp_matches(text, '(?i)\\b(certificate|cert)\\b') AS mailed,
+           regexp_matches(text, __VOIDS__)
+             AS voids
+    FROM bk_docket
+), k AS (
+    SELECT *,
+           (voids AND (regexp_matches(text, '(?i)dismiss')
+                       OR NOT regexp_matches(text, __OTHER__)))
+             OR (regexp_matches(text, '(?i)\\breinstat\\w*')
+                 AND NOT regexp_matches(text, '(?i)\\bstay\\b'))
+             OR regexp_matches(text, '(?i)\\breopen\\w*\\b.*\\bcase\\b|\\bcase\\b.*\\breopened\\b')
+             AS undone,
+           regexp_matches(text, __DISMISSES__)
+             AND NOT regexp_matches(text, '(?i)joint debtor') AS dismisses,
+           regexp_matches(text, '(?i)order of discharge|discharging debtor|discharge of debtor')
+             AND NOT regexp_matches(text, __NO_DISCHARGE__)
+             AS discharges
+    FROM e
+), d AS (
+    SELECT case_uid,
+           max(entry_date) FILTER (WHERE dismisses AND NOT undone AND NOT mailed) AS dismissal,
+           max(entry_date) FILTER (WHERE dismisses AND NOT undone) AS dismissal_seen,
+           max(entry_date) FILTER (WHERE undone) AS reinstated_on,
+           max(entry_date) FILTER (WHERE discharges AND NOT voids AND NOT mailed) AS discharge,
+           max(entry_date) FILTER (WHERE discharges AND NOT voids) AS discharge_seen,
+           max(entry_date) FILTER (WHERE voids AND regexp_matches(text, '(?i)discharg'))
+             AS revoked_on
+    FROM (SELECT case_uid, entry_date, text, mailed, voids,
+                 undone AND NOT no_act AS undone, dismisses AND NOT no_act AS dismisses,
+                 discharges AND NOT no_act AS discharges
+          FROM k WHERE NOT (no_act AND voids))
+    GROUP BY case_uid
+), every AS (SELECT case_uid, min(entry_date) AS first_entry, max(entry_date) AS last_entry
+             FROM bk_docket GROUP BY case_uid)
+SELECT v.case_uid, v.first_entry, v.last_entry, d.reinstated_on,
+       -- a mailing certificate alone proves the order only when nothing undid it
+       CASE WHEN d.reinstated_on IS NULL THEN d.dismissal_seen
+            WHEN d.dismissal > d.reinstated_on THEN d.dismissal END AS dismissed_on,
+       CASE WHEN d.revoked_on IS NULL THEN d.discharge_seen
+            WHEN d.discharge > d.revoked_on THEN d.discharge END AS discharged_on
+FROM every v LEFT JOIN d USING (case_uid);
 CREATE TEMP TABLE bk_debtor AS
 SELECT DISTINCT cp.case_uid, p.party_id AS bk_party_id, p.raw_name, p.party_kind,
        p.org_name_norm, name_key(p.raw_name) AS name_key
@@ -84,14 +131,32 @@ WITH hits AS (
 )
 SELECT po.person_id, pe.name AS person_name, h.party_id AS debtor_party_id, h.case_uid,
        c.court_id, c.chapter, s.first_entry, s.last_entry, c.filed_on, c.closed_on,
-       CASE WHEN s.dismissed THEN 'dismissed' WHEN s.discharged THEN 'discharged'
-            WHEN c.closed_on IS NOT NULL THEN 'closed' ELSE 'open' END AS status,
+       __STATUS__ AS status,
        h.rule_id, 'review' AS decision
 FROM hits h JOIN bk_case c USING (case_uid)
 LEFT JOIN bk_status s USING (case_uid)
 JOIN person_of po ON po.party_id = h.party_id
 JOIN people pe ON pe.person_id = po.person_id;
 """
+
+# The last docket event wins; one that was undone the same day or later does not count.
+STATUS = """CASE WHEN s.dismissed_on > coalesce(s.discharged_on, DATE '0001-01-01')
+                 THEN 'dismissed'
+            WHEN s.discharged_on IS NOT NULL THEN 'discharged'
+            WHEN c.closed_on > coalesce(s.reinstated_on, DATE '0001-01-01') THEN 'closed'
+            ELSE 'open' END"""
+SQL = SQL.replace("__STATUS__", STATUS)
+# What a docket entry's own words say (SQL above).
+_WORDS = {
+    "ASKS": r"\b(motion|application|request|objection|opposition|response|hearing|memo)\b",
+    "VOIDS": r"\b(vacat\w*|set(ting)? aside|rescind\w*|revok\w*|revocation)\b",
+    "OTHER": r"\b(stay|hearing|lien|sale|discharg\w*|judgment|default)\b",
+    "DISMISSES": r"order(/notice)? dismissing (the |this |chapter \d+ |bankruptcy )*"
+                 r"(case|petition|chapter)|dismissing case|order to dismiss case",
+    "NO_DISCHARGE": r"(without|w/ ?o)\b.*discharge|\b(delay\w*|waive\w*|complaint)\b",
+}  # fmt: skip
+for _name, _words in _WORDS.items():
+    SQL = SQL.replace(f"__{_name}__", f"'(?i){_words}'")
 
 V = "VARCHAR"
 # Columns read per table; one a source's Parquet lacks reads as NULL of this type.
@@ -208,8 +273,7 @@ AFFILIATE_SQL = """
 CREATE TEMP TABLE bankruptcy_affiliates AS
 SELECT DISTINCT po.person_id, pe.name AS person_name, dc.debtor_party_id, dc.sos_id,
        dc.business_name, b.case_uid, c.court_id, c.chapter, c.filed_on, c.closed_on,
-       CASE WHEN s.dismissed THEN 'dismissed' WHEN s.discharged THEN 'discharged'
-            WHEN c.closed_on IS NOT NULL THEN 'closed' ELSE 'open' END AS status,
+       __STATUS__ AS status,
        'company_of_debtor' AS rule_id, 'review' AS decision
 FROM debtor_companies dc JOIN biz z ON z.sos_id = dc.sos_id
 JOIN bk_debtor b ON b.party_kind = 'org' AND b.org_name_norm = z.org_key
@@ -220,6 +284,7 @@ JOIN people pe ON pe.person_id = po.person_id
 WHERE dc.decision = 'auto' AND dc.rule_id = 'person_officer_address'
   AND coalesce(z.org_key, '') <> '';
 """
+AFFILIATE_SQL = AFFILIATE_SQL.replace("__STATUS__", STATUS)
 AFFILIATE_EMPTY_SQL = """
 CREATE TEMP TABLE bankruptcy_affiliates (person_id VARCHAR, person_name VARCHAR,
     debtor_party_id VARCHAR, sos_id VARCHAR, business_name VARCHAR, case_uid VARCHAR,

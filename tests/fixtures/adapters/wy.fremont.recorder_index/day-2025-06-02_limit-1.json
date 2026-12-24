@@ -1,0 +1,224 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0B5281"
+   ],
+   "grantors": [
+    "TESTOWNER 714F2A",
+    "TESTOWNER 794F87 INC"
+   ],
+   "legal": [],
+   "number": "2025-1464582",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4DB439 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER EAD56D"
+   ],
+   "legal": [],
+   "number": "2025-1464584",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3F8DA3"
+   ],
+   "grantors": [
+    "TESTOWNER 6C83A3"
+   ],
+   "legal": [],
+   "number": "2025-1464585",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D0E55E",
+    "TESTOWNER 82A7F1"
+   ],
+   "grantors": [
+    "TESTOWNER 349FB1",
+    "TESTOWNER 107339"
+   ],
+   "legal": [],
+   "number": "2025-1464586",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AB6B52",
+    "TESTOWNER A9BFA2",
+    "TESTOWNER E02081",
+    "TESTOWNER 92C34F"
+   ],
+   "grantors": [
+    "TESTOWNER A05CFE",
+    "TESTOWNER 04DC7E"
+   ],
+   "legal": [],
+   "number": "2025-1464588",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 52E224",
+    "TESTOWNER 3A1AE4",
+    "TESTOWNER 707AF8"
+   ],
+   "grantors": [
+    "TESTOWNER 34DF4E"
+   ],
+   "legal": [],
+   "number": "2025-1464589",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2A0260"
+   ],
+   "grantors": [
+    "TESTOWNER AF2B7D INC"
+   ],
+   "legal": [],
+   "number": "2025-1464593",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DECREE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DBD45B",
+    "TESTOWNER F4139F"
+   ],
+   "grantors": [
+    "TESTOWNER F6C964",
+    "TESTOWNER 482372"
+   ],
+   "legal": [],
+   "number": "2025-1464596",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 86182B",
+    "TESTOWNER 66AB3B",
+    "TESTOWNER B0C7F2",
+    "TESTOWNER 6B7354",
+    "TESTOWNER 5DF71A"
+   ],
+   "grantors": [
+    "TESTOWNER D4853E",
+    "TESTOWNER 8F0794"
+   ],
+   "legal": [],
+   "number": "2025-1464598",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5CD95D"
+   ],
+   "grantors": [
+    "TESTOWNER 92483D"
+   ],
+   "legal": [],
+   "number": "2025-1464599",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER AC32C7",
+    "TESTOWNER D9E381",
+    "TESTOWNER 2E1197"
+   ],
+   "legal": [],
+   "number": "2025-1464601",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "BILL OF SALE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 161769"
+   ],
+   "grantors": [
+    "TESTOWNER 161769"
+   ],
+   "legal": [],
+   "number": "2025-1464602",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SHERIFF DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 53AC6E"
+   ],
+   "grantors": [
+    "TESTOWNER 1DB61B"
+   ],
+   "legal": [],
+   "number": "2025-1464605",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 39,
+ "total": 39,
+ "unit": "documents"
+}

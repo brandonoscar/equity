@@ -24,6 +24,10 @@ module turns every such file into an adapter class. One partition is one recordi
                                                       release's deed of trust), read only for
                                                       rows whose doc type has a ref
 
+A county whose heading is "[legal description •] type", with the document number in a column
+of its own (Rio Arriba NM), takes `row_layout: legal_heading`: the number is read from that
+column and the heading's legal from the heading.
+
 A county can lay its result rows out otherwise (`row_layout: parties_heading`, Garfield WA):
 the heading is "number • grantors • grantees" (names apart by non-breaking spaces) and no
 column gives the type or the date. Then the type is read from each row's own page, and a row
@@ -86,6 +90,13 @@ THRESHOLD_HEADER = "isthresholdreached"
 MIN_INTERVAL_FLOOR_S = 2.0
 # Sample day used by health(): a weekday (the search itself is what is checked).
 HEALTH_DAY = date(2026, 12, 1)
+# The title that types a document listed under several (one number), in this order: the lien or
+# conveyance, then what clears it, then the debts; ancillary titles (assignments of rents,
+# requests for notice, fixture filings) never type a document that has one of these.
+PRIMARY_TYPES = ("MORTGAGE", "DEED_OF_TRUST", "LAND_CONTRACT", "DEED", "RELEASE",
+                 "PARTIAL_RELEASE", "ABSTRACT_OF_JUDGMENT", "JUDGMENT_LIEN", "TAX_LIEN_FEDERAL",
+                 "TAX_LIEN_STATE", "MECHANICS_LIEN", "STATUTORY_LIEN", "HOA_LIEN", "LIS_PENDENS",
+                 "MODIFICATION", "SUBORDINATION", "ASSIGNMENT")  # fmt: skip
 
 # Names that mark the creditor side of a tax or child support lien (creditor_side in a code).
 CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
@@ -108,7 +119,9 @@ _CAPTCHA = re.compile(
     re.I,
 )
 _CHALLENGE = re.compile(
-    r"/cdn-cgi/challenge-platform/|_Incapsula_Resource|<title>\s*Just a moment\.\.\.", re.I
+    r"/cdn-cgi/challenge-platform/|_Incapsula_Resource|<title>\s*Just a moment\.\.\."
+    r'|id="PAGE_CHECK_HUMAN"',  # Tyler's "check human" page (seen on EagleWeb, 2026-12-22)
+    re.I,
 )
 _ROW_SPLIT = 'class="ss-search-row"'
 _DOCID = re.compile(r'data-documentid="([^"]+)"')
@@ -130,14 +143,25 @@ _VOLREF = re.compile(
     r"(?:B(?:ook)?:\s*([^\s:]+)\s*)?(?:(?:V(?:ol(?:ume)?)?|L(?:iber)?):\s*([^\s:]*)\s*)?"
     r"(?:P(?:age)?:\s*([^\s:]*))?$"
 )
+# Every page of the instrument as its own group, all in one book and volume (Lavaca TX):
+# "B: ORB V: 1043 P: 23 B: ORB V: 1043 P: 24 B: ORB V: 1043 P: 25". The first group is the
+# instrument's own volume and first page.
+_VOLREF_PAGES = re.compile(
+    r"^(B:\s*(\S+)\s+V:\s*(\S+)\s+P:\s*\S+)(?:\s+B:\s*\2\s+V:\s*\3\s+P:\s*\S+)+$"
+)
+TEST_APN = "000-000-00"  # what scrub_fixture writes for a parcel number
 _BOOKPAGE = re.compile(r"^(\d+)\s*/\s*(\d+)$")
 _TAG = re.compile(r"<[^>]+>")
 _CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
 # Heading part naming the book type alone: "BT: REAL ESTATE" (Montrose CO).
 _BOOK_TYPE = re.compile(r"^BT:\s")
+# Book type, book and page heading the row, before the number (Cleveland OK):
+# "BT: RB B: 6809 P: 1221".
+_BT_BOOK_PAGE = re.compile(r"^BT:\s*(\S+)\s+B:\s*(\S+)\s+P:\s*(\S+)$")
 # Result row layouts: labelled columns under a "number • [book] type [• stamp]" heading
-# (most counties), or the parties in the heading and the type on the document page.
-LAYOUTS = ("columns", "parties_heading")
+# (most counties), the parties in the heading and the type on the document page, or a
+# "[legal •] type" heading over a Document Number column (legal_heading).
+LAYOUTS = ("columns", "parties_heading", "legal_heading")
 # The document page's index box: a "Document Type" divider, then the type.
 _DOC_TYPE = re.compile(r'role="heading"[^>]*>\s*Document Type\s*</li>\s*<li[^>]*>(.*?)</li>', re.S)
 # The search form's name fields, by the column a resolved group of names goes to.
@@ -148,6 +172,11 @@ UNSIDED = "Party (side not indexed)"
 
 class CaptchaRequired(RuntimeError):
     """A page carries an active CAPTCHA or bot challenge: the adapter stops, never solves."""
+
+
+class SessionLost(RuntimeError):
+    """HTTP 405 mid-day: the site dropped the session (seen 2026-12-15 on five counties after
+    1 to 64 days; the same day then loads in a fresh session)."""
 
 
 class SearchRefused(RuntimeError):
@@ -398,7 +427,9 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
     """Result rows: document id, heading parts and the labelled columns (label -> count,
     values). The heading is number [volume/page or book type] description [recorded stamp],
     the stamp sometimes right after the number; in the parties_heading layout it is the
-    number and the names (heading_parties), and the description is read later."""
+    number and the names (heading_parties), and the description is read later; in the
+    legal_heading layout it is the legal description, if any, then the description, and the
+    number is the Document Number column."""
     rows: list[dict[str, Any]] = []
     for chunk in page.split(_ROW_SPLIT)[1:]:
         chunk = chunk.split("<script", 1)[0]
@@ -411,11 +442,29 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
             names = {}
             parts = [_text(p) for p in h1.group(1).split("&#149;")] if h1 else []
             parts = [p for p in parts if p]
+            # A book reference can lead the heading, before the number (Cleveland OK).
+            if len(parts) > 1 and _BT_BOOK_PAGE.match(parts[0]):
+                parts = [parts[1], parts[0], *parts[2:]]
+        legal: list[str] = []
+        if layout == "legal_heading":
+            # "[legal description •] type" (Rio Arriba NM): the number is read from its column
+            # below, and the legal is kept as the row's Legal Description.
+            *legal, kind = parts or [""]
+            parts = ["", kind] if kind else []
         # The recorded stamp ends the heading in most counties and follows the number in
         # others (Ada ID, Yuma AZ); either way it is not part of the type.
         stamp = next((p for p in parts[1:] if _STAMP.match(p)), None)
-        volref = next((p for p in parts[1:] if _VOLREF.match(p) or _BOOK_TYPE.match(p)), None)
-        rest = [p for p in parts[1:] if p not in (volref, stamp)]
+        volpart = next(
+            (
+                p
+                for p in parts[1:]
+                if _VOLREF.match(p) or _BOOK_TYPE.match(p) or _VOLREF_PAGES.match(p)
+            ),
+            None,
+        )
+        pages = _VOLREF_PAGES.match(volpart or "")
+        volref = pages.group(1) if pages else volpart
+        rest = [p for p in parts[1:] if p not in (volpart, stamp)]
         cols: dict[str, dict[str, Any]] = {}
         for col in _COLUMN.findall(chunk):
             label_m = _LABEL.search(col)
@@ -428,12 +477,21 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
             values = [v for v in values if v]
             cols[name] = {"count": len(values) if count is None else count, "values": values}
         cols.update(names)
+        number = parts[0] if parts else None
+        desc = " | ".join(rest) if rest else None
+        if desc is None and layout == "columns":
+            # A heading with the number alone and the type in a Description column (Humboldt CA).
+            desc = next(iter(cols.get("Description", {}).get("values") or []), None)
+        if layout == "legal_heading":
+            number = next(iter(cols.get("Document Number", {}).get("values") or []), None)
+            if legal and "Legal Description" not in cols:
+                cols["Legal Description"] = {"count": len(legal), "values": legal}
         rows.append(
             {
                 "docid": docid.group(1) if docid else None,
-                "number": parts[0] if parts else None,
+                "number": number,
                 "volref": volref,
-                "desc": " | ".join(rest) if rest else None,
+                "desc": desc,
                 "stamp": stamp,
                 "cols": cols,
             }
@@ -507,11 +565,14 @@ def between_date(day: date) -> str:
 
 def book_page(row: Mapping[str, Any]) -> tuple[str | None, str | None, str | None]:
     """(book_type, book, page) from 'B: OR V: 2642 P: 198', 'V: 426 P: 442', the spelled-out
-    'Book: OR Volume: 2596 Page: 116' or a Book/Page column '1234/567'; zeros and blanks are
-    none."""
+    'Book: OR Volume: 2596 Page: 116', 'BT: RB B: 6809 P: 1221' or a Book/Page column
+    '1234/567'; zeros and blanks are none."""
     m = _VOLREF.match(row.get("volref") or "")
+    bt = _BT_BOOK_PAGE.match(row.get("volref") or "")
     if m is not None:
         kind, book, page = m.group(1), m.group(2), m.group(3)
+    elif bt is not None:
+        kind, book, page = bt.group(1), bt.group(2), bt.group(3)
     else:
         col = (row.get("cols") or {}).get("Book/Page") or {}
         vals = col.get("values") or []
@@ -604,9 +665,18 @@ class TylerIndexBase(Adapter):
         check_challenge(text, where)
         if self.client.threshold_reached():
             raise SearchRefused(f"{where}: the site reports its search threshold reached")
+        if resp.status == 405:
+            raise SessionLost(f"HTTP 405 from {where}")
         if resp.status != 200:
-            raise RuntimeError(f"HTTP {resp.status} from {where}")
+            # the page's own words, so a refusal can be told from a block page in the log
+            raise RuntimeError(f"HTTP {resp.status} from {where}: {_text(text)[:160]!r}")
         return text
+
+    def _new_session(self) -> None:
+        """Drop the cookies; the next search accepts the disclaimer again."""
+        if self.client.session is not None:
+            self.client.session.jar.clear()
+        self._ready = False
 
     def _handshake(self) -> None:
         """Accept the disclaimer and open the search form (once per session)."""
@@ -691,7 +761,18 @@ class TylerIndexBase(Adapter):
                 return
 
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type."""
+        """params: day (YYYY-MM-DD); limit (fixtures): keep at most N rows of each type. A day
+        whose session is lost part way (HTTP 405) is read again, whole, in a new session once."""
+        for attempt in (0, 1):
+            try:
+                return self._fetch_day(request)
+            except SessionLost:
+                if attempt:
+                    raise
+                self._new_session()
+        raise AssertionError("unreachable")
+
+    def _fetch_day(self, request: FetchRequest) -> Fetched:
         cfg = self.cfg
         day = date.fromisoformat(request.params["day"])
         pages = self._search(day) or 0
@@ -771,6 +852,9 @@ class TylerIndexBase(Adapter):
                         v if v.upper().startswith("NO LEGAL") else "LOT 1 TEST SUBDIVISION"
                         for v in col["values"]
                     ]
+                elif label.upper().startswith(("APN", "PARCEL")):
+                    # A parcel number locates a home as a legal description does (Nye NV).
+                    col["values"] = [TEST_APN for _ in col["values"]]
         return canonical_json(data)
 
     # -- normalize ------------------------------------------------------------------------
@@ -794,13 +878,31 @@ class TylerIndexBase(Adapter):
                 detail={"day": data["day"], "total": data["total"], "listed": data["listed"]},
             )
         excluded = self.cfg.excluded_desc
-        done: set[str] = set()
+        docs: dict[str, list[Mapping[str, Any]]] = {}
         for r in data["rows"]:
             key = r.get("number") or r.get("docid") or ""
-            if not key or key in done or self.cfg.key(r.get("desc") or "") in excluded:
+            if key:
+                docs.setdefault(key, []).append(r)
+        for key, rows in docs.items():
+            # One number, several titles (California: "DEED OF TRUST" and "ASSIGNMENT" of
+            # rents, DOC146S753/754; Humboldt "TRUST DEED" and "ASGT RENTS"): one instrument.
+            # A document any of whose titles is excluded is not loaded at all.
+            if any(self.cfg.key(r.get("desc") or "") in excluded for r in rows):
                 continue
-            done.add(key)
-            yield from self._row(fetched, day, today, key, r)
+            yield from self._row(fetched, day, today, key, self.primary(rows), rows)
+
+    def primary(self, rows: list[Mapping[str, Any]]) -> Mapping[str, Any]:
+        """The title that types a document listed under several: the first in PRIMARY_TYPES
+        order (the deed of trust, not the assignment of rents that rides with it), else the
+        first listed."""
+        by_desc = self.cfg.by_desc
+
+        def rank(r: Mapping[str, Any]) -> int:
+            spec = by_desc.get(self.cfg.key(r.get("desc") or ""))
+            t = spec.doc_type if spec else ""
+            return PRIMARY_TYPES.index(t) if t in PRIMARY_TYPES else len(PRIMARY_TYPES)
+
+        return min(rows, key=rank)
 
     def instrument_uid(self, number: str | None, book: tuple[str | None, str | None, str | None],
                        docid: str | None) -> str:  # fmt: skip
@@ -812,7 +914,13 @@ class TylerIndexBase(Adapter):
         return f"{self.source_id}:{docid}"
 
     def _row(
-        self, fetched: Fetched, day: date, today: date, key: str, r: Mapping[str, Any]
+        self,
+        fetched: Fetched,
+        day: date,
+        today: date,
+        key: str,
+        r: Mapping[str, Any],
+        doc: list[Mapping[str, Any]] | None = None,
     ) -> Iterator[NormalizedRow]:
         cfg = self.cfg
         ctx = RecordContext(fetched, cfg.fips, key, "recorder_entry", dict(r))
@@ -827,6 +935,9 @@ class TylerIndexBase(Adapter):
             )
 
         desc = r.get("desc") or ""
+        titles = [d.get("desc") or "" for d in doc or [r]]
+        if len(set(titles)) > 1:
+            yield issue("conflicting_doc_types", "instrument", doc_types=titles, typed_as=desc)
         rec_col = _column(r, "Recording Date")["values"]
         recorded_on = us_date(rec_col[0] if rec_col else r.get("stamp")) or day
         if not desc:

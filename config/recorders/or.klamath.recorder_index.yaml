@@ -55,7 +55,7 @@ codes:
   "AOP": {name: "AFFIDAVIT OF POSTPONEMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AP": {name: "AFFIDAVIT OF PUBLICATION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "APNS": {name: "AFFIDAVIT OF POSTING NOTICE OF SALES", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "APPS": {name: "APPOINTMENT OF SUCCESSOR (TRUSTEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "APPS": {name: "APPOINTMENT OF SUCCESSOR (TRUSTEE)", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "ARI": {name: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
   "ARM": {name: "ARTICLES OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
   "ASC": {name: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
@@ -67,13 +67,13 @@ codes:
   "ASR": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASTD": {name: "ASSIGNMENT OF TRUST DEED", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "AT": {name: "ATTORNEY LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "ATD": {name: "AMENDED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "ATD": {name: "AMENDED TRUST DEED", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "B/B": {name: "BOND/BID", doc_type: OTHER, grantors: other, grantees: other}
   "BANK": {name: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
   "BL": {name: "BYLAWS", doc_type: OTHER, grantors: other, grantees: other}
   "BLA": {name: "BOUNDARY LINE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "BS": {name: "BARGAIN AND SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BS": {name: "BARGAIN AND SALE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CA": {name: "CONTRACTS/AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
   "CCR": {name: "CONDITIONS, COVENANTS & RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CD": {name: "CERTIFICATE OF DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
@@ -86,19 +86,22 @@ codes:
   "COS": {name: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "CRE": {name: "CREDIT/DEPOSIT", doc_type: OTHER, grantors: other, grantees: other}
   "CS": {name: "CLAIMING SUCCESSOR", doc_type: OTHER, grantors: other, grantees: other}
-  "CTD": {name: "CORRECTION TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CTD": {name: "CORRECTION TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "D": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DD": {name: "DECREE OF DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CLR-RL": {name: "RELEASE OF LIENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "D-PR": {name: "PERSONAL REP.", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "D-TD": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "D-W": {name: "WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEC": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
-  "DEDE": {name: "DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEDE": {name: "DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "DIS": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
-  "DLF": {name: "DEEDS IN LIEU OF FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "DLF": {name: "DEEDS IN LIEU OF FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DT": {name: "DETITLE", doc_type: OTHER, grantors: other, grantees: other}
   "EAS": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EL": {name: "ELECTRONIC LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "EMS": {name: "EXEMPT MANUFACTURED STRUCTURE", doc_type: OTHER, grantors: other, grantees: other}
   "ENC": {name: "ENCROACHMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "EST": {name: "ESTOPPEL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "EST": {name: "ESTOPPEL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "FD": {name: "FEDERAL DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
   "FID": {name: "FIDUCIARY", doc_type: OTHER, grantors: other, grantees: other}
   "FINALORD": {name: "FINAL ORDER", doc_type: OTHER, grantors: other, grantees: other}
@@ -108,7 +111,7 @@ codes:
   "FTL": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "GR": {name: "GRANT", doc_type: OTHER, grantors: other, grantees: other}
   "HD": {name: "HISTORICAL DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "HL": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HL": {name: "HOSPITAL LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "HS": {name: "HAZARDOUS SUBSTANCES", doc_type: OTHER, grantors: other, grantees: other}
   "HU": {name: "HISTORICAL UNKNOWN", doc_type: OTHER, grantors: other, grantees: other}
   "ICM": {name: "INTERIOR CORNER MONUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -118,8 +121,8 @@ codes:
   "ISTN": {name: "INSTRUCTIONS FOR SERVICE OF TRUSTEE NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "J": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "JUD": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
-  "L": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "LC": {name: "LINE OF CREDIT", doc_type: OTHER, grantors: other, grantees: other}
+  "L": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "LC": {name: "LINE OF CREDIT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "LDS": {name: "LAND DISPOSAL SITE", doc_type: OTHER, grantors: other, grantees: other}
   "LE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LIC": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
@@ -134,24 +137,24 @@ codes:
   "MF": {name: "MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
   "MOD": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "MR": {name: "MINERAL RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
-  "NCL": {name: "NEW CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NCL": {name: "NEW CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "NDX": {name: "NOTICE OF DEFAULT EXEMPTION", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NFI": {name: "NOTICE OF FEDERAL INTEREST", doc_type: OTHER, grantors: other, grantees: other}
-  "NL": {name: "NOTICE OF LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "NL": {name: "NOTICE OF LIENS", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOD": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NODF": {name: "NOTICE OF DEFAULT / FORFEITURE", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NP": {name: "NON POSSESSORY", doc_type: OTHER, grantors: other, grantees: other}
-  "NPLP": {name: "NOTICE OF PENDENCY/LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "NPLP": {name: "NOTICE OF PENDENCY/LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "NR": {name: "NOTICE OF RENEWAL", doc_type: OTHER, grantors: other, grantees: other}
   "O": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "OPT": {name: "OPTIONS", doc_type: OTHER, grantors: other, grantees: other}
   "ORD": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
   "ORE": {name: "OREGON EMPLOYMENT DEPARTMENT WARRANT", doc_type: OTHER, grantors: other, grantees: other}
-  "ORER": {name: "OREGON EMPLOYMENT RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "ORW": {name: "OREGON DEPARTMENT OF REVENUE WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "ORER": {name: "OREGON EMPLOYMENT RELEASE OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "ORW": {name: "OREGON DEPARTMENT OF REVENUE WARRANT", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "ORWAR": {name: "OREGON WARRANT", doc_type: OTHER, grantors: other, grantees: other}
-  "ORWARL": {name: "OREGON WARRANT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ORWL": {name: "OREGON DEPART OF REVENUE RELEASE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ORWARL": {name: "OREGON WARRANT RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "ORWL": {name: "OREGON DEPART OF REVENUE RELEASE LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "OT": {name: "OPTION TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "P": {name: "POSSESSORY", doc_type: OTHER, grantors: other, grantees: other}
   "PA": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
@@ -161,8 +164,8 @@ codes:
   "PR": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PRAR": {name: "PARTIAL RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "PRJ": {name: "PARTIAL RELEASE OF JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "PRL": {name: "PARTIAL RELEASE OF LEIN", doc_type: OTHER, grantors: other, grantees: other}
-  "PRM": {name: "PARTIAL RELEASE OF MORTGAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "PRL": {name: "PARTIAL RELEASE OF LEIN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRM": {name: "PARTIAL RELEASE OF MORTGAGES", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PROM": {name: "PROMISSORY", doc_type: OTHER, grantors: other, grantees: other}
   "PROP": {name: "PROPERTY SALES", doc_type: OTHER, grantors: other, grantees: other}
   "PS": {name: "PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
@@ -170,19 +173,19 @@ codes:
   "QT": {name: "QUIET TITLE", doc_type: OTHER, grantors: other, grantees: other}
   "R": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RC": {name: "RESTRICTIVE COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
-  "RCL": {name: "RELEASE OF CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RCL": {name: "RELEASE OF CONSTRUCTION LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RDEDE": {name: "REVOCATION OF DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "REC": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "REC": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RECND": {name: "RESCISSION OF NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "RELASL": {name: "RELEASE OF ASSIGNMENT OF LEASES AND RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "RELASM": {name: "RELEASE OF ASSIGNMENT OF MORTGAGE/TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "RELHAZ": {name: "RELEASE OF HAZARDOUS SUBSTANCE", doc_type: OTHER, grantors: other, grantees: other}
   "RELHS": {name: "RELEASE OF HAZARDOUS SUBSTANCES", doc_type: OTHER, grantors: other, grantees: other}
-  "RELM": {name: "RELEASE MORTGAGES", doc_type: OTHER, grantors: other, grantees: other}
-  "RELNPL": {name: "RELEASE NOTICE OF PENDENCY/LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
+  "RELM": {name: "RELEASE MORTGAGES", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELNPL": {name: "RELEASE NOTICE OF PENDENCY/LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELPROM": {name: "RELEASE OF PROMISSORY", doc_type: OTHER, grantors: other, grantees: other}
   "RELSTD": {name: "RELEASE OF SR. CITIZEN PROPERTY TAX DEFERRAL", doc_type: OTHER, grantors: other, grantees: other}
-  "RELTD": {name: "RELEASE OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RELTD": {name: "RELEASE OF TRUST DEED", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "REMEX": {name: "REMOVE EXEMPT STATUS", doc_type: OTHER, grantors: other, grantees: other}
   "REQND": {name: "REQUEST FOR NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "REQNT": {name: "REQUEST FOR NOTICE OF TRANSFER OR ENCUMBRANCE", doc_type: OTHER, grantors: other, grantees: other}
@@ -190,21 +193,21 @@ codes:
   "REST": {name: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RHS": {name: "RELEASE OF HAZARDOUS SUBSTANCES", doc_type: OTHER, grantors: other, grantees: other}
   "RJ": {name: "RELEASE OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "RL": {name: "RELEASE LIENS", doc_type: OTHER, grantors: other, grantees: other}
-  "RLTX": {name: "RELEASE LIEN TAX WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "RL": {name: "RELEASE LIENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RLTX": {name: "RELEASE LIEN TAX WARRANT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "ROD": {name: "RELEASE OF DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "ROE": {name: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RPA": {name: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
   "RR": {name: "RIGHT OF REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "RWOED": {name: "RECONVEYANCE W/O EXTINGUISHMENT OF DEBT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "SATM": {name: "SATISFACTION OF MORTGAGES", doc_type: OTHER, grantors: other, grantees: other}
+  "SATM": {name: "SATISFACTION OF MORTGAGES", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SB": {name: "SUBORDINATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "SCL": {name: "SATISFACTION COUNTY LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "SCL": {name: "SATISFACTION COUNTY LIENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SCS": {name: "SHERIFF'S CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
-  "SD": {name: "SHERIFF DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "SD": {name: "SHERIFF DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SJ": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "SL": {name: "SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SL": {name: "SATISFACTION OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SLRA": {name: "SATISFACTION OF LIEN RECORD ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "SP": {name: "SUPPLEMENTAL", doc_type: OTHER, grantors: other, grantees: other}
   "SRL": {name: "SERVICE LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -212,7 +215,7 @@ codes:
   "STM": {name: "STATEMENT OF ACCOUNT", doc_type: OTHER, grantors: other, grantees: other}
   "SUB": {name: "SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "SUBT": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
-  "SUBTD": {name: "SUBORDINATION(TRUST DEED/MORTGAGE)", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBTD": {name: "SUBORDINATION(TRUST DEED/MORTGAGE)", doc_type: SUBORDINATION, grantors: other, grantees: other}
   "TAC": {name: "TERMINATION OF ABATEMENT CONTRACTS", doc_type: OTHER, grantors: other, grantees: other}
   "TC": {name: "TERMINATION OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "TD": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
@@ -244,3 +247,4 @@ exclude_codes:
   "ATSM": "AUTHORITY TO SOLEMNIZE MARRIAGE"
   "CNMS": "CERTIFICATE OF NON-MILITARY SERVICE"
   "DC": "DEATH CERTIFICATE"
+  "DD": "DECREE OF DISSOLUTION"

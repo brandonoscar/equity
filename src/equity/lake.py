@@ -16,19 +16,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
 import time
 import urllib.parse
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
-from equity.lake_sync import START_FAILED
+from equity.config import CONFIG_DIR
+from equity.lake_sync import START_FAILED, STOPPED
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
 from equity.schema.migrate import connect, migrate
@@ -63,15 +67,15 @@ def check_part(con: duckdb.DuckDBPyConnection, out_dir: Path, part: str) -> None
     the part. Invariant violations are written to out_dir/_quality/<part>.json and logged,
     so real data that breaks one is visible without stopping every build."""
     from equity.config import doc_types
-    from equity.quality.gates import invariant_violations, provenance_violations
+    from equity.quality.gates import (
+        filled_tables,
+        invariant_violations,
+        provenance_violations,
+    )
 
-    present = [
-        t for t in sorted(FACT_TABLES)
-        if (row := con.execute(
-            "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [t]
-        ).fetchone()) and row[0]
-        and (n := con.execute(f"SELECT count(*) FROM {t}").fetchone()) and n[0]  # noqa: S608
-    ]  # fmt: skip
+    names = {str(r[0]) for r in con.execute(
+        "SELECT table_name FROM information_schema.tables").fetchall()}  # fmt: skip
+    present = sorted(filled_tables(con, sorted(set(FACT_TABLES) & names)))
     hard = provenance_violations(con, present)
     soft = invariant_violations(con, doc_types())
     if soft or hard:
@@ -97,12 +101,12 @@ def export_part(work_db: Path, out_dir: Path, part: str) -> dict[str, int]:
         for table in all_tables():
             row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
             n = 0 if row is None else int(row[0])
-            if n == 0:
-                continue
             table_dir = out_dir / table
-            table_dir.mkdir(parents=True, exist_ok=True)
             for old in _part_files(table_dir, part):  # an earlier export of this part
                 old.unlink()
+            if n == 0:
+                continue
+            table_dir.mkdir(parents=True, exist_ok=True)
             # Write under a temporary name and rename when complete, so a build stopped
             # mid-write never leaves a truncated part for the catalog or the storage sync.
             whole = table_dir / f"{part}.parquet.tmp"
@@ -138,11 +142,13 @@ def export_part(work_db: Path, out_dir: Path, part: str) -> dict[str, int]:
 
 def drop_known(work_db: Path, out_dir: Path) -> dict[str, int]:
     """For a polled feed (append_polls: each poll is a new part of the same source): delete
-    from the new poll's scratch DB every fact row already stored, unchanged, in an earlier
-    part (same domain key and fact_hash; from the parts themselves or, for parts not local,
-    from equity.poll_index's keys), then the source records nothing points at any more.
-    The fetch_log row stays, so every poll is on record. Returns rows dropped per table."""
-    from equity.poll_index import known_file
+    from the new poll's scratch DB every fact row that is still what the feed last said of its
+    domain key (the newest stored version has the same fact_hash), then the source records
+    nothing points at any more. A value that changed and changed back is kept: its newest stored
+    version is another. Stored versions come from the parts themselves or, for parts not local,
+    from equity.poll_index's keys. The fetch_log row stays, so every poll is on record. Returns
+    rows dropped per table."""
+    from equity.poll_index import known_file, versions
 
     con = duckdb.connect(str(work_db))
     dropped: dict[str, int] = {}
@@ -162,13 +168,15 @@ def drop_known(work_db: Path, out_dir: Path) -> dict[str, int]:
                 prior.append(known)  # the keys of parts that need not be local
             if not prior:
                 continue
-            cols = ["source_id", *spec.domain_key, "fact_hash"]
-            paths = ", ".join(f"'{p.as_posix()}'" for p in prior)
-            same = " AND ".join(f"p.{c} IS NOT DISTINCT FROM t.{c}" for c in cols)
-            # Catalog table/column names and lake paths only.
+            key = ["source_id", *spec.domain_key]
+            same = " AND ".join(f"p.{c} IS NOT DISTINCT FROM t.{c}" for c in [*key, "fact_hash"])
+            # Catalog table/column names and lake paths only. A row the new poll itself already
+            # superseded is no current value: any stored copy of it will do.
             delete = (
                 f"DELETE FROM {table} t WHERE EXISTS (SELECT 1 FROM "  # noqa: S608
-                f"read_parquet([{paths}], union_by_name = true) p WHERE {same})"
+                f"(SELECT *, max(seen) OVER (PARTITION BY {', '.join(key)}) AS latest "
+                f"FROM ({versions(con, table, prior)})) p WHERE {same} "
+                "AND (t.superseded_at IS NOT NULL OR p.seen IS NOT DISTINCT FROM p.latest))"
             )
             row = con.execute(delete).fetchone()
             if row and row[0]:
@@ -192,11 +200,27 @@ def export_source(work_db: Path, out_dir: Path) -> dict[str, int]:
     return counts
 
 
+# A build stops after this many partitions in a row fail with an adapter's skip_errors.
+MAX_SKIPS_IN_A_ROW = 3
+
+
+class PartitionsLeft(RuntimeError):
+    """The build read every partition it could; the ones named here failed and are asked again
+    by the next build."""
+
+
 def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     """Ingest one source partition by partition. Each partition gets a small scratch DB,
     is exported to its own Parquet part and marked done, so disk stays bounded and an
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
-    source never share domain keys, so per-partition loading equals a whole-source load.)"""
+    source never share domain keys, so per-partition loading equals a whole-source load.)
+
+    A partition that fails with one of the adapter's skip_errors (none by default) is left
+    unfinished and the build goes on; MAX_SKIPS_IN_A_ROW such failures of neighbouring
+    partitions stop it (days left by earlier builds, with finished days between them, do not
+    add up, or the days after them would never be reached). A build with partitions left ends
+    in PartitionsLeft and writes no _counts.json, so it is never taken for a finished
+    source."""
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions, run
 
@@ -208,31 +232,124 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     plan_path = out / "_plan.json"
     if plan_path.exists():
         requests = json.loads(plan_path.read_text())
+        if getattr(adapter, "rolling_plan", False):
+            # A source that lists only its current partitions (a weekly file kept two weeks):
+            # partitions listed now and not yet planned are appended, so finished parts keep
+            # their numbers and a later build reads the new ones.
+            new = [p for p in partitions(adapter) if p not in requests]
+            if new:
+                requests += new
+                plan_path.write_text(json.dumps(requests, indent=1))
     else:
         requests = list(partitions(adapter))
         plan_path.write_text(json.dumps(requests, indent=1))
     if getattr(adapter, "single_store", False):
         return _build_single_store(source_id, adapter, requests, out, raw_dir)
+    # Every partition starts from a copy of one migrated, empty database: running all the
+    # migrations again cost 0.5 s of CPU a partition, a copy costs 0.04 s (run() still checks
+    # the migration checksums).
+    template = WORK / f"{source_id}-template.duckdb"
+    template.unlink(missing_ok=True)
+    empty = connect(str(template))
+    migrate(empty, system_clock)
+    empty.close()
+    skip_errors: tuple[type[Exception], ...] = getattr(adapter, "skip_errors", ())
+    left: list[str] = []
+    in_a_row = 0
     for i, params in enumerate(requests):
         part = f"{i:05d}"
         marker = done_dir / f"{part}.json"
         if marker.exists():
+            made_for = json.loads(marker.read_text()).get("params", params)
+            if made_for != params:
+                raise RuntimeError(
+                    f"{source_id} {part}: finished as {made_for}, but the plan here has {params}. "
+                    "This plan is not the one the stored parts were built from: skipping by "
+                    "number would leave a partition unread"
+                )
+            in_a_row = 0  # a finished partition between two failures: not in a row
             continue
         work_db = WORK / f"{source_id}-{part}.duckdb"
         work_db.unlink(missing_ok=True)
-        run(adapter, str(work_db), raw_dir, [params])
+        Path(str(work_db) + ".wal").unlink(missing_ok=True)  # left by a build killed mid-part
+        shutil.copyfile(template, work_db)
+        try:
+            run(adapter, str(work_db), raw_dir, [params])
+        except skip_errors as e:
+            in_a_row += 1
+            if in_a_row >= MAX_SKIPS_IN_A_ROW:
+                raise
+            left.append(part)
+            work_db.unlink(missing_ok=True)
+            Path(str(work_db) + ".wal").unlink(missing_ok=True)
+            print(f"left {source_id} {part} {params}: {e}", flush=True)
+            continue
+        in_a_row = 0
         if getattr(adapter, "append_polls", False):
             drop_known(work_db, out)
         counts = export_part(work_db, out, part)
         marker.write_text(json.dumps({"params": params, "counts": counts}, sort_keys=True))
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
+    template.unlink(missing_ok=True)
+    if left:
+        raise PartitionsLeft(f"{source_id}: {len(left)} partitions left: {', '.join(left[:20])}")
     total: dict[str, int] = defaultdict(int)
     for m in done_dir.glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():
             total[t] += n
+    if not getattr(adapter, "append_polls", False):
+        note_repeats(out)
     (out / "_counts.json").write_text(json.dumps(dict(total), indent=2, sort_keys=True))
     return dict(total)
+
+
+# Rows of one table that note_repeats compares: a hosted runner has 16 GB of memory.
+MAX_COMPARED_ROWS = 20_000_000
+
+
+def note_repeats(out: Path) -> dict[str, int]:
+    """Records stored by more than one part of a source, per fact table, written to
+    _quality/repeats.json with examples and logged (nothing is removed: which copy is right is
+    not known here). Each part is checked on its own as it is built, so only this sees a
+    document that two partitions both returned. Compares the parts on this machine; those a
+    resumed build left in storage are not read."""
+    report: dict[str, dict[str, Any]] = {}
+    con = duckdb.connect()
+    for table, spec in sorted(FACT_TABLES.items()):
+        files = sorted((out / table).glob("*.parquet"))
+        if table == "data_issue" or len({f.stem.split("_")[0] for f in files}) < 2:
+            continue
+        paths = ", ".join(f"'{f.as_posix()}'" for f in files)
+        source = f"read_parquet([{paths}], union_by_name = true, filename = true)"
+        rows = con.execute(f"SELECT count(*) FROM {source}").fetchall()[0][0]  # noqa: S608
+        if rows > MAX_COMPARED_ROWS:
+            print(f"repeats not checked {out.name} {table}: {rows:,} rows", flush=True)
+            continue
+        key = ", ".join(["source_id", *spec.domain_key])
+        found = con.execute(
+            "SELECT count(*) OVER (), * FROM (SELECT list(DISTINCT "  # noqa: S608
+            r"regexp_extract(filename, '(\d+)(_\d+)?\.parquet$', 1)) AS parts, "
+            f"{key} FROM {source} WHERE superseded_at IS NULL GROUP BY {key} "
+            "HAVING len(parts) > 1) ORDER BY parts LIMIT 5"
+        ).fetchall()
+        if found:
+            n = int(found[0][0])
+            examples = [{"parts": sorted(r[1]), "key": [str(v) for v in r[2:]]} for r in found]
+            report[table] = {"records": n, "examples": examples}
+            where = ", ".join(examples[0]["parts"])
+            print(
+                f"quality warning {out.name}: {n:,} {table} records are in more than one part, "
+                f"e.g. parts {where}",
+                flush=True,
+            )
+    con.close()
+    path = out / "_quality" / "repeats.json"
+    path.unlink(missing_ok=True)
+    if report:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(report, indent=1))
+    return {t: r["records"] for t, r in report.items()}
 
 
 def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
@@ -264,11 +381,17 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             raise RuntimeError(f"{source_id} {part}: raw responses missing: {missing[:3]}")
         plans[part] = raws
     WORK.mkdir(parents=True, exist_ok=True)
+    template = WORK / f"{source_id}-replay-template.duckdb"  # as in build(): migrate once
+    template.unlink(missing_ok=True)
+    empty = connect(str(template))
+    migrate(empty, system_clock)
+    empty.close()
     for part, raws in plans.items():
         work_db = WORK / f"{source_id}-{part}.duckdb"
         work_db.unlink(missing_ok=True)
+        Path(str(work_db) + ".wal").unlink(missing_ok=True)
+        shutil.copyfile(template, work_db)
         con = connect(str(work_db))
-        migrate(con, system_clock)
         for raw in raws:
             meta = json.loads(raw.with_suffix(".json").read_text())
             with gzip.open(raw, "rb") as fh:
@@ -285,6 +408,10 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
         print(f"replayed {source_id} {part}", flush=True)
+    template.unlink(missing_ok=True)
+    planned = json.loads((out / "_plan.json").read_text()) if (out / "_plan.json").exists() else []
+    if len(planned) > len(parts):  # still being built: _counts.json would call it finished
+        return {}
     total: dict[str, int] = defaultdict(int)
     for m in (out / "_parts").glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():
@@ -298,15 +425,30 @@ def _build_single_store(
 ) -> dict[str, int]:
     """Snapshot series (weekly lists, daily files with corrections): one key can come back in
     a later partition, so every partition is loaded in order into ONE store, where the loader
-    supersedes or keeps rows, and exported as one part. Rebuilt whole each time."""
+    supersedes or keeps rows, and exported as one part. Rebuilt whole each time. The new part is
+    made and checked aside; only then does it take the place of the last build."""
     from equity.ingest import run
 
     work_db = WORK / f"{source_id}-all.duckdb"
     work_db.unlink(missing_ok=True)
     run(adapter, str(work_db), raw_dir, requests)
+    aside = WORK / f"{source_id}-new" / source_id
+    shutil.rmtree(aside.parent, ignore_errors=True)
+    aside.mkdir(parents=True)
+    try:
+        counts = export_part(work_db, aside, "00000")
+    finally:
+        shutil.rmtree(out / "_quality", ignore_errors=True)
+        if (aside / "_quality").exists():
+            shutil.copytree(aside / "_quality", out / "_quality")
+    # Unfinished while the files change places: a stop here must not pass for a whole build.
+    (out / "_counts.json").unlink(missing_ok=True)
     for old in out.glob("*/*.parquet"):
         old.unlink()
-    counts = export_part(work_db, out, "00000")
+    for new in sorted(aside.glob("*/*.parquet")):
+        (out / new.parent.name).mkdir(exist_ok=True)
+        shutil.move(new, out / new.parent.name / new.name)
+    shutil.rmtree(aside.parent, ignore_errors=True)
     work_db.unlink(missing_ok=True)
     Path(str(work_db) + ".wal").unlink(missing_ok=True)
     (out / "_counts.json").write_text(json.dumps(counts, indent=2, sort_keys=True))
@@ -334,7 +476,8 @@ def replan(source_id: str, lake: Path | None = None) -> tuple[int, int]:
     """Re-cut the unfinished partitions of a source that is part-way built, keeping every
     finished part. Finished parts are renumbered to the front of the new plan (Parquet files
     and markers renamed to match); each unfinished partition is replaced by the adapter's
-    split_partition() pieces. Returns (kept, new partitions)."""
+    split_partition() pieces. Returns (kept, new partitions). Refuses when a finished part's
+    Parquet is not on this machine: storage would keep it under the number a new part takes."""
     from equity.adapters.registry import by_source_id
 
     out = (lake or LAKE) / source_id
@@ -344,6 +487,16 @@ def replan(source_id: str, lake: Path | None = None) -> tuple[int, int]:
     adapter = by_source_id(source_id)()
     split = getattr(adapter, "split_partition", None)
     kept = [i for i in range(len(plan)) if i in done]
+    absent = [
+        f"{i:05d}" for i in kept
+        for t, n in json.loads((done_dir / f"{i:05d}.json").read_text()).get("counts", {}).items()
+        if n and not _part_files(out / t, f"{i:05d}")
+    ]  # fmt: skip
+    if absent:
+        raise RuntimeError(
+            f"{source_id}: finished parts {sorted(set(absent))[:3]} are not on this machine, and "
+            f"renumbering them would lose them; run `equity.lake_sync pull-parts {source_id}` first"
+        )
     # Windows from an earlier replan are folded back into their county first, so replanning
     # again re-cuts them instead of keeping the old cut.
     todo: list[dict[str, str]] = []
@@ -411,12 +564,63 @@ def _host(source_id: str) -> str:
 
 def host_groups(lake: Path = LAKE) -> list[dict[str, str]]:
     """Unfinished sources grouped by the host they load from, in priority order: one group
-    per parallel loader, so each host still sees one build at a time."""
+    per parallel loader, so each host still sees one build at a time. The hosted recorders
+    (hosted_recorders) are slow sites that need little of a machine, so they share a few jobs."""
+    recorders = hosted_recorders()
     groups: dict[str, list[str]] = defaultdict(list)
-    for sid in plan(parcel_sources()):
-        if not (lake / sid / "_counts.json").exists():
+    for sid in plan([*parcel_sources(), *sorted(recorders.sources)]):
+        if (lake / sid / "_counts.json").exists() or (lake / sid / STOPPED).exists():
+            continue
+        if sid not in groups[_host(sid)]:
             groups[_host(sid)].append(sid)
-    return [{"host": h, "sources": " ".join(s)} for h, s in groups.items()]
+    out, packed = [], []
+    for host, sids in groups.items():
+        if sids and recorders.sources.issuperset(sids):
+            packed.append(sids)
+        elif sids:
+            out.append({"host": host, "sources": " ".join(sids), "parallel": "1",
+                        "push_every": "600"})  # fmt: skip
+    for n in range(min(recorders.jobs, len(packed))):
+        sids = [s for host_sids in packed[n :: recorders.jobs] for s in host_sids]
+        out.append({"host": f"recorders {n + 1}", "sources": " ".join(sids),
+                    "parallel": str(recorders.parallel),
+                    "push_every": str(recorders.push_every_s)})  # fmt: skip
+    return out
+
+
+@dataclass(frozen=True)
+class HostedRecorders:
+    sources: frozenset[str]
+    jobs: int
+    parallel: int
+    push_every_s: int
+
+
+def hosted_recorders() -> HostedRecorders:
+    """The recorder and docket backfills the hosted loader builds (config/hosted_recorders.yaml)."""
+    cfg = yaml.safe_load((CONFIG_DIR / "hosted_recorders.yaml").read_text())
+    return HostedRecorders(frozenset(cfg["sources"]), cfg["jobs"], cfg["parallel"],
+                           cfg["push_every_s"])  # fmt: skip
+
+
+_REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
+
+
+def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
+    """Mark a hosted recorder stopped when its site refused us (a CAPTCHA, a challenge, a login,
+    HTTP 401 or 403), so no later run tries it again until the owner says so. A site that is down
+    or a robots.txt that forbids the page leaves no mark: the first is worth retrying, and the
+    second is checked before any page is read."""
+    from equity.adapters.recorder_platform import ChallengeError
+
+    if source_id not in hosted_recorders().sources:
+        return
+    if not (isinstance(error, ChallengeError) or _REFUSED.search(str(error))):
+        return
+    note = {"at": system_clock().isoformat(), "error": type(error).__name__,
+            "message": str(error)[:300]}  # fmt: skip
+    (lake / source_id / STOPPED).write_text(json.dumps(note, sort_keys=True))
+    print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
 def plan(source_ids: list[str]) -> list[str]:
@@ -507,7 +711,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     when free disk drops below min_free_gb."""
     queue = plan(only or parcel_sources())
     queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()
-             and not (LAKE / s / START_FAILED).exists()]  # fmt: skip
+             and not (LAKE / s / START_FAILED).exists()
+             and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
     busy_hosts: set[str] = set()
     hosts = {s: _host(s) for s in queue}
@@ -568,7 +773,11 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
-        print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+        try:
+            print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+        except Exception as e:
+            note_refusal(args.source_id, e, LAKE)
+            raise
     elif args.cmd == "run":
         run_all(args.max_parallel, args.min_free_gb, args.only)
     elif args.cmd == "plan":

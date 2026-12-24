@@ -1,0 +1,30 @@
+source_id: nc.onslow.last_sale
+state: NC
+county_fips: "37133"
+# Onslow County NC (Jacksonville) latest sale of each parcel (the county's map server,
+# TemplateSite/OperationalLayersAlt layer 11; 97,013 rows on 2026-12-23, 96,940 with a sale date
+# and 61,723 with a price), with the deed book and page and the county's sale code ('00-Qualified
+# Sale', '25-Unqualified', '32-Foreclosure/Short Sale').
+# SALEDATE is '31-MAY-07' text. The layer names the current owner (or a later one), not the
+# parties to the sale: no parties. A sale of several parcels (01-2+ parcels Included) prints the
+# whole price on each parcel's row. ALTID (map-parcel, '1307-6.1') is nc.statewide.parcels parno.
+api: arcgis
+layer_url: https://gismaps.onslowcountync.gov/arcgis/rest/services/TemplateSite/OperationalLayersAlt/MapServer/11
+order_by: [OBJECTID]
+select: [OBJECTID, PARID, ALTID, SALEDATE, SALEPRICE, SALECODE, SALEBOOK, SALEPAGE]
+where: "ALTID IS NOT NULL AND SALEDATE IS NOT NULL"
+date_field: SALEDATE
+date_format: {SALEDATE: dd-mon-yy}
+single_partition: true
+uid: [ALTID, SALEDATE, SALEBOOK, SALEPAGE]
+doc_type: DEED
+doc_type_raw: {field: SALECODE}
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ALTID, county_fips: "37133", evidence: [SALEBOOK, SALEPAGE]}   # = nc.statewide.parcels parno
+terms:
+  url: https://gismaps.onslowcountync.gov/arcgis/rest/services/TemplateSite/OperationalLayersAlt/MapServer
+  summary: "Onslow County NC public ArcGIS Server map service, free, no login, token or fee; description, copyrightText and use constraints empty. gismaps.onslowcountync.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

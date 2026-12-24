@@ -1,0 +1,668 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 51,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2D84C9",
+      "TESTOWNER 0E3958"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4F537A",
+      "TESTOWNER E6D122"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:14 PM"
+     ]
+    }
+   },
+   "desc": "Deed of Trust (Public)",
+   "docid": "DOC2891S84",
+   "number": "1049176",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4F537A",
+      "TESTOWNER E6D122"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8A8F4E"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:14 PM"
+     ]
+    }
+   },
+   "desc": "Deed (Public)",
+   "docid": "DOC2891S82",
+   "number": "1049174",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C030C7"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:37 PM"
+     ]
+    }
+   },
+   "desc": "Homestead (Public)",
+   "docid": "DOC2891S80",
+   "number": "1049172",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1F82C2 LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:35 PM"
+     ]
+    }
+   },
+   "desc": "Conversion of Mobile Home (Public)",
+   "docid": "DOC2891S79",
+   "number": "1049171",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 2,
+     "values": [
+      "000-000-00",
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 197D39"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 803D09",
+      "TESTOWNER 8A1A05 LLC",
+      "TESTOWNER 5D5E5D LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:15 PM"
+     ]
+    }
+   },
+   "desc": "Relinquish Water Rights (Public)",
+   "docid": "DOC2891S76",
+   "number": "1049168",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C413E8"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 482D00"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:12 PM"
+     ]
+    }
+   },
+   "desc": "Release of Lien (Public)",
+   "docid": "DOC2891S74",
+   "number": "1049166",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Release of Lien (Public)",
+     "number": "1051957",
+     "recorded": "06/05/2025"
+    },
+    {
+     "book_page": "",
+     "desc": "Release of Lien (Public)",
+     "number": "1049116",
+     "recorded": "05/30/2025"
+    },
+    {
+     "book_page": "",
+     "desc": "Judgment (Public)",
+     "number": "1014280",
+     "recorded": "09/14/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C28FDE"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 741A0F",
+      "TESTOWNER CF2EBC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:38 PM"
+     ]
+    }
+   },
+   "desc": "Affidavit Terminating (Public)",
+   "docid": "DOC2891S67",
+   "number": "1049164",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 6,
+     "values": [
+      "TESTOWNER D016C8 LLC",
+      "TESTOWNER C06586",
+      "TESTOWNER 990C06",
+      "TESTOWNER 6E4F50",
+      "TESTOWNER 1B98D8"
+     ]
+    },
+    "Grantor": {
+     "count": 6,
+     "values": [
+      "TESTOWNER C06586",
+      "TESTOWNER D016C8 LLC",
+      "TESTOWNER 990C06",
+      "TESTOWNER 23FD56",
+      "TESTOWNER 1B98D8"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:30 PM"
+     ]
+    }
+   },
+   "desc": "Substitution of Trustee and Full Reconveyance (Public)",
+   "docid": "DOC2891S65",
+   "number": "1049163",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Deed of Trust (Public)",
+     "number": "1035319",
+     "recorded": "09/06/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FDEE98"
+     ]
+    },
+    "Grantor": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:51 PM"
+     ]
+    }
+   },
+   "desc": "Reconveyance (Public)",
+   "docid": "DOC2891S43",
+   "number": "1049152",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0604AB"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER BB761C",
+      "TESTOWNER 0604AB",
+      "TESTOWNER FDEE98"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:51 PM"
+     ]
+    }
+   },
+   "desc": "Substitution of Trustee (Public)",
+   "docid": "DOC2891S42",
+   "number": "1049151",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Deed of Trust (Public)",
+     "number": "454487",
+     "recorded": "10/07/1998"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3A7D0A"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E9E098"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:03 PM"
+     ]
+    }
+   },
+   "desc": "Deed to Government (Public)",
+   "docid": "DOC2891S36",
+   "number": "1049148",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 26BE17"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D9F2F7"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:29 AM"
+     ]
+    }
+   },
+   "desc": "Oath (Public)",
+   "docid": "DOC2891S32",
+   "number": "1049144",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5554A2"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AA9554"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:12 AM"
+     ]
+    }
+   },
+   "desc": "Amended Certificate of Location (Public)",
+   "docid": "DOC2891S23",
+   "number": "1049140",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5447A7"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7468DA"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:10 AM"
+     ]
+    }
+   },
+   "desc": "Order (Public)",
+   "docid": "DOC2891S20",
+   "number": "1049137",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 98437D",
+      "TESTOWNER F11872"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D0CB18 LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:52 AM"
+     ]
+    }
+   },
+   "desc": "Water Rights Deed (Public)",
+   "docid": "DOC2891S25",
+   "number": "1049136",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 6,
+     "values": [
+      "TESTOWNER DFF79A",
+      "TESTOWNER 03A450",
+      "TESTOWNER 07788C",
+      "TESTOWNER 6EFD4C",
+      "TESTOWNER C085BE"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3105B4"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:29 AM"
+     ]
+    }
+   },
+   "desc": "Judgment (Public)",
+   "docid": "DOC2891S18",
+   "number": "1049133",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 67C772 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 47480C LLC",
+      "TESTOWNER 14A3B9",
+      "TESTOWNER 566D11"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:46 AM"
+     ]
+    }
+   },
+   "desc": "Termination of Lease (Public)",
+   "docid": "DOC2891S13",
+   "number": "1049130",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "APN": {
+     "count": 1,
+     "values": [
+      "000-000-00"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER AE42AC",
+      "TESTOWNER B65493"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FA9887"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:00 AM"
+     ]
+    }
+   },
+   "desc": "Request for Notice (Public)",
+   "docid": "DOC2891S10",
+   "number": "1049129",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH2633S1",
+ "total": 51
+}

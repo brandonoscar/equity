@@ -1,0 +1,241 @@
+{
+ "cases": [
+  {
+   "case_id": "9000001",
+   "court": "JP1",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "03/19/2025",
+     "label": "Order of Nonsuit"
+    }
+   ],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "1JC-TEST-0001",
+   "parties": [
+    {
+     "name": "TESTOWNER 17488E",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER 932538",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Dismissed",
+   "type": "Evictions"
+  },
+  {
+   "case_id": "9000002",
+   "court": "JP1",
+   "dispositions": [
+    {
+     "amount": null,
+     "awarded_against": [],
+     "awarded_to": [],
+     "date": "03/11/2025",
+     "label": "Order of Nonsuit"
+    }
+   ],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "1JC-TEST-0002",
+   "parties": [
+    {
+     "name": "TESTOWNER B8A7DB",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER 660CD8",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER 932538",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Dismissed",
+   "type": "Evictions"
+  },
+  {
+   "case_id": "9000003",
+   "court": "JP4",
+   "dispositions": [
+    {
+     "amount": "3,823.42",
+     "awarded_against": [
+      "TESTOWNER 092831"
+     ],
+     "awarded_to": [
+      "TESTOWNER A75465 LLC"
+     ],
+     "date": "09/18/2026",
+     "label": "Default Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "4DC-TEST-0003",
+   "parties": [
+    {
+     "name": "TESTOWNER D6D0A5",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER A75465 LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Debt Claim"
+  },
+  {
+   "case_id": "9000004",
+   "court": "JP3",
+   "dispositions": [
+    {
+     "amount": "4,548.01",
+     "awarded_against": [
+      "TESTOWNER 5CC886"
+     ],
+     "awarded_to": [
+      "TESTOWNER BCBC33 LLC"
+     ],
+     "date": "05/13/2025",
+     "label": "Default Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "3DC-TEST-0004",
+   "parties": [
+    {
+     "name": "TESTOWNER F1C8B2",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER BCBC33 LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Debt Claim"
+  },
+  {
+   "case_id": "9000005",
+   "court": "JP3",
+   "dispositions": [],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "3DC-TEST-0005",
+   "parties": [
+    {
+     "name": "TESTOWNER BC7525",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER F88FF3 LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Filed",
+   "type": "Debt Claim"
+  },
+  {
+   "case_id": "9000006",
+   "court": "JP2",
+   "dispositions": [
+    {
+     "amount": "11,671.86",
+     "awarded_against": [
+      "TESTOWNER DBEEF5"
+     ],
+     "awarded_to": [
+      "TESTOWNER C917DD LLC"
+     ],
+     "date": "10/13/2025",
+     "label": "Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "2DC-TEST-0006",
+   "parties": [
+    {
+     "name": "TESTOWNER 92214A",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER C917DD LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Debt Claim"
+  },
+  {
+   "case_id": "9000007",
+   "court": "JP2",
+   "dispositions": [
+    {
+     "amount": "1,053.25",
+     "awarded_against": [
+      "TESTOWNER 18E04C"
+     ],
+     "awarded_to": [
+      "TESTOWNER A3192E LLC"
+     ],
+     "date": "08/22/2025",
+     "label": "Default Judgment"
+    }
+   ],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "2DC-TEST-0007",
+   "parties": [
+    {
+     "name": "TESTOWNER 57FB08",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER A3192E LLC",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Disposed",
+   "type": "Debt Claim"
+  },
+  {
+   "case_id": "9000008",
+   "court": "JP4",
+   "dispositions": [],
+   "events": [],
+   "filed": "03/04/2025",
+   "number": "4DC-TEST-0008",
+   "parties": [
+    {
+     "name": "TESTOWNER E7346B",
+     "role": "Defendant"
+    },
+    {
+     "name": "TESTOWNER B44F99",
+     "role": "Plaintiff"
+    }
+   ],
+   "status": "Citation Issued",
+   "type": "Debt Claim"
+  }
+ ],
+ "day": "2025-03-04",
+ "kept": 8,
+ "listed": {
+  "JP1": 20,
+  "JP2": 14,
+  "JP3": 6,
+  "JP4": 17
+ },
+ "skipped_types": {}
+}

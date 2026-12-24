@@ -1,0 +1,122 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 666BF0",
+    "TESTOWNER A600A9",
+    "TESTOWNER 82E79C"
+   ],
+   "grantors": [
+    "TESTOWNER DD2CA0",
+    "TESTOWNER 60F26D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00833740",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "UNIFORM COMMERCIAL CODE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0FA476"
+   ],
+   "grantors": [
+    "TESTOWNER A58C11"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00833741",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 70B286"
+   ],
+   "grantors": [
+    "TESTOWNER 2BFD8C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00833742",
+   "page": null,
+   "refs": [
+    "00704941"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION/RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 18A166"
+   ],
+   "grantors": [
+    "TESTOWNER 854988",
+    "TESTOWNER 7C8DCF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00833744",
+   "page": null,
+   "refs": [
+    "00820127"
+   ]
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 769745"
+   ],
+   "grantors": [
+    "TESTOWNER E9FF56 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00833747",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CORPORATE WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0B7D2C",
+    "TESTOWNER 9974CA"
+   ],
+   "grantors": [
+    "TESTOWNER 1D2B47 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00833748",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 10,
+ "total": 60,
+ "unit": "documents"
+}

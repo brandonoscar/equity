@@ -50,10 +50,10 @@ codes:
   "AGMT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AGMTP": {name: "AGREEMENT W/PRIOR LIENHOLDER", doc_type: OTHER, grantors: other, grantees: other}
   "AM": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMCL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMCL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "AMCP": {name: "AMENDED CERTIFICATE PROCEED", doc_type: OTHER, grantors: other, grantees: other}
   "AMDOD": {name: "AMENDED DEED OF DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMFS": {name: "AMENDED UCC FINANCE STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMNLP": {name: "AMENDED NOTICE OF LIS PENDENS", doc_type: OTHER, grantors: other, grantees: other}
   "AMNTRS": {name: "AMENDED NOTICE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
@@ -61,7 +61,7 @@ codes:
   "AMQCD": {name: "AMENDED QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
   "APPRBC": {name: "APPLICATION REMOV BRIDGE/CROSS", doc_type: OTHER, grantors: other, grantees: other}
   "APPTCL": {name: "APPLICATION TO CLOSE LATERAL", doc_type: OTHER, grantors: other, grantees: other}
-  "APTTR": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APTTR": {name: "APPOINTMENT OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "ARTINC": {name: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
   "ARTOAM": {name: "ARTICLES OF AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ARTOM": {name: "ARTICLES OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
@@ -94,8 +94,8 @@ codes:
   "COCP": {name: "CORRECTIVE CERTIFICATE/PROCEED", doc_type: OTHER, grantors: other, grantees: other}
   "COCWD": {name: "CORRECTIVE CORP WARRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CODOD": {name: "CORRECTIVE DEED OF DISTRIB", doc_type: OTHER, grantors: other, grantees: other}
-  "CODOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
-  "CODOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CODOR": {name: "CORRECTIVE DEED OF RECONVEY", doc_type: RELEASE, grantors: other, grantees: other}
+  "CODOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COEAS": {name: "CORRECTIVE GRANT OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "COGROW": {name: "CORRECTIVE RIGHT OF WAY,GRANT", doc_type: OTHER, grantors: other, grantees: other}
   "COJTD": {name: "CORRECTIVE JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -120,7 +120,7 @@ codes:
   "COSOT": {name: "CORRECTIVE SUBST OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "COSURV": {name: "CORRECTIVE SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "COSWD": {name: "CORRECTIVE SURVIVOR WAR DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "COTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "COTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COTERM": {name: "CORRECTIVE TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "COTODD": {name: "CORRECTIVE TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "COTRD": {name: "COTRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -168,7 +168,7 @@ codes:
   "JEO": {name: "JOURNAL ENTRY AND ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "JTD": {name: "JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LEA": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LICE": {name: "LICENSE/OIL & GAS", doc_type: OTHER, grantors: other, grantees: other}
   "LPOA": {name: "LIMITED POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "LSA": {name: "LOT SPLIT AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
@@ -217,7 +217,7 @@ codes:
   "PRTNOC": {name: "PARTIAL REL NOTICE/COMMENCE", doc_type: OTHER, grantors: other, grantees: other}
   "PRTNOD": {name: "PARTIAL RELS NOTICE DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "PRTRLS": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
-  "PRTSJ": {name: "PARTIAL SATISFACTION/JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PRTSJ": {name: "PARTIAL SATISFACTION/JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PRTSNT": {name: "PARTIAL RELEASE CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "PRTUFS": {name: "PARTIAL RELEASE UCC FIN STMT", doc_type: OTHER, grantors: other, grantees: other}
   "PRTWR": {name: "PARTIAL RELEASE WAIVER", doc_type: OTHER, grantors: other, grantees: other}
@@ -256,7 +256,7 @@ codes:
   "RTAGMT": {name: "RETENTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SASL": {name: "SECOND AMENDMENT SITE LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

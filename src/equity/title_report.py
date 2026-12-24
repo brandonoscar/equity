@@ -55,7 +55,15 @@ import duckdb
 
 from equity import chain_of_title, docket_events, opportunities
 from equity.forensic import AS_OF_RULE, _judgments, _same_name, priority_stack
-from equity.search import _doc_table, _in, _rows, names_by_party, owners_as_of, show_parcel
+from equity.search import (
+    _doc_table,
+    _in,
+    _rows,
+    case_links,
+    names_by_party,
+    owners_as_of,
+    show_parcel,
+)
 from equity.search_index import DEFAULT_DB, connect
 
 OUT = Path("data/derived/title_reports")
@@ -137,9 +145,10 @@ NOT_LOADED = (
     "garnishment rows (lake judgment_event) are not in the search index: garnishment answers "
     "are read only from the docket entries of courts with a docket_events table "
     "(config/courts_state/)",
-    "the lis pendens to court case links (lake instrument_case) are not in the search index: "
-    "a lis pendens is not tied to its case here, and a court case is tied to the parcel only "
-    "by a holder's exact name in the parcel's state (a lead, not identity)",
+    "a recorded document is tied to its court case only where its recorder's index prints the "
+    "case number (instrument_case, for the recorders config/case_links.yaml lists) or the "
+    "court names it as its judgment's lien instrument; any other court case is tied to the "
+    "parcel only by a holder's exact name in the parcel's state (a lead, not identity)",
 )
 
 
@@ -287,6 +296,10 @@ def report(
     # each encumbrance carries vesting_at_recording: who the deed chain vests the parcel in
     # on its recording date (equity.forensic.priority_stack)
     stack = priority_stack(con, uid, as_of=as_of)
+    links = case_links(con, [(e["source_id"], e["instrument_uid"])
+                             for e in stack.get("encumbrances", [])])  # fmt: skip
+    for e in stack.get("encumbrances", []):
+        e["linked_cases"] = links.get((e["source_id"], e["instrument_uid"]), [])
     tax = [t for r in records for t in r.get("tax_delinquency", [])
            if as_of is None or (t.get("observed_on") or date.max) <= as_of]  # fmt: skip
     gaps = []
@@ -441,6 +454,14 @@ def markdown(r: dict[str, Any]) -> str:
         lines.append(f"| {e['recorded_on']} | `{e['source_id']}:{e['instrument_uid']}` | "
                      f"{kind} | {_money(e.get('amount'))} | {release} | {assigned} | "
                      f"{held} |")  # fmt: skip
+    linked = [(e, c) for e in r["encumbrances"] for c in e.get("linked_cases") or []]
+    if linked:
+        lines += ["", "Court cases tied to these documents (by the case number the index "
+                  "prints, or named by the court as its lien instrument):", ""]  # fmt: skip
+        lines += [f"- `{e['source_id']}:{e['instrument_uid']}`: case `{c['case_ref']}` "
+                  f"{c.get('case_number') or ''} ({c['link']}, `{c['link_ref']}`)"
+                  + "".join(_court_land_text(f) for f in c.get("court_land") or [])
+                  for e, c in linked]  # fmt: skip
     on = r.get("stack_on_as_of")
     if on:
         m = on["mortgages_open"]
@@ -464,6 +485,23 @@ def markdown(r: dict[str, Any]) -> str:
         lines += _as_of_sections(r)
     lines += ["", "## Gaps", ""] + [f"- {g}" for g in r["gaps"]]
     return "\n".join(lines) + "\n"
+
+
+def _court_land_text(f: dict[str, Any]) -> str:
+    """'; judgment X satisfied in court 2025-01-10, recorded 2025-02-01; renewed in court
+    2025-05-01, recorded none loaded' for one court_land entry (search.court_land_facts)."""
+    out = f"; judgment `{f['judgment_ref']}`"
+    sat, ren = f.get("satisfaction"), f.get("renewals")
+    if sat:
+        out += (f" satisfied in court {sat.get('court_satisfied_on') or 'none loaded'}, "
+                f"recorded {sat.get('land_satisfied_on') or 'none loaded'}")  # fmt: skip
+    if ren:
+        out += (
+            f"{',' if sat else ''} renewed in court "
+            f"{', '.join(ren.get('court_renewal_dates') or []) or 'none loaded'}, "
+            f"recorded {', '.join(ren.get('land_renewal_dates') or []) or 'none loaded'}"
+        )
+    return out
 
 
 def _release(e: dict[str, Any], r: dict[str, Any]) -> str:

@@ -1,0 +1,36 @@
+source_id: co.saguache.property_sales
+state: CO
+county_fips: "08109"
+# Saguache County CO "ParcelSalesView" (the San Luis Valley GIS account slvgis that also
+# published the county's 2026 tax lien sale list; 3,591 rows on 2026-12-23, updated 2026-12):
+# every deed since 2022-01-01, one row per parcel it conveys: 2,821 reception numbers, with sale
+# date, price (2,206 rows above 0), deed code, grantor and grantee.
+# CAUTION: the layer does not name its county. Its extent is Saguache County's and 2,896 of its
+# 2,915 parcels are co.statewide.parcels ids of county 109.
+# Rows of one reception number and date are one DEED; 20 reception numbers carry two dates (a
+# mistyped number), so the date is part of the key.
+# TODO(Brandon): the deed codes have no published list; every code (WD, SWD, QC, QCD, TD, PR,
+# BSLD, ...) is a DEED.
+api: arcgis
+layer_url: https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/ParcelSalesView/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, Parcel, Account, Sale_Date, Sale_Price, Sale_Codes, Reception, Deed, Grantor,
+         Grantee]
+date_field: Sale_Date
+date_is_text: true
+single_partition: true
+uid: [Reception, Sale_Date]
+doc_type: DEED
+doc_type_raw: {field: Deed}
+consideration: Sale_Price
+parties:
+  - role: grantor
+    name: Grantor
+  - role: grantee
+    name: Grantee
+parcel: {kind: pin, field: Parcel, county_fips: "08109"}   # = co.statewide parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=223d6db832e04876b0e9cca6c0cdfdec
+  summary: "San Luis Valley GIS (owner slvgis) public ArcGIS Online item 'ParcelSalesView', shared with everyone, query allowed, free, no login; no licenseInfo or description on the item, and the owning organisation is not public. Lower trust: confirm against the Saguache County Assessor."
+  checked_on: 2026-12-23
+  cost_model: free
