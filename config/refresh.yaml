@@ -607,6 +607,7 @@ publisher_updates:
   id.bonneville.recorder_index: null
   nv.nye.recorder_index: null
   tx.lavaca.recorder_index: null
+  tx.wichita.recorder_index: null
   ca.humboldt.recorder_index: null
   ca.inyo.recorder_index: null
   ca.calaveras.recorder_index: null
