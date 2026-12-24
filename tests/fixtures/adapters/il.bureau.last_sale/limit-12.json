@@ -1,0 +1,90 @@
+{
+ "layer": "https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer/29",
+ "rows": [
+  {
+   "Date_Sold": "2023-03-10",
+   "Document_Number": "DOC 23-0795",
+   "OBJECTID": 1,
+   "PIN": "1419356009",
+   "Sale_Price": 60000
+  },
+  {
+   "Date_Sold": "2008-10-23",
+   "Document_Number": "B1375 P 344 D08-5779",
+   "OBJECTID": 2,
+   "PIN": "1616128015",
+   "Sale_Price": 89900
+  },
+  {
+   "Date_Sold": "2013-03-14",
+   "Document_Number": "DOC 13-1598",
+   "OBJECTID": 3,
+   "PIN": "0306300008",
+   "Sale_Price": 112000
+  },
+  {
+   "Date_Sold": "2014-06-20",
+   "Document_Number": "DOC 14-2270",
+   "OBJECTID": 4,
+   "PIN": "1834435006",
+   "Sale_Price": 43400
+  },
+  {
+   "Date_Sold": "2024-03-11",
+   "Document_Number": "24-0851",
+   "OBJECTID": 5,
+   "PIN": "1419356008",
+   "Sale_Price": 27500
+  },
+  {
+   "Date_Sold": "2019-11-20",
+   "Document_Number": "DOC 19-4482",
+   "OBJECTID": 6,
+   "PIN": "1616405009",
+   "Sale_Price": 15000
+  },
+  {
+   "Date_Sold": "2008-10-31",
+   "Document_Number": "B1376 P458 D08-5930",
+   "OBJECTID": 7,
+   "PIN": "1616126005",
+   "Sale_Price": 35500
+  },
+  {
+   "Date_Sold": null,
+   "Document_Number": null,
+   "OBJECTID": 8,
+   "PIN": "1826301007",
+   "Sale_Price": 0
+  },
+  {
+   "Date_Sold": null,
+   "Document_Number": null,
+   "OBJECTID": 9,
+   "PIN": "1636300041",
+   "Sale_Price": 0
+  },
+  {
+   "Date_Sold": "2011-07-15",
+   "Document_Number": "B1515 P 218 D 11-2889",
+   "OBJECTID": 10,
+   "PIN": "1419356007",
+   "Sale_Price": 13500
+  },
+  {
+   "Date_Sold": "2019-04-02",
+   "Document_Number": "DOC 19-1088",
+   "OBJECTID": 11,
+   "PIN": "1616329010",
+   "Sale_Price": 110000
+  },
+  {
+   "Date_Sold": "2024-01-31",
+   "Document_Number": "24-0295",
+   "OBJECTID": 12,
+   "PIN": "1617201017",
+   "Sale_Price": 0
+  }
+ ],
+ "where": "1=1"
+}

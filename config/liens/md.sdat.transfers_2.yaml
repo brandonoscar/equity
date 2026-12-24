@@ -8,7 +8,7 @@ state: MD
 portal: https://opendata.maryland.gov
 dataset: ed4q-f8tm
 order_by: [account_id_mdp_field_acctid]
-select: [account_id_mdp_field_acctid, county_name_mdp_field_cntyname, sales_segment_2_grantor_name_sdat_field_100, sales_segment_2_transfer_number_sdat_field_99, sales_segment_2_how_conveyed_ind_sdat_field_107, sales_segment_2_transfer_date_yyyy_mm_dd_sdat_field_109, sales_segment_2_consideration_sdat_field_110, sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80]
+select: [account_id_mdp_field_acctid, county_name_mdp_field_cntyname, sales_segment_2_grantor_name_sdat_field_100, sales_segment_2_transfer_number_sdat_field_99, sales_segment_2_how_conveyed_ind_sdat_field_107, sales_segment_2_transfer_date_yyyy_mm_dd_sdat_field_109, sales_segment_2_consideration_sdat_field_110, sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80, sales_segment_2_mortgage_sdat_field_112]
 where: "sales_segment_2_transfer_date_yyyy_mm_dd_sdat_field_109 > '1900' AND sales_segment_2_transfer_date_yyyy_mm_dd_sdat_field_109 <> '0000.00.00'"
 date_field: sales_segment_2_transfer_date_yyyy_mm_dd_sdat_field_109
 partition: year
@@ -17,6 +17,11 @@ uid: [account_id_mdp_field_acctid, sales_segment_2_transfer_date_yyyy_mm_dd_sdat
 doc_type: DEED
 doc_type_raw: {field: sales_segment_2_how_conveyed_ind_sdat_field_107}
 consideration: sales_segment_2_consideration_sdat_field_110
+# The mortgage SDAT lists with the transfer (V0062): a fact of the sale, not a recorded mortgage.
+# 0 is SDAT's blank (about nine accounts in ten), so it writes no row.
+facts:
+  sale_mortgage: {field: sales_segment_2_mortgage_sdat_field_112, omit: [0]}
+adapter_version: "2"
 county_name_field: county_name_mdp_field_cntyname
 parties:
   - role: grantor

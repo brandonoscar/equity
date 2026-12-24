@@ -1,0 +1,114 @@
+{
+ "layer": "https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/0",
+ "rows": [
+  {
+   "Grantor1": "TESTOWNER 12A358",
+   "MapLink": "6-A-7",
+   "OBJECTID": 3643785,
+   "RPC": "600600                    ",
+   "Sale1Amt": "400000    ",
+   "Sale1D": "07/10/2026",
+   "document": "260006401      "
+  },
+  {
+   "Grantor1": "TESTOWNER FBD85A",
+   "MapLink": "6-A-26A",
+   "OBJECTID": 3643786,
+   "RPC": "602400                    ",
+   "Sale1Amt": "22000     ",
+   "Sale1D": "09/04/2009",
+   "document": "090010908      "
+  },
+  {
+   "Grantor1": "TESTOWNER 64A97C",
+   "MapLink": "10-A-8",
+   "OBJECTID": 3643789,
+   "RPC": "1000500                   ",
+   "Sale1Amt": "0         ",
+   "Sale1D": "03/03/1994",
+   "document": "               "
+  },
+  {
+   "Grantor1": "TESTOWNER 64A97C",
+   "MapLink": "10-A-9",
+   "OBJECTID": 3643790,
+   "RPC": "1000500                   ",
+   "Sale1Amt": "0         ",
+   "Sale1D": "03/03/1994",
+   "document": "               "
+  },
+  {
+   "Grantor1": "TESTOWNER A369CD",
+   "MapLink": "15-A-119B",
+   "OBJECTID": 3643791,
+   "RPC": "1514601                   ",
+   "Sale1Amt": "190000    ",
+   "Sale1D": "06/24/1996",
+   "document": "960006429      "
+  },
+  {
+   "Grantor1": "TESTOWNER 855A81",
+   "MapLink": "17A2-1-E",
+   "OBJECTID": 3643793,
+   "RPC": "1707500                   ",
+   "Sale1Amt": "50900     ",
+   "Sale1D": "06/21/1999",
+   "document": "990008830      "
+  },
+  {
+   "Grantor1": "TESTOWNER 080DA8",
+   "MapLink": "17A3-1-D-2",
+   "OBJECTID": 3643797,
+   "RPC": "1715400                   ",
+   "Sale1Amt": "0         ",
+   "Sale1D": "10/07/2009",
+   "document": "WF09000037     "
+  },
+  {
+   "Grantor1": "TESTOWNER BD6689",
+   "MapLink": "9-A-15",
+   "OBJECTID": 3643798,
+   "RPC": "902600                    ",
+   "Sale1Amt": "112500    ",
+   "Sale1D": "06/14/2017",
+   "document": "170005443      "
+  },
+  {
+   "Grantor1": "TESTOWNER 454C32",
+   "MapLink": "10-A-56",
+   "OBJECTID": 3643799,
+   "RPC": "1005600                   ",
+   "Sale1Amt": "339900    ",
+   "Sale1D": "10/02/2025",
+   "document": "250008534      "
+  },
+  {
+   "Grantor1": "TESTOWNER D10570",
+   "MapLink": "9-A-17",
+   "OBJECTID": 3643800,
+   "RPC": "902800                    ",
+   "Sale1Amt": "0         ",
+   "Sale1D": "07/18/2008",
+   "document": "080009604      "
+  },
+  {
+   "Grantor1": "TESTOWNER 1B3CDE",
+   "MapLink": "6-A-39",
+   "OBJECTID": 3643801,
+   "RPC": "604100                    ",
+   "Sale1Amt": "18000     ",
+   "Sale1D": "01/13/1999",
+   "document": "990000498      "
+  },
+  {
+   "Grantor1": "TESTOWNER 445D29",
+   "MapLink": "6-A-37A",
+   "OBJECTID": 3643802,
+   "RPC": "603900                    ",
+   "Sale1Amt": "0         ",
+   "Sale1D": "04/02/2020",
+   "document": "200003283      "
+  }
+ ],
+ "where": "(MapLink IS NOT NULL AND Sale1D LIKE '__/__/____' AND Sale1D NOT LIKE '01/01/%')"
+}

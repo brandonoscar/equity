@@ -1,0 +1,25 @@
+source_id: mo.webster.last_sale
+state: MO
+county_fips: "29225"
+# Webster County MO (Marshfield) Assessor parcel layer: the date the owner acquired each parcel with
+# the deed book and page (or year and document number) and the consideration where one is on file
+# (23,008 of 23,128 rows dated on 2026-12-23, 1,308 with a price).
+api: arcgis
+layer_url: https://webstergis.integritygis.com/Geocortex/Essentials/REST/sites/Webster_County_MO/map/mapservices/1/rest/services/x/MapServer/14
+order_by: [OBJECTID]
+select: [OBJECTID, PID, deed_bkpg, date_acquire, consider]
+date_field: date_acquire
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PID, date_acquire, deed_bkpg]
+doc_type: DEED
+doc_type_raw: Webster County MO latest sale
+consideration: consider
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PID, county_fips: "29225", evidence: [deed_bkpg]}   # = mo.webster.parcels parcel_id
+terms:
+  url: https://webstergis.integritygis.com/Geocortex/Essentials/REST/sites/Webster_County_MO/map/mapservices/1/rest/services/x/MapServer
+  summary: "Webster County MO Assessor's public web map (IntegrityGIS, Geocortex), guest access, free, no login, token or fee; no licence, copyright, redistribution or commercial-use text on the service or the site's viewer configuration. webstergis.integritygis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

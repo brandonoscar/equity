@@ -492,6 +492,19 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "variance_type",
         "lots_proposed",
         "units_proposed",
+        # V0062: the mortgage a sales file lists with the sale.
+        "sale_mortgage",
+        # V0063: how a state sale return says the purchase was paid for.
+        "financing_type",
+        "down_payment",
+    ),
+    # V0061: what a tax roll's bank / lender column holds (adapters/lender_listing.py).
+    ("parcel_lender_listing", "listing_kind"): (
+        "tax_service",
+        "lender_name",
+        "code",
+        "none_stated",
+        "other_name",
     ),
     # V0037: where a parcel's point came from (adapters/parcel_location.py).
     ("parcel_geometry", "location_method"): LOCATION_METHODS,

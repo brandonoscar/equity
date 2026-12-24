@@ -1,0 +1,138 @@
+{
+ "layer": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/SnyderOnlineParcels_July302025/FeatureServer/2",
+ "rows": [
+  {
+   "DeedBook": "1298",
+   "DeedPage": "180",
+   "OBJECTID": 145074,
+   "PIN": "01-05-002",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 7,
+   "SaleMo": 3,
+   "SaleYr": 22
+  },
+  {
+   "DeedBook": "1298",
+   "DeedPage": "180",
+   "OBJECTID": 145076,
+   "PIN": "01-05-003",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 7,
+   "SaleMo": 3,
+   "SaleYr": 22
+  },
+  {
+   "DeedBook": "1413",
+   "DeedPage": "184",
+   "OBJECTID": 145078,
+   "PIN": "01-05-004",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 20,
+   "SaleMo": 10,
+   "SaleYr": 25
+  },
+  {
+   "DeedBook": "1346",
+   "DeedPage": "612",
+   "OBJECTID": 145080,
+   "PIN": "01-05-005",
+   "SaleAmt": 37450,
+   "SaleCn": 20,
+   "SaleDa": 27,
+   "SaleMo": 7,
+   "SaleYr": 23
+  },
+  {
+   "DeedBook": "1402",
+   "DeedPage": "561",
+   "OBJECTID": 145082,
+   "PIN": "01-05-006",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 30,
+   "SaleMo": 6,
+   "SaleYr": 25
+  },
+  {
+   "DeedBook": "825",
+   "DeedPage": "310",
+   "OBJECTID": 145093,
+   "PIN": "01-01-002",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 23,
+   "SaleMo": 6,
+   "SaleYr": 9
+  },
+  {
+   "DeedBook": "825",
+   "DeedPage": "310",
+   "OBJECTID": 145094,
+   "PIN": "01-01-002",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 23,
+   "SaleMo": 6,
+   "SaleYr": 9
+  },
+  {
+   "DeedBook": "1313",
+   "DeedPage": "687",
+   "OBJECTID": 145095,
+   "PIN": "01-01-003",
+   "SaleAmt": 300000,
+   "SaleCn": 20,
+   "SaleDa": 15,
+   "SaleMo": 7,
+   "SaleYr": 22
+  },
+  {
+   "DeedBook": "1338",
+   "DeedPage": "133",
+   "OBJECTID": 145096,
+   "PIN": "01-01-004",
+   "SaleAmt": 530000,
+   "SaleCn": 20,
+   "SaleDa": 17,
+   "SaleMo": 4,
+   "SaleYr": 23
+  },
+  {
+   "DeedBook": "1342",
+   "DeedPage": "34",
+   "OBJECTID": 145097,
+   "PIN": "01-01-005",
+   "SaleAmt": 200000,
+   "SaleCn": 20,
+   "SaleDa": 7,
+   "SaleMo": 6,
+   "SaleYr": 23
+  },
+  {
+   "DeedBook": "789",
+   "DeedPage": "662",
+   "OBJECTID": 145098,
+   "PIN": "01-01-006",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 25,
+   "SaleMo": 7,
+   "SaleYr": 8
+  },
+  {
+   "DeedBook": "1254",
+   "DeedPage": "934",
+   "OBJECTID": 145099,
+   "PIN": "01-01-033",
+   "SaleAmt": 960000,
+   "SaleCn": 20,
+   "SaleDa": 30,
+   "SaleMo": 3,
+   "SaleYr": 21
+  }
+ ],
+ "where": "(SaleCn IN (19, 20))"
+}

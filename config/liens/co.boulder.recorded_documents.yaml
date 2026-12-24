@@ -1,0 +1,39 @@
+source_id: co.boulder.recorded_documents
+state: CO
+county_fips: "08013"
+# Boulder County CO: every recorded document the Assessor has tied to an account (the county's map
+# server, CamaView/PropSearch_SALES layer 1; 756,379 rows on 2026-12-23, 390,050 with a price,
+# 164,628 dated since 2016-12-11), with the Clerk and Recorder's reception number, the date, the
+# document type code and the price. The Assessor's data guide: the table 'includes deeds that are
+# not actually "sales" but rather any document that might affect the ownership or legal
+# description of a property'; a mobile home row before 2008 carries its title number instead.
+# The table names no parties.
+# DEED is read only for the codes whose meaning is plain (warranty WD/WJ, special warranty SW/SJ,
+# quitclaim QD/QJ/QC, bargain and sale BD/BJ); every other code is OTHER with the code kept as
+# printed. TODO(Brandon): the Assessor gives the full code list on request (data guide, p. 11);
+# RD, TU, VT, MT and RJ hold most of the priced rows still under OTHER.
+# A document on several accounts prints the whole price on each one's row.
+# ParcelNo is co.statewide.parcels parcel_id for Boulder ('119726411003').
+api: arcgis
+layer_url: https://maps.bouldercounty.org/arcgis/rest/services/CamaView/PropSearch_SALES/MapServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, AccountNo, ParcelNo, AccountType, DeedReceptionNo, SaleDate, DeedType, SalePrice]
+where: "DeedReceptionNo IS NOT NULL AND DeedReceptionNo <> ' '"
+date_field: SaleDate
+partition: year
+first_year: 1901
+uid: [DeedReceptionNo, AccountNo]
+doc_type:
+  field: DeedType
+  map: {WD: DEED, WJ: DEED, SW: DEED, SJ: DEED, QD: DEED, QJ: DEED, QC: DEED, BD: DEED, BJ: DEED}
+  default: OTHER
+doc_type_raw: {field: DeedType}
+consideration: SalePrice
+parties: []   # the table names no parties
+parcel: {kind: pin, field: ParcelNo, county_fips: "08013", evidence: [AccountNo, DeedReceptionNo]}
+terms:
+  url: https://bouldercounty.gov/property-and-land/assessor/data-download/
+  summary: "Boulder County CO public ArcGIS Server map service (CamaView/PropSearch_SALES, the Assessor's property search), free, no login, token or fee; description and copyrightText empty. The Assessor publishes the same table for download. maps.bouldercounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

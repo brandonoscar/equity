@@ -1,0 +1,27 @@
+source_id: nc.durham.last_sale
+state: NC
+county_fips: "37063"
+# Durham County NC parcel layer: the latest deed on each parcel with its price. Only rows whose
+# sale date is the deed's own date are read (54,760 on 2026-12-23): on 3,636 others the printed
+# price belongs to an earlier deed than the book and page. Condominium units (2,702 of the 54,760:
+# PIN_EXT other than 000) share the ground PIN, which names no one unit, and are not read.
+api: arcgis
+layer_url: https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/arcgis/rest/services/Parcels_NEW/FeatureServer/0
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, PIN, DEED_BOOK, DEED_PAGE, DEED_DATE, PKG_SALE_PRICE]
+where: "PKG_SALE_PRICE > 0 AND PKG_SALE_DATE = DEED_DATE AND PIN_EXT = '000'"
+date_field: DEED_DATE
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PIN, DEED_DATE, DEED_BOOK, DEED_PAGE]
+doc_type: DEED
+doc_type_raw: Durham County NC latest sale
+consideration: PKG_SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "37063", evidence: [DEED_BOOK, DEED_PAGE]}   # = nc.statewide.parcels parno
+terms:
+  url: https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/arcgis/rest/services/Parcels_NEW/FeatureServer
+  summary: "City and County of Durham NC ArcGIS Online item 'Parcels', public hosted feature service, free, no login, token or fee; licenseInfo empty; Open Durham terms: as is, no liability, the only use limit is on City/County email addresses (none here). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

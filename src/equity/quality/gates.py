@@ -199,6 +199,7 @@ def invariant_violations(con: duckdb.DuckDBPyConnection, doc_types: DocTypes) ->
         ("judgment_event", "judgment_uid", "judgment", "judgment_uid"),
         ("business_role", "party_id", "party", "party_id"),
         ("parcel_assessment", "parcel_uid", "parcel", "parcel_uid"),
+        ("parcel_lender_listing", "parcel_uid", "parcel", "parcel_uid"),
         ("tax_bill", "parcel_uid", "parcel", "parcel_uid"),
         ("tax_sale_event", "parcel_uid", "parcel", "parcel_uid"),
     ]

@@ -1,0 +1,90 @@
+{
+ "layer": "https://services8.arcgis.com/n1QQsnAVBkeegRxs/arcgis/rest/services/Parcels_2023/FeatureServer/0",
+ "rows": [
+  {
+   "DateSold": null,
+   "FID": 1,
+   "LiberPage": " ",
+   "PID": "001-016-014-02",
+   "SaleAmt": 0
+  },
+  {
+   "DateSold": 979862400000,
+   "FID": 2,
+   "LiberPage": "1327/0581",
+   "PID": "001-019-042-00",
+   "SaleAmt": 59900
+  },
+  {
+   "DateSold": 1552608000000,
+   "FID": 3,
+   "LiberPage": "3013-458",
+   "PID": "041-670-014-00",
+   "SaleAmt": 214000
+  },
+  {
+   "DateSold": 1083110400000,
+   "FID": 4,
+   "LiberPage": "1898-877",
+   "PID": "001-019-043-50",
+   "SaleAmt": 84000
+  },
+  {
+   "DateSold": 1271980800000,
+   "FID": 5,
+   "LiberPage": "2443-834",
+   "PID": "041-660-001-00",
+   "SaleAmt": 75000
+  },
+  {
+   "DateSold": null,
+   "FID": 6,
+   "LiberPage": " ",
+   "PID": "001-016-013-02",
+   "SaleAmt": 0
+  },
+  {
+   "DateSold": 979862400000,
+   "FID": 7,
+   "LiberPage": "1331/0250",
+   "PID": "001-019-043-40",
+   "SaleAmt": 89900
+  },
+  {
+   "DateSold": null,
+   "FID": 8,
+   "LiberPage": " ",
+   "PID": "001-016-017-30",
+   "SaleAmt": 0
+  },
+  {
+   "DateSold": 1090281600000,
+   "FID": 9,
+   "LiberPage": "1934-199",
+   "PID": "041-660-002-00",
+   "SaleAmt": 172000
+  },
+  {
+   "DateSold": 979862400000,
+   "FID": 10,
+   "LiberPage": "1331/0243",
+   "PID": "001-019-043-30",
+   "SaleAmt": 90000
+  },
+  {
+   "DateSold": null,
+   "FID": 11,
+   "LiberPage": " ",
+   "PID": "001-016-020-00",
+   "SaleAmt": 0
+  },
+  {
+   "DateSold": 1662076800000,
+   "FID": 12,
+   "LiberPage": "3315-99",
+   "PID": "041-660-003-00",
+   "SaleAmt": 310000
+  }
+ ],
+ "where": "1=1"
+}

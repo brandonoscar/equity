@@ -212,6 +212,9 @@ def fact_sheet(
                 "tax_year": rec["tax_year"], "appraised_total": rec["appraised_total"],
                 "assessed_value": rec["assessed_value"], "homestead": rec["homestead"],
                 "equity": eq,
+                # who the tax roll names as paying for a mortgage: not a recorded mortgage
+                **({"lender_listing": rec["lender_listing"]}
+                   if rec.get("lender_listing") else {}),
                 "tax_delinquency": rec["tax_delinquency"], "value_parts": rec["value_parts"],
                 "owner_types": rec["owner_types"],
                 # every value by basis, source and year, and the latest year's spread per basis
@@ -234,6 +237,13 @@ def fact_sheet(
                 gaps.append(f"{uid}: no recorder data in the index, senior mortgages unknown")
             elif eq.get("principal_unknown"):
                 gaps.append(f"{uid}: an open mortgage has no recorded amount")
+            named = [x for x in rec.get("lender_listing", [])
+                     if x["listing_kind"] in ("tax_service", "lender_name", "code")]  # fmt: skip
+            if named and not (eq or {}).get("open_mortgages"):
+                gaps.append(f"{uid}: the tax roll names a mortgage payer "
+                            f"({named[0].get('code_name') or named[0]['listed_as']}, "
+                            f"{named[0]['source_id']}) but no open "
+                            "mortgage is in the index")  # fmt: skip
             if rec["homestead"] is None:
                 gaps.append(f"{uid}: homestead status not in the source")
 

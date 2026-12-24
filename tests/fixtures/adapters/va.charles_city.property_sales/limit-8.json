@@ -1,0 +1,78 @@
+{
+ "layer": "https://services5.arcgis.com/7ELQsoO4nWXrJNri/arcgis/rest/services/Parcels_with_Sales_Valuation_and_Reports/FeatureServer/1",
+ "rows": [
+  {
+   "Acct_Num": "4090",
+   "Grantee": "TESTOWNER B487FA",
+   "Instrument": "0-0",
+   "Instrument_Book_Page": "1/1",
+   "OBJECTID": 1,
+   "Sale_Date": "02/22/1999",
+   "Sale_Price": 0
+  },
+  {
+   "Acct_Num": "7222",
+   "Grantee": "TESTOWNER F73680",
+   "Instrument": "0-0",
+   "Instrument_Book_Page": "1/3",
+   "OBJECTID": 2,
+   "Sale_Date": "05/20/2003",
+   "Sale_Price": 29900
+  },
+  {
+   "Acct_Num": "3251",
+   "Grantee": "TESTOWNER 425808",
+   "Instrument": "2015-169",
+   "Instrument_Book_Page": "1/4",
+   "OBJECTID": 3,
+   "Sale_Date": "03/02/2015",
+   "Sale_Price": 0
+  },
+  {
+   "Acct_Num": "2350",
+   "Grantee": "TESTOWNER A3DE8A",
+   "Instrument": "0-0",
+   "Instrument_Book_Page": "1/5",
+   "OBJECTID": 4,
+   "Sale_Date": "09/13/2004",
+   "Sale_Price": 0
+  },
+  {
+   "Acct_Num": "2357",
+   "Grantee": "TESTOWNER CE9761",
+   "Instrument": "0-0",
+   "Instrument_Book_Page": "1/6",
+   "OBJECTID": 5,
+   "Sale_Date": "01/09/1989",
+   "Sale_Price": 0
+  },
+  {
+   "Acct_Num": "2358",
+   "Grantee": "TESTOWNER CE9761",
+   "Instrument": "0-0",
+   "Instrument_Book_Page": "1/7",
+   "OBJECTID": 6,
+   "Sale_Date": "08/02/1984",
+   "Sale_Price": 0
+  },
+  {
+   "Acct_Num": "2359",
+   "Grantee": "TESTOWNER CE9761",
+   "Instrument": "0-0",
+   "Instrument_Book_Page": "1/8",
+   "OBJECTID": 7,
+   "Sale_Date": "06/08/2005",
+   "Sale_Price": 0
+  },
+  {
+   "Acct_Num": "2353",
+   "Grantee": "TESTOWNER D7C615",
+   "Instrument": "0-0",
+   "Instrument_Book_Page": "1/9",
+   "OBJECTID": 8,
+   "Sale_Date": "09/13/2004",
+   "Sale_Price": 0
+  }
+ ],
+ "where": "1=1"
+}

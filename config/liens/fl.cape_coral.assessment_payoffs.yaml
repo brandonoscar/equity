@@ -1,0 +1,36 @@
+source_id: fl.cape_coral.assessment_payoffs
+state: FL
+county_fips: "12071"   # Lee County
+# City of Cape Coral "Payoff_Data" (table 10 of OpenData_Table, 245,589 rows on 2026-12-23,
+# last edited 2026-12-19), the rows of service DF: what is still owed the City on a lot for each
+# utility expansion assessment (water, wastewater, irrigation by area, e.g. 'North 2
+# Wastewater') and capital facility expansion charge. payoff is the whole balance that ends the
+# assessment; currentamt, the part billed now, is kept in the raw row only. Rows at 0 or below
+# are not loaded, nor the 2,073 rows the City marks Hide = 'C'. No owner name and no date: the
+# STRAP names the lot and each row is dated the day it was fetched (a current list).
+# Not loaded from the same service: SVC Munis ('Utility Balance', an ordinary open utility
+# bill, not a lien), and table 8 'Utility Lien Data' (4,090,197 rows that repeat about 480
+# accounts' liens of February to July 2022 thousands of times). Debt kind special_assessment.
+api: arcgis
+layer_url: https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OpenData_Table/FeatureServer/10
+where: "SVC='DF' AND payoff > 0 AND Hide IS NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, SVC, STRAP, NAME, currentamt, payoff, Site_Address]
+listed_on: listed_on
+date_field: listed_on
+single_partition: true
+uid: [STRAP, NAME]
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: NAME}
+amount: payoff
+extra_pii: [Site_Address]
+parties:
+  - role: creditor
+    const: City of Cape Coral
+parcel: {kind: pin, field: STRAP, county_fips: "12071"}   # Lee County STRAP, = fl.statewide.parcels PARCEL_ID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a608763f37a9470cb2e88afe89b88470
+  summary: "City of Cape Coral GIS (ArcGIS Online, CapeCoral_CapeGIS) public hosted table, free, no login; no licenseInfo or use restriction on the item. services1.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

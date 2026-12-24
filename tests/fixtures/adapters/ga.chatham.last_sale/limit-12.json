@@ -1,0 +1,138 @@
+{
+ "layer": "https://pub.sagis.org/arcgis/rest/services/OpenData/Parcels/MapServer/27",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PIN": "20743 03046",
+   "Sale_Book": "2770",
+   "Sale_DD": 11,
+   "Sale_MM": 4,
+   "Sale_Page": "0431",
+   "Sale_Price": 550000,
+   "Sale_Quality": "U",
+   "Sale_YY": 2022
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "10010 01001A",
+   "Sale_Book": "369U",
+   "Sale_DD": 9,
+   "Sale_MM": 5,
+   "Sale_Page": "327",
+   "Sale_Price": 750000,
+   "Sale_Quality": "U",
+   "Sale_YY": 2011
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "10010 01002",
+   "Sale_Book": "1074",
+   "Sale_DD": 27,
+   "Sale_MM": 4,
+   "Sale_Page": "177",
+   "Sale_Price": 0,
+   "Sale_Quality": "U",
+   "Sale_YY": 2017
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "10010 01003",
+   "Sale_Book": "3044",
+   "Sale_DD": 24,
+   "Sale_MM": 2,
+   "Sale_Page": "0616",
+   "Sale_Price": 1100000,
+   "Sale_Quality": "Q",
+   "Sale_YY": 2023
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "10010 01004",
+   "Sale_Book": "3447",
+   "Sale_DD": 15,
+   "Sale_MM": 7,
+   "Sale_Page": "0474",
+   "Sale_Price": 0,
+   "Sale_Quality": "U",
+   "Sale_YY": 2024
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "10010 01005",
+   "Sale_Book": "399Y",
+   "Sale_DD": 24,
+   "Sale_MM": 10,
+   "Sale_Page": "349",
+   "Sale_Price": 550000,
+   "Sale_Quality": "U",
+   "Sale_YY": 2014
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "10010 01006",
+   "Sale_Book": "3264",
+   "Sale_DD": 13,
+   "Sale_MM": 12,
+   "Sale_Page": "649",
+   "Sale_Price": 0,
+   "Sale_Quality": "U",
+   "Sale_YY": 2023
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "10010 01007",
+   "Sale_Book": "379N",
+   "Sale_DD": 30,
+   "Sale_MM": 7,
+   "Sale_Page": "591",
+   "Sale_Price": 598500,
+   "Sale_Quality": "Q",
+   "Sale_YY": 2012
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "10010 01008",
+   "Sale_Book": "",
+   "Sale_DD": 1,
+   "Sale_MM": 2,
+   "Sale_Page": "",
+   "Sale_Price": 213000,
+   "Sale_Quality": "U",
+   "Sale_YY": 1990
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "10010 01009",
+   "Sale_Book": "1074",
+   "Sale_DD": 27,
+   "Sale_MM": 4,
+   "Sale_Page": "177",
+   "Sale_Price": 0,
+   "Sale_Quality": "U",
+   "Sale_YY": 2017
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "10011 01001",
+   "Sale_Book": "1197",
+   "Sale_DD": 6,
+   "Sale_MM": 10,
+   "Sale_Page": "29",
+   "Sale_Price": 0,
+   "Sale_Quality": "U",
+   "Sale_YY": 2017
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "10011 01003",
+   "Sale_Book": "396Z",
+   "Sale_DD": 13,
+   "Sale_MM": 6,
+   "Sale_Page": "860",
+   "Sale_Price": 675000,
+   "Sale_Quality": "U",
+   "Sale_YY": 2014
+  }
+ ],
+ "where": "(Sale_YY > 1900)"
+}

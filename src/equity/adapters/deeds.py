@@ -2,7 +2,8 @@
 config/liens source: one YAML per source in config/deeds/, with every config/liens key (see
 equity.adapters.liens) plus:
 
-  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | mon d yyyy}: ymd is a
+  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | dd-mon-yy |
+                  mon d yyyy}: ymd is a
                   yyyymmdd number or text (20150121), mdy a 'M/D/YYYY[ h:mm:ss AM]' text;
                   the field is rewritten to an ISO date before the row is read. When the
                   date_field has a format the year windows are queried on the raw value:
@@ -11,14 +12,23 @@ equity.adapters.liens) plus:
                   '%/2015 %' OR field LIKE '%/2015', socrata or arcgis; partition must be
                   year). An mdy date in a source read whole (a file api,
                   single_partition, partition none or oid) needs no window and any api works.
-                  Three more text forms have no year window, so a source using one on its
+                  Four more text forms have no year window, so a source using one on its
                   date_field must be read whole (partition oid or none, a file api):
                     mmddyyyy     '05222023', eight digits (Baltimore City's SALEDATE)
                     dd-mon-yyyy  '22-DEC-1999' (York County PA's SALEDT)
+                    dd-mon-yy    '31-MAY-07' (Onslow County NC's SALEDATE): 20YY, or 19YY
+                                 when 20YY is later than today (a past sale)
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
+  date_parts      {name: {century, year, month, day}}: a date the source splits over number
+                  columns, joined into a new ISO date field (century is optional: 19 and 83
+                  read 1983; a blank, zero or impossible part gives no date). The source must
+                  be read whole
+  first_of        {name: [field, ...]}: a new field holding the first of these fields that is
+                  not blank, e.g. a sale date the source moved to another column
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
-                  ('78625010932' -> '786-250-10932') so the id matches the owner layer
+                  ('78625010932' -> '786-250-10932') so the id matches the owner layer. A list
+                  of them is applied in order (one adds zeros, the next cuts to width)
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -28,7 +38,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -43,14 +53,21 @@ from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy")
-WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "mon d yyyy")  # no year window is written
+DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")
+WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")  # no year window
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
+DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
 MONTHS = {m: i + 1 for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL",
                                           "AUG", "SEP", "OCT", "NOV", "DEC"))}  # fmt: skip
+
+
+def _rewrites(spec: Any) -> list[tuple[str, Any]]:
+    """The config's rewrite steps as (field, step), a field's list of steps in order."""
+    return [(field, step) for field, steps in (spec or {}).items()
+            for step in (steps if isinstance(steps, list) else [steps])]  # fmt: skip
 
 
 def ymd_date(value: Any) -> str | None:
@@ -79,18 +96,43 @@ def _iso(year: str, month: int, day: str) -> str | None:
 
 def text_date(value: Any, fmt: str) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
-    (dd-mon-yyyy), 'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000',
-    another form) -> None."""
+    (dd-mon-yyyy), '31-MAY-07' (dd-mon-yy, never read as a later day than today),
+    'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000', another form)
+    -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
     if fmt == "mmddyyyy":
         m = MMDDYYYY.match(text)
         return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None
+    if fmt == "dd-mon-yy":
+        m = DD_MON_YY.match(text)
+        month = MONTHS.get(m.group(2).upper()) if m else None
+        if not m or not month:
+            return None
+        past = _iso(f"20{m.group(3)}", month, m.group(1))
+        if past and past <= datetime.now(UTC).date().isoformat():
+            return past
+        return _iso(f"19{m.group(3)}", month, m.group(1))
     m = (DD_MON_YYYY if fmt == "dd-mon-yyyy" else MON_D_YYYY).match(text)
     if not m:
         return None
     day, mon = (m.group(1), m.group(2)) if fmt == "dd-mon-yyyy" else (m.group(2), m.group(1))
     month = MONTHS.get(mon.upper())
     return _iso(m.group(3), month, day) if month else None
+
+
+def parts_date(row: Mapping[str, Any], spec: Mapping[str, str]) -> str | None:
+    """{SALE_CENTU: 19, SALE_YEAR: 83, SALE_MTH: 7, SALE_DAY: 1} -> '1983-07-01'; None when a
+    part is missing, not a number, or the parts are no date."""
+    n = {}
+    for part, field in spec.items():
+        m = re.fullmatch(r"\s*(\d{1,4})(?:\.0+)?\s*", str(row.get(field)))
+        if not m:
+            return None
+        n[part] = int(m.group(1))
+    year = n["century"] * 100 + n["year"] if "century" in n else n["year"]
+    if ("century" in n and n["year"] > 99) or not 1000 <= year <= 9999:
+        return None
+    return _iso(str(year), n["month"], str(n["day"]))
 
 
 def load_deed_config(path: Path) -> LienConfig:
@@ -111,7 +153,15 @@ def load_deed_config(path: Path) -> LienConfig:
             f"{path.name}: date_format {fmt} has no year window: read the source whole "
             "(partition oid or none)"
         )
-    for field, spec in (cfg.get("rewrite") or {}).items():
+    for field, spec in (cfg.get("date_parts") or {}).items():
+        if not isinstance(spec, Mapping) or set(spec) - {"century"} != {"year", "month", "day"}:
+            raise LienConfigError(f"{path.name}: date_parts {field} needs year, month and day")
+        if not whole:
+            raise LienConfigError(f"{path.name}: date_parts {field}: read the source whole")
+    for name, fields in (cfg.get("first_of") or {}).items():
+        if not isinstance(fields, list) or len(fields) < 2:
+            raise LienConfigError(f"{path.name}: first_of {name} needs two or more fields")
+    for field, spec in _rewrites(cfg.get("rewrite")):
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")
         re.compile(str(spec["pattern"]))
@@ -143,8 +193,12 @@ class DeedAdapter(LienAdapter):
             value = row.get(field)
             out[field] = (ymd_date(value) if fmt == "ymd" else mdy_date(value) if fmt == "mdy"
                           else text_date(value, fmt))  # fmt: skip
-        for field, spec in (self.config.get("rewrite") or {}).items():
-            value = row.get(field)
+        for field, spec in (self.config.get("date_parts") or {}).items():
+            out[field] = parts_date(row, spec)
+        for name, fields in (self.config.get("first_of") or {}).items():
+            out[name] = next((row[f] for f in fields if str(row.get(f) or "").strip()), None)
+        for field, spec in _rewrites(self.config.get("rewrite")):
+            value = out.get(field)
             if value is not None:
                 text = str(value).strip()
                 out[field] = re.sub(str(spec["pattern"]), str(spec["replace"]), text, count=1)

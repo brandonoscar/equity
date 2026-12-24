@@ -1,0 +1,38 @@
+source_id: ok.cleveland.parcels
+state: OK
+# Cleveland County (Norman, Moore, south Oklahoma City), the assessor's parcel layer joined to
+# its appraisal roll (122,153 rows on 2026-12-23, data of June 2026): owner, mailing address,
+# situs, land and total value. The assessor's 'June 2026' name is part of the address: a newer
+# month is a new service. Rows with no account (roads, unassigned lots) and deleted accounts
+# are left out. OwnerNameFormatted repeats Owner1.
+layer_url: https://services1.arcgis.com/kxHJSF07PF5lbQ3z/arcgis/rest/services/ClevelandTaxParcelsJune2026/FeatureServer/0
+order_by: OBJECTID
+filter: "UserAccount IS NOT NULL AND PropertyStatus <> 'D - Delete'"
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "027"}
+fields:
+  parcel_id: UserAccount       # 'R0059880'
+  owner1: Owner1
+  owner2: Owner2
+  mail_line1: {undouble: MailingAddress}   # '301 301 N Broadway ST'
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingZipCode
+  situs_line1: FormattedLocation
+  situs_city: LocationCity
+  situs_state: {const: OK}
+  situs_zip: LocationZip
+  land_value: TotalLandValue
+  total_value: TotalValue
+  assessed_value: TotalAssessedValue
+  tax_year: YearID
+extra_pii: [Owner3]
+value_basis: "TotalValue = the assessor's fair cash value (land, building, yard items) on the YearID roll; TotalAssessedValue = assessed value (12% of value on the rows sampled)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a0b7946cceaf499f963e0a9ce9946cb3
+  summary: "Cleveland County Assessor (OK) ArcGIS Online item 'ClevelandTaxParcelsJune2026', public hosted feature service, free, no login, token or fee; no license, description or use-constraint text on the item. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

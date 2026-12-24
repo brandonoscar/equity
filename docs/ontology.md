@@ -69,6 +69,7 @@ Facts (loaded from sources, with provenance and both clocks):
 
 | `oil_gas_well` | oil and gas wells as state regulators and the USGS orphaned well database publish them (V0041): API number, operator, type, status and dates, orphan or abandoned list, published production totals, the mineral lease and federal mineral/surface ownership where published, and the publisher's point (docs/sources/wells-minerals.md) |
 | `hmda_loan` | HMDA loan records as the FFIEC Data Browser publishes them (V0050): originated loans by year and county, lender LEI and name, tract, loan type, purpose, lien, amount interval, rate, rate spread, term, ARM intro period, balloon / interest-only flags, occupancy, property value; no borrower, and no demographic, income or credit columns (docs/sources/hmda.md) |
+| `parcel_lender_listing` | the bank, mortgage company or tax service a tax roll names for a parcel (V0061), as published, with what kind of value it is; not a recorded mortgage (no amount, date or borrower) |
 | `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |
 | `bankruptcy_event` | conversions, stay start and end, discharge, dismissal, closing, reopening, trustee sales, abandonment |
 

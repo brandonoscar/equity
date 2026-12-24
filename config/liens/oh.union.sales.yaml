@@ -1,0 +1,31 @@
+source_id: oh.union.sales
+state: OH
+county_fips: "39159"
+# Union County OH (Marysville) sales (the county's map server, SaleInfo layer 5 'All Sale'; 68,544
+# rows on 2026-12-23, all dated and priced, 1970-2026): one row per parcel and sale with the
+# Auditor's conveyance type and the buyer. ownerName is the owner that sale made: on 19,300 of
+# the 19,315 parcels with several sales the names differ from sale to sale. No seller, no
+# document number. A sale of several parcels prints the whole price on each parcel's row.
+# typeOfSale is kept as printed ('GWD', 'SUR', 'FID'); manufactured home transfers (MHC, MHE)
+# and affidavits (AFF) are OTHER.
+# CAMANO is the Auditor's parcel number, oh.union.parcels PARCELID ('0100010010050').
+api: arcgis
+layer_url: https://www7.co.union.oh.us/unioncountyohio/rest/services/SaleInfo/MapServer/5
+order_by: [OBJECTID]
+select: [OBJECTID, CAMANO, ownerName, saleDate, typeOfSale, salePrice, parcelClass]
+date_field: saleDate
+partition: year
+first_year: 1950
+uid: [CAMANO, saleDate, salePrice]
+doc_type: {field: typeOfSale, map: {MHC: OTHER, MHE: OTHER, AFF: OTHER}, default: DEED}
+doc_type_raw: {field: typeOfSale}
+consideration: salePrice
+parties:
+  - {role: grantee, name: ownerName}
+parcel: {kind: pin, field: CAMANO, county_fips: "39159"}   # = oh.union.parcels PARCELID
+terms:
+  url: https://www7.co.union.oh.us/unioncountyohio/rest/services/SaleInfo/MapServer
+  summary: "Union County OH public ArcGIS Server map service (SaleInfo), free, no login, token or fee; description, copyrightText and use constraints empty. www7.co.union.oh.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,165 @@
+source_id: wa.wahkiakum.recorder_index
+state: WA
+county_fips: "53069"
+# Wahkiakum County WA "Tax_Parcel_Documents" (the county's ArcGIS Online parcel service, table
+# 7; 47,504 rows on 2026-12-23, republished with the parcel layer): the Auditor's recorded
+# documents matched to tax parcels. One row per document per parcel: 30,865 documents from 1860
+# to 2026-12 (most from 1997 on), with instrument number, document type, recording date, grantor
+# and grantee. Rows of one instrument number are one document with every parcel it touches.
+# Coverage: only documents the county tied to a parcel. Match_Source says how it tied them,
+# kept as evidence on the parcel link: DIRECT (the document's own parcel number, 27,266 rows),
+# RELATED (the recorder's cross reference from a document tied directly, 13,423: mostly
+# reconveyances and trustee substitutions), LEGAL (the parcel's legal description cites the
+# document, 6,279) and LEGACY_GIS (536). No amounts.
+# Names are comma-separated lists, a comma inside a name written '\,'.
+# Direction read from the parties of every type (2026-12-23): on deeds of trust, liens,
+# judgments and abstracts the grantor is the borrower or debtor (deeds of trust: a person to an
+# organization in 5,613 of 6,228); reconveyances and assignments run from the lender side.
+# The grantee side of a deed of trust also names its trustee.
+# Vital and family records (death certificates, marriage and dissolution papers) are not read.
+# TODO(Brandon): confirm the types: JUDGMENT is JUDGMENT_LIEN as in the other Washington
+# indexes (which recorded documents are judgment liens under RCW 4.56.190-.200 is not settled:
+# no judgment_filings.yaml entry); LIEN and CLAIM OF LIEN are STATUTORY_LIEN (construction,
+# owners' association and utility liens are not told apart).
+api: arcgis
+layer_url: https://services5.arcgis.com/SQaKrZ90pTH1GKNW/arcgis/rest/services/Parcel_Update_2025_03_28_14_06_25/FeatureServer/7
+where: >-
+  Document_Type NOT IN ('Death Certificate', 'Marriage Application', 'Marriage License',
+  'Dissolution', 'Decree Of Dissolution')
+order_by: [OBJECTID]
+select: [OBJECTID, Geographic, Instrument_Number, Document_Type, Recording_Date, Book_Page,
+         Grantor, Grantee, Match_Source, Related_From]
+date_field: Recording_Date
+single_partition: true
+uid: Instrument_Number
+doc_type:
+  field: Document_Type
+  default: OTHER
+  map:
+    ABSTRACT OF JUDGMENT: ABSTRACT_OF_JUDGMENT
+    AFFIDAVIT: AFFIDAVIT
+    AFFIDAVIT LACK OF PROBATE: AFFIDAVIT
+    AFFIDAVIT OF TITLE: AFFIDAVIT
+    AFFIDAVIT SUCCESSOR SURVIVING SPOUSE: AFFIDAVIT
+    AMENDED TRUSTEE'S DEED: DEED
+    AMENDMENT OF DEED OF TRUST: MODIFICATION
+    AMENDED NOTICE OF TRUSTEE'S SALE: NOTICE_OF_SALE
+    APPOINT SUCCESSOR TRUSTEE: SUBSTITUTE_TRUSTEE
+    APPOINTMENT OF TRUSTEE: SUBSTITUTE_TRUSTEE
+    AQUATIC LANDS COMMERCIAL LEASE: LEASE
+    ASSIGNMENT DEED OF TRUST: ASSIGNMENT
+    ASSIGNMENT OF LIEN: ASSIGNMENT
+    ASSIGNMENT OF MORTGAGE: ASSIGNMENT
+    ASSIGNMENT OF RENTS: ASSIGNMENT_OF_RENTS
+    BARGAIN AND SALE: DEED
+    CLAIM OF LIEN: STATUTORY_LIEN
+    CONSTRUCTION DEED OF TRUST: DEED_OF_TRUST
+    CORRECTION DEED: DEED
+    CORRECTION QUIT CLAIM DEED: DEED
+    COURT ORDER: COURT_ORDER
+    COVENANTS: RESTRICTIVE_COVENANT
+    DECLARATION OF HOMESTEAD: HOMESTEAD_DECLARATION
+    DECREE: COURT_ORDER
+    DEED: DEED
+    DEED IN LIEU OF FORECLOSURE: DEED
+    DEED IN LIEU OF FORFEITURE: DEED
+    DEED OF EASEMENT: EASEMENT
+    DEED OF GIFT: DEED
+    DEED OF PARTITION: DEED
+    DEED OF RECONVEYANCE: RELEASE
+    DEED OF TRUST: DEED_OF_TRUST
+    DEED OF TRUST SATISFACTION: RELEASE
+    DESIGNATION SUCCESSOR TRUSTEE: SUBSTITUTE_TRUSTEE
+    DSHS LIEN: STATUTORY_LIEN
+    DSHS LIEN PARTIAL RELEASE: PARTIAL_RELEASE
+    DSHS LIEN RELEASE: RELEASE
+    EASEMENT: EASEMENT
+    EMPLOYMENT SECURITY DEPT LIEN: STATUTORY_LIEN
+    ESTATE DEED: DEED
+    FEDERAL TAX LIEN: TAX_LIEN_FEDERAL
+    FIXTURE FILING: FIXTURE_FILING
+    FULFILLMENT STAT WTY DEED: DEED
+    FULL RECONVEYANCE: RELEASE
+    FULL RECONVEYANCE WITHOUT SATISFACTION: RELEASE
+    JUDGMENT: JUDGMENT_LIEN
+    LEASE: LEASE
+    LIEN: STATUTORY_LIEN
+    LIS PENDENS: LIS_PENDENS
+    LOAN MODIFICATION AGREEMENT: MODIFICATION
+    MASTER FORM DEED OF TRUST: OTHER
+    MASTER FORM OPEN END DEED OF TRUST: OTHER
+    MODIFICATION DEED OF TRUST: MODIFICATION
+    MORTGAGE: MORTGAGE
+    NON MERGER WARRANTY DEED: DEED
+    NOTICE OF TRUSTEES SALE: NOTICE_OF_SALE
+    PARTIAL FULFILLMENT DEED: DEED
+    PARTIAL RECONVEYANCE: PARTIAL_RELEASE
+    PARTIAL RELEASE: PARTIAL_RELEASE
+    PARTIAL RELEASE MORTGAGE: PARTIAL_RELEASE
+    PARTIAL RELEASE OF LIEN: PARTIAL_RELEASE
+    PERSONAL REPRESENTIVE DEED: DEED
+    POWER OF ATTORNEY: POWER_OF_ATTORNEY
+    PROTECTIVE COVENANT: RESTRICTIVE_COVENANT
+    PURCHASERS ASSIGNMENT AND DEED: DEED
+    QUIT CLAIM DEED: DEED
+    QUITCLAIM FULFILLMENT DEED: DEED
+    REAL ESTATE CONTRACT: LAND_CONTRACT
+    REAL ESTATE CREDIT MODIFICATION: MODIFICATION
+    RELEASE FEDERAL TAX LIEN: RELEASE
+    RELEASE LIEN: RELEASE
+    RELEASE LIS PENDENS: RELEASE
+    RELEASE MORTGAGE: RELEASE
+    RELEASE OF DEED OF TRUST: RELEASE
+    RIGHT OF WAY DEED: EASEMENT
+    RIGHT OF WAY EASEMENT: EASEMENT
+    SATISFACTION: RELEASE
+    SATISFACTION OF JUDGMENT: RELEASE
+    SATISFACTION OF LIEN: RELEASE
+    SATISFACTION OF MORTGAGE: RELEASE
+    SECOND DEED OF TRUST: DEED_OF_TRUST
+    SHERIFFIS LEVY ON REAL PROPERTY: EXECUTION
+    SHERIFFS DEED: DEED
+    SPECIAL POWER OF ATTORNEY: POWER_OF_ATTORNEY
+    SPECIAL WARRANTY DEED: DEED
+    STAT WTY DEED OF JOINT TENANCY: DEED
+    STATUTORY WARRANTY CORRECTION: DEED
+    STATUTORY WARRANTY DEED: DEED
+    SUBORDINATION: SUBORDINATION
+    SUBORDINATION AGREEMENT: SUBORDINATION
+    SUBORDINATION OF DEED OF TRUST: SUBORDINATION
+    SUBSTITUTION TRUSTEE: SUBSTITUTE_TRUSTEE
+    TAX DEED: DEED
+    TRANSFER UPON DEATH DEED: TRANSFER_ON_DEATH_DEED
+    TREASURER DEED: DEED
+    TRUST TRANSFER DEED: DEED
+    TRUSTEE DEED: DEED
+    WARRANTY DEED: DEED
+    WARRANTY DEED OF RELINQUISHMENT: DEED
+    WRIT OF EXECUTION: EXECUTION
+doc_type_raw: {field: Document_Type}
+skip_names: [THE PUBLIC, PUBLIC]
+parties:
+  - role: other
+    name: Grantor
+    comma_list: true
+    role_by_type: {DEED: grantor, TRANSFER_ON_DEATH_DEED: grantor, LAND_CONTRACT: grantor,
+                   DEED_OF_TRUST: borrower, MORTGAGE: borrower, MODIFICATION: borrower,
+                   ASSIGNMENT_OF_RENTS: borrower, ASSIGNMENT: assignor,
+                   ABSTRACT_OF_JUDGMENT: debtor, JUDGMENT_LIEN: debtor, STATUTORY_LIEN: debtor,
+                   TAX_LIEN_FEDERAL: debtor}
+  - role: other
+    name: Grantee
+    comma_list: true
+    role_by_type: {DEED: grantee, TRANSFER_ON_DEATH_DEED: grantee, LAND_CONTRACT: grantee,
+                   DEED_OF_TRUST: lender, MORTGAGE: lender, MODIFICATION: lender,
+                   ASSIGNMENT_OF_RENTS: lender, ASSIGNMENT: assignee,
+                   ABSTRACT_OF_JUDGMENT: creditor, JUDGMENT_LIEN: creditor,
+                   STATUTORY_LIEN: creditor, TAX_LIEN_FEDERAL: creditor,
+                   SUBSTITUTE_TRUSTEE: trustee}
+parcel: {kind: pin, field: Geographic, county_fips: "53069",   # = wa.statewide ORIG_PARCEL_ID
+         evidence: [Match_Source, Related_From]}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e934c05ade8d4f70ad672cb70f39bb7c
+  summary: "Wahkiakum County WA public ArcGIS Online item 'Parcel_Update_2025_03_28_14_06_25' (the county's parcel map with its recorded-document table), shared with everyone, query allowed, free, no login. No licenseInfo on the item; no commercial-use or automation restriction found."
+  checked_on: 2026-12-23
+  cost_model: free
