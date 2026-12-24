@@ -99,7 +99,8 @@ _ORG = (
 )
 # ', a Utah limited liability company,' and ', an individual,' end a name.
 _WHAT = re.compile(
-    rf",?\s*\b(?:an? |each an? |both )(?:individuals?|married[a-z ]*|(?:[A-Za-z-]+ ){{0,4}}{_ORG})\b"
+    r",?\s*\b(?:an? |each an? |both )"
+    rf"(?:individuals?|married[a-z ]*|(?:[A-Za-z-]+ ){{0,4}}{_ORG})\b"
     r"\.?|,?\s*\bindividually(?: and [a-z ]+)?|,?\s*\bet\.? ?al\b\.?",
     re.I,
 )
