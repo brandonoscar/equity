@@ -953,7 +953,7 @@ def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
         assert url.startswith(MTW_BASE + "bmsrdl.php?customer_id=188&")
         if form.get("func") == "webdoc2":
             return 200, _mtw_detail(int(form["doc_numb"]), [313548])
-        assert form["LDSTARTDATE"] == form["LDENDDATE"] == "06/02/2025"
+        assert (form["LDSTARTDATE"], form["LDENDDATE"]) == ("06/01/2025", "06/30/2025")
         assert form["body_include"] == "doc_search_list"
         return 500, _mtw_day([
             _mtw_row(101, "DEED", ["TESTOWNER, ANNE", "TESTOWNER, BOB"], ["TESTOWNER, CAROL"]),
@@ -973,6 +973,27 @@ def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
     read = [f.get("doc_numb") for _m, _u, f in site.calls if f.get("func") == "webdoc2"]
     assert read == ["102"]  # only the type with a ref is opened
     assert a.search_url == MTW_BASE + "bmsrdl.php?customer_id=188"
+
+
+def test_mtcounty_webx_asks_a_month_once_and_checks_it() -> None:
+    def asked(site: FakeSite) -> list[str]:
+        return [f["LDSTARTDATE"] for _m, _u, f in site.calls if "LDSTARTDATE" in f]
+
+    other = _mtw_row(9, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])
+    june = [_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"]),
+            other.replace("06-02-2025", "06-04-2025")]  # fmt: skip
+    a, site = _mtw_adapter(lambda m, u, f: (500, _mtw_day(june)))
+    days = [a.search(date(2025, 6, d)) for d in (2, 3, 4)]
+    assert [[d["number"] for d in x.docs] for x in days] == [["5"], [], ["9"]]
+    assert ([x.total for x in days], asked(site)) == ([1, 0, 1], ["06/01/2025"])
+    a.search(date(2025, 7, 1))  # another month is another list, and June's rows do not fit it
+    assert asked(site)[1:] == ["07/01/2025", "07/01/2025"]
+    # A month that answers no records may have met the site's hidden cap: ask each day.
+    b, site = _mtw_adapter(
+        lambda m, u, f: (500, _mtw_day(june[:1] if f["LDSTARTDATE"] == f["LDENDDATE"] else []))
+    )
+    assert [d["number"] for d in b.search(DAY).docs] == ["5"]
+    assert asked(site) == ["06/01/2025", "06/02/2025"]
 
 
 def test_mtcounty_webx_reads_an_empty_day_and_refuses_cut_or_other_answers() -> None:
