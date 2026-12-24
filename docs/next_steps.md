@@ -159,8 +159,8 @@ likely cost is the national debtor lists that every state re-reads, not the stat
 1. Time one small state to confirm where the 4 hours go.
 2. Prepare the national lists once, split by state, and let every job reuse them.
 3. Save finished stages, so a cut-off job resumes instead of starting over.
-4. Fix the known failures: Florida ran out of disk; Detroit died on one broken download that was
-   not retried. New York and Harris TX still need their logs read.
+4. Fix the known failures: Florida, New York and Harris TX each filled the 30 GB temporary-space cap
+   (`TEMP_LIMIT` in `resolve.py`); Detroit died on one broken download that was not retried.
 
 ### 4b. Rebuild the search index
 
