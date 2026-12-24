@@ -1,0 +1,239 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "DEED OF TRUST (R)",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-04511",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 00C758"
+   ],
+   "grantors": [
+    "TESTOWNER BEB912"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-04512",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE (R)",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-04516",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F5953C"
+   ],
+   "grantors": [
+    "TESTOWNER 8F1DC5",
+    "TESTOWNER B25B12",
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER C39EFA LLC"
+   ],
+   "legal": [],
+   "number": "2025-04516",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF DEFAULT (R)",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 493A0C"
+   ],
+   "legal": [],
+   "number": "2025-04520",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT OF DEATH (R)",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-04521",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ABSTRACT JUDGMENT (NO FEE) (R)",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-04522",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E67BCC"
+   ],
+   "grantors": [
+    "TESTOWNER 899BC4"
+   ],
+   "legal": [],
+   "number": "2025-04523",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 81572C",
+    "TESTOWNER 0892D5",
+    "TESTOWNER 968702",
+    "TESTOWNER E8340A",
+    "TESTOWNER 4703B7",
+    "TESTOWNER 24937F",
+    "TESTOWNER 43879B",
+    "TESTOWNER 774523"
+   ],
+   "grantors": [
+    "TESTOWNER 81572C",
+    "TESTOWNER 0892D5",
+    "TESTOWNER 968702",
+    "TESTOWNER E8340A",
+    "TESTOWNER 4703B7",
+    "TESTOWNER 24937F",
+    "TESTOWNER 43879B",
+    "TESTOWNER 774523"
+   ],
+   "legal": [],
+   "number": "2025-04527",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REQUEST FOR NT OF DEFAULT (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BCCD89 INC",
+    "TESTOWNER 120E70"
+   ],
+   "grantors": [
+    "TESTOWNER 84FAE8",
+    "TESTOWNER 09E576"
+   ],
+   "legal": [],
+   "number": "2025-04529",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7C52F7"
+   ],
+   "grantors": [
+    "TESTOWNER A8AF31",
+    "TESTOWNER 7AFBD1"
+   ],
+   "legal": [],
+   "number": "2025-04533",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE LIEN (17.00) (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9413FC"
+   ],
+   "grantors": [
+    "TESTOWNER A6217F",
+    "TESTOWNER D29560"
+   ],
+   "legal": [],
+   "number": "2025-04534",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF TAX LIEN (NO FEE) (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1A448B"
+   ],
+   "grantors": [
+    "TESTOWNER 6B058F"
+   ],
+   "legal": [],
+   "number": "2025-04535",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "FINANCE STATEMENT (R)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F0565A"
+   ],
+   "grantors": [
+    "TESTOWNER 1322E5 LLC"
+   ],
+   "legal": [],
+   "number": "2025-04546",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ABSTRACT OF JUDGMENT (R)",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "2025-04549",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 50,
+ "total": 50,
+ "unit": "documents"
+}

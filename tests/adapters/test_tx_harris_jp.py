@@ -105,9 +105,11 @@ def test_read_rows() -> None:
     w.writerow(["1", 'A "B" vs. C'])
     w.writerow([])
     assert read_rows(buf.getvalue()) == [{"Case Number": "1", "Style Of Case": 'A "B" vs. C'}]
-    assert read_rows("") == []
-    with pytest.raises(ValueError, match="not a JP extract"):
-        read_rows("<html>error</html>\n")
+    # A window without judgments is the header row alone (live, 2026-12-23); nothing is no answer.
+    assert read_rows('"Case Number","Style Of Case "\r\n') == []
+    for not_an_answer in ("", "<html>error</html>\n"):
+        with pytest.raises(ValueError, match="not a JP extract"):
+            read_rows(not_an_answer)
 
 
 def test_fixture_creditors_debtors_judgments() -> None:

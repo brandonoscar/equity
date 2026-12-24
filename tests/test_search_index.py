@@ -918,6 +918,8 @@ def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
         "'sale_validity', NULL, 'H-UNQUALIFIED - FORCED SALE', 'SALE_VALIDITY'), "
         "('oh.cuyahoga.liens', 'i1', 'parcels_in_sale', 2, NULL, 'NUMBER_OF_PARCELS')"
     )
+    cat.execute("INSERT INTO lender_listings VALUES ('oh.franklin.parcels', '39049-010-1', "
+                "'LERETA', NULL, 'tax_service', 2024, DATE '2025-06-01')")  # fmt: skip
     p = show_parcel(cat, "39049-010-1")[0]
     # an instrument's published facts ride on the document, as the source gives them
     assert [d["facts"] for d in p["documents"]] == [
@@ -925,6 +927,8 @@ def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
     # the index and the ratio stay reference rows; neither is applied to the parcel's value
     # (the buyer's answers Q16: show a value as the source gives it)
     assert "house_price_index" not in p and "assessment_ratio" not in p
+    assert [(x["listed_as"], x["listing_kind"]) for x in p["lender_listing"]] == [
+        ("LERETA", "tax_service")]  # fmt: skip
     assert [d["status_raw"] for d in p["tax_delinquency"]] == ["certified"]
     assert [(v["appraised_land"], v["appraised_bldg"]) for v in p["value_parts"]] == [
         (40000, 140000)]  # fmt: skip
@@ -976,6 +980,30 @@ def test_fact_sheet_for_a_lead(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -
     timed = fact_sheet(cat, lead_id, config_dir=cfg, as_of=date(2026, 1, 1))
     # first debt 2025-06-01; 5 years from it, counted to 2026-01-01
     assert timed is not None and timed["factors"]["sol_years_left"] == 4.41
+
+
+def test_fact_sheet_names_a_roll_lender_with_no_open_mortgage(
+    cat: duckdb.DuckDBPyConnection,
+) -> None:
+    from equity.facts import fact_sheet
+
+    compact(cat)
+    lead_id = cat.execute("SELECT lead_id FROM leads").fetchone()[0]  # type: ignore[index]
+    plain = fact_sheet(cat, lead_id)
+    assert plain is not None and "lender_listing" not in plain["parcels"][0]
+    assert not any("the tax roll names" in g for g in plain["gaps"])
+    cat.execute("INSERT INTO lender_listings VALUES ('oh.franklin.parcels', '39049-010-1', "
+                "'NO LENDER', NULL, 'none_stated', 2024, DATE '2025-06-01')")  # fmt: skip
+    none = fact_sheet(cat, lead_id)
+    assert none is not None and none["parcels"][0]["lender_listing"][0]["listed_as"] == "NO LENDER"
+    assert not any("the tax roll names" in g for g in none["gaps"])
+    cat.execute("UPDATE lender_listings SET listed_as = 'LERETA', listing_kind = 'tax_service'")
+    named = fact_sheet(cat, lead_id)
+    assert named is not None
+    assert not (named["parcels"][0]["equity"] or {}).get("open_mortgages")
+    # a gap to look into, never a deduction: equity is unchanged
+    assert any("the tax roll names" in g for g in named["gaps"])
+    assert named["parcels"][0]["equity"] == plain["parcels"][0]["equity"]
 
 
 def test_watchlist_reports_what_is_new(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:

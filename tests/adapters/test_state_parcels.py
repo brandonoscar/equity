@@ -394,6 +394,7 @@ def test_use_restrictions_are_recorded_in_source_terms(tmp_path: Path) -> None:
         ("123 N MAIN ST , MADISON, WI 53703", ("123 N MAIN ST", "MADISON", "WI", "53703")),
         ("PO BOX 9 , EAU CLAIRE, wi 54701-1234", ("PO BOX 9", "EAU CLAIRE", "WI", "54701")),
         ("123 MAIN ST ANYTOWN WI 53703", ("123 MAIN ST ANYTOWN WI 53703", None, None, None)),
+        ("PO BOX 1\r\nHOPE, KS 67449", ("PO BOX 1", "HOPE", "KS", "67449")),
     ],
 )
 def test_parse_full_address(text: str, parsed: tuple[str | None, ...]) -> None:
@@ -515,6 +516,7 @@ def test_state_health_respects_paging_mode(tmp_path: Path) -> None:
         ("WASHINGTON DC 20001-1234", ("WASHINGTON", "DC", "20001")),
         ("Saint Paul, mn 55101", ("Saint Paul", "MN", "55101")),
         ("CHALMETTE LA 70043-    ", ("CHALMETTE", "LA", "70043")),
+        ("FLORENCE     SC29501-0001", ("FLORENCE", "SC", "29501")),
         ("NOWHERE", (None, None, None)),
     ],
 )
@@ -623,6 +625,16 @@ def test_nc_deed_ref_reads_only_a_full_book_and_page() -> None:
     none = (None, None)
     assert got == [("3893", "2370"), ("3322", "44"), *[none] * 5, ("757", "30"),
                    ("505", "481"), *[none] * 6]  # fmt: skip
+
+
+def test_ms_deed_ref_reads_only_a_plain_book_and_page() -> None:
+    cfg = load_config(Path("config/states/ms.yaml"))
+    assert cfg.fields["deed_ref"] == "DEEDREF" and cfg.deed_ref_pattern is not None
+    a = adapter_for(cfg)()
+    got = [a._deed({"DEEDREF": ref}) for ref in (
+        "815 - 635", "0815 - 0035", "99A - 635", "AA12 - 100", "WB -", " -", "0 - 0",
+        "815 - 0", "12-3-45", "2012 - 1234", "", None, "1026 - 7")]  # fmt: skip
+    assert got == [("815", "635"), ("815", "35"), *[(None, None)] * 10, ("1026", "7")]
 
 
 @pytest.mark.parametrize(
@@ -805,6 +817,40 @@ def test_line_city_zip_situs_form_splits_after_the_street_suffix(tmp_path: Path)
     assert with_form._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] == "45660"
     plain = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"})))()
     assert plain._situs({"SF": "70 ANGELA RD PEEBLES 45660"})["zip5"] is None  # opt-in only
+
+
+def test_doubled_house_number_is_read_once_and_scrubbed(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_line1": {"undouble": "MAIL"}}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"})))
+    assert "MAIL" in cls.config.source_fields and "MAIL" in cls.pii_fields
+    lines = {"301 301 N BROADWAY ST": "301 N BROADWAY ST", " PO BOX 653": "PO BOX 653",
+             "12 125 OAK LN": "12 125 OAK LN", "5A 5A ELM ST": "5A ELM ST"}  # fmt: skip
+    for given, want in lines.items():
+        rows = _rows(cls, [{"OID": 1, "PID": "1", "OWN": "TESTOWNER A", "MAIL": given}])
+        assert [r["line1"] for t, r in rows if t == "address"] == [want]
+
+
+def test_part_of_reads_one_piece_of_an_address_column(tmp_path: Path) -> None:
+    """Bayamon prints street, state, country and ZIP in one column."""
+    tail = r"(?:,\s*PR\s*,(?:[^,]*,)?\s*[\d-]*)?\s*$"
+    fields = {"parcel_id": "PID", "owner1": "OWN",
+              "mail_line1": {"part_of": "MAIL", "pattern": r"^(.*?)" + tail},
+              "mail_zip": {"part_of": "MAIL", "pattern": r"(\d{5}(?:-\d{4})?)-?\s*$"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"})))
+    assert "MAIL" in cls.config.source_fields and "MAIL" in cls.pii_fields
+    for given, line, zip5 in (
+        ("URB TEST, 5 TEST ST, PR, Puerto Rico, 00956-", "URB TEST 5 TEST ST", "00956"),
+        ("PO BOX 12, PR, 00960-0012", "PO BOX 12", "00960"),
+        ("9 TEST ST", "9 TEST ST", None),
+    ):
+        rows = _rows(cls, [{"OID": 1, "PID": "1", "OWN": "TESTOWNER A", "MAIL": given}])
+        assert [(r["line1"], r["zip5"]) for t, r in rows if t == "address"] == [(line, zip5)]
+
+
+def test_part_of_needs_one_group(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": {"part_of": "OWN", "pattern": "x"}}
+    with pytest.raises(StateConfigError, match="one group"):
+        load_config(_cfg(tmp_path, fields=fields))
 
 
 def test_columns_listed_for_a_pii_field_are_all_pii(tmp_path: Path) -> None:

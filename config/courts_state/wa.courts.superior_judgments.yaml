@@ -1,0 +1,72 @@
+# Washington State superior courts: the statewide Judgment Search (Tyler Odyssey "Washington
+# Judgment Search", linked from the Odyssey Portal home page odysseyportal.courts.wa.gov as
+# "Judgment Search"). Read by src/equity/adapters/wa_judgments.py.
+#
+# The search app (prdodypub.courts.wa.gov/app/WashingtonJudgmentSearch/) is anonymous: no
+# login, no guest session, no CAPTCHA (its page and script carry none; the portal's reCAPTCHA is
+# on Smart Search only). Its JSON service takes the app's own search object:
+#
+#   POST WashingtonJudgmentSearchService/search            (empty body) the search object: the
+#        query "*", facets (Status, Location, Signed Date) and the first hits
+#   POST WashingtonJudgmentSearchService/search            the object with the Signed Date
+#        facet's "Custom" bucket selected and rangeFrom/rangeTo set to one day, size 1000
+#   GET  WashingtonJudgmentViewerService/GetJudgment(CaseId=C,JudgmentId=J)   one judgment's
+#        detail: creditors, debtors, status with its date, fees with interest, a parcel number
+#        when the judgment awards property
+#
+# Coverage (checked 2026-12-22): 2,565,002 judgments from 37 counties' superior courts back to the
+# 1980s (King and Pierce run their own systems and are not in it); about 200 signed a weekday.
+# A hit gives the county, case number, case category, judgment type, signed and entered dates,
+# status (Active, Fully Satisfied, Vacated, Extended...), the total awarded and the debtors'
+# names; creditors' names are empty on the hits and given by the detail.
+source_id: wa.courts.superior_judgments
+search_url: https://prdodypub.courts.wa.gov/app/WashingtonJudgmentSearchService/search
+viewer_url: https://prdodypub.courts.wa.gov/app/WashingtonJudgmentViewerService/
+# Held until the owner rules on the JIS Data Dissemination Policy (terms below): no backfill is
+# planned while false; chosen days can still be built.
+enabled: false
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 7
+# A day's hits come in one page; a day with this many or more is refused (never split, so
+# nothing is silently dropped by relevance paging).
+page_size: 1000
+# The detail (one more request) is read for kept judgments awarding at least this much: it adds
+# the creditor, the status date and the fees with interest.
+# TODO(Brandon): the threshold. $30,000 is the buyer's floor (config/intake_template.yaml).
+detail_min_amount: 30000
+# Kept: the civil category only. Criminal (CR), family (FAM), probate (PR), juvenile and mental
+# health judgments are dropped before anything is stored (data minimization), as are the civil
+# types below that are family or support matters.
+case_categories:
+  CV: civil
+# judgment.judgment_type by the judgment type the search names; a civil judgment of a type not
+# listed here is counted (by type, in the fetched body) and not stored.
+# TODO(Brandon): confirm. Tax warrants are the State's (Revenue: unpaid taxes; Employment
+# Security: overpaid benefits) filed as judgments; In Rem binds property, not a person.
+judgment_types:
+  General Recovery: money
+  Transcript of Judgment: money
+  Foreign Judgment: money
+  Abstract of Judgment: money
+  Tort Motor Vehicle: money
+  Tort Other: money
+  Tax Warrant for Unpaid Taxes: money
+  Tax Warrant for Overpaid Benefits: money
+  Contractor Bond Claim: money
+  In Rem (Judgment Against Property): other
+  Garnishment: other
+# Seen and not kept: Domestic, Child Support, Parentage - Parental Determination (family and
+# support), Quiet Title (no money), and every criminal type.
+excluded_types: [Domestic, Child Support, "Parentage - Parental Determination", Quiet Title]
+# judgment_event from the detail's status (with its date).
+status_events:
+  Fully Satisfied: satisfied
+  Vacated: vacated
+  Set Aside: vacated
+  Extended: renewed
+terms:
+  url: https://www.courts.wa.gov/court_rules/?fa=court_rules.display&group=ga&set=GR&ruleid=gagr31
+  summary: "Washington Courts statewide Judgment Search (Tyler Odyssey, prdodypub.courts.wa.gov): free and anonymous, no login, guest session or CAPTCHA; the app shows no terms of use and no clause on automated access, scraping or bulk download (checked 2026-12-22). robots.txt is 404 on prdodypub.courts.wa.gov (RFC 9309: no restrictions); www.courts.wa.gov's robots.txt does not cover these paths. Court records access is governed by GR 31 and the JIS Data Dissemination Policy, under which bulk distribution of JIS data is by contract and records may not be used for commercial solicitation of individuals: the owner rules on whether day-by-day reading of the public search is allowed (see docs/sources/access-rulings.md). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

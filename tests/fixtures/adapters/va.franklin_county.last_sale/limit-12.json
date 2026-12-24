@@ -1,0 +1,126 @@
+{
+ "layer": "https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels_View/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "PIN": "0050009900",
+   "consider_1": 1636329600000,
+   "considerat": 206200,
+   "deed_book": "1173",
+   "deed_page": "3064",
+   "grantor": "TESTOWNER 83A527",
+   "instrument": "LR"
+  },
+  {
+   "FID": 2,
+   "PIN": "0050010600",
+   "consider_1": 1502755200000,
+   "considerat": 395000,
+   "deed_book": "1096",
+   "deed_page": "1632",
+   "grantor": "TESTOWNER 224A5A",
+   "instrument": "LR"
+  },
+  {
+   "FID": 3,
+   "PIN": "0050013215",
+   "consider_1": 1626998400000,
+   "considerat": 246000,
+   "deed_book": "1167",
+   "deed_page": "124",
+   "grantor": "TESTOWNER D441E0",
+   "instrument": "LR"
+  },
+  {
+   "FID": 4,
+   "PIN": "0050013500",
+   "consider_1": 919382400000,
+   "considerat": 60000,
+   "deed_book": "644",
+   "deed_page": "135",
+   "grantor": "TESTOWNER 514AC9",
+   "instrument": "LR"
+  },
+  {
+   "FID": 5,
+   "PIN": "0050100200",
+   "consider_1": 1171584000000,
+   "considerat": 15000,
+   "deed_book": "905",
+   "deed_page": "445",
+   "grantor": "TESTOWNER F8A283",
+   "instrument": "LR"
+  },
+  {
+   "FID": 6,
+   "PIN": "0060006902",
+   "consider_1": 1430438400000,
+   "considerat": 0,
+   "deed_book": "1061",
+   "deed_page": "2006",
+   "grantor": "TESTOWNER B5B36D",
+   "instrument": "LR"
+  },
+  {
+   "FID": 7,
+   "PIN": "0060007703",
+   "consider_1": 437961600000,
+   "considerat": 6100,
+   "deed_book": "375",
+   "deed_page": "678",
+   "grantor": "TESTOWNER 7B7CD7",
+   "instrument": "LR"
+  },
+  {
+   "FID": 8,
+   "PIN": "0060007906",
+   "consider_1": 1542326400000,
+   "considerat": 210000,
+   "deed_book": "1115",
+   "deed_page": "785",
+   "grantor": "TESTOWNER 46F849",
+   "instrument": "LR"
+  },
+  {
+   "FID": 9,
+   "PIN": "0050102400",
+   "consider_1": 1625011200000,
+   "considerat": 239900,
+   "deed_book": "1165",
+   "deed_page": "2251",
+   "grantor": "TESTOWNER A2F66F",
+   "instrument": "LR"
+  },
+  {
+   "FID": 10,
+   "PIN": "0050103200",
+   "consider_1": 322099200000,
+   "considerat": 51500,
+   "deed_book": "357",
+   "deed_page": "1270",
+   "grantor": "TESTOWNER 5E0EF8",
+   "instrument": "LR"
+  },
+  {
+   "FID": 11,
+   "PIN": "0070000400",
+   "consider_1": 1403136000000,
+   "considerat": 0,
+   "deed_book": " ",
+   "deed_page": "0",
+   "grantor": "TESTOWNER 1CBE9B",
+   "instrument": "LR"
+  },
+  {
+   "FID": 12,
+   "PIN": "0070000400",
+   "consider_1": 1403136000000,
+   "considerat": 0,
+   "deed_book": " ",
+   "deed_page": "0",
+   "grantor": "TESTOWNER 1CBE9B",
+   "instrument": "LR"
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "FormattedLocation": "TESTOWNER B26285",
+   "LocationCity": null,
+   "LocationZip": null,
+   "MailingAddress": "4605 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-8545",
+   "OBJECTID": 1,
+   "Owner1": "TESTOWNER F2FF21",
+   "Owner2": null,
+   "TotalAssessedValue": 2255,
+   "TotalLandValue": 18791,
+   "TotalValue": 18791,
+   "UserAccount": "R0000064",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER B26285",
+   "LocationCity": null,
+   "LocationZip": null,
+   "MailingAddress": "6608 TEST ST",
+   "MailingCity": "NOBLE",
+   "MailingState": "OK",
+   "MailingZipCode": "73068",
+   "OBJECTID": 2,
+   "Owner1": "TESTOWNER BE75B5",
+   "Owner2": null,
+   "TotalAssessedValue": 161,
+   "TotalLandValue": 1334,
+   "TotalValue": 1334,
+   "UserAccount": "R0000065",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 9E83D9",
+   "LocationCity": "NORMAN",
+   "LocationZip": 73072,
+   "MailingAddress": "3952 TEST ST",
+   "MailingCity": "GRANITE SHORES",
+   "MailingState": "TX",
+   "MailingZipCode": "78654",
+   "OBJECTID": 3,
+   "Owner1": "TESTOWNER 54E36C",
+   "Owner2": null,
+   "TotalAssessedValue": 13959,
+   "TotalLandValue": 104510,
+   "TotalValue": 116323,
+   "UserAccount": "R0151702",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 74B913",
+   "LocationCity": "NORMAN",
+   "LocationZip": 73072,
+   "MailingAddress": "3952 TEST ST",
+   "MailingCity": "Norman",
+   "MailingState": "OK",
+   "MailingZipCode": "78654",
+   "OBJECTID": 4,
+   "Owner1": "TESTOWNER D4463A",
+   "Owner2": "TESTOWNER 84E2E7",
+   "TotalAssessedValue": 38876,
+   "TotalLandValue": 104510,
+   "TotalValue": 323968,
+   "UserAccount": "R0036458",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 428411",
+   "LocationCity": "NORMAN",
+   "LocationZip": 73072,
+   "MailingAddress": "3745 TEST ST",
+   "MailingCity": "Norman",
+   "MailingState": "OK",
+   "MailingZipCode": "73072",
+   "OBJECTID": 5,
+   "Owner1": "TESTOWNER 803EAC",
+   "Owner2": null,
+   "TotalAssessedValue": 52747,
+   "TotalLandValue": 136942,
+   "TotalValue": 439557,
+   "UserAccount": "R0036457",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER C4BD81",
+   "LocationCity": "NORMAN",
+   "LocationZip": 73072,
+   "MailingAddress": "4606 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-1385",
+   "OBJECTID": 6,
+   "Owner1": "TESTOWNER 0F3C45",
+   "Owner2": null,
+   "TotalAssessedValue": 20804,
+   "TotalLandValue": 60422,
+   "TotalValue": 173363,
+   "UserAccount": "R0019969",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER C6203C",
+   "LocationCity": "NORMAN",
+   "LocationZip": 73072,
+   "MailingAddress": "1151 TEST ST",
+   "MailingCity": "NOBLE",
+   "MailingState": "OK",
+   "MailingZipCode": "73068",
+   "OBJECTID": 7,
+   "Owner1": "TESTOWNER E4D0DB",
+   "Owner2": null,
+   "TotalAssessedValue": 6796,
+   "TotalLandValue": 56630,
+   "TotalValue": 56630,
+   "UserAccount": "R0000062",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER D0644C",
+   "LocationCity": "NORMAN",
+   "LocationZip": 73072,
+   "MailingAddress": "6739 TEST ST",
+   "MailingCity": "Norman",
+   "MailingState": "OK",
+   "MailingZipCode": "73072-9414",
+   "OBJECTID": 8,
+   "Owner1": "TESTOWNER AF2716",
+   "Owner2": null,
+   "TotalAssessedValue": 28068,
+   "TotalLandValue": 67135,
+   "TotalValue": 233902,
+   "UserAccount": "R0019968",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER F4920B",
+   "LocationCity": "NORMAN",
+   "LocationZip": 73072,
+   "MailingAddress": "889 TEST ST",
+   "MailingCity": "NORMAN",
+   "MailingState": "OK",
+   "MailingZipCode": "73072",
+   "OBJECTID": 9,
+   "Owner1": "TESTOWNER 56E1FF",
+   "Owner2": null,
+   "TotalAssessedValue": 29064,
+   "TotalLandValue": 80923,
+   "TotalValue": 242195,
+   "UserAccount": "R0019973",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 1FF454",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "1978 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-8478",
+   "OBJECTID": 10,
+   "Owner1": "TESTOWNER 3DED97",
+   "Owner2": null,
+   "TotalAssessedValue": 26309,
+   "TotalLandValue": 53566,
+   "TotalValue": 219240,
+   "UserAccount": "R0021759",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 4D875C",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "1210 TEST ST",
+   "MailingCity": "NOBLE",
+   "MailingState": "OK",
+   "MailingZipCode": "73068",
+   "OBJECTID": 11,
+   "Owner1": "TESTOWNER B06E49",
+   "Owner2": null,
+   "TotalAssessedValue": 29275,
+   "TotalLandValue": 53155,
+   "TotalValue": 243959,
+   "UserAccount": "R0021760",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER EC2267",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "7559 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-8117",
+   "OBJECTID": 12,
+   "Owner1": "TESTOWNER 79A2F1",
+   "Owner2": null,
+   "TotalAssessedValue": 26982,
+   "TotalLandValue": 49592,
+   "TotalValue": 224849,
+   "UserAccount": "R0021740",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 1BB135",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "597 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-8427",
+   "OBJECTID": 13,
+   "Owner1": "TESTOWNER 151365",
+   "Owner2": null,
+   "TotalAssessedValue": 38050,
+   "TotalLandValue": 71379,
+   "TotalValue": 317084,
+   "UserAccount": "R0021761",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER BEF5B8",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "8104 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-7700",
+   "OBJECTID": 14,
+   "Owner1": "TESTOWNER BD42A0",
+   "Owner2": null,
+   "TotalAssessedValue": 29616,
+   "TotalLandValue": 41296,
+   "TotalValue": 246796,
+   "UserAccount": "R0071432",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER E9C87B",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "7006 TEST ST",
+   "MailingCity": "Norman",
+   "MailingState": "OK",
+   "MailingZipCode": "73072-8552",
+   "OBJECTID": 15,
+   "Owner1": "TESTOWNER D6CF1A LLC",
+   "Owner2": null,
+   "TotalAssessedValue": 22555,
+   "TotalLandValue": 35680,
+   "TotalValue": 187959,
+   "UserAccount": "R0071434",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER B26285",
+   "LocationCity": null,
+   "LocationZip": null,
+   "MailingAddress": "4896 TEST ST",
+   "MailingCity": "NOBLE",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-7527",
+   "OBJECTID": 16,
+   "Owner1": "TESTOWNER EEED54",
+   "Owner2": null,
+   "TotalAssessedValue": 2920,
+   "TotalLandValue": 24336,
+   "TotalValue": 24336,
+   "UserAccount": "R0071507",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER F81F2E",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "450 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-0346",
+   "OBJECTID": 17,
+   "Owner1": "TESTOWNER A8A42E",
+   "Owner2": null,
+   "TotalAssessedValue": 35292,
+   "TotalLandValue": 40008,
+   "TotalValue": 294102,
+   "UserAccount": "R0021914",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 568E3F",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "8968 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-8909",
+   "OBJECTID": 18,
+   "Owner1": "TESTOWNER 4CFFC9",
+   "Owner2": null,
+   "TotalAssessedValue": 26575,
+   "TotalLandValue": 43984,
+   "TotalValue": 221459,
+   "UserAccount": "R0021905",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 946C27",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "8646 TEST ST",
+   "MailingCity": "Norman",
+   "MailingState": "OK",
+   "MailingZipCode": "73070-4304",
+   "OBJECTID": 19,
+   "Owner1": "TESTOWNER DEADF8 CORP",
+   "Owner2": null,
+   "TotalAssessedValue": 4910,
+   "TotalLandValue": 40919,
+   "TotalValue": 40919,
+   "UserAccount": "R0021879",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER D93013",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "3150 TEST ST",
+   "MailingCity": "LEXINGTON",
+   "MailingState": "OK",
+   "MailingZipCode": "73051",
+   "OBJECTID": 20,
+   "Owner1": "TESTOWNER 02BBAC",
+   "Owner2": null,
+   "TotalAssessedValue": 12315,
+   "TotalLandValue": 102624,
+   "TotalValue": 102624,
+   "UserAccount": "R0196519",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 53F683",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "664 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-8908",
+   "OBJECTID": 21,
+   "Owner1": "TESTOWNER 229209",
+   "Owner2": null,
+   "TotalAssessedValue": 25620,
+   "TotalLandValue": 45575,
+   "TotalValue": 213499,
+   "UserAccount": "R0021892",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 474394",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "5182 TEST ST",
+   "MailingCity": "Pocatello",
+   "MailingState": "ID",
+   "MailingZipCode": "83201-1897",
+   "OBJECTID": 22,
+   "Owner1": "TESTOWNER 195423",
+   "Owner2": "TESTOWNER F4DF9F",
+   "TotalAssessedValue": 34994,
+   "TotalLandValue": 50347,
+   "TotalValue": 291617,
+   "UserAccount": "R0021891",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 2410CD",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "6165 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-8836",
+   "OBJECTID": 23,
+   "Owner1": "TESTOWNER 40891B",
+   "Owner2": null,
+   "TotalAssessedValue": 33989,
+   "TotalLandValue": 58592,
+   "TotalValue": 283244,
+   "UserAccount": "R0021890",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER E561AB",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "1759 TEST ST",
+   "MailingCity": "Noble",
+   "MailingState": "OK",
+   "MailingZipCode": "73068-0303",
+   "OBJECTID": 24,
+   "Owner1": "TESTOWNER BE21F1",
+   "Owner2": null,
+   "TotalAssessedValue": 4722,
+   "TotalLandValue": 39351,
+   "TotalValue": 39351,
+   "UserAccount": "R0021889",
+   "YearID": 2026
+  },
+  {
+   "FormattedLocation": "TESTOWNER 1B8B68",
+   "LocationCity": "NOBLE",
+   "LocationZip": 73068,
+   "MailingAddress": "864 TEST ST",
+   "MailingCity": "NOBLE",
+   "MailingState": "OK",
+   "MailingZipCode": "73068",
+   "OBJECTID": 25,
+   "Owner1": "TESTOWNER BC6606",
+   "Owner2": "TESTOWNER 65769F",
+   "TotalAssessedValue": 33962,
+   "TotalLandValue": 48756,
+   "TotalValue": 283015,
+   "UserAccount": "R0021906",
+   "YearID": 2026
+  }
+ ],
+ "layer": "https://services1.arcgis.com/kxHJSF07PF5lbQ3z/arcgis/rest/services/ClevelandTaxParcelsJune2026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.4193254,
+    35.1498014
+   ]
+  },
+  {
+   "centroid": [
+    -97.4138096,
+    35.1523191
+   ]
+  },
+  {
+   "centroid": [
+    -97.4171581,
+    35.1612918
+   ]
+  },
+  {
+   "centroid": [
+    -97.4178425,
+    35.1612947
+   ]
+  },
+  {
+   "centroid": [
+    -97.4187111,
+    35.1612351
+   ]
+  },
+  {
+   "centroid": [
+    -97.4093884,
+    35.1538383
+   ]
+  },
+  {
+   "centroid": [
+    -97.4109392,
+    35.1542446
+   ]
+  },
+  {
+   "centroid": [
+    -97.4093853,
+    35.1547449
+   ]
+  },
+  {
+   "centroid": [
+    -97.4110391,
+    35.1553489
+   ]
+  },
+  {
+   "centroid": [
+    -97.3743526,
+    35.1320804
+   ]
+  },
+  {
+   "centroid": [
+    -97.3748084,
+    35.1320941
+   ]
+  },
+  {
+   "centroid": [
+    -97.3762964,
+    35.1324875
+   ]
+  },
+  {
+   "centroid": [
+    -97.3754503,
+    35.1321025
+   ]
+  },
+  {
+   "centroid": [
+    -97.273595,
+    35.131838
+   ]
+  },
+  {
+   "centroid": [
+    -97.272606,
+    35.1318369
+   ]
+  },
+  {
+   "centroid": [
+    -97.3003142,
+    35.1315802
+   ]
+  },
+  {
+   "centroid": [
+    -97.3265165,
+    35.1317334
+   ]
+  },
+  {
+   "centroid": [
+    -97.3256899,
+    35.1318776
+   ]
+  },
+  {
+   "centroid": [
+    -97.3194776,
+    35.1318404
+   ]
+  },
+  {
+   "centroid": [
+    -97.3186121,
+    35.1318168
+   ]
+  },
+  {
+   "centroid": [
+    -97.3246144,
+    35.1318822
+   ]
+  },
+  {
+   "centroid": [
+    -97.3234724,
+    35.131778
+   ]
+  },
+  {
+   "centroid": [
+    -97.3220723,
+    35.1318356
+   ]
+  },
+  {
+   "centroid": [
+    -97.3205766,
+    35.1318345
+   ]
+  },
+  {
+   "centroid": [
+    -97.3260246,
+    35.1326427
+   ]
+  }
+ ],
+ "where": "(UserAccount IS NOT NULL AND PropertyStatus <> 'D - Delete') AND (1=1)"
+}

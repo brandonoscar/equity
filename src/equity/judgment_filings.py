@@ -20,7 +20,7 @@ Rule judgment_filings.recorded_judgment, version 3:
     same source with the kind's ref_type (renewal, revival: extends; assignment: assigns),
     judgment_uid = that ref's to_uid, one row per cited record. No citation: no row (the
     document is not tied to a judgment by its name or anything else).
-  * judgment_class (V0061) is what the index entry prints the judgment to be, by the first
+  * judgment_class (V0064) is what the index entry prints the judgment to be, by the first
     rule of config/judgment_classes.yaml (chosen by the source_id's prefix) that matches its
     document type or its index text; no rule matches: unclear. A source no rule set covers:
     NULL. An entry of a family-court case (data minimization), or one whose text says it is a

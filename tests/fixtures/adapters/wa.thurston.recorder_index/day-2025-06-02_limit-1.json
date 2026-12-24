@@ -1,0 +1,222 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "NAME CHANGE ORDER",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "5058124",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5492E7",
+    "TESTOWNER 995B05"
+   ],
+   "grantors": [
+    "TESTOWNER 653403",
+    "TESTOWNER A91CC0",
+    "TESTOWNER BEA7BB"
+   ],
+   "legal": [],
+   "number": "5058142",
+   "page": null,
+   "refs": [
+    "3917098"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 1E25F6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5058144",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7331EF"
+   ],
+   "grantors": [
+    "TESTOWNER A600A9",
+    "TESTOWNER 712E9B CO",
+    "TESTOWNER A24EED CO"
+   ],
+   "legal": [],
+   "number": "5058150",
+   "page": null,
+   "refs": [
+    "5011302"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MISCELLANEOUS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A24EED CO"
+   ],
+   "grantors": [
+    "TESTOWNER A600A9",
+    "TESTOWNER 712E9B CO",
+    "TESTOWNER 7331EF"
+   ],
+   "legal": [],
+   "number": "5058150",
+   "page": null,
+   "refs": [
+    "5011302"
+   ]
+  },
+  {
+   "book": null,
+   "code": "OATH OF OFFICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FB162B"
+   ],
+   "grantors": [
+    "TESTOWNER C26BF9"
+   ],
+   "legal": [],
+   "number": "FILE-2332",
+   "page": null,
+   "refs": [
+    "FILE-2332"
+   ]
+  },
+  {
+   "book": null,
+   "code": "UCC MISCELLANEOUS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D7619C LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 95A3A6 LLC",
+    "TESTOWNER 404761 LLC"
+   ],
+   "legal": [],
+   "number": "5058176",
+   "page": null,
+   "refs": [
+    "5000330"
+   ]
+  },
+  {
+   "book": null,
+   "code": "FEDERAL TAX LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8FFA92"
+   ],
+   "grantors": [
+    "TESTOWNER 6F05BA INC",
+    "TESTOWNER 07E301"
+   ],
+   "legal": [],
+   "number": "5058177",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2C0F58"
+   ],
+   "grantors": [
+    "TESTOWNER 86FA40",
+    "TESTOWNER 6AAA77"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5058179",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DISCONTINUANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F8F207"
+   ],
+   "grantors": [
+    "TESTOWNER A600A9",
+    "TESTOWNER 319EFA LLC",
+    "TESTOWNER A525EE CORP"
+   ],
+   "legal": [],
+   "number": "5058191",
+   "page": null,
+   "refs": [
+    "5057384",
+    "4842567"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D8C836 LLC",
+    "TESTOWNER 4749D6",
+    "TESTOWNER 8BB740 CO"
+   ],
+   "grantors": [
+    "TESTOWNER D8C836 LLC",
+    "TESTOWNER 4749D6",
+    "TESTOWNER 8BB740 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "5058195",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "COMMUNITY PROPERTY AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6F89E4",
+    "TESTOWNER E2D2B6"
+   ],
+   "grantors": [
+    "TESTOWNER 6F89E4",
+    "TESTOWNER E2D2B6"
+   ],
+   "legal": [],
+   "number": "5058211",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 188,
+ "unit": "documents"
+}

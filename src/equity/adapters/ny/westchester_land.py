@@ -113,8 +113,9 @@ class WestchesterLand(WroSession, DayIndexAdapter):
             for d in merge_party_rows(some):
                 docs.append({**d, "noted": first[d["number"]]["noted"]})
         # `cap` marks a day that is still cut: a group of its documents filled an answer.
-        return DaySearch(total, "party rows", len(rows), cap if full else None,
-                         len(answers), docs)  # fmt: skip
+        return DaySearch(total=total, unit="party rows", read=len(rows),
+                         cap=cap if full else None,
+                         pages=len(answers), docs=docs)  # fmt: skip
 
     def stored_docs(self, data: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
         for d in data["docs"]:

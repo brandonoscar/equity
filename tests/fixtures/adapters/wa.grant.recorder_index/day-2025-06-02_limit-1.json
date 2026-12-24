@@ -1,0 +1,201 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 21C891",
+    "TESTOWNER A301A9",
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 8AC577"
+   ],
+   "legal": [],
+   "number": "1512714",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTE TSTE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512715",
+   "page": null,
+   "refs": [
+    "1491055"
+   ]
+  },
+  {
+   "book": null,
+   "code": "FULL RECONVEY",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512716",
+   "page": null,
+   "refs": [
+    "1491055"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBORDINATION",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512722",
+   "page": null,
+   "refs": [
+    "1403551"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE LIEN",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512724",
+   "page": null,
+   "refs": [
+    "1297322"
+   ]
+  },
+  {
+   "book": null,
+   "code": "OATH OF OFFICE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512727",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512728",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRUSTEE'S DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0C4ADE LLC"
+   ],
+   "grantors": [],
+   "legal": [],
+   "number": "1512729",
+   "page": null,
+   "refs": [
+    "1485332"
+   ]
+  },
+  {
+   "book": null,
+   "code": "STAT WAR DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 089423",
+    "TESTOWNER 75658C"
+   ],
+   "grantors": [
+    "TESTOWNER 819BD5",
+    "TESTOWNER 945E3A",
+    "TESTOWNER 2E21EE"
+   ],
+   "legal": [],
+   "number": "1512732",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CONTRACT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EDE16E"
+   ],
+   "grantors": [
+    "TESTOWNER 89BFA0"
+   ],
+   "legal": [],
+   "number": "1512735",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7F2935"
+   ],
+   "grantors": [
+    "TESTOWNER 88E6D9",
+    "TESTOWNER CED827"
+   ],
+   "legal": [],
+   "number": "1512740",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGN RENTS",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512742",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "UCC2 FIXT FILE",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512743",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REL ASSGN RENTS",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1512744",
+   "page": null,
+   "refs": [
+    "1484671"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 33,
+ "total": 33,
+ "unit": "documents"
+}

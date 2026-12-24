@@ -1,0 +1,182 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 35CBDA",
+    "TESTOWNER F7AC9B"
+   ],
+   "grantors": [
+    "TESTOWNER 0E9814 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210829",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F8F9C8"
+   ],
+   "grantors": [
+    "TESTOWNER 0F64B7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210830",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 39BCC4 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7AD79D",
+    "TESTOWNER F560C9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210831",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER BFD493"
+   ],
+   "grantors": [
+    "TESTOWNER 8CDCFD LLC",
+    "TESTOWNER E73BA2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210832",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7C8DCF"
+   ],
+   "grantors": [
+    "TESTOWNER DA6F8C",
+    "TESTOWNER 209208"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210833",
+   "page": null,
+   "refs": [
+    "00204179"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F8FC1A",
+    "TESTOWNER CB784F"
+   ],
+   "grantors": [
+    "TESTOWNER 7C8DCF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210834",
+   "page": null,
+   "refs": [
+    "00204179"
+   ]
+  },
+  {
+   "book": null,
+   "code": "FAA APPLICATION (GREENBELT)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 682839"
+   ],
+   "grantors": [
+    "TESTOWNER 7504FD",
+    "TESTOWNER F08D26",
+    "TESTOWNER 588458"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210835",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION AND RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EC23EE"
+   ],
+   "grantors": [
+    "TESTOWNER DA6F8C",
+    "TESTOWNER 00D675 LLC",
+    "TESTOWNER 699F23 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210838",
+   "page": null,
+   "refs": [
+    "00196335"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 063A4A",
+    "TESTOWNER F7D824",
+    "TESTOWNER DA6F8C"
+   ],
+   "grantors": [
+    "TESTOWNER 56A654",
+    "TESTOWNER A77E7E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00210841",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 13,
+ "total": 13,
+ "unit": "documents"
+}

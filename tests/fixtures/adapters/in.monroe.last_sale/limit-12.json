@@ -1,0 +1,78 @@
+{
+ "layer": "https://gis.co.monroe.in.us/server/rest/services/Assessor_Parcels_Dashboard/MapServer/1",
+ "rows": [
+  {
+   "Latest_Sale_Date": 1649075915000,
+   "Latest_Sale_Price": 250000.0,
+   "OBJECTID": 1,
+   "PIN_18": "53-08-17-304-019.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1600214400000,
+   "Latest_Sale_Price": 158500.0,
+   "OBJECTID": 2,
+   "PIN_18": "53-08-17-304-094.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1757685917000,
+   "Latest_Sale_Price": 286500.0,
+   "OBJECTID": 3,
+   "PIN_18": "53-08-17-304-001.000-008"
+  },
+  {
+   "Latest_Sale_Date": null,
+   "Latest_Sale_Price": null,
+   "OBJECTID": 4,
+   "PIN_18": "53-08-17-304-095.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1491955200000,
+   "Latest_Sale_Price": 126000.0,
+   "OBJECTID": 5,
+   "PIN_18": "53-08-17-304-096.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1586476800000,
+   "Latest_Sale_Price": 375000.0,
+   "OBJECTID": 6,
+   "PIN_18": "53-08-17-304-003.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1586476800000,
+   "Latest_Sale_Price": 375000.0,
+   "OBJECTID": 7,
+   "PIN_18": "53-08-17-304-006.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1501200000000,
+   "Latest_Sale_Price": 164900.0,
+   "OBJECTID": 9,
+   "PIN_18": "53-08-17-302-003.000-008"
+  },
+  {
+   "Latest_Sale_Date": null,
+   "Latest_Sale_Price": null,
+   "OBJECTID": 11,
+   "PIN_18": "53-08-17-302-001.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1541548800000,
+   "Latest_Sale_Price": 138500.0,
+   "OBJECTID": 12,
+   "PIN_18": "53-08-17-304-021.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1349913600000,
+   "Latest_Sale_Price": 112500.0,
+   "OBJECTID": 13,
+   "PIN_18": "53-08-17-304-054.000-008"
+  },
+  {
+   "Latest_Sale_Date": 1597276800000,
+   "Latest_Sale_Price": 170000.0,
+   "OBJECTID": 14,
+   "PIN_18": "53-08-17-304-063.000-008"
+  }
+ ],
+ "where": "(PIN_18 LIKE '53-%')"
+}

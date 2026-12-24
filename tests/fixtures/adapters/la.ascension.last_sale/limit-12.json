@@ -1,0 +1,102 @@
+{
+ "layer": "https://gis.ascensionparishla.gov/server/rest/services/AssessorData/Assessor_Parcels/MapServer/317",
+ "rows": [
+  {
+   "DeedNumber": "675494              ",
+   "OBJECTID_12": 41,
+   "PN_Join": "20037822",
+   "Qualified": 1,
+   "SaleDate": 1186012800000,
+   "SalesPrice": 3258200.0
+  },
+  {
+   "DeedNumber": "734134              ",
+   "OBJECTID_12": 42,
+   "PN_Join": "20037823",
+   "Qualified": 0,
+   "SaleDate": 1255046400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "DeedNumber": "724707              ",
+   "OBJECTID_12": 43,
+   "PN_Join": "20037824",
+   "Qualified": 0,
+   "SaleDate": 1244505600000,
+   "SalesPrice": 0.0
+  },
+  {
+   "DeedNumber": "879637              ",
+   "OBJECTID_12": 44,
+   "PN_Join": "20037825",
+   "Qualified": 1,
+   "SaleDate": 1439769600000,
+   "SalesPrice": 2980000.0
+  },
+  {
+   "DeedNumber": "734134              ",
+   "OBJECTID_12": 45,
+   "PN_Join": "20037826",
+   "Qualified": 0,
+   "SaleDate": 1255046400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "DeedNumber": "879637              ",
+   "OBJECTID_12": 46,
+   "PN_Join": "20037827",
+   "Qualified": 1,
+   "SaleDate": 1439769600000,
+   "SalesPrice": 2980000.0
+  },
+  {
+   "DeedNumber": "734134              ",
+   "OBJECTID_12": 47,
+   "PN_Join": "20037821",
+   "Qualified": 0,
+   "SaleDate": 1255046400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "DeedNumber": "734134              ",
+   "OBJECTID_12": 48,
+   "PN_Join": "20037820",
+   "Qualified": 0,
+   "SaleDate": 1255046400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "DeedNumber": "724707              ",
+   "OBJECTID_12": 49,
+   "PN_Join": "20037819",
+   "Qualified": 0,
+   "SaleDate": 1244505600000,
+   "SalesPrice": 0.0
+  },
+  {
+   "DeedNumber": "675494              ",
+   "OBJECTID_12": 50,
+   "PN_Join": "20037758",
+   "Qualified": 1,
+   "SaleDate": 1186012800000,
+   "SalesPrice": 3258200.0
+  },
+  {
+   "DeedNumber": "734134              ",
+   "OBJECTID_12": 51,
+   "PN_Join": "20037757",
+   "Qualified": 0,
+   "SaleDate": 1255046400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "DeedNumber": "734134              ",
+   "OBJECTID_12": 52,
+   "PN_Join": "20037756",
+   "Qualified": 0,
+   "SaleDate": 1255046400000,
+   "SalesPrice": 0.0
+  }
+ ],
+ "where": "1=1"
+}

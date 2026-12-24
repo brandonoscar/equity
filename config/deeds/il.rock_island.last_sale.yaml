@@ -1,0 +1,24 @@
+source_id: il.rock_island.last_sale
+state: IL
+county_fips: "17161"
+# Rock Island County IL parcel layer: each parcel's latest sale date and gross sale price (46,747
+# of 65,900 parcels dated on 2026-12-23, 42,606 with a price). No document number.
+api: arcgis
+layer_url: https://services9.arcgis.com/6FnscPPlUa9DXXOk/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_number, date_last_sale, gross_sale_price]
+date_field: date_last_sale
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [parcel_number, date_last_sale, gross_sale_price]
+doc_type: DEED
+doc_type_raw: Rock Island County IL latest sale
+consideration: gross_sale_price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_number, county_fips: "17161"}   # = il.rock_island.parcels parcel_id
+terms:
+  url: https://services9.arcgis.com/6FnscPPlUa9DXXOk/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Rock Island County IL ArcGIS Online item 9cae8a64ab0e4cea99758f741ca43b3c, public hosted feature service, free, no login, token or fee; licenseInfo: 'For use by the general public'. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

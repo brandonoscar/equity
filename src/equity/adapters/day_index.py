@@ -9,7 +9,9 @@ documents, merged from the site's rows (one row per party on some sites), togeth
 site's own count for the day and the cap the site puts on one answer. The fetched body is the
 documents as JSON. normalize() writes a search_rows_missing data_issue when fewer rows were
 read than the site counted, and search_capped when the count reached the site's cap (the day
-then needs splitting by type before it can be called complete).
+then needs splitting by type before it can be called complete). A document dated another day than
+the one searched is loaded with a recorded_date_mismatch data_issue; one whose number (or key) the
+day already used for a different document is not loaded and is a number_repeated data_issue.
 
 Document types are the config's `codes:` map, keyed by what the site shows in a row (a short
 code on BIS, the type name on eDocTec and DuProcess). A key not in the map loads as OTHER with
@@ -28,7 +30,7 @@ from abc import abstractmethod
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -52,6 +54,8 @@ from equity.adapters.recorder_platform import (
 )
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import source_params
+from equity.geo import counties_in
+from equity.schema.enums import DOC_TYPES
 
 # The least spacing between two requests to one host (owner rule: at least 2 s); each
 # county's own is min_interval_s in config/sources.yaml.
@@ -63,7 +67,8 @@ TEST_LEGAL = "LOT 1 TEST SUBDIVISION"
 # Names that mark the creditor side of a tax lien (creditor_side in a code).
 CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
     "us_government": re.compile(
-        r"\bUNITED STATES\b|\bUSA\b|INTERNAL REVENUE|\bIRS\b|DEPARTMENT OF THE TREASURY"
+        r"\bUNITED STATES\b|\bUSA\b|\bU\.? ?S\.? ?(?:OF )?AMERICA\b|INTERNAL REVENUE|\bIRS\b"
+        r"|DEPARTMENT OF THE TREASURY"
     ),
     "texas_state": re.compile(
         r"COMPTROLLER|\bSTATE OF TEXAS\b|\bTEXAS,? STATE OF\b|TEXAS WORKFORCE COMMISSION"
@@ -126,24 +131,34 @@ class DayIndexConfig:
     creditor_sides: Mapping[str, str]
     excluded: Mapping[str, str]  # key: its name
     terms: Mapping[str, Any]
+    # Where a vendor's document carries one `amount` (Clatsop's consideration_amount): the
+    # price on these doc types, the amount secured or owed (principal_amount) on
+    # amount_doc_types; on any other type it stays in the source record only.
+    consideration_doc_types: frozenset[str] = frozenset()
+    amount_doc_types: frozenset[str] = frozenset()
+    # Type names dropped by pattern as well as by key (a county whose type list is read off
+    # its rows, not a lookup: a vital or medical type not yet seen is still dropped).
+    exclude_patterns: tuple[re.Pattern[str], ...] = ()
     # Which title types a document that lists several: "first", or "first_typed" (the first
     # whose code maps to a doc_type other than OTHER). Read by vendors that list titles.
     title_rule: str = "first"
     # Books dropped whole whatever a document's type: the letters its number starts with.
     excluded_prefixes: frozenset[str] = frozenset()
 
+    def is_excluded(self, code: str) -> bool:
+        return dropped(code, self) or any(p.search(code) for p in self.exclude_patterns)
+
     def drops(self, d: Mapping[str, Any]) -> bool:
         """Whether this document is left out before anything is stored."""
         letters = re.match(r"[A-Z]*", str(d["number"]).strip().upper())
-        return dropped(d["code"], self) or (
+        return self.is_excluded(str(d["code"])) or (
             letters is not None and letters.group() in self.excluded_prefixes
         )
 
 
-STATE_FIPS = {
-    "FL": "12", "ID": "16", "MS": "28", "MT": "30", "NC": "37", "NJ": "34", "NV": "32", "NY": "36",
-    "OK": "40", "OR": "41", "SC": "45", "TN": "47", "TX": "48", "WA": "53",
-}  # fmt: skip
+def _is_county(state: str, fips: str) -> bool:
+    """fips is a county (2020 census list) of state."""
+    return any(c.state == state and c.fips5 == fips for c in counties_in(state))
 
 
 def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
@@ -166,8 +181,18 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         raise ValueError(f"{where}: codes both mapped and excluded: {both}")
     state = str(d["state"])
     fips = str(d["county_fips"])
-    if state not in STATE_FIPS or not re.fullmatch(STATE_FIPS[state] + r"\d{3}", fips):
+    if not _is_county(state, fips):
         raise ValueError(f"{where}: county_fips {fips} is not a county of {state}")
+    consideration = frozenset(str(t) for t in d.get("consideration_doc_types") or ())
+    amounts = frozenset(str(t) for t in d.get("amount_doc_types") or ())
+    odd = sorted((consideration | amounts) - set(DOC_TYPES))
+    if odd or consideration & amounts:
+        raise ValueError(f"{where}: amount doc types unknown or listed twice: "
+                         f"{odd or sorted(consideration & amounts)}")  # fmt: skip
+    patterns = tuple(re.compile(str(x), re.I) for x in d.get("exclude_patterns") or ())
+    caught = sorted(c for c in codes if any(p.search(c) for p in patterns))
+    if caught:
+        raise ValueError(f"{where}: codes both mapped and excluded by a pattern: {caught}")
     title_rule = str(d.get("title_rule", "first"))
     if title_rule not in TITLE_RULES:
         raise ValueError(f"{where}: title_rule {title_rule} is not one of {TITLE_RULES}")
@@ -189,6 +214,9 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         creditor_sides=sides,
         excluded=excluded,
         terms=d["terms"],
+        consideration_doc_types=consideration,
+        amount_doc_types=amounts,
+        exclude_patterns=patterns,
         title_rule=title_rule,
         excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
     )
@@ -211,7 +239,8 @@ class DaySearch:
 def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Documents from one-row-per-party results: rows with the same number are one document;
     each row's `side` (grantor or grantee) puts its `name` on that side, in row order. The
-    other fields come from the document's first row."""
+    other fields come from the document's first row; when rows of one number disagree on the type
+    or the date, `conflicts` lists what the others said (normalize reports it)."""
     docs: dict[str, dict[str, Any]] = {}
     for r in rows:
         doc = docs.get(r["number"])
@@ -220,6 +249,10 @@ def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             doc["legal"] = list(r.get("legal") or [])
             doc["grantors"], doc["grantees"] = [], []
             docs[r["number"]] = doc
+        elif (r.get("code"), r.get("filed")) != (doc["code"], doc["filed"]):
+            said = {"code": r.get("code"), "filed": r.get("filed")}
+            if said not in doc.setdefault("conflicts", []):
+                doc["conflicts"].append(said)
         names = doc["grantors" if r["side"] == "grantor" else "grantees"]
         for n in r.get("names") or ():
             if n and n not in names:
@@ -228,6 +261,14 @@ def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             if line not in doc["legal"]:
                 doc["legal"].append(line)
     return list(docs.values())
+
+
+def adds_to(first: Mapping[str, Any], again: Mapping[str, Any]) -> bool:
+    """Whether a second document of one number says something the first does not: another type
+    or date, or a name the first lacks. (A plain repeat of it says nothing new.)"""
+    return (again["code"], again["filed"]) != (first["code"], first["filed"]) or any(
+        set(again[side]) - set(first[side]) for side in ("grantors", "grantees")
+    )
 
 
 def dropped(code: str | None, cfg: DayIndexConfig) -> bool:
@@ -261,6 +302,9 @@ class DayIndexAdapter(Adapter):
     # What a lake build may leave for a later run instead of stopping (equity.lake.build): one
     # day the site cannot answer. A challenge, a 403 or any other 4xx still stops the build.
     skip_errors: ClassVar[tuple[type[Exception], ...]] = (SearchRefused, ServerFault)
+    # The site's search includes its end date, so a day's answer holds the next day's documents
+    # too: they are that day's to load.
+    end_day_included: ClassVar[bool] = False
     # A fixed day health() searches (a weekday the site has documents for).
     health_day: ClassVar[date] = date(2026, 12, 1)
 
@@ -387,13 +431,34 @@ class DayIndexAdapter(Adapter):
                                    detail=counts)  # fmt: skip
         # A document once: by its key (the instrument uid's), which is its number unless the
         # site numbers per type or keys by book and page.
-        done: set[str] = set()
-        for d in self.stored_docs(data):
+        day = date.fromisoformat(data["day"])
+        last = date.fromisoformat(data.get("last") or data["day"])  # a part of several days
+        done: dict[str, Mapping[str, Any]] = {}
+        for n, d in enumerate(self.stored_docs(data)):
             ident = str(d.get("key") or d["number"])
-            if self.config.drops(d) or ident in done:
+            filed = us_date(str(d["filed"] or ""))
+            if self.config.drops(d) or (self.end_day_included and filed == day + timedelta(days=1)):
                 continue
-            done.add(ident)
-            yield from self._document(fetched, today, d)
+            first = done.setdefault(ident, d)
+            repeated = first is not d and adds_to(first, d)
+            others = list(d.get("conflicts") or ()) if first is d else []
+            outside = filed is not None and not day <= filed <= last
+            wrong_day = first is d and outside and filed is not None and filed <= today
+            if repeated or others or wrong_day:
+                ctx = RecordContext(fetched, county, f"odd-{data['day']}-{n}", "recorder_document",
+                                    dict(d))  # fmt: skip
+                yield ctx.source_record()
+                detail = {"number": ident, "searched": data["day"], "listed": str(filed)}
+                if wrong_day:
+                    yield ctx.fact("data_issue", issue_code="recorded_date_mismatch",
+                                   target_table="instrument", detail=detail)  # fmt: skip
+                if repeated or others:
+                    kept, lost = first["code"], [d["code"]] if repeated else others
+                    yield ctx.fact("data_issue", issue_code="number_repeated",
+                                   target_table="instrument",
+                                   detail={**detail, "kept": kept, "not_loaded": lost})  # fmt: skip
+            if first is d:
+                yield from self._document(fetched, today, d)
 
     def stored_docs(self, data: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
         """The documents of a stored response. A site that files a later document under an
@@ -442,9 +507,13 @@ class DayIndexAdapter(Adapter):
         legal = [str(x) for x in d["legal"] or ()]
         book = str(d["book"]).strip() if d.get("book") else None
         page = str(d["page"]).strip() if d.get("page") else None
+        # The county's own amount doc types where its config lists them (Clatsop, Greenwood),
+        # else the defaults above.
         amount = money(d.get("amount"))
-        price = amount if spec.doc_type in PRICED_TYPES else None
-        principal = amount if spec.doc_type in SECURED_TYPES else None
+        priced = cfg.consideration_doc_types or PRICED_TYPES
+        secured = cfg.amount_doc_types or SECURED_TYPES
+        price = amount if spec.doc_type in priced else None
+        principal = amount if spec.doc_type in secured else None
         yield ctx.fact(
             "instrument",
             instrument_uid=uid,
@@ -461,7 +530,7 @@ class DayIndexAdapter(Adapter):
             principal_amount=principal,
             max_secured_amount=None,
             maturity_date=None,
-            amount_source="index" if (price or principal) is not None else None,
+            amount_source=None if price is None and principal is None else "index",
             legal_desc_raw=" | ".join(legal) or None,
         )
         if spec.ref:

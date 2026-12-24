@@ -1,0 +1,33 @@
+source_id: va.bedford.transfers_1
+state: VA
+county_fips: "51019"
+# Bedford County VA parcels (the county's open data service, OpenDataProperty layer 0, the layer
+# va.bedford.parcels reads; 50,955 rows on 2026-12-23): the latest of the three sales the county
+# keeps per parcel, 43,596 rows, with the date, price and seller.
+# document is that sale's instrument number (equal to Doc1Num in the county's land records table on all
+# 50,108 parcels both name).
+# Rows dated January 1 are left out: the clerk's office is closed that day, and the county uses it
+# where only the year is known (3,680 rows say 01/01/1995). A price of 0 is kept as no price.
+# No buyer is published (the layer names today's owner, not the parties to each sale), so none is
+# written. One DEED per parcel and sale date, linked to 51019-<MapLink>.
+api: arcgis
+layer_url: https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, RPC, MapLink, Sale1D, Sale1Amt, Grantor1, document]
+where: "MapLink IS NOT NULL AND Sale1D LIKE '__/__/____' AND Sale1D NOT LIKE '01/01/%'"
+date_field: Sale1D
+date_format: {Sale1D: mdy}
+single_partition: true
+uid: [MapLink, Sale1D]
+doc_type: DEED
+doc_type_raw: Bedford County VA latest sale
+consideration: Sale1Amt
+parties:
+  - {role: grantor, name: Grantor1}
+parcel: {kind: pin, field: MapLink, county_fips: "51019", evidence: [document]}   # = va.bedford.parcels parcel_id
+terms:
+  url: https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer
+  summary: "Bedford County, Virginia public ArcGIS Server map service OpenData/OpenDataProperty (keywords 'Open Data, Parcels, Ownership'), free, no login, token or fee; no description, copyright, license or use-constraint text. webgis.bedfordcountyva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

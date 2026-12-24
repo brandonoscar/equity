@@ -11,8 +11,8 @@ county_fips: "20173"   # Sedgwick County (Wichita)
 # County all real estate with 2025 taxes unpaid (tax foreclosure sale follows after 2 1/2
 # years unpaid for vacant lots, 3 1/2 for other parcels). The date is
 # the first publication date printed in the list's notice. The control number is the
-# 'Control' (PIN) of the county's parcels, not the AIN that ks.sedgwick.parcels keys on, so
-# no parcel link is made (checked: PIN '00160196' is AIN '087126140110101600' on 2026-12-02);
+# 'Control' (PIN) of the county's parcels; the layer ks.sedgwick.parcels reads gives each PIN
+# its AIN, that source's parcel id (PIN '00160196' is AIN '087126140110101600' on 2026-12-02);
 # the property address carries no city or ZIP, so it is kept as a field, not a party address.
 # One file a year, linked from the Treasurer's Delinquent Tax Lists page. Debt kind:
 # tax_delinquency.
@@ -34,6 +34,13 @@ pdf_blocks:
     amount_due: '(\$[0-9,]+\.[0-9]{2})$'
   require: [owner, control_number, bill_number, amount_due]
 as_of: {field: list_date, after: "First Published in The Ark Valley News,"}
+enrich:   # PIN -> AIN
+  arcgis: https://gismaps.wichita.gov/ageweb/rest/services/COWGIS/Property_and_Location/MapServer/4
+  key: PIN
+  field: control_number
+  columns: [AIN]
+  whole_layer: true
+  unique: true
 date_field: list_date
 uid: bill_number
 doc_type: TAX_LIEN_STATE
@@ -43,6 +50,7 @@ parties:
   - role: debtor
     name: owner
   - {role: creditor, const: Sedgwick County Treasurer, person_names: false}
+parcel: {kind: pin, field: AIN, county_fips: "20173"}
 extra_pii: [owner, property_address]
 terms:
   url: https://www.sedgwick.gov/treasurer/delinquent-tax-lists/

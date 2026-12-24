@@ -21,8 +21,9 @@
 # a document that cites nothing gives no row. Today Erie (138, 10A, 103: detail page links),
 # the Tyler Self-Service counties' ASSIGNMENT OF JUDGMENT codes (Delta ASSIGNJDG, Ector,
 # Kaufman, Lamar, Randall, Winkler and Navarro ASJ, Mills JUDGE, Yuma JDA, Ada 335, Orleans
-# JUDGASGN, Garfield ASJUDGE), the Helion counties' (Harney, Klamath, Lincoln, Polk, Wasco,
-# Yamhill OR; Whatcom WA), Canadian OK (cogov.net) and Fayette TX (eDocTec) write those refs
+# JUDGASGN, Garfield ASJUDGE, Cleveland OK ASJ), the Helion counties' (Harney, Klamath,
+# Lincoln, Polk, Wasco, Yamhill OR; Whatcom WA), the EagleWeb counties' (Sevier and Summit UT,
+# Kitsap WA), Canadian OK (cogov.net) and Fayette TX (eDocTec) write those refs
 # (ref assigns: the document's related documents);
 # Orange and San Mateo do not (their codes carry no ref), so their renewals and assignments
 # are listed but give no row yet. Partial assignments (Ector, Kaufman, Lamar, Randall,
@@ -231,6 +232,10 @@ sources:
   az.yuma.recorder_index: {JUDGMENT ASSIGN.: assignment}  # code JDA
   or.klamath.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
   wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  ut.sevier.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # Tyler EagleWeb
+  ut.summit.recorder_index: {JUDGEMENT ASSIGNMENT: assignment}  # Tyler EagleWeb, spelt as listed
+  wa.kitsap.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # Tyler EagleWeb
+  ok.cleveland.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # Tyler Self-Service, code ASJ
   az.gila.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
   ok.oklahoma.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AJDG
   # West Virginia: a judgment is docketed with the county clerk, whose judgment lien docket

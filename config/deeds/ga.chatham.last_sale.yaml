@@ -1,0 +1,28 @@
+source_id: ga.chatham.last_sale
+state: GA
+county_fips: "13051"
+# Chatham County GA (Savannah) 2025 parcel digest: each parcel's latest sale with deed book and
+# page, price and the Board of Assessors' sale quality (Q qualified, U unqualified); 78,483 of
+# 125,326 rows with a price on 2026-12-23. The date is in three number columns.
+api: arcgis
+layer_url: https://pub.sagis.org/arcgis/rest/services/OpenData/Parcels/MapServer/27
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, Sale_YY, Sale_MM, Sale_DD, Sale_Quality, Sale_Book, Sale_Page, Sale_Price]
+where: "Sale_YY > 1900"
+date_field: SALE_DATE
+partition: oid        # read whole: the date is no plain date column
+oid_window: 2000       # larger requests time out
+date_parts: {SALE_DATE: {year: Sale_YY, month: Sale_MM, day: Sale_DD}}
+facts: {sale_qualified: Sale_Quality}
+uid: [PIN, SALE_DATE, Sale_Book, Sale_Page]
+doc_type: DEED
+doc_type_raw: Chatham County GA latest sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "13051", evidence: [Sale_Book, Sale_Page]}   # = ga.chatham.parcels parcel_id
+terms:
+  url: https://pub.sagis.org/arcgis/rest/services/OpenData/Parcels/MapServer
+  summary: "SAGIS (Savannah Area GIS) item 'Parcel Digest 2025', public MapServer, free, no login, token or fee; licenseInfo: 'Available for public use and download via the SAGIS Open Data website'. pub.sagis.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

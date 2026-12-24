@@ -1,5 +1,5 @@
 # What a recorded judgment is, as its own county index entry prints it: the rules behind
-# judgment_lien_filing.judgment_class (V0061, equity.judgment_filings v3). Owner ruling
+# judgment_lien_filing.judgment_class (V0064, equity.judgment_filings v3). Owner ruling
 # 2026-12-23: take all recorded judgments, but label each by its exact type, so a search can
 # tell which ones can be acted on; when the entry does not say, mark it unclear, never guess.
 #

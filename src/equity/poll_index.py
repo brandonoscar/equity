@@ -3,9 +3,12 @@
 A polled source (refresh mode `append`) adds a part at every poll, and lake.drop_known drops the
 rows an earlier part already holds. Reading every earlier part for that meant downloading all of
 them on every refresh (19,273 files, 75 minutes, on 2026-12-17). Instead <source>/_known/ keeps
-the only columns drop_known compares (source_id, the domain key, fact_hash):
+the only columns drop_known compares (source_id, the domain key, fact_hash, and when that version
+was last read, so the newest one of a key is known):
 
-    _known/<table>.parquet   distinct keys of that fact table, over the parts covered
+    _known/<table>.parquet   distinct versions of that fact table's rows, over the parts covered
+                             (seen: null in files made before 2026-12-23, and for a version its
+                             own poll superseded; it then counts as older than any that has one)
     _known/_meta.json        {"parts": {part: digest of its marker}, "columns": {table: [...]},
                               "lost": [parts whose files storage does not hold]}
 
@@ -79,6 +82,29 @@ def _local(src: Path, part: str, table: str) -> list[Path]:
 def known_file(src: Path, table: str) -> Path | None:
     f = src / KNOWN / f"{table}.parquet"
     return f if f.exists() else None
+
+
+def versions(con: duckdb.DuckDBPyConnection, table: str, files: list[Path]) -> str:
+    """SQL for every stored version in these files (parts, or a _known file): key_columns and
+    `seen`, when the feed last gave it."""
+    cols = ", ".join(key_columns(table))
+    out = []
+    for known in (True, False):
+        some = [f for f in files if (f.parent.name == KNOWN) is known]
+        if not some:
+            continue
+        read = (
+            f"read_parquet([{', '.join(f"'{f.as_posix()}'" for f in some)}], union_by_name = true)"
+        )
+        described = con.execute(f"DESCRIBE SELECT * FROM {read}").fetchall()  # noqa: S608
+        have = {str(r[0]) for r in described}
+        seen = (
+            "seen" if "seen" in have
+            else "CAST(NULL AS TIMESTAMPTZ)" if known
+            else "CASE WHEN superseded_at IS NULL THEN retrieved_at END"
+        )  # fmt: skip
+        out.append(f"SELECT {cols}, {seen} AS seen FROM {read}")  # noqa: S608
+    return " UNION ALL ".join(out)
 
 
 def pull(store: Store, lake: Path, source_id: str) -> tuple[int, list[str]]:
@@ -162,11 +188,10 @@ def update(src: Path) -> int:
         if not files:
             continue  # only lost parts had this table
         cols = key_columns(table)
-        paths = ", ".join(f"'{f.as_posix()}'" for f in files)
         tmp = known / f"{table}.parquet.tmp"
         con.execute(
-            f"COPY (SELECT DISTINCT {', '.join(cols)} FROM "  # noqa: S608
-            f"read_parquet([{paths}], union_by_name = true) ORDER BY ALL) "
+            f"COPY (SELECT {', '.join(cols)}, max(seen) AS seen FROM "  # noqa: S608
+            f"({versions(con, table, files)}) GROUP BY ALL ORDER BY ALL) "
             f"TO '{tmp.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
         )
         tmp.replace(known / f"{table}.parquet")

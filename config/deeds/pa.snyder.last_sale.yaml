@@ -1,0 +1,27 @@
+source_id: pa.snyder.last_sale
+state: PA
+county_fips: "42109"
+# Snyder County PA (Middleburg) parcel layer of July 2025: each parcel's latest sale with deed book
+# and page and price (15,433 of 24,187 rows dated on 2026-12-23; 1 is the nominal deed price). The
+# date is in four number columns; rows with an impossible century (10) are not read.
+api: arcgis
+layer_url: https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/SnyderOnlineParcels_July302025/FeatureServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SaleCn, SaleYr, SaleMo, SaleDa, DeedBook, DeedPage, SaleAmt]
+where: "SaleCn IN (19, 20)"
+date_field: SALE_DATE
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+date_parts: {SALE_DATE: {century: SaleCn, year: SaleYr, month: SaleMo, day: SaleDa}}
+uid: [PIN, SALE_DATE, DeedBook, DeedPage]
+doc_type: DEED
+doc_type_raw: Snyder County PA latest sale
+consideration: SaleAmt
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "42109", evidence: [DeedBook, DeedPage]}   # = pa.snyder.parcels parcel_id
+terms:
+  url: https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/SnyderOnlineParcels_July302025/FeatureServer
+  summary: "ArcGIS Online item 'SnyderOnlineParcels_July302025' (Union County PA, which publishes Snyder's parcels), public hosted feature service, free, no login, token or fee; copyright line: informational purposes only, not a legal document. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

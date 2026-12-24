@@ -1,0 +1,50 @@
+source_id: ia.johnson.iowa_city_sales
+state: IA
+county_fips: "19103"
+# Iowa City Assessor "Iowa City Sales" (Johnson County's map server, CityAssessor/IowaCitySales
+# layer 0; 37,283 rows on 2026-12-23): one row per parcel a sale conveys inside Iowa City, with the
+# Recorder's book and page, sale date, up to five sellers and five buyers, and the price. Nearly
+# all are from the 1990s on. The service says what is in it: normal sales, new construction,
+# contract fulfilment, and sales within families or to government; other transfers are left out.
+# RECORDING ('4094-887') is the deed's book and page. Rows sharing it and the date are one
+# document with every parcel. In 22 of them each lot prints its own price: the first is kept.
+# Not read: 10 rows with no recording number and 4 with the date placeholder 1899-12-30.
+# Names are 'LAST, FIRST M'. Early rows (1998 and before) often name no one.
+# Parcels: all 400 of a random sample are on the ia.johnson.parcels roll (PPN).
+api: arcgis
+layer_url: https://gis.johnsoncountyiowa.gov/arcgis/rest/services/CityAssessor/IowaCitySales/MapServer/0
+where: "RECORDING IS NOT NULL AND RECORDING <> ' ' AND SALEDATE > DATE '1900-01-02'"
+order_by: [OBJECTID]
+select: [OBJECTID, PPN, SALEDATE, SALEAMT, RECORDING, NUTCDESCR, SALESTYPE, REMARKS,
+         SELLER, SELLER2, SELLER3, SELLER4, SELLER5, BUYER, BUYER2, BUYER3, BUYER4, BUYER5]
+date_field: SALEDATE
+single_partition: true
+uid: [RECORDING, SALEDATE]
+doc_type:
+  field: SALESTYPE
+  map:
+    DEED: DEED
+    CONTRACT: LAND_CONTRACT
+    AFFIDAVIT: AFFIDAVIT
+  default: OTHER
+doc_type_raw: {field: SALESTYPE}
+consideration: SALEAMT
+facts: {sale_validity: NUTCDESCR}
+parties:
+  - {role: grantor, name: SELLER}
+  - {role: grantor, name: SELLER2}
+  - {role: grantor, name: SELLER3}
+  - {role: grantor, name: SELLER4}
+  - {role: grantor, name: SELLER5}
+  - {role: grantee, name: BUYER}
+  - {role: grantee, name: BUYER2}
+  - {role: grantee, name: BUYER3}
+  - {role: grantee, name: BUYER4}
+  - {role: grantee, name: BUYER5}
+parcel: {kind: pin, field: PPN, county_fips: "19103"}   # = ia.johnson.parcels parcel_id
+terms:
+  url: https://gis.johnsoncountyiowa.gov/arcgis/rest/services/CityAssessor/IowaCitySales/MapServer
+  summary: "Johnson County IA public MapServer (CityAssessor/IowaCitySales), no token, free, no login. The description lists the sale kinds included; copyrightText empty; no use-constraint text. gis.johnsoncountyiowa.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

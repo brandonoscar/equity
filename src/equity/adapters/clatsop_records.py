@@ -1,162 +1,153 @@
-"""Clatsop County (OR) Records search (records.clatsopcounty.gov), a county-built React page
-over a small GraphQL API: one adapter, its config in config/recorders/*.yaml with platform:
-clatsop_records.
+"""Clatsop County (OR) Clerk recording index, the county's own "Clatsop County Records" web
+app (records.clatsopcounty.gov): one config, config/recorders/or.clatsop.recorder_index.yaml
+(platform: clatsop_records).
 
-The page's one query, as its own script sends it:
+The app is a single page over a public GraphQL endpoint (<base>api/graphql). There is no
+login, CAPTCHA or click-through; the page shows a disclaimer on accuracy and liability with no
+clause on automated access, and robots.txt answers 404. The one query the app sends is
 
-    POST <base>api   {"operationName": "GetInstruments", "query": "query GetInstruments(...)",
-                      "variables": {"querytype": "ANY", "lastname": "%", "firstname": "",
-                                    "description": "", "startdate": "<YYYY-MM-DDTHH:MM:SS>",
-                                    "enddate": "<YYYY-MM-DDTHH:MM:SS>"}}
-         -> one row PER PARTY: instrument_id (the recording number, 202502737),
-            instrument_type_id and instrument_description (the type), recording_description,
-            recording_date (epoch milliseconds, the county's clock written as UTC), party_type
-            (Direct or Indirect), the party's last, first and middle names, book and page,
-            the instrument it acts on (original_instrument, original_book, original_page) and
-            consideration_amount.
+    instruments(querytype: ANY, lastname, firstname, description, startdate, enddate)
 
-"%" is the page's own wildcard ("Hint: You can use % as a wildcard character"); with a blank
-name the API answers nothing, so the search names every party and a date window. An answer
-holds at most 250 rows (ANSWER_CAP; seen 2026-12-18: June 2025 as one range answered exactly
-250, the latest ones), and the window is a time of day, not only a date, so a day whose
-answer reaches the cap is searched again in halves of its window down to a minute; a minute
-still at the cap marks the day search_capped. A day holds about 100 to 225 rows.
+answering one row per party: the instrument number (202502736: year and a sequence), its
+type by name ("Deed of Trust (or Trust Deed)"), the recording time (epoch milliseconds, the
+county's local clock), the party's side (Direct: the grantor side; Indirect: the grantee side)
+and name in parts, the legal description, the book type and book/page where there is one, the
+original instrument it acts on (a reconveyance's deed of trust) and a consideration amount.
 
-Rows of one instrument share its number, its time and its type. A Direct party goes on the
-grantor side and an Indirect party on the grantee side; the config says which role each side
-plays per type. original_instrument (a number in this same index) is the document's citation.
-Rows whose type names a marriage license, a military discharge, a birth or a death are dropped
-before anything is stored (SENSITIVE_TYPES), as are the config's exclude_codes.
+A search needs a name: `lastname` is matched anywhere in the name ("contains", not "starts
+with") and an answer stops at 250 rows. startdate is inclusive and enddate exclusive (a range
+of one day to the same day answers nothing). One recording day is therefore read as 36
+searches, the day to the next day with each letter and digit as the name; their union is
+every party whose last name holds a letter or a digit, and rows dated another day are dropped.
+An answer of 250 rows (the cap) refuses the day rather than load it short.
 """
 
 from __future__ import annotations
 
 import json
-import re
+import string
+from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta
-from typing import Any, ClassVar
+from typing import Any
 
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused
 from equity.adapters.day_index import platform_adapters as _platform_adapters
 
 PLATFORM = "clatsop_records"
-ANSWER_CAP = 250
-# A window this short that still reaches the cap is not split further.
-MIN_WINDOW = timedelta(minutes=1)
-# Types dropped by name before anything is stored, whatever their code (data minimization;
-# the API has no type list, so a type not yet seen is caught by its name).
-SENSITIVE_TYPES = re.compile(r"MARRIAGE|MILITARY|DD[- ]?214|DISCHARGE CERTIFICATE|BIRTH|DEATH "
-                             r"CERTIFICATE|LONG TERM CARE|DISABLED", re.I)  # fmt: skip
-QUERY = (
-    "query GetInstruments($querytype:QueryType!,$lastname:String,$firstname:String,"
-    "$description:String,$startdate:String,$enddate:String){instruments(querytype:$querytype,"
-    "lastname:$lastname,firstname:$firstname,description:$description,startdate:$startdate,"
-    "enddate:$enddate){id instrument_id instrument_type_id instrument_description "
-    "recording_description recording_date firstname middlename lastname description bp_type "
-    "number_of_pages book page party_type original_instrument original_book original_page "
-    "consideration_amount}}"
-)
+CAP = 250  # rows in one answer, at most
+PREFIXES = string.ascii_uppercase + string.digits
+
+QUERY = """query GetInstruments($querytype: QueryType!, $lastname: String, $firstname: String,
+  $description: String, $startdate: String, $enddate: String) {
+  instruments(querytype: $querytype, lastname: $lastname, firstname: $firstname,
+    description: $description, startdate: $startdate, enddate: $enddate) {
+    id instrument_id instrument_type_id instrument_description recording_description
+    recording_date firstname middlename lastname description bp_type number_of_pages book
+    page party_type original_instrument original_book original_page consideration_amount
+  }
+}"""
 
 
-def _s(value: Any) -> str:
-    return " ".join(str(value).split()) if value is not None else ""
+def _clean(value: Any) -> str:
+    return " ".join(str(value or "").split())
 
 
-def party_name(row: dict[str, Any]) -> str:
-    """'LAST, FIRST MIDDLE' for a person, the last name alone for a firm."""
-    last, given = (
-        _s(row.get("lastname")),
-        " ".join(x for x in (_s(row.get("firstname")), _s(row.get("middlename"))) if x),
-    )
-    return f"{last}, {given}" if last and given else last or given
+def party_name(row: Mapping[str, Any]) -> str:
+    """The name as the index gives it: last, first, middle (a business is all last name)."""
+    return " ".join(p for p in (_clean(row.get(k)) for k in ("lastname", "firstname",
+                                                              "middlename")) if p)  # fmt: skip
 
 
-def filed_on(millis: Any) -> str | None:
-    """Epoch milliseconds (the county's clock written as UTC) -> MM/DD/YYYY."""
-    if not isinstance(millis, int | float):
+def recorded_day(ms: Any) -> date | None:
+    """The day of a recording time: epoch milliseconds that carry the county's clock time."""
+    if not isinstance(ms, int | float):
         return None
-    return datetime.fromtimestamp(millis / 1000, UTC).strftime("%m/%d/%Y")
+    return datetime.fromtimestamp(ms / 1000, UTC).date()
 
 
-def parse_answer(text: str) -> list[dict[str, Any]] | None:
-    """The answer's rows; None when it is not an instruments answer."""
-    try:
-        data = json.loads(text)
-    except ValueError:
-        return None
-    rows = (data.get("data") or {}).get("instruments") if isinstance(data, dict) else None
-    return rows if isinstance(rows, list) else None
-
-
-def merge_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Documents from the party rows: one per instrument number, Direct parties as grantors
-    and Indirect parties as grantees, in row order."""
+def merge_rows(rows: list[Mapping[str, Any]], day: date) -> list[dict[str, Any]]:
+    """Documents of `day` from party rows (any number of searches' answers, overlapping):
+    one per instrument number, its Direct names the grantors and Indirect the grantees."""
     docs: dict[str, dict[str, Any]] = {}
     for r in rows:
-        if SENSITIVE_TYPES.search(_s(r.get("instrument_description"))):
+        if recorded_day(r.get("recording_date")) != day or r.get("instrument_id") is None:
             continue
-        number = _s(r.get("instrument_id"))
+        number = str(r["instrument_id"]).strip()
         doc = docs.get(number)
         if doc is None:
-            refs = [x for x in (_s(r.get("original_instrument")),) if x and x != number]
-            legal = [x for x in (_s(r.get("recording_description")),) if x]
-            doc = {"number": number, "filed": filed_on(r.get("recording_date")),
-                   "code": _s(r.get("instrument_type_id")), "book": _s(r.get("book")) or None,
-                   "page": _s(r.get("page")) or None, "legal": legal, "grantors": [],
-                   "grantees": [], "refs": refs,
-                   "consideration": r.get("consideration_amount")}  # fmt: skip
+            doc = {
+                "number": number,
+                "filed": day.strftime("%m/%d/%Y"),
+                # A type the index gives no name for is keyed by its id ("TYPE 2688").
+                "code": _clean(r.get("instrument_description"))
+                or f"TYPE {_clean(r.get('instrument_type_id'))}",
+                "book": _clean(r.get("book")) or None,
+                "page": _clean(r.get("page")) or None,
+                "legal": [],
+                "grantors": [],
+                "grantees": [],
+                "refs": [],
+                "amount": None,
+            }
             docs[number] = doc
-        side = "grantees" if _s(r.get("party_type")).upper() == "INDIRECT" else "grantors"
+        # Any party row may carry the cited instrument and the amount.
+        orig = _clean(r.get("original_instrument"))
+        if orig and orig not in doc["refs"]:
+            doc["refs"].append(orig)
+        amount = r.get("consideration_amount")
+        if doc["amount"] is None and isinstance(amount, int | float) and amount > 0:
+            doc["amount"] = amount
+        legal = _clean(r.get("recording_description"))
+        if legal and legal not in doc["legal"]:
+            doc["legal"].append(legal)
+        side = "grantors" if _clean(r.get("party_type")).lower() == "direct" else "grantees"
         name = party_name(r)
         if name and name not in doc[side]:
             doc[side].append(name)
-    return list(docs.values())
+    return sorted(docs.values(), key=lambda d: d["number"])
 
 
 class ClatsopRecords(DayIndexAdapter):
-    """Base class: clatsop_records_adapters() makes one subclass per config."""
+    """Clatsop County Records (GraphQL): one class per config with platform: clatsop_records."""
 
-    source_id: ClassVar[str] = PLATFORM
+    access_method = "api"
 
     @property
     def search_url(self) -> str:
-        return f"{self.config.base_url}api"
+        return self.config.base_url + "api/graphql"
 
-    def _window(self, a: datetime, b: datetime) -> list[dict[str, Any]]:
-        body = {"operationName": "GetInstruments", "query": QUERY, "variables": {
-            "querytype": "ANY", "lastname": "%", "firstname": "", "description": "",
-            "startdate": a.strftime("%Y-%m-%dT%H:%M:%S"),
-            "enddate": b.strftime("%Y-%m-%dT%H:%M:%S")}}  # fmt: skip
+    def _ask(self, prefix: str, day: date) -> list[Mapping[str, Any]]:
+        variables = {"querytype": "ANY", "lastname": prefix,
+                     "startdate": day.strftime("%m/%d/%Y"),
+                     "enddate": (day + timedelta(days=1)).strftime("%m/%d/%Y")}  # fmt: skip
+        body = json.dumps({"operationName": "GetInstruments", "query": QUERY,
+                           "variables": variables}).encode()  # fmt: skip
         url = self.search_url
-        resp = self.client.post_bytes(url, json.dumps(body).encode(),
-                                      {"Content-Type": "application/json"})  # fmt: skip
-        rows = parse_answer(self.page(url, resp))
-        if rows is None:
-            raise SearchRefused(f"{self.source_id}: the answer to {a}..{b} is not instruments")
+        resp = self.client.post_bytes(url, body, {"Content-Type": "application/json",
+                                                  "Accept": "application/json"})  # fmt: skip
+        try:
+            answer = json.loads(self.page(url, resp))
+        except json.JSONDecodeError as exc:
+            raise SearchRefused(f"{self.source_id}: the answer to {day} is not JSON") from exc
+        if not isinstance(answer, dict) or answer.get("errors"):
+            raise SearchRefused(f"{self.source_id}: the search for {day} answered an error")
+        rows = (answer.get("data") or {}).get("instruments") or []
+        if not isinstance(rows, list):
+            raise SearchRefused(f"{self.source_id}: no instruments list in the answer to {day}")
+        if len(rows) >= CAP:
+            raise SearchRefused(f"{self.source_id}: {prefix!r} on {day} reached the {CAP}-row "
+                                "cap; the day is not loaded short")  # fmt: skip
         return rows
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
-        # The window is written without a zone, as the page writes it; UTC only types it.
-        start = datetime(day.year, day.month, day.day, tzinfo=UTC)
-        windows = [(start, start + timedelta(days=1) - timedelta(seconds=1))]
-        rows: list[dict[str, Any]] = []
-        requests, capped = 0, False
-        while windows:
-            a, b = windows.pop(0)
-            part = self._window(a, b)
-            requests += 1
-            if all_pages and len(part) >= ANSWER_CAP and b - a > MIN_WINDOW:
-                mid = a + (b - a) // 2
-                windows[:0] = [(a, mid), (mid + timedelta(seconds=1), b)]
-                continue
-            capped = capped or len(part) >= ANSWER_CAP
-            rows.extend(part)
-            if not all_pages:
-                break
-        docs = merge_rows(rows)
-        return DaySearch(total=len(rows), unit="party rows", read=len(rows),
-                         cap=ANSWER_CAP if capped else None, pages=requests,
-                         docs=docs)  # fmt: skip
+        # all_pages False (health, fixtures): the vowels only, a part of the day.
+        prefixes = PREFIXES if all_pages else "AEIOU"
+        rows: list[Mapping[str, Any]] = []
+        for p in prefixes:
+            rows.extend(self._ask(p, day))
+        docs = merge_rows(rows, day)
+        return DaySearch(total=len(docs), unit="documents", read=len(docs), cap=None,
+                         pages=len(prefixes), docs=docs)  # fmt: skip
 
 
 def clatsop_records_adapters() -> tuple[type[DayIndexAdapter], ...]:

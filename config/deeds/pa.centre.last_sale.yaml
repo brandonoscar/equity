@@ -1,0 +1,28 @@
+source_id: pa.centre.last_sale
+state: PA
+county_fips: "42027"
+# Centre County PA (State College) parcel layer: each parcel's latest sale date ('12/31/2025'
+# text) and price (61,394 of 62,247 rows dated on 2026-12-23, 57,617 with a price; 1 is the
+# nominal deed price; the 01/01/1900 placeholder and one sale dated in the future are not read).
+# No deed reference in this layer.
+api: arcgis
+layer_url: https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, TAXIDNUM, DateSale, SalePrice]
+where: "DateSale LIKE '%/%/%' AND DateSale NOT IN ('01/01/1900', '03/27/2027')"
+date_field: DateSale
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+date_format: {DateSale: mdy}
+uid: [TAXIDNUM, DateSale, SalePrice]
+doc_type: DEED
+doc_type_raw: Centre County PA latest sale
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TAXIDNUM, county_fips: "42027"}   # = pa.centre.parcels parcel_id
+terms:
+  url: https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer
+  summary: "Centre County PA GIS ArcGIS Server, service OpenData, free, no login, token or fee; no licence or use-restriction text. gissites4.centrecountypa.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

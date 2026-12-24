@@ -1,0 +1,25 @@
+source_id: ca.amador.parcels
+state: CA
+# Amador County 'Public Land Use Parcels 2025' (ArcGIS Online, item owner Amador_Planning): 24,387
+# polygons for 23,711 APNs on 2026-12-23, with situs address. NO OWNER NAMES, MAILING ADDRESS or
+# VALUES. Added so recorded documents and tax lists can be tied to a parcel and its address.
+layer_url: https://services9.arcgis.com/Z65sx307Hunxj6eq/arcgis/rest/services/Public_Land_Use_Parcels_2025/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "005"}
+fields:
+  parcel_id: APN             # twelve digits, '018201043000'
+  situs_line1: AddressStr
+  situs_city: AddressCit
+  situs_state: {const: CA}
+  situs_zip: AddressZip
+  land_use_code: LandUse2
+value_basis: "No values are emitted: the layer has none. CurrentD_1 (current document number) and CurrentDoc (its date, as text 'May 19 2022 12:00AM') are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a21d3b03686d4c3c9c9b05ca285c5d05
+  summary: "Amador County GIS (Information Technology Department and Transportation Commission) public hosted feature service, free, no login, token or fee; the item says the data is suitable for public use and gives no licence limit (read 2026-12-23). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

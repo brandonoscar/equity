@@ -3,6 +3,7 @@ and the documents left out. Offline, pseudonymous."""
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 from collections.abc import Callable, Mapping
@@ -160,6 +161,24 @@ def test_roles_and_the_count_of_unread_judgments() -> None:
     (issue,) = [r.row for r in got if r.table == "data_issue"]
     assert issue["issue_code"] == "judgment_kind_unread"
     assert "TESTOWNER C" not in json.dumps([dict(r.row) for r in got], default=str)
+
+
+def test_only_a_date_outside_the_searched_month_is_reported() -> None:
+    rows = [_row(n, "TESTOWNER A LLC", "D", "DEED", filed=f"02/{d}/2017")
+            for n, d in ((1, "06"), (2, "28"), (3, "15"))]  # fmt: skip
+    a, _ = _adapter(_only("DEED", _grid(rows, 1, 3, more=False, single=True)))
+    fetched = a.fetch(FetchRequest({"group": "land", "month": "2017-02"}))
+
+    def notes(content: bytes) -> list[Mapping[str, Any]]:
+        got = list(a.normalize(dataclasses.replace(fetched, content=content)))
+        assert sum(r.table == "instrument" for r in got) == 3
+        return [r.row for r in got if r.table == "data_issue"]
+
+    assert notes(fetched.content) == []
+    body = json.loads(fetched.content)
+    body["docs"][2]["filed"] = "01/30/2017"
+    (issue,) = notes(json.dumps(body).encode())
+    assert issue["issue_code"] == "recorded_date_mismatch"
 
 
 @pytest.mark.parametrize(

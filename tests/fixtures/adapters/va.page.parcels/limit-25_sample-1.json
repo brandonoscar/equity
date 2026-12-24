@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "AccountJoin": "8-A-36A",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 0D4798",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 22700,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 1,
+   "Total21": 22700
+  },
+  {
+   "AccountJoin": "3-A-1",
+   "GIS_FULL_ADDR": "TESTOWNER E6B0DF",
+   "GIS_MLNAM": "TESTOWNER 26E49A",
+   "GIS_STRT": "TESTOWNER 270BE5",
+   "Imp21": 179300,
+   "Land21": 132100,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 2,
+   "Total21": 311400
+  },
+  {
+   "AccountJoin": "3-A-3",
+   "GIS_FULL_ADDR": "TESTOWNER DA3610",
+   "GIS_MLNAM": "TESTOWNER 12C5DE",
+   "GIS_STRT": "TESTOWNER 270BE5",
+   "Imp21": 248100,
+   "Land21": 50000,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 3,
+   "Total21": 298100
+  },
+  {
+   "AccountJoin": "3-A-3A",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER E031A2",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 33700,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 4,
+   "Total21": 33700
+  },
+  {
+   "AccountJoin": "3-A-3B",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER C93AFE",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 25000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 5,
+   "Total21": 25000
+  },
+  {
+   "AccountJoin": "3-A-4",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 17C539",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 35000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 6,
+   "Total21": 35000
+  },
+  {
+   "AccountJoin": "3-A-5",
+   "GIS_FULL_ADDR": "TESTOWNER 75032C",
+   "GIS_MLNAM": "TESTOWNER 52A906",
+   "GIS_STRT": "TESTOWNER 270BE5",
+   "Imp21": 47800,
+   "Land21": 961400,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 7,
+   "Total21": 1009200
+  },
+  {
+   "AccountJoin": "3A-1-1",
+   "GIS_FULL_ADDR": "TESTOWNER 612491",
+   "GIS_MLNAM": "TESTOWNER 14A3F4 LLC",
+   "GIS_STRT": "TESTOWNER F7A2CE",
+   "Imp21": 168200,
+   "Land21": 45000,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 8,
+   "Total21": 213200
+  },
+  {
+   "AccountJoin": "3A-1-2",
+   "GIS_FULL_ADDR": "TESTOWNER FBB1F8",
+   "GIS_MLNAM": "TESTOWNER 14A3F4 LLC",
+   "GIS_STRT": "TESTOWNER F7A2CE",
+   "Imp21": 168200,
+   "Land21": 45000,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 9,
+   "Total21": 213200
+  },
+  {
+   "AccountJoin": "3A-1-3",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 62D9BE",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 35000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 10,
+   "Total21": 35000
+  },
+  {
+   "AccountJoin": "3A-1-4",
+   "GIS_FULL_ADDR": "TESTOWNER C72B94",
+   "GIS_MLNAM": "TESTOWNER 175350 CO",
+   "GIS_STRT": "TESTOWNER 954614",
+   "Imp21": 126300,
+   "Land21": 175000,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 11,
+   "Total21": 301300
+  },
+  {
+   "AccountJoin": "3A-1-6",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 14A3F4 LLC",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 65000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 12,
+   "Total21": 65000
+  },
+  {
+   "AccountJoin": "3A-1-7",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 14A3F4 LLC",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 65000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 13,
+   "Total21": 65000
+  },
+  {
+   "AccountJoin": "3A-1-8",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 12D12A",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 60000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 14,
+   "Total21": 60000
+  },
+  {
+   "AccountJoin": "4-1-2A",
+   "GIS_FULL_ADDR": "TESTOWNER 056E73",
+   "GIS_MLNAM": "TESTOWNER 729B28",
+   "GIS_STRT": "TESTOWNER 660F34",
+   "Imp21": 28900,
+   "Land21": 33000,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 15,
+   "Total21": 61900
+  },
+  {
+   "AccountJoin": "4-1-2B",
+   "GIS_FULL_ADDR": "TESTOWNER EF6768",
+   "GIS_MLNAM": "TESTOWNER 751C60",
+   "GIS_STRT": "TESTOWNER 660F34",
+   "Imp21": 47200,
+   "Land21": 44500,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 16,
+   "Total21": 91700
+  },
+  {
+   "AccountJoin": "4-1-3",
+   "GIS_FULL_ADDR": "TESTOWNER 231417",
+   "GIS_MLNAM": "TESTOWNER AD776B",
+   "GIS_STRT": "TESTOWNER 270BE5",
+   "Imp21": 366300,
+   "Land21": 135000,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 17,
+   "Total21": 501300
+  },
+  {
+   "AccountJoin": "4-1-3A",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER C24CA4 LLC",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 1800,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 18,
+   "Total21": 1800
+  },
+  {
+   "AccountJoin": "4-1-3C",
+   "GIS_FULL_ADDR": "TESTOWNER 20C71A",
+   "GIS_MLNAM": "TESTOWNER 4947D7",
+   "GIS_STRT": "TESTOWNER 270BE5",
+   "Imp21": 12300,
+   "Land21": 154200,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 19,
+   "Total21": 166500
+  },
+  {
+   "AccountJoin": "4-1-3D",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER A3A646",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 149200,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 20,
+   "Total21": 149200
+  },
+  {
+   "AccountJoin": "4-1-3E",
+   "GIS_FULL_ADDR": "TESTOWNER 80F117",
+   "GIS_MLNAM": "TESTOWNER 55774E",
+   "GIS_STRT": "TESTOWNER 270BE5",
+   "Imp21": 149300,
+   "Land21": 35000,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 21,
+   "Total21": 184300
+  },
+  {
+   "AccountJoin": "4-1-3F",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 55774E",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 1000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 22,
+   "Total21": 1000
+  },
+  {
+   "AccountJoin": "4-1-3H",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 9FA794",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 3800,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 23,
+   "Total21": 3800
+  },
+  {
+   "AccountJoin": "4-1-3I",
+   "GIS_FULL_ADDR": "TESTOWNER 576B0E",
+   "GIS_MLNAM": "TESTOWNER 9FA794",
+   "GIS_STRT": "TESTOWNER 270BE5",
+   "Imp21": 5600,
+   "Land21": 700,
+   "MPRCIT": "LURAY",
+   "MPRSTA": "VA",
+   "MPRZP1": 22835,
+   "OBJECTID": 24,
+   "Total21": 6300
+  },
+  {
+   "AccountJoin": "4-1-3J",
+   "GIS_FULL_ADDR": "",
+   "GIS_MLNAM": "TESTOWNER 55774E",
+   "GIS_STRT": "",
+   "Imp21": 0,
+   "Land21": 25000,
+   "MPRCIT": "",
+   "MPRSTA": "",
+   "MPRZP1": null,
+   "OBJECTID": 25,
+   "Total21": 25000
+  }
+ ],
+ "layer": "https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/PageCoParcelsAssessment_Pub/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -78.3834688,
+    38.7703779
+   ]
+  },
+  {
+   "centroid": [
+    -78.411463,
+    38.7943871
+   ]
+  },
+  {
+   "centroid": [
+    -78.4076204,
+    38.7934748
+   ]
+  },
+  {
+   "centroid": [
+    -78.4095525,
+    38.79472
+   ]
+  },
+  {
+   "centroid": [
+    -78.4062129,
+    38.7924069
+   ]
+  },
+  {
+   "centroid": [
+    -78.4067601,
+    38.7923886
+   ]
+  },
+  {
+   "centroid": [
+    -78.4026852,
+    38.7949375
+   ]
+  },
+  {
+   "centroid": [
+    -78.4061017,
+    38.7928098
+   ]
+  },
+  {
+   "centroid": [
+    -78.4058397,
+    38.7928645
+   ]
+  },
+  {
+   "centroid": [
+    -78.4055654,
+    38.7929204
+   ]
+  },
+  {
+   "centroid": [
+    -78.4053182,
+    38.7929775
+   ]
+  },
+  {
+   "centroid": [
+    -78.4058117,
+    38.7921338
+   ]
+  },
+  {
+   "centroid": [
+    -78.4056103,
+    38.7921679
+   ]
+  },
+  {
+   "centroid": [
+    -78.4054054,
+    38.7921644
+   ]
+  },
+  {
+   "centroid": [
+    -78.3618568,
+    38.812973
+   ]
+  },
+  {
+   "centroid": [
+    -78.3620987,
+    38.8120581
+   ]
+  },
+  {
+   "centroid": [
+    -78.3680024,
+    38.8034452
+   ]
+  },
+  {
+   "centroid": [
+    -78.3615688,
+    38.8150641
+   ]
+  },
+  {
+   "centroid": [
+    -78.3727645,
+    38.8056854
+   ]
+  },
+  {
+   "centroid": [
+    -78.3721745,
+    38.805287
+   ]
+  },
+  {
+   "centroid": [
+    -78.3711293,
+    38.8073607
+   ]
+  },
+  {
+   "centroid": [
+    -78.3715718,
+    38.807264
+   ]
+  },
+  {
+   "centroid": [
+    -78.3691314,
+    38.8073325
+   ]
+  },
+  {
+   "centroid": [
+    -78.3701263,
+    38.8058212
+   ]
+  },
+  {
+   "centroid": [
+    -78.3704792,
+    38.8071747
+   ]
+  }
+ ],
+ "where": "1=1"
+}

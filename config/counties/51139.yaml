@@ -1,0 +1,31 @@
+source_id: va.page.parcels
+state: VA
+# Page County VA GIS Department 'PageCoParcelsAssessment_Pub' (ArcGIS Online, 2021): 25,013 polygons
+# for 24,988 accounts on 2026-12-23, 24,960 with an owner, and the 2018-2021 assessments. An OLD
+# copy (item last changed 2021-05): owners may have changed since.
+layer_url: https://services1.arcgis.com/vzTTDUcNo7s6eLCJ/arcgis/rest/services/PageCoParcelsAssessment_Pub/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "139"}
+fields:
+  parcel_id: AccountJoin     # tax map account with dashes, '51-A-6A'
+  owner1: GIS_MLNAM
+  mail_line1: GIS_STRT
+  mail_city: MPRCIT
+  mail_state: MPRSTA
+  mail_zip: MPRZP1
+  situs_line1: GIS_FULL_ADDR
+  situs_state: {const: VA}
+  land_value: Land21
+  bldg_value: Imp21
+  total_value: Total21
+  tax_year: {const: 2021}    # the columns are named for the year
+value_basis: "Land21 / Imp21 / Total21 = the 2021 assessed land, improvement and total value; Virginia assesses at 100 percent of fair market value as of the last reassessment (Code 58.1-3201). The 2018-2020 columns and the tax amounts are not mapped. The sale month, day and year columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c22a23d3915642278c9fb812c790ae3f
+  summary: "Page County, VA GIS Department public hosted feature service; no login, token or fee. Item text (read 2026-12-23): 'Reference Use Only', data as is without warranty; no other use restriction. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,126 @@
+{
+ "layer": "https://services1.arcgis.com/kxHJSF07PF5lbQ3z/arcgis/rest/services/ClevelandTaxParcelsJune2026/FeatureServer/0",
+ "rows": [
+  {
+   "Grantee": "TESTOWNER AD6073",
+   "Grantor": "TESTOWNER B6B602",
+   "InstrumentType": "WDN - Warranty Deed Non Sale",
+   "LegalReference": "4890-310",
+   "OBJECTID": 1,
+   "SaleDate": 1310947200000,
+   "SalePrice": 0,
+   "UserAccount": "R0000064"
+  },
+  {
+   "Grantee": "TESTOWNER 6B4E13",
+   "Grantor": "TESTOWNER 45776F",
+   "InstrumentType": "QCDF - Quit Claim D",
+   "LegalReference": "6364-100",
+   "OBJECTID": 2,
+   "SaleDate": 1640822400000,
+   "SalePrice": null,
+   "UserAccount": "R0000065"
+  },
+  {
+   "Grantee": null,
+   "Grantor": null,
+   "InstrumentType": null,
+   "LegalReference": null,
+   "OBJECTID": 3,
+   "SaleDate": null,
+   "SalePrice": null,
+   "UserAccount": "R0151702"
+  },
+  {
+   "Grantee": "TESTOWNER 145149",
+   "Grantor": "TESTOWNER 9CB694",
+   "InstrumentType": "WDN - Warranty Deed Non Sale",
+   "LegalReference": "4927-954",
+   "OBJECTID": 4,
+   "SaleDate": 1318809600000,
+   "SalePrice": 0,
+   "UserAccount": "R0036458"
+  },
+  {
+   "Grantee": "TESTOWNER 62955C",
+   "Grantor": "TESTOWNER DDDF5F",
+   "InstrumentType": "WD - Warranty Dee",
+   "LegalReference": "6179-716",
+   "OBJECTID": 5,
+   "SaleDate": 1607644800000,
+   "SalePrice": 329000,
+   "UserAccount": "R0036457"
+  },
+  {
+   "Grantee": "TESTOWNER 19D29C",
+   "Grantor": "TESTOWNER D07AAE",
+   "InstrumentType": "QCDF - Quit Claim D",
+   "LegalReference": "5960-152",
+   "OBJECTID": 6,
+   "SaleDate": 1555891200000,
+   "SalePrice": null,
+   "UserAccount": "R0019969"
+  },
+  {
+   "Grantee": "TESTOWNER AC7B1D",
+   "Grantor": "TESTOWNER 23B53B",
+   "InstrumentType": "QCDF - Quit Claim D",
+   "LegalReference": "6575-838",
+   "OBJECTID": 7,
+   "SaleDate": 1690934400000,
+   "SalePrice": null,
+   "UserAccount": "R0000062"
+  },
+  {
+   "Grantee": "TESTOWNER 3284D2",
+   "Grantor": "TESTOWNER AB9AD6",
+   "InstrumentType": "QCDF - Quit Claim D",
+   "LegalReference": "4898-669",
+   "OBJECTID": 8,
+   "SaleDate": 1311292800000,
+   "SalePrice": 0,
+   "UserAccount": "R0019968"
+  },
+  {
+   "Grantee": "TESTOWNER CF3269",
+   "Grantor": "TESTOWNER C0AE32",
+   "InstrumentType": "QCDF - Quit Claim D",
+   "LegalReference": "6618-591",
+   "OBJECTID": 9,
+   "SaleDate": 1702944000000,
+   "SalePrice": null,
+   "UserAccount": "R0019973"
+  },
+  {
+   "Grantee": "TESTOWNER 47FBED",
+   "Grantor": "TESTOWNER 7C80AC",
+   "InstrumentType": "WD - Warranty Dee",
+   "LegalReference": "6920-752",
+   "OBJECTID": 10,
+   "SaleDate": 1767744000000,
+   "SalePrice": 200000,
+   "UserAccount": "R0021759"
+  },
+  {
+   "Grantee": "TESTOWNER 8D1FD4",
+   "Grantor": "TESTOWNER 410F17",
+   "InstrumentType": "QCDF - Quit Claim D",
+   "LegalReference": "5864-1067",
+   "OBJECTID": 11,
+   "SaleDate": 1542067200000,
+   "SalePrice": null,
+   "UserAccount": "R0021760"
+  },
+  {
+   "Grantee": "TESTOWNER CB592B",
+   "Grantor": "TESTOWNER C1C015",
+   "InstrumentType": "DECD - Decree Deed",
+   "LegalReference": "4316-949",
+   "OBJECTID": 12,
+   "SaleDate": 1174003200000,
+   "SalePrice": 0,
+   "UserAccount": "R0021740"
+  }
+ ],
+ "where": "(UserAccount IS NOT NULL)"
+}
