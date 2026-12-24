@@ -54,6 +54,11 @@ rules:
   - match: [pa.montgomery.civil_judgments, pa.carbon.journal_mortgages, pa.wayne.journal_deeds]
     every_hours: 168
     mode: append
+  # Utah district court judgment papers: about six months of daily zips are up; then a weekly poll
+  # reads the zips of the last ten days, rows already stored dropped.
+  - match: [ut.courts.judgment_documents]
+    every_hours: 168
+    mode: append
   # Wayne County (PA) legal journal: a satisfaction can only be tied to its judgment with the whole
   # archive read together (about 390 issues, 25 minutes), so it is read again monthly.
   - match: [pa.wayne.civil_judgments]

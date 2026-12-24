@@ -106,6 +106,9 @@ pa.wayne.civil_judgments:
   min_interval_s: 1.5
 pa.wayne.journal_deeds:
   min_interval_s: 1.5
+# Utah district court judgment papers: zips of up to 230 MB, a few a day.
+ut.courts.judgment_documents:
+  min_interval_s: 3
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:

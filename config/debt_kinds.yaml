@@ -77,6 +77,7 @@ sources:
   pa.cumberland.civil_judgments: court_judgment
   pa.montgomery.civil_judgments: court_judgment  # printed weekly in the county legal journal
   pa.wayne.civil_judgments: court_judgment  # printed weekly in the county legal journal
+  ut.courts.judgment_documents: court_judgment  # signed judgments posted daily, 3 districts
   oh.allen.judgment_liens: court_judgment
   oh.auglaize.judgment_liens: court_judgment
   oh.crawford.judgment_liens: court_judgment

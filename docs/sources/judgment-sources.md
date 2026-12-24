@@ -112,7 +112,7 @@ Verdict key:
 | SD | None [UNVERIFIED] | — | NONE |
 | TN | None (Shelby Register is search only) | — | NONE |
 | TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
-| UT | None. Xchange is a subscription; bulk fee is set by the State Court Administrator | — | NONE (paid) |
+| UT | District court **judgment documents** (`legacy.utcourts.gov/judgments/`, checked 2026-12-24): a zip per court day of the signed judgments, satisfactions and orders as PDFs, about six months posted, Second (Davis, Morgan, Weber), Third and Fourth Districts; free, no login. Built as `ut.courts.judgment_documents`: parties, amount, date (civil and debt cases; evictions, domestic and tax papers dropped). A judgment is a lien on land only once recorded with the county recorder, which the papers do not show. **Poll at least monthly.** Xchange is a subscription | 9 counties | BUILT |
 | VT | None [UNVERIFIED] | — | NONE |
 | VA | None (OES publishes aggregate caseload statistics; GDC search only) | — | NONE |
 | WA | None. AOC data dissemination charges fees; JIS-Link is paid; King County Recorder is search only | — | NONE |
