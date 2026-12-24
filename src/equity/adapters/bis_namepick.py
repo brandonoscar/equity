@@ -23,8 +23,10 @@ inst_num=2025018498), the recording date, the book code, book and page (RE-3866-
 type name (DEED OF TRUST, SATISFACTION...), the description, one reverse party and the cited
 document (its inst_num: loaded as an instrument ref where the type has a ref). Rows are merged
 into documents by instrument number; each name lands on the side its header names. A day is
-refused when the rows read differ from the site's record count (seen once: a day's count
-changed between the name list and the listing; the day is built again later).
+refused only when fewer rows are read than the site's record count (data is missing, so the day
+is built again later). Reading more rows than the count is kept: merging by instrument number
+drops the repeats, so an over-read cannot add or change a stored document (seen when the detail
+listing repeats a party line the name list counted once).
 """
 
 from __future__ import annotations
@@ -145,7 +147,11 @@ class BisNamePick(DayIndexAdapter):
             form = {f"entityID[{eid}]": eid for eid in batch}
             form["displaybutton"] = "Display Detail Listing"
             rows.extend(parse_listing(self.page(display, self.client.post_form(display, form))))
-        if all_pages and len(rows) != total:
+        # Refuse only an under-read: fewer rows than the site counts means data is missing, so
+        # the day is retried later. An over-read is kept -- merge_party_rows keys on the
+        # instrument number and drops repeated party lines, so extra rows cannot add or change a
+        # stored document (e.g. the detail listing repeating a party the name list counted once).
+        if all_pages and len(rows) < total:
             raise SearchRefused(f"{self.source_id}: {day}: {len(rows)} records read, the site "
                                 f"counts {total}")  # fmt: skip
         docs = merge_party_rows(rows)
