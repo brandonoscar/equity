@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1606). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1631). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -36,7 +36,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 17 | 25 | 4 | parcels (7), sales (7), court (3), tax (3), other (5) | parcels (2), sales (1), other (1) |
-| MO | 115 | 10 | 25 | 12 | parcels (6), sales (2), court (1), tax (5), other (11) | other (12) |
+| MO | 115 | 20 | 42 | 12 | parcels (6), sales (13), court (1), tax (7), other (15) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
@@ -44,7 +44,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | NE | 93 | 64 | 68 | 4 | parcels (5), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
-| NM | 33 | 8 | 9 | 1 | parcels (5), recorder (2), tax (1), other (1) | tax (1) |
+| NM | 33 | 11 | 15 | 1 | parcels (8), recorder (2), sales (2), tax (1), other (2) | tax (1) |
 | NV | 17 | 6 | 17 | 0 | parcels (3), recorder (3), sales (2), court (2), tax (1), other (6) | — |
 | NY | 62 | 8 | 37 | 51 | recorder (3), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 27 | 85 | 3 | parcels (18), recorder (4), sales (13), court (10), tax (17), liens (3), other (20) | parcels (1), other (2) |
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | PA | 67 | 21 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
-| SD | 66 | 12 | 24 | 2 | parcels (7), sales (14), other (3) | sales (1), tax (1) |
+| SD | 66 | 12 | 24 | 3 | parcels (7), sales (14), other (3) | sales (2), tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
 | TX | 254 | 48 | 90 | 23 | parcels (8), recorder (34), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
@@ -62,7 +62,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | WA | 39 | 29 | 54 | 11 | parcels (8), recorder (27), sales (3), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
 | WV | 55 | 36 | 36 | 2 | parcels (1), recorder (34), tax (1) | parcels (1), tax (1) |
-| WY | 23 | 6 | 10 | 1 | parcels (6), sales (3), other (1) | parcels (1) |
+| WY | 23 | 7 | 11 | 1 | parcels (6), sales (4), other (1) | parcels (1) |
 
 ## Federal and national sources
 
@@ -751,8 +751,13 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | (state) | 29 | Other | `mo.dor.tobacco` | api | free | by hand |  |  |  |  |  |
 | (state) | 29 | Other | `mo.oa.state_expenditures_2025` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 29 | Other | `mo.treasurer.unclaimed_owners` | html | free | by hand |  |  |  |  |  |
+| Bates County | 29013 | Sales / transfers | `mo.bates.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Buchanan County | 29021 | Sales / transfers | `mo.buchanan.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Butler County | 29023 | Tax | `mo.butler.tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Cooper County | 29053 | Sales / transfers | `mo.cooper.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Greene County | 29077 | Parcels / owners | `mo.greene.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Greene County | 29077 | Sales / transfers | `mo.greene.last_sale` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Henry County | 29083 | Sales / transfers | `mo.henry.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Jackson County | 29095 | Parcels / owners | `mo.jackson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kansas_city.dangerous_buildings` | api | free | every 24 h, listing |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kansas_city.demolished_dangerous_buildings` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -765,17 +770,29 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | Jackson County | 29095 | Other | `mo.kansas_city.permits_2020` | api | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kcmo.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Jefferson County | 29099 | Parcels / owners | `mo.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Johnson County | 29101 | Sales / transfers | `mo.johnson.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Laclede County | 29105 | Sales / transfers | `mo.laclede.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Lawrence County | 29109 | Sales / transfers | `mo.lawrence.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Macon County | 29121 | Tax | `mo.macon.tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Osage County | 29151 | Sales / transfers | `mo.osage.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Osage County | 29151 | Sales / transfers | `mo.osage.property_sales` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Pettis County | 29159 | Tax | `mo.pettis.tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | Saline County | 29195 | Sales / transfers | `mo.saline.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Saline County | 29195 | Tax | `mo.saline.tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
 | St. Charles County | 29183 | Parcels / owners | `mo.st_charles.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| St. Charles County | 29183 | Other | `mo.st_charles.wentzville_sales_1` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| St. Charles County | 29183 | Other | `mo.st_charles.wentzville_sales_2` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| St. Charles County | 29183 | Other | `mo.st_charles.wentzville_sales_3` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| St. Charles County | 29183 | Other | `mo.st_charles.wentzville_sales_4` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | St. Louis County | 29189 | Parcels / owners | `mo.st_louis_county.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Louis County | 29189 | Court cases | `mo.st_louis_county.eviction_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | St. Louis County | 29189 | Tax | `mo.st_louis_county.post_third_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | St. Louis city | 29510 | Parcels / owners | `mo.st_louis_city.parcels` | bulk | free | by hand |  |  |  |  |  |
 | St. Louis city | 29510 | Sales / transfers | `mo.st_louis_city.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | St. Louis city | 29510 | Other | `mo.st_louis_city.vacant_buildings` | html | free | every 24 h, listing |  |  |  |  |  |
+| Ste. Genevieve County | 29186 | Tax | `mo.ste_genevieve.tax_sale` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Ste. Genevieve County | 29186 | Tax | `mo.ste_genevieve.tax_sale_2025` | bulk | free | every 24 h, listing |  |  |  |  |  |
+| Taney County | 29213 | Sales / transfers | `mo.taney.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 
 ## MS
 
@@ -967,11 +984,17 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | Bernalillo County | 35001 | Parcels / owners | `nm.bernalillo.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Bernalillo County | 35001 | Other | `nm.albuquerque.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Chaves County | 35005 | Parcels / owners | `nm.chaves.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Cibola County | 35006 | Parcels / owners | `nm.cibola.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Colfax County | 35007 | Parcels / owners | `nm.colfax.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Colfax County | 35007 | Sales / transfers | `nm.colfax.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Doña Ana County | 35013 | Parcels / owners | `nm.dona_ana.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Grant County | 35017 | Parcels / owners | `nm.grant.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Hidalgo County | 35023 | Recorder index | `nm.hidalgo.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Otero County | 35035 | Recorder index | `nm.otero.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Sandoval County | 35043 | Parcels / owners | `nm.sandoval.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Torrance County | 35057 | Parcels / owners | `nm.torrance.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Torrance County | 35057 | Sales / transfers | `nm.torrance.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Torrance County | 35057 | Other | `nm.torrance.last_deed_2024` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Valencia County | 35061 | Tax | `nm.valencia.tax_auction` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
 ## NV
@@ -1370,6 +1393,7 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | County | FIPS | Group | Source | Access | Cost | Refresh | Publisher | First record | Last record | Last fetch | Last refresh |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 46 | Sales / transfers | `sd.dor.property_sales` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| (state) | 46 | Sales / transfers | `sd.dor.property_sales_2021_2022` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 46 | Tax | `sd.dor.top_delinquent_business` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Beadle County | 46005 | Parcels / owners | `sd.beadle.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Beadle County | 46005 | Sales / transfers | `sd.beadle.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1759,3 +1783,4 @@ Cost model as the source rows state it: free (1606). Adapters never log in or pa
 | Natrona County | 56025 | Other | `wy.natrona.parcel_deeds` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Sheridan County | 56033 | Parcels / owners | `wy.sheridan.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sheridan County | 56033 | Sales / transfers | `wy.sheridan.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
+| Sweetwater County | 56037 | Sales / transfers | `wy.green_river.last_deed` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
