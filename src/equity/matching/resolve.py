@@ -2687,7 +2687,7 @@ STATES: dict[str, dict[str, Any]] = {
            "debtor_doc_types": {"ut.utah.recorder_index": [
                "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE",
                "STATUTORY_LIEN", "HOA_LIEN"]},
-           "courts": ["ut.courts.judgment_documents", *FEDERAL_COURTS], "parcel_on_lien": True,
+           "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "owners": ["ut.salt_lake.parcels", "ut.utah.parcels", "ut.weber.parcels",
                       "ut.iron.parcels", "ut.sevier.parcels"],
            "deeds": ["ut.utah.recorder_index"], "mortgages": ["ut.utah.recorder_index"]},
