@@ -1,93 +1,83 @@
 {
  "rows": [
   {
-   "account": "1\u20102556\u201001\u201001",
+   "account": "1‐2556‐01‐01",
    "certified": "12,770.69",
-   "council_date": "",
    "customer": "",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201033\u20100088",
+   "parcel_number": "31‐30‐23‐33‐0088",
    "service_address": ""
   },
   {
-   "account": "1\u20101996\u201001\u201003",
+   "account": "1‐1996‐01‐03",
    "certified": "512.24",
-   "council_date": "",
    "customer": "TESTOWNER 550E8C",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201024\u20100007",
+   "parcel_number": "31‐30‐23‐24‐0007",
    "service_address": "7377 TEST ST"
   },
   {
-   "account": "1\u20101785\u201001\u201006",
+   "account": "1‐1785‐01‐06",
    "certified": "299.92",
-   "council_date": "",
    "customer": "TESTOWNER B6F79A",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201044\u20100111",
+   "parcel_number": "31‐30‐23‐44‐0111",
    "service_address": "4825 TEST ST"
   },
   {
-   "account": "1\u20102014\u201003\u201004",
+   "account": "1‐2014‐03‐04",
    "certified": "509.38",
-   "council_date": "",
    "customer": "TESTOWNER FE123D",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201043\u20100004",
+   "parcel_number": "31‐30‐23‐43‐0004",
    "service_address": "7701 TEST ST"
   },
   {
-   "account": "1\u20101843\u201001\u201002",
+   "account": "1‐1843‐01‐02",
    "certified": "553.02",
-   "council_date": "",
    "customer": "TESTOWNER 9BDA3C",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201042\u20100060",
+   "parcel_number": "31‐30‐23‐42‐0060",
    "service_address": "2672 TEST ST"
   },
   {
-   "account": "1\u20101890\u201001\u201002",
+   "account": "1‐1890‐01‐02",
    "certified": "554.79",
-   "council_date": "",
    "customer": "TESTOWNER BE2118",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201042\u20100051",
+   "parcel_number": "31‐30‐23‐42‐0051",
    "service_address": "7766 TEST ST"
   },
   {
-   "account": "1\u20101949\u201001\u201002",
+   "account": "1‐1949‐01‐02",
    "certified": "297.26",
-   "council_date": "",
    "customer": "TESTOWNER 8A8A7E",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201042\u20100125",
+   "parcel_number": "31‐30‐23‐42‐0125",
    "service_address": "4931 TEST ST"
   },
   {
-   "account": "1\u20104035\u201002\u201003",
+   "account": "1‐4035‐02‐03",
    "certified": "529.55",
-   "council_date": "",
    "customer": "TESTOWNER EDC0FB",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201042\u20100136",
+   "parcel_number": "31‐30‐23‐42‐0136",
    "service_address": "3498 TEST ST"
   },
   {
-   "account": "1\u20101813\u201001\u201002",
+   "account": "1‐1813‐01‐02",
    "certified": "638.43",
-   "council_date": "",
    "customer": "TESTOWNER 5389C4",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201041\u20100128",
+   "parcel_number": "31‐30‐23‐41‐0128",
    "service_address": "5444 TEST ST"
   },
   {
-   "account": "1\u20101815\u201002\u201006",
+   "account": "1‐1815‐02‐06",
    "certified": "57.21",
-   "council_date": "",
    "customer": "TESTOWNER 4B1413",
    "file": "2021-10-12 utilities",
-   "parcel_number": "31\u201030\u201023\u201041\u20100130",
+   "parcel_number": "31‐30‐23‐41‐0130",
    "service_address": "8020 TEST ST"
   }
  ],

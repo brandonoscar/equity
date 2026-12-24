@@ -42,9 +42,7 @@ pdf_blocks:
     service_address: '\|\s*([0-9]{1,5} [^|]*?[A-Za-z][^|]*?)\s*\|'
     certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{1,2})(?=[\s|]*(?: // |$))'
   require: [parcel_number, certified]
-regex_fields:
-  council_date: {field: file, pattern: '^([0-9-]{10})'}
-date_field: council_date
+date_field: file
 uid: [file, account, parcel_number, customer, certified]
 doc_type: STATUTORY_LIEN
 doc_type_raw: City of St. Anthony Village delinquent utility accounts for certification to property taxes
