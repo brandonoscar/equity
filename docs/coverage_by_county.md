@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (2001). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (2004). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (2001). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 22 | 41 | 11 | recorder (12), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 22 | 41 | 0 | parcels (18), sales (9), tax (6), other (8) | — |
+| GA | 159 | 22 | 42 | 0 | parcels (18), sales (10), tax (6), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 13 | 22 | 3 | parcels (11), sales (5), court (4), tax (2) | court (1), liens (1), business (1) |
 | ID | 44 | 9 | 9 | 1 | parcels (2), recorder (5), sales (1), court (1) | parcels (1) |
@@ -47,12 +47,12 @@ Cost model as the source rows state it: free (2001). Adapters never log in or pa
 | NM | 33 | 9 | 11 | 1 | parcels (8), sales (1), tax (1), other (1) | tax (1) |
 | NV | 17 | 7 | 18 | 0 | parcels (3), recorder (3), sales (3), court (2), tax (1), other (6) | — |
 | NY | 62 | 10 | 39 | 51 | recorder (3), sales (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
-| OH | 88 | 62 | 164 | 3 | parcels (56), recorder (4), sales (49), court (10), tax (21), liens (3), other (21) | parcels (1), other (2) |
+| OH | 88 | 62 | 165 | 3 | parcels (56), recorder (4), sales (50), court (10), tax (21), liens (3), other (21) | parcels (1), other (2) |
 | OK | 77 | 7 | 12 | 5 | parcels (6), recorder (1), sales (3), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 21 | 33 | 9 | parcels (10), recorder (12), sales (8), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 38 | 91 | 6 | parcels (18), recorder (5), sales (23), court (18), tax (16), liens (1), other (10) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 4 | 11 | parcels (1), sales (2), other (1) | parcels (9), business (1), other (1) |
-| SC | 46 | 26 | 47 | 0 | parcels (21), recorder (3), sales (19), tax (3), other (1) | — |
+| SC | 46 | 26 | 48 | 0 | parcels (21), recorder (3), sales (20), tax (3), other (1) | — |
 | SD | 66 | 12 | 14 | 1 | parcels (6), sales (3), other (5) | tax (1) |
 | TN | 95 | 9 | 19 | 2 | parcels (5), recorder (1), sales (7), tax (2), other (4) | parcels (2) |
 | TX | 254 | 51 | 97 | 23 | parcels (8), recorder (34), sales (7), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
@@ -428,6 +428,7 @@ Cost model as the source rows state it: free (2001). Adapters never log in or pa
 | Cobb County | 13067 | Tax | `ga.cobb.delinquent_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Columbia County | 13073 | Sales / transfers | `ga.columbia.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | DeKalb County | 13089 | Parcels / owners | `ga.dekalb.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| DeKalb County | 13089 | Sales / transfers | `ga.dekalb.sales_history` | arcgis | free | by hand |  |  |  |  |  |
 | DeKalb County | 13089 | Tax | `ga.dekalb.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | DeKalb County | 13089 | Other | `ga.dekalb.code_enforcement` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | DeKalb County | 13089 | Other | `ga.dekalb.excess_funds` | bulk | free | every 24 h, listing |  |  |  |  |  |
@@ -1421,6 +1422,7 @@ Cost model as the source rows state it: free (2001). Adapters never log in or pa
 | Medina County | 39103 | Tax | `oh.medina.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Meigs County | 39105 | Parcels / owners | `oh.meigs.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Meigs County | 39105 | Recorder index | `oh.meigs.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Meigs County | 39105 | Sales / transfers | `oh.meigs.transfers` | arcgis | free | by hand |  |  |  |  |  |
 | Meigs County | 39105 | Court cases | `oh.meigs.judgment_liens` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Mercer County | 39107 | Parcels / owners | `oh.mercer.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Mercer County | 39107 | Sales / transfers | `oh.mercer.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1711,6 +1713,7 @@ Cost model as the source rows state it: free (2001). Adapters never log in or pa
 | Williamsburg County | 45089 | Sales / transfers | `sc.williamsburg.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Parcels / owners | `sc.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Sales / transfers | `sc.york.last_deed` | arcgis | free | by hand |  |  |  |  |  |
+| York County | 45091 | Sales / transfers | `sc.york.sales_history` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 45091 | Tax | `sc.york.tax_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
 ## SD

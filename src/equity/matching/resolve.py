@@ -2504,7 +2504,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.echols.parcels",
                       "ga.newton.parcels",
                       "ga.henry.parcels"],
-           "deeds": ["ga.cobb.parcel_sales", "ga.richmond.property_sales"]},
+           "deeds": ["ga.cobb.parcel_sales", "ga.dekalb.sales_history",
+                     "ga.richmond.property_sales"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
@@ -2644,7 +2645,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.mccormick.parcels",
                       "sc.dillon.parcels", "sc.edgefield.parcels", "sc.kershaw.parcels",
                       "sc.richland.parcels", "sc.williamsburg.parcels"],
-           "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
+           # York: the full history holds each parcel's latest deed too, so last_deed is not read.
+           "deeds": ["sc.spartanburg.last_deed", "sc.york.sales_history"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
@@ -2910,7 +2912,8 @@ COUNTY_SALES_HISTORY: dict[str, list[str]] = {
     "CA": ["ca.alameda.ownership_transfers"],
     "NC": ["nc.forsyth.property_sales", "nc.burke.property_sales"],
     "NE-COUNTIES": ["ne.lancaster.recent_sales"],
-    "OH": ["oh.harrison.property_sales", "oh.lucas.parcel_sales", "oh.seneca.valid_sales"],
+    "OH": ["oh.harrison.property_sales", "oh.lucas.parcel_sales", "oh.meigs.transfers",
+           "oh.seneca.valid_sales"],
     "OH-COUNTIES": ["oh.lucas.parcel_sales"],
     "PA": ["pa.berks.deed_transfers"],
     "VA-COUNTIES": ["va.albemarle.property_sales"],
