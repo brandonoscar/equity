@@ -177,6 +177,14 @@ def test_sale_in_equity_case() -> None:
     assert j["judgment_type"] == "other" and j["entered_on"] == date(2019, 6, 12)
 
 
+def test_two_history_entries_on_one_date() -> None:
+    """The live list has them (2026-12-24): the later row on the page is the status."""
+    twice = [("Scheduled", "7/16/2019", "", ""), ("Canceled", "7/16/2019", "", ""),
+             ("Delayed", "6/12/2019", "", "")]  # fmt: skip
+    (case,) = _of(_norm([record(100001, SALE, twice)]), "court_case")
+    assert case["status"] == "Canceled"
+
+
 def test_sale_on_execution_gives_the_debtor_the_address() -> None:
     sale = {**WRIT, "Address": "1544 E Park Ave, Des Moines, IA 50320", "Sales Date": "1/5/2026"}
     out = _norm([record(9, sale, [("Scheduled", "11/20/2025", "", "")])])

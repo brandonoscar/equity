@@ -484,7 +484,9 @@ class PolkSheriffWrits(Adapter):
         ctx = RecordContext(fetched, COUNTY, number, "sheriff_writ", rec)
         yield ctx.source_record()
         history = rec.get("history") or []
-        dated = sorted((d, h) for h in history if (d := us_date(h.get("Date"))) is not None)
+        # by date alone: two entries on one date keep the page's order (dicts do not compare)
+        dated = sorted(((d, h) for h in history if (d := us_date(h.get("Date"))) is not None),
+                       key=lambda e: e[0])  # fmt: skip
         status = dated[-1][1].get("Status") if dated else None
         yield ctx.fact(
             "court_case", case_uid=uid, court_id=COURT_ID, case_number_raw=f["Court Case Number"],
