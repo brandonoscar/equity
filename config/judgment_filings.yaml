@@ -143,6 +143,9 @@ sources:
   ny.dutchess.clerk_index: {"Clerk's Minutes Judgment (C)": docketed,
                             Default Judgment: docketed, Transcript of Judgment: transcript}
   ny.orleans.recorder_index: {JUDGMENT: docketed, JUDGMENT ASSIGNMENT: assignment}
+  # Wayne: one title for judgments of its own courts and transcripts from others.
+  ny.wayne.recorder_index: {Judgements/Transcripts Filed: docketed,
+                            Judgment Assignment: assignment}
   # Oregon: a judgment is a lien in another county when a certified copy or a lien record
   # abstract is recorded there (ORS 18.152, 18.170), extended by a certificate of extension
   # (ORS 18.182). LIEN RECORD ABSTRACT is not listed: the same title is used for the

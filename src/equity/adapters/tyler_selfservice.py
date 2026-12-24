@@ -53,6 +53,17 @@ description kept (an unknown_doc_code data_issue). Party roles come from the cod
 grantees, except that a code with creditor_side makes the side naming the government (the
 IRS, the State, the Attorney General) the creditor when exactly one side does (counties index
 tax and child support liens both ways round). The index has no parcel id and no amount.
+
+Two settings a county can add:
+
+- detail_doc_types: the doc types whose own document page is read too (one GET each). Wayne
+  NY's clerk docket shows a judgment's or tax lien's creditor and debtor with their addresses,
+  the court, the dates rendered and docketed, and the damages, costs and total. The total is
+  stored as principal_amount, the date rendered as executed_on, and an address goes to the
+  party of the same name; the rest stays in the source record.
+- ca_intermediate: a certificate in config/ca_intermediates/ that the site's server leaves out
+  of its TLS chain. It only completes the chain: verification still has to reach a trusted
+  root (tls_context).
 """
 
 from __future__ import annotations
@@ -61,6 +72,7 @@ import html
 import http.cookiejar
 import json
 import re
+import ssl
 import urllib.error
 import urllib.request
 from collections import defaultdict
@@ -73,7 +85,9 @@ from urllib.parse import urlencode
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient, Response, decode_body
+from equity.adapters.recorder_platform import money
 from equity.adapters.rows import RecordContext, canonical_json
+from equity.adapters.state_parcels import normalized_address
 from equity.config import CONFIG_DIR, doc_types, source_params
 from equity.matching.orgs import classify, clean
 from equity.schema.enums import DOC_TYPES, REF_TYPES
@@ -81,6 +95,7 @@ from equity.schema.ids import stable_id
 
 PLATFORM = "tyler_selfservice"
 RECORDERS_DIR = CONFIG_DIR / "recorders"
+CA_DIR = CONFIG_DIR / "ca_intermediates"
 # Fields replaced with pseudonyms when recording fixtures (scrub_fixture does it per row).
 PII_FIELDS: tuple[str, ...] = ("values",)
 ROLES = frozenset({"grantor", "grantee", "borrower", "lender", "trustee", "beneficiary",
@@ -164,6 +179,17 @@ _BT_BOOK_PAGE = re.compile(r"^BT:\s*(\S+)\s+B:\s*(\S+)\s+P:\s*(\S+)$")
 LAYOUTS = ("columns", "parties_heading", "legal_heading")
 # The document page's index box: a "Document Type" divider, then the type.
 _DOC_TYPE = re.compile(r'role="heading"[^>]*>\s*Document Type\s*</li>\s*<li[^>]*>(.*?)</li>', re.S)
+# A labelled value of the document page: "<strong>Total:</strong> </div> <div>$1,700.00</div>";
+# several values (two creditors, their address lines) are list items, in the same order.
+_FIELD = re.compile(r"<strong\s*>([^<]*?):?\s*</strong>\s*</div>\s*<div[^>]*>(.*?)</div>", re.S)
+_ITEM = re.compile(r"<li\s*>(.*?)</li>", re.S)
+DETAIL_PARTIES = ("Creditor", "Debtor")
+DETAIL_FIELDS = ("County Docketed", "Court Rendered", "Date Rendered", "Date Docketed", "Damages",
+                 "Interest", "Costs", "Attorney Fee/Pen", "Total",
+                 "Warrant ID/Serial #")  # fmt: skip
+_CITY_ST_ZIP = re.compile(r"^(?P<city>.+?),?\s+(?P<st>[A-Z]{2})\s+(?P<zip>\d{5})(?:-?\d{4})?$")
+# "Wed Mar 04 00:00:00 EST 2026", as some documents print their dates.
+_LONG_DATE = re.compile(r"^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2}) [\d:]+ [A-Z]{3,4} (\d{4})$")
 # The search form's name fields, by the column a resolved group of names goes to.
 NAME_FIELDS = {"Grantor": "field_GrantorID", "Grantee": "field_GranteeID"}
 # A heading's one group of names whose side neither name search showed.
@@ -214,6 +240,8 @@ class TylerConfig:
     by_desc: Mapping[str, CodeSpec]
     excluded_desc: frozenset[str]
     row_layout: str = "columns"
+    detail_doc_types: frozenset[str] = frozenset()
+    ca_intermediate: Path | None = None
 
     def key(self, desc: str) -> str:
         """The normalized description a row's type is looked up by. Some counties (Andrews)
@@ -256,6 +284,12 @@ def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
     layout = str(d.get("row_layout") or "columns")
     if layout not in LAYOUTS:
         raise ConfigError(f"{path.name}: row_layout must be one of {LAYOUTS}")
+    detail = frozenset(str(t) for t in d.get("detail_doc_types") or ())
+    if detail - set(DOC_TYPES):
+        raise ConfigError(f"{path.name}: detail_doc_types has an unknown value: {sorted(detail)}")
+    ca = d.get("ca_intermediate")
+    if ca is not None and not (CA_DIR / str(ca)).is_file():
+        raise ConfigError(f"{path.name}: no {ca} in {CA_DIR}")
     codes: dict[str, CodeSpec] = {}
     for code, v in (d.get("codes") or {}).items():
         spec = CodeSpec(
@@ -311,6 +345,8 @@ def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
         by_desc=by_desc,
         excluded_desc=frozenset(norm_desc(v) for v in excluded.values()),
         row_layout=layout,
+        detail_doc_types=detail,
+        ca_intermediate=None if ca is None else CA_DIR / str(ca),
     )
 
 
@@ -328,6 +364,15 @@ def config_paths(directory: Path = RECORDERS_DIR, platform: str = PLATFORM) -> l
 # --- HTTP --------------------------------------------------------------------------------
 
 
+def tls_context(intermediate: Path) -> ssl.SSLContext:
+    """The default verifying context, plus one intermediate certificate for a server that does
+    not send it. Partial chains are refused, so the chain must still end at a trusted root."""
+    ctx = ssl.create_default_context()
+    ctx.load_verify_locations(cafile=str(intermediate))
+    ctx.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
+    return ctx
+
+
 @dataclass
 class SessionTransport:
     """GET and POST transports sharing one cookie jar (the session and the disclaimer
@@ -335,11 +380,15 @@ class SessionTransport:
 
     jar: http.cookiejar.CookieJar = field(default_factory=http.cookiejar.CookieJar)
     last_headers: dict[str, str] = field(default_factory=dict)
+    context: ssl.SSLContext | None = None
 
     def _open(
         self, url: str, headers: Mapping[str, str], data: bytes | None, timeout: float
     ) -> tuple[int, bytes, str]:
-        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
+        handlers: list[urllib.request.BaseHandler] = [urllib.request.HTTPCookieProcessor(self.jar)]
+        if self.context is not None:
+            handlers.append(urllib.request.HTTPSHandler(context=self.context))
+        opener = urllib.request.build_opener(*handlers)
         req = urllib.request.Request(  # noqa: S310 - https only (config checks base_url)
             url, data=data, headers={**headers, "Accept-Encoding": "gzip"}
         )
@@ -505,6 +554,53 @@ def parse_doc_type(page: str) -> str | None:
     return (_text(m.group(1)) or None) if m else None
 
 
+def parse_detail(page: str) -> dict[str, Any]:
+    """A judgment's or lien's document page: its labelled fields, and its creditors and debtors
+    with their address lines. A party gets an address only when every address label above it
+    lists one value per name; a shorter list does not say whose line is missing."""
+    fields: dict[str, str] = {}
+    blocks: list[tuple[str, list[str], dict[str, list[str]]]] = []
+    for label, body in _FIELD.findall(page):
+        name = _text(label)
+        values = [v for v in (_text(x) for x in _ITEM.findall(body) or [body]) if v]
+        if name in DETAIL_FIELDS:
+            if values:
+                fields.setdefault(name, " ".join(values))
+        elif re.fullmatch(r"Add\d", name):
+            if blocks and values:
+                blocks[-1][2][name] = values
+        else:
+            blocks.append((name, values, {}))
+    parties = []
+    for side, names, lines in blocks:
+        if side not in DETAIL_PARTIES:
+            continue
+        aligned = all(len(v) == len(names) for v in lines.values())
+        for i, name in enumerate(names):
+            adr = [lines[k][i] for k in sorted(lines)] if aligned else []
+            parties.append({"side": side, "name": name, "address": adr})
+    return {"fields": fields, "parties": parties}
+
+
+def detail_date(value: str | None) -> date | None:
+    """'09/15/2026' or 'Wed Mar 04 00:00:00 EST 2026' -> date."""
+    m = _LONG_DATE.match(value or "")
+    if m is None:
+        return us_date(value)
+    try:
+        return datetime.strptime(" ".join(m.groups()), "%b %d %Y").date()  # noqa: DTZ007 - a day
+    except ValueError:
+        return None
+
+
+def detail_address(lines: Sequence[str]) -> dict[str, Any] | None:
+    """Address lines ending in "CITY ST ZIP" as an address row; None when they do not."""
+    m = _CITY_ST_ZIP.match(lines[-1].upper()) if len(lines) > 1 else None
+    if m is None:
+        return None
+    return normalized_address(" ".join(lines[:-1]), m["city"].strip(), m["st"], m["zip"])
+
+
 def parse_showing(page: str) -> tuple[int, int, int] | None:
     m = _SHOWING.search(page)
     return None if m is None else (int(m.group(1)), int(m.group(2)), int(m.group(3)))
@@ -619,8 +715,9 @@ class TylerIndexBase(Adapter):
             interval = float(source_params(self.source_id)["min_interval_s"])
             if interval < MIN_INTERVAL_FLOOR_S:
                 raise ConfigError(f"{self.source_id}: min_interval_s below {MIN_INTERVAL_FLOOR_S}")
-            client = TylerClient(min_interval_s=interval, timeout_s=120.0,
-                                 session=SessionTransport())  # fmt: skip
+            ca = self.cfg.ca_intermediate
+            session = SessionTransport(context=None if ca is None else tls_context(ca))
+            client = TylerClient(min_interval_s=interval, timeout_s=120.0, session=session)
         self.client = client
         self._ready = False
 
@@ -798,6 +895,9 @@ class TylerIndexBase(Adapter):
                 url = self._url(f"search/loadRelatedDocuments/{cfg.search_id}/{r['docid']}")
                 page = self._checked(self.client.post_with(url, [], AJAX), url)
                 r["related"] = parse_related(page)
+            if spec is not None and spec.doc_type in cfg.detail_doc_types and r.get("docid"):
+                url = self._url(f"document/{r['docid']}?search={cfg.search_id}")
+                r["detail"] = parse_detail(self._checked(self.client.get_with(url, {}), url))
         if cfg.row_layout == "parties_heading":
             for r in kept:
                 self._resolve_side(day, r)
@@ -855,6 +955,11 @@ class TylerIndexBase(Adapter):
                 elif label.upper().startswith(("APN", "PARCEL")):
                     # A parcel number locates a home as a legal description does (Nye NV).
                     col["values"] = [TEST_APN for _ in col["values"]]
+            if r.get("detail"):
+                r["detail"]["fields"].pop("Warrant ID/Serial #", None)
+                for p in r["detail"]["parties"]:
+                    p["name"] = pseudonym("name", p["name"])
+                    p["address"] = ["1 TEST ST", "TESTTOWN NY 10001"] if p["address"] else []
         return canonical_json(data)
 
     # -- normalize ------------------------------------------------------------------------
@@ -962,6 +1067,12 @@ class TylerIndexBase(Adapter):
         bp = book_page(r)
         uid = self.instrument_uid(number, bp, r.get("docid"))
         digits = re.sub(r"\D", "", number or "")
+        detail = r.get("detail") or {"fields": {}, "parties": []}
+        # A page that prints $0.00 states no amount.
+        amount = money(detail["fields"].get("Total")) or None
+        if r.get("detail") is not None and amount is None:
+            yield issue("lien_amount_missing", "instrument", desc=desc)
+        rendered = detail_date(detail["fields"].get("Date Rendered"))
         yield ctx.fact(
             "instrument",
             instrument_uid=uid,
@@ -974,12 +1085,12 @@ class TylerIndexBase(Adapter):
             recorded_on=recorded_on,
             # Document numbers run in recording order within a county's year prefix.
             recorded_seq=int(digits) if digits and len(digits) <= 18 else None,
-            executed_on=us_date(doc_col[0]) if doc_col else None,
+            executed_on=us_date(doc_col[0]) if doc_col else rendered,
             consideration=None,
-            principal_amount=None,
+            principal_amount=amount,
             max_secured_amount=None,
             maturity_date=None,
-            amount_source=None,
+            amount_source=None if amount is None else "index",
             legal_desc_raw=legal_text or None,
         )
         grantors = _column(r, "Grantor")
@@ -1001,6 +1112,8 @@ class TylerIndexBase(Adapter):
             # One group of names in the heading, and neither name search showed its side.
             yield issue("party_side_unknown", "instrument_party", names=len(unsided["values"]))
         g_role, e_role = side_roles(spec, grantors["values"], grantees["values"])
+        addresses = {(p["side"].lower(), clean(p["name"])): detail_address(p["address"])
+                     for p in detail["parties"]}  # fmt: skip
         seen: dict[str, set[str]] = defaultdict(set)
         for side, role, names in (("grantor", g_role, grantors["values"]),
                                   ("grantee", e_role, grantees["values"]),
@@ -1012,6 +1125,9 @@ class TylerIndexBase(Adapter):
                 seen[role].add(name)
                 nc = classify(name)
                 party_id = stable_id(self.source_id, key, side, role, clean(name))
+                adr = addresses.get((role, clean(name)))
+                if adr is not None:
+                    yield NormalizedRow("address", adr)
                 yield ctx.fact(
                     "party",
                     party_id=party_id,
@@ -1019,7 +1135,7 @@ class TylerIndexBase(Adapter):
                     party_kind=nc.party_kind,
                     org_form=nc.org_form,
                     org_name_norm=nc.org_name_norm,
-                    address_id=None,
+                    address_id=adr["address_id"] if adr else None,
                 )
                 yield ctx.fact(
                     "instrument_party",

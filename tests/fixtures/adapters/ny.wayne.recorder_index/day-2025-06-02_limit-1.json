@@ -1,0 +1,789 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 73,
+ "pages": 3,
+ "rows": [
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 6,
+     "values": [
+      "TESTOWNER F594DB",
+      "TESTOWNER 93D209",
+      "TESTOWNER 7C4FE8",
+      "TESTOWNER C6DFF1",
+      "TESTOWNER B3F967"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FA3E6A LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:44 PM"
+     ]
+    }
+   },
+   "desc": "Notice Of Pendency",
+   "docid": "DOC1615S110",
+   "number": "CV092772",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DF8ADB"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2FFF66"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:53 AM"
+     ]
+    }
+   },
+   "desc": "DBA",
+   "docid": "DOC1615S28",
+   "number": "D036106",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 335CCD",
+      "TESTOWNER 3D9C36 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:47 AM"
+     ]
+    }
+   },
+   "desc": "Miscellaneous Filed",
+   "docid": "DOC1615S26",
+   "number": "F021918",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 960E71"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 29853F"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:04 PM"
+     ]
+    }
+   },
+   "desc": "Oath Of Office",
+   "docid": "DOC1615S47",
+   "number": "F021920",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 18F234 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 18F234 INC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:02 AM"
+     ]
+    }
+   },
+   "desc": "Maps/surveys",
+   "docid": "DOC1615S29",
+   "number": "M035959",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4C739B",
+      "TESTOWNER ADA05E"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0C808D LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:52 AM"
+     ]
+    }
+   },
+   "desc": "UCC Continuation",
+   "docid": "DOC1615S27",
+   "number": "U20250087",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4C739B",
+      "TESTOWNER B8D7DC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER ABF177 LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:22 PM"
+     ]
+    }
+   },
+   "desc": "UCC Release",
+   "docid": "DOC1616S22",
+   "number": "U20250088",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D7247B",
+      "TESTOWNER D6CC0E"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 50EB63"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:33 PM"
+     ]
+    }
+   },
+   "desc": "UCC Org Financial Statement",
+   "docid": "DOC1616S25",
+   "number": "U20250089",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 685BFD"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A15AC4"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:38 AM"
+     ]
+    }
+   },
+   "desc": "State Tax Lien Satisfaction",
+   "docid": "DOC1615S12",
+   "number": "L570172",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "State Tax Lien",
+     "number": "L570172",
+     "recorded": "08/14/2023"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 67F1E6",
+      "TESTOWNER DFA87B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A15AC4"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:44 AM"
+     ]
+    }
+   },
+   "desc": "State Tax Lien",
+   "detail": {
+    "fields": {
+     "County Docketed": "WAYNE",
+     "Court Rendered": "TAX LAW",
+     "Damages": "$598.72",
+     "Date Docketed": "Mon Jun 02 00:00:00 EDT 2025",
+     "Date Rendered": "Tue May 27 00:00:00 EDT 2025",
+     "Total": "$598.72"
+    },
+    "parties": [
+     {
+      "address": [
+       "1 TEST ST",
+       "TESTTOWN NY 10001"
+      ],
+      "name": "TESTOWNER A15AC4",
+      "side": "Creditor"
+     },
+     {
+      "address": [
+       "1 TEST ST",
+       "TESTTOWN NY 10001"
+      ],
+      "name": "TESTOWNER 67F1E6",
+      "side": "Debtor"
+     },
+     {
+      "address": [
+       "1 TEST ST",
+       "TESTTOWN NY 10001"
+      ],
+      "name": "TESTOWNER DFA87B",
+      "side": "Debtor"
+     }
+    ]
+   },
+   "docid": "DOC1615S18",
+   "number": "L574941",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 453A27"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 91C16D"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:49 PM"
+     ]
+    }
+   },
+   "desc": "Judgements/Transcripts Filed",
+   "detail": {
+    "fields": {
+     "Costs": "$2,500.00",
+     "County Docketed": "WAYNE",
+     "Court Rendered": "MACEDON TOWN",
+     "Date Docketed": "04/08/2025",
+     "Date Rendered": "04/08/2025",
+     "Total": "$2,500.00"
+    },
+    "parties": [
+     {
+      "address": [
+       "1 TEST ST",
+       "TESTTOWN NY 10001"
+      ],
+      "name": "TESTOWNER 91C16D",
+      "side": "Creditor"
+     },
+     {
+      "address": [
+       "1 TEST ST",
+       "TESTTOWN NY 10001"
+      ],
+      "name": "TESTOWNER 453A27",
+      "side": "Debtor"
+     }
+    ]
+   },
+   "docid": "DOC1615S45",
+   "number": "L574949",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 81B162 CORP",
+      "TESTOWNER 24E1EF"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 80E668",
+      "TESTOWNER 368309"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "Mortgage",
+   "docid": "DOC1615S31",
+   "number": "R9343284",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6CD53A"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER CF0A9F",
+      "TESTOWNER 4E5BEE"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:16 AM"
+     ]
+    }
+   },
+   "desc": "Deed",
+   "docid": "DOC1615S30",
+   "number": "R9343282",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 05D822"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 16C8A0"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:57 AM"
+     ]
+    }
+   },
+   "desc": "Mortgage Discharge",
+   "docid": "DOC1615S32",
+   "number": "R9343285",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Mortgage",
+     "number": "R9338510",
+     "recorded": "10/29/2024"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 045C4D NA"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D43020"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:27 PM"
+     ]
+    }
+   },
+   "desc": "Mortgage Corrections",
+   "docid": "DOC1615S34",
+   "number": "R9343297",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6B30EB"
+     ]
+    },
+    "Grantor": {
+     "count": 6,
+     "values": [
+      "TESTOWNER 4370A6",
+      "TESTOWNER D2C4FC",
+      "TESTOWNER 513E1F",
+      "TESTOWNER BC4360",
+      "TESTOWNER 2325A1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:28 PM"
+     ]
+    }
+   },
+   "desc": "Miscellaneous Recorded",
+   "docid": "DOC1616S9",
+   "number": "R9343288",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4EBDFE CO"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C15416 CO"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:18 PM"
+     ]
+    }
+   },
+   "desc": "Mortgage Assignments",
+   "docid": "DOC1616S33",
+   "number": "R9343312",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Mortgage",
+     "number": "R9343309",
+     "recorded": "06/02/2025"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 07DAC2"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2325A1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:28 PM"
+     ]
+    }
+   },
+   "desc": "Power Of Attorney",
+   "docid": "DOC1616S11",
+   "number": "R9343290",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 49A0DB"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1829A5",
+      "TESTOWNER 83D03E"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:28 PM"
+     ]
+    }
+   },
+   "desc": "Assignment Of Rents And Leases",
+   "docid": "DOC1616S16",
+   "number": "R9343295",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER ABF177 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4C739B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:22 PM"
+     ]
+    }
+   },
+   "desc": "Assignment Of Leases & Rents Par Rel",
+   "docid": "DOC1616S21",
+   "number": "R9343302",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Calculated Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER ABF177 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4C739B"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:22 PM"
+     ]
+    }
+   },
+   "desc": "Mortgage Release",
+   "docid": "DOC1616S20",
+   "number": "R9343301",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "Mortgage",
+     "number": "R9213874",
+     "recorded": "08/27/2019"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH872S7",
+ "total": 73
+}

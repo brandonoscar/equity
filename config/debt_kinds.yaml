@@ -137,6 +137,7 @@ sources:
   id.valley.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   mi.wexford.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ny.wayne.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.san_luis_obispo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
