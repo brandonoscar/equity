@@ -493,6 +493,7 @@ sources:
   tx.real.delinquent_taxes: tax_delinquency
   mn.dor.liquor_posting: tax_delinquency
   mn.dor.cannabis_posting: tax_delinquency
+  tx.sabine.delinquent_taxes: tax_delinquency
   ri.pawtucket.tax_sale: tax_delinquency
   mn.lac_qui_parle.delinquent_taxes: tax_delinquency
   ny.steuben.delinquent_taxes: tax_delinquency

@@ -185,6 +185,15 @@ Config keys:
                       per-row date); use it as date_field
   list_date           with listed_on: the list's own as-of date (YYYY-MM-DD) instead of the
                       fetch date, for an annual list whose file carries no date
+  url_date            file apis: {field, pattern}: put the date in the file's own address
+                      ('...roll-as-of-12-16-2026.xlsm'; the pattern's groups are month, day,
+                      year) in `field` on every row, as ISO text
+  one_per             file apis: {by: [fields], latest: field, sum: {name: [fields]}, span:
+                      {name: field}, join: {name: field}}: a list with a line per tax unit and
+                      year, read as one row per `by` (an account). The row is the line with the
+                      highest `latest` value, plus the totals over all its lines ('-paid'
+                      subtracts), the first and last value of a field ('2009-2025') and its
+                      different values (';' between them)
   single_partition    true: one fetch of the whole (filtered) dataset, no date windows
   past_due_days       N: keep only rows whose date_field is at least N days before the fetch
                       date (a list of open balances that also carries current bills not yet
@@ -849,6 +858,40 @@ def xlsx_rows(content: bytes, sheet: int = 0, header_row: int = 0) -> list[dict[
     """Rows of one worksheet as {column field name: cell text}; row header_row (0-based) is
     the header and rows above it (a title banner) are dropped."""
     return table_rows(xlsx_table(content, sheet)[header_row:])
+
+
+def one_per(rows: list[dict[str, Any]], spec: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The lines of a list added up into one row per `by` value, in first-line order (the
+    one_per option). A cell to be added that is not a number raises: no line is left out."""
+    groups: dict[tuple[str, ...], list[dict[str, Any]]] = {}
+    for r in rows:
+        groups.setdefault(tuple(str(r.get(f) or "") for f in spec["by"]), []).append(r)
+    out = []
+    for lines in groups.values():
+        row = dict(max(lines, key=lambda r: str(r.get(spec["latest"]) or "")))
+        for name, fields in (spec.get("sum") or {}).items():
+            total = Decimal(0)
+            for r in lines:
+                for f in fields:
+                    value = Decimal(str(r.get(f.lstrip("-")) or "0").replace(",", ""))
+                    total += -value if f.startswith("-") else value
+            row[name] = str(total.quantize(Decimal("0.01")))
+        for name, f in (spec.get("span") or {}).items():
+            seen = sorted({str(r[f]) for r in lines if r.get(f)})
+            row[name] = "-".join(dict.fromkeys((seen[0], seen[-1]))) if seen else ""
+        for name, f in (spec.get("join") or {}).items():
+            row[name] = "; ".join(sorted({str(r[f]) for r in lines if r.get(f)}))
+        out.append(row)
+    return out
+
+
+def url_date(url: str, pattern: str) -> str | None:
+    """The date in a file's address, by the pattern's month, day and year groups."""
+    m = re.search(pattern, url)
+    if m is None:
+        return None
+    month, day, year = (int(g) for g in m.groups())
+    return date(year, month, day).isoformat()
 
 
 def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
@@ -1903,7 +1946,7 @@ class LienAdapter(Adapter):
             if cfg.get("positive_amount") and not (self._row_amount(out) or 0) > 0:
                 continue  # paid off: listed at 0.00, nothing owed
             rows.append(out)
-        return rows
+        return one_per(rows, cfg["one_per"]) if cfg.get("one_per") else rows
 
     def _site(self, key: str) -> tuple[str | None, list[str]]:
         """(county name, page urls) of one listing site; with no `sites`, the config url."""
@@ -1984,6 +2027,10 @@ class LienAdapter(Adapter):
                 raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
             rows_x = self._file_rows(resp.content)
             rows_x = rows_x[: int(limit)] if limit else rows_x
+            dated = self.config.get("url_date")
+            if dated:
+                as_of = url_date(url, str(dated["pattern"]))
+                rows_x = [{**r, str(dated["field"]): as_of} for r in rows_x]
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,
                            "application/json")  # fmt: skip

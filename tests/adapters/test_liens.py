@@ -6,6 +6,7 @@ import json
 import urllib.parse
 from collections.abc import Mapping
 from datetime import UTC, datetime
+from decimal import InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -1010,6 +1011,39 @@ def test_month_period_reads_a_month_as_its_first_day() -> None:
         assert str(liens.month_period(text)) == "2026-12-01"
     for text in ("Dec-1926", "Dec 5, 2026", "26-Dec", ""):
         assert liens.month_period(text) is None
+
+
+def test_one_per_adds_an_accounts_lines_and_keeps_its_latest() -> None:
+    from equity.adapters import liens
+
+    rows: list[dict[str, Any]] = [
+        {"id": "R1", "yr": "2009", "tax": "4.01", "paid": "0", "suit": "", "legal": "OLD"},
+        {
+            "id": "R1",
+            "yr": "2025",
+            "tax": "1,010.37",
+            "paid": "10.00",
+            "suit": "T1",
+            "legal": "NEW",
+        },
+        {"id": "P2", "yr": "2025", "tax": "7.90", "paid": "", "suit": "", "legal": "SHOP"},
+    ]
+    spec = {"by": ["id"], "latest": "yr", "sum": {"due": ["tax", "-paid"]},
+            "span": {"years": "yr"}, "join": {"suits": "suit"}}  # fmt: skip
+    one, two = liens.one_per(rows, spec)
+    assert (one["due"], one["years"], one["suits"], one["legal"]) == (
+        "1004.38", "2009-2025", "T1", "NEW")  # fmt: skip
+    assert (two["due"], two["years"], two["suits"]) == ("7.90", "2025", "")
+    with pytest.raises(InvalidOperation):
+        liens.one_per([{"id": "R1", "yr": "2025", "tax": "n/a"}], spec)
+
+
+def test_url_date_reads_the_date_in_a_files_address() -> None:
+    from equity.adapters import liens
+
+    pattern = "as-of-([0-9]{1,2})-([0-9]{1,2})-([0-9]{4})"
+    assert liens.url_date("https://x.test/roll-as-of-12-16-2026.xlsm", pattern) == "2026-12-16"
+    assert liens.url_date("https://x.test/roll.xlsm", pattern) is None
 
 
 def test_link_from_text_picks_a_link_by_its_words(tmp_path: Path) -> None:

@@ -45,6 +45,12 @@ rules:
   - match: [mn.dor.liquor_posting, mn.dor.cannabis_posting]
     every_hours: 168
     mode: append
+  # Sabine County TX delinquent tax roll: replaced weekly; a paid account drops off, so the roll
+  # is rebuilt and dated copies are kept.
+  - match: [tx.sabine.delinquent_taxes]
+    every_hours: 168
+    mode: listing
+    listing_table: instrument
   # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
   # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
   # part, rows already stored dropped): no day is lost.
