@@ -223,12 +223,12 @@ def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ign
 def test_a_row_with_several_sales_is_one_deed_per_sale(tmp_path: Path) -> None:
     slots = {"count": 3, "fields": {"rec": "D_{n}", "price": "P_{n}", "buyer": "OWN_{n}"}}
     over: dict[str, Any] = {"sales_per_row": slots, "uid": ["span", "rec"], "partition": "oid",
-                            "date_format": {"rec": "mmddyyyy"}}  # fmt: skip
+                            "date_format": {"rec": "mmddyyyy"}, "first_year": 1901}  # fmt: skip
     cls = deed_adapter_for(load_deed_config(_cfg(tmp_path, **over)))
     assert {"OWN_1", "OWN_2", "OWN_3"} <= set(cls.pii_fields)  # masked in fixtures
     row = {"span": "78625010932", "D_1": "05222023", "P_1": 90000, "OWN_1": "JANE ROE",
            "D_2": "01022001", "P_2": 0, "OWN_2": "JOHN DOE", "D_3": "05222062"}  # fmt: skip
-    facts = _facts(cls, [row])
+    facts = _facts(cls, [row, {**row, "span": "1", "D_1": "01011900", "D_2": ""}])
     deeds = [r for t, r in facts if t == "instrument"]
     assert {(str(d["recorded_on"]), d["doc_type"]) for d in deeds} == {
         ("2023-05-22", "DEED"), ("2001-01-02", "DEED")}  # fmt: skip

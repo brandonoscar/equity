@@ -38,6 +38,11 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 - robots.txt that disallows the paths used, including a group naming Claude crawlers that
   disallows them (2026-12-17 ruling above).
 - Disclaimers or terms that ban automated access, scraping, data mining or mass downloading.
+- `gis.districtiii.org` (Planning & Development District III, the South Dakota counties' map
+  server): its Terms of Use (`/DOCS/Disclaimer.pdf`, "Last updated Dec 2026", linked from the
+  Hughes County viewer, read 2026-12-24) bar scripts and bulk queries of its map services, any
+  for-profit use and any copying without written permission. Its parcel layers carry 8 to 12
+  past sales each; not to be read, and no adapter for it should be merged or refreshed.
 - OCR of scanned images (an ML model under the no-AI rule).
 
 ## Open questions for the owner

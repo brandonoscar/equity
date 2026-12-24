@@ -23,8 +23,8 @@ equity.adapters.liens) plus:
                   N sales side by side is read as up to N rows, NAME filled from the n-th
                   column (n from 1), every other column kept. date_field must be one of the
                   NAMEs and partition none or oid (the date is no column of the layer, so there
-                  is no window); a slot without a date, or dated after the day it was read, gives
-                  no row
+                  is no window); a slot without a date, dated before first_year or after the day
+                  it was read, gives no row
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -168,6 +168,7 @@ class DeedAdapter(LienAdapter):
             return
         columns = [{name: str(col).format(n=n) for name, col in slots["fields"].items()}
                    for n in range(1, slots["count"] + 1)]  # fmt: skip
+        since = int(self.config.get("first_year", 0))  # a source's 1900-01-01 is no date
         numbered = {col for slot in columns for col in slot.values()}
         for row in json.loads(fetched.content).get("rows") or []:
             parcel = {k: v for k, v in row.items() if k not in numbered}
@@ -176,7 +177,7 @@ class DeedAdapter(LienAdapter):
                 # A sale dated after the day it was read is a typing error at the source; kept,
                 # it would read as a transfer made after any debt.
                 sold = _date(self._derive(sale).get(self.config["date_field"]))
-                if sold is not None and sold <= fetched.retrieved_at.date():
+                if sold and since <= sold.year and sold <= fetched.retrieved_at.date():
                     yield sale
 
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
