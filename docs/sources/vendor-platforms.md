@@ -107,6 +107,10 @@ those three were asked on 2026-12-23 (table below).
 **Back, adapter added:** Marion MS (DuProcess), White Pine NV (Helion), Garfield CO and Washington UT
 (EagleWeb).
 
+Marion MS lists its yearly tax sale (type TAX SALE, one day in late August) only for 2017, 2018 and
+2019 (1,465, 1,595 and 1,589 rows). No later day has such a batch under any type, though every day's
+count matches the site (2026-12-23): no tax sale row after 2019 does not mean a parcel is clear.
+
 | County (platform) | Before | 2026-12-22 | Verdict |
 |---|---|---|---|
 | Pulaski AR (BIS) | server error | Works with the form's own `show_pick_list` field: 274 names, 391 party rows for 2025-06-03. But the listing took 17 s for 3 names and gave no answer within 150 s for 40, twice; the type search lists no rows. | **Out**: too slow to read a day |
