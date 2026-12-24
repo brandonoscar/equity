@@ -326,6 +326,7 @@ sources:
   wa.douglas.recorder_index: recorded_judgment_or_lien
   fl.osceola.recorder_index: recorded_judgment_or_lien
   ca.modoc.recorder_index: recorded_judgment_or_lien
+  ca.imperial.recorder_index: recorded_judgment_or_lien
   ca.siskiyou.recorder_index: recorded_judgment_or_lien
   fl.brevard.recorder_index: recorded_judgment_or_lien
   fl.highlands.recorder_index: recorded_judgment_or_lien

@@ -1,0 +1,159 @@
+# Imperial County (CA) Clerk-Recorder: the recorded-document index behind the public search
+# site (RecorderWorks, https://recorder.co.imperial.ca.us/RecorderWorksInternet/, linked from
+# the Clerk-Recorder's home page, recorder.imperialcounty.org). Read by
+# src/equity/adapters/recorderworks.py (one generic adapter for every RecorderWorks county;
+# this file is one county).
+#
+# Same platform as config/recorders/ca.modoc.recorder_index.yaml (read its header): a
+# Document Type search per recording day, 100 rows a page, no login, no CAPTCHA on the search
+# page (2026-12-24). The site failed TLS (a self-signed certificate in its chain) on every
+# probe from 2026-12-17 to 2026-12-23; it verified on 2026-12-24. The index covers documents
+# recorded since 1986 (the search page says so). Type codes are numbers with leading zeros
+# ("001" ABSTRACT OF JUDGMENT); 586 codes listed on 2026-12-24. No amounts, no APN, no
+# citation of the released document: instruments join to people by name only.
+#
+# robots.txt: recorder.co.imperial.ca.us/robots.txt answers 404, so it sets no rules. The
+# Clerk-Recorder's own site (recorder.imperialcounty.org) sets Crawl-Delay: 20 for every
+# agent and disallows nothing; requests here are spaced the same 20 s.
+#
+# Party direction, mapped by name as on the other RecorderWorks counties, read on the
+# 2026-12-15 results (93 documents, 16 searches; TODO(Brandon): confirm every mapping):
+#  - ABSTRACT OF JUDGMENT: grantor = the debtor (18 of 18 names people), grantee = the
+#    creditor (17 of 17 organizations).
+#  - DEED OF TRUST: grantor = borrower (17 of 17 people), grantee = lender (12 of 12
+#    organizations). Trust-deed searches also return rows showing ASSIGNMENT OF RENTS (13):
+#    that code (097) is left out of this file so those rows take the trust-deed mapping.
+#  - DEED OF RECONVEYANCE and the GOV'T variant: no grantor, grantee = the borrower (24 of 25
+#    people).
+#  - Tax liens (FTB, CDTFA, out of state): grantor = the taxpayer, grantee = the agency (11 of
+#    11 organizations). Releases of tax liens and satisfactions of judgment: grantor = the
+#    agency or creditor (4 of 4 organizations), grantee = the debtor.
+#  - Not seen that day (mapped by name, direction as the codes above): federal and county
+#    tax liens, renewals, mechanics liens, mortgages, modifications, partial releases, lis
+#    pendens, notices of default and trustee's sale, homesteads, levies.
+platform: recorderworks
+source_id: ca.imperial.recorder_index
+name: Imperial County Clerk-Recorder (CA)
+county_fips: "06025"
+base_url: https://recorder.co.imperial.ca.us/RecorderWorksInternet/
+# First recording day to load. The index reaches back to 1986.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old.
+index_lag_days: 7
+# Seconds between requests: the Clerk-Recorder site's Crawl-Delay (20 s), applied here too.
+min_interval_s: 20.0
+rows_per_page: 100
+skip_names: []
+# Rows naming a party that matches are dropped as they are read, never stored.
+exclude_parties: ["CHILD SUPPORT"]
+# One search per group per day; every code below is in exactly one group. The codes of a
+# group map alike (doc type and roles), so a document whose result row shows a type outside
+# this file takes the group's mapping (see recorderworks.py); only the last group, of
+# neutral-role notices and orders, mixes doc types.
+search_groups:
+  - ["001"]                                        # ABSTRACT_OF_JUDGMENT debtor -> creditor
+  - ["083", "265", "268"]                          # EXTENSION debtor -> creditor
+  - ["0351", "0352"]                               # TAX_LIEN_FEDERAL debtor -> creditor
+  - ["0341", "0342", "0343", "0344"]               # TAX_LIEN_STATE debtor -> creditor
+  - ["034", "033", "035"]                          # STATUTORY_LIEN debtor -> creditor
+  - ["006"]                                        # MECHANICS_LIEN debtor -> creditor
+  - ["368", "388", "3881", "3882", "208", "2081", "2083", "2084", "2085", "2661", "2662", "419"]  # RELEASE creditor -> debtor
+  - ["369"]                                        # PARTIAL_RELEASE creditor -> debtor
+  - ["0052", "005", "231"]                 # DEED_OF_TRUST borrower -> lender
+  - ["179"]                                        # MORTGAGE borrower -> lender
+  - ["3071", "307", "301", "0691", "069", "0692"]  # MODIFICATION borrower -> lender
+  - ["031", "0311"]                                # RELEASE lender -> borrower
+  - ["032"]                                        # PARTIAL_RELEASE lender -> borrower
+  - ["100", "095"]                                 # ASSIGNMENT assignor -> assignee
+  - ["002", "0022", "0021", "0023", "0025", "0026", "004"]  # DEED grantor -> grantee
+  - ["396", "3966", "391", "392", "1462", "1461", "146", "003", "291", "1522", "1521", "152", "418", "153", "142", "030", "344", "276"]
+# Codes never searched (data minimization or no use here): child-support judgments (1463),
+# transfer-on-death deeds (0027), fictitious trust deeds and mortgages (271, 273: a lender's
+# master form naming no borrower), probate and bankruptcy orders, trusts, maps and surveys,
+# financing statements (039-042, 0363, 0364), bulk-sale notices (313, 3131, 3132, 328),
+# general assignments and releases (090, 363, 3634: the index does not say what they
+# assign or release), and every other code. Five codes share a type name with a listed code
+# (0051 with 005, 0024 with 002, 266 with 208, 3911 and 3912 with 391): a result row shows only
+# the name and the adapter needs one name per code, so they are not searched (TODO: see if
+# current recordings use them).
+#
+# code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
+codes:
+  # judgments and liens
+  "001": {name: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "083": {name: "APPLICATION & RENEWAL OF JUDGEMENT", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "265": {name: "TAX LIEN - EXTENSION", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "268": {name: "RENEWAL FEDERAL TAX LIEN", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "0351": {name: "TAX LIEN - FEDERAL", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "0352": {name: "TAX LIEN - FEDERAL ESTATE TAXE", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "0341": {name: "TAX LIEN - STATE", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "0342": {name: "TAX LIEN- FRANCHISE TAX BOARD", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "0343": {name: "TAX LIEN-CA DEPT TAX & FEE ADM-BOARD OF EQUALIZTN", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "0344": {name: "TAX LIEN-DEPARTMENT OF BENEFIT", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "034": {name: "TAX LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "033": {name: "TAX LIEN - COUNTY", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "035": {name: "TAX LIEN- OUT OF STATE", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "006": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "368": {name: "RELEASE OF JUDGMENT OR ABSTRAC", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "388": {name: "RELEASE JUDGEMENT", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "3881": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "3882": {name: "ACKNOWLEDGMENT OF SATISFACTION", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "208": {name: "RELEASE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "2081": {name: "RELEASE OF TAX LIEN - FOR ANY", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "2083": {name: "RELEASE OF ESTATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "2084": {name: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "2085": {name: "RELEASE OF TAX LIEN $8.00", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "2661": {name: "RELEASE OF TAX LIEN - FEDERAL", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "2662": {name: "RELEASE OF TAX LIEN - IRS", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "419": {name: "RELEASE OF MECHANICS LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "369": {name: "PARTIAL RELEASE OF JUDGMENT OR", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "1462": {name: "JUDGMENT - MONEY", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "1461": {name: "JUDGMENT - GENERAL", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "146": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "003": {name: "NOTICE OF LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  "291": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  # trust deeds and mortgages
+  "0052": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "005": {name: "TRUST DEED; DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "231": {name: "CONSTRUCTION TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "179": {name: "MORTGAGE OF REAL PROPERTY", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "3071": {name: "MODIFICATION OF TRUST DEED", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "307": {name: "MODIF TR DEED & R A", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "301": {name: "MODIFICATION OF TRUST DEED & P", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "0691": {name: "AMENDMENT TO DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "069": {name: "AMEND TR DEED & R A", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "0692": {name: "TRUST DEED - AMENDMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "031": {name: "DEED OF RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "0311": {name: "DEED OF RECONVEYANCE (GOV’T)", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "032": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "100": {name: "ASSIGNMENT OF TRUST DEED", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "095": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "396": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  "3966": {name: "SUBSTITUTION OF TRUSTEE (GOV’T)", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  "391": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "392": {name: "SUBODINATION OF JUDGMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  # deeds
+  "002": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0022": {name: "DEED - GRANT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0021": {name: "DEED - QUITCLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0023": {name: "DEED - SHERIFF", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0025": {name: "DEED - TAX SALE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0026": {name: "DEED - TREASURERS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "004": {name: "TRUSTEE'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  # lis pendens, foreclosure notices and homesteads
+  "1522": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "1521": {name: "NOTICE OF ACTION (LIS PENDENS)", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "152": {name: "NOTICE OF ACTION", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "418": {name: "RELEASE OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  "153": {name: "WITHDRAWAL OF NOTICE OF ACTION", doc_type: RELEASE, grantors: other, grantees: other}
+  "142": {name: "DISMISSAL OF NOTICE OF ACTION", doc_type: RELEASE, grantors: other, grantees: other}
+  "030": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "344": {name: "NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "276": {name: "HOMESTEAD - DECLARATION OF", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+terms:
+  url: https://recorder.co.imperial.ca.us/RecorderWorksInternet/
+  summary: "Imperial County Clerk-Recorder RecorderWorks index (recorder.co.imperial.ca.us/RecorderWorksInternet/): free index search, no login; no CAPTCHA on the search page (2026-12-24; the adapter raises if one appears). The search page offers it to the public: 'The Imperial County Clerk-Recorder's Office is pleased to offer the Grantor/Grantee index for online searches of property documents recorded since 1986. The documents are public records' and 'Inquirers must use the online index to locate a document or visit our office in person to view additional indexes.' The Clerk-Recorder's home page (recorder.imperialcounty.org) links the index directly. No disclaimer, terms of use, or clause on automated access, scraping, data mining or redistribution found on the index page or the Clerk-Recorder's home page (2026-12-24). robots.txt: the index host's answers 404, so it sets no rules. The Clerk-Recorder site's is 'User-agent: * / Crawl-Delay: 20' and blocks no path; requests here are spaced 20 s apart, one recording day at a time, 100 rows a page."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
