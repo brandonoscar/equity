@@ -37,6 +37,13 @@ AT = datetime(2026, 12, 24, tzinfo=UTC)
         ("TESTOWNER ANN SSN (last four) 0000", "TESTOWNER ANN"),
         ("TESTOWNER ANN SSN ending in 0000", "TESTOWNER ANN"),
         ("TESTOWNER ANN XXX-XX-0000", "TESTOWNER ANN"),
+        ("XX-XX-0000", ""),
+        ("XX-XX0000", ""),
+        ("X-XX-0000", ""),
+        ("XXX-XX-000000", ""),
+        ("SS NO XXX-XX-0000", ""),
+        ("TESTOWNER ANN DBA SOCIAL SECURITY TRUST # XXX-XX-0000", "TESTOWNER ANN DBA"),
+        ("TESTOWNER ANN DBA SOCIAL SECURITY TRUST 000 00 0000", "TESTOWNER ANN DBA"),
     ],
 )
 def test_what_is_cut(printed: str, kept: str) -> None:
@@ -65,6 +72,7 @@ def test_what_is_kept(text: str) -> None:
 
 def test_an_unlabeled_number_is_cut_only_from_names() -> None:
     assert strip_private("TESTOWNER ANN 000-00-0000", name=True) == "TESTOWNER ANN"
+    assert strip_private("TESTOWNER TRUST NUMBER_000-00-0000", name=True).endswith("NUMBER_")
     assert strip_private("parcel 000-00-0000 sold") == "parcel 000-00-0000 sold"
 
 
