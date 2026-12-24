@@ -1,0 +1,29 @@
+source_id: va.franklin_county.last_sale
+state: VA
+county_fips: "51067"
+# Franklin County VA (Rocky Mount) parcel layer: the last transfer of each parcel with its date,
+# consideration, deed book and page and the grantor (49,027 of 49,475 rows dated on 2026-12-23,
+# 29,187 with a price). instrument LR (land records), DB (deed book), DE and DG (deed, deed of
+# gift) are DEED; wills and the other codes are OTHER, the code kept as doc_type_raw.
+# A parcel drawn in several pieces repeats: one transfer each. The buyer is not published apart
+# from the current owner, so only the grantor is a party.
+api: arcgis
+layer_url: https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels_View/FeatureServer/0
+order_by: [FID]
+select: [FID, PIN, deed_book, deed_page, instrument, grantor, consider_1, considerat]
+date_field: consider_1
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PIN, consider_1, deed_book, deed_page]
+doc_type: {field: instrument, map: {LR: DEED, DB: DEED, DE: DEED, DG: DEED}, default: OTHER}
+doc_type_raw: {field: instrument}
+consideration: considerat
+parties:
+  - {role: grantor, name: grantor}
+parcel: {kind: pin, field: PIN, county_fips: "51067", evidence: [deed_book, deed_page]}   # = va.franklin_county.parcels parcel_id
+terms:
+  url: https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels_View/FeatureServer
+  summary: "Franklin County VA ArcGIS Online item 'Franklin Co VA - Tax Parcels' ('for public distribution via the county's Open Data Hub'), public hosted feature service, free, no login, token or fee; licenseInfo: reference only, as is; no use restriction. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,90 @@
+{
+ "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0",
+ "rows": [
+  {
+   "Instruno": "201006160013079",
+   "LastSaleDa": 1276646400000,
+   "LastSalePr": 1,
+   "OBJECTID": 1,
+   "PIN": "010-   S1-      A1-0000"
+  },
+  {
+   "Instruno": "202010200023523",
+   "LastSaleDa": 1603152000000,
+   "LastSalePr": 1,
+   "OBJECTID": 2,
+   "PIN": "010-   S1-      A4-0000"
+  },
+  {
+   "Instruno": "201611090023580",
+   "LastSaleDa": 1478649600000,
+   "LastSalePr": 800000,
+   "OBJECTID": 3,
+   "PIN": "010-   S1-      A6-0000"
+  },
+  {
+   "Instruno": "200404210012400",
+   "LastSaleDa": 946684800000,
+   "LastSalePr": 0,
+   "OBJECTID": 4,
+   "PIN": "010-   S1-      A9-0000"
+  },
+  {
+   "Instruno": "2404-0619",
+   "LastSaleDa": 946684800000,
+   "LastSalePr": 0,
+   "OBJECTID": 5,
+   "PIN": "010-   S1-      B1-0000"
+  },
+  {
+   "Instruno": "201805310010600",
+   "LastSaleDa": 1527724800000,
+   "LastSalePr": 0,
+   "OBJECTID": 6,
+   "PIN": "010-   S1-      B2-0000"
+  },
+  {
+   "Instruno": "200605090011061",
+   "LastSaleDa": 1147132800000,
+   "LastSalePr": 139900,
+   "OBJECTID": 7,
+   "PIN": "010-   S1-      B3-0000"
+  },
+  {
+   "Instruno": "202303100003198",
+   "LastSaleDa": 1678406400000,
+   "LastSalePr": 235000,
+   "OBJECTID": 8,
+   "PIN": "010-   S1-      C1-0000"
+  },
+  {
+   "Instruno": "201704260008697",
+   "LastSaleDa": 1493164800000,
+   "LastSalePr": 121400,
+   "OBJECTID": 9,
+   "PIN": "010-   S1-      C2-0000"
+  },
+  {
+   "Instruno": "202303230003946",
+   "LastSaleDa": 1679529600000,
+   "LastSalePr": 1,
+   "OBJECTID": 10,
+   "PIN": "010-   S1-      C4-0000"
+  },
+  {
+   "Instruno": "0886-0398",
+   "LastSaleDa": 946684800000,
+   "LastSalePr": 0,
+   "OBJECTID": 11,
+   "PIN": "010-   S1-      C6-0000"
+  },
+  {
+   "Instruno": "202206080012471",
+   "LastSaleDa": 1654646400000,
+   "LastSalePr": 1,
+   "OBJECTID": 12,
+   "PIN": "010-   S1-      C7-0000"
+  }
+ ],
+ "where": "1=1"
+}

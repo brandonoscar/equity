@@ -36,6 +36,9 @@ from equity.config import CONFIG_DIR
 from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
 
+# What a search that finds nothing says (2026-12-23); a page with neither this nor rows is not an
+# answer.
+NO_RECORDS = "No records found"
 URL = "https://www.cclerk.hctx.net/Applications/WebSearch/RP.aspx"
 CONFIG = "recorders/tx.harris.clerk.rp.yaml"
 COUNTY = "48201"
@@ -242,7 +245,10 @@ class HarrisClerkRealProperty(Adapter):
         page = resp.content.decode("utf-8", errors="replace")
         if resp.status != 200 or "currently unavailable" in page:
             raise RuntimeError(f"search failed ({resp.status}) for {code} {mdy} {grantor!r}")
-        return parse_results(page)
+        rows = parse_results(page)
+        if not rows and NO_RECORDS not in page:
+            raise RuntimeError(f"no results page for {code} {mdy} {grantor!r}")
+        return rows
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD), type (clerk code); limit (fixtures): first N rows."""

@@ -9,7 +9,9 @@ documents, merged from the site's rows (one row per party on some sites), togeth
 site's own count for the day and the cap the site puts on one answer. The fetched body is the
 documents as JSON. normalize() writes a search_rows_missing data_issue when fewer rows were
 read than the site counted, and search_capped when the count reached the site's cap (the day
-then needs splitting by type before it can be called complete).
+then needs splitting by type before it can be called complete). A document dated another day than
+the one searched is loaded with a recorded_date_mismatch data_issue; one whose number (or key) the
+day already used for a different document is not loaded and is a number_repeated data_issue.
 
 Document types are the config's `codes:` map, keyed by what the site shows in a row (a short
 code on BIS, the type name on eDocTec and DuProcess). A key not in the map loads as OTHER with
@@ -28,7 +30,7 @@ from abc import abstractmethod
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
@@ -237,7 +239,8 @@ class DaySearch:
 def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
     """Documents from one-row-per-party results: rows with the same number are one document;
     each row's `side` (grantor or grantee) puts its `name` on that side, in row order. The
-    other fields come from the document's first row."""
+    other fields come from the document's first row; when rows of one number disagree on the type
+    or the date, `conflicts` lists what the others said (normalize reports it)."""
     docs: dict[str, dict[str, Any]] = {}
     for r in rows:
         doc = docs.get(r["number"])
@@ -246,6 +249,10 @@ def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             doc["legal"] = list(r.get("legal") or [])
             doc["grantors"], doc["grantees"] = [], []
             docs[r["number"]] = doc
+        elif (r.get("code"), r.get("filed")) != (doc["code"], doc["filed"]):
+            said = {"code": r.get("code"), "filed": r.get("filed")}
+            if said not in doc.setdefault("conflicts", []):
+                doc["conflicts"].append(said)
         names = doc["grantors" if r["side"] == "grantor" else "grantees"]
         for n in r.get("names") or ():
             if n and n not in names:
@@ -254,6 +261,14 @@ def merge_party_rows(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
             if line not in doc["legal"]:
                 doc["legal"].append(line)
     return list(docs.values())
+
+
+def adds_to(first: Mapping[str, Any], again: Mapping[str, Any]) -> bool:
+    """Whether a second document of one number says something the first does not: another type
+    or date, or a name the first lacks. (A plain repeat of it says nothing new.)"""
+    return (again["code"], again["filed"]) != (first["code"], first["filed"]) or any(
+        set(again[side]) - set(first[side]) for side in ("grantors", "grantees")
+    )
 
 
 def dropped(code: str | None, cfg: DayIndexConfig) -> bool:
@@ -287,6 +302,9 @@ class DayIndexAdapter(Adapter):
     # What a lake build may leave for a later run instead of stopping (equity.lake.build): one
     # day the site cannot answer. A challenge, a 403 or any other 4xx still stops the build.
     skip_errors: ClassVar[tuple[type[Exception], ...]] = (SearchRefused, ServerFault)
+    # The site's search includes its end date, so a day's answer holds the next day's documents
+    # too: they are that day's to load.
+    end_day_included: ClassVar[bool] = False
     # A fixed day health() searches (a weekday the site has documents for).
     health_day: ClassVar[date] = date(2026, 12, 1)
 
@@ -413,13 +431,32 @@ class DayIndexAdapter(Adapter):
                                    detail=counts)  # fmt: skip
         # A document once: by its key (the instrument uid's), which is its number unless the
         # site numbers per type or keys by book and page.
-        done: set[str] = set()
-        for d in data["docs"]:
+        day = date.fromisoformat(data["day"])
+        done: dict[str, Mapping[str, Any]] = {}
+        for n, d in enumerate(data["docs"]):
             ident = str(d.get("key") or d["number"])
-            if self.config.drops(d) or ident in done:
+            filed = us_date(str(d["filed"] or ""))
+            if self.config.drops(d) or (self.end_day_included and filed == day + timedelta(days=1)):
                 continue
-            done.add(ident)
-            yield from self._document(fetched, today, d)
+            first = done.setdefault(ident, d)
+            repeated = first is not d and adds_to(first, d)
+            others = list(d.get("conflicts") or ()) if first is d else []
+            wrong_day = first is d and filed is not None and filed != day and filed <= today
+            if repeated or others or wrong_day:
+                ctx = RecordContext(fetched, county, f"odd-{data['day']}-{n}", "recorder_document",
+                                    dict(d))  # fmt: skip
+                yield ctx.source_record()
+                detail = {"number": ident, "searched": data["day"], "listed": str(filed)}
+                if wrong_day:
+                    yield ctx.fact("data_issue", issue_code="recorded_date_mismatch",
+                                   target_table="instrument", detail=detail)  # fmt: skip
+                if repeated or others:
+                    kept, lost = first["code"], [d["code"]] if repeated else others
+                    yield ctx.fact("data_issue", issue_code="number_repeated",
+                                   target_table="instrument",
+                                   detail={**detail, "kept": kept, "not_loaded": lost})  # fmt: skip
+            if first is d:
+                yield from self._document(fetched, today, d)
 
     @classmethod
     def record_id(cls, d: Mapping[str, Any]) -> str:

@@ -1,0 +1,78 @@
+{
+ "layer": "https://services1.arcgis.com/k3vhq11XkBNeeOfM/arcgis/rest/services/AssessorProValGPINRecTransPublish/FeatureServer/0",
+ "rows": [
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 1,
+   "parcel_id": "E0000330004               ",
+   "sale_date": 1637038800000,
+   "sale_price": 395000,
+   "val_code_1": "1 - VALID SALE                ",
+   "val_code_2": "Valid, Use in Ratio Analysis  "
+  },
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 2,
+   "parcel_id": "C0070133045               ",
+   "sale_date": 1651809600000,
+   "sale_price": 260000,
+   "val_code_1": "1 - VALID SALE                ",
+   "val_code_2": "Valid, Use in Ratio Analysis  "
+  },
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 3,
+   "parcel_id": "C0080347014               ",
+   "sale_date": 1679457600000,
+   "sale_price": 114000,
+   "val_code_1": "2 - INVALID SALE              ",
+   "val_code_2": "Special Financing/Terms, etc. "
+  },
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 4,
+   "parcel_id": "S0060369003               ",
+   "sale_date": 1656388800000,
+   "sale_price": 160000,
+   "val_code_1": "2 - INVALID SALE              ",
+   "val_code_2": "Foreclosure, Forced Sale, etc."
+  },
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 5,
+   "parcel_id": "S0060369003               ",
+   "sale_date": 1668747600000,
+   "sale_price": 275000,
+   "val_code_1": "1 - VALID SALE                ",
+   "val_code_2": "Valid, Use in Ratio Analysis  "
+  },
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 6,
+   "parcel_id": "W0190278010               ",
+   "sale_date": 1653278400000,
+   "sale_price": 637000,
+   "val_code_1": "1 - VALID SALE                ",
+   "val_code_2": "Valid, Use in Ratio Analysis  "
+  },
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 7,
+   "parcel_id": "N0002457027               ",
+   "sale_date": 1701406800000,
+   "sale_price": 585000,
+   "val_code_1": "1 - VALID SALE                ",
+   "val_code_2": "Asmnt/Sale Desc Doesn't Match "
+  },
+  {
+   "DocNum": "BS                              ",
+   "OBJECTID2": 8,
+   "parcel_id": "C0010486018               ",
+   "sale_date": 1661140800000,
+   "sale_price": 730000,
+   "val_code_1": "1 - VALID SALE                ",
+   "val_code_2": "Valid, Use in Ratio Analysis  "
+  }
+ ],
+ "where": "1=1"
+}

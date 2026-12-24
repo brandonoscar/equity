@@ -1,0 +1,138 @@
+{
+ "layer": "https://services8.arcgis.com/rDncKaI6bwTa3JAP/arcgis/rest/services/Tax_Parcel/FeatureServer/2",
+ "rows": [
+  {
+   "DocNum": "211076                          ",
+   "GranteeName": "Multiple Owners",
+   "GrantorName": "Multiple Owners",
+   "OBJECTID": 4541988,
+   "PIN": "RPM4840050000G",
+   "consideration": 0,
+   "deed_type": "QC",
+   "lrsn": 583,
+   "pxfer_date": 1320796800000
+  },
+  {
+   "DocNum": "239971                          ",
+   "GranteeName": "TESTOWNER 00D64D LLC",
+   "GrantorName": "TESTOWNER 19A5F4 LLC",
+   "OBJECTID": 4541989,
+   "PIN": "RP072200004910",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 9700,
+   "pxfer_date": 1669593600000
+  },
+  {
+   "DocNum": "229586                          ",
+   "GranteeName": "TESTOWNER 95F056 LLC",
+   "GrantorName": "TESTOWNER C1EE0A",
+   "OBJECTID": 4541990,
+   "PIN": "RPP5840016005C",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 1705,
+   "pxfer_date": 1562630400000
+  },
+  {
+   "DocNum": "229124                          ",
+   "GranteeName": "TESTOWNER 0D9917",
+   "GrantorName": "TESTOWNER 3FE416",
+   "OBJECTID": 4541991,
+   "PIN": "RPM4240001013A",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 1247,
+   "pxfer_date": 1555977600000
+  },
+  {
+   "DocNum": "212974                          ",
+   "GranteeName": "TESTOWNER B4BC74",
+   "GrantorName": "TESTOWNER 927FD0",
+   "OBJECTID": 4541992,
+   "PIN": "RP071600002770",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 9249,
+   "pxfer_date": 1345161600000
+  },
+  {
+   "DocNum": "212974                          ",
+   "GranteeName": "TESTOWNER B4BC74",
+   "GrantorName": "TESTOWNER 927FD0",
+   "OBJECTID": 4541993,
+   "PIN": "RP071600002780",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 9250,
+   "pxfer_date": 1345161600000
+  },
+  {
+   "DocNum": "239617                          ",
+   "GranteeName": "TESTOWNER 730337",
+   "GrantorName": "TESTOWNER B9FC69",
+   "OBJECTID": 4541994,
+   "PIN": "RP13S44E350960",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 13799,
+   "pxfer_date": 1663545600000
+  },
+  {
+   "DocNum": "222873                          ",
+   "GranteeName": "TESTOWNER 853E70",
+   "GrantorName": "TESTOWNER 5C1C32",
+   "OBJECTID": 4541995,
+   "PIN": "RPS7900027005A",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 13040,
+   "pxfer_date": 1473206400000
+  },
+  {
+   "DocNum": "224279                          ",
+   "GranteeName": "TESTOWNER CC5C32 LLC",
+   "GrantorName": "TESTOWNER C10A1A LLC",
+   "OBJECTID": 4541996,
+   "PIN": "RPM4600000009A",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 13260,
+   "pxfer_date": 1494288000000
+  },
+  {
+   "DocNum": "234088                          ",
+   "GranteeName": "TESTOWNER 2FB09F",
+   "GrantorName": "TESTOWNER 2081AD",
+   "OBJECTID": 4541997,
+   "PIN": "RPM49400010010",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 592,
+   "pxfer_date": 1612137600000
+  },
+  {
+   "DocNum": "223010                          ",
+   "GranteeName": "TESTOWNER 43282D LLC",
+   "GrantorName": "TESTOWNER 288FE5",
+   "OBJECTID": 4541998,
+   "PIN": "RPM46000000160",
+   "consideration": 0,
+   "deed_type": "Fu",
+   "lrsn": 1034,
+   "pxfer_date": 1474848000000
+  },
+  {
+   "DocNum": "212525                          ",
+   "GranteeName": "TESTOWNER 072497",
+   "GrantorName": "TESTOWNER A846A2",
+   "OBJECTID": 4541999,
+   "PIN": "RPG3500006007C",
+   "consideration": 0,
+   "deed_type": "QC",
+   "lrsn": 2054,
+   "pxfer_date": 1336608000000
+  }
+ ],
+ "where": "(pxfer_date > DATE '1900-01-02')"
+}

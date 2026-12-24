@@ -1,0 +1,78 @@
+{
+ "layer": "https://polkgis.integritygis.com/Geocortex/Essentials/REST/sites/Polk_County_MO/map/mapservices/0/rest/services/x/MapServer/10",
+ "rows": [
+  {
+   "OBJECTID": 15,
+   "slamt": 7500,
+   "sldate": 1602046800000,
+   "uniformparcel": "01-0.4-20-000-000-002.003"
+  },
+  {
+   "OBJECTID": 129,
+   "slamt": 175000,
+   "sldate": 1593579600000,
+   "uniformparcel": "01-5.1-15-000-000-004.000"
+  },
+  {
+   "OBJECTID": 133,
+   "slamt": 95800,
+   "sldate": 1518588000000,
+   "uniformparcel": "01-0.6-24-000-000-002.001"
+  },
+  {
+   "OBJECTID": 200,
+   "slamt": 12000,
+   "sldate": 1580104800000,
+   "uniformparcel": "01-0.7-26-000-000-003.001"
+  },
+  {
+   "OBJECTID": 212,
+   "slamt": 65000,
+   "sldate": 1593493200000,
+   "uniformparcel": "01-0.7-26-000-000-003.000"
+  },
+  {
+   "OBJECTID": 237,
+   "slamt": 15000,
+   "sldate": 1322805600000,
+   "uniformparcel": "01-8.2-33-000-000-001.000"
+  },
+  {
+   "OBJECTID": 261,
+   "slamt": 45000,
+   "sldate": 1239944400000,
+   "uniformparcel": "01-8.2-28-000-000-002.000"
+  },
+  {
+   "OBJECTID": 356,
+   "slamt": 460000,
+   "sldate": 1556600400000,
+   "uniformparcel": "02-0.3-08-001-002-004.000"
+  },
+  {
+   "OBJECTID": 362,
+   "slamt": 18000,
+   "sldate": 1520830800000,
+   "uniformparcel": "02-0.3-08-002-001-039.000"
+  },
+  {
+   "OBJECTID": 363,
+   "slamt": 26450,
+   "sldate": 1209704400000,
+   "uniformparcel": "02-0.3-08-002-001-021.000"
+  },
+  {
+   "OBJECTID": 367,
+   "slamt": 7000,
+   "sldate": 1615528800000,
+   "uniformparcel": "02-0.3-08-002-008-006.000"
+  },
+  {
+   "OBJECTID": 371,
+   "slamt": 2000,
+   "sldate": 1276232400000,
+   "uniformparcel": "02-0.3-08-002-001-024.000"
+  }
+ ],
+ "where": "(sldate IS NOT NULL)"
+}

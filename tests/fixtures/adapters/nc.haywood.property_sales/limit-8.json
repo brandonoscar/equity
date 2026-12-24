@@ -1,0 +1,54 @@
+{
+ "layer": "https://maps.haywoodcountync.gov/arcgis/rest/services/Land_Records/Qualified_Sales/MapServer/0",
+ "rows": [
+  {
+   "DeedDate": 1569801600000,
+   "OBJECTID": 1,
+   "ParcelNumberFormatted": "8673-19-9026",
+   "SalePrice": 240000
+  },
+  {
+   "DeedDate": 1542758400000,
+   "OBJECTID": 2,
+   "ParcelNumberFormatted": "8646-12-8502",
+   "SalePrice": 35000
+  },
+  {
+   "DeedDate": 1550793600000,
+   "OBJECTID": 3,
+   "ParcelNumberFormatted": "8605-35-9275",
+   "SalePrice": 320000
+  },
+  {
+   "DeedDate": 1568073600000,
+   "OBJECTID": 4,
+   "ParcelNumberFormatted": "7687-69-6713",
+   "SalePrice": 598500
+  },
+  {
+   "DeedDate": 1598918400000,
+   "OBJECTID": 5,
+   "ParcelNumberFormatted": "7696-96-6942",
+   "SalePrice": 575000
+  },
+  {
+   "DeedDate": 1572393600000,
+   "OBJECTID": 6,
+   "ParcelNumberFormatted": "8722-41-1939",
+   "SalePrice": 55000
+  },
+  {
+   "DeedDate": 1567987200000,
+   "OBJECTID": 7,
+   "ParcelNumberFormatted": "8626-99-4789",
+   "SalePrice": 158000
+  },
+  {
+   "DeedDate": 1601942400000,
+   "OBJECTID": 8,
+   "ParcelNumberFormatted": "8605-84-1552",
+   "SalePrice": 130000
+  }
+ ],
+ "where": "1=1"
+}

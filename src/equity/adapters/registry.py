@@ -24,6 +24,7 @@ from equity.adapters.caselook import all_caselook_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.cds_public_inquiry import cds_public_inquiry_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
+from equity.adapters.co_delinquent import ColoradoDelinquentTaxpayers
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.cogov_index import cogov_index_adapters
@@ -136,12 +137,14 @@ from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
 from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
 from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
+from equity.adapters.nj_modiv import NewJerseyModivLenders
 from equity.adapters.nj_sr1a import NewJerseySR1A
 from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
+from equity.adapters.or_delinquent import OregonDelinquentTaxpayers
 from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
@@ -198,6 +201,7 @@ from equity.adapters.vt_pttr_archive import VermontTransferArchive
 from equity.adapters.wa_digital_archives import wa_digital_archives_adapters
 from equity.adapters.wa_judgments import WaSuperiorJudgments
 from equity.adapters.wells import all_well_adapters
+from equity.adapters.wi_retr import WisconsinTransferReturns
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
 from equity.adapters.wv.statewide_parcels import WVStatewideParcels
@@ -239,6 +243,10 @@ _ALL: tuple[type[Adapter], ...] = (
     PhiladelphiaRTT,
     IndianaSalesDisclosures,
     NewJerseySR1A,
+    NewJerseyModivLenders,
+    WisconsinTransferReturns,
+    OregonDelinquentTaxpayers,
+    ColoradoDelinquentTaxpayers,
     AlleghenyAssessments,
     ProvidenceTaxRoll,
     HarrisJPJudgments,

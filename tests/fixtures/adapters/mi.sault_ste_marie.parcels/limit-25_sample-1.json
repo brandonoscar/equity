@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 1,
+   "OwnerAddress": "1530 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER A4CF0D",
+   "OwnerName2": "TESTOWNER 5EACC3",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9260",
+   "PIN": "17-051-065-013-00",
+   "PropStreetCombined": "TESTOWNER B4AF1D",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 137000
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 3,
+   "OwnerAddress": "7681 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER 9CAF8C",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9256",
+   "PIN": "17-051-064-029-00",
+   "PropStreetCombined": "TESTOWNER 3F7646",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 31700
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 4,
+   "OwnerAddress": "840 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER 3244B1",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9254",
+   "PIN": "17-051-064-030-00",
+   "PropStreetCombined": "TESTOWNER CE9FDE",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 75200
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 5,
+   "OwnerAddress": "5747 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER B4012D",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9482",
+   "PIN": "17-051-064-021-00",
+   "PropStreetCombined": "TESTOWNER B65CA1",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 171500
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 6,
+   "OwnerAddress": "1233 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER 77CC47",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9482",
+   "PIN": "17-051-064-021-50",
+   "PropStreetCombined": "TESTOWNER 2CB1AE",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 167400
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 10,
+   "OwnerAddress": "7093 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER BE186D INC",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9132",
+   "PIN": "17-051-064-033-10",
+   "PropStreetCombined": "TESTOWNER E07443",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 294300
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 17,
+   "OwnerAddress": "8796 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER C7A259",
+   "OwnerName2": "TESTOWNER CF24F8",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9470",
+   "PIN": "17-051-577-015-00",
+   "PropStreetCombined": "TESTOWNER 7BF370",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 133600
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 18,
+   "OwnerAddress": "6051 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER CF7330 LLC",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-3720",
+   "PIN": "17-051-048-040-40",
+   "PropStreetCombined": "TESTOWNER 405363",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 1147900
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 19,
+   "OwnerAddress": "1762 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER C98562",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9155",
+   "PIN": "17-051-577-018-00",
+   "PropStreetCombined": "TESTOWNER 431100",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 114200
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 20,
+   "OwnerAddress": "7692 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER 6B1169",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9466",
+   "PIN": "17-051-577-026-00",
+   "PropStreetCombined": "TESTOWNER 9918C5",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 91400
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 22,
+   "OwnerAddress": "475 TEST ST",
+   "OwnerCity": "BRIGHTON",
+   "OwnerName1": "TESTOWNER 8E8C04",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "48116-6203",
+   "PIN": "17-051-745-001-00",
+   "PropStreetCombined": "TESTOWNER 491B91",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 281400
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 23,
+   "OwnerAddress": "3968 TEST ST",
+   "OwnerCity": "BROOKFIELD",
+   "OwnerName1": "TESTOWNER 4FA360",
+   "OwnerName2": "TESTOWNER 3AC666",
+   "OwnerState": "IL",
+   "OwnerZip": "60513-1524",
+   "PIN": "17-051-067-014-00",
+   "PropStreetCombined": "TESTOWNER 91ABA3",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 27000
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 25,
+   "OwnerAddress": "1762 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER C98562",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9155",
+   "PIN": "17-051-577-008-00",
+   "PropStreetCombined": "TESTOWNER DA45FC",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 3600
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 26,
+   "OwnerAddress": "7692 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER 6B1169",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9466",
+   "PIN": "17-051-577-005-00",
+   "PropStreetCombined": "TESTOWNER DA45FC",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 2400
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 28,
+   "OwnerAddress": "7692 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER CB7EBD",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9466",
+   "PIN": "17-051-577-001-00",
+   "PropStreetCombined": "TESTOWNER DA45FC",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 2800
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 30,
+   "OwnerAddress": "5980 TEST ST",
+   "OwnerCity": "LANSING",
+   "OwnerName1": "TESTOWNER 5CDBCE",
+   "OwnerName2": "TESTOWNER 7DAB55",
+   "OwnerState": "MI",
+   "OwnerZip": "48909-7948",
+   "PIN": "17-051-066-041-00",
+   "PropStreetCombined": "TESTOWNER 81DDAA",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 0
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 31,
+   "OwnerAddress": "8954 TEST ST",
+   "OwnerCity": "WATERFORD",
+   "OwnerName1": "TESTOWNER FE6DE6",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "48328-4112",
+   "PIN": "17-051-066-040-00",
+   "PropStreetCombined": "TESTOWNER 91ABA3",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 3700
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 33,
+   "OwnerAddress": "1380 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER FBB0C3",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9466",
+   "PIN": "17-051-578-006-00",
+   "PropStreetCombined": "TESTOWNER 05BE31",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 123200
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 34,
+   "OwnerAddress": "5980 TEST ST",
+   "OwnerCity": "LANSING",
+   "OwnerName1": "TESTOWNER 5CDBCE",
+   "OwnerName2": "TESTOWNER F9900A",
+   "OwnerState": "MI",
+   "OwnerZip": "48909-7948",
+   "PIN": "17-051-066-045-00",
+   "PropStreetCombined": "TESTOWNER 81DDAA",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 0
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 35,
+   "OwnerAddress": "293 TEST ST",
+   "OwnerCity": "BRIMLEY",
+   "OwnerName1": "TESTOWNER CE060D",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49715-9062",
+   "PIN": "17-051-048-057-00",
+   "PropStreetCombined": "TESTOWNER B1DF95",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 133700
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 36,
+   "OwnerAddress": "9058 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER B2F4A6",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9112",
+   "PIN": "17-051-152-601-00",
+   "PropStreetCombined": "TESTOWNER 40CAD8",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 11100
+  },
+  {
+   "CurrentYrPRE": 100,
+   "OBJECTID": 37,
+   "OwnerAddress": "273 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER B60F79",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-9377",
+   "PIN": "17-051-047-040-10",
+   "PropStreetCombined": "TESTOWNER 1D9062",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 96500
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 41,
+   "OwnerAddress": "2263 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER 92E51B INC",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-1907",
+   "PIN": "17-051-048-039-00",
+   "PropStreetCombined": "TESTOWNER DC4EA1",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 0
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 42,
+   "OwnerAddress": "6516 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER BB5049",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-2053",
+   "PIN": "17-051-576-027-00",
+   "PropStreetCombined": "TESTOWNER DA45FC",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 0
+  },
+  {
+   "CurrentYrPRE": 0,
+   "OBJECTID": 45,
+   "OwnerAddress": "5075 TEST ST",
+   "OwnerCity": "SAULT SAINTE MARIE",
+   "OwnerName1": "TESTOWNER 05005F LLC",
+   "OwnerName2": "",
+   "OwnerState": "MI",
+   "OwnerZip": "49783-0684",
+   "PIN": "17-051-048-040-80",
+   "PropStreetCombined": "TESTOWNER E6818D",
+   "YearCurrent": "2026",
+   "YrCurrentSEV": 245100
+  }
+ ],
+ "layer": "https://services3.arcgis.com/IjGOQocTRPiKhCCK/arcgis/rest/services/ParcelsWebService_4326_view/FeatureServer/78",
+ "shapes": [
+  {
+   "centroid": [
+    -84.4058357,
+    46.462864
+   ]
+  },
+  {
+   "centroid": [
+    -84.3945602,
+    46.4631466
+   ]
+  },
+  {
+   "centroid": [
+    -84.3941637,
+    46.4631476
+   ]
+  },
+  {
+   "centroid": [
+    -84.3995124,
+    46.4631918
+   ]
+  },
+  {
+   "centroid": [
+    -84.3982025,
+    46.4632308
+   ]
+  },
+  {
+   "centroid": [
+    -84.3878619,
+    46.4635773
+   ]
+  },
+  {
+   "centroid": [
+    -84.3375712,
+    46.4635807
+   ]
+  },
+  {
+   "centroid": [
+    -84.3550485,
+    46.4634123
+   ]
+  },
+  {
+   "centroid": [
+    -84.3368975,
+    46.4633153
+   ]
+  },
+  {
+   "centroid": [
+    -84.3357246,
+    46.4633208
+   ]
+  },
+  {
+   "centroid": [
+    -84.3749632,
+    46.4644657
+   ]
+  },
+  {
+   "centroid": [
+    -84.4509402,
+    46.4644565
+   ]
+  },
+  {
+   "centroid": [
+    -84.3367694,
+    46.4636603
+   ]
+  },
+  {
+   "centroid": [
+    -84.3359758,
+    46.4636543
+   ]
+  },
+  {
+   "centroid": [
+    -84.3354446,
+    46.4636552
+   ]
+  },
+  {
+   "centroid": [
+    -84.4387035,
+    46.464468
+   ]
+  },
+  {
+   "centroid": [
+    -84.4370553,
+    46.464459
+   ]
+  },
+  {
+   "centroid": [
+    -84.3343126,
+    46.4635231
+   ]
+  },
+  {
+   "centroid": [
+    -84.4311639,
+    46.4644193
+   ]
+  },
+  {
+   "centroid": [
+    -84.3533496,
+    46.4643325
+   ]
+  },
+  {
+   "centroid": [
+    -84.2901577,
+    46.4630848
+   ]
+  },
+  {
+   "centroid": [
+    -84.331258,
+    46.4635501
+   ]
+  },
+  {
+   "centroid": [
+    -84.3565524,
+    46.4642842
+   ]
+  },
+  {
+   "centroid": [
+    -84.3357284,
+    46.4641713
+   ]
+  },
+  {
+   "centroid": [
+    -84.3630265,
+    46.4639327
+   ]
+  }
+ ],
+ "where": "(PIN <> '') AND (1=1)"
+}

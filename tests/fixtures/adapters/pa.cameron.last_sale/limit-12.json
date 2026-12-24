@@ -1,0 +1,150 @@
+{
+ "layer": "https://services5.arcgis.com/NN66N9nlzcCXJ9he/arcgis/rest/services/Parcels_(September_2025)/FeatureServer/0",
+ "rows": [
+  {
+   "DeedBook": "260",
+   "DeedPage": "109",
+   "Grantor": "TESTOWNER 302268",
+   "OBJECTID": 1,
+   "PIN": "1-31-A-007-000-EX-000",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 4,
+   "SaleMo": 6,
+   "Saleyr": 20
+  },
+  {
+   "DeedBook": "269",
+   "DeedPage": "85",
+   "Grantor": "TESTOWNER 8E3411",
+   "OBJECTID": 2,
+   "PIN": "1-31-A-009-001-000",
+   "SaleAmt": 0,
+   "SaleCn": 20,
+   "SaleDa": 17,
+   "SaleMo": 9,
+   "Saleyr": 21
+  },
+  {
+   "DeedBook": "247",
+   "DeedPage": "794",
+   "Grantor": "TESTOWNER 87F111",
+   "OBJECTID": 3,
+   "PIN": "1-31-A-009-002-000",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 12,
+   "SaleMo": 4,
+   "Saleyr": 18
+  },
+  {
+   "DeedBook": "248",
+   "DeedPage": "1",
+   "Grantor": "TESTOWNER F325CF",
+   "OBJECTID": 4,
+   "PIN": "1-31-A-009-006-000",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 12,
+   "SaleMo": 4,
+   "Saleyr": 18
+  },
+  {
+   "DeedBook": "RB180",
+   "DeedPage": "351",
+   "Grantor": "TESTOWNER A5A2D0",
+   "OBJECTID": 6,
+   "PIN": "1-27-0-064-000-EX-000",
+   "SaleAmt": 0,
+   "SaleCn": 20,
+   "SaleDa": 6,
+   "SaleMo": 6,
+   "Saleyr": 6
+  },
+  {
+   "DeedBook": "RB180",
+   "DeedPage": "351",
+   "Grantor": "TESTOWNER A5A2D0",
+   "OBJECTID": 6,
+   "PIN": "1-27-0-064-000-EX-000",
+   "SaleAmt": 0,
+   "SaleCn": 20,
+   "SaleDa": 6,
+   "SaleMo": 6,
+   "Saleyr": 6
+  },
+  {
+   "DeedBook": "RB165",
+   "DeedPage": "485",
+   "Grantor": "TESTOWNER FB9AA6",
+   "OBJECTID": 7,
+   "PIN": "1-27-0-064-001-000",
+   "SaleAmt": 0,
+   "SaleCn": 20,
+   "SaleDa": 5,
+   "SaleMo": 4,
+   "Saleyr": 4
+  },
+  {
+   "DeedBook": "271",
+   "DeedPage": "92",
+   "Grantor": "TESTOWNER 4699C0",
+   "OBJECTID": 8,
+   "PIN": "1-27-0-066-000-000",
+   "SaleAmt": 1,
+   "SaleCn": 20,
+   "SaleDa": 29,
+   "SaleMo": 12,
+   "Saleyr": 21
+  },
+  {
+   "DeedBook": "RB191",
+   "DeedPage": "595",
+   "Grantor": "TESTOWNER 32A9C9",
+   "OBJECTID": 9,
+   "PIN": "1-27-0-067-000-CG-000",
+   "SaleAmt": 0,
+   "SaleCn": 20,
+   "SaleDa": 20,
+   "SaleMo": 11,
+   "Saleyr": 7
+  },
+  {
+   "DeedBook": "240",
+   "DeedPage": "593",
+   "Grantor": "TESTOWNER DA3D29",
+   "OBJECTID": 10,
+   "PIN": "1-27-0-068-000-000",
+   "SaleAmt": 0,
+   "SaleCn": 20,
+   "SaleDa": 9,
+   "SaleMo": 1,
+   "Saleyr": 17
+  },
+  {
+   "DeedBook": "RB188",
+   "DeedPage": "36",
+   "Grantor": "TESTOWNER 78FD25",
+   "OBJECTID": 13,
+   "PIN": "1-31-0-006-000-CG-000",
+   "SaleAmt": 26488,
+   "SaleCn": 20,
+   "SaleDa": 22,
+   "SaleMo": 5,
+   "Saleyr": 7
+  },
+  {
+   "DeedBook": "230",
+   "DeedPage": "153",
+   "Grantor": "TESTOWNER EE742E",
+   "OBJECTID": 14,
+   "PIN": "1-31-0-054-000-CG-000",
+   "SaleAmt": 0,
+   "SaleCn": 20,
+   "SaleDa": 9,
+   "SaleMo": 1,
+   "Saleyr": 15
+  }
+ ],
+ "where": "(SaleCn IN (19, 20))"
+}

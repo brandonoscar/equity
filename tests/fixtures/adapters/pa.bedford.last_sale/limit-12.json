@@ -1,0 +1,138 @@
+{
+ "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0",
+ "rows": [
+  {
+   "DEED_BOOK": "0168",
+   "DEED_PAGE": "0230",
+   "MAP_NO": "B.14-E.05-049",
+   "OBJECTID": 1,
+   "SALE_AMT": 1500,
+   "SALE_CENTU": 19,
+   "SALE_DAY": 1,
+   "SALE_MTH": 7,
+   "SALE_YEAR": 83
+  },
+  {
+   "DEED_BOOK": "2018",
+   "DEED_PAGE": "3004",
+   "MAP_NO": "F.15-0.00-013",
+   "OBJECTID": 2,
+   "SALE_AMT": 1,
+   "SALE_CENTU": 20,
+   "SALE_DAY": 7,
+   "SALE_MTH": 5,
+   "SALE_YEAR": 18
+  },
+  {
+   "DEED_BOOK": "1059",
+   "DEED_PAGE": "418",
+   "MAP_NO": "F.15-0.00-006",
+   "OBJECTID": 3,
+   "SALE_AMT": 1,
+   "SALE_CENTU": 20,
+   "SALE_DAY": 2,
+   "SALE_MTH": 3,
+   "SALE_YEAR": 5
+  },
+  {
+   "DEED_BOOK": "0331",
+   "DEED_PAGE": "1034",
+   "MAP_NO": "G.03-0.00-026-D",
+   "OBJECTID": 4,
+   "SALE_AMT": 0,
+   "SALE_CENTU": 19,
+   "SALE_DAY": 1,
+   "SALE_MTH": 5,
+   "SALE_YEAR": 77
+  },
+  {
+   "DEED_BOOK": " ",
+   "DEED_PAGE": " ",
+   "MAP_NO": "B.14-E.05-037-B",
+   "OBJECTID": 5,
+   "SALE_AMT": 0,
+   "SALE_CENTU": 19,
+   "SALE_DAY": 1,
+   "SALE_MTH": 1,
+   "SALE_YEAR": 0
+  },
+  {
+   "DEED_BOOK": " ",
+   "DEED_PAGE": " ",
+   "MAP_NO": "B.14-E.05-050",
+   "OBJECTID": 6,
+   "SALE_AMT": 0,
+   "SALE_CENTU": 19,
+   "SALE_DAY": 1,
+   "SALE_MTH": 1,
+   "SALE_YEAR": 0
+  },
+  {
+   "DEED_BOOK": "0569",
+   "DEED_PAGE": "0248",
+   "MAP_NO": "F.15-0.00-008-C",
+   "OBJECTID": 7,
+   "SALE_AMT": 32000,
+   "SALE_CENTU": 19,
+   "SALE_DAY": 1,
+   "SALE_MTH": 9,
+   "SALE_YEAR": 94
+  },
+  {
+   "DEED_BOOK": "2023",
+   "DEED_PAGE": "507",
+   "MAP_NO": "F.15-0.00-014-A",
+   "OBJECTID": 8,
+   "SALE_AMT": 1,
+   "SALE_CENTU": 20,
+   "SALE_DAY": 9,
+   "SALE_MTH": 2,
+   "SALE_YEAR": 23
+  },
+  {
+   "DEED_BOOK": " ",
+   "DEED_PAGE": " ",
+   "MAP_NO": "B.14-E.05-048-A",
+   "OBJECTID": 9,
+   "SALE_AMT": 0,
+   "SALE_CENTU": 19,
+   "SALE_DAY": 1,
+   "SALE_MTH": 1,
+   "SALE_YEAR": 0
+  },
+  {
+   "DEED_BOOK": "1610",
+   "DEED_PAGE": "621",
+   "MAP_NO": "B.14-E.05-011",
+   "OBJECTID": 10,
+   "SALE_AMT": 1,
+   "SALE_CENTU": 20,
+   "SALE_DAY": 1,
+   "SALE_MTH": 11,
+   "SALE_YEAR": 17
+  },
+  {
+   "DEED_BOOK": "1610",
+   "DEED_PAGE": "621",
+   "MAP_NO": "B.14-E.05-011-A",
+   "OBJECTID": 11,
+   "SALE_AMT": 1,
+   "SALE_CENTU": 20,
+   "SALE_DAY": 1,
+   "SALE_MTH": 11,
+   "SALE_YEAR": 17
+  },
+  {
+   "DEED_BOOK": "1610",
+   "DEED_PAGE": "621",
+   "MAP_NO": "B.14-E.05-051",
+   "OBJECTID": 12,
+   "SALE_AMT": 1,
+   "SALE_CENTU": 20,
+   "SALE_DAY": 1,
+   "SALE_MTH": 11,
+   "SALE_YEAR": 17
+  }
+ ],
+ "where": "(SALE_CENTU IN (18, 19, 20) AND SALE_MTH > 0)"
+}

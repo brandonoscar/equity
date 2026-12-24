@@ -112,3 +112,22 @@ def test_permits_and_registrations_keep_status_work_and_units(
     got = {(f["fact"], f["value_text"] if f["value_text"] is not None else f["value_num"])
            for f in _facts(source_id)}  # fmt: skip
     assert (fact, value) in got
+
+
+def test_maryland_transfers_keep_the_mortgage_as_a_fact_of_the_sale() -> None:
+    """SDAT lists a mortgage with each of an account's three transfers. It is kept on the deed,
+    never as a MORTGAGE instrument: the older two are former owners' loans, SDAT records no
+    payoff, and equity math would subtract them."""
+    for n, amounts in ((1, {71910, 295600, 38000, 16000, 90000}), (2, {51000, 59000, 12000}),
+                       (3, {95000})):  # fmt: skip
+        sid = f"md.sdat.transfers_{n}"
+        cls = lien_adapter_for(load_lien_config(LIENS_DIR / f"{sid}.yaml"))
+        path = FIX / sid / "limit-40_year-2006.json"
+        fetched = Fetched(sid, path.as_uri(), AT, 200, path.read_bytes(), "application/json")
+        out = [(r.table, dict(r.row)) for r in cls().normalize(fetched)]
+        deeds = {r["instrument_uid"] for t, r in out if t == "instrument"}
+        assert {r["doc_type"] for t, r in out if t == "instrument"} == {"DEED"}
+        facts = [r for t, r in out if t == "instrument_fact"]
+        assert {r["fact"] for r in facts} == {"sale_mortgage"}
+        assert {int(r["value_num"]) for r in facts} == amounts  # 0 is SDAT's blank: no row
+        assert {r["instrument_uid"] for r in facts} <= deeds
