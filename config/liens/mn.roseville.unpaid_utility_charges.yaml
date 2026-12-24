@@ -7,11 +7,12 @@ county_fips: "27123"   # Ramsey County
 # council was asked to certify: an account paid before the county's cut-off is not marked, and
 # later payments are not read.
 # The amount is the one to collect with the taxes, the city's $2.00 fee included. The lists name
-# nobody: parcel, service address and amounts only. Ten lists; nine add up to their printed
-# totals. The 2017 list prints 418 utility lines, $90,639.62, over a total of $88,418.31 whose fee
-# column covers 409 of them; all 418 are loaded. That file goes on with police false alarms,
-# nuisance violations and property work: not utility charges, not loaded. Other quarters are not
-# in files the agendas link.
+# nobody: parcel, service address and amounts only. 23 quarterly lists; 20 add up to their printed
+# totals. Two 2017 lists print a total whose fee column covers fewer lines than they list (August
+# 201 of 219, $47,014.09 for $50,016.63; November 409 of 418, $88,418.31 for $90,639.62); every
+# line is loaded. February 2020 has two lines with no parcel number ($1,463.49), left out. The
+# November 2017 file goes on with police false alarms, nuisance violations and property work:
+# those are mn.roseville.certified_charges.
 # Debt kind: utility_lien.
 # Not in a match run: past rolls, with no record of what was paid since.
 api: pdf
@@ -19,15 +20,28 @@ pdf_engine: pdfminer
 min_interval_s: 10.0   # robots.txt Crawl-delay: 10
 url: https://www.cityofroseville.com/AgendaCenter
 files:
+  "2017-08-14": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/403?fileID=19018
   "2017-11-06": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/1048?fileID=20787
+  "2018-05-07": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/2208?fileID=25407
+  "2018-08-13": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/2812?fileID=26693
   "2018-11-05": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/3410?fileID=28397
+  "2019-02-11": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/3956?fileID=29676
+  "2019-05-06": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/4498?fileID=30781
+  "2019-08-12": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/5109?fileID=32580
   "2019-11-04": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/5471?fileID=34219
+  "2020-02-10": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/5905?fileID=35409
   "2020-05-18": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/6300?fileID=38162
+  "2020-08-24": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/6697?fileID=39669
   "2020-11-30": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/7117?fileID=41410
+  "2021-02-22": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/7447?fileID=43833
+  "2021-05-17": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/7922?fileID=48414
+  "2021-08-09": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/8264?fileID=50487
   "2021-11-08": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/8650?fileID=52468
+  "2022-02-14": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9022?fileID=54705
   "2022-05-09": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9392?fileID=57799
   "2022-08-08": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9748?fileID=59404
   "2022-11-07": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/10177?fileID=60660
+  "2023-02-27": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/10543?fileID=62689
   "2023-05-22": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/10811?fileID=65004
 header: Account
 pdf_blocks:
