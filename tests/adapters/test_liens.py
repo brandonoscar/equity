@@ -456,6 +456,38 @@ def test_split_couple(text: str, want: tuple[str, str | None]) -> None:
     assert split_couple(text) == want
 
 
+def test_pdf_pages_follow_the_page_tree() -> None:
+    from equity.adapters.pdf_table import _page_order
+
+    page = b"<< /Type /Page /Parent 1 0 R >>"
+    objs = {1: b"<< /Type /Pages /Kids [ 9 0 R 5 0 R ] /Count 3 >>",
+            5: b"<< /Type /Pages /Parent 1 0 R /Kids [ 3 0 R 4 0 R ] /Count 2 >>",
+            2: b"<< /Type /Catalog /Pages 1 0 R >>", 3: page, 4: page, 9: page}  # fmt: skip
+    assert _page_order(objs) == [9, 3, 4]  # a linearized file: page 1 has the highest number
+    del objs[2]  # no catalog: object order
+    assert _page_order(objs) == [3, 4, 9]
+
+
+def test_pdf_blocks_end_reads_a_name_that_starts_above(monkeypatch: pytest.MonkeyPatch) -> None:
+    from equity.adapters import liens
+    from equity.adapters.pdf_table import Text
+
+    lines = [(50, "NOTICE 001-1 text above the heading"), (50, "Assessee Name"),
+             (50, "TESTOWNER, A. &"), (50, "TESTOWNER, B. 001-1 5.00"),
+             (50, "TESTOWNER C 001-2 6.00"), (50, "signed")]  # fmt: skip
+    texts = [Text(x, 100.0 - 10 * i, t, 0) for i, (x, t) in enumerate(lines)]
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: texts)
+    spec = {"end": "00[0-9]-[0-9] [0-9]", "carry": {"head": "(Assessee Name)"},
+            "fields": {"who": "^(.+?) 00", "due": r"([0-9]\.[0-9]{2})$"}}  # fmt: skip
+    assert liens.pdf_block_rows(b"", spec) == [
+        ["who", "due", "head"],
+        ["TESTOWNER, A. & TESTOWNER, B.", "5.00", "Assessee Name"],
+        ["TESTOWNER C", "6.00", "Assessee Name"],
+    ]
+    with pytest.raises(ValueError, match="either start or end"):
+        liens.pdf_block_rows(b"", {**spec, "start": "x"})
+
+
 def test_xlsx_tabs_reads_one_tab_per_county() -> None:
     from equity.adapters.liens import xlsx_tabs
 

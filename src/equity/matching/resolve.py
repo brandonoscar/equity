@@ -2141,7 +2141,8 @@ STATES: dict[str, dict[str, Any]] = {
                      "deeds": ["pa.allegheny.property_sales"],
                      "record_owners": ["pa.pittsburgh.pli_permits",
                                        "pa.pittsburgh.condemned_properties"]},
-    "CT": {"debtors": ["ct.sots.liens"], "owners": ["ct.statewide.parcels"], "street_town": True,
+    "CT": {"debtors": ["ct.sots.liens", "ct.enfield.delinquent_taxes"],
+           "owners": ["ct.statewide.parcels"], "street_town": True,
            "registries": ["ct.sos.business"], "courts": FEDERAL_COURTS,
            "deeds": ["ct.cama.sales"]},
     # Baltimore City: environmental citation liens name the parcel (block/lot), not a person.
@@ -2559,7 +2560,8 @@ STATES: dict[str, dict[str, Any]] = {
     # (nameless-lot review leads) and by the LA lists that name the parcel.
     "CA": {"debtors": ["ca.sonoma.defaulted_tax",
                     "ca.cdtfa.top500", "ca.ftb.top500_corporate", "ca.ftb.top500_personal",
-                       "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures"],
+                       "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures",
+                       "ca.modoc.tax_default_list", "ca.modoc.impending_power_to_sell"],
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",
                       "ca.sanbernardino.parcels", "ca.sandiego.parcels", "ca.alameda.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1759). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1762). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,9 +16,9 @@ Cost model as the source rows state it: free (1759). Adapters never log in or pa
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 17 | 49 | 10 | parcels (5), recorder (5), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
+| CA | 58 | 17 | 51 | 10 | parcels (5), recorder (5), court (5), tax (5), other (31) | parcels (1), tax (3), other (6) |
 | CO | 64 | 21 | 31 | 11 | parcels (1), recorder (3), sales (5), court (2), tax (12), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
-| CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
+| CT | 8 | 1 | 1 | 9 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 25 | 45 | 11 | recorder (12), sales (4), court (7), tax (6), liens (5), other (11) | parcels (3), sales (1), tax (1), other (6) |
@@ -200,6 +200,8 @@ Cost model as the source rows state it: free (1759). Adapters never log in or pa
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_violations` | api | free | by hand |  |  |  |  |  |
 | Marin County | 06041 | Other | `ca.marin.building_permits` | api | free | by hand |  |  |  |  |  |
 | Modoc County | 06049 | Recorder index | `ca.modoc.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Modoc County | 06049 | Tax | `ca.modoc.impending_power_to_sell` | bulk | free | every 720 h, listing |  |  |  |  |  |
+| Modoc County | 06049 | Tax | `ca.modoc.tax_default_list` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Nevada County | 06057 | Recorder index | `ca.nevada.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
@@ -288,6 +290,7 @@ Cost model as the source rows state it: free (1759). Adapters never log in or pa
 | (state) | 09 | Other | `ct.opm.equalized_grand_list` | api | free | by hand |  |  |  |  |  |
 | (state) | 09 | Other | `ct.osc.open_expenditures` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 09 | Other | `ct.sos.name_changes` | api | free | by hand |  |  |  |  |  |
+| Hartford County | 09003 | Tax | `ct.enfield.delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 
 ## DC
 

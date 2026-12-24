@@ -306,7 +306,8 @@ rules:
   # replaced through the summer and after each sale. Dated monthly copies.
   - match: [ky.county_clerks.delinquent_tax_bills, ky.dor.delinquent_tax_bills,
             mn.wadena.delinquent_taxes, mn.lac_qui_parle.delinquent_taxes,
-            ny.steuben.delinquent_taxes]
+            ny.steuben.delinquent_taxes, ca.modoc.tax_default_list,
+            ca.modoc.impending_power_to_sell, ct.enfield.delinquent_taxes]
     every_hours: 720
     mode: listing
     listing_table: instrument

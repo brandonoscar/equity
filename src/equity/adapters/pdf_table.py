@@ -370,6 +370,29 @@ def _glyph_run(run: list[Any], page: int, space: float) -> Text:
                 float(run[-1].x1))  # fmt: skip
 
 
+def _page_order(objs: dict[int, bytes]) -> list[int]:
+    """The page objects in reading order: as the page tree lists them. A web-optimized
+    ("linearized") file gives its first page the highest object numbers, so object order would
+    read it last. Object order still stands in for a file whose tree does not list every page."""
+    pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]
+    root = next((_ref(b, b"/Pages") for b in objs.values()
+                 if re.search(rb"/Type\s*/Catalog\b", b)), None)  # fmt: skip
+    order: list[int] = []
+    seen: set[int] = set()
+    stack = [root] if root is not None else []
+    while stack:
+        n = stack.pop()
+        if n in seen or n not in objs:
+            continue
+        seen.add(n)
+        kids = re.search(rb"/Kids\s*\[([^\]]*)\]", objs[n])
+        if kids:
+            stack += [int(r[0]) for r in reversed(REF.findall(kids[1]))]
+        else:
+            order.append(n)
+    return order if sorted(order) == pages else pages
+
+
 def page_texts(pdf: bytes, advance: bool = False, gap: float = 1.0) -> list[Text]:
     """Every text run on every page, with its starting position in user space.
 
@@ -383,7 +406,7 @@ def page_texts(pdf: bytes, advance: bool = False, gap: float = 1.0) -> list[Text
         return _pdfminer_texts(pdf, gap)
     objs = _objects(pdf)
     out: list[Text] = []
-    pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]
+    pages = _page_order(objs)
     for page_no, n in enumerate(pages):
         body = objs[n]
         res = body
