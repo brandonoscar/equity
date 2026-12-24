@@ -67,6 +67,15 @@ def test_the_list_ends_at_the_next_heading() -> None:
     assert (len(body["entries"]), body["unread"]) == (4, 1)
 
 
+def test_an_opinion_right_after_the_list_is_not_an_entry() -> None:
+    opinion = [(6, 81.0, "Criminal Law"), (6, 69.0, "The court held"), (6, 81.0, "that.")]
+    body = cj.read_mortgages([*LINES[:-1], *opinion], CFG.entry_edges)
+    assert (len(body["entries"]), body["unread"]) == (3, 0)
+    # Between entries, text that belongs to none is still counted.
+    body = cj.read_mortgages([*LINES[:-1], *opinion, LINES[-2]], CFG.entry_edges)
+    assert (len(body["entries"]), body["unread"]) == (4, 1)
+
+
 def test_a_heading_with_nothing_under_it_is_an_empty_list() -> None:
     top = next(i for i, x in enumerate(LINES) if x[2].endswith("recording.")) + 1
     ad = [(7, 160.0, "SEARCH UNCLAIMED PROPERTY"), (7, 73.0, "Doe Jane")]

@@ -125,6 +125,7 @@ def read_mortgages(
     if head is not None and start is None:
         raise ValueError("the MORTGAGES list does not open as it did")
     raw: list[tuple[int, str]] = []
+    closed = 0  # entries read when text first followed a finished one
     for page, x, text in lines[start + 1 :] if start is not None else ():
         if not any(-3 <= x - e <= 15 for e in edges):
             if re.search(r"[A-Z]{3}", text) and text.isupper() and "JOURNAL" not in text:
@@ -132,8 +133,13 @@ def read_mortgages(
             continue  # the page's number, a rule, its running head
         if any(abs(x - e) <= 3 for e in edges):
             raw.append((page, text))
+        elif raw and _ENTRY.fullmatch(raw[-1][1]):
+            closed = closed or len(raw)
         elif raw:
             raw[-1] = (raw[-1][0], run_on(raw[-1][1], text))
+    # An opinion can follow the list with no heading between (Vol. XX No. 11).
+    if closed and not any(_ENTRY.fullmatch(text) for _, text in raw[closed:]):
+        raw = raw[:closed]
     entries, unread = [], 0
     for page, text in raw:
         m = _ENTRY.fullmatch(text)
