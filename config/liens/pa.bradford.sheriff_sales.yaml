@@ -3,9 +3,10 @@ state: PA
 county_fips: "42015"   # Bradford County (Towanda)
 # Bradford County (PA) Sheriff's real estate sales, on the public 'Sale Listings' page of
 # CountySuite Sheriff (Teleosoft). Read by countysuite_sales in
-# src/equity/adapters/sale_listings.py; the same page serves pa.adams, pa.bradford, pa.butler, pa.centre,
-# pa.cumberland, pa.dauphin, pa.franklin, pa.greene, pa.lancaster, pa.luzerne, pa.lycoming,
-# pa.susquehanna and pa.york.
+# src/equity/adapters/sale_listings.py, for pa.adams, pa.bradford, pa.butler, pa.greene,
+# pa.luzerne, pa.lycoming and pa.susquehanna. Nine more counties on the same page (Centre,
+# Cumberland, Dauphin, Franklin, Lancaster, Lebanon, Monroe, Perry, York) are built by another
+# adapter, countysuite_sales.py, on a branch not merged on 2026-12-24.
 # Each sale prints the court docket number, the plaintiff and defendant, the attorney, the property's
 # address and municipality, the parcel number (UPI), the judgment amount (blank on every
 # listing read on 2026-12-24)
@@ -22,7 +23,7 @@ county_fips: "42015"   # Bradford County (Towanda)
 # A postponed sale is listed again under its new date: one EXECUTION per number, dated by the
 # first sale date that listed it; the sale is dated by the latest one.
 # A defendant is kept as printed ('DOE, JANE A' or 'DOE, IN HER CAPACITY AS EXECUTRIX ...').
-# No Bradford County parcel layer is loaded yet; the parcel ids are kept for when one is.
+# The Bradford County parcel layer is on another branch; its ids were not compared with these.
 api: listing
 parser: countysuite_sales
 url: https://countysuite.bradfordco.org/

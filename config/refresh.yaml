@@ -134,10 +134,8 @@ rules:
   # CountySuite sheriff's sales: every sale date stays on the page (over 100 in some counties),
   # so the whole list is read weekly, not daily.
   - match: [pa.adams.sheriff_sales, pa.bradford.sheriff_sales, pa.butler.sheriff_sales,
-            pa.centre.sheriff_sales, pa.cumberland.sheriff_sales, pa.dauphin.sheriff_sales,
-            pa.franklin.sheriff_sales, pa.greene.sheriff_sales, pa.lancaster.sheriff_sales,
-            pa.luzerne.sheriff_sale_listings, pa.lycoming.sheriff_sales,
-            pa.susquehanna.sheriff_sales, pa.york.sheriff_sales]
+            pa.greene.sheriff_sales, pa.luzerne.sheriff_sale_listings, pa.lycoming.sheriff_sales,
+            pa.susquehanna.sheriff_sales]
     every_hours: 168
     mode: listing
     listing_table: instrument

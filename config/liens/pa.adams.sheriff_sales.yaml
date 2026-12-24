@@ -3,9 +3,10 @@ state: PA
 county_fips: "42001"   # Adams County (Gettysburg)
 # Adams County (PA) Sheriff's real estate sales, on the public 'Sale Listings' page of
 # CountySuite Sheriff (Teleosoft). Read by countysuite_sales in
-# src/equity/adapters/sale_listings.py; the same page serves pa.adams, pa.bradford, pa.butler, pa.centre,
-# pa.cumberland, pa.dauphin, pa.franklin, pa.greene, pa.lancaster, pa.luzerne, pa.lycoming,
-# pa.susquehanna and pa.york.
+# src/equity/adapters/sale_listings.py, for pa.adams, pa.bradford, pa.butler, pa.greene,
+# pa.luzerne, pa.lycoming and pa.susquehanna. Nine more counties on the same page (Centre,
+# Cumberland, Dauphin, Franklin, Lancaster, Lebanon, Monroe, Perry, York) are built by another
+# adapter, countysuite_sales.py, on a branch not merged on 2026-12-24.
 # Each sale prints the court docket number, the plaintiff and defendant, the attorney, the property's
 # address and municipality, the parcel number (UPI) on about half the sales, the judgment amount
 # and a status: Active, Active (P), Postponed (new sale date) or Cancelled (the day).

@@ -193,7 +193,7 @@ def test_a_page_without_dates_is_refused(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("sid", SIDS)
 def test_registered_and_conforming(sid: str, empty_db) -> None:  # type: ignore[no-untyped-def]
-    assert len(SIDS) == 13 and debt_kinds()[sid] == "foreclosure"
+    assert len(SIDS) == 7 and debt_kinds()[sid] == "foreclosure"
     assert sid in STATES["PA"]["debtors"]
     rule = refresh.rule_for(sid, refresh.rules())
     assert rule is not None and (rule.every, rule.mode) == (timedelta(hours=168), "listing")

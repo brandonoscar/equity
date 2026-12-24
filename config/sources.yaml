@@ -69,25 +69,13 @@ pa.bradford.sheriff_sales:
   min_interval_s: 4.0
 pa.butler.sheriff_sales:
   min_interval_s: 4.0
-pa.centre.sheriff_sales:
-  min_interval_s: 4.0
-pa.cumberland.sheriff_sales:
-  min_interval_s: 4.0
-pa.dauphin.sheriff_sales:
-  min_interval_s: 4.0
-pa.franklin.sheriff_sales:
-  min_interval_s: 4.0
 pa.greene.sheriff_sales:
-  min_interval_s: 4.0
-pa.lancaster.sheriff_sales:
   min_interval_s: 4.0
 pa.luzerne.sheriff_sale_listings:
   min_interval_s: 4.0
 pa.lycoming.sheriff_sales:
   min_interval_s: 4.0
 pa.susquehanna.sheriff_sales:
-  min_interval_s: 4.0
-pa.york.sheriff_sales:
   min_interval_s: 4.0
 # Pennsylvania prothonotaries on CountySuite (src/equity/adapters/countysuite.py; categories and
 # terms in config/courts_state/pa.<county>.civil_judgments.yaml): one search POST per day of cases
