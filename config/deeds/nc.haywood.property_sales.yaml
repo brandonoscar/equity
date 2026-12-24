@@ -1,0 +1,26 @@
+source_id: nc.haywood.property_sales
+state: NC
+county_fips: "37087"
+# Haywood County NC (Waynesville) qualified sales used for its last revaluation: 4,839 sales from
+# January 2018 to December 2020 with the deed date and price (the county's map server, Land_Records
+# Qualified_Sales, 2026-12-23). A qualified sale is one the assessor found at arm's length. No deed
+# reference, seller or buyer. 148 of 150 sampled parcels are nc.statewide.parcels parno.
+api: arcgis
+layer_url: https://maps.haywoodcountync.gov/arcgis/rest/services/Land_Records/Qualified_Sales/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumberFormatted, SalePrice, DeedDate]
+date_field: DeedDate
+partition: year
+first_year: 2018
+uid: [ParcelNumberFormatted, DeedDate]
+doc_type: DEED
+doc_type_raw: Haywood County NC qualified sale
+consideration: SalePrice
+parties: []
+parcel: {kind: pin, field: ParcelNumberFormatted, county_fips: "37087"}   # = nc.statewide.parcels parno
+terms:
+  url: https://maps.haywoodcountync.gov/arcgis/rest/services/Land_Records/Qualified_Sales/MapServer
+  summary: "Haywood County NC public ArcGIS Server map service, free, no login, token or fee; description, copyrightText and use constraints empty. maps.haywoodcountync.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

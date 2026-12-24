@@ -1,0 +1,28 @@
+source_id: or.washington.last_sale
+state: OR
+county_fips: "41067"
+# Washington County OR tax lots in Oregon Metro's RLIS layer: each lot's latest sale price and month
+# (180,720 lots with a sale month on 2026-12-23, 171,802 with a price). SALEDATE is '202407', year and
+# month only: it is stored as the first of that month, so the day is not the sale's day.
+# PRIMACCNUM is the county's primary tax account. Two months in the future are not read.
+api: arcgis
+layer_url: https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer/3
+order_by: [FID]
+select: [FID, PRIMACCNUM, SALEDATE, SALEPRICE]
+where: "COUNTY = 'W' AND PRIMACCNUM <> ' ' AND SALEDATE LIKE '______' AND SALEDATE NOT IN ('202704', '202805')"
+date_field: SALEDATE
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+rewrite: {SALEDATE: {pattern: '^(\d{4})(\d{2})$', replace: '\1-\2-01'}}   # month only
+uid: [PRIMACCNUM, SALEDATE, SALEPRICE]
+doc_type: DEED
+doc_type_raw: Washington County OR latest sale (month only)
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PRIMACCNUM, county_fips: "41067"}   # = or.washington.parcels parcel_id
+terms:
+  url: https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer
+  summary: "Oregon Metro (Portland regional government) RLIS Discovery item, public hosted feature service, free, no login, token or fee; RLIS Open Database license: copy, publish, adapt and combine allowed with attribution (Regional Land Information System, Oregon Metro). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

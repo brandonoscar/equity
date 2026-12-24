@@ -1,0 +1,57 @@
+source_id: co.douglas.tax_liens
+state: CO
+county_fips: "08035"
+# Douglas County CO Treasurer's unpaid tax liens, "Tax_Liens" (OpenData FeatureServer layer 2, 1,319
+# liens on 1,008 accounts on 2026-12-23, daily): every lien sold at a tax lien sale since 2009 and
+# not redeemed, held by an investor (1,164) or by the county (155), with its unpaid principal, the
+# yearly interest rate and the later years' taxes the holder paid (up to 14 of them), each a
+# principal without interest: the payoff is the Treasurer's to state. A redeemed lien leaves the
+# layer. principal_amount is the lien's balance plus the later years'. The investor is not named, so
+# the creditor is the Treasurer, who collects for either holder; doc_type_raw says which it is.
+# co.douglas.tax_lien_sale is the yearly list before the sale; this is what is left after it.
+# The layer names only the assessor account, so the state parcel number is looked up in
+# Property_Location_Data (layer 5), as in co.douglas.property_sales. 222 of the liens ($34,596 of
+# balances) have none: severed mineral interests and 13 accounts the table lacks. The county also keeps an older
+# copy (Treasurer_Tax_Liens, last changed 2026-12-08) that still shows 75 redeemed liens.
+api: arcgis
+layer_url: https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/OpenData/FeatureServer/2
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, account_id, lien_id, yearly_interest_rate, lien_type, type, lien_year, lien_balance,
+         sale_or_purchase_date,
+         subsequent_tax_year_1_balance, subsequent_tax_year_2_balance, subsequent_tax_year_3_balance,
+         subsequent_tax_year_4_balance, subsequent_tax_year_5_balance, subsequent_tax_year_6_balance,
+         subsequent_tax_year_7_balance, subsequent_tax_year_8_balance, subsequent_tax_year_9_balance,
+         subsequent_tax_year_10_balance, subsequent_tax_year_11_balance,
+         subsequent_tax_year_12_balance, subsequent_tax_year_13_balance,
+         subsequent_tax_year_14_balance]
+enrich:
+  arcgis: https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/OpenData/FeatureServer/5
+  key: ACCOUNT_NO
+  field: account_id
+  columns: [STATE_PARCEL_NO]
+date_is_text: true
+date_field: sale_or_purchase_date
+year_dates: [lien_year]
+uid: lien_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: lien_type}
+amount: [lien_balance, subsequent_tax_year_1_balance, subsequent_tax_year_2_balance,
+         subsequent_tax_year_3_balance, subsequent_tax_year_4_balance, subsequent_tax_year_5_balance,
+         subsequent_tax_year_6_balance, subsequent_tax_year_7_balance, subsequent_tax_year_8_balance,
+         subsequent_tax_year_9_balance, subsequent_tax_year_10_balance,
+         subsequent_tax_year_11_balance, subsequent_tax_year_12_balance,
+         subsequent_tax_year_13_balance, subsequent_tax_year_14_balance]
+parties:
+  - {role: creditor, const: Douglas County Treasurer}
+parcel: {kind: pin, field: STATE_PARCEL_NO, county_fips: "08035"}   # = co.statewide parcel_id
+tax_sale_events:
+  - {stage: certificate_sale, date: sale_or_purchase_date, tax_year: lien_year, certificate: lien_id,
+     amount: lien_balance, status: lien_type, when: {type: "L"}}
+  - {stage: struck_off, date: sale_or_purchase_date, tax_year: lien_year, certificate: lien_id,
+     amount: lien_balance, status: lien_type, when: {type: "CHL"}}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=df9e174d7a1d4e2281860fd7f7e8de13
+  summary: "Douglas County CO GIS Services public ArcGIS Online layer, free, no login. The county's Tax Liens application describes it as all current investor-held and county-held liens; its terms (read 2026-12-23): informational only, as is, no warranty; licensed CC BY-SA 4.0 (attribution, share-alike)."
+  checked_on: 2026-12-23
+  cost_model: free

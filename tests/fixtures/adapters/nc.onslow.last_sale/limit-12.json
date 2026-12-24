@@ -1,0 +1,126 @@
+{
+ "layer": "https://gismaps.onslowcountync.gov/arcgis/rest/services/TemplateSite/OperationalLayersAlt/MapServer/11",
+ "rows": [
+  {
+   "ALTID": "346-22.3",
+   "OBJECTID": 1,
+   "PARID": "036792",
+   "SALEBOOK": "3578",
+   "SALECODE": "09-Government, PU, Lending Inst or Relo",
+   "SALEDATE": "08-APR-11",
+   "SALEPAGE": "126",
+   "SALEPRICE": 307000.0
+  },
+  {
+   "ALTID": "1307-6.1",
+   "OBJECTID": 2,
+   "PARID": "036794",
+   "SALEBOOK": "2883",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "31-MAY-07",
+   "SALEPAGE": "188",
+   "SALEPRICE": 121900.0
+  },
+  {
+   "ALTID": "760-7.23",
+   "OBJECTID": 3,
+   "PARID": "036799",
+   "SALEBOOK": "1893",
+   "SALECODE": "25-Unqualified",
+   "SALEDATE": "04-SEP-02",
+   "SALEPAGE": "222",
+   "SALEPRICE": 0.0
+  },
+  {
+   "ALTID": "323B-138",
+   "OBJECTID": 4,
+   "PARID": "036808",
+   "SALEBOOK": "6538",
+   "SALECODE": "25-Unqualified",
+   "SALEDATE": "03-MAR-26",
+   "SALEPAGE": "870",
+   "SALEPRICE": 0.0
+  },
+  {
+   "ALTID": "339B-45",
+   "OBJECTID": 5,
+   "PARID": "036810",
+   "SALEBOOK": "4257",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "04-FEB-15",
+   "SALEPAGE": "623",
+   "SALEPRICE": 500.0
+  },
+  {
+   "ALTID": "339B-46",
+   "OBJECTID": 6,
+   "PARID": "036811",
+   "SALEBOOK": "2054",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "03-JUL-03",
+   "SALEPAGE": "656",
+   "SALEPRICE": 177500.0
+  },
+  {
+   "ALTID": "339B-48",
+   "OBJECTID": 7,
+   "PARID": "036813",
+   "SALEBOOK": "5047",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "29-OCT-19",
+   "SALEPAGE": "310",
+   "SALEPRICE": 220000.0
+  },
+  {
+   "ALTID": "339B-50",
+   "OBJECTID": 8,
+   "PARID": "036815",
+   "SALEBOOK": "5950",
+   "SALECODE": "25-Unqualified",
+   "SALEDATE": "21-APR-23",
+   "SALEPAGE": "688",
+   "SALEPRICE": 0.0
+  },
+  {
+   "ALTID": "339B-52",
+   "OBJECTID": 9,
+   "PARID": "036817",
+   "SALEBOOK": "3727",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "16-FEB-12",
+   "SALEPAGE": "115",
+   "SALEPRICE": 225000.0
+  },
+  {
+   "ALTID": "339B-54",
+   "OBJECTID": 10,
+   "PARID": "036819",
+   "SALEBOOK": "6216",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "09-SEP-24",
+   "SALEPAGE": "859",
+   "SALEPRICE": 330000.0
+  },
+  {
+   "ALTID": "339B-57",
+   "OBJECTID": 11,
+   "PARID": "036822",
+   "SALEBOOK": "5187",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "15-JUN-20",
+   "SALEPAGE": "239",
+   "SALEPRICE": 195000.0
+  },
+  {
+   "ALTID": "339B-59",
+   "OBJECTID": 12,
+   "PARID": "036824",
+   "SALEBOOK": "5586",
+   "SALECODE": "00-Qualified Sale",
+   "SALEDATE": "05-OCT-21",
+   "SALEPAGE": "231",
+   "SALEPRICE": 285000.0
+  }
+ ],
+ "where": "(ALTID IS NOT NULL AND SALEDATE IS NOT NULL)"
+}

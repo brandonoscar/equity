@@ -1,0 +1,117 @@
+{
+ "code_book": {
+  "00660": {
+   "name": "CoreLogic Tax Services, LLC",
+   "tax_service": true
+  },
+  "00672": {
+   "name": "Wells Fargo Real Estate Tax Service",
+   "tax_service": false
+  }
+ },
+ "county": "13",
+ "rows": [
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_4"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_5"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_6"
+  },
+  {
+   "bank_code": "00672",
+   "pin": "1301_1_8"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_9"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_10"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_12"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_13"
+  },
+  {
+   "bank_code": "00672",
+   "pin": "1301_1_15.02"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.03"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.04"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.05"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.06"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.07"
+  },
+  {
+   "bank_code": "00672",
+   "pin": "1301_1_15.09"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.11"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.13"
+  },
+  {
+   "bank_code": "00672",
+   "pin": "1301_1_15.14"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.15"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.17"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.18"
+  },
+  {
+   "bank_code": "00672",
+   "pin": "1301_1_15.19"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.20"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.21"
+  },
+  {
+   "bank_code": "00660",
+   "pin": "1301_1_15.22"
+  }
+ ],
+ "tax_year": 2026,
+ "url": "https://www.nj.gov/treasury/taxation/pdf/lpt/modiv-2026.zip"
+}

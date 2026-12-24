@@ -1,0 +1,78 @@
+{
+ "layer": "https://maps.scpgis.com/geoserver/rest/services/Public/Planning/FeatureServer/0",
+ "rows": [
+  {
+   "date_": "6/10/1982",
+   "objectid": 1,
+   "pi_code": "504100C000A1",
+   "salesprice": 15000.0
+  },
+  {
+   "date_": "1/15/1987",
+   "objectid": 2,
+   "pi_code": "304000000001",
+   "salesprice": 0.0
+  },
+  {
+   "date_": "5/10/2005",
+   "objectid": 3,
+   "pi_code": "505500000060",
+   "salesprice": 331500.0
+  },
+  {
+   "date_": "2/15/2006",
+   "objectid": 4,
+   "pi_code": "505500200015",
+   "salesprice": 450000.0
+  },
+  {
+   "date_": "6/19/2006",
+   "objectid": 5,
+   "pi_code": "603316000001",
+   "salesprice": 0.0
+  },
+  {
+   "date_": "11/7/1988",
+   "objectid": 6,
+   "pi_code": "203500A00004",
+   "salesprice": 148900.0
+  },
+  {
+   "date_": "7/25/1997",
+   "objectid": 8,
+   "pi_code": "607100100076",
+   "salesprice": 46000.0
+  },
+  {
+   "date_": "5/19/1978",
+   "objectid": 10,
+   "pi_code": "70110000J033",
+   "salesprice": 35750.0
+  },
+  {
+   "date_": "1/1/1900",
+   "objectid": 12,
+   "pi_code": "302101300036",
+   "salesprice": 0.0
+  },
+  {
+   "date_": "8/22/2005",
+   "objectid": 13,
+   "pi_code": "5518000001B1",
+   "salesprice": 0.0
+  },
+  {
+   "date_": "3/11/2010",
+   "objectid": 14,
+   "pi_code": "751900004348",
+   "salesprice": 0.0
+  },
+  {
+   "date_": "3/19/1984",
+   "objectid": 15,
+   "pi_code": "300400200017",
+   "salesprice": 561900.0
+  }
+ ],
+ "where": "(date_ LIKE '%/%/%' AND date_ NOT LIKE '%/7200%' AND pi_code <> ' ')"
+}

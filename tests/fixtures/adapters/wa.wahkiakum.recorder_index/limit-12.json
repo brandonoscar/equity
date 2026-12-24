@@ -1,0 +1,150 @@
+{
+ "layer": "https://services5.arcgis.com/SQaKrZ90pTH1GKNW/arcgis/rest/services/Parcel_Update_2025_03_28_14_06_25/FeatureServer/7",
+ "rows": [
+  {
+   "Book_Page": "",
+   "Document_Type": "Transfer Upon Death Deed",
+   "Geographic": "100805110001",
+   "Grantee": "TESTOWNER 7F3A4D",
+   "Grantor": "TESTOWNER C9E5C7",
+   "Instrument_Number": "2023377",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199544,
+   "Recording_Date": 1480594396000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Quit Claim Deed",
+   "Geographic": "100805110001",
+   "Grantee": "TESTOWNER B823C8",
+   "Grantor": "TESTOWNER B5905F",
+   "Instrument_Number": "2015698",
+   "Match_Source": "RELATED",
+   "OBJECTID": 199545,
+   "Recording_Date": 1251369148000,
+   "Related_From": "2023377"
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Personal Representive Deed",
+   "Geographic": "100805110001",
+   "Grantee": "TESTOWNER 2AF14B",
+   "Grantor": "TESTOWNER 44D414",
+   "Instrument_Number": "2006829",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199546,
+   "Recording_Date": 1070292720000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Notice Of Moratorium",
+   "Geographic": "100805110001",
+   "Grantee": "TESTOWNER AAFE9D",
+   "Grantor": "TESTOWNER 3B31EC",
+   "Instrument_Number": "2003325",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199547,
+   "Recording_Date": 998061900000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Notice Of Moratorium",
+   "Geographic": "100805110001",
+   "Grantee": "TESTOWNER AAFE9D",
+   "Grantor": "TESTOWNER 3B31EC",
+   "Instrument_Number": "2001961",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199548,
+   "Recording_Date": 964523460000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Timber Deed",
+   "Geographic": "100805110001",
+   "Grantee": "TESTOWNER F4A411 INC",
+   "Grantor": "TESTOWNER FC5FB8",
+   "Instrument_Number": "2001940",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199549,
+   "Recording_Date": 964093020000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Modification",
+   "Geographic": "100805210001",
+   "Grantee": "TESTOWNER 01DC27 CO",
+   "Grantor": "TESTOWNER 9F691C INC",
+   "Instrument_Number": "2033885",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199550,
+   "Recording_Date": 1773668203000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Statutory Warranty Deed",
+   "Geographic": "100805210001",
+   "Grantee": "TESTOWNER 263D06 LLC",
+   "Grantor": "TESTOWNER 38A539 INC",
+   "Instrument_Number": "2031483",
+   "Match_Source": "LEGAL",
+   "OBJECTID": 199551,
+   "Recording_Date": 1690292496000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Bargain And Sale",
+   "Geographic": "100805210001",
+   "Grantee": "TESTOWNER 69A592 CORP",
+   "Grantor": "TESTOWNER 113352 LLC",
+   "Instrument_Number": "2030304",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199552,
+   "Recording_Date": 1652191593000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Notice",
+   "Geographic": "100805210001",
+   "Grantee": "TESTOWNER 69A592 CORP",
+   "Grantor": "TESTOWNER 113352 LLC",
+   "Instrument_Number": "2030305",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199553,
+   "Recording_Date": 1652191593000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Notice Of Continuance Land Classification",
+   "Geographic": "100805210001",
+   "Grantee": "TESTOWNER 69A592 CORP",
+   "Grantor": "TESTOWNER 113352 LLC",
+   "Instrument_Number": "2030306",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199554,
+   "Recording_Date": 1652191593000,
+   "Related_From": ""
+  },
+  {
+   "Book_Page": "",
+   "Document_Type": "Deed Of Trust",
+   "Geographic": "100805210001",
+   "Grantee": "TESTOWNER A25A69",
+   "Grantor": "TESTOWNER DE68D4 CORP",
+   "Instrument_Number": "2030307",
+   "Match_Source": "DIRECT",
+   "OBJECTID": 199555,
+   "Recording_Date": 1652191593000,
+   "Related_From": ""
+  }
+ ],
+ "where": "(Document_Type NOT IN ('Death Certificate', 'Marriage Application', 'Marriage License', 'Dissolution', 'Decree Of Dissolution'))"
+}

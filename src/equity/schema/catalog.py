@@ -89,6 +89,13 @@ FACT_TABLES: dict[str, FactTable] = {
             not_after_retrieval=("observed_on",),
             unhashed=("observed_on",),
         ),
+        # V0061: the bank, mortgage company or tax service a tax roll names for the parcel.
+        FactTable(
+            "parcel_lender_listing",
+            ("parcel_uid",),
+            not_after_retrieval=("observed_on",),
+            unhashed=("observed_on",),
+        ),
         FactTable(
             "instrument",
             ("instrument_uid",),

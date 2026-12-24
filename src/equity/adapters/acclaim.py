@@ -509,6 +509,10 @@ def record_day(value: str) -> date | None:
         return None
 
 
+def _other_days(rows: list[dict[str, Any]], day: date) -> list[dict[str, Any]]:
+    return [r for r in rows if record_day(r["recorded"]) not in (None, day)]
+
+
 def parcel_uid(number: str, cfg: AcclaimConfig) -> str | None:
     """The parcel_uid '<county fips>-<id>' of a grid parcel number, the id built from the
     pattern's groups by the config's template ('591-0025-0068-00' -> '39061-059100250068');
@@ -605,8 +609,10 @@ class AcclaimRecorderIndex(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.config = load_config(self.config_file)
+        self._session: CookieTransport | None = None
         if client is None:
-            t = CookieTransport()  # one session: the form POST holds the day the grid reads
+            # one session: the form POST holds the day the grid reads
+            t = self._session = CookieTransport()
             client = PoliteClient(
                 min_interval_s=self.config.min_interval_s,
                 timeout_s=120.0,
@@ -715,8 +721,28 @@ class AcclaimRecorderIndex(Adapter):
         }
         return parse_grid(self._post(self.config.grid_url, fields), self.config)
 
-    def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
-        """Every grid row of one day, page by page; (Total, rows)."""
+    def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]], int]:
+        """Every grid row of one day, page by page: (Total, rows, rows of other days left out).
+
+        Rows dated another day can be an earlier search's grid, so the day is asked for again in a
+        new session, where there is none. When they come back they are the site's own answer
+        (Highlands FL returns one deed of Sunday 2019-04-07 for the Saturday too), and their own
+        day holds them."""
+        total, rows = self._read_day(day)
+        others = _other_days(rows, day)
+        if others and self._session is not None:
+            self._session.jar.clear()
+            self._form = None
+            self._search_form()
+            total, rows = self._read_day(day)
+            others = _other_days(rows, day)
+            rows = [r for r in rows if r not in others]
+        elif others:
+            on = record_day(others[0]["recorded"])
+            raise DayRefused(f"{self.source_id}: the grid for {day} holds a row of {on}")
+        return total - len(others), rows, len(others)
+
+    def _read_day(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         size = self.config.page_size
         if not self._search(day):
             return 0, []
@@ -727,10 +753,6 @@ class AcclaimRecorderIndex(Adapter):
             if again != total:
                 raise DayRefused(f"{self.source_id}: {day} total changed while paging")
             rows.extend(more)
-        for r in rows:
-            on = record_day(r["recorded"])
-            if on is not None and on != day:
-                raise DayRefused(f"{self.source_id}: the grid for {day} holds a row of {on}")
         return total, rows
 
     def fetch(self, request: FetchRequest) -> Fetched:
@@ -742,7 +764,7 @@ class AcclaimRecorderIndex(Adapter):
             raise RuntimeError(
                 f"{self.source_id}: {day} is after the released-through date {released}"
             )
-        total, rows = self._day_rows(day)
+        total, rows, other_days = self._day_rows(day)
         unique = list({row_id(r): r for r in rows}.values())
         docs = documents(unique, cfg.doc_key)
         kept = [d for d in docs if not self._excluded(d)]
@@ -764,6 +786,8 @@ class AcclaimRecorderIndex(Adapter):
             "excluded": excluded,
             "rows": [r for d in kept for r in d],
         }
+        if other_days:
+            body["other_days"] = other_days
         return Fetched(
             source_id=self.source_id,
             request=f"{cfg.form_url}?day={day.isoformat()}",

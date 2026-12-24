@@ -83,7 +83,8 @@ Pierce County WA quarterly violation counts) or unrelated layers.
 |---|---|---|
 | SD | DOR Business Tax Delinquent Report (SDCL 10-59-46 to 51): about 200 businesses, a lien filed on each | **Built:** `sd.dor.top_delinquent_business`, in the `SD` run |
 | MA | DOR Public Disclosure Tax Delinquents (over $25,000, G.L. c. 62C s. 21) | Held back: only a search form (POST with an anti-forgery token), no published file. Getting it would mean scraping the form. |
-| OR | DOR Delinquent Taxpayer List (at least $50,000, ORS 305.806) | Held back: shown only inside the Revenue Online web app, no published file. |
+| CO | DOR delinquent taxpayer lists (over $20,000, C.R.S. 24-35-117) | **Built** 2026-12-23 as `co.dor.delinquent_taxpayers`: Revenue Online shows them to anyone in a guest session (307 pages of persons and 169 of businesses, 25 a page), with mailing address, tax type and period. |
+| OR | DOR Delinquent Taxpayer List (at least $50,000, ORS 305.806) | **Built** 2026-12-23 as `or.dor.delinquent_taxpayers`: Revenue Online shows it to anyone in a guest session (4,294 debtors; robots.txt 404). |
 | RI | Division of Taxation Top 100 income and business tax delinquents | Held back: tax.ri.gov answers with a Cloudflare JavaScript challenge. We don't work around those. |
 | WY | DOR Excise Tax delinquent taxpayers and vendors (150+ days, monthly) | Held back: the files are on Google Drive, whose robots.txt disallows downloads (`/uc`, and all of drive.usercontent.google.com). |
 | WA | DOR delinquent taxpayer list (published from 2001) | Not found any more; tax warrants are filed with each county's Superior Court. |

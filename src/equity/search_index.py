@@ -215,6 +215,10 @@ CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid V
 CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
     record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
     amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
+-- The bank, mortgage company or tax service a tax roll names for a parcel (V0061): what kind of
+-- value it is, never a recorded mortgage.
+CREATE TABLE IF NOT EXISTS lender_listings (source_id VARCHAR, parcel_uid VARCHAR,
+    listed_as VARCHAR, code_name VARCHAR, listing_kind VARCHAR, tax_year INTEGER, observed_on DATE);
 -- Forced sales a sale list prints (forced_sale, V0025: sheriff, tax deed and trustee sales),
 -- as printed: the status, the scheduled and held dates, the parcel and the lien or judgment
 -- enforced where the list names them (config/liens/ `forced_sale` or `surplus`).
@@ -769,6 +773,7 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
+             ("lender_listings", "parcel_uid"),
              ("tax_sale_events", "parcel_uid"), ("forced_sales", "parcel_uid"),
              ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
@@ -1260,6 +1265,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                           "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "lender_listings": ("parcel_lender_listing", ("source_id", "parcel_uid", "listed_as",
+                        "code_name", "listing_kind", "tax_year", "observed_on"), ()),
     "forced_sales": ("forced_sale", ("source_id", "sale_uid", "sale_type", "parcel_uid",
                      "case_uid", "foreclosed_uid", "status", "scheduled_on", "held_on",
                      "opening_bid", "winning_bid", "surplus_amount", "record_key"), ()),

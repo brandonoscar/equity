@@ -1,0 +1,42 @@
+source_id: pa.hampton_twp.property_sales
+state: PA
+county_fips: "42003"
+# Hampton Township (Allegheny County PA, north of Pittsburgh): the township's table of deeds by
+# parcel, 1931 to 2026, with seller and buyer (26,490 rows on 2026-12-23, 26,472 with a seller,
+# 9,183 with a price; 0 is no price, 1 the nominal deed price). pa.allegheny.property_sales has
+# the county's prices since 2012 but no names. The date is TRANSDT, or RECORDDT on the rows
+# since 2016 that fill only that one (where both are filled they agree); 117 rows have neither
+# and are not dated. LIBER and PAGE are the county's deed book volume and page. A deed printed
+# twice for one parcel is read once.
+api: arcgis
+layer_url: https://services6.arcgis.com/cMgmhwu0L5CeOOoS/arcgis/rest/services/Department_of_Community_Development_Public_View/FeatureServer/4
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, SITEADDRESS, GRANTOR, GRANTEE, LIBER, PAGE, SALEAMNT, RECORDDT,
+         TRANSDT]
+first_of: {SALE_DATE: [TRANSDT, RECORDDT]}
+where: "(TRANSDT IS NOT NULL OR RECORDDT IS NOT NULL) AND (RECORDDT IS NULL OR RECORDDT < DATE '2027-01-01')"
+date_field: SALE_DATE
+partition: oid       # read whole: the date sits in one of two columns
+oid_window: 5000
+# '618-H-228' -> '0618H00228000000'; a unit '829-B-1-B006' -> '0829B00001B00600',
+# '951-P-297-17' -> '0951P00297001700' (checked against the county layer's PIN and MAPBLOCKLO)
+rewrite:
+  PARCELID:
+    - {pattern: '^(\d{1,4})-([A-Z])-(\d{1,5})$', replace: '\1-\2-\3-0'}
+    - {pattern: '^(\d{1,4})-([A-Z])-(\d{1,5})-([A-Z]?\d{1,4})$', replace: '000\1\2:0000\3:000\g<4>00'}
+    - {pattern: '^\d*(\d{4}[A-Z]):\d*(\d{5}):\w*(\w{4}00)$', replace: '\1\2\3'}
+uid: [PARCELID, SALE_DATE, LIBER, PAGE]
+doc_type: DEED
+doc_type_raw: Hampton Township PA parcel sale
+consideration: SALEAMNT
+parties:
+  - {role: grantor, name: GRANTOR}
+  - {role: grantee, name: GRANTEE}
+extra_pii: [SITEADDRESS]
+parcel: {kind: pin, field: PARCELID, county_fips: "42003", match: '\d{4}[A-Z]\d{5}\w{6}', evidence: [LIBER, PAGE]}   # = pa.allegheny.parcels PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6cf51996957f4032b0052f43498770b9
+  summary: "Township of Hampton (PA) ArcGIS Online item 'Department_of_Community_Development_Public_View' ('contains all layers relevant to the Department of Community Development'), public hosted feature view, free, no login, token or fee; licenseInfo and accessInformation empty. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

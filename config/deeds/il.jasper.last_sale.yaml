@@ -1,0 +1,25 @@
+source_id: il.jasper.last_sale
+state: IL
+county_fips: "17079"
+# Jasper County IL (Newton) parcel layer: each parcel's latest sale date and gross sale price (2,741
+# of 19,053 parcels dated on 2026-12-23, 2,733 with a price; sales from 2010). No document number.
+api: arcgis
+layer_url: https://services3.arcgis.com/11E0zsJ2JyIebDzH/arcgis/rest/services/REACH_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, CountyPin, date_last_sale, gross_sale_price]
+where: "date_last_sale IS NOT NULL"
+date_field: date_last_sale
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [CountyPin, date_last_sale, gross_sale_price]
+doc_type: DEED
+doc_type_raw: Jasper County IL latest sale
+consideration: gross_sale_price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CountyPin, county_fips: "17079"}   # = il.jasper.parcels parcel_id
+terms:
+  url: https://services3.arcgis.com/11E0zsJ2JyIebDzH/arcgis/rest/services/REACH_Parcels/FeatureServer
+  summary: "Jasper County IL ArcGIS Online item REACH_Parcels, public hosted feature service, free, no login, token or fee; no licenseInfo, description or copyright text. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

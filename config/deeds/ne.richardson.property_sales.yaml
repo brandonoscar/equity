@@ -1,0 +1,36 @@
+source_id: ne.richardson.property_sales
+state: NE
+county_fips: "31147"
+# Richardson County NE (Falls City): the assessor's published sales from 2023-10 to 2026-02 (330
+# rows on 2026-12-23), with seller, buyer, deed type and price. ne.statewide.last_sale has this
+# county's latest dates and prices but no names. All rows carry usability code 1. The price is
+# the assessor's adjusted sale price; for a sale of several parcels (44 rows, kept as evidence)
+# it is the price of them all, on the row's first parcel. Names print as 'LAST/ FIRST'.
+api: arcgis
+layer_url: https://services1.arcgis.com/32wfTde6zPzZl2pZ/arcgis/rest/services/Richardson_SalePoints_042726_View/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, parcelid, saledate, f_adjusted, parcelids, f_gntrnam1, f_gntenam1, propaddr,
+         f_legaldsc, f_deedtype]
+partition: oid       # read whole: 330 rows
+rewrite:
+  f_gntrnam1: {pattern: "/ ", replace: ", "}
+  f_gntenam1: {pattern: "/ ", replace: ", "}
+date_field: saledate
+uid: [parcelid, saledate, f_adjusted, f_deedtype]
+doc_type:
+  field: f_deedtype
+  map: {WARR: DEED, QUIT: DEED, PERS: DEED, TRST: DEED, CORR: DEED, OTHR: DEED}
+  default: DEED
+doc_type_raw: {field: f_deedtype}
+consideration: f_adjusted
+parties:
+  - {role: grantor, name: f_gntrnam1}
+  - {role: grantee, name: f_gntenam1}
+extra_pii: [propaddr]
+parcel: {kind: pin, field: parcelid, county_fips: "31147", evidence: [parcelids, f_legaldsc]}   # = ne.statewide.parcels Parcel_ID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=89be123b98f44dc996f9b66696d8d880
+  summary: "Richardson County NE sales points, public ArcGIS Online hosted feature view, free, no login, token or fee; licenseInfo empty; copyright text asks only for acknowledgement: 'Acknowledgement of Richardson would be appreciated in products derived from this data'. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
