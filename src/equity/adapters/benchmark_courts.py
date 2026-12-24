@@ -7,7 +7,9 @@ Courts with a box are not read, and the adapter stops if one appears.
 
     GET  Home.aspx/Search               the form: hidden fields and the court types offered
     POST CourtCase.aspx/CaseSearch      cases filed on a day; the answer holds an empty table, or
-                                        the case itself when there is only one
+                                        the case itself when there is only one. Asked twice: the
+                                        day's end includes the next midnight, which is where the
+                                        next day's cases without a time are
     POST Search.aspx/CaseSearch         the table's rows, 100 at a time: one per party, with the
                                         party's side, the case number, its status and its link
     GET  CourtCase.aspx/DetailsSummary  one case: type, filing date, parties and addresses
@@ -47,7 +49,7 @@ import json
 import re
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, ClassVar
@@ -306,11 +308,26 @@ class BenchmarkCourt(CaseLook):
         return list(fields.items())
 
     def day_cases(self, day: date) -> tuple[int, dict[str, str]]:
-        """(rows listed, case number -> "id digest") for the cases filed on a day."""
+        """(rows listed, case number -> "id digest") for the cases filed on a day.
+
+        The site searches from midnight to the next midnight, both included, so a day's answer
+        also holds the next day's cases that carry no time. That midnight alone is asked for
+        too, and its cases are left to their own day.
+        """
+        total, cases = self._listed(day, day)
+        if cases:
+            rows, status = self._rows, self._status
+            _, next_day = self._listed(day + timedelta(days=1), day)
+            self._rows, self._status = rows, status
+            cases = {number: link for number, link in cases.items() if number not in next_day}
+        return total, cases
+
+    def _listed(self, first: date, last: date) -> tuple[int, dict[str, str]]:
+        """What the site lists from `first` 00:00 to the midnight that ends `last`."""
         if self._form is None:
             self._form = self._open()
-        said = f"{day.month}/{day.day}/{day.year}"
-        fields = {**dict(self._form), "openedFrom": said, "openedTo": said}
+        opened, to = (f"{d.month}/{d.day}/{d.year}" for d in (first, last))
+        fields = {**dict(self._form), "openedFrom": opened, "openedTo": to}
         r = self.client.post_form(self._url("CourtCase.aspx/CaseSearch"), fields)
         page = self._page(r)
         self._rows, self._status = {}, {}
@@ -394,6 +411,8 @@ class BenchmarkCourt(CaseLook):
         body = super()._day(day, limit, read, failed)
         for case in body["cases"]:
             case["filed"] = case["filed"] or f"{day:%m/%d/%Y}"  # a certificate read off the list
+            if day_of(case["filed"]) not in (day, None):
+                raise RuntimeError(f"{self.source_id}: {day}: a case filed on another day")
         if (causes := self.config.causes) is not None:
             of_type = [c for c in body["cases"] if causes.search(c["cause"])]
             body["left_out"]["other_type"] = len(body["cases"]) - len(of_type)

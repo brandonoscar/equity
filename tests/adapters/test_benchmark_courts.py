@@ -81,11 +81,14 @@ class Site:
         self.cases, self.box = cases, box
         self.asked: list[str] = []
         self.sent: list[dict[str, str]] = []
+        self.next_day: set[str] = set()  # cases filed at the midnight that ends the day
+        self.midnight = False  # whether that midnight alone was asked for
         self.lost = 0  # cases that answer with the front page before the site works
 
     @property
     def rows(self) -> list[tuple[int, str, str, str, str]]:
         return [(i, n, side, name, c["status"]) for i, (n, c) in enumerate(self.cases.items(), 1)
+                if not self.midnight or n in self.next_day
                 for side, name in c["parties"]]  # fmt: skip
 
     def answer(self, url: str) -> str:
@@ -119,11 +122,16 @@ class Site:
                 for i, n, side, name, status in self.rows[start : start + int(said["length"])]
             ]  # fmt: skip
             out = json.dumps({"recordsTotal": len(self.rows), "data": data})
-        elif not self.cases:
+            return 200, out.encode(), "text/html"
+        first, last = (date(int(y), int(m), int(d)) for m, d, y in
+                       (said[k].split("/") for k in ("openedFrom", "openedTo")))  # fmt: skip
+        self.midnight = first > last
+        listed = [n for n in self.cases if not self.midnight or n in self.next_day]
+        if not listed:
             out = "<style>#gridSearchResults {}</style><div>Cases Found</div> 0 </div>"
-        elif len(self.cases) == 1:  # the site skips the list
-            number = next(iter(self.cases))
-            out = f"var cid = 1; var caseDigest = 'D1%3D'; var caseNumber = '{number}';"
+        elif len(listed) == 1:  # the site skips the list
+            cid = list(self.cases).index(listed[0]) + 1
+            out = f"var cid = {cid}; var caseDigest = 'D{cid}%3D'; var caseNumber = '{listed[0]}';"
         else:
             heads = "".join(f'<th class="{c}"></th>' for c in ("x", *COLUMNS))
             out = f'{LIBRARY}<table id="gridSearchResults">{heads}</table>'
@@ -311,7 +319,25 @@ def test_every_page_of_the_list_is_read() -> None:
     site = Site(cases)
     total, found = site.adapter(LIENS).day_cases(date(2019, 6, 4))
     assert (total, len(found)) == (210, 70)
-    assert [s["start"] for s in site.sent[1:]] == ["0", "100", "200"]
+    assert [s["start"] for s in site.sent if "start" in s] == ["0", "100", "200"]
+
+
+def test_the_next_days_cases_are_left_to_their_own_day() -> None:
+    primary = ("PRIMARY DEF.", "TESTOWNER, ANN")
+    site = Site({f"19CJ00000{n}": case(parties=(BANK, primary)) for n in (1, 2, 3)})
+    for later in ({"19CJ000002"}, {"19CJ000002", "19CJ000003"}):  # a lone case skips the list
+        site.next_day, site.sent = later, []
+        rows = rows_of(site, NO_ADDRESS)
+        kept = {f"19CJ00000{n}" for n in (1, 2, 3)} - later
+        assert {c["case_number_raw"] for c in rows["court_case"]} == kept
+        asked = [(s["openedFrom"], s["openedTo"]) for s in site.sent if "openedFrom" in s]
+        assert asked == [("6/4/2019", "6/4/2019"), ("6/5/2019", "6/4/2019")]
+
+
+def test_a_case_page_with_another_day_stops_the_load() -> None:
+    a = Site({"2019 JL 1": case(), "2019 JL 2": case()}).adapter(LIENS)
+    with pytest.raises(RuntimeError, match="a case filed on another day"):
+        a.fetch(FetchRequest({"day": "2019-06-03"}))
 
 
 def test_a_lost_session_lists_the_day_again() -> None:
