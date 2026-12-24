@@ -7,8 +7,8 @@ county_fips: "27171"   # Wright County
 # the parcel, sale date, price, seller (OLDOWN), buyer (OWN1), instrument code and the
 # state's reason code where a sale is not a fair-market one (STEBDescription).
 # mn.wright.parcel_sales is only each parcel's latest sale (56,421 rows).
-# A few dates are typing errors ('1026', '2120'): dates before 1900 are not read, later than
-# the day of reading are dropped by the adapter. The price is PRICE as published (ADJPRICE is
+# A few dates are typing errors ('1026', '2120'): dates before 1900 or after the day
+# of reading are not read. The price is PRICE as published (ADJPRICE is
 # the county's adjustment and is not loaded).
 # INSTRTYP CD is a contract for deed; the other codes (WD, LD, TD, QC, PD, PR, SW, ...) are not
 # defined by the table and are loaded as DEED with the code kept, as in mn.wright.parcel_sales.
@@ -16,7 +16,7 @@ api: arcgis
 layer_url: https://services2.arcgis.com/CiQCvRGImIxsaFnM/arcgis/rest/services/Sales_MapIt_Wright_Table/FeatureServer/0
 order_by: [OBJECTID]
 select: [OBJECTID, PARID, TRANSNO, ECRV, INSTRTYP, SALEDT, PRICE, OWN1, OLDOWN, STEBDescription, NOPAR]
-where: "SALEDT >= DATE '1900-01-01'"
+where: "SALEDT >= DATE '1900-01-01' AND SALEDT <= CURRENT_TIMESTAMP"
 date_field: SALEDT
 partition: oid
 oid_window: 20000
