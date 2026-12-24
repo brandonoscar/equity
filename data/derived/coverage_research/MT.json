@@ -1,0 +1,641 @@
+[
+ {
+  "fips": "30001",
+  "county": "Beaverhead County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30003",
+  "county": "Big Horn County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30005",
+  "county": "Blaine County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30007",
+  "county": "Broadwater County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30009",
+  "county": "Carbon County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/CARMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30009",
+  "county": "Carbon County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/CARMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30009",
+  "county": "Carbon County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30011",
+  "county": "Carter County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30013",
+  "county": "Cascade County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30015",
+  "county": "Chouteau County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30017",
+  "county": "Custer County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/CUSMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30017",
+  "county": "Custer County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/CUSMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30017",
+  "county": "Custer County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30019",
+  "county": "Daniels County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30021",
+  "county": "Dawson County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30023",
+  "county": "Deer Lodge County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30025",
+  "county": "Fallon County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30027",
+  "county": "Fergus County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30029",
+  "county": "Flathead County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/FLAMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30029",
+  "county": "Flathead County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/FLAMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30029",
+  "county": "Flathead County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30033",
+  "county": "Garfield County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30039",
+  "county": "Granite County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30041",
+  "county": "Hill County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/HILMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30041",
+  "county": "Hill County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/HILMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30041",
+  "county": "Hill County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30043",
+  "county": "Jefferson County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/JEFMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30043",
+  "county": "Jefferson County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/JEFMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30043",
+  "county": "Jefferson County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30045",
+  "county": "Judith Basin County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30049",
+  "county": "Lewis and Clark County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30055",
+  "county": "McCone County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30057",
+  "county": "Madison County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30059",
+  "county": "Meagher County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30065",
+  "county": "Musselshell County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30067",
+  "county": "Park County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/PARMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30067",
+  "county": "Park County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/PARMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30067",
+  "county": "Park County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30069",
+  "county": "Petroleum County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30071",
+  "county": "Phillips County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30073",
+  "county": "Pondera County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30075",
+  "county": "Powder River County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30077",
+  "county": "Powell County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30079",
+  "county": "Prairie County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30081",
+  "county": "Ravalli County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/RAVMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30081",
+  "county": "Ravalli County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/RAVMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30081",
+  "county": "Ravalli County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30083",
+  "county": "Richland County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30085",
+  "county": "Roosevelt County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30087",
+  "county": "Rosebud County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/ROSMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30087",
+  "county": "Rosebud County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/ROSMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30087",
+  "county": "Rosebud County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30089",
+  "county": "Sanders County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/SANMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30089",
+  "county": "Sanders County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/SANMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30089",
+  "county": "Sanders County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30091",
+  "county": "Sheridan County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30093",
+  "county": "Silver Bow County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/BUTMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30093",
+  "county": "Silver Bow County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/BUTMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30093",
+  "county": "Silver Bow County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30095",
+  "county": "Stillwater County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30097",
+  "county": "Sweet Grass County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/SWEMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30097",
+  "county": "Sweet Grass County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "iDocMarket: robots.txt disallows / (docs/sources/vendor-platforms.md).",
+  "link": "https://www.idocmarket.com/SWEMT1/Document/Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30097",
+  "county": "Sweet Grass County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30099",
+  "county": "Teton County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30101",
+  "county": "Toole County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30103",
+  "county": "Treasure County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30107",
+  "county": "Wheatland County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30109",
+  "county": "Wibaux County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30111",
+  "county": "Yellowstone County",
+  "record_type": "deeds",
+  "access": "free_search_bars_automation",
+  "evidence": "EagleWeb terms: unrestricted use only for IP addresses that demonstrate legitimate use; site monitoring blocks excess use (docs/sources/vendor-platforms.md).",
+  "link": "https://crdocs.yellowstonecountymt.gov/recorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30111",
+  "county": "Yellowstone County",
+  "record_type": "mortgages",
+  "access": "free_search_bars_automation",
+  "evidence": "EagleWeb terms: unrestricted use only for IP addresses that demonstrate legitimate use; site monitoring blocks excess use (docs/sources/vendor-platforms.md).",
+  "link": "https://crdocs.yellowstonecountymt.gov/recorder/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "30111",
+  "county": "Yellowstone County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Montana district court portal: robots.txt and the portal did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://dcportal.pubcourts.mt.gov/",
+  "checked": "2026-12-24"
+ }
+]

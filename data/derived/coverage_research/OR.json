@@ -1,0 +1,470 @@
+[
+ {
+  "fips": "41001",
+  "county": "Baker County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://www4.bakercountyor.gov/webclerks2",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41001",
+  "county": "Baker County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://www4.bakercountyor.gov/webclerks2",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41001",
+  "county": "Baker County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41005",
+  "county": "Clackamas County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://apps.clackamas.us/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41005",
+  "county": "Clackamas County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://apps.clackamas.us/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41005",
+  "county": "Clackamas County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41009",
+  "county": "Columbia County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41011",
+  "county": "Coos County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://records.co.coos.or.us/DigitalResearchRoomPublic",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41011",
+  "county": "Coos County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://records.co.coos.or.us/DigitalResearchRoomPublic",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41011",
+  "county": "Coos County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41013",
+  "county": "Crook County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://clerk.crookcountyor.gov/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41013",
+  "county": "Crook County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://clerk.crookcountyor.gov/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41013",
+  "county": "Crook County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41015",
+  "county": "Curry County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://clerk.co.curry.or.us/DigitalResearchRoomPublic",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41015",
+  "county": "Curry County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://clerk.co.curry.or.us/DigitalResearchRoomPublic",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41015",
+  "county": "Curry County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41017",
+  "county": "Deschutes County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recordings.deschutes.org/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41017",
+  "county": "Deschutes County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://recordings.deschutes.org/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41017",
+  "county": "Deschutes County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41019",
+  "county": "Douglas County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://clerkresearch.douglascountyor.gov/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41019",
+  "county": "Douglas County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://clerkresearch.douglascountyor.gov/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41019",
+  "county": "Douglas County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41021",
+  "county": "Gilliam County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41023",
+  "county": "Grant County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41027",
+  "county": "Hood River County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://records.co.hood-river.or.us/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41027",
+  "county": "Hood River County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://records.co.hood-river.or.us/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41027",
+  "county": "Hood River County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41029",
+  "county": "Jackson County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://apps.jacksoncountyor.gov/DigitalResearchRoomPublic/disclaimer/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41029",
+  "county": "Jackson County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://apps.jacksoncountyor.gov/DigitalResearchRoomPublic/disclaimer/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41029",
+  "county": "Jackson County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41031",
+  "county": "Jefferson County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://clerk.co.jefferson.or.us/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41031",
+  "county": "Jefferson County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://clerk.co.jefferson.or.us/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41031",
+  "county": "Jefferson County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41033",
+  "county": "Josephine County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://alt.co.josephine.or.us/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41033",
+  "county": "Josephine County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://alt.co.josephine.or.us/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41033",
+  "county": "Josephine County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41037",
+  "county": "Lake County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41039",
+  "county": "Lane County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41043",
+  "county": "Linn County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41047",
+  "county": "Marion County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://lrmw-marioncountygcc.msappproxy.net/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41047",
+  "county": "Marion County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://lrmw-marioncountygcc.msappproxy.net/DigitalResearchRoomPublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41047",
+  "county": "Marion County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41049",
+  "county": "Morrow County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41051",
+  "county": "Multnomah County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://multcorecords.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41051",
+  "county": "Multnomah County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://multcorecords.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41051",
+  "county": "Multnomah County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41055",
+  "county": "Sherman County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://clerk.shermancountyor.gov/DigitalResearchRoomPublic",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41055",
+  "county": "Sherman County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://clerk.shermancountyor.gov/DigitalResearchRoomPublic",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41055",
+  "county": "Sherman County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41061",
+  "county": "Union County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41063",
+  "county": "Wallowa County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "41067",
+  "county": "Washington County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Oregon eCourt Odyssey portal answered 403 to the portal page (2026-12-24); not retried.",
+  "link": "https://webportal.courts.oregon.gov/portal/",
+  "checked": "2026-12-24"
+ }
+]

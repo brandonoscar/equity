@@ -1,0 +1,812 @@
+[
+ {
+  "fips": "02013",
+  "county": "Aleutians East Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02013",
+  "county": "Aleutians East Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02013",
+  "county": "Aleutians East Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02016",
+  "county": "Aleutians West Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02016",
+  "county": "Aleutians West Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02016",
+  "county": "Aleutians West Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02020",
+  "county": "Anchorage Municipality",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02020",
+  "county": "Anchorage Municipality",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02020",
+  "county": "Anchorage Municipality",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02050",
+  "county": "Bethel Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02050",
+  "county": "Bethel Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02050",
+  "county": "Bethel Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02060",
+  "county": "Bristol Bay Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02060",
+  "county": "Bristol Bay Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02060",
+  "county": "Bristol Bay Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02063",
+  "county": "Chugach Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02063",
+  "county": "Chugach Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02063",
+  "county": "Chugach Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02066",
+  "county": "Copper River Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02066",
+  "county": "Copper River Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02066",
+  "county": "Copper River Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02068",
+  "county": "Denali Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02068",
+  "county": "Denali Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02068",
+  "county": "Denali Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02070",
+  "county": "Dillingham Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02070",
+  "county": "Dillingham Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02070",
+  "county": "Dillingham Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02090",
+  "county": "Fairbanks North Star Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02090",
+  "county": "Fairbanks North Star Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02090",
+  "county": "Fairbanks North Star Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02100",
+  "county": "Haines Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02100",
+  "county": "Haines Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02100",
+  "county": "Haines Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02105",
+  "county": "Hoonah-Angoon Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02105",
+  "county": "Hoonah-Angoon Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02105",
+  "county": "Hoonah-Angoon Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02110",
+  "county": "Juneau City and Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02110",
+  "county": "Juneau City and Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02110",
+  "county": "Juneau City and Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02122",
+  "county": "Kenai Peninsula Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02122",
+  "county": "Kenai Peninsula Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02122",
+  "county": "Kenai Peninsula Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02130",
+  "county": "Ketchikan Gateway Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02130",
+  "county": "Ketchikan Gateway Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02130",
+  "county": "Ketchikan Gateway Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02150",
+  "county": "Kodiak Island Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02150",
+  "county": "Kodiak Island Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02150",
+  "county": "Kodiak Island Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02158",
+  "county": "Kusilvak Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02158",
+  "county": "Kusilvak Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02158",
+  "county": "Kusilvak Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02164",
+  "county": "Lake and Peninsula Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02164",
+  "county": "Lake and Peninsula Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02164",
+  "county": "Lake and Peninsula Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02170",
+  "county": "Matanuska-Susitna Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02170",
+  "county": "Matanuska-Susitna Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02170",
+  "county": "Matanuska-Susitna Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02180",
+  "county": "Nome Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02180",
+  "county": "Nome Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02180",
+  "county": "Nome Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02185",
+  "county": "North Slope Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02185",
+  "county": "North Slope Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02185",
+  "county": "North Slope Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02188",
+  "county": "Northwest Arctic Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02188",
+  "county": "Northwest Arctic Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02188",
+  "county": "Northwest Arctic Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02195",
+  "county": "Petersburg Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02195",
+  "county": "Petersburg Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02195",
+  "county": "Petersburg Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02198",
+  "county": "Prince of Wales-Hyder Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02198",
+  "county": "Prince of Wales-Hyder Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02198",
+  "county": "Prince of Wales-Hyder Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02220",
+  "county": "Sitka City and Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02220",
+  "county": "Sitka City and Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02220",
+  "county": "Sitka City and Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02230",
+  "county": "Skagway Municipality",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02230",
+  "county": "Skagway Municipality",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02230",
+  "county": "Skagway Municipality",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02240",
+  "county": "Southeast Fairbanks Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02240",
+  "county": "Southeast Fairbanks Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02240",
+  "county": "Southeast Fairbanks Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02275",
+  "county": "Wrangell City and Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02275",
+  "county": "Wrangell City and Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02275",
+  "county": "Wrangell City and Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02282",
+  "county": "Yakutat City and Borough",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02282",
+  "county": "Yakutat City and Borough",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02282",
+  "county": "Yakutat City and Borough",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02290",
+  "county": "Yukon-Koyukuk Census Area",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02290",
+  "county": "Yukon-Koyukuk Census Area",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska DNR Recorder's Office search: robots.txt disallows /ssd/recoff/search (docs/sources/vendor-platforms.md).",
+  "link": "https://dnr.alaska.gov/ssd/recoff/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "02290",
+  "county": "Yukon-Koyukuk Census Area",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "Alaska CourtView: robots.txt is 'User-agent: * Disallow: /' (2026-12-24).",
+  "link": "https://records.courts.alaska.gov/",
+  "checked": "2026-12-24"
+ }
+]

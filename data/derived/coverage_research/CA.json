@@ -1,0 +1,722 @@
+[
+ {
+  "fips": "06001",
+  "county": "Alameda County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://acgov.org/auditor/clerk/propertysearch.htm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06001",
+  "county": "Alameda County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://acgov.org/auditor/clerk/propertysearch.htm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06003",
+  "county": "Alpine County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt names ClaudeBot (docs/sources/vendor-platforms.md).",
+  "link": "https://alpinecountyca.gov/639/Search-the-Recorders-Document-Index",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06003",
+  "county": "Alpine County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt names ClaudeBot (docs/sources/vendor-platforms.md).",
+  "link": "https://alpinecountyca.gov/639/Search-the-Recorders-Document-Index",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06005",
+  "county": "Amador County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.amadorcounty.gov/government/recorder-clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06005",
+  "county": "Amador County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.amadorcounty.gov/government/recorder-clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06007",
+  "county": "Butte County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://butte.courts.ca.gov/online-services/case-information",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06011",
+  "county": "Colusa County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://search.colusa.courts.ca.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06017",
+  "county": "El Dorado County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The county page links Tyler Self-Service at recorderclerkservice.edcgov.us/elweb/, whose disclaimer carries a CAPTCHA (2026-12-24).",
+  "link": "https://www.eldoradocounty.ca.gov/County-Government/County-Departments/Recorder-Clerk/Official-Records-Index",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06017",
+  "county": "El Dorado County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The county page links Tyler Self-Service at recorderclerkservice.edcgov.us/elweb/, whose disclaimer carries a CAPTCHA (2026-12-24).",
+  "link": "https://www.eldoradocounty.ca.gov/County-Government/County-Departments/Recorder-Clerk/Official-Records-Index",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06021",
+  "county": "Glenn County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://glenn.courts.ca.gov/self-help/case-search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06025",
+  "county": "Imperial County",
+  "record_type": "deeds",
+  "access": "held_technical",
+  "evidence": "RecorderWorks at recorder.co.imperial.ca.us: TLS chain does not verify and plain HTTP answered 503 (docs/sources/vendor-platforms.md); not worked around.",
+  "link": "https://recorder.imperialcounty.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06025",
+  "county": "Imperial County",
+  "record_type": "mortgages",
+  "access": "held_technical",
+  "evidence": "RecorderWorks at recorder.co.imperial.ca.us: TLS chain does not verify and plain HTTP answered 503 (docs/sources/vendor-platforms.md); not worked around.",
+  "link": "https://recorder.imperialcounty.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06029",
+  "county": "Kern County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.kerncounty.com/government/departments/assessor-recorder/records/search-for-recorded-documents-or-maps",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06029",
+  "county": "Kern County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.kerncounty.com/government/departments/assessor-recorder/records/search-for-recorded-documents-or-maps",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06035",
+  "county": "Lassen County",
+  "record_type": "deeds",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as ca.lassen.recorder_index (EagleWeb guest login at /eweb/web/, robots.txt 404, accuracy-only disclaimer). Load waits for PR 303 (it changes the day-index base every EagleWeb load uses).",
+  "link": "https://eagleweb.co.lassen.ca.us/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06035",
+  "county": "Lassen County",
+  "record_type": "mortgages",
+  "access": "built_not_loaded",
+  "evidence": "Built 2026-12-24 as ca.lassen.recorder_index (EagleWeb guest login at /eweb/web/, robots.txt 404, accuracy-only disclaimer). Load waits for PR 303 (it changes the day-index base every EagleWeb load uses).",
+  "link": "https://eagleweb.co.lassen.ca.us/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06035",
+  "county": "Lassen County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access blocked') on 2026-12-24; not retried.",
+  "link": "https://cms.lassencourt.ca.gov/fullcourtweb/start.do",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06039",
+  "county": "Madera County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.maderacounty.com/government/online-index",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06039",
+  "county": "Madera County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.maderacounty.com/government/online-index",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06041",
+  "county": "Marin County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://apps.marincounty.gov/RecordersIndexSearch",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06041",
+  "county": "Marin County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://apps.marincounty.gov/RecordersIndexSearch",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06047",
+  "county": "Merced County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Attention Required! | Cloudflare') on 2026-12-24; not retried.",
+  "link": "https://www.countyofmerced.com/4339/Search-Legal-Records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06047",
+  "county": "Merced County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Attention Required! | Cloudflare') on 2026-12-24; not retried.",
+  "link": "https://www.countyofmerced.com/4339/Search-Legal-Records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06053",
+  "county": "Monterey County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.countyofmonterey.gov/government/departments-a-h/assessor/recorder/on-line-document-access",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06053",
+  "county": "Monterey County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.countyofmonterey.gov/government/departments-a-h/assessor/recorder/on-line-document-access",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06053",
+  "county": "Monterey County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://monterey.courts.ca.gov/online-services",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06055",
+  "county": "Napa County",
+  "record_type": "deeds",
+  "access": "paid",
+  "evidence": "Free index is a name search only (no day or type search); full access is a subscription (docs/sources/vendor-platforms.md).",
+  "link": "https://services.napacounty.gov/OfficialRecords/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06055",
+  "county": "Napa County",
+  "record_type": "mortgages",
+  "access": "paid",
+  "evidence": "Free index is a name search only (no day or type search); full access is a subscription (docs/sources/vendor-platforms.md).",
+  "link": "https://services.napacounty.gov/OfficialRecords/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06055",
+  "county": "Napa County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('') on 2026-12-24; not retried.",
+  "link": "https://portal.napa.courts.ca.gov/secure/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06061",
+  "county": "Placer County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Attention Required! | Cloudflare') on 2026-12-24; not retried.",
+  "link": "https://www.placer.ca.gov/clerk-recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06061",
+  "county": "Placer County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Attention Required! | Cloudflare') on 2026-12-24; not retried.",
+  "link": "https://www.placer.ca.gov/clerk-recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06061",
+  "county": "Placer County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Court portal page answered 200 with no CAPTCHA marker on the landing page (2026-12-24); the case search itself was not opened yet.",
+  "link": "https://placer.courts.ca.gov/online-services/online-portal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06065",
+  "county": "Riverside County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://rivcoacr.org/RecordingServices",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06065",
+  "county": "Riverside County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://rivcoacr.org/RecordingServices",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06067",
+  "county": "Sacramento County",
+  "record_type": "deeds",
+  "access": "held_technical",
+  "evidence": "GRM Phoenix index: its SecureKey handshake answers null to a plain client, so the disclaimer cannot be read (docs/sources/vendor-platforms.md, GRM row); also an Accela login.",
+  "link": "https://ccr.saccounty.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06067",
+  "county": "Sacramento County",
+  "record_type": "mortgages",
+  "access": "held_technical",
+  "evidence": "GRM Phoenix index: its SecureKey handshake answers null to a plain client, so the disclaimer cannot be read (docs/sources/vendor-platforms.md, GRM row); also an Accela login.",
+  "link": "https://ccr.saccounty.gov/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06067",
+  "county": "Sacramento County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "Sacramento Superior Court portal terms bar the use (docs/sources/access-rulings.md).",
+  "link": "https://services.saccourt.ca.gov/PublicCaseAccess/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06071",
+  "county": "San Bernardino County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://arc.sbcounty.gov/official-records/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06071",
+  "county": "San Bernardino County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://arc.sbcounty.gov/official-records/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06071",
+  "county": "San Bernardino County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://sanbernardino.courts.ca.gov/divisions/civil/court-case-information-and-document-sales",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06073",
+  "county": "San Diego County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://arcc-acclaim.sdcounty.ca.gov/search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06073",
+  "county": "San Diego County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://arcc-acclaim.sdcounty.ca.gov/search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06073",
+  "county": "San Diego County",
+  "record_type": "judgments",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://sdcourt.ca.gov/sdcourt/generalinformation/courtrecords2/onlinecasesearch",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06075",
+  "county": "San Francisco County",
+  "record_type": "deeds",
+  "access": "held_technical",
+  "evidence": "GRM Phoenix index (recorder.sfgov.org): SecureKey handshake answers null to a plain client (docs/sources/vendor-platforms.md).",
+  "link": "https://www.sf.gov/get-copies-recorded-documents",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06075",
+  "county": "San Francisco County",
+  "record_type": "mortgages",
+  "access": "held_technical",
+  "evidence": "GRM Phoenix index (recorder.sfgov.org): SecureKey handshake answers null to a plain client (docs/sources/vendor-platforms.md).",
+  "link": "https://www.sf.gov/get-copies-recorded-documents",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06075",
+  "county": "San Francisco County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://sf.courts.ca.gov/online-services",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06077",
+  "county": "San Joaquin County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Search page answered 200 (2026-12-24); the earlier survey found a CAPTCHA on San Joaquin's recorder disclaimer, and the court search was not opened yet.",
+  "link": "https://www.sjcourts.org/search-case-by-party",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06083",
+  "county": "Santa Barbara County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "Tyler Self-Service: the disclaimer page carries a CAPTCHA (2026-12-24).",
+  "link": "https://records.sbcrecorder.com/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06083",
+  "county": "Santa Barbara County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "Tyler Self-Service: the disclaimer page carries a CAPTCHA (2026-12-24).",
+  "link": "https://records.sbcrecorder.com/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06083",
+  "county": "Santa Barbara County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.santabarbara.courts.ca.gov/online-services/case-records-search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06085",
+  "county": "Santa Clara County",
+  "record_type": "judgments",
+  "access": "paid",
+  "evidence": "Case information online is a paid service per the research note.",
+  "link": "https://santaclara.courts.ca.gov/online-services/case-information-online",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06087",
+  "county": "Santa Cruz County",
+  "record_type": "deeds",
+  "access": "not_confirmed",
+  "evidence": "Page answered 200 ('Searching Records/Maps') with no gate marker on 2026-12-24; not opened further.",
+  "link": "https://www.recorder.santacruzcountyca.gov/Services/SearchingRecordsMaps.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06087",
+  "county": "Santa Cruz County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "Page answered 200 ('Searching Records/Maps') with no gate marker on 2026-12-24; not opened further.",
+  "link": "https://www.recorder.santacruzcountyca.gov/Services/SearchingRecordsMaps.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06087",
+  "county": "Santa Cruz County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.santacruz.courts.ca.gov/online-services/case-lookup",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06089",
+  "county": "Shasta County",
+  "record_type": "deeds",
+  "access": "held_technical",
+  "evidence": "Tyler Self-Service: its type list stops at P after 1,000 entries, so the later types could not be screened for vital and family records (docs/sources/vendor-platforms.md).",
+  "link": "https://www.shastacounty.gov/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06089",
+  "county": "Shasta County",
+  "record_type": "mortgages",
+  "access": "held_technical",
+  "evidence": "Tyler Self-Service: its type list stops at P after 1,000 entries, so the later types could not be screened for vital and family records (docs/sources/vendor-platforms.md).",
+  "link": "https://www.shastacounty.gov/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06089",
+  "county": "Shasta County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.shasta.courts.ca.gov/online-services/court-case-records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06095",
+  "county": "Solano County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "Search page carries a CAPTCHA (docs/sources/vendor-platforms.md); GRM Phoenix app with a SecureKey handshake.",
+  "link": "https://recorderonline.solanocounty.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06095",
+  "county": "Solano County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "Search page carries a CAPTCHA (docs/sources/vendor-platforms.md); GRM Phoenix app with a SecureKey handshake.",
+  "link": "https://recorderonline.solanocounty.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06099",
+  "county": "Stanislaus County",
+  "record_type": "deeds",
+  "access": "built_loading",
+  "evidence": "Built 2026-12-24 as ca.stanislaus.recorder_index (RecorderWorks at crweb.stancounty.com/RecorderWorksInternet/: no login, no disclaimer gate, no CAPTCHA, robots.txt 404, no terms on automated use); load started 2026-12-24.",
+  "link": "https://www.stancounty.com/clerkrecorder/recorders/search-for-docs.shtm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06099",
+  "county": "Stanislaus County",
+  "record_type": "mortgages",
+  "access": "built_loading",
+  "evidence": "Built 2026-12-24 as ca.stanislaus.recorder_index (RecorderWorks at crweb.stancounty.com/RecorderWorksInternet/: no login, no disclaimer gate, no CAPTCHA, robots.txt 404, no terms on automated use); load started 2026-12-24.",
+  "link": "https://www.stancounty.com/clerkrecorder/recorders/search-for-docs.shtm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06099",
+  "county": "Stanislaus County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.stanislaus.courts.ca.gov/online-services/search-case",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06101",
+  "county": "Sutter County",
+  "record_type": "deeds",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.sutter.gov/government/county-departments/clerk-recorder/real-property-records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06101",
+  "county": "Sutter County",
+  "record_type": "mortgages",
+  "access": "blocked_403",
+  "evidence": "The search page answered HTTP 403 ('Access Denied') on 2026-12-24; not retried.",
+  "link": "https://www.sutter.gov/government/county-departments/clerk-recorder/real-property-records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06101",
+  "county": "Sutter County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.sutter.courts.ca.gov/online-services/online-case-access",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06103",
+  "county": "Tehama County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://recordsearch.tehama.gov/web",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06103",
+  "county": "Tehama County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://recordsearch.tehama.gov/web",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06107",
+  "county": "Tulare County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://tularecounty.ca.gov/assessor/county-clerk-recorder/copies-of-recorded-documents",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06107",
+  "county": "Tulare County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://tularecounty.ca.gov/assessor/county-clerk-recorder/copies-of-recorded-documents",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06109",
+  "county": "Tuolumne County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://tuolumnecounty.ca.gov/214/Recorder-Home-Page",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06109",
+  "county": "Tuolumne County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Cloudflare challenge, Cloudflare Turnstile (HTTP 403, 2026-12-24).",
+  "link": "https://tuolumnecounty.ca.gov/214/Recorder-Home-Page",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06111",
+  "county": "Ventura County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "Tyler Self-Service (clerkrecorderselfservice.venturacounty.gov/web/): reCAPTCHA on the disclaimer (docs/sources/vendor-platforms.md).",
+  "link": "https://clerkrecorder.venturacounty.gov/county-recorder/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06111",
+  "county": "Ventura County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "Tyler Self-Service (clerkrecorderselfservice.venturacounty.gov/web/): reCAPTCHA on the disclaimer (docs/sources/vendor-platforms.md).",
+  "link": "https://clerkrecorder.venturacounty.gov/county-recorder/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06111",
+  "county": "Ventura County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://ventura.courts.ca.gov/case-inquiry.html",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06113",
+  "county": "Yolo County",
+  "record_type": "deeds",
+  "access": "not_answering",
+  "evidence": "The search page answered HTTP 404 ('Custom404 \u00e2\u0080\u00a2 Yolo County ACE Department, CA \u00e2\u0080\u00a2 CivicEngage') on 2026-12-24; not retried.",
+  "link": "https://ace.yolocounty.gov/222/Document-Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06113",
+  "county": "Yolo County",
+  "record_type": "mortgages",
+  "access": "not_answering",
+  "evidence": "The search page answered HTTP 404 ('Custom404 \u00e2\u0080\u00a2 Yolo County ACE Department, CA \u00e2\u0080\u00a2 CivicEngage') on 2026-12-24; not retried.",
+  "link": "https://ace.yolocounty.gov/222/Document-Search",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06115",
+  "county": "Yuba County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.yuba.gov/departments/county_clerk_recorder/faqs.php",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06115",
+  "county": "Yuba County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://www.yuba.gov/departments/county_clerk_recorder/faqs.php",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "06115",
+  "county": "Yuba County",
+  "record_type": "judgments",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://yuba.courts.ca.gov/online-services/online-case-access",
+  "checked": "2026-12-24"
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "fips": "15001",
+  "county": "Hawaii County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Hawaii Judiciary site answered 403 to robots.txt and the home page (2026-12-24); not retried.",
+  "link": "https://www.courts.state.hi.us/legal_references/records/jims_system_availability",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "15003",
+  "county": "Honolulu County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Hawaii Judiciary site answered 403 to robots.txt and the home page (2026-12-24); not retried.",
+  "link": "https://www.courts.state.hi.us/legal_references/records/jims_system_availability",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "15005",
+  "county": "Kalawao County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Hawaii Judiciary site answered 403 to robots.txt and the home page (2026-12-24); not retried.",
+  "link": "https://www.courts.state.hi.us/legal_references/records/jims_system_availability",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "15007",
+  "county": "Kauai County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Hawaii Judiciary site answered 403 to robots.txt and the home page (2026-12-24); not retried.",
+  "link": "https://www.courts.state.hi.us/legal_references/records/jims_system_availability",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "15009",
+  "county": "Maui County",
+  "record_type": "judgments",
+  "access": "blocked_403",
+  "evidence": "Hawaii Judiciary site answered 403 to robots.txt and the home page (2026-12-24); not retried.",
+  "link": "https://www.courts.state.hi.us/legal_references/records/jims_system_availability",
+  "checked": "2026-12-24"
+ }
+]

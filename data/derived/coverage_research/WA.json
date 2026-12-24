@@ -1,0 +1,182 @@
+[
+ {
+  "fips": "53003",
+  "county": "Asotin County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53013",
+  "county": "Columbia County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53019",
+  "county": "Ferry County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53025",
+  "county": "Grant County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53033",
+  "county": "King County",
+  "record_type": "deeds",
+  "access": "free_search_bars_automation",
+  "evidence": "Deeds sit in the same recorder search (recordsearch.kingcounty.gov), whose terms bar automated, high-volume access and data mining (2026-12-24); the assessor sales file needs the RCW 42.56.070(9) acknowledgement (docs/sources/blocked-alternatives.md).",
+  "link": "https://info.kingcounty.gov/assessor/DataDownload/default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53033",
+  "county": "King County",
+  "record_type": "mortgages",
+  "access": "free_search_bars_automation",
+  "evidence": "LandmarkWeb terms (read 2026-12-24): 'You agree not to use high-volume, automated, electronic processes to access or query the database' and no 'Data Mining (mass downloading)'.",
+  "link": "https://recordsearch.kingcounty.gov/LandmarkWeb",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53037",
+  "county": "Kittitas County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "Tyler Self-Service on the county's domain: the first scaffold read passed, then the disclaimer served a bot challenge twice (2026-12-24); not retried.",
+  "link": "https://aur.co.kittitas.wa.us/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53037",
+  "county": "Kittitas County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "Tyler Self-Service on the county's domain: the first scaffold read passed, then the disclaimer served a bot challenge twice (2026-12-24); not retried.",
+  "link": "https://aur.co.kittitas.wa.us/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53037",
+  "county": "Kittitas County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53055",
+  "county": "San Juan County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://apps.sanjuancountywa.gov/Auditor/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53055",
+  "county": "San Juan County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://apps.sanjuancountywa.gov/Auditor/DigitalResearchRoom/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53055",
+  "county": "San Juan County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53057",
+  "county": "Skagit County",
+  "record_type": "deeds",
+  "access": "free_search_bars_automation",
+  "evidence": "Ruled out in docs/sources/vendor-platforms.md (terms).",
+  "link": "https://classic.skagitcountywa.gov/search/Recording/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53057",
+  "county": "Skagit County",
+  "record_type": "mortgages",
+  "access": "free_search_bars_automation",
+  "evidence": "Ruled out in docs/sources/vendor-platforms.md (terms).",
+  "link": "https://classic.skagitcountywa.gov/search/Recording/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53057",
+  "county": "Skagit County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53059",
+  "county": "Skamania County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://auditor.co.skamania.wa.us/DigitalResearchRoom",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53059",
+  "county": "Skamania County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://auditor.co.skamania.wa.us/DigitalResearchRoom",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53059",
+  "county": "Skamania County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53065",
+  "county": "Stevens County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "53077",
+  "county": "Yakima County",
+  "record_type": "judgments",
+  "access": "held_owner_decision",
+  "evidence": "Same data as the built wa.courts.superior_judgments (Judgment Search), held enabled:false until the owner rules on the JIS data dissemination terms.",
+  "link": "https://odysseyportal.courts.wa.gov/odyportal",
+  "checked": "2026-12-24"
+ }
+]

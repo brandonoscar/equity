@@ -1,0 +1,470 @@
+[
+ {
+  "fips": "35001",
+  "county": "Bernalillo County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35003",
+  "county": "Catron County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35005",
+  "county": "Chaves County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35006",
+  "county": "Cibola County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35007",
+  "county": "Colfax County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35009",
+  "county": "Curry County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35011",
+  "county": "De Baca County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35013",
+  "county": "Do\u00f1a Ana County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35015",
+  "county": "Eddy County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35017",
+  "county": "Grant County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35019",
+  "county": "Guadalupe County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (HTTP 503) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "http://67.209.213.193/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35019",
+  "county": "Guadalupe County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (HTTP 503) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "http://67.209.213.193/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35019",
+  "county": "Guadalupe County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35021",
+  "county": "Harding County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35025",
+  "county": "Lea County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://liveweb.leacounty-nm.org/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35025",
+  "county": "Lea County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://liveweb.leacounty-nm.org/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35025",
+  "county": "Lea County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35027",
+  "county": "Lincoln County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://clerkdocuments.lincolncountynm.gov:8443/LandmarkWeb",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35027",
+  "county": "Lincoln County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://clerkdocuments.lincolncountynm.gov:8443/LandmarkWeb",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35027",
+  "county": "Lincoln County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35028",
+  "county": "Los Alamos County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://eaglerecorderselfservice.losalamosnm.us/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35028",
+  "county": "Los Alamos County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://eaglerecorderselfservice.losalamosnm.us/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35028",
+  "county": "Los Alamos County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35029",
+  "county": "Luna County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://records.lunacountynm.us/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35029",
+  "county": "Luna County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "https://records.lunacountynm.us/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35029",
+  "county": "Luna County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35031",
+  "county": "McKinley County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35033",
+  "county": "Mora County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35037",
+  "county": "Quay County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35041",
+  "county": "Roosevelt County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35043",
+  "county": "Sandoval County",
+  "record_type": "deeds",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://scclerk.sandovalcountynm.gov/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35043",
+  "county": "Sandoval County",
+  "record_type": "mortgages",
+  "access": "free_search_captcha",
+  "evidence": "The search page serves Tyler checkHuman CAPTCHA, reCAPTCHA (HTTP 200, 2026-12-24).",
+  "link": "https://scclerk.sandovalcountynm.gov/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35043",
+  "county": "Sandoval County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35045",
+  "county": "San Juan County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35047",
+  "county": "San Miguel County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://erecording.smcounty.net/recorder/web/login.jsp?submit=I+Acknowledge",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35047",
+  "county": "San Miguel County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt did not answer (no connection) on 2026-12-24; an unanswered robots.txt is read as disallow.",
+  "link": "https://erecording.smcounty.net/recorder/web/login.jsp?submit=I+Acknowledge",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35047",
+  "county": "San Miguel County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35049",
+  "county": "Santa Fe County",
+  "record_type": "deeds",
+  "access": "login_required",
+  "evidence": "The page is a login form ('Login | ClerkTrack Web', 2026-12-24).",
+  "link": "https://clerktrackweb.santafecountynm.gov/CTWeb/login.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35049",
+  "county": "Santa Fe County",
+  "record_type": "mortgages",
+  "access": "login_required",
+  "evidence": "The page is a login form ('Login | ClerkTrack Web', 2026-12-24).",
+  "link": "https://clerktrackweb.santafecountynm.gov/CTWeb/login.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35049",
+  "county": "Santa Fe County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35051",
+  "county": "Sierra County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://liveweb.sierraco.org/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35051",
+  "county": "Sierra County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://liveweb.sierraco.org/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35051",
+  "county": "Sierra County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35053",
+  "county": "Socorro County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35055",
+  "county": "Taos County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://lookup.taoscounty.org/menux.aspx?source=main",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35055",
+  "county": "Taos County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://lookup.taoscounty.org/menux.aspx?source=main",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35055",
+  "county": "Taos County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35057",
+  "county": "Torrance County",
+  "record_type": "deeds",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://liveweb.tcnm.us/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35057",
+  "county": "Torrance County",
+  "record_type": "mortgages",
+  "access": "free_search_robots_blocked",
+  "evidence": "robots.txt disallows the search page for ClaudeBot / anthropic-ai / our agent (HTTP 200, 2026-12-24).",
+  "link": "http://liveweb.tcnm.us/clerk.aspx?source=clerk",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35057",
+  "county": "Torrance County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35059",
+  "county": "Union County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35061",
+  "county": "Valencia County",
+  "record_type": "judgments",
+  "access": "free_search_bars_automation",
+  "evidence": "NM case lookup: robots.txt did not answer (read as disallow) on 2026-12-24, and bulk download is prohibited by NM Supreme Court Orders 10-8500 and 13-8500.",
+  "link": "https://caselookup.nmcourts.gov/caselookup/",
+  "checked": "2026-12-24"
+ }
+]
