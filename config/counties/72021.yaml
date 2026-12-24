@@ -1,0 +1,38 @@
+source_id: pr.bayamon.parcels
+state: PR
+# Bayamon, Puerto Rico: the municipality's copy of the CRIM tax roll (Centro de Recaudacion de
+# Ingresos Municipales) of June 2026, 82,115 rows with owner, mailing address, situs and assessed
+# values. The layer reaches a little into Guaynabo and Toa Alta (1,000 rows) and has rows with no
+# roll entry (5,345); only Bayamon's own accounts are read. Condominium units share the land's
+# parcel number and have their own account (the last three digits), so the account is the key.
+layer_url: https://services6.arcgis.com/HRKUyjzdGC8Kwtbz/arcgis/rest/services/Taxroll_CRIM_(Junio_2026)/FeatureServer/0
+order_by: FID
+filter: "MUNICIPIO LIKE 'Bayam%' AND CATASTRO <> ' '"
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "021"}
+fields:
+  parcel_id: CATASTRO      # '112-070-501-12-001'
+  owner1: CONTACT
+  # DIRECCION1 is the mailing address (PO boxes and all), DIRECCION_ the property's, both one
+  # string: 'URB X, B5 CALLE 2, PR, Puerto Rico, 00956-1234' (no city).
+  mail_line1: {part_of: DIRECCION1, pattern: '^(.*?)(?:,\s*(?:[A-Z]{2}|P\.R\.|Puerto Rico)\s*,(?:[^,]*,)?\s*[\d-]*)?\s*$'}
+  mail_state: {part_of: DIRECCION1, pattern: ',\s*([A-Z]{2})\s*,(?:[^,]*,)?\s*[\d-]*\s*$'}
+  mail_zip: {part_of: DIRECCION1, pattern: '(\d{5}(?:-\d{4})?)-?\s*$'}
+  situs_line1: {part_of: DIRECCION_, pattern: '^(.*?)(?:,\s*(?:[A-Z]{2}|P\.R\.|Puerto Rico)\s*,(?:[^,]*,)?\s*[\d-]*)?\s*$'}
+  situs_city: MUNICIPIO
+  situs_zip: {part_of: DIRECCION_, pattern: '(\d{5}(?:-\d{4})?)-?\s*$'}
+  situs_state: {const: PR}
+  land_value: LAND
+  bldg_value: STRUCTURE
+  assessed_value: TOTALVAL
+  tax_year: {const: 2026}   # the roll of June 2026
+extra_pii: [SELLERNAME, BYERNAME, ATTORNEY]
+value_basis: "TOTALVAL = LAND + STRUCTURE + MACHINERY, the CRIM's assessed value. Puerto Rico assesses real property at a fraction of 1957 replacement cost, so it is far below market value; no market value is published in the layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c9746a550a3a4af4b86f81b8f1033b3c
+  summary: "Municipality of Bayamon (PR) ArcGIS Online item 'Taxroll CRIM (Junio 2026)', public hosted feature service, free, no login, token or fee; no license, description or use-constraint text on the item. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

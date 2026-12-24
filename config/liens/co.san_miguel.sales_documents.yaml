@@ -1,0 +1,47 @@
+source_id: co.san_miguel.sales_documents
+state: CO
+county_fips: "08113"
+# San Miguel County CO (Telluride) Assessor "Sales Documents" (the county's ArcGIS Online
+# Tax_Parcels_Hosted service, table 5; 44,702 rows on 2026-12-23, updated daily): every deed the
+# assessor keeps, one row per account it conveys: 38,061 documents with the clerk's reception
+# number, deed code, recording and sale dates, grantor, grantee and price (26,134 rows). Rows of
+# one reception number carry the same document (no two differ), so they are one DEED instrument
+# with every parcel. The table names the assessor account; the parcel number is looked up in the
+# same service's parcel layer (0: ACCOUNTNO -> PIN), the co.statewide.parcels parcel_id; 569
+# rows name an account no longer on the map and load without a parcel.
+# Nine rows with no recording date or an impossible one (year 2911) are not read.
+# TODO(Brandon): the deed codes have no published list: BOS is a bill of sale and MIS
+# miscellaneous (OTHER); every other code (WD, QC, SWD, BS, PRD, PTD, D, TTD, ...) is a DEED.
+api: arcgis
+layer_url: https://services.arcgis.com/aXqye4IXyXsdIpPb/arcgis/rest/services/Tax_Parcels_Hosted/FeatureServer/5
+where: "DOCUMENTDATE >= DATE '1860-01-01' AND DOCUMENTDATE < DATE '2100-01-01'"
+order_by: [OBJECTID]
+select: [OBJECTID, ACCOUNTNO, RECEPTIONNO, DEEDCODE, DOCUMENTDATE, SALEDATE, GRANTOR, GRANTEE,
+         SALEPRICE]
+enrich:
+  arcgis: https://services.arcgis.com/aXqye4IXyXsdIpPb/arcgis/rest/services/Tax_Parcels_Hosted/FeatureServer/0
+  key: ACCOUNTNO
+  field: ACCOUNTNO
+  columns: [PIN]
+  unique: true
+  whole_layer: true
+date_field: DOCUMENTDATE
+single_partition: true
+uid: RECEPTIONNO
+doc_type:
+  field: DEEDCODE
+  map: {BOS: OTHER, MIS: OTHER}
+  default: DEED
+doc_type_raw: {field: DEEDCODE}
+consideration: SALEPRICE
+parties:
+  - role: grantor
+    name: GRANTOR
+  - role: grantee
+    name: GRANTEE
+parcel: {kind: pin, field: PIN, county_fips: "08113"}   # = co.statewide parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=490b43950c8046f1b5e7e4eee483cb40
+  summary: "San Miguel County CO GIS public ArcGIS Online item 'Tax_Parcels_Hosted' (attributes from the Assessor's database, daily), shared with everyone, query allowed, free, no login. licenseInfo: a no-warranty disclaimer (not survey accurate); no commercial-use or automation restriction."
+  checked_on: 2026-12-23
+  cost_model: free

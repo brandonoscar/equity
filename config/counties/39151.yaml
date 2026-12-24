@@ -27,7 +27,11 @@ fields:
   land_use_desc: LAND_USE_DESCRIPTION
 extra_pii: [OWNER_ADDRESS, MAILING_NAME, MAILING_ADDRESS, MAILING_ADDRESS1, MAILING_ADDRESS2,
             MAILING_ADDRESS3, BILLING_ADDRESS1, BILLING_ADDRESS2, BILLING_ADDRESS3,
-            BILLING_ADDRESS4, SITE_ADDRESS, PREVIOUS_OWNER, MORTGAGE_COMPANY]
+            BILLING_ADDRESS4, SITE_ADDRESS, PREVIOUS_OWNER]
+# 'Mortgage Company' (the layer's own alias): filled on 63,397 of 202,790 parcels, 123 names, on
+# 2026-12-23: Cotality 46,949, Lereta 13,105, then local banks, credit unions and mortgage
+# companies. The county publishes no definition; blank means only that none is named.
+lender_listing: {field: MORTGAGE_COMPANY, values: names}
 value_basis: "APPRAISED_LAND/BUILDING/TOTAL_VALUE = Auditor appraised (market) value; ASSESSED_TOTAL_VALUE = assessed value, 35% of appraised (Ohio R.C. 5715.01). TAXYR is 2027 on every row on 2026-11-24 (the CAMA roll year as published, mapped as given). HOMESTEAD_EXEMPTION is Yes/No. The owner's address (OWNER_ADDR1-3) is mapped; the tax mailing name/address (MAILING_*) and billing lines are kept out as PII. MOST_RECENT_SALE_* and delinquency fields are not mapped."
 terms:
   url: https://scgisa.starkcountyohio.gov/arcgis/rest/services/Auditor/StarkCountyParcels/MapServer/0

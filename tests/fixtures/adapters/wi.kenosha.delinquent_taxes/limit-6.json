@@ -1,0 +1,72 @@
+{
+ "layer": "https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/4",
+ "rows": [
+  {
+   "BilledAmount": 1888.4,
+   "MuniCode": "241",
+   "MunicipalityDescription": "CITY OF KENOSHA",
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER 0F56EC",
+   "PaidAmount": 150.31,
+   "ParcelNumber": "01-122-01-401-008",
+   "PropertyAddress": "7891 TEST ST",
+   "TaxYear": 2024
+  },
+  {
+   "BilledAmount": 2653.39,
+   "MuniCode": "241",
+   "MunicipalityDescription": "CITY OF KENOSHA",
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER B34030 LP",
+   "PaidAmount": 1099.96,
+   "ParcelNumber": "01-122-01-408-008",
+   "PropertyAddress": "4648 TEST ST",
+   "TaxYear": 2023
+  },
+  {
+   "BilledAmount": 2066.05,
+   "MuniCode": "241",
+   "MunicipalityDescription": "CITY OF KENOSHA",
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 0474BF",
+   "PaidAmount": 188.16,
+   "ParcelNumber": "01-122-01-428-018",
+   "PropertyAddress": "7833 TEST ST",
+   "TaxYear": 2023
+  },
+  {
+   "BilledAmount": 2984.37,
+   "MuniCode": "241",
+   "MunicipalityDescription": "CITY OF KENOSHA",
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 9A05A5",
+   "PaidAmount": 2030.42,
+   "ParcelNumber": "01-122-01-435-003",
+   "PropertyAddress": "629 TEST ST",
+   "TaxYear": 2023
+  },
+  {
+   "BilledAmount": 3032.46,
+   "MuniCode": "241",
+   "MunicipalityDescription": "CITY OF KENOSHA",
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER 9A05A5",
+   "PaidAmount": 150.31,
+   "ParcelNumber": "01-122-01-435-003",
+   "PropertyAddress": "629 TEST ST",
+   "TaxYear": 2024
+  },
+  {
+   "BilledAmount": 3365.87,
+   "MuniCode": "241",
+   "MunicipalityDescription": "CITY OF KENOSHA",
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER A27C58",
+   "PaidAmount": 150.31,
+   "ParcelNumber": "01-122-01-479-027",
+   "PropertyAddress": "7242 TEST ST",
+   "TaxYear": 2024
+  }
+ ],
+ "where": "(BilledAmount > PaidAmount)"
+}

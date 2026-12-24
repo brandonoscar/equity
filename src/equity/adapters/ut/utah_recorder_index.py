@@ -149,6 +149,12 @@ def parse_day(page: str) -> list[dict[str, str]]:
     ]
 
 
+def day_shown(page: str) -> date | None:
+    """The day a day list says it is for: its heading, there even when no entry is listed."""
+    m = re.search(r"Document Recordings for:\s*([\d/]+)", _text(page))
+    return None if m is None else us_date(m.group(1))
+
+
 def day_paginated(page: str) -> bool:
     """True when the day list links to a further page of itself (never seen: a day's list
     has come back whole, up to 602 rows): the rows past the first page would be missing."""
@@ -289,6 +295,8 @@ class UtahRecorderIndex(Adapter):
         day = date.fromisoformat(request.params["day"])
         params = {"avEntryDate": day.strftime("%m/%d/%Y")}
         page = self._get(DAY_URL, params)
+        if day_shown(page) != day:  # a maintenance page is not a day without recordings
+            raise RuntimeError(f"{self.source_id}: the answer for {day} is not its day list")
         rows = [r for r in parse_day(page) if r["code"] not in cfg.exclude_codes]
         limit = request.params.get("limit")
         if limit is not None:

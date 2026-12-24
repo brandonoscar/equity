@@ -50,6 +50,9 @@ dataset, joined) and `use_restrictions` for lien configs.
 | MI EGLE perfected environmental liens | None | not available | Rechecked 2026-12-15 (P36): www.michigan.gov answers Akamai "Access Denied" 403 to the project's agent on /robots.txt and on the RRD perfected lien list page; not worked around |
 | Iowa DNR environmental (UST) liens | PDF reachable (www.iowadnr.gov/media/8397, 'Updated 10/23/2026') | built (`ia.dnr.ust_liens`) | P36, 2026-12-15: 3 liens; wrapped cells read as one pdf_blocks block per row (config/liens/ia.dnr.ust_liens.yaml) |
 | WI DNR contamination liens | Not found as a list | not available | |
+| Maine transfer tax declarations (Maine Tax Portal public search) | None | not available | Checked 2026-12-23: revenue.maine.gov/robots.txt disallows all paths; the older lookup on portal.maine.gov answers an Imperva 403 |
+| Wisconsin DOR delinquent taxpayer list (19,349 shown) | None | not available | Checked 2026-12-23: the page reads it from ww2.revenue.wi.gov, whose robots.txt disallows the path |
+| Illinois State Tax Lien Registry | None free | not used | Checked 2026-12-23: the free search takes a name or a lien number; the full list is a $500 subscription |
 | SC DOR top delinquent taxpayers | The list is served by MyDORWAY (mydorway.dor.sc.gov) | bot wall | dor.sc.gov itself is reachable and says every listed taxpayer has a filed lien. Re-checked 2026-12-14 from outside the cloud proxy: F5 bot-defense cookie check with hCaptcha, so not used |
 | NY court landlord-tenant XML (ww2.nycourts.gov) | None | not available | Redirects to www.nycourts.gov, Cloudflare challenge |
 | NJ Lawyers' Fund (LFCP) payouts | None | not available | njcourts.gov serves an Imperva "Pardon Our Interruption" challenge |
@@ -70,7 +73,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 | Cook Recorder 2011-15 mortgages / foreclosures (33fu-uwca, myuk-usmm, 4f2q-h3b7) | Reachable | not built | PIN, document type and amount, no party names; 2015 and older |
 | CT real estate sales 5mzw-sjtu | Reachable | not built | No names; `ct.cama.sales` already carries grantor and grantee |
 | Indiana SDF (STATS Indiana) | Host now reachable | built (`in.dlgf.sales_disclosures`) | Tagged `no_commercial_name_address_lists` (IC 5-14-3-3(f)), as `in.statewide.parcels` |
-| WI RETR | None | not available | DOR moved the data into My Tax Account (login) |
+| WI RETR | `wi.revenue.retr` | loaded | The historical files open in a guest session of My Tax Account, no login (checked 2026-12-23) |
 | Wake County NC real estate data file | None | not available | services.wake.gov answers 403 |
 | Mechanic's liens as a separate type | None | not available | FL LN code not separable |
 | Building permits: East Baton Rouge 7fq7-8j7r | Socrata, Public Domain | built (`la.ebr.building_permits`) | Owner tied to the site address (no parcel id) |

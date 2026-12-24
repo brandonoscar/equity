@@ -1,0 +1,33 @@
+source_id: wi.racine.sales_history
+state: WI
+county_fips: "55101"
+# Racine County WI recent sales (the county's map server, Sales/History layer 1; 8,766 rows on
+# 2026-12-23): deeds recorded with a price over about the last two years, one row per parcel,
+# with the Register of Deeds' document number, both parties, the transfer date and the price.
+# Names are 'LAST, FIRST' joined with '; '. A sale of several parcels (MULTIPLEPARCELS YES) prints
+# the whole price on each parcel's row. The state's file (wi.revenue.retr) has the same sales by
+# the state's own receipt number; this one adds the county's document number and the names.
+# PARCELID is the county's 15-digit id, wi.statewide.parcels PARCELID (checked 002021902001100).
+api: arcgis
+layer_url: https://arcgis.racinecounty.com/arcgis/rest/services/Sales/History/MapServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, SITEADDRESS, RECORDDT, TRANSDT, GRANTOR, GRANTEE, SALEAMNT,
+         MULTIPLEPARCELS, DOCUMENTNUMBER]
+date_field: RECORDDT
+partition: year
+first_year: 2020
+uid: [DOCUMENTNUMBER, PARCELID]
+doc_type: DEED
+doc_type_raw: Racine County WI recorded sale
+consideration: SALEAMNT
+parties:
+  - {role: grantor, name: GRANTOR, split: ";"}
+  - {role: grantee, name: GRANTEE, split: ";"}
+parcel: {kind: pin, field: PARCELID, county_fips: "55101", evidence: [DOCUMENTNUMBER, TRANSDT]}
+extra_pii: [SITEADDRESS]
+terms:
+  url: https://arcgis.racinecounty.com/arcgis/rest/services/Sales/History/MapServer
+  summary: "Racine County WI public ArcGIS Server map service (Sales/History), free, no login, token or fee; no use restriction in its description. copyrightText is a template credit ('City of Naperville, IL., Esri., Inc.'). arcgis.racinecounty.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

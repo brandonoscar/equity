@@ -1,0 +1,37 @@
+source_id: wi.kenosha.delinquent_taxes
+state: WI
+county_fips: "55059"
+# Kenosha County WI "Tax Delinquencies" table (Data Portal, PortalData table 4), refreshed nightly:
+# every property tax bill with a balance, one row per parcel and tax year since 1989, with the
+# owner, billed and paid amounts. The balance is billed less paid; interest is not in it. Delinquent
+# real estate taxes are a lien on the parcel (Wis. Stat. 70.01), not a judgment on the owner: debt
+# kind tax_delinquency. The table also carries the bills just issued (TaxYear 2026: 26,093 of 29,219
+# rows on 2026-12-23), which are not late: a year's second instalment falls due on July 31 of the
+# next year (Wis. Stat. 74.11), 576 days after the January 1 the year is read as, so younger rows
+# are left out. 2,872 earlier bills had a balance above zero that day.
+api: arcgis
+layer_url: https://mapping.kenoshacountywi.gov/server/rest/services/SpecialAppData/PortalData/MapServer/4
+where: "BilledAmount > PaidAmount"
+order_by: [OBJECTID]
+single_partition: true
+select: [OBJECTID, MuniCode, MunicipalityDescription, TaxYear, ParcelNumber, OwnerName,
+         PropertyAddress, BilledAmount, PaidAmount]
+year_dates: [TaxYear]
+date_field: TaxYear              # the tax year (Jan 1); no per-row delinquency date
+past_due_days: 577
+difference_fields: {balance: [BilledAmount, PaidAmount]}
+uid: [ParcelNumber, TaxYear]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Kenosha County delinquent property tax
+amount: balance
+parties:
+  - {role: debtor, name: OwnerName}
+  - {role: creditor, const: Kenosha County Treasurer}
+parcel: {kind: pin, field: ParcelNumber, county_fips: "55059"}   # = wi.statewide.parcels parcel_id
+extra_pii: [PropertyAddress]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ccb23fdeffca4491ba7be71a368abe25
+  summary: "Kenosha County Data Portal public table, free, no login. Its terms (read 2026-12-23): information and reference only, accuracy disclaimed, county not liable; no limit on reuse or automated access. The map server has no robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

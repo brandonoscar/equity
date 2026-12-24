@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "Acct_Num": "1",
+   "OBJECTID": 1,
+   "Owner_City": "SANDSTON",
+   "Owner_Line1": "TESTOWNER 9C4A26",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23150",
+   "Prop_Address": "8459 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 135000,
+   "Total_Land": 37400,
+   "Total_Value": 172400,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "2",
+   "OBJECTID": 2,
+   "Owner_City": "CHARLES CITY",
+   "Owner_Line1": "TESTOWNER 4AD877",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23030",
+   "Prop_Address": "2164 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 95100,
+   "Total_Land": 39200,
+   "Total_Value": 134300,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "3",
+   "OBJECTID": 3,
+   "Owner_City": "WILLIAMSBURG",
+   "Owner_Line1": "TESTOWNER 4358D4",
+   "Owner_Line3": "TESTOWNER 0AC90F",
+   "Owner_State": "VA",
+   "Owner_Zip": "23185",
+   "Prop_Address": "1341 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 60300,
+   "Total_Land": 22000,
+   "Total_Value": 82300,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "4",
+   "OBJECTID": 4,
+   "Owner_City": "PROVIDENCE FORGE",
+   "Owner_Line1": "TESTOWNER CF4DEF",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23140",
+   "Prop_Address": "",
+   "Prop_City": null,
+   "Prop_Zip": null,
+   "Total_Imp": null,
+   "Total_Land": 63000,
+   "Total_Value": 63000,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "5",
+   "OBJECTID": 5,
+   "Owner_City": "CHARLES CITY",
+   "Owner_Line1": "TESTOWNER 1B016C",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "20330",
+   "Prop_Address": "5256 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 153200,
+   "Total_Land": 61500,
+   "Total_Value": 214700,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "6",
+   "OBJECTID": 6,
+   "Owner_City": "CHARLES CITY",
+   "Owner_Line1": "TESTOWNER F1C3CA",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23030",
+   "Prop_Address": "6687 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 125800,
+   "Total_Land": 18300,
+   "Total_Value": 144100,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "7",
+   "OBJECTID": 7,
+   "Owner_City": "CHARLES CITY",
+   "Owner_Line1": "TESTOWNER 2AD13F",
+   "Owner_Line3": "TESTOWNER 533953",
+   "Owner_State": "VA",
+   "Owner_Zip": "23030",
+   "Prop_Address": "4151 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 140300,
+   "Total_Land": 39500,
+   "Total_Value": 179800,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "8",
+   "OBJECTID": 8,
+   "Owner_City": null,
+   "Owner_Line1": "TESTOWNER E66047 INC",
+   "Owner_Line3": null,
+   "Owner_State": null,
+   "Owner_Zip": null,
+   "Prop_Address": "1399 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": null,
+   "Total_Land": 400,
+   "Total_Value": 400,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "9",
+   "OBJECTID": 9,
+   "Owner_City": "CHARLES CITY",
+   "Owner_Line1": "TESTOWNER 1D25E9",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23030",
+   "Prop_Address": "5192 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 143000,
+   "Total_Land": 37400,
+   "Total_Value": 180400,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "10",
+   "OBJECTID": 10,
+   "Owner_City": "CHARLES CITY",
+   "Owner_Line1": "TESTOWNER C3FFEA INC",
+   "Owner_Line3": "TESTOWNER D4BC22",
+   "Owner_State": "VA",
+   "Owner_Zip": "23030",
+   "Prop_Address": "6039 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": 2500,
+   "Total_Land": 14700,
+   "Total_Value": 17200,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "11",
+   "OBJECTID": 11,
+   "Owner_City": "QUINTON",
+   "Owner_Line1": "TESTOWNER 87F6E6 LLC",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23141",
+   "Prop_Address": "127 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 113600,
+   "Total_Land": 41800,
+   "Total_Value": 155400,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "12",
+   "OBJECTID": 12,
+   "Owner_City": "RICHMOND",
+   "Owner_Line1": "TESTOWNER 459A3D",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23231",
+   "Prop_Address": "4176 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": 372700,
+   "Total_Land": 224100,
+   "Total_Value": 596800,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "13",
+   "OBJECTID": 13,
+   "Owner_City": "RICHMOND",
+   "Owner_Line1": "TESTOWNER 59FF00",
+   "Owner_Line3": "TESTOWNER 586FD7",
+   "Owner_State": "VA",
+   "Owner_Zip": "23231",
+   "Prop_Address": "1219 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": 321000,
+   "Total_Land": 121100,
+   "Total_Value": 442100,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "15",
+   "OBJECTID": 14,
+   "Owner_City": "RICHMOND",
+   "Owner_Line1": "TESTOWNER 138C43",
+   "Owner_Line3": "TESTOWNER 9145F0",
+   "Owner_State": "VA",
+   "Owner_Zip": "23231",
+   "Prop_Address": "4174 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": null,
+   "Total_Land": 50000,
+   "Total_Value": 50000,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "16",
+   "OBJECTID": 15,
+   "Owner_City": "SANDSTON",
+   "Owner_Line1": "TESTOWNER 494898",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23150",
+   "Prop_Address": "5132 TEST ST",
+   "Prop_City": null,
+   "Prop_Zip": null,
+   "Total_Imp": null,
+   "Total_Land": 77500,
+   "Total_Value": 77500,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "17",
+   "OBJECTID": 16,
+   "Owner_City": "SANDSTON",
+   "Owner_Line1": "TESTOWNER 94A20E",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23150",
+   "Prop_Address": "",
+   "Prop_City": null,
+   "Prop_Zip": null,
+   "Total_Imp": null,
+   "Total_Land": 65400,
+   "Total_Value": 65400,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "18",
+   "OBJECTID": 17,
+   "Owner_City": "HENRICO",
+   "Owner_Line1": "TESTOWNER 865ABB",
+   "Owner_Line3": "TESTOWNER B93CD5",
+   "Owner_State": "VA",
+   "Owner_Zip": "23231",
+   "Prop_Address": "7228 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": 50200,
+   "Total_Land": 74000,
+   "Total_Value": 124200,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "19",
+   "OBJECTID": 18,
+   "Owner_City": "SANDSTON",
+   "Owner_Line1": "TESTOWNER 94A20E",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23150",
+   "Prop_Address": "",
+   "Prop_City": null,
+   "Prop_Zip": null,
+   "Total_Imp": null,
+   "Total_Land": 28800,
+   "Total_Value": 28800,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "20",
+   "OBJECTID": 19,
+   "Owner_City": "SANDSTON",
+   "Owner_Line1": "TESTOWNER 9E0645",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23150",
+   "Prop_Address": "",
+   "Prop_City": null,
+   "Prop_Zip": null,
+   "Total_Imp": null,
+   "Total_Land": 14800,
+   "Total_Value": 14800,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "21",
+   "OBJECTID": 20,
+   "Owner_City": "WESTMINSTER",
+   "Owner_Line1": "TESTOWNER 68A0EC",
+   "Owner_Line3": null,
+   "Owner_State": "MD",
+   "Owner_Zip": "21157",
+   "Prop_Address": "4064 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 247000,
+   "Total_Land": 616100,
+   "Total_Value": 863100,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "22",
+   "OBJECTID": 21,
+   "Owner_City": "RICHMOND",
+   "Owner_Line1": "TESTOWNER FDDEF3",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23231",
+   "Prop_Address": "6854 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": 165400,
+   "Total_Land": 115500,
+   "Total_Value": 280900,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "24",
+   "OBJECTID": 22,
+   "Owner_City": "RICHMOND",
+   "Owner_Line1": "TESTOWNER 51FBA5",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23231",
+   "Prop_Address": "734 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": 165800,
+   "Total_Land": 65500,
+   "Total_Value": 231300,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "25",
+   "OBJECTID": 23,
+   "Owner_City": "CHARLES CITY",
+   "Owner_Line1": "TESTOWNER 329855",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23030",
+   "Prop_Address": "5210 TEST ST",
+   "Prop_City": "CHARLES CITY",
+   "Prop_Zip": "23030",
+   "Total_Imp": 224000,
+   "Total_Land": 72800,
+   "Total_Value": 296800,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "26",
+   "OBJECTID": 24,
+   "Owner_City": "RICHMOND",
+   "Owner_Line1": "TESTOWNER 1E1F86",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23229",
+   "Prop_Address": "",
+   "Prop_City": null,
+   "Prop_Zip": null,
+   "Total_Imp": null,
+   "Total_Land": 402700,
+   "Total_Value": 402700,
+   "Year_Assd": "2022"
+  },
+  {
+   "Acct_Num": "27",
+   "OBJECTID": 25,
+   "Owner_City": "RICHMOND",
+   "Owner_Line1": "TESTOWNER 828B3D",
+   "Owner_Line3": null,
+   "Owner_State": "VA",
+   "Owner_Zip": "23231",
+   "Prop_Address": "178 TEST ST",
+   "Prop_City": "RICHMOND",
+   "Prop_Zip": "23231",
+   "Total_Imp": 89600,
+   "Total_Land": 47800,
+   "Total_Value": 137400,
+   "Year_Assd": "2022"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/7ELQsoO4nWXrJNri/arcgis/rest/services/Parcels_with_Sales_Valuation_and_Reports/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -77.1763425,
+    37.435591
+   ]
+  },
+  {
+   "centroid": [
+    -77.1777614,
+    37.4360179
+   ]
+  },
+  {
+   "centroid": [
+    -76.9370092,
+    37.3599852
+   ]
+  },
+  {
+   "centroid": [
+    -76.9368188,
+    37.3612126
+   ]
+  },
+  {
+   "centroid": [
+    -76.9365331,
+    37.364774
+   ]
+  },
+  {
+   "centroid": [
+    -76.9367577,
+    37.3658724
+   ]
+  },
+  {
+   "centroid": [
+    -77.1773211,
+    37.4358819
+   ]
+  },
+  {
+   "centroid": [
+    -77.1770473,
+    37.4358075
+   ]
+  },
+  {
+   "centroid": [
+    -77.1767266,
+    37.435723
+   ]
+  },
+  {
+   "centroid": [
+    -77.1824443,
+    37.4803955
+   ]
+  },
+  {
+   "centroid": [
+    -77.1918932,
+    37.4536683
+   ]
+  },
+  {
+   "centroid": [
+    -77.1914642,
+    37.4561084
+   ]
+  },
+  {
+   "centroid": [
+    -77.1933742,
+    37.4588461
+   ]
+  },
+  {
+   "centroid": [
+    -77.1980103,
+    37.4523806
+   ]
+  },
+  {
+   "centroid": [
+    -77.192363,
+    37.4614125
+   ]
+  },
+  {
+   "centroid": [
+    -77.1906225,
+    37.4630448
+   ]
+  },
+  {
+   "centroid": [
+    -77.1937594,
+    37.4531218
+   ]
+  },
+  {
+   "centroid": [
+    -77.1906214,
+    37.4649778
+   ]
+  },
+  {
+   "centroid": [
+    -77.1902123,
+    37.4665063
+   ]
+  },
+  {
+   "centroid": [
+    -77.185551,
+    37.461784
+   ]
+  },
+  {
+   "centroid": [
+    -77.1959164,
+    37.4559046
+   ]
+  },
+  {
+   "centroid": [
+    -77.1947856,
+    37.4547218
+   ]
+  },
+  {
+   "centroid": [
+    -77.1896777,
+    37.4580335
+   ]
+  },
+  {
+   "centroid": [
+    -77.155769,
+    37.4733863
+   ]
+  },
+  {
+   "centroid": [
+    -77.1900561,
+    37.4538027
+   ]
+  }
+ ],
+ "where": "(Acct_Num IS NOT NULL) AND (1=1)"
+}

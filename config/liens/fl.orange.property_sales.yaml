@@ -1,0 +1,39 @@
+source_id: fl.orange.property_sales
+state: FL
+county_fips: "12095"
+# Orange County FL (Orlando) Property Appraiser: every sale of the current and four earlier
+# years, one row per parcel and recorded document (218,689 rows on 2026-12-23, January 2022 to
+# December 2026), with seller, buyer, price, deed type and the Comptroller's document number.
+# fl.dor.sdf has the state's copy of these sales without names. A deed of several parcels is
+# one row per parcel, each printing the whole deed's price ('... - MULTIPLE PARCELS').
+# CERTIFICATE OF TITLE is the clerk's deed after a foreclosure sale (Fla. Stat. 45.031), TAX
+# DEED the clerk's after a tax deed sale. 2,276 rows carry no deed type. One row is dated 2027
+# (a 2026 document number) and is not read. Subject to correction by the appraiser, who adds a
+# sale some weeks after the deed is recorded.
+api: arcgis
+layer_url: https://vgispublic.ocpafl.org/server/rest/services/DYNAMIC/Dynamic_Layers/MapServer/14
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL, INSTR_NUM, SALE_DATE, SALE_AMT, DEED_DESCERITION, GRANTOR, GRANTEE]
+where: "SALE_DATE < DATE '2027-01-01'"
+date_field: SALE_DATE
+partition: year
+first_year: 2022
+uid: [PARCEL, INSTR_NUM]
+doc_type:
+  field: DEED_DESCERITION
+  map: {MISCELLANEOUS: OTHER, "MISCELLANEOUS - MULTIPLE PARCELS": OTHER, JUDGEMENT: COURT_ORDER,
+        "ORDER OF TAKING": COURT_ORDER, "AGREEMENT FOR DEED": LAND_CONTRACT,
+        "CONTRACT FOR DEED": LAND_CONTRACT}
+  default: DEED
+doc_type_raw: {field: DEED_DESCERITION}
+consideration: SALE_AMT
+parties:
+  - {role: grantor, name: GRANTOR}
+  - {role: grantee, name: GRANTEE}
+parcel: {kind: pin, field: PARCEL, county_fips: "12095", evidence: [INSTR_NUM]}   # = fl.statewide.parcels PARCEL_ID
+terms:
+  url: https://vgispublic.ocpafl.org/server/rest/services/DYNAMIC/Dynamic_Layers/MapServer
+  summary: "Orange County Property Appraiser public ArcGIS Server map service behind the office's own web map ('Orange County Property Appraiser' as copyright text), free, no login, token or fee; no license or use-constraint text on the service. The office site's 'Privacy Policy & Terms of Use' link opens a one-page privacy statement (rev. 07/2023) with no limit on automated access or reuse. vgispublic.ocpafl.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

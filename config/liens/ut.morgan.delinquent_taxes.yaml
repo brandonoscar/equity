@@ -1,0 +1,31 @@
+source_id: ut.morgan.delinquent_taxes
+state: UT
+county_fips: "49029"
+# Morgan County UT, the Recorder's public tax roll layer ('PARCELS', roll year 2027 on
+# 2026-12-23; 8,470 parcels): the 76 that owe back taxes, with owner, mailing address and the
+# amount ($334,802.07 in all). The layer gives no date for the debt, so the date is the day it was
+# read. Delinquent property tax is a lien on the parcel, not a judgment: debt kind tax_delinquency.
+# The parcel is the serial number ('01-003-077-26'), the key ut.morgan.parcels uses.
+api: arcgis
+layer_url: https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/Taxroll_Public_Layer/FeatureServer/0
+where: "Back_Tax_Due > 0"
+order_by: [ObjectId]
+single_partition: true
+select: [ObjectId, Year, Parcel, Serial, Name1, Add1, City, State, Zip, Property_Address, Back_Tax_Due]
+listed_on: listed_on
+date_field: listed_on
+uid: [Serial]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Morgan County UT back taxes due
+amount: Back_Tax_Due
+parties:
+  - {role: debtor, name: Name1, line1: Add1, city: City, state: State, zip: Zip}
+  - {role: creditor, const: Morgan County Treasurer}
+parcel: {kind: pin, field: Serial, county_fips: "49029", evidence: [Parcel]}
+extra_pii: [Property_Address, Add1]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8d6dc721512f4fb1bccfc4ff36a492e4
+  summary: "Morgan County (UT) Recorder's ArcGIS Online item 'PARCELS' (service Taxroll_Public_Layer), public hosted feature service, free, no login or fee; license, access and description text are empty. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

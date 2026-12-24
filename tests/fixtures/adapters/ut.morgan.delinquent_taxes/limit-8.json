@@ -1,0 +1,110 @@
+{
+ "layer": "https://services5.arcgis.com/9zdKz4c9IFXMrlCe/arcgis/rest/services/Taxroll_Public_Layer/FeatureServer/0",
+ "rows": [
+  {
+   "Add1": "TESTOWNER 76A47C",
+   "Back_Tax_Due": 601.8,
+   "City": "SOUTH WEBER",
+   "Name1": "TESTOWNER 5BE5CD",
+   "ObjectId": 22,
+   "Parcel": "00-0061-8361",
+   "Property_Address": "251 TEST ST",
+   "Serial": "03-HIGHW-0021",
+   "State": "UT",
+   "Year": 2027,
+   "Zip": "84405-6859"
+  },
+  {
+   "Add1": "TESTOWNER 5A684A",
+   "Back_Tax_Due": 1599.21,
+   "City": "PALM BEACH GARDENS",
+   "Name1": "TESTOWNER C99197",
+   "ObjectId": 175,
+   "Parcel": "00-0003-4452",
+   "Property_Address": null,
+   "Serial": "03-005-064-08",
+   "State": "FL",
+   "Year": 2027,
+   "Zip": "33410-0000"
+  },
+  {
+   "Add1": "TESTOWNER 5A684A",
+   "Back_Tax_Due": 1599.21,
+   "City": "PALM BEACH GARDENS",
+   "Name1": "TESTOWNER C99197",
+   "ObjectId": 176,
+   "Parcel": "00-0003-4445",
+   "Property_Address": null,
+   "Serial": "03-005-064-07",
+   "State": "FL",
+   "Year": 2027,
+   "Zip": "33410-0000"
+  },
+  {
+   "Add1": "TESTOWNER 05881C",
+   "Back_Tax_Due": 377.02,
+   "City": "MORGAN",
+   "Name1": "TESTOWNER 00A2AC LLC",
+   "ObjectId": 240,
+   "Parcel": "00-0092-3322",
+   "Property_Address": null,
+   "Serial": "03-HWHRID-D",
+   "State": "UT",
+   "Year": 2027,
+   "Zip": "84050-0000"
+  },
+  {
+   "Add1": "TESTOWNER BAD3F0",
+   "Back_Tax_Due": 1633.12,
+   "City": "MORGAN",
+   "Name1": "TESTOWNER 809AAF",
+   "ObjectId": 411,
+   "Parcel": "00-0003-5673",
+   "Property_Address": "2111 TEST ST",
+   "Serial": "03-HA1-0049",
+   "State": "UT",
+   "Year": 2027,
+   "Zip": "84050-9809"
+  },
+  {
+   "Add1": "TESTOWNER 46C1F7",
+   "Back_Tax_Due": 2238.89,
+   "City": "MORGAN",
+   "Name1": "TESTOWNER 88ADA6",
+   "ObjectId": 467,
+   "Parcel": "00-0068-2296",
+   "Property_Address": "5631 TEST ST",
+   "Serial": "03-WOODH-0025",
+   "State": "UT",
+   "Year": 2027,
+   "Zip": "84050-0000"
+  },
+  {
+   "Add1": "TESTOWNER BAD3F0",
+   "Back_Tax_Due": 10.81,
+   "City": "MORGAN",
+   "Name1": "TESTOWNER 809AAF",
+   "ObjectId": 468,
+   "Parcel": "00-0003-3447",
+   "Property_Address": null,
+   "Serial": "03-005-017-06",
+   "State": "UT",
+   "Year": 2027,
+   "Zip": "84050-9809"
+  },
+  {
+   "Add1": "TESTOWNER 97F5BE",
+   "Back_Tax_Due": 564.23,
+   "City": "MORGAN",
+   "Name1": "TESTOWNER 3FDF52",
+   "ObjectId": 469,
+   "Parcel": "00-0078-6653",
+   "Property_Address": null,
+   "Serial": "03-005-018-10-1",
+   "State": "UT",
+   "Year": 2027,
+   "Zip": "84050-0000"
+  }
+ ],
+ "where": "(Back_Tax_Due > 0)"
+}

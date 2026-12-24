@@ -1,0 +1,33 @@
+source_id: nc.guilford.last_sale
+state: NC
+county_fips: "37081"
+# Guilford County NC (Greensboro, High Point) tax parcels (the county's map server,
+# GC_Cadastral_Current/GC_Parcels layer 0; 223,605 rows on 2026-12-23): the latest priced sale of
+# each parcel, 159,635 with a sale date and 159,552 with a price.
+# PKG_SALE_DATE / PKG_SALE_PRICE is that sale. DEED_DATE, DEED_BOOK and DEED_PAGE are the current
+# deed, which on 66,114 parcels is a later or other one than the sale, so the book and page are
+# kept in the raw row and never put forward as the sale's own document.
+# The layer names the current owner, not the parties to the sale: no parties. One DEED per parcel
+# and sale date, linked to 37081-<PIN with extension>: the nc.statewide.parcels key (all 450 of a
+# sample are on that roll).
+api: arcgis
+layer_url: https://gcgis.guilfordcountync.gov/arcgis/rest/services/GC_Cadastral_Current/GC_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, REID, PIN_PLUS_EXT, PKG_SALE_DATE, PKG_SALE_PRICE, SALE_PRICE_SOURCE,
+         DEED_DATE, DEED_BOOK, DEED_PAGE, REVENUE_STAMPS]
+where: "PIN_PLUS_EXT IS NOT NULL"
+date_field: PKG_SALE_DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PIN_PLUS_EXT, PKG_SALE_DATE]
+doc_type: DEED
+doc_type_raw: Guilford County NC latest sale
+consideration: PKG_SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN_PLUS_EXT, county_fips: "37081"}   # = nc.statewide.parcels parno
+terms:
+  url: https://gcgis.guilfordcountync.gov/arcgis/rest/services/GC_Cadastral_Current/GC_Parcels/FeatureServer
+  summary: "Guilford County NC public FeatureServer (GC_Cadastral_Current/GC_Parcels), no token, free, no login. copyrightText and description empty; no use-constraint text. gcgis.guilfordcountync.gov/robots.txt redirects to a page that answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
