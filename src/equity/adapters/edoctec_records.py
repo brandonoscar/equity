@@ -84,6 +84,9 @@ class EdoctecRecords(DayIndexAdapter):
     """Base class: edoctec_records_adapters() makes one subclass per county config."""
 
     source_id: ClassVar[str] = PLATFORM
+    # DateTo is exclusive on most of these sites but not on Falls County's (2025-06-02 came back
+    # with 10 documents of 06-03): the next day's documents are left to the next day everywhere.
+    end_day_included: ClassVar[bool] = True
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
         base = self.config.base_url

@@ -1,0 +1,28 @@
+source_id: pa.bedford.last_sale
+state: PA
+county_fips: "42009"
+# Bedford County PA parcels served by PASDA (Penn State): each parcel's latest sale with deed book
+# and page and price (34,101 of 34,225 rows dated on 2026-12-23; 1 is the nominal deed price). The
+# date is in four number columns (19, 83, 7, 1 = 1983-07-01); three
+# rows with a mistyped century (27, 30, 42) are not read.
+api: arcgis
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, MAP_NO, SALE_CENTU, SALE_YEAR, SALE_MTH, SALE_DAY, DEED_BOOK, DEED_PAGE, SALE_AMT]
+where: "SALE_CENTU IN (18, 19, 20) AND SALE_MTH > 0"
+date_field: SALE_DATE
+partition: oid        # read whole: the date is no plain date column
+oid_window: 50000
+date_parts: {SALE_DATE: {century: SALE_CENTU, year: SALE_YEAR, month: SALE_MTH, day: SALE_DAY}}
+uid: [MAP_NO, SALE_DATE, DEED_BOOK, DEED_PAGE]
+doc_type: DEED
+doc_type_raw: Bedford County PA latest sale
+consideration: SALE_AMT
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MAP_NO, county_fips: "42009", evidence: [DEED_BOOK, DEED_PAGE]}   # = pa.bedford.parcels parcel_id
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BedfordCounty/MapServer
+  summary: "Bedford County PA parcels on PASDA, Pennsylvania's public geospatial clearinghouse at Penn State; free REST service, no login; no description, licence or use restriction. mapservices.pasda.psu.edu/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

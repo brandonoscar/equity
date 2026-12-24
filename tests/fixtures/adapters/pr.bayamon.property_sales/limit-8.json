@@ -1,0 +1,110 @@
+{
+ "layer": "https://services6.arcgis.com/HRKUyjzdGC8Kwtbz/arcgis/rest/services/Taxroll_CRIM_(Junio_2026)/FeatureServer/0",
+ "rows": [
+  {
+   "BYERNAME": "TESTOWNER 23750C",
+   "CATASTRO": "112-070-501-12-001",
+   "DEEDBOOK": " ",
+   "DEEDNUM": "135",
+   "DEEDPAGE": " ",
+   "ESTATE": "42466",
+   "FID": 1,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 0,
+   "SALESDTTM": 1213833600000,
+   "SELLERNAME": " "
+  },
+  {
+   "BYERNAME": " ",
+   "CATASTRO": "061-064-103-19-001",
+   "DEEDBOOK": " ",
+   "DEEDNUM": " ",
+   "DEEDPAGE": " ",
+   "ESTATE": " ",
+   "FID": 2,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 0,
+   "SALESDTTM": null,
+   "SELLERNAME": " "
+  },
+  {
+   "BYERNAME": "TESTOWNER A5DB83",
+   "CATASTRO": "085-003-787-03-001",
+   "DEEDBOOK": "175",
+   "DEEDNUM": "99",
+   "DEEDPAGE": "261",
+   "ESTATE": "8,397",
+   "FID": 3,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 137000,
+   "SALESDTTM": 1714608000000,
+   "SELLERNAME": "TESTOWNER 7C37D8"
+  },
+  {
+   "BYERNAME": "TESTOWNER 6F1E6B",
+   "CATASTRO": "085-052-702-23-001",
+   "DEEDBOOK": "1011",
+   "DEEDNUM": "873",
+   "DEEDPAGE": "0",
+   "ESTATE": "120",
+   "FID": 4,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 0,
+   "SALESDTTM": 770083200000,
+   "SELLERNAME": "TESTOWNER FC010A"
+  },
+  {
+   "BYERNAME": "TESTOWNER CCC310",
+   "CATASTRO": "112-010-259-03-000",
+   "DEEDBOOK": "1762",
+   "DEEDNUM": "5",
+   "DEEDPAGE": "68",
+   "ESTATE": "49528",
+   "FID": 5,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 115000,
+   "SALESDTTM": 1078531200000,
+   "SELLERNAME": "TESTOWNER 65B790"
+  },
+  {
+   "BYERNAME": "TESTOWNER 73DC67",
+   "CATASTRO": "061-064-084-03-001",
+   "DEEDBOOK": "40",
+   "DEEDNUM": "23",
+   "DEEDPAGE": "291",
+   "ESTATE": "2250",
+   "FID": 6,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 110000,
+   "SALESDTTM": 1316563200000,
+   "SELLERNAME": "TESTOWNER 33DEEE"
+  },
+  {
+   "BYERNAME": "TESTOWNER D68D9A",
+   "CATASTRO": "113-005-535-09-001",
+   "DEEDBOOK": "374 de Bayam\u00f3n",
+   "DEEDNUM": "KDI2003-1251",
+   "DEEDPAGE": "181",
+   "ESTATE": "16,680",
+   "FID": 7,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 100000,
+   "SALESDTTM": 1066089600000,
+   "SELLERNAME": "TESTOWNER 1FEFCF"
+  },
+  {
+   "BYERNAME": " ",
+   "CATASTRO": "085-041-966-16-000",
+   "DEEDBOOK": " ",
+   "DEEDNUM": " ",
+   "DEEDPAGE": " ",
+   "ESTATE": " ",
+   "FID": 8,
+   "MUNICIPIO": "Bayam\u00f3n",
+   "SALESAMT": 0,
+   "SALESDTTM": null,
+   "SELLERNAME": " "
+  }
+ ],
+ "where": "(MUNICIPIO LIKE 'Bayam%' AND CATASTRO <> ' ')"
+}

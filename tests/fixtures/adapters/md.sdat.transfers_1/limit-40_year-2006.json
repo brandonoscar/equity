@@ -1,0 +1,406 @@
+{
+ "dataset": "ed4q-f8tm",
+ "rows": [
+  {
+   "account_id_mdp_field_acctid": "0101088483",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "900",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER E08A5C",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1981.10.13",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "100825"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101088491",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "79900",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 5194CB",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, multiple parcel (3)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "71910",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2000.02.08",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "000364"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101088521",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 45D8D0",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2016.09.30",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "161569"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101088874",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "2000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 72840E",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1994.03.21",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "940379"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101088920",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "369500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 65C721",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "295600",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2025.11.07",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "000000"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089048",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 1498FD",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1990.10.26",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "901393"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089056",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "23100",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 843D3E",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1982.09.24",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "163181"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089064",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 607C74",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2008.02.29",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "080312"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089072",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "46000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER E928E2",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2014.10.29",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "141802"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089099",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "1500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 994736",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2013.12.20",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "131705"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089102",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "10000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER EF7366",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Vacant at time of sale (2)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2012.01.25",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "120084"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089137",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 8AB716",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2008.02.29",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "080312"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089307",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "42000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER F3B6F6",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "38000",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1989.06.29",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "891140"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089315",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 49BE2D",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1993.07.13",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "931070"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089323",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 9403ED",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1982.12.23",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "163545"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089331",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "2500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 7C9228",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2018.03.14",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "180385"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089358",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 9403ED",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1982.12.23",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "163545"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089366",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "2500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 7C9228",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2018.03.14",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "180385"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089536",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "14500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER F4318D",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1992.02.11",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "920217"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089544",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 6C047B",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2010.10.04",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "101289"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089625",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 1F3B00",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2022.06.22",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "000000"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089633",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "16000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER D2A910 INC",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2011.03.11",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "110346"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089641",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "7500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 2014E7",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1986.05.20",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "860672"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089765",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "2000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 06793B",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1983.07.14",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "164547"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089781",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "5000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 816E85",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1998.10.07",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "981843"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089803",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "5000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 5945C3",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2001.02.27",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "010293"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089811",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER E04396",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1983.08.04",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "164668"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089854",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "21000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 65110D",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "16000",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1989.09.20",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "891667"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089870",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER CC7226",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2011.10.05",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "111372"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089889",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER F511D0",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2017.08.08",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "171219"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101089994",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "90000",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER DD9112",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "90000",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2004.10.18",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "042094"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090003",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 4749DA",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2013.01.23",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "130091"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090046",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 11DB26",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2026.10.30",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "000000"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090070",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 6C047B",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2010.10.04",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "101289"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090321",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 09DFA3",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1995.08.18",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "951424"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090348",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 5927CD",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1984.12.20",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "840598"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090607",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "5625",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 9F2043",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1984.09.19",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "840077"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090615",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "2500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 9B8DCF",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Improved (1)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1989.08.08",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "891376"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090674",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "0",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 73A80F",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private non-arms-length transfer such as a foreclosure, gift or auction (4)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "2026.10.06",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "000000"
+  },
+  {
+   "account_id_mdp_field_acctid": "0101090682",
+   "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_1_consideration_mdp_field_considr1_sdat_field_90": "7500",
+   "sales_segment_1_grantor_name_mdp_field_grntnam1_sdat_field_80": "TESTOWNER 28CBA9",
+   "sales_segment_1_how_conveyed_ind_mdp_field_convey1_sdat_field_87": "Private arms-length transfer, Vacant at time of sale (2)",
+   "sales_segment_1_mortgage_mdp_field_mortgag1_sdat_field_92": "0",
+   "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89": "1995.10.27",
+   "sales_segment_1_transfer_number_mdp_field_transno1_sdat_field_79": "951947"
+  }
+ ],
+ "where": "(sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89 > '1900' AND sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89 <> '0000.00.00')"
+}

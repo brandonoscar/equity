@@ -1,0 +1,78 @@
+{
+ "layer": "https://services3.arcgis.com/11E0zsJ2JyIebDzH/arcgis/rest/services/REACH_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "CountyPin": "90-07-30-400-004",
+   "OBJECTID": 10,
+   "date_last_sale": 1772150400000,
+   "gross_sale_price": 2675000
+  },
+  {
+   "CountyPin": "90-07-16-200-013",
+   "OBJECTID": 13,
+   "date_last_sale": 1540512000000,
+   "gross_sale_price": 151135
+  },
+  {
+   "CountyPin": "90-07-16-200-0098",
+   "OBJECTID": 17,
+   "date_last_sale": 1682294400000,
+   "gross_sale_price": 375000
+  },
+  {
+   "CountyPin": "58-06-17-400-012",
+   "OBJECTID": 26,
+   "date_last_sale": 1517529600000,
+   "gross_sale_price": 56500
+  },
+  {
+   "CountyPin": "38-10-15-100-002",
+   "OBJECTID": 27,
+   "date_last_sale": 1699401600000,
+   "gross_sale_price": 180000
+  },
+  {
+   "CountyPin": "90-07-35-300-004",
+   "OBJECTID": 43,
+   "date_last_sale": 1730419200000,
+   "gross_sale_price": 260000
+  },
+  {
+   "CountyPin": "90-12-01-104-001",
+   "OBJECTID": 47,
+   "date_last_sale": 1690502400000,
+   "gross_sale_price": 16000
+  },
+  {
+   "CountyPin": "90-12-01-101-003",
+   "OBJECTID": 51,
+   "date_last_sale": 1765238400000,
+   "gross_sale_price": 55000
+  },
+  {
+   "CountyPin": "90-12-01-203-001",
+   "OBJECTID": 53,
+   "date_last_sale": 1619740800000,
+   "gross_sale_price": 15000
+  },
+  {
+   "CountyPin": "90-12-02-209-047",
+   "OBJECTID": 54,
+   "date_last_sale": 1677024000000,
+   "gross_sale_price": 212000
+  },
+  {
+   "CountyPin": "75-20-03-100-011",
+   "OBJECTID": 55,
+   "date_last_sale": 1673395200000,
+   "gross_sale_price": 182275
+  },
+  {
+   "CountyPin": "83-16-06-400-006",
+   "OBJECTID": 65,
+   "date_last_sale": 1561680000000,
+   "gross_sale_price": 1067144
+  }
+ ],
+ "where": "(date_last_sale IS NOT NULL)"
+}

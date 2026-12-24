@@ -1,0 +1,28 @@
+source_id: mi.sault_ste_marie.transfers_3
+state: MI
+county_fips: "26033"
+# City of Sault Ste. Marie (Chippewa County MI), the city's parcel layer (6,662 rows on
+# 2026-12-23, the layer mi.sault_ste_marie.parcels reads): the third latest of the three sales it keeps
+# per parcel, 2,724 rows, with seller, buyer, price (0 = none), instrument and terms.
+api: arcgis
+layer_url: https://services3.arcgis.com/IjGOQocTRPiKhCCK/arcgis/rest/services/ParcelsWebService_4326_view/FeatureServer/78
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, Sales3Date, Sale3Price, Sale3Inst, Sale3Grantor, Sale3Grantee, Sale3Terms]
+where: "PIN <> '' AND Sales3Date <> ''"
+date_field: Sales3Date
+date_format: {Sales3Date: mdy}
+single_partition: true
+uid: [PIN, Sales3Date]
+doc_type: {field: Sale3Inst, map: {LC: LAND_CONTRACT, OTH: OTHER}, default: DEED}
+doc_type_raw: {field: Sale3Inst}
+consideration: Sale3Price
+parties:
+  - {role: grantor, name: Sale3Grantor}
+  - {role: grantee, name: Sale3Grantee}
+parcel: {kind: pin, field: PIN, county_fips: "26033", evidence: [Sale3Terms]}   # = mi.sault_ste_marie.parcels PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c414109d3227492c95063c283b41fbc4
+  summary: "City of Sault Ste. Marie MI (ArcGIS Online owner CityofSSM), public hosted feature view 'ParcelsWebService_4326 view', free, no login, token or fee; no license or use-constraint text on the item. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

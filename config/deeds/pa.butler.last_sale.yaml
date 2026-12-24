@@ -1,0 +1,26 @@
+source_id: pa.butler.last_sale
+state: PA
+county_fips: "42019"
+# Butler County PA parcels served by PASDA (Penn State): each parcel's latest sale with the
+# recorder's instrument number (95,401 of 96,584 rows dated on 2026-12-23, 58,568 with a price; a
+# price of 1 is the nominal deed price, kept as printed). Instruno is pa.butler.recorder_index's
+# instrument number ('201611090023580').
+api: arcgis
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, Instruno, LastSaleDa, LastSalePr]
+date_field: LastSaleDa
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PIN, LastSaleDa, Instruno]
+doc_type: DEED
+doc_type_raw: Butler County PA latest sale
+consideration: LastSalePr
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "42019", evidence: [Instruno]}   # = pa.butler.parcels parcel_id
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer
+  summary: "Butler County PA parcels on PASDA, Pennsylvania's public geospatial clearinghouse at Penn State; free REST service, no login; no description, licence or use restriction on the service or layer. mapservices.pasda.psu.edu/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

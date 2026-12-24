@@ -142,7 +142,11 @@ class HarrisJPJudgments(Adapter):
         if resp.status != 200:
             raise RuntimeError(f"{self.source_id}: HTTP {resp.status}")
         text = resp.content.decode("utf-8-sig", errors="replace")
-        rows = list(csv.DictReader(io.StringIO(text)))
+        reader = csv.DictReader(io.StringIO(text))
+        # The header row comes back even for a window without judgments.
+        if "Case Number" not in [str(h).strip() for h in reader.fieldnames or ()]:
+            raise RuntimeError(f"{self.source_id}: the answer for {lo}..{hi} is not a JP extract")
+        rows = list(reader)
         limit = request.params.get("limit")
         if limit:
             rows = rows[: int(limit)]

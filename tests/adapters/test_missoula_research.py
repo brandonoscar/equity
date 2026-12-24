@@ -121,3 +121,22 @@ def test_a_non_list_answer_refuses_the_day() -> None:
 @pytest.mark.parametrize(("raw", "want"), [("2025-06-02", "06/02/2025"), ("", ""), ("x", "")])
 def test_us_filed(raw: str, want: str) -> None:
     assert mr.us_filed(raw) == want
+
+
+def test_an_empty_day_is_believed_only_while_a_day_with_documents_still_answers() -> None:
+    a, site = _adapter([])
+    health = a.health_day.strftime("%m%d%Y")
+    filed = [_api("202612001", "DT", "TESTOWNER A", "TESTBANK NA")]
+
+    def get(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        site.get(url, headers, timeout)
+        day = parse_qs(urlsplit(url).query).get("startdate", [""])[0]
+        return 200, json.dumps(filed if day == health else []).encode(), "application/json"
+
+    a.client.transport = get
+    found = a.search(DAY)
+    assert (found.total, found.docs) == (0, [])
+    assert [q["startdate"] for _, q in site.asked] == ["06022025", health]
+    filed = []
+    with pytest.raises(di.SearchRefused, match="empty, and so is a day that is not"):
+        a.search(DAY)

@@ -7,6 +7,8 @@ from __future__ import annotations
 import json
 from decimal import Decimal
 
+import yaml
+
 from equity.adapters.base import Fetched
 from equity.adapters.liens import LIENS_DIR, lien_adapter_for, load_lien_config
 from equity.matching.resolve import debt_kinds
@@ -17,6 +19,8 @@ from .test_tax_sale_lists import FIX, _fixture_rows
 LA = "ca.los_angeles.special_assessment_liens"
 SA = "oh.clermont.special_assessments"
 UTIL = "oh.clermont.delinquent_utility_assessments"
+CAPE = "fl.cape_coral.assessment_payoffs"
+CAPE_CODE = "fl.cape_coral.code_enforcement_balances"
 
 
 def test_la_direct_assessment_roll_sums_the_lien_slots_per_parcel() -> None:
@@ -77,3 +81,21 @@ def test_the_two_clermont_splits_do_not_overlap() -> None:
     wheres = {sid: load_lien_config(LIENS_DIR / f"{sid}.yaml")["where"] for sid in (SA, UTIL)}
     assert wheres[SA] == "projnam NOT LIKE 'COUNTY DELQ UTIL%'"
     assert wheres[UTIL] == "projnam LIKE 'COUNTY DELQ UTIL%'"
+
+
+def test_cape_coral_balances_are_owed_the_city_on_the_lot() -> None:
+    """One table, two debts: assessments still to pay off, and charges of a code case. No owner
+    is printed, so the City is the only party and the STRAP names the lot."""
+    for sid, kind in ((CAPE, "special_assessment"), (CAPE_CODE, "code_enforcement_charge")):
+        out = _fixture_rows(sid)
+        inst = [r for t, r in out if t == "instrument"]
+        assert len(inst) == 12 and {r["doc_type"] for r in inst} == {"STATUTORY_LIEN"}
+        assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+        assert {r["raw_name"] for t, r in out if t == "party"} == {"City of Cape Coral"}
+        lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+        assert lots and all(u.startswith("12071-") and u == u.strip() for u in lots)
+        assert debt_kinds()[sid] == kind
+    # Rows the City hides, and ones with nothing owed, are never asked for.
+    for sid in (CAPE, CAPE_CODE):
+        where = str(yaml.safe_load((LIENS_DIR / f"{sid}.yaml").read_text())["where"])
+        assert "Hide IS NULL" in where and "payoff > 0" in where

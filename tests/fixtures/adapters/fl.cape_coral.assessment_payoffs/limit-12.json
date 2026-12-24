@@ -1,0 +1,114 @@
+{
+ "layer": "https://services1.arcgis.com/MZl3VrkZJOk1VhY4/arcgis/rest/services/OpenData_Table/FeatureServer/10",
+ "rows": [
+  {
+   "NAME": "North 1 West Irrigation",
+   "OBJECTID": 1,
+   "STRAP": "014423C3024250260   ",
+   "SVC": "DF",
+   "Site_Address": "2569 TEST ST",
+   "currentamt": 660,
+   "payoff": 5840.1
+  },
+  {
+   "NAME": "North 2 Irrigation",
+   "OBJECTID": 2,
+   "STRAP": "074423C3041710430   ",
+   "SVC": "DF",
+   "Site_Address": "4904 TEST ST",
+   "currentamt": 209,
+   "payoff": 1176.17
+  },
+  {
+   "NAME": "North 2 Water",
+   "OBJECTID": 3,
+   "STRAP": "114423C2025990170   ",
+   "SVC": "DF",
+   "Site_Address": "3574 TEST ST",
+   "currentamt": 435,
+   "payoff": 2704.06
+  },
+  {
+   "NAME": "North 1 West Irrigation",
+   "OBJECTID": 8,
+   "STRAP": "064424C1020790450   ",
+   "SVC": "DF",
+   "Site_Address": "3708 TEST ST",
+   "currentamt": 1320,
+   "payoff": 11680.2
+  },
+  {
+   "NAME": "N1 West Capital Facility Expansion Charge Sewer",
+   "OBJECTID": 9,
+   "STRAP": "064424C2020750240   ",
+   "SVC": "DF",
+   "Site_Address": "5449 TEST ST",
+   "currentamt": 383,
+   "payoff": 3286.81
+  },
+  {
+   "NAME": "N1 West Capital Facility Expansion Charge Sewer",
+   "OBJECTID": 11,
+   "STRAP": "314324C3021180450   ",
+   "SVC": "DF",
+   "Site_Address": "3656 TEST ST",
+   "currentamt": 383,
+   "payoff": 3286.81
+  },
+  {
+   "NAME": "N1 West Capital Facility Expansion Charge Sewer",
+   "OBJECTID": 12,
+   "STRAP": "314324C3021410330   ",
+   "SVC": "DF",
+   "Site_Address": "8782 TEST ST",
+   "currentamt": 383,
+   "payoff": 3286.81
+  },
+  {
+   "NAME": "SW67 Irrigation",
+   "OBJECTID": 20,
+   "STRAP": "224423C2044820470   ",
+   "SVC": "DF",
+   "Site_Address": "2639 TEST ST",
+   "currentamt": 154,
+   "payoff": 694.49
+  },
+  {
+   "NAME": "SW67 Irrigation",
+   "OBJECTID": 21,
+   "STRAP": "284423C4059180230   ",
+   "SVC": "DF",
+   "Site_Address": "8606 TEST ST",
+   "currentamt": 154,
+   "payoff": 694.49
+  },
+  {
+   "NAME": "N1 East Capital Facility Expansion Charge Water",
+   "OBJECTID": 28,
+   "STRAP": "324324C1022460010   ",
+   "SVC": "DF",
+   "Site_Address": "6548 TEST ST",
+   "currentamt": 126,
+   "payoff": 1098.13
+  },
+  {
+   "NAME": "North 1 West Wastewater",
+   "OBJECTID": 30,
+   "STRAP": "314324C3021170250   ",
+   "SVC": "DF",
+   "Site_Address": "2463 TEST ST",
+   "currentamt": 1490,
+   "payoff": 12926.69
+  },
+  {
+   "NAME": "North 2 Wastewater",
+   "OBJECTID": 35,
+   "STRAP": "124423C2023790180   ",
+   "SVC": "DF",
+   "Site_Address": "5660 TEST ST",
+   "currentamt": 745.18,
+   "payoff": 4709.63
+  }
+ ],
+ "where": "(SVC='DF' AND payoff > 0 AND Hide IS NULL)"
+}

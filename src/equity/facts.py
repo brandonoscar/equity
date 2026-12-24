@@ -98,6 +98,32 @@ def _listing_counts(context: dict[str, Any]) -> dict[str, dict[str, Any]]:
             for kind, v in sorted((context.get("listings") or {}).items())}  # fmt: skip
 
 
+def parcel_context_facts(con: duckdb.DuckDBPyConnection, uid: str, rec: dict[str, Any],
+                         keys: list[str], state: str) -> dict[str, Any]:  # fmt: skip
+    """One parcel record's context (a show_parcel record of `uid`), as the fact sheet and
+    `equity.lead_export export --index` give it: listings by kind (counts and dates, rows left
+    out), parcel facts, the deed chain's open holders with the tenancy the deed prints, and
+    the names in the state's rental registration name lists with one of these name keys (each
+    ref once, in key order; same_address when the list's address is an owner's or the
+    situs). A same-name match is a lead, never identity."""
+    addresses = _parcel_address_ids(con, uid)
+    rentals: dict[str, dict[str, Any]] = {}
+    for key in keys:
+        for m in rental_name_list_matches(con, key, state, addresses):
+            rentals.setdefault(m["ref"], m)
+    return {
+        # parcel context: rental registry, short-term rental and permit listings by kind
+        # (counts, dates, listings naming an owner's name key; rows left out)
+        "listings": _listing_counts(rec.get("context") or {}),
+        "parcel_facts": rec.get("parcel_facts"),
+        # who the deed chain vests the parcel in now, with the tenancy the deed prints
+        "chain_open_holders": (rec.get("chain") or {}).get("open", []),
+        # the debtor's name in a rental registration name list of the state (by name, and
+        # same_address when the list's address is an owner's or the situs)
+        "rental_name_list_matches": list(rentals.values()),
+    }
+
+
 def lead_row(con: duckdb.DuckDBPyConnection, lead_id: int) -> dict[str, Any] | None:
     hide = not_restricted_refs("debtor_refs")
     rows = _rows(con, f"SELECT * FROM leads WHERE lead_id = ?{hide}", [lead_id])  # noqa: S608
@@ -186,6 +212,9 @@ def fact_sheet(
                 "tax_year": rec["tax_year"], "appraised_total": rec["appraised_total"],
                 "assessed_value": rec["assessed_value"], "homestead": rec["homestead"],
                 "equity": eq,
+                # who the tax roll names as paying for a mortgage: not a recorded mortgage
+                **({"lender_listing": rec["lender_listing"]}
+                   if rec.get("lender_listing") else {}),
                 "tax_delinquency": rec["tax_delinquency"], "value_parts": rec["value_parts"],
                 "owner_types": rec["owner_types"],
                 # every value by basis, source and year, and the latest year's spread per basis
@@ -202,21 +231,19 @@ def fact_sheet(
                     if d["doc_type"] in DEBT_TYPES and not d["released"]],
                 # equity.bankruptcy_facts about the parcel: co_owner_in_bankruptcy (a lead)
                 "bankruptcy_facts": rec.get("bankruptcy_facts", []),
-                # parcel context: rental registry, short-term rental and permit listings by
-                # kind (counts, dates, listings naming an owner's name key; rows left out)
-                "listings": _listing_counts(rec.get("context") or {}),
-                "parcel_facts": rec.get("parcel_facts"),
-                # who the deed chain vests the parcel in now, with the tenancy the deed prints
-                "chain_open_holders": (rec.get("chain") or {}).get("open", []),
-                # the debtor's name in a rental registration name list of the state (by name,
-                # and same_address when the list's address is an owner's or the situs)
-                "rental_name_list_matches": rental_name_list_matches(
-                    con, lead["name_key"], lead["state"], _parcel_address_ids(con, uid)),
+                **parcel_context_facts(con, uid, rec, [lead["name_key"]], lead["state"]),
             })  # fmt: skip
             if eq is None:
                 gaps.append(f"{uid}: no recorder data in the index, senior mortgages unknown")
             elif eq.get("principal_unknown"):
                 gaps.append(f"{uid}: an open mortgage has no recorded amount")
+            named = [x for x in rec.get("lender_listing", [])
+                     if x["listing_kind"] in ("tax_service", "lender_name", "code")]  # fmt: skip
+            if named and not (eq or {}).get("open_mortgages"):
+                gaps.append(f"{uid}: the tax roll names a mortgage payer "
+                            f"({named[0].get('code_name') or named[0]['listed_as']}, "
+                            f"{named[0]['source_id']}) but no open "
+                            "mortgage is in the index")  # fmt: skip
             if rec["homestead"] is None:
                 gaps.append(f"{uid}: homestead status not in the source")
 

@@ -53,6 +53,20 @@ all is a yes. A plain amount field reads above 0 as yes and 0 as no; use
 `{positive: field}` when only some owner-occupants can get the exemption (Ohio's homestead
 exemption is for owners 65 or older, disabled owners and surviving spouses), so 0 stays unknown.
 
+Lender named on the roll (optional, one `parcel_lender_listing` row per parcel; rules in
+`config/lender_listings.yaml`, meaning in `docs/definitions.md`):
+
+```yaml
+lender_listing:
+  field: MORTGAGE_COMPANY      # the bank / lender / mortgage-company column
+  values: names                # names, or codes when the publisher prints unexplained codes
+  none_values: [NO LENDER]     # values with which the publisher says there is no lender
+  filler: "[0 -]+|NONE"        # regex: a value that is wholly this says nothing (no row)
+```
+
+It is never a recorded mortgage: no amount, date or borrower. A `names` column is pseudonymized
+in fixtures, because some rolls put the owner or another person there.
+
 Rules: free sources only. Record what the value fields mean in `value_basis` (source semantics,
 not legal conclusions). Owner-name and mailing-address fields are pseudonymized automatically
 in recorded fixtures.

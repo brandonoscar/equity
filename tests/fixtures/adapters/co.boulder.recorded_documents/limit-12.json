@@ -1,0 +1,126 @@
+{
+ "layer": "https://maps.bouldercounty.org/arcgis/rest/services/CamaView/PropSearch_SALES/MapServer/1",
+ "rows": [
+  {
+   "AccountNo": "M2000001",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "7P193092",
+   "DeedType": "TN",
+   "OBJECTID": 454120132,
+   "ParcelNo": "146318113001",
+   "SaleDate": 937224000000,
+   "SalePrice": 66000
+  },
+  {
+   "AccountNo": "M2000001",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "7P544958",
+   "DeedType": "NC",
+   "OBJECTID": 454120133,
+   "ParcelNo": "146318113001",
+   "SaleDate": 937224000000,
+   "SalePrice": 0
+  },
+  {
+   "AccountNo": "M2000001",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "3616937",
+   "DeedType": "VT",
+   "OBJECTID": 454120134,
+   "ParcelNo": "146318113001",
+   "SaleDate": 1506513600000,
+   "SalePrice": 95000
+  },
+  {
+   "AccountNo": "M2000002",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "7P197496",
+   "DeedType": "TN",
+   "OBJECTID": 454120135,
+   "ParcelNo": "146318113001",
+   "SaleDate": 939816000000,
+   "SalePrice": 50900
+  },
+  {
+   "AccountNo": "M2000002",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "3157017",
+   "DeedType": "VT",
+   "OBJECTID": 454120136,
+   "ParcelNo": "146318113001",
+   "SaleDate": 1263556800000,
+   "SalePrice": 30000
+  },
+  {
+   "AccountNo": "M2000002",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "4036621",
+   "DeedType": "VT",
+   "OBJECTID": 454120137,
+   "ParcelNo": "146318113001",
+   "SaleDate": 1707393600000,
+   "SalePrice": 0
+  },
+  {
+   "AccountNo": "M2000002",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "4112640",
+   "DeedType": "VT",
+   "OBJECTID": 454120138,
+   "ParcelNo": "146318113001",
+   "SaleDate": 1765281600000,
+   "SalePrice": null
+  },
+  {
+   "AccountNo": "M2000003",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "7P552081",
+   "DeedType": "TU",
+   "OBJECTID": 454120139,
+   "ParcelNo": "146321300001",
+   "SaleDate": 940852800000,
+   "SalePrice": 38500
+  },
+  {
+   "AccountNo": "M2000003",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "7P319597",
+   "DeedType": "ML",
+   "OBJECTID": 454120140,
+   "ParcelNo": "146321300001",
+   "SaleDate": 940852800000,
+   "SalePrice": null
+  },
+  {
+   "AccountNo": "M2000003",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "7P194672",
+   "DeedType": "TN",
+   "OBJECTID": 454120141,
+   "ParcelNo": "146321300001",
+   "SaleDate": 940939200000,
+   "SalePrice": 38500
+  },
+  {
+   "AccountNo": "M2000003",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "7P593838",
+   "DeedType": "TU",
+   "OBJECTID": 454120142,
+   "ParcelNo": "146321300001",
+   "SaleDate": 1071748800000,
+   "SalePrice": 18000
+  },
+  {
+   "AccountNo": "M2000003",
+   "AccountType": "MANUFACTURED HOME",
+   "DeedReceptionNo": "07P628229",
+   "DeedType": "TU",
+   "OBJECTID": 454120143,
+   "ParcelNo": "146321300001",
+   "SaleDate": 1103284800000,
+   "SalePrice": 18000
+  }
+ ],
+ "where": "(DeedReceptionNo IS NOT NULL AND DeedReceptionNo <> ' ')"
+}

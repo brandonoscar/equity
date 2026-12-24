@@ -100,7 +100,7 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
 | VA | Norfolk Property Assessment and Sales (daily; G/G, consideration, document number). Fairfax sales table has price and book/page but no names. | Sales | Norfolk; Fairfax | Yes (city) |
 | WA | King County Assessor data download, real property sales extract (unverified) | Sales: buyer, seller, price, excise number | King | Unverified |
 | WV | See `wv-state-federal.md`; no recorder bulk source | n/a | n/a | No |
-| WI | DOR RETR historical monthly files (5 years). The system moved to My Tax Account in Jan 2026; name fields unverified. | Transfers | Statewide | Likely yes (unverified) |
+| WI | DOR RETR historical monthly files (2021 on), loaded as `wi.revenue.retr`. | Transfers | Statewide | Yes: seller and buyer names |
 | WY | None found (ND) | n/a | n/a | No |
 
 ## Per-state notes
@@ -270,12 +270,12 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
 
 ### Wisconsin
 
-- **RETR historical data**.
-  - URL: https://revenue.wi.gov/Pages/ERETR/data-home.aspx
-  - Monthly downloads, 5 years. The system moved into My Tax Account on 2026-01-12; whether the
-    bulk download still exists without a login is **unverified**.
-  - The data dictionary shows grantor state and ZIP; grantor and grantee name columns are
-    unconfirmed.
+- **RETR historical data**: loaded as `wi.revenue.retr` (`src/equity/adapters/wi_retr.py`).
+  - URL: https://tap.revenue.wi.gov/RETRHistoric
+  - One XML file per month from January 2021 (71 offered on 2026-12-23), every county, in a guest
+    session with no login. Sellers, buyers, addresses, parcels, price, document type and
+    financing type. The tool's property search holds nothing older either (Pepin County: 27 returns
+    for January 2026, none for June 2018 or June to December 2020).
 
 ### Washington
 
@@ -395,7 +395,7 @@ Ranked by value for mortgage balances, then by coverage, then by effort.
 | 9 | Indiana SDF (STATS Indiana) | Statewide buyer/seller/price; loaded; no loan amount (Y/N flags only) | `www.stats.indiana.edu` (reachable 2026-12-15) |
 | 10 | Vermont weekly PTT | Statewide buyer/seller/price | `tax.vermont.gov` + the data host it links to (unverified) |
 | 11 | Broward daily index extract (if free) | Recorded mortgages, satisfactions, lis pendens, liens daily, like Hillsborough | `www.broward.org` |
-| 12 | Wake NC data file; King WA sales extract; WI RETR | County or state sales with names (each needs a field check) | `www.wake.gov`, `info.kingcounty.gov`, `revenue.wi.gov` |
+| 12 | Wake NC data file; King WA sales extract | County or state sales with names (each needs a field check) | `www.wake.gov`, `info.kingcounty.gov` |
 | 13 | HMDA LAR (for LTV priors only) | Typical loan-to-price by tract, year and lender | `ffiec.cfpb.gov`, `s3.amazonaws.com` (CFPB file host; unverified) |
 | 14 | Freddie Mac PMMS | Rate series for amortization | `www.freddiemac.com` |
 

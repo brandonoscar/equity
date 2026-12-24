@@ -1,0 +1,40 @@
+source_id: sd.lincoln.property_sales
+state: SD
+county_fips: "46083"
+# Lincoln County SD (south Sioux Falls) "LCDOESALESFULL" (the county GIS server's Pro29/FullSales
+# service, table 11; 100,659 rows on 2026-12-23): the assessor's sale list, one row per parcel a
+# sale conveys, 83,797 dated sales, nearly all from 1995 on, with the deed's book and page, sale
+# date, seller, buyer and price. A sale's rows never differ in names or price, so they are one
+# DEED with every parcel. The sale number (SEQUENCE) is 0 on 342 rows, so the book, page and date
+# are part of the key.
+# SALE_PRICE is 0 where none is stated (33,289 rows); it is the whole sale's, not each parcel's.
+# Names are cut at 30 characters by the county. 999 rows name the sheriff as seller (foreclosure
+# and tax sales); the table has no deed type, so they are DEED like the rest.
+# Rows with no date (38) or an impossible one (year 2198 to 7198, or a day such as February 31)
+# are not read: 68 rows in all.
+# Parcels: 29,570 of the 33,227 are on the current sd.lincoln.parcels roll (93% of rows); the
+# rest were split or retired.
+api: arcgis
+layer_url: https://gis.lincolncountysd.gov/arcgis/rest/services/Pro29/FullSales/MapServer/11
+where: SALE_DATE >= 19000101 AND SALE_DATE < 21000101
+order_by: [OBJECTID]
+select: [OBJECTID, SEQUENCE, PARCEL_ID, SALE_DATE, BOOK, PAGE, SELLERS_NAME, BUYERS_NAME,
+         SALE_PRICE]
+number_dates: [SALE_DATE]
+date_field: SALE_DATE
+single_partition: true
+uid: [SEQUENCE, BOOK, PAGE, SALE_DATE]
+doc_type: DEED
+doc_type_raw: sale
+consideration: SALE_PRICE
+parties:
+  - role: grantor
+    name: SELLERS_NAME
+  - role: grantee
+    name: BUYERS_NAME
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "46083"}   # = sd.lincoln.parcels Parcel_ID
+terms:
+  url: https://gis.lincolncountysd.gov/arcgis/rest/services/Pro29/FullSales/MapServer
+  summary: "Lincoln County SD public MapServer (Pro29/FullSales), no token, free, no login. copyrightText, accessInformation and licenseInfo empty; no use-constraint text found. gis.lincolncountysd.gov /robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  cost_model: free

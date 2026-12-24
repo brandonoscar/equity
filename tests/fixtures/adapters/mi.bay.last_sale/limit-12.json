@@ -1,0 +1,90 @@
+{
+ "layer": "https://services9.arcgis.com/VCZSohy9bsHzD6Fq/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "PARCELID": "160-027-106-013-00",
+   "lastSaleDa": null,
+   "lastSalePr": 0,
+   "liberpage": "2877/917"
+  },
+  {
+   "FID": 2,
+   "PARCELID": "160-021-404-013-00",
+   "lastSaleDa": 1541721600000,
+   "lastSalePr": 95000,
+   "liberpage": "201815606"
+  },
+  {
+   "FID": 3,
+   "PARCELID": "160-027-106-012-00",
+   "lastSaleDa": 1111190400000,
+   "lastSalePr": 10,
+   "liberpage": "2312/916"
+  },
+  {
+   "FID": 4,
+   "PARCELID": "160-033-456-004-00",
+   "lastSaleDa": 932083200000,
+   "lastSalePr": 78900,
+   "liberpage": "3255/642"
+  },
+  {
+   "FID": 5,
+   "PARCELID": "160-027-106-008-00",
+   "lastSaleDa": null,
+   "lastSalePr": 0,
+   "liberpage": "2799/750"
+  },
+  {
+   "FID": 6,
+   "PARCELID": "160-033-456-005-00",
+   "lastSaleDa": 805593600000,
+   "lastSalePr": 31900,
+   "liberpage": "2737/794"
+  },
+  {
+   "FID": 7,
+   "PARCELID": "160-027-106-007-00",
+   "lastSaleDa": 1303862400000,
+   "lastSalePr": 63000,
+   "liberpage": "3034/601"
+  },
+  {
+   "FID": 8,
+   "PARCELID": "160-033-456-006-00",
+   "lastSaleDa": 1119830400000,
+   "lastSalePr": 0,
+   "liberpage": "2345/154"
+  },
+  {
+   "FID": 9,
+   "PARCELID": "160-027-106-011-00",
+   "lastSaleDa": 725587200000,
+   "lastSalePr": 10000,
+   "liberpage": "1248/881"
+  },
+  {
+   "FID": 10,
+   "PARCELID": "160-028-232-005-00",
+   "lastSaleDa": 1104710400000,
+   "lastSalePr": 0,
+   "liberpage": "2291/789"
+  },
+  {
+   "FID": 11,
+   "PARCELID": "160-033-456-007-00",
+   "lastSaleDa": 1301270400000,
+   "lastSalePr": 68900,
+   "liberpage": "3141/138"
+  },
+  {
+   "FID": 12,
+   "PARCELID": "160-028-232-010-00",
+   "lastSaleDa": 1430352000000,
+   "lastSalePr": 56000,
+   "liberpage": "3087/691"
+  }
+ ],
+ "where": "1=1"
+}

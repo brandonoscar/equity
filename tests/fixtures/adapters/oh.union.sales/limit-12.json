@@ -1,0 +1,114 @@
+{
+ "layer": "https://www7.co.union.oh.us/unioncountyohio/rest/services/SaleInfo/MapServer/5",
+ "rows": [
+  {
+   "CAMANO": "0100010110000",
+   "OBJECTID": 5,
+   "ownerName": "TESTOWNER 904B4A INC",
+   "parcelClass": "400",
+   "saleDate": 581644800000,
+   "salePrice": 90000.0,
+   "typeOfSale": "UNK"
+  },
+  {
+   "CAMANO": "0100020010000",
+   "OBJECTID": 7,
+   "ownerName": "TESTOWNER C55399",
+   "parcelClass": "190",
+   "saleDate": 1637539200000,
+   "salePrice": 215000.0,
+   "typeOfSale": "FID"
+  },
+  {
+   "CAMANO": "0100020011000",
+   "OBJECTID": 22,
+   "ownerName": "TESTOWNER 0E9A51",
+   "parcelClass": "400",
+   "saleDate": 979862400000,
+   "salePrice": 68000.0,
+   "typeOfSale": "GWD"
+  },
+  {
+   "CAMANO": "0100020012000",
+   "OBJECTID": 25,
+   "ownerName": "TESTOWNER EDB1A4",
+   "parcelClass": "560",
+   "saleDate": 1610323200000,
+   "salePrice": 164000.0,
+   "typeOfSale": "SUR"
+  },
+  {
+   "CAMANO": "0100020021000",
+   "OBJECTID": 28,
+   "ownerName": "TESTOWNER 5D9291",
+   "parcelClass": "510",
+   "saleDate": 1544400000000,
+   "salePrice": 319000.0,
+   "typeOfSale": "GWD"
+  },
+  {
+   "CAMANO": "0100020021000",
+   "OBJECTID": 29,
+   "ownerName": "TESTOWNER 8CC4FF",
+   "parcelClass": "510",
+   "saleDate": 696643200000,
+   "salePrice": 7500.0,
+   "typeOfSale": "UNK"
+  },
+  {
+   "CAMANO": "0100020021000",
+   "OBJECTID": 30,
+   "ownerName": "TESTOWNER 5931AA",
+   "parcelClass": "510",
+   "saleDate": 1794787200000,
+   "salePrice": 528000.0,
+   "typeOfSale": "GWD"
+  },
+  {
+   "CAMANO": "0100020030000",
+   "OBJECTID": 31,
+   "ownerName": "TESTOWNER 86A204",
+   "parcelClass": "511",
+   "saleDate": 890092800000,
+   "salePrice": 126000.0,
+   "typeOfSale": "UNK"
+  },
+  {
+   "CAMANO": "0100020040000",
+   "OBJECTID": 32,
+   "ownerName": "TESTOWNER F8D1C5",
+   "parcelClass": "511",
+   "saleDate": 1122249600000,
+   "salePrice": 198000.0,
+   "typeOfSale": "GWD"
+  },
+  {
+   "CAMANO": "0100020040000",
+   "OBJECTID": 33,
+   "ownerName": "TESTOWNER 118D51",
+   "parcelClass": "511",
+   "saleDate": 1526860800000,
+   "salePrice": 250000.0,
+   "typeOfSale": "SUR"
+  },
+  {
+   "CAMANO": "0100020040000",
+   "OBJECTID": 34,
+   "ownerName": "TESTOWNER E81878",
+   "parcelClass": "511",
+   "saleDate": 909532800000,
+   "salePrice": 157000.0,
+   "typeOfSale": "UNK"
+  },
+  {
+   "CAMANO": "0200130021000",
+   "OBJECTID": 35,
+   "ownerName": "TESTOWNER 75F72B",
+   "parcelClass": "510",
+   "saleDate": 1609718400000,
+   "salePrice": 285000.0,
+   "typeOfSale": "GWD"
+  }
+ ],
+ "where": "1=1"
+}

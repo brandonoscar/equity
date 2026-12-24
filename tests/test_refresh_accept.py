@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -253,6 +254,29 @@ def test_one_failed_upload_does_not_leave_another_source_with_stale_parts(
         push(store, here, only=frozenset({SID, "aa.down"}), mirror=True)
     assert len(data(bucket)) == 80 and f"{SID}/instrument/00044.parquet" not in bucket.objects
     assert counts(machine(bucket, tmp_path, "after"))["instrument"] == 4000
+
+
+def test_a_source_still_waiting_is_stored_when_another_fails(
+    bucket: FakeBucket, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("equity.lake_sync.WORKERS", 1)
+    here = tmp_path / "both"
+    build(here / SID, 40, 100, "new", of=40)
+    build(here / "aa.down", 2, 100, "new", of=2)
+    build(here / "mm.slow", 2, 100, "new", of=2)  # keeps SID waiting while aa.down fails
+
+    def flaky(method: str, url: str, data: Body, headers: dict[str, str]) -> bytes:
+        if method == "POST" and "/object/lake/aa.down/" in url:
+            raise OSError("storage is down")
+        if method == "POST" and "/object/lake/mm.slow/" in url:
+            time.sleep(0.05)
+        return bucket(method, url, data, headers)
+
+    store = make_store(bucket)
+    store.transport = flaky
+    with pytest.raises(OSError, match="storage is down"):
+        push(store, here, only=frozenset({SID, "aa.down", "mm.slow"}), mirror=True)
+    assert sum(k.startswith(f"{SID}/") for k in data(bucket)) == 80
 
 
 def test_stale_parts_go_after_the_data_and_before_the_state(

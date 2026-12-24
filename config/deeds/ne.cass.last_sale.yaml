@@ -1,0 +1,26 @@
+source_id: ne.cass.last_sale
+state: NE
+county_fips: "31025"
+# Cass County NE (Plattsmouth) parcel layer: each parcel's latest sale with deed book and page
+# and price (15,783 of 20,484 parcels dated on 2026-12-23, 9,592 with a price).
+# ne.statewide.last_sale has the same sales only to 2026-02 and without the deed reference; this
+# layer is current (latest 2026-12-18). A sale in both is two instruments.
+api: arcgis
+layer_url: https://services3.arcgis.com/oIhWXTph9P1clNT3/arcgis/rest/services/Tax_Parcels_(Cass_County)/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PID, DeedBook, DeedPage, SaleDate, SaleAmount]
+date_field: SaleDate
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PID, SaleDate, DeedBook, DeedPage]
+doc_type: DEED
+doc_type_raw: Cass County NE latest sale
+consideration: SaleAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PID, county_fips: "31025", evidence: [DeedBook, DeedPage]}   # = ne.cass.parcels parcel_id
+terms:
+  url: https://services3.arcgis.com/oIhWXTph9P1clNT3/arcgis/rest/services/Tax_Parcels_(Cass_County)/FeatureServer
+  summary: "Cass County NE ArcGIS Online item 'Tax Parcels (Cass County, NE)' (owner CassNEGIS), public hosted feature service, free, no login, token or fee; no licenseInfo, accessInformation or description. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
