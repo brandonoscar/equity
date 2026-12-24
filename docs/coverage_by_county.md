@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1782). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1786). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -36,8 +36,8 @@ Cost model as the source rows state it: free (1782). Adapters never log in or pa
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 19 | 27 | 6 | parcels (7), sales (7), court (3), tax (5), other (5) | parcels (2), sales (1), tax (2), other (1) |
-| MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
-| MS | 82 | 5 | 6 | 1 | recorder (3), tax (3) | parcels (1) |
+| MO | 115 | 7 | 19 | 12 | parcels (6), court (1), tax (1), other (11) | other (12) |
+| MS | 82 | 6 | 7 | 1 | recorder (3), tax (4) | parcels (1) |
 | MT | 56 | 15 | 15 | 2 | recorder (2), tax (13) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 27 | 27 | 2 | tax (27) | parcels (1), other (1) |
@@ -50,10 +50,10 @@ Cost model as the source rows state it: free (1782). Adapters never log in or pa
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
-| PA | 67 | 20 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 20 | 66 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (10) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 5 | 6 | parcels (1), sales (1), tax (2), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 33 | 49 | 0 | parcels (13), recorder (3), sales (8), tax (24), other (1) | — |
-| SD | 66 | 7 | 7 | 1 | parcels (6), tax (1) | tax (1) |
+| SD | 66 | 8 | 8 | 1 | parcels (6), tax (2) | tax (1) |
 | TN | 95 | 23 | 34 | 2 | parcels (5), recorder (1), sales (4), tax (20), other (4) | parcels (2) |
 | TX | 254 | 49 | 91 | 23 | parcels (8), recorder (33), court (9), tax (16), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 7 | 4 | parcels (4), recorder (1), tax (2) | parcels (2), tax (1), other (1) |
@@ -796,6 +796,7 @@ Cost model as the source rows state it: free (1782). Adapters never log in or pa
 | Jackson County | 29095 | Other | `mo.kansas_city.permits_2020` | api | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kcmo.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Jefferson County | 29099 | Parcels / owners | `mo.jefferson.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Platte County | 29165 | Other | `mo.platte.excess_funds` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | St. Charles County | 29183 | Parcels / owners | `mo.st_charles.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Louis County | 29189 | Parcels / owners | `mo.st_louis_county.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | St. Louis County | 29189 | Court cases | `mo.st_louis_county.eviction_cases` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -812,6 +813,7 @@ Cost model as the source rows state it: free (1782). Adapters never log in or pa
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_2026` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Harrison County | 28047 | Tax | `ms.harrison.tax_sale_parcels` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Jackson County | 28059 | Tax | `ms.jackson.tax_sale` | bulk | free | every 720 h, listing |  |  |  |  |  |
+| Lauderdale County | 28075 | Tax | `ms.lauderdale.delinquent_garbage_fees` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Lowndes County | 28087 | Recorder index | `ms.lowndes.recorder_index` | api | free | by hand | not stated |  |  |  |  |
 
 ## MT
@@ -1379,6 +1381,7 @@ Cost model as the source rows state it: free (1782). Adapters never log in or pa
 | Bucks County | 42017 | Parcels / owners | `pa.bucks.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 42019 | Court cases | `pa.butler.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Carbon County | 42025 | Tax | `pa.carbon.judicial_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Carbon County | 42025 | Other | `pa.carbon.excess_funds` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Chester County | 42029 | Parcels / owners | `pa.chester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chester County | 42029 | Recorder index | `pa.chester.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Chester County | 42029 | Sales / transfers | `pa.chester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1507,6 +1510,7 @@ Cost model as the source rows state it: free (1782). Adapters never log in or pa
 | Miner County | 46097 | Parcels / owners | `sd.miner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Minnehaha County | 46099 | Parcels / owners | `sd.minnehaha.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pennington County | 46103 | Parcels / owners | `sd.pennington.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Perkins County | 46105 | Tax | `sd.perkins.delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 
 ## TN
 

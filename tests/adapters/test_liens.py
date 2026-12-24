@@ -671,6 +671,20 @@ def test_xlsx_source_reads_one_workbook(tmp_path: Path) -> None:
     assert (addr["state"], addr["zip5"]) == ("NJ", "07102")
 
 
+def test_header_names_name_a_column_the_sheet_leaves_blank(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://x.test/list.xlsx", portal=None, dataset=None,
+               parcel=None, county_fips="28", released_on=None, header_row=1,
+               header_names=["name", "house_no", "street", "due"], date_field="listed",
+               as_of={"field": "listed", "after": "as of"}, uid=["name", "street"], amount="due",
+               parties=[{"role": "debtor", "name": "name"}])  # fmt: skip
+    a = lien_adapter_for(load_lien_config(cfg))(_client({"list.xlsx": _xlsx([
+        ["as of 12/31/2023", "", "", ""], ["Name", "Address", "", "DUE"],
+        ["Bee Inc", "12", "Oak Rd", "40"]])}))  # fmt: skip
+    (row,) = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert row == {"name": "Bee Inc", "house_no": "12", "street": "Oak Rd", "due": "40",
+                   "listed": "2023-12-31"}  # fmt: skip
+
+
 def test_arcgis_source_windows_by_date(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="arcgis", layer_url="https://g.test/FeatureServer/0", portal=None,
                dataset=None, where="disposition LIKE 'Responsible%'", released_on=None,

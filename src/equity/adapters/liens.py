@@ -124,6 +124,9 @@ Config keys:
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
+  header_names        file apis: the columns' field names, in order, in place of the header row's
+                      own text (a merged 'Address' heading over a number and a street column
+                      leaves the second one nameless, and a nameless column is dropped)
   fill_down           file apis: fields printed only on the first row of a group (a sale date
                       over the sales held that day): an empty cell takes the value above it
   split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
@@ -1900,6 +1903,8 @@ class LienAdapter(Adapter):
                      else xlsx_table(content, int(cfg.get("sheet", 0))))  # fmt: skip
             banner = " ".join(c for r in table[:head] for c in r if c)
         table = table[head:]
+        if cfg.get("header_names") and table:
+            table = [[str(n) for n in cfg["header_names"]], *table[1:]]
         as_of = cfg.get("as_of")
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []

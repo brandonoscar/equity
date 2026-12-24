@@ -2353,6 +2353,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     "MS-JACKSON": {"debtors": ["ms.jackson.tax_sale"], "owners": ["ms.statewide.parcels"],
                    "courts": FEDERAL_COURTS},
+    "MS-LAUDERDALE": {"debtors": ["ms.lauderdale.delinquent_garbage_fees"],
+                      "owners": ["ms.statewide.parcels"], "courts": FEDERAL_COURTS},
     "TX-REAL": {"debtors": ["tx.real.delinquent_taxes"], "owners": ["tx.statewide.parcels"],
                 "courts": FEDERAL_COURTS},
     "TX-SABINE": {"debtors": ["tx.sabine.delinquent_taxes"],
@@ -2649,7 +2651,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.sumter.parcels"],
            "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
-    "SD": {"debtors": ["sd.dor.top_delinquent_business", "sd.meade.delinquent_taxes"],
+    "SD": {"debtors": ["sd.dor.top_delinquent_business", "sd.meade.delinquent_taxes",
+                       "sd.perkins.delinquent_taxes"],
            "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
                       "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
