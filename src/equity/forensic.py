@@ -327,6 +327,7 @@ def _owner_count_on(
 
 # instrument_refs types that renew, extend or re-record the document they point at.
 RENEWAL_REFS = ("extends", "re_records")
+SUBORDINATION_REFS = ("subordinates",)
 RELEASE_REFS = ("releases", "satisfies_judgment", "partial_release")
 
 
@@ -347,6 +348,11 @@ def _release_and_renewal(
       partial_releases  the partial releases pointing at it
       renewal_links     extends / re_records refs: the documents that renew or re-record it
                         (direction 'by') and the documents it renews or re-records ('of')
+      subordination_links  subordinates refs as recorded: the subordination documents that
+                        point at it (direction 'by': the document named is put behind another
+                        by that record) and, on a subordination document, the documents it
+                        names ('of'). Listed only: the stack's order is not changed, and what
+                        the subordination ranks it behind is in the record, not here
 
     With as_of, a partial release or a renewal recorded after the date, or with no recording
     date, is left out (AS_OF_RULE); release_status then reads by the as-of `released`.
@@ -360,7 +366,7 @@ def _release_and_renewal(
         FROM instrument_refs r
         LEFT JOIN instruments f ON f.source_id = r.source_id AND f.instrument_uid = r.from_uid
         LEFT JOIN instruments t ON t.source_id = r.source_id AND t.instrument_uid = r.to_uid
-        WHERE r.ref_type IN {_in((*RENEWAL_REFS, "partial_release"))}
+        WHERE r.ref_type IN {_in((*RENEWAL_REFS, *SUBORDINATION_REFS, "partial_release"))}
           AND (r.to_uid IN {_in(uids)} OR r.from_uid IN {_in(uids)})
         ORDER BY r.ref_type, r.from_uid, r.to_uid""", [])  # noqa: S608  # fmt: skip
     linking = {str(r[0]) for r in con.execute(f"""
@@ -382,6 +388,15 @@ def _release_and_renewal(
             + [{"direction": "of", "ref_type": r["ref_type"], "instrument_uid": r["to_uid"],
                 "recorded_on": r["to_on"]}
                for r in mine if r["ref_type"] in RENEWAL_REFS and r["from_uid"] == uid
+               and r["to_uid"]])  # fmt: skip
+        d["subordination_links"] = (
+            [{"direction": "by", "ref_type": r["ref_type"], "instrument_uid": r["from_uid"],
+              "recorded_on": r["from_on"]}
+             for r in mine if r["ref_type"] in SUBORDINATION_REFS and r["to_uid"] == uid
+             and r["from_uid"]]
+            + [{"direction": "of", "ref_type": r["ref_type"], "instrument_uid": r["to_uid"],
+                "recorded_on": r["to_on"]}
+               for r in mine if r["ref_type"] in SUBORDINATION_REFS and r["from_uid"] == uid
                and r["to_uid"]])  # fmt: skip
         if d["released"]:
             d["release_status"] = "released"
@@ -468,6 +483,47 @@ def _holder_of_record(d: dict[str, Any]) -> list[str]:
          "basis": "recorded"} for a in d.get("assignments") or []])  # fmt: skip
 
 
+def values_by_source(
+    con: duckdb.DuckDBPyConnection, uid: str, on: date | None = None
+) -> list[dict[str, Any]]:
+    """Each value source's latest value for the parcel, as the source gives it: one row per
+    source, its latest tax year (up to the date's year with `on`, from the current values or
+    the superseded ones, current first on a tie), appraised where it gives one, else assessed.
+    Never averaged across sources, never adjusted by an index or a ratio."""
+    hist, params = ("", [uid]) if on is None else ("""
+            UNION ALL
+            SELECT source_id, tax_year, appraised_total, assessed_value, 1
+            FROM value_history WHERE parcel_uid = ?""", [uid, uid])  # fmt: skip
+    year, by = ("", []) if on is None else ("AND tax_year <= ?", [on.year])
+    rows = _rows(con, f"""
+        SELECT source_id, tax_year, appraised_total, assessed_value FROM (
+            SELECT source_id, tax_year, appraised_total, assessed_value, 0 AS ord
+            FROM parcel_values WHERE parcel_uid = ?{hist})
+        WHERE coalesce(appraised_total, assessed_value) IS NOT NULL {year}
+        QUALIFY row_number() OVER (PARTITION BY source_id ORDER BY tax_year DESC, ord) = 1
+        ORDER BY source_id""", [*params, *by])  # noqa: S608  # fmt: skip
+    for r in rows:
+        appraised = r["appraised_total"] is not None
+        r["basis"] = "appraised" if appraised else "assessed"
+        r["value"] = r["appraised_total"] if appraised else r["assessed_value"]
+    return rows
+
+
+def equity_by_value(values: list[dict[str, Any]], docs: list[dict[str, Any]]
+                    ) -> list[dict[str, Any]]:  # fmt: skip
+    """Beside each source's value (values_by_source), that value less the principal the open
+    mortgages and deeds of trust of the stack state: gross equity by value source, one row per
+    source, never combined. Mortgages stating no principal are counted, not guessed, and then
+    the figure is an upper bound (`open_mortgages_without_amount` > 0)."""
+    m = _mortgages_open(docs)
+    known = m["principal_known"]
+    return [{"source_id": v["source_id"], "tax_year": v["tax_year"], "basis": v["basis"],
+             "value": v["value"], "open_mortgage_principal_known": known,
+             "open_mortgages_without_amount": m["without_amount"],
+             "value_less_open_mortgages": round(float(v["value"]) - known, 2)}
+            for v in values]  # fmt: skip
+
+
 def priority_stack(
     con: duckdb.DuckDBPyConnection,
     parcel: str,
@@ -482,7 +538,11 @@ def priority_stack(
     undated one is left out and counted); released only by a release recorded on or before
     it; assignments recorded by then; the value of the latest tax year up to the date's
     year; tax delinquency listings observed by then; owners by name on the date
-    (search.owners_as_of). Without it the output is today's, unchanged."""
+    (search.owners_as_of). Without it the output is today's, unchanged.
+
+    `values_by_source` gives each value source's latest value as given, and `equity_by_value`
+    each of them less the open mortgages' stated principal (gross, per source, never averaged);
+    `value` stays the single figure the positions use."""
     params: list[Any]
     if as_of is None:
         released = """
@@ -559,9 +619,12 @@ def priority_stack(
     else:
         n_owners, owners_basis = _owner_count_on(con, parcel, as_of)
     share = round(1 / n_owners, 6) if n_owners else None
+    by_source = values_by_source(con, parcel, as_of)
     out: dict[str, Any] = {
         "parcel_uid": parcel, "value": value[0] if value else None,
-        "value_tax_year": value[1] if value else None, "encumbrances": docs,
+        "value_tax_year": value[1] if value else None,
+        "values_by_source": by_source,
+        "equity_by_value": equity_by_value(by_source, docs), "encumbrances": docs,
         "tax_delinquencies": tax,
         "owners_of_record": n_owners, "owner_share": share,
         "owner_share_basis": "equal_split_assumed" if share is not None else None,
@@ -978,6 +1041,146 @@ def timeline(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any]:
                     "appear; check each ref"}  # fmt: skip
 
 
+# -- (5b) rights map as of a petition date ------------------------------------------------------
+
+STACK_KEEP = ("parcel_uid", "value", "value_tax_year", "value_basis", "value_source_id",
+              "values_by_source", "equity_by_value", "mortgages_open", "owners_of_record",
+              "owners_basis", "undated_left_out")  # fmt: skip
+DOC_KEEP = ("source_id", "instrument_uid", "doc_type", "recorded_on", "amount", "released",
+            "release_status", "parties", "subordination_links")  # fmt: skip
+NOT_A_SUIT = ("bk",)
+
+
+def rights_map(con: duckdb.DuckDBPyConnection, ref: str, petition: date) -> dict[str, Any]:
+    """The debtor's rights map as of a petition date, from the parts the index holds, each cut
+    to that date by AS_OF_RULE (valid time is the recording, filing or entry date; the index
+    keeps no history of when a row was loaded):
+
+      parcels        parcels the debtor's name held on the date: a snapshot owner observed by
+                     then and not superseded (search.owners_as_of) under one of the debtor's
+                     records, or the last deed recorded by then naming the name as grantee;
+                     each with its stack on the date (priority_stack with as_of, trimmed)
+      judgments      judgments entered on or before the date in cases naming the name
+      pending_suits  non-bankruptcy cases naming the name, filed by the date, with no judgment
+                     entered and no closing date on or before it
+      lis_pendens    LIS_PENDENS documents recorded by the date naming the name or on a parcel
+                     above, with no release recorded by then
+      forced_sales   sale rows on those parcels, each marked before or on/after the date (a
+                     sale row's status is the latest list's, not the status on the date)
+      businesses     the entity ring's businesses formed on or before the date (roles as the
+                     registry prints them now)
+      events         the timeline's dated events on or before the date
+
+    Everything is gathered by exact name in the state, as the timeline: a namesake's records
+    can appear, so each ref is to be read."""
+    p = _party(con, ref)
+    if p is None:
+        return {"error": f"no party {ref}"}
+    key, state = p["name_key"], p["state"]
+    records = _same_name(con, key, state)
+    ids, mine = {pid for _s, pid in records}, {f"{s}:{pid}" for s, pid in records}
+    cand = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT parcel_uid FROM owners WHERE party_id IN {_in(ids)}"  # noqa: S608
+    ).fetchall()} if ids else set()  # fmt: skip
+    hist = {str(r[0]) for r in con.execute(
+        f"SELECT DISTINCT parcel_uid FROM owner_history WHERE party_id IN {_in(ids)}"  # noqa: S608
+    ).fetchall()} if ids else set()  # fmt: skip
+    deeded = {str(r[0]) for r in con.execute(f"""
+        SELECT DISTINCT x.parcel_uid FROM instrument_parties ip
+        JOIN instruments i USING (source_id, instrument_uid)
+        JOIN instrument_parcels x USING (source_id, instrument_uid)
+        WHERE ip.party_id IN {_in(ids)} AND ip.role = 'grantee' AND i.doc_type = 'DEED'
+          AND i.recorded_on <= ?""", [petition]).fetchall()} if ids else set()  # noqa: S608  # fmt: skip
+    from equity.search import owners_as_of
+
+    every = cand | hist | deeded
+    held = owners_as_of(con, every, petition) if every else {}
+    gkeys = {str(g): str(k) for g, k in con.execute(
+        "SELECT g, name_key(g) FROM (SELECT unnest(?::VARCHAR[]) AS g)",
+        [sorted({g for h in held.values() for g in (h.get("last_deed") or {}).get("grantees")
+                 or []})]).fetchall()}  # fmt: skip
+    parcels = []
+    for uid in sorted(held):
+        h = held[uid]
+        basis = []
+        if any(o["ref"] in mine for o in h.get("snapshot_owners", [])):
+            basis.append("snapshot_owner")
+        if any(gkeys.get(g) == key for g in (h.get("last_deed") or {}).get("grantees") or []):
+            basis.append("last_deed_grantee")
+        if not basis:
+            continue
+        s = priority_stack(con, uid, None, petition)
+        parcels.append({"basis": basis, "owners_on_date": h,
+                        **{k: s.get(k) for k in STACK_KEEP},
+                        "tax_delinquencies_listed": len(s["tax_delinquencies"]),
+                        "encumbrances": [{k: d.get(k) for k in DOC_KEEP}
+                                         for d in s["encumbrances"]]})  # fmt: skip
+    uids = [str(x["parcel_uid"]) for x in parcels]
+    cases = _rows(con, f"""
+        SELECT cp.source_id || ':' || cp.case_uid AS ref, cp.source_id || ':' || cp.party_id
+               AS record, cp.role, c.case_number, c.case_type, c.filed_on, c.closed_on,
+               c.status, j.entered_on, j.principal
+        FROM case_parties cp JOIN cases c USING (source_id, case_uid)
+        LEFT JOIN judgments j USING (source_id, case_uid)
+        WHERE cp.party_id IN {_in(ids)} AND c.filed_on <= ?
+        ORDER BY c.filed_on, ref""", [petition]) if ids else []  # noqa: S608  # fmt: skip
+    cases = [c for c in cases if c["record"] in mine]
+    judgments = [c for c in cases if c["entered_on"] is not None and c["entered_on"] <= petition]
+    pending = [c for c in cases if c["case_type"] not in NOT_A_SUIT
+               and not (c["entered_on"] is not None and c["entered_on"] <= petition)
+               and not (c["closed_on"] is not None and c["closed_on"] <= petition)]  # fmt: skip
+    lp = _rows(con, f"""
+        SELECT DISTINCT i.source_id, i.instrument_uid, i.recorded_on, i.amount,
+               (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid)
+                  FROM instrument_parcels x WHERE x.source_id = i.source_id
+                   AND x.instrument_uid = i.instrument_uid) AS parcels,
+               (SELECT list(DISTINCT ip.source_id || ':' || ip.party_id)
+                  FROM instrument_parties ip WHERE ip.source_id = i.source_id
+                   AND ip.instrument_uid = i.instrument_uid) AS party_refs
+        FROM instruments i
+        WHERE i.doc_type = 'LIS_PENDENS' AND i.recorded_on <= ? AND (
+              EXISTS (SELECT 1 FROM instrument_parcels x WHERE x.source_id = i.source_id
+                      AND x.instrument_uid = i.instrument_uid AND x.parcel_uid IN {_in(uids)})
+              OR EXISTS (SELECT 1 FROM instrument_parties ip WHERE ip.source_id = i.source_id
+                         AND ip.instrument_uid = i.instrument_uid
+                         AND ip.party_id IN {_in(ids)}))
+          AND NOT EXISTS (SELECT 1 FROM instrument_refs r JOIN instruments ri
+                            ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
+                          WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
+                            AND r.ref_type IN ('releases', 'satisfies_judgment')
+                            AND ri.recorded_on <= ?)
+        ORDER BY i.recorded_on, i.instrument_uid""", [petition, petition])  # noqa: S608  # fmt: skip
+    lis = [{**{k: v for k, v in r.items() if k != "party_refs"},
+            "names_debtor": any(x in mine for x in r["party_refs"] or [])}
+           for r in lp if (uids and set(r["parcels"] or []) & set(uids))
+           or any(x in mine for x in r["party_refs"] or [])]  # fmt: skip
+    sales = _rows(con, f"""
+        SELECT source_id, sale_uid, sale_type, parcel_uid, status, scheduled_on, held_on,
+               opening_bid, winning_bid, surplus_amount
+        FROM forced_sales WHERE parcel_uid IN {_in(uids)}
+        ORDER BY coalesce(held_on, scheduled_on) NULLS LAST, sale_uid""", []) if uids else []  # noqa: S608  # fmt: skip
+    for r in sales:
+        on = r["held_on"] or r["scheduled_on"]
+        r["relative_to_petition"] = (None if on is None else
+                                     "before" if on < petition else "on_or_after")  # fmt: skip
+    firms = [f for f in entity_ring(con, ref)["businesses"]
+             if f.get("formed_on") is not None and f["formed_on"] <= petition]  # fmt: skip
+    events = [e for e in timeline(con, ref)["events"]
+              if e["on"] is not None and e["on"] <= petition]  # fmt: skip
+    return {
+        "debtor": ref, "name": p["raw_name"], "state": state, "as_of_petition":
+        petition.isoformat(), "records_under_name": len(records), "parcels": parcels,
+        "judgments": judgments, "pending_suits": pending, "lis_pendens": lis,
+        "forced_sales": sales,
+        "businesses": [{k: f.get(k) for k in ("business", "name", "debtor_role", "formed_on")}
+                       for f in firms],
+        "events": events, "as_of_rule": AS_OF_RULE,
+        "note": "gathered by exact name in the state: a namesake's records can appear; check "
+                "each ref. A part the index does not date (a sale row's status, a registry "
+                "role) is shown as loaded, not as of the date",
+    }  # fmt: skip
+
+
 # -- (6) household and cross-state -------------------------------------------------------------
 
 
@@ -1084,12 +1287,18 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     g.add_argument("--timeline", metavar="REF")
     g.add_argument("--household", metavar="REF")
     g.add_argument("--portfolios", metavar="STATE")
+    g.add_argument("--rights-map", metavar="REF",
+                   help="the debtor's rights map as of --as-of-petition")  # fmt: skip
     ap.add_argument("--lien", help="with --stack: the lien's instrument_uid")
     ap.add_argument("--csv", type=Path, help="with --stack: also write the positions as CSV")
     ap.add_argument("--as-of", type=date.fromisoformat,
                     help="with --stack: the stack on this date (YYYY-MM-DD)")  # fmt: skip
+    ap.add_argument("--as-of-petition", type=date.fromisoformat,
+                    help="with --rights-map: the petition date (YYYY-MM-DD)")  # fmt: skip
     ap.add_argument("--min-leads", type=int, default=3)
     args = ap.parse_args(argv)
+    if args.rights_map and not args.as_of_petition:
+        ap.error("--rights-map needs --as-of-petition")
     con = connect(args.db, read_only=True)
     out: Any
     if args.stack:
@@ -1104,6 +1313,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         out = timeline(con, args.timeline)
     elif args.household:
         out = household(con, args.household)
+    elif args.rights_map:
+        out = rights_map(con, args.rights_map, args.as_of_petition)
     else:
         out = creditor_portfolios(con, args.portfolios, args.min_leads)
     print(json.dumps(out, indent=1, default=str))

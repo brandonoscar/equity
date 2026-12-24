@@ -1,0 +1,456 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 23,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B57C8B"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 0,
+     "values": []
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:51 PM"
+     ]
+    }
+   },
+   "desc": "GROUND WATER HAZARD",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-GWH1045",
+   "number": "2025-GWH1045",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1045"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER A45B9F",
+      "TESTOWNER 60B311",
+      "TESTOWNER 412685"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 292DB9"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:39 PM"
+     ]
+    }
+   },
+   "desc": "SURVEYS",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1047",
+   "number": "2025-1047",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 59A P: 21"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AAEE53"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 292DB9"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:38 PM"
+     ]
+    }
+   },
+   "desc": "SURVEY CORNER CERTIFICATE",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1046",
+   "number": "2025-1046",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 15B P: C-23"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 6FE6E2",
+      "TESTOWNER AA3375",
+      "TESTOWNER 327909",
+      "TESTOWNER A8AF8E"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0D52E2"
+     ]
+    },
+    "Legal": {
+     "count": 5,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:51 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1045",
+   "number": "2025-1045",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1045"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C55F1E"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DC8487",
+      "TESTOWNER D85DA7"
+     ]
+    },
+    "Legal": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:51 PM"
+     ]
+    }
+   },
+   "desc": "COURT OFFICER DEED",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1044",
+   "number": "2025-1044",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1044"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 97EEB6"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D70CB6",
+      "TESTOWNER 4C13EE"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:50 PM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1043",
+   "number": "2025-1043",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1043"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1E9540",
+      "TESTOWNER 0A3A6C"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 24F7B0"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:02 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF MORTGAGE",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1042",
+   "number": "2025-1042",
+   "related": [
+    {
+     "book_page": "B: 2017 P: 2007",
+     "desc": "MORTGAGE",
+     "number": "2017-2007",
+     "recorded": "08/16/2017"
+    }
+   ],
+   "stamp": null,
+   "volref": "B: 2025 P: 1042"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 21E7A7"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E84B2A"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:45 AM"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1040",
+   "number": "2025-1040",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1040"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 690254"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 6,
+     "values": [
+      "TESTOWNER 076BB3",
+      "TESTOWNER 2F8E01",
+      "TESTOWNER 151D4D",
+      "TESTOWNER D88E3C",
+      "TESTOWNER FBEF4F"
+     ]
+    },
+    "Legal": {
+     "count": 3,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1035",
+   "number": "2025-1035",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1035"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 9,
+     "values": [
+      "TESTOWNER 5CAC17",
+      "TESTOWNER 2F3378",
+      "TESTOWNER 4DAB65",
+      "TESTOWNER CA73F4",
+      "TESTOWNER E8137C"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6F70F7"
+     ]
+    },
+    "Legal": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:33 AM"
+     ]
+    }
+   },
+   "desc": "OTHER DEED",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1029",
+   "number": "2025-1029",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1029"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0574CA"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 290E33 LLC",
+      "TESTOWNER 7ADDC7",
+      "TESTOWNER 652772"
+     ]
+    },
+    "Legal": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:30 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNS MORTGAGE",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1028",
+   "number": "2025-1028",
+   "related": [
+    {
+     "book_page": "B: 2009 P: 744",
+     "desc": "MORTGAGE",
+     "number": "2009-744",
+     "recorded": "03/30/2009"
+    }
+   ],
+   "stamp": null,
+   "volref": "B: 2025 P: 1028"
+  },
+  {
+   "cols": {
+    "Grantee/Party 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 1DB0D2 CORP",
+      "TESTOWNER 05DAA4 LLC"
+     ]
+    },
+    "Grantor/Party 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 290E33 LLC"
+     ]
+    },
+    "Legal": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:30 AM"
+     ]
+    }
+   },
+   "desc": "POWER OF ATTORNEY",
+   "docid": "DOCCRC_ID-40_YR-2025_DT-602_PR-_DN-1027",
+   "number": "2025-1027",
+   "related": null,
+   "stamp": null,
+   "volref": "B: 2025 P: 1027"
+  }
+ ],
+ "search_id": "DOCSEARCH565S6",
+ "total": 23
+}

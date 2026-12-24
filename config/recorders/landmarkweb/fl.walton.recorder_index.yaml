@@ -1,0 +1,84 @@
+# Walton County (FL) Clerk of Court and Comptroller, LandmarkWeb Official Records search
+# (orsearch.clerkofcourts.co.walton.fl.us, LandmarkWeb 1.5.93.0, the app at the host's root).
+# Read by src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-22: the 2026-12-01 record-date search returned 244 documents (up to
+# 2000 offered); 2026-11-17..19 returned the descriptions below. No reCAPTCHA on the pages;
+# the host's robots.txt answers 404 (the clerk's main site, waltonclerkfl.gov, has its own
+# robots.txt, which does not govern this host). A "Log On" link offers an optional account;
+# it is never used.
+#
+# The grid's Doc Type column holds the description. Only descriptions seen on 2026-11-17..19
+# and 2026-12-01 are mapped; any other loads as OTHER with the description in doc_type_raw
+# (and an unknown_doc_code data_issue).
+#
+# Directions, read from the 2026-11-18 rows: LIEN direct = the lienor (the Florida Department
+# of Revenue; or the State of Florida and the Clerk), reverse = the debtor; CERTIFIED COPY OF A
+# COURT JUDGMENT direct = the judgment creditor (12 of 12 direct names are firms), reverse =
+# the debtor; JUDGMENT is mostly person v. person. Deeds, mortgages, satisfactions and
+# assignments follow Pioneer's layout as in Martin County.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT and CERTIFIED COPY OF A COURT JUDGMENT are JUDGMENT_LIEN (a recorded certified
+#    copy is a lien on real property in the county only if it meets Fla. Stat. 55.10; not
+#    checked here).
+#  - LIEN is STATUTORY_LIEN: it holds Department of Revenue state tax liens (legal "STATE TAX
+#    LIEN") and the Clerk's certificates of costs imposed (dropped, below).
+#  - exclude: vital records, family-law court papers, marriage and military records are not
+#    loaded at all. exclude_legal drops the Clerk's court-cost liens ("CERTIFICATE OF COSTS
+#    IMPOSED": fines and costs of criminal and traffic cases, 17 of 21 LIEN rows on
+#    2026-11-18) and certified copies of fines-and-costs judgments ("CERT COPY: JUDGMENT FINES &
+#    COSTS"), as Martin drops JUDGMENT - COSTS/FINES (data minimization).
+source_id: fl.walton.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-22 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "12131"
+base_url: https://orsearch.clerkofcourts.co.walton.fl.us
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+record_count: 2000
+page_size: 500
+parcel_pattern: null
+exclude: [DEATH CERTIFICATE, CERTIFICATE OF DEATH, FAM - FAMILY LAW COURT PAPER, MARRIAGE RECORD,
+          MARRIAGE BOOK HISTORICAL, MARRIAGE LICENSE, MARRIAGE LICENSE OUT OF STATE,
+          MARRIAGE LICENSE WITH COURSE, MARRIAGE LICENSE WITH COURSE (CT),
+          MARRIAGE LICENSE WITHOUT COURSE, MARRIAGE LICENSE WITHOUT COURSE (CT),
+          REMOTE ML WITH COURSE, REMOTE ML WITHOUT COURSE, MILITARY DISCHARGE/SEPARATION,
+          JUDGMENT - CRIMINAL, JUDGMENT - COSTS/FINES]
+exclude_legal: '^(?:Legal\s+)?(?:CERTIFICATE OF COSTS|CERT\.? COPY:\s*JUDGMENT FINES)'
+doc_types:
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  CERTIFIED COPY OF A COURT JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor,
+                                       reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  SATISFACTION: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  PARTIAL RELEASE: {doc_type: PARTIAL_RELEASE, direct: creditor, reverse: debtor}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  MODIFICATION: {doc_type: MODIFICATION, direct: other, reverse: other, ref: modifies}
+  FINANCING STATEMENT/UCC: {doc_type: FIXTURE_FILING, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  EASEMENT: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
+  RESTRICTIONS: {doc_type: RESTRICTIVE_COVENANT, direct: other, reverse: other}
+  TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF COMMENCEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE: {doc_type: OTHER, direct: other, reverse: other}
+  PROBATE DOCUMENTS: {doc_type: OTHER, direct: other, reverse: other}
+  AGREEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  CERTIFICATE: {doc_type: OTHER, direct: other, reverse: other}
+  GOVERNMENT-RELATED: {doc_type: OTHER, direct: other, reverse: other}
+  BOND: {doc_type: OTHER, direct: other, reverse: other}
+  PLAT: {doc_type: OTHER, direct: other, reverse: other}
+  PLAT RELATED: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://orsearch.clerkofcourts.co.walton.fl.us/
+  summary: "Walton County Clerk LandmarkWeb Official Records search, no login (an optional account is never used), no fee, no CAPTCHA. Disclaimer, read 2026-12-22 (accepted by the site's Accept button, a POST to Search/SetDisclaimer): '... this index is not official and the Walton County Clerk's Office will not be responsible for any inaccuracies ... Users should remember that the index is merely a guide to the information contained within the records referenced ... Any person or entity using this information hereby releases the Clerk and its officers, agents and employees from any and all claims arising from the use of this site ... The Clerk maintains all immunities provided by law including ... Section 768.28, Florida Statutes. ... Unauthorized attempts to upload information or change information on this web site is prohibited. I agree to and understand the above.' Nothing forbids automated access, data mining or bulk download. Access to public records is governed by Fla. Stat. ch. 119. orsearch.clerkofcourts.co.walton.fl.us/robots.txt: HTTP 404, no rules (read 2026-12-22). One request every 3 seconds."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

@@ -78,6 +78,17 @@ listing_kinds:
     - wa.pierce.permits
     - wa.seattle.building_permits
 
+# Name lists of rental registrations (config/person_lists, kind sos): they carry the owner's
+# name and mailing address but no parcel in the index, so they are matched by name, never
+# placed on a parcel. A debtor-owner name in one of these lists is a same-name fact (with
+# same_address when the list's address is the owner's mailing or the parcel's situs address);
+# it does not say which parcel is let.
+rental_name_lists:
+  - in.bloomington.rental_permits
+  - mn.minneapolis.rental_licenses
+  - oh.cleveland.rental_registrations
+  - wa.seattle.rental_registration
+
 # Listings shown per parcel and kind, newest first (the counts and sums cover all of them).
 max_listed: 50
 

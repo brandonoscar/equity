@@ -139,6 +139,12 @@ class Entity:
     # Permits, rental registrations and short-term rental licences naming a party with this
     # name key (equity.parcel_context.same_name_listings): leads, never identity.
     listings_same_name: list[dict[str, Any]] = field(default_factory=list)
+    # Organizations the IRS Exempt Organizations Business Master File lists (EXEMPT_ORG_SOURCES)
+    # under this name key (two or more words): EIN, name and exemption status as the file
+    # prints them (the index keeps no ruling date). A same-name lead that the obligor may be a
+    # recognized tax-exempt organization, never identity; what that means for enforcement is
+    # the buyer's call.
+    exempt_org_same_name: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -787,6 +793,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         ORDER BY n.source_id, n.party_id LIMIT 50
     """, [n["name_key"], source_id, party_id])  # noqa: S608  # fmt: skip
     e.held_as_creditor = held_as_creditor(con, n["name_key"])
+    e.exempt_org_same_name = exempt_org_same_name(con, n["name_key"])
     from equity.parcel_context import same_name_listings
 
     e.listings_same_name = same_name_listings(con, n["name_key"])
@@ -943,15 +950,37 @@ def add_case_links(con: duckdb.DuckDBPyConnection,
 
 
 CREDITOR_SIDE = ("creditor", "lender", "assignee", "plaintiff")
+# Sources listing IRS-recognized tax-exempt organizations (equity.adapters.federal.irs_eo).
+EXEMPT_ORG_SOURCES = ("us.irs.eo_bmf",)
+
+
+def exempt_org_same_name(con: duckdb.DuckDBPyConnection, key: str) -> list[dict[str, Any]]:
+    """Businesses of EXEMPT_ORG_SOURCES with this name key (two or more words, else none):
+    a same-name lead, as the Entity field says."""
+    if not key or len(key.split()) < 2:
+        return []
+    return _rows(con, f"""
+        SELECT source_id || ':' || sos_id AS ref, sos_id, name, status
+        FROM businesses WHERE name_key = ? AND source_id IN {_in(EXEMPT_ORG_SOURCES)}
+        ORDER BY sos_id LIMIT 20""", [key])  # noqa: S608  # fmt: skip
+
+
+# The vendor on a recorded land contract (role grantor) is owed the contract price: seller
+# financing, a receivable the vendor holds.
+VENDOR_ROLES = ("grantor",)
+LAND_CONTRACT_TYPES = ("LAND_CONTRACT",)
 
 
 def held_as_creditor(con: duckdb.DuckDBPyConnection, key: str) -> list[dict[str, Any]]:
     """Documents and cases where a party with this name key is the one owed (CREDITOR_SIDE
-    roles): debts the debtor may hold. A key of one word names no one and returns nothing;
-    every row is a same-name lead until the record is read."""
+    roles, and the vendor, role grantor, on a LAND_CONTRACT): debts the debtor may hold. A
+    key of one word names no one and returns nothing; every row is a same-name lead until
+    the record is read."""
     if not key or len(key.split()) < 2:
         return []
     roles = ", ".join(f"'{r}'" for r in CREDITOR_SIDE)
+    vendor = ", ".join(f"'{r}'" for r in VENDOR_ROLES)
+    contracts = ", ".join(f"'{t}'" for t in LAND_CONTRACT_TYPES)
     return _rows(con, f"""
         WITH n AS (SELECT source_id, party_id FROM names WHERE name_key = ?
                    {not_restricted("source_id")})
@@ -962,6 +991,7 @@ def held_as_creditor(con: duckdb.DuckDBPyConnection, key: str) -> list[dict[str,
         FROM n JOIN instrument_parties ip USING (source_id, party_id)
         JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.role IN ({roles})
+           OR (ip.role IN ({vendor}) AND i.doc_type IN ({contracts}))
         UNION ALL
         SELECT 'case', cp.source_id || ':' || cp.party_id, cp.role, c.case_uid, c.case_type,
                c.filed_on, j.principal
@@ -1387,8 +1417,11 @@ def network(
     """Walk the catalog's links outward from one party, breadth first, up to `hops` steps.
 
     Edges: owns (party-parcel), party_to (party-document), in_case (party-case),
-    role (party-business), recorded_against (document-parcel), same_address (parties with
-    one address_id) and same_name (parties in other sources with the same name_key).
+    role (party-business), recorded_against (document-parcel), co_owner (another owner of
+    record of a parcel the party owns), co_grantee (another grantee on a DEED the party is a
+    grantee of), same_address (parties with one address_id) and same_name (parties in other
+    sources with the same name_key). co_owner and co_grantee are what the records print
+    (shared title), not a relationship.
     same_name and same_address are name- or address-only: leads to check, not established
     identity. Creditors, lenders, plaintiffs, trustees and assignees are shown but not walked
     through, and names held by more than MAX_SAME_NAME records are not followed."""
@@ -1424,11 +1457,17 @@ def network(
             nodes.setdefault(n, {"kind": "parcel", "label": r["parcel_uid"]})
             edges.add((pnode[(r["source_id"], r["party_id"])], n, "owns"))
         uids = {r["parcel_uid"] for r in own}
+        held = {(r["source_id"], r["party_id"], r["parcel_uid"]) for r in own}
         for r in _rows(con, "SELECT source_id, party_id, parcel_uid FROM owners "  # noqa: S608
                             f"WHERE parcel_uid IN {_in(uids)}", []) if uids else []:  # fmt: skip
             nxt.add((r["source_id"], r["party_id"]))
-            edges.add((f"party:{r['source_id']}:{r['party_id']}", f"parcel:{r['parcel_uid']}",
-                       "owns"))  # fmt: skip
+            owner_node = f"party:{r['source_id']}:{r['party_id']}"
+            edges.add((owner_node, f"parcel:{r['parcel_uid']}", "owns"))
+            # co_owner: another owner of record of a parcel this party owns (a party-party
+            # edge beside the two owns edges; the same record's own row is not one)
+            for s_, p_, u_ in held:
+                if u_ == r["parcel_uid"] and (s_, p_) != (r["source_id"], r["party_id"]):
+                    edges.add((pnode[(s_, p_)], owner_node, "co_owner"))
         # documents and cases, and their other parties
         for table, key, kind, label in (
             ("instrument_parties", "instrument_uid", "party_to", "doc"),
@@ -1444,13 +1483,23 @@ def network(
                 edges.add((pnode[(r["source_id"], r["party_id"])], n, f"{kind}:{r['role']}"))
             ks = {r["k"] for r in mine}
             by_key = _doc_table(con) if table == "instrument_parties" else table
+            # co_grantee: on a DEED, another grantee beside a grantee this party is
+            deeds = {str(x[0]) for x in con.execute(
+                f"SELECT DISTINCT instrument_uid FROM instruments WHERE instrument_uid IN "  # noqa: S608
+                f"{_in({r['k'] for r in mine if r['role'] == 'grantee'})} AND doc_type = 'DEED'"
+            ).fetchall()} if table == "instrument_parties" else set()  # fmt: skip
+            grantee = {(r["source_id"], r["k"]): pnode[(r["source_id"], r["party_id"])]
+                       for r in mine if r["role"] == "grantee" and r["k"] in deeds}  # fmt: skip
             for r in _rows(con, f"SELECT source_id, party_id, {key} AS k, role FROM {by_key} "  # noqa: S608
                                 f"WHERE {key} IN {_in(ks)}", []) if ks else []:  # fmt: skip
                 if r["role"] not in HUB_ROLES:  # a county treasurer is on every lien
                     nxt.add((r["source_id"], r["party_id"]))
-                edges.add((f"party:{r['source_id']}:{r['party_id']}",
-                           f"{label}:{r['source_id']}:{r['k']}",
+                me_node = f"party:{r['source_id']}:{r['party_id']}"
+                edges.add((me_node, f"{label}:{r['source_id']}:{r['k']}",
                            f"{kind}:{r['role']}"))  # fmt: skip
+                g = grantee.get((r["source_id"], r["k"]))
+                if r["role"] == "grantee" and g is not None and g != me_node:
+                    edges.add((g, me_node, "co_grantee"))
         # documents recorded against a parcel
         docs = {n.split(":", 2)[2] for n in nodes if n.startswith("doc:")}
         q = "SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels "

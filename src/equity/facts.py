@@ -11,11 +11,15 @@ source and year, with the latest year's spread), equity, homestead, tax delinque
 trust facts its owners' names print and deeds after the debt, the debtor's cases (judgment
 terms, bankruptcy), the stored bankruptcy facts (equity.bankruptcy_facts), debts owed to the
 debtor (`held_as_creditor`: documents and cases where a party under the debtor record's name
-key is creditor, lender, assignee or plaintiff, as `--show` lists them; a same-name lead
-until the record is read, each cited by the party's ref and the record's uid), the state's
-judgment-lien law (confirmed: config/sol.yaml; proposed and unverified:
-config/sol_proposed.yaml, labelled so), the scoring factors named as in config/scoring.yaml,
-and `gaps`: what is unknown, so no reader mistakes a gap for a zero.
+key is creditor, lender, assignee or plaintiff, or the vendor on a land contract, as `--show`
+lists them; a same-name lead until the record is read, each cited by the party's ref and the
+record's uid), the state's judgment-lien law (confirmed: config/sol.yaml; proposed and
+unverified: config/sol_proposed.yaml, labelled so), the scoring factors named as in
+config/scoring.yaml, IRS-listed exempt organizations of the debtor's name
+(`exempt_org_same_name`, a lead), each parcel's context (listings by kind, parcel facts, the
+chain's open holders and their tenancy, the debtor's name in a rental registration name list),
+and `gaps`: what is unknown, so no reader mistakes
+a gap for a zero.
 
 Sheets name people: files go under data/derived/scores/facts/ (git-ignored).
 """
@@ -33,6 +37,7 @@ from typing import Any
 import duckdb
 
 from equity.config import _load
+from equity.parcel_context import rental_name_list_matches
 from equity.search import (
     DEBT_TYPES,
     _in,
@@ -48,8 +53,10 @@ from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
-SHEET_VERSION = "5"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
-# 5: parcel bankruptcy facts (co_owner_in_bankruptcy)
+SHEET_VERSION = "6"  # 2: bankruptcy_facts; 3: held_as_creditor; 4: value history, owner trust facts
+# 5: parcel bankruptcy facts (co_owner_in_bankruptcy); 6: parcel context (listings by kind,
+# parcel facts, open chain holders with tenancy, rental name-list matches),
+# exempt_org_same_name, land-contract vendor rows in held_as_creditor
 
 
 def _ref(ref: str) -> tuple[str, str]:
@@ -69,6 +76,26 @@ def _law(state: str, config_dir: Path | None = None) -> dict[str, Any]:
         "note": "confirmed values come only from config/sol.yaml (owner-filled); proposed "
                 "values are research, not confirmed, and must be labelled as such",
     }  # fmt: skip
+
+
+LISTING_COUNT_KEYS = ("listings", "sources_searched", "sources_found", "first_dated_on",
+                      "last_dated_on", "owner_name_key_listings")  # fmt: skip
+
+
+def _parcel_address_ids(con: duckdb.DuckDBPyConnection, uid: str) -> set[str]:
+    """The parcel's situs addresses and its owners' mailing addresses (address_ids)."""
+    return {str(r[0]) for r in con.execute("""
+        SELECT situs_address_id FROM parcels WHERE parcel_uid = ?
+        UNION SELECT n.address_id FROM owners o JOIN names n USING (source_id, party_id)
+        WHERE o.parcel_uid = ?""", [uid, uid]).fetchall() if r[0] is not None}  # fmt: skip
+
+
+def _listing_counts(context: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Per listing kind of a parcel's context (equity.parcel_context), its counts and dates
+    without the rows: a rental registration naming an owner's name key is a same-name lead
+    that the parcel is let, never a label."""
+    return {kind: {k: v.get(k) for k in LISTING_COUNT_KEYS}
+            for kind, v in sorted((context.get("listings") or {}).items())}  # fmt: skip
 
 
 def lead_row(con: duckdb.DuckDBPyConnection, lead_id: int) -> dict[str, Any] | None:
@@ -178,6 +205,16 @@ def fact_sheet(
                     if d["doc_type"] in DEBT_TYPES and not d["released"]],
                 # equity.bankruptcy_facts about the parcel: co_owner_in_bankruptcy (a lead)
                 "bankruptcy_facts": rec.get("bankruptcy_facts", []),
+                # parcel context: rental registry, short-term rental and permit listings by
+                # kind (counts, dates, listings naming an owner's name key; rows left out)
+                "listings": _listing_counts(rec.get("context") or {}),
+                "parcel_facts": rec.get("parcel_facts"),
+                # who the deed chain vests the parcel in now, with the tenancy the deed prints
+                "chain_open_holders": (rec.get("chain") or {}).get("open", []),
+                # the debtor's name in a rental registration name list of the state (by name,
+                # and same_address when the list's address is an owner's or the situs)
+                "rental_name_list_matches": rental_name_list_matches(
+                    con, lead["name_key"], lead["state"], _parcel_address_ids(con, uid)),
             })  # fmt: skip
             if eq is None:
                 gaps.append(f"{uid}: no recorder data in the index, senior mortgages unknown")
@@ -200,9 +237,12 @@ def fact_sheet(
     # Debts owed to the debtor, keyed by (kind, party ref, record): debtor records under the
     # same name key list the same rows, so each is kept once, with the first record's ref.
     owed: dict[tuple[str, str, str], dict[str, Any]] = {}
+    exempt: dict[str, dict[str, Any]] = {}
     for ref in debtors[:MAX_PAIRS]:
         e = show(con, ref)
         if e is not None:
+            for x in e.exempt_org_same_name:
+                exempt.setdefault(x["ref"], {"debtor_ref": ref, **x, "match": "same_name_key"})
             cases += [{"debtor_ref": ref, **c} for c in e.cases]
             bk_facts.update({(f["fact"], f["subject_id"], f["related_id"]): f
                              for f in e.bankruptcy_facts})  # fmt: skip
@@ -247,6 +287,9 @@ def fact_sheet(
         "bankruptcy_facts": [bk_facts[k] for k in sorted(bk_facts, key=str)],
         # search.held_as_creditor on the debtor records, in --show's order
         "held_as_creditor": list(owed.values()),
+        # search.exempt_org_same_name on the debtor records: IRS EO BMF organizations of the
+        # same name (a lead, not identity)
+        "exempt_org_same_name": [exempt[k] for k in sorted(exempt)],
         "law": law,
         "factors": factors,
         "gaps": sorted(set(gaps)),

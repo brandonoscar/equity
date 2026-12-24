@@ -137,6 +137,36 @@ sources:
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.wahkiakum.recorder_index: recorded_judgment_or_lien   # the county's document table (ArcGIS)
+  ok.oklahoma.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  nm.rio_arriba.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.potter.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  id.bonneville.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  nv.nye.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.lavaca.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.humboldt.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.inyo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.calaveras.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service (county host)
+  al.shelby.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  az.gila.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.del_norte.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.lake.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.san_benito.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.trinity.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.costilla.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.ouray.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.rio_grande.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.san_miguel.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  fl.okaloosa.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ia.cerro_gordo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ia.hamilton.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ks.reno.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mn.mille_lacs.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mt.gallatin.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mt.lake.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.beaver.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.cambria.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.lackawanna.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.lancaster.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ne.adams.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.antelope.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.banner.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
@@ -279,6 +309,8 @@ sources:
   fl.martin.recorder_index: recorded_judgment_or_lien
   fl.wakulla.recorder_index: recorded_judgment_or_lien
   fl.okeechobee.recorder_index: recorded_judgment_or_lien
+  fl.walton.recorder_index: recorded_judgment_or_lien   # LandmarkWeb
+  fl.gadsden.recorder_index: recorded_judgment_or_lien   # CDS Public Inquiry
   nh.merrimack.recorder_index: recorded_judgment_or_lien
   nv.churchill.recorder_index: recorded_judgment_or_lien
   nv.elko.recorder_index: recorded_judgment_or_lien

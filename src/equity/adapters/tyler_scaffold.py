@@ -552,11 +552,16 @@ def discover(url: str, fetch: Fetch) -> Discovery:
         _, group = fetch("/".join(origin) + path, None, {})
         check_challenge(group, path)
         search_ids += [s for s in _SEARCH_LINK.findall(group) if s not in search_ids]
-    for sid in search_ids:
+    # A site with one search may link it from the menu itself, with no group (Lancaster PA):
+    # such a search is kept unless its heading names another kind of record (below).
+    direct = [s for s in _SEARCH_LINK.findall(menu) if s not in search_ids]
+    for sid in search_ids + direct:
         _, form = fetch(base + "search/" + sid, None, {})
         check_challenge(form, base + "search/" + sid)
         dates = tuple(sorted(set(_DATE_FIELD.findall(form))))
         heading = re.search(r"<h1[^>]*>(.*?)</h1>", form, re.S)
+        if sid in direct and heading and _OTHER_GROUP.search(text_of(heading.group(1))):
+            continue
         types: tuple[Mapping[str, str], ...] = ()
         if dates and f"documentTypes/{sid}" in form:
             types = _document_types(fetch, base, sid)
@@ -668,7 +673,7 @@ def render(
     lines += [
         f"platform: {PLATFORM}",
         f"source_id: {sid}",
-        f"name: {office} official public records index (Tyler Self-Service)",
+        f"name: {q(office + ' official public records index (Tyler Self-Service)')}",
         f"state: {state}",
         f"county_name: {county}",
         f"fips: {q(fips)}",

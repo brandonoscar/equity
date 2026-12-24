@@ -1485,6 +1485,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         **{
             name: "over the search index (equity.rules.searches --index)"
             for name in (
+                "debtor_holds_mortgage_or_contract",
                 "debtor_plaintiff_pending",
                 "lender_sued_mortgagor",
                 "tax_lien_vs_value",
