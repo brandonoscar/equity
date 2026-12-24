@@ -690,4 +690,6 @@ sources:
   mn.monticello.unpaid_utility_charges: utility_lien
   mn.otsego.unpaid_utility_charges: utility_lien
   mn.roseville.unpaid_utility_charges: utility_lien
+  mn.st_anthony_hennepin.unpaid_utility_charges: utility_lien
+  mn.st_anthony_ramsey.unpaid_utility_charges: utility_lien
   mn.vadnais_heights.unpaid_utility_charges: utility_lien

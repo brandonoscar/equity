@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "account": "1\u20102556\u201001\u201001",
+   "certified": "12,770.69",
+   "council_date": "",
+   "customer": "",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201033\u20100088",
+   "service_address": ""
+  },
+  {
+   "account": "1\u20101996\u201001\u201003",
+   "certified": "512.24",
+   "council_date": "",
+   "customer": "TESTOWNER 550E8C",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201024\u20100007",
+   "service_address": "7377 TEST ST"
+  },
+  {
+   "account": "1\u20101785\u201001\u201006",
+   "certified": "299.92",
+   "council_date": "",
+   "customer": "TESTOWNER B6F79A",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201044\u20100111",
+   "service_address": "4825 TEST ST"
+  },
+  {
+   "account": "1\u20102014\u201003\u201004",
+   "certified": "509.38",
+   "council_date": "",
+   "customer": "TESTOWNER FE123D",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201043\u20100004",
+   "service_address": "7701 TEST ST"
+  },
+  {
+   "account": "1\u20101843\u201001\u201002",
+   "certified": "553.02",
+   "council_date": "",
+   "customer": "TESTOWNER 9BDA3C",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201042\u20100060",
+   "service_address": "2672 TEST ST"
+  },
+  {
+   "account": "1\u20101890\u201001\u201002",
+   "certified": "554.79",
+   "council_date": "",
+   "customer": "TESTOWNER BE2118",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201042\u20100051",
+   "service_address": "7766 TEST ST"
+  },
+  {
+   "account": "1\u20101949\u201001\u201002",
+   "certified": "297.26",
+   "council_date": "",
+   "customer": "TESTOWNER 8A8A7E",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201042\u20100125",
+   "service_address": "4931 TEST ST"
+  },
+  {
+   "account": "1\u20104035\u201002\u201003",
+   "certified": "529.55",
+   "council_date": "",
+   "customer": "TESTOWNER EDC0FB",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201042\u20100136",
+   "service_address": "3498 TEST ST"
+  },
+  {
+   "account": "1\u20101813\u201001\u201002",
+   "certified": "638.43",
+   "council_date": "",
+   "customer": "TESTOWNER 5389C4",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201041\u20100128",
+   "service_address": "5444 TEST ST"
+  },
+  {
+   "account": "1\u20101815\u201002\u201006",
+   "certified": "57.21",
+   "council_date": "",
+   "customer": "TESTOWNER 4B1413",
+   "file": "2021-10-12 utilities",
+   "parcel_number": "31\u201030\u201023\u201041\u20100130",
+   "service_address": "8020 TEST ST"
+  }
+ ],
+ "url": "https://www.savmn.gov/AgendaCenter/ViewFile/Item/264?fileID=5940"
+}
