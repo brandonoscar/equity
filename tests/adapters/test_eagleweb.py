@@ -235,6 +235,37 @@ def test_eagleweb_stops_on_the_check_human_page() -> None:
     assert challenge_marker('<body id="PAGE_DOC_SEARCH">') is None
 
 
+def test_eagleweb_reads_role_columns_with_no_heading_by_place_only_when_nothing_else_named() -> (
+    None
+):
+    # Lassen CA: one single-column table per side, headed by the type's roles, no legend
+    def page(first: str, second: str, extra: str = "") -> str:
+        return (
+            "<table class='tableHtmlLayout'><tr><td><table><tr><th>" + first + "</th></tr><tr><td>"
+            "<span class='text'>TESTOWNER E</span></td></tr></table></td><td><table><tr><th>"
+            + second
+            + "</th></tr><tr><td><span class='text'>TESTLENDER F</span></td></tr>"
+            "<tr><td><span class='text'>TESTLENDER G</span></td></tr></table></td></tr></table>"
+            "<h3>Legal</h3><table><tr><th>Legal</th></tr><tr><td>&nbsp;</td></tr></table>" + extra
+        )
+
+    for first, second in (("Debtor", "Creditor"), ("Taxpayer Named", "Taxing Authority"),
+                          ("Decedent", "Petitioner And or Beneficiaries")):  # fmt: skip
+        got = ew.parse_detail(page(first, second))
+        assert (got["grantors"], got["grantees"]) == (
+            ["TESTOWNER E"],
+            ["TESTLENDER F", "TESTLENDER G"],
+        )
+    # a page whose columns name a side keeps reading them, and the role pair is left alone
+    named = page("Debtor", "Creditor", "<table><tr><th>Grantor</th><th>Grantee</th></tr><tr><td>"
+                 "TESTOWNER H</td><td>TESTLENDER I</td></tr></table>")  # fmt: skip
+    got = ew.parse_detail(named)
+    assert (got["grantors"], got["grantees"]) == (["TESTOWNER H"], ["TESTLENDER I"])
+    # one role column alone, or a skipped label beside it, is not read
+    lone = page("Debtor", "Book")
+    assert ew.parse_detail(lone)["grantors"] == []
+
+
 def test_eagleweb_refuses_typed_instruments_without_parties_but_not_an_image_batch() -> None:
     deed = CodeSpec("DEED", "grantor", "grantee")
     scans = CodeSpec("OTHER", "other", "other")

@@ -665,6 +665,7 @@ publisher_updates:
   # Tyler EagleWeb (guest sessions) and Tyler Self-Service counties added with them: no
   # cadence checked yet.
   ca.mendocino.recorder_index: null
+  ca.lassen.recorder_index: null
   co.broomfield.recorder_index: null
   mt.lewis_and_clark.recorder_index: null
   nc.johnston.recorder_index: null

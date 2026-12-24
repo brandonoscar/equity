@@ -447,6 +447,9 @@ ut.kane.recorder_index:
 ut.millard.recorder_index:
   min_interval_s: 3.0
 
+ca.lassen.recorder_index:
+  min_interval_s: 3.0
+
 ut.sevier.recorder_index:
   min_interval_s: 3.0
 

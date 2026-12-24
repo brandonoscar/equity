@@ -199,6 +199,38 @@ def _by_place(done: list[tuple[str, list[list[tuple[str, str]]]]]) -> dict[tuple
     }
 
 
+def _role_columns(
+    done: list[tuple[str, list[list[tuple[str, str]]]]],
+) -> dict[tuple[int, int], str]:
+    """Party columns headed only by a role, with no "Names" legend: Lassen CA heads them per
+    type ("Debtor", "Creditor"; "Taxpayer Named", "Taxing Authority"; "Decedent", "Petitioner
+    And or Beneficiaries") as two one-column tables side by side, under no heading or legend.
+    The first such pair on the page (or one two-column table) is read by place, first column
+    first party. Used only for a page where no column or field named a side's parties."""
+
+    def roles(heading: str, rows: list[list[tuple[str, str]]]) -> list[str] | None:
+        head = next((r for r in rows if r and all(t == "th" for t, _ in r)), None)
+        if head is None or heading.strip():  # under a heading or legend: not this layout
+            return None
+        labels = [v for _, v in head]
+        if any(not v or _side(v) is not None or v.lower() in _SKIP for v in labels):
+            return None
+        return labels
+
+    for n, (heading, rows) in enumerate(done):
+        labels = roles(heading, rows)
+        if labels is None:
+            continue
+        if len(labels) == 2:
+            return {(n, 0): "grantors", (n, 1): "grantees"}
+        if len(labels) == 1 and n + 1 < len(done):
+            nxt = roles(*done[n + 1])
+            if nxt is not None and len(nxt) == 1:
+                return {(n, 0): "grantors", (n + 1, 0): "grantees"}
+        return {}
+    return {}
+
+
 def parse_detail(page: str) -> dict[str, list[str]]:
     """A document's detail page: grantors, grantees, related numbers, legal lines."""
     out: dict[str, list[str]] = {"grantors": [], "grantees": [], "refs": [], "legal": []}
@@ -227,6 +259,13 @@ def parse_detail(page: str) -> dict[str, list[str]]:
             v = _text(piece)
             if v and v not in out[side]:
                 out[side].append(v)
+    if not out["grantors"] and not out["grantees"]:
+        for (n, i), side in _role_columns(tables.done).items():
+            rows = tables.done[n][1]
+            head = next(j for j, r in enumerate(rows) if r and all(t == "th" for t, _ in r))
+            for row in rows[head + 1 :]:
+                if i < len(row) and row[i][0] == "td" and row[i][1] and row[i][1] not in out[side]:
+                    out[side].append(row[i][1])
     return out
 
 
