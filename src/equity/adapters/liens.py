@@ -1051,7 +1051,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     start = re.compile(str(spec["start"])) if spec.get("start") else None
     end = re.compile(str(spec["end"])) if spec.get("end") else None
     if start is None and end is None:
-        raise ValueError("pdf_blocks needs start or end")
+        raise ValueError("pdf_blocks needs either start or end")
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
