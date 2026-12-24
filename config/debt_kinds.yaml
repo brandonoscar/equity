@@ -146,6 +146,7 @@ sources:
   tx.potter.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   id.bonneville.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   nv.nye.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  nv.lyon.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.lavaca.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.humboldt.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.inyo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service

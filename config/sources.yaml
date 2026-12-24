@@ -249,6 +249,8 @@ id.bonneville.recorder_index:
   min_interval_s: 3.0
 nv.nye.recorder_index:
   min_interval_s: 3.0
+nv.lyon.recorder_index:
+  min_interval_s: 3.0
 tx.lavaca.recorder_index:
   min_interval_s: 3.0
 ca.humboldt.recorder_index:
