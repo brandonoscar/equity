@@ -1,0 +1,24 @@
+[
+ {
+  "fips": "10001",
+  "state": "DE",
+  "county": "Kent County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2g.uslandrecords.com/DE/Kent2/D/Default.aspx",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "10001",
+  "state": "DE",
+  "county": "Kent County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2g.uslandrecords.com/DE/Kent2/D/Default.aspx",
+  "checked": "2026-12-17"
+ }
+]

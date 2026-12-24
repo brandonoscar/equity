@@ -1,0 +1,90 @@
+[
+ {
+  "fips": "26049",
+  "state": "MI",
+  "county": "Genesee County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "robots.txt answers HTTP 502, which counts as a bar (RFC 9309: a server error means do not crawl). Also listed by Tyler as not answering on 2026-12-23.",
+  "link": "https://geneseecountymi-web.tylerhost.net/web/",
+  "page_link": "https://geneseecountymi-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "26049",
+  "state": "MI",
+  "county": "Genesee County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "robots.txt answers HTTP 502, which counts as a bar (RFC 9309: a server error means do not crawl). Also listed by Tyler as not answering on 2026-12-23.",
+  "link": "https://geneseecountymi-web.tylerhost.net/web/",
+  "page_link": "https://geneseecountymi-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "26089",
+  "state": "MI",
+  "county": "Leelanau County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://leelanaucountymi-web.tylerhost.net/web/",
+  "page_link": "https://leelanaucountymi-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "26089",
+  "state": "MI",
+  "county": "Leelanau County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://leelanaucountymi-web.tylerhost.net/web/",
+  "page_link": "https://leelanaucountymi-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "26099",
+  "state": "MI",
+  "county": "Macomb County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://macombcountymi-web.tylerhost.net/web/action/ACTIONGROUP95S1",
+  "page_link": "https://macombcountymi-web.tylerhost.net/web/action/ACTIONGROUP95S1",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "26099",
+  "state": "MI",
+  "county": "Macomb County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://macombcountymi-web.tylerhost.net/web/action/ACTIONGROUP95S1",
+  "page_link": "https://macombcountymi-web.tylerhost.net/web/action/ACTIONGROUP95S1",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "26133",
+  "state": "MI",
+  "county": "Osceola County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://osceolacountymi-web.tylerhost.net/web/",
+  "page_link": "https://osceolacountymi-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "26133",
+  "state": "MI",
+  "county": "Osceola County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://osceolacountymi-web.tylerhost.net/web/",
+  "page_link": "https://osceolacountymi-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ }
+]

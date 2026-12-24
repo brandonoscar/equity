@@ -1,0 +1,24 @@
+[
+ {
+  "fips": "04025",
+  "state": "AZ",
+  "county": "Yavapai County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://yavapaicountyaz-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://yavapaicountyaz-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "04025",
+  "state": "AZ",
+  "county": "Yavapai County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://yavapaicountyaz-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://yavapaicountyaz-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ }
+]

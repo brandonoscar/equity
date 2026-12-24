@@ -1,0 +1,90 @@
+[
+ {
+  "fips": "44001",
+  "state": "RI",
+  "county": "Bristol County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "44001",
+  "state": "RI",
+  "county": "Bristol County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "44003",
+  "state": "RI",
+  "county": "Kent County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "44003",
+  "state": "RI",
+  "county": "Kent County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "44005",
+  "state": "RI",
+  "county": "Newport County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "44005",
+  "state": "RI",
+  "county": "Newport County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "44007",
+  "state": "RI",
+  "county": "Providence County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "44007",
+  "state": "RI",
+  "county": "Providence County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://i2b.uslandrecords.com/RI/",
+  "checked": "2026-12-17"
+ }
+]

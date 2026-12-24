@@ -1,0 +1,46 @@
+[
+ {
+  "fips": "16031",
+  "state": "ID",
+  "county": "Cassia County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://cassiacountyid-web.tylerhost.net/web/",
+  "page_link": "https://cassiacountyid-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16031",
+  "state": "ID",
+  "county": "Cassia County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://cassiacountyid-web.tylerhost.net/web/",
+  "page_link": "https://cassiacountyid-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16067",
+  "state": "ID",
+  "county": "Minidoka County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://minidokacountyid-web.tylerhost.net/web/",
+  "page_link": "https://minidokacountyid-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "16067",
+  "state": "ID",
+  "county": "Minidoka County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://minidokacountyid-web.tylerhost.net/web/",
+  "page_link": "https://minidokacountyid-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ }
+]

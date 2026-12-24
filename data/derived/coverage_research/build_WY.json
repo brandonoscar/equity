@@ -1,0 +1,13 @@
+[
+ {
+  "fips": "56013",
+  "state": "WY",
+  "county": "Fremont County",
+  "record_type": "judgments",
+  "status": "already_built",
+  "why": "Already configured on main: config/recorders/wy.fremont.recorder_index.yaml (Tyler EagleWeb); the page row is stale.",
+  "link": "https://fremontcountywy-recorder.tylerhost.net/recorder/web/",
+  "page_link": "https://fremontcountywy-recorder.tylerhost.net/recorder/web/",
+  "checked": "2026-12-24"
+ }
+]

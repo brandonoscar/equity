@@ -1,0 +1,68 @@
+[
+ {
+  "fips": "39043",
+  "state": "OH",
+  "county": "Erie County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://eriecountyoh-selfservice.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://eriecountyoh-selfservice.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39043",
+  "state": "OH",
+  "county": "Erie County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://eriecountyoh-selfservice.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://eriecountyoh-selfservice.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39097",
+  "state": "OH",
+  "county": "Madison County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://www.uslandrecords.com/uslr/UslrApp/index.jsp",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "39097",
+  "state": "OH",
+  "county": "Madison County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "USLandRecords / Neumo i2: Default.aspx answers HTTP 403 with a Cloudflare 'Just a moment...' challenge, and robots.txt is now Cloudflare's managed file naming ClaudeBot. Not retried.",
+  "link": "https://github.com/brandonoscar/equity/blob/main/docs/sources/access-rulings.md",
+  "page_link": "https://www.uslandrecords.com/uslr/UslrApp/index.jsp",
+  "checked": "2026-12-17"
+ },
+ {
+  "fips": "39153",
+  "state": "OH",
+  "county": "Summit County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://summitcountyoh-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://summitcountyoh-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39153",
+  "state": "OH",
+  "county": "Summit County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://summitcountyoh-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://summitcountyoh-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ }
+]

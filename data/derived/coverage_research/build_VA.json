@@ -1,0 +1,101 @@
+[
+ {
+  "fips": "51085",
+  "state": "VA",
+  "county": "Hanover County",
+  "record_type": "deeds",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://hanovercountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://hanovercountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51085",
+  "state": "VA",
+  "county": "Hanover County",
+  "record_type": "mortgages",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://hanovercountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://hanovercountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51085",
+  "state": "VA",
+  "county": "Hanover County",
+  "record_type": "judgments",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://hanovercountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://hanovercountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51165",
+  "state": "VA",
+  "county": "Rockingham County",
+  "record_type": "deeds",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51165",
+  "state": "VA",
+  "county": "Rockingham County",
+  "record_type": "mortgages",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51165",
+  "state": "VA",
+  "county": "Rockingham County",
+  "record_type": "judgments",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51660",
+  "state": "VA",
+  "county": "Harrisonburg city",
+  "record_type": "deeds",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51660",
+  "state": "VA",
+  "county": "Harrisonburg city",
+  "record_type": "mortgages",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51660",
+  "state": "VA",
+  "county": "Harrisonburg city",
+  "record_type": "judgments",
+  "status": "held",
+  "why": "Virginia, held by the owner (2026-12-22): Va. Code 17.1-293 bars redistributing circuit court land records. Not probed.",
+  "link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ }
+]

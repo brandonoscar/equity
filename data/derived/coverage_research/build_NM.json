@@ -1,0 +1,90 @@
+[
+ {
+  "fips": "35001",
+  "state": "NM",
+  "county": "Bernalillo County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://bernalillocountynm-web.tylerhost.net/web/",
+  "page_link": "https://bernalillocountynm-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35001",
+  "state": "NM",
+  "county": "Bernalillo County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://bernalillocountynm-web.tylerhost.net/web/",
+  "page_link": "https://bernalillocountynm-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35003",
+  "state": "NM",
+  "county": "Catron County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://catroncountynm-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://catroncountynm-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35003",
+  "state": "NM",
+  "county": "Catron County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://catroncountynm-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://catroncountynm-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35005",
+  "state": "NM",
+  "county": "Chaves County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "No Self-Service at the surveyed host: /web/ and /web/user/disclaimer answer HTTP 404 (robots.txt 404). The county may have moved; not found.",
+  "link": "https://chavescountynm-web.tylerhost.net/chavesweb/user/disclaimer",
+  "page_link": "https://chavescountynm-web.tylerhost.net/chavesweb/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35005",
+  "state": "NM",
+  "county": "Chaves County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "No Self-Service at the surveyed host: /web/ and /web/user/disclaimer answer HTTP 404 (robots.txt 404). The county may have moved; not found.",
+  "link": "https://chavescountynm-web.tylerhost.net/chavesweb/user/disclaimer",
+  "page_link": "https://chavescountynm-web.tylerhost.net/chavesweb/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35041",
+  "state": "NM",
+  "county": "Roosevelt County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://rooseveltcountynm-selfservice.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rooseveltcountynm-selfservice.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "35041",
+  "state": "NM",
+  "county": "Roosevelt County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://rooseveltcountynm-selfservice.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://rooseveltcountynm-selfservice.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ }
+]

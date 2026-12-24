@@ -1,0 +1,112 @@
+[
+ {
+  "fips": "08029",
+  "state": "CO",
+  "county": "Delta County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://deltacountyco-web.tylerhost.net/web/",
+  "page_link": "https://deltacountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08029",
+  "state": "CO",
+  "county": "Delta County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://deltacountyco-web.tylerhost.net/web/",
+  "page_link": "https://deltacountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08039",
+  "state": "CO",
+  "county": "Elbert County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://elbertcountyco-web.tylerhost.net/web/",
+  "page_link": "https://elbertcountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08039",
+  "state": "CO",
+  "county": "Elbert County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://elbertcountyco-web.tylerhost.net/web/",
+  "page_link": "https://elbertcountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08043",
+  "state": "CO",
+  "county": "Fremont County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://fremontcountyco-web.tylerhost.net/web/",
+  "page_link": "https://fremontcountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08043",
+  "state": "CO",
+  "county": "Fremont County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://fremontcountyco-web.tylerhost.net/web/",
+  "page_link": "https://fremontcountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08047",
+  "state": "CO",
+  "county": "Gilpin County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://gilpincountyco-web.tylerhost.net/web/",
+  "page_link": "https://gilpincountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08047",
+  "state": "CO",
+  "county": "Gilpin County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://gilpincountyco-web.tylerhost.net/web/",
+  "page_link": "https://gilpincountyco-web.tylerhost.net/web/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08099",
+  "state": "CO",
+  "county": "Prowers County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://prowerscountyco-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://prowerscountyco-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "08099",
+  "state": "CO",
+  "county": "Prowers County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "The Self-Service disclaimer page carries a reCAPTCHA (probe of /web/user/disclaimer, one GET); a CAPTCHA is never attempted.",
+  "link": "https://prowerscountyco-web.tylerhost.net/web/user/disclaimer",
+  "page_link": "https://prowerscountyco-web.tylerhost.net/web/user/disclaimer",
+  "checked": "2026-12-24"
+ }
+]
