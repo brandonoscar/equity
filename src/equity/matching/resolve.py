@@ -2704,7 +2704,9 @@ STATES: dict[str, dict[str, Any]] = {
                                "va.radford_city.parcels", "va.salem_city.parcels",
                                "va.wise.parcels", "va.wythe.parcels"],
                     # va.fairfax.real_estate_sales is not read: no Fairfax owner layer here.
-                    "deeds": ["va.norfolk.property_transfers", "va.virginia_beach.property_sales",
+                    "deeds": ["va.norfolk.property_transfers",
+                              "va.norfolk.property_transfers_2019_2026",
+                              "va.virginia_beach.property_sales",
                               "va.lynchburg.last_sale"],
                     "record_owners": ["va.lynchburg.building_permits",
                                       "va.lynchburg.code_violations"]},

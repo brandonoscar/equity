@@ -1884,6 +1884,27 @@ def test_also_datasets_rows_join_the_fetch_renamed(tmp_path: Path) -> None:
         inst["100-4"]["instrument_uid"], inst["100"]["instrument_uid"], "modifies")  # fmt: skip
 
 
+def test_an_excluded_dataset_drops_the_rows_it_still_lists(tmp_path: Path) -> None:
+    """Norfolk: past years' sales files, less the sales the current file (its own source) lists."""
+    same = {"ticket": "ticket", "docketed": "docketed"}
+    also = [{"dataset": "wxyz-9999", "rename": same},
+            {"dataset": "curr-0001", "rename": same, "exclude": True}]  # fmt: skip
+    cfg = _cfg(tmp_path, parties=[], parcel=None, county_fips="51710", released_on=None,
+               amount=None, uid=["ticket", "docketed"], single_partition=True,
+               also_datasets=also)  # fmt: skip
+
+    def rows(*pairs: tuple[str, str]) -> bytes:
+        return json.dumps([{"ticket": t, "docketed": d} for t, d in pairs]).encode()
+
+    a = lien_adapter_for(load_lien_config(cfg))(_client({
+        "/resource/abcd-1234": rows(("1", "2015-01-01"), ("2", "2016-01-01")),
+        "/resource/wxyz-9999": rows(("1", "2018-01-01"), ("2", "2016-01-01")),
+        "/resource/curr-0001": rows(("1", "2020-01-01"), ("2", "2016-01-01"))}))  # fmt: skip
+    fetched = a.fetch(FetchRequest({"file": "all"}))
+    kept = [(r["ticket"], r["docketed"]) for r in json.loads(fetched.content)["rows"]]
+    assert kept == [("1", "2015-01-01"), ("1", "2018-01-01")]
+
+
 def _land_use_cfg(tmp_path: Path, **over: Any) -> Path:
     """A land-use case list keyed by an appraisal district's map id (Austin's shape): the id
     is looked up in the county's parcel layer for the roll's property id."""

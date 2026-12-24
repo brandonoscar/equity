@@ -248,7 +248,9 @@ Config keys:
                       of the same portal read in the same fetch, their rows renamed into this
                       config's fields (fields not renamed are dropped) and added to the
                       dataset's rows (Oregon's current UCC secured-party list beside its
-                      monthly filings list)
+                      monthly filings list). exclude: true reads one for its uids only: a row
+                      with a uid it holds is dropped (Norfolk's past sales files, less the
+                      sales its current file, a source of its own, still lists)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
   parties             list of {role, name: field|[fields] | const: text, split (optional
@@ -1824,7 +1826,12 @@ class LienAdapter(Adapter):
         rows = self._enrich(rows)
         also = self.config.get("also_datasets") or []
         for spec in also:
-            rows.extend(self._also_rows(spec, int(limit) if limit else None))
+            if not spec.get("exclude"):
+                rows.extend(self._also_rows(spec, int(limit) if limit else None))
+        for spec in also:  # read whole even for a sample: a partial list would let rows through
+            if spec.get("exclude"):
+                held = {self._uid(self._derive(r)) for r in self._also_rows(spec, None)}
+                rows = [r for r in rows if self._uid(self._derive(r)) not in held]
         body = canonical_json(
             {
                 "dataset": self.config["dataset"],
