@@ -1,0 +1,33 @@
+source_id: md.prince_georges.last_sale
+state: MD
+county_fips: "24033"
+# Prince George's County MD 'Property' file (data.princegeorgescountymd.gov qzrv-2tnv, the
+# dataset md.prince_georges.parcels reads; 351,745 rows with a transfer_date on 2026-12-24):
+# each account's latest transfer as the county carries it. transfer_date is yyyymmdd text
+# ('20220923'; '00000000' and 'ZZZZZZZZ' placeholders fall outside every year window);
+# liber / folio the land records book and page; sales_price_ind SDAT's price code (TS, MA, NC,
+# IO, UN, SB; not decoded). No seller or buyer is published. One DEED instrument per account
+# and transfer date, no parties, the price as consideration, linked to 24033-<account>: the
+# md.prince_georges.parcels key (account is seven digits, zero-padded, in every row).
+portal: https://data.princegeorgescountymd.gov
+dataset: qzrv-2tnv
+order_by: [account, ":id"]
+select: [account, transfer_date, sales_price, sales_price_ind, liber, folio]
+date_field: transfer_date
+date_format: {transfer_date: ymd}
+date_is_text: true
+partition: year
+first_year: 1901
+uid: [account, transfer_date]
+doc_type: DEED
+doc_type_raw: Prince George's County MD assessor last transfer
+consideration: sales_price
+facts: {sale_validity: sales_price_ind}   # SDAT price code, not decoded
+parties: []   # the file names the current owner, not the parties to the transfer
+parcel: {kind: pin, field: account, county_fips: "24033"}   # = md.prince_georges.parcels parcel_id
+terms:
+  url: https://data.princegeorgescountymd.gov/d/qzrv-2tnv
+  summary: "Prince George's County Open Data (Socrata) 'Property', updated monthly; free, no login or app token. No license or use restriction stated on the dataset (read 2026-12-24). robots.txt asks a 1 s crawl delay and disallows /browse query pages only; /resource/ is allowed."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

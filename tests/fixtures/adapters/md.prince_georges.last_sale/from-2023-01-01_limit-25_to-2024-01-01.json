@@ -1,0 +1,206 @@
+{
+ "dataset": "qzrv-2tnv",
+ "rows": [
+  {
+   "account": "0000380",
+   "folio": "075",
+   "liber": "48500",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230124"
+  },
+  {
+   "account": "0000760",
+   "folio": "281",
+   "liber": "49294",
+   "sales_price": "535000",
+   "sales_price_ind": "TS",
+   "transfer_date": "20231114"
+  },
+  {
+   "account": "0001198",
+   "folio": "008",
+   "liber": "49065",
+   "sales_price": "535000",
+   "sales_price_ind": "TS",
+   "transfer_date": "20230814"
+  },
+  {
+   "account": "0001594",
+   "folio": "028",
+   "liber": "48903",
+   "sales_price": "340000",
+   "sales_price_ind": "IO",
+   "transfer_date": "20230613"
+  },
+  {
+   "account": "0001669",
+   "folio": "391",
+   "liber": "49390",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20231220"
+  },
+  {
+   "account": "0001974",
+   "folio": "577",
+   "liber": "48521",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230130"
+  },
+  {
+   "account": "0001974",
+   "folio": "577",
+   "liber": "48521",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230130"
+  },
+  {
+   "account": "0001974",
+   "folio": "577",
+   "liber": "48521",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230130"
+  },
+  {
+   "account": "0001990",
+   "folio": "122",
+   "liber": "48509",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230125"
+  },
+  {
+   "account": "0002683",
+   "folio": "573",
+   "liber": "48657",
+   "sales_price": "250",
+   "sales_price_ind": "IO",
+   "transfer_date": "20230315"
+  },
+  {
+   "account": "0004200",
+   "folio": "194",
+   "liber": "49063",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230814"
+  },
+  {
+   "account": "0005231",
+   "folio": "424",
+   "liber": "49064",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230814"
+  },
+  {
+   "account": "0005868",
+   "folio": "105",
+   "liber": "48487",
+   "sales_price": "490000",
+   "sales_price_ind": "TS",
+   "transfer_date": "20230119"
+  },
+  {
+   "account": "0005868",
+   "folio": "105",
+   "liber": "48487",
+   "sales_price": "490000",
+   "sales_price_ind": "TS",
+   "transfer_date": "20230119"
+  },
+  {
+   "account": "0005926",
+   "folio": "436",
+   "liber": "48483",
+   "sales_price": "275000",
+   "sales_price_ind": "IO",
+   "transfer_date": "20230118"
+  },
+  {
+   "account": "0006411",
+   "folio": "063",
+   "liber": "48474",
+   "sales_price": "1",
+   "sales_price_ind": "IO",
+   "transfer_date": "20230117"
+  },
+  {
+   "account": "0006460",
+   "folio": "546",
+   "liber": "49190",
+   "sales_price": "420000",
+   "sales_price_ind": "TS",
+   "transfer_date": "20231006"
+  },
+  {
+   "account": "0006619",
+   "folio": "437",
+   "liber": "49099",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230828"
+  },
+  {
+   "account": "0006619",
+   "folio": "437",
+   "liber": "49099",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230828"
+  },
+  {
+   "account": "0006940",
+   "folio": "054",
+   "liber": "48843",
+   "sales_price": "10",
+   "sales_price_ind": "IO",
+   "transfer_date": "20230519"
+  },
+  {
+   "account": "0007153",
+   "folio": "323",
+   "liber": "48779",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230428"
+  },
+  {
+   "account": "0007211",
+   "folio": "054",
+   "liber": "49343",
+   "sales_price": "485000",
+   "sales_price_ind": "TS",
+   "transfer_date": "20231206"
+  },
+  {
+   "account": "0007278",
+   "folio": "098",
+   "liber": "49390",
+   "sales_price": "520000",
+   "sales_price_ind": "TS",
+   "transfer_date": "20231220"
+  },
+  {
+   "account": "0007849",
+   "folio": "370",
+   "liber": "49078",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230818"
+  },
+  {
+   "account": "0008094",
+   "folio": "297",
+   "liber": "48768",
+   "sales_price": "0",
+   "sales_price_ind": "NC",
+   "transfer_date": "20230421"
+  }
+ ],
+ "where": "transfer_date >= '20230101' AND transfer_date < '20240101'"
+}
