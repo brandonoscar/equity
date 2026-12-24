@@ -32,7 +32,7 @@ description's letters):
     raises. A wrong digit that still reads as a number cannot be told: check an amount against the
     prothonotary before relying on it.
 
-Mortgages and deeds in the same journal are not read here.
+Mortgages and deeds in the same journal: wayne_recordings.py.
 """
 
 from __future__ import annotations
