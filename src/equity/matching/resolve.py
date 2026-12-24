@@ -2282,7 +2282,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.erie.parcels", "pa.franklin.parcels", "pa.lancaster.parcels",
                       "pa.mercer.parcels", "pa.montgomery.parcels", "pa.philadelphia.parcels",
                       "pa.washington.parcels", "pa.york.parcels", "pa.cumberland.parcels",
-                      "pa.luzerne.parcels", "pa.crawford.parcels",
+                      "pa.luzerne.parcels", "pa.mckean.parcels", "pa.crawford.parcels",
                       "pa.greene.parcels", "pa.beaver.parcels", "pa.northumberland.parcels"],
            "parcel_on_lien": True,
            # County prothonotaries. A county whose parcel layer (with owners) is not above
@@ -2403,6 +2403,7 @@ STATES: dict[str, dict[str, Any]] = {
     "MT": {"debtors": [], "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS},
     "ID": {"debtors": ["id.canyon.sheriff_sales"],
            "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels",
+                      "id.bonner.parcels", "id.valley.parcels",
                       "id.madison.parcels", "id.clearwater.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["id.bear_lake.property_transfers"]},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
@@ -2675,9 +2676,9 @@ STATES: dict[str, dict[str, Any]] = {
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
-           "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
+           "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.cama",
                       "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels"],
-           "deeds": ["tn.rutherford.last_sale"]},
+           "deeds": ["tn.rutherford.cama_last_sale"]},
     # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
     # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
     # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
@@ -2905,7 +2906,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale",
            "ia.story.last_sale", "ia.linn.last_sale"],
     "IN": ["in.vanderburgh.last_sale"],
-    "KY": ["ky.boone.last_sale",
+    "KY": ["ky.boone.sales_history",
            "ky.campbell.last_sale", "ky.pendleton.last_sale"],
     "LA-COUNTIES": ["la.ascension.last_sale", "la.livingston.last_sale",
                     "la.tangipahoa.last_sale",
@@ -2953,12 +2954,12 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
            "sc.kershaw.last_sale", "sc.edgefield.last_sale", "sc.horry.last_sale",
            "sc.saluda.last_sale"],
     "SD": ["sd.codington.last_sale", "sd.miner.last_sale"],
-    "TN": ["tn.davidson.last_sale", "tn.hamilton.last_sale", "tn.washington.last_sale"],
+    "TN": ["tn.davidson.last_sale", "tn.hamilton.sales_history", "tn.washington.last_sale"],
     "TX-COUNTIES": ["tx.travis.last_sale", "tx.ellis.last_sale", "tx.rockwall.last_sale",
                     "tx.mclennan.last_sale"],
     "VA-COUNTIES": ["va.albemarle.last_sale", "va.chesapeake_city.last_sale",
                     "va.chesterfield.last_sale", "va.fauquier.last_sale", "va.henrico.last_sale",
-                    "va.roanoke_county.last_sale", "va.spotsylvania.last_sale",
+                    "va.roanoke_county.sales_history", "va.spotsylvania.last_sale",
                     "va.danville_city.last_sale", "va.lynchburg_city.last_sale",
                     "va.petersburg_city.last_sale", "va.salem_city.last_sale",
                     "va.hopewell_city.last_sale", "va.wythe.last_sale",
@@ -2990,7 +2991,10 @@ COUNTY_SALES_HISTORY: dict[str, list[str]] = {
            "oh.seneca.valid_sales"],
     "OH-COUNTIES": ["oh.lucas.parcel_sales"],
     "PA": ["pa.berks.deed_transfers"],
-    "VA-COUNTIES": ["va.albemarle.property_sales"],
+    "VA-COUNTIES": ["va.albemarle.property_sales",
+                    "va.halifax.sales_history"],  # keyed as va.halifax.parcels
+    "ID": ["id.valley.sales_history"],
+    "CO": ["co.riogrande.last_sale"],
     "WA": ["wa.spokane.property_sales"],
 }  # fmt: skip
 for _lists in (COUNTY_LAST_SALES, COUNTY_SALES_HISTORY):

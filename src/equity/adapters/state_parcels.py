@@ -200,6 +200,16 @@ def parse_address_lines(text: str) -> tuple[str, str, str | None, str | None] | 
     return (" ".join(lines[:-1]), city, st, zip5) if city else None
 
 
+def parse_gap_address(text: str) -> tuple[str, str | None, str | None, str | None]:
+    """'12 OAK ST   BRADFORD PA 16701' -> (line, city, state, zip5), split at the last run of
+    two or more spaces. Text with no such run, or no 'CITY ST ZIP' after it, stays whole."""
+    line, gap, tail = text.strip().rpartition("  ")
+    city, st, zip5 = parse_city_state_zip(tail) if gap and line.strip() else (None, None, None)
+    if zip5 is None:
+        return " ".join(text.split()), None, None, None
+    return " ".join(line.split()), city, st, zip5
+
+
 _ZIP = re.compile(r"^\s*(\d{5})")
 _TRAILING_ZIP = re.compile(r"^(?P<rest>.*?)\s+(?P<zip>\d{5})(?:-\d{4})?\s*$")
 # USPS Publication 28 street suffixes (abbreviation and full word), and what may follow the
@@ -329,7 +339,11 @@ class StateConfig:
     # line_city_zip = 'NUMBER STREET SUFFIX CITY ZIP' with no commas (Ohio's statewide view).
     # line_city_state_zip = the same with a state before the ZIP (Ohio auditors' joined layers).
     situs_form: str | None = None
-    mail_form: str | None = None  # line_city_state_zip, for a one-string mail_full
+    # How a one-string, comma-less mail_full is laid out: line_city_state_zip, or gap =
+    # 'STREET   CITY ST ZIP', a run of 2+ spaces between the street and the city (McKean PA).
+    mail_form: str | None = None
+    # Situs lines that are the source's word for no address ('UNASSIGNED'): not an address.
+    skip_situs: frozenset[str] = frozenset()
     # Regex with named groups `book` and `page` for a combined deed reference ("282 - 520").
     deed_ref_pattern: str | None = None
     # Split the layer into object-id windows of this many ids instead of one request per
@@ -503,6 +517,7 @@ def load_config(path: Path) -> StateConfig:
         base_filter=data.get("filter"),
         situs_form=data.get("situs_form"),
         mail_form=data.get("mail_form"),
+        skip_situs=frozenset(str(s).upper() for s in data.get("skip_situs", [])),
         deed_ref_pattern=data.get("deed_ref_pattern"),
         partition_window=int(data["partition_window"]) if "partition_window" in data else None,
         county_window=int(data["county_window"]) if "county_window" in data else None,
@@ -896,8 +911,11 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         if isinstance(spec, dict) and "const" in spec:
             return spec["const"]
         if isinstance(spec, dict) and "year_of" in spec:
-            # Year of an ArcGIS date field (epoch milliseconds, UTC).
+            # Year of an ArcGIS date field (epoch milliseconds, UTC) or of 'MM/DD/YYYY' text.
             ms = attrs.get(str(spec["year_of"]))
+            if isinstance(ms, str):
+                m = re.fullmatch(r"\d{1,2}/\d{1,2}/(\d{4})", ms.strip())
+                return int(m.group(1)) if m else None
             if ms is None:
                 return None
             return datetime.fromtimestamp(int(ms) / 1000, tz=UTC).year
@@ -1179,6 +1197,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                                   for p in (_text(a.get(str(f))) for f in spec) if p))  # fmt: skip
         else:
             line = _text(self._get(a, "situs_line1"))
+        if line and line.upper() in self.config.skip_situs:
+            line = None
         city, st = _text(self._get(a, "situs_city")), _text(self._get(a, "situs_state"))
         m = _ZIP.match(str(self._get(a, "situs_zip") or ""))
         zip5 = m.group(1) if m else None
@@ -1208,6 +1228,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             line, city, st, zip5 = parse_address_lines(str(raw)) or parse_full_address(full)
             if city is None and self.config.mail_form == "line_city_state_zip":
                 line, city, st, zip5 = parse_line_city_state_zip(full)
+            elif city is None and self.config.mail_form == "gap":
+                line, city, st, zip5 = parse_gap_address(str(raw))
             lines = [line]
         if not (lines or city or zip5):
             return None

@@ -1,0 +1,31 @@
+source_id: pa.mckean.parcels
+state: PA
+# McKean County, Pennsylvania ArcGIS Online item '2026 Parcels FGDB', table 'CAMA_08_2026' (the
+# assessment roll of August 2026, loaded 2026-12-14): owner, mailing address, property address
+# and assessed value, one row per tax parcel (36,372 rows and parcel numbers on 2026-12-24; the
+# other 1.0 million rows are blank spreadsheet lines). No geometry: the map layer beside it
+# draws 26,995 of these parcels, the rest are oil, gas and mineral accounts and trailers.
+layer_url: https://services6.arcgis.com/lxPSavCK7mIcseOC/arcgis/rest/services/2026_Parcels_FGDB/FeatureServer/3
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "083"}
+filter: "GISPARCELID > ' '"
+mail_form: gap             # '12 OAK ST   BRADFORD PA 16701'
+skip_situs: [UNASSIGNED]
+fields:
+  parcel_id: GISPARCELID   # '29-013-104', '.1' and letter suffixes for split accounts
+  owner1: OWNER_NAME
+  mail_full: OWNER_MAILING
+  situs_line1: SITUS_DESC_1   # SITUS_ADDRESS repeats it, with a direction it already holds
+  assessed_value: TOTAL_ASSESSED_VALUE
+  tax_year: {const: 2026}
+  land_use_code: LAND_USE_CODE
+extra_pii: [OWNER_NAME_1, OWNER_NAME_2, SITUS_ADDRESS, SITUS_DESC_2]
+value_basis: "TOTAL_ASSESSED_VALUE = the county's assessed value, whole parcel. McKean County assesses on a base year, not at today's market value, so it is far below what the property would sell for; 0 on 7,815 rows. tax_year = 2026, the roll the table is named for."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e7dc5fe1c26c403d89e455692539b121
+  summary: "McKean County, Pennsylvania ArcGIS Online item '2026 Parcels FGDB' (owner gisadmin_mc), public, no login, token or fee. licenseInfo is empty; the description reads '2026 Parcel Layers. NOT Connected to enterprise!' (read 2026-12-24): no use, resale or redistribution clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

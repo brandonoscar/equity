@@ -451,6 +451,22 @@ def test_mail_full_on_separate_lines_gets_its_city(tmp_path: Path) -> None:
     assert [r["norm_key"] for t, r in out if t == "address"] == ["1 MAIN ST|ANYTOWN|KS|67502"]
 
 
+def test_gap_laid_out_mailing_address_and_placeholder_situs(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "ADDR", "situs_line1": "SIT",
+              "total_value": "TV", "tax_year": {"const": 2025}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, mail_form="gap",
+                                       skip_situs=["Unassigned"])))  # fmt: skip
+    base = {"OID": 1, "PID": "1", "CO": "061", "OWN": "X", "TV": 1, "SIT": "UNASSIGNED   "}
+    for text, want in (
+        ("1 MAIN ST   MT JEWETT PA 26505-1234", ("1 MAIN ST", "MT JEWETT", "PA", "26505")),
+        ("C/O A B  1 MAIN ST   KANE PA 26505", ("C O A B 1 MAIN ST", "KANE", "PA", "26505")),
+        ("1 MAIN ST KANE PA 26505", ("1 MAIN ST KANE PA 26505", None, None, None)),
+        ("   KANE PA 26505", ("KANE PA 26505", None, None, None)),
+    ):
+        (addr,) = [r for t, r in _rows(cls, [{**base, "ADDR": text}]) if t == "address"]
+        assert (addr["line1"], addr["city"], addr["state"], addr["zip5"]) == want
+
+
 def test_mail_full_used_when_no_split_fields(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "ADDR", "total_value": "TV",
               "tax_year": {"const": 2025}}  # fmt: skip

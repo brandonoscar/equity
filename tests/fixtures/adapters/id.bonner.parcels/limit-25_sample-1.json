@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "Net_Market_Value": 5000,
+   "OBJECTID": 1,
+   "Parcel_Number": "LR023720000000A",
+   "Parcel_Owner": "TESTOWNER 8FBAF3",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 5000,
+   "OBJECTID": 2,
+   "Parcel_Number": "LR023720000010A",
+   "Parcel_Owner": "TESTOWNER F25021",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 5000,
+   "OBJECTID": 3,
+   "Parcel_Number": "LR023720000020A",
+   "Parcel_Owner": "TESTOWNER CE9F1F",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 4,
+   "Parcel_Number": "LR023720000030A",
+   "Parcel_Owner": "TESTOWNER 20A99C",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 5,
+   "Parcel_Number": "LR023720000040A",
+   "Parcel_Owner": "TESTOWNER AEBC9A",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 6,
+   "Parcel_Number": "LR023720000050A",
+   "Parcel_Owner": "TESTOWNER 112C3B",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 7,
+   "Parcel_Number": "LR02372000006AA",
+   "Parcel_Owner": "TESTOWNER BCFE72",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 5000,
+   "OBJECTID": 8,
+   "Parcel_Number": "LR023720000180A",
+   "Parcel_Owner": "TESTOWNER F3F89E",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 9,
+   "Parcel_Number": "LR023720000200A",
+   "Parcel_Owner": "TESTOWNER 702564",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 10,
+   "Parcel_Number": "LR023720000210A",
+   "Parcel_Owner": "TESTOWNER 9FBDC8",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 11,
+   "Parcel_Number": "LR023720000220A",
+   "Parcel_Owner": "TESTOWNER 3359B7",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 12,
+   "Parcel_Number": "LR023720000230A",
+   "Parcel_Owner": "TESTOWNER DC888E",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 13,
+   "Parcel_Number": "LR023720000240A",
+   "Parcel_Owner": "TESTOWNER BBAEA1",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 14,
+   "Parcel_Number": "LR023720000250A",
+   "Parcel_Owner": "TESTOWNER 44D573",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 15,
+   "Parcel_Number": "LR023720000260A",
+   "Parcel_Owner": "TESTOWNER B33FC8",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 16,
+   "Parcel_Number": "LR02372000027BA",
+   "Parcel_Owner": "TESTOWNER 26CB68",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 17,
+   "Parcel_Number": "LR023720000280A",
+   "Parcel_Owner": "TESTOWNER 74AADC",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 6860,
+   "OBJECTID": 18,
+   "Parcel_Number": "LR023720000290A",
+   "Parcel_Owner": "TESTOWNER DB01B7",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 5000,
+   "OBJECTID": 19,
+   "Parcel_Number": "LR023720000300A",
+   "Parcel_Owner": "TESTOWNER A87B8F",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 5000,
+   "OBJECTID": 20,
+   "Parcel_Number": "LR023720000310A",
+   "Parcel_Owner": "TESTOWNER 1ACE06",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 5000,
+   "OBJECTID": 21,
+   "Parcel_Number": "LR023720000320A",
+   "Parcel_Owner": "TESTOWNER 7432A5",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 22,
+   "Parcel_Number": "LR02372000033AA",
+   "Parcel_Owner": "TESTOWNER 535841",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 23,
+   "Parcel_Number": "LR02372000034AA",
+   "Parcel_Owner": "TESTOWNER 1A1B1F",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 24,
+   "Parcel_Number": "LR023720000350A",
+   "Parcel_Owner": "TESTOWNER D52C0E",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  },
+  {
+   "Net_Market_Value": 10000,
+   "OBJECTID": 25,
+   "Parcel_Number": "LR02372000036AA",
+   "Parcel_Owner": "TESTOWNER 7D7A82",
+   "Property_Address__Not_mailing_": null,
+   "TaxYear": 2026
+  }
+ ],
+ "layer": "https://services3.arcgis.com/nr9kxNhUQUSKQoEO/arcgis/rest/services/TaxParcels2020/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  },
+  {
+   "centroid": [
+    -116.4303829,
+    48.1854013
+   ]
+  }
+ ],
+ "where": "1=1"
+}
