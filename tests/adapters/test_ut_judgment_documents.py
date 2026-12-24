@@ -86,7 +86,8 @@ def test_a_satisfaction_and_what_follows_a_name() -> None:
 def test_parts_of_a_social_security_number_are_never_kept() -> None:
     for line in ("JOHN ROE, SSN XXX-XX-0000", "JOHN ROE (SSN: ***-**-0000)", "JOHN ROE XXX-XX-0000",
                  "JOHN ROE, 000-00-0000", "JOHN ROE DOB: 01/01/1900", "JOHN ROE last four 0000",
-                 "***-**-0000 JOHN ROE", "JOHN ROE XX-0000", 'JOHN ROE, "whose true name is unknown,"'):  # fmt: skip
+                 "***-**-0000 JOHN ROE", "JOHN ROE XX-0000",
+                 'JOHN ROE, "whose true name is unknown,"'):  # fmt: skip
         assert [p["name"] for p in ut.read_side([ut._bare(line)])] == ["JOHN ROE"], line
     two = [ut._bare(x) for x in ("JOHN ROE, SSN", "XXX-XX-0000")]
     assert [p["name"] for p in ut.read_side([x for x in two if x])] == ["JOHN ROE"]
