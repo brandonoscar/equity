@@ -966,6 +966,7 @@ def test_text_dates() -> None:
     from equity.adapters.liens import split_address, text_date, us_date
 
     assert text_date("List is current as of Wednesday, October 7, 2026", "as of") == "2026-10-07"
+    assert text_date("22 December 2026 Page 1 of 10") == "2026-12-22"
     assert text_date("as of 05/05/2026 (was June 1, 2020)", "AS OF") == "2026-05-05"
     assert text_date("June 1, 2020 then 05/05/2026") == "2020-06-01"
     assert text_date("May 14,2021") == "2021-05-14" == text_date("May 14 2021")
@@ -1000,6 +1001,15 @@ def test_link_from_finds_the_current_file(tmp_path: Path) -> None:
         cls(_client({"d.test/list/": b"<a href='a.pdf'>"})).file_url()
     with pytest.raises(LienConfigError, match="HTTP 404"):
         cls(_client({})).file_url()
+
+
+def test_month_period_reads_a_month_as_its_first_day() -> None:
+    from equity.adapters import liens
+
+    for text in ("December 2026", "Dec 2026", "Dec-26", " Dec. 2026 "):
+        assert str(liens.month_period(text)) == "2026-12-01"
+    for text in ("Dec-1926", "Dec 5, 2026", "26-Dec", ""):
+        assert liens.month_period(text) is None
 
 
 def test_link_from_text_picks_a_link_by_its_words(tmp_path: Path) -> None:

@@ -167,6 +167,8 @@ Config keys:
                       ISO dates: 20YY, or 19YY when 20YY would be more than a year after the
                       fetch (a list of past sales); a M/D/YYYY date in the same field (a list
                       that prints four-digit years on its newer rows) is read as printed
+  month_dates         file apis: fields holding a month ('Dec-26', 'December 2026'), turned
+                      into the ISO date of its first day
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
@@ -471,8 +473,8 @@ MONTH_NUMBER = {**MONTHS, **MONTH_ABBR}
 LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER)
                        + r")\.?\s+(?:\d{1,2}\s*-\s*)?(\d{1,2})(?:,\s*|\s+)(\d{4})\b",
                        re.IGNORECASE)  # fmt: skip
-# '15th of April, 2026', read only where neither of the forms above is found
-DAY_FIRST = re.compile(r"\b(\d{1,2})\s*(?:st|nd|rd|th)?\s*(?:day\s+)?of\s+("
+# '15th of April, 2026' or '22 December 2026', read only where neither form above is found
+DAY_FIRST = re.compile(r"\b(\d{1,2})\s*(?:st|nd|rd|th)?\s*(?:(?:day\s+)?of\s+|\s)("
                        + "|".join(MONTHS) + r"),?\s*(\d{4})(?!\d)", re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -1142,15 +1144,15 @@ MONTH_NAMES = ("january", "february", "march", "april", "may", "june", "july", "
 
 
 def month_period(text: str) -> date | None:
-    """A 'Month YYYY' period ('November 2026', 'Nov 2026') as the first day of that month,
-    or None when the text is not one."""
-    m = re.fullmatch(r"\s*([A-Za-z]{3,9})\.?\s+([0-9]{4})\s*", text)
+    """A 'Month YYYY' period ('November 2026', 'Nov 2026', 'Nov-26') as the first day of that
+    month, or None when the text is not one."""
+    m = re.fullmatch(r"\s*([A-Za-z]{3,9})\.?(?:\s+|-)((?:20)?[0-9]{2})\s*", text)
     if not m:
         return None
     name = m.group(1).lower()
     for i, month in enumerate(MONTH_NAMES, start=1):
         if name in (month, month[:3]):
-            return date(int(m.group(2)), i, 1)
+            return date(int(m.group(2)[-2:]) + 2000, i, 1)
     return None
 
 
@@ -1883,6 +1885,9 @@ class LienAdapter(Adapter):
                 out[f], out[co] = split_couple(str(out.get(f) or ""))
             for f in cfg.get("text_dates") or ():
                 out[f] = text_date(str(out.get(f) or ""))
+            for f in cfg.get("month_dates") or ():
+                month = month_period(str(out.get(f) or ""))
+                out[f] = month.isoformat() if month else None
             for f in cfg.get("excel_dates") or ():
                 out[f] = excel_date(out.get(f))
             for f in cfg.get("us_dates") or ():
