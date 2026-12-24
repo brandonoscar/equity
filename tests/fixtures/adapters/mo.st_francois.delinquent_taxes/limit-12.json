@@ -3,23 +3,26 @@
   {
    "addr1": "TESTOWNER C05482",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER CF07CA",
+   "owner": "TESTOWNER 8650B7",
+   "owner2": "",
    "parcel": "02601301004001500",
-   "taxes": "88.51",
+   "taxes": "81.36",
    "zip": "TESTOWNER BF0F9A"
   },
   {
    "addr1": "TESTOWNER 931A7D",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER 845F35",
+   "owner": "TESTOWNER 0E39DF",
+   "owner2": "TESTOWNER 63754F",
    "parcel": "02601301005002100",
-   "taxes": "86.10",
+   "taxes": "74.24",
    "zip": "TESTOWNER BF0F9A"
   },
   {
    "addr1": "",
    "city": "TESTOWNER 471AC2",
    "owner": "TESTOWNER D56D23",
+   "owner2": "",
    "parcel": "02601302004000700",
    "taxes": "112.20",
    "zip": "TESTOWNER BF0F9A"
@@ -27,15 +30,17 @@
   {
    "addr1": "TESTOWNER 478983",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER A5D8A4",
+   "owner": "TESTOWNER AFCB9C",
+   "owner2": "TESTOWNER 61BDF0",
    "parcel": "02601302005000400",
-   "taxes": "76.65",
+   "taxes": "125.33",
    "zip": "TESTOWNER BF0F9A"
   },
   {
    "addr1": "TESTOWNER A99281",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER E8A722",
+   "owner": "TESTOWNER 7ABF4E",
+   "owner2": "",
    "parcel": "02601302007000400",
    "taxes": "81.36",
    "zip": "TESTOWNER BF0F9A"
@@ -43,57 +48,64 @@
   {
    "addr1": "TESTOWNER 636E67",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER F7190D",
+   "owner": "TESTOWNER 41E946",
+   "owner2": "TESTOWNER 603DB3",
    "parcel": "02601303004000100",
+   "taxes": "81.36",
+   "zip": "TESTOWNER BF0F9A"
+  },
+  {
+   "addr1": "TESTOWNER 4F276A",
+   "city": "TESTOWNER 471AC2",
+   "owner": "TESTOWNER 41E946",
+   "owner2": "TESTOWNER 603DB3",
+   "parcel": "02601303004000400",
    "taxes": "81.36",
    "zip": "TESTOWNER BF0F9A"
   },
   {
    "addr1": "TESTOWNER 5ED2D3",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER EC8A60 INC",
+   "owner": "TESTOWNER 377054",
+   "owner2": "",
    "parcel": "02601303006000800",
    "taxes": "79.08",
-   "zip": ""
+   "zip": "TESTOWNER BF0F9A"
   },
   {
    "addr1": "TESTOWNER 92A4BD",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER BC156A",
+   "owner": "TESTOWNER 1DB75F",
+   "owner2": "TESTOWNER 422804",
    "parcel": "02601303008000200",
-   "taxes": "81.36",
+   "taxes": "76.65",
+   "zip": "TESTOWNER BF0F9A"
+  },
+  {
+   "addr1": "TESTOWNER 59EB29",
+   "city": "TESTOWNER 471AC2",
+   "owner": "TESTOWNER 28B97D",
+   "owner2": "TESTOWNER E6A65C",
+   "parcel": "02601303008003400",
+   "taxes": "69.53",
    "zip": "TESTOWNER BF0F9A"
   },
   {
    "addr1": "TESTOWNER 6CA2E8",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER 816D9B",
+   "owner": "TESTOWNER 9F9736",
+   "owner2": "TESTOWNER 240DDD",
    "parcel": "02601303009000100",
-   "taxes": "71.93",
+   "taxes": "88.51",
    "zip": "TESTOWNER BF0F9A"
   },
   {
-   "addr1": "TESTOWNER C99288",
+   "addr1": "TESTOWNER CCA105",
    "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER 8BCDA6",
-   "parcel": "02601303018000700",
-   "taxes": "95.63",
-   "zip": "TESTOWNER BF0F9A"
-  },
-  {
-   "addr1": "TESTOWNER B16971",
-   "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER 4D8989",
-   "parcel": "02601303024001100",
-   "taxes": "1,596.44",
-   "zip": "TESTOWNER BF0F9A"
-  },
-  {
-   "addr1": "TESTOWNER 49646F",
-   "city": "TESTOWNER 471AC2",
-   "owner": "TESTOWNER B9CD9D",
-   "parcel": "02601401017000100",
-   "taxes": "81.36",
+   "owner": "TESTOWNER 1B21BF",
+   "owner2": "TESTOWNER 7C5808 LLC",
+   "parcel": "02601303011000100",
+   "taxes": "86.10",
    "zip": "TESTOWNER BF0F9A"
   }
  ],
