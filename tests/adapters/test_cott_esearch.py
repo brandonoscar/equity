@@ -158,7 +158,8 @@ def test_rows_drop_conservator_filings_and_report_a_missing_type() -> None:
         assert (number, "TESTOWNER D", "borrower") in roles
         assert (number, "TESTLENDER BANK", "lender") in roles
     assert [r["issue_code"] for t, r in out if t == "data_issue"] == [
-        "missing_doc_type_or_recorded_date"]  # the row with no type
+        "missing_doc_type_or_recorded_date"
+    ]  # the row with no type
 
 
 def test_an_empty_day_and_answers_that_are_not_results() -> None:

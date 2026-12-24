@@ -490,6 +490,10 @@ ut.courts.weekly_judgments:
 # williamson_jp.py): civil cases by filing day, one page per case.
 tx.williamson.jp_civil_judgments:
   min_interval_s: 3.0
+# Augusta-Richmond County GA dockets (src/equity/adapters/ga/richmond_civil.py): civil cases by
+# filing day, one page per opened case.
+ga.richmond.civil_judgments:
+  min_interval_s: 3.0
 
 # Clatsop County Records (src/equity/adapters/clatsop_records.py; OR): a public GraphQL search
 # that needs a name, so a day is 36 small searches (one per letter and digit): one every 3 s.

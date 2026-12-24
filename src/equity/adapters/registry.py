@@ -111,6 +111,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.ga.richmond_civil import RichmondCivilJudgments
 from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
@@ -397,6 +398,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
     UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
+    RichmondCivilJudgments,  # Augusta-Richmond County GA Superior and State Court dockets
     WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)

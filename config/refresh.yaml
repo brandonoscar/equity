@@ -394,10 +394,11 @@ rules:
             "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
+    # Augusta GA is read docket by docket (about 35 hours): never rebuilt on a schedule.
     # Nassau NY is paused: the county site's robots.txt disallows every path for all bots (read
     # 2026-12-23). The stored lists stay; drop the entry if the site opens again.
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
-              "ny.nassau.delinquent_*"]
+              "ny.nassau.delinquent_*", "ga.richmond.civil_judgments"]
     every_hours: 168
     mode: rebuild
 
