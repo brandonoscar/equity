@@ -40,7 +40,8 @@ _LABELED = re.compile(
     rf"|{_OPEN}(?<![A-Za-z]){_SSN}[\s:.\#]*"
     rf"(?:\(?(?:last\s+(?:four|4)(?:\s+digits)?|ending(?:\s+in)?)\)?[\s:.\#]*)?{_DIGITS}{_CLOSE}"
     rf"|{_OPEN}(?<![A-Za-z0-9*-])(?:[X*]{{3}}-?[X*]{{2}}-?[0-9]{{4}}(?![0-9])"
-    rf"|[X*]{{1,6}}-[X*]{{1,6}}-?[0-9]{{4,}}(?:\.[0-9]+)?){_CLOSE}",
+    rf"|[X*]{{1,6}}-[X*]{{1,6}}-?[0-9]{{4,}}(?:\.[0-9]+)?"
+    rf"|(?=[0-9-]*[X*])[0-9X*]{{3}}-[0-9X*]{{2}}-[0-9X*]{{4}}(?![\w*-])){_CLOSE}",
     re.IGNORECASE,
 )
 _BARE_SSN = re.compile(
@@ -49,7 +50,7 @@ _BARE_SSN = re.compile(
 # Cheap first look: nearly every value has none of these and is returned as it is.
 _MAYBE = re.compile(
     r"SSN|S\.S\.N|SS ?\#|SS ?No|social sec|DOB|D\.O\.B|of\s+birth|\bborn\b|[X*]{3}-?[X*]{2}"
-    r"|[X*]-[X*]"
+    r"|[X*]-[0-9X*]|[0-9]-[X*]"
     r"|[0-9]{3}-[0-9]{2}-[0-9]{4}",
     re.IGNORECASE,
 )

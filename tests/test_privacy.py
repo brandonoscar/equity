@@ -40,6 +40,7 @@ AT = datetime(2026, 12, 24, tzinfo=UTC)
         ("XX-XX-0000", ""),
         ("XX-XX0000", ""),
         ("X-XX-0000", ""),
+        ("TESTOWNER ANN 000-XX-XXX0", "TESTOWNER ANN"),
         ("XXXX-XX-0000", ""),
         ("XX-XXXX0000", ""),
         ("XXX-XX-000000", ""),
@@ -58,6 +59,8 @@ def test_what_is_cut(printed: str, kept: str) -> None:
     [
         "TESTOWNER FAMILY TRUST DATED 1/2/2003",
         "TESTOWNER 2019 LLC",
+        "TESTOWNER X-RAY LLC",
+        "LOT 5-X TESTHOUSE",
         "DOBSON TESTOWNER",
         "BORN FREE LLC",
         "SOCIAL SECURITY ADMINISTRATION",
