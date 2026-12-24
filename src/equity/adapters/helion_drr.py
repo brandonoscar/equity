@@ -64,7 +64,10 @@ _TYPE = re.compile(
     r"Doc Types?:\s*</(?:strong|span)>\s*(?:</p>\s*<ul[^>]*>\s*<li[^>]*>|<span>)?\s*([^<]+)"
 )
 _TITLE = re.compile(r"<li[^>]*>\s*([^<]+)")
+# Parties as DIRECT / INDIRECT (Oregon) or GRANTOR / GRANTEE (Whatcom WA): the grantor side
+# first.
 _PARTY = re.compile(r">(DIRECT|INDIRECT|GRANTOR|GRANTEE):\s*</(?:strong|span)>\s*([^<]*)<")
+_GRANTOR_SIDE = ("DIRECT", "GRANTOR")
 _LEGAL = re.compile(
     r'<span class="(?:visually-hidden|bold-light)">([^<]+)</span>\s*<span>([^<]*)</span>', re.S
 )
@@ -78,7 +81,10 @@ _ONE_NUMBER = re.compile(r'label-document-number"[^>]*>' + _TAGS + r"([^<\s][^<]
 _ONE_DATE = re.compile(r">Recording Date</(?:p|label)>" + _TAGS + r"(\d{1,2}/\d{1,2}/\d{4})")
 _ONE_TYPE = re.compile(r">Document Type</(?:p|label)>" + _TAGS + r"([^<\s][^<]*?)\s*<")
 _ONE_TYPES = re.compile(r">Document Types</(?:p|label)>" + _TAGS + r"<ul[^>]*>(.*?)</ul>", re.S)
-_ONE_SIDE = re.compile(r">\s*(DIRECT|INDIRECT|GRANTOR|GRANTEE)\s*</(?:h4|label)>(.*?)</div>", re.S)
+# A side's names end with its list or its box (Whatcom WA's page closes no box between sides).
+_ONE_SIDE = re.compile(
+    r">\s*(DIRECT|INDIRECT|GRANTOR|GRANTEE)\s*</(?:h4|label)>(.*?)</(?:ul|div)>", re.S
+)
 _ONE_ITEM = re.compile(r"<(?:li|p)[^>]*>(.*?)</(?:li|p)>", re.S)
 _ONE_TABLE = re.compile(r"Legal Descriptions</h[34]>\s*<table[^>]*>(.*?)</table>", re.S)
 _ONE_CITED = re.compile(r"are referenced in</i>(.*?)(?:make reference to|$)", re.S)
@@ -162,7 +168,7 @@ def parse_docs(
         grantors: list[str] = []
         grantees: list[str] = []
         for side, name in _PARTY.findall(block):
-            party = grantors if side in ("DIRECT", "GRANTOR") else grantees
+            party = grantors if side in _GRANTOR_SIDE else grantees
             n = _text(name)
             if n and n not in party:
                 party.append(n)
@@ -286,7 +292,11 @@ class HelionDrr(DayIndexAdapter):
         # Past the first 50: ask again from the first document 500 at a time, the largest
         # page the site offers, until the count is read.
         while all_pages and len(docs) < total and pages <= MAX_PAGES:
-            more = form_fields(answer, 'name="SearchId"', "NextResults")
+            # The NextResults form: by its SearchId (main) or its Start field (Whatcom's
+            # page sets an "UpdateSearchView" form with a SearchId first).
+            more = form_fields(answer, 'name="SearchId"', "NextResults") or form_fields(
+                answer, 'name="Start"'
+            )
             if more is None:
                 break
             next_action, next_fields = more

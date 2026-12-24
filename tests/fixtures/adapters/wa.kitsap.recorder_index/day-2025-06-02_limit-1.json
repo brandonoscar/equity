@@ -1,0 +1,325 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "KITSAP COUNTY MINUTES",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "1906-2025",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D4FD74"
+   ],
+   "grantors": [
+    "TESTOWNER 28EA45"
+   ],
+   "legal": [],
+   "number": "202506020002",
+   "page": null,
+   "refs": [
+    "N/A"
+   ]
+  },
+  {
+   "book": null,
+   "code": "EASEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 96D560"
+   ],
+   "grantors": [
+    "TESTOWNER CCF3C5"
+   ],
+   "legal": [],
+   "number": "202506020003",
+   "page": null,
+   "refs": [
+    "201805210121"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EC194B"
+   ],
+   "grantors": [
+    "TESTOWNER 887CB6"
+   ],
+   "legal": [],
+   "number": "202506020004",
+   "page": null,
+   "refs": [
+    "201808230074"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT OF DEED TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 49BD25"
+   ],
+   "grantors": [
+    "TESTOWNER 1E8C4B"
+   ],
+   "legal": [],
+   "number": "202506020005",
+   "page": null,
+   "refs": [
+    "202108100080"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 0C4A79 LLC"
+   ],
+   "legal": [],
+   "number": "202506020006",
+   "page": null,
+   "refs": [
+    "202309270042"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 52046F"
+   ],
+   "grantors": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "legal": [],
+   "number": "202506020007",
+   "page": null,
+   "refs": [
+    "202309270042"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CAC84E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 825C41"
+   ],
+   "legal": [],
+   "number": "202506020008",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LOAN MODIFICATION AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 417172"
+   ],
+   "legal": [],
+   "number": "202506020016",
+   "page": null,
+   "refs": [
+    "202001080102"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F89E2C"
+   ],
+   "grantors": [
+    "TESTOWNER 7DF9B2 LLC"
+   ],
+   "legal": [],
+   "number": "202506020025",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D115AC"
+   ],
+   "grantors": [
+    "TESTOWNER BE8F11"
+   ],
+   "legal": [],
+   "number": "202506020030",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AMENDED EASEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DFE6D5"
+   ],
+   "grantors": [
+    "TESTOWNER DFE6D5"
+   ],
+   "legal": [],
+   "number": "202506020038",
+   "page": null,
+   "refs": [
+    "202101270114"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE & RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AFC577"
+   ],
+   "grantors": [
+    "TESTOWNER 567CFD"
+   ],
+   "legal": [],
+   "number": "202506020046",
+   "page": null,
+   "refs": [
+    "200701040038"
+   ]
+  },
+  {
+   "book": null,
+   "code": "LETTER",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER AD2518"
+   ],
+   "legal": [],
+   "number": "202506020055",
+   "page": null,
+   "refs": [
+    "202210200165"
+   ]
+  },
+  {
+   "book": null,
+   "code": "UCC TERMINATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 767069"
+   ],
+   "grantors": [
+    "TESTOWNER C1413C"
+   ],
+   "legal": [],
+   "number": "202506020067",
+   "page": null,
+   "refs": [
+    "202505230046"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED TRUST FIXTURE FILE ASSN. RENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1305C4 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 5C80A1 LLC"
+   ],
+   "legal": [],
+   "number": "202506020076",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "UNIFORM COMM CODE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 507F7A"
+   ],
+   "grantors": [
+    "TESTOWNER B1327A"
+   ],
+   "legal": [],
+   "number": "202506020089",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MANUFACTURED MOBILE HOME APPLICATION",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 4B7705"
+   ],
+   "legal": [],
+   "number": "202506020094",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "FEDERAL TAX LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2C2121"
+   ],
+   "grantors": [
+    "TESTOWNER D6C182"
+   ],
+   "legal": [],
+   "number": "202506020095",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF FED TAX LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B81BBF INC"
+   ],
+   "grantors": [
+    "TESTOWNER 2C2121"
+   ],
+   "legal": [],
+   "number": "202506020097",
+   "page": null,
+   "refs": [
+    "202504290068"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 163,
+ "unit": "documents"
+}

@@ -43,7 +43,8 @@ _CHALLENGE = re.compile(
     r"g-recaptcha|grecaptcha\.execute|recaptcha/api\.js|recaptcha/enterprise\.js"
     r"|h-captcha|hcaptcha\.com/1/api|cf-turnstile|challenges\.cloudflare\.com"
     r"|/cdn-cgi/challenge-platform|cf-chl-|_Incapsula_Resource|Pardon Our Interruption"
-    r"|/_Incapsula_|bm-verify|<title>\s*Just a moment",
+    r"|/_Incapsula_|bm-verify|<title>\s*Just a moment"
+    r"|id=\"PAGE_CHECK_HUMAN\"",  # Tyler's "check human" page (EagleWeb, Self-Service)
     re.I,
 )
 

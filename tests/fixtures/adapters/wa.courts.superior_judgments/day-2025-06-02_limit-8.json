@@ -1,0 +1,146 @@
+{
+ "day": "2025-06-02",
+ "judgments": [
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7382130,
+   "caseNumber": "25-2-00001-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER 93CD77 LLC"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1840907,
+   "judgmentSearchId": 2791189,
+   "judgmentType": "Tax Warrant for Unpaid Taxes",
+   "location": "Spokane",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Fully Satisfied",
+   "totalAwarded": "1214.83"
+  },
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7382148,
+   "caseNumber": "25-2-00002-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER 95E9BF LLC"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1840914,
+   "judgmentSearchId": 2791196,
+   "judgmentType": "Tax Warrant for Unpaid Taxes",
+   "location": "Spokane",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Fully Satisfied",
+   "totalAwarded": "2733.88"
+  },
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7382176,
+   "caseNumber": "25-2-00003-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER 4F5199 LLC"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1840927,
+   "judgmentSearchId": 2791211,
+   "judgmentType": "Tax Warrant for Unpaid Taxes",
+   "location": "Spokane",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Active",
+   "totalAwarded": "6172.77"
+  },
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7382575,
+   "caseNumber": "25-2-00004-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER 8D5FC3",
+    "TESTOWNER C8A6F6"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1841006,
+   "judgmentSearchId": 2791310,
+   "judgmentType": "Tax Warrant for Unpaid Taxes",
+   "location": "Clallam",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Fully Satisfied",
+   "totalAwarded": "4860.39"
+  },
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7383072,
+   "caseNumber": "25-2-00005-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER 968C23",
+    "TESTOWNER CCE6A3"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1841105,
+   "judgmentSearchId": 2791428,
+   "judgmentType": "Transcript of Judgment",
+   "location": "Skagit",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Active",
+   "totalAwarded": "4832.28"
+  },
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7383126,
+   "caseNumber": "25-2-00006-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER F02B01 LLC"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1841136,
+   "judgmentSearchId": 2791460,
+   "judgmentType": "Tax Warrant for Unpaid Taxes",
+   "location": "Skagit",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Fully Satisfied",
+   "totalAwarded": "2671.55"
+  },
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7382498,
+   "caseNumber": "25-2-00007-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER 374965 CO"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1841210,
+   "judgmentSearchId": 2791538,
+   "judgmentType": "Tax Warrant for Unpaid Taxes",
+   "location": "Snohomish",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Active",
+   "totalAwarded": "1150"
+  },
+  {
+   "caseCategoryKey": "CV",
+   "caseID": 7382519,
+   "caseNumber": "25-2-00008-00",
+   "creditors": [],
+   "debtors": [
+    "TESTOWNER 9E8D73"
+   ],
+   "enteredDate": "2025-06-01T23:00:00-08:00",
+   "judgmentId": 1841217,
+   "judgmentSearchId": 2791545,
+   "judgmentType": "Tax Warrant for Unpaid Taxes",
+   "location": "Snohomish",
+   "signedDate": "2025-06-02T00:00:00",
+   "status": "Active",
+   "totalAwarded": "19948"
+  }
+ ],
+ "kept": 8,
+ "total": 168,
+ "unconfigured_civil_types": {}
+}

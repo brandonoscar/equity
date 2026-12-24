@@ -1,0 +1,98 @@
+# Grant County, NM: recorder index on Tyler EagleWeb (https://grantcountynm.com/recorder/). Read by the generic
+# adapter src/equity/adapters/eagleweb.py (platform: eagleweb) as a free guest session ("Public
+# Login": no password, no account, no CAPTCHA), allowed by the owner on 2026-12-22.
+#
+# Drafted on 2026-12-22 from the county's own type list (the document search's type select, by
+# name). Each type was mapped with equity.adapters.tyler_scaffold.map_type (lexicon = same name
+# in a reviewed config; rule = a name pattern; default = OTHER; _neutral = other/other roles
+# outside Texas): default 19, excluded 3, lexicon 31, lexicon_neutral 4, rule 3, rule_neutral 1.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: Grantors are the grantor side, Grantees the grantee side (detail page);
+#  - NM: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before any detail page is read (data minimization).
+platform: eagleweb
+source_id: nm.grant.recorder_index
+name: "Grant County NM recorder index (Tyler EagleWeb, guest)"
+state: NM
+county_name: Grant
+county_fips: "35017"
+base_url: https://grantcountynm.com/recorder/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://grantcountynm.com/recorder/web/
+  summary: "Grant County's EagleWeb disclaimer (read 2026-12-22) limits liability and accuracy; no clause on automated access, robots, scraping, data mining or bulk download. The index is searched in a free guest session (Public Login: no password, no account, no CAPTCHA). robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "DISCLAIMER GRANT COUNTY MAKES NO WARRANTIES OR REPRESENTATIONS, EXPRESSED OR IMPLIED, CONCERNING THE ACCURACY OF THIS INFORMATION INDEX. ANY OTHER INFORMATION INCLUDED ON THIS INDEX IS PROVIDED STRICTLY FOR THE CONVENIENCE OF OUR CUSTOMERS. ACCESS TO THE IMAGES ASSOCIATED WITH THE INDEX IS PROVIDED FOR GRANT COUNTY BUSINESS ONLY. PERSONAL OR COMMERCIAL USE OF THE IMAGES IS PROHIBITED PER THE COUNTY RESOURCES USAGE POLICY. IF YOU WISH TO OBTAIN COPIES OF DOCUMENTS FOR THESE PURPOSES PLEASE COME TO THE CLERK & RECORDERS OFFICE AND PAY THE STATUTORY FEE. I Have Read The Above Statement Connie Holguin, County Clerk Copyright \u00a9 2003 - 2010, Tyler Technologies, Inc . All Rights Reserved Grant Coun"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions (no password, no account, no CAPTCHA) where no terms ban automation; 2026-12-11: search-form posts and disclaimer click-throughs"
+codes:
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "BUSINESS LICENSE": {name: "BUSINESS LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM OF LIEN": {name: "CLAIM OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLOSURE STATEMENT": {name: "DISCLOSURE STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "JUDGEMENT": {name: "JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LAST WILL": {name: "LAST WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIQUOR LICENSE": {name: "LIQUOR LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PEND": {name: "LIS PEND", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING": {name: "MINING", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OIL AND GAS": {name: "OIL AND GAS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL REL OF MORTGAGE": {name: "PARTIAL REL OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PARTIAL RELEASE OF JUDGMENT": {name: "PARTIAL RELEASE OF JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF LIEN": {name: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF LIS PEND": {name: "PARTIAL RELEASE OF LIS PEND", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE TRANSCRIPT OF JUDGEMENT": {name: "PARTIAL RELEASE TRANSCRIPT OF JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PERSONAL REPRESENTATIVES DEED": {name: "PERSONAL REPRESENTATIVES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROBATE - ADDITIONAL": {name: "PROBATE - ADDITIONAL", doc_type: OTHER, grantors: other, grantees: other}
+  "PROBATE - CONVERTED": {name: "PROBATE - CONVERTED", doc_type: OTHER, grantors: other, grantees: other}
+  "PROBATE - INITIAL": {name: "PROBATE - INITIAL", doc_type: OTHER, grantors: other, grantees: other}
+  "PROBATE - RECORDED": {name: "PROBATE - RECORDED", doc_type: OTHER, grantors: other, grantees: other}
+  "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RELEASE CLAIM OF LIEN": {name: "RELEASE CLAIM OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF LIS PEND": {name: "RELEASE OF LIS PEND", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF MORTGAGE": {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELEASE TRANSCRIPT OF JUDGEMENT": {name: "RELEASE TRANSCRIPT OF JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SOLE AND SEPARATE AGREEMENT": {name: "SOLE AND SEPARATE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL MASTER DEED": {name: "SPECIAL MASTER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL WARRANTY DEED": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SURVEY PLAT": {name: "SURVEY PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "TEMP HOLD": {name: "TEMP HOLD", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSCRIPT OF JUDGEMENT": {name: "TRANSCRIPT OF JUDGEMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC FINANCING STATEMENT": {name: "UCC FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UNUSED FILE NUMBER": {name: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WATER RIGHTS": {name: "WATER RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+  "XXX": {name: "XXX", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "DEATH CERTIFICATE": "DEATH CERTIFICATE"
+  "MARRIAGE": "MARRIAGE"
+  "SAME SEX MARRIAGE": "SAME SEX MARRIAGE"
