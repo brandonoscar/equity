@@ -1,0 +1,41 @@
+source_id: pa.crawford.parcels
+state: PA
+# Crawford County PA 'Tax Parcels - Open Data' (ArcGIS Online, item owner gisadmin_crawford):
+# 59,842 polygons on 2026-12-23, 59,385 with an owner, joined by the county to its assessment
+# (VISION) tables: owner, mailing address, situs, assessed values and the book/page of the last
+# sale. The county redacts some features and fields in this open version.
+layer_url: https://services1.arcgis.com/CcJI8wbz22fo71LO/arcgis/rest/services/CivQuest_Core/FeatureServer/1
+filter: "PID IS NOT NULL"      # the 450-odd rows without one are roads and streams drawn as parcels
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "039"}
+fields:
+  # CAMA_PIN (map-parcel, '2202-033') is filled on all but one row; REM_PIN (the same id with a
+  # municipality code in front) is blank on 9,483 rows, so it is not the key.
+  parcel_id: CAMA_PIN
+  owner1: OWN_NAME1
+  owner2: OWN_NAME2
+  mail_line1: MAD_MAIL_ADDR1
+  mail_line2: MAD_MAIL_ADDR2
+  mail_city: MAD_MAIL_CITY
+  mail_state: MAD_MAIL_STATE
+  mail_zip: MAD_MAIL_ZIP
+  situs_line1: REM_PRCL_LOCN
+  situs_city: REM_PRCL_LOCN_CITY
+  situs_state: {const: PA}
+  situs_zip: REM_PRCL_LOCN_ZIP
+  land_use_code: LND_USE_CODE
+  land_use_desc: LND_USE_DESC
+  assessed_value: PRC_TTL_ASSESS
+  tax_year: {as_retrieved: true}
+  deed_book: SLH_BOOK
+  deed_page: SLH_PAGE
+value_basis: "PRC_TTL_ASSESS = total assessed value (land + buildings + outbuildings: PRC_TTL_ASSESS_LND + _BLDG + _OB) on Crawford County's own base-year assessment, far below market value, so it is stored as assessed and never as market. No roll year is published: values are recorded as observed on the retrieval date. PRC_TTL_MRKT_ASSESS equals the improvement part on the rows sampled and is not mapped. SLH_BOOK / SLH_PAGE = book and page of the last sale; SLH_SALE_DATE is a sale date, not a recording date, so no deed row is written from it, and SLH_PRICE is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=465fbb3560d743d9a4965711a75d6623
+  summary: "Crawford County, Pennsylvania GIS, public hosted feature service 'Crawford County PA Tax Parcels - Open Data Feature Service', free, no login, token or fee. The item says using the data accepts the county's 'GIS Web/Data Disclaimer', but the linked PDF answers HTTP 404 (2026-12-23), so its text could not be read; the county's own map-service item for the same open data says 'Data is public use and unrestricted'. Fields and features the county withholds are already removed. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

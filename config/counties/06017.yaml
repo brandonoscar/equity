@@ -1,0 +1,32 @@
+source_id: ca.el_dorado.parcels
+state: CA
+# El Dorado County GIS 'Parcels' (ArcGIS Online, item owner edcgis): 119,926 polygons for
+# 117,070 parcel ids on 2026-12-23, with situs, assessed land and structure values, land use and
+# the homeowners' exemption. NO OWNER NAMES and NO MAILING ADDRESS: the public layer carries none.
+# Rows without an assessor record (4,742) have an id and a shape only.
+layer_url: https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Parcels/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  parcel_id: PRCL_ID         # nine-digit APN without dashes, '102231001'
+  situs_line1: PRCL_ADDR     # '1710 STARBUCK RD'; the layer has no postal city or ZIP
+  situs_state: {const: CA}
+  land_value: LAND_VAL
+  bldg_value: STRUCT_VAL
+  tax_year: {as_retrieved: true}
+  land_use_code: USE_CD_PRI
+  land_use_desc: USE_CD_LITPRI
+  # California homeowners' exemption (R&T Code 218): only on an owner's principal residence. A
+  # blank says only that none is on file.
+  homestead: {lookup: [HO_XMPT], codes: {"HomeOwners Exemption": "Y"}}
+value_basis: "LAND_VAL / STRUCT_VAL = assessed (Proposition 13) land and structure values, not market values; the layer publishes no total and no roll year, so the parts are recorded as observed on the retrieval date. CurrentDocNum (last recorded document number) comes without a date and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bc292ddd8ca44dc0a5a388fb13fe6764
+  summary: "County of El Dorado GIS Division public hosted feature service, free, no login, token or fee. Item licence (read 2026-12-23): for public use, informational and planning purposes only, 'These results are not to be redistributed unless agreed upon with the originator'; nothing bars automated access. Loaded for internal use; not republished. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: [no_redistribution]

@@ -1,0 +1,157 @@
+{
+ "attributes": [
+  {
+   "apn": "011171400",
+   "objectid": "1",
+   "situs_addr": "TESTOWNER 0D4276",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171390",
+   "objectid": "2",
+   "situs_addr": "TESTOWNER 1AF522",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171380",
+   "objectid": "3",
+   "situs_addr": "TESTOWNER A8B566",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171370",
+   "objectid": "4",
+   "situs_addr": "TESTOWNER 63FDC7",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171360",
+   "objectid": "5",
+   "situs_addr": "TESTOWNER 48D284",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171490",
+   "objectid": "6",
+   "situs_addr": "TESTOWNER EFEB31",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171350",
+   "objectid": "7",
+   "situs_addr": "TESTOWNER 58A232",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "010430060",
+   "objectid": "8",
+   "situs_addr": "TESTOWNER 0ADD2A",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "010430140",
+   "objectid": "9",
+   "situs_addr": "TESTOWNER 2AE10A",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "010430130",
+   "objectid": "10",
+   "situs_addr": "TESTOWNER A7C46D",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "010430170",
+   "objectid": "11",
+   "situs_addr": "TESTOWNER 15DB6E",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171480",
+   "objectid": "12",
+   "situs_addr": "TESTOWNER B507DC",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171250",
+   "objectid": "13",
+   "situs_addr": "TESTOWNER 4721E5",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171220",
+   "objectid": "14",
+   "situs_addr": "TESTOWNER D45FA6",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171340",
+   "objectid": "15",
+   "situs_addr": "TESTOWNER F89C0A",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171280",
+   "objectid": "16",
+   "situs_addr": "TESTOWNER 432A31",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "011171300",
+   "objectid": "17",
+   "situs_addr": "TESTOWNER 56D6DE",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240090",
+   "objectid": "18",
+   "situs_addr": "TESTOWNER A9A0BF",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240080",
+   "objectid": "19",
+   "situs_addr": "TESTOWNER B65B4B",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240070",
+   "objectid": "20",
+   "situs_addr": "TESTOWNER 964241",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240060",
+   "objectid": "21",
+   "situs_addr": "TESTOWNER 37C660",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240050",
+   "objectid": "22",
+   "situs_addr": "TESTOWNER F1C410",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240210",
+   "objectid": "23",
+   "situs_addr": "TESTOWNER B1F797",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240200",
+   "objectid": "24",
+   "situs_addr": "TESTOWNER BB18CD",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  },
+  {
+   "apn": "117240190",
+   "objectid": "25",
+   "situs_addr": "TESTOWNER 8D96F6",
+   "situs_city": "SOUTH SAN FRANCISCO"
+  }
+ ],
+ "layer": "https://data.smcgov.org/resource/nr6j-72z7.json",
+ "row_min": 0,
+ "where": "(apn IS NOT NULL) AND (1=1)"
+}

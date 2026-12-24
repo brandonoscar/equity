@@ -39,6 +39,11 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   an empty label, 'APN: ...' among them) and its 'Sale Notice' link.
   volusia_surplus the Volusia County, FL Clerk's 'TAX DEED SURPLUS' workbook printed to PDF:
                   columns by x position (see the function).
+  in_tax_sale     an Indiana county's 'Notice of Real Property Tax Sale' (PDF or web page): one
+                  form for every county, 'SALE_NO PARCEL $AMOUNT OWNER PROPERTY' run on in
+                  columns (see the function).
+  ks_tax_notice   a Kansas county's delinquent real estate publication on its web page, run on
+                  as 'OWNER PARCEL_NO(S) LEGAL AMOUNT' (Woodson; see the function).
 
 No layout inference beyond these fixed markers: a page that changes its template yields no
 rows (the health check then reports 'no rows').
@@ -52,11 +57,12 @@ import itertools
 import json
 import re
 from collections.abc import Callable
-from datetime import date
+from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from typing import Any
 
 from equity.adapters.pdf_lists import pdf_lines
+from equity.adapters.pdf_table import flow_text, page_texts, pdf_engine
 
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
@@ -1010,6 +1016,258 @@ def label_tables(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+# --- in_tax_sale (Indiana county tax sale notices) --------------------------------------------
+
+_IN_ITEM = re.compile(r"(?<![0-9])([0-9]{9}) (\S+) \$([0-9][0-9,]*\.[0-9]{2})(?= )")
+_IN_STATE_PIN = re.compile(r"^[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}\.[0-9]{3}-[0-9]{3}$")
+_IN_TOGETHER = re.compile(
+    r"\s*(?:[0-9][0-9A-Z.]*-[0-9A-Z.-]+,?\s+(?:and\s+)?)+"
+    r"are to be sold and redeemed together\.?\s*$"
+)
+_IN_ZIP = re.compile(r"\bIN ([0-9]{5})(?:-[0-9]{4})?$")
+# Where a legal description or an address begins after the owner's name.
+_IN_LEGAL = {
+    "PT", "LOT", "LOTS", "L", "ORIG", "OP", "TBE", "BEG", "SEC", "SEC.", "SUB", "ADD",
+    "ADDN", "BLK", "MDL", "MID", "NW", "NE", "SW", "SE", "TR", "TRACT", "UNIT", "ACRE",
+    "ACRES", "VAC", "REAR", "OFF", "BEHIND", "ACROSS", "STATE", "US", "COUNTY", "CO", "CR",
+    "SR", "HWY", "PO",
+}  # fmt: skip
+_IN_STREET = {
+    "RD", "ROAD", "ST", "STREET", "AVE", "AVENUE", "DR", "DRIVE", "LN", "LANE", "CT",
+    "COURT", "BLVD", "PL", "PLACE", "WAY", "CIR", "CIRCLE", "TRL", "TRAIL", "PIKE", "PKWY",
+    "TER", "TERRACE", "HWY", "HIGHWAY", "SUB", "ADD", "ADDN", "ADDITION", "HEIGHTS", "HGTS",
+    "PARK", "ACRES", "LOT", "LOTS", "PT", "TRACT", "UNIT", "BLK", "BLOCK", "SEC", "CONTRACT",
+}  # fmt: skip
+
+
+_IN_FORM = {
+    "LLC", "LLC.", "INC", "INC.", "CORP", "CORP.", "LP", "LLP", "LTD", "LTD.",
+}  # fmt: skip
+_IN_SMALL = {
+    "a", "and", "as", "by", "c/o", "de", "del", "des", "di", "du", "et", "al", "etal",
+    "for", "in", "la", "le", "of", "or", "the", "u/w", "van", "von", "ux",
+}  # fmt: skip
+_IN_AFTER_NAME = re.compile(
+    r"\s+(?:adj(?:acent)?\.? to|(?:husband|wife) (?:and|&) (?:husband|wife)|h/w|an? indiana corp"
+    r"|jt[ /](?:tn|tnts|cm)|jt w/|tn/|tn cm|eq sh)",
+    re.I,
+)
+# Printed in every notice: a file whose text breaks or garbles it breaks names too.
+_IN_INTACT = "Certificate of Existence or Foreign Registration Statement"
+
+
+def _in_owner(text: str) -> str | None:
+    """The owner at the start of 'OWNER property', or None when nothing printed marks where
+    the name ends. The name runs to the first house number, lot or acreage figure or legal
+    word ('PT', 'LOT', 'NW'); when a street or plat word stands before that mark ('Kopp, Ryan
+    & Jennifer Wolf Creek Rd Brookville'), part of the address would be read as the name. A
+    name also ends at its entity form ('LLC', unless '&' follows) and at 'adj to'."""
+    after = _IN_AFTER_NAME.search(text)
+    if after:
+        text = f"{text[: after.start()]} 0"  # 0: a mark where the name ends
+    words = text.split()
+    for i, w in enumerate(words):
+        bare = w.strip(",;()").upper()
+        if i and bare in _IN_FORM and words[i + 1 : i + 2] not in (["&"], ["and"], ["AND"]):
+            words[i + 1 :] = ["0"]
+        if bare in _IN_STREET and i:
+            return None
+        if (w[0].isdigit() and "%" not in w) or (i >= 2 and bare in _IN_LEGAL):
+            name = words[:i]
+            if any(any(c.isdigit() for c in n) or n.startswith(("*", "(")) for n in name):
+                return None
+            if any(n[0].islower() and n.strip(",.") not in _IN_SMALL for n in name):
+                return None  # 'Park er, Joseph': the file breaks words
+            if len(name) > 2 and len(name[-2]) == 1 and name[-1] in ("N", "S", "E", "W"):
+                name.pop()  # 'Neal, Charles E W 14th St': an initial, then the street's W
+            return " ".join(name).rstrip(" ,;&") if len(name) >= 2 else None
+    return None
+
+
+def in_tax_sale(content: bytes) -> list[dict[str, Any]]:
+    """One dict per property of an Indiana 'Notice of Real Property Tax Sale' (IC 6-1.1-24-3),
+    the one form the county auditors print (PDF or web page): sale_no (county, year, number:
+    '272600012'), parcel as printed, state_parcel (only the 18-digit state form), amount (what
+    must be paid), owner (None when the text does not show where the name ends, or when the
+    file's text breaks words: see _IN_INTACT), description
+    (all that is printed after the amount: owner, legal description, property address),
+    prop_zip, together (the sentence naming parcels sold as one) and listed_on (the notice's
+    'Dated:'). A notice whose items fall short of its own 'Total Properties' by more than 5
+    percent raises: a file read in part is not a shorter list."""
+    if content[:5] == b"%PDF-":
+        with pdf_engine("pdfminer"):  # most counties' files: the built-in reader sees no text
+            raw = " ".join(t.text.strip() for t in page_texts(content))
+    else:
+        page = re.sub(rb"(?is)<(script|style)\b.*?</\1>|<[^>]+>", b" ", content)
+        raw = html.unescape(page.decode("utf-8", "replace"))
+    text = re.sub(r"(?<=[0-9]-) (?=[0-9])", "", re.sub(r"\s+", " ", raw))  # a number cut at '-'
+    dated = re.search(r"\bDated: ?([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})", text)
+    total = re.search(r"\bTotal Properties: ?([0-9]+)", text)
+    intact = _IN_INTACT in text
+    hits = list(_IN_ITEM.finditer(text))
+    out: dict[str, dict[str, Any]] = {}
+    for m, nxt in itertools.zip_longest(hits, hits[1:]):
+        body = text[m.end() : nxt.start() if nxt else len(text)]
+        body = re.split(r"\bTotal Properties:|\bI hereby certify\b", body)[0].strip()
+        together = _IN_TOGETHER.search(body)
+        desc = body[: together.start()].strip() if together else body
+        zip5 = _IN_ZIP.search(desc)
+        out[m[1]] = {
+            "sale_no": m[1],
+            "parcel": m[2],
+            "state_parcel": m[2] if _IN_STATE_PIN.match(m[2]) else None,
+            "amount": m[3],
+            "owner": _in_owner(desc) if intact else None,
+            "description": desc or None,
+            "prop_zip": zip5[1] if zip5 else None,
+            "together": together[0].strip() if together else None,
+            "listed_on": first_date(dated[1]) if dated else None,
+        }
+    if total and len(out) < 0.95 * int(total[1]):
+        raise ValueError(f"notice lists {total[1]} properties, {len(out)} read")
+    return list(out.values())
+
+
+_KS_ROW = re.compile(
+    r"(?:^|(?<=\.[0-9]{2})) ?(.+?) ((?:[A-Z]{2}[0-9]{3,6}(?:[A-Z][0-9]?)? )+)"
+    r"(.*?) ?\$?([0-9][0-9,]*\.[0-9]{2})(?= |$)"
+)
+
+
+def ks_tax_notice(content: bytes) -> list[dict[str, Any]]:
+    """The county treasurer's list 'bid off to the county' (K.S.A. 79-2303) posted as text: after
+    the treasurer's signature, each owner, the county's parcel numbers ('YC4109 YC4110'), a
+    short legal description and the amount, up to 'Grand Totals'. One dict per amount: owner,
+    care_of, parcels, legal, amount and listed_on (the 'record as of' date)."""
+    page = re.sub(rb"(?is)<(script|style)\b.*?</\1>", b" ", content)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", page.decode("utf-8", "replace")))
+    text = " ".join(text.replace("\u2011", "-").split())
+    listed = re.search(r"RECORD AS OF ([A-Z]+ [0-9]{1,2}, [0-9]{4})", text, re.I)
+    body = re.search(r".*COUNTY TREASURER (.+?) Grand Totals?:", text)
+    out = []
+    for m in _KS_ROW.finditer(body[1] if body else ""):
+        owner, _, care_of = m[1].partition(" C/O ")
+        out.append(
+            {
+                "owner": owner.strip(),
+                "care_of": care_of.strip() or None,
+                "parcels": m[2].strip(),
+                "legal": m[3].strip() or None,
+                "amount": m[4],
+                "listed_on": first_date(listed[1].title()) if listed else None,
+            }
+        )
+    return out
+
+
+# --- ks_tax_petition (Kansas tax foreclosure petitions and sale notices) ------------------------
+
+_KS_PARCEL = re.compile(r"^Parcel (?:No|Number) ?[.:]* ?([0-9]+)$", re.I)
+_KS_LABELS = {
+    "tax_id": r"(?:Tax ID(?: ?(?:No\b|Number|#))?|Tract No\b) ?[.:]*",
+    "legal": r"Legal Description ?:",
+    "location": r"Approximate (?:Location|Address) ?:",
+    "years": r"(?:Delinquent Years|Years Delinquent) ?:",
+    "amount": r"(?:Redemption|Delinquent) (?:Amount|Costs?) ?:",
+    "owner": r"(?:Current )?Owners?(?:\(s\))?(?: of Record)? ?:",
+}
+_KS_LABEL = re.compile("|".join(f"(?P<{k}>{v})" for k, v in _KS_LABELS.items()), re.I)
+# The exhibit's heading, which every page repeats, wherever the page breaks; and the next exhibit's.
+_KS_HEAD = re.compile(r"^EXH?IBIT\b", re.I)
+_KS_NOTE = re.compile(
+    r"^\(?(?:The |All )?(?:Redemption )?(?:Amounts|Totals|Costs) (?:shown|listed|are)"
+    r"|^\(?Parcels not",
+    re.I,
+)
+_KS_NOTE_END = re.compile(r"(?:owed|due|amounts?|office)[.)]*$", re.I)
+_KS_ASIDE = re.compile(r"^The United States of America may|^Tax ID No\. containing", re.I)
+_KS_PLACE = re.compile(r"^(?P<line1>.+?), ?(?P<city>[A-Za-z. ]+), KS(?: (?P<zip>[0-9]{5}))?$", re.I)
+_KS_CAMA = re.compile(
+    r"^([0-9]{3})([0-9]{2})([0-9])([0-9]{2})([0-9]{2})([0-9]{3})([0-9]{2})([0-9])$"
+)
+
+
+def ks_tax_petition(content: bytes) -> list[dict[str, Any]]:
+    """Exhibit A of a Kansas tax foreclosure petition or notice of judicial sale (K.S.A.
+    79-2801 ff.), the one form of the law firm that files them for many counties. One dict per
+    parcel still owing: case_no, parcel_no (its number in the case), tax_id as printed,
+    state_parcel (the state's 16-digit parcel number, only where tax_id is one, written as the
+    county's own parcel layer writes it), legal, location with line1, city and zip, years, amount
+    (to redeem, estimated at filing), owner, care_of and listed_on (the clerk's filing stamp). A
+    parcel marked REDEEMED or DROPPED prints no amount and is left out; one whose amount
+    cannot be read raises, so a shorter list is never taken for a paid one."""
+    with pdf_engine("pdfminer"):  # reads every county's fonts and page order
+        lines = flow_text(content).split("\n")
+    text = "\n".join(lines)
+    case = re.search(r"CASE NUMBER: ?(\S+)", text)
+    filed = re.search(r"\b(20[0-9]{2}) ([A-Z][a-z]{2}) ([0-9]{1,2}) [AP]M [0-9]", text)
+    listed = None
+    if filed:
+        stamp = datetime.strptime(" ".join(filed.groups()), "%Y %b %d").replace(tzinfo=UTC)
+        listed = stamp.date().isoformat()
+    out: list[dict[str, Any]] = []
+    row: dict[str, str] | None = None
+    field: str | None = None
+    note = False
+    for line in itertools.chain(
+        itertools.dropwhile(lambda x: not _KS_HEAD.match(x), lines), ["Parcel No. 0"]
+    ):
+        parcel = _KS_PARCEL.match(line)
+        if parcel:
+            note = False
+            if row and (row.get("legal") or row.get("amount")):
+                out.append(_ks_parcel(row, case[1] if case else None, listed))
+            row, field = {"parcel_no": parcel[1]}, None
+            continue
+        if note or _KS_NOTE.match(line):  # the page's note, one to three lines long
+            note = not _KS_NOTE_END.search(line)
+            continue
+        if _KS_ASIDE.match(line):
+            field = None
+        if row is None or (field is None and not _KS_LABEL.search(line)) or _KS_HEAD.match(line):
+            continue
+        marks = list(_KS_LABEL.finditer(line))
+        if field and (marks[0].start() if marks else len(line)):
+            row[field] = f"{row[field]} {line[: marks[0].start()] if marks else line}".strip()
+        for m, nxt in itertools.zip_longest(marks, marks[1:]):
+            field = str(m.lastgroup)
+            row[field] = line[m.end() : nxt.start() if nxt else len(line)].strip()
+    return out
+
+
+def _ks_parcel(row: dict[str, str], case_no: str | None, listed: str | None) -> dict[str, Any]:
+    amount = re.match(r"\$? ?([0-9][0-9,]*(?:\.[0-9]{1,2})?)\b", row.get("amount", ""))
+    if not amount:
+        raise ValueError(f"parcel {row['parcel_no']}: no amount in {row.get('amount')!r}")
+    tax_id = row.get("tax_id", "")
+    digits = re.sub(r"[-.]", "", tax_id)
+    digits = digits[:16] if re.fullmatch(r"[0-9]{18}", digits) else digits  # HP: '...-0-01'
+    cama = _KS_CAMA.match(digits)
+    pin = digits if cama else None
+    if cama and (case_no or "").startswith("CR"):  # Crawford's layer: '019-204-19-0-40-45-004.00-0'
+        pin = "019-{}-{}-{}-{}-{}-{}.{}-{}".format(*cama.groups())
+    place = _KS_PLACE.match(row.get("location", ""))
+    owner, _, care_of = re.sub(
+        r",? ?(?:\bC/O |%) ?", "\t", row.get("owner", ""), flags=re.I
+    ).partition("\t")
+    return {
+        "case_no": case_no,
+        "parcel_no": row["parcel_no"],
+        "tax_id": tax_id or None,
+        "state_parcel": pin,
+        "legal": row.get("legal") or None,
+        "location": row.get("location") or None,
+        "line1": place["line1"] if place else None,
+        "city": place["city"].strip() if place else None,
+        "zip": place["zip"] if place else None,
+        "years": row.get("years", "").rstrip(" ;") or None,
+        "amount": amount[1],
+        "owner": owner.strip(" ,") or None,
+        "care_of": care_of.strip() or None,
+        "listed_on": listed,
+    }
+
+
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okcounties": okcounties,
     "county_sales": county_sales,
@@ -1019,4 +1277,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "wp_listings": wp_listings,
     "label_tables": label_tables,
     "volusia_surplus": volusia_surplus,
+    "in_tax_sale": in_tax_sale,
+    "ks_tax_notice": ks_tax_notice,
+    "ks_tax_petition": ks_tax_petition,
 }
