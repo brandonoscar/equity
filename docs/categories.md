@@ -6,7 +6,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
-| 1 | `money_judgments` Money judgments | yes | 135 | 23 | 3 | — |
+| 1 | `money_judgments` Money judgments | yes | 137 | 23 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 238 | 26 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 392 | 47 | 3 | — |
@@ -16,7 +16,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 149 | 17 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
-| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 562 | 47 | 2 | — |
+| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 565 | 47 | 2 | — |
 | 12 | `abandoned_property` Abandoned or vacant property | yes | 92 | 26 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
@@ -35,7 +35,7 @@ A court (or administrative body with a judgment's effect) awarded money against 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `in.hamilton.judgment_dockets`, `la.nola.code_hearing_judgments` and 27 more | FL, IA, IL, IN, LA, MI, NJ, NY, OH, PA, TX, US |
+| `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `in.hamilton.judgment_dockets`, `la.nola.code_hearing_judgments` and 29 more | FL, IA, IL, IN, LA, MI, NJ, NY, OH, PA, TX, US |
 | `judgment_lien_open` | doc_type | ok | `ca.modoc.recorder_index`, `ca.nevada.recorder_index`, `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `ca.siskiyou.recorder_index`, `co.eagle.recorder_index`, `co.grand.recorder_index`, `co.montrose.recorder_index`, `ct.sots.liens`, `fl.brevard.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or` and 94 more | CA, CO, CT, FL, ID, IL, LA, MI, NE, NH, NJ, NV, NY, OH, OK, OR, TX, UT, WA |
 | `judgment_entered` | judgment | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `tx.harris.district.civil_judgments`, `tx.harris.jp.civil_judgments`, `us.epa.echo.judicial_cases`, `us.fjc.idb.civil_judgments`, `us.fjc.idb.direct.civil_judgments` | FL, TX, US |
 
@@ -142,8 +142,8 @@ A deed out of the debtor's name recorded after a debt against the debtor (a reas
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `matcher_transfer_after_debt` | transfer_flag | ok | `ak.anchorage.last_sale`, `ak.lakepen.last_sale`, `al.cullman.last_sale`, `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.macon.last_sale`, `al.marshall.last_sale`, `al.morgan.last_sale`, `al.talladega.last_sale`, `al.tuscaloosa.last_sale`, `az.maricopa.last_sale`, `ca.alameda.ownership_transfers` and 218 more | AK, AL, AZ, CA, CO, CT, DC, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA |
-| `lead_deeds_after_debt` | lead_column | ok | `ak.anchorage.last_sale`, `ak.lakepen.last_sale`, `al.calhoun.last_sale`, `al.colbert.last_sale`, `al.cullman.last_sale`, `al.franklin.last_sale`, `al.hale.last_sale`, `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.lawrence.last_sale`, `al.macon.last_sale`, `al.madison.last_deed` and 547 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WV |
+| `matcher_transfer_after_debt` | transfer_flag | ok | `ak.anchorage.last_sale`, `ak.lakepen.last_sale`, `al.cullman.last_sale`, `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.macon.last_sale`, `al.marshall.last_sale`, `al.morgan.last_sale`, `al.talladega.last_sale`, `al.tuscaloosa.last_sale`, `az.maricopa.last_sale`, `ca.alameda.ownership_transfers` and 223 more | AK, AL, AZ, CA, CO, CT, DC, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, NC, NE, NH, NJ, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA |
+| `lead_deeds_after_debt` | lead_column | ok | `ak.anchorage.last_sale`, `ak.lakepen.last_sale`, `al.calhoun.last_sale`, `al.colbert.last_sale`, `al.cullman.last_sale`, `al.franklin.last_sale`, `al.hale.last_sale`, `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.lawrence.last_sale`, `al.macon.last_sale`, `al.madison.last_deed` and 550 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WV |
 
 The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address, grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet, not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists them with the deed badges.
 
