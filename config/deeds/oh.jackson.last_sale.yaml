@@ -1,0 +1,28 @@
+source_id: oh.jackson.last_sale
+state: OH
+county_fips: "39079"
+# Jackson County OH parcel layer (the layer oh.jackson.parcels reads; 32,635 rows, 2,594 with
+# PPSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Only sales since
+# late December 2023 are published (the auditor's recent-sales columns), each with its price. No
+# seller or buyer is mapped. One DEED instrument per parcel and sale date, linked to
+# 39079-<Parcel>: the oh.jackson.parcels key. Dates after today (typing errors) are left out.
+api: arcgis
+layer_url: https://services6.arcgis.com/F0O3nTvCeKfO7Yd6/arcgis/rest/services/parcel_joinedJAC/FeatureServer/0
+where: "PPSaleDate IS NOT NULL AND PPSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, Parcel, PPSaleDate, PPAmount]
+date_field: PPSaleDate
+partition: year
+first_year: 2023
+uid: [Parcel, PPSaleDate]
+doc_type: DEED
+doc_type_raw: Jackson County OH assessor last sale
+consideration: PPAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel, county_fips: "39079"}   # = oh.jackson.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=59503a2b0ca0451f8f1a035b893da403
+  summary: "Jackson County (OH) Auditor's ArcGIS Online account, item 'parcel_joinedJAC', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

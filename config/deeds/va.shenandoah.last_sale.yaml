@@ -1,0 +1,26 @@
+source_id: va.shenandoah.last_sale
+state: VA
+county_fips: "51171"
+# Shenandoah County VA parcel layer (the layer va.shenandoah.parcels reads; 38,675 rows, 37,644
+# with SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. MDBOOK /
+# MDPAGE are the deed book and page. No price is published. No seller or buyer is published. One
+# DEED instrument per parcel and sale date, no parties, linked to 51171-<PIN>: the
+# va.shenandoah.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_WL_P/FeatureServer/29
+where: "SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SaleDate, MDBOOK, MDPAGE]
+date_field: SaleDate
+single_partition: true
+uid: [PIN, SaleDate]
+doc_type: DEED
+doc_type_raw: Shenandoah County VA assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "51171"}   # = va.shenandoah.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7218d2280a564249a567e3db86430547
+  summary: "ArcGIS Online item 'Shenandoah_WL_P' (snippet 'GIS Mapping for Shenandoah County, VA'; item owner localgovernmentgroup_shencogis, the County's account in Timmons Group's local-government hosting; the data service of the County's WebLogistics viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-22); no use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

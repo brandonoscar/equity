@@ -1,0 +1,181 @@
+{
+ "layer": "https://services3.arcgis.com/bAaHaqP9BvQhS7eE/arcgis/rest/services/Swain_County_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "Deed_Book": "DEAT",
+   "Deed_Date": "12/7/2026 12:00:00 AM",
+   "Deed_Page": "CERT",
+   "OBJECTID": 1,
+   "PARCEL_ID": "563600616115"
+  },
+  {
+   "Deed_Book": "WILL",
+   "Deed_Date": "9/8/2026 12:00:00 AM",
+   "Deed_Page": "00DC",
+   "OBJECTID": 3,
+   "PARCEL_ID": "762800525533"
+  },
+  {
+   "Deed_Book": "0519",
+   "Deed_Date": "5/25/2023 12:00:00 AM",
+   "Deed_Page": "1046",
+   "OBJECTID": 5,
+   "PARCEL_ID": "668500008062"
+  },
+  {
+   "Deed_Book": "DEAT",
+   "Deed_Date": "12/7/2026 12:00:00 AM",
+   "Deed_Page": "CERT",
+   "OBJECTID": 6,
+   "PARCEL_ID": "563600308015"
+  },
+  {
+   "Deed_Book": "0406",
+   "Deed_Date": "11/5/2012 12:00:00 AM",
+   "Deed_Page": "0911",
+   "OBJECTID": 7,
+   "PARCEL_ID": "666000578216"
+  },
+  {
+   "Deed_Book": "DEAT",
+   "Deed_Date": "12/7/2026 12:00:00 AM",
+   "Deed_Page": "CERT",
+   "OBJECTID": 8,
+   "PARCEL_ID": "762800524480"
+  },
+  {
+   "Deed_Book": "0432",
+   "Deed_Date": "8/15/2015 12:00:00 AM",
+   "Deed_Page": "0321",
+   "OBJECTID": 10,
+   "PARCEL_ID": "662000397187"
+  },
+  {
+   "Deed_Book": "0423",
+   "Deed_Date": "7/24/2014 12:00:00 AM",
+   "Deed_Page": "0168",
+   "OBJECTID": 11,
+   "PARCEL_ID": "663000003712"
+  },
+  {
+   "Deed_Book": "0411",
+   "Deed_Date": "5/1/2013 12:00:00 AM",
+   "Deed_Page": "0795",
+   "OBJECTID": 12,
+   "PARCEL_ID": "669100548733"
+  },
+  {
+   "Deed_Book": "0431",
+   "Deed_Date": "7/9/2015 12:00:00 AM",
+   "Deed_Page": "0544",
+   "OBJECTID": 13,
+   "PARCEL_ID": "667103413013"
+  },
+  {
+   "Deed_Book": "0485",
+   "Deed_Date": "12/7/2020 12:00:00 AM",
+   "Deed_Page": "0561",
+   "OBJECTID": 14,
+   "PARCEL_ID": "667103410276"
+  },
+  {
+   "Deed_Book": "0427",
+   "Deed_Date": "2/5/2015 12:00:00 AM",
+   "Deed_Page": "1035",
+   "OBJECTID": 15,
+   "PARCEL_ID": "669300817375"
+  },
+  {
+   "Deed_Book": "0464",
+   "Deed_Date": "12/20/2018 12:00:00 AM",
+   "Deed_Page": "0261",
+   "OBJECTID": 16,
+   "PARCEL_ID": "667419604189"
+  },
+  {
+   "Deed_Book": "0531",
+   "Deed_Date": "6/14/2024 12:00:00 AM",
+   "Deed_Page": "0969",
+   "OBJECTID": 17,
+   "PARCEL_ID": "669300950100"
+  },
+  {
+   "Deed_Book": "0471",
+   "Deed_Date": "10/9/2019 12:00:00 AM",
+   "Deed_Page": "1001",
+   "OBJECTID": 18,
+   "PARCEL_ID": "669300950109"
+  },
+  {
+   "Deed_Book": "0231",
+   "Deed_Date": "1/1/2000 12:00:00 AM",
+   "Deed_Page": "0021",
+   "OBJECTID": 19,
+   "PARCEL_ID": "669300950112"
+  },
+  {
+   "Deed_Book": "0341",
+   "Deed_Date": "1/30/2007 12:00:00 AM",
+   "Deed_Page": "0185",
+   "OBJECTID": 20,
+   "PARCEL_ID": "667419605131"
+  },
+  {
+   "Deed_Book": "0521",
+   "Deed_Date": "7/14/2023 12:00:00 AM",
+   "Deed_Page": "0589",
+   "OBJECTID": 21,
+   "PARCEL_ID": "667201262766"
+  },
+  {
+   "Deed_Book": "0395",
+   "Deed_Date": "9/7/2011 12:00:00 AM",
+   "Deed_Page": "0502",
+   "OBJECTID": 22,
+   "PARCEL_ID": "760100295622"
+  },
+  {
+   "Deed_Book": "0526",
+   "Deed_Date": "12/12/2023 12:00:00 AM",
+   "Deed_Page": "0479",
+   "OBJECTID": 23,
+   "PARCEL_ID": "666319611316"
+  },
+  {
+   "Deed_Book": "0534",
+   "Deed_Date": "9/5/2024 12:00:00 AM",
+   "Deed_Page": "0653",
+   "OBJECTID": 24,
+   "PARCEL_ID": "666319612383"
+  },
+  {
+   "Deed_Book": "0534",
+   "Deed_Date": "9/23/2024 12:00:00 AM",
+   "Deed_Page": "1040",
+   "OBJECTID": 25,
+   "PARCEL_ID": "666319614404"
+  },
+  {
+   "Deed_Book": "0DTH",
+   "Deed_Date": "1/22/2024 12:00:00 AM",
+   "Deed_Page": "CERT",
+   "OBJECTID": 26,
+   "PARCEL_ID": "663200732825"
+  },
+  {
+   "Deed_Book": "0124",
+   "Deed_Date": "11/1/1977 12:00:00 AM",
+   "Deed_Page": "0681",
+   "OBJECTID": 27,
+   "PARCEL_ID": "665400556838"
+  },
+  {
+   "Deed_Book": "0289",
+   "Deed_Date": "4/30/2004 12:00:00 AM",
+   "Deed_Page": "1143",
+   "OBJECTID": 28,
+   "PARCEL_ID": "665203419135"
+  }
+ ],
+ "where": "(Deed_Date > ' ')"
+}

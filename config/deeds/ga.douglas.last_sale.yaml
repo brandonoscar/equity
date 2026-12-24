@@ -1,0 +1,29 @@
+source_id: ga.douglas.last_sale
+state: GA
+county_fips: "13097"
+# Douglas County GA parcel layer (the layer ga.douglas.parcels reads; 55,769 rows, 55,769 with
+# DEED_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. DEED_DATE is 'Mon
+# D YYYY' text. DEED_REASO (the assessor's sale reason) is kept as doc_type_raw. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 13097-<PIN>: the ga.douglas.parcels key. Read
+# whole in one pass.
+api: arcgis
+layer_url: https://services.arcgis.com/S5A11uZvQ48OH97O/arcgis/rest/services/Parcels_County/FeatureServer/0
+where: "DEED_DATE > ' '"
+order_by: [FID]
+select: [FID, PIN, DEED_DATE, SALEPRICE, DEED_REASO]
+date_field: DEED_DATE
+date_format: {DEED_DATE: mon d yyyy}
+single_partition: true
+uid: [PIN, DEED_DATE]
+doc_type: DEED
+doc_type_raw: {field: DEED_REASO}
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "13097"}   # = ga.douglas.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=611c656c5a344b88b7165eeeceafff28
+  summary: "Douglas County (GA) GIS ArcGIS Online organization (douglasgis; also publishes the county's TaxRevenue and Occupational Tax views), item 'Parcels_County' (owner amcintosh0), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

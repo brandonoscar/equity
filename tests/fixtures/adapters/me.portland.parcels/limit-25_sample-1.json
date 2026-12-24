@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "IAS_PARCEL_ID": "001  A001001",
+   "LAND_USE": "LAND BANKS",
+   "OBJECTID": 1,
+   "OWN": "TESTOWNER BE90E7",
+   "OWN_ADDR": "TESTOWNER A97858",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER 46D71D",
+   "ST_NUM": "TESTOWNER A79BD5"
+  },
+  {
+   "IAS_PARCEL_ID": "001  A003001",
+   "LAND_USE": "LAND BANKS",
+   "OBJECTID": 2,
+   "OWN": "TESTOWNER BE90E7",
+   "OWN_ADDR": "TESTOWNER A97858",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER 46D71D",
+   "ST_NUM": "TESTOWNER A79BD5"
+  },
+  {
+   "IAS_PARCEL_ID": "001  C001001",
+   "LAND_USE": "LAND BANKS",
+   "OBJECTID": 3,
+   "OWN": "TESTOWNER BE90E7",
+   "OWN_ADDR": "TESTOWNER A97858",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER AC20D4"
+  },
+  {
+   "IAS_PARCEL_ID": "001  C006001",
+   "LAND_USE": "LAND BANKS",
+   "OBJECTID": 4,
+   "OWN": "TESTOWNER BE90E7",
+   "OWN_ADDR": "TESTOWNER A97858",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER 936938",
+   "ST_NUM": "TESTOWNER A79BD5"
+  },
+  {
+   "IAS_PARCEL_ID": "001  C007001",
+   "LAND_USE": "LAND BANKS",
+   "OBJECTID": 5,
+   "OWN": "TESTOWNER BE90E7",
+   "OWN_ADDR": "TESTOWNER A97858",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER A79BD5"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A002001",
+   "LAND_USE": "THREE FAMILY",
+   "OBJECTID": 6,
+   "OWN": "TESTOWNER 14CCD1",
+   "OWN_ADDR": "TESTOWNER 4EF1C3",
+   "OWN_CITY": "GRAND ISLAND",
+   "OWN_ST": "NY",
+   "OWN_ZIP": "14072",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER E95920"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A003001",
+   "LAND_USE": "11 TO 20 FAMILY",
+   "OBJECTID": 7,
+   "OWN": "TESTOWNER 4F7783 LLC",
+   "OWN_ADDR": "TESTOWNER 5FFC6B",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER BA904E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A004001",
+   "LAND_USE": "MULTI-USE COMMERCIAL",
+   "OBJECTID": 8,
+   "OWN": "TESTOWNER 4F7783 LLC",
+   "OWN_ADDR": "TESTOWNER 5FFC6B",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 730C31"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A0070AG",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 9,
+   "OWN": "TESTOWNER D12209",
+   "OWN_ADDR": "TESTOWNER 4225F4",
+   "OWN_CITY": "FARMINGTON",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04938",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A0070BG",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 10,
+   "OWN": "TESTOWNER 562539",
+   "OWN_ADDR": "TESTOWNER AFC733",
+   "OWN_CITY": "ERIE",
+   "OWN_ST": "CO",
+   "OWN_ZIP": "80516",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A01",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 11,
+   "OWN": "TESTOWNER DA44A4",
+   "OWN_ADDR": "TESTOWNER 1B2A57",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A02",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 12,
+   "OWN": "TESTOWNER 0505F3",
+   "OWN_ADDR": "TESTOWNER 9A9FC0",
+   "OWN_CITY": "ROSLINDALE",
+   "OWN_ST": "MA",
+   "OWN_ZIP": "02131",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A03",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 13,
+   "OWN": "TESTOWNER 731B9E",
+   "OWN_ADDR": "TESTOWNER 30C6E1",
+   "OWN_CITY": "SOUTHAMPTON",
+   "OWN_ST": "MA",
+   "OWN_ZIP": "01073",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A04",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 14,
+   "OWN": "TESTOWNER 299FAF",
+   "OWN_ADDR": "TESTOWNER BE7009",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A05",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 15,
+   "OWN": "TESTOWNER E943DF",
+   "OWN_ADDR": "TESTOWNER DDA5B6",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A06",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 16,
+   "OWN": "TESTOWNER 8E7FC7",
+   "OWN_ADDR": "TESTOWNER FA18EE",
+   "OWN_CITY": "BROOKLIN",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04616",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A07",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 17,
+   "OWN": "TESTOWNER D311B7",
+   "OWN_ADDR": "TESTOWNER CD4915",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A08",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 18,
+   "OWN": "TESTOWNER C04C6D",
+   "OWN_ADDR": "TESTOWNER 6EF3A5",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A09",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 19,
+   "OWN": "TESTOWNER 05DA71 LLC",
+   "OWN_ADDR": "TESTOWNER F42958",
+   "OWN_CITY": "STANDISH",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04084",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A10",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 20,
+   "OWN": "TESTOWNER 24C1F2",
+   "OWN_ADDR": "TESTOWNER 620A34",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007A11",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 21,
+   "OWN": "TESTOWNER A0B729",
+   "OWN_ADDR": "TESTOWNER 79B0C0",
+   "OWN_CITY": "GLASTONBURY",
+   "OWN_ST": "CT",
+   "OWN_ZIP": "06033",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007B01",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 22,
+   "OWN": "TESTOWNER 58A88F",
+   "OWN_ADDR": "TESTOWNER F9271B",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007B02",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 23,
+   "OWN": "TESTOWNER 51040B",
+   "OWN_ADDR": "TESTOWNER 051DD4",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007B03",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 24,
+   "OWN": "TESTOWNER 6C7108",
+   "OWN_ADDR": "TESTOWNER 2BA059",
+   "OWN_CITY": "GLOUCESTER",
+   "OWN_ST": "MA",
+   "OWN_ZIP": "01930",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  },
+  {
+   "IAS_PARCEL_ID": "002  A007B04",
+   "LAND_USE": "CONDOMINIUMS",
+   "OBJECTID": 25,
+   "OWN": "TESTOWNER DB0F37",
+   "OWN_ADDR": "TESTOWNER 9969F7",
+   "OWN_CITY": "PORTLAND",
+   "OWN_ST": "ME",
+   "OWN_ZIP": "04101",
+   "ST_NAME": "TESTOWNER FEAE6E",
+   "ST_NUM": "TESTOWNER 22E24E"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Z84SVYy1QoXoOXkk/arcgis/rest/services/Parcels_with_Access_to_Sewer/FeatureServer/423",
+ "shapes": [
+  {
+   "centroid": [
+    -70.2416181,
+    43.6697923
+   ]
+  },
+  {
+   "centroid": [
+    -70.2415157,
+    43.6684121
+   ]
+  },
+  {
+   "centroid": [
+    -70.2404167,
+    43.6655106
+   ]
+  },
+  {
+   "centroid": [
+    -70.2393129,
+    43.6674841
+   ]
+  },
+  {
+   "centroid": [
+    -70.2402482,
+    43.6667277
+   ]
+  },
+  {
+   "centroid": [
+    -70.2427499,
+    43.6641764
+   ]
+  },
+  {
+   "centroid": [
+    -70.2422412,
+    43.6642153
+   ]
+  },
+  {
+   "centroid": [
+    -70.2422715,
+    43.6645282
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  },
+  {
+   "centroid": [
+    -70.2413753,
+    43.6645152
+   ]
+  }
+ ],
+ "where": "(IAS_PARCEL_ID IS NOT NULL AND OWN > ' ') AND (1=1)"
+}

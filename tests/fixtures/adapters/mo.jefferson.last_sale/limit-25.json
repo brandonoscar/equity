@@ -1,0 +1,206 @@
+{
+ "layer": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Tax_Parcels/FeatureServer/2",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "ParcelID": "02300505003016",
+   "deed_book": null,
+   "deed_date": 1779771600000,
+   "deed_document": "2026R-014187",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 2,
+   "ParcelID": "02300505003017",
+   "deed_book": null,
+   "deed_date": 1521435600000,
+   "deed_document": "2018R-008134",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 3,
+   "ParcelID": "02300505003018",
+   "deed_book": null,
+   "deed_date": 1020920400000,
+   "deed_document": "020026652",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 4,
+   "ParcelID": "0230050600100301",
+   "deed_book": "0763",
+   "deed_date": 859269600000,
+   "deed_document": null,
+   "deed_page": "01102"
+  },
+  {
+   "OBJECTID": 5,
+   "ParcelID": "02300601008067",
+   "deed_book": null,
+   "deed_date": 1160974800000,
+   "deed_document": "2006R-051354",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 6,
+   "ParcelID": "02300601008069",
+   "deed_book": "0734",
+   "deed_date": 840171600000,
+   "deed_document": null,
+   "deed_page": "02363"
+  },
+  {
+   "OBJECTID": 7,
+   "ParcelID": "02300601008072",
+   "deed_book": null,
+   "deed_date": 1598850000000,
+   "deed_document": "2020R-032643",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 8,
+   "ParcelID": "02300604007010",
+   "deed_book": null,
+   "deed_date": 1529470800000,
+   "deed_document": "2018R-019122",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 9,
+   "ParcelID": "02300604007013",
+   "deed_book": "0503",
+   "deed_date": 691221600000,
+   "deed_document": null,
+   "deed_page": "00920"
+  },
+  {
+   "OBJECTID": 10,
+   "ParcelID": "0230080300400734",
+   "deed_book": "0778",
+   "deed_date": 867387600000,
+   "deed_document": null,
+   "deed_page": "00991"
+  },
+  {
+   "OBJECTID": 11,
+   "ParcelID": "0230080300400738",
+   "deed_book": null,
+   "deed_date": 1645509600000,
+   "deed_document": "2022R-006090",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 12,
+   "ParcelID": "0230080300400739",
+   "deed_book": null,
+   "deed_date": 1767679200000,
+   "deed_document": "2026R-001293",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 13,
+   "ParcelID": "0240180300300139",
+   "deed_book": null,
+   "deed_date": 1444712400000,
+   "deed_document": "2015R-034032",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 14,
+   "ParcelID": "0240180300300141",
+   "deed_book": "1035",
+   "deed_date": 976255200000,
+   "deed_document": null,
+   "deed_page": "00587"
+  },
+  {
+   "OBJECTID": 15,
+   "ParcelID": "0240180300300142",
+   "deed_book": null,
+   "deed_date": 1363323600000,
+   "deed_document": "203R-011430",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 16,
+   "ParcelID": "0240180300300144",
+   "deed_book": null,
+   "deed_date": 1702447200000,
+   "deed_document": "2023R-031575",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 17,
+   "ParcelID": "0240180300300145",
+   "deed_book": "0694",
+   "deed_date": 817020000000,
+   "deed_document": null,
+   "deed_page": "00616"
+  },
+  {
+   "OBJECTID": 18,
+   "ParcelID": "02501503002022",
+   "deed_book": null,
+   "deed_date": 1650430800000,
+   "deed_document": "2022R-013612",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 19,
+   "ParcelID": "0250160000003325",
+   "deed_book": null,
+   "deed_date": 1059109200000,
+   "deed_document": "030059327",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 20,
+   "ParcelID": "02502104003023",
+   "deed_book": null,
+   "deed_date": 1638943200000,
+   "deed_document": "2021R-053510",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 21,
+   "ParcelID": "0260140100200790",
+   "deed_book": null,
+   "deed_date": 1029992400000,
+   "deed_document": "020047353",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 22,
+   "ParcelID": "0260140100200793",
+   "deed_book": null,
+   "deed_date": 1781586000000,
+   "deed_document": "2026R-016774",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 23,
+   "ParcelID": "0260140100200796",
+   "deed_book": null,
+   "deed_date": 1047016800000,
+   "deed_document": "030018293",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 24,
+   "ParcelID": "02602303002058",
+   "deed_book": null,
+   "deed_date": 1771135200000,
+   "deed_document": "2026R-004650",
+   "deed_page": null
+  },
+  {
+   "OBJECTID": 25,
+   "ParcelID": "02602303002059",
+   "deed_book": "0651",
+   "deed_date": 784965600000,
+   "deed_document": null,
+   "deed_page": "00882"
+  }
+ ],
+ "where": "(deed_date >= DATE '1901-01-01' AND deed_date <= CURRENT_TIMESTAMP)"
+}

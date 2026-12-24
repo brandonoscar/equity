@@ -1,0 +1,28 @@
+source_id: oh.perry.last_sale
+state: OH
+county_fips: "39127"
+# Perry County OH parcel layer (the layer oh.perry.parcels reads; 30,500 rows, 2,439 with
+# PPSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Only sales since
+# late December 2023 are published (the auditor's recent-sales columns), each with its price. No
+# seller or buyer is mapped. One DEED instrument per parcel and sale date, linked to
+# 39127-<Parcel>: the oh.perry.parcels key. Dates after today (typing errors) are left out.
+api: arcgis
+layer_url: https://services3.arcgis.com/ylngF8J34qHBNpSY/arcgis/rest/services/parcel_joinedPerOH/FeatureServer/0
+where: "PPSaleDate IS NOT NULL AND PPSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel, PPSaleDate, PPAmount]
+date_field: PPSaleDate
+partition: year
+first_year: 2023
+uid: [Parcel, PPSaleDate]
+doc_type: DEED
+doc_type_raw: Perry County OH assessor last sale
+consideration: PPAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel, county_fips: "39127"}   # = oh.perry.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=79e70ecb930745658489053b51a64ce0
+  summary: "Perry County (OH) Auditor's ArcGIS Online account, item 'parcel_joinedPerOH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

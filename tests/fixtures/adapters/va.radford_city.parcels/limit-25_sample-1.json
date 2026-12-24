@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER 9787C9",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5D488D",
+   "OWNER_ZIP": 24141,
+   "PIN": "10-(10)-8",
+   "PROPERTY_ADDRESS": "4768 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER 78F51C LLC",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "CHRISTIANSBURG",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 9BE563",
+   "OWNER_ZIP": 24073,
+   "PIN": "10-(10)-7",
+   "PROPERTY_ADDRESS": "7724 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER 88B15A LLC",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "FLOYD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 1BD652",
+   "OWNER_ZIP": 24091,
+   "PIN": "10-(10)-6",
+   "PROPERTY_ADDRESS": "4413 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER 9B66C8",
+   "OWNER_ALT": " ",
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 2921E1",
+   "OWNER_ZIP": 24141,
+   "PIN": "10-(10)-5",
+   "PROPERTY_ADDRESS": "2688 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER CF89E7",
+   "OWNER_ALT": "",
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 922739",
+   "OWNER_ZIP": 24141,
+   "PIN": "10-(10)-4",
+   "PROPERTY_ADDRESS": "1838 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER 2E2D58",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 02AE85",
+   "OWNER_ZIP": 24141,
+   "PIN": "10-(10)-3",
+   "PROPERTY_ADDRESS": "2422 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER B70809",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER C22A3E",
+   "OWNER_ZIP": 24141,
+   "PIN": "10-(10)-2",
+   "PROPERTY_ADDRESS": "6061 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER 5844E1",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 430F6B",
+   "OWNER_ZIP": 24141,
+   "PIN": "10-(10)-1",
+   "PROPERTY_ADDRESS": "9079 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER CC46C3 LLC",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 417C87",
+   "OWNER_ZIP": 24141,
+   "PIN": "6-(3)-SEC1-1B",
+   "PROPERTY_ADDRESS": "5723 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "COMMERCIAL"
+  },
+  {
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER CC46C3 LLC",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 417C87",
+   "OWNER_ZIP": 24141,
+   "PIN": "6-(3)-SEC1-1A",
+   "PROPERTY_ADDRESS": "5723 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "COMMERCIAL"
+  },
+  {
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER AB8CA3 LLC",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "WHITESTONE",
+   "OWNER_STATE": "NY",
+   "OWNER_STREET": "TESTOWNER 28ECCB",
+   "OWNER_ZIP": 11357,
+   "PIN": "9-(2)-SEC3-20",
+   "PROPERTY_ADDRESS": "8421 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "COMMERCIAL"
+  },
+  {
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER AB8CA3 LLC",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "WHITESTONE",
+   "OWNER_STATE": "NY",
+   "OWNER_STREET": "TESTOWNER 28ECCB",
+   "OWNER_ZIP": 11357,
+   "PIN": "9-(2)-SEC3-19",
+   "PROPERTY_ADDRESS": "8421 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "COMMERCIAL"
+  },
+  {
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER C6F657 LLC",
+   "OWNER_ALT": "TESTOWNER 1AA028",
+   "OWNER_CITY": "WHITESTONE",
+   "OWNER_STATE": "NY",
+   "OWNER_STREET": "TESTOWNER 28ECCB",
+   "OWNER_ZIP": 11357,
+   "PIN": "9-(2)-SEC2-25",
+   "PROPERTY_ADDRESS": "7966 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "COMMERCIAL"
+  },
+  {
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER C6F657 LLC",
+   "OWNER_ALT": "TESTOWNER 1AA028",
+   "OWNER_CITY": "WHITESTONE",
+   "OWNER_STATE": "NY",
+   "OWNER_STREET": "TESTOWNER 28ECCB",
+   "OWNER_ZIP": 11357,
+   "PIN": "9-(2)-SEC1-14",
+   "PROPERTY_ADDRESS": "7966 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "COMMERCIAL"
+  },
+  {
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER 96B49C",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER EA0620",
+   "OWNER_ZIP": 24141,
+   "PIN": "9-(3)-SEC3-13",
+   "PROPERTY_ADDRESS": "3104 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "EXEMPT: LOCAL GOVT"
+  },
+  {
+   "OBJECTID": 21,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 26,
+   "OWNER": "TESTOWNER A852C5",
+   "OWNER_ALT": null,
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 5A5975",
+   "OWNER_ZIP": 24141,
+   "PIN": "VACATED",
+   "PROPERTY_ADDRESS": "2482 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "N/A"
+  },
+  {
+   "OBJECTID": 27,
+   "OWNER": "TESTOWNER A0526C",
+   "OWNER_ALT": "TESTOWNER CFCDFB",
+   "OWNER_CITY": "RADFORD",
+   "OWNER_STATE": "VA",
+   "OWNER_STREET": "TESTOWNER 020ED3",
+   "OWNER_ZIP": 24141,
+   "PIN": "24-(2)-BLK1-3",
+   "PROPERTY_ADDRESS": "5989 TEST ST",
+   "PROPERTY_CITY": "RADFORD",
+   "PROPERTY_STATE": "VA",
+   "PROPERTY_ZIP": 24141,
+   "TAX_CATEGORY": "EXEMPT: LOCAL GOVT"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/uBVNRnvxMutOfx4V/arcgis/rest/services/Real_Estate/FeatureServer/3",
+ "shapes": [
+  {
+   "centroid": [
+    -80.5727061,
+    37.125135
+   ]
+  },
+  {
+   "centroid": [
+    -80.5728681,
+    37.125026
+   ]
+  },
+  {
+   "centroid": [
+    -80.5730258,
+    37.1249188
+   ]
+  },
+  {
+   "centroid": [
+    -80.5731868,
+    37.1248135
+   ]
+  },
+  {
+   "centroid": [
+    -80.5733447,
+    37.1247046
+   ]
+  },
+  {
+   "centroid": [
+    -80.5735042,
+    37.1245997
+   ]
+  },
+  {
+   "centroid": [
+    -80.5736618,
+    37.1244933
+   ]
+  },
+  {
+   "centroid": [
+    -80.5738114,
+    37.1243905
+   ]
+  },
+  {
+   "centroid": [
+    -80.5546365,
+    37.1348571
+   ]
+  },
+  {
+   "centroid": [
+    -80.5541876,
+    37.1346659
+   ]
+  },
+  {
+   "centroid": [
+    -80.554024,
+    37.1349439
+   ]
+  },
+  {
+   "centroid": [
+    -80.5563909,
+    37.140183
+   ]
+  },
+  {
+   "centroid": [
+    -80.5653234,
+    37.1376469
+   ]
+  },
+  {
+   "centroid": [
+    -80.5693083,
+    37.1381692
+   ]
+  },
+  {
+   "centroid": [
+    -80.5691832,
+    37.1380359
+   ]
+  },
+  {
+   "centroid": [
+    -80.5702971,
+    37.1377355
+   ]
+  },
+  {
+   "centroid": [
+    -80.5706372,
+    37.1373375
+   ]
+  },
+  {
+   "centroid": [
+    -80.5695698,
+    37.1346667
+   ]
+  },
+  {
+   "centroid": [
+    -80.5716108,
+    37.1354652
+   ]
+  },
+  {
+   "centroid": [
+    -80.5701356,
+    37.1298039
+   ]
+  },
+  {
+   "centroid": [
+    -80.5699485,
+    37.1292431
+   ]
+  },
+  {
+   "centroid": [
+    -80.5836073,
+    37.1172122
+   ]
+  },
+  {
+   "centroid": [
+    -80.582728,
+    37.1139083
+   ]
+  },
+  {
+   "centroid": [
+    -80.5899744,
+    37.1079165
+   ]
+  },
+  {
+   "centroid": [
+    -80.5782025,
+    37.0950425
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '' AND OWNER > ' ') AND (1=1)"
+}

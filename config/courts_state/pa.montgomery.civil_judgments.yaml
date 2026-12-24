@@ -1,0 +1,40 @@
+# Montgomery County (PA): judgments and liens entered each week, as printed in the county's
+# official legal journal, the Montgomery County Law Reporter
+# (https://www.palegalads.org/legal-ads/montgomery-county). Read by
+# src/equity/adapters/pa/legal_journal.py (see its docstring).
+platform: pa_legal_journal
+source_id: pa.montgomery.civil_judgments
+county: Montgomery
+fips: "42091"
+slug: montgomery-county
+# Volume 153 issue 51 is mid December 2016: the 10-year window the owner confirmed 2026-12-22.
+oldest_issue: [153, 51]
+# Points: the page is two columns; an entry starts at a column's left edge, its further lines
+# are indented 9 points. The same in issues of 2016 through 2026.
+column_split: 216
+entry_edges: [30, 228]
+# How each printed kind is read: the first prefix it starts with. judgment_type is 'other' for
+# liens and 'money' for the rest, as in the other Pennsylvania counties.
+kinds:
+  "JUDGMENT FR. DISTRICT JUSTICE": {court_level: justice, filing_kind: transcript}
+  "UDGMENT FR. DISTRICT JUSTICE": {court_level: justice, filing_kind: transcript}   # a misprint
+  "CERTIFICATION OF JUDGMENT": {filing_kind: certified_copy}
+  "FOREIGN JUDGMENT": {filing_kind: certified_copy}
+  "COMPLAINT IN CONFESSION OF JUDGMENT": {entry_method: confession}
+  "FEDERAL TAX LIEN": {filing_kind: certified_copy, judgment_type: other}
+  "STATE TAX LIEN": {filing_kind: certified_copy, judgment_type: other}
+  "UNEMPLOYMENT COMPENSATION LIEN": {filing_kind: certified_copy, judgment_type: other}
+  "MUNICIPAL CLAIM": {judgment_type: other}
+# What an entry under '<creditor> - entered claims against' is, by the first word found in it.
+claims:
+  "INTERNAL REV": "FEDERAL TAX LIEN"
+  "UNEMP": "UNEMPLOYMENT COMPENSATION LIEN"
+  "DEPT. OF REV": "STATE TAX LIEN"
+  "MUNICIPAL CLAIM": "MUNICIPAL CLAIM"
+excluded_words: ["MECHANICS LIEN"]
+terms:
+  url: https://www.palegalads.org/privacy-policy
+  summary: "Conference of County Legal Journals, PA Legal Ads: 'provides the information on this site as a service to its members and the public'; 'All uploaded legal journals are easily searched - free of charge'. No login, key, CAPTCHA or fee, and no term about automated reading or reuse; liability disclaimer only. robots.txt closes /admin/ and three index.php pages for every agent and nothing else. The issues carry 'Copyright Montgomery Bar Association': only the docket facts of the judgments section are stored, no text of the journal."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

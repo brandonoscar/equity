@@ -1,0 +1,29 @@
+source_id: mo.bollinger.parcels
+state: MO
+# Bollinger County (MO) Assessor parcels, the assessor's own public layer (item 'Dispatcher
+# Map_WFL1_update', owner bocoassr; 12,563 rows on 2026-12-23, data last edited 2023-12): owner, mailing
+# address and deed book/page. Owners are as of December 2023, not today. situs is a list of notes
+# ('SE - 30040 PUFFIN DR / 20096 STATE HWY 72 / RR 2 BOX 2015') and is not mapped.
+layer_url: https://services6.arcgis.com/TyNXxLVlxt6cnCY2/arcgis/rest/services/Dispatcher_Map_WFL1_update/FeatureServer/5
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  parcel_id: parcel          # '18-01.2-11-00.0-00-14.01000'
+  owner1: ownername
+  mail_line1: add1
+  mail_line2: add2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  deed_book: book
+  deed_page: page
+value_basis: "The layer has no value or roll-year column, so no assessment facts are emitted. deeddate is not mapped: it carries placeholder dates (1985-01-01) beside non-numeric references ('C0018')."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f59a467563e44685aacf94f501da9d45
+  summary: "Bollinger County (MO) Assessor ArcGIS Online account, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

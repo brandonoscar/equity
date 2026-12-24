@@ -748,6 +748,44 @@ def test_court_judgments_match_businesses_by_county_for_review(tmp_path: Path) -
     assert result["debtor_parties"] == 2
 
 
+def test_a_judgment_whose_satisfaction_is_a_paper_of_its_own_is_released(tmp_path: Path) -> None:
+    lk, sid = tmp_path / "lake", "ut.courts.judgment_documents"
+    c, o = lk / sid, lk / "zz.parcels"
+    _write(c / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n + " HOLDINGS LLC", "party_kind": "org",
+         "org_name_norm": n + " HOLDINGS", "address_id": None}
+        for k, n in (("k1", "ACME"), ("k2", "ZENITH"))])  # fmt: skip
+    _write(c / "case_party" / "0.parquet", [
+        {"case_uid": "j1", "party_id": "k1", "role": "defendant"},
+        {"case_uid": "j2", "party_id": "k2", "role": "defendant"}])  # fmt: skip
+    _write(c / "court_case" / "0.parquet", [
+        {"case_uid": u, "source_id": sid, "court_id": "ut.district", "case_number_norm": n}
+        for u, n in (("j1", "1"), ("s1", "1"), ("j2", "2"))])  # fmt: skip
+    _write(c / "judgment" / "0.parquet", [
+        {"judgment_uid": u, "case_uid": u, "source_id": sid, "entered_on": "2026-07-01",
+         "principal": 7000.0, "jurisdiction": "49035", "judgment_type": "default"}
+        for u in ("j1", "j2")])  # fmt: skip
+    _write(c / "docket_entry" / "0.parquet", [
+        {"case_uid": "s1", "source_id": sid, "entry_date": "2026-08-01",
+         "text": "Satisfaction of judgment"}])  # fmt: skip
+    _write(o / "party" / "0.parquet", [
+        {"party_id": k, "raw_name": n + " HOLDINGS LLC", "party_kind": "org",
+         "org_name_norm": n + " HOLDINGS", "address_id": None}
+        for k, n in (("o1", "ACME"), ("o2", "ZENITH"))])  # fmt: skip
+    _write(o / "owner_snapshot" / "0.parquet", [
+        {"parcel_uid": "49035-1", "party_id": "o1"},
+        {"parcel_uid": "49035-2", "party_id": "o2"}])  # fmt: skip
+    _write(o / "parcel" / "0.parquet", [
+        {"parcel_uid": "49035-1", "situs_address_id": None},
+        {"parcel_uid": "49035-2", "situs_address_id": None}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lk, out, ["zz.none"], ["zz.parcels"], court_sources=[sid])
+    m = duckdb.connect().execute(
+        f"SELECT claim_uid, released FROM '{out.as_posix()}/claims.parquet' ORDER BY 1"
+    )
+    assert m.fetchall() == [("j1", True), ("j2", False)]
+
+
 def test_docket_names_give_an_idb_judgment_its_full_debtor_name(tmp_path: Path) -> None:
     """The IDB cuts names at ~30 characters; CourtListener's docket of the same court and
     docket number has the full name, and its defendant owes the IDB judgment too."""
@@ -1081,7 +1119,7 @@ def test_list_sources_names_every_source_a_state_reads(
                                           *STATES["NY"]["record_owners"],
                                           "ny.sos.business", "ny.sos.name_history",
                                           "ny.nyc.acris.real", "ny.sullivan.conveyances",
-                                          "ny.nyc.dof.condo_units",
+                                          "ny.nyc.dof.condo_units", "ny.niagara.last_sale",
                                           "us.nynb.rss", "us.nysb.rss", "us.nywb.rss",  # NY bankr.
                                           "us.courtlistener.bankruptcy_dockets",
                                           "us.sba.chargeoffs",
@@ -1369,7 +1407,7 @@ def test_every_mortgage_source_yields_mortgages_on_parcels() -> None:
     for sid in sources:
         cls = by_source_id(sid)
         path = sorted((fixtures / sid).glob("*"))[0].resolve()
-        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2025, 12, 31, tzinfo=UTC),
+        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2026, 12, 31, tzinfo=UTC),
                                             200, path.read_bytes(), "")))  # fmt: skip
         mortgages = {r.row["instrument_uid"] for r in rows
                      if r.table == "instrument"

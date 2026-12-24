@@ -1,0 +1,32 @@
+source_id: va.danville_city.parcels
+state: VA
+# City of Danville (VA) tax parcels, the city GIS org's public layer (item 'Tax Parcels', 'Property
+# boundaries and assessment information'; 25,340 rows on 2026-12-23, data last edited 2025-01): owner,
+# mailing address, property address, class, use and deed book/page. Owners are as of January 2025.
+layer_url: https://services3.arcgis.com/b7ay1OgWNo9QMMMz/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+filter: "ACCOUNT IS NOT NULL AND ACCOUNT NOT IN ('', ' ')"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "590"}
+fields:
+  parcel_id: ACCOUNT         # city account '21770' (MAPNUM is the map number)
+  owner1: OWNER1             # OWNER2-4 repeat the mailing lines
+  mail_line1: MAILING2
+  mail_city_state_zip: MAILING4   # 'DANVILLE VA 24540'
+  situs_line1: ADDRESS
+  situs_city: {const: DANVILLE}
+  situs_state: {const: VA}
+  deed_book: BOOK            # 'D 607'
+  deed_page: PAGE
+  land_use_code: PROPCLASS
+  land_use_desc: USECODE
+  year_built: YEARBUILT
+value_basis: "LAND, IMPROV and TOTAL are assessed values with ASSESSDATE 8/19/2024 on every row, but the layer names no tax year, so no values are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aba80670d30c458c919f2877a3e6f8b7
+  summary: "City of Danville (VA) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

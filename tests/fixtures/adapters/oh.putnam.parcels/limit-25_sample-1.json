@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "MailAddr": "TESTOWNER C331BA",
+   "MailCity": "OTTAWA",
+   "MailState": "OH",
+   "MailZip": "45875",
+   "OBJECTID": 1,
+   "PIN": "010301700200",
+   "PPAddress": "9075 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 164460,
+   "PPLandValue": 18340,
+   "PPOwner": "TESTOWNER 30F18E",
+   "PPTotalValue": 182800
+  },
+  {
+   "MailAddr": "TESTOWNER BFD757",
+   "MailCity": "FT JENNINGS",
+   "MailState": "OH",
+   "MailZip": "45844",
+   "OBJECTID": 2,
+   "PIN": "110200200000",
+   "PPAddress": "8673 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 182170,
+   "PPLandValue": 18940,
+   "PPOwner": "TESTOWNER 033FEE",
+   "PPTotalValue": 201110
+  },
+  {
+   "MailAddr": "TESTOWNER A43EBD",
+   "MailCity": "OAKWOOD",
+   "MailState": "OH",
+   "MailZip": "45873",
+   "OBJECTID": 3,
+   "PIN": "120240100000",
+   "PPAddress": "8510 TEST ST",
+   "PPClassNumber": 114,
+   "PPImprValue": 446290,
+   "PPLandValue": 297140,
+   "PPOwner": "TESTOWNER 698701 INC",
+   "PPTotalValue": 743430
+  },
+  {
+   "MailAddr": "TESTOWNER DA92B7",
+   "MailCity": "LEIPSIC",
+   "MailState": "OH",
+   "MailZip": "45856",
+   "OBJECTID": 4,
+   "PIN": "180141500000",
+   "PPAddress": "6673 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 307310,
+   "PPOwner": "TESTOWNER 49DDB3",
+   "PPTotalValue": 307310
+  },
+  {
+   "MailAddr": "TESTOWNER 139075",
+   "MailCity": "COLUMBUS",
+   "MailState": "OH",
+   "MailZip": "43229",
+   "OBJECTID": 5,
+   "PIN": "120231100000",
+   "PPAddress": "2185 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 169540,
+   "PPOwner": "TESTOWNER B308A3",
+   "PPTotalValue": 169540
+  },
+  {
+   "MailAddr": "TESTOWNER 139075",
+   "MailCity": "COLUMBUS",
+   "MailState": "OH",
+   "MailZip": "43229",
+   "OBJECTID": 6,
+   "PIN": "120240300000",
+   "PPAddress": "698 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 201740,
+   "PPOwner": "TESTOWNER EA42CC",
+   "PPTotalValue": 201740
+  },
+  {
+   "MailAddr": "TESTOWNER 59E885",
+   "MailCity": "OTTAWA",
+   "MailState": "OH",
+   "MailZip": "45875",
+   "OBJECTID": 7,
+   "PIN": "120241100000",
+   "PPAddress": "378 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 86030,
+   "PPOwner": "TESTOWNER 13CC85",
+   "PPTotalValue": 86030
+  },
+  {
+   "MailAddr": "TESTOWNER 7A33A2",
+   "MailCity": "FT JENNINGS",
+   "MailState": "OH",
+   "MailZip": "45844",
+   "OBJECTID": 8,
+   "PIN": "160390500100",
+   "PPAddress": "4549 TEST ST",
+   "PPClassNumber": 111,
+   "PPImprValue": 132230,
+   "PPLandValue": 48510,
+   "PPOwner": "TESTOWNER CD2B9D",
+   "PPTotalValue": 180740
+  },
+  {
+   "MailAddr": "TESTOWNER FE84B5",
+   "MailCity": "LEIPSIC",
+   "MailState": "OH",
+   "MailZip": "45856",
+   "OBJECTID": 9,
+   "PIN": "180141400100",
+   "PPAddress": "2762 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 215890,
+   "PPLandValue": 32940,
+   "PPOwner": "TESTOWNER 09DBD7",
+   "PPTotalValue": 248830
+  },
+  {
+   "MailAddr": "TESTOWNER DEA60C",
+   "MailCity": "OTTAWA",
+   "MailState": "OH",
+   "MailZip": "45875",
+   "OBJECTID": 10,
+   "PIN": "080211700000",
+   "PPAddress": "1969 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 195540,
+   "PPLandValue": 17570,
+   "PPOwner": "TESTOWNER C91E55",
+   "PPTotalValue": 213110
+  },
+  {
+   "MailAddr": "TESTOWNER B2443C",
+   "MailCity": "OTTAWA",
+   "MailState": "OH",
+   "MailZip": "45875-9766",
+   "OBJECTID": 11,
+   "PIN": "010301700100",
+   "PPAddress": "4023 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 127860,
+   "PPLandValue": 22000,
+   "PPOwner": "TESTOWNER 79056A",
+   "PPTotalValue": 149860
+  },
+  {
+   "MailAddr": "TESTOWNER 671DAC",
+   "MailCity": "CLOVERDALE",
+   "MailState": "OH",
+   "MailZip": "45827",
+   "OBJECTID": 12,
+   "PIN": "110182010100",
+   "PPAddress": "373 TEST ST",
+   "PPClassNumber": 599,
+   "PPImprValue": 20660,
+   "PPLandValue": 28260,
+   "PPOwner": "TESTOWNER E6B99B",
+   "PPTotalValue": 48920
+  },
+  {
+   "MailAddr": "TESTOWNER 4ED61F",
+   "MailCity": "FT JENNINGS",
+   "MailState": "OH",
+   "MailZip": "45844",
+   "OBJECTID": 13,
+   "PIN": "160390700000",
+   "PPAddress": "3939 TEST ST",
+   "PPClassNumber": 199,
+   "PPImprValue": 25200,
+   "PPLandValue": 338860,
+   "PPOwner": "TESTOWNER 0A3B01 LLC",
+   "PPTotalValue": 364060
+  },
+  {
+   "MailAddr": "TESTOWNER 671DAC",
+   "MailCity": "CLOVERDALE",
+   "MailState": "OH",
+   "MailZip": "45827",
+   "OBJECTID": 14,
+   "PIN": "110182020000",
+   "PPAddress": "373 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 136310,
+   "PPLandValue": 10340,
+   "PPOwner": "TESTOWNER E6B99B",
+   "PPTotalValue": 146650
+  },
+  {
+   "MailAddr": "TESTOWNER 0B6273",
+   "MailCity": "FT JENNINGS",
+   "MailState": "OH",
+   "MailZip": "45844",
+   "OBJECTID": 15,
+   "PIN": "160390700100",
+   "PPAddress": "3939 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 121630,
+   "PPLandValue": 15910,
+   "PPOwner": "TESTOWNER E0BD8B",
+   "PPTotalValue": 137540
+  },
+  {
+   "MailAddr": "TESTOWNER 7E9DAC",
+   "MailCity": "LEIPSIC",
+   "MailState": "OH",
+   "MailZip": "45856",
+   "OBJECTID": 16,
+   "PIN": "180141500100",
+   "PPAddress": "6673 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 144710,
+   "PPLandValue": 17060,
+   "PPOwner": "TESTOWNER 2378C1",
+   "PPTotalValue": 161770
+  },
+  {
+   "MailAddr": "TESTOWNER CA4CBF",
+   "MailCity": "FT JENNINGS",
+   "MailState": "OH",
+   "MailZip": "45844",
+   "OBJECTID": 17,
+   "PIN": "110190100000",
+   "PPAddress": "698 TEST ST",
+   "PPClassNumber": 199,
+   "PPImprValue": 41660,
+   "PPLandValue": 66540,
+   "PPOwner": "TESTOWNER 3CCDBB",
+   "PPTotalValue": 108200
+  },
+  {
+   "MailAddr": "TESTOWNER DEA60C",
+   "MailCity": "OTTAWA",
+   "MailState": "OH",
+   "MailZip": "45875",
+   "OBJECTID": 18,
+   "PIN": "080211700000 (080211100000)",
+   "PPAddress": "1969 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 195540,
+   "PPLandValue": 17570,
+   "PPOwner": "TESTOWNER C91E55",
+   "PPTotalValue": 213110
+  },
+  {
+   "MailAddr": "TESTOWNER B8142E",
+   "MailCity": "FT JENNINGS",
+   "MailState": "OH",
+   "MailZip": "45844",
+   "OBJECTID": 19,
+   "PIN": "160391000300",
+   "PPAddress": "8669 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 128290,
+   "PPLandValue": 13770,
+   "PPOwner": "TESTOWNER F022B0",
+   "PPTotalValue": 142060
+  },
+  {
+   "MailAddr": "TESTOWNER 0FC8CE",
+   "MailCity": "OCALA",
+   "MailState": "FL",
+   "MailZip": "34481",
+   "OBJECTID": 20,
+   "PIN": "110190410100",
+   "PPAddress": "4213 TEST ST",
+   "PPClassNumber": 199,
+   "PPImprValue": 82630,
+   "PPLandValue": 9600,
+   "PPOwner": "TESTOWNER 6F83B2",
+   "PPTotalValue": 92230
+  },
+  {
+   "MailAddr": "TESTOWNER DEA60C",
+   "MailCity": "OTTAWA",
+   "MailState": "OH",
+   "MailZip": "45875",
+   "OBJECTID": 21,
+   "PIN": "080211700000 (080211200000)",
+   "PPAddress": "1969 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 195540,
+   "PPLandValue": 17570,
+   "PPOwner": "TESTOWNER C91E55",
+   "PPTotalValue": 213110
+  },
+  {
+   "MailAddr": "TESTOWNER 770169",
+   "MailCity": "FT JENNINGS",
+   "MailState": "OH",
+   "MailZip": "45844",
+   "OBJECTID": 22,
+   "PIN": "160391200000",
+   "PPAddress": "3470 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 460060,
+   "PPLandValue": 13770,
+   "PPOwner": "TESTOWNER DEFED7",
+   "PPTotalValue": 473830
+  },
+  {
+   "MailAddr": "TESTOWNER AD7DA6",
+   "MailCity": "LEIPSIC",
+   "MailState": "OH",
+   "MailZip": "45856",
+   "OBJECTID": 23,
+   "PIN": "180150200100",
+   "PPAddress": "7185 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 82940,
+   "PPLandValue": 12340,
+   "PPOwner": "TESTOWNER 8B6CEE",
+   "PPTotalValue": 95280
+  },
+  {
+   "MailAddr": "TESTOWNER 9814F7",
+   "MailCity": "OTTAWA",
+   "MailState": "OH",
+   "MailZip": "45875",
+   "OBJECTID": 24,
+   "PIN": "010301700300",
+   "PPAddress": "7897 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 390770,
+   "PPLandValue": 22140,
+   "PPOwner": "TESTOWNER 81D9AE",
+   "PPTotalValue": 412910
+  },
+  {
+   "MailAddr": "TESTOWNER 0FC8CE",
+   "MailCity": "OCALA",
+   "MailState": "FL",
+   "MailZip": "34481",
+   "OBJECTID": 25,
+   "PIN": "110190500000",
+   "PPAddress": "6508 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 226430,
+   "PPLandValue": 8970,
+   "PPOwner": "TESTOWNER 6F83B2",
+   "PPTotalValue": 235400
+  }
+ ],
+ "layer": "https://services2.arcgis.com/axfQw4ze2yV2XAgg/arcgis/rest/services/parcel_joinedPutOH/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.9819576,
+    41.0113752
+   ]
+  },
+  {
+   "centroid": [
+    -84.2662852,
+    40.9332518
+   ]
+  },
+  {
+   "centroid": [
+    -84.2285923,
+    40.9784738
+   ]
+  },
+  {
+   "centroid": [
+    -84.0277329,
+    41.1176689
+   ]
+  },
+  {
+   "centroid": [
+    -84.2430588,
+    40.9875719
+   ]
+  },
+  {
+   "centroid": [
+    -84.2467444,
+    40.9888202
+   ]
+  },
+  {
+   "centroid": [
+    -84.2547753,
+    40.986592
+   ]
+  },
+  {
+   "centroid": [
+    -84.2492521,
+    40.8662324
+   ]
+  },
+  {
+   "centroid": [
+    -84.0288388,
+    41.1219683
+   ]
+  },
+  {
+   "centroid": [
+    -84.1686853,
+    41.0279299
+   ]
+  },
+  {
+   "centroid": [
+    -83.9827571,
+    41.0111971
+   ]
+  },
+  {
+   "centroid": [
+    -84.2713341,
+    40.9513076
+   ]
+  },
+  {
+   "centroid": [
+    -84.255667,
+    40.8650693
+   ]
+  },
+  {
+   "centroid": [
+    -84.2710955,
+    40.9519084
+   ]
+  },
+  {
+   "centroid": [
+    -84.2543675,
+    40.86668
+   ]
+  },
+  {
+   "centroid": [
+    -84.0263788,
+    41.119264
+   ]
+  },
+  {
+   "centroid": [
+    -84.2699941,
+    40.954002
+   ]
+  },
+  {
+   "centroid": [
+    -84.1686838,
+    41.0277103
+   ]
+  },
+  {
+   "centroid": [
+    -84.2634609,
+    40.8721716
+   ]
+  },
+  {
+   "centroid": [
+    -84.2820603,
+    40.9513418
+   ]
+  },
+  {
+   "centroid": [
+    -84.1691926,
+    41.0279138
+   ]
+  },
+  {
+   "centroid": [
+    -84.267986,
+    40.8665729
+   ]
+  },
+  {
+   "centroid": [
+    -84.0272994,
+    41.1090014
+   ]
+  },
+  {
+   "centroid": [
+    -83.9812645,
+    41.0113818
+   ]
+  },
+  {
+   "centroid": [
+    -84.2821479,
+    40.9509032
+   ]
+  }
+ ],
+ "where": "(PPOwner IS NOT NULL) AND (1=1)"
+}

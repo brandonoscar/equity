@@ -1,0 +1,27 @@
+source_id: mn.brown.last_sale
+state: MN
+county_fips: "27015"
+# Brown County MN parcel layer (the layer mn.brown.parcels reads;
+# 18,486 rows, 17,321 with a real date on 2026-12-23): each parcel's latest deed as the
+# assessor carries it, the date only. No seller is published. One DEED
+# instrument per parcel and date, linked to 27015-<PARCEL_NUM>: the mn.brown.parcels key.
+# Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services.arcgis.com/xwhZolRETyWmgB03/arcgis/rest/services/BrownCountyTaxParcel/FeatureServer/0
+where: "(PARCEL_NUM IS NOT NULL) AND LST_SALE_DTE > DATE '1900-01-02' AND LST_SALE_DTE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NUM, LST_SALE_DTE]
+date_field: LST_SALE_DTE
+partition: year
+first_year: 1901
+uid: [PARCEL_NUM, LST_SALE_DTE]
+doc_type: DEED
+doc_type_raw: Brown County MN assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_NUM, county_fips: "27015"}   # = mn.brown.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4575ad5cd9a946fa9fe4b213ff6f3144
+  summary: 'Brown County public item, no login, token or fee; no licence text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

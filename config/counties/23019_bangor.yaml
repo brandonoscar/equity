@@ -1,0 +1,36 @@
+source_id: me.bangor.parcels
+state: ME
+# City of Bangor (ME, Penobscot County) parcels with the assessor's records (11,845 rows with an
+# owner on 2026-12-23, data edited date not published): owner, mailing address, property address,
+# values. me.statewide.parcels also names owners, but as each town last sent them in, years ago
+# for most towns; this is the city's own current list. A table without geometry; the state layer
+# has the outlines. A map-lot can hold several accounts.
+layer_url: https://mapping.bangormaine.gov/server/rest/services/ParcelViewer/Parcels/FeatureServer/2
+filter: "MAP_LOT IS NOT NULL AND OWNER > ' '"
+order_by: OBJECTID
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "019"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "19020_"
+fields:
+  parcel_id: MAP_LOT
+  owner1: OWNER
+  owner2: OWNER2
+  mail_line1: OWN_ADD1
+  mail_city_state_zip: OWN_ADD2
+  situs_line1: PROP_LOC
+  situs_state: {const: ME}
+  land_use_desc: LAND_TYPE
+  land_value: VALUE_LAND
+  bldg_value: VALUE_BLDG
+  total_value: VALUE_TOT
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=337773abd0934d74bec57cdabe9e01df
+  summary: "City of Bangor, ME ArcGIS Online item 'City of Bangor Parcels and Sublots Feature Layer', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). mapping.bangormaine.gov/robots.txt answers HTTP 404 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

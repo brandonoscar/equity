@@ -1,0 +1,31 @@
+source_id: pa.northumberland.parcels
+state: PA
+# Northumberland County (PA) parcels, the county GIS org's 2027 layer (item 'NC_Parcels_2027',
+# 'County-wide address and parcel data'; 51,996 rows on 2026-12-23, all with an owner, 615 without
+# a parcel number and left out by the filter): owner, address, location, land use and assessed values.
+# OWNER_ADDR1/2/3 shift by one when a second owner or c/o line comes first.
+layer_url: https://services5.arcgis.com/UJc8Z3gzSlWf0msD/arcgis/rest/services/NC_Parcels_2027/FeatureServer/2
+filter: "PARCEL_NO IS NOT NULL AND PARCEL_NO <> ''"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "097"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_NO       # '028-00-063-016'
+  owner1: OWNER_NAME
+  mail_full: {lines: [OWNER_ADDR1, OWNER_ADDR2, OWNER_ADDR3]}   # the last filled line is 'SUNBURY PA 17801'
+  situs_line1: LOCATION
+  situs_state: {const: PA}
+  land_value: LAND_ASSESSED_VALUE
+  bldg_value: BLDG_ASSESSED_VALUE
+  assessed_value: TOTAL_ASSESSED_VALUE
+  land_use_desc: TYPE_LAND_USE   # 'R - RESIDENTIAL'
+value_basis: "The assessed values are base-year assessments, far below market, recorded as assessed and never scaled by a ratio. MARKET_VALUE only repeats the assessed total, so it is not mapped as a market value. The layer states no roll year, so values are dated by retrieval. DEED_INFO1 / DEED_INFO2 hold two book-page references without saying which is the last deed, so no deed is mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=708fd103ba80409ea6c3fea1cce4284d
+  summary: "Northumberland County (PA) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

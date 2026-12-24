@@ -1,0 +1,206 @@
+{
+ "layer": "https://services6.arcgis.com/eojfSqF7rM94Z7MZ/arcgis/rest/services/Parcels_2026/FeatureServer/3",
+ "rows": [
+  {
+   "Grantor": "TESTOWNER EBD851",
+   "LatestSale": 1202947200000,
+   "Liberpage": "2008R01469",
+   "OBJECTID": 1,
+   "SalePrice": 0,
+   "pnum": "001-001-013-00"
+  },
+  {
+   "Grantor": "TESTOWNER 684754",
+   "LatestSale": 1161907200000,
+   "Liberpage": "2006R006475",
+   "OBJECTID": 2,
+   "SalePrice": 18000,
+   "pnum": "001-001-010-00"
+  },
+  {
+   "Grantor": "TESTOWNER D2D7C1",
+   "LatestSale": 1355961600000,
+   "Liberpage": "2013R00460",
+   "OBJECTID": 3,
+   "SalePrice": 0,
+   "pnum": "001-001-019-00"
+  },
+  {
+   "Grantor": "",
+   "LatestSale": 872640000000,
+   "Liberpage": "480/709",
+   "OBJECTID": 4,
+   "SalePrice": 19000,
+   "pnum": "001-001-022-00"
+  },
+  {
+   "Grantor": "TESTOWNER CD3803",
+   "LatestSale": 1338076800000,
+   "Liberpage": "2014R06651",
+   "OBJECTID": 5,
+   "SalePrice": 0,
+   "pnum": "001-001-012-00"
+  },
+  {
+   "Grantor": "TESTOWNER 9176FD",
+   "LatestSale": 1338076800000,
+   "Liberpage": "2014R06651",
+   "OBJECTID": 6,
+   "SalePrice": 0,
+   "pnum": "001-001-004-10"
+  },
+  {
+   "Grantor": "TESTOWNER CD3803",
+   "LatestSale": 1338076800000,
+   "Liberpage": "2014R06651",
+   "OBJECTID": 7,
+   "SalePrice": 0,
+   "pnum": "001-001-005-00"
+  },
+  {
+   "Grantor": "TESTOWNER 23C7B0",
+   "LatestSale": 1573776000000,
+   "Liberpage": "2019R06334",
+   "OBJECTID": 8,
+   "SalePrice": 78000,
+   "pnum": "001-001-003-00"
+  },
+  {
+   "Grantor": "TESTOWNER 86152F",
+   "LatestSale": 1364774400000,
+   "Liberpage": "2013R02117",
+   "OBJECTID": 9,
+   "SalePrice": 0,
+   "pnum": "001-001-001-33"
+  },
+  {
+   "Grantor": "",
+   "LatestSale": 757382400000,
+   "Liberpage": "436.:697",
+   "OBJECTID": 10,
+   "SalePrice": 57000,
+   "pnum": "001-001-004-00"
+  },
+  {
+   "Grantor": "TESTOWNER 8674CA",
+   "LatestSale": 1655856000000,
+   "Liberpage": "2022R04129",
+   "OBJECTID": 11,
+   "SalePrice": 230000,
+   "pnum": "001-001-008-00"
+  },
+  {
+   "Grantor": "TESTOWNER 3CE2FD",
+   "LatestSale": 1388016000000,
+   "Liberpage": "2014R00007",
+   "OBJECTID": 12,
+   "SalePrice": 0,
+   "pnum": "001-001-009-00"
+  },
+  {
+   "Grantor": "TESTOWNER 6A5678",
+   "LatestSale": 1376524800000,
+   "Liberpage": "2013R06270",
+   "OBJECTID": 14,
+   "SalePrice": 0,
+   "pnum": "001-001-001-10"
+  },
+  {
+   "Grantor": "",
+   "LatestSale": 649468800000,
+   "Liberpage": "395.:748",
+   "OBJECTID": 15,
+   "SalePrice": 20500,
+   "pnum": "001-010-020-00"
+  },
+  {
+   "Grantor": "TESTOWNER 536A1E",
+   "LatestSale": 1400457600000,
+   "Liberpage": "2015R003417",
+   "OBJECTID": 16,
+   "SalePrice": 0,
+   "pnum": "001-010-022-00"
+  },
+  {
+   "Grantor": "TESTOWNER 536A1E",
+   "LatestSale": 1418688000000,
+   "Liberpage": "L2014 PR06483",
+   "OBJECTID": 17,
+   "SalePrice": 0,
+   "pnum": "001-010-019-50"
+  },
+  {
+   "Grantor": "TESTOWNER 536A1E",
+   "LatestSale": 1400457600000,
+   "Liberpage": "2014R03417",
+   "OBJECTID": 18,
+   "SalePrice": 0,
+   "pnum": "001-010-019-01"
+  },
+  {
+   "Grantor": "TESTOWNER B8DDC5",
+   "LatestSale": 1271635200000,
+   "Liberpage": "2010R02325",
+   "OBJECTID": 19,
+   "SalePrice": 70000,
+   "pnum": "001-010-018-00"
+  },
+  {
+   "Grantor": "TESTOWNER 39091E",
+   "LatestSale": 1458777600000,
+   "Liberpage": "2016R02655",
+   "OBJECTID": 20,
+   "SalePrice": 0,
+   "pnum": "001-010-017-60"
+  },
+  {
+   "Grantor": "TESTOWNER E9EDD7",
+   "LatestSale": 1559606400000,
+   "Liberpage": "2019R03192",
+   "OBJECTID": 21,
+   "SalePrice": 155000,
+   "pnum": "001-010-017-50"
+  },
+  {
+   "Grantor": "TESTOWNER 89CBC5",
+   "LatestSale": 1431993600000,
+   "Liberpage": "2015R02886",
+   "OBJECTID": 23,
+   "SalePrice": 0,
+   "pnum": "001-015-044-00"
+  },
+  {
+   "Grantor": "TESTOWNER 7E7643",
+   "LatestSale": 1445558400000,
+   "Liberpage": "2015R05981",
+   "OBJECTID": 24,
+   "SalePrice": 25000,
+   "pnum": "001-015-043-00"
+  },
+  {
+   "Grantor": "TESTOWNER 32C03C",
+   "LatestSale": 1487721600000,
+   "Liberpage": "2017R01496",
+   "OBJECTID": 25,
+   "SalePrice": 110000,
+   "pnum": "001-015-041-00"
+  },
+  {
+   "Grantor": "",
+   "LatestSale": 925516800000,
+   "Liberpage": "502.:1592",
+   "OBJECTID": 26,
+   "SalePrice": 650000,
+   "pnum": "001-015-039-00"
+  },
+  {
+   "Grantor": "",
+   "LatestSale": 528508800000,
+   "Liberpage": "347.:664",
+   "OBJECTID": 27,
+   "SalePrice": 35000,
+   "pnum": "001-015-032-00"
+  }
+ ],
+ "where": "(LatestSale >= DATE '1901-01-01' AND LatestSale <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,32 @@
+source_id: nm.santa_fe.parcels
+state: NM
+# Santa Fe County (NM) parcels in and around the City of Santa Fe, the city's own feature
+# service: owner, mailing address, site address and class (values not mapped) (63,289 rows on
+# 2026-12-23, data last edited 2025-06).
+layer_url: https://services7.arcgis.com/p0Gk2nDbPs7KEqSZ/arcgis/rest/services/ParcelsCity_1/FeatureServer/0
+filter: "Parcel_Num IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "049"}
+fields:
+  parcel_id: Parcel_Num   # the assessor's account number, '126000427'
+  owner1: OwnerName
+  mail_line1: Second_Owner_Name   # a care-of or attention line, mostly blank
+  mail_line2: Owner_Line   # street line
+  mail_city: Owner_City
+  mail_state: Owner_Stat
+  mail_zip: Owner_Zip
+  situs_line1: Site_Address
+  situs_city: Building_Number   # the columns are mislabeled: this one holds the city
+  situs_state: Unit_Number      # and this one the state
+  situs_zip: Postal_Zip_5
+  land_use_code: Property_Class
+value_basis: "The value columns are shifted against their labels (Building_Number holds the city, Structure_Class deed references, Current_Summer_Taxes_Owed exemptions), so none can be read with certainty and no values are mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cecd386f01e3485bba30448c4d4d2517
+  summary: "City of Santa Fe (NM) ArcGIS Online organization (urlKey TheCityDifferent), item 'Parcels and Assessment Data' ('Parcel-level planning, land use, ownership, and assessment information for the City of Santa Fe.'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

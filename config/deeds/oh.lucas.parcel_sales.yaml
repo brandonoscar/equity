@@ -1,0 +1,30 @@
+source_id: oh.lucas.parcel_sales
+state: OH
+county_fips: "39095"
+# Lucas County OH (Toledo) Auditor's sales layer ('Lucas_Sales', real property sales of the last
+# decades; 63,026 rows on 2026-12-23): transfer date, price, seller, buyer, instrument type (WD,
+# QC ...) and the Auditor's conveyance number. One DEED instrument per conveyance number and
+# parcel. PARCELID is the oh.lucas.parcels key.
+api: arcgis
+layer_url: https://services3.arcgis.com/T8dczfwPixv79EgZ/arcgis/rest/services/Lucas_County_TaxParcels_view/FeatureServer/1
+where: "TRANSDT >= DATE '1901-01-01' AND TRANSDT <= CURRENT_TIMESTAMP"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, TRANSDT, GRANTOR, GRANTEE, SALEAMNT, SALESID, NUMPARCELS,
+         INSTRTYP]
+date_field: TRANSDT
+uid: [SALESID, PARCELID]
+doc_type: DEED
+doc_type_raw: {field: INSTRTYP}
+consideration: SALEAMNT
+facts: {parcels_in_sale: NUMPARCELS}
+parties:
+  - {role: grantor, name: GRANTOR}
+  - {role: grantee, name: GRANTEE}
+parcel: {kind: pin, field: PARCELID, county_fips: "39095"}   # = oh.lucas.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4345e65763ee4131836f3ee79f67b65b
+  summary: "Lucas County Auditor ArcGIS org (item owner JasonClay, accessInformation 'Lucas County Auditor's Office, GIS Department') hosted feature view 'Parcels General Land Use Classification view', public, no login, token or fee; description: joined to the Auditor's view table 'each week ... typically updated every Monday'; data last edited 2026-11-16. licenseInfo (read 2026-11-24): disclaimer only (not for conveyances or a legal survey, no warranty, user holds the County harmless); no resale, redistribution or mailing-list clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

@@ -1,0 +1,28 @@
+source_id: mn.swift.parcels
+state: MN
+# Swift County (MN) parcels, the county GIS org's layer (item 'Swift_Parcels'; 10,062 rows on 2026-12-23, data
+# last edited 2026-11): owner, owner address and property address. Not in mn.statewide.parcels on 2026-12-23.
+layer_url: https://services3.arcgis.com/D3VRNSq5Pf3sYZAp/arcgis/rest/services/Swift_Parcels/FeatureServer/0
+filter: "PIN IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "151"}
+fields:
+  parcel_id: PIN             # '23-0685-000'
+  owner1: OWNAME             # 'LAST/FIRST & SPOUSE'
+  mail_line1: {join: [OWADR1, OWADR2, OWADR3]}
+  mail_city: OWCITY
+  mail_state: OWSTAT
+  mail_zip: OWZIPF
+  situs_line1: {join: [ADPH, ADPHF, ADPSNM, ADPSDR]}   # vacant land prints house number 0
+  situs_state: {const: MN}
+  situs_zip: ADPZIP          # nine digits, '562150000'
+value_basis: "No values are mapped: the layer has none. OWNNAM (a second name, blank on most rows) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d2cbcd51e955466a85c0307d714c65e3
+  summary: "Swift County GIS (MN) ArcGIS Online organization, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

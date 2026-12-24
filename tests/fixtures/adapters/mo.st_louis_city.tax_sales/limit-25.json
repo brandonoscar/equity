@@ -1,0 +1,231 @@
+{
+ "layer": "https://maps8.stlouis-mo.gov/arcgis/rest/services/SLDC/Tax_Sales/FeatureServer/0",
+ "rows": [
+  {
+   "ColParcelId": "01270001850",
+   "OBJECTID": 1,
+   "Opening_Bid": 1441,
+   "Owners": "TESTOWNER 2197DC",
+   "Sales_Date": 1716249600000,
+   "Suit": "211",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "15160000200",
+   "OBJECTID": 2,
+   "Opening_Bid": 3837,
+   "Owners": "TESTOWNER 181B34",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18910000300",
+   "OBJECTID": 3,
+   "Opening_Bid": 4727,
+   "Owners": "TESTOWNER 9FC89A",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "16570001100",
+   "OBJECTID": 4,
+   "Opening_Bid": 5197,
+   "Owners": "TESTOWNER 77D310",
+   "Sales_Date": 1716249600000,
+   "Suit": "216",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "06400000200",
+   "OBJECTID": 5,
+   "Opening_Bid": 829,
+   "Owners": "TESTOWNER 20A86F",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "04090000700",
+   "OBJECTID": 6,
+   "Opening_Bid": 24149,
+   "Owners": "TESTOWNER A1A59D LLC",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18590000600",
+   "OBJECTID": 7,
+   "Opening_Bid": 849,
+   "Owners": "TESTOWNER 2E6F6D",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "12600001800",
+   "OBJECTID": 8,
+   "Opening_Bid": 5055,
+   "Owners": "TESTOWNER C17F74",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "04090000400",
+   "OBJECTID": 9,
+   "Opening_Bid": 13641,
+   "Owners": "TESTOWNER E3427A LLC",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "02460000700",
+   "OBJECTID": 10,
+   "Opening_Bid": 12070,
+   "Owners": "TESTOWNER 711CB8 LLC",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18650001600",
+   "OBJECTID": 11,
+   "Opening_Bid": 821,
+   "Owners": "TESTOWNER 4BBF53",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "04090000500",
+   "OBJECTID": 12,
+   "Opening_Bid": 2977,
+   "Owners": "TESTOWNER FEADD3",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18910002600",
+   "OBJECTID": 13,
+   "Opening_Bid": 756,
+   "Owners": "TESTOWNER 2E6F6D",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "15880000400",
+   "OBJECTID": 14,
+   "Opening_Bid": 14747,
+   "Owners": "TESTOWNER 04589D",
+   "Sales_Date": 1716249600000,
+   "Suit": "196",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18660000600",
+   "OBJECTID": 15,
+   "Opening_Bid": 13708,
+   "Owners": "TESTOWNER 2EBFD7",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "17580000857",
+   "OBJECTID": 16,
+   "Opening_Bid": 19263,
+   "Owners": "TESTOWNER 618D95",
+   "Sales_Date": 1716249600000,
+   "Suit": "206",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "15920001750",
+   "OBJECTID": 17,
+   "Opening_Bid": 8209,
+   "Owners": "TESTOWNER 137091",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18660002800",
+   "OBJECTID": 18,
+   "Opening_Bid": 897,
+   "Owners": "TESTOWNER 61AE9C",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18920002100",
+   "OBJECTID": 19,
+   "Opening_Bid": 746,
+   "Owners": "TESTOWNER 2E6F6D",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18920002000",
+   "OBJECTID": 20,
+   "Opening_Bid": 492,
+   "Owners": "TESTOWNER 2E6F6D",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18920002300",
+   "OBJECTID": 21,
+   "Opening_Bid": 712,
+   "Owners": "TESTOWNER 2E6F6D",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18920003600",
+   "OBJECTID": 22,
+   "Opening_Bid": 3936,
+   "Owners": "TESTOWNER DC9229",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "19690000700",
+   "OBJECTID": 23,
+   "Opening_Bid": 8364,
+   "Owners": "TESTOWNER B25DC2",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "16360001100",
+   "OBJECTID": 24,
+   "Opening_Bid": 6133,
+   "Owners": "TESTOWNER B3E740",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  },
+  {
+   "ColParcelId": "18920003700",
+   "OBJECTID": 25,
+   "Opening_Bid": 741,
+   "Owners": "TESTOWNER 2BA1C6",
+   "Sales_Date": 1716249600000,
+   "Suit": "226",
+   "Tax_Sale": "226"
+  }
+ ],
+ "where": "1=1"
+}

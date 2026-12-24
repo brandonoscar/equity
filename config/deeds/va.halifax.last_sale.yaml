@@ -1,0 +1,30 @@
+source_id: va.halifax.last_sale
+state: VA
+county_fips: "51083"
+# Halifax County VA parcel layer (the layer va.halifax.parcels reads; 38,209 rows, 37,676 with
+# SALE_DATE_1 on 2026-12-23): each parcel's latest sale as the layer carries it. SALE_DATE_1 is
+# MMDDYYYY text. BOOK_PAGE_1 is the deed book and page; VALIDITY_CODE_1 (the county's sale test)
+# is kept as doc_type_raw. The layer's older sales (2 to 5) are not read. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as consideration
+# (0 or blank = none), linked to 51083-<PRNText>: the va.halifax.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/TaxParcel_HAL_ALL/FeatureServer/0
+where: "ACCOUNT_NUMBER IS NOT NULL AND SALE_DATE_1 > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, PRNText, SALE_DATE_1, SALE_PRICE_1, BOOK_PAGE_1, VALIDITY_CODE_1]
+date_field: SALE_DATE_1
+date_format: {SALE_DATE_1: mmddyyyy}
+single_partition: true
+uid: [PRNText, SALE_DATE_1]
+doc_type: DEED
+doc_type_raw: {field: VALIDITY_CODE_1}
+consideration: SALE_PRICE_1
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PRNText, county_fips: "51083"}   # = va.halifax.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2cec89e3452d43f6ab5bb324f83545a5
+  summary: "Southside Planning District Commission ArcGIS Online organization (spdc), public hosted feature service, no login, token or fee; item licenseInfo, description and accessInformation empty (read 2026-12-22); none of the organization's parcel items states a licence, use restriction or disclaimer. SPDC also publishes the same parcels as a free public shapefile (item 5b0810540f5e4111b38a43de7d7b3376) in its 'Halifax County GIS Data Downloads' gallery; no fee or resale clause found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,30 @@
+source_id: mi.cass.parcels
+state: MI
+# Cass County (MI) parcels as published by Silver Creek Township (item 'Cass County Parcels - March
+# 2024'; 36,105 rows on 2026-12-23, owner on 36,079): owner, owner address, property address, class and
+# liber/page. Owners are as of March 2024, not today. Vacant land prints house number 0.
+layer_url: https://services7.arcgis.com/RCWJhRS7e7htdepo/arcgis/rest/services/county_parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+fields:
+  parcel_id: Parcel_Num      # '14-070-020-002-70'
+  owner1: Owner1
+  mail_line1: OwnerAdd
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: {join: [Number, Street]}
+  situs_city: City
+  situs_state: State
+  situs_zip: Zip
+  land_use_code: CurrClass   # Michigan property class ('402' residential vacant)
+value_basis: "SEV and Taxable are present, but the copy is from March 2024, before that year's roll was final, and states no tax year, so no values are mapped and no assessment facts are emitted. LiberPage mixes several references and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bec4c245317b41a3acfe0e19fd7785e6
+  summary: "Silver Creek Township (Cass County, MI) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

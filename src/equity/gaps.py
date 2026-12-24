@@ -114,7 +114,8 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "ca.san_mateo.recorder_index", "ca.orange.recorder_index",
            "oh.hamilton.recorder_index", "sc.horry.recorder_index",
            "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
-           "fl.duval.recorder_index")  # fmt: skip
+           "fl.duval.recorder_index",
+           "pa.carbon.journal_mortgages", "pa.wayne.journal_deeds")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse

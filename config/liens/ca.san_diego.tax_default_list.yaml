@@ -1,0 +1,47 @@
+source_id: ca.san_diego.tax_default_list
+state: CA
+county_fips: "06073"   # San Diego County
+# San Diego County Treasurer-Tax Collector 'Notice of Property Tax Default (Delinquent) List'
+# (Rev. & Tax. Code 3371, 3372, 3436; PDF, 8 pages in three columns, published August 21, 28
+# and September 4, 2026): 2,267 parcels whose fiscal 2022-2023 taxes defaulted on July 1, 2023
+# and were still unpaid: parcel number, assessee and amount to redeem as of September 1, 2026.
+# The county prints a default in its third year only, so newer defaults are not here. 'et al'
+# is printed where more owners share a parcel. A redemption since is not marked. Dated by the
+# list. Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.sdttc.com/content/dam/ttc/docs/taxcollection/Notice-of-Property-Tax-Default-Delinquent-List-August-21-28-September-4-2026.pdf
+header: (every line)
+pdf_blocks:
+  columns: '^[0-9]{3}-[0-9]{3}-[0-9]{4} '
+  start: '^[0-9]{3}-[0-9]{3}-[0-9]{4} '
+  run_sep: '|'
+  fields:
+    apn: '^([0-9]{3}-[0-9]{3}-[0-9]{4}) '
+    assessee: '^[0-9-]{12} \|?([^|]+?) ?(?:\||$)'
+    amount: '\$([0-9,]+\.[0-9]{2})'
+  require: [apn, amount]
+listed_on: list_on
+list_date: 2026-09-01
+date_field: list_on
+uid: [apn, list_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: San Diego County property tax default (delinquent) list
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: San Diego County Treasurer-Tax Collector, person_names: false}
+parcel:   # = ca.sandiego.parcels APN, 10 digits
+  kind: pin
+  field: apn
+  county_fips: "06073"
+  rewrite: {pattern: '^([0-9]{3})-([0-9]{3})-([0-9]{4})$', replace: '\1\2\3'}
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
+terms:
+  url: https://www.sdttc.com/content/ttc/en/tax-collection/property-tax-sales/legal-ads.html
+  summary: "San Diego County CA Treasurer-Tax Collector's published property tax default list, a free PDF linked from the Legal Ads page on www.sdttc.com, no login, CAPTCHA or fee. The site links no terms of use, disclaimer or data license, and the notice names no limit on reuse (read 2026-12-23). www.sdttc.com/robots.txt allows everything."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

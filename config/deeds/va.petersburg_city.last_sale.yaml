@@ -1,0 +1,29 @@
+source_id: va.petersburg_city.last_sale
+state: VA
+county_fips: "51730"
+# City of Petersburg VA parcel layer (the layer va.petersburg_city.parcels reads; 14,721 rows,
+# 14,385 with Sale_Date on 2026-12-23): each parcel's latest sale as the layer carries it.
+# Document is the deed book/page or instrument, Sale_Type (the assessor's sale code) is kept as
+# doc_type_raw. The second and third latest sales are not read. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, the price as consideration (0 or
+# blank = none), linked to 51730-<Parcel>: the va.petersburg_city.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://services6.arcgis.com/7nIw60gynaQXpDji/arcgis/rest/services/Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2
+where: "Parcel IS NOT NULL AND Parcel <> '' AND Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, Parcel, Sale_Date, Sale_Price, Document, Sale_Type]
+date_field: Sale_Date
+single_partition: true
+uid: [Parcel, Sale_Date]
+doc_type: DEED
+doc_type_raw: {field: Sale_Type}
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel, county_fips: "51730"}   # = va.petersburg_city.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1f80d6edbbbf4125964ff7924359c637
+  summary: "City of Petersburg (VA) GIS ArcGIS Online organization, item 'Recent Public Hearing Items Map_WFL2' (its Parcels layer is the whole city), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "73-001-62",
+   "CoOwner": "TESTOWNER 7F092B",
+   "MailingAddress": "2206 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "ANDOVER",
+   "MailingState": "MA",
+   "MailingZip": "01810",
+   "OBJECTID1": 1,
+   "Owner": "TESTOWNER 9FB942",
+   "StreetName": "TESTOWNER 0116E8",
+   "StreetNum": "TESTOWNER 32D709"
+  },
+  {
+   "CamaFullNumber": "143-005",
+   "CoOwner": null,
+   "MailingAddress": "7976 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WINCHESTER",
+   "MailingState": "MA",
+   "MailingZip": "01890",
+   "OBJECTID1": 2,
+   "Owner": "TESTOWNER AEBB75",
+   "StreetName": "TESTOWNER FBAB84",
+   "StreetNum": "TESTOWNER 4CD2D6"
+  },
+  {
+   "CamaFullNumber": "128-136",
+   "CoOwner": "TESTOWNER F8EFD5",
+   "MailingAddress": "517 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "NASHUA",
+   "MailingState": "NH",
+   "MailingZip": "03064",
+   "OBJECTID1": 3,
+   "Owner": "TESTOWNER 338BCF",
+   "StreetName": "TESTOWNER D3ABE5",
+   "StreetNum": "TESTOWNER BA98A3"
+  },
+  {
+   "CamaFullNumber": "39-014-A-2",
+   "CoOwner": null,
+   "MailingAddress": "7850 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 4,
+   "Owner": "TESTOWNER C1742E",
+   "StreetName": "TESTOWNER B91F1A",
+   "StreetNum": "TESTOWNER 283F9B"
+  },
+  {
+   "CamaFullNumber": "54-005-3",
+   "CoOwner": "TESTOWNER E43043",
+   "MailingAddress": "1773 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 5,
+   "Owner": "TESTOWNER AE990D",
+   "StreetName": "TESTOWNER 8C7001",
+   "StreetNum": "TESTOWNER 0E7A7A"
+  },
+  {
+   "CamaFullNumber": "5-006-2",
+   "CoOwner": "TESTOWNER EE18B2",
+   "MailingAddress": "4491 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 6,
+   "Owner": "TESTOWNER 2EE638",
+   "StreetName": "TESTOWNER 98571E",
+   "StreetNum": "TESTOWNER E2B48C"
+  },
+  {
+   "CamaFullNumber": "47-007-A",
+   "CoOwner": "TESTOWNER EED497",
+   "MailingAddress": "8384 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "OGUNQUIT",
+   "MailingState": "ME",
+   "MailingZip": "03907",
+   "OBJECTID1": 7,
+   "Owner": "TESTOWNER 5997D0",
+   "StreetName": "TESTOWNER B7B538",
+   "StreetNum": "TESTOWNER F4CD73"
+  },
+  {
+   "CamaFullNumber": "66-028-8",
+   "CoOwner": null,
+   "MailingAddress": "2826 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 8,
+   "Owner": "TESTOWNER 597DF2",
+   "StreetName": "TESTOWNER B7D1AC",
+   "StreetNum": "TESTOWNER B6311D"
+  },
+  {
+   "CamaFullNumber": "23-002",
+   "CoOwner": null,
+   "MailingAddress": "9000 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WALTHAM",
+   "MailingState": "MA",
+   "MailingZip": "02451",
+   "OBJECTID1": 9,
+   "Owner": "TESTOWNER 6038DD",
+   "StreetName": "TESTOWNER 335B85",
+   "StreetNum": "TESTOWNER 56AC28"
+  },
+  {
+   "CamaFullNumber": "49-031-3-A",
+   "CoOwner": "TESTOWNER 4D8271",
+   "MailingAddress": "3409 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 10,
+   "Owner": "TESTOWNER DF4D1B",
+   "StreetName": "TESTOWNER 4E102D",
+   "StreetNum": "TESTOWNER 363737"
+  },
+  {
+   "CamaFullNumber": "51-005-A-1",
+   "CoOwner": null,
+   "MailingAddress": "821 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "SCARBOROUGH",
+   "MailingState": "ME",
+   "MailingZip": "04074",
+   "OBJECTID1": 11,
+   "Owner": "TESTOWNER 67FE2E",
+   "StreetName": "TESTOWNER 33F1BB",
+   "StreetNum": "TESTOWNER 3C1633"
+  },
+  {
+   "CamaFullNumber": "119-061",
+   "CoOwner": "TESTOWNER D17E02",
+   "MailingAddress": "7931 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "GRANGER",
+   "MailingState": "IN",
+   "MailingZip": "46530",
+   "OBJECTID1": 12,
+   "Owner": "TESTOWNER 18983C",
+   "StreetName": "TESTOWNER 96BE75",
+   "StreetNum": "TESTOWNER 617F7E"
+  },
+  {
+   "CamaFullNumber": "107-020-A",
+   "CoOwner": "TESTOWNER C0C383",
+   "MailingAddress": "5824 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "MOODY",
+   "MailingState": "ME",
+   "MailingZip": "04054",
+   "OBJECTID1": 13,
+   "Owner": "TESTOWNER 9CC73E",
+   "StreetName": "TESTOWNER 95EDBE",
+   "StreetNum": "TESTOWNER A062B6"
+  },
+  {
+   "CamaFullNumber": "63-003-A",
+   "CoOwner": "TESTOWNER 4C0289",
+   "MailingAddress": "4067 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 14,
+   "Owner": "TESTOWNER 1965E4",
+   "StreetName": "TESTOWNER 478DFA",
+   "StreetNum": "TESTOWNER 195E9D"
+  },
+  {
+   "CamaFullNumber": "119-049",
+   "CoOwner": null,
+   "MailingAddress": "7574 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 15,
+   "Owner": "TESTOWNER DE388B",
+   "StreetName": "TESTOWNER 96BE75",
+   "StreetNum": "TESTOWNER BD2767"
+  },
+  {
+   "CamaFullNumber": "109-011",
+   "CoOwner": null,
+   "MailingAddress": "169 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "BOUCHERVILLE",
+   "MailingState": "QC",
+   "MailingZip": "J4B 0B1",
+   "OBJECTID1": 16,
+   "Owner": "TESTOWNER E9EFC5 LP",
+   "StreetName": "TESTOWNER 157F54",
+   "StreetNum": "TESTOWNER 1A3C4B"
+  },
+  {
+   "CamaFullNumber": "49-031-1",
+   "CoOwner": null,
+   "MailingAddress": "1075 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 17,
+   "Owner": "TESTOWNER 670C1D",
+   "StreetName": "TESTOWNER 141FD0",
+   "StreetNum": "TESTOWNER 015D27"
+  },
+  {
+   "CamaFullNumber": "17-012-7",
+   "CoOwner": "TESTOWNER BB72DE",
+   "MailingAddress": "2996 TEST ST",
+   "MailingAddress2": "5449 TEST ST",
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 18,
+   "Owner": "TESTOWNER 82011A",
+   "StreetName": "TESTOWNER 08D699",
+   "StreetNum": "TESTOWNER FC6A0A"
+  },
+  {
+   "CamaFullNumber": "144-004-34T",
+   "CoOwner": null,
+   "MailingAddress": "1332 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PETERBOROUGH ",
+   "MailingState": "NH",
+   "MailingZip": "03458-2132",
+   "OBJECTID1": 19,
+   "Owner": "TESTOWNER 8A9325",
+   "StreetName": "TESTOWNER FBAB84",
+   "StreetNum": "TESTOWNER 88C12C"
+  },
+  {
+   "CamaFullNumber": "37-008-10",
+   "CoOwner": "TESTOWNER 389484",
+   "MailingAddress": "3847 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 20,
+   "Owner": "TESTOWNER 3BB0CA",
+   "StreetName": "TESTOWNER 7BACCB",
+   "StreetNum": "TESTOWNER 601CD8"
+  },
+  {
+   "CamaFullNumber": "117-058-118-5-EVE",
+   "CoOwner": "TESTOWNER 778717",
+   "MailingAddress": "8111 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "FT MYERS",
+   "MailingState": "FL",
+   "MailingZip": "33906",
+   "OBJECTID1": 21,
+   "Owner": "TESTOWNER B0A0E3",
+   "StreetName": "TESTOWNER FBAB84",
+   "StreetNum": "TESTOWNER ABE088"
+  },
+  {
+   "CamaFullNumber": "28-001-13",
+   "CoOwner": "TESTOWNER 1C522E",
+   "MailingAddress": "700 TEST ST",
+   "MailingAddress2": "",
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 22,
+   "Owner": "TESTOWNER 6AD83C",
+   "StreetName": "TESTOWNER CAA8D0",
+   "StreetNum": "TESTOWNER 3FB42E"
+  },
+  {
+   "CamaFullNumber": "70-017",
+   "CoOwner": "TESTOWNER B7536C",
+   "MailingAddress": "644 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 23,
+   "Owner": "TESTOWNER D4E18C",
+   "StreetName": "TESTOWNER 3415DD",
+   "StreetNum": "TESTOWNER 4B047C"
+  },
+  {
+   "CamaFullNumber": "112-129",
+   "CoOwner": "TESTOWNER 4A0802",
+   "MailingAddress": "8196 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "PETERBOROUGH",
+   "MailingState": "NH",
+   "MailingZip": "03458",
+   "OBJECTID1": 24,
+   "Owner": "TESTOWNER 5EC017",
+   "StreetName": "TESTOWNER AD012D",
+   "StreetNum": "TESTOWNER FD700F"
+  },
+  {
+   "CamaFullNumber": "37-008-38",
+   "CoOwner": null,
+   "MailingAddress": "1136 TEST ST",
+   "MailingAddress2": null,
+   "MailingCity": "WELLS",
+   "MailingState": "ME",
+   "MailingZip": "04090",
+   "OBJECTID1": 25,
+   "Owner": "TESTOWNER 723EB9",
+   "StreetName": "TESTOWNER 7BACCB",
+   "StreetNum": "TESTOWNER 77A133"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/fO1I6OKhe1SEU2Qn/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "point": [
+    -70.5653634,
+    43.3466652
+   ]
+  },
+  {
+   "point": [
+    -70.570331,
+    43.3340939
+   ]
+  },
+  {
+   "point": [
+    -70.5630982,
+    43.3113269
+   ]
+  },
+  {
+   "point": [
+    -70.6743513,
+    43.327995
+   ]
+  },
+  {
+   "point": [
+    -70.649279,
+    43.3475748
+   ]
+  },
+  {
+   "point": [
+    -70.6542779,
+    43.2710008
+   ]
+  },
+  {
+   "point": [
+    -70.6668415,
+    43.3410914
+   ]
+  },
+  {
+   "point": [
+    -70.6736882,
+    43.3765585
+   ]
+  },
+  {
+   "point": [
+    -70.6796333,
+    43.3089124
+   ]
+  },
+  {
+   "point": [
+    -70.6166507,
+    43.3228562
+   ]
+  },
+  {
+   "point": [
+    -70.5925073,
+    43.3266955
+   ]
+  },
+  {
+   "point": [
+    -70.5688925,
+    43.2973491
+   ]
+  },
+  {
+   "point": [
+    -70.6009757,
+    43.2779909
+   ]
+  },
+  {
+   "point": [
+    -70.6209759,
+    43.3557834
+   ]
+  },
+  {
+   "point": [
+    -70.569468,
+    43.2983757
+   ]
+  },
+  {
+   "point": [
+    -70.5817828,
+    43.2788596
+   ]
+  },
+  {
+   "point": [
+    -70.6180914,
+    43.3244721
+   ]
+  },
+  {
+   "point": [
+    -70.6426107,
+    43.2917188
+   ]
+  },
+  {
+   "point": [
+    -70.5664267,
+    43.336246
+   ]
+  },
+  {
+   "point": [
+    -70.6937426,
+    43.3360625
+   ]
+  },
+  {
+   "point": [
+    -70.5871414,
+    43.2945507
+   ]
+  },
+  {
+   "point": [
+    -70.7232882,
+    43.3347464
+   ]
+  },
+  {
+   "point": [
+    -70.6093485,
+    43.3550833
+   ]
+  },
+  {
+   "point": [
+    -70.5715602,
+    43.284748
+   ]
+  },
+  {
+   "point": [
+    -70.6942064,
+    43.3378201
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND Owner > ' ') AND (1=1)"
+}

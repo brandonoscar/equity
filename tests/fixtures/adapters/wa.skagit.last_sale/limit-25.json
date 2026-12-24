@@ -1,0 +1,181 @@
+{
+ "layer": "https://gis.skagitcountywa.gov/arcgis/rest/services/OpenData/AssessorDataParcels/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 2,
+   "PARCELID": "P122779",
+   "SaleDate": 1300807674000,
+   "SaleDeedType": null,
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 5,
+   "PARCELID": "P122784",
+   "SaleDate": 1300808478000,
+   "SaleDeedType": null,
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 6,
+   "PARCELID": "P15230",
+   "SaleDate": 278751600000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 7,
+   "PARCELID": "P15229",
+   "SaleDate": 278751600000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 8,
+   "PARCELID": "P15230",
+   "SaleDate": 278751600000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 9,
+   "PARCELID": "P15230",
+   "SaleDate": 278751600000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 10,
+   "PARCELID": "P15290",
+   "SaleDate": 1577779200000,
+   "SaleDeedType": "QUIT CLAIM DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 11,
+   "PARCELID": "P15322",
+   "SaleDate": 1757055600000,
+   "SaleDeedType": "T",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 12,
+   "PARCELID": "P109026",
+   "SaleDate": 1757055600000,
+   "SaleDeedType": "T",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 13,
+   "PARCELID": "P15316",
+   "SaleDate": 1167120000000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "230000"
+  },
+  {
+   "OBJECTID": 15,
+   "PARCELID": "P15328",
+   "SaleDate": 1167120000000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "230000"
+  },
+  {
+   "OBJECTID": 16,
+   "PARCELID": "P15325",
+   "SaleDate": 1167120000000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "230000"
+  },
+  {
+   "OBJECTID": 17,
+   "PARCELID": "P15315",
+   "SaleDate": 1577779200000,
+   "SaleDeedType": "QUIT CLAIM DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 18,
+   "PARCELID": "P15314",
+   "SaleDate": 1577779200000,
+   "SaleDeedType": "QUIT CLAIM DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 19,
+   "PARCELID": "P15313",
+   "SaleDate": 1577779200000,
+   "SaleDeedType": "QUIT CLAIM DEED",
+   "SalePrice": "0"
+  },
+  {
+   "OBJECTID": 21,
+   "PARCELID": "P15302",
+   "SaleDate": 1557212400000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "1537610"
+  },
+  {
+   "OBJECTID": 22,
+   "PARCELID": "P15302",
+   "SaleDate": 1557212400000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "1537610"
+  },
+  {
+   "OBJECTID": 23,
+   "PARCELID": "P15300",
+   "SaleDate": 1557212400000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "1537610"
+  },
+  {
+   "OBJECTID": 24,
+   "PARCELID": "P15300",
+   "SaleDate": 1557212400000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "1537610"
+  },
+  {
+   "OBJECTID": 26,
+   "PARCELID": "P15299",
+   "SaleDate": 1557212400000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "1311000"
+  },
+  {
+   "OBJECTID": 27,
+   "PARCELID": "P15297",
+   "SaleDate": 1557212400000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "1311000"
+  },
+  {
+   "OBJECTID": 28,
+   "PARCELID": "P15295",
+   "SaleDate": 1598338800000,
+   "SaleDeedType": "SPECIAL WARRANTY DEED",
+   "SalePrice": "850000"
+  },
+  {
+   "OBJECTID": 29,
+   "PARCELID": "P15296",
+   "SaleDate": 1557212400000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "1311000"
+  },
+  {
+   "OBJECTID": 32,
+   "PARCELID": "P15327",
+   "SaleDate": 1600758000000,
+   "SaleDeedType": "R",
+   "SalePrice": "275000"
+  },
+  {
+   "OBJECTID": 33,
+   "PARCELID": "P15307",
+   "SaleDate": 1469039004000,
+   "SaleDeedType": "WARRANTY DEED",
+   "SalePrice": "435000"
+  }
+ ],
+ "where": "(SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

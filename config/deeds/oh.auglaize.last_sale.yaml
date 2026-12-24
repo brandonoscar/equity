@@ -1,0 +1,26 @@
+source_id: oh.auglaize.last_sale
+state: OH
+county_fips: "39011"
+# Auglaize County OH parcel layer (the layer oh.auglaize.parcels reads; 29,035 rows, 28,877 with
+# Transfer_Date on 2026-12-23): each parcel's latest sale as the layer carries it. VOL / PAGE are
+# the deed volume and page. No price is published. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, linked to 39011-<PARID>: the
+# oh.auglaize.parcels key.
+api: arcgis
+layer_url: https://gis.auglaizecounty.org/arcgis/rest/services/BasemapServices/Parcels_and_Addresses_2019/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARID, Transfer_Date, VOL, PAGE]
+date_field: Transfer_Date
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARID, Transfer_Date]
+doc_type: DEED
+doc_type_raw: Auglaize County OH assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARID, county_fips: "39011"}   # = oh.auglaize.parcels parcel_id
+terms:
+  url: https://gis.auglaizecounty.org/arcgis/rest/services/BasemapServices/Parcels_and_Addresses_2019/MapServer
+  summary: "Auglaize County (OH) public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). gis.auglaizecounty.org/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

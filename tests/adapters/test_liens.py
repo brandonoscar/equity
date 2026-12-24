@@ -14,6 +14,7 @@ from typing import Any
 import pytest
 import yaml
 
+from equity.adapters import liens
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.liens import (
@@ -845,6 +846,39 @@ def test_pin_rewrites_in_turn(tmp_path: Path) -> None:
     ]  # fmt: skip
 
 
+def test_broken_words_and_numbers_are_rejoined(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Newspaper columns: 'WIL-' over 'LIAMS' is one word, '432-' over '174' keeps its hyphen."""
+    lines = ["#TESTOWNER WIL-", "LIAMS 432- ", "174/2025 1 - ", "TOTAL $5.00"]
+    monkeypatch.setattr(liens, "_block_lines", lambda *a: [
+        [liens.Text(0.0, -float(i), ln, 0)] for i, ln in enumerate(lines)])  # fmt: skip
+    spec = {"start": "^#", "join_hyphens": True, "fields": {"all": "(.*)"}}
+    assert pdf_block_rows(b"", spec)[1] == ["#TESTOWNER WILLIAMS 432-174/2025 1 - TOTAL $5.00"]
+
+
+def test_a_stream_block_list_reads_in_drawing_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A hidden copy drawn 1.5 rows lower does not mix into the rows it lies under."""
+    row = [(0.0, "TESTOWNER ONE"), (200.0, "11-1"), (700.0, "$5.00"),
+           (0.0, "TESTOWNER TWO"), (200.0, "22-2"), (700.0, "$6.00")]  # fmt: skip
+    drawn = [liens.Text(x, 100.0 - 9 * (i // 3) - down, s, 0)
+             for down in (0.0, 9.4) for i, (x, s) in enumerate(row)]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: drawn)
+    spec = {"stream": True, "end": r"^\$", "fields": {
+        "who": {"region": "a", "pattern": "(.+)"}, "pin": {"region": "b", "pattern": "(.+)"}},
+        "regions": {"a": [0, 100], "b": [200, 300]}}  # fmt: skip
+    want = [["TESTOWNER ONE", "11-1"], ["TESTOWNER TWO", "22-2"]]
+    assert pdf_block_rows(b"", spec)[1:] == want * 2
+
+
+def test_a_list_of_rewrites_pads_a_parcel_id(tmp_path: Path) -> None:
+    """Grafton MA prints '81-0-105' for the state layer's '081.0-0000-0105.0'."""
+    cfg = load_lien_config(Path("config/liens/ma.grafton.tax_takings.yaml"))
+    adapter = lien_adapter_for(cfg)(_client({}))
+    uids = [adapter._parcel({"parcel_id": p})[0]
+            for p in ("81-0-105", "12-2101-22A", "133-4649-2")]  # fmt: skip
+    assert uids == ["25027-110-081.0-0000-0105.0", "25027-110-012.0-2101-0022.A",
+                    "25027-110-133.0-4649-0002.0"]  # fmt: skip
+
+
 def test_links_resolve_against_the_page_base_href(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://c.test/p/d/index.php", portal=None,
                dataset=None, county_fips="13067", state="GA", released_on=None,
@@ -1439,6 +1473,11 @@ def test_epoch_milliseconds_before_1970_are_read() -> None:
     assert _date(-2208988800000) == date(1900, 1, 1)
     assert _date(-631152000000) == date(1950, 1, 1)
     assert _date(1700000000000) == date(2023, 11, 14)
+    assert _date(46587600000) == date(1971, 6, 24)  # 1966 to 1973 has fewer digits
+    assert _date(-46587600000) == date(1968, 7, 10)
+    assert _date(5288400000) == date(1970, 3, 3)
+    assert _date(1700000000) is None  # epoch seconds
+    assert _date(20240131) is None  # yyyymmdd is read by date_format
     assert _date(-5) is None  # a small number is neither a year nor epoch milliseconds
 
 
@@ -1937,6 +1976,27 @@ def test_also_datasets_rows_join_the_fetch_renamed(tmp_path: Path) -> None:
         inst["100-4"]["instrument_uid"], inst["100"]["instrument_uid"], "modifies")  # fmt: skip
 
 
+def test_an_excluded_dataset_drops_the_rows_it_still_lists(tmp_path: Path) -> None:
+    """Norfolk: past years' sales files, less the sales the current file (its own source) lists."""
+    same = {"ticket": "ticket", "docketed": "docketed"}
+    also = [{"dataset": "wxyz-9999", "rename": same},
+            {"dataset": "curr-0001", "rename": same, "exclude": True}]  # fmt: skip
+    cfg = _cfg(tmp_path, parties=[], parcel=None, county_fips="51710", released_on=None,
+               amount=None, uid=["ticket", "docketed"], single_partition=True,
+               also_datasets=also)  # fmt: skip
+
+    def rows(*pairs: tuple[str, str]) -> bytes:
+        return json.dumps([{"ticket": t, "docketed": d} for t, d in pairs]).encode()
+
+    a = lien_adapter_for(load_lien_config(cfg))(_client({
+        "/resource/abcd-1234": rows(("1", "2015-01-01"), ("2", "2016-01-01")),
+        "/resource/wxyz-9999": rows(("1", "2018-01-01"), ("2", "2016-01-01")),
+        "/resource/curr-0001": rows(("1", "2020-01-01"), ("2", "2016-01-01"))}))  # fmt: skip
+    fetched = a.fetch(FetchRequest({"file": "all"}))
+    kept = [(r["ticket"], r["docketed"]) for r in json.loads(fetched.content)["rows"]]
+    assert kept == [("1", "2015-01-01"), ("1", "2018-01-01")]
+
+
 def _land_use_cfg(tmp_path: Path, **over: Any) -> Path:
     """A land-use case list keyed by an appraisal district's map id (Austin's shape): the id
     is looked up in the county's parcel layer for the roll's property id."""
@@ -2194,3 +2254,29 @@ def test_a_workbook_keeps_only_the_selected_columns() -> None:
     cls = next(c for c in all_deed_adapters() if c.source_id == "oh.ottawa.auditor_transfers")
     for row in json.loads((raw / "limit-25.json").read_text())["rows"]:
         assert set(row) <= set(cls.config["select"])
+
+
+def test_mailing_address_lines_shift_down_under_a_care_of_line(tmp_path: Path) -> None:
+    from equity.adapters.liens import mail_lines
+
+    assert mail_lines(["1 MAIN ST", "SUSANVILLE CA 96130", "", None]) == (
+        "1 MAIN ST",
+        "SUSANVILLE CA 96130",
+    )
+    assert mail_lines(["C/O TESTOWNER", "2 OAK AVE", "RENO NV 89501-1234", ""]) == (
+        "2 OAK AVE",
+        "RENO NV 89501-1234",
+    )
+    assert mail_lines(["C/O TESTOWNER", "RENO NV 89501"]) == (None, "RENO NV 89501")
+    assert mail_lines(["RENO NV 89501"]) == (None, "RENO NV 89501")
+    assert mail_lines(["", None]) == (None, None)
+
+
+def test_an_unindented_line_continues_the_name_above(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A report that starts each name with a space prints a long name's overrun without one."""
+    names = [" TESTOWNER REVOCABLE LIVING ", "TRUST ", " TESTOWNER TWO  "]
+    drawn = [liens.Text(0.0, 100.0 - 10 * i, s, 0) for i, s in enumerate(["2026000001 ", *names])]
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: drawn)
+    spec = {"start": "^[0-9]{10}", "line_sep": "~", "join_unindented": True,
+            "fields": {"who": "^[0-9]{10}~(.+)"}}  # fmt: skip
+    assert pdf_block_rows(b"", spec)[1:] == [["TESTOWNER REVOCABLE LIVING TRUST~TESTOWNER TWO"]]

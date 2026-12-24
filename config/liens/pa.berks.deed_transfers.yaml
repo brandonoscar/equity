@@ -1,0 +1,67 @@
+source_id: pa.berks.deed_transfers
+state: PA
+county_fips: "42011"   # Berks County (Reading)
+# Berks County PA Recorder of Deeds "Real Estate Transactions": every deed recorded in a week,
+# one PDF per week, each printing its own count ("TOTAL NUMBER OF DEEDS"). Read: instrument
+# number and type, recording date, grantors, grantees, parcel ids, property street, consideration,
+# municipality and the transfer tax exemption reason ("None" when it claims none), stored as the
+# sale_validity fact. The second dollar figure (its column heading is the fair market value) is
+# not stored. A long name runs onto the next line; new names start with a space
+# (join_unindented). A deed of several parcels links to each; 'PART' after an id (part of the
+# parcel was conveyed) is not stored, and a deed that prints no parcel id links to none. Only deeds: no mortgages, liens
+# or satisfactions. The page keeps the latest four weeks, so it is polled weekly in append mode.
+# The instrument number, recording date, parties and price are the recorder's; pa.berks.last_sale
+# has only the latest sale of each parcel, with no seller.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.berkspa.gov/departments/recorder-of-deeds
+link_from:
+  page: https://www.berkspa.gov/departments/recorder-of-deeds
+  pattern: '/getmedia/[^/]+/([0-9]{2}-[0-9]{2}-[0-9]{4}-to-[0-9]{1,2}-[0-9]{1,2}[-.][0-9]{4})[^/]*\.pdf$'
+  all: true
+header: Instrument
+pdf_blocks:
+  start: '^\s*[0-9]{10}\s'
+  drop: '^\s*(Date Range:|Real Estate Transactions Report|Instrument #|Instrument Type|TOTAL NUMBER OF DEEDS|Berks County Recorder of Deeds|County of Berks, PA)'
+  line_sep: '~'
+  join_unindented: true
+  regions:
+    left: [15, 110]
+    date: [110, 190]
+    grantor: [190, 368]
+    grantee: [368, 555]
+    parcel: [555, 735]
+    price: [735, 836]
+    town: [836, 915]
+  fields:
+    instrument: {region: left, pattern: '^([0-9]{10})'}
+    kind: {region: left, pattern: '^[0-9]{10}[ ~]*(.+?)[ ~]*(?:Exempt Reason:.*)?$'}
+    exempt_reason: {region: left, pattern: 'Exempt Reason:[ ~]*(.+)$'}
+    recorded: {region: date, pattern: '([0-9]{2}/[0-9]{2}/[0-9]{4})'}
+    grantors: {region: grantor, pattern: '^[ ~]*(.+)$'}
+    grantees: {region: grantee, pattern: '^[ ~]*(.+)$'}
+    parcels: {region: parcel, pattern: '^[ ~]*([0-9]{8}[0-9A-Z]{5,9}(?:[ ~]+(?:PART|[0-9]{8}[0-9A-Z]{5,9}))*)'}
+    street: {region: parcel, pattern: '^[ ~]*[0-9]{8}[0-9A-Z]{5,9}(?:[ ~]+(?:PART|[0-9]{8}[0-9A-Z]{5,9}))*[ ~]+(.+)$'}
+    price: {region: price, pattern: '\$([0-9,]+\.[0-9]{2})'}
+    municipality: {region: town, pattern: '^[ ~]*(.+)$'}
+  require: [instrument, recorded, kind]
+text_dates: [recorded]
+append_polls: true
+date_field: recorded
+uid: instrument
+doc_type: DEED
+doc_type_raw: {field: kind}
+consideration: price
+facts: {sale_validity: {field: exempt_reason, omit: [None]}}
+property_address: {line1: street, address_row: false}   # several streets on one deed: text only
+extra_pii: [street]
+parties:
+  - {role: grantor, name: grantors, split: "~"}
+  - {role: grantee, name: grantees, split: "~"}
+parcel: {kind: pin, field: parcels, split: " ", county_fips: "42011", match: '[0-9]{8}[0-9A-Z]{5,9}'}
+terms:
+  url: https://www.berkspa.gov/departments/recorder-of-deeds
+  summary: "Berks County PA Recorder of Deeds weekly 'Real Estate Transactions', free text PDFs on the office's page; no login, CAPTCHA or fee, no terms on reuse or automated access on the page; its Consumer Notice calls recorded deed information 'a permanent public record' that private companies are free to resell (read 2026-12-23). www.berkspa.gov/robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

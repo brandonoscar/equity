@@ -1,0 +1,26 @@
+source_id: al.macon.last_sale
+state: AL
+county_fips: "01087"
+# Macon County AL parcel layer (the layer al.macon.parcels reads; 18,517 rows, 15,679 with
+# DEED_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. DEED_BOOK /
+# DEED_PAGE are the deed book and page. No price is published. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, linked to 01087-<PARCEL_ID>: the
+# al.macon.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services7.arcgis.com/THz1mnjmEtkl0fFw/arcgis/rest/services/MaconAL_Service/FeatureServer/13
+where: "OWNERNAME IS NOT NULL AND PARCEL_ID IS NOT NULL AND DEED_DATE >= DATE '1901-01-01' AND DEED_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, DEED_DATE, DEED_BOOK, DEED_PAGE]
+date_field: DEED_DATE
+single_partition: true
+uid: [PARCEL_ID, DEED_DATE]
+doc_type: DEED
+doc_type_raw: Macon County AL assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "01087"}   # = al.macon.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d7b5a7d30b0a4b3086a3064f6bf24da7
+  summary: "Macon County (AL) ArcGIS Online organization (owner MaconAL; its items are the 'Macon County, AL Parcel Viewer' and this service), item 'MaconAL_Service', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

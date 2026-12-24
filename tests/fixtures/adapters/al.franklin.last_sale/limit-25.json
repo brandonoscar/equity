@@ -1,0 +1,181 @@
+{
+ "layer": "https://web6.kcsgis.com/kcsgis/rest/services/Franklin/Franklin_Public_ISV/MapServer/105",
+ "rows": [
+  {
+   "DeedBook": "CV87",
+   "DeedPage": "50",
+   "DeedRecorded": 568965600000,
+   "OBJECTID": 1,
+   "PARCELID": "14010200000170000"
+  },
+  {
+   "DeedBook": "235",
+   "DeedPage": "434",
+   "DeedRecorded": 593416800000,
+   "OBJECTID": 2,
+   "PARCELID": "14092900000110000"
+  },
+  {
+   "DeedBook": "233",
+   "DeedPage": "585",
+   "DeedRecorded": 575100000000,
+   "OBJECTID": 3,
+   "PARCELID": "14093000000050000"
+  },
+  {
+   "DeedBook": "200",
+   "DeedPage": "276",
+   "DeedRecorded": 272527200000,
+   "OBJECTID": 4,
+   "PARCELID": "05061400000010000"
+  },
+  {
+   "DeedBook": "377",
+   "DeedPage": "786",
+   "DeedRecorded": 1518069600000,
+   "OBJECTID": 6,
+   "PARCELID": "02082800000040020"
+  },
+  {
+   "DeedBook": "235",
+   "DeedPage": "177",
+   "DeedRecorded": 590997600000,
+   "OBJECTID": 7,
+   "PARCELID": "03072540000130010"
+  },
+  {
+   "DeedBook": "352",
+   "DeedPage": "302",
+   "DeedRecorded": 1384063200000,
+   "OBJECTID": 8,
+   "PARCELID": "15052200000010020"
+  },
+  {
+   "DeedBook": "UNRE",
+   "DeedPage": "CORD",
+   "DeedRecorded": 504856800000,
+   "OBJECTID": 9,
+   "PARCELID": "02093030000660010"
+  },
+  {
+   "DeedBook": "368",
+   "DeedPage": "119",
+   "DeedRecorded": 1465884000000,
+   "OBJECTID": 10,
+   "PARCELID": "07042030000590000"
+  },
+  {
+   "DeedBook": "187",
+   "DeedPage": "950",
+   "DeedRecorded": 637999200000,
+   "OBJECTID": 11,
+   "PARCELID": "02093020001290000"
+  },
+  {
+   "DeedBook": "236",
+   "DeedPage": "496",
+   "DeedRecorded": 605512800000,
+   "OBJECTID": 12,
+   "PARCELID": "02041840000310090"
+  },
+  {
+   "DeedBook": "240",
+   "DeedPage": "6",
+   "DeedRecorded": 640591200000,
+   "OBJECTID": 13,
+   "PARCELID": "08041700000090010"
+  },
+  {
+   "DeedBook": "237",
+   "DeedPage": "413",
+   "DeedRecorded": 613029600000,
+   "OBJECTID": 14,
+   "PARCELID": "11051500000020000"
+  },
+  {
+   "DeedBook": "237",
+   "DeedPage": "111",
+   "DeedRecorded": 610783200000,
+   "OBJECTID": 15,
+   "PARCELID": "02011200000070010"
+  },
+  {
+   "DeedBook": "240",
+   "DeedPage": "544",
+   "DeedRecorded": 647157600000,
+   "OBJECTID": 16,
+   "PARCELID": "12092900000050000"
+  },
+  {
+   "DeedBook": "237",
+   "DeedPage": "373",
+   "DeedRecorded": 613893600000,
+   "OBJECTID": 18,
+   "PARCELID": "14042000000580000"
+  },
+  {
+   "DeedBook": "236",
+   "DeedPage": "668",
+   "DeedRecorded": 607413600000,
+   "OBJECTID": 19,
+   "PARCELID": "13041700000150010"
+  },
+  {
+   "DeedBook": "342",
+   "DeedPage": "300",
+   "DeedRecorded": 1357365600000,
+   "OBJECTID": 20,
+   "PARCELID": "07042020000330020"
+  },
+  {
+   "DeedBook": "403",
+   "DeedPage": "784",
+   "DeedRecorded": 1659592800000,
+   "OBJECTID": 21,
+   "PARCELID": "06061400000170000"
+  },
+  {
+   "DeedBook": "233",
+   "DeedPage": "578",
+   "DeedRecorded": 565077600000,
+   "OBJECTID": 22,
+   "PARCELID": "15010100000010010"
+  },
+  {
+   "DeedBook": "UNRE",
+   "DeedPage": "CORD",
+   "DeedRecorded": 599119200000,
+   "OBJECTID": 23,
+   "PARCELID": "18052100000020010"
+  },
+  {
+   "DeedBook": "238",
+   "DeedPage": "662",
+   "DeedRecorded": 628408800000,
+   "OBJECTID": 24,
+   "PARCELID": "02041940000420000"
+  },
+  {
+   "DeedBook": "234",
+   "DeedPage": "251",
+   "DeedRecorded": 583048800000,
+   "OBJECTID": 25,
+   "PARCELID": "03062440000110010"
+  },
+  {
+   "DeedBook": "239",
+   "DeedPage": "248",
+   "DeedRecorded": 634802400000,
+   "OBJECTID": 26,
+   "PARCELID": "07011200000240030"
+  },
+  {
+   "DeedBook": "243",
+   "DeedPage": "568",
+   "DeedRecorded": 678693600000,
+   "OBJECTID": 27,
+   "PARCELID": "13041800000030000"
+  }
+ ],
+ "where": "(DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP)"
+}

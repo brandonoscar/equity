@@ -1,0 +1,26 @@
+source_id: ga.effingham.last_sale
+state: GA
+county_fips: "13103"
+# Effingham County GA parcel layer (the layer ga.effingham.parcels reads; 34,373 rows, 33,417
+# with SalesDate on 2026-12-23): each parcel's latest sale as the layer carries it. DEEDPAGE is
+# the deed book and page. No price is published. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, linked to 13103-<PARCEL_NO>: the
+# ga.effingham.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Parcels2024/FeatureServer/0
+where: "SalesDate >= DATE '1901-01-01' AND SalesDate <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, PARCEL_NO, SalesDate, DEEDPAGE]
+date_field: SalesDate
+single_partition: true
+uid: [PARCEL_NO, SalesDate]
+doc_type: DEED
+doc_type_raw: Effingham County GA assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_NO, county_fips: "13103"}   # = ga.effingham.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=418183e9b970425f8dfce879e47e3878
+  summary: "Effingham County (GA) GIS ArcGIS Online organization (EffinghamCounty), item 'Parcels2024' (owner Effingham_GIS), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

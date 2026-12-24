@@ -1,0 +1,181 @@
+{
+ "layer": "https://al50portal.kcsgis.com/al50server/rest/services/Marshall_Public_ISV/MapServer/118",
+ "rows": [
+  {
+   "DeedBook": "7248",
+   "DeedPage": "375",
+   "DeedRecorded": 1791439200000,
+   "OBJECTID": 2,
+   "PARCELID": "0104200000001001"
+  },
+  {
+   "DeedBook": "5259",
+   "DeedPage": "0000108",
+   "DeedRecorded": 1367560800000,
+   "OBJECTID": 3,
+   "PARCELID": "0105210000001000"
+  },
+  {
+   "DeedBook": "7166",
+   "DeedPage": "513",
+   "DeedRecorded": 1757916000000,
+   "OBJECTID": 4,
+   "PARCELID": "0106230000006001"
+  },
+  {
+   "DeedBook": "2367",
+   "DeedPage": "0000067",
+   "DeedRecorded": 1010037600000,
+   "OBJECTID": 6,
+   "PARCELID": "0106230000008006"
+  },
+  {
+   "DeedBook": "3131",
+   "DeedPage": "0000103",
+   "DeedRecorded": 1115877600000,
+   "OBJECTID": 13,
+   "PARCELID": "0107250000014012"
+  },
+  {
+   "DeedBook": "2746",
+   "DeedPage": "0000005",
+   "DeedRecorded": 1059631200000,
+   "OBJECTID": 14,
+   "PARCELID": "0107250000014010"
+  },
+  {
+   "DeedBook": "6543",
+   "DeedPage": "61",
+   "DeedRecorded": 1617948000000,
+   "OBJECTID": 15,
+   "PARCELID": "0107260000025000"
+  },
+  {
+   "DeedBook": "5975",
+   "DeedPage": "0000053",
+   "DeedRecorded": 1518760800000,
+   "OBJECTID": 16,
+   "PARCELID": "0107350000034000"
+  },
+  {
+   "DeedBook": "6802",
+   "DeedPage": "103",
+   "DeedRecorded": 1654063200000,
+   "OBJECTID": 17,
+   "PARCELID": "0107350000048001"
+  },
+  {
+   "DeedBook": "7228",
+   "DeedPage": "274",
+   "DeedRecorded": 1783576800000,
+   "OBJECTID": 18,
+   "PARCELID": "0107350000062002"
+  },
+  {
+   "DeedBook": "3173",
+   "DeedPage": "0000180",
+   "DeedRecorded": 1122962400000,
+   "OBJECTID": 19,
+   "PARCELID": "0506240000002000"
+  },
+  {
+   "DeedBook": "6806",
+   "DeedPage": "1",
+   "DeedRecorded": 1654581600000,
+   "OBJECTID": 20,
+   "PARCELID": "0506240000004004"
+  },
+  {
+   "DeedBook": "3215",
+   "DeedPage": "0000248",
+   "DeedRecorded": 1127714400000,
+   "OBJECTID": 21,
+   "PARCELID": "0506240000010001"
+  },
+  {
+   "DeedBook": "6231",
+   "DeedPage": "275",
+   "DeedRecorded": 1570082400000,
+   "OBJECTID": 22,
+   "PARCELID": "0506240000025009"
+  },
+  {
+   "DeedBook": "5830",
+   "DeedPage": "0000322",
+   "DeedRecorded": 1489471200000,
+   "OBJECTID": 23,
+   "PARCELID": "0506240000038003"
+  },
+  {
+   "DeedBook": "7131",
+   "DeedPage": "849",
+   "DeedRecorded": 1743141600000,
+   "OBJECTID": 24,
+   "PARCELID": "0506240000040001"
+  },
+  {
+   "DeedBook": "6708",
+   "DeedPage": "150",
+   "DeedRecorded": 1640239200000,
+   "OBJECTID": 26,
+   "PARCELID": "0506240000052020"
+  },
+  {
+   "DeedBook": "7232",
+   "DeedPage": "165",
+   "DeedRecorded": 1785132000000,
+   "OBJECTID": 27,
+   "PARCELID": "0506240000052008"
+  },
+  {
+   "DeedBook": "7044",
+   "DeedPage": "285",
+   "DeedRecorded": 1700200800000,
+   "OBJECTID": 28,
+   "PARCELID": "0506240000052014"
+  },
+  {
+   "DeedBook": "7244",
+   "DeedPage": "747",
+   "DeedRecorded": 1789970400000,
+   "OBJECTID": 29,
+   "PARCELID": "0507250000009005"
+  },
+  {
+   "DeedBook": "7063",
+   "DeedPage": "548",
+   "DeedRecorded": 1711346400000,
+   "OBJECTID": 31,
+   "PARCELID": "0507250000019002"
+  },
+  {
+   "DeedBook": "6818",
+   "DeedPage": "309",
+   "DeedRecorded": 1656482400000,
+   "OBJECTID": 32,
+   "PARCELID": "0507250000023001"
+  },
+  {
+   "DeedBook": "7174",
+   "DeedPage": "406",
+   "DeedRecorded": 1761544800000,
+   "OBJECTID": 34,
+   "PARCELID": "0507260000002005"
+  },
+  {
+   "DeedBook": "7108",
+   "DeedPage": "422",
+   "DeedRecorded": 1731564000000,
+   "OBJECTID": 35,
+   "PARCELID": "0507350000010000"
+  },
+  {
+   "DeedBook": "6196",
+   "DeedPage": "120",
+   "DeedRecorded": 1563948000000,
+   "OBJECTID": 36,
+   "PARCELID": "0508280000007000"
+  }
+ ],
+ "where": "(DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP)"
+}

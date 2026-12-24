@@ -1,0 +1,181 @@
+{
+ "layer": "https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 3,
+   "account": "440010832",
+   "bookpage": "2932-0445",
+   "grantor": "TESTOWNER A43DDF",
+   "saledate": "05/24/2024"
+  },
+  {
+   "OBJECTID": 50,
+   "account": "440010213",
+   "bookpage": "2938-0466",
+   "grantor": "TESTOWNER DC3D35",
+   "saledate": "06/06/2024"
+  },
+  {
+   "OBJECTID": 65,
+   "account": "440013649",
+   "bookpage": "2934-0061",
+   "grantor": "TESTOWNER 637E67",
+   "saledate": "06/04/2024"
+  },
+  {
+   "OBJECTID": 79,
+   "account": "440011888",
+   "bookpage": "2919-0607",
+   "grantor": "TESTOWNER BCFE9C",
+   "saledate": "03/19/2024"
+  },
+  {
+   "OBJECTID": 108,
+   "account": "440001678",
+   "bookpage": "2962-0033",
+   "grantor": "TESTOWNER 5DADE7",
+   "saledate": "11/12/2024"
+  },
+  {
+   "OBJECTID": 115,
+   "account": "440013598",
+   "bookpage": "2945-0187",
+   "grantor": "TESTOWNER 778353",
+   "saledate": "07/19/2024"
+  },
+  {
+   "OBJECTID": 119,
+   "account": "440013602",
+   "bookpage": "2951-0184",
+   "grantor": "TESTOWNER 621472",
+   "saledate": "09/06/2024"
+  },
+  {
+   "OBJECTID": 130,
+   "account": "440013615",
+   "bookpage": "2953-0701",
+   "grantor": "TESTOWNER CD7508",
+   "saledate": "09/23/2024"
+  },
+  {
+   "OBJECTID": 142,
+   "account": "440013591",
+   "bookpage": "2925-0648",
+   "grantor": "TESTOWNER C0CA4F",
+   "saledate": "04/23/2024"
+  },
+  {
+   "OBJECTID": 143,
+   "account": "440013590",
+   "bookpage": "2923-0475",
+   "grantor": "TESTOWNER 7D6B61",
+   "saledate": "04/11/2024"
+  },
+  {
+   "OBJECTID": 167,
+   "account": "440000970",
+   "bookpage": "2955-0639",
+   "grantor": "TESTOWNER BF1976 LLC",
+   "saledate": "08/30/2024"
+  },
+  {
+   "OBJECTID": 188,
+   "account": "440015618",
+   "bookpage": "2940-0126",
+   "grantor": "TESTOWNER 47B8D0",
+   "saledate": "07/03/2024"
+  },
+  {
+   "OBJECTID": 192,
+   "account": "440007997",
+   "bookpage": "2955-0305",
+   "grantor": "TESTOWNER C09168",
+   "saledate": "09/30/2024"
+  },
+  {
+   "OBJECTID": 203,
+   "account": "440015608",
+   "bookpage": "2953-0882",
+   "grantor": "TESTOWNER 6DBC07",
+   "saledate": "09/27/2024"
+  },
+  {
+   "OBJECTID": 213,
+   "account": "440015605",
+   "bookpage": "2912-0414",
+   "grantor": "TESTOWNER 9AF026",
+   "saledate": "02/09/2024"
+  },
+  {
+   "OBJECTID": 260,
+   "account": "440014667",
+   "bookpage": "2950-0079",
+   "grantor": "TESTOWNER CB264A",
+   "saledate": "08/29/2024"
+  },
+  {
+   "OBJECTID": 264,
+   "account": "440014660",
+   "bookpage": "2939-0019",
+   "grantor": "TESTOWNER D3C218",
+   "saledate": "06/26/2024"
+  },
+  {
+   "OBJECTID": 266,
+   "account": "440001565",
+   "bookpage": "2939-0521",
+   "grantor": "TESTOWNER EA1D8D",
+   "saledate": "06/20/2024"
+  },
+  {
+   "OBJECTID": 278,
+   "account": "440025850",
+   "bookpage": "2928-0567",
+   "grantor": "TESTOWNER 126014",
+   "saledate": "04/18/2024"
+  },
+  {
+   "OBJECTID": 332,
+   "account": "440001578",
+   "bookpage": "2928-0387",
+   "grantor": "TESTOWNER 49729D",
+   "saledate": "03/22/2024"
+  },
+  {
+   "OBJECTID": 351,
+   "account": "440009064",
+   "bookpage": "2939-0654",
+   "grantor": "TESTOWNER E20DC1",
+   "saledate": "07/09/2024"
+  },
+  {
+   "OBJECTID": 404,
+   "account": "440016539",
+   "bookpage": "2943-0595",
+   "grantor": "TESTOWNER 1B5756",
+   "saledate": "07/31/2024"
+  },
+  {
+   "OBJECTID": 419,
+   "account": "440008724",
+   "bookpage": "2942-0198",
+   "grantor": "TESTOWNER D2B01B",
+   "saledate": "02/01/2024"
+  },
+  {
+   "OBJECTID": 420,
+   "account": "440016524",
+   "bookpage": "2966-0485",
+   "grantor": "TESTOWNER 282F31 LLC",
+   "saledate": "12/05/2024"
+  },
+  {
+   "OBJECTID": 453,
+   "account": "440010316",
+   "bookpage": "2944-0859",
+   "grantor": "TESTOWNER 8D0208",
+   "saledate": "08/09/2024"
+  }
+ ],
+ "where": "(saledate LIKE '%/2024 %' OR saledate LIKE '%/2024')"
+}

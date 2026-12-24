@@ -1,0 +1,27 @@
+source_id: in.allen.last_sale
+state: IN
+county_fips: "18003"
+# Allen County IN parcel layer (the layer in.allen.parcels reads; 166,726 rows, 161,488 with
+# TransferDate on 2026-12-23): each parcel's latest sale as the layer carries it. TransferDate is
+# the Auditor's date of the last transfer. No price is published. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, linked to
+# 18003-<UnformattedStateKey>: the in.allen.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://gis.acimap.us/ACServices/rest/services/AC_AUD_Parcels/Parcel_Owner/FeatureServer/1
+where: "TransferDate >= DATE '1901-01-01' AND TransferDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, UnformattedStateKey, TransferDate]
+date_field: TransferDate
+single_partition: true
+uid: [UnformattedStateKey, TransferDate]
+doc_type: DEED
+doc_type_raw: Allen County IN assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: UnformattedStateKey, county_fips: "18003"}   # = in.allen.parcels parcel_id
+terms:
+  url: https://gis.acimap.us/ACServices/rest/services/AC_AUD_Parcels/Parcel_Owner/FeatureServer
+  summary: "Allen County, Indiana Auditor's parcel owner table on the public ArcGIS Server gis.acimap.us (Allen County / City of Fort Wayne GIS), free, no login, token or fee. The service and layer carry no copyright, description, license or use-constraint text, and the portal item has no license text (read 2026-12-14). The county website (www.allencounty.in.gov) answered with a bot challenge (403), so no county-published use wording could be read; it was not worked around. Indiana APRA IC 5-14-3-3(f) limits disclosing or using lists of names and addresses from public records for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other Indiana county configs). gis.acimap.us/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
+use_restrictions: [no_commercial_name_address_lists, no_resale]

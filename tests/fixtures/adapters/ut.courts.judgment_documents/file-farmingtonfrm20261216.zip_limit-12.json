@@ -1,0 +1,354 @@
+{
+ "files": [
+  {
+   "day": "2026-12-16",
+   "file": "farmington/frm20261216.zip",
+   "papers": [
+    {
+     "case": "259705361",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER 687E64"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128448281",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 4C120F INC"
+      }
+     ]
+    },
+    {
+     "case": "269702817",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER F4405E"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128448383",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 4C120F INC"
+      }
+     ]
+    },
+    {
+     "case": "269702817",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER F4405E"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128448384",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 4C120F INC"
+      }
+     ]
+    },
+    {
+     "case": "269701071",
+     "defendants": [
+      {
+       "name": "TESTOWNER 7F3F51"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128450242",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER C26521 LLC"
+      }
+     ]
+    },
+    {
+     "adds_up": true,
+     "case": "269706175",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER 890666"
+      }
+     ],
+     "kind": "default",
+     "paper": "128455153",
+     "parts": [
+      [
+       "",
+       "396.00"
+      ],
+      [
+       "Interest",
+       "86.58"
+      ],
+      [
+       "Court Costs",
+       "130.00"
+      ],
+      [
+       "Other Costs of Collection",
+       "0.00"
+      ],
+      [
+       "Attorney\u2019s Fees",
+       "0.00"
+      ]
+     ],
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 15B044 LLC"
+      }
+     ],
+     "stamped": "2026-12-16",
+     "total": "612.58"
+    },
+    {
+     "adds_up": true,
+     "case": "269706414",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER 78FB15"
+      },
+      {
+       "name": "TESTOWNER AD28A6"
+      }
+     ],
+     "kind": "default",
+     "paper": "128464149",
+     "parts": [
+      [
+       "PRINCIPAL",
+       "3098.79"
+      ],
+      [
+       "COLLECTION FEE",
+       "0.00"
+      ],
+      [
+       "INTEREST",
+       "104.04"
+      ],
+      [
+       "ATTORNEY FEES Pursuant to Rule 73",
+       "475.00"
+      ],
+      [
+       "COURT FILING FEE",
+       "215.00"
+      ],
+      [
+       "PROCESS SERVICE COST",
+       "45.00"
+      ],
+      [
+       "OTHER COLLECTION COSTS",
+       "22.00"
+      ],
+      [
+       "LESS PAYMENTS",
+       "0.00"
+      ]
+     ],
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 67E799"
+      }
+     ],
+     "stamped": "2026-12-16",
+     "total": "3959.83"
+    },
+    {
+     "adds_up": true,
+     "case": "269706449",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER 021766"
+      },
+      {
+       "name": "TESTOWNER D4870E"
+      }
+     ],
+     "kind": "default",
+     "paper": "128464292",
+     "parts": [
+      [
+       "PRINCIPAL",
+       "974.71"
+      ],
+      [
+       "COLLECTION FEE",
+       "389.88"
+      ],
+      [
+       "INTEREST",
+       "144.64"
+      ],
+      [
+       "ATTORNEY FEES Pursuant to Rule 73",
+       "475.00"
+      ],
+      [
+       "COURT FILING FEE",
+       "105.00"
+      ],
+      [
+       "PROCESS SERVICE COST",
+       "45.00"
+      ],
+      [
+       "OTHER COLLECTION COSTS",
+       "22.00"
+      ],
+      [
+       "LESS PAYMENTS",
+       "0.00"
+      ]
+     ],
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 8055E4"
+      }
+     ],
+     "stamped": "2026-12-16",
+     "total": "2156.23"
+    },
+    {
+     "adds_up": true,
+     "case": "269706526",
+     "county": "49011",
+     "defendants": [
+      {
+       "address": {
+        "city": "SYRACUSE",
+        "line1": "TESTOWNER CD93D3",
+        "state": "UT",
+        "zip": "84075"
+       },
+       "name": "TESTOWNER A73BE0"
+      }
+     ],
+     "kind": "default",
+     "paper": "128464417",
+     "parts": [
+      [
+       "Principal",
+       "2673.53"
+      ],
+      [
+       "Accrued Interest",
+       "107.67"
+      ],
+      [
+       "Service Charge(s)",
+       "0.00"
+      ],
+      [
+       "Collection Cost(s)",
+       "0.00"
+      ],
+      [
+       "Damages",
+       "0.00"
+      ],
+      [
+       "Accrued costs to date of Judgment",
+       "265.00"
+      ],
+      [
+       "Attorney's Fees",
+       "0.00"
+      ]
+     ],
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 722D1D INC"
+      }
+     ],
+     "stamped": "2026-12-16",
+     "total": "3046.20"
+    },
+    {
+     "case": "259701085",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER CB979D"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128465348",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 77ECF8"
+      }
+     ]
+    },
+    {
+     "case": "259707291",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER 08C6D7"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128465442",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 77ECF8"
+      }
+     ]
+    },
+    {
+     "case": "269704719",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER FDC301"
+      },
+      {
+       "name": "TESTOWNER 71BC4D"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128465454",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 77ECF8"
+      }
+     ]
+    },
+    {
+     "case": "269701718",
+     "county": "49011",
+     "defendants": [
+      {
+       "name": "TESTOWNER 6597F5"
+      },
+      {
+       "name": "TESTOWNER D5364A"
+      }
+     ],
+     "kind": "satisfaction",
+     "paper": "128465458",
+     "plaintiffs": [
+      {
+       "name": "TESTOWNER 77ECF8"
+      }
+     ]
+    }
+   ],
+   "skipped": {
+    "no_text": 1
+   }
+  }
+ ]
+}

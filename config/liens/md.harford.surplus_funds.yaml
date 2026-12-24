@@ -1,0 +1,51 @@
+source_id: md.harford.surplus_funds
+state: MD
+county_fips: "24025"   # Harford County
+# Harford County (MD) Treasury 'Tax Sale Surplus' (PDF, one page, dated 12/1/26 when read): money
+# left over after a tax sale certificate holder foreclosed and paid the balance of the bid, held
+# for the owner at the time of the sale (MD Tax-Property 14-818): tax sale year, the date the
+# county received it, that owner, tax account, the owner's address and the surplus. Each row is
+# OTHER with the owner as role 'other' (a possible claimant, not a debtor). A new file each
+# update, linked from the county's tax sale page.
+api: pdf
+url: https://www.harfordcountymd.gov/DocumentCenter/View/39733
+link_from:
+  page: https://www.harfordcountymd.gov/3350/Tax-sale
+  pattern: '/DocumentCenter/View/[0-9]+/Tax-Sale-Surplus-[0-9]+'
+  pick: last   # earlier issues stay linked above it
+header: TAX SALE YEAR
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{4}\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}'
+  drop: 'TAX SALE YEAR|^\s*UPDATED'
+  run_sep: ' '
+  regions: {year: [40, 130], received: [130, 215], owner: [215, 390], account: [390, 428], mail: [428, 695], amount: [695, 800]}
+  fields:
+    tax_sale_year: {region: year, pattern: '([0-9]{4})'}
+    received_on: {region: received, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    owner_at_sale: {region: owner, pattern: '^\s*(\S.*?)\s*$'}
+    account_no: {region: account, pattern: '([0-9]{2}-[0-9]{6})'}
+    own_line1: {region: mail, pattern: '^\s*(\S.*?),\s*[^,]+,\s*(?:[A-Z]{2}\s+)?[0-9]{5}'}
+    own_city: {region: mail, pattern: ',\s*([^,]+?)\s*,\s*(?:[A-Z]{2}\s+)?[0-9]{5}(?:-[0-9]{4})?\s*$'}
+    own_state: {region: mail, pattern: '\b([A-Z]{2})\s+[0-9]{5}(?:-[0-9]{4})?\s*$'}
+    own_zip: {region: mail, pattern: '([0-9]{5}(?:-[0-9]{4})?)\s*$'}
+    surplus: {region: amount, pattern: '\$([0-9,]+\.[0-9]{2})'}
+  require: [received_on, account_no, surplus]
+us_dates: [received_on]
+date_field: received_on
+uid: [account_no, received_on]
+doc_type: OTHER
+doc_type_raw: Harford County tax sale surplus
+amount: surplus
+surplus: {sale_type: tax_lien_certificate, holder: county}
+parties:
+  - {role: other, name: owner_at_sale, address: {line1: own_line1, city: own_city, state: own_state, zip: own_zip}}
+  - {role: other, const: "Department of the Treasury, Harford County, Maryland", person_names: false}
+parcel: {kind: pin, field: account_no, county_fips: "24025", rewrite: {pattern: '^([0-9]{2})-([0-9]{6})$', replace: '13\1\2'}}
+extra_pii: [owner_at_sale, own_line1]
+terms:
+  url: https://www.harfordcountymd.gov/3350/Tax-sale
+  summary: "Harford County MD tax sale surplus list, a free PDF linked from the county's tax sale page, no login, CAPTCHA or fee; no licence or reuse restriction on the page, in the file or on the site's copyright page (read 2026-12-23). harfordcountymd.gov/robots.txt allows the page and the file with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
