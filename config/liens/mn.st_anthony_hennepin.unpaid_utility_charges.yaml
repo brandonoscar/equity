@@ -10,6 +10,8 @@ county_fips: "27053"   # Hennepin County
 # water and sewer accounts and unpaid refuse hauler accounts apart. Every list adds up to its printed
 # total but two: 2024 utilities prints $70,359.47 over lines that add up to $44,769.06, and one
 # 2026 utilities line ($966.64) has no parcel number and is left out.
+# 167 of the 181 distinct parcels are in the metro parcel roll. Of the other 14, the city prints 4
+# with 12 digits instead of 13; the other 10 have the right length and are unexplained.
 # The name is the billing customer, who may be a tenant, not the owner: loaded as `other`.
 # Debt kind: utility_lien.
 # Not in a match run: past rolls, with no record of what was paid since.

@@ -10,6 +10,8 @@ county_fips: "27123"   # Ramsey County
 # water and sewer accounts and unpaid refuse hauler accounts apart. Every list adds up to its printed
 # total but 2024 utilities, which prints $20,495.15 over lines that add up to $10,016.43. The
 # agendas link no 2022 refuse list for this county.
+# 31 of the 33 distinct parcels are in the metro parcel roll; the city prints the other 2 with 13
+# digits instead of 12.
 # The name is the billing customer, who may be a tenant, not the owner: loaded as `other`.
 # Debt kind: utility_lien.
 # Not in a match run: past rolls, with no record of what was paid since.
