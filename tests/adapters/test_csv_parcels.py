@@ -24,6 +24,8 @@ from equity.adapters.csv_parcels import (
     csv_adapter_for,
     csv_config_paths,
     load_csv_config,
+    split_cell,
+    street_line,
 )
 from equity.adapters.http import Response
 from equity.adapters.state_parcels import StateConfigError
@@ -241,7 +243,10 @@ def test_csv_config_against_fixture(cls: type[CsvParcelAdapter]) -> None:
         f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "application/json")
         rows = list(cls().normalize(f))
         tables = Counter(r.table for r in rows)
-        assert tables["parcel"] and tables["party"] and tables["parcel_assessment"]
+        assert tables["parcel"] and tables["party"]
+        # A roll may publish owners and no values (its value_basis says so).
+        no_values = cls.config.value_basis.startswith("no value fields")
+        assert bool(tables["parcel_assessment"]) != no_values
         for r in rows:
             if r.table == "parcel":
                 assert r.row["parcel_uid"].startswith(county + "-")
@@ -257,3 +262,86 @@ def test_navarro_keys_match_texas_statewide_parcel_uids() -> None:
     f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "application/json")
     uids = [r.row["parcel_uid"] for r in cls().normalize(f) if r.table == "parcel"]
     assert uids and all(u.startswith("48349-") and u[6:].isdigit() for u in uids)
+
+
+def test_split_cell_cuts_co_owners() -> None:
+    assert split_cell("ANN LEE J/S BO LEE", " J/S ", 2) == ["ANN LEE", "BO LEE"]
+    assert split_cell("ANN LEE J/S ", " J/S ", 2) == ["ANN LEE", ""]
+    assert split_cell("A J/S B J/S C", " J/S ", 2) == ["A", "B J/S C"]
+    assert split_cell("", " J/S ", 2) == ["", ""]
+
+
+def test_delimiter_and_split_columns(tmp_path: Path) -> None:
+    body = (
+        b'"Parcel_ID"|"Seq"|"Deeded"|"Name"|"Year"|"Market"\r\n'
+        b'"100"|"1"|"ANN LEE J/S BO LEE"|"ANN LEE J/S"|"2026"|"1000"\r\n'
+        b'"200"|"1"|" "|"ACME LLC"|"2026"|"2000"\r\n'
+    )
+    split = {"columns": ["Deeded", "Name"], "at": " J/S ", "into": ["O1", "O2"]}
+    fields = {"parcel_id": "Parcel_ID", "owner1": "O1", "owner2": "O2", "total_value": "Market",
+              "tax_year": "Year"}  # fmt: skip
+    cfg = load_csv_config(_cfg(tmp_path, csv={"delimiter": "|", "split": split}, fields=fields))
+    rows = csv_adapter_for(cfg)()._rows(body)
+    assert [(r["Parcel_ID"], r["O1"], r["O2"]) for r in rows] == [
+        ("100", "ANN LEE", "BO LEE"),
+        ("200", "ACME LLC", ""),
+    ]
+
+
+@pytest.mark.parametrize("bad", [{"delimiter": "||"}, {"split": {"columns": ["A"], "at": "/"}}])
+def test_bad_delimiter_or_split_is_refused(tmp_path: Path, bad: dict[str, Any]) -> None:
+    with pytest.raises(StateConfigError):
+        load_csv_config(_cfg(tmp_path, csv=bad))
+
+
+@pytest.mark.parametrize(
+    ("text", "street"),
+    [
+        ("C/O ANN LEE\n12 OAK ST\nAPT 3", "12 OAK ST APT 3"),
+        ("914 E 7TH ST \nPO BOX 338", "914 E 7TH ST"),
+        ("TAX DEPT\nP.O. BOX 9", "P.O. BOX 9"),
+        ("PYLE CENTER\nBOX 120", "PYLE CENTER BOX 120"),  # no line is a street: kept whole
+        ("12 OAK ST", "12 OAK ST"),
+        ("", ""),
+    ],
+)
+def test_street_line_picks_the_street_of_a_multi_line_cell(text: str, street: str) -> None:
+    assert street_line(text) == street
+
+
+ROLL_XML = b"""<?xml version="1.0" encoding="utf-8"?><Parcels>
+<Parcel Parcel_ID="A1" Name="LEE ANN" Mail="C/O BO LEE&#xA;12 OAK ST" Year="2025" Gone="NO" />
+<Parcel Parcel_ID="A1" Name="OLD OWNER" Mail="1 ELM ST" Year="2024" Gone="NO" />
+<Parcel Parcel_ID="B2" Name="JO MARSH TOD" Mail="PO BOX 7" Year="2025" Gone="NO" />
+<Parcel Parcel_ID="C3" Name="GONE CO" Mail="9 ASH ST" Year="2025" Gone="YES" />
+</Parcels>"""
+
+
+def test_xml_member_keeps_the_newest_roll_and_cuts_name_endings(tmp_path: Path) -> None:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("Parcel.xml", ROLL_XML)
+    path = _cfg(
+        tmp_path,
+        layer_url=ZIP_URL,
+        order_by="_row",
+        fields={"parcel_id": "Parcel_ID", "owner1": "Name", "mail_line1": "Street"},
+        csv={"member": "Parcel.xml", "xml_row": "Parcel", "latest_only": "Year",
+             "exclude_prefix": {"Gone": ["Y"]}, "drop_ending": {"Name": ["TOD"]},
+             "street": {"from": "Mail", "into": "Street"}},
+    )  # fmt: skip
+    a = _adapter(path, {ZIP_URL: buf.getvalue()}, tmp_path)
+    assert [(r["Parcel_ID"], r["Name"], r["Street"]) for r in _attrs(a.fetch(FetchRequest()))] == [
+        ("A1", "LEE ANN", "12 OAK ST"), ("B2", "JO MARSH", "PO BOX 7")]  # fmt: skip
+    assert a.health().ok
+
+
+def test_ohio_auditor_extracts_are_read_from_a_workbook() -> None:
+    """The ISSG 'Parcel GIS.xlsx' sheet: one row per parcel, market value, the deed of record."""
+    erie = next(c for c in all_csv_parcel_adapters() if c.source_id == "oh.erie.parcels")
+    raw = (FIX / "oh.erie.parcels" / "limit-25.json").read_bytes()
+    out = list(erie().normalize(Fetched("oh.erie.parcels", "u", AT, 200, raw, "application/json")))
+    parcels = [r.row["parcel_uid"] for r in out if r.table == "parcel"]
+    assert len(parcels) == len(set(parcels)) == 25
+    assert all(p.startswith("39043-") and p[6:].isdigit() for p in parcels)
+    assert any(r.row["appraised_total"] for r in out if r.table == "parcel_assessment")

@@ -1,0 +1,30 @@
+source_id: va.montgomery.parcels
+state: VA
+# Montgomery County VA 'Parcels Open Data' (Blacksburg, Christiansburg; county GIS server): 45,841
+# polygons on 2026-12-23, with situs, values and the deed book and page. NO OWNER NAMES ('excluded
+# for privacy') and NO MAILING ADDRESS.
+layer_url: https://maps.montva.com/server/rest/services/OpenData/Parcels_Open_Data/MapServer/0
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 3000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "121"}
+fields:
+  parcel_id: PARCEL_ID       # the county's six-digit parcel number, '005366'; TAX_MAP_ID is the map id
+  situs_line1: SITE_ADD1
+  situs_city: SITE_ADD2      # the town of the property, 'CHRISTIANSBURG'
+  situs_state: {const: VA}
+  land_value: NLAND_VALU
+  bldg_value: NBLDG_VALU
+  total_value: NTOTAL_VAL
+  tax_year: {as_retrieved: true}
+  land_use_desc: EX_CLASSD
+  deed_book: DEEDBOOK
+  deed_page: DEEDPAGE
+value_basis: "NLAND_VALU / NBLDG_VALU / NTOTAL_VAL = the Commissioner of the Revenue's assessed land, building and total value; Virginia assesses at 100 percent of fair market value as of the last reassessment (Code 58.1-3201). No roll year is published: values are recorded as observed on the retrieval date. NLANDUSE (land-use taxation value), SALE_DATE and NSALE_PRIC are not mapped. DEEDBOOK / DEEDPAGE = the last deed; from about 2000 the book is a year and the page an instrument number."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d5407f6e1bf24aa3ac0e959ef7d257dd
+  summary: "Montgomery County, VA Planning & GIS Services open data on the county's ArcGIS Server, free, no login, token or fee. Item licence (read 2026-12-23): reference purposes only, no warranty; owner names are left out and 'full parcel data requests' go to the GIS Manager; no redistribution, commercial-use or automated-access clause. maps.montva.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

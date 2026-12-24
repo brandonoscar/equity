@@ -1,0 +1,39 @@
+source_id: oh.medina.transfers
+state: OH
+county_fips: "39103"
+# Medina County OH Auditor transfer history ('Governmax Transfer History Extract', a
+# pipe-delimited file in a zip on the Auditor's open-data hub, 340,520 rows): parcel, transfer
+# date and time, from and to owner, price, conveyance number and, from 2008, the recorder
+# instrument number. Loaded as DEED instruments on 39103-<parcel>, the oh.medina.parcels id.
+#
+# Only 'Change Owner' transfers with a real date (1987 on) and a new owner are read: plats,
+# splits and easements are not deeds, 56,560 rows carry the filler date 1900-01-01, and rows
+# before the 1990s often name no owner. Checked 2026-12-23: from 1987 on no parcel's earlier
+# owners are stamped with one date, as they are in Trumbull's file.
+api: csv
+url: https://www.arcgis.com/sharing/rest/content/items/c67767123691444ab4a4f8629ac3263f/data
+zip_member: GovernmaxTransferHistoryExtract.txt
+delimiter: "|"
+keep_rows:
+  mtransferDate: '^(198[7-9]|199[0-9]|20[0-9][0-9])-'
+  mTransferTypeCode: '^Change Owner$'
+  ToDeededOwner: '[0-9A-Za-z]'
+# keep_rows and select name the file's columns; the fields below are their lower-case form.
+select: [SourceParcel, mtransferDate, minstrumentNumber, FromDeededOwner, ToDeededOwner,
+         msalesAmount, mInstrumentType, mconveyanceNumber, mnumOfProperties]
+date_field: mtransferdate
+uid: [sourceparcel, mtransferdate, mconveyancenumber]   # unique on all 205,077 rows
+doc_type: DEED
+doc_type_raw: Medina County Auditor transfer
+consideration: msalesamount    # 0 = an exempt or unpriced transfer
+facts: {parcels_in_sale: mnumofproperties}
+parties:
+  - {role: grantor, name: fromdeededowner}
+  - {role: grantee, name: todeededowner}
+parcel: {kind: pin, field: sourceparcel, county_fips: "39103"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c67767123691444ab4a4f8629ac3263f
+  summary: "Medina County (Ohio) Auditor GIS Data hub (auditor-medinacounty.opendata.arcgis.com), public CSV item 'TransferHistory', free, no login. No licenseInfo on the item; the hub's disclaimer (read 2026-12-23) presents the data 'as is', as reference only and subject to daily change, with no redistribution, commercial-use or automated-access clause. www.arcgis.com/robots.txt (the file's host) disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

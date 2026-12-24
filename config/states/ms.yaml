@@ -25,6 +25,12 @@ fields:
   land_value: LANDVAL
   total_value: TOTVAL
   tax_year: TAXYEAR
+  deed_ref: DEEDREF        # DeSoto prints '815 - 635' (80,687 of 82,365 rows, 2026-12-23)
+# Book and page without their leading zeros. Lettered books ('99A - 635', all of Copiah) and
+# references with an empty side do not match and stay empty. So does a "book" from 1900 to 2099:
+# a county not read yet may print a year and a document number (DeSoto, Attala, Clay and Carroll
+# print books).
+deed_ref_pattern: '^0*(?!(?:19|20)[0-9]{2}\b)(?P<book>[1-9][0-9]*) *- *0*(?P<page>[1-9][0-9]*)$'
 value_basis: "LANDVAL = land value, TOTVAL = total value as reported by each county's CAMA in the MDEQ/MARIS cadastral framework (Aug 2024 release); IMPVAL1/IMPVAL2 (improvements) not mapped"
 terms:
   url: https://maris.mississippi.edu/MARISdata/Parcels/MS_StatewideParcels_Aug2024/

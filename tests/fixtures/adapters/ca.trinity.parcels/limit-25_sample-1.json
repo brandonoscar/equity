@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "APN": "001-011-02-00",
+   "OBJECTID": 1,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 32E35B",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-03-00",
+   "OBJECTID": 2,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 2D3199",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-06-00",
+   "OBJECTID": 3,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 338CEA",
+   "STREET_NUMBER": "TESTOWNER 929B86",
+   "STREET_TYPE": "TESTOWNER 7217E6",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-07-00",
+   "OBJECTID": 4,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER BAA684",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Residential Office (RO)"
+  },
+  {
+   "APN": "001-011-08-00",
+   "OBJECTID": 5,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 123A79",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-09-00",
+   "OBJECTID": 6,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER EAD4B6",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-10-00",
+   "OBJECTID": 7,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 3D27A4",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-11-00",
+   "OBJECTID": 8,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 84EC29",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-23-00",
+   "OBJECTID": 9,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 786DCD",
+   "STREET_NUMBER": "TESTOWNER C337DB",
+   "STREET_TYPE": "TESTOWNER CE2268",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-24-00",
+   "OBJECTID": 10,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 786DCD",
+   "STREET_NUMBER": "TESTOWNER 98B872",
+   "STREET_TYPE": "TESTOWNER CE2268",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-26-00",
+   "OBJECTID": 11,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 786DCD",
+   "STREET_NUMBER": "TESTOWNER A53919",
+   "STREET_TYPE": "TESTOWNER CE2268",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-27-00",
+   "OBJECTID": 12,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 786DCD",
+   "STREET_NUMBER": "TESTOWNER DB3270",
+   "STREET_TYPE": "TESTOWNER CE2268",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-28-00",
+   "OBJECTID": 13,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 1DE6E5",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-32-00",
+   "OBJECTID": 14,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER EAE08A",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-33-00",
+   "OBJECTID": 15,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER E7A7E1",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-35-00",
+   "OBJECTID": 16,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 786DCD",
+   "STREET_NUMBER": "TESTOWNER 365303",
+   "STREET_TYPE": "TESTOWNER CE2268",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-36-00",
+   "OBJECTID": 17,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 338CEA",
+   "STREET_NUMBER": "TESTOWNER F3B029",
+   "STREET_TYPE": "TESTOWNER 7217E6",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-41-00",
+   "OBJECTID": 18,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 048E63",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-42-00",
+   "OBJECTID": 19,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER B3EDF5",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-43-00",
+   "OBJECTID": 20,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 4C5F99",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-44-00",
+   "OBJECTID": 21,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER 7863C9",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-45-00",
+   "OBJECTID": 22,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 786DCD",
+   "STREET_NUMBER": "TESTOWNER 7AE76D",
+   "STREET_TYPE": "TESTOWNER CE2268",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-011-46-00",
+   "OBJECTID": 23,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 786DCD",
+   "STREET_NUMBER": "TESTOWNER D343CE",
+   "STREET_TYPE": "TESTOWNER CE2268",
+   "ZIP_CODE": 96093,
+   "ZONING": "Single Family Res. - High Density (R1)"
+  },
+  {
+   "APN": "001-012-02-00",
+   "OBJECTID": 24,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER 8B9746",
+   "STREET_NUMBER": "TESTOWNER 7AE76D",
+   "STREET_TYPE": "TESTOWNER 7217E6",
+   "ZIP_CODE": 96093,
+   "ZONING": "Public Facility (PF)"
+  },
+  {
+   "APN": "001-012-04-00",
+   "OBJECTID": 25,
+   "POST_OFFICE": "Weaverville",
+   "STREET_NAME": "TESTOWNER B06AF5",
+   "STREET_NUMBER": "TESTOWNER F6524D",
+   "STREET_TYPE": "TESTOWNER CE53DC",
+   "ZIP_CODE": 96093,
+   "ZONING": "Public Facility (PF)"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Parcel_Service/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -122.9383454,
+    40.7393061
+   ]
+  },
+  {
+   "centroid": [
+    -122.9384019,
+    40.7388036
+   ]
+  },
+  {
+   "centroid": [
+    -122.9386827,
+    40.7372754
+   ]
+  },
+  {
+   "centroid": [
+    -122.9390387,
+    40.7371561
+   ]
+  },
+  {
+   "centroid": [
+    -122.9389999,
+    40.7374377
+   ]
+  },
+  {
+   "centroid": [
+    -122.9388998,
+    40.7376375
+   ]
+  },
+  {
+   "centroid": [
+    -122.9388966,
+    40.7377464
+   ]
+  },
+  {
+   "centroid": [
+    -122.9388857,
+    40.737904
+   ]
+  },
+  {
+   "centroid": [
+    -122.9382285,
+    40.7384106
+   ]
+  },
+  {
+   "centroid": [
+    -122.9384189,
+    40.7375803
+   ]
+  },
+  {
+   "centroid": [
+    -122.9384727,
+    40.7381445
+   ]
+  },
+  {
+   "centroid": [
+    -122.9384459,
+    40.7378609
+   ]
+  },
+  {
+   "centroid": [
+    -122.9388094,
+    40.7394904
+   ]
+  },
+  {
+   "centroid": [
+    -122.9386503,
+    40.7399281
+   ]
+  },
+  {
+   "centroid": [
+    -122.9385388,
+    40.73958
+   ]
+  },
+  {
+   "centroid": [
+    -122.938401,
+    40.7373563
+   ]
+  },
+  {
+   "centroid": [
+    -122.9383832,
+    40.7371289
+   ]
+  },
+  {
+   "centroid": [
+    -122.9388259,
+    40.7390794
+   ]
+  },
+  {
+   "centroid": [
+    -122.9382049,
+    40.7391294
+   ]
+  },
+  {
+   "centroid": [
+    -122.9388659,
+    40.7384097
+   ]
+  },
+  {
+   "centroid": [
+    -122.9388782,
+    40.7381408
+   ]
+  },
+  {
+   "centroid": [
+    -122.9378517,
+    40.7376736
+   ]
+  },
+  {
+   "centroid": [
+    -122.9377762,
+    40.7371881
+   ]
+  },
+  {
+   "centroid": [
+    -122.9396342,
+    40.7383757
+   ]
+  },
+  {
+   "centroid": [
+    -122.9394296,
+    40.7392932
+   ]
+  }
+ ],
+ "where": "1=1"
+}
