@@ -420,6 +420,9 @@ ut.iron.recorder_index:
 nc.johnston.recorder_index:
   min_interval_s: 3.0
 
+co.broomfield.recorder_index:
+  min_interval_s: 3.0
+
 ut.box_elder.recorder_index:
   min_interval_s: 3.0
 

@@ -110,6 +110,8 @@ class Site:
             body = self.pages["results" + parse_qs(urlsplit(url).query)["page"][0]]
         else:
             body = self.pages[parse_qs(urlsplit(url).query)["node"][0]]
+            if body.startswith("HTTP "):
+                return int(body[5:]), b"<p>Error</p>", "text/html"
         return 200, body.encode("latin-1"), "text/html"
 
     def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
@@ -196,6 +198,35 @@ def test_eagleweb_reads_labelled_fields_and_seller_buyer_columns() -> None:
     assert (got["grantors"], got["grantees"]) == (["TESTOWNER C"], ["TESTOWNER D"])
 
 
+def test_eagleweb_reads_role_columns_under_names_by_place() -> None:
+    def names(first: str, second: str) -> str:
+        return (
+            f"<fieldset><legend>Names</legend><table class='sortableDataTable'><tr><th>{first}"
+            f"</th><th>{second}</th></tr><tr><td><span class='text'>TESTOWNER E</span></td>"
+            "<td><span class='text'>TESTLENDER F</span></td></tr></table></fieldset>"
+        )
+
+    for first, second in (("DEBTOR", "SECURED PARTY"), ("SIGNER", "PARTY NAMED"), ("ALL", "ALL")):
+        got = ew.parse_detail(names(first, second))
+        assert (got["grantors"], got["grantees"]) == (["TESTOWNER E"], ["TESTLENDER F"])
+    # Broomfield CO's own layout: one single-column table per side under the legend
+    split = (
+        "<fieldset><legend>Names</legend><table class='tableHtmlLayout'><tr><td>"
+        "<table><tr><th>GRANTOR/DEBTOR</th></tr><tr><td><span class='text'>TESTOWNER E</span>"
+        "</td></tr><tr><td><span class='text'>TESTOWNER G</span></td></tr></table></td><td>"
+        "<table><tr><th>DEBTOR LENDER</th></tr><tr><td><span class='text'>TESTLENDER F</span>"
+        "</td></tr></table></td></tr></table></fieldset>"
+    )
+    got = ew.parse_detail(split)
+    assert got["grantors"] == ["TESTOWNER E", "TESTOWNER G"]
+    assert got["grantees"] == ["TESTLENDER F"]
+    # a role table under any other heading, or a third party column, is not read by place
+    other = names("DEBTOR", "SECURED PARTY").replace("<legend>Names", "<legend>Quickdocs")
+    assert ew.parse_detail(other)["grantors"] == []
+    three = names("SIGNER", "PARTY NAMED").replace("</th></tr>", "</th><th>WITNESS</th></tr>")
+    assert ew.parse_detail(three)["grantors"] == []
+
+
 def test_eagleweb_stops_on_the_check_human_page() -> None:
     from equity.adapters.recorder_platform import challenge_marker
 
@@ -223,3 +254,34 @@ def test_eagleweb_refuses_typed_instruments_without_parties_but_not_an_image_bat
     assert len(adapter("Scanned Images").search(DAY).docs) == 6
     with pytest.raises(di.SearchRefused, match="no party read from 6"):
         adapter("Deed").search(DAY)
+
+
+def test_eagleweb_keeps_a_document_whose_page_fails_with_a_data_issue() -> None:
+    rows = [_row(f"DOC{n}", "Deed Of Trust", f"70000{n:02d}") for n in range(12)]
+    pages = {f"DOC{n}": _detail(["TESTOWNER A"], ["TESTLENDER BANK"]) for n in range(12)}
+    pages["DOC3"] = "HTTP 500"
+    pages["DOC7"] = "HTTP 404"
+    site = Site({"results1": _results(12, rows), **pages})
+    found = _adapter(site).search(DAY)
+    assert found.read == 12
+    broken = next(d for d in found.docs if d["number"] == "7000003")
+    assert broken["detail_error"] == "HTTP 500" and broken["grantors"] == []
+    assert sum(c[1].endswith("node=DOC3") for c in site.calls) == 1  # not retried
+    # more than a tenth of the pages failing (and more than 2) refuses the day
+    assert next(d for d in found.docs if d["number"] == "7000007")["detail_error"] == "HTTP 404"
+    for n in (4, 5):
+        pages[f"DOC{n}"] = "HTTP 500"
+    with pytest.raises(di.SearchRefused, match="4 of 12 document pages failed"):
+        _adapter(Site({"results1": _results(12, rows), **pages})).search(DAY)
+    # a 403 is a refusal, not a missing page: it stops the day
+    pages = {f"DOC{n}": _detail(["TESTOWNER A"], ["TESTLENDER BANK"]) for n in range(12)}
+    pages["DOC1"] = "HTTP 403"
+    with pytest.raises(RuntimeError, match="HTTP 403"):
+        _adapter(Site({"results1": _results(12, rows), **pages})).search(DAY)
+
+
+def test_eagleweb_reads_a_one_document_day_written_in_words() -> None:
+    assert ew.parse_total("<p>You searched for: ...</p> One item found. 1") == 1
+    assert ew.parse_total("<p>12 items found</p>") == 12
+    assert ew.parse_total("<p>No results found</p>") == 0
+    assert ew.parse_total("<p>Search</p>") is None
