@@ -2187,7 +2187,6 @@ STATES: dict[str, dict[str, Any]] = {
                                "tx.gillespie.tax_roll_delinquent",
                                "tx.hood.tax_roll_delinquent",
                                "tx.kendall.tax_roll_delinquent",
-                               "tx.real.tax_roll_delinquent",
                                "tx.san_patricio.tax_roll_delinquent",
                                "tx.kerr.tax_roll_delinquent",
                                "tx.red_river.tax_roll_delinquent",

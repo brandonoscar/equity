@@ -182,6 +182,14 @@ class EagleWebList(DayIndexAdapter):
         raise SearchRefused(f"{self.source_id}: no result count in the answer to {day}")
 
     def search(self, day: date, all_pages: bool = True) -> DaySearch:
+        for _ in range(2):  # the server has cut a page short once in 7,300 days: ask again
+            found = self._search(day, all_pages)
+            if not all_pages or found.read >= found.total or found.pages >= MAX_PAGES:
+                return found
+            self._form = None
+        raise SearchRefused(f"{self.source_id}: {found.read} of {found.total} rows on {day}")
+
+    def _search(self, day: date, all_pages: bool) -> DaySearch:
         total, answer = self._first_page(day)
         rows = parse_rows(answer)
         sid = _SEARCH_ID.search(answer)

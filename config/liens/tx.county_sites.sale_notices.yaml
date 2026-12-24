@@ -24,6 +24,7 @@ sites:   # each site: the page that links the notices; every PDF linked there on
   archer: {county: Archer, page: "https://www.co.archer.tx.us/page/archer.Foreclosure.Trustee.Notice", link: '(?i)(\.pdf|/page/open/)', all: true}
   armstrong: {county: Armstrong, page: "https://www.co.armstrong.tx.us/page/armstrong.County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}
   atascosa: {county: Atascosa, page: "https://co.atascosa.tx.us/county-clerk/", link: '(?i)(\.pdf|/page/open/)', all: true}
+  austin: {county: Austin, page: "https://www.austincounty.com/page/austin.Foreclosure.Notices", link: '(?i)(\.pdf|/page/open/)', all: true}
   bastrop: {county: Bastrop, page: "https://www.co.bastrop.tx.us/page/co.county_clerk_foreclosure", link: '(?i)(\.pdf|/page/open/)', all: true}
   brown: {county: Brown, page: "https://www.browncountytx.gov/page/brown.ForeclosureNotices", link: '(?i)(\.pdf|/page/open/)', all: true}
   carson: {county: Carson, page: "https://www.co.carson.tx.us/page/carson.County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}

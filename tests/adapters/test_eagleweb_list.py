@@ -108,6 +108,19 @@ def test_reads_every_page_and_keeps_the_session_between_days() -> None:
     assert sum("loginPOST" in c for c in site.calls) == 1
 
 
+def test_a_short_answer_is_asked_again_then_refused() -> None:
+    first = (
+        "3 items found, displaying 1 to 2"
+        + _row(1)
+        + _row(2)
+        + '<a href="docSearchResults.jsp?searchId=5&page=2">2</a>'
+    )
+    site = Site(first, {"searchId=5&page=2": "", "searchId=5&page=3": ""})
+    with pytest.raises(di.SearchRefused, match="2 of 3"):
+        _adapter(site).search(DAY)
+    assert sum("docSearchPOST" in c for c in site.calls) == 2
+
+
 def test_a_cut_party_list_is_read_from_the_detail_page() -> None:
     detail = (
         "<table><tr><th>Grantor</th></tr>"
