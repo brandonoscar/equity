@@ -11,12 +11,10 @@
 # 14 by the scaffold's rules (src/equity/adapters/tyler_scaffold.py), the rest of the codes
 # below by hand from the abbreviations; a type not listed loads as OTHER with no detail page.
 #
-# The host is on tylerhost.net: loads wait for PR 303 (owner, 2026-12-24), then run under the
-# two-at-a-time Tyler rule, stopping for good at a first bot check.
-#
-# Not sampled yet: no day was searched and no detail page opened (Hill TX, on the same host,
-# showed a CAPTCHA after four short sessions the same day), so the first load day is the live
-# test; it stops at the first challenge.
+# The host is on tylerhost.net: it loads in the Texas slot of the two-at-a-time Tyler rule and
+# stops for good at a first bot check (owner, 2026-12-24). Loading began 2026-12-24 after PR 303
+# merged; its first days (2016-12-12 to 2016-12-15: 56 to 150 documents a day) loaded with no
+# challenge, deeds of trust borrower to lender and their releases lender to borrower.
 #
 # TODO(Brandon): confirm every mapping. Party directions of judgments and liens are neutral
 # (other/other) until rows are sampled in this county.
