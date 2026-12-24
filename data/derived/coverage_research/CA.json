@@ -471,8 +471,8 @@
   "fips": "06087",
   "county": "Santa Cruz County",
   "record_type": "deeds",
-  "access": "not_confirmed",
-  "evidence": "Page answered 200 ('Searching Records/Maps') with no gate marker on 2026-12-24; not opened further.",
+  "access": "held_tyler_pr303",
+  "evidence": "The recorder's Searching Records page links Tyler Self-Service at santacruzcountyca-web.tylerhost.net/web/ (2026-12-24): a tylerhost.net site, which belongs to the session building Tyler-hosted sites and waits for PR 303.",
   "link": "https://www.recorder.santacruzcountyca.gov/Services/SearchingRecordsMaps.aspx",
   "checked": "2026-12-24"
  },
@@ -480,8 +480,8 @@
   "fips": "06087",
   "county": "Santa Cruz County",
   "record_type": "mortgages",
-  "access": "not_confirmed",
-  "evidence": "Page answered 200 ('Searching Records/Maps') with no gate marker on 2026-12-24; not opened further.",
+  "access": "held_tyler_pr303",
+  "evidence": "The recorder's Searching Records page links Tyler Self-Service at santacruzcountyca-web.tylerhost.net/web/ (2026-12-24): a tylerhost.net site, which belongs to the session building Tyler-hosted sites and waits for PR 303.",
   "link": "https://www.recorder.santacruzcountyca.gov/Services/SearchingRecordsMaps.aspx",
   "checked": "2026-12-24"
  },
