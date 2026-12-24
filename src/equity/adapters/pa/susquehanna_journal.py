@@ -270,7 +270,8 @@ def read_issue(lines: Sequence[Line], day: date) -> dict[str, Any]:
     entries = [e for e in found if e["kind"]]
     if len(found) - len(entries) > MAX_UNREAD * len(found) or not entries:
         raise ValueError(f"{len(found) - len(entries)} of {len(found)} entries do not read")
-    return {"from": first.isoformat(), "to": last.isoformat(), "year_misprinted": misprint,
+    return {"recorded_from": first.isoformat(), "recorded_to": last.isoformat(),
+            "year_misprinted": misprint,
             "unread": len(found) - len(entries), "entries": entries}  # fmt: skip
 
 
@@ -401,9 +402,12 @@ class SusquehannaJournalDeeds(Adapter):
                 yield ctx.fact("data_issue", issue_code="list_not_printed",
                                target_table="instrument", detail=issue)  # fmt: skip
                 continue
-            on = date.fromisoformat(issue["to"])
+            if "recorded_to" not in issue:  # stored before 2026-12-24: the parties' key names
+                issue = {**issue, "recorded_from": issue["from"], "recorded_to": issue["to"]}
+            on = date.fromisoformat(issue["recorded_to"])
             if issue["unread"] or issue["year_misprinted"]:
-                said = {k: issue[k] for k in ("issue", "from", "to", "unread", "year_misprinted")}
+                said = {k: issue[k] for k in ("issue", "recorded_from", "recorded_to", "unread",
+                                              "year_misprinted")}  # fmt: skip
                 ctx = RecordContext(fetched, self.config["county"], f"issue-{issue['issue']}",
                                     "journal_issue", said)  # fmt: skip
                 yield ctx.source_record()
@@ -415,8 +419,9 @@ class SusquehannaJournalDeeds(Adapter):
                                        target_table="instrument", detail=said)  # fmt: skip
             alike: Counter[str] = Counter()
             for e in issue["entries"]:
-                same = stable_id(issue["from"], issue["to"], e["kind"], str(e["amount"]),
-                                 *e["from"], "/", *e["to"], "/", *e["parcels"])  # fmt: skip
+                same = stable_id(issue["recorded_from"], issue["recorded_to"], e["kind"],
+                                 str(e["amount"]), *e["from"], "/", *e["to"], "/",
+                                 *e["parcels"])  # fmt: skip
                 alike[same] += 1  # two entries alike in one issue are two documents
                 key = same if alike[same] == 1 else f"{same}-{alike[same]}"
                 if key in done:  # the period printed again in the next issue
@@ -435,7 +440,8 @@ class SusquehannaJournalDeeds(Adapter):
     def _entry(self, fetched: Fetched, today: date, issue: Mapping[str, Any], key: str, on: date,
                e: Mapping[str, Any]) -> Iterator[NormalizedRow]:  # fmt: skip
         fips = self.config["county"]
-        said = {**e, "recorded_from": issue["from"], "recorded_to": issue["to"]}
+        said = {**e, "recorded_from": issue["recorded_from"],
+                "recorded_to": issue["recorded_to"]}  # fmt: skip
         ctx = RecordContext(fetched, fips, key, "journal_entry", said)
         yield ctx.source_record()
         if on > today:

@@ -22,8 +22,8 @@ from ..test_adapter_contract import ADAPTER_FIXTURES, check_contract
 SID = "pa.susquehanna.journal_deeds"
 AT = datetime(2026, 12, 23, 12, tzinfo=UTC)
 DAY = date(2022, 1, 7)
-WHOLE = {"issue": "2022-01-07", "from": "2021-12-23", "to": "2021-12-30", "unread": 0,
-         "year_misprinted": False}  # fmt: skip
+WHOLE = {"issue": "2022-01-07", "recorded_from": "2021-12-23", "recorded_to": "2021-12-30",
+         "unread": 0, "year_misprinted": False}  # fmt: skip
 PERIOD = (9, [(55.0, "RECORDED FROM DECEMBER 23, 2021 TO DECEMBER 30, 2021", 300.0)])
 
 
@@ -75,7 +75,7 @@ def _rows(issues: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
 
 def test_an_issue_is_read_across_its_two_columns() -> None:
     got = sj.read_issue(LINES, DAY)
-    assert (got["from"], got["to"]) == ("2021-12-23", "2021-12-30")
+    assert (got["recorded_from"], got["recorded_to"]) == ("2021-12-23", "2021-12-30")
     mortgage, deed = got["entries"]
     assert (mortgage["kind"], mortgage["amount"], mortgage["page"]) == ("MORTGAGE", "125000.00", 9)
     assert mortgage["from"] == ["DOE, JANE", "DOE, JOHN (AKA)"]
@@ -129,7 +129,7 @@ def test_misprints_of_the_list_are_read() -> None:
 def test_a_year_printed_too_early_is_put_right_and_said() -> None:
     period = (9, [(55.0, "RECORDED FROM DECEMBER 23, 2020 TO DECEMBER 30, 2020", 300.0)])
     got = sj.read_issue([period, *DEED], DAY)
-    assert (got["to"], got["year_misprinted"]) == ("2021-12-30", True)
+    assert (got["recorded_to"], got["year_misprinted"]) == ("2021-12-30", True)
     rows = _rows([{"issue": "2022-01-07", **got}])
     assert rows["data_issue"][0]["issue_code"] == "recording_year_misprinted"
     assert rows["instrument"][0]["recorded_on"] == date(2021, 12, 30)
@@ -246,6 +246,17 @@ def test_rows_of_a_mortgage_and_a_deed() -> None:
         "42115-12300102300000", "42115-12300102400000"]  # fmt: skip
 
 
+def test_an_issue_stored_under_the_older_date_names_reads_the_same() -> None:
+    entries = sj.read_entries([*MORTGAGE, *DEED])
+    older = {**WHOLE, "from": WHOLE["recorded_from"], "to": WHOLE["recorded_to"]}
+    del older["recorded_from"], older["recorded_to"]
+    keys = [
+        [r["instrument_uid"] for r in _rows([{**i, "entries": entries}])["instrument"]]
+        for i in (WHOLE, older)
+    ]
+    assert keys[0] == keys[1] and len(keys[0]) == 2
+
+
 def test_two_entries_alike_in_one_issue_are_two_documents() -> None:
     issue = {"issue": "2022-01-07", **sj.read_issue([PERIOD, *DEED, *DEED], DAY)}
     uids = [i["instrument_uid"] for i in _rows([issue])["instrument"]]
@@ -258,7 +269,7 @@ def test_an_odd_parcel_number_is_reported_and_a_later_day_is_not_stored() -> Non
     rows = _rows([issue])
     assert "instrument_parcel" not in rows
     assert rows["data_issue"][0]["issue_code"] == "unparsable_parcel_number"
-    rows = _rows([{**issue, "to": "2027-01-02"}])
+    rows = _rows([{**issue, "recorded_to": "2027-01-02"}])
     assert "instrument" not in rows
     assert rows["data_issue"][0]["issue_code"] == "recorded_after_retrieval"
 
