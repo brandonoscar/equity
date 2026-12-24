@@ -65,12 +65,16 @@ CONFIG = CONFIG_DIR / "courts_state" / "ut.courts.judgment_documents.yaml"
 SPLIT = 290.0  # points: the caption's right column (title, case number, judge) starts at 300
 POLL_DAYS = 10  # a refresh reads the zips of the last days again: some are added to later
 MAX_UNREAD = 0.25
+MAX_SIDE = 16  # lines from 'vs.' to 'Defendant' in a caption
 Line = tuple[str, str]  # a line's text left of SPLIT, and right of it
 
 _ZIP = re.compile(r'href="([a-z0-9]+/[a-z0-9]+?(\d{8})\.zip)"', re.I)
 _STAMP = re.compile(r"\bDated: ([A-Z][a-z]+ \d{1,2}, \d{4})")
 _CASE = re.compile(r"(?<![\d-])(\d\d\d\d{6})(?![\d-])")
 _VS = re.compile(r"(?:[-\u2013]*v\.?|-?vs?\.?-?|versus)(?:$|[\s,:*)]+)", re.I)
+_TEXT = re.compile(
+    r"\$ ?\d|\$$|judgment is (?:hereby )?(?:entered|granted)|\b\d\d:\d\d [AP]M\b", re.I
+)
 _ROLE = re.compile(r"\b(?:plaintiff|petitioner|defendant|respondent)", re.I)
 _COURT = re.compile(
     r"DISTRICT COURT(?! CLERK| JUDGE)|\bCOUNTY\b|DEPARTMENT|STATE OF UTAH|^_{5}|^[-*=]{5}"
@@ -95,7 +99,7 @@ _ORG = (
 )
 # ', a Utah limited liability company,' and ', an individual,' end a name.
 _WHAT = re.compile(
-    rf",?\s*\b(?:an? |each an? |both )(?:individuals?|married[a-z ]*|(?:[A-Za-z]+ ){{0,4}}{_ORG})\b"
+    rf",?\s*\b(?:an? |each an? |both )(?:individuals?|married[a-z ]*|(?:[A-Za-z-]+ ){{0,4}}{_ORG})\b"
     r"\.?|,?\s*\bindividually(?: and [a-z ]+)?|,?\s*\bet\.? ?al\b\.?",
     re.I,
 )
@@ -188,7 +192,7 @@ def split_names(text: str) -> list[str]:
         part = re.sub(r"^(?:[\s,.&]|and\b)+", "", part, flags=re.I)
         part = re.sub(r"(?:[\s,&]|\band)+$", "", part, flags=re.I)
         part = _ALIAS.sub("", part).strip(" ,(")
-        part = re.sub(r"(?:,?\s+an?|\s+aA|,\s*an? [a-z]+)$", "", part)
+        part = re.sub(r"(?:,?\s+\(?an?|\s+aA|,?\s+\(A|(?<=,)\s*A|,\s*an? [a-z]+)$", "", part)
         both = re.split(r",?\s+and\s+", part, flags=re.I)
         if len(both) > 1 and classify(part).party_kind != "org":
             named = both if all(len(b.split()) > 1 for b in both) else [part]
@@ -329,7 +333,10 @@ def read_document(lines: Sequence[Line]) -> dict[str, Any]:
         first_end, second, last = ends[0], ends[0] + 1, ends[1]
     else:
         later = [i for i in roles if i > vs]
-        if not later:
+        # Without the word Defendant under the names, the next one is in the paper's text.
+        if not later or later[0] - vs > MAX_SIDE or any(
+            _TEXT.search(whole[i]) for i in range(vs, later[0])
+        ):  # fmt: skip
             return {"skip": "caption_unread", "case": case[1]}
         first_end, second, last = vs, vs, later[0]
     start = max((i for i in court if i < first_end), default=-1) + 1

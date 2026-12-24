@@ -83,6 +83,15 @@ def test_a_satisfaction_and_what_follows_a_name() -> None:
     assert [p["name"] for p in d["defendants"]] == ["Acme Llc", "Jim Poe"]
 
 
+def test_a_caption_without_the_word_defendant_is_not_guessed() -> None:
+    caption = [("ACME, INC., A", "JUDGMENT"), ("Plaintiff,", ""), ("v.", "Case No. 260900005"),
+               ("JOHN ROE", ""), ("Principal: $ 10.00", "")]  # fmt: skip
+    body = ["Judgment is entered for", "the plaintiff"]
+    assert ut.read_document(_paper(caption, body))["skip"] == "caption_unread"
+    told = [*caption[:-1], ("Defendant", "")]
+    assert ut.read_document(_paper(told, body))["plaintiffs"] == [{"name": "ACME, INC."}]
+
+
 def test_only_the_defendant_the_judgment_names_owes_it() -> None:
     caption = [("ACME LLC,", "JUDGMENT"), ("Plaintiff,", ""), ("v.", "Case No. 260900004"),
                ("JOHN ROE and ANN POE", ""), ("Defendants.", "")]  # fmt: skip
