@@ -55,7 +55,7 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | PA | `pa.philadelphia.rtt` | Philadelphia | every document (realty transfer tax) | per adapter | not counted | grantor, grantee | `PA` |
 | PA | `pa.allegheny.property_sales` | Allegheny County | every deed | 2012 on | 508,924 | none | `PA-ALLEGHENY` |
 | SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
-| TN | `tn.rutherford.last_sale` | Rutherford County | latest sale | as the roll | 123,418 | seller, buyer | `TN` |
+| TN | `tn.rutherford.cama_last_sale` | Rutherford County | latest sale | as the roll | 137,287 | seller, buyer | `TN` (in place of `tn.rutherford.last_sale`, the city copy) |
 | VA | `va.fairfax.real_estate_sales` | Fairfax County | every sale | 1867 on | 1,448,305 | none | not read (no run has a Fairfax owner layer) |
 | VA | `va.virginia_beach.property_sales` | Virginia Beach | every sale | all years | 598,161 | none | `VA-COUNTIES` |
 | VA | `va.norfolk.property_transfers` | Norfolk | every transfer | all years | 74,295 | seller, buyer | `VA-COUNTIES` |

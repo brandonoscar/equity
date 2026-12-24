@@ -1,0 +1,29 @@
+source_id: tn.rutherford.cama_last_sale
+state: TN
+county_fips: "47149"
+# Rutherford County TN Assessor table (the tn.rutherford.cama layer): each account's latest
+# sale with date, price, deed book and page, seller and buyer. Replaces tn.rutherford.last_sale,
+# the City of Murfreesboro's copy, which lacks the townhouse and condominium accounts.
+api: arcgis
+layer_url: https://services.arcgis.com/36I6IHIdr660pAyH/arcgis/rest/services/GISCamaCurrentYear/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PropertyID, ParcelID, LegalReference, Grantor, Grantee, SalePrice, SaleDate]
+where: "SaleDate IS NOT NULL"
+date_field: SaleDate
+partition: none
+uid: [PropertyID, SaleDate]
+doc_type: DEED
+doc_type_raw: Rutherford County TN last sale
+consideration: SalePrice
+parties:
+  - role: grantor
+    name: Grantor
+  - role: grantee
+    name: Grantee
+parcel: {kind: pin, field: PropertyID, county_fips: "47149"}   # = tn.rutherford.cama parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1c62dd112dcc477d9057ae9095742409
+  summary: "Rutherford County GIS ArcGIS Online item 'GISCamaCurrentYear' ('Gis Cama data updated 12/23/2026.'), public, no login, token or fee. licenseInfo, accessInformation and description are empty (read 2026-12-24): no use, resale or redistribution clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

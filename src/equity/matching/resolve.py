@@ -2537,9 +2537,9 @@ STATES: dict[str, dict[str, Any]] = {
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
-           "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
+           "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.cama",
                       "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels"],
-           "deeds": ["tn.rutherford.last_sale"]},
+           "deeds": ["tn.rutherford.cama_last_sale"]},
     # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
     # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
     # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
