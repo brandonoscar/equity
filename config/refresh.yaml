@@ -333,7 +333,7 @@ rules:
             ri.taxation.delinquent_businesses, ri.taxation.delinquent_individuals,
             ma.weymouth.tax_titles, co.arapahoe.delinquent_personal_property,
             co.el_paso.delinquent_personal_property, nc.pasquotank.delinquent_taxes,
-            nc.surry.tax_liens_2025]
+            nc.surry.tax_liens_2025, nc.stanly.tax_liens_2025, nc.edgecombe.tax_liens_2025]
     every_hours: 720
     mode: listing
     listing_table: instrument
