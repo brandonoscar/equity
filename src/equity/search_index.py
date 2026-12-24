@@ -49,6 +49,7 @@ import json
 import os
 import re
 import sys
+import time
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -1633,6 +1634,7 @@ def build(
     known = dict(con.execute("SELECT source_id, version FROM sources").fetchall())
     if only is None and want_states is None:
         for gone in sorted(set(known) - set(available)):
+            drop_locators(con)  # rows move
             for t in PER_SOURCE:
                 con.execute(f"DELETE FROM {t} WHERE source_id = ?", [gone])  # noqa: S608
             con.execute("DELETE FROM sources WHERE source_id = ?", [gone])
@@ -1640,6 +1642,8 @@ def build(
     todo = [(sid, v) for sid in ids
             if (v := source.version(sid)) and (force or known.get(sid) != v)]  # fmt: skip
     done: list[str] = []
+    if todo:
+        drop_locators(con)  # rows move; compact stores them again
 
     def index(sid: str, version: str, src: Any) -> None:
         con.execute("BEGIN TRANSACTION")
@@ -1727,6 +1731,83 @@ def _sort_work(con: duckdb.DuckDBPyConnection) -> Path:
 
 def _in_list(values: list[str]) -> str:
     return "(" + ", ".join("'" + v.replace("'", "''") + "'" for v in values) + ")"
+
+
+# Row locators: at_<table>_<column> holds, for each row of a table sorted by another key, a
+# 32-bit hash of the column and the row's position, sorted by the hash (about 5 bytes a row; a
+# second copy of the table sorted by the column takes 5 to 10 times that). by_key() reads the
+# positions of a short list of values and names them in the query, so DuckDB opens only the
+# blocks those rows are in; the column itself is still compared, so a hash shared by two values
+# adds a row to read, never one to the answer. Built by compact and pull (build_locators), and
+# dropped as soon as a build writes to the index: row positions move.
+LOCATED: tuple[tuple[str, str], ...] = (
+    ("names", "party_id"),
+    ("names", "address_id"),
+    ("owners", "parcel_uid"),
+    ("instrument_parties", "instrument_uid"),
+    ("instrument_parcels", "instrument_uid"),
+    ("parcels", "situs_address_id"),
+    ("parcels", "parid_raw"),
+    ("business_roles", "sos_id"),
+    ("businesses", "sos_id"),
+    ("addresses", "street_key"),
+)
+LOCATOR_MAX = 20_000  # more positions than this and a scan is as fast
+_PROBE = "hash('equity')::VARCHAR"  # DuckDB may change its hash: then the locators are not used
+
+
+def _tables(con: duckdb.DuckDBPyConnection) -> set[str]:
+    return {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+
+
+def build_locators(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
+    """(Re)build the row locators (LOCATED). Returns how many."""
+    drop_locators(con)
+    con.execute("CREATE TABLE locators (tbl VARCHAR, col VARCHAR, rows BIGINT, probe VARCHAR)")
+    for table, col in LOCATED:
+        con.execute(f"""
+            CREATE TABLE at_{table}_{col} AS
+            SELECT (hash({col}) >> 32)::UINTEGER AS h, rowid::UINTEGER AS pos
+            FROM {table} WHERE {col} IS NOT NULL ORDER BY h, pos""")  # noqa: S608  # fmt: skip
+        con.execute(f"INSERT INTO locators SELECT ?, ?, count(*), {_PROBE} FROM {table}",  # noqa: S608
+                    [table, col])  # fmt: skip
+        con.execute("CHECKPOINT")
+        log(f"located {table} by {col}")
+    return len(LOCATED)
+
+
+def drop_locators(con: duckdb.DuckDBPyConnection) -> None:
+    """Drop every locator: called before anything writes to the located tables."""
+    if "locators" in _tables(con):
+        for table, col in con.execute("SELECT tbl, col FROM locators").fetchall():
+            con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
+        con.execute("DROP TABLE locators")
+    for table, col in LOCATED:  # a build of them that was cut off
+        con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
+
+
+def by_key(con: duckdb.DuckDBPyConnection, table: str, col: str, values: Iterable[str | None],
+           alias: str = "") -> str:  # fmt: skip
+    """The SQL condition "col is one of values" on table (named alias in the query), with the
+    rows' positions when the index has a locator for them that fits the table as it is."""
+    dot = f"{alias}." if alias else ""
+    keys = sorted({v for v in values if v is not None})
+    plain = f"{dot}{col} IN {_in_list(keys) if keys else '(NULL)'}"
+    if not keys or "locators" not in _tables(con):
+        return plain
+    fits = con.execute(f"""
+        SELECT probe = {_PROBE} AND rows = (SELECT count(*) FROM {table})
+        FROM locators WHERE tbl = ? AND col = ?""", [table, col]).fetchone()  # noqa: S608  # fmt: skip
+    if fits is None or not fits[0]:
+        return plain
+    hashes = con.execute("SELECT DISTINCT (hash(v) >> 32)::UINTEGER FROM unnest(?::VARCHAR[]) t(v)",
+                         [keys]).fetchall()  # fmt: skip
+    at = con.execute(f"SELECT pos FROM at_{table}_{col} "  # noqa: S608
+                     f"WHERE h IN ({', '.join(str(h[0]) for h in hashes)}) ORDER BY pos "
+                     f"LIMIT {LOCATOR_MAX + 1}").fetchall()  # fmt: skip
+    if len(at) > LOCATOR_MAX:
+        return plain
+    return f"({dot}rowid IN ({', '.join(str(r[0]) for r in at) or 'NULL'}) AND {plain})"
 
 
 # Debt document types (equity.search.DEBT_TYPES; kept here so the index does not import search).
@@ -2463,7 +2544,12 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     null_zero_values(con)
     if only is not None:
         keys = dict(SORT_KEYS)
+        moved = {"locators", *(t for t, _col in LOCATED)} & set(only)
+        if moved:
+            drop_locators(con)
         for table in only:
+            if table == "locators":
+                continue  # built last, from the tables as they end up
             if table == "word_edits":
                 fill_word_edits(con)
                 continue
@@ -2506,7 +2592,10 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 store_view(con, table, log=print)
                 continue
             sort_table(con, table, keys[table], _sort_work(con))
+        if moved:
+            build_locators(con, log=print)
         return
+    drop_locators(con)
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))
     # word_sounds keeps its primary key (INSERT OR IGNORE relies on it).
@@ -2532,6 +2621,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     _store_court_judgments(con)
     build_party_names(con)
     build_trust_facts(con)
+    build_locators(con)
 
 
 SHARE_PREFIX = "_search_index"
@@ -2605,6 +2695,27 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+PULL_WORKERS = 8  # parts downloaded at once
+
+
+def _resume_pull(tmp: Path, export: str) -> duckdb.DuckDBPyConnection | None:
+    """The half-loaded file an interrupted pull of this same export left, opened to go on
+    from the step it reached; None when there is none, or it is of another export."""
+    if not tmp.exists():
+        return None
+    con = None
+    try:
+        con = connect(tmp)
+        if con.execute("SELECT count(*) FROM _pull_state WHERE step = ?",
+                       [f"export {export}"]).fetchone() == (1,):  # fmt: skip
+            return con
+    except duckdb.Error:
+        pass  # not a pull's file, or one it could not finish writing: start again
+    if con is not None:
+        con.close()
+    return None
+
+
 def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None = None,
          force: bool = False) -> int:  # fmt: skip
     """Download an exported index and load it into a new local file at db (replacing it).
@@ -2615,8 +2726,13 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     one, and db was not written since), nothing is downloaded unless force. With cache, parts
     are kept in that directory and a part whose SHA-256 matches the manifest is reused
     instead of downloaded; parts no longer in the export are deleted from it. Exports made
-    before the manifest carried hashes are always downloaded in full."""
+    before the manifest carried hashes are always downloaded in full.
+
+    A pull that is killed goes on from the last table or stored step it finished when run
+    again (_pull_state in the half-loaded file), as long as the export is the same one."""
     import shutil
+    from concurrent.futures import ThreadPoolExecutor
+    from functools import partial
 
     raw = store.download(f"{SHARE_PREFIX}/manifest.json")
     mark = manifest_path(db)
@@ -2634,29 +2750,54 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
             ro.close()
     manifest = json.loads(raw)
     hashes: dict[str, str] = manifest.get("sha256") or {}
-    shutil.rmtree(work, ignore_errors=True)
     tmp = db.with_suffix(".pull.duckdb")
-    tmp.unlink(missing_ok=True)
-    con = connect(tmp)
+    con = _resume_pull(tmp, hashlib.sha256(raw).hexdigest())
+    if con is None:
+        shutil.rmtree(work, ignore_errors=True)
+        for stale in (tmp, Path(f"{tmp}.wal")):
+            stale.unlink(missing_ok=True)
+        con = connect(tmp)
+        con.execute("CREATE TABLE _pull_state (step VARCHAR)")
+        con.execute("INSERT INTO _pull_state VALUES (?)",
+                    [f"export {hashlib.sha256(raw).hexdigest()}"])  # fmt: skip
+    done = {str(r[0]) for r in con.execute("SELECT step FROM _pull_state").fetchall()}
+    if len(done) > 1:
+        log(f"resuming an interrupted pull: {len(done) - 1} steps already done")
     fetched = reused = 0
+
+    def fetch(t: str, name: str, home: Path) -> bool:
+        """Download one part unless a whole copy is here. True when it was downloaded."""
+        part, want = home / name, hashes.get(f"{t}/{name}")
+        if part.exists() and (_sha256(part) == want if want else cache is None):
+            return False  # without a cache, work holds only this export's finished parts
+        data = store.download(f"{SHARE_PREFIX}/{t}/{name}")
+        half = part.with_suffix(".half")
+        half.write_bytes(data)
+        half.replace(part)
+        return True
+
     for t, files in manifest["tables"].items():
+        if f"table {t}" in done:
+            continue
         # One table at a time, its download deleted once loaded (unless cached): peak disk
         # is the index plus one table's Parquet, not twice the index.
         home = (cache or work) / t
         home.mkdir(parents=True, exist_ok=True)
-        for name in files:
-            part, want = home / name, hashes.get(f"{t}/{name}")
-            if cache is not None and want and part.exists() and _sha256(part) == want:
-                reused += 1
-                continue
-            part.write_bytes(store.download(f"{SHARE_PREFIX}/{t}/{name}"))
-            fetched += 1
+        with ThreadPoolExecutor(PULL_WORKERS) as ex:
+            new = sum(ex.map(partial(fetch, t, home=home), files))
+        fetched += new
+        reused += len(files) - new
+        paths = [str(home / f) for f in files]
+        if files:
+            add_missing_columns(con, t, paths)  # an export can carry columns SCHEMA lacks
+        con.execute("BEGIN TRANSACTION")
         con.execute(f"DELETE FROM {t}")  # noqa: S608
         if files:
-            paths = [str(home / f) for f in files]
-            add_missing_columns(con, t, paths)  # an export can carry columns SCHEMA lacks
             con.execute(f"INSERT INTO {t} BY NAME SELECT * FROM read_parquet(?)",  # noqa: S608
                         [paths])  # fmt: skip
+        con.execute("INSERT INTO _pull_state VALUES (?)", [f"table {t}"])
+        con.execute("COMMIT")
+        con.execute("CHECKPOINT")
         if cache is None:
             shutil.rmtree(home)
         else:
@@ -2668,16 +2809,26 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
     shutil.rmtree(work, ignore_errors=True)
     chain_of_title.sync_subtypes(con)
-    for table in STORED_VIEWS:
-        store_view(con, table)
-    bankruptcy_facts.store(con, log)
-    docket_events.store(con, log)
-    parcel_context.store(con, log)
-    store_recorder_coverage(con)
-    store_leads(con, log)
-    store_judgments(con)
-    _store_court_judgments(con)
-    build_trust_facts(con, log)
+    steps: list[tuple[str, Any]] = [
+        *((t, partial(store_view, con, t)) for t in STORED_VIEWS),
+        ("bankruptcy_facts", partial(bankruptcy_facts.store, con, log)),
+        ("docket_events", partial(docket_events.store, con, log)),
+        ("listing_sites", partial(parcel_context.store, con, log)),
+        ("recorder_coverage", partial(store_recorder_coverage, con)),
+        ("leads", partial(store_leads, con, log)),
+        ("judgments_ranked", partial(store_judgments, con)),
+        ("court_judgments", partial(_store_court_judgments, con)),
+        ("trust_facts", partial(build_trust_facts, con, log)),
+        ("locators", partial(build_locators, con, log)),
+    ]
+    for step, run in steps:
+        if f"step {step}" in done:
+            continue
+        start = time.monotonic()
+        run()
+        con.execute("INSERT INTO _pull_state VALUES (?)", [f"step {step}"])
+        log(f"stored {step} ({time.monotonic() - start:.0f} s)")
+    con.execute("DROP TABLE _pull_state")
     con.close()
     tmp.replace(db)
     mark.write_bytes(raw)

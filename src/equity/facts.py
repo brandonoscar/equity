@@ -41,6 +41,7 @@ from equity.parcel_context import rental_name_list_matches
 from equity.search import (
     DEBT_TYPES,
     _in,
+    _named,
     _rows,
     grade_pair,
     pair_names,
@@ -49,7 +50,7 @@ from equity.search import (
     suppressed,
     suppression_keys,
 )
-from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
+from equity.search_index import DEFAULT_DB, by_key, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
@@ -84,10 +85,12 @@ LISTING_COUNT_KEYS = ("listings", "sources_searched", "sources_found", "first_da
 
 def _parcel_address_ids(con: duckdb.DuckDBPyConnection, uid: str) -> set[str]:
     """The parcel's situs addresses and its owners' mailing addresses (address_ids)."""
-    return {str(r[0]) for r in con.execute("""
-        SELECT situs_address_id FROM parcels WHERE parcel_uid = ?
-        UNION SELECT n.address_id FROM owners o JOIN names n USING (source_id, party_id)
-        WHERE o.parcel_uid = ?""", [uid, uid]).fetchall() if r[0] is not None}  # fmt: skip
+    situs = con.execute("SELECT situs_address_id FROM parcels WHERE parcel_uid = ?", [uid])
+    out = {str(r[0]) for r in situs.fetchall() if r[0] is not None}
+    held = con.execute(f"""SELECT source_id, party_id FROM owners
+        WHERE {by_key(con, "owners", "parcel_uid", [uid])}""").fetchall()  # noqa: S608
+    who = _named(con, [(str(s), str(p)) for s, p in held], "source_id, party_id, address_id")
+    return out | {str(r["address_id"]) for r in who if r["address_id"] is not None}
 
 
 def _listing_counts(context: dict[str, Any]) -> dict[str, dict[str, Any]]:
