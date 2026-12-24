@@ -671,6 +671,7 @@ publisher_updates:
   ut.box_elder.recorder_index: null
   ut.iron.recorder_index: null
   ut.kane.recorder_index: null
+  ut.millard.recorder_index: null
   ut.sevier.recorder_index: null
   ut.summit.recorder_index: null
   ut.tooele.recorder_index: null

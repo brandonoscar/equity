@@ -1,0 +1,137 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 007A56 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 06C17D LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00232926",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUB TRSTEE & RECON",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 20AC14",
+    "TESTOWNER 039618"
+   ],
+   "grantors": [
+    "TESTOWNER 8EEDDB",
+    "TESTOWNER 1DC252"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00232927",
+   "page": null,
+   "refs": [
+    "00192311"
+   ]
+  },
+  {
+   "book": null,
+   "code": "WTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8F5839",
+    "TESTOWNER 6BB3DC"
+   ],
+   "grantors": [
+    "TESTOWNER A55976",
+    "TESTOWNER 42A969"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00232930",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C8359F"
+   ],
+   "grantors": [
+    "TESTOWNER 020993",
+    "TESTOWNER E4F0F3",
+    "TESTOWNER 4ECC5F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00232931",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WATER DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D274B2",
+    "TESTOWNER 9F9370"
+   ],
+   "grantors": [
+    "TESTOWNER FF9FF7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00232932",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "CERT REL ROLLBACK LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 77147B"
+   ],
+   "grantors": [
+    "TESTOWNER 77147B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "00232935",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SURVEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3890AC"
+   ],
+   "grantors": [
+    "TESTOWNER 26E230"
+   ],
+   "legal": [],
+   "number": "SUR-1258",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 16,
+ "total": 16,
+ "unit": "documents"
+}

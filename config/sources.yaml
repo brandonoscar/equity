@@ -442,6 +442,9 @@ ut.box_elder.recorder_index:
 ut.kane.recorder_index:
   min_interval_s: 3.0
 
+ut.millard.recorder_index:
+  min_interval_s: 3.0
+
 ut.sevier.recorder_index:
   min_interval_s: 3.0
 
