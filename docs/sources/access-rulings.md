@@ -96,6 +96,16 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   reCAPTCHA off on 2026-12-11. robots.txt is 404. The generic BrowserView adapter
   (`src/equity/adapters/newvision_browserview.py`) raises on these flags, so a Bergen config
   would refuse every run until the county turns them off.
+- **Mercer County NJ BrowserView** (`records.mercercountynj.gov/publicsearch/`, reached from the
+  RecordsNG_Search page's "Basic Search" button): not built. Its `api/search/clientinfo` (read
+  2026-12-24) has every flag off (`authentication: 0`, `useRecaptcha: 0`, `useRecaptchaV3: 0`,
+  `encryptData: 0`) and the search API answers without a session, but the launch page states
+  "Registration Required: You must be a registered user to search and view documents on this
+  website" (with a Registration Request Form, up to two business days to approve) and a
+  location restriction to users in the United States. Reading the API without the registration
+  the office requires would go around a login, so it stays out; robots.txt is 404. The
+  2026-12-18 note that Mercer's public search answered 403 (Akamai) was for
+  `www.mercercounty.org/publicsearch`, which still does.
 - **Bay and St. Johns FL LandmarkWeb** (`records2.baycoclerk.com/Recording`,
   `apps.stjohnsclerk.com/Landmark`): not built. Both disclaimers are warranty and liability text
   only, and neither robots.txt bars the search (Bay 404; St. Johns' redirects to the clerk site,
