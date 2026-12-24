@@ -64,6 +64,8 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | VA | `va.roanoke_county.sales_history` | Roanoke County | last six sales per parcel | 1901 on | 164,019 | none | `VA-COUNTIES` (in place of `va.roanoke_county.last_sale`) |
 | TN | `tn.hamilton.sales_history` | Hamilton County | last four sales per parcel | 1901 on | 568,983 | none | `TN` (in place of `tn.hamilton.last_sale`) |
 | KY | `ky.boone.sales_history` | Boone County | last three sales per parcel | 1901 on | 112,325 | none | `KY` (in place of `ky.boone.last_sale`) |
+| ID | `id.valley.sales_history` | Valley County | last three transfers per parcel, no price | 1962 on | 44,288 | seller | `ID` |
+| CO | `co.riogrande.last_sale` | Rio Grande County | latest sale, where the seller is named | 2006 to March 2025 | 3,769 | seller, buyer | `CO` |
 | VT | `vt.tax.property_transfers`, `vt.tax.property_transfers_archive` | statewide | every transfer-tax return | 2019 on (+ archive) | 238,242 | seller, buyer | `VT` |
 | WA | `wa.benton.sales_history` | Benton County | every sale | 1900 to 2022-04 | 360,381 | seller, buyer | not read (no run has a Benton owner layer) |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
