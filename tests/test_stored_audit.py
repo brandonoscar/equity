@@ -203,3 +203,16 @@ def test_scan_count_and_report_from_the_command_line(
 def test_todays_schema_is_read_from_the_migrations() -> None:
     columns = stored.schema_columns()
     assert "year_built" in columns["parcel"] and "recorded_on" in columns["instrument"]
+
+
+def test_a_running_load_is_not_a_finding_and_documents_stand_for_a_source() -> None:
+    found: dict[str, Any] = {
+        "at": "2026-12-24", "source_id": "zz.a", "finished": False, "unread_files": {"party": 1},
+        "tables": {t: {"parts": 9, "read": 9, "rows": 90, "missing_parts": 1, "missing_rows": n}
+                   for t, n in (("party", 40), ("instrument", 20))},
+    }  # fmt: skip
+    assert problems(found) == {("missing_parts", "instrument"): 20, ("missing_parts", "party"): 40}
+    assert stored.main_finding(stored.findings(found)).table == "instrument"
+    assert "| zz.a | 20 | instrument: 1 of 9 parts" in stored.report([found])
+    assert ("unread_files", "party") in problems({**found, "finished": True})
+    assert ("unread_files", "party") in problems({**found, "unread_files": {"party": 2}})

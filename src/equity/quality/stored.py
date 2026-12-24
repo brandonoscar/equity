@@ -372,7 +372,8 @@ PROBLEMS: dict[str, tuple[str, str, str]] = {
     "empty_days": ("Working days stored with no records", "days",
                    "The days around each hold several. A closed office looks the same."),
     "unread_files": ("Files nothing reads", "files",
-                     "Their part has no marker, or one that counts no rows in the table."),
+                     "Their part has no marker, or one that counts no rows in the table: the "
+                     "weekly match and the search index skip them."),
     "other_counts": ("Files that hold another number of rows than their marker says", "rows",
                      "File and marker are from different builds; the rows may be fine."),
     "impossible_dates": ("Dates before 1700 or after the file was read", "files",
@@ -381,6 +382,12 @@ PROBLEMS: dict[str, tuple[str, str, str]] = {
                         "Read as blank until the source is rebuilt."),
     "no_state": ("Files with no build record", "files", "Not counted, resumed or refreshed."),
 }  # fmt: skip
+
+
+# A running load stores a part's files before its marker: that many unmarked parts are normal.
+IN_FLIGHT = 1
+# The tables a source is about, first one found; the others (parties, provenance) hang off them.
+MAIN = ("instrument", "judgment", "court_case", "parcel", "business", "party")
 
 
 @dataclass(frozen=True)
@@ -420,7 +427,9 @@ def findings(found: Mapping[str, Any]) -> list[Finding]:
         some = ", ".join(found["empty_examples"][:3])
         add("empty_days", "", found["empty_days"], f"of {found['days']:,} days; e.g. {some}")
     for table, n in sorted(found.get("unread_files", {}).items()):
-        add("unread_files", table, n)
+        if n > IN_FLIGHT or found.get("finished"):
+            late = table == "judgment_lien_filing" and "written later by judgment_filings backfill"
+            add("unread_files", table, n, late or "")
     for table, t in sorted(found.get("tables", {}).items()):
         add("missing_parts", table, t.get("missing_rows", 0),
             f"{t.get('missing_parts', 0):,} of {t['parts']:,} parts; "
@@ -436,6 +445,12 @@ def findings(found: Mapping[str, Any]) -> list[Finding]:
     return out
 
 
+def main_finding(found: list[Finding]) -> Finding:
+    """The one that stands for a source: its main table's, else the largest."""
+    order = {t: i for i, t in enumerate(MAIN)}
+    return min(found, key=lambda f: (order.get(f.table, len(order)), -f.count, f.table))
+
+
 def load(out: Path) -> list[dict[str, Any]]:
     return [json.loads(p.read_text()) for p in sorted(out.glob("*.json"))]
 
@@ -447,7 +462,9 @@ def report(scans: list[dict[str, Any]], top: int = 40) -> str:
     lines = ["# Stored data audit", "",
              f"Read {' to '.join(dict.fromkeys((days[0], days[-1])))} by "
              "`python -m equity.quality.stored`, which changes nothing in storage. "
-             f"{len(scans):,} sources, {sum(s.get('parts', 0) for s in scans):,} finished parts.",
+             f"{len(scans):,} sources, {sum(s.get('parts', 0) for s in scans):,} finished parts. "
+             "A source is counted once per problem, by its main table (documents before their "
+             "parties); every table is in the CSV.",
              "", "| Problem | Sources | Count |", "|---|---:|---:|"]  # fmt: skip
     body: list[str] = []
     for problem, (heading, unit, meaning) in PROBLEMS.items():
@@ -455,8 +472,7 @@ def report(scans: list[dict[str, Any]], top: int = 40) -> str:
         for f in every:
             if f.problem == problem:
                 by[f.source_id].append(f)
-        # A source counts by its worst table: the others lose rows of the same records.
-        worst = sorted((max(fs, key=lambda f: (f.count, f.table)) for fs in by.values()),
+        worst = sorted((main_finding(fs) for fs in by.values()),
                        key=lambda f: (-f.count, f.source_id))  # fmt: skip
         lines.append(f"| {heading} | {len(worst):,} | {sum(f.count for f in worst):,} {unit} |")
         if not worst:
