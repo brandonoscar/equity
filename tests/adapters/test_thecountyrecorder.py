@@ -252,6 +252,15 @@ def test_parsers_on_odd_pages() -> None:
     assert tcr.parse_rows(junk) == {}
 
 
+def test_scrub_fixture_replaces_every_name() -> None:
+    a, _ = _adapter(_site(_two_pages))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    body["docs"][0]["other_names"] = ["SOMEONE REAL"]
+    out = json.loads(type(a).scrub_fixture(json.dumps(body).encode()))
+    names = [n for d in out["docs"] for k in ("grantors", "grantees", "other_names") for n in d[k]]
+    assert names and all(n.startswith("TESTOWNER ") for n in names)
+
+
 def test_health_searches_the_fixed_day() -> None:
     a, _ = _adapter(_site(_two_pages))
     report = a.health()

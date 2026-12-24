@@ -36,6 +36,7 @@ without the detail page; a row like that stops the search (SearchRefused).
 from __future__ import annotations
 
 import html
+import json
 import re
 from collections.abc import Mapping
 from datetime import date
@@ -44,6 +45,7 @@ from typing import Any, ClassVar
 from equity.adapters.day_index import DayIndexAdapter, DaySearch, SearchRefused, load_config
 from equity.adapters.edoctec_webforms import form_state
 from equity.adapters.recorder_platform import platform_configs
+from equity.adapters.rows import canonical_json
 
 PLATFORM = "thecountyrecorder"
 PAGE_SIZE = 100
@@ -171,6 +173,16 @@ class TheCountyRecorder(DayIndexAdapter):
     @property
     def search_url(self) -> str:
         return f"{self.config.base_url}Introduction.aspx?CK={self.county_key}"
+
+    @classmethod
+    def scrub_fixture(cls, content: bytes) -> bytes:
+        """The base scrub, plus the names a row gave with no side."""
+        from equity.adapters.record import pseudonym  # the recorder imports the registry
+
+        data = json.loads(super().scrub_fixture(content))
+        for d in data["docs"]:
+            d["other_names"] = [pseudonym("name", n) for n in d.get("other_names") or ()]
+        return canonical_json(data)
 
     def _open_county(self) -> str:
         """The search form of this county, after the disclaimer in a new session."""
