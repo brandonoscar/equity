@@ -198,7 +198,6 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | SC | `sc.lexington.last_sale` | `sc.lexington.parcels` | 147,082 (147,217) | `SaleDate` (date field) | `SalePrice` | `CAMA_DeedBook`, `CAMA_DeedPage` | none | `SC` |
 | SC | `sc.mccormick.last_sale` | `sc.mccormick.parcels` | 12,538 (12,729) | `taxInstrmn` (M/D/YYYY text) | `taxConside` | `taxDeedBoo`, `taxDeedPag` | none | `SC` |
 | SD | `sd.codington.last_sale` | `sd.codington.parcels` | 0 (18,486) | `INSTRUMENT` (M/D/YYYY text) | none | `BOOK`, `PAGE`, `DEED_TYPE` | none | `SD` |
-| SD | `sd.hutchinson.last_sale` | `sd.hutchinson.parcels` | 10,446 (13,440) | `SALE_DATE` (M/D/YYYY text) | `SALE_AMOUNT` | `RECORDING` | `SELLER` | none yet |
 | SD | `sd.miner.last_sale` | `sd.miner.parcels` | 0 (5,302) | `INSTRUMENT` (M/D/YYYY text) | none | `BOOK`, `PAGE`, `DEED_TYPE` | none | `SD` |
 | TN | `tn.davidson.last_sale` | `tn.davidson.parcels` | 288,042 (288,093) | `OwnDate` (date field) | `SalePrice` | `OwnInstr` | none | `TN` |
 | TN | `tn.hamilton.last_sale` | `tn.hamilton.parcels` | 170,316 (170,316) | `SALE1DATE` (date field) | `SALE1CONSD` | `SALE1BOOK`, `SALE1PAGE` | none | `TN` |
@@ -231,11 +230,6 @@ filled, of all rows); they count parcel rows, not distinct sales.
 | NC | `nc.craven.property_sales` | `nc.craven.parcels` | 195,585 sales, every transfer | `SALE_DATE` | `STPRIC` | book/page | seller, buyer | none yet |
 | GA | `ga.cobb.parcel_sales` | `ga.cobb.parcels` | 946,493 sales, every sale | `SALEDT` | `PRICE` | none | none | `GA` |
 | GA | `ga.richmond.property_sales` | `ga.richmond.parcels` | 114,741 sales | `saledate` | `saleprice` | book/page | seller, buyer | `GA` |
-| SD | `sd.brule.recent_sales` | `sd.brule.parcels` | recent sales layer | `DATE` | `SALE_AMOUNT_int` | book/page | seller, buyer | none yet |
-| SD | `sd.davison.recent_sales` | `sd.davison.parcels` | good and rejected sales layers | `SALE_DATE` | `SALE_AMOUNT` | book/page | seller, buyer | none yet |
-| SD | `sd.jerauld.recent_sales` | `sd.jerauld.parcels` | recent sales layer | `SALES_DATE` | `SELLING_PRICE` | book/page | seller, buyer | none yet |
-| SD | `sd.tripp.recent_sales` | `sd.tripp.parcels` | recent sales layer | `DATE_RS` | `SALE_AMOUNT_int` | book/page | seller, buyer | none yet |
-| SD | `sd.turner.recent_sales` | `sd.turner.parcels` | recent sales layer | `RS_DATE` | `RS_PRICE` | book/page | seller, buyer | none yet |
 | KS | `ks.atchison.last_sale` | `ks.atchison.parcels` | 9,879 rows | `SaleDate` | `Price` | none | none | none yet |
 | CA | `ca.alameda.ownership_transfers` | `ca.alameda.parcels` | 197,567 rows, 2 years | `transfer_dt` | `value_from_trans_tax` | document number | none | `CA` |
 | NE | `ne.lancaster.recent_sales` | `ne.lancaster.parcels` | 3,582 sales, 1 year | `SaleDate` | `SalePrice` | instrument number | seller, buyer | `NE-COUNTIES` |

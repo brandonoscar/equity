@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (2005). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1999). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (2005). Adapters never log in or pa
 | PA | 67 | 38 | 91 | 6 | parcels (18), recorder (5), sales (23), court (18), tax (16), liens (1), other (10) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 4 | 11 | parcels (1), sales (2), other (1) | parcels (9), business (1), other (1) |
 | SC | 46 | 26 | 48 | 0 | parcels (21), recorder (3), sales (20), tax (3), other (1) | — |
-| SD | 66 | 12 | 14 | 1 | parcels (6), sales (3), other (5) | tax (1) |
+| SD | 66 | 6 | 8 | 1 | parcels (6), sales (2) | tax (1) |
 | TN | 95 | 9 | 19 | 2 | parcels (5), recorder (1), sales (7), tax (2), other (4) | parcels (2) |
 | TX | 254 | 51 | 97 | 23 | parcels (8), recorder (34), sales (7), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 7 | 9 | 4 | parcels (5), recorder (1), tax (3) | parcels (2), court (1), other (1) |
@@ -1723,19 +1723,13 @@ Cost model as the source rows state it: free (2005). Adapters never log in or pa
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (state) | 46 | Tax | `sd.dor.top_delinquent_business` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Beadle County | 46005 | Parcels / owners | `sd.beadle.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Brule County | 46015 | Other | `sd.brule.recent_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Codington County | 46029 | Parcels / owners | `sd.codington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Codington County | 46029 | Sales / transfers | `sd.codington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
-| Davison County | 46035 | Other | `sd.davison.recent_sales` | arcgis | free | by hand |  |  |  |  |  |
-| Hutchinson County | 46067 | Sales / transfers | `sd.hutchinson.last_sale` | arcgis | free | by hand |  |  |  |  |  |
-| Jerauld County | 46073 | Other | `sd.jerauld.recent_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 46083 | Parcels / owners | `sd.lincoln.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Miner County | 46097 | Parcels / owners | `sd.miner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Miner County | 46097 | Sales / transfers | `sd.miner.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Minnehaha County | 46099 | Parcels / owners | `sd.minnehaha.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pennington County | 46103 | Parcels / owners | `sd.pennington.parcels` | arcgis | free | by hand |  |  |  |  |  |
-| Tripp County | 46123 | Other | `sd.tripp.recent_sales` | arcgis | free | by hand |  |  |  |  |  |
-| Turner County | 46125 | Other | `sd.turner.recent_sales` | arcgis | free | by hand |  |  |  |  |  |
 
 ## TN
 
