@@ -112,6 +112,19 @@ fields:
              exemption_code_5, exemption_code_6, exemption_code_7, exemption_code_8,
              exemption_code_9, exemption_code_10]
     codes: {"4183": "Y", "4184": "Y", "4185": "Y", "4186": "Y"}
+# `bank`, filled on 1,184,436 of 4,740,915 parcels on the 2025 roll (10,660 values, 2026-12-23).
+# What it is: when a bank or tax service sends notice that a mortgage escrow account was opened
+# or closed (Real Property Tax Law s. 518), the assessor "adds a code to their data file for the
+# bank or TSO" (sponsor memo of 2021 Senate bill S1823, nysenate.gov). The dataset's dictionary
+# says instead "Identifier for the bank used in the latest sale transaction"; the values
+# (CORELOGIC, LERETA) are tax services, which take part in no sale. Each assessing unit has its
+# own codes and the state publishes no list, so a code is kept as a code. Zeros, a bare 'C' and
+# 'NONE' fill the column where there is no code. A run of nines is kept: it may be a town's
+# "other bank" code, and nothing published says so.
+lender_listing:
+  field: bank
+  values: codes
+  filler: "[0 -]+|C0*|NONE|N/?A"
 value_basis: "full_market_value = full market value on the final assessment roll (ORPTS: the price the parcel would bring in an arm's-length sale); assessment_total = total assessed value (the municipality's level of assessment varies, so assessed values are not comparable across towns). assessment_land, the taxable values and the exemption amounts are not mapped. homestead = a STAR exemption code (RPTL §425, primary residence of an owner; four-digit 4183-4186 in any of exemption_code_1..10) is on the roll; no STAR code is unknown (STAR closed to new applicants in 2016). tax_year = roll_year (the calendar year the roll was filed); the adapter dates it Jan 1 of that year."
 terms:
   url: https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52

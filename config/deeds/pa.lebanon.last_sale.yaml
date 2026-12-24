@@ -1,0 +1,24 @@
+source_id: pa.lebanon.last_sale
+state: PA
+county_fips: "42075"
+# Lebanon County PA parcel layer: each parcel's latest sale with deed book and page and price
+# (54,327 of 54,441 rows dated on 2026-12-23, 52,523 with a price; 1 is the nominal deed price).
+api: arcgis
+layer_url: https://utility.arcgis.com/usrsvcs/servers/7072ca11c43c43feb1ab453851e847b9/rest/services/LandRecords/TaxParcels/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, MAP_NUMBER, DEED_BOOK_, SALE_DATE, SALE_PRICE]
+date_field: SALE_DATE
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [MAP_NUMBER, SALE_DATE, DEED_BOOK_]
+doc_type: DEED
+doc_type_raw: Lebanon County PA latest sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MAP_NUMBER, county_fips: "42075", evidence: [DEED_BOOK_]}   # = pa.lebanon.parcels parcel_id
+terms:
+  url: https://utility.arcgis.com/usrsvcs/servers/7072ca11c43c43feb1ab453851e847b9/rest/services/LandRecords/TaxParcels/MapServer
+  summary: "Lebanon County PA tax parcels, public ArcGIS Online item 'Property Lines' served through utility.arcgis.com, free, no login, token or fee; licenseInfo is a no-warranty disclaimer only. utility.arcgis.com/robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

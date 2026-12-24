@@ -124,7 +124,7 @@ rules:
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
             tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
-            wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
+            wi.milwaukee.foreclosure_sales, wi.racine.sheriff_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
             us.hud.fha_reo, az.cochise.tax_deed_auction, oh.lucas.land_bank,
             oh.mahoning.land_bank, oh.cuyahoga.forfeited_land_sale, oh.lorain.forfeited_land_sale,
@@ -134,6 +134,7 @@ rules:
             in.delaware.tax_sale, in.delaware.tax_sale_results, mn.dakota.sheriff_sales,
             mn.wright.tax_forfeited_land, mn.mille_lacs.tax_forfeited_land,
             mn.carlton.tax_forfeited_land_sale, co.douglas.tax_lien_sale,
+            co.douglas.tax_liens,
             ut.box_elder.tax_sale, ak.kenai_peninsula.land_sale,
             ak.fairbanks_north_star.tax_foreclosures, ga.dekalb.surplus_property,
             ga.dekalb.excess_funds, nv.washoe.excess_proceeds, az.mohave.excess_proceeds, la.shreveport.adjudicated_property,
@@ -314,7 +315,7 @@ rules:
   # New Jersey SR1A: the year-to-date file is replaced as counties report (the page said
   # 'Last Updated 11/05/26' on 2026-12-10), so monthly.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
-            nj.treasury.sr1a,
+            nj.treasury.sr1a, nj.treasury.modiv_lenders,
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,
@@ -353,6 +354,21 @@ rules:
   # before the weekly "*liens" / "*delinquent*" rule.
   - match: [ca.los_angeles.special_assessment_liens, oh.clermont.special_assessments,
             oh.clermont.delinquent_utility_assessments]
+    every_hours: 720
+    mode: rebuild
+  # Cape Coral's balances owed on a lot (assessments, code case charges): one current table the
+  # City rewrites, about 80 pages of it.
+  - match: [fl.cape_coral.assessment_payoffs, fl.cape_coral.code_enforcement_balances]
+    every_hours: 168
+    mode: rebuild
+  # Oregon's delinquent taxpayer list: a resolved debt leaves it within 14 days. About two hours
+  # a read (each debtor is opened, one request a second), so every two weeks.
+  - match: [or.dor.delinquent_taxpayers]
+    every_hours: 336
+    mode: rebuild
+  # Colorado's delinquent taxpayer lists: a paid debt leaves them after 15 days; about five hours a
+  # read, so monthly.
+  - match: [co.dor.delinquent_taxpayers]
     every_hours: 720
     mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
@@ -442,6 +458,8 @@ publisher_updates:
   pa.dauphin.recorder_index: null
   ca.nevada.recorder_index: null
   wa.pend_oreille.recorder_index: null
+  # One ArcGIS table of every document; edited the day it was read, no cadence stated.
+  wa.wahkiakum.recorder_index: null
   ky.fayette.recorder_index: null
   ms.desoto.recorder_index: null
   nj.union.recorder_index: null
@@ -738,6 +756,9 @@ publisher_updates:
   # Indiana sales disclosures: one zip per year on www.stats.indiana.edu/topic/sdf.asp; how
   # often a year's zip is replaced is not stated.
   in.dlgf.sales_disclosures: null
+  # Wisconsin transfer returns: one file per month, offered once the month ends; a past month can
+  # gain late or amended returns, no cadence stated.
+  wi.revenue.retr: null
   # Cook County Recorder open-data extracts, one dataset per recording year (2011 to 2015).
   il.cook.recorder_foreclosures_2011: fixed
   il.cook.recorder_foreclosures_2012: fixed

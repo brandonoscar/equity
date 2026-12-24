@@ -587,6 +587,56 @@ def test_arcgis_epoch_dates() -> None:
 
     assert str(_date(1648771200000)) == "2022-04-01"
     assert _date(True) is None and _date(1e30) is None
+    # late 1966 to early 1973 is a short number either side of 1970
+    assert str(_date(86400000)) == "1970-01-02" and str(_date(-98726400000)) == "1966-11-15"
+    assert _date(0) is None and _date(20240705) is None and _date(-28800000) is None
+
+
+def test_number_dates_are_yyyymmdd(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/l.xlsx", portal=None, dataset=None,
+               released_on=None, date_field="on", uid="no", amount=None, number_dates=["on"],
+               parcel=None,
+               county_fips="46083", parties=[{"role": "grantor", "name": "who"}])  # fmt: skip
+    book = _xlsx([["No", "On", "Who"], ["1", "20211130", "ROE, JO"], ["2", "2161221", "ROE, JO"]])
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    assert [str(r["recorded_on"]) for t, r in out if t == "instrument"] == ["2021-11-30"]
+
+
+def test_party_role_by_doc_type_and_escaped_comma_names(tmp_path: Path) -> None:
+    """A whole recorder index: the first side is the borrower or the debtor by document type,
+    names are comma lists with '\\\\,' inside a name, and the county's own match is kept."""
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/l.xlsx", portal=None, dataset=None,
+               released_on=None, date_field="on", uid="no", amount=None,
+               doc_type={"field": "type", "default": "OTHER",
+                         "map": {"DEED OF TRUST": "DEED_OF_TRUST", "LIEN": "STATUTORY_LIEN"}},
+               skip_names=["THE PUBLIC"],
+               parties=[{"role": "other", "name": "from", "comma_list": True,
+                         "role_by_type": {"DEED_OF_TRUST": "borrower", "STATUTORY_LIEN": "debtor"}},
+                        {"role": "other", "name": "to", "comma_list": True,
+                         "role_by_type": {"DEED_OF_TRUST": "lender"}}],
+               parcel={"kind": "pin", "field": "lot", "county_fips": "53069",
+                       "evidence": ["how", "via"]})  # fmt: skip
+    loan = ["1", "2020-01-02", "Deed Of Trust", "ROE\\, JO,ROE\\, ANN", "BIG BANK"]
+    rows = [["No", "On", "Type", "From", "To", "Lot", "How", "Via"],
+            [*loan, "9", "RELATED", "7"], [*loan, "8", "DIRECT", ""],
+            ["2", "2020-01-02", "Lien", "DOE LLC", "THE PUBLIC,HOA\\, INC", "9", "DIRECT", ""],
+            ["3", "2020-01-02", "Survey", "DOE LLC", "", "9", "LEGAL", ""]]  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": _xlsx(rows)})
+    names = {r["party_id"]: r["raw_name"] for t, r in out if t == "party"}
+    sides = sorted((r["role"], names[r["party_id"]]) for t, r in out if t == "instrument_party")
+    assert sides == [
+        ("borrower", "ROE, ANN"),
+        ("borrower", "ROE, JO"),
+        ("debtor", "DOE LLC"),
+        ("lender", "BIG BANK"),
+        ("other", "DOE LLC"),
+        ("other", "HOA, INC"),
+    ]
+    links = sorted((r["parcel_uid"], json.dumps(r["evidence"]["row"])) for t, r in out
+                   if t == "instrument_parcel")  # fmt: skip
+    assert links == [("53069-8", '{"how": "DIRECT"}'), ("53069-9", '{"how": "DIRECT"}'),
+                     ("53069-9", '{"how": "LEGAL"}'),
+                     ("53069-9", '{"how": "RELATED", "via": "7"}')]  # fmt: skip
 
 
 def _rows_of(cls: Any, responses: dict[str, bytes]) -> list[tuple[str, dict[str, Any]]]:
@@ -733,6 +783,19 @@ def test_join_fields_build_a_parcel_key_from_two_fields(tmp_path: Path) -> None:
     lots = sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel")
     assert lots == ["36001-010100-65.62-1-79", "36001-01010006506200010790000000",
                     "36001-01010006506200010800000000"]  # fmt: skip
+
+
+def test_difference_fields_give_the_unpaid_balance(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://a.test/l.xlsx", portal=None, dataset=None,
+               released_on=None, listed_on="listed", date_field="listed", uid="bill",
+               difference_fields={"balance": ["billed", "paid"]}, amount="balance",
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Bill", "Billed", "Paid", "Owner"], ["1", "1,888.40", "150.31", "ROE, JO"],
+                  ["2", "20.00", "", "ROE, JO"], ["3", "10.00", "12.00", "ROE, JO"]])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    # a blank payment is not read as zero, and an overpaid bill is not a debt
+    assert sorted(str(r["principal_amount"]) for t, r in out if t == "instrument") == [
+        "1738.09", "None", "None"]  # fmt: skip
 
 
 def test_pin_suffix_is_appended_to_the_parcel_key(tmp_path: Path) -> None:

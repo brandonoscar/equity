@@ -1,0 +1,25 @@
+source_id: mo.benton.last_sale
+state: MO
+county_fips: "29015"
+# Benton County MO (Warsaw) Assessor parcel layer: the date the owner acquired each parcel with the
+# deed book and page (or year and document number) and the consideration where one is on file
+# (32,001 of 32,456 rows dated on 2026-12-23, 3,122 with a price).
+api: arcgis
+layer_url: https://bentongis.integritygis.com/Geocortex/Essentials/REST/sites/Benton_County_MO/map/mapservices/1/rest/services/x/MapServer/9
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_no, deed_bkpg, date_acquire, consider]
+date_field: date_acquire
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [parcel_no, date_acquire, deed_bkpg]
+doc_type: DEED
+doc_type_raw: Benton County MO latest sale
+consideration: consider
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_no, county_fips: "29015", evidence: [deed_bkpg]}   # = mo.benton.parcels parcel_id
+terms:
+  url: https://bentongis.integritygis.com/Geocortex/Essentials/REST/sites/Benton_County_MO/map/mapservices/1/rest/services/x/MapServer
+  summary: "Benton County MO Assessor's public web map (IntegrityGIS, Geocortex), guest access, free, no login, token or fee; no licence, copyright, redistribution or commercial-use text on the service or the site's viewer configuration. bentongis.integritygis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

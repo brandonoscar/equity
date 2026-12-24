@@ -1,0 +1,90 @@
+{
+ "layer": "https://bentongis.integritygis.com/Geocortex/Essentials/REST/sites/Benton_County_MO/map/mapservices/1/rest/services/x/MapServer/9",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "consider": 0.0,
+   "date_acquire": 76204800000,
+   "deed_bkpg": "324-387",
+   "parcel_no": "155015000005060000"
+  },
+  {
+   "OBJECTID": 2,
+   "consider": 0.0,
+   "date_acquire": 115689600000,
+   "deed_bkpg": "332-287",
+   "parcel_no": "027036002010007000"
+  },
+  {
+   "OBJECTID": 3,
+   "consider": 0.0,
+   "date_acquire": 1730419200000,
+   "deed_bkpg": "2024-4882",
+   "parcel_no": "062003000000003000"
+  },
+  {
+   "OBJECTID": 4,
+   "consider": 0.0,
+   "date_acquire": 1617062400000,
+   "deed_bkpg": "2021-1672",
+   "parcel_no": "163005003001005008"
+  },
+  {
+   "OBJECTID": 5,
+   "consider": 0.0,
+   "date_acquire": 1412121600000,
+   "deed_bkpg": "629-1474",
+   "parcel_no": "163006004001001004"
+  },
+  {
+   "OBJECTID": 6,
+   "consider": 0.0,
+   "date_acquire": 1678665600000,
+   "deed_bkpg": "2023-924",
+   "parcel_no": "151012001010008000"
+  },
+  {
+   "OBJECTID": 7,
+   "consider": 175000.0,
+   "date_acquire": 1771545600000,
+   "deed_bkpg": "2026-736",
+   "parcel_no": "146023000000002000"
+  },
+  {
+   "OBJECTID": 8,
+   "consider": 0.0,
+   "date_acquire": 1599177600000,
+   "deed_bkpg": "2020-4123",
+   "parcel_no": "142003004003014000"
+  },
+  {
+   "OBJECTID": 9,
+   "consider": 0.0,
+   "date_acquire": 867628800000,
+   "deed_bkpg": "454-1595",
+   "parcel_no": "068027001006006000"
+  },
+  {
+   "OBJECTID": 10,
+   "consider": 0.0,
+   "date_acquire": 1270684800000,
+   "deed_bkpg": "605-2314",
+   "parcel_no": "134020001008015000"
+  },
+  {
+   "OBJECTID": 11,
+   "consider": 0.0,
+   "date_acquire": 1690502400000,
+   "deed_bkpg": "2023-4592",
+   "parcel_no": "145022003006011000"
+  },
+  {
+   "OBJECTID": 12,
+   "consider": 0.0,
+   "date_acquire": 1754524800000,
+   "deed_bkpg": "2025-3113",
+   "parcel_no": "145022003006012001"
+  }
+ ],
+ "where": "1=1"
+}

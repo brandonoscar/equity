@@ -1,0 +1,25 @@
+source_id: mi.bay.last_sale
+state: MI
+county_fips: "26017"
+# Bay County MI (Bay City) parcel layer, a July 2019 copy: each parcel's latest sale with liber and
+# page (or document number) and price (36,385 of 52,297 rows dated on 2026-12-23, 33,810 with a
+# price; sales to 2019-04-12).
+api: arcgis
+layer_url: https://services9.arcgis.com/VCZSohy9bsHzD6Fq/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: [FID]
+select: [FID, PARCELID, liberpage, lastSaleDa, lastSalePr]
+date_field: lastSaleDa
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PARCELID, lastSaleDa, liberpage]
+doc_type: DEED
+doc_type_raw: Bay County MI latest sale
+consideration: lastSalePr
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "26017", evidence: [liberpage]}   # = mi.bay.parcels parcel_id
+terms:
+  url: https://services9.arcgis.com/VCZSohy9bsHzD6Fq/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Bay County Road Commission (MI) ArcGIS Online item, public hosted feature service, free, no login, token or fee; no licence text. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

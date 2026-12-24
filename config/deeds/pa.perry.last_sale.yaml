@@ -1,0 +1,24 @@
+source_id: pa.perry.last_sale
+state: PA
+county_fips: "42099"
+# Perry County PA parcel layer: each parcel's latest sale with deed book and page and price (22,460
+# of 22,489 parcels dated on 2026-12-23, 20,904 with a price; 1 is the nominal deed price).
+api: arcgis
+layer_url: https://services.arcgis.com/b1rOZp0BNgsXJwyv/arcgis/rest/services/Perry_County_Web_Map_WFL1/FeatureServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SLH_BOOK, SLH_SALE_D, SLH_PRICE]
+date_field: SLH_SALE_D
+partition: year
+first_year: 1901     # placeholder and mistyped dates are not read
+uid: [PIN, SLH_SALE_D, SLH_BOOK]
+doc_type: DEED
+doc_type_raw: Perry County PA latest sale
+consideration: SLH_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "42099", evidence: [SLH_BOOK]}   # = pa.perry.parcels parcel_id
+terms:
+  url: https://services.arcgis.com/b1rOZp0BNgsXJwyv/arcgis/rest/services/Perry_County_Web_Map_WFL1/FeatureServer
+  summary: "Perry County PA ArcGIS Online item 'Perry County Parcel Viewer', public hosted feature service, free, no login, token or fee; no licenseInfo, description or copyright text; the viewer disclaimer is no-warranty only. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

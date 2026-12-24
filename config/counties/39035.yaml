@@ -31,6 +31,15 @@ fields:
   total_value: certified_tax_total
   assessed_value: tax_assessed_total
   tax_year: cur_tax_year
+# `lender`, filled on 361,701 of 521,238 parcels (897 values) on 2026-12-23: 'NO LENDER' 153,319,
+# Cotality 138,802, Lereta 40,069, then banks and also many owners and public bodies that get
+# their own bills (land banks, cities, the parks). The filler values say how a bill is sent, not
+# to whom. The county publishes no definition of the column.
+lender_listing:
+  field: lender
+  values: names
+  none_values: [NO LENDER]
+  filler: "ELECTRONIC TAX BILLS.*|UNDELIVERABLE TAX BILL|DT-DELINQUENT TAXES"
 value_basis: "certified_tax_land / certified_tax_building / certified_tax_total are the Fiscal Officer's certified market (appraised) values for cur_tax_year (2026 on 2026-11-24; certified_tax_total equals tax_market_total); tax_assessed_total is the 35% assessed value for the same year. Exempt, abated, TIF and prior-year columns are not mapped. mail_name (the tax-bill addressee) is not mapped: parcel_owner is the owner of record. book_page, grantor/grantee and sale fields are not mapped."
 terms:
   url: https://cuyahoga.maps.arcgis.com/home/item.html?id=ffaaa1651d5540419469375d680f3245

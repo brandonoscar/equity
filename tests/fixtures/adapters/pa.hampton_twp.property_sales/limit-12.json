@@ -1,0 +1,150 @@
+{
+ "layer": "https://services6.arcgis.com/cMgmhwu0L5CeOOoS/arcgis/rest/services/Department_of_Community_Development_Public_View/FeatureServer/4",
+ "rows": [
+  {
+   "GRANTEE": "TESTOWNER DABFAA",
+   "GRANTOR": "TESTOWNER 7AAFEF",
+   "LIBER": "8521",
+   "OBJECTID": 1,
+   "PAGE": "533",
+   "PARCELID": "1211-M-276",
+   "RECORDDT": null,
+   "SALEAMNT": 169500,
+   "SITEADDRESS": null,
+   "TRANSDT": 1159747200000
+  },
+  {
+   "GRANTEE": "TESTOWNER E680B5",
+   "GRANTOR": "TESTOWNER D9543C",
+   "LIBER": "8439",
+   "OBJECTID": 2,
+   "PAGE": "532",
+   "PARCELID": "615-C-249",
+   "RECORDDT": null,
+   "SALEAMNT": 1,
+   "SITEADDRESS": null,
+   "TRANSDT": 1159920000000
+  },
+  {
+   "GRANTEE": "TESTOWNER 92892D",
+   "GRANTOR": "TESTOWNER 94ADDF",
+   "LIBER": "10306",
+   "OBJECTID": 3,
+   "PAGE": "22",
+   "PARCELID": "1355-F-138-5132",
+   "RECORDDT": null,
+   "SALEAMNT": 175000,
+   "SITEADDRESS": null,
+   "TRANSDT": 1160092800000
+  },
+  {
+   "GRANTEE": "TESTOWNER E63026",
+   "GRANTOR": "TESTOWNER F24F8A",
+   "LIBER": "10702",
+   "OBJECTID": 4,
+   "PAGE": "563",
+   "PARCELID": "1209-D-32",
+   "RECORDDT": null,
+   "SALEAMNT": 960000,
+   "SITEADDRESS": null,
+   "TRANSDT": 1160006400000
+  },
+  {
+   "GRANTEE": "TESTOWNER 24DCEC",
+   "GRANTOR": "TESTOWNER 3F3DD1",
+   "LIBER": "12681",
+   "OBJECTID": 5,
+   "PAGE": "118",
+   "PARCELID": "1078-A-129",
+   "RECORDDT": null,
+   "SALEAMNT": 252000,
+   "SITEADDRESS": null,
+   "TRANSDT": 1159833600000
+  },
+  {
+   "GRANTEE": "TESTOWNER 695841",
+   "GRANTOR": "TESTOWNER 32F8D2",
+   "LIBER": "8047",
+   "OBJECTID": 6,
+   "PAGE": "117",
+   "PARCELID": "1354-M-124",
+   "RECORDDT": null,
+   "SALEAMNT": 1,
+   "SITEADDRESS": null,
+   "TRANSDT": 1159747200000
+  },
+  {
+   "GRANTEE": "TESTOWNER 2F7F7E",
+   "GRANTOR": "TESTOWNER 16EA08",
+   "LIBER": "4573",
+   "OBJECTID": 7,
+   "PAGE": "325",
+   "PARCELID": "1077-K-34",
+   "RECORDDT": null,
+   "SALEAMNT": 140000,
+   "SITEADDRESS": null,
+   "TRANSDT": 1159920000000
+  },
+  {
+   "GRANTEE": "TESTOWNER D77357",
+   "GRANTOR": "TESTOWNER 959908 INC",
+   "LIBER": "12882",
+   "OBJECTID": 8,
+   "PAGE": "587",
+   "PARCELID": "1075-S-307",
+   "RECORDDT": null,
+   "SALEAMNT": 381657,
+   "SITEADDRESS": null,
+   "TRANSDT": 1160006400000
+  },
+  {
+   "GRANTEE": "TESTOWNER C2E838",
+   "GRANTOR": "TESTOWNER 959908 INC",
+   "LIBER": "11917",
+   "OBJECTID": 9,
+   "PAGE": "510",
+   "PARCELID": "1076-N-109",
+   "RECORDDT": null,
+   "SALEAMNT": 415000,
+   "SITEADDRESS": null,
+   "TRANSDT": 1160006400000
+  },
+  {
+   "GRANTEE": "TESTOWNER 31F018",
+   "GRANTOR": "TESTOWNER ECF6E4 LP",
+   "LIBER": " ",
+   "OBJECTID": 10,
+   "PAGE": " ",
+   "PARCELID": "1075-S-340",
+   "RECORDDT": null,
+   "SALEAMNT": 0,
+   "SITEADDRESS": null,
+   "TRANSDT": 1160006400000
+  },
+  {
+   "GRANTEE": "TESTOWNER 31F018",
+   "GRANTOR": "TESTOWNER ECF6E4 LP",
+   "LIBER": " ",
+   "OBJECTID": 11,
+   "PAGE": " ",
+   "PARCELID": "1075-S-350",
+   "RECORDDT": null,
+   "SALEAMNT": 0,
+   "SITEADDRESS": null,
+   "TRANSDT": 1160006400000
+  },
+  {
+   "GRANTEE": "TESTOWNER 31F018",
+   "GRANTOR": "TESTOWNER ECF6E4 LP",
+   "LIBER": " ",
+   "OBJECTID": 12,
+   "PAGE": " ",
+   "PARCELID": "1075-S-360",
+   "RECORDDT": null,
+   "SALEAMNT": 0,
+   "SITEADDRESS": null,
+   "TRANSDT": 1160006400000
+  }
+ ],
+ "where": "((TRANSDT IS NOT NULL OR RECORDDT IS NOT NULL) AND (RECORDDT IS NULL OR RECORDDT < DATE '2027-01-01'))"
+}

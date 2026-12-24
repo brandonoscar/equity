@@ -1,0 +1,36 @@
+source_id: va.charles_city.parcels
+state: VA
+# Charles City County VA parcels joined to the assessment roll (6,514 polygons, 5,864 accounts on
+# 2026-12-23, last edited 2026-12-02; 2022 roll). An account with several polygons is one parcel.
+# Owner_Line2 mixes a second owner, a care-of line and a street, so it is not mapped;
+# Owner_Line3 is the street when it is filled (1,559 rows): most rows print no street at all.
+layer_url: https://services5.arcgis.com/7ELQsoO4nWXrJNri/arcgis/rest/services/Parcels_with_Sales_Valuation_and_Reports/FeatureServer/0
+order_by: OBJECTID
+filter: "Acct_Num IS NOT NULL"
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "036"}
+fields:
+  parcel_id: Acct_Num
+  owner1: Owner_Line1
+  mail_line1: Owner_Line3
+  mail_city: Owner_City
+  mail_state: Owner_State
+  mail_zip: Owner_Zip
+  situs_line1: Prop_Address
+  situs_city: Prop_City
+  situs_state: {const: VA}
+  situs_zip: Prop_Zip
+  land_value: Total_Land
+  bldg_value: Total_Imp
+  total_value: Total_Value
+  tax_year: Year_Assd
+extra_pii: [Owner_Line2]
+value_basis: "Total_Value = appraised value on the Year_Assd (2022) reassessment, land plus improvements. Virginia assesses at 100% of fair market value."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8ce4cc615c9c4569a60c9625342d6a70
+  summary: "Charles City County VA ArcGIS Online item 'Parcels with Sales Valuation and Reports', published in the county organization by its GIS contractor (Axim), public hosted feature service, free, no login or fee; license, access and description text are empty. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,150 @@
+{
+ "layer": "https://services1.arcgis.com/32wfTde6zPzZl2pZ/arcgis/rest/services/Richardson_SalePoints_042726_View/FeatureServer/1",
+ "rows": [
+  {
+   "OBJECTID": 4,
+   "f_adjusted": 1000000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER 5AF6FF",
+   "f_gntrnam1": "TESTOWNER 267159",
+   "f_legaldsc": "31-03-13 31-3-13 40A NE1/4NW1/4",
+   "parcelid": 740000365,
+   "parcelids": "740000977 740000985",
+   "propaddr": "TESTOWNER 351A49",
+   "saledate": "2026-01-14"
+  },
+  {
+   "OBJECTID": 195,
+   "f_adjusted": 344000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER F48281",
+   "f_gntrnam1": "TESTOWNER 0D2410 LLC",
+   "f_legaldsc": "14-03-13 14-3-13 3.47A TR SE/C NE1/4NE1/4",
+   "parcelid": 740049399,
+   "parcelids": null,
+   "propaddr": "TESTOWNER 66024A",
+   "saledate": "2025-09-29"
+  },
+  {
+   "OBJECTID": 196,
+   "f_adjusted": 230000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER F91494 LLC",
+   "f_gntrnam1": "TESTOWNER AC937C",
+   "f_legaldsc": "14-03-13 14-3-13 3.47A TR SE/C NE1/4NE1/4",
+   "parcelid": 740049399,
+   "parcelids": null,
+   "propaddr": "TESTOWNER 66024A",
+   "saledate": "2025-07-09"
+  },
+  {
+   "OBJECTID": 207,
+   "f_adjusted": 685000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER 7DBDEF LLC",
+   "f_gntrnam1": "TESTOWNER CB9415",
+   "f_legaldsc": "19-03-14 19-3-14 80A E1/2NE1/4",
+   "parcelid": 740045121,
+   "parcelids": null,
+   "propaddr": "TESTOWNER DCBFFB",
+   "saledate": "2025-02-14"
+  },
+  {
+   "OBJECTID": 228,
+   "f_adjusted": 453180,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER 6B5FCF",
+   "f_gntrnam1": "TESTOWNER F563CF",
+   "f_legaldsc": "21-03-14 21-3-14 67.34 N1/2SW1/4",
+   "parcelid": 740048198,
+   "parcelids": null,
+   "propaddr": "TESTOWNER 4C8D89",
+   "saledate": "2025-11-14"
+  },
+  {
+   "OBJECTID": 229,
+   "f_adjusted": 400000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER 80FD49",
+   "f_gntrnam1": "TESTOWNER 191141",
+   "f_legaldsc": "21-03-14 21-3-14 67.34 N1/2SW1/4",
+   "parcelid": 740048198,
+   "parcelids": null,
+   "propaddr": "TESTOWNER 4C8D89",
+   "saledate": "2024-11-19"
+  },
+  {
+   "OBJECTID": 241,
+   "f_adjusted": 588000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER 42A769",
+   "f_gntrnam1": "TESTOWNER 31256A",
+   "f_legaldsc": "20-03-14 20-3-14 80A W1/2SW1/4",
+   "parcelid": 740003542,
+   "parcelids": null,
+   "propaddr": "TESTOWNER D4BECB",
+   "saledate": "2025-04-14"
+  },
+  {
+   "OBJECTID": 304,
+   "f_adjusted": 794750,
+   "f_deedtype": null,
+   "f_gntenam1": "TESTOWNER F39D67",
+   "f_gntrnam1": "TESTOWNER 86A689",
+   "f_legaldsc": "28-03-13 28-3-13 18.5A PT N1/2NW1/4NW1/4",
+   "parcelid": 740000667,
+   "parcelids": "740000640 740000675 740000632",
+   "propaddr": "TESTOWNER DF1066",
+   "saledate": "2024-11-15"
+  },
+  {
+   "OBJECTID": 412,
+   "f_adjusted": 640000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER A3A3A6 LLC",
+   "f_gntrnam1": "TESTOWNER CB9415",
+   "f_legaldsc": "07-03-14 7-3-14 120A E1/2NE1/4 & E1/2W1/2NE1/4",
+   "parcelid": 740048643,
+   "parcelids": null,
+   "propaddr": "TESTOWNER F3DA18",
+   "saledate": "2023-11-21"
+  },
+  {
+   "OBJECTID": 458,
+   "f_adjusted": 1400000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER EEF98A",
+   "f_gntrnam1": "TESTOWNER F7E8F5",
+   "f_legaldsc": "21-03-14 21-3-14 75.06A S1/2NE1/4 LESS HWY & LESS 3.53A TR E1/2E1/2",
+   "parcelid": 740044842,
+   "parcelids": "740044826 740044834",
+   "propaddr": "TESTOWNER C5CD9D",
+   "saledate": "2025-03-14"
+  },
+  {
+   "OBJECTID": 462,
+   "f_adjusted": 1750000,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER 0E91E0 LP",
+   "f_gntrnam1": "TESTOWNER CB9415",
+   "f_legaldsc": "08-03-14 8-3-14 160A SE1/4",
+   "parcelid": 740044486,
+   "parcelids": "740044494",
+   "propaddr": "TESTOWNER E61AEB",
+   "saledate": "2024-11-06"
+  },
+  {
+   "OBJECTID": 559,
+   "f_adjusted": 555808,
+   "f_deedtype": "WARR",
+   "f_gntenam1": "TESTOWNER 366733",
+   "f_gntrnam1": "TESTOWNER 336872",
+   "f_legaldsc": "20-02-15 20-2-15 73.93A E1/2SE1/4",
+   "parcelid": 740040421,
+   "parcelids": null,
+   "propaddr": "TESTOWNER E7A218",
+   "saledate": "2025-09-12"
+  }
+ ],
+ "where": "1=1"
+}

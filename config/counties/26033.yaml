@@ -1,0 +1,33 @@
+source_id: mi.sault_ste_marie.parcels
+state: MI
+# City of Sault Ste. Marie (Chippewa County), the city's parcel layer (6,662 rows on 2026-12-23,
+# 6,572 with a parcel number, 2026 roll): owner, mailing address, situs, SEV and principal
+# residence exemption. The rest of the county is not in it.
+layer_url: https://services3.arcgis.com/IjGOQocTRPiKhCCK/arcgis/rest/services/ParcelsWebService_4326_view/FeatureServer/78
+order_by: OBJECTID
+filter: "PIN <> ''"
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  parcel_id: PIN              # '17-051-501-001-00'
+  owner1: OwnerName1
+  owner2: OwnerName2
+  mail_line1: OwnerAddress
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropStreetCombined
+  situs_city: {const: SAULT SAINTE MARIE}
+  situs_state: {const: MI}
+  assessed_value: YrCurrentSEV
+  tax_year: YearCurrent
+  homestead: CurrentYrPRE
+value_basis: "YrCurrentSEV = state equalized value (Michigan: 50% of true cash value, MCL 211.27a) on the YearCurrent roll; 0 on exempt parcels. CurrentYrPRE = principal residence exemption percent, mapped as homestead (> 0)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c414109d3227492c95063c283b41fbc4
+  summary: "City of Sault Ste. Marie MI (ArcGIS Online owner CityofSSM), public hosted feature view 'ParcelsWebService_4326 view', free, no login, token or fee; no license or use-constraint text on the item. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,118 @@
+{
+ "dataset": "8p3y-6p23",
+ "rows": [
+  {
+   "deeddate": "2004-01-30T00:00:00.000",
+   "instrumentnumber": "000408099",
+   "instrumenttypecode": "GWDVL",
+   "ownershiptransferid": "818001",
+   "propertyid": "140394",
+   "recordeddate": "2004-02-02T00:00:00.000",
+   "saletypecode": "S",
+   "transferchangereasoncode": "OWN",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "deeddate": "2008-09-17T00:00:00.000",
+   "instrumentnumber": "0008072218",
+   "instrumenttypecode": "WD",
+   "ownershiptransferid": "971568",
+   "propertyid": "266596",
+   "recordeddate": "2008-09-18T00:00:00.000",
+   "transferchangereasoncode": "OWN"
+  },
+  {
+   "deeddate": "2009-09-04T00:00:00.000",
+   "instrumentnumber": "009065686",
+   "instrumenttypecode": "GWD",
+   "ownershiptransferid": "961635",
+   "propertyid": "171936",
+   "recordeddate": "2009-09-08T00:00:00.000",
+   "saletypecode": "ALML",
+   "transferchangereasoncode": "OWN",
+   "transfervaliditycode": "VALID"
+  },
+  {
+   "deeddate": "2014-12-21T00:00:00.000",
+   "instrumentnumber": "01-2278-2014",
+   "instrumenttypecode": "UNRECD",
+   "ownershiptransferid": "1281406",
+   "propertyid": "186472",
+   "recordeddate": "2014-12-21T00:00:00.000",
+   "transferchangereasoncode": "OWN"
+  },
+  {
+   "deeddate": "2015-10-10T00:00:00.000",
+   "instrumentnumber": "015102187",
+   "instrumenttypecode": "GWD",
+   "ownershiptransferid": "1095375",
+   "propertyid": "229919",
+   "recordeddate": "2015-11-23T00:00:00.000",
+   "transferchangereasoncode": "OWN"
+  },
+  {
+   "deeddate": "2019-01-05T00:00:00.000",
+   "instrumentnumber": "01810799",
+   "ownershiptransferid": "1182789",
+   "propertyid": "348879",
+   "recordeddate": "2019-01-05T00:00:00.000",
+   "transferchangereasoncode": "S"
+  },
+  {
+   "causenumber": "02-0079-CP1",
+   "deeddate": "2004-01-20T00:00:00.000",
+   "instrumentnumber": "#02-0079-CP1",
+   "instrumenttypecode": "PROBATE",
+   "ownershiptransferid": "818346",
+   "propertyid": "117269",
+   "recordeddate": "2004-01-20T00:00:00.000",
+   "transferchangereasoncode": "OWN"
+  },
+  {
+   "causenumber": "07-0135-CP4",
+   "deeddate": "2006-11-06T00:00:00.000",
+   "instrumentnumber": "07-0135-CP4",
+   "ownershiptransferid": "908846",
+   "propertyid": "111079",
+   "recordeddate": "2007-03-07T00:00:00.000",
+   "transferchangereasoncode": "OWN"
+  },
+  {
+   "deeddate": "2008-10-21T00:00:00.000",
+   "instrumentnumber": "#08-1734-FC1",
+   "instrumenttypecode": "DD",
+   "ownershiptransferid": "992174",
+   "propertyid": "171987",
+   "recordeddate": "2008-10-28T00:00:00.000",
+   "transferchangereasoncode": "NC"
+  },
+  {
+   "deeddate": "2026-09-21T00:00:00.000",
+   "instrumentnumber": "09/24/2026",
+   "instrumenttypecode": "GWD",
+   "ownershiptransferid": "1425755",
+   "propertyid": "109358",
+   "recordeddate": "2026-09-24T00:00:00.000",
+   "transferchangereasoncode": "OWN"
+  },
+  {
+   "deeddate": "2007-02-23T00:00:00.000",
+   "instrumentnumber": "100383",
+   "instrumenttypecode": "DC",
+   "ownershiptransferid": "904307",
+   "propertyid": "68752",
+   "recordeddate": "2007-02-23T00:00:00.000",
+   "transferchangereasoncode": "NEW"
+  },
+  {
+   "deeddate": "2004-04-27T00:00:00.000",
+   "instrumentnumber": "1004034589",
+   "instrumenttypecode": "SWDVL",
+   "ownershiptransferid": "825316",
+   "propertyid": "239156",
+   "recordeddate": "2004-05-04T00:00:00.000",
+   "transferchangereasoncode": "OWN"
+  }
+ ],
+ "where": "(instrumentnumber is not null and recordeddate is not null and propertyid is not null)"
+}
