@@ -1,0 +1,89 @@
+"""Birth dates and Social Security numbers printed in public records are never stored.
+
+Courts and recorders sometimes print them inside a party's name or a docket line. Every source
+is loaded through equity.ingest.load_fetched, which passes its rows through `scrub` first, so no
+adapter has to remember to do this. What is cut, from every free-text column:
+
+- a labeled Social Security number, whole, masked or only its last digits ('SSN 000-00-0000',
+  'SS# XXX-XX-0000', 'last four of SSN: 0000');
+- a masked number without a label ('XXX-XX-0000');
+- a labeled birth date ('DOB 1/2/1900', 'born on January 2, 1900').
+
+In the name columns also a bare 000-00-0000. Elsewhere that shape can be a parcel or case number,
+so it is kept. Bare dates ('TRUST DATED 1/2/2003') and four bare digits are kept too: nothing says
+they are private. An adapter that knows its source prints them bare cuts them itself.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Mapping
+from typing import Any
+
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
+_DATE = (
+    r"(?:[0-9]{1,2}[/.-][0-9]{1,2}[/.-](?:[0-9]{4}|[0-9]{2})(?![0-9])"
+    r"|[0-9]{4}-[0-9]{2}-[0-9]{2}(?![0-9])"
+    rf"|{_MONTH}\s+[0-9]{{1,2}}(?:st|nd|rd|th)?,?\s+[0-9]{{4}}(?![0-9]))"
+)
+_SSN = r"(?:SSN|S\.S\.N\.?|SS\s?\#|SS\s?No\b\.?|social security(?:\s(?:number|no\b\.?|\#))?)"
+_DIGITS = r"(?:[0-9X*]{3}[- ]?[0-9X*]{2}[- ]?[0-9X*]{4}|[X*-]*[0-9]{4})(?![0-9])"
+_OPEN, _CLOSE = r"[\s,;(\[]*", r"[)\]]?"
+
+_LABELED = re.compile(
+    rf"{_OPEN}\b(?:DOB|D\.O\.B\.?|date\s+of\s+birth|born(?:\s+on)?)[\s:.\#-]*{_DATE}{_CLOSE}"
+    rf"|{_OPEN}\blast\s+(?:four|4)(?:\s+digits)?(?:\s+of)?(?:\s+(?:the|his|her|their))?\s+{_SSN}"
+    rf"[\s:.\#]*(?:is\s+)?{_DIGITS}{_CLOSE}"
+    rf"|{_OPEN}(?<![A-Za-z]){_SSN}[\s:.\#]*"
+    rf"(?:\(?(?:last\s+(?:four|4)(?:\s+digits)?|ending(?:\s+in)?)\)?[\s:.\#]*)?{_DIGITS}{_CLOSE}"
+    rf"|{_OPEN}(?<![A-Za-z0-9*-])[X*]{{3}}-?[X*]{{2}}-?[0-9]{{4}}(?![0-9]){_CLOSE}",
+    re.IGNORECASE,
+)
+_BARE_SSN = re.compile(rf"{_OPEN}(?<![\w-])[0-9]{{3}}-[0-9]{{2}}-[0-9]{{4}}(?![\w-]){_CLOSE}")
+# Cheap first look: nearly every value has none of these and is returned as it is.
+_MAYBE = re.compile(
+    r"SSN|S\.S\.N|SS ?\#|SS ?No|social sec|DOB|D\.O\.B|of\s+birth|\bborn\b|[X*]{3}-?[X*]{2}"
+    r"|[0-9]{3}-[0-9]{2}-[0-9]{4}",
+    re.IGNORECASE,
+)
+
+NAME_COLUMNS = frozenset({
+    "raw_name", "last_name", "first_name", "middle", "org_name_norm", "vesting_raw",
+})  # fmt: skip
+# Keys, hashes and provenance: never text a clerk typed.
+_KEY = re.compile(r"(?:_id|_uid|_sha256|_uri|_hash|_url|_path|_norm_key)$")
+_KEYS = frozenset({"jurisdiction", "record_key", "source_uri", "request", "geoid"})
+_PROVENANCE = frozenset({"source", "fetch_log", "source_record"})
+
+
+def strip_private(text: str, *, name: bool = False) -> str:
+    """The text without birth dates and Social Security numbers; the same text if it has none."""
+    if not _MAYBE.search(text):
+        return text
+    bare = _LABELED.sub("", text)
+    if name:
+        bare = _BARE_SSN.sub("", bare)
+    return text if bare == text else " ".join(bare.split()).strip(" ,;([")
+
+
+# What a name that was nothing but a private number becomes: no letters, so it matches nobody
+# (the schema does not take a blank name).
+NO_NAME = "-"
+
+
+def _scrub_row(row: Mapping[str, Any]) -> dict[str, Any]:
+    out = dict(row)
+    for column, value in row.items():
+        if isinstance(value, str) and column not in _KEYS and not _KEY.search(column):
+            out[column] = strip_private(value, name=column in NAME_COLUMNS)
+    if row.get("raw_name") and not out["raw_name"]:
+        out["raw_name"] = NO_NAME
+    return out
+
+
+def scrub(by_table: Mapping[str, list[dict[str, Any]]]) -> dict[str, list[dict[str, Any]]]:
+    """One fetch's rows by table, scrubbed. A party whose name was nothing but a birth date or a
+    Social Security number keeps its row, named NO_NAME, so the debt or case that points to it is
+    not lost."""
+    return {t: rows if t in _PROVENANCE else [_scrub_row(r) for r in rows]
+            for t, rows in by_table.items()}  # fmt: skip
