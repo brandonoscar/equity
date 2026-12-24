@@ -40,6 +40,8 @@ AT = datetime(2026, 12, 24, tzinfo=UTC)
         ("XX-XX-0000", ""),
         ("XX-XX0000", ""),
         ("X-XX-0000", ""),
+        ("XXXX-XX-0000", ""),
+        ("XX-XXXX0000", ""),
         ("XXX-XX-000000", ""),
         ("SS NO XXX-XX-0000", ""),
         ("TESTOWNER ANN DBA SOCIAL SECURITY TRUST # XXX-XX-0000", "TESTOWNER ANN DBA"),

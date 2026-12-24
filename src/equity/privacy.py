@@ -40,7 +40,7 @@ _LABELED = re.compile(
     rf"|{_OPEN}(?<![A-Za-z]){_SSN}[\s:.\#]*"
     rf"(?:\(?(?:last\s+(?:four|4)(?:\s+digits)?|ending(?:\s+in)?)\)?[\s:.\#]*)?{_DIGITS}{_CLOSE}"
     rf"|{_OPEN}(?<![A-Za-z0-9*-])(?:[X*]{{3}}-?[X*]{{2}}-?[0-9]{{4}}(?![0-9])"
-    rf"|[X*]{{1,3}}-[X*]{{1,3}}-?[0-9]{{4,}}(?:\.[0-9]+)?){_CLOSE}",
+    rf"|[X*]{{1,6}}-[X*]{{1,6}}-?[0-9]{{4,}}(?:\.[0-9]+)?){_CLOSE}",
     re.IGNORECASE,
 )
 _BARE_SSN = re.compile(
