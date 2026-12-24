@@ -1,0 +1,308 @@
+[
+ {
+  "fips": "27001",
+  "county": "Aitkin County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27013",
+  "county": "Blue Earth County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27017",
+  "county": "Carlton County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27023",
+  "county": "Chippewa County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27031",
+  "county": "Cook County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27033",
+  "county": "Cottonwood County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27039",
+  "county": "Dodge County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27045",
+  "county": "Fillmore County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27057",
+  "county": "Hubbard County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27061",
+  "county": "Itasca County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27067",
+  "county": "Kandiyohi County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27069",
+  "county": "Kittson County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27073",
+  "county": "Lac qui Parle County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27075",
+  "county": "Lake County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27077",
+  "county": "Lake of the Woods County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27079",
+  "county": "Le Sueur County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27081",
+  "county": "Lincoln County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27087",
+  "county": "Mahnomen County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27089",
+  "county": "Marshall County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27103",
+  "county": "Nicollet County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27107",
+  "county": "Norman County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27113",
+  "county": "Pennington County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27117",
+  "county": "Pipestone County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27119",
+  "county": "Polk County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27121",
+  "county": "Pope County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27125",
+  "county": "Red Lake County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27133",
+  "county": "Rock County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27135",
+  "county": "Roseau County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27139",
+  "county": "Scott County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27151",
+  "county": "Swift County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27155",
+  "county": "Traverse County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27157",
+  "county": "Wabasha County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27167",
+  "county": "Wilkin County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "27173",
+  "county": "Yellow Medicine County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "No LandShark site found: the vendor's usual addresses for this county (landshark.co.<county>.mn.us, landshark.<county>countymn.gov, erecord.co.<county>.mn.us and similar) gave no LandShark config. The county's own recorder search was not found or opened yet. Mortgages sit in the same recorder index as deeds.",
+  "link": null,
+  "checked": "2026-12-24"
+ }
+]

@@ -1,0 +1,137 @@
+[
+ {
+  "fips": "39007",
+  "county": "Ashtabula County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39019",
+  "county": "Carroll County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39069",
+  "county": "Henry County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39091",
+  "county": "Logan County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39113",
+  "county": "Montgomery County",
+  "record_type": "deeds",
+  "access": "not_confirmed",
+  "evidence": "The Recorder's Information Search System (RISS) at riss.mcrecorder.org is named by several directories as the free index and image search. From here the connection failed (HTTPS) and HTTP answered 503, so what it asks for was not seen.",
+  "link": "https://riss.mcrecorder.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39113",
+  "county": "Montgomery County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "Same recorder index as deeds. The Recorder's Information Search System (RISS) at riss.mcrecorder.org is named by several directories as the free index and image search. From here the connection failed (HTTPS) and HTTP answered 503, so what it asks for was not seen.",
+  "link": "https://riss.mcrecorder.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39115",
+  "county": "Morgan County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39133",
+  "county": "Portage County",
+  "record_type": "deeds",
+  "access": "not_confirmed",
+  "evidence": "The county's Recorder page (it links a 'Find My Deed' search) answered HTTP 403 to this client. The old cotthosting.com/ohportage search page now answers 404.",
+  "link": "https://www.portagecounty-oh.gov/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39133",
+  "county": "Portage County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "Same recorder index as deeds. The county's Recorder page (it links a 'Find My Deed' search) answered HTTP 403 to this client. The old cotthosting.com/ohportage search page now answers 404.",
+  "link": "https://www.portagecounty-oh.gov/recorder",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39141",
+  "county": "Ross County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39149",
+  "county": "Shelby County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39171",
+  "county": "Williams County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39173",
+  "county": "Wood County",
+  "record_type": "deeds",
+  "access": "not_confirmed",
+  "evidence": "The county's Quick Links page lists 'Real Estate Index Search' at co.wood.oh.us/recorder/; that host did not connect from here. woodcountyohio.gov's robots.txt disallows ClaudeBot by name (the project's own user agent is not named).",
+  "link": "https://www.co.wood.oh.us/recorder/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39173",
+  "county": "Wood County",
+  "record_type": "mortgages",
+  "access": "not_confirmed",
+  "evidence": "Same recorder index as deeds. The county's Quick Links page lists 'Real Estate Index Search' at co.wood.oh.us/recorder/; that host did not connect from here. woodcountyohio.gov's robots.txt disallows ClaudeBot by name (the project's own user agent is not named).",
+  "link": "https://www.co.wood.oh.us/recorder/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "39175",
+  "county": "Wyandot County",
+  "record_type": "judgments",
+  "access": "not_confirmed",
+  "evidence": "Ohio certificates of judgment are filed with the Clerk of Courts (common pleas), not the recorder; the clerk's online docket for this county was not checked yet.",
+  "link": null,
+  "checked": "2026-12-24"
+ }
+]
