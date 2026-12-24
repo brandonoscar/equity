@@ -254,8 +254,8 @@ def read_rows(text: str) -> list[dict[str, str]]:
     reader = csv.reader(io.StringIO(text.lstrip("﻿"), newline=""))
     try:
         header = [h.strip() for h in next(reader)]
-    except StopIteration:
-        return []
+    except StopIteration:  # a window without judgments still has the header row
+        raise ValueError("not a JP extract (an empty answer)") from None
     if not header or header[0] != HEADER:
         raise ValueError(f"not a JP extract (first column {header[:1]!r})")
     return [dict(zip(header, rec, strict=False)) for rec in reader if any(rec)]
