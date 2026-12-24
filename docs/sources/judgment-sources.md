@@ -86,6 +86,7 @@ Verdict key:
 | AR | Washington County Circuit Clerk public records page (checked 2026-12-24): robots.txt disallows us or did not answer | — | NONE |
 | CA | None. SOS JL1 judgment liens: paid bulk orders. Recorder abstracts: no open data found | — | NONE |
 | CA | County court portals checked 2026-12-23: San Benito, Kings and El Dorado need a login; Lake has a CAPTCHA on case search; no case-search link found for Merced or Tuolumne | — | NONE |
+| CA | San Joaquin County Superior Court (Journal Technologies eCourt portal, linked from sjcourts.org): the court's Terms of Use (effective 2026-04-09) bar "automated tools to scrape or download content in bulk without permission"; checked 2026-12-24 | — | NONE |
 | CO | data.colorado.gov UCC filing data: IRS, hospital and statutory liens, no judgments | Statewide | PARTIAL (adjacent liens) |
 | CO | Denver County Court (checked 2026-12-23): searches by case number or name only | — | NONE |
 | CO | Denver County Court public portal (`public.denvercountycourt.org`, checked 2026-12-23): carries a CAPTCHA | — | NONE (CAPTCHA) |
@@ -115,6 +116,7 @@ Verdict key:
 | KS | Department of Revenue tax warrant list (checked 2026-12-24): the old search pages answer 404, and the Department now sends people to the court case search above | — | NONE |
 | KY | None. Supreme Court Order 2026-30 calls commercial use inconsistent with the courts' public mission | — | NONE |
 | LA | None for judgments (NOLA open data has code-enforcement hearings) | — | NONE |
+| LA | Shreveport City Court (Caddo Parish; civil up to $35,000): its records link is a Tyler portal on `tylertech.cloud`, not opened. Baton Rouge City Court (`brcc.brgov.com`, "Civil Case Status Filed By Attorney"): the server did not answer (503, robots.txt included); try again; checked 2026-12-24 | — | NONE |
 | ME | None verified (SOS personal-property judgment liens exist) | — | NONE |
 | MD | None loaded. The Judiciary's statewide Judgment and Liens Search (`jportal.mdcourts.gov/judgment`, checked 2026-12-23) searches by county and filing date with no login or CAPTCHA and has no robots.txt, but its terms page answers 403 to automated visitors, so the terms are unread and no search was run. District Court civil-judgment bulk costs $2,775 up front plus $500 per update | Statewide | HOLD (owner: terms) |
 | MA | None. The Trial Court's eServices search (`masscourts.org`, statewide, checked 2026-12-23) answers with a browser challenge and asks crawlers to wait 60 seconds between requests; the Trial Court otherwise publishes only aggregate eviction reports (PDF and Tableau) | — | NONE |
