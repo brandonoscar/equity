@@ -6,7 +6,8 @@ county_fips: "27171"   # Wright County
 # Exhibits of the council's agenda items, one file per council date. They are the lists the
 # council was asked to certify: an account paid before the county's cut-off is not marked, and
 # later payments are not read.
-# The amount is the total: balance plus fee. One line a year has no parcel number and is left out.
+# The amount is the total: balance plus fee. One line in 2024 and in 2025 has no parcel number and
+# is left out; the 2026 list adds up to its printed total.
 # The name is the billing customer, who may be a tenant, not the owner: loaded as `other`.
 # Debt kind: utility_lien.
 # Not in a match run: past rolls, with no record of what was paid since.
@@ -17,6 +18,7 @@ url: https://www.otsegomn.gov/AgendaCenter
 files:
   "2024-10-14": https://www.otsegomn.gov/AgendaCenter/ViewFile/Item/158?fileID=7883
   "2025-10-13": https://www.otsegomn.gov/AgendaCenter/ViewFile/Item/242?fileID=7884
+  "2026-10-12": https://www.otsegomn.gov/AgendaCenter/ViewFile/Item/333?fileID=7979
 header: Account
 pdf_blocks:
   start: '[0-9]{3}-[0-9]{3}-[0-9]{6}'
@@ -24,9 +26,9 @@ pdf_blocks:
   line_sep: " // "
   fields:
     parcel_number: '([0-9]{3}-[0-9]{3}-[0-9]{6})'
-    customer: '^\s*[0-9]{5}-[0-9]{2}\s*\|\s*([^|]+?)\s*\|'
+    customer: '^\s*[0-9]{5}-[0-9]{2}\s*\|\s*([^|0-9\s][^|]*?)\s*\|'
     service_address: '\|\s*([0-9]+ [^|]*?)\s*(?:\|\s*)?[0-9]{3}-[0-9]{3}-[0-9]{6}'
-    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=\s*(?: // |$))'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=[\s|]*(?: // |$))'
   require: [parcel_number, certified]
 date_field: file
 uid: [file, parcel_number, service_address, customer, certified]

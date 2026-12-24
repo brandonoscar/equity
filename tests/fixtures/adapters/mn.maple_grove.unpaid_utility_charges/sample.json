@@ -1,0 +1,4637 @@
+{
+ "rows": [
+  {
+   "account": "0294988105",
+   "certified": "410.38",
+   "customer": "",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1842 TEST ST"
+  },
+  {
+   "account": "0716680107",
+   "certified": "594.32",
+   "customer": "TESTOWNER 01DA83",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6896 TEST ST"
+  },
+  {
+   "account": "0702754505",
+   "certified": "588.81",
+   "customer": "TESTOWNER B4BA01",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5457 TEST ST"
+  },
+  {
+   "account": "0701906209",
+   "certified": "317.05",
+   "customer": "TESTOWNER 3C8571",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8692 TEST ST"
+  },
+  {
+   "account": "0605626703",
+   "certified": "346.42",
+   "customer": "TESTOWNER 1B8074",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4454 TEST ST"
+  },
+  {
+   "account": "0274369704",
+   "certified": "444.75",
+   "customer": "TESTOWNER AA553F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8337 TEST ST"
+  },
+  {
+   "account": "0204050606",
+   "certified": "478.97",
+   "customer": "TESTOWNER A45AEA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8362 TEST ST"
+  },
+  {
+   "account": "0101973702",
+   "certified": "793.56",
+   "customer": "TESTOWNER CAAF60",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7017 TEST ST"
+  },
+  {
+   "account": "0506920108",
+   "certified": "122.90",
+   "customer": "TESTOWNER 0E0388",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1432 TEST ST"
+  },
+  {
+   "account": "0524869403",
+   "certified": "129.93",
+   "customer": "TESTOWNER 502CF8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4307 TEST ST"
+  },
+  {
+   "account": "0952955612",
+   "certified": "131.29",
+   "customer": "TESTOWNER A9A3EB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7783 TEST ST"
+  },
+  {
+   "account": "0191187505",
+   "certified": "128.75",
+   "customer": "TESTOWNER 5679AC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8569 TEST ST"
+  },
+  {
+   "account": "0171769205",
+   "certified": "230.00",
+   "customer": "TESTOWNER F0DE26",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5011 TEST ST"
+  },
+  {
+   "account": "0415997607",
+   "certified": "1,603.69",
+   "customer": "TESTOWNER B0BB9B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2203 TEST ST"
+  },
+  {
+   "account": "0607741106",
+   "certified": "512.21",
+   "customer": "TESTOWNER 854EDF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4075 TEST ST"
+  },
+  {
+   "account": "0713914203",
+   "certified": "330.03",
+   "customer": "TESTOWNER 07AFC5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3717 TEST ST"
+  },
+  {
+   "account": "0420935605",
+   "certified": "693.41",
+   "customer": "TESTOWNER 81EED0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4188 TEST ST"
+  },
+  {
+   "account": "0952979012",
+   "certified": "481.16",
+   "customer": "TESTOWNER 0F2B8B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6609 TEST ST"
+  },
+  {
+   "account": "0198170000",
+   "certified": "546.88",
+   "customer": "TESTOWNER 156DF4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6617 TEST ST"
+  },
+  {
+   "account": "0174272809",
+   "certified": "380.28",
+   "customer": "TESTOWNER B3FCD8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3075 TEST ST"
+  },
+  {
+   "account": "0416027600",
+   "certified": "1,603.69",
+   "customer": "TESTOWNER 69E1C1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8132 TEST ST"
+  },
+  {
+   "account": "0423953208",
+   "certified": "423.24",
+   "customer": "TESTOWNER 9A6191",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "615 TEST ST"
+  },
+  {
+   "account": "0174265201",
+   "certified": "204.08",
+   "customer": "TESTOWNER 59B865",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4696 TEST ST"
+  },
+  {
+   "account": "0423085806",
+   "certified": "565.02",
+   "customer": "TESTOWNER 41E3C4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2230 TEST ST"
+  },
+  {
+   "account": "0046540000",
+   "certified": "529.40",
+   "customer": "TESTOWNER 73BD32",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1555 TEST ST"
+  },
+  {
+   "account": "0890682404",
+   "certified": "86.27",
+   "customer": "TESTOWNER BB8417",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3573 TEST ST"
+  },
+  {
+   "account": "0025131605",
+   "certified": "582.43",
+   "customer": "TESTOWNER 3876A9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2338 TEST ST"
+  },
+  {
+   "account": "0721680501",
+   "certified": "564.86",
+   "customer": "TESTOWNER 5A6882",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4582 TEST ST"
+  },
+  {
+   "account": "0421961905",
+   "certified": "561.74",
+   "customer": "TESTOWNER 781DF4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4772 TEST ST"
+  },
+  {
+   "account": "0526681300",
+   "certified": "658.55",
+   "customer": "TESTOWNER E1E32A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3906 TEST ST"
+  },
+  {
+   "account": "0174270008",
+   "certified": "463.83",
+   "customer": "TESTOWNER 0C2BB2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4237 TEST ST"
+  },
+  {
+   "account": "0610955708",
+   "certified": "163.24",
+   "customer": "TESTOWNER F6EBE4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1653 TEST ST"
+  },
+  {
+   "account": "0952962142",
+   "certified": "177.73",
+   "customer": "TESTOWNER 437951",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7106 TEST ST"
+  },
+  {
+   "account": "0031745304",
+   "certified": "306.71",
+   "customer": "TESTOWNER 199ECB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1294 TEST ST"
+  },
+  {
+   "account": "0038205805",
+   "certified": "235.89",
+   "customer": "TESTOWNER B43A71",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "465 TEST ST"
+  },
+  {
+   "account": "0952947177",
+   "certified": "509.06",
+   "customer": "TESTOWNER F8A9E0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7353 TEST ST"
+  },
+  {
+   "account": "0632913104",
+   "certified": "523.65",
+   "customer": "TESTOWNER AF7C2A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7987 TEST ST"
+  },
+  {
+   "account": "0711886101",
+   "certified": "819.95",
+   "customer": "TESTOWNER F9F97B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7004 TEST ST"
+  },
+  {
+   "account": "0274360008",
+   "certified": "125.82",
+   "customer": "TESTOWNER 0596C1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6739 TEST ST"
+  },
+  {
+   "account": "0047792704",
+   "certified": "695.42",
+   "customer": "TESTOWNER 56EB74",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5951 TEST ST"
+  },
+  {
+   "account": "0323758305",
+   "certified": "114.12",
+   "customer": "TESTOWNER D557A2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5457 TEST ST"
+  },
+  {
+   "account": "0425034405",
+   "certified": "103.81",
+   "customer": "TESTOWNER 0293CB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6327 TEST ST"
+  },
+  {
+   "account": "0280738800",
+   "certified": "351.38",
+   "customer": "TESTOWNER FE8D41",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7767 TEST ST"
+  },
+  {
+   "account": "0181398909",
+   "certified": "117.04",
+   "customer": "TESTOWNER 5BAD65",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5531 TEST ST"
+  },
+  {
+   "account": "0415025202",
+   "certified": "342.52",
+   "customer": "TESTOWNER 63BCCD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6030 TEST ST"
+  },
+  {
+   "account": "0025090203",
+   "certified": "272.74",
+   "customer": "TESTOWNER 8C68B0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7127 TEST ST"
+  },
+  {
+   "account": "0001035600",
+   "certified": "1,030.84",
+   "customer": "TESTOWNER 45E3CD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3059 TEST ST"
+  },
+  {
+   "account": "0609795101",
+   "certified": "464.12",
+   "customer": "TESTOWNER D785D5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3794 TEST ST"
+  },
+  {
+   "account": "0512908703",
+   "certified": "433.58",
+   "customer": "TESTOWNER 1B4BE6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6805 TEST ST"
+  },
+  {
+   "account": "0515892600",
+   "certified": "601.79",
+   "customer": "TESTOWNER D22F70",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4526 TEST ST"
+  },
+  {
+   "account": "0174251403",
+   "certified": "197.01",
+   "customer": "TESTOWNER 988C06",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7309 TEST ST"
+  },
+  {
+   "account": "0271209505",
+   "certified": "260.40",
+   "customer": "TESTOWNER D211B3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7278 TEST ST"
+  },
+  {
+   "account": "0413000407",
+   "certified": "241.35",
+   "customer": "TESTOWNER F24CC9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2645 TEST ST"
+  },
+  {
+   "account": "0509692006",
+   "certified": "227.49",
+   "customer": "TESTOWNER E8BA0B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6085 TEST ST"
+  },
+  {
+   "account": "0503889903",
+   "certified": "435.35",
+   "customer": "TESTOWNER D78F9B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "702 TEST ST"
+  },
+  {
+   "account": "0294472302",
+   "certified": "545.41",
+   "customer": "TESTOWNER F14A63",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8463 TEST ST"
+  },
+  {
+   "account": "0290716400",
+   "certified": "183.26",
+   "customer": "TESTOWNER 587708",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7799 TEST ST"
+  },
+  {
+   "account": "0612762005",
+   "certified": "131.67",
+   "customer": "TESTOWNER B21F3A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8305 TEST ST"
+  },
+  {
+   "account": "0197226700",
+   "certified": "394.43",
+   "customer": "TESTOWNER E23FEC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1595 TEST ST"
+  },
+  {
+   "account": "0322740101",
+   "certified": "328.60",
+   "customer": "TESTOWNER 98911E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5998 TEST ST"
+  },
+  {
+   "account": "0106097904",
+   "certified": "475.17",
+   "customer": "TESTOWNER 6F2648",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3871 TEST ST"
+  },
+  {
+   "account": "0514875103",
+   "certified": "527.86",
+   "customer": "TESTOWNER 05BEE8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2594 TEST ST"
+  },
+  {
+   "account": "0197169004",
+   "certified": "325.72",
+   "customer": "TESTOWNER 556486",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8417 TEST ST"
+  },
+  {
+   "account": "0288212508",
+   "certified": "264.91",
+   "customer": "TESTOWNER A54420",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6207 TEST ST"
+  },
+  {
+   "account": "0203966700",
+   "certified": "114.87",
+   "customer": "TESTOWNER 00ECA0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7985 TEST ST"
+  },
+  {
+   "account": "0952975087",
+   "certified": "305.02",
+   "customer": "TESTOWNER 82ACEF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5389 TEST ST"
+  },
+  {
+   "account": "0420948003",
+   "certified": "416.96",
+   "customer": "TESTOWNER EC1ECB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2913 TEST ST"
+  },
+  {
+   "account": "0321333906",
+   "certified": "354.98",
+   "customer": "TESTOWNER 113B46",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6391 TEST ST"
+  },
+  {
+   "account": "0952967737",
+   "certified": "491.68",
+   "customer": "TESTOWNER 14647B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "956 TEST ST"
+  },
+  {
+   "account": "0174361909",
+   "certified": "260.40",
+   "customer": "TESTOWNER B6272B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1539 TEST ST"
+  },
+  {
+   "account": "0188166006",
+   "certified": "158.73",
+   "customer": "TESTOWNER A35065",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2038 TEST ST"
+  },
+  {
+   "account": "0952947607",
+   "certified": "369.84",
+   "customer": "TESTOWNER 37AB5E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5489 TEST ST"
+  },
+  {
+   "account": "0525779503",
+   "certified": "313.94",
+   "customer": "TESTOWNER 417E85",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2271 TEST ST"
+  },
+  {
+   "account": "0618935901",
+   "certified": "217.62",
+   "customer": "TESTOWNER 698238",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2413 TEST ST"
+  },
+  {
+   "account": "0421017400",
+   "certified": "575.33",
+   "customer": "TESTOWNER 5C49C0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5434 TEST ST"
+  },
+  {
+   "account": "0174360704",
+   "certified": "122.90",
+   "customer": "TESTOWNER 7DEC63",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2227 TEST ST"
+  },
+  {
+   "account": "0952978352",
+   "certified": "286.06",
+   "customer": "TESTOWNER E44D61",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7488 TEST ST"
+  },
+  {
+   "account": "0511623905",
+   "certified": "242.22",
+   "customer": "TESTOWNER CA0CD7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1983 TEST ST"
+  },
+  {
+   "account": "0108999609",
+   "certified": "776.94",
+   "customer": "TESTOWNER AC5BF8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4436 TEST ST"
+  },
+  {
+   "account": "0291445209",
+   "certified": "406.27",
+   "customer": "TESTOWNER 540777",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3197 TEST ST"
+  },
+  {
+   "account": "0506721308",
+   "certified": "299.49",
+   "customer": "TESTOWNER BFB4E0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1695 TEST ST"
+  },
+  {
+   "account": "0952972987",
+   "certified": "217.99",
+   "customer": "TESTOWNER 3D975D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2032 TEST ST"
+  },
+  {
+   "account": "0621922106",
+   "certified": "406.27",
+   "customer": "TESTOWNER D5AD28",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2662 TEST ST"
+  },
+  {
+   "account": "0426660002",
+   "certified": "423.84",
+   "customer": "TESTOWNER 695908",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3650 TEST ST"
+  },
+  {
+   "account": "0001025103",
+   "certified": "463.71",
+   "customer": "TESTOWNER 52345D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "574 TEST ST"
+  },
+  {
+   "account": "0513899302",
+   "certified": "559.93",
+   "customer": "TESTOWNER 93C333",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4053 TEST ST"
+  },
+  {
+   "account": "0001011902",
+   "certified": "113.18",
+   "customer": "TESTOWNER BA00B2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3485 TEST ST"
+  },
+  {
+   "account": "0604694106",
+   "certified": "459.59",
+   "customer": "TESTOWNER 4D25FC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2718 TEST ST"
+  },
+  {
+   "account": "0171190204",
+   "certified": "414.79",
+   "customer": "TESTOWNER CD21A3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "819 TEST ST"
+  },
+  {
+   "account": "0269750904",
+   "certified": "448.29",
+   "customer": "TESTOWNER 9C4ABC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7915 TEST ST"
+  },
+  {
+   "account": "0266242304",
+   "certified": "364.70",
+   "customer": "TESTOWNER 34215A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2959 TEST ST"
+  },
+  {
+   "account": "0425048908",
+   "certified": "415.83",
+   "customer": "TESTOWNER E68F1E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5497 TEST ST"
+  },
+  {
+   "account": "0603622503",
+   "certified": "172.26",
+   "customer": "TESTOWNER A67E1A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8474 TEST ST"
+  },
+  {
+   "account": "0195286004",
+   "certified": "1,603.69",
+   "customer": "TESTOWNER B1785D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5038 TEST ST"
+  },
+  {
+   "account": "0616951109",
+   "certified": "477.02",
+   "customer": "TESTOWNER 1E39EE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8203 TEST ST"
+  },
+  {
+   "account": "0189313301",
+   "certified": "391.73",
+   "customer": "TESTOWNER A736A8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8201 TEST ST"
+  },
+  {
+   "account": "0513623100",
+   "certified": "163.24",
+   "customer": "TESTOWNER 5C1086",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5392 TEST ST"
+  },
+  {
+   "account": "0416955205",
+   "certified": "224.31",
+   "customer": "TESTOWNER F36893",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4125 TEST ST"
+  },
+  {
+   "account": "0412672503",
+   "certified": "484.22",
+   "customer": "TESTOWNER A7D2D0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1444 TEST ST"
+  },
+  {
+   "account": "0618934902",
+   "certified": "111.79",
+   "customer": "TESTOWNER 3FDEDA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8983 TEST ST"
+  },
+  {
+   "account": "0525661207",
+   "certified": "102.41",
+   "customer": "TESTOWNER 1A6EC7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "384 TEST ST"
+  },
+  {
+   "account": "0516890308",
+   "certified": "823.35",
+   "customer": "TESTOWNER CB85D6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3396 TEST ST"
+  },
+  {
+   "account": "0282280800",
+   "certified": "267.62",
+   "customer": "TESTOWNER 157A00",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3235 TEST ST"
+  },
+  {
+   "account": "0047772405",
+   "certified": "301.50",
+   "customer": "TESTOWNER EC6F42",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6953 TEST ST"
+  },
+  {
+   "account": "0613952600",
+   "certified": "852.93",
+   "customer": "TESTOWNER EF6A1A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2724 TEST ST"
+  },
+  {
+   "account": "0619770008",
+   "certified": "138.33",
+   "customer": "TESTOWNER 732F44",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5960 TEST ST"
+  },
+  {
+   "account": "0616698901",
+   "certified": "227.49",
+   "customer": "TESTOWNER D828D7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1227 TEST ST"
+  },
+  {
+   "account": "0822754305",
+   "certified": "1,062.52",
+   "customer": "TESTOWNER 946E84",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7959 TEST ST"
+  },
+  {
+   "account": "0004622311",
+   "certified": "1,062.52",
+   "customer": "TESTOWNER C92C8B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8244 TEST ST"
+  },
+  {
+   "account": "0703877905",
+   "certified": "447.12",
+   "customer": "TESTOWNER 955BCF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9020 TEST ST"
+  },
+  {
+   "account": "0036910001",
+   "certified": "543.47",
+   "customer": "TESTOWNER 056D53",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7157 TEST ST"
+  },
+  {
+   "account": "0297166006",
+   "certified": "232.71",
+   "customer": "TESTOWNER D2E68B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5668 TEST ST"
+  },
+  {
+   "account": "0503882205",
+   "certified": "63.32",
+   "customer": "TESTOWNER 66C47A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3060 TEST ST"
+  },
+  {
+   "account": "0421995004",
+   "certified": "491.52",
+   "customer": "TESTOWNER 2E625F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3664 TEST ST"
+  },
+  {
+   "account": "0181700706",
+   "certified": "590.05",
+   "customer": "TESTOWNER 94D7C2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8958 TEST ST"
+  },
+  {
+   "account": "0047775803",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER 89B9B6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "113 TEST ST"
+  },
+  {
+   "account": "0289707609",
+   "certified": "795.41",
+   "customer": "TESTOWNER 35A34D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1043 TEST ST"
+  },
+  {
+   "account": "0615810809",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER D25C74",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3012 TEST ST"
+  },
+  {
+   "account": "0500983501",
+   "certified": "720.81",
+   "customer": "TESTOWNER 8CD04D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3443 TEST ST"
+  },
+  {
+   "account": "0418945509",
+   "certified": "723.35",
+   "customer": "TESTOWNER 7B65CB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5175 TEST ST"
+  },
+  {
+   "account": "0270620801",
+   "certified": "1,062.52",
+   "customer": "TESTOWNER C2FD36",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1357 TEST ST"
+  },
+  {
+   "account": "0201983701",
+   "certified": "218.95",
+   "customer": "TESTOWNER A4B3A1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1932 TEST ST"
+  },
+  {
+   "account": "0009550108",
+   "certified": "420.49",
+   "customer": "TESTOWNER DAD9F4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6836 TEST ST"
+  },
+  {
+   "account": "0711944407",
+   "certified": "1,060.29",
+   "customer": "TESTOWNER 128C90",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "180 TEST ST"
+  },
+  {
+   "account": "0207971308",
+   "certified": "578.66",
+   "customer": "TESTOWNER 449028",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7852 TEST ST"
+  },
+  {
+   "account": "0180389108",
+   "certified": "405.92",
+   "customer": "TESTOWNER 362E22",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3443 TEST ST"
+  },
+  {
+   "account": "0290330208",
+   "certified": "246.32",
+   "customer": "TESTOWNER 7DDC8B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6403 TEST ST"
+  },
+  {
+   "account": "0274363201",
+   "certified": "1,062.52",
+   "customer": "TESTOWNER 7CAA28",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6412 TEST ST"
+  },
+  {
+   "account": "0952955707",
+   "certified": "871.37",
+   "customer": "TESTOWNER 1E18D7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8095 TEST ST"
+  },
+  {
+   "account": "0524642202",
+   "certified": "525.22",
+   "customer": "TESTOWNER 03818E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8396 TEST ST"
+  },
+  {
+   "account": "0952980207",
+   "certified": "70.00",
+   "customer": "TESTOWNER 9563D9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7794 TEST ST"
+  },
+  {
+   "account": "0952980202",
+   "certified": "70.00",
+   "customer": "TESTOWNER 9563D9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9044 TEST ST"
+  },
+  {
+   "account": "0414028004",
+   "certified": "402.76",
+   "customer": "TESTOWNER 9C9457",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "305 TEST ST"
+  },
+  {
+   "account": "0719712703",
+   "certified": "873.03",
+   "customer": "TESTOWNER 4C9969",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6666 TEST ST"
+  },
+  {
+   "account": "0423965008",
+   "certified": "859.41",
+   "customer": "TESTOWNER D1D2D8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8650 TEST ST"
+  },
+  {
+   "account": "0201971705",
+   "certified": "468.43",
+   "customer": "TESTOWNER 2E90EC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6601 TEST ST"
+  },
+  {
+   "account": "0184277608",
+   "certified": "132.51",
+   "customer": "TESTOWNER E88F0B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7573 TEST ST"
+  },
+  {
+   "account": "0195082803",
+   "certified": "336.74",
+   "customer": "TESTOWNER 38C280",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3602 TEST ST"
+  },
+  {
+   "account": "0618932209",
+   "certified": "313.68",
+   "customer": "TESTOWNER 3A4277",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4248 TEST ST"
+  },
+  {
+   "account": "0719836608",
+   "certified": "97.42",
+   "customer": "TESTOWNER EB3D86",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6646 TEST ST"
+  },
+  {
+   "account": "0952948452",
+   "certified": "1,138.51",
+   "customer": "TESTOWNER 34332A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3835 TEST ST"
+  },
+  {
+   "account": "0164204009",
+   "certified": "542.72",
+   "customer": "TESTOWNER 1DF3AF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1481 TEST ST"
+  },
+  {
+   "account": "0614773002",
+   "certified": "257.51",
+   "customer": "TESTOWNER 49F7C1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7606 TEST ST"
+  },
+  {
+   "account": "0102970207",
+   "certified": "719.93",
+   "customer": "TESTOWNER 6DB73C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1380 TEST ST"
+  },
+  {
+   "account": "0196885505",
+   "certified": "196.92",
+   "customer": "TESTOWNER 7B76F4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5362 TEST ST"
+  },
+  {
+   "account": "0183302403",
+   "certified": "556.83",
+   "customer": "TESTOWNER 700A06",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1382 TEST ST"
+  },
+  {
+   "account": "0004626546",
+   "certified": "454.04",
+   "customer": "TESTOWNER D0CC42",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4476 TEST ST"
+  },
+  {
+   "account": "0104008307",
+   "certified": "578.43",
+   "customer": "TESTOWNER 85C149",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5435 TEST ST"
+  },
+  {
+   "account": "0004655107",
+   "certified": "536.67",
+   "customer": "TESTOWNER 9A8615",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7889 TEST ST"
+  },
+  {
+   "account": "0415997206",
+   "certified": "458.88",
+   "customer": "TESTOWNER 55EE12",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2460 TEST ST"
+  },
+  {
+   "account": "0524865005",
+   "certified": "609.30",
+   "customer": "TESTOWNER 7C37CE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1972 TEST ST"
+  },
+  {
+   "account": "0189284707",
+   "certified": "158.73",
+   "customer": "TESTOWNER 6CB834",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7348 TEST ST"
+  },
+  {
+   "account": "0194328602",
+   "certified": "651.85",
+   "customer": "TESTOWNER 9D981A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1411 TEST ST"
+  },
+  {
+   "account": "0052174000",
+   "certified": "400.33",
+   "customer": "TESTOWNER 4205F7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3728 TEST ST"
+  },
+  {
+   "account": "0611951603",
+   "certified": "126.53",
+   "customer": "TESTOWNER EC836B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5568 TEST ST"
+  },
+  {
+   "account": "0291443309",
+   "certified": "477.18",
+   "customer": "TESTOWNER 87A63B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3964 TEST ST"
+  },
+  {
+   "account": "0822753609",
+   "certified": "119.97",
+   "customer": "TESTOWNER 17A5E9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "836 TEST ST"
+  },
+  {
+   "account": "0293000108",
+   "certified": "103.81",
+   "customer": "TESTOWNER A30D20",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5610 TEST ST"
+  },
+  {
+   "account": "0715923709",
+   "certified": "602.66",
+   "customer": "TESTOWNER 42F51A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4626 TEST ST"
+  },
+  {
+   "account": "0191496002",
+   "certified": "230.00",
+   "customer": "TESTOWNER 61C28F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1236 TEST ST"
+  },
+  {
+   "account": "0275406003",
+   "certified": "446.60",
+   "customer": "TESTOWNER 7E13BF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6257 TEST ST"
+  },
+  {
+   "account": "0601916607",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER 8FEE28",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3499 TEST ST"
+  },
+  {
+   "account": "0525678501",
+   "certified": "116.78",
+   "customer": "TESTOWNER 538078",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7029 TEST ST"
+  },
+  {
+   "account": "0822757605",
+   "certified": "919.39",
+   "customer": "TESTOWNER F9A76D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4960 TEST ST"
+  },
+  {
+   "account": "0287200905",
+   "certified": "956.27",
+   "customer": "TESTOWNER 7EF738",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4706 TEST ST"
+  },
+  {
+   "account": "0103014907",
+   "certified": "119.77",
+   "customer": "TESTOWNER 3B8E74",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2036 TEST ST"
+  },
+  {
+   "account": "0521854109",
+   "certified": "447.36",
+   "customer": "TESTOWNER E123A1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7953 TEST ST"
+  },
+  {
+   "account": "0004626816",
+   "certified": "114.12",
+   "customer": "TESTOWNER 11121B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": ""
+  },
+  {
+   "account": "0705790403",
+   "certified": "111.19",
+   "customer": "TESTOWNER 29D179",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "683 TEST ST"
+  },
+  {
+   "account": "0201068609",
+   "certified": "268.59",
+   "customer": "TESTOWNER 79C383",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5611 TEST ST"
+  },
+  {
+   "account": "0503872207",
+   "certified": "272.59",
+   "customer": "TESTOWNER DE01AC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "521 TEST ST"
+  },
+  {
+   "account": "0613937307",
+   "certified": "400.52",
+   "customer": "TESTOWNER 4E70A5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8333 TEST ST"
+  },
+  {
+   "account": "0023797704",
+   "certified": "409.98",
+   "customer": "TESTOWNER 354DB9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1811 TEST ST"
+  },
+  {
+   "account": "0195466701",
+   "certified": "444.57",
+   "customer": "TESTOWNER 97F67F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7779 TEST ST"
+  },
+  {
+   "account": "0605692508",
+   "certified": "165.10",
+   "customer": "TESTOWNER 094192",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2649 TEST ST"
+  },
+  {
+   "account": "0069930007",
+   "certified": "811.10",
+   "customer": "TESTOWNER C76A7A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1349 TEST ST"
+  },
+  {
+   "account": "0952978832",
+   "certified": "113.14",
+   "customer": "TESTOWNER A9083B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6864 TEST ST"
+  },
+  {
+   "account": "0522894002",
+   "certified": "118.03",
+   "customer": "TESTOWNER 35C9E7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6475 TEST ST"
+  },
+  {
+   "account": "0182824207",
+   "certified": "838.45",
+   "customer": "TESTOWNER 72DA14",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1278 TEST ST"
+  },
+  {
+   "account": "0399965801",
+   "certified": "412.96",
+   "customer": "TESTOWNER E44DAA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3289 TEST ST"
+  },
+  {
+   "account": "0525927206",
+   "certified": "286.39",
+   "customer": "TESTOWNER AF30CA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4675 TEST ST"
+  },
+  {
+   "account": "0525927206",
+   "certified": "111.99",
+   "customer": "TESTOWNER 588962",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4675 TEST ST"
+  },
+  {
+   "account": "0292528404",
+   "certified": "360.08",
+   "customer": "TESTOWNER ABBB9C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3113 TEST ST"
+  },
+  {
+   "account": "0847905201",
+   "certified": "738.92",
+   "customer": "TESTOWNER AD6FD5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7203 TEST ST"
+  },
+  {
+   "account": "0618933609",
+   "certified": "473.18",
+   "customer": "TESTOWNER 986A04",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4325 TEST ST"
+  },
+  {
+   "account": "0101980507",
+   "certified": "119.43",
+   "customer": "TESTOWNER 7D67A5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3524 TEST ST"
+  },
+  {
+   "account": "0420938005",
+   "certified": "201.26",
+   "customer": "TESTOWNER 230152",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1781 TEST ST"
+  },
+  {
+   "account": "0509972202",
+   "certified": "743.24",
+   "customer": "TESTOWNER 433324",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6351 TEST ST"
+  },
+  {
+   "account": "0271526609",
+   "certified": "559.44",
+   "customer": "TESTOWNER 442A3B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4467 TEST ST"
+  },
+  {
+   "account": "0185864406",
+   "certified": "114.12",
+   "customer": "TESTOWNER 6357CA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2730 TEST ST"
+  },
+  {
+   "account": "0611937602",
+   "certified": "555.29",
+   "customer": "TESTOWNER 0DE20A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2029 TEST ST"
+  },
+  {
+   "account": "0500985402",
+   "certified": "450.79",
+   "customer": "TESTOWNER C82004",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6493 TEST ST"
+  },
+  {
+   "account": "0321335003",
+   "certified": "105.99",
+   "customer": "TESTOWNER 904EB8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7276 TEST ST"
+  },
+  {
+   "account": "0513903707",
+   "certified": "167.75",
+   "customer": "TESTOWNER F98563",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3614 TEST ST"
+  },
+  {
+   "account": "0425048105",
+   "certified": "490.69",
+   "customer": "TESTOWNER 04500C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8126 TEST ST"
+  },
+  {
+   "account": "0511725405",
+   "certified": "215.80",
+   "customer": "TESTOWNER 39CEEB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8072 TEST ST"
+  },
+  {
+   "account": "0421062609",
+   "certified": "450.47",
+   "customer": "TESTOWNER 8F6107",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "515 TEST ST"
+  },
+  {
+   "account": "0822739608",
+   "certified": "313.94",
+   "customer": "TESTOWNER 427A29",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8616 TEST ST"
+  },
+  {
+   "account": "0952976392",
+   "certified": "150.13",
+   "customer": "TESTOWNER 1BD898",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8479 TEST ST"
+  },
+  {
+   "account": "0721809607",
+   "certified": "348.26",
+   "customer": "TESTOWNER ACE934 LLC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5233 TEST ST"
+  },
+  {
+   "account": "0952969832",
+   "certified": "143.86",
+   "customer": "TESTOWNER 6B3C56",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3066 TEST ST"
+  },
+  {
+   "account": "0605683008",
+   "certified": "388.80",
+   "customer": "TESTOWNER DAC873",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "948 TEST ST"
+  },
+  {
+   "account": "0192223207",
+   "certified": "419.08",
+   "customer": "TESTOWNER EF602A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6929 TEST ST"
+  },
+  {
+   "account": "0020631204",
+   "certified": "455.52",
+   "customer": "TESTOWNER D845C1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3823 TEST ST"
+  },
+  {
+   "account": "0715924806",
+   "certified": "598.68",
+   "customer": "TESTOWNER 0DE9A9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1071 TEST ST"
+  },
+  {
+   "account": "0623893001",
+   "certified": "89.40",
+   "customer": "TESTOWNER FE7F2A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7258 TEST ST"
+  },
+  {
+   "account": "0196891302",
+   "certified": "407.94",
+   "customer": "TESTOWNER 00FE30",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3182 TEST ST"
+  },
+  {
+   "account": "0822753404",
+   "certified": "392.07",
+   "customer": "TESTOWNER CDC161",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6468 TEST ST"
+  },
+  {
+   "account": "0721667009",
+   "certified": "737.57",
+   "customer": "TESTOWNER 0EB2B0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3650 TEST ST"
+  },
+  {
+   "account": "0422002404",
+   "certified": "397.70",
+   "customer": "TESTOWNER 858367",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1592 TEST ST"
+  },
+  {
+   "account": "0196297509",
+   "certified": "88.90",
+   "customer": "TESTOWNER 9C09F0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5987 TEST ST"
+  },
+  {
+   "account": "0416018308",
+   "certified": "248.86",
+   "customer": "TESTOWNER 7674D3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4927 TEST ST"
+  },
+  {
+   "account": "0952975382",
+   "certified": "236.73",
+   "customer": "TESTOWNER AA5DA6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6395 TEST ST"
+  },
+  {
+   "account": "0705775106",
+   "certified": "915.42",
+   "customer": "TESTOWNER 2FDB33",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8574 TEST ST"
+  },
+  {
+   "account": "0952976682",
+   "certified": "64.45",
+   "customer": "TESTOWNER 98089C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2331 TEST ST"
+  },
+  {
+   "account": "0607734007",
+   "certified": "201.39",
+   "customer": "TESTOWNER 258133",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7490 TEST ST"
+  },
+  {
+   "account": "0003230308",
+   "certified": "489.60",
+   "customer": "TESTOWNER BB6A65",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6576 TEST ST"
+  },
+  {
+   "account": "0195470000",
+   "certified": "126.53",
+   "customer": "TESTOWNER 99BC0A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3970 TEST ST"
+  },
+  {
+   "account": "0722980007",
+   "certified": "150.00",
+   "customer": "TESTOWNER 8E2620",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2017 TEST ST"
+  },
+  {
+   "account": "0506891309",
+   "certified": "163.24",
+   "customer": "TESTOWNER 365372",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2715 TEST ST"
+  },
+  {
+   "account": "0289664502",
+   "certified": "785.76",
+   "customer": "TESTOWNER 255ADA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4834 TEST ST"
+  },
+  {
+   "account": "0518961204",
+   "certified": "577.55",
+   "customer": "TESTOWNER 7153F7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8236 TEST ST"
+  },
+  {
+   "account": "0188162000",
+   "certified": "296.48",
+   "customer": "TESTOWNER 80B26F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4881 TEST ST"
+  },
+  {
+   "account": "0707884001",
+   "certified": "438.42",
+   "customer": "TESTOWNER 419F00",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6455 TEST ST"
+  },
+  {
+   "account": "0202970108",
+   "certified": "164.93",
+   "customer": "TESTOWNER 34E2C8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8217 TEST ST"
+  },
+  {
+   "account": "0184618900",
+   "certified": "332.63",
+   "customer": "TESTOWNER 89006F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1017 TEST ST"
+  },
+  {
+   "account": "0500988409",
+   "certified": "463.06",
+   "customer": "TESTOWNER 1B2113",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1038 TEST ST"
+  },
+  {
+   "account": "0280501404",
+   "certified": "1,588.59",
+   "customer": "TESTOWNER EA6C59",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8372 TEST ST"
+  },
+  {
+   "account": "0280705006",
+   "certified": "858.98",
+   "customer": "TESTOWNER 9D910F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2782 TEST ST"
+  },
+  {
+   "account": "0713914203",
+   "certified": "631.13",
+   "customer": "TESTOWNER 8869AE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3717 TEST ST"
+  },
+  {
+   "account": "0786758207",
+   "certified": "181.83",
+   "customer": "TESTOWNER 2D7532",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3874 TEST ST"
+  },
+  {
+   "account": "0174248800",
+   "certified": "390.15",
+   "customer": "TESTOWNER E05255",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2754 TEST ST"
+  },
+  {
+   "account": "0191191901",
+   "certified": "137.35",
+   "customer": "TESTOWNER 8628EE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2361 TEST ST"
+  },
+  {
+   "account": "0192743200",
+   "certified": "106.47",
+   "customer": "TESTOWNER E633B9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3796 TEST ST"
+  },
+  {
+   "account": "0293985804",
+   "certified": "67.63",
+   "customer": "TESTOWNER F07950",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7731 TEST ST"
+  },
+  {
+   "account": "0602656406",
+   "certified": "406.88",
+   "customer": "TESTOWNER 0CE1B7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "418 TEST ST"
+  },
+  {
+   "account": "0417038508",
+   "certified": "634.17",
+   "customer": "TESTOWNER 73E688",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6049 TEST ST"
+  },
+  {
+   "account": "0164980109",
+   "certified": "376.02",
+   "customer": "TESTOWNER BA4106",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6892 TEST ST"
+  },
+  {
+   "account": "0164980500",
+   "certified": "632.14",
+   "customer": "TESTOWNER BA4106",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8395 TEST ST"
+  },
+  {
+   "account": "0414070305",
+   "certified": "224.10",
+   "customer": "TESTOWNER 8CDCFE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6821 TEST ST"
+  },
+  {
+   "account": "0323760702",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER AA737F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5197 TEST ST"
+  },
+  {
+   "account": "0297113304",
+   "certified": "478.19",
+   "customer": "TESTOWNER 745F55",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5853 TEST ST"
+  },
+  {
+   "account": "0952948092",
+   "certified": "158.47",
+   "customer": "TESTOWNER EEDD7A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6475 TEST ST"
+  },
+  {
+   "account": "0206052103",
+   "certified": "104.17",
+   "customer": "TESTOWNER 777BE8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6798 TEST ST"
+  },
+  {
+   "account": "0616959502",
+   "certified": "664.14",
+   "customer": "TESTOWNER C83786",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5896 TEST ST"
+  },
+  {
+   "account": "0104061800",
+   "certified": "199.63",
+   "customer": "TESTOWNER B8B041",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3062 TEST ST"
+  },
+  {
+   "account": "0504983106",
+   "certified": "428.24",
+   "customer": "TESTOWNER 865E85",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2663 TEST ST"
+  },
+  {
+   "account": "0044574509",
+   "certified": "89.40",
+   "customer": "TESTOWNER 88BCFA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "865 TEST ST"
+  },
+  {
+   "account": "0952947572",
+   "certified": "278.43",
+   "customer": "TESTOWNER D6044D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3945 TEST ST"
+  },
+  {
+   "account": "0952962752",
+   "certified": "629.12",
+   "customer": "TESTOWNER F92BFD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2937 TEST ST"
+  },
+  {
+   "account": "0952976472",
+   "certified": "636.96",
+   "customer": "TESTOWNER 645724",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2916 TEST ST"
+  },
+  {
+   "account": "0165858401",
+   "certified": "167.75",
+   "customer": "TESTOWNER A64B92",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4891 TEST ST"
+  },
+  {
+   "account": "0296012003",
+   "certified": "386.93",
+   "customer": "TESTOWNER 632BB8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7467 TEST ST"
+  },
+  {
+   "account": "0190325000",
+   "certified": "112.50",
+   "customer": "TESTOWNER 50D28B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5604 TEST ST"
+  },
+  {
+   "account": "0616934307",
+   "certified": "1,060.29",
+   "customer": "TESTOWNER 117710",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5512 TEST ST"
+  },
+  {
+   "account": "0192187309",
+   "certified": "511.79",
+   "customer": "TESTOWNER BDFAD2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7228 TEST ST"
+  },
+  {
+   "account": "0194329308",
+   "certified": "502.46",
+   "customer": "TESTOWNER BAF461",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9050 TEST ST"
+  },
+  {
+   "account": "0200192509",
+   "certified": "1,603.69",
+   "customer": "TESTOWNER A5145A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4465 TEST ST"
+  },
+  {
+   "account": "0952976922",
+   "certified": "379.38",
+   "customer": "TESTOWNER 3AB0CC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8511 TEST ST"
+  },
+  {
+   "account": "0952952907",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER 4BDDCB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2902 TEST ST"
+  },
+  {
+   "account": "0202974104",
+   "certified": "133.95",
+   "customer": "TESTOWNER DE6FAF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2899 TEST ST"
+  },
+  {
+   "account": "0526891500",
+   "certified": "563.84",
+   "customer": "TESTOWNER 3CFE4B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5398 TEST ST"
+  },
+  {
+   "account": "0414070109",
+   "certified": "103.81",
+   "customer": "TESTOWNER 4B71DA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5377 TEST ST"
+  },
+  {
+   "account": "0181477002",
+   "certified": "624.26",
+   "customer": "TESTOWNER 7AA5C4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4335 TEST ST"
+  },
+  {
+   "account": "0522718009",
+   "certified": "793.82",
+   "customer": "TESTOWNER 918E6E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1798 TEST ST"
+  },
+  {
+   "account": "0703895503",
+   "certified": "418.71",
+   "customer": "TESTOWNER D8B3D4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3415 TEST ST"
+  },
+  {
+   "account": "0522897401",
+   "certified": "969.56",
+   "customer": "TESTOWNER 3113AE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1181 TEST ST"
+  },
+  {
+   "account": "0001023702",
+   "certified": "320.73",
+   "customer": "TESTOWNER 7E4B0F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1165 TEST ST"
+  },
+  {
+   "account": "0847827108",
+   "certified": "449.36",
+   "customer": "TESTOWNER 9EB2BD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1965 TEST ST"
+  },
+  {
+   "account": "0015977909",
+   "certified": "221.44",
+   "customer": "TESTOWNER 5191F4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "589 TEST ST"
+  },
+  {
+   "account": "0952975017",
+   "certified": "890.92",
+   "customer": "TESTOWNER 3575C3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7873 TEST ST"
+  },
+  {
+   "account": "0273729407",
+   "certified": "147.00",
+   "customer": "TESTOWNER 901A7F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3253 TEST ST"
+  },
+  {
+   "account": "0174270204",
+   "certified": "471.23",
+   "customer": "TESTOWNER FB38D3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1027 TEST ST"
+  },
+  {
+   "account": "0705802203",
+   "certified": "525.32",
+   "customer": "TESTOWNER 7FE43F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8816 TEST ST"
+  },
+  {
+   "account": "0053078802",
+   "certified": "693.08",
+   "customer": "TESTOWNER 5AC17B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4038 TEST ST"
+  },
+  {
+   "account": "0514627007",
+   "certified": "488.27",
+   "customer": "TESTOWNER 5BC9FE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4920 TEST ST"
+  },
+  {
+   "account": "0616911703",
+   "certified": "272.83",
+   "customer": "TESTOWNER EA33C6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4780 TEST ST"
+  },
+  {
+   "account": "0523932506",
+   "certified": "521.07",
+   "customer": "TESTOWNER F16286",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8277 TEST ST"
+  },
+  {
+   "account": "0043678700",
+   "certified": "140.69",
+   "customer": "TESTOWNER 69C572",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8875 TEST ST"
+  },
+  {
+   "account": "0823764801",
+   "certified": "158.73",
+   "customer": "TESTOWNER D834E4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3678 TEST ST"
+  },
+  {
+   "account": "0295054307",
+   "certified": "868.70",
+   "customer": "TESTOWNER 7DC132",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2728 TEST ST"
+  },
+  {
+   "account": "0421972706",
+   "certified": "105.34",
+   "customer": "TESTOWNER 1E7984",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2085 TEST ST"
+  },
+  {
+   "account": "0104973104",
+   "certified": "339.37",
+   "customer": "TESTOWNER C13AB0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5230 TEST ST"
+  },
+  {
+   "account": "0511696507",
+   "certified": "348.54",
+   "customer": "TESTOWNER 491E03",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "997 TEST ST"
+  },
+  {
+   "account": "0052181001",
+   "certified": "658.67",
+   "customer": "TESTOWNER AF0B64",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8438 TEST ST"
+  },
+  {
+   "account": "0102080300",
+   "certified": "155.45",
+   "customer": "TESTOWNER 5C93D2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2426 TEST ST"
+  },
+  {
+   "account": "0196020004",
+   "certified": "796.42",
+   "customer": "TESTOWNER D1C532",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2628 TEST ST"
+  },
+  {
+   "account": "0269111203",
+   "certified": "560.87",
+   "customer": "TESTOWNER 278A38",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7781 TEST ST"
+  },
+  {
+   "account": "0822757106",
+   "certified": "241.79",
+   "customer": "TESTOWNER EBE83C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5570 TEST ST"
+  },
+  {
+   "account": "0268403904",
+   "certified": "541.50",
+   "customer": "TESTOWNER F4F8FC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4506 TEST ST"
+  },
+  {
+   "account": "0425018003",
+   "certified": "376.87",
+   "customer": "TESTOWNER 2A10FC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1709 TEST ST"
+  },
+  {
+   "account": "0191259009",
+   "certified": "339.41",
+   "customer": "TESTOWNER BE1E74",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1146 TEST ST"
+  },
+  {
+   "account": "0525786700",
+   "certified": "253.20",
+   "customer": "TESTOWNER 8B51EF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5696 TEST ST"
+  },
+  {
+   "account": "0424719702",
+   "certified": "513.72",
+   "customer": "TESTOWNER DE0C74",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7119 TEST ST"
+  },
+  {
+   "account": "0004624638",
+   "certified": "357.24",
+   "customer": "TESTOWNER 0BA9AE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": ""
+  },
+  {
+   "account": "0290267704",
+   "certified": "227.10",
+   "customer": "TESTOWNER 87F31F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "806 TEST ST"
+  },
+  {
+   "account": "0145840900",
+   "certified": "822.63",
+   "customer": "TESTOWNER 508EE9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "291 TEST ST"
+  },
+  {
+   "account": "0952950852",
+   "certified": "138.65",
+   "customer": "TESTOWNER EC7BA5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4386 TEST ST"
+  },
+  {
+   "account": "0607765009",
+   "certified": "524.37",
+   "customer": "TESTOWNER E21AD8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2298 TEST ST"
+  },
+  {
+   "account": "0047833509",
+   "certified": "431.40",
+   "customer": "TESTOWNER 3FFCA2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5265 TEST ST"
+  },
+  {
+   "account": "0509982406",
+   "certified": "213.21",
+   "customer": "TESTOWNER 6196CF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1201 TEST ST"
+  },
+  {
+   "account": "0952949582",
+   "certified": "634.35",
+   "customer": "TESTOWNER FAC7D2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6194 TEST ST"
+  },
+  {
+   "account": "0001028707",
+   "certified": "285.24",
+   "customer": "TESTOWNER CAD951",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1704 TEST ST"
+  },
+  {
+   "account": "0713922506",
+   "certified": "195.78",
+   "customer": "TESTOWNER 47F4C7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7948 TEST ST"
+  },
+  {
+   "account": "0298983507",
+   "certified": "475.81",
+   "customer": "TESTOWNER E8E9FA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5404 TEST ST"
+  },
+  {
+   "account": "0196076908",
+   "certified": "562.56",
+   "customer": "TESTOWNER C9BD30",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5391 TEST ST"
+  },
+  {
+   "account": "0525664106",
+   "certified": "443.12",
+   "customer": "TESTOWNER E46A18",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7475 TEST ST"
+  },
+  {
+   "account": "0705775204",
+   "certified": "149.71",
+   "customer": "TESTOWNER F551D6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1182 TEST ST"
+  },
+  {
+   "account": "0712959505",
+   "certified": "89.40",
+   "customer": "TESTOWNER B78DC1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3087 TEST ST"
+  },
+  {
+   "account": "0323752702",
+   "certified": "860.00",
+   "customer": "TESTOWNER 64B993",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1012 TEST ST"
+  },
+  {
+   "account": "0524855604",
+   "certified": "140.69",
+   "customer": "TESTOWNER B7FECF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "812 TEST ST"
+  },
+  {
+   "account": "0297859008",
+   "certified": "475.42",
+   "customer": "TESTOWNER 6664EC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4338 TEST ST"
+  },
+  {
+   "account": "0952964497",
+   "certified": "443.67",
+   "customer": "TESTOWNER 9D66EC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8810 TEST ST"
+  },
+  {
+   "account": "0422047207",
+   "certified": "217.65",
+   "customer": "TESTOWNER 32750E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6853 TEST ST"
+  },
+  {
+   "account": "0052130101",
+   "certified": "107.79",
+   "customer": "TESTOWNER E592A1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5525 TEST ST"
+  },
+  {
+   "account": "0191504002",
+   "certified": "255.89",
+   "customer": "TESTOWNER 5FC892",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7530 TEST ST"
+  },
+  {
+   "account": "0104977002",
+   "certified": "627.93",
+   "customer": "TESTOWNER CA8511",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1929 TEST ST"
+  },
+  {
+   "account": "0718675102",
+   "certified": "779.17",
+   "customer": "TESTOWNER 2589E4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7487 TEST ST"
+  },
+  {
+   "account": "0705799903",
+   "certified": "368.75",
+   "customer": "TESTOWNER 959816",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6458 TEST ST"
+  },
+  {
+   "account": "0187298909",
+   "certified": "546.40",
+   "customer": "TESTOWNER 8798C5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2697 TEST ST"
+  },
+  {
+   "account": "0424961500",
+   "certified": "517.06",
+   "customer": "TESTOWNER 3AE21C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4765 TEST ST"
+  },
+  {
+   "account": "0616785505",
+   "certified": "303.69",
+   "customer": "TESTOWNER F04057",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7508 TEST ST"
+  },
+  {
+   "account": "0173289106",
+   "certified": "574.24",
+   "customer": "TESTOWNER 8FFAB9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8714 TEST ST"
+  },
+  {
+   "account": "0522893307",
+   "certified": "1,452.44",
+   "customer": "TESTOWNER FF43A7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8498 TEST ST"
+  },
+  {
+   "account": "0064994006",
+   "certified": "273.48",
+   "customer": "TESTOWNER C44F3C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1544 TEST ST"
+  },
+  {
+   "account": "0280517503",
+   "certified": "602.96",
+   "customer": "TESTOWNER E15083",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6577 TEST ST"
+  },
+  {
+   "account": "0952979137",
+   "certified": "114.12",
+   "customer": "TESTOWNER 776B1D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8076 TEST ST"
+  },
+  {
+   "account": "0177734309",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER DAC8FC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5959 TEST ST"
+  },
+  {
+   "account": "0503887503",
+   "certified": "457.88",
+   "customer": "TESTOWNER AF39BA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6062 TEST ST"
+  },
+  {
+   "account": "0033627205",
+   "certified": "349.32",
+   "customer": "TESTOWNER DE9994",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1631 TEST ST"
+  },
+  {
+   "account": "0025105304",
+   "certified": "279.59",
+   "customer": "TESTOWNER 7DBCAC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2849 TEST ST"
+  },
+  {
+   "account": "0718917401",
+   "certified": "508.62",
+   "customer": "TESTOWNER AB1933",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5322 TEST ST"
+  },
+  {
+   "account": "0933627605",
+   "certified": "714.50",
+   "customer": "TESTOWNER 71CD2D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2138 TEST ST"
+  },
+  {
+   "account": "0504708502",
+   "certified": "496.89",
+   "customer": "TESTOWNER AD01F6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3625 TEST ST"
+  },
+  {
+   "account": "0890680004",
+   "certified": "374.30",
+   "customer": "TESTOWNER DE5A1D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5272 TEST ST"
+  },
+  {
+   "account": "0952967837",
+   "certified": "421.24",
+   "customer": "TESTOWNER 36C186",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3671 TEST ST"
+  },
+  {
+   "account": "0022749805",
+   "certified": "1,573.80",
+   "customer": "TESTOWNER 1FCCED",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3932 TEST ST"
+  },
+  {
+   "account": "0163236100",
+   "certified": "580.57",
+   "customer": "TESTOWNER 0E6199",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "518 TEST ST"
+  },
+  {
+   "account": "0952946687",
+   "certified": "648.73",
+   "customer": "TESTOWNER 68D87C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4569 TEST ST"
+  },
+  {
+   "account": "0174289409",
+   "certified": "62.92",
+   "customer": "TESTOWNER 1DD9A3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4835 TEST ST"
+  },
+  {
+   "account": "0399164201",
+   "certified": "773.87",
+   "customer": "TESTOWNER 2DA924",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9049 TEST ST"
+  },
+  {
+   "account": "0162363302",
+   "certified": "749.47",
+   "customer": "TESTOWNER 30E8DF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5785 TEST ST"
+  },
+  {
+   "account": "0273342404",
+   "certified": "364.60",
+   "customer": "TESTOWNER 7698D4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5973 TEST ST"
+  },
+  {
+   "account": "0208033007",
+   "certified": "364.33",
+   "customer": "TESTOWNER D398C0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8855 TEST ST"
+  },
+  {
+   "account": "0043423003",
+   "certified": "658.40",
+   "customer": "TESTOWNER FEBBAA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "432 TEST ST"
+  },
+  {
+   "account": "0001031908",
+   "certified": "319.79",
+   "customer": "TESTOWNER 14C088",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3878 TEST ST"
+  },
+  {
+   "account": "0179391401",
+   "certified": "345.62",
+   "customer": "TESTOWNER 12704F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4028 TEST ST"
+  },
+  {
+   "account": "0512907205",
+   "certified": "371.68",
+   "customer": "TESTOWNER B60F2C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7339 TEST ST"
+  },
+  {
+   "account": "0422001209",
+   "certified": "440.04",
+   "customer": "TESTOWNER 23EB3C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3110 TEST ST"
+  },
+  {
+   "account": "0618936508",
+   "certified": "675.07",
+   "customer": "TESTOWNER FD8A29",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3035 TEST ST"
+  },
+  {
+   "account": "0723861302",
+   "certified": "465.52",
+   "customer": "TESTOWNER F7FB60",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1853 TEST ST"
+  },
+  {
+   "account": "0167982505",
+   "certified": "413.55",
+   "customer": "TESTOWNER 545206",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4011 TEST ST"
+  },
+  {
+   "account": "0619742904",
+   "certified": "435.53",
+   "customer": "TESTOWNER 29A642",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5078 TEST ST"
+  },
+  {
+   "account": "0506913303",
+   "certified": "529.43",
+   "customer": "TESTOWNER 45072E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8622 TEST ST"
+  },
+  {
+   "account": "0952978907",
+   "certified": "283.87",
+   "customer": "TESTOWNER 5427FB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6653 TEST ST"
+  },
+  {
+   "account": "0285220406",
+   "certified": "826.57",
+   "customer": "TESTOWNER B403E7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3250 TEST ST"
+  },
+  {
+   "account": "0890699708",
+   "certified": "607.87",
+   "customer": "TESTOWNER 9F16C1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8144 TEST ST"
+  },
+  {
+   "account": "0716931405",
+   "certified": "522.29",
+   "customer": "TESTOWNER F6DC4B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3807 TEST ST"
+  },
+  {
+   "account": "0174274905",
+   "certified": "207.13",
+   "customer": "TESTOWNER A0134F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "433 TEST ST"
+  },
+  {
+   "account": "0117859006",
+   "certified": "209.94",
+   "customer": "TESTOWNER 4AA1AE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1308 TEST ST"
+  },
+  {
+   "account": "0952968017",
+   "certified": "115.44",
+   "customer": "TESTOWNER C5C300",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1778 TEST ST"
+  },
+  {
+   "account": "0511910407",
+   "certified": "172.26",
+   "customer": "TESTOWNER 98BCEE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2089 TEST ST"
+  },
+  {
+   "account": "0952957222",
+   "certified": "484.48",
+   "customer": "TESTOWNER C726EA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3006 TEST ST"
+  },
+  {
+   "account": "0952957317",
+   "certified": "616.98",
+   "customer": "TESTOWNER 1C387A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5057 TEST ST"
+  },
+  {
+   "account": "0276639702",
+   "certified": "235.88",
+   "customer": "TESTOWNER C726EA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8576 TEST ST"
+  },
+  {
+   "account": "0178667001",
+   "certified": "188.42",
+   "customer": "TESTOWNER C726EA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2079 TEST ST"
+  },
+  {
+   "account": "0626772708",
+   "certified": "388.72",
+   "customer": "TESTOWNER C726EA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "764 TEST ST"
+  },
+  {
+   "account": "0952959362",
+   "certified": "553.58",
+   "customer": "TESTOWNER 687319",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5803 TEST ST"
+  },
+  {
+   "account": "0512916703",
+   "certified": "458.58",
+   "customer": "TESTOWNER 330E96",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7865 TEST ST"
+  },
+  {
+   "account": "0194985001",
+   "certified": "412.53",
+   "customer": "TESTOWNER D5710E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2354 TEST ST"
+  },
+  {
+   "account": "0190334303",
+   "certified": "655.74",
+   "customer": "TESTOWNER 2500A2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3907 TEST ST"
+  },
+  {
+   "account": "0603636801",
+   "certified": "535.10",
+   "customer": "TESTOWNER CBFE34",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9020 TEST ST"
+  },
+  {
+   "account": "0822733301",
+   "certified": "620.06",
+   "customer": "TESTOWNER 6AC15D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1024 TEST ST"
+  },
+  {
+   "account": "0512693000",
+   "certified": "650.02",
+   "customer": "TESTOWNER B7DFDD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4352 TEST ST"
+  },
+  {
+   "account": "0162214205",
+   "certified": "270.41",
+   "customer": "TESTOWNER DE3A4C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2966 TEST ST"
+  },
+  {
+   "account": "0423938404",
+   "certified": "587.94",
+   "customer": "TESTOWNER 38E6A8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6030 TEST ST"
+  },
+  {
+   "account": "0509976100",
+   "certified": "437.88",
+   "customer": "TESTOWNER D2F02B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2568 TEST ST"
+  },
+  {
+   "account": "0522725509",
+   "certified": "167.75",
+   "customer": "TESTOWNER C4B90F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5777 TEST ST"
+  },
+  {
+   "account": "0952958037",
+   "certified": "122.90",
+   "customer": "TESTOWNER C31C65",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4903 TEST ST"
+  },
+  {
+   "account": "0952947962",
+   "certified": "824.98",
+   "customer": "TESTOWNER 923799",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5867 TEST ST"
+  },
+  {
+   "account": "0190189700",
+   "certified": "130.77",
+   "customer": "TESTOWNER 94A23C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8299 TEST ST"
+  },
+  {
+   "account": "0004620500",
+   "certified": "342.65",
+   "customer": "TESTOWNER 67A8E8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7012 TEST ST"
+  },
+  {
+   "account": "0321344404",
+   "certified": "281.74",
+   "customer": "TESTOWNER 35E1BA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1271 TEST ST"
+  },
+  {
+   "account": "0272593802",
+   "certified": "149.00",
+   "customer": "TESTOWNER AD754E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3039 TEST ST"
+  },
+  {
+   "account": "0835672504",
+   "certified": "352.24",
+   "customer": "TESTOWNER 6F23DE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "272 TEST ST"
+  },
+  {
+   "account": "0952956757",
+   "certified": "140.69",
+   "customer": "TESTOWNER 83C367",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8059 TEST ST"
+  },
+  {
+   "account": "0616643308",
+   "certified": "658.03",
+   "customer": "TESTOWNER 6E1FE2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3853 TEST ST"
+  },
+  {
+   "account": "0952955607",
+   "certified": "206.77",
+   "customer": "TESTOWNER 0C98EA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5291 TEST ST"
+  },
+  {
+   "account": "0322741306",
+   "certified": "400.68",
+   "customer": "TESTOWNER 3680F3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5774 TEST ST"
+  },
+  {
+   "account": "0506654806",
+   "certified": "543.92",
+   "customer": "TESTOWNER B7A732",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4469 TEST ST"
+  },
+  {
+   "account": "0033627606",
+   "certified": "457.47",
+   "customer": "TESTOWNER B7EE3D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2138 TEST ST"
+  },
+  {
+   "account": "0620863509",
+   "certified": "655.78",
+   "customer": "TESTOWNER A3C816",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4434 TEST ST"
+  },
+  {
+   "account": "0043391900",
+   "certified": "423.99",
+   "customer": "TESTOWNER 473644",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8629 TEST ST"
+  },
+  {
+   "account": "0145860009",
+   "certified": "765.29",
+   "customer": "TESTOWNER 5179B5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "612 TEST ST"
+  },
+  {
+   "account": "0173222106",
+   "certified": "149.71",
+   "customer": "TESTOWNER 3D5C1E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5787 TEST ST"
+  },
+  {
+   "account": "0108036309",
+   "certified": "136.11",
+   "customer": "TESTOWNER DFFE55",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5342 TEST ST"
+  },
+  {
+   "account": "0721653407",
+   "certified": "709.19",
+   "customer": "TESTOWNER 097BCD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4719 TEST ST"
+  },
+  {
+   "account": "0603625207",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER 9FB988",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3035 TEST ST"
+  },
+  {
+   "account": "0623690802",
+   "certified": "773.81",
+   "customer": "TESTOWNER 3C08EF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8584 TEST ST"
+  },
+  {
+   "account": "0720678800",
+   "certified": "212.23",
+   "customer": "TESTOWNER 88B625",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "879 TEST ST"
+  },
+  {
+   "account": "0952955727",
+   "certified": "701.53",
+   "customer": "TESTOWNER 21567A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2079 TEST ST"
+  },
+  {
+   "account": "0519909607",
+   "certified": "619.72",
+   "customer": "TESTOWNER 089E92",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6988 TEST ST"
+  },
+  {
+   "account": "0527762303",
+   "certified": "391.72",
+   "customer": "TESTOWNER CEFCB1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6380 TEST ST"
+  },
+  {
+   "account": "0295064804",
+   "certified": "476.55",
+   "customer": "TESTOWNER 36FCC7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5255 TEST ST"
+  },
+  {
+   "account": "0509654206",
+   "certified": "120.22",
+   "customer": "TESTOWNER A9058F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4874 TEST ST"
+  },
+  {
+   "account": "0001013508",
+   "certified": "158.98",
+   "customer": "TESTOWNER BDFC6E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4864 TEST ST"
+  },
+  {
+   "account": "0822749009",
+   "certified": "289.75",
+   "customer": "TESTOWNER 73DAF3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5080 TEST ST"
+  },
+  {
+   "account": "0618931709",
+   "certified": "109.13",
+   "customer": "TESTOWNER 13A61C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1374 TEST ST"
+  },
+  {
+   "account": "0952955277",
+   "certified": "560.02",
+   "customer": "TESTOWNER B5454E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1481 TEST ST"
+  },
+  {
+   "account": "0711889108",
+   "certified": "432.41",
+   "customer": "TESTOWNER 49DF4C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2204 TEST ST"
+  },
+  {
+   "account": "0618947104",
+   "certified": "122.88",
+   "customer": "TESTOWNER C2FDEC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5771 TEST ST"
+  },
+  {
+   "account": "0720032506",
+   "certified": "89.40",
+   "customer": "TESTOWNER 834814",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7444 TEST ST"
+  },
+  {
+   "account": "0297856305",
+   "certified": "153.82",
+   "customer": "TESTOWNER 24788E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4035 TEST ST"
+  },
+  {
+   "account": "0614939705",
+   "certified": "548.89",
+   "customer": "TESTOWNER 5E0DD2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2310 TEST ST"
+  },
+  {
+   "account": "0427002604",
+   "certified": "132.07",
+   "customer": "TESTOWNER F85D46",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5391 TEST ST"
+  },
+  {
+   "account": "0601654506",
+   "certified": "131.67",
+   "customer": "TESTOWNER 3DEA59",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4067 TEST ST"
+  },
+  {
+   "account": "0705765108",
+   "certified": "744.13",
+   "customer": "TESTOWNER 18DE00",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "915 TEST ST"
+  },
+  {
+   "account": "0804741107",
+   "certified": "410.35",
+   "customer": "TESTOWNER 67BC68",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1601 TEST ST"
+  },
+  {
+   "account": "0001010100",
+   "certified": "1,030.84",
+   "customer": "TESTOWNER 4F87CC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3722 TEST ST"
+  },
+  {
+   "account": "0952959392",
+   "certified": "105.34",
+   "customer": "TESTOWNER 12FC17",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7416 TEST ST"
+  },
+  {
+   "account": "0722979304",
+   "certified": "62.23",
+   "customer": "TESTOWNER EEEF58",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9094 TEST ST"
+  },
+  {
+   "account": "0416024603",
+   "certified": "567.53",
+   "customer": "TESTOWNER 006D7B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "753 TEST ST"
+  },
+  {
+   "account": "0525620109",
+   "certified": "604.31",
+   "customer": "TESTOWNER 51CF76",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6248 TEST ST"
+  },
+  {
+   "account": "0295074303",
+   "certified": "623.54",
+   "customer": "TESTOWNER 2D08E6",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1895 TEST ST"
+  },
+  {
+   "account": "0289667000",
+   "certified": "114.45",
+   "customer": "TESTOWNER DCBBFF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5396 TEST ST"
+  },
+  {
+   "account": "0817714604",
+   "certified": "215.31",
+   "customer": "TESTOWNER C948DF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2114 TEST ST"
+  },
+  {
+   "account": "0717882403",
+   "certified": "145.20",
+   "customer": "TESTOWNER 1D2443",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6040 TEST ST"
+  },
+  {
+   "account": "0298980500",
+   "certified": "154.01",
+   "customer": "TESTOWNER C4D931",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1075 TEST ST"
+  },
+  {
+   "account": "0030751609",
+   "certified": "616.32",
+   "customer": "TESTOWNER 83983C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6043 TEST ST"
+  },
+  {
+   "account": "0270616601",
+   "certified": "337.18",
+   "customer": "TESTOWNER 077C20",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1200 TEST ST"
+  },
+  {
+   "account": "0201015300",
+   "certified": "130.63",
+   "customer": "TESTOWNER 20B033",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3152 TEST ST"
+  },
+  {
+   "account": "0509696609",
+   "certified": "385.96",
+   "customer": "TESTOWNER 8ACBDF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8411 TEST ST"
+  },
+  {
+   "account": "0415620102",
+   "certified": "138.20",
+   "customer": "TESTOWNER 87B1EF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6204 TEST ST"
+  },
+  {
+   "account": "0188173105",
+   "certified": "403.34",
+   "customer": "TESTOWNER E02FC8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1241 TEST ST"
+  },
+  {
+   "account": "0190338808",
+   "certified": "644.24",
+   "customer": "TESTOWNER A149F7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5205 TEST ST"
+  },
+  {
+   "account": "0185858501",
+   "certified": "440.45",
+   "customer": "TESTOWNER 896D9F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4027 TEST ST"
+  },
+  {
+   "account": "0001029902",
+   "certified": "232.25",
+   "customer": "TESTOWNER EF742A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2789 TEST ST"
+  },
+  {
+   "account": "0525976609",
+   "certified": "238.19",
+   "customer": "TESTOWNER 49BD9B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5078 TEST ST"
+  },
+  {
+   "account": "0952974362",
+   "certified": "385.60",
+   "customer": "TESTOWNER C83F9E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3965 TEST ST"
+  },
+  {
+   "account": "0187363008",
+   "certified": "498.43",
+   "customer": "TESTOWNER 41482C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5030 TEST ST"
+  },
+  {
+   "account": "0100162409",
+   "certified": "179.43",
+   "customer": "TESTOWNER 7EDB1E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2377 TEST ST"
+  },
+  {
+   "account": "0503880001",
+   "certified": "234.93",
+   "customer": "TESTOWNER D601A3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1411 TEST ST"
+  },
+  {
+   "account": "0523917503",
+   "certified": "549.11",
+   "customer": "TESTOWNER CA4567",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4319 TEST ST"
+  },
+  {
+   "account": "0720678800",
+   "certified": "246.17",
+   "customer": "TESTOWNER 096592",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "879 TEST ST"
+  },
+  {
+   "account": "0269752109",
+   "certified": "310.49",
+   "customer": "TESTOWNER A32AB5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4072 TEST ST"
+  },
+  {
+   "account": "0163388302",
+   "certified": "611.61",
+   "customer": "TESTOWNER B2D970",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3819 TEST ST"
+  },
+  {
+   "account": "0425047106",
+   "certified": "106.47",
+   "customer": "TESTOWNER E9D867",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4060 TEST ST"
+  },
+  {
+   "account": "0803797201",
+   "certified": "797.02",
+   "customer": "TESTOWNER 1FD10C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8098 TEST ST"
+  },
+  {
+   "account": "0001034004",
+   "certified": "128.26",
+   "customer": "TESTOWNER 2C7039",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8247 TEST ST"
+  },
+  {
+   "account": "0047791803",
+   "certified": "473.50",
+   "customer": "TESTOWNER 86EA8A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4458 TEST ST"
+  },
+  {
+   "account": "0952975507",
+   "certified": "479.11",
+   "customer": "TESTOWNER 86A683",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3070 TEST ST"
+  },
+  {
+   "account": "0425042307",
+   "certified": "1,060.29",
+   "customer": "TESTOWNER 58ACFC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6001 TEST ST"
+  },
+  {
+   "account": "0617685707",
+   "certified": "143.86",
+   "customer": "TESTOWNER 8A2409",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1453 TEST ST"
+  },
+  {
+   "account": "0527756604",
+   "certified": "341.73",
+   "customer": "TESTOWNER 0AD659",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9086 TEST ST"
+  },
+  {
+   "account": "0610641609",
+   "certified": "687.93",
+   "customer": "TESTOWNER 72B3E8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1593 TEST ST"
+  },
+  {
+   "account": "0719832602",
+   "certified": "219.33",
+   "customer": "TESTOWNER 794E9B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6187 TEST ST"
+  },
+  {
+   "account": "0188162402",
+   "certified": "345.62",
+   "customer": "TESTOWNER BB95F3",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6468 TEST ST"
+  },
+  {
+   "account": "0111651708",
+   "certified": "360.08",
+   "customer": "TESTOWNER 71DD31",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "118 TEST ST"
+  },
+  {
+   "account": "0201098006",
+   "certified": "363.22",
+   "customer": "TESTOWNER 8BF96F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4125 TEST ST"
+  },
+  {
+   "account": "0289361203",
+   "certified": "499.52",
+   "customer": "TESTOWNER D55D45",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4098 TEST ST"
+  },
+  {
+   "account": "0199986504",
+   "certified": "1,603.69",
+   "customer": "TESTOWNER AC3006",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "677 TEST ST"
+  },
+  {
+   "account": "0284191206",
+   "certified": "564.02",
+   "customer": "TESTOWNER 75DCA7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4562 TEST ST"
+  },
+  {
+   "account": "0174728505",
+   "certified": "319.34",
+   "customer": "TESTOWNER 2DF98C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1642 TEST ST"
+  },
+  {
+   "account": "0525778103",
+   "certified": "277.56",
+   "customer": "TESTOWNER 142BC4",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2710 TEST ST"
+  },
+  {
+   "account": "0527752902",
+   "certified": "1,062.52",
+   "customer": "TESTOWNER ADE199",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3333 TEST ST"
+  },
+  {
+   "account": "0713926101",
+   "certified": "319.80",
+   "customer": "TESTOWNER FAB712",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6777 TEST ST"
+  },
+  {
+   "account": "0200139104",
+   "certified": "147.03",
+   "customer": "TESTOWNER 00E2CB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": ""
+  },
+  {
+   "account": "0183813806",
+   "certified": "552.74",
+   "customer": "TESTOWNER EDBDCC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2254 TEST ST"
+  },
+  {
+   "account": "0179689607",
+   "certified": "418.06",
+   "customer": "TESTOWNER 35CB1D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6713 TEST ST"
+  },
+  {
+   "account": "0270194406",
+   "certified": "293.16",
+   "customer": "TESTOWNER 12D2FD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4690 TEST ST"
+  },
+  {
+   "account": "0004621829",
+   "certified": "345.62",
+   "customer": "TESTOWNER 1099C7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3982 TEST ST"
+  },
+  {
+   "account": "0185377401",
+   "certified": "117.04",
+   "customer": "TESTOWNER 4EFBE2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "642 TEST ST"
+  },
+  {
+   "account": "0843948705",
+   "certified": "465.77",
+   "customer": "TESTOWNER 46C6E7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2821 TEST ST"
+  },
+  {
+   "account": "0190335204",
+   "certified": "177.95",
+   "customer": "TESTOWNER A88AF2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6807 TEST ST"
+  },
+  {
+   "account": "0022728002",
+   "certified": "1,252.98",
+   "customer": "TESTOWNER A4C634",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2567 TEST ST"
+  },
+  {
+   "account": "0190335204",
+   "certified": "109.47",
+   "customer": "TESTOWNER 7E76AE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6807 TEST ST"
+  },
+  {
+   "account": "0284386703",
+   "certified": "526.47",
+   "customer": "TESTOWNER 732282",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6854 TEST ST"
+  },
+  {
+   "account": "0325831501",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER 7736FE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "265 TEST ST"
+  },
+  {
+   "account": "0952976152",
+   "certified": "148.47",
+   "customer": "TESTOWNER C00A77",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1933 TEST ST"
+  },
+  {
+   "account": "0295030208",
+   "certified": "545.31",
+   "customer": "TESTOWNER 9FF5B8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6425 TEST ST"
+  },
+  {
+   "account": "0423962902",
+   "certified": "795.28",
+   "customer": "TESTOWNER E5F7CE",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2065 TEST ST"
+  },
+  {
+   "account": "0022713205",
+   "certified": "622.01",
+   "customer": "TESTOWNER 15A642",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5741 TEST ST"
+  },
+  {
+   "account": "0200151606",
+   "certified": "427.33",
+   "customer": "TESTOWNER A8B0C8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3019 TEST ST"
+  },
+  {
+   "account": "0001014400",
+   "certified": "686.48",
+   "customer": "TESTOWNER 264798",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8370 TEST ST"
+  },
+  {
+   "account": "0043688003",
+   "certified": "213.54",
+   "customer": "TESTOWNER B335E1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3194 TEST ST"
+  },
+  {
+   "account": "0278676209",
+   "certified": "395.79",
+   "customer": "TESTOWNER 0E7FA1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3415 TEST ST"
+  },
+  {
+   "account": "0030726601",
+   "certified": "111.19",
+   "customer": "TESTOWNER 582428",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6653 TEST ST"
+  },
+  {
+   "account": "0504680806",
+   "certified": "394.48",
+   "customer": "TESTOWNER AB8274",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6673 TEST ST"
+  },
+  {
+   "account": "0412983900",
+   "certified": "545.98",
+   "customer": "TESTOWNER 369A77",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3736 TEST ST"
+  },
+  {
+   "account": "0198108301",
+   "certified": "1,928.48",
+   "customer": "TESTOWNER 2941C5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8058 TEST ST"
+  },
+  {
+   "account": "0001044100",
+   "certified": "1,030.84",
+   "customer": "TESTOWNER 8B8B9B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5416 TEST ST"
+  },
+  {
+   "account": "0162521409",
+   "certified": "96.57",
+   "customer": "TESTOWNER 05D371",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1269 TEST ST"
+  },
+  {
+   "account": "0053026002",
+   "certified": "755.26",
+   "customer": "TESTOWNER 8A554E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4871 TEST ST"
+  },
+  {
+   "account": "0105079809",
+   "certified": "592.69",
+   "customer": "TESTOWNER 63588C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5278 TEST ST"
+  },
+  {
+   "account": "0514890907",
+   "certified": "371.58",
+   "customer": "TESTOWNER 7BFB40",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6415 TEST ST"
+  },
+  {
+   "account": "0023768002",
+   "certified": "1,224.07",
+   "customer": "TESTOWNER A987DA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "834 TEST ST"
+  },
+  {
+   "account": "0729077102",
+   "certified": "121.58",
+   "customer": "TESTOWNER 1F36AB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6214 TEST ST"
+  },
+  {
+   "account": "0290316402",
+   "certified": "757.03",
+   "customer": "TESTOWNER 71C9F0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7433 TEST ST"
+  },
+  {
+   "account": "0277476703",
+   "certified": "334.90",
+   "customer": "TESTOWNER BBAD05",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4617 TEST ST"
+  },
+  {
+   "account": "0319001107",
+   "certified": "385.91",
+   "customer": "TESTOWNER 4EB75D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8356 TEST ST"
+  },
+  {
+   "account": "0952963272",
+   "certified": "1,285.70",
+   "customer": "TESTOWNER 50C345",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "148 TEST ST"
+  },
+  {
+   "account": "0194978304",
+   "certified": "769.50",
+   "customer": "TESTOWNER 6B07F5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3676 TEST ST"
+  },
+  {
+   "account": "0200113104",
+   "certified": "438.42",
+   "customer": "TESTOWNER EC64AF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3185 TEST ST"
+  },
+  {
+   "account": "0319006004",
+   "certified": "853.11",
+   "customer": "TESTOWNER 3D039C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6860 TEST ST"
+  },
+  {
+   "account": "0952980217",
+   "certified": "79.68",
+   "customer": "TESTOWNER C717FD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3869 TEST ST"
+  },
+  {
+   "account": "0413001102",
+   "certified": "357.73",
+   "customer": "TESTOWNER 2BB3E0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5480 TEST ST"
+  },
+  {
+   "account": "0822750504",
+   "certified": "475.19",
+   "customer": "TESTOWNER B7BE96",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5490 TEST ST"
+  },
+  {
+   "account": "0522903305",
+   "certified": "763.67",
+   "customer": "TESTOWNER CDFD13",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1581 TEST ST"
+  },
+  {
+   "account": "0952964747",
+   "certified": "229.38",
+   "customer": "TESTOWNER 7AA90F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5783 TEST ST"
+  },
+  {
+   "account": "0425026307",
+   "certified": "526.33",
+   "customer": "TESTOWNER 6E6C9C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5459 TEST ST"
+  },
+  {
+   "account": "0952949412",
+   "certified": "101.72",
+   "customer": "TESTOWNER 7470FC LLC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3842 TEST ST"
+  },
+  {
+   "account": "0518860106",
+   "certified": "512.69",
+   "customer": "TESTOWNER 67AE6D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6994 TEST ST"
+  },
+  {
+   "account": "0278775101",
+   "certified": "472.33",
+   "customer": "TESTOWNER E6367E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3188 TEST ST"
+  },
+  {
+   "account": "0952964677",
+   "certified": "751.60",
+   "customer": "TESTOWNER 4ED483",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2517 TEST ST"
+  },
+  {
+   "account": "0417040504",
+   "certified": "531.55",
+   "customer": "TESTOWNER 564F60",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7096 TEST ST"
+  },
+  {
+   "account": "0319007003",
+   "certified": "234.86",
+   "customer": "TESTOWNER 16E1D0",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5025 TEST ST"
+  },
+  {
+   "account": "0004624237",
+   "certified": "201.16",
+   "customer": "TESTOWNER E289AA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8514 TEST ST"
+  },
+  {
+   "account": "0171768402",
+   "certified": "369.20",
+   "customer": "TESTOWNER AC0F34",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6637 TEST ST"
+  },
+  {
+   "account": "0516891502",
+   "certified": "436.45",
+   "customer": "TESTOWNER 942C46",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3871 TEST ST"
+  },
+  {
+   "account": "0517897104",
+   "certified": "600.93",
+   "customer": "TESTOWNER 42C754",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4359 TEST ST"
+  },
+  {
+   "account": "0425029803",
+   "certified": "508.18",
+   "customer": "TESTOWNER B77679",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "748 TEST ST"
+  },
+  {
+   "account": "0503877202",
+   "certified": "679.17",
+   "customer": "TESTOWNER 189B7B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6558 TEST ST"
+  },
+  {
+   "account": "0503880608",
+   "certified": "544.60",
+   "customer": "TESTOWNER 542019",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6155 TEST ST"
+  },
+  {
+   "account": "0188155401",
+   "certified": "533.42",
+   "customer": "TESTOWNER 66382D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "166 TEST ST"
+  },
+  {
+   "account": "0004626644",
+   "certified": "122.90",
+   "customer": "TESTOWNER 3F4D3B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": ""
+  },
+  {
+   "account": "0626845609",
+   "certified": "1,605.92",
+   "customer": "TESTOWNER 055F59",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8664 TEST ST"
+  },
+  {
+   "account": "0618948103",
+   "certified": "187.63",
+   "customer": "TESTOWNER D59E48",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6019 TEST ST"
+  },
+  {
+   "account": "0198143102",
+   "certified": "448.26",
+   "customer": "TESTOWNER E598CF",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4168 TEST ST"
+  },
+  {
+   "account": "0512916400",
+   "certified": "439.96",
+   "customer": "TESTOWNER C77449",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4998 TEST ST"
+  },
+  {
+   "account": "0621918905",
+   "certified": "128.75",
+   "customer": "TESTOWNER 0E049A LLC",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6328 TEST ST"
+  },
+  {
+   "account": "0268409908",
+   "certified": "423.75",
+   "customer": "TESTOWNER 42C85B",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3150 TEST ST"
+  },
+  {
+   "account": "0507903402",
+   "certified": "670.94",
+   "customer": "TESTOWNER CFDA9C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "132 TEST ST"
+  },
+  {
+   "account": "0192800100",
+   "certified": "458.15",
+   "customer": "TESTOWNER 005A61",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6149 TEST ST"
+  },
+  {
+   "account": "0191478004",
+   "certified": "195.31",
+   "customer": "TESTOWNER EEFF35",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3778 TEST ST"
+  },
+  {
+   "account": "0952962787",
+   "certified": "167.75",
+   "customer": "TESTOWNER C2C376",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6077 TEST ST"
+  },
+  {
+   "account": "0202980008",
+   "certified": "168.12",
+   "customer": "TESTOWNER 3C301C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2293 TEST ST"
+  },
+  {
+   "account": "0174267806",
+   "certified": "512.95",
+   "customer": "TESTOWNER 70214E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "9068 TEST ST"
+  },
+  {
+   "account": "0508004409",
+   "certified": "542.88",
+   "customer": "TESTOWNER BD4E63",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5445 TEST ST"
+  },
+  {
+   "account": "0901292706",
+   "certified": "197.88",
+   "customer": "TESTOWNER 677A75",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1175 TEST ST"
+  },
+  {
+   "account": "0518739108",
+   "certified": "94.55",
+   "customer": "TESTOWNER 7A2006",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8485 TEST ST"
+  },
+  {
+   "account": "0019632901",
+   "certified": "204.70",
+   "customer": "TESTOWNER 1030E8",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7259 TEST ST"
+  },
+  {
+   "account": "0202964106",
+   "certified": "513.10",
+   "customer": "TESTOWNER 0E9605",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3587 TEST ST"
+  },
+  {
+   "account": "0509700006",
+   "certified": "473.66",
+   "customer": "TESTOWNER CC85F9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8119 TEST ST"
+  },
+  {
+   "account": "0162230704",
+   "certified": "208.99",
+   "customer": "TESTOWNER 39D5C2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2959 TEST ST"
+  },
+  {
+   "account": "0296010005",
+   "certified": "344.35",
+   "customer": "TESTOWNER E1B00F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "566 TEST ST"
+  },
+  {
+   "account": "0323753202",
+   "certified": "377.26",
+   "customer": "TESTOWNER 18475E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7948 TEST ST"
+  },
+  {
+   "account": "0321679702",
+   "certified": "557.66",
+   "customer": "TESTOWNER EDF2AB",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8695 TEST ST"
+  },
+  {
+   "account": "0107997103",
+   "certified": "232.30",
+   "customer": "TESTOWNER 93C668",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4313 TEST ST"
+  },
+  {
+   "account": "0525975502",
+   "certified": "710.66",
+   "customer": "TESTOWNER 57E78D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4148 TEST ST"
+  },
+  {
+   "account": "0298144208",
+   "certified": "383.11",
+   "customer": "TESTOWNER B63B0F",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1987 TEST ST"
+  },
+  {
+   "account": "0193016209",
+   "certified": "385.65",
+   "customer": "TESTOWNER 648DFA",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5546 TEST ST"
+  },
+  {
+   "account": "0274365708",
+   "certified": "149.71",
+   "customer": "TESTOWNER DF22E5",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2103 TEST ST"
+  },
+  {
+   "account": "0526978508",
+   "certified": "111.79",
+   "customer": "TESTOWNER B02D12",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4698 TEST ST"
+  },
+  {
+   "account": "0427004103",
+   "certified": "289.64",
+   "customer": "TESTOWNER 554640",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2658 TEST ST"
+  },
+  {
+   "account": "0107970408",
+   "certified": "527.24",
+   "customer": "TESTOWNER 1F3608",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8239 TEST ST"
+  },
+  {
+   "account": "0524855203",
+   "certified": "415.79",
+   "customer": "TESTOWNER 19550D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6781 TEST ST"
+  },
+  {
+   "account": "0603623307",
+   "certified": "659.09",
+   "customer": "TESTOWNER 0DFAC9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2188 TEST ST"
+  },
+  {
+   "account": "0162221509",
+   "certified": "510.22",
+   "customer": "TESTOWNER B2A0A7",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "1015 TEST ST"
+  },
+  {
+   "account": "0525786103",
+   "certified": "388.11",
+   "customer": "TESTOWNER 899CD2",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4386 TEST ST"
+  },
+  {
+   "account": "0510890509",
+   "certified": "420.73",
+   "customer": "TESTOWNER BA328D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7649 TEST ST"
+  },
+  {
+   "account": "0506925103",
+   "certified": "303.54",
+   "customer": "TESTOWNER A7BF77",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7053 TEST ST"
+  },
+  {
+   "account": "0188345304",
+   "certified": "507.46",
+   "customer": "TESTOWNER 38B816",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "391 TEST ST"
+  },
+  {
+   "account": "0068935502",
+   "certified": "152.27",
+   "customer": "TESTOWNER FD2004",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4661 TEST ST"
+  },
+  {
+   "account": "0519896103",
+   "certified": "533.68",
+   "customer": "TESTOWNER FBCF05",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2191 TEST ST"
+  },
+  {
+   "account": "0009513200",
+   "certified": "479.61",
+   "customer": "TESTOWNER D31E22",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2210 TEST ST"
+  },
+  {
+   "account": "0511726609",
+   "certified": "1,062.52",
+   "customer": "TESTOWNER 570F4C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "8337 TEST ST"
+  },
+  {
+   "account": "0046670007",
+   "certified": "101.48",
+   "customer": "TESTOWNER F4F306",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "611 TEST ST"
+  },
+  {
+   "account": "0511984801",
+   "certified": "128.27",
+   "customer": "TESTOWNER 58358D",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7757 TEST ST"
+  },
+  {
+   "account": "0420998501",
+   "certified": "90.05",
+   "customer": "TESTOWNER 6BAC78",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "2212 TEST ST"
+  },
+  {
+   "account": "0725819004",
+   "certified": "374.50",
+   "customer": "TESTOWNER 1D6881",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "4473 TEST ST"
+  },
+  {
+   "account": "0294466300",
+   "certified": "595.09",
+   "customer": "TESTOWNER 67F56E",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "7002 TEST ST"
+  },
+  {
+   "account": "0952956712",
+   "certified": "125.65",
+   "customer": "TESTOWNER AA1EE9",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6174 TEST ST"
+  },
+  {
+   "account": "0507655001",
+   "certified": "133.26",
+   "customer": "TESTOWNER 542F31",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3045 TEST ST"
+  },
+  {
+   "account": "0721660104",
+   "certified": "1,241.21",
+   "customer": "TESTOWNER A97EFD",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "452 TEST ST"
+  },
+  {
+   "account": "0952947707",
+   "certified": "346.77",
+   "customer": "TESTOWNER A9EA5A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3469 TEST ST"
+  },
+  {
+   "account": "0187407907",
+   "certified": "419.74",
+   "customer": "TESTOWNER E9FE98",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "5665 TEST ST"
+  },
+  {
+   "account": "0518962506",
+   "certified": "218.52",
+   "customer": "TESTOWNER CF39C1",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "6284 TEST ST"
+  },
+  {
+   "account": "0292560403",
+   "certified": "475.17",
+   "customer": "TESTOWNER 25A51C",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "522 TEST ST"
+  },
+  {
+   "account": "0004656302",
+   "certified": "331.33",
+   "customer": "TESTOWNER 208B3A",
+   "file": "2021-10-18",
+   "parcel_number": "",
+   "service_address": "3239 TEST ST"
+  }
+ ],
+ "url": "https://maplegrovemn.gov/AgendaCenter/ViewFile/Item/416?fileID=18544"
+}

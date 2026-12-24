@@ -7,8 +7,11 @@ county_fips: "27123"   # Ramsey County
 # council was asked to certify: an account paid before the county's cut-off is not marked, and
 # later payments are not read.
 # The amount is the one to collect with the taxes, the city's $2.00 fee included. The lists name
-# nobody: parcel, service address and amounts only. Quarterly; other quarters are not in files
-# its agenda search finds.
+# nobody: parcel, service address and amounts only. Ten lists; nine add up to their printed
+# totals. The 2017 list prints 418 utility lines, $90,639.62, over a total of $88,418.31 whose fee
+# column covers 409 of them; all 418 are loaded. That file goes on with police false alarms,
+# nuisance violations and property work: not utility charges, not loaded. Other quarters are not
+# in files the agendas link.
 # Debt kind: utility_lien.
 # Not in a match run: past rolls, with no record of what was paid since.
 api: pdf
@@ -17,7 +20,11 @@ min_interval_s: 10.0   # robots.txt Crawl-delay: 10
 url: https://www.cityofroseville.com/AgendaCenter
 files:
   "2017-11-06": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/1048?fileID=20787
+  "2018-11-05": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/3410?fileID=28397
+  "2019-11-04": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/5471?fileID=34219
   "2020-05-18": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/6300?fileID=38162
+  "2020-11-30": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/7117?fileID=41410
+  "2021-11-08": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/8650?fileID=52468
   "2022-05-09": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9392?fileID=57799
   "2022-08-08": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9748?fileID=59404
   "2022-11-07": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/10177?fileID=60660
@@ -31,7 +38,9 @@ pdf_blocks:
     parcel_number: '([0-9]{12})'
     service_address: '[0-9]{12}\s*\|\s*([0-9]+ [^|]*?)\s*\|'
     certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=\s*(?: // |$))'
+  carry: {section: '(?i)City of Roseville (.*(?:False Alarm|Nuisance|Property Work).*)'}
   require: [parcel_number, certified]
+skip_rows: {section: '.'}
 date_field: file
 uid: [file, parcel_number, service_address, certified]
 doc_type: STATUTORY_LIEN

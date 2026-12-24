@@ -6,7 +6,8 @@ county_fips: "27163"   # Washington County
 # Exhibits of the council's agenda items, one file per council date. They are the lists the
 # council was asked to certify: an account paid before the county's cut-off is not marked, and
 # later payments are not read.
-# The amount is the total to certify, fee included.
+# The amount is the total to certify, fee included: only lines whose three amounts are printed
+# (Exhibit A) are read, as the 2026 file's first pages list some of the same accounts again.
 # The name is the billing customer, who may be a tenant, not the owner: loaded as `other`.
 # Debt kind: utility_lien.
 # Not in a match run: past rolls, with no record of what was paid since.
@@ -16,6 +17,7 @@ min_interval_s: 10.0   # robots.txt Crawl-delay: 10
 url: https://www.lakeelmo.gov/AgendaCenter
 files:
   "2025-12-02": https://www.lakeelmo.gov/AgendaCenter/ViewFile/Item/457?fileID=3893
+  "2026-12-15": https://www.lakeelmo.gov/AgendaCenter/ViewFile/Item/1686?fileID=9790
 header: Account
 pdf_blocks:
   start: '[0-9]{2}\.[0-9]{3}\.[0-9]{2}\.[0-9]{2}\.[0-9]{4}'
@@ -25,7 +27,7 @@ pdf_blocks:
     parcel_number: '([0-9]{2}\.[0-9]{3}\.[0-9]{2}\.[0-9]{2}\.[0-9]{4})'
     customer: '[0-9]{2}\.[0-9]{3}\.[0-9]{2}\.[0-9]{2}\.[0-9]{4}\s+([^|]+?)\s*\|'
     service_address: '\|\s*([0-9]+ [^|]*?)\s*\|'
-    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=\s*(?: // |$))'
+    certified: '^(?:(?! // ).)*?[ $][0-9,]+\.[0-9]{2}(?=[\s|])(?:(?! // ).)*?[ $][0-9,]+\.[0-9]{2}(?=[\s|])(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=[\s|]*(?: // |$))'
   require: [parcel_number, certified]
 date_field: file
 uid: [file, parcel_number, service_address, customer, certified]
