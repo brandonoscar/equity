@@ -1742,3 +1742,27 @@ def test_unmapped_vital_and_military_types_are_dropped() -> None:
         assert di.dropped(name, cfg), name
     for name in ("REVOCATION OF TRANSFER ON DEATH DEED", "DEED-WARRANTY DEED", "A NEW DEED"):
         assert not di.dropped(name, cfg), name
+
+
+def test_laserfiche_keeps_every_name_of_a_number_listed_twice() -> None:
+    entries = [
+        _lf_entry(3800571, "RECON, SUB", "TESTOWNER BANK", "TESTOWNER ANN"),
+        _lf_entry(3800571, "RECON", "TESTOWNER BANK", "TESTOWNER ANN B, TESTOWNER CARL"),
+        _lf_entry(3800571, "RECON", "", ""),  # no names: nothing to add
+        _lf_entry(3800571, "RECON", "TESTOWNER DORA", "TESTOWNER EARL"),  # another document
+        _lf_entry(3800571, "D/T", "TESTOWNER ANN", "TESTOWNER BANK"),  # another type
+        _lf_entry(3800572, "D/T", "TESTOWNER FAY", "TESTOWNER BANK"),
+    ]  # fmt: skip
+    a, _ = _lf_adapter(lambda m, u, f: (200, _lf_answer(6, entries)))
+    out = _norm(a, _body(a.search(DAY).docs, total=6, read=6))
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    held: dict[str, list[str]] = {}
+    for p in _of(out, "instrument_party"):
+        held.setdefault(p["instrument_uid"].rsplit(":", 1)[-1], []).append(names[p["party_id"]])
+    assert {k: sorted(v) for k, v in held.items()} == {
+        "3800571": ["TESTOWNER ANN", "TESTOWNER ANN B", "TESTOWNER BANK", "TESTOWNER CARL"],
+        "3800571-2": ["TESTOWNER DORA", "TESTOWNER EARL"],
+        "3800571-3": ["TESTOWNER ANN", "TESTOWNER BANK"],
+        "3800572": ["TESTOWNER BANK", "TESTOWNER FAY"],
+    }
+    assert [i["issue_code"] for i in _of(out, "data_issue")] == ["unknown_doc_code"]  # RECON, SUB

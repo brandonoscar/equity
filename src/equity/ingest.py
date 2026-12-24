@@ -21,7 +21,7 @@ from typing import Any
 
 import duckdb
 
-from equity import judgment_filings
+from equity import judgment_filings, private_numbers
 from equity.adapters.base import Adapter, Fetched, FetchRequest
 from equity.adapters.rows import fetch_id, fetch_log_row
 from equity.schema.bulk import load_bulk
@@ -54,7 +54,11 @@ def load_fetched(
     load_rows(con, "fetch_log", [dict(log.row)], clock, stats)
     by_table: dict[str, list[dict[str, Any]]] = {}
     for item in adapter.normalize(fetched):
-        by_table.setdefault(item.table, []).append(dict(item.row))
+        row = dict(item.row)
+        issue = private_numbers.cut(item.table, row)
+        if issue is not None:
+            by_table.setdefault("data_issue", []).append(issue)
+        by_table.setdefault(item.table, []).append(row)
     vesting = list(title_vesting(by_table))
     if vesting:
         by_table.setdefault("title_vesting", []).extend(vesting)
