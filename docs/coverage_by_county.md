@@ -50,7 +50,7 @@ Cost model as the source rows state it: free (1998). Adapters never log in or pa
 | OH | 88 | 62 | 164 | 3 | parcels (56), recorder (4), sales (49), court (10), tax (21), liens (3), other (21) | parcels (1), other (2) |
 | OK | 77 | 7 | 12 | 5 | parcels (6), recorder (1), sales (3), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 21 | 33 | 9 | parcels (10), recorder (12), sales (8), court (2), other (1) | court (1), liens (1), business (1), other (6) |
-| PA | 67 | 38 | 91 | 6 | parcels (18), recorder (3), sales (23), court (18), tax (16), liens (1), other (12) | tax (1), liens (2), business (1), other (2) |
+| PA | 67 | 38 | 91 | 6 | parcels (18), recorder (5), sales (23), court (18), tax (16), liens (1), other (10) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 4 | 11 | parcels (1), sales (2), other (1) | parcels (9), business (1), other (1) |
 | SC | 46 | 26 | 47 | 0 | parcels (21), recorder (3), sales (19), tax (3), other (1) | — |
 | SD | 66 | 12 | 14 | 1 | parcels (6), sales (3), other (5) | tax (1) |
@@ -1573,8 +1573,8 @@ Cost model as the source rows state it: free (1998). Adapters never log in or pa
 | Bradford County | 42015 | Court cases | `pa.bradford.civil_judgments` | html | free | every 168 h, rebuild |  |  |  |  |  |
 | Bucks County | 42017 | Parcels / owners | `pa.bucks.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Butler County | 42019 | Court cases | `pa.butler.civil_judgments` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Carbon County | 42025 | Recorder index | `pa.carbon.journal_mortgages` | html | free | every 168 h, append |  |  |  |  |  |
 | Carbon County | 42025 | Tax | `pa.carbon.judicial_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
-| Carbon County | 42025 | Other | `pa.carbon.journal_mortgages` | html | free | every 168 h, append |  |  |  |  |  |
 | Chester County | 42029 | Parcels / owners | `pa.chester.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Chester County | 42029 | Recorder index | `pa.chester.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Chester County | 42029 | Sales / transfers | `pa.chester.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -1633,8 +1633,8 @@ Cost model as the source rows state it: free (1998). Adapters never log in or pa
 | Washington County | 42125 | Tax | `pa.washington.judicial_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 42125 | Tax | `pa.washington.repository_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 42125 | Tax | `pa.washington.upset_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Wayne County | 42127 | Recorder index | `pa.wayne.journal_deeds` | html | free | every 168 h, append |  |  |  |  |  |
 | Wayne County | 42127 | Court cases | `pa.wayne.civil_judgments` | html | free | every 720 h, rebuild |  |  |  |  |  |
-| Wayne County | 42127 | Other | `pa.wayne.journal_deeds` | html | free | every 168 h, append |  |  |  |  |  |
 | Wyoming County | 42131 | Sales / transfers | `pa.wyoming.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 42133 | Parcels / owners | `pa.york.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | York County | 42133 | Sales / transfers | `pa.york.last_sale` | arcgis | free | by hand |  |  |  |  |  |
