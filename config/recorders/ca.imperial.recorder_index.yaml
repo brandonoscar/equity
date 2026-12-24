@@ -57,25 +57,24 @@ search_groups:
   - ["0341", "0342", "0343", "0344"]               # TAX_LIEN_STATE debtor -> creditor
   - ["034", "033", "035"]                          # STATUTORY_LIEN debtor -> creditor
   - ["006"]                                        # MECHANICS_LIEN debtor -> creditor
-  - ["368", "388", "3881", "3882", "208", "2081", "2083", "2084", "2085", "2661", "2662", "419"]  # RELEASE creditor -> debtor
+  - ["368", "388", "3881", "3882", "208", "266", "2081", "2083", "2084", "2085", "2661", "2662", "419"]  # RELEASE creditor -> debtor
   - ["369"]                                        # PARTIAL_RELEASE creditor -> debtor
-  - ["0052", "005", "231"]                 # DEED_OF_TRUST borrower -> lender
+  - ["0052", "005", "0051", "231"]                 # DEED_OF_TRUST borrower -> lender
   - ["179"]                                        # MORTGAGE borrower -> lender
   - ["3071", "307", "301", "0691", "069", "0692"]  # MODIFICATION borrower -> lender
   - ["031", "0311"]                                # RELEASE lender -> borrower
   - ["032"]                                        # PARTIAL_RELEASE lender -> borrower
   - ["100", "095"]                                 # ASSIGNMENT assignor -> assignee
-  - ["002", "0022", "0021", "0023", "0025", "0026", "004"]  # DEED grantor -> grantee
-  - ["396", "3966", "391", "392", "1462", "1461", "146", "003", "291", "1522", "1521", "152", "418", "153", "142", "030", "344", "276"]
+  - ["002", "0024", "0022", "0021", "0023", "0025", "0026", "004"]  # DEED grantor -> grantee
+  - ["396", "3966", "391", "3911", "3912", "392", "1462", "1461", "146", "003", "291", "1522", "1521", "152", "418", "153", "142", "030", "344", "276"]
 # Codes never searched (data minimization or no use here): child-support judgments (1463),
 # transfer-on-death deeds (0027), fictitious trust deeds and mortgages (271, 273: a lender's
 # master form naming no borrower), probate and bankruptcy orders, trusts, maps and surveys,
 # financing statements (039-042, 0363, 0364), bulk-sale notices (313, 3131, 3132, 328),
 # general assignments and releases (090, 363, 3634: the index does not say what they
-# assign or release), and every other code. Five codes share a type name with a listed code
-# (0051 with 005, 0024 with 002, 266 with 208, 3911 and 3912 with 391): a result row shows only
-# the name and the adapter needs one name per code, so they are not searched (TODO: see if
-# current recordings use them).
+# assign or release), and every other code. Some codes share a type name (0051 with 005, 0024
+# with 002, 266 with 208, 3911 and 3912 with 391); each such pair maps alike, as the adapter
+# requires, since a result row shows only the name.
 #
 # code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
 codes:
@@ -99,6 +98,7 @@ codes:
   "3881": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: creditor, grantees: debtor}
   "3882": {name: "ACKNOWLEDGMENT OF SATISFACTION", doc_type: RELEASE, grantors: creditor, grantees: debtor}
   "208": {name: "RELEASE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "266": {name: "RELEASE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
   "2081": {name: "RELEASE OF TAX LIEN - FOR ANY", doc_type: RELEASE, grantors: creditor, grantees: debtor}
   "2083": {name: "RELEASE OF ESTATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
   "2084": {name: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
@@ -114,6 +114,7 @@ codes:
   "291": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   # trust deeds and mortgages
   "0052": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "0051": {name: "TRUST DEED; DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "005": {name: "TRUST DEED; DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "231": {name: "CONSTRUCTION TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "179": {name: "MORTGAGE OF REAL PROPERTY", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
@@ -131,9 +132,12 @@ codes:
   "396": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "3966": {name: "SUBSTITUTION OF TRUSTEE (GOV’T)", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "391": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "3911": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "3912": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
   "392": {name: "SUBODINATION OF JUDGMENT", doc_type: SUBORDINATION, grantors: other, grantees: other}
   # deeds
   "002": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0024": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "0022": {name: "DEED - GRANT", doc_type: DEED, grantors: grantor, grantees: grantee}
   "0021": {name: "DEED - QUITCLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
   "0023": {name: "DEED - SHERIFF", doc_type: DEED, grantors: grantor, grantees: grantee}
