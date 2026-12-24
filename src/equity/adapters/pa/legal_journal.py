@@ -275,7 +275,7 @@ def _week_without_section(lines: Sequence[tuple[float, str]]) -> date | None:
 def _without_court_lists(lines: Sequence[tuple[float, str]]) -> bool:
     """An issue printed with its notices but none of the court's lists (Vol. 157 No. 15, April
     2020, the courts being closed)."""
-    text = [t.upper() for _, t in lines]
+    text = [t for _, t in lines]  # the headings are in capitals; the contents page is not
     lists = ("JUDGMENTS AND LIENS", "EXECUTIONS ISSUED", "SUITS BROUGHT")
     return "ESTATE NOTICES" in text and not any(name in t for t in text for name in lists)
 

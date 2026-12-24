@@ -67,6 +67,13 @@ def test_the_list_ends_at_the_next_heading() -> None:
     assert (len(body["entries"]), body["unread"]) == (4, 1)
 
 
+def test_a_heading_with_nothing_under_it_is_an_empty_list() -> None:
+    top = next(i for i, x in enumerate(LINES) if x[2].endswith("recording.")) + 1
+    ad = [(7, 160.0, "SEARCH UNCLAIMED PROPERTY"), (7, 73.0, "Doe Jane")]
+    body = cj.read_mortgages([*LINES[:top], *ad], CFG.entry_edges)
+    assert body == {"entries": [], "unread": 0, "list_empty": True}
+
+
 def test_an_issue_without_the_list_is_empty_and_a_changed_list_raises() -> None:
     assert cj.read_mortgages(LINES[:1], CFG.entry_edges) == {"entries": [], "unread": 0}
     with pytest.raises(ValueError, match="does not open"):

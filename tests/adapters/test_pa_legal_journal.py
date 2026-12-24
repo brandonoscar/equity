@@ -118,7 +118,11 @@ def test_an_issue_without_the_section_is_logged_only_when_its_neighbours_are_the
 
 
 def test_an_issue_printed_without_any_court_list_is_logged() -> None:
-    lines = [(30.0, "ESTATE NOTICES"), (30.0, "Doe, Jane, late of Abington.")]
+    lines = [
+        (30.0, "ESTATE NOTICES"),
+        (30.0, "Doe, Jane, late of Abington."),
+        (47.0, "Executions, Judgments & Liens, Suits Brought,"),
+    ]
     body = lj.read_section(lines, CFG.entry_edges, CFG)
     rows = _normalize(body)
     assert [r["issue_code"] for r in rows["data_issue"]] == ["issue_without_court_lists"]

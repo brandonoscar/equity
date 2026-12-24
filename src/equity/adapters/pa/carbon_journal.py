@@ -127,7 +127,7 @@ def read_mortgages(
     raw: list[tuple[int, str]] = []
     for page, x, text in lines[start + 1 :] if start is not None else ():
         if not any(-3 <= x - e <= 15 for e in edges):
-            if raw and re.search(r"[A-Z]{3}", text) and text.isupper() and "JOURNAL" not in text:
+            if re.search(r"[A-Z]{3}", text) and text.isupper() and "JOURNAL" not in text:
                 break  # the centered heading of what comes after the list
             continue  # the page's number, a rule, its running head
         if any(abs(x - e) <= 3 for e in edges):
@@ -149,7 +149,9 @@ def read_mortgages(
         amount = Decimal(re.sub(r"[^\d.]", "", m["amount"]))
         entries.append({"page": page, "borrower": borrower, "lender": lender, "place": place,
                         "amount": str(amount), "recorded": on.isoformat()})  # fmt: skip
-    return {"entries": entries, "unread": unread}
+    # The heading and its paragraph with nothing under them (Vol. XXII No. 16).
+    empty = {"list_empty": True} if start is not None and not raw else {}
+    return {"entries": entries, "unread": unread, **empty}
 
 
 def page_lines(pdf: bytes, split: float) -> list[tuple[int, float, str]]:
@@ -229,6 +231,9 @@ class CarbonJournalMortgages(JournalSite):
         for issue in json.loads(fetched.content)["issues"]:
             if issue.get("not_posted"):
                 yield from not_posted_rows(fetched, cfg.fips, issue["issue"], "instrument")
+            if issue.get("list_empty"):
+                yield from not_posted_rows(fetched, cfg.fips, issue["issue"], "instrument",
+                                           "issue_list_empty")  # fmt: skip
             if issue["unread"]:
                 said = {"issue": issue["issue"], "rows": issue["unread"]}
                 ctx = RecordContext(fetched, cfg.fips, f"issue-{issue['issue']}",
