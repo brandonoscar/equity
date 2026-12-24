@@ -2746,9 +2746,9 @@ STATES: dict[str, dict[str, Any]] = {
                                      "hi.kauai.cpr_units"],
            "courts": FEDERAL_COURTS},
     # Rhode Island: statewide and Providence parcels, the Secretary of State registry.
-    "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels",
-                                     "ri.cranston.parcels", "ri.warwick.parcels",
-                                     "ri.portsmouth.parcels"],
+    "RI": {"debtors": ["ri.east_providence.tax_sale", "ri.pawtucket.tax_sale"],
+           "owners": ["ri.statewide.parcels", "ri.providence.parcels", "ri.cranston.parcels",
+                      "ri.warwick.parcels", "ri.portsmouth.parcels"],
            "courts": FEDERAL_COURTS, "registries": ["ri.sos.business"]},
     # New Jersey statewide: the 16 county sheriff-sale lists (defendants at the property
     # address) and the NJ labor judgments against the statewide parcels (owner names

@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1762). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1764). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -51,7 +51,7 @@ Cost model as the source rows state it: free (1762). Adapters never log in or pa
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
 | PA | 67 | 20 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
-| RI | 5 | 2 | 3 | 6 | parcels (1), sales (1), other (1) | parcels (4), business (1), other (1) |
+| RI | 5 | 2 | 5 | 6 | parcels (1), sales (1), tax (2), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 33 | 49 | 0 | parcels (13), recorder (3), sales (8), tax (24), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 23 | 34 | 2 | parcels (5), recorder (1), sales (4), tax (20), other (4) | parcels (2) |
@@ -1425,6 +1425,8 @@ Cost model as the source rows state it: free (1762). Adapters never log in or pa
 | (state) | 44 | Other | `ri.statewide.zoning` | arcgis | free | by hand |  |  |  |  |  |
 | Newport County | 44005 | Sales / transfers | `ri.portsmouth.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Providence County | 44007 | Parcels / owners | `ri.providence.parcels` | api | free | by hand |  |  |  |  |  |
+| Providence County | 44007 | Tax | `ri.east_providence.tax_sale` | bulk | free | every 720 h, listing |  |  |  |  |  |
+| Providence County | 44007 | Tax | `ri.pawtucket.tax_sale` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Providence County | 44007 | Other | `ri.providence.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 
 ## SC

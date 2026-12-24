@@ -93,13 +93,15 @@ Config keys:
                       is dropped. Layout options: columns (a regex: on each page the runs
                       matching it, e.g. a 'Prop No.' header repeated over each newspaper
                       column, give the columns' left edges, and lines are read column by
-                      column), rotate (true: a page printed sideways, lines running down the
-                      page), drop (a regex: lines matching it, e.g. a repeated header, are
-                      not read), carry ({name: regex}: a section heading such as 'City of
-                      X'; each block gets the groups of the last line matching it before
-                      the block's start, and those lines are not read), regions ({name:
-                      [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
-                      line_sep, as another text: a field written {region, pattern} is read
+                      column), columns_down (true: each column is read through every page before
+                      the next one, for blocks that a page break splits; doc_fields are then read
+                      across the page), rotate (true: a page printed sideways, lines running down
+                      the page), drop (a regex: lines matching it, e.g. a repeated header, are not
+                      read), carry ({name: regex}: a section heading such as 'City of X'; each
+                      block gets the groups of the last line matching it before the block's start,
+                      and those lines are not read), regions ({name: [x0, x1]}: a block's runs
+                      with x0 <= x < x1, lines joined with line_sep, as another text: a field
+                      written {region, pattern} is read
                       from it), join_wrapped (true: a line whose text ends in a space ran
                       over onto the next, so the two are joined with a space),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
@@ -459,6 +461,9 @@ MONTH_NUMBER = {**MONTHS, **MONTH_ABBR}
 LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER)
                        + r")\.?\s+(?:\d{1,2}\s*-\s*)?(\d{1,2})(?:,\s*|\s+)(\d{4})\b",
                        re.IGNORECASE)  # fmt: skip
+# '15th of April, 2026', read only where neither of the forms above is found
+DAY_FIRST = re.compile(r"\b(\d{1,2})\s*(?:st|nd|rd|th)?\s*(?:day\s+)?of\s+("
+                       + "|".join(MONTHS) + r"),?\s*(\d{4})(?!\d)", re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 EXCEL_EPOCH = date(1899, 12, 30)
@@ -1044,7 +1049,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    rotate, down = bool(spec.get("rotate")), bool(spec.get("columns_down"))
+    lines = _block_lines(pdf, spec.get("columns"), rotate, down)
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -1058,7 +1064,9 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         return "".join(parts) if spaced else " ".join("".join(parts).split())
 
     doc_sep = str(spec.get("doc_run_sep", run_sep))
-    whole = text_of([doc_sep.join(t.text for t in runs) for runs in lines])
+    # with columns_down the notice above the columns is read across the page
+    prose = _block_lines(pdf, None, rotate) if down else lines
+    whole = text_of([doc_sep.join(t.text for t in runs) for runs in prose])
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
@@ -1118,12 +1126,12 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+def _block_lines(pdf: bytes, columns: Any, rotate: bool, down: bool = False) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column)."""
+    column). down: each column is read through every page before the next column."""
     texts = page_texts(pdf)
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
@@ -1146,7 +1154,7 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
         col = max((i for i, x in enumerate(cuts) if x - COLUMN_SLACK <= t.x), default=0)
         groups.setdefault((t.page, col), []).append(t)
     out: list[list[Text]] = []
-    for key in sorted(groups):
+    for key in sorted(groups, key=lambda k: (k[1], k[0]) if down else k):
         lines: list[list[Text]] = []
         top = 0.0  # baseline of the line being built
         for t in sorted(groups[key], key=lambda t: -t.y):
@@ -1181,6 +1189,9 @@ def text_date(text: str | None, after: str = "") -> str | None:
             return date(int(us[3]), int(us[1]), int(us[2])).isoformat()
         if long:
             return date(int(long[3]), MONTH_NUMBER[long[1].lower()], int(long[2])).isoformat()
+        day = DAY_FIRST.search(s)
+        if day:
+            return date(int(day[3]), MONTH_NUMBER[day[2].lower()], int(day[1])).isoformat()
     except ValueError:
         return None
     return None

@@ -456,6 +456,28 @@ def test_split_couple(text: str, want: tuple[str, str | None]) -> None:
     assert split_couple(text) == want
 
 
+def test_pdf_blocks_columns_down_joins_a_block_over_a_page_break(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from equity.adapters import liens
+    from equity.adapters.pdf_table import Text
+
+    texts = [Text(0, 90, "sale on the 15th", 0), Text(100, 90, "of April, 2026", 0),
+             Text(0, 20, "Taxed To:", 0), Text(100, 20, "Taxed To:", 0),
+             Text(0, 90, "TESTOWNER A", 1), Text(0, 80, "ID 1", 1),
+             Text(100, 90, "TESTOWNER B", 1), Text(100, 80, "ID 2", 1),
+             Text(0, 70, "Taxed To:", 1), Text(100, 70, "Taxed To:", 1),
+             Text(0, 60, "TESTOWNER C ID 3", 1), Text(100, 60, "TESTOWNER D ID 4", 1)]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: texts)
+    spec = {"columns": "Taxed To", "columns_down": True, "start": "^Taxed To", "run_sep": " ",
+            "fields": {"who": "To: (.+?) ID", "id": "ID ([0-9])"},
+            "doc_fields": {"sale_on": "on the (.+ [0-9]{4})"}}  # fmt: skip
+    rows = liens.pdf_block_rows(b"", spec)[1:]
+    assert [r[:2] for r in rows] == [["TESTOWNER A", "1"], ["TESTOWNER C", "3"],
+                                     ["TESTOWNER B", "2"], ["TESTOWNER D", "4"]]  # fmt: skip
+    assert liens.text_date(rows[0][2]) == "2026-04-15"
+
+
 def test_pdf_pages_follow_the_page_tree() -> None:
     from equity.adapters.pdf_table import _page_order
 

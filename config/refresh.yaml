@@ -307,7 +307,8 @@ rules:
   - match: [ky.county_clerks.delinquent_tax_bills, ky.dor.delinquent_tax_bills,
             mn.wadena.delinquent_taxes, mn.lac_qui_parle.delinquent_taxes,
             ny.steuben.delinquent_taxes, ca.modoc.tax_default_list,
-            ca.modoc.impending_power_to_sell, ct.enfield.delinquent_taxes]
+            ca.modoc.impending_power_to_sell, ct.enfield.delinquent_taxes,
+            ri.east_providence.tax_sale, ri.pawtucket.tax_sale]
     every_hours: 720
     mode: listing
     listing_table: instrument
