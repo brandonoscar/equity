@@ -25,6 +25,7 @@ from equity.adapters.caselook import all_caselook_adapters
 from equity.adapters.caselook_courts import all_caselook_courts_adapters
 from equity.adapters.caselook_forms import all_caselook_forms_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
+from equity.adapters.cds_public_inquiry import cds_public_inquiry_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
@@ -304,6 +305,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
     *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
     *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
+    *cds_public_inquiry_adapters(),  # Creative Data Solutions Public Inquiry clerks (FL)
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *volusia_or_adapters(),  # Volusia County clerk Official Records (FL)

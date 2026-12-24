@@ -112,7 +112,7 @@ codes:
   "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LETTERS OF ADMINISTRATION": {name: "LETTERS OF ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LOAN ASSUMPTION AGREEMENT": {name: "LOAN ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LOAN MODIFICATION AGREEMENT": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}

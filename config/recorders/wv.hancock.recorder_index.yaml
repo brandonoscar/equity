@@ -70,7 +70,7 @@ codes:
   "COMM ACCT": {name: "COMM ACCT", doc_type: OTHER, grantors: other, grantees: other}
   "COMMISSION MINUTES": {name: "COMMISSION MINUTES", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DEED DEATH": {name: "DEED DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED DEATH": {name: "DEED DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "DEED NF": {name: "DEED NF", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DISCL INTER": {name: "DISCL INTER", doc_type: OTHER, grantors: other, grantees: other}
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
@@ -108,7 +108,7 @@ codes:
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "PLAT NO FEE": {name: "PLAT NO FEE", doc_type: OTHER, grantors: other, grantees: other}
   "POWER ATTY": {name: "POWER ATTY", doc_type: OTHER, grantors: other, grantees: other}
-  "QUIT CL DEE": {name: "QUIT CL DEE", doc_type: OTHER, grantors: other, grantees: other}
+  "QUIT CL DEE": {name: "QUIT CL DEE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REDEMPTION": {name: "REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE NF": {name: "RELEASE NF", doc_type: RELEASE, grantors: other, grantees: other}

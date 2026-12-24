@@ -67,11 +67,11 @@ codes:
   "CHILD SUPPORT LIEN": {name: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "COLLATERAL ASSIGNMENT OF CONTRACTS": {name: "COLLATERAL ASSIGNMENT OF CONTRACTS", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "COR DEED": {name: "COR DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "COR DEED": {name: "COR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORPORATE ASSIGNMENT OF DEED OF TRUST": {name: "CORPORATE ASSIGNMENT OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
-  "CORR/WARRANTY DEED": {name: "CORR/WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORR/WARRANTY DEED": {name: "CORR/WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRECTED ASSIGNMENT OF LIEN": {name: "CORRECTED ASSIGNMENT OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRECTED DEED OF TRUST": {name: "CORRECTED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTED DEED OF TRUST": {name: "CORRECTED DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRECTED EXECUTORS DEED": {name: "CORRECTED EXECUTORS DEED", doc_type: OTHER, grantors: other, grantees: other}
   "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DEED WITHOUT WARRANTY": {name: "DEED WITHOUT WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -125,7 +125,7 @@ codes:
   "RELEASE OF LIEN/DT": {name: "RELEASE OF LIEN/DT", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF LIS PENDENS": {name: "RELEASE OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE OIL&GAS LEASE": {name: "RELEASE OIL&GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "RELEASE/STATE TAX LIEN": {name: "RELEASE/STATE TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE/STATE TAX LIEN": {name: "RELEASE/STATE TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RESIGNATION OF TRUSTEE": {name: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF 1ST REFUSAL TO PURCHASE": {name: "RIGHT OF 1ST REFUSAL TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF WAY EASEMENT": {name: "RIGHT OF WAY EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}

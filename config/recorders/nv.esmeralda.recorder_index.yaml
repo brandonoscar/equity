@@ -76,7 +76,7 @@ codes:
   "ASSIGNMENT & ASSUMPTION": {name: "ASSIGNMENT & ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT OF CONTRACT": {name: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT OF ROYALTY": {name: "ASSIGNMENT OF ROYALTY", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENT/DEED OF TRUST": {name: "ASSIGNMENT/DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT/DEED OF TRUST": {name: "ASSIGNMENT/DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASSUMPTION AGREEMENT": {name: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "BANKRUPTCY": {name: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
   "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
@@ -128,7 +128,7 @@ codes:
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "ESCROW": {name: "ESCROW", doc_type: OTHER, grantors: other, grantees: other}
   "ESTOPPEL AFFIDAVIT": {name: "ESTOPPEL AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
-  "EXECUTION": {name: "EXECUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTION": {name: "EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}
   "EXECUTORS DEED": {name: "EXECUTORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "EXECUTRIX'S DEED": {name: "EXECUTRIX'S DEED", doc_type: OTHER, grantors: other, grantees: other}
   "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
@@ -148,7 +148,7 @@ codes:
   "LAND PATENT": {name: "LAND PATENT", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LETTERS OF ADMINISTRATION": {name: "LETTERS OF ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIFE ESTATE DEED": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LOT LINE ADJUSTMENT": {name: "LOT LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -239,7 +239,7 @@ codes:
   "SHERIFF CERT OF SALE": {name: "SHERIFF CERT OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "SHERIFFS DEED": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STIPULATION": {name: "STIPULATION", doc_type: OTHER, grantors: other, grantees: other}
-  "SUB OF TRUSTEE": {name: "SUB OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB OF TRUSTEE": {name: "SUB OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "SUB OF TTEE/DEED OF RECON": {name: "SUB OF TTEE/DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
   "SUBDIVISION MAP": {name: "SUBDIVISION MAP", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORDINATION AGREEMENT": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}

@@ -81,7 +81,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LEASE-OG": {name: "LEASE-OG", doc_type: OTHER, grantors: other, grantees: other}
   "LES PENDENS": {name: "LES PENDENS", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIVING TRUST": {name: "LIVING TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "LOAN MODIFICATION AGREEMT": {name: "LOAN MODIFICATION AGREEMT", doc_type: OTHER, grantors: other, grantees: other}
   "LTD PARTNERSHIP": {name: "LTD PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}

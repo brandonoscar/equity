@@ -125,7 +125,7 @@ codes:
   "LEASE": {name: "LEASE (FARM...)", doc_type: OTHER, grantors: other, grantees: other}
   "LEASTE": {name: "LEASE TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "LICRE": {name: "LICENSE FOR USE OF REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LOTBOU": {name: "LOT BOUNDARY CHANGE", doc_type: OTHER, grantors: other, grantees: other}
   "MCD": {name: "MASTER COMMISSIONERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "MEETMN": {name: "MEETING MINUTES", doc_type: OTHER, grantors: other, grantees: other}
@@ -194,7 +194,7 @@ codes:
   "RTOREF": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SAD": {name: "SPECIAL ADMINISTRATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SDN/C": {name: "SHERIFFS DEED NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}

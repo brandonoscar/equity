@@ -220,6 +220,13 @@ CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid V
 CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
     record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
     amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
+-- Forced sales a sale list prints (forced_sale, V0025: sheriff, tax deed and trustee sales),
+-- as printed: the status, the scheduled and held dates, the parcel and the lien or judgment
+-- enforced where the list names them (config/liens/ `forced_sale` or `surplus`).
+CREATE TABLE IF NOT EXISTS forced_sales (source_id VARCHAR, sale_uid VARCHAR,
+    sale_type VARCHAR, parcel_uid VARCHAR, case_uid VARCHAR, foreclosed_uid VARCHAR,
+    status VARCHAR, scheduled_on DATE, held_on DATE, opening_bid DECIMAL(14,2),
+    winning_bid DECIMAL(14,2), surplus_amount DECIMAL(14,2), record_key VARCHAR);
 -- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
@@ -768,7 +775,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("judgment_classes", "instrument_uid"),
              ("bankruptcy_events", "case_uid"),
-             ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
+             ("tax_sale_events", "parcel_uid"), ("forced_sales", "parcel_uid"),
+             ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
              ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
              ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"),
@@ -1260,6 +1268,9 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                           "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "forced_sales": ("forced_sale", ("source_id", "sale_uid", "sale_type", "parcel_uid",
+                     "case_uid", "foreclosed_uid", "status", "scheduled_on", "held_on",
+                     "opening_bid", "winning_bid", "surplus_amount", "record_key"), ()),
     "parcel_points": ("parcel_geometry", ("source_id", "parcel_uid", "lon", "lat",
                       "location_method"), ("lon",)),
     "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),

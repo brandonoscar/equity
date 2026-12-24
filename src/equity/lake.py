@@ -15,25 +15,27 @@ in seconds and every query sees all loaded sources.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import os
+import re
 import shutil
 import subprocess
 import sys
 import time
 import urllib.parse
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
-from equity.lake_sync import START_FAILED
+from equity.config import CONFIG_DIR
+from equity.lake_sync import START_FAILED, STOPPED
 from equity.schema.catalog import FACT_TABLES, all_tables
 from equity.schema.clock import system_clock
-from equity.schema.migrate import connect, discover, migrate
+from equity.schema.migrate import connect, migrate
 
 DATA = Path("data")
 LAKE = DATA / "lake"
@@ -65,12 +67,15 @@ def check_part(con: duckdb.DuckDBPyConnection, out_dir: Path, part: str) -> None
     the part. Invariant violations are written to out_dir/_quality/<part>.json and logged,
     so real data that breaks one is visible without stopping every build."""
     from equity.config import doc_types
-    from equity.quality.gates import invariant_violations, provenance_violations, table_rows
+    from equity.quality.gates import (
+        filled_tables,
+        invariant_violations,
+        provenance_violations,
+    )
 
     names = {str(r[0]) for r in con.execute(
         "SELECT table_name FROM information_schema.tables").fetchall()}  # fmt: skip
-    rows = table_rows(con, sorted(names & set(FACT_TABLES)))
-    present = [t for t, n in sorted(rows.items()) if n]
+    present = sorted(filled_tables(con, sorted(set(FACT_TABLES) & names)))
     hard = provenance_violations(con, present)
     soft = invariant_violations(con, doc_types())
     if soft or hard:
@@ -85,35 +90,17 @@ def check_part(con: duckdb.DuckDBPyConnection, out_dir: Path, part: str) -> None
         raise QualityError(f"{out_dir.name} {part}: " + "; ".join(str(v) for v in hard))
 
 
-def new_work_db(work_db: Path) -> None:
-    """An empty scratch DB with every migration applied, copied from one made once per schema
-    version (and DuckDB version): applying them all took a third of a daily part's CPU time."""
-    schema = " ".join([duckdb.__version__, *(m.checksum for m in discover())])
-    blank = WORK / f"{hashlib.sha256(schema.encode()).hexdigest()[:16]}.blank"
-    WORK.mkdir(parents=True, exist_ok=True)
-    if not blank.exists():
-        tmp = WORK / f"{blank.stem}-{os.getpid()}.tmp"
-        tmp.unlink(missing_ok=True)
-        con = connect(str(tmp))
-        migrate(con, system_clock)
-        con.close()
-        tmp.replace(blank)  # whole or not at all: other builds start at the same time
-    work_db.unlink(missing_ok=True)
-    Path(f"{work_db}.wal").unlink(missing_ok=True)
-    shutil.copyfile(blank, work_db)
-
-
 def export_part(work_db: Path, out_dir: Path, part: str) -> dict[str, int]:
     """Copy every non-empty table of a scratch DB to out_dir/<table>/<part>.parquet (zstd),
     split into <part>_<i>.parquet chunks when one file would exceed SPLIT_BYTES. The quality
     gates run first (check_part)."""
-    from equity.quality.gates import table_rows
-
     con = duckdb.connect(str(work_db), read_only=True)
     counts: dict[str, int] = {}
     try:
         check_part(con, out_dir, part)
-        for table, n in sorted(table_rows(con, all_tables()).items()):
+        for table in all_tables():
+            row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
+            n = 0 if row is None else int(row[0])
             if n == 0:
                 continue
             table_dir = out_dir / table
@@ -209,11 +196,27 @@ def export_source(work_db: Path, out_dir: Path) -> dict[str, int]:
     return counts
 
 
+# A build stops after this many partitions in a row fail with an adapter's skip_errors.
+MAX_SKIPS_IN_A_ROW = 3
+
+
+class PartitionsLeft(RuntimeError):
+    """The build read every partition it could; the ones named here failed and are asked again
+    by the next build."""
+
+
 def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     """Ingest one source partition by partition. Each partition gets a small scratch DB,
     is exported to its own Parquet part and marked done, so disk stays bounded and an
     interrupted build resumes where it stopped. (First-load semantics: partitions of one
-    source never share domain keys, so per-partition loading equals a whole-source load.)"""
+    source never share domain keys, so per-partition loading equals a whole-source load.)
+
+    A partition that fails with one of the adapter's skip_errors (none by default) is left
+    unfinished and the build goes on; MAX_SKIPS_IN_A_ROW such failures of neighbouring
+    partitions stop it (days left by earlier builds, with finished days between them, do not
+    add up, or the days after them would never be reached). A build with partitions left ends
+    in PartitionsLeft and writes no _counts.json, so it is never taken for a finished
+    source."""
     from equity.adapters.registry import by_source_id
     from equity.ingest import partitions, run
 
@@ -230,20 +233,48 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         plan_path.write_text(json.dumps(requests, indent=1))
     if getattr(adapter, "single_store", False):
         return _build_single_store(source_id, adapter, requests, out, raw_dir)
+    # Every partition starts from a copy of one migrated, empty database: running all the
+    # migrations again cost 0.5 s of CPU a partition, a copy costs 0.04 s (run() still checks
+    # the migration checksums).
+    template = WORK / f"{source_id}-template.duckdb"
+    template.unlink(missing_ok=True)
+    empty = connect(str(template))
+    migrate(empty, system_clock)
+    empty.close()
+    skip_errors: tuple[type[Exception], ...] = getattr(adapter, "skip_errors", ())
+    left: list[str] = []
+    in_a_row = 0
     for i, params in enumerate(requests):
         part = f"{i:05d}"
         marker = done_dir / f"{part}.json"
         if marker.exists():
+            in_a_row = 0  # a finished partition between two failures: not in a row
             continue
         work_db = WORK / f"{source_id}-{part}.duckdb"
-        new_work_db(work_db)
-        run(adapter, str(work_db), raw_dir, [params])
+        work_db.unlink(missing_ok=True)
+        Path(str(work_db) + ".wal").unlink(missing_ok=True)  # left by a build killed mid-part
+        shutil.copyfile(template, work_db)
+        try:
+            run(adapter, str(work_db), raw_dir, [params])
+        except skip_errors as e:
+            in_a_row += 1
+            if in_a_row >= MAX_SKIPS_IN_A_ROW:
+                raise
+            left.append(part)
+            work_db.unlink(missing_ok=True)
+            Path(str(work_db) + ".wal").unlink(missing_ok=True)
+            print(f"left {source_id} {part} {params}: {e}", flush=True)
+            continue
+        in_a_row = 0
         if getattr(adapter, "append_polls", False):
             drop_known(work_db, out)
         counts = export_part(work_db, out, part)
         marker.write_text(json.dumps({"params": params, "counts": counts}, sort_keys=True))
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
+    template.unlink(missing_ok=True)
+    if left:
+        raise PartitionsLeft(f"{source_id}: {len(left)} partitions left: {', '.join(left[:20])}")
     total: dict[str, int] = defaultdict(int)
     for m in done_dir.glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():
@@ -281,9 +312,16 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
             raise RuntimeError(f"{source_id} {part}: raw responses missing: {missing[:3]}")
         plans[part] = raws
     WORK.mkdir(parents=True, exist_ok=True)
+    template = WORK / f"{source_id}-replay-template.duckdb"  # as in build(): migrate once
+    template.unlink(missing_ok=True)
+    empty = connect(str(template))
+    migrate(empty, system_clock)
+    empty.close()
     for part, raws in plans.items():
         work_db = WORK / f"{source_id}-{part}.duckdb"
-        new_work_db(work_db)
+        work_db.unlink(missing_ok=True)
+        Path(str(work_db) + ".wal").unlink(missing_ok=True)
+        shutil.copyfile(template, work_db)
         con = connect(str(work_db))
         for raw in raws:
             meta = json.loads(raw.with_suffix(".json").read_text())
@@ -301,6 +339,10 @@ def replay(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
         work_db.unlink(missing_ok=True)
         Path(str(work_db) + ".wal").unlink(missing_ok=True)
         print(f"replayed {source_id} {part}", flush=True)
+    template.unlink(missing_ok=True)
+    planned = json.loads((out / "_plan.json").read_text()) if (out / "_plan.json").exists() else []
+    if len(planned) > len(parts):  # still being built: _counts.json would call it finished
+        return {}
     total: dict[str, int] = defaultdict(int)
     for m in (out / "_parts").glob("*.json"):
         for t, n in json.loads(m.read_text())["counts"].items():
@@ -427,12 +469,63 @@ def _host(source_id: str) -> str:
 
 def host_groups(lake: Path = LAKE) -> list[dict[str, str]]:
     """Unfinished sources grouped by the host they load from, in priority order: one group
-    per parallel loader, so each host still sees one build at a time."""
+    per parallel loader, so each host still sees one build at a time. The hosted recorders
+    (hosted_recorders) are slow sites that need little of a machine, so they share a few jobs."""
+    recorders = hosted_recorders()
     groups: dict[str, list[str]] = defaultdict(list)
-    for sid in plan(parcel_sources()):
-        if not (lake / sid / "_counts.json").exists():
+    for sid in plan([*parcel_sources(), *sorted(recorders.sources)]):
+        if (lake / sid / "_counts.json").exists() or (lake / sid / STOPPED).exists():
+            continue
+        if sid not in groups[_host(sid)]:
             groups[_host(sid)].append(sid)
-    return [{"host": h, "sources": " ".join(s)} for h, s in groups.items()]
+    out, packed = [], []
+    for host, sids in groups.items():
+        if sids and recorders.sources.issuperset(sids):
+            packed.append(sids)
+        elif sids:
+            out.append({"host": host, "sources": " ".join(sids), "parallel": "1",
+                        "push_every": "600"})  # fmt: skip
+    for n in range(min(recorders.jobs, len(packed))):
+        sids = [s for host_sids in packed[n :: recorders.jobs] for s in host_sids]
+        out.append({"host": f"recorders {n + 1}", "sources": " ".join(sids),
+                    "parallel": str(recorders.parallel),
+                    "push_every": str(recorders.push_every_s)})  # fmt: skip
+    return out
+
+
+@dataclass(frozen=True)
+class HostedRecorders:
+    sources: frozenset[str]
+    jobs: int
+    parallel: int
+    push_every_s: int
+
+
+def hosted_recorders() -> HostedRecorders:
+    """The recorder and docket backfills the hosted loader builds (config/hosted_recorders.yaml)."""
+    cfg = yaml.safe_load((CONFIG_DIR / "hosted_recorders.yaml").read_text())
+    return HostedRecorders(frozenset(cfg["sources"]), cfg["jobs"], cfg["parallel"],
+                           cfg["push_every_s"])  # fmt: skip
+
+
+_REFUSED = re.compile(r"\bHTTP 40[13]\b|captcha", re.I)
+
+
+def note_refusal(source_id: str, error: Exception, lake: Path) -> None:
+    """Mark a hosted recorder stopped when its site refused us (a CAPTCHA, a challenge, a login,
+    HTTP 401 or 403), so no later run tries it again until the owner says so. A site that is down
+    or a robots.txt that forbids the page leaves no mark: the first is worth retrying, and the
+    second is checked before any page is read."""
+    from equity.adapters.recorder_platform import ChallengeError
+
+    if source_id not in hosted_recorders().sources:
+        return
+    if not (isinstance(error, ChallengeError) or _REFUSED.search(str(error))):
+        return
+    note = {"at": system_clock().isoformat(), "error": type(error).__name__,
+            "message": str(error)[:300]}  # fmt: skip
+    (lake / source_id / STOPPED).write_text(json.dumps(note, sort_keys=True))
+    print(f"stopped {source_id}: the site refused; not tried again", flush=True)
 
 
 def plan(source_ids: list[str]) -> list[str]:
@@ -523,7 +616,8 @@ def run_all(max_parallel: int, min_free_gb: float, only: list[str] | None = None
     when free disk drops below min_free_gb."""
     queue = plan(only or parcel_sources())
     queue = [s for s in queue if not (LAKE / s / "_counts.json").exists()
-             and not (LAKE / s / START_FAILED).exists()]  # fmt: skip
+             and not (LAKE / s / START_FAILED).exists()
+             and not (LAKE / s / STOPPED).exists()]  # fmt: skip
     running: dict[str, tuple[subprocess.Popen[bytes], str]] = {}
     busy_hosts: set[str] = set()
     hosts = {s: _host(s) for s in queue}
@@ -584,7 +678,11 @@ def main(argv: list[str]) -> int:
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
     args = ap.parse_args(argv)
     if args.cmd == "build":
-        print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+        try:
+            print(json.dumps(build(args.source_id), indent=2, sort_keys=True))
+        except Exception as e:
+            note_refusal(args.source_id, e, LAKE)
+            raise
     elif args.cmd == "run":
         run_all(args.max_parallel, args.min_free_gb, args.only)
     elif args.cmd == "plan":

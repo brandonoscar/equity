@@ -1,0 +1,173 @@
+# Gadsden County (FL) Clerk of the Circuit Court, official records index on Creative Data
+# Solutions "Public Inquiry" (https://www.gadsdenclerk.com/PublicInquiry/Search.aspx). Read by
+# the generic adapter src/equity/adapters/cds_public_inquiry.py (platform: cds_public_inquiry).
+#
+# Read live on 2026-12-22: the document tab with no type and 11/02/2026..11/30/2026 returned
+# 573 documents on one page (lblSearchResultsCount 573). The grid shows the type's name, not
+# its short code, so codes below are keyed by name (the clerk's code is in the comment). The
+# names are the county's own document-type drop-down (131 types).
+#
+# Directions, read from the 2026-11 rows (organisations on each side): the From side is the
+# grantor, the borrower (mortgages), the releasing lender (satisfactions), the assignor, or
+# the plaintiff of a recorded judgment (FINAL JUDGMENT: 74 of 86 From names are firms, 2 of
+# 88 To names); the To side is the grantee, the lender, the borrower released, the assignee
+# or the judgment debtor. Tax liens list the taxpayer on the From side (sometimes with the
+# taxing body) and nobody on the To side, so their roles come from creditor_side.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - FINAL JUDGMENT, JUDGMENT, AMENDED FINAL JUDGEMENT and SUMMARY JUDGMENT are JUDGMENT_LIEN.
+#    Many FINAL JUDGMENT rows are foreclosure judgments (a bank v. the owner); in Florida a
+#    recorded certified copy is a lien on the debtor's real property in the county only if it
+#    meets Fla. Stat. 55.10 (e.g. the creditor's address). Not checked here.
+#  - TAX LIEN (TX LI) is TAX_LIEN_STATE: the rows name only the taxpayer, so the taxing body
+#    is not shown; Gadsden has separate types for federal (FTL) and State of Florida (TL)
+#    liens.
+#  - exclude: vital records, marriage and wedding fees, divorce, guardianship, injunctions,
+#    felony judgments, probation and restitution, bail bonds, name changes, Medicaid liens,
+#    discharges and every "(CONFIDENTIAL)" type (they hold family-law orders and judgments:
+#    child support, paternity, name changes; 2026-11 legal text "DR ... FAMILY LAW") are not
+#    loaded at all (data minimization). exclude_legal drops any other row whose legal text
+#    names a family-law (DR) or guardianship case.
+platform: cds_public_inquiry
+source_id: fl.gadsden.recorder_index
+name: Gadsden County FL Clerk official records index (Public Inquiry)
+county_name: Gadsden
+county_fips: "12039"
+base_url: https://www.gadsdenclerk.com/PublicInquiry/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A window is loaded once its last day is this many days old (names are indexed after
+# recording; a built window is not re-read).
+index_lag_days: 14
+span_days: 7
+min_interval_s: 3.0
+skip_names: []
+exclude: [Certificate of Death, Marriage License, Wedding Ceremony Fee, Wedding Certificate Fee,
+          Final Judgement Divorce, Guardianship, Guardianship of Person Only,
+          FELONY JUDGMENT SENTENCE, Probation Fees, Restitution Payment, BAIL BONDS,
+          Change of Name, MEDICAID LIEN, Discharge,
+          AFFIDAVIT (CONFIDENTIAL), AGREEMENT (CONFIDENTIAL),
+          AMENDED FINAL JUDGMENT (CONFIDENTIAL), FINAL JUDGMENT (CONFIDENTIAL),
+          INJUNCTION FJ (CONFIDENTIAL), INJUNCTION FOR MINOR FJ (CONFIDENTIAL),
+          INJUNCTION FOR MINOR ORDER(CONFIDENTIAL), INJUNCTION ORDER (CONFIDENTIAL),
+          JUDGMENT (CONFIDENTIAL), NOTICE (CONFIDENTIAL), NOTICE OF DISMISSAL (CONFIDENTIAL),
+          ORDER (CONFIDENTIAL), ORDER OF DISMISSAL (CONFIDENTIAL),
+          PARTIAL RELEASE OF JUDGMENT (CONFIDENTIAL), SATISFACTION OF JUDGMENT (CONFIDENTIAL)]
+# Court case numbers in the legal column: family law ("20-2024 DR 472 FAMILY LAW") and
+# guardianship ("2026-GA-000440").
+exclude_legal: ["FAMILY LAW", "GUARDIANSHIP", "PATERNITY", "\\d\\s*-?\\s*DR\\s*-?\\s*\\d",
+                "\\d-GAA?-\\d"]
+codes:
+  # Deeds and conveyances
+  DEED: {doc_type: DEED, from: grantor, to: grantee}                      # D
+  WARRANTY DEED: {doc_type: DEED, from: grantor, to: grantee}             # WD
+  QUIT CLAIM DEED: {doc_type: DEED, from: grantor, to: grantee}           # QD
+  CORRECTIVE DEED: {doc_type: DEED, from: grantor, to: grantee}           # CD
+  Deed (Re-Record): {doc_type: DEED, from: grantor, to: grantee}          # DRR
+  TAX DEED: {doc_type: DEED, from: grantor, to: grantee}                  # TD
+  TRUSTEE DEED NON JUDICIAL FORECLOSURE: {doc_type: DEED, from: grantor, to: grantee}  # TRD
+  CERTIFICATE OF TITLE: {doc_type: DEED, from: grantor, to: grantee}      # CT
+  CERTIFICATE OF TITLE (DOC STAMPS ONLY): {doc_type: DEED, from: grantor, to: grantee}  # CTDO
+  AGREEMENT FOR DEED: {doc_type: LAND_CONTRACT, from: grantor, to: grantee}  # AD
+  MINERAL DEED: {doc_type: OTHER, from: grantor, to: grantee}             # MIN
+  TIMBER DEED: {doc_type: OTHER, from: grantor, to: grantee}              # TIM
+  EASEMENT: {doc_type: EASEMENT, from: grantor, to: grantee}              # EAS
+  LEASE: {doc_type: LEASE, from: other, to: other}                        # LEA
+  RESTRICTIVE COVENANTS: {doc_type: RESTRICTIVE_COVENANT, from: other, to: other}  # RES
+  # Mortgages and their releases
+  MORTGAGE: {doc_type: MORTGAGE, from: borrower, to: lender}              # M
+  MORTGAGE (INTANGIBLE EXEMPT): {doc_type: MORTGAGE, from: borrower, to: lender}  # MIE
+  MORTGAGE (DOC STAMP AND INTANGIBLE EXEMPT): {doc_type: MORTGAGE, from: borrower, to: lender}  # MDIE
+  MORTGAGE (DOC STAMP EXEMPT): {doc_type: MORTGAGE, from: borrower, to: lender}  # MNDS
+  MORTGAGE Re-Record: {doc_type: MORTGAGE, from: borrower, to: lender}    # MRR
+  CORRECTIVE MORTGAGE: {doc_type: MORTGAGE, from: borrower, to: lender}   # CM
+  MORTGAGE & ASSIGNMENT: {doc_type: OTHER, from: other, to: other}        # MA
+  MORTGAGE MODIFICATION AGREEMEN: {doc_type: MODIFICATION, from: borrower, to: lender}  # MMA
+  SATISFACTION OF MORTGAGE: {doc_type: RELEASE, from: creditor, to: debtor}  # SM
+  PARTIAL RELEASE OF MORTGAGE: {doc_type: PARTIAL_RELEASE, from: creditor, to: debtor}  # PRM
+  ASSIGNMENT OF MORTGAGE: {doc_type: ASSIGNMENT, from: assignor, to: assignee}  # AM
+  ASSIGNMENT: {doc_type: ASSIGNMENT, from: assignor, to: assignee}        # ASGN
+  ASSIGNMENT OF RENTS: {doc_type: ASSIGNMENT_OF_RENTS, from: borrower, to: lender}  # AR
+  Subordination Agreement: {doc_type: SUBORDINATION, from: other, to: other}  # SUB
+  # Judgments, liens and lis pendens
+  FINAL JUDGMENT: {doc_type: JUDGMENT_LIEN, from: creditor, to: debtor}   # FJ
+  JUDGMENT: {doc_type: JUDGMENT_LIEN, from: creditor, to: debtor}         # J
+  AMENDED FINAL JUDGEMENT: {doc_type: JUDGMENT_LIEN, from: creditor, to: debtor}  # AFJ
+  SUMMARY JUDGMENT: {doc_type: JUDGMENT_LIEN, from: creditor, to: debtor}  # SUJ
+  SATISFACTION OF JUDGMENT: {doc_type: RELEASE, from: creditor, to: debtor}  # SJ
+  PARTIAL RELEASE OF JUDGEMENT: {doc_type: PARTIAL_RELEASE, from: creditor, to: debtor}  # PRJ
+  TRANSFER OF LIEN OR JUDGMENT: {doc_type: OTHER, from: other, to: other}  # TLJ
+  LIEN: {doc_type: STATUTORY_LIEN, from: creditor, to: debtor}            # LI
+  RELEASE OF LIEN: {doc_type: RELEASE, from: creditor, to: debtor}        # RL
+  CONTEST OF LIEN: {doc_type: OTHER, from: other, to: other}              # COL
+  Federal Tax Lien: {doc_type: TAX_LIEN_FEDERAL, from: other, to: other, creditor_side: us_government}  # FTL
+  STATE OF FLORIDA TAX LIEN: {doc_type: TAX_LIEN_STATE, from: other, to: other, creditor_side: florida_state}  # TL
+  FLORIDA CORPORATE TAX LIEN: {doc_type: TAX_LIEN_STATE, from: other, to: other, creditor_side: florida_state}  # TLC
+  TAX LIEN: {doc_type: TAX_LIEN_STATE, from: other, to: other, creditor_side: florida_state}  # TX LI
+  TAX WARRANT: {doc_type: TAX_LIEN_STATE, from: other, to: other, creditor_side: florida_state}  # TX WA
+  LIS PENDENS: {doc_type: LIS_PENDENS, from: other, to: other}            # LP
+  LIS PENDENS (IN COUNTY): {doc_type: LIS_PENDENS, from: other, to: other}  # LPIC
+  RELEASE OF LIS PENDENS: {doc_type: RELEASE, from: other, to: other}     # RLP
+  SATISFACTION: {doc_type: RELEASE, from: creditor, to: debtor}           # SAT
+  RELEASE: {doc_type: RELEASE, from: creditor, to: debtor}                # REL
+  NOTICE OF APPLICATION FOR TAX DEED: {doc_type: OTHER, from: other, to: other}  # TDN
+  RELEASE OF NOTICE OF APPLICATION FOR TAX DEED: {doc_type: OTHER, from: other, to: other}  # TDR
+  CERTIFICATE OF SALE: {doc_type: OTHER, from: other, to: other}          # CS
+  ASSIGNMENT OF BID: {doc_type: OTHER, from: other, to: other}            # ABID
+  BANKRUPTCY: {doc_type: OTHER, from: other, to: other}                   # BKR
+  # Court papers
+  ORDER: {doc_type: COURT_ORDER, from: other, to: other}                  # O
+  ORDER OF DISMISSAL: {doc_type: COURT_ORDER, from: other, to: other}     # OD
+  ADMINISTRATIVE ORDER: {doc_type: COURT_ORDER, from: other, to: other}   # AO
+  NOTICE OF DISMISSAL: {doc_type: OTHER, from: other, to: other}          # ND
+  APPEAL: {doc_type: OTHER, from: other, to: other}                       # APPEA
+  MANDATE: {doc_type: OTHER, from: other, to: other}                      # MAN
+  PROBATE: {doc_type: OTHER, from: other, to: other}                      # PRB
+  PR Certificate of Distribution: {doc_type: OTHER, from: other, to: other}  # COD
+  Estate: {doc_type: OTHER, from: other, to: other}                       # EST
+  LAST WILL AND TESTAMENT: {doc_type: OTHER, from: other, to: other}      # LWT
+  # Other recorded papers
+  AFFIDAVIT: {doc_type: AFFIDAVIT, from: other, to: other}                # AFF
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, from: other, to: other}  # PA
+  NOTICE OF COMMENCEMENT: {doc_type: OTHER, from: other, to: other}       # NC
+  NOTICE: {doc_type: OTHER, from: other, to: other}                       # N
+  CERTIFICATE: {doc_type: OTHER, from: other, to: other}                  # CER
+  AGREEMENT: {doc_type: OTHER, from: other, to: other}                    # A
+  AGREEMENT FOR ADDL ADVANCES: {doc_type: OTHER, from: other, to: other}  # AAA
+  LIMITATION OF FUTURE ADVANCE: {doc_type: OTHER, from: other, to: other}  # LFA
+  BOND: {doc_type: OTHER, from: other, to: other}                         # B
+  DECLARATION OF DOMICILE: {doc_type: OTHER, from: other, to: other}      # DOM
+  TRUST DECLARATION: {doc_type: OTHER, from: other, to: other}            # DT
+  DISCLAIMER: {doc_type: OTHER, from: other, to: other}                   # DCL
+  BILL OF SALE: {doc_type: OTHER, from: other, to: other}                 # BS
+  FINANCING STATEMENT: {doc_type: FIXTURE_FILING, from: other, to: other}  # FS
+  FINANCE STATEMENT ASSIGNMENT: {doc_type: OTHER, from: other, to: other}  # FSA
+  FINANCE STATEMENT CONTINUATION: {doc_type: OTHER, from: other, to: other}  # FSC
+  FINANCE STATEMENT PARTIAL TERM: {doc_type: OTHER, from: other, to: other}  # FSP
+  FINANCE STATEMENT TERMINATION: {doc_type: OTHER, from: other, to: other}  # FST
+  SECURITY AGREEMENT: {doc_type: OTHER, from: other, to: other}           # SAG
+  PROMISSORY NOTE: {doc_type: OTHER, from: other, to: other}              # PN
+  SALES CONTRACT: {doc_type: OTHER, from: other, to: other}               # SC
+  SUB OF LIABILITY AGREEMENT: {doc_type: OTHER, from: other, to: other}   # SLA
+  RELEASE OF LEASE: {doc_type: OTHER, from: other, to: other}             # RLE
+  WAIVER: {doc_type: OTHER, from: other, to: other}                       # WAI
+  INCORPORATION: {doc_type: OTHER, from: other, to: other}                # CI
+  FICTITIOUS NAME: {doc_type: OTHER, from: other, to: other}              # NFN
+  PARTNERSHIP: {doc_type: OTHER, from: other, to: other}                  # P
+  LIMITED PARTNERSHIP: {doc_type: OTHER, from: other, to: other}          # LTP
+  MERGER: {doc_type: OTHER, from: other, to: other}                       # MER
+  Non-Taxable Certificate: {doc_type: OTHER, from: other, to: other}      # NTC
+  OIL GAS & MINERAL RIGHTS: {doc_type: OTHER, from: other, to: other}     # OGM
+  TRANSFER MINERAL RIGHTS: {doc_type: OTHER, from: other, to: other}      # TMR
+  MINOR SUBDIVISION: {doc_type: OTHER, from: other, to: other}            # MSU
+  PLAT: {doc_type: OTHER, from: other, to: other}                         # PLAT
+  RESOLUTION: {doc_type: OTHER, from: other, to: other}                   # RSL
+  ORDINANCE: {doc_type: OTHER, from: other, to: other}                    # ORDI
+  "FEE'S ZONING": {doc_type: OTHER, from: other, to: other}               # ZFEE
+  "9999999": {doc_type: OTHER, from: other, to: other}                    # 99999
+terms:
+  url: https://www.gadsdenclerk.com/PublicInquiry/Search.aspx
+  summary: "Gadsden County Clerk official records index (Creative Data Solutions Public Inquiry), free, no login, no CAPTCHA. Disclaimer on the search page, read 2026-12-22: 'All information compiled on this website is provided as a public service and for general informational purposes only ...' (accuracy and liability notice; the site is down Sunday 00:00-06:00 for maintenance). Nothing forbids automated access, data mining or bulk download; footer 'Copyright 2024 Creative Data Solutions. All Rights Reserved.' is not a bar under the owner's 2026-12-15 ruling. Florida official records are public (Fla. Stat. ch. 119, 28.222). www.gadsdenclerk.com/robots.txt: HTTP 404, no rules (read 2026-12-22). The document search is a form postback (no type, a date range, all rows on one page), fetched at most one request every 3 seconds."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-15: a bare copyright footer is not a bar"

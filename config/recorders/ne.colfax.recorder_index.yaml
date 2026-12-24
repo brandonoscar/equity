@@ -58,7 +58,7 @@ codes:
   "AKNCO": {name: "ACKNOWLEDGEMENT OF COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "ALOR": {name: "ASSIGN OF LEASES & RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "AMCUP": {name: "AMEND COND USE PERMIT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMFS": {name: "AMENDMENT FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AOD": {name: "ARTICLES OF DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "AOM": {name: "ARTICLES OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
@@ -129,7 +129,7 @@ codes:
   "DOD": {name: "DEED OF DISTRIBUTION BY PR", doc_type: OTHER, grantors: other, grantees: other}
   "DOR": {name: "DEED OF RECONVEY", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "DOT": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "DOTAOR": {name: "DEED OF TRUST/ASSIGN OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "DOTAOR": {name: "DEED OF TRUST/ASSIGN OF RENTS", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DOTM": {name: "DEED OF TRUST MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "DSEV": {name: "DISCHARGE SEVERANCE AGR", doc_type: OTHER, grantors: other, grantees: other}
   "EAS": {name: "EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
@@ -155,12 +155,12 @@ codes:
   "JUDJMT": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LAAM": {name: "LAND APPL AREA AGREE/MANURE", doc_type: OTHER, grantors: other, grantees: other}
   "LAND": {name: "LANDLORDS CONSENT TO ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
-  "LC": {name: "LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "LC": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "LEA": {name: "LEASE AGR", doc_type: OTHER, grantors: other, grantees: other}
   "LEC": {name: "LANDLORDS ESTOPPEL CERT", doc_type: OTHER, grantors: other, grantees: other}
   "LEVY": {name: "LEVY& ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LFOAP": {name: "LIVESTOCK FEEDING OPERATION/WA", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LLWD": {name: "LIMITED LIABILITY WARRANTY DEE", doc_type: OTHER, grantors: other, grantees: other}
   "LMA": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "LOMA": {name: "LETTER OF MAP AMEND", doc_type: OTHER, grantors: other, grantees: other}
@@ -212,13 +212,13 @@ codes:
   "PR": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
   "PRD": {name: "PERS REP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "PRSTL": {name: "PART RELEASE STATE TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
-  "PSAT": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PSAT": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "QCD": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RC": {name: "REDEVELOPMENT CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "RCL": {name: "RELEASE CONSTRUCTION LIEN", doc_type: RELEASE, grantors: other, grantees: other}
   "RD": {name: "REFEREES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RDOR": {name: "REQUEST FOR DEED OF RECONVEYAN", doc_type: OTHER, grantors: other, grantees: other}
-  "REC": {name: "REAL ESTATE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "REC": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "REC/CO": {name: "RECEIPT OF COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RECTPT": {name: "RECEIPT FOR PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
   "REL": {name: "RELEASE FED TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
@@ -238,7 +238,7 @@ codes:
   "RSA": {name: "RECONVEYANCE OF SUB AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SAGR": {name: "SEVERANCE AGREEMENT/DEEDS", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -260,7 +260,7 @@ codes:
   "TERM/E": {name: "TERM OF EASEMENT/SEV AGR", doc_type: OTHER, grantors: other, grantees: other}
   "TML": {name: "TERM OF MEMO LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "TODD": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
-  "TRDAOR": {name: "TRUST DEED/ASSIGN OF RENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRDAOR": {name: "TRUST DEED/ASSIGN OF RENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TRDD": {name: "TRUSTEE DEED OF DIST", doc_type: OTHER, grantors: other, grantees: other}
   "TRDPR": {name: "TR DEED OF PART RECONV", doc_type: OTHER, grantors: other, grantees: other}
   "TRET": {name: "TREASURERS TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

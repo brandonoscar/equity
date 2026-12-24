@@ -1,0 +1,49 @@
+name: network_co_owner_and_co_grantee
+doc: '--network draws co_owner between owners of record of one parcel and co_grantee between
+  grantees of one DEED; two borrowers on a mortgage are not co-grantees, and a party is never
+  its own co-owner.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - {party_id: o1, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: o2, raw_name: TESTOWNER BETA SMITH}
+    owner_snapshot:
+    - {party_id: o1, parcel_uid: 39001-0001}
+    - {party_id: o2, parcel_uid: 39001-0001}
+    parcel:
+    - {parcel_uid: 39001-0001, jurisdiction: '39001'}
+    parcel_assessment:
+    - {parcel_uid: 39001-0001, tax_year: 2025, appraised_total: 200000}
+  oh.testcounty.recorder:
+    party:
+    - {party_id: g1, raw_name: TESTOWNER GAMMA JONES}
+    - {party_id: g2, raw_name: TESTOWNER DELTA JONES}
+    - {party_id: s1, raw_name: TESTOWNER SELLER LLC, party_kind: org}
+    - {party_id: g3, raw_name: TESTOWNER EPSILON HALL}
+    - {party_id: k1, raw_name: TESTOWNER BANK NA, party_kind: org}
+    instrument:
+    - {instrument_uid: dd1, doc_type: DEED, recorded_on: '2019-05-01', consideration: 150000}
+    - {instrument_uid: m1, doc_type: MORTGAGE, recorded_on: '2019-05-01',
+       principal_amount: 120000}
+    instrument_party:
+    - {instrument_uid: dd1, party_id: s1, role: grantor}
+    - {instrument_uid: dd1, party_id: g1, role: grantee}
+    - {instrument_uid: dd1, party_id: g2, role: grantee}
+    - {instrument_uid: m1, party_id: g1, role: borrower}
+    - {instrument_uid: m1, party_id: g3, role: borrower}
+    - {instrument_uid: m1, party_id: k1, role: lender}
+expect:
+- network:
+    ref: oh.testcounty.parcels:o1
+    edges_include:
+    - [party:oh.testcounty.parcels:o1, party:oh.testcounty.parcels:o2, co_owner]
+    edges_exclude:
+    - [party:oh.testcounty.parcels:o1, party:oh.testcounty.parcels:o1, co_owner]
+- network:
+    ref: oh.testcounty.recorder:g1
+    hops: 1
+    edges_include:
+    - [party:oh.testcounty.recorder:g1, party:oh.testcounty.recorder:g2, co_grantee]
+    edges_exclude:
+    - [party:oh.testcounty.recorder:g1, party:oh.testcounty.recorder:g3, co_grantee]
+    - [party:oh.testcounty.recorder:g1, party:oh.testcounty.recorder:s1, co_grantee]

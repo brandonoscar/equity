@@ -4,7 +4,8 @@ name: lake
 # open. State lives in object storage: a plan job pulls the plans and finished-part markers and
 # groups the unfinished sources by host; one load job per host (in parallel) pulls that
 # group's state, builds for up to 5 hours, and pushes its own sources back. A host never sees
-# more than one build at a time, as before.
+# more than one build at a time, as before. County recorder backfills (config/hosted_recorders.yaml)
+# are packed many sites to a job, one build per site, so they take few of the runner slots.
 # Needs the repository secret SUPABASE_SECRET_KEY; without it every run is a no-op.
 
 on:
@@ -72,6 +73,8 @@ jobs:
     env:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       SOURCES: ${{ matrix.group.sources }}
+      PARALLEL: ${{ matrix.group.parallel }}
+      PUSH_EVERY: ${{ matrix.group.push_every }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
@@ -82,17 +85,17 @@ jobs:
         run: |
           # shellcheck disable=SC2086
           uv run --locked python -m equity.lake_sync pull-state --only $SOURCES
-      - name: push this group's parts every 10 minutes; drop raw responses once loaded
+      - name: push this group's parts as it goes; drop raw responses once loaded
         run: |
           # shellcheck disable=SC2086
-          nohup uv run --locked python -m equity.lake_sync push --prune-finished --watch 600 \
+          nohup uv run --locked python -m equity.lake_sync push --prune-finished --watch "$PUSH_EVERY" \
             --only $SOURCES > sync.log 2>&1 &
           nohup sh -c 'while true; do sleep 600; find data/raw -type f -mmin +20 -delete; done' \
             > /dev/null 2>&1 &
       - name: build
         run: |
           # shellcheck disable=SC2086
-          timeout 300m uv run --locked python -m equity.lake run --max-parallel 1 \
+          timeout 300m uv run --locked python -m equity.lake run --max-parallel "$PARALLEL" \
             --min-free-gb 4 --only $SOURCES || true
       - name: stop builds and push what finished
         if: always()

@@ -1,0 +1,83 @@
+# A debtor with open debts who is owed on land (docs/definitions.md "Searches"; buyer's guide B
+# item 39 "Value can exist in a right to receive"): a lead of the state (leads: debtor records
+# that own property, with open_debts > 0) whose name_key is the name of the lender (role in
+# lender_roles) on a MORTGAGE or DEED_OF_TRUST, or of the vendor (role in vendor_roles, the
+# grantor) on a LAND_CONTRACT, recorded in the state, with no release or satisfaction pointing
+# at it (kept when include_released), on a parcel where no owner of record has the debtor's
+# name key (someone else's parcel; kept when include_own_parcels). Seller financing and
+# private lending are notes receivable the debtor may hold, reachable by garnishment or
+# assignment. The match is by name only (same name_key in the state; a name with a name_flag
+# takes no part), so every row is a name-match lead to read against the record (match_label).
+# A document tied to no parcel is kept with empty parcel_uids. Over the search index; state is
+# required (null selects nothing).
+name: debtor_holds_mortgage_or_contract
+description: Debtors with open debts named as lender on a mortgage or vendor on a land contract on another's parcel (name-match leads)
+over: index
+requires: [leads, names, sources, restricted_sources, instrument_parties, instruments,
+           instrument_parcels, instrument_refs, owners]
+params:
+  state: null
+  grades: [A, B, C]
+  min_open_debt_amount: 0
+  lender_roles: [lender]
+  vendor_roles: [grantor]
+  include_released: false
+  include_own_parcels: false
+sql: |
+  WITH l AS (
+      SELECT lead_id, state, grade, debtor_name, name_key, open_debts, open_debt_amount,
+             debtor_refs
+      FROM leads
+      WHERE state = $state AND open_debts > 0 AND list_contains($grades, grade)
+        AND coalesce(open_debt_amount, 0) >= $min_open_debt_amount
+  ), h AS (
+      SELECT DISTINCT l.lead_id, l.name_key, ip.source_id, ip.instrument_uid,
+             ip.source_id || ':' || ip.party_id AS holder_ref, n.raw_name AS holder_name,
+             ip.role AS holder_role, i.doc_type, i.recorded_on, i.amount
+      FROM l JOIN names n ON n.name_key = l.name_key
+      JOIN sources s ON s.source_id = n.source_id AND s.state = l.state
+      JOIN instrument_parties ip ON ip.source_id = n.source_id AND ip.party_id = n.party_id
+      JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
+      WHERE n.name_flag IS NULL
+        AND n.source_id NOT IN (SELECT source_id FROM restricted_sources)
+        AND ((list_contains($lender_roles, ip.role)
+              AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST'))
+             OR (list_contains($vendor_roles, ip.role) AND i.doc_type = 'LAND_CONTRACT'))
+  ), r AS (
+      SELECT h.*,
+             EXISTS (SELECT 1 FROM instrument_refs x WHERE x.source_id = h.source_id
+                     AND x.to_uid = h.instrument_uid
+                     AND x.ref_type IN ('releases', 'satisfies_judgment')) AS released,
+             (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) FROM instrument_parcels x
+               WHERE x.source_id = h.source_id AND x.instrument_uid = h.instrument_uid)
+               AS parcel_uids
+      FROM h
+  ), o AS (
+      SELECT r.*, coalesce((
+          SELECT bool_or(n.name_key = r.name_key) FROM owners w
+          JOIN names n ON n.source_id = w.source_id AND n.party_id = w.party_id
+          WHERE list_contains(r.parcel_uids, w.parcel_uid)), false) AS debtor_name_owns_parcel
+      FROM r
+  ), d AS (
+      SELECT ip.source_id, ip.instrument_uid,
+             list(DISTINCT n.raw_name ORDER BY n.raw_name) AS obligor_names,
+             list(DISTINCT ip.source_id || ':' || ip.party_id
+                  ORDER BY ip.source_id || ':' || ip.party_id) AS obligor_refs
+      FROM instrument_parties ip JOIN names n
+        ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+      WHERE ip.role IN ('borrower', 'grantee', 'mortgagor', 'debtor')
+        AND (ip.source_id, ip.instrument_uid) IN (SELECT (source_id, instrument_uid) FROM o)
+      GROUP BY ip.source_id, ip.instrument_uid
+  )
+  SELECT l.lead_id, l.grade, l.debtor_name, l.name_key, l.open_debts, l.open_debt_amount,
+         l.debtor_refs, o.holder_ref, o.holder_name, o.holder_role,
+         o.source_id || ':' || o.instrument_uid AS document_ref, o.instrument_uid, o.doc_type,
+         o.recorded_on, CAST(o.amount AS DOUBLE) AS stated_amount, o.released, o.parcel_uids,
+         o.debtor_name_owns_parcel, d.obligor_names, d.obligor_refs,
+         'same_name_key' AS match_rule, 'name_match_lead' AS match_label
+  FROM o JOIN l USING (lead_id)
+  LEFT JOIN d ON d.source_id = o.source_id AND d.instrument_uid = o.instrument_uid
+  WHERE ($include_released OR NOT o.released)
+    AND ($include_own_parcels OR NOT o.debtor_name_owns_parcel)
+  ORDER BY l.open_debt_amount DESC NULLS LAST, l.lead_id, o.recorded_on DESC NULLS LAST,
+           document_ref, o.holder_ref

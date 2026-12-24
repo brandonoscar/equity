@@ -75,10 +75,10 @@ codes:
   "CONSD": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CONTRA": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CORDD": {name: "CORRECTIVE DEED OF DISTRIBUTIO", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORN/C": {name: "CORRECTION / NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "CORRQD": {name: "CORR QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRWD": {name: "CORRECTION WARANTY D", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORSUB": {name: "CORRECTIVE SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
   "CORTRU": {name: "CORRECTIVE TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -126,7 +126,7 @@ codes:
   "JUDGE": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEACAN": {name: "LEASE CANCEL", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LSPLIT": {name: "LOT SPLIT", doc_type: OTHER, grantors: other, grantees: other}
   "MARSD": {name: "MARSHALS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -176,7 +176,7 @@ codes:
   "QUIET": {name: "QUIET TITLE", doc_type: OTHER, grantors: other, grantees: other}
   "RAPPR": {name: "RETURN OF APPRAISERS", doc_type: OTHER, grantors: other, grantees: other}
   "RATIFI": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
-  "RCDEED": {name: "RECEIVERS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RCDEED": {name: "RECEIVERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "RECIPT": {name: "RECEIPT", doc_type: OTHER, grantors: other, grantees: other}
   "REFD": {name: "REFEREES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "REL": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}

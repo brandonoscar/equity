@@ -7,6 +7,11 @@ exact decimal arithmetic, no AI, no pricing: what to bid stays the buyer's call.
         --note "typed the wrong amount"
     uv run python -m equity.deal_ledger list [--claim <claim_uid>]
     uv run python -m equity.deal_ledger summary [--claim <claim_uid>] [--run NY]
+    uv run python -m equity.deal_ledger add --claim <claim_uid> --kind task \
+        --responsible "J. Doe" --act "record the abstract in county 39035" [--due 2027-01-15]
+    uv run python -m equity.deal_ledger add --claim <claim_uid> --kind done --of <task id> \
+        --proof "recorded as instrument 2027-000123" [--on 2027-01-10]
+    uv run python -m equity.deal_ledger tasks [--claim <claim_uid>] [--open]
 
 The ledger is data/derived/deal_ledger.jsonl (git-ignored, like the contact log: claims name
 people). One JSON line per entry, never edited or removed by this tool:
@@ -17,17 +22,29 @@ people). One JSON line per entry, never edited or removed by this tool:
   kind       paid       the price paid for the claim
              spent      a cost of working it (filing, service, title, attorney, travel ...)
              collected  money received on it (payment, garnishment, sale proceeds ...)
+             task       an act someone is responsible for on the claim (no amount): who
+                        (`responsible`), what (`act`) and, optionally, by when (`due`)
+             done       the proof that a task was completed, named by its id (`of`): the
+                        evidence as written (`proof`: a recording or filing number, a receipt,
+                        a return of service), required
              void       cancels an earlier entry, named by its id (`of`); a correction is a void
                         and then a new entry
-  amount     dollars, positive, at most two decimals, kept as text (none on a void)
-  on         the date the money moved (default: the day it was written)
+  amount     dollars, positive, at most two decimals, kept as text (none on a void, task or
+             done)
+  on         the date the money moved, or the task was completed (default: the day it was
+             written)
   category   optional label, e.g. filing or attorney for a cost
   note       free text
 
 `summary` adds up each claim's entries that are not voided: paid, spent, collected, and net
-(collected less paid and spent). With --run, the claim's amount in that run (claims.parquet)
-is the face, and paid and collected are also given in cents on the dollar of face; a claim
-the run does not hold, or holds with no amount, gets none.
+(collected less paid and spent); tasks and their proof are not money and are not added.
+`tasks` lists each task with its responsible person, act and due date, and its completion
+(the `done` entry's date and proof) or none; --open keeps the tasks with no completion. No
+reminder is sent and no deadline is computed: the due date is what was written.
+
+With `summary --run`, the claim's amount in that run (claims.parquet) is the face, and paid
+and collected are also given in cents on the dollar of face; a claim the run does not hold,
+or holds with no amount, gets none.
 """
 
 from __future__ import annotations
@@ -47,7 +64,8 @@ import duckdb
 from equity.matching.resolve import DERIVED
 
 LEDGER = DERIVED / "deal_ledger.jsonl"
-KINDS = ("paid", "spent", "collected", "void")
+KINDS = ("paid", "spent", "collected", "task", "done", "void")
+MONEY = ("paid", "spent", "collected")
 CENT = Decimal("0.01")
 
 
@@ -70,16 +88,48 @@ def _amount(text: str) -> str:
 
 def add(claim_uid: str, kind: str, amount: str | None = None, *, on: str | None = None,
         of: str | None = None, category: str = "", note: str = "", path: Path = LEDGER,
-        now: dt.datetime | None = None) -> dict[str, Any]:  # fmt: skip
+        now: dt.datetime | None = None, responsible: str | None = None,
+        act: str | None = None, due: str | None = None,
+        proof: str | None = None) -> dict[str, Any]:  # fmt: skip
     """Append one entry (never rewrites earlier lines) and return it."""
     if not claim_uid:
         raise ValueError("an entry needs a claim")
     if kind not in KINDS:
         raise ValueError(f"kind is one of {', '.join(KINDS)}")
+    if kind != "task" and (responsible or act or due):
+        raise ValueError("only a task names a responsible person, an act and a due date")
+    if kind != "done" and proof:
+        raise ValueError("only a done entry carries proof")
     at = now or dt.datetime.now(dt.UTC)
     row: dict[str, Any] = {"at": at.isoformat(timespec="seconds"), "claim_uid": claim_uid,
                            "kind": kind, "category": category, "note": note}  # fmt: skip
-    if kind == "void":
+    if kind in ("task", "done") and amount is not None:
+        raise ValueError(f"a {kind} entry has no amount")
+    if kind == "task":
+        if of is not None:
+            raise ValueError("a task names no other entry")
+        if not (responsible or "").strip() or not (act or "").strip():
+            raise ValueError("a task needs a responsible person and an act")
+        row |= {"responsible": responsible.strip() if responsible else "",
+                "act": act.strip() if act else ""}  # fmt: skip
+        if due:
+            row["due"] = dt.date.fromisoformat(due).isoformat()
+    elif kind == "done":
+        if not (proof or "").strip():
+            raise ValueError("a done entry needs proof of completion")
+        entries = {e["id"]: e for e in read(path)}
+        target = entries.get(of or "")
+        if target is None or target["kind"] != "task" or target["claim_uid"] != claim_uid:
+            raise ValueError(f"no task {of!r} of this claim to complete")
+        voided = {e.get("of") for e in entries.values() if e["kind"] == "void"}
+        if of in voided:
+            raise ValueError(f"task {of} is void")
+        if any(e["kind"] == "done" and e.get("of") == of and e["id"] not in voided
+               for e in entries.values()):  # fmt: skip
+            raise ValueError(f"task {of} is already done")
+        row |= {"of": of, "proof": proof.strip() if proof else ""}
+        row["on"] = dt.date.fromisoformat(on).isoformat() if on else at.date().isoformat()
+    elif kind == "void":
         if amount is not None:
             raise ValueError("a void has no amount: it cancels the entry it names")
         entries = {e["id"]: e for e in read(path)}
@@ -121,11 +171,11 @@ def summary(entries: list[dict[str, Any]], faces: dict[str, Decimal] | None = No
     """Per claim, its entries that are not voided added up; with faces, cents on the dollar."""
     voided = {e["of"] for e in entries if e["kind"] == "void"}
     sums: dict[str, dict[str, Decimal]] = defaultdict(
-        lambda: {k: Decimal(0) for k in KINDS if k != "void"})  # fmt: skip
+        lambda: {k: Decimal(0) for k in MONEY})  # fmt: skip
     count: dict[str, int] = defaultdict(int)
     dates: dict[str, list[str]] = defaultdict(list)
     for e in entries:
-        if e["kind"] == "void" or e["id"] in voided:
+        if e["kind"] not in MONEY or e["id"] in voided:
             continue
         sums[e["claim_uid"]][e["kind"]] += Decimal(e["amount"])
         count[e["claim_uid"]] += 1
@@ -146,6 +196,25 @@ def summary(entries: list[dict[str, Any]], faces: dict[str, Decimal] | None = No
     return out
 
 
+def tasks(entries: list[dict[str, Any]], open_only: bool = False) -> list[dict[str, Any]]:
+    """Each task that is not voided, oldest first, with its completion (the done entry that is
+    not voided: its date, proof and id) or None; open_only keeps those with none."""
+    voided = {e["of"] for e in entries if e["kind"] == "void"}
+    done = {e["of"]: e for e in entries if e["kind"] == "done" and e["id"] not in voided}
+    out = []
+    for e in entries:
+        if e["kind"] != "task" or e["id"] in voided:
+            continue
+        d = done.get(e["id"])
+        if open_only and d is not None:
+            continue
+        out.append({"id": e["id"], "claim_uid": e["claim_uid"], "at": e["at"],
+                    "responsible": e["responsible"], "act": e["act"], "due": e.get("due"),
+                    "completed": None if d is None else {
+                        "on": d["on"], "proof": d["proof"], "id": d["id"]}})  # fmt: skip
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.deal_ledger")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -157,25 +226,36 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--of", help="with --kind void: the id of the entry it cancels")
     a.add_argument("--category", default="")
     a.add_argument("--note", default="")
+    a.add_argument("--responsible", help="with --kind task: who is responsible")
+    a.add_argument("--act", help="with --kind task: the act to be done")
+    a.add_argument("--due", help="with --kind task: by when, as written (YYYY-MM-DD)")
+    a.add_argument("--proof", help="with --kind done: the evidence of completion")
     ls = sub.add_parser("list", help="every entry, oldest first")
     ls.add_argument("--claim")
     sm = sub.add_parser("summary", help="paid, spent, collected and net per claim")
     sm.add_argument("--claim")
     sm.add_argument("--run", help="a match run whose claim amounts are the face, e.g. NY")
     sm.add_argument("--derived", type=Path, default=DERIVED)
-    for p in (a, ls, sm):
+    tk = sub.add_parser("tasks", help="tasks with who, what, by when and their proof")
+    tk.add_argument("--claim")
+    tk.add_argument("--open", action="store_true", help="only tasks with no completion")
+    for p in (a, ls, sm, tk):
         p.add_argument("--ledger", type=Path, default=LEDGER)
     args = ap.parse_args(argv)
     try:
         if args.cmd == "add":
             row = add(args.claim, args.kind, args.amount, on=args.on, of=args.of,
-                      category=args.category, note=args.note, path=args.ledger)  # fmt: skip
+                      category=args.category, note=args.note, path=args.ledger,
+                      responsible=args.responsible, act=args.act, due=args.due,
+                      proof=args.proof)  # fmt: skip
             print(json.dumps(row))
             return 0
         entries = [e for e in read(args.ledger)
                    if args.claim is None or e["claim_uid"] == args.claim]  # fmt: skip
         if args.cmd == "list":
             rows = entries
+        elif args.cmd == "tasks":
+            rows = tasks(entries, args.open)
         else:
             claims = {e["claim_uid"] for e in entries}
             faces = _faces(args.run, args.derived, claims) if args.run else None

@@ -5,7 +5,7 @@ repository secret `SUPABASE_SECRET_KEY` (object storage); without it they do not
 
 | Step | Workflow | When | What it does |
 |---|---|---|---|
-| First load | `lake.yml` | every 6 hours | Builds every source not yet in the lake: parcel, zoning and lien-config sources, and every source a match run reads (`equity.lake.parcel_sources`). A new adapter wired into a run is picked up without listing it anywhere else. |
+| First load | `lake.yml` | every 6 hours | Builds every source not yet in the lake: parcel, zoning and lien-config sources, and every source a match run reads (`equity.lake.parcel_sources`). A new adapter wired into a run is picked up without listing it anywhere else. Also the county recorder and docket backfills listed in `config/hosted_recorders.yaml`, many sites to a job; one whose site refuses us gets `_stopped.json` and waits for the owner. |
 | Refresh | `refresh.yml` | every 6 hours, acting on what is due | Re-fetches each source on its `config/refresh.yaml` rule: court RSS feeds on every run, sale listings daily (dated snapshots), debt and delinquent-tax lists weekly. A due ArcGIS or Socrata source whose published edit marker has not moved since its last build is carried instead of downloaded again (change gate, below). |
 | Match | `match.yml` | Mondays 10:13 UTC (or by hand) | Runs the debtor-to-owner matcher for every `STATES` key, one job per state (4 at a time), and uploads the results to storage under `derived/<state>/`. Only counts reach the job summary. |
 | Health | `nightly.yml` | daily | Checks every adapter's source and opens or updates the health issue for failing ones. |

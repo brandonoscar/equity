@@ -1,0 +1,147 @@
+# Beaver County, Pennsylvania: Recorder of Deeds official records index on Tyler Technologies
+# Self-Service (https://beavercountypa-web.tylerhost.net/web/, version 2026.1.16, read 2026-12-15).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search ("Document Search - Web", DOCSEARCH138S1) with Recording Date =
+# that day, read every result page (122 documents in 2 pages on 2026-12-01), and for releases,
+# assignments, modifications, extensions, subordinations and trustee substitutions read the
+# row's Related Documents. Result rows give document number, document type
+# description, grantee, grantor, legal, recording date.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH138S1,
+# read 2026-12-15), mapped to config/doc_types.yaml. Rows carry the description, not the code;
+# a description not listed here loads as OTHER with the description kept in doc_type_raw (and
+# an unknown_doc_code data_issue).
+#
+# Party direction (grantors / grantees roles) was read from the 2026-12-01 result rows (party classes only):
+#  - SATISFACTION OF MORTGAGE: grantor = a business or agency in 26 of 26 rows
+#  - deeds of trust and mortgages: grantor = the borrower in every county sampled; releases,
+#    reconveyances and satisfactions: grantor = the lender / lienholder
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - judgments are entered by the Prothonotary, not the Recorder: any JUDGMENT type is COURT_ORDER.
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", hospital / health-care liens and city or county liens are
+#    OTHER: the index does not say which statute or side.
+#  - state tax liens have no creditor_side here (CREDITOR_NAMES only knows us_government,
+#    texas_state and attorney_general); the grantors / grantees roles apply.
+#  - corrected, re-recorded and amended instruments are OTHER with their roles (the Texas configs'
+#    rule); amendments of a mortgage or deed of trust are MODIFICATION.
+#  - exclude_codes: vital, family, guardianship / conservatorship, medical power of attorney,
+#    military and protection-order records are dropped before anything is stored (data
+#    minimization).
+# Ported to main 2026-12-23 from claude/clever-pasteur-uotygw, where this county was built
+# and loaded into the shared lake on 2026-12-15; the mappings are unchanged.
+# Codes for four types main added after the build (V0057: restrictive covenants, homestead
+# declarations, affidavits of affixation, transfer on death deeds) load as those types.
+platform: tyler_selfservice
+source_id: pa.beaver.recorder_index
+name: Beaver County Recorder of Deeds official records index (Tyler Self-Service)
+state: PA
+county_name: Beaver
+fips: "42007"
+base_url: https://beavercountypa-web.tylerhost.net/web/
+search_id: DOCSEARCH138S1
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://beavercountypa-web.tylerhost.net/web/user/disclaimer
+  summary: "Beaver County Recorder of Deeds Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AARW": {desc: "ASSIGNMENT ASSUMPTION RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "ADDM": {desc: "ADDENDUM TO MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "AFFD": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGRE": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMT": {desc: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "AGSC": {desc: "AGRICULTURAL SECURE AREA", doc_type: OTHER, grantors: other, grantees: other}
+  "AMFI": {desc: "AMENDMENT TO FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMNT": {desc: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMOR": {desc: "AMENDMENT TO MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "AMRE": {desc: "AMENDMENT TO PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "ARNT": {desc: "ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASFI": {desc: "ASSIGNMENT OF FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN": {desc: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASIA": {desc: "ASSIGNMENT INSTALLMENT SALES AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASLE": {desc: "ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASRW": {desc: "ASSIGNMENT OF RIGHT OF WAY", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSM": {desc: "ASSUMPTION AGREEMENT MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "BASN": {desc: "BLANKET ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "CALE": {desc: "CANCELLATION OF LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "CCOL": {desc: "CONTRACT CONSENT LANDOWNER", doc_type: OTHER, grantors: other, grantees: other}
+  "CLGR": {desc: "CLEAN AND GREEN", doc_type: OTHER, grantors: other, grantees: other}
+  "COND": {desc: "CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONT": {desc: "CONTINUATION FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CTOR": {desc: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DCRE": {desc: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DISC": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DLC": {desc: "DECLARATION OF", doc_type: OTHER, grantors: other, grantees: other}
+  "DLCR": {desc: "DECLARATION OF COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DLT": {desc: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "EAGR": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ENVR": {desc: "ENVIRONMENTAL COVENANT LAW", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "FIAS": {desc: "FINANCING STATEMENT FILING/ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FINA": {desc: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "GRNT": {desc: "GRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "HIPL": {desc: "HIGHWAY PLATS", doc_type: OTHER, grantors: other, grantees: other}
+  "HOP": {desc: "HIGHWAY OCCUPANCY PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "HistoricalIndex": {desc: "Historical Index", doc_type: OTHER, grantors: other, grantees: other}
+  "INLC": {desc: "INSTALLMENT LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "INSA": {desc: "INSTALLMENT SALES AGREEMENT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "INTN": {desc: "LETTER OF INTENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEAS": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MAGR": {desc: "MORTGAGE AGREEMENT", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MASN": {desc: "ASSIGNMENT OF MISCELLANEOUS PAPER", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMA": {desc: "MEMORANDUM OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMD": {desc: "MEMORANDUM OF DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "MEML": {desc: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MEMN": {desc: "MEMORANDUM OF MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MEMO": {desc: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMS": {desc: "MEMORANDUM OF SUBLEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MERG": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "MEXT": {desc: "MORTGAGE EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "MISC": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISTAX": {desc: "MISCELLANEOUS WITH TRANSFER TAX", doc_type: OTHER, grantors: other, grantees: other}
+  "MODM": {desc: "MORTGAGE MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORT": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NBKF": {desc: "NOTICE OF BANKRUPTCY FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTI": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTR": {desc: "NOTARY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "OPT": {desc: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDN": {desc: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PAER": {desc: "PARTIAL ASSIGNMENT EASEMENT RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "PARE": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PARM": {desc: "PARTIAL RELEASE OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PART": {desc: "PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "PBOND": {desc: "PUBLIC OFFICIAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "PETB": {desc: "PETITION FOR BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAN": {desc: "PLAT MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "POST": {desc: "POSTPONEMENT OF LIEN", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "POWR": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "RDT": {desc: "REALTY TAX IMPRINT", doc_type: OTHER, grantors: other, grantees: other}
+  "RECO": {desc: "RESTRICTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "RELE": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RELM": {desc: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RESO": {desc: "RESOLUTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RFIN": {desc: "RELEASE OF FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ROGL": {desc: "RELEASE OF GAS AND OIL LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RVOC": {desc: "REVOCATION OF POWER", doc_type: OTHER, grantors: other, grantees: other}
+  "RWAY": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "SALR": {desc: "SATISFACTION OF ASSIGNMENT OF LEASES AND RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {desc: "SATISFACTION OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "SEPR": {desc: "SEWAGE PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBA": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBM": {desc: "SUBORDINATION OF MORTGAGE", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "TERM": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WAPR": {desc: "WATER PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL": {desc: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes: {}

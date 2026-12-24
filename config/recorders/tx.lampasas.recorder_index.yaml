@@ -63,7 +63,7 @@ codes:
   "HOME EQUITY DEED OF TRUST": {name: "HOME EQUITY DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "HOSPITAL LIEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
   "LADYBIRD DEED": {name: "LADYBIRD DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIFE ESTATE DEED": {name: "LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MECHANIC'S LIEN CONTRACT": {name: "MECHANIC'S LIEN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}

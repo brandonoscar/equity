@@ -71,7 +71,7 @@ codes:
   "AMEND EASEMENT": {name: "AMEND EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND FS": {name: "AMEND FS", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND INDENTURE": {name: "AMEND INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
-  "AMEND JUDGEMENT": {name: "AMEND JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND JUDGEMENT": {name: "AMEND JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "AMEND LAND CONTRACT": {name: "AMEND LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND LEASE": {name: "AMEND LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AMEND LIEN": {name: "AMEND LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -123,7 +123,7 @@ codes:
   "COURT RELEASE JOB & FAMILY LIEN": {name: "COURT RELEASE JOB & FAMILY LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "COURT RELEASE OBWC": {name: "COURT RELEASE OBWC", doc_type: OTHER, grantors: other, grantees: other}
   "COURT RELEASE OF LIEN": {name: "COURT RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "COURT RELEASE OF MORTGAGE": {name: "COURT RELEASE OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "COURT RELEASE OF MORTGAGE": {name: "COURT RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: other, grantees: other}
   "COURT RELEASE PERSONAL TAX LIEN": {name: "COURT RELEASE PERSONAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -138,12 +138,12 @@ codes:
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EXECUTOR DEED": {name: "EXECUTOR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
-  "FIDUCIARY DEED": {name: "FIDUCIARY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDUCIARY DEED": {name: "FIDUCIARY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "FORFEITURE OF LEASE": {name: "FORFEITURE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "GOVERNOR DEED": {name: "GOVERNOR DEED", doc_type: OTHER, grantors: other, grantees: other}
   "GUARDIAN DEED": {name: "GUARDIAN DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "HEALTH POA": {name: "HEALTH POA", doc_type: OTHER, grantors: other, grantees: other}
-  "JOB & FAMILY LIEN": {name: "JOB & FAMILY LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "JOB & FAMILY LIEN": {name: "JOB & FAMILY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "JUDGEMENT ENTRY - DEED": {name: "JUDGEMENT ENTRY - DEED", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGEMENT ENTRY - LEASE": {name: "JUDGEMENT ENTRY - LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGEMENT ENTRY - LIEN": {name: "JUDGEMENT ENTRY - LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -152,7 +152,7 @@ codes:
   "LAND CONTRACT": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "LARGE PLAT": {name: "LARGE PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIEN SEARCH": {name: "LIEN SEARCH", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MARSHALL DEED": {name: "MARSHALL DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -260,7 +260,7 @@ codes:
   "TERMINATION OF TRUST - POA": {name: "TERMINATION OF TRUST - POA", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATION TOD AFFIVDAVIT": {name: "TERMINATION TOD AFFIVDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "TRANSFER ON DEATH AFFIDAVIT": {name: "TRANSFER ON DEATH AFFIDAVIT", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
-  "TRUST - DEED": {name: "TRUST - DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST - DEED": {name: "TRUST - DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TRUST - MISC": {name: "TRUST - MISC", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST - POA": {name: "TRUST - POA", doc_type: OTHER, grantors: other, grantees: other}
   "TRUSTEE DEED": {name: "TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -279,7 +279,7 @@ codes:
   "WAIVER OF PRIORITY": {name: "WAIVER OF PRIORITY", doc_type: OTHER, grantors: other, grantees: other}
   "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "WITHDRAW FEDERAL TAX LIEN": {name: "WITHDRAW FEDERAL TAX LIEN", doc_type: RELEASE, grantors: other, grantees: other}
-  "WORKERS COMP - LIEN": {name: "WORKERS COMP - LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WORKERS COMP - LIEN": {name: "WORKERS COMP - LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "WORKERS COMP - MORT": {name: "WORKERS COMP - MORT", doc_type: OTHER, grantors: other, grantees: other}
   "ZONING RESOLUTION": {name: "ZONING RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
 exclude_codes:

@@ -48,7 +48,7 @@ terms:
 codes:
   "AFFH": {name: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AL": {name: "ANNUAL LOBBYING EXPENDITURE REPORT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMD": {name: "AMENDED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "AMD": {name: "AMENDED TRUST DEED", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "AOA": {name: "AFFIDAVIT OF AFFIXATION", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
   "AOR": {name: "AFFIDAVIT OF RECISSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "APPT": {name: "APPOINTMENT OF SUBSTITUTE TR", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
@@ -91,7 +91,7 @@ codes:
   "IRSSA": {name: "INTERNAL REVENUE SUBORDINATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "IRSW": {name: "INTERNAL REVENUE WITHDRAWAL NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "LEAS": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LLC": {name: "LTD LIABILITY IN/ST", doc_type: OTHER, grantors: other, grantees: other}
   "LLCO": {name: "LTD LIABILITY OUT/ST", doc_type: OTHER, grantors: other, grantees: other}
   "LR": {name: "LOBBYIST REGISTRATION", doc_type: OTHER, grantors: other, grantees: other}

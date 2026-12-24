@@ -47,7 +47,7 @@ codes:
   "AMDCON": {name: "AMENDMENT OF CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "AMDEAS": {name: "AMENDMENT TO EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMFS": {name: "AMENDMENT FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "APOTRE": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APOTRE": {name: "APPOINTMENT OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "ARTMRG": {name: "ARTICLES OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
   "AS": {name: "ADMIN SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "ASNDOT": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
@@ -72,7 +72,7 @@ codes:
   "CONTRA": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "COR QC": {name: "CORRECTIVE QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORASN": {name: "CORRECTION ASSIGNMENT OF", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORPWD": {name: "CORPORATION WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRWD": {name: "CORRECTIVE WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORTRD": {name: "CORRECTED TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -83,7 +83,7 @@ codes:
   "CREDOT": {name: "COMMERCIAL REALESTATE D.O.T.", doc_type: OTHER, grantors: other, grantees: other}
   "CRTTRT": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "CWD": {name: "CORPORATION WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DEEDNC": {name: "DEED NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEEDNC": {name: "DEED NO CHARGE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DISHOM": {name: "DISCLAIMER OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
   "DOA": {name: "DESIGNATION OF AUTHORITY", doc_type: OTHER, grantors: other, grantees: other}
   "DOC": {name: "DEED OF CONSOLIDATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -110,14 +110,14 @@ codes:
   "GOLU": {name: "GRANT OF LIFE USE", doc_type: OTHER, grantors: other, grantees: other}
   "IND": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "JTWD": {name: "JOINT TENANCY WARNTY DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LPOA": {name: "LIMITED POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "MD": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "MDOT": {name: "MASTER DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "MEMO": {name: "MEMO", doc_type: OTHER, grantors: other, grantees: other}
   "MILC": {name: "MEMORANDUM OF LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "MOAE": {name: "MEMO OPTION ACQUIRE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "MODOT": {name: "MODIFICATION-DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MODOT": {name: "MODIFICATION-DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MOL": {name: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "MOR": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "MQCD": {name: "MINERAL QUIT CLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -148,7 +148,7 @@ codes:
   "RCDERR": {name: "RECORDING ERROR", doc_type: OTHER, grantors: other, grantees: other}
   "RCDOT": {name: "REVOLVING CREDIT DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "RDOR": {name: "REQUEST FOR DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
-  "RECON": {name: "REAL ESTATE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "RECON": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "REDOT": {name: "REAL ESTATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "REGTRD": {name: "REGISTRATION OF TRADE NAME", doc_type: OTHER, grantors: other, grantees: other}
   "RES": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -162,7 +162,7 @@ codes:
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "RWC": {name: "RELEASE OF WATER CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

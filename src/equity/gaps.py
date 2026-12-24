@@ -31,6 +31,7 @@ from equity.adapters.bis_lookup import PLATFORM as BIS_PLATFORM
 from equity.adapters.bis_namepick import PLATFORM as BIS_NAMEPICK_PLATFORM
 from equity.adapters.burlington_press import PLATFORM as BURLINGTON_PLATFORM
 from equity.adapters.ccs_asp import PLATFORM as CCS_ASP_PLATFORM
+from equity.adapters.cds_public_inquiry import PLATFORM as CDS_PUBLIC_INQUIRY_PLATFORM
 from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
 from equity.adapters.cogov_index import PLATFORM as COGOV_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
@@ -81,10 +82,27 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds
            "id.teton.recorder_index", "id.valley.recorder_index",
            "mi.wexford.recorder_index", "ny.orleans.recorder_index",
            "wa.garfield.recorder_index", "wa.lincoln.recorder_index",
+           "ok.oklahoma.recorder_index", "nm.rio_arriba.recorder_index",
+           "tx.potter.recorder_index", "id.bonneville.recorder_index",
+           "nv.nye.recorder_index", "tx.lavaca.recorder_index",
+           "ca.humboldt.recorder_index", "ca.inyo.recorder_index",
+           "ca.calaveras.recorder_index",
+           "al.shelby.recorder_index", "az.gila.recorder_index",
+           "ca.del_norte.recorder_index", "ca.lake.recorder_index",
+           "ca.san_benito.recorder_index", "ca.trinity.recorder_index",
+           "co.costilla.recorder_index", "co.ouray.recorder_index",
+           "co.rio_grande.recorder_index", "co.san_miguel.recorder_index",
+           "fl.okaloosa.recorder_index", "ia.cerro_gordo.recorder_index",
+           "ia.hamilton.recorder_index", "ks.reno.recorder_index",
+           "mn.mille_lacs.recorder_index", "mt.gallatin.recorder_index",
+           "mt.lake.recorder_index", "pa.beaver.recorder_index",
+           "pa.cambria.recorder_index", "pa.lackawanna.recorder_index",
+           "pa.lancaster.recorder_index",
            "de.sussex.recorder_index", "pa.chester.recorder_index",
            "fl.indian_river.recorder_index", "fl.martin.recorder_index",
            "fl.wakulla.recorder_index", "ny.erie.clerk_index",
-           "fl.okeechobee.recorder_index", "nh.merrimack.recorder_index",
+           "fl.okeechobee.recorder_index", "fl.walton.recorder_index",
+           "nh.merrimack.recorder_index",
            "nv.churchill.recorder_index", "nv.elko.recorder_index",
            "co.eagle.recorder_index", "co.grand.recorder_index",
            "wa.chelan.recorder_index", "wa.douglas.recorder_index",
@@ -100,10 +118,10 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds
            "fl.duval.recorder_index")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
-# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse Computer
-# Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Westchester NY land records, Volusia
-# FL records, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State
-# Archives land records).
+# and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
+# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Westchester NY land records,
+# Volusia FL records, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink,
+# WA State Archives land records, Creative Data Solutions Public Inquiry FL).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -128,6 +146,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,
         WA_ARCHIVES_PLATFORM,
+        CDS_PUBLIC_INQUIRY_PLATFORM,
     )
     for d in platform_configs(platform)
 )

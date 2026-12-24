@@ -53,7 +53,6 @@ import yaml
 
 from equity.adapters import nebraska_deeds_scaffold, tyler_scaffold
 from equity.adapters.compiled_idx import (
-    ALWAYS_EXCLUDED,
     GRID_PAGE,
     PLATFORM,
     CompiledIdx,
@@ -62,7 +61,7 @@ from equity.adapters.compiled_idx import (
     grid_column,
 )
 from equity.adapters.http import USER_AGENT, AccessDenied
-from equity.adapters.recorder_platform import ChallengeError
+from equity.adapters.recorder_platform import ALWAYS_EXCLUDED, ChallengeError
 from equity.adapters.tyler_scaffold import Lexicon, Spec, load_lexicon, q, slug
 from equity.adapters.tyler_selfservice import RECORDERS_DIR, norm_desc
 
