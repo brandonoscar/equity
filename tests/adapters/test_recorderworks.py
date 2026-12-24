@@ -120,10 +120,12 @@ ROWS = {
 class FakeSite:
     """A RecorderWorks site: landing page, options post, searches with paging."""
 
-    def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99) -> None:
+    def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99,
+                 refusal: str | None = None) -> None:  # fmt: skip
         self.landing = landing
         self.per_page = per_page
         self.too_large = too_large  # a search of more codes than this is refused
+        self.refusal = TOO_LARGE if refusal is None else refusal
         self.posts: list[dict[str, str]] = []
         self.headers: list[Mapping[str, str]] = []
 
@@ -142,7 +144,7 @@ class FakeSite:
             return 200, b"", "text/html"
         codes = [c for c in f["DocumentTypes"].split(",") if c]
         if len(codes) > self.too_large:
-            return 200, TOO_LARGE.encode(), "text/html"
+            return 200, self.refusal.encode(), "text/html"
         rows = [r for c in codes for r in ROWS.get(c, [])]
         if not rows:
             return 200, EMPTY.encode(), "text/html"
@@ -431,6 +433,21 @@ def test_too_large_search_is_split_code_by_code() -> None:
     searched = [p["DocumentTypes"] for p in site.posts if "DocumentTypes" in p]
     assert searched == ["AJ,SX,", "AJ,", "SX,", "MLL,"]
     a, _ = _adapter(FakeSite(too_large=0), search_groups=(("AJ",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
+    assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]
+
+
+def test_a_display_cap_message_splits_the_search_and_never_drops_rows_silently() -> None:
+    # Stanislaus CA: the server shows only the first 653 rows of a larger answer
+    cap = (
+        "CustomeMessage:Your search results have exceeded 653 records. Only the top 653 "
+        "records will be displayed in your search list." + _answer(0, [])
+    )
+    a, _ = _adapter(FakeSite(too_large=1, refusal=cap), search_groups=(("AJ", "SX"),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [s["status"] for s in body["searches"]] == ["split", "ok", "ok"]
+    a, _ = _adapter(FakeSite(too_large=0, refusal=cap), search_groups=(("AJ",),))
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
     assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
     assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]

@@ -72,7 +72,13 @@ AJAX = "Presentors/AjaxPresentor.aspx"
 # Any mention of a CAPTCHA on the search page or in an answer stops the fetch (the sites'
 # CAPTCHAs sit on the paid order and download pages, which are never requested).
 _CAPTCHA_WORD = re.compile(r"captcha", re.I)
-_TOO_LARGE = re.compile(r"large range of documents|narrow down the search", re.I)
+# The too-large answers: San Mateo's timeout warning, and Stanislaus's display cap ("Your
+# search results have exceeded 653 records. Only the top 653 records will be displayed"),
+# which would drop the rest of the day unseen.
+_TOO_LARGE = re.compile(
+    r"large range of documents|narrow down the search|search results have exceeded \d+ records",
+    re.I,
+)
 _EXPIRED = re.compile(r"session has expired", re.I)
 _ROW_SPLIT = 'class="searchResultRow"'
 _TOTAL = re.compile(r'id="SearchResultsTitle1_resultCount"[^>]*>\s*(\d+)\s*<')
@@ -274,6 +280,8 @@ class RecorderWorks(Adapter):
             message = _text(head)[:200]
             if _EXPIRED.search(message):
                 raise SessionExpired(f"{self.source_id}: server message: {message}")
+            if _TOO_LARGE.search(message):
+                raise SearchTooLarge(message)
             raise RuntimeError(f"{self.source_id}: server message: {message}")
         return parse_results(text)
 
