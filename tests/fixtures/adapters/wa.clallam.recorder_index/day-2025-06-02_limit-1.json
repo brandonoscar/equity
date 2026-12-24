@@ -1,0 +1,56 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "SAT OF UCC-2",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 63F691"
+   ],
+   "grantors": [
+    "TESTOWNER 4E5C8F"
+   ],
+   "legal": [],
+   "number": "2025-1471327",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "APPOINTMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F5953C"
+   ],
+   "grantors": [
+    "TESTOWNER 2642D5 NA"
+   ],
+   "legal": [],
+   "number": "2025-1471328",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 9C9BF6"
+   ],
+   "grantors": [
+    "TESTOWNER F5953C"
+   ],
+   "legal": [],
+   "number": "2025-1471329",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 5,
+ "total": 46,
+ "unit": "documents"
+}

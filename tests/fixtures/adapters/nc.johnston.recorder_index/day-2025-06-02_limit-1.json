@@ -1,0 +1,263 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "ASSUMED NAME",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6C414A",
+    "TESTOWNER 64EC9C LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 6C414A",
+    "TESTOWNER 64EC9C LLC"
+   ],
+   "legal": [],
+   "number": "2025016570",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "UNIFORM COMMERCIAL CODE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1AE41F INC"
+   ],
+   "grantors": [
+    "TESTOWNER 207F96",
+    "TESTOWNER F95A70"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025016571",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 681534",
+    "TESTOWNER 0B37FD",
+    "TESTOWNER 5732BF",
+    "TESTOWNER 301BB9",
+    "TESTOWNER D528C3"
+   ],
+   "grantors": [
+    "TESTOWNER 681534",
+    "TESTOWNER 0B37FD",
+    "TESTOWNER 5732BF",
+    "TESTOWNER 301BB9",
+    "TESTOWNER D528C3"
+   ],
+   "legal": [],
+   "number": "2025016572",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8AF6C8",
+    "TESTOWNER 9F3FC4"
+   ],
+   "grantors": [
+    "TESTOWNER 8AF6C8",
+    "TESTOWNER 9F3FC4"
+   ],
+   "legal": [],
+   "number": "2025016574",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 003451"
+   ],
+   "grantors": [
+    "TESTOWNER 7E2F42"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025016576",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "PLAT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER ABCEA2",
+    "TESTOWNER E0B429",
+    "TESTOWNER E8CD49"
+   ],
+   "grantors": [
+    "TESTOWNER ABCEA2",
+    "TESTOWNER E0B429"
+   ],
+   "legal": [],
+   "number": "2025016555",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SATISFACTION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 73679C"
+   ],
+   "grantors": [
+    "TESTOWNER 822C13"
+   ],
+   "legal": [],
+   "number": "2025016568",
+   "page": null,
+   "refs": [
+    "DEED"
+   ]
+  },
+  {
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8811E2",
+    "TESTOWNER AFFB97"
+   ],
+   "grantors": [
+    "TESTOWNER 56C370"
+   ],
+   "legal": [],
+   "number": "2025016547",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 942747 NA"
+   ],
+   "grantors": [
+    "TESTOWNER 1FA633",
+    "TESTOWNER FBA4D2",
+    "TESTOWNER 30059C",
+    "TESTOWNER 1AC36F",
+    "TESTOWNER 2169BB"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025016644",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 16D38C",
+    "TESTOWNER 2A6567",
+    "TESTOWNER C2E822",
+    "TESTOWNER 199545",
+    "TESTOWNER 8FB09A"
+   ],
+   "grantors": [
+    "TESTOWNER 16D38C",
+    "TESTOWNER 2A6567",
+    "TESTOWNER C2E822",
+    "TESTOWNER 199545",
+    "TESTOWNER 8FB09A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025016646",
+   "page": null,
+   "refs": [
+    "DEED"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SEE INSTRUMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1AAE89 LLC",
+    "TESTOWNER 75A574",
+    "TESTOWNER 406D79 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 1AAE89 LLC",
+    "TESTOWNER 75A574",
+    "TESTOWNER 406D79 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025016612",
+   "page": null,
+   "refs": [
+    "DEED"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C42CD0",
+    "TESTOWNER 995B05"
+   ],
+   "grantors": [
+    "TESTOWNER CD32EF",
+    "TESTOWNER BA2ED9",
+    "TESTOWNER A91CC0",
+    "TESTOWNER 190155"
+   ],
+   "legal": [],
+   "number": "2025016507",
+   "page": null,
+   "refs": [
+    "DEED"
+   ]
+  },
+  {
+   "book": null,
+   "code": "JUDGMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F64167 LLC",
+    "TESTOWNER 2C1061"
+   ],
+   "grantors": [
+    "TESTOWNER F62C79 LLC",
+    "TESTOWNER 2C1061"
+   ],
+   "legal": [],
+   "number": "2025016621",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 150,
+ "unit": "documents"
+}

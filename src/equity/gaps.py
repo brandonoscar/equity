@@ -45,6 +45,7 @@ from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
 from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
 from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
+from equity.adapters.nc_nwpub import PLATFORM as NC_NWPUB_PLATFORM
 from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
@@ -79,6 +80,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "id.teton.recorder_index", "id.valley.recorder_index",
            "mi.wexford.recorder_index", "ny.orleans.recorder_index",
            "wa.garfield.recorder_index", "wa.lincoln.recorder_index",
+           "ca.san_luis_obispo.recorder_index", "ok.cleveland.recorder_index",
            "ok.oklahoma.recorder_index", "nm.rio_arriba.recorder_index",
            "tx.potter.recorder_index", "id.bonneville.recorder_index",
            "nv.nye.recorder_index", "tx.lavaca.recorder_index",
@@ -127,16 +129,17 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
         HELION_PLATFORM,
+        CLATSOP_PLATFORM,
+        MISSOULA_PLATFORM,
+        GREENWOOD_PLATFORM,
+        NC_NWPUB_PLATFORM,
         COMPUTER_ARTS_PLATFORM,
         BIS_NAMEPICK_PLATFORM,
         MTCOUNTY_WEBX_PLATFORM,
         BIS_DAVIDSON_PLATFORM,
-        MISSOULA_PLATFORM,
         CCS_ASP_PLATFORM,
         BURLINGTON_PLATFORM,
         DUTCHESS_PLATFORM,
-        CLATSOP_PLATFORM,
-        GREENWOOD_PLATFORM,
         LASERFICHE_PLATFORM,
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,

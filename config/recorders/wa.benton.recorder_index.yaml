@@ -1,0 +1,146 @@
+# Benton County, WA: recorder index on Tyler EagleWeb (https://erecording.co.benton.wa.us/recorder/). Read by the generic
+# adapter src/equity/adapters/eagleweb.py (platform: eagleweb) as a free guest session ("Public
+# Login": no password, no account, no CAPTCHA), allowed by the owner on 2026-12-22.
+#
+# Drafted on 2026-12-22 from the county's own type list (the document search's type select, by
+# name). Each type was mapped with equity.adapters.tyler_scaffold.map_type (lexicon = same name
+# in a reviewed config; rule = a name pattern; default = OTHER; _neutral = other/other roles
+# outside Texas): default 47, excluded 6, lexicon 46, lexicon_neutral 2, rule 9.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: Grantors are the grantor side, Grantees the grantee side (detail page);
+#  - WA: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before any detail page is read (data minimization).
+platform: eagleweb
+source_id: wa.benton.recorder_index
+name: "Benton County WA recorder index (Tyler EagleWeb, guest)"
+state: WA
+county_name: Benton
+county_fips: "53005"
+base_url: https://erecording.co.benton.wa.us/recorder/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://erecording.co.benton.wa.us/recorder/web/
+  summary: "Benton County's EagleWeb disclaimer (read 2026-12-22) limits liability and accuracy; no clause on automated access, robots, scraping, data mining or bulk download. The index is searched in a free guest session (Public Login: no password, no account, no CAPTCHA). robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "DISCLAIMER Regarding the Use of This Web Site: Benton County makes every effort to ensure that this web site is a true and accurate representation of the work of County government and that use of the site is easy and risk-free. However, the County and all related personnel make no warranty, express or implied, regarding the accuracy, completeness or convenience of any information disclosed on the site. Nor does the County accept liability for any damage or injury caused by the use of this site, including but not limited to: failure of performance, error, omission, interruption, effect, delay and operation of transmission, computer virus, or on-line failure. Users of the site must take respon"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions (no password, no account, no CAPTCHA) where no terms ban automation; 2026-12-11: search-form posts and disclaimer click-throughs"
+codes:
+  "ADDENDUM": {name: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT - LACK OF PROBATE": {name: "AFFIDAVIT - LACK OF PROBATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT OF CORRECTION": {name: "AFFIDAVIT OF CORRECTION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGENT APPOINTMENT": {name: "AGENT APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED FEDERAL TAX LIEN": {name: "AMENDED FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT": {name: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "BINDING SITE PLAN": {name: "BINDING SITE PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMUNITY PROP AGREE": {name: "COMMUNITY PROP AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDOMINUM": {name: "CONDOMINUM", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "COPY": {name: "COPY", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANTS": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLARATION OF PAYMENT": {name: "DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DISCONTINUANCE": {name: "DISCONTINUANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DISSOLUTION": {name: "DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DO NOT USE (FOR RECEIPTING ONLY)": {name: "DO NOT USE (FOR RECEIPTING ONLY)", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ERROR CORRECTION": {name: "ERROR CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL TAX LIEN": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "FEES": {name: "FEES", doc_type: OTHER, grantors: other, grantees: other}
+  "FIXTURE FILING": {name: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FORFEITURE": {name: "FORFEITURE", doc_type: OTHER, grantors: other, grantees: other}
+  "FULL RECONVEYANCE": {name: "FULL RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "GENERAL RECORDINGS EXCISE": {name: "GENERAL RECORDINGS EXCISE", doc_type: OTHER, grantors: other, grantees: other}
+  "GOING OUT OF BUSINESS": {name: "GOING OUT OF BUSINESS", doc_type: OTHER, grantors: other, grantees: other}
+  "HISTORICAL CONVERSION": {name: "HISTORICAL CONVERSION", doc_type: OTHER, grantors: other, grantees: other}
+  "IRS MISCELLANEOUS": {name: "IRS MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND CORNER RECORDS": {name: "LAND CORNER RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS MAP": {name: "MISCELLANEOUS MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MULTIPLE TITLE DOCUMENTS": {name: "MULTIPLE TITLE DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE INTENT FORFEIT": {name: "NOTICE INTENT FORFEIT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEE SALE OF COMMERCIAL LOANS": {name: "NOTICE OF TRUSTEE SALE OF COMMERCIAL LOANS", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOTICE OF TRUSTEE'S SALE": {name: "NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OBJECTION TO DECLARATION OF PAYMENT": {name: "OBJECTION TO DECLARATION OF PAYMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "OPEN SPACE": {name: "OPEN SPACE", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION TO PURCHASE": {name: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER CHANGING NAME": {name: "ORDER CHANGING NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "OTHER FOR ERECORDING": {name: "OTHER FOR ERECORDING", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL ASSIGNMENT": {name: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RECONVEYANCE": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PARTIAL RELEASE OF FEDERAL TAX LIEN": {name: "PARTIAL RELEASE OF FEDERAL TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PATENT": {name: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PROCESS SERVER LICENSE": {name: "PROCESS SERVER LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "PURCHASERS ASSIGN": {name: "PURCHASERS ASSIGN", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE FEDERAL TAX LIEN": {name: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RELINQUISHMENT OF WATER RIGHT": {name: "RELINQUISHMENT OF WATER RIGHT", doc_type: OTHER, grantors: other, grantees: other}
+  "REMOVAL OF LAND CLASS": {name: "REMOVAL OF LAND CLASS", doc_type: OTHER, grantors: other, grantees: other}
+  "REQUEST": {name: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION AND APPOINTMENT OF SUCCESSOR TRUSTEE": {name: "RESIGNATION AND APPOINTMENT OF SUCCESSOR TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "RESIGNATION AND APPOINTMENT": {name: "RESIGNATION AND APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION": {name: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICTIVE COVENANT MODIFICATION": {name: "RESTRICTIVE COVENANT MODIFICATION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "REV0CATION": {name: "REV0CATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RL - CERTIFIED COPY OF APPLICATION FOR INITIAL REGISTRATION": {name: "RL - CERTIFIED COPY OF APPLICATION FOR INITIAL REGISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RL-BOND": {name: "RL-BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "RL-OATH": {name: "RL-OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "SELLERS ASSIGNMENT": {name: "SELLERS ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SEWER WATER LIEN": {name: "SEWER WATER LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "SEWER WATER RELEASE OF LIEN": {name: "SEWER WATER RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SHORT PLAT": {name: "SHORT PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBSTITUTION": {name: "SUBSTITUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SURVEYS": {name: "SURVEYS", doc_type: OTHER, grantors: other, grantees: other}
+  "TITLE ELIMINATION REMOVAL": {name: "TITLE ELIMINATION REMOVAL", doc_type: OTHER, grantors: other, grantees: other}
+  "TITLE ELIMINATION": {name: "TITLE ELIMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRANSFER IN LOCATION": {name: "TRANSFER IN LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC AMENDMENT": {name: "UCC AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC ASSIGNMENT": {name: "UCC ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC CONTINUATION": {name: "UCC CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC PARTIAL RELEASE": {name: "UCC PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERMINATION": {name: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UNUSED AUDITOR'S FILE NUMBER": {name: "UNUSED AUDITOR'S FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WAGE ASSIGNMENT": {name: "WAGE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "WAGE LIEN RELEASE": {name: "WAGE LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "WAGE LIEN": {name: "WAGE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WATER RIGHT": {name: "WATER RIGHT", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL OF FEDERAL TAX LIEN": {name: "WITHDRAWAL OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+exclude_codes:
+  "BIRTH CERTIFICATE": "BIRTH CERTIFICATE"
+  "CERT OF DEATH": "CERT OF DEATH"
+  "MARRIAGE (KENNEWICK)": "MARRIAGE (KENNEWICK)"
+  "MARRIAGE APPLICATION": "MARRIAGE APPLICATION"
+  "MARRIAGE CERTIFICATE": "MARRIAGE CERTIFICATE"
+  "ON LINE MARRIAGE": "ON LINE MARRIAGE"

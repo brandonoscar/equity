@@ -1,0 +1,254 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8EA36B CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 6851C3",
+    "TESTOWNER 47ED92"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435726",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF UCC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 324F6C"
+   ],
+   "grantors": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435729",
+   "page": null,
+   "refs": [
+    "3416137"
+   ]
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 6A3694",
+    "TESTOWNER 991077",
+    "TESTOWNER 165F28"
+   ],
+   "grantors": [
+    "TESTOWNER 6A3694",
+    "TESTOWNER 991077",
+    "TESTOWNER 165F28",
+    "TESTOWNER 6FE389"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435730",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 555C6A"
+   ],
+   "grantors": [
+    "TESTOWNER 731338",
+    "TESTOWNER 3FDA6C",
+    "TESTOWNER E0DB63",
+    "TESTOWNER 10C4E2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435732",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ACKNOWLEDGEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CB12F6"
+   ],
+   "grantors": [
+    "TESTOWNER 8A1577"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435733",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SANITARY RESTRICTIONS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 309289",
+    "TESTOWNER 0308C1"
+   ],
+   "grantors": [
+    "TESTOWNER 6D4296"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435735",
+   "page": null,
+   "refs": [
+    "3028682"
+   ]
+  },
+  {
+   "book": null,
+   "code": "UCC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7DF90B"
+   ],
+   "grantors": [
+    "TESTOWNER 04C995",
+    "TESTOWNER 3585FF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435740",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F3A39E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER F3A39E LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435742",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DECLARATION OF HOMESTEAD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 5A4857",
+    "TESTOWNER DFE2B0"
+   ],
+   "grantors": [],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435745",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE & RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 428760 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER B27658"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435746",
+   "page": null,
+   "refs": [
+    "3363615"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 4E3D05 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435747",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE OF MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4FB0AC",
+    "TESTOWNER D493BF"
+   ],
+   "grantors": [
+    "TESTOWNER 1D8E05 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435748",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REVOCATION TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CFEBF0"
+   ],
+   "grantors": [
+    "TESTOWNER 55A600",
+    "TESTOWNER 743B94"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "3435756",
+   "page": null,
+   "refs": [
+    "3418195"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 33,
+ "total": 33,
+ "unit": "documents"
+}

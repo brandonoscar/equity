@@ -1,0 +1,316 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "PART REL",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 71336E",
+    "TESTOWNER E5DCD0",
+    "TESTOWNER 9101DB",
+    "TESTOWNER 463B99",
+    "TESTOWNER 60D004"
+   ],
+   "grantors": [
+    "TESTOWNER 71336E",
+    "TESTOWNER E5DCD0",
+    "TESTOWNER 9101DB",
+    "TESTOWNER 463B99",
+    "TESTOWNER 60D004"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724983",
+   "page": "982",
+   "related": [
+    "RBK 1894/458"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "AGMT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 85DAF6 LLC",
+    "TESTOWNER B22CED",
+    "TESTOWNER 57DCEE"
+   ],
+   "grantors": [
+    "TESTOWNER 85DAF6 LLC",
+    "TESTOWNER B22CED",
+    "TESTOWNER 57DCEE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724989",
+   "page": "1022",
+   "related": []
+  },
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "CAN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 1A1E4A"
+   ],
+   "grantors": [
+    "TESTOWNER 1A1E4A",
+    "TESTOWNER 906639"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724992",
+   "page": "1033",
+   "related": [
+    "RBK 1929/120"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1935",
+   "code": "ASGM",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D2C6B0",
+    "TESTOWNER 90DB1E INC",
+    "TESTOWNER 3CEDB5 CO",
+    "TESTOWNER C7CF59",
+    "TESTOWNER 0BD0FF INC",
+    "TESTOWNER E0C4AE LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 995B05",
+    "TESTOWNER 852C47",
+    "TESTOWNER 2B823F LLC",
+    "TESTOWNER A3FDB6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "725014",
+   "page": "77",
+   "related": [
+    "RBK 1042/227"
+   ]
+  },
+  {
+   "amount": "$320.00",
+   "book": "1935",
+   "code": "CM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AF206B LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 75D308",
+    "TESTOWNER 21EE12",
+    "TESTOWNER 946D60"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "725015",
+   "page": "79",
+   "related": []
+  },
+  {
+   "amount": null,
+   "book": "1935",
+   "code": "REQ",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E7B2E2 CO",
+    "TESTOWNER CCE89B",
+    "TESTOWNER 6CA068"
+   ],
+   "grantors": [
+    "TESTOWNER C295F3",
+    "TESTOWNER 00179E",
+    "TESTOWNER 5F673F"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "725008",
+   "page": "33",
+   "related": [
+    "RBK 1408/738"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1935",
+   "code": "PA",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AF10C9"
+   ],
+   "grantors": [
+    "TESTOWNER 53A9DC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "725009",
+   "page": "34",
+   "related": []
+  },
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "DT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C7CF59",
+    "TESTOWNER 0BD0FF INC"
+   ],
+   "grantors": [
+    "TESTOWNER 468403"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724987",
+   "page": "994",
+   "related": []
+  },
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "MEMO",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8430C7",
+    "TESTOWNER 1DA8E3 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 8430C7",
+    "TESTOWNER 1DA8E3 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724990",
+   "page": "1025",
+   "related": []
+  },
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 506694",
+    "TESTOWNER 4BF04E",
+    "TESTOWNER 7F05B7"
+   ],
+   "grantors": [
+    "TESTOWNER 7479FD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724986",
+   "page": "990",
+   "related": []
+  },
+  {
+   "amount": null,
+   "book": "1935",
+   "code": "REL DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 90C661"
+   ],
+   "grantors": [
+    "TESTOWNER 97AAA7",
+    "TESTOWNER 90C661"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "725010",
+   "page": "49",
+   "related": [
+    "RBK 1692/886"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1935",
+   "code": "SUB AGMT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 00179E",
+    "TESTOWNER 84FB82",
+    "TESTOWNER 5F673F",
+    "TESTOWNER C01924"
+   ],
+   "grantors": [
+    "TESTOWNER 00179E",
+    "TESTOWNER 84FB82",
+    "TESTOWNER 5F673F",
+    "TESTOWNER C01924"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "725007",
+   "page": "31",
+   "related": [
+    "RBK 1766/938"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "UCC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER B0906A"
+   ],
+   "grantors": [
+    "TESTOWNER E8A52A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724991",
+   "page": "1027",
+   "related": [
+    "RBK 1526/1037"
+   ]
+  },
+  {
+   "amount": null,
+   "book": "1934",
+   "code": "QCD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 19363C"
+   ],
+   "grantors": [
+    "TESTOWNER 19363C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "724996",
+   "page": "1037",
+   "related": []
+  }
+ ],
+ "pages": 2,
+ "partial": true,
+ "read": 207,
+ "total": 207,
+ "unit": "party rows"
+}

@@ -2,6 +2,7 @@
 
     uv run python -m equity.lead_export export --run NY [--min-amount 30000] [--county 36061]
         [--search commercial_judgments] [--registry ny.dos.corporations] [--out leads.csv]
+        [--index data/search_index.duckdb]
     uv run python -m equity.lead_export log add --claim <claim_uid> --channel phone \
         --note "left a message with the holder's counsel"
     uv run python -m equity.lead_export log list [--claim <claim_uid>]
@@ -20,6 +21,10 @@ and not released), largest first, with every column the run holds about it:
   assets         auto-matched parcels, their counties, and from debtor_summary the parcel
                  value and, where the run reads recorder sources, the gross equity estimate
   contacts       entries in the contact log for the claim, and the last one's date
+  context        only with --index <search index>: per matched parcel, its listings by kind,
+                 the deed chain's open holders with their tenancy, and the debtor's name in
+                 the state's rental registration name lists (CONTEXT_COLUMNS; a same-name
+                 match is a lead, never identity). Without --index the CSV is unchanged
 
 Filters: --min-amount, --county (a matched parcel in that county FIPS), --search (only
 claims a saved search's output lists, by claim_uid or judgment_uid; run equity.rules.searches
@@ -67,10 +72,20 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import big_creditors, buy_box, forensic, intake_docket, intake_liens, intake_screen
+from equity import (
+    big_creditors,
+    buy_box,
+    facts,
+    forensic,
+    intake_docket,
+    intake_liens,
+    intake_screen,
+    search_index,
+)
 from equity.matching import holders, liens_ahead
 from equity.matching.derived_facts import obligor_classes
 from equity.matching.resolve import DERIVED, LAKE, STATES, _view, kind_attributes
+from equity.search import show_parcel
 
 CONTACT_LOG = DERIVED / "contact_log.jsonl"
 TEMPLATE = Path(__file__).resolve().parents[2] / "config" / "intake_template.yaml"
@@ -231,10 +246,102 @@ def _query(
     return [d[0] for d in cur.description], cur.fetchall()
 
 
+# The columns `export --index` adds, after the run's own, and how each is read from the
+# search index (equity.facts.parcel_context_facts, as the fact sheet gives them per parcel).
+# Facts only: no label, no score. Each list cell is "; "-separated, every item led by its
+# parcel_uid; a parcel the index does not hold adds nothing.
+CONTEXT_COLUMNS: dict[str, str] = {
+    "parcel_listings": "per matched parcel and listing kind (rental registration, short-term "
+    "rental, building permit: equity.parcel_context), the listings on the parcel, how many name "
+    "a party with an owner of record's name key (a same-name lead, never identity), and the "
+    "first and last date as printed; a kind with 0 listings was searched (a source of it covers "
+    "the county) and none found; a kind absent was not searched",
+    "parcel_chain_open_holders": "per matched parcel, the holders the deed chain leaves open "
+    "(no later deed loaded: equity.chain_of_title), each as printed with its ref, the date its "
+    "deed opened it and the tenancy the grantee string prints, where it prints one",
+    "rental_name_list_matches": "how many names in the rental registration name lists "
+    "(config/parcel_context.yaml rental_name_lists) of the parcel's state carry a debtor's name "
+    "key (two or more words; from the claim's debtor parties in the index and its people's "
+    "names): a same-name lead, never identity, and never a parcel (the lists name owners, not "
+    "which parcel is let)",
+    "rental_name_list_same_address": "how many of those names have an address that is the "
+    "parcel's situs or an owner's mailing address (match same_name_key_and_address)",
+    "rental_name_list_refs": "each such name's ref and its basis: same_name_key_and_address or "
+    "same_name_key (name only)",
+}
+
+
+def _name_keys(con: duckdb.DuckDBPyConnection, source_id: str | None, party_ids: str | None,
+               names: str | None) -> list[str]:  # fmt: skip
+    """The debtor's name keys: of the claim's debtor parties as the index holds them (no name
+    flag), then of its people's names (the index's name_key macro); two or more words only."""
+    keys: list[str] = []
+    ids = [x for x in (party_ids or "").split("; ") if x]
+    if source_id and ids:
+        keys += [str(r[0]) for r in con.execute(
+            "SELECT DISTINCT name_key FROM names WHERE source_id = ? AND name_flag IS NULL "
+            "AND list_contains(?, party_id) ORDER BY 1", [source_id, ids]).fetchall()
+            if r[0]]  # fmt: skip
+    for n in [x for x in (names or "").split("; ") if x]:
+        row = con.execute("SELECT name_key(?)", [n]).fetchone()
+        if row and row[0]:
+            keys.append(str(row[0]))
+    return list(dict.fromkeys(k for k in keys if len(k.split()) >= 2))
+
+
+def context_cells(con: duckdb.DuckDBPyConnection, source_id: str | None,
+                  party_ids: str | None, names: str | None, parcels: str | None
+                  ) -> list[Any]:  # fmt: skip
+    """CONTEXT_COLUMNS for one export row, from a search index connection (search_index
+    .connect, read-only) and the row's source, debtor party ids, debtor names and parcels."""
+    keys = _name_keys(con, source_id, party_ids, names)
+    listings: list[str] = []
+    holders: list[str] = []
+    rentals: dict[str, dict[str, Any]] = {}
+    for uid in [x for x in (parcels or "").split("; ") if x]:
+        for i, rec in enumerate(show_parcel(con, uid)):
+            row = con.execute("SELECT state FROM sources WHERE source_id = ?",
+                              [rec["source_id"]]).fetchone()  # fmt: skip
+            ctx = facts.parcel_context_facts(con, uid, rec, keys, str(row[0]) if row else "")
+            # the listings are the parcel's: the same on each source's record
+            for kind, v in ctx["listings"].items() if i == 0 else ():
+                span = " to ".join(str(d) for d in dict.fromkeys(
+                    (v["first_dated_on"], v["last_dated_on"])) if d)  # fmt: skip
+                note = f"owner name key {v['owner_name_key_listings']}"
+                note += f", {span}" if span else ""
+                listings.append(f"{uid} {kind} {v['listings']} ({note})")
+            for h in ctx["chain_open_holders"]:
+                tenancy = f", tenancy {h['tenancy']}" if h["tenancy"] else ""
+                text = f"{uid} {h['raw_name']} ({h['ref']}, from {h['valid_from']}{tenancy})"
+                if text not in holders:
+                    holders.append(text)
+            for m in ctx["rental_name_list_matches"]:
+                if m["same_address"] or m["ref"] not in rentals:
+                    rentals[m["ref"]] = m
+    refs = [f"{ref} {r['match']}" for ref, r in sorted(rentals.items())]
+    same = sum(1 for r in rentals.values() if r["same_address"])
+    return ["; ".join(listings), "; ".join(holders), len(rentals), same, "; ".join(refs)]
+
+
+def _add_context(cols: list[str], data: list[tuple[Any, ...]], index: Path
+                 ) -> tuple[list[str], list[tuple[Any, ...]]]:  # fmt: skip
+    if not index.exists():
+        raise FileNotFoundError(f"no search index at {index}")
+    at = {c: cols.index(c) for c in ("source_id", "debtor_party_ids", "debtor_names", "parcels")}
+    con = search_index.connect(index, read_only=True)
+    try:
+        data = [(*r, *context_cells(con, *(r[at[c]] for c in at))) for r in data]
+    finally:
+        con.close()
+    return [*cols, *CONTEXT_COLUMNS], data
+
+
 def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None, search: str | None = None,
-           registry: list[str] | None = None, log: Path = CONTACT_LOG) -> int:  # fmt: skip
-    """Write the run's unpaid claims to `out` as CSV; returns the row count."""
+           registry: list[str] | None = None, log: Path = CONTACT_LOG,
+           index: Path | None = None) -> int:  # fmt: skip
+    """Write the run's unpaid claims to `out` as CSV; returns the row count. With `index` (a
+    search index), CONTEXT_COLUMNS follow the run's columns."""
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
     only = ""
@@ -249,6 +356,8 @@ def export(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
             raise ValueError(f"search {search} lists no claim_uid or judgment_uid")
         only = f"AND claim_uid IN (SELECT {key} FROM only_rows)"  # noqa: S608
     cols, data = _query(con, sql_summary, only, True, min_amount, county)
+    if index is not None:
+        cols, data = _add_context(cols, data, index)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.writer(f)
@@ -830,6 +939,8 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("--search", help="only claims this saved search's output lists")
     ex.add_argument("--registry", action="append", help="registry source for holder addresses")
     ex.add_argument("--out", type=Path, help="CSV path (default under data/derived/<run>/)")
+    ex.add_argument("--index", type=Path, help="search index for parcel context columns "
+                    "(data/search_index.duckdb); off by default")  # fmt: skip
     ex.add_argument("--derived", type=Path, default=DERIVED)
     ex.add_argument("--lake", type=Path, default=LAKE)
     it = sub.add_parser("intake", help="a run's claims in the buyer's intake template")
@@ -885,7 +996,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         n = export(args.run, out, derived=args.derived, lake=args.lake,
                    min_amount=args.min_amount, county=args.county, search=args.search,
-                   registry=args.registry)  # fmt: skip
+                   registry=args.registry, index=args.index)  # fmt: skip
     except (FileNotFoundError, ValueError) as e:
         print(e, file=sys.stderr)
         return 1

@@ -792,6 +792,19 @@ parcel is let. The fact sheet (version 6) also carries each parcel's listings by
 counts and dates above, no rows), its `parcel_facts`, and the deed chain's open holders with
 the tenancy the deed prints (`chain_open_holders`).
 
+The lead export (`uv run python -m equity.lead_export export --run <STATE> --index
+data/search_index.duckdb`) adds the same parcel context to each claim's auto-matched parcels,
+read from the search index (`equity.facts.parcel_context_facts`); without `--index` the CSV
+is unchanged. Its columns (`CONTEXT_COLUMNS` in `equity.lead_export`): `parcel_listings` (per
+parcel and kind, the listings, how many name an owner's name key, first and last date),
+`parcel_chain_open_holders` (each open holder as printed, ref, date and printed tenancy),
+`rental_name_list_matches` and `rental_name_list_same_address` (how many rental-list names
+carry a debtor's name key, of the claim's debtor parties in the index and its people's
+names, in the parcel's state; and how many of them at the situs or an owner's mailing
+address) and `rental_name_list_refs` (each name's ref with `same_name_key_and_address` or
+`same_name_key`). Facts only: a same-name match is a lead, never identity, and no column is a
+label or a score.
+
 Nearest parcels (`nearest`): from the parcel points the index keeps (supplement
 `parcel_points`: each current `parcel_geometry` row's lon, lat and `location_method`), for each
 point of the subject parcel the `k` other parcels (setting, 5; `--nearest K`) whose nearest
