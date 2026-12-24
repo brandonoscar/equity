@@ -120,6 +120,29 @@ def test_a_poll_reads_the_newest_issues(monkeypatch: pytest.MonkeyPatch) -> None
     assert [i["issue"] for i in wr.json.loads(fetched.content)["issues"]] == slugs[:4]
 
 
+@pytest.mark.parametrize(
+    ("lines", "code"),
+    [
+        ([(2, 243.0, "© 2023 Legal Journal of Wayne County"), LINES[1]], "issue_without_list"),
+        ([(2, 212.0, "© Copyright 2024 Pike County Legal Journal")], "issue_of_another_county"),
+    ],
+)
+def test_an_issue_without_the_list_is_logged(
+    lines: list[Line], code: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(wr.WayneRecordings, "_pdf", lambda self, issue: ("", b"%PDF"))
+    monkeypatch.setattr(wr, "rows_of", lambda pdf, split: lines)
+    adapter = _adapter()
+    content = canonical_json({"issues": [adapter.read_issue("Wayne-Vol.-14-No.-6")]})
+    rows = adapter.normalize(Fetched(SID, "https://x.test/", AT, 200, content, "a/json"))
+    assert [r.row["issue_code"] for r in rows if r.table == "data_issue"] == [code]
+
+
+def test_a_price_printed_twice_is_read_once() -> None:
+    lines = [(p, x, t.replace("$1.00", "$1.00 $1.00")) for p, x, t in LINES]
+    assert wr.read_recordings(lines, 200)["entries"][1]["amount"] == "1.00"
+
+
 def test_registered() -> None:
     assert by_source_id(SID) is wr.WayneRecordings
     assert _adapter().source_row()["kind"] == "recorder"

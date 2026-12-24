@@ -23,8 +23,10 @@ What the print does not say, and how it is read:
   - The kind of deed is not printed (a tax claim bureau's deed shows by its grantor).
   - Satisfactions are not printed: a mortgage in this source may have been paid.
 
-An entry whose sides do not read is counted ('row_unreadable'); an issue with more than one in
-twenty, or without a period near its own date, raises.
+Some issues have no list, are not posted, or are another county's journal put up by mistake: each
+is a data_issue (issue_without_list, issue_not_posted, issue_of_another_county). An entry whose
+sides do not read is counted ('row_unreadable'); an issue with more than one in twenty, or without
+a period near its own date, raises.
 """
 
 from __future__ import annotations
@@ -184,7 +186,9 @@ def names(items: Sequence[str]) -> list[str]:
 def read_entry(e: _Entry) -> dict[str, Any] | None:
     sides = ("Mortgagor", "Mortgagee") if e.kind == "MORTGAGE" else ("Grantor", "Grantee")
     out, into = (names(e.fields.get(s, ())) for s in sides)
-    money = _MONEY.fullmatch(" ".join(e.fields.get("Consideration", ())).strip())
+    price = " ".join(e.fields.get("Consideration", ())).split()
+    # Vol. 14 No. 16 prints a price twice, side by side.
+    money = _MONEY.fullmatch(" ".join(price[:1] if len(set(price)) == 1 else price))
     if not out or not into or money is None:
         return None
     printed = [re.sub(r"\s", "", x).replace("·", "-").strip("-.") for x in
@@ -205,6 +209,8 @@ def read_entry(e: _Entry) -> dict[str, Any] | None:
 def read_recordings(lines: Sequence[tuple[int, float, str]], split: float) -> dict[str, Any]:
     """The mortgages and deeds of one issue from its lines (PDF page, x of the first glyph, text),
     each line's left column before its right."""
+    if not any(_PERIOD.search(t) or t.startswith("Consideration:") for _, _, t in lines):
+        return {"entries": [], "unread": 0, "missing": "issue_without_list"}
     first, last, misprinted = recorded_period(lines)
     start = next(i for i, (_, _, t) in enumerate(lines) if _PERIOD.search(t))
     found: list[_Entry] = []
@@ -247,14 +253,22 @@ class WayneRecordings(JournalSite):
 
     def read_issue(self, issue: str) -> dict[str, Any]:
         cfg = self.config
+        none: dict[str, Any] = {"issue": issue, "entries": [], "unread": 0}
         try:
             _, pdf = self._pdf(issue)
         except NotPosted:
-            return {"issue": issue, "entries": [], "unread": 0, "not_posted": True}
+            return {**none, "missing": "issue_not_posted"}
+        lines = rows_of(pdf, cfg.column_split)
+        # Vol. 14 Nos. 36 to 41 are Pike County's journal, put up here by mistake.
+        rights = [t.upper() for _, _, t in lines if "©" in t and "JOURNAL" in t.upper()]
+        if rights and not any("WAYNE" in t for t in rights):
+            return {**none, "missing": "issue_of_another_county"}
         try:
-            body = read_recordings(rows_of(pdf, cfg.column_split), cfg.column_split)
+            body = read_recordings(lines, cfg.column_split)
         except ValueError as exc:
             raise ValueError(f"{self.source_id}: {issue}: {exc}") from exc
+        if "missing" in body:
+            return {"issue": issue, **body}
         total = len(body["entries"]) + body["unread"]
         if not total or body["unread"] > max(MAX_UNREAD * total, 2):
             raise ValueError(f"{self.source_id}: {issue}: {body['unread']} of {total} entries "
@@ -295,8 +309,8 @@ class WayneRecordings(JournalSite):
         done: set[str] = set()
         for issue in json.loads(fetched.content)["issues"]:
             title, fips = issue["issue"], self.config.fips
-            if issue.get("not_posted"):
-                yield from not_posted_rows(fetched, fips, title, "instrument")
+            if missing := issue.get("missing"):
+                yield from not_posted_rows(fetched, fips, title, "instrument", missing)
                 continue
             said = {"issue": title, "recorded": issue["recorded"], "rows": issue["unread"]}
             for code in (("row_unreadable",) if issue["unread"] else ()) + (
