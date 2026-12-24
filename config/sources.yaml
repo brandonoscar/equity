@@ -359,6 +359,10 @@ ms.copiah.recorder_index:
 ms.lowndes.recorder_index:
   min_interval_s: 3.0
 
+# Cott eSearch (cott_esearch.py), South Carolina. Built, not loaded (the owner's open question).
+sc.marlboro.recorder_index:
+  min_interval_s: 3.0
+
 # Helion Software Digital Research Room (src/equity/adapters/helion_drr.py; OR, NV): one
 # county per host; a day costs 3-4 requests to open the search plus one per 500 documents.
 

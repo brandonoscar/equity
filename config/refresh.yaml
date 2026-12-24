@@ -455,6 +455,7 @@ publisher_updates:
   fl.walton.recorder_index: null
   nj.hudson.recorder_index: null
   sc.pickens.recorder_index: null
+  sc.marlboro.recorder_index: null
   pa.dauphin.recorder_index: null
   ca.nevada.recorder_index: null
   wa.pend_oreille.recorder_index: null

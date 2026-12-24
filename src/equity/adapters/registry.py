@@ -30,6 +30,7 @@ from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.cogov_index import cogov_index_adapters
 from equity.adapters.compiled_idx import compiled_idx_adapters
 from equity.adapters.computer_arts import computer_arts_adapters
+from equity.adapters.cott_esearch import cott_esearch_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
 from equity.adapters.courtview_eservices import all_courtview_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
@@ -301,6 +302,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cds_public_inquiry_adapters(),  # Creative Data Solutions Public Inquiry clerks (FL)
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *cott_esearch_adapters(),  # Cott eSearch clerks (SC)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *eagleweb_adapters(),  # Tyler EagleWeb recorders, guest sessions (WA, CO, MT, NM, UT, WY, CA)
     *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)

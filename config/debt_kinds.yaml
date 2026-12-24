@@ -332,6 +332,7 @@ sources:
   fl.highlands.recorder_index: recorded_judgment_or_lien
   nj.hudson.recorder_index: recorded_judgment_or_lien
   sc.pickens.recorder_index: recorded_judgment_or_lien
+  sc.marlboro.recorder_index: recorded_judgment_or_lien   # Cott eSearch
   pa.dauphin.recorder_index: recorded_judgment_or_lien
   ca.nevada.recorder_index: recorded_judgment_or_lien
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
