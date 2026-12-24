@@ -2605,7 +2605,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
                       "nm.grant.parcels", "nm.sandoval.parcels",
                       "nm.otero.parcels",
-                      "nm.santa_fe.parcels"]},
+                      "nm.santa_fe.parcels", "nm.valencia.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
