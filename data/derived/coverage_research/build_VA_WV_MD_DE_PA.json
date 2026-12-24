@@ -1,0 +1,2912 @@
+[
+ {
+  "fips": "10001",
+  "state": "DE",
+  "county": "Kent County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Delaware CourtConnect disclaimer: 'Any commercial use of data obtained through the use of this site is strictly prohibited.'",
+  "link": "https://courtconnect.courts.delaware.gov/cc/cconnect/ck_public_qry_main.cp_main_idx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24001",
+  "state": "MD",
+  "county": "Allegany County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24001",
+  "state": "MD",
+  "county": "Allegany County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24003",
+  "state": "MD",
+  "county": "Anne Arundel County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24003",
+  "state": "MD",
+  "county": "Anne Arundel County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24005",
+  "state": "MD",
+  "county": "Baltimore County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24005",
+  "state": "MD",
+  "county": "Baltimore County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24009",
+  "state": "MD",
+  "county": "Calvert County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24009",
+  "state": "MD",
+  "county": "Calvert County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24011",
+  "state": "MD",
+  "county": "Caroline County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24011",
+  "state": "MD",
+  "county": "Caroline County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24013",
+  "state": "MD",
+  "county": "Carroll County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24013",
+  "state": "MD",
+  "county": "Carroll County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24015",
+  "state": "MD",
+  "county": "Cecil County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24015",
+  "state": "MD",
+  "county": "Cecil County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24017",
+  "state": "MD",
+  "county": "Charles County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24017",
+  "state": "MD",
+  "county": "Charles County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24019",
+  "state": "MD",
+  "county": "Dorchester County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24019",
+  "state": "MD",
+  "county": "Dorchester County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24021",
+  "state": "MD",
+  "county": "Frederick County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24021",
+  "state": "MD",
+  "county": "Frederick County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24023",
+  "state": "MD",
+  "county": "Garrett County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24023",
+  "state": "MD",
+  "county": "Garrett County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24025",
+  "state": "MD",
+  "county": "Harford County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24025",
+  "state": "MD",
+  "county": "Harford County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24027",
+  "state": "MD",
+  "county": "Howard County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24027",
+  "state": "MD",
+  "county": "Howard County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24029",
+  "state": "MD",
+  "county": "Kent County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24029",
+  "state": "MD",
+  "county": "Kent County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24031",
+  "state": "MD",
+  "county": "Montgomery County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24031",
+  "state": "MD",
+  "county": "Montgomery County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24033",
+  "state": "MD",
+  "county": "Prince George's County",
+  "record_type": "deeds",
+  "status": "built",
+  "why": "md.prince_georges.last_sale built and loading (commit 5975ae92).",
+  "link": "https://data.princegeorgescountymd.gov/d/qzrv-2tnv",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24033",
+  "state": "MD",
+  "county": "Prince George's County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24035",
+  "state": "MD",
+  "county": "Queen Anne's County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24035",
+  "state": "MD",
+  "county": "Queen Anne's County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24037",
+  "state": "MD",
+  "county": "St. Mary's County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24037",
+  "state": "MD",
+  "county": "St. Mary's County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24039",
+  "state": "MD",
+  "county": "Somerset County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24039",
+  "state": "MD",
+  "county": "Somerset County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24041",
+  "state": "MD",
+  "county": "Talbot County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24041",
+  "state": "MD",
+  "county": "Talbot County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24043",
+  "state": "MD",
+  "county": "Washington County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24043",
+  "state": "MD",
+  "county": "Washington County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24045",
+  "state": "MD",
+  "county": "Wicomico County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24045",
+  "state": "MD",
+  "county": "Wicomico County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24047",
+  "state": "MD",
+  "county": "Worcester County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "Statewide SDAT transfers already on main and in the lake (md.sdat.transfers_1..3); the page label is stale.",
+  "link": "https://opendata.maryland.gov/d/ed4q-f8tm",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24047",
+  "state": "MD",
+  "county": "Worcester County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24510",
+  "state": "MD",
+  "county": "Baltimore city",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "md.baltimore_city.last_sale already on main; the page label is stale.",
+  "link": "https://baltegis.baltimorecity.gov/mapping/rest/services/CityView/RealProperty_OB/FeatureServer/0",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "24510",
+  "state": "MD",
+  "county": "Baltimore city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Maryland Judiciary Case Search answers 403 to this client, robots.txt included (blocked).",
+  "link": "https://casesearch.courts.state.md.us/casesearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42005",
+  "state": "PA",
+  "county": "Armstrong County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42005",
+  "state": "PA",
+  "county": "Armstrong County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42011",
+  "state": "PA",
+  "county": "Berks County",
+  "record_type": "judgments",
+  "status": "not_confirmed",
+  "why": "Host did not connect from here on 2026-12-24 (DNS/connection error).",
+  "link": "https://prothy.countyofberks.com/cms/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42013",
+  "state": "PA",
+  "county": "Blair County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42013",
+  "state": "PA",
+  "county": "Blair County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42015",
+  "state": "PA",
+  "county": "Bradford County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42015",
+  "state": "PA",
+  "county": "Bradford County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42017",
+  "state": "PA",
+  "county": "Bucks County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42017",
+  "state": "PA",
+  "county": "Bucks County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42017",
+  "state": "PA",
+  "county": "Bucks County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Bucks PSI redirects to a login page; robots.txt 'Disallow: /'.",
+  "link": "https://propublic.buckscountyonline.org/PSI/v/search/case",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42023",
+  "state": "PA",
+  "county": "Cameron County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42023",
+  "state": "PA",
+  "county": "Cameron County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42025",
+  "state": "PA",
+  "county": "Carbon County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42025",
+  "state": "PA",
+  "county": "Carbon County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42033",
+  "state": "PA",
+  "county": "Clearfield County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42033",
+  "state": "PA",
+  "county": "Clearfield County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42033",
+  "state": "PA",
+  "county": "Clearfield County",
+  "record_type": "judgments",
+  "status": "not_confirmed",
+  "why": "Host answered 503 (robots.txt too) on 2026-12-24; recheck later.",
+  "link": "https://clearfieldco.org/Civil.CaseSearch/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42037",
+  "state": "PA",
+  "county": "Columbia County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42037",
+  "state": "PA",
+  "county": "Columbia County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42039",
+  "state": "PA",
+  "county": "Crawford County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42039",
+  "state": "PA",
+  "county": "Crawford County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42039",
+  "state": "PA",
+  "county": "Crawford County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Crawford CivilCourt.Portal robots.txt 'Disallow: /'.",
+  "link": "https://www2.crawfordcountypa.net/civilcourtpublic/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42041",
+  "state": "PA",
+  "county": "Cumberland County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42041",
+  "state": "PA",
+  "county": "Cumberland County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42045",
+  "state": "PA",
+  "county": "Delaware County",
+  "record_type": "judgments",
+  "status": "not_buildable_now",
+  "why": "Delaware County PA Public Access: JS app with a 'Continue as Public User' button; its API host answers 500 for robots.txt (treated as disallow under RFC 9309). Recheck later.",
+  "link": "https://delcopublicaccess.co.delaware.pa.us/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42047",
+  "state": "PA",
+  "county": "Elk County",
+  "record_type": "judgments",
+  "status": "not_confirmed",
+  "why": "Host answered 503 (robots.txt too) on 2026-12-24; recheck later.",
+  "link": "http://prothonotary.countyofelkpa.com/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42055",
+  "state": "PA",
+  "county": "Franklin County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42055",
+  "state": "PA",
+  "county": "Franklin County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42067",
+  "state": "PA",
+  "county": "Juniata County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42067",
+  "state": "PA",
+  "county": "Juniata County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42075",
+  "state": "PA",
+  "county": "Lebanon County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42075",
+  "state": "PA",
+  "county": "Lebanon County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42077",
+  "state": "PA",
+  "county": "Lehigh County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42077",
+  "state": "PA",
+  "county": "Lehigh County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42079",
+  "state": "PA",
+  "county": "Luzerne County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42079",
+  "state": "PA",
+  "county": "Luzerne County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42083",
+  "state": "PA",
+  "county": "McKean County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42083",
+  "state": "PA",
+  "county": "McKean County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42089",
+  "state": "PA",
+  "county": "Monroe County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42089",
+  "state": "PA",
+  "county": "Monroe County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42089",
+  "state": "PA",
+  "county": "Monroe County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Monroe C-Track page shows login, register and subscription text; no free public search found.",
+  "link": "https://monroecountypa.gov/departments/prothonotary/resources/c-track",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42095",
+  "state": "PA",
+  "county": "Northampton County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42095",
+  "state": "PA",
+  "county": "Northampton County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42097",
+  "state": "PA",
+  "county": "Northumberland County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42097",
+  "state": "PA",
+  "county": "Northumberland County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42099",
+  "state": "PA",
+  "county": "Perry County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42099",
+  "state": "PA",
+  "county": "Perry County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42099",
+  "state": "PA",
+  "county": "Perry County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Perry 'civil judgments' is one Google Drive file with the current list only (no history); not a loadable source.",
+  "link": "https://perryco.org/departments/clerk-of-courts/civil-judgements/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42101",
+  "state": "PA",
+  "county": "Philadelphia County",
+  "record_type": "deeds",
+  "status": "already_built",
+  "why": "pa.philadelphia.rtt already built (in the lake); the page label is stale.",
+  "link": "https://opendataphilly.org/datasets/real-estate-transfers/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42101",
+  "state": "PA",
+  "county": "Philadelphia County",
+  "record_type": "mortgages",
+  "status": "already_built",
+  "why": "pa.philadelphia.rtt already built (in the lake); the page label is stale.",
+  "link": "https://opendataphilly.org/datasets/real-estate-transfers/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42101",
+  "state": "PA",
+  "county": "Philadelphia County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Philadelphia FJD civil docket: login, a $5 convenience fee at checkout, and a CAPTCHA on the page.",
+  "link": "https://fjdefile.phila.gov/efsfjd/zk_fjd_public_qry_00.zp_disclaimer",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42105",
+  "state": "PA",
+  "county": "Potter County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42105",
+  "state": "PA",
+  "county": "Potter County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42107",
+  "state": "PA",
+  "county": "Schuylkill County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Old inquiry URL now redirects to schuylkillcountypa.gov, whose robots.txt is 'Disallow: /'.",
+  "link": "http://www.co.schuylkill.pa.us/info/Civil/Inquiry/Search.csp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42109",
+  "state": "PA",
+  "county": "Snyder County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42109",
+  "state": "PA",
+  "county": "Snyder County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42111",
+  "state": "PA",
+  "county": "Somerset County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42111",
+  "state": "PA",
+  "county": "Somerset County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42113",
+  "state": "PA",
+  "county": "Sullivan County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42113",
+  "state": "PA",
+  "county": "Sullivan County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42115",
+  "state": "PA",
+  "county": "Susquehanna County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42115",
+  "state": "PA",
+  "county": "Susquehanna County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42117",
+  "state": "PA",
+  "county": "Tioga County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42117",
+  "state": "PA",
+  "county": "Tioga County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42123",
+  "state": "PA",
+  "county": "Warren County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42123",
+  "state": "PA",
+  "county": "Warren County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42125",
+  "state": "PA",
+  "county": "Washington County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42125",
+  "state": "PA",
+  "county": "Washington County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42127",
+  "state": "PA",
+  "county": "Wayne County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42127",
+  "state": "PA",
+  "county": "Wayne County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42129",
+  "state": "PA",
+  "county": "Westmoreland County",
+  "record_type": "judgments",
+  "status": "not_confirmed",
+  "why": "Host did not connect from here on 2026-12-24 (DNS/connection error).",
+  "link": "https://prothonotary.co.westmoreland.pa.us/ijems/#/main",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42133",
+  "state": "PA",
+  "county": "York County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "42133",
+  "state": "PA",
+  "county": "York County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Landex WebStore robots.txt: 'User-agent: * Disallow: /'; also a paid, registered store.",
+  "link": "https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51001",
+  "state": "VA",
+  "county": "Accomack County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51003",
+  "state": "VA",
+  "county": "Albemarle County",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.albemarlelandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51003",
+  "state": "VA",
+  "county": "Albemarle County",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.albemarlelandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51003",
+  "state": "VA",
+  "county": "Albemarle County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51005",
+  "state": "VA",
+  "county": "Alleghany County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51007",
+  "state": "VA",
+  "county": "Amelia County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51009",
+  "state": "VA",
+  "county": "Amherst County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51011",
+  "state": "VA",
+  "county": "Appomattox County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51015",
+  "state": "VA",
+  "county": "Augusta County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51017",
+  "state": "VA",
+  "county": "Bath County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51019",
+  "state": "VA",
+  "county": "Bedford County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51021",
+  "state": "VA",
+  "county": "Bland County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51023",
+  "state": "VA",
+  "county": "Botetourt County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51025",
+  "state": "VA",
+  "county": "Brunswick County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51027",
+  "state": "VA",
+  "county": "Buchanan County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51031",
+  "state": "VA",
+  "county": "Campbell County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51033",
+  "state": "VA",
+  "county": "Caroline County",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.carolinevacocc.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51033",
+  "state": "VA",
+  "county": "Caroline County",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.carolinevacocc.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51035",
+  "state": "VA",
+  "county": "Carroll County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51036",
+  "state": "VA",
+  "county": "Charles City County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51037",
+  "state": "VA",
+  "county": "Charlotte County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51041",
+  "state": "VA",
+  "county": "Chesterfield County",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.ccclandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51041",
+  "state": "VA",
+  "county": "Chesterfield County",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.ccclandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51041",
+  "state": "VA",
+  "county": "Chesterfield County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51045",
+  "state": "VA",
+  "county": "Craig County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51047",
+  "state": "VA",
+  "county": "Culpeper County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51049",
+  "state": "VA",
+  "county": "Cumberland County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51051",
+  "state": "VA",
+  "county": "Dickenson County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51053",
+  "state": "VA",
+  "county": "Dinwiddie County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.dinwiddieva.us/739/Online-Access-to-Land-Records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51053",
+  "state": "VA",
+  "county": "Dinwiddie County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.dinwiddieva.us/739/Online-Access-to-Land-Records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51053",
+  "state": "VA",
+  "county": "Dinwiddie County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.dinwiddieva.us/739/Online-Access-to-Land-Records",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51057",
+  "state": "VA",
+  "county": "Essex County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51061",
+  "state": "VA",
+  "county": "Fauquier County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51063",
+  "state": "VA",
+  "county": "Floyd County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51065",
+  "state": "VA",
+  "county": "Fluvanna County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51067",
+  "state": "VA",
+  "county": "Franklin County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51069",
+  "state": "VA",
+  "county": "Frederick County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51071",
+  "state": "VA",
+  "county": "Giles County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51075",
+  "state": "VA",
+  "county": "Goochland County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51077",
+  "state": "VA",
+  "county": "Grayson County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51079",
+  "state": "VA",
+  "county": "Greene County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51081",
+  "state": "VA",
+  "county": "Greensville County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51083",
+  "state": "VA",
+  "county": "Halifax County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51087",
+  "state": "VA",
+  "county": "Henrico County",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.henricovalandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51087",
+  "state": "VA",
+  "county": "Henrico County",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.henricovalandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51087",
+  "state": "VA",
+  "county": "Henrico County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51089",
+  "state": "VA",
+  "county": "Henry County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51091",
+  "state": "VA",
+  "county": "Highland County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51093",
+  "state": "VA",
+  "county": "Isle of Wight County",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.isleofwightcocc.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51093",
+  "state": "VA",
+  "county": "Isle of Wight County",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.isleofwightcocc.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51093",
+  "state": "VA",
+  "county": "Isle of Wight County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51095",
+  "state": "VA",
+  "county": "James City County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51097",
+  "state": "VA",
+  "county": "King and Queen County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51099",
+  "state": "VA",
+  "county": "King George County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "robots.txt disallows everything except Opening.asp and Welcome.asp; search needs a subscriber login.",
+  "link": "https://kinggeorgelandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51099",
+  "state": "VA",
+  "county": "King George County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "robots.txt disallows everything except Opening.asp and Welcome.asp; search needs a subscriber login.",
+  "link": "https://kinggeorgelandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51099",
+  "state": "VA",
+  "county": "King George County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51101",
+  "state": "VA",
+  "county": "King William County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51103",
+  "state": "VA",
+  "county": "Lancaster County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51105",
+  "state": "VA",
+  "county": "Lee County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51109",
+  "state": "VA",
+  "county": "Louisa County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51111",
+  "state": "VA",
+  "county": "Lunenburg County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51115",
+  "state": "VA",
+  "county": "Mathews County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51117",
+  "state": "VA",
+  "county": "Mecklenburg County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51121",
+  "state": "VA",
+  "county": "Montgomery County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51125",
+  "state": "VA",
+  "county": "Nelson County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51127",
+  "state": "VA",
+  "county": "New Kent County",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.newkentvacocc.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51127",
+  "state": "VA",
+  "county": "New Kent County",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.newkentvacocc.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51127",
+  "state": "VA",
+  "county": "New Kent County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51133",
+  "state": "VA",
+  "county": "Northumberland County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51135",
+  "state": "VA",
+  "county": "Nottoway County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51137",
+  "state": "VA",
+  "county": "Orange County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51139",
+  "state": "VA",
+  "county": "Page County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51141",
+  "state": "VA",
+  "county": "Patrick County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51143",
+  "state": "VA",
+  "county": "Pittsylvania County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51147",
+  "state": "VA",
+  "county": "Prince Edward County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51149",
+  "state": "VA",
+  "county": "Prince George County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51155",
+  "state": "VA",
+  "county": "Pulaski County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51157",
+  "state": "VA",
+  "county": "Rappahannock County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.rappahannockcountyva.gov/government/departments/clerk_of_the_circuit_court.php",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51157",
+  "state": "VA",
+  "county": "Rappahannock County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.rappahannockcountyva.gov/government/departments/clerk_of_the_circuit_court.php",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51157",
+  "state": "VA",
+  "county": "Rappahannock County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51159",
+  "state": "VA",
+  "county": "Richmond County",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "http://richmondcountylandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51159",
+  "state": "VA",
+  "county": "Richmond County",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "http://richmondcountylandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51159",
+  "state": "VA",
+  "county": "Richmond County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51163",
+  "state": "VA",
+  "county": "Rockbridge County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51169",
+  "state": "VA",
+  "county": "Scott County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51171",
+  "state": "VA",
+  "county": "Shenandoah County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51175",
+  "state": "VA",
+  "county": "Southampton County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51177",
+  "state": "VA",
+  "county": "Spotsylvania County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51179",
+  "state": "VA",
+  "county": "Stafford County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51181",
+  "state": "VA",
+  "county": "Surry County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51185",
+  "state": "VA",
+  "county": "Tazewell County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51187",
+  "state": "VA",
+  "county": "Warren County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51191",
+  "state": "VA",
+  "county": "Washington County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51193",
+  "state": "VA",
+  "county": "Westmoreland County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51195",
+  "state": "VA",
+  "county": "Wise County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51197",
+  "state": "VA",
+  "county": "Wythe County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51199",
+  "state": "VA",
+  "county": "York County",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.ypcircuitcourt.com/index-of-recorded-documents/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51199",
+  "state": "VA",
+  "county": "York County",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.ypcircuitcourt.com/index-of-recorded-documents/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51199",
+  "state": "VA",
+  "county": "York County",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51510",
+  "state": "VA",
+  "county": "Alexandria city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51530",
+  "state": "VA",
+  "county": "Buena Vista city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51540",
+  "state": "VA",
+  "county": "Charlottesville city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51550",
+  "state": "VA",
+  "county": "Chesapeake city",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.chesapeakeccland.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51550",
+  "state": "VA",
+  "county": "Chesapeake city",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.chesapeakeccland.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51550",
+  "state": "VA",
+  "county": "Chesapeake city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51570",
+  "state": "VA",
+  "county": "Colonial Heights city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51580",
+  "state": "VA",
+  "county": "Covington city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51590",
+  "state": "VA",
+  "county": "Danville city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51595",
+  "state": "VA",
+  "county": "Emporia city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51600",
+  "state": "VA",
+  "county": "Fairfax city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51610",
+  "state": "VA",
+  "county": "Falls Church city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51620",
+  "state": "VA",
+  "county": "Franklin city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51630",
+  "state": "VA",
+  "county": "Fredericksburg city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51640",
+  "state": "VA",
+  "county": "Galax city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51650",
+  "state": "VA",
+  "county": "Hampton city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51670",
+  "state": "VA",
+  "county": "Hopewell city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51678",
+  "state": "VA",
+  "county": "Lexington city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51680",
+  "state": "VA",
+  "county": "Lynchburg city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51683",
+  "state": "VA",
+  "county": "Manassas city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51685",
+  "state": "VA",
+  "county": "Manassas Park city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51690",
+  "state": "VA",
+  "county": "Martinsville city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51700",
+  "state": "VA",
+  "county": "Newport News city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51720",
+  "state": "VA",
+  "county": "Norton city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51730",
+  "state": "VA",
+  "county": "Petersburg city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51735",
+  "state": "VA",
+  "county": "Poquoson city",
+  "record_type": "deeds",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.ypcircuitcourt.com/index-of-recorded-documents/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51735",
+  "state": "VA",
+  "county": "Poquoson city",
+  "record_type": "mortgages",
+  "status": "not_buildable",
+  "why": "Virginia SRA free index (risweb.vacourts.gov): OES terms say the databases 'are not intended to be a source for bulk downloads'.",
+  "link": "https://www.ypcircuitcourt.com/index-of-recorded-documents/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51735",
+  "state": "VA",
+  "county": "Poquoson city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51740",
+  "state": "VA",
+  "county": "Portsmouth city",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.portsmouthva.gov/secure-remote-access",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51740",
+  "state": "VA",
+  "county": "Portsmouth city",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.portsmouthva.gov/secure-remote-access",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51740",
+  "state": "VA",
+  "county": "Portsmouth city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51770",
+  "state": "VA",
+  "county": "Roanoke city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51775",
+  "state": "VA",
+  "county": "Salem city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51790",
+  "state": "VA",
+  "county": "Staunton city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51810",
+  "state": "VA",
+  "county": "Virginia Beach city",
+  "record_type": "deeds",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.vblandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51810",
+  "state": "VA",
+  "county": "Virginia Beach city",
+  "record_type": "mortgages",
+  "status": "waiting_on_owner",
+  "why": "Logan Systems: a Blazor Server (SignalR WebSocket) app, no plain-HTTP search; waiting on Brandon's call on a Blazor client.",
+  "link": "https://www.vblandrecords.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51810",
+  "state": "VA",
+  "county": "Virginia Beach city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51820",
+  "state": "VA",
+  "county": "Waynesboro city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51830",
+  "state": "VA",
+  "county": "Williamsburg city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "51840",
+  "state": "VA",
+  "county": "Winchester city",
+  "record_type": "judgments",
+  "status": "not_buildable",
+  "why": "Virginia GDC case search: each session needs a typed verification code (CAPTCHA) after accepting terms; robots.txt redirects to an 'unauthorized' page.",
+  "link": "https://eapps.courts.state.va.us/gdcourts/",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54001",
+  "state": "WV",
+  "county": "Barbour County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.117.241/WEBInquiry/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54001",
+  "state": "WV",
+  "county": "Barbour County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.117.241/WEBInquiry/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54001",
+  "state": "WV",
+  "county": "Barbour County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.117.241/WEBInquiry/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54013",
+  "state": "WV",
+  "county": "Calhoun County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.205.140/IDXSearch/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54013",
+  "state": "WV",
+  "county": "Calhoun County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.205.140/IDXSearch/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54013",
+  "state": "WV",
+  "county": "Calhoun County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.205.140/IDXSearch/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54033",
+  "state": "WV",
+  "county": "Harrison County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://lookup.harrisoncountywv.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54033",
+  "state": "WV",
+  "county": "Harrison County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://lookup.harrisoncountywv.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54033",
+  "state": "WV",
+  "county": "Harrison County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://lookup.harrisoncountywv.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54047",
+  "state": "WV",
+  "county": "McDowell County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.206.46/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54047",
+  "state": "WV",
+  "county": "McDowell County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.206.46/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54047",
+  "state": "WV",
+  "county": "McDowell County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.206.46/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54061",
+  "state": "WV",
+  "county": "Monongalia County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://searchrecords.monongaliacountyclerk.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54061",
+  "state": "WV",
+  "county": "Monongalia County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://searchrecords.monongaliacountyclerk.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54061",
+  "state": "WV",
+  "county": "Monongalia County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://searchrecords.monongaliacountyclerk.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54063",
+  "state": "WV",
+  "county": "Monroe County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://monroewv.compiled-technologies.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54063",
+  "state": "WV",
+  "county": "Monroe County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "https://monroewv.compiled-technologies.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54063",
+  "state": "WV",
+  "county": "Monroe County",
+  "record_type": "judgments",
+  "status": "not_confirmed",
+  "why": "Not checked.",
+  "link": "https://monroewv.compiled-technologies.com/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54065",
+  "state": "WV",
+  "county": "Morgan County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.118.67/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54065",
+  "state": "WV",
+  "county": "Morgan County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.118.67/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54065",
+  "state": "WV",
+  "county": "Morgan County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.118.67/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54097",
+  "state": "WV",
+  "county": "Upshur County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://inquiry.upshurcounty.org/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54097",
+  "state": "WV",
+  "county": "Upshur County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://inquiry.upshurcounty.org/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54097",
+  "state": "WV",
+  "county": "Upshur County",
+  "record_type": "judgments",
+  "status": "not_confirmed",
+  "why": "Not checked.",
+  "link": "http://inquiry.upshurcounty.org/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54103",
+  "state": "WV",
+  "county": "Wetzel County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://www.wetzelcountywv.us/WEBInquiry/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54103",
+  "state": "WV",
+  "county": "Wetzel County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://www.wetzelcountywv.us/WEBInquiry/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54103",
+  "state": "WV",
+  "county": "Wetzel County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://www.wetzelcountywv.us/WEBInquiry/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54109",
+  "state": "WV",
+  "county": "Wyoming County",
+  "record_type": "deeds",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.205.79/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54109",
+  "state": "WV",
+  "county": "Wyoming County",
+  "record_type": "mortgages",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.205.79/Default.aspx",
+  "checked": "2026-12-24"
+ },
+ {
+  "fips": "54109",
+  "state": "WV",
+  "county": "Wyoming County",
+  "record_type": "judgments",
+  "status": "skipped_by_owner",
+  "why": "Compiled Technologies IDX: on the owner's do-not-touch list.",
+  "link": "http://129.71.205.79/Default.aspx",
+  "checked": "2026-12-24"
+ }
+]
