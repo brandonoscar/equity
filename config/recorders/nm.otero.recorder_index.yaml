@@ -18,6 +18,9 @@
 #  - exclude_codes: vital, family, guardianship, medical, name-change and military records are
 #    dropped before anything is stored, and their pages are never opened.
 platform: clerktrack
+# PARTIAL, not in storage yet: the first load works backwards by recording day and was paused on
+# 2026-12-24 after 3,369 of 3,651 days (106,473 instruments recorded 2017-09-19 to 2026-12-09).
+# 2016-12-11 to 2017-09-18 (282 days) is still to be read; the same build command goes on from there.
 source_id: nm.otero.recorder_index
 name: "Otero County NM Clerk recordings index (ClerkTrack)"
 state: NM
