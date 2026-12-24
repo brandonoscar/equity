@@ -651,6 +651,7 @@ sources:
   va.page.delinquent_taxes: tax_delinquency
   va.prince_edward.delinquent_taxes: tax_delinquency
   va.surry.delinquent_taxes: tax_delinquency
+  va.wythe.delinquent_personal_property: tax_delinquency
   va.sussex.delinquent_taxes: tax_delinquency
   wv.bluefield.tax_delinquent: tax_delinquency
   # government sale lists: tax-sale, forfeiture and sheriff-sale parcels (2026-11-25)

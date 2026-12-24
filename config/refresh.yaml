@@ -322,7 +322,8 @@ rules:
             ri.east_providence.tax_sale, ri.pawtucket.tax_sale, co.pueblo.tax_lien_sale,
             sd.meade.delinquent_taxes, ca.el_dorado.tax_sale,
             de.kent.sheriff_sale_results, va.northampton.unpaid_bills,
-            ms.jackson.tax_sale, tx.real.delinquent_taxes, al.coosa.tax_lien_list]
+            ms.jackson.tax_sale, tx.real.delinquent_taxes, al.coosa.tax_lien_list,
+            va.wythe.delinquent_personal_property]
     every_hours: 720
     mode: listing
     listing_table: instrument
