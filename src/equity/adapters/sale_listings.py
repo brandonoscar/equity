@@ -1047,6 +1047,7 @@ CS_TAG = re.compile(r"<[^>]+>")
 CS_COLUMNS = {"case_no", "case_participants", "property_address", "judgment", "status"}
 CS_CITY = re.compile(r"^(?P<city>.*?),?\s+PA(?:\s+(?P<zip>[0-9][0-9A-Z-]*))?$")
 CS_UPI = re.compile(r"^(?:UPI|OPA/BRT)\s*#?\s*:?\s*(.*)$", re.I)
+CS_ZERO = re.compile(r"\$?\s*0*(?:\.0*)?")
 # Greene County prints the result in the status: 'THIRD PARTY $40,000'.
 CS_SOLD = re.compile(r"\bTHIRD PARTY\s+\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)", re.I)
 # The court docket in the case cell: 'CV 2021-10234', '2026-20814', '21-10234'. Anything else
@@ -1114,6 +1115,7 @@ def countysuite_sales(content: bytes) -> list[dict[str, Any]]:
             continue
         c = {n: _cs_lines(cell) for n, (_, cell) in zip(names, cells, strict=True)}
         case, who, status = c["case_no"], c["case_participants"], c["status"]
+        owed = " ".join(c["judgment"]).strip()
         if not case:
             continue
         at = next((i for i, x in enumerate(who) if x.lower() in ("vs.", "vs", "v.")), None)
@@ -1126,7 +1128,8 @@ def countysuite_sales(content: bytes) -> list[dict[str, Any]]:
             "defendant": " ".join(who[at + 1:]) or None if at is not None else None,
             "attorney": next(iter(c.get("attorney", [])), None),
             **_cs_property(c["property_address"]),
-            "judgment": " ".join(c["judgment"]) or None,
+            # Greene County prints $0.00 on every sale: no amount given, not a judgment of zero.
+            "judgment": None if CS_ZERO.fullmatch(owed) else owed,
             "status": status[0] if status else None,
             "status_date": first_date(" ".join(status[1:])),
             "sold_for": sold[1] if (sold := CS_SOLD.search(" ".join(status))) else None,

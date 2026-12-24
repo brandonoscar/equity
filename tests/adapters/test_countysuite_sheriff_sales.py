@@ -132,6 +132,7 @@ def test_greene_prints_the_price_of_a_sale_to_a_third_party() -> None:
                  _row("ED-22-2016", ACME, where, "$0.00", "Stayed<br/>(1/5/2017)"))  # fmt: skip
     sold, stayed = countysuite_sales(page)
     assert (sold["sold_for"], stayed["sold_for"]) == ("40,000", None)
+    assert (sold["judgment"], stayed["judgment"]) == (None, None)  # $0.00: none given
     assert (sold["parcels"], sold["municipality"]) == ("06-11-203", None)
     home = "https://www.greenecountypa.gov/salelisting/"
     dates = ('<select id="SaleId" name="SaleId"><option value="9">Friday, January 6, 2017</option>'
