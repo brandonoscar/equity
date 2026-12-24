@@ -1,0 +1,41 @@
+{
+ "layer": "https://lacledegis.integritygis.com/Geocortex/Essentials/REST/sites/Laclede_County_MO/map/mapservices/0/rest/services/x/MapServer/8",
+ "rows": [
+  {
+   "OBJECTID": 8,
+   "PARCEL_NUMBER": "015022000000002000",
+   "date_acquire": 1709510400000,
+   "deed_bkpg": "2025-0702",
+   "deed_docty": "WD"
+  },
+  {
+   "OBJECTID": 10,
+   "PARCEL_NUMBER": "016013000000002000",
+   "date_acquire": 1132531200000,
+   "deed_bkpg": "235-8429",
+   "deed_docty": ""
+  },
+  {
+   "OBJECTID": 11,
+   "PARCEL_NUMBER": "016013000000003000",
+   "date_acquire": 1158624000000,
+   "deed_bkpg": "239-4955",
+   "deed_docty": ""
+  },
+  {
+   "OBJECTID": 12,
+   "PARCEL_NUMBER": "016013000000004000",
+   "date_acquire": 1765756800000,
+   "deed_bkpg": "2026-0196",
+   "deed_docty": "WD"
+  },
+  {
+   "OBJECTID": 13,
+   "PARCEL_NUMBER": "016013000000004001",
+   "date_acquire": 1683158400000,
+   "deed_bkpg": "2023-1838",
+   "deed_docty": "WD"
+  }
+ ],
+ "where": "(PARCEL_NUMBER IS NOT NULL AND date_acquire >= DATE '1901-01-01' AND date_acquire <= CURRENT_TIMESTAMP)"
+}

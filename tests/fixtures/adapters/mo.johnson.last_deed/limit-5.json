@@ -1,0 +1,36 @@
+{
+ "layer": "https://johnsongis.integritygis.com/Geocortex/Essentials/REST/sites/Johnson_County_MO/map/mapservices/2/rest/services/x/MapServer/8",
+ "rows": [
+  {
+   "OBJECTID": 9,
+   "PID": "01703500000000300",
+   "date_acquire": 1538352000000,
+   "deed_bkpg": "3689-12"
+  },
+  {
+   "OBJECTID": 10,
+   "PID": "01703600000000300",
+   "date_acquire": 1538352000000,
+   "deed_bkpg": "3689-9"
+  },
+  {
+   "OBJECTID": 11,
+   "PID": "01703600000000400",
+   "date_acquire": 1777593600000,
+   "deed_bkpg": "4079-30"
+  },
+  {
+   "OBJECTID": 13,
+   "PID": "01822800000000101",
+   "date_acquire": 1698796800000,
+   "deed_bkpg": "3952-24"
+  },
+  {
+   "OBJECTID": 14,
+   "PID": "01822800000000600",
+   "date_acquire": 1633046400000,
+   "deed_bkpg": "3860-24"
+  }
+ ],
+ "where": "(PID IS NOT NULL AND date_acquire >= DATE '1901-01-01' AND date_acquire <= CURRENT_TIMESTAMP)"
+}
