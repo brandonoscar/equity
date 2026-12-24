@@ -331,7 +331,9 @@ rules:
             ny.franklin.excess_proceeds, wa.island.excess_proceeds,
             ga.hall.excess_funds, ia.grundy.delinquent_tax_list,
             ri.taxation.delinquent_businesses, ri.taxation.delinquent_individuals,
-            ma.weymouth.tax_titles, co.arapahoe.delinquent_personal_property]
+            ma.weymouth.tax_titles, co.arapahoe.delinquent_personal_property,
+            co.el_paso.delinquent_personal_property, nc.pasquotank.delinquent_taxes,
+            nc.surry.tax_liens_2025]
     every_hours: 720
     mode: listing
     listing_table: instrument

@@ -1823,6 +1823,20 @@ def test_html_row_left_open_ends_at_the_next_row() -> None:
     assert html_tables(nested)[0] == [[], [["INNER"]]]
 
 
+def test_html_lines_reads_fixed_width_text_and_refuses_a_line_it_cannot_read() -> None:
+    from equity.adapters.liens import html_lines
+
+    line = r"^(?:[0-9]{3}-[0-9]{2}-[0-9]{4} )?(.*?) {2,}(.*?) *\$([0-9,.]+)"
+    page = (b"<p>Notice $1.00</p><pre><code>ACME &amp; SONS   P1-2, 3  $1,250.63\n\n"
+            b"000-00-0000 TRUST  4-A-12  $2.00\n</code></pre>"
+            b"<pre>BETA LLC  9  $3</pre>")  # fmt: skip
+    assert html_lines(page, ["owner", "map", "due"], line) == [
+        ["owner", "map", "due"], ["ACME & SONS", "P1-2, 3", "1,250.63"],
+        ["TRUST", "4-A-12", "2.00"], ["BETA LLC", "9", "3"]]  # fmt: skip
+    with pytest.raises(ValueError, match="line 1 does not match"):
+        html_lines(b"<pre>ACME INC owes nothing</pre>", ["owner", "map", "due"], line)
+
+
 def _trailed(pdf: bytes) -> bytes:
     """The test PDF with the trailer every real file has (pdfminer needs its /Root)."""
     return pdf.replace(b"\n%%EOF", b"\ntrailer <</Root 1 0 R/Size 8>>\n%%EOF")

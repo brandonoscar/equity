@@ -124,6 +124,9 @@ Config keys:
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
+  html_lines          html: {names, line}: a list printed as fixed-width text in <pre> blocks,
+                      one record a line; `line` is a regex with one group per name, and a
+                      line that is not blank and does not match raises: none is left out
   header_names        file apis: the columns' field names, in order, in place of the header row's
                       own text (a merged 'Address' heading over a number and a street column
                       leaves the second one nameless, and a nameless column is dropped)
@@ -1042,6 +1045,22 @@ def html_blocks(content: bytes, names: list[str],
     return [list(names), *rows]
 
 
+def html_lines(content: bytes, names: list[str], line: str) -> list[list[str]]:
+    """A header row (`names`) and one row per non-blank line of the page's <pre> blocks: the
+    groups of `line`, whitespace collapsed. A line that does not match raises."""
+    rx = re.compile(line)
+    rows: list[list[str]] = []
+    page = content.decode("utf-8", errors="replace")
+    for block in re.findall(r"(?is)<pre[^>]*>(.*?)</pre>", page):
+        text = html.unescape(re.sub(r"<[^>]+>", "", block)).replace("\xa0", " ")
+        for ln in filter(str.strip, text.splitlines()):
+            m = rx.search(ln)
+            if m is None:
+                raise ValueError(f"html_lines: line {len(rows) + 1} does not match")
+            rows.append([" ".join((g or "").split()) for g in m.groups()])
+    return [list(names), *rows]
+
+
 def notice_text(pdf: bytes) -> str:
     """A PDF's text line by line, the runs of a line joined with no space added: a word
     processor splits words across runs ('Regardin' 'g: ') and prints its own spaces."""
@@ -1897,6 +1916,9 @@ class LienAdapter(Adapter):
             if blocks:
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
                                     blocks.get("require"))  # fmt: skip
+            if cfg.get("html_lines"):
+                fixed = cfg["html_lines"]
+                table = html_lines(content, [str(n) for n in fixed["names"]], str(fixed["line"]))
         elif self.api == "pdf":
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)
