@@ -2683,7 +2683,8 @@ STATES: dict[str, dict[str, Any]] = {
            # and Skamania wa.<county>.property_sales) until those counties have one.
            "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
-                    "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
+                    "va.fauquier.delinquent_taxes", "va.northampton.unpaid_bills"],
+                    "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
                                "va.henrico.parcels",
@@ -2785,6 +2786,7 @@ STATES: dict[str, dict[str, Any]] = {
                           "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     # Kent County DE owners against Delaware's top delinquent taxpayer lists.
     "DE": {"debtors": ["de.new_castle.sheriff_sales", "de.sussex.sheriff_sales",
+                    "de.kent.sheriff_sale_results",
                     "de.revenue.top_delinquent_personal",
                        "de.revenue.top_delinquent_business"],
            "owners": ["de.kent.parcels", "de.newcastle.parcels", "de.sussex.parcels"],
