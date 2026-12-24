@@ -25,6 +25,7 @@ counties:
   - "06059"   # CA Orange (ca.orange.recorder_index)
   - "06081"   # CA San Mateo (ca.san_mateo.recorder_index)
   - "06093"   # CA Siskiyou (ca.siskiyou.recorder_index)
+  - "06099"   # CA Stanislaus (ca.stanislaus.recorder_index)
   - "08037"   # CO Eagle (co.eagle.recorder_index)
   - "08049"   # CO Grand (co.grand.recorder_index)
   - "08085"   # CO Montrose (co.montrose.recorder_index)

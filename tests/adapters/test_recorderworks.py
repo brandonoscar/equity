@@ -1,5 +1,5 @@
 """RecorderWorks recorder index (ca.san_mateo, ca.orange, ca.contra_costa, ca.modoc,
-ca.siskiyou): ASP.NET Ajax search. Offline."""
+ca.siskiyou, ca.stanislaus): ASP.NET Ajax search. Offline."""
 
 from __future__ import annotations
 
@@ -40,6 +40,7 @@ OC = "ca.orange.recorder_index"
 CC = "ca.contra_costa.recorder_index"
 MO = "ca.modoc.recorder_index"
 SK = "ca.siskiyou.recorder_index"
+ST = "ca.stanislaus.recorder_index"
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
 LANDING = "<html><body><div id='searchByDocType'>Document Type</div></body></html>"
@@ -182,10 +183,10 @@ def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any
 
 
 @pytest.mark.parametrize(
-    ("sid", "fips"), [(SM, "06081"), (OC, "06059"), (MO, "06049"), (SK, "06093")]
+    ("sid", "fips"), [(SM, "06081"), (OC, "06059"), (MO, "06049"), (ST, "06099"), (SK, "06093")]
 )
 def test_configs_and_registration(sid: str, fips: str) -> None:
-    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC, MO, SK}
+    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC, MO, SK, ST}
     cls = by_source_id(sid)
     assert issubclass(cls, RecorderWorks)
     cfg = cls.config  # type: ignore[attr-defined]

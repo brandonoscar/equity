@@ -1,0 +1,113 @@
+# Stanislaus County (CA) Clerk-Recorder: the recorded-document index behind the public search
+# site (RecorderWorks, https://crweb.stancounty.com/RecorderWorksInternet/). Read by
+# src/equity/adapters/recorderworks.py (one generic adapter for every RecorderWorks county;
+# this file is one county).
+#
+# Same platform as config/recorders/ca.san_mateo.recorder_index.yaml (read its header): a
+# Document Type search per recording day, 100 rows a page, no login, no CAPTCHA and no
+# disclaimer gate on the search page (2026-12-24). The page says "Indexes are available from
+# 1/1/1850 to 12/23/2026". 648 type codes, abbreviated (ABSTRACT OF JUDGMENT, NTC FED LIEN,
+# REL JUDG, ASGMT LN/TD). No amounts, no APN, no citation of the released document:
+# instruments join to people by name only.
+#
+# Two pairs of codes share one type name (REL TAX LIEN 343 and 389; EXT TAX LIEN 538 and
+# 395), and a type name must name one code (recorderworks.py reads a row's type by name), so
+# 389 and 395 are not searched.
+#
+# Party direction, read on 2026-12-01..03 results (names classed as person or organisation by
+# keyword, never printed; TODO(Brandon): confirm every mapping):
+#  - ABSTRACT OF JUDGMENT: grantor = the debtor (25 of 25 names people), grantee = the
+#    creditor (22 of 23 organisations).
+#  - NTC FED LIEN: grantor = the taxpayer (12 people, 6 businesses), grantee = the IRS (10/10).
+#  - REL JUDG, REL LIEN, REL TAX LIEN, RELEASE: grantor = the creditor (28 of 28
+#    organisations), grantee = the debtor (21 people, 11 businesses).
+#  - PTL REL JUDG and PTL REL LIEN keep neutral roles: 12 of 12 grantors were people.
+#  - TRUST DEED: grantor = borrower (111 people, 23 organisations), grantee = lender (110 of
+#    117 organisations). RECONVEYANCE: grantor = the trustee or lender (71 of 79
+#    organisations), grantee = the borrower (118 of 128 people).
+#  - DEED and its variants: grantor to grantee as written.
+#  - LIEN, JUDGMENT, NTCE LEVY, WRIT EXECUTN, TAX JUDG and ASGMT JUDG are searched together
+#    with neutral roles (76 documents; LIEN rows look like agency liens, person to agency,
+#    but one code cannot say whose lien it is).
+#  - Not seen in the three days (mapped by name, direction as the codes above): RENEW JUDG,
+#    NTCE RN JUDG, AMEND TD, AGREE MOD TD, ASGMT LN/TD, NTCE ACTION, REFILE FED TAX LIEN.
+platform: recorderworks
+source_id: ca.stanislaus.recorder_index
+name: Stanislaus County Recorder (CA)
+county_fips: "06099"
+base_url: https://crweb.stancounty.com/RecorderWorksInternet/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+index_lag_days: 7
+# robots.txt answers 404 (no rules); 3 s between requests, the repo's default for county sites.
+min_interval_s: 3.0
+rows_per_page: 100
+skip_names: []
+# Rows naming a party that matches are dropped as they are read, never stored.
+exclude_parties: ["CHILD SUPPORT"]
+search_groups:
+  - ["1"]                                 # ABSTRACT_OF_JUDGMENT debtor -> creditor
+  - ["95", "309"]                         # EXTENSION debtor -> creditor
+  - ["23", "537"]                         # TAX_LIEN_FEDERAL debtor -> creditor
+  - ["11"]                                # MECHANICS_LIEN debtor -> creditor
+  - ["322", "20", "343", "485", "367"]    # RELEASE creditor -> debtor
+  - ["324", "358"]                        # PARTIAL_RELEASE (neutral roles: 12 of 12 grantors people)
+  - ["7"]                                 # DEED_OF_TRUST
+  - ["429"]                               # MORTGAGE
+  - ["143", "142"]                        # MODIFICATION borrower -> lender
+  - ["19"]                                # RELEASE lender -> borrower
+  - ["460"]                               # PARTIAL_RELEASE lender -> borrower
+  - ["94"]                                # ASSIGNMENT
+  - ["13"]                                # SUBSTITUTE_TRUSTEE (neutral roles)
+  - ["16"]                                # NOTICE_OF_DEFAULT (neutral roles)
+  - ["311"]                               # NOTICE_OF_SALE (neutral roles)
+  - ["255"]                               # LIS_PENDENS (neutral roles)
+  - ["6", "141", "619", "480", "424"]     # DEED
+  - ["24", "134", "306", "155", "396", "92"]  # neutral-role liens, judgments, levies
+# Codes never searched (data minimization or no use here): dissolution of marriage (130, 133,
+# 486), births and marriages abroad (18, 587), transfer-on-death deeds (623), fictitious
+# trust deeds (146), trusts, maps and surveys, financing statements, and every other code.
+#
+# code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
+codes:
+  "1": {name: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "95": {name: "RENEW JUDG", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "309": {name: "NTCE RN JUDG", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "23": {name: "NTC FED LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "537": {name: "REFILE FED TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "11": {name: "MECH LIENS", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "322": {name: "REL JUDG", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "20": {name: "REL LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "343": {name: "REL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "485": {name: "REL TAX JUDG", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "367": {name: "RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "324": {name: "PTL REL JUDG", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "358": {name: "PTL REL LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "7": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "429": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "143": {name: "AMEND TD", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "142": {name: "AGREE MOD TD", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "19": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "460": {name: "PTL RECON", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "94": {name: "ASGMT LN/TD", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "13": {name: "SUBS TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
+  "16": {name: "NTCE DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "311": {name: "NTCE TR SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "255": {name: "NTCE ACTION", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "6": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "141": {name: "Q C DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "619": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "480": {name: "TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "424": {name: "CORRECTED DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "24": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "134": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "306": {name: "NTCE LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  "155": {name: "WRIT EXECUTN", doc_type: EXECUTION, grantors: other, grantees: other}
+  "396": {name: "TAX JUDG", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "92": {name: "ASGMT JUDG", doc_type: ASSIGNMENT, grantors: other, grantees: other}
+terms:
+  url: https://crweb.stancounty.com/RecorderWorksInternet/
+  summary: "Stanislaus County Clerk-Recorder RecorderWorks index (crweb.stancounty.com/RecorderWorksInternet/): free index search, no login, no disclaimer gate, no CAPTCHA on the search page (2026-12-24; the adapter raises if one appears). The page carries no terms of use and no clause on automated access, scraping, data mining or redistribution; it asks name searchers to add a partial first name 'to prevent the system from timing out'. robots.txt answers 404 (no rules). Requests are spaced 3 s apart, one recording day at a time, 100 rows a page."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
