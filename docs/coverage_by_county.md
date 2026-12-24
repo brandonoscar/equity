@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1646). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1654). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -35,7 +35,7 @@ Cost model as the source rows state it: free (1646). Adapters never log in or pa
 | MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
-| MN | 87 | 29 | 50 | 5 | parcels (9), sales (8), court (7), tax (10), liens (11), other (5) | parcels (2), sales (1), tax (1), other (1) |
+| MN | 87 | 29 | 58 | 5 | parcels (9), sales (8), court (7), tax (10), liens (19), other (5) | parcels (2), sales (1), tax (1), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 4 | 5 | 1 | recorder (3), tax (2) | parcels (1) |
 | MT | 56 | 2 | 2 | 2 | recorder (2) | parcels (1), other (1) |
@@ -767,6 +767,9 @@ Cost model as the source rows state it: free (1646). Adapters never log in or pa
 | Chippewa County | 27023 | Tax | `mn.chippewa.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Clay County | 27027 | Sales / transfers | `mn.moorhead.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Dakota County | 27037 | Court cases | `mn.dakota.sheriff_sales` | arcgis | free | every 24 h, listing |  |  |  |  |  |
+| Dakota County | 27037 | Liens / other debts | `mn.mendota_heights.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Dakota County | 27037 | Liens / other debts | `mn.west_st_paul.abatement_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Dakota County | 27037 | Liens / other debts | `mn.west_st_paul.administrative_citations` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Goodhue County | 27049 | Parcels / owners | `mn.goodhue.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Goodhue County | 27049 | Tax | `mn.goodhue.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Grant County | 27051 | Sales / transfers | `mn.grant.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
@@ -774,6 +777,8 @@ Cost model as the source rows state it: free (1646). Adapters never log in or pa
 | Hennepin County | 27053 | Sales / transfers | `mn.minneapolis.property_sales_2002_2016` | arcgis | free | by hand |  |  |  |  |  |
 | Hennepin County | 27053 | Sales / transfers | `mn.minneapolis.property_sales_2014_2015` | arcgis | free | by hand |  |  |  |  |  |
 | Hennepin County | 27053 | Sales / transfers | `mn.minneapolis.property_sales_2017` | arcgis | free | by hand |  |  |  |  |  |
+| Hennepin County | 27053 | Liens / other debts | `mn.hopkins.certified_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Hennepin County | 27053 | Liens / other debts | `mn.hopkins.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hennepin County | 27053 | Liens / other debts | `mn.maple_grove.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hennepin County | 27053 | Liens / other debts | `mn.st_anthony_hennepin.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Hennepin County | 27053 | Other | `mn.minneapolis.building_permits` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -789,6 +794,7 @@ Cost model as the source rows state it: free (1646). Adapters never log in or pa
 | Norman County | 27107 | Tax | `mn.norman.delinquent_taxes` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Polk County | 27119 | Sales / transfers | `mn.polk.parcel_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Ramsey County | 27123 | Liens / other debts | `mn.arden_hills.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Ramsey County | 27123 | Liens / other debts | `mn.roseville.certified_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Ramsey County | 27123 | Liens / other debts | `mn.roseville.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Ramsey County | 27123 | Liens / other debts | `mn.st_anthony_ramsey.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Ramsey County | 27123 | Liens / other debts | `mn.vadnais_heights.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
@@ -799,6 +805,8 @@ Cost model as the source rows state it: free (1646). Adapters never log in or pa
 | Rock County | 27133 | Parcels / owners | `mn.rock.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Scott County | 27139 | Parcels / owners | `mn.scott.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sherburne County | 27141 | Court cases | `mn.sherburne.foreclosure_sales` | html | free | every 24 h, listing |  |  |  |  |  |
+| Sherburne County | 27141 | Liens / other debts | `mn.big_lake.unpaid_utility_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
+| Sherburne County | 27141 | Liens / other debts | `mn.big_lake.weed_snow_charges` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | St. Louis County | 27137 | Court cases | `mn.st_louis.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Stearns County | 27145 | Parcels / owners | `mn.stearns.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Stearns County | 27145 | Court cases | `mn.stearns.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
