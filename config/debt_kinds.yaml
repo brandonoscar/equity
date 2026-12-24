@@ -496,6 +496,8 @@ sources:
   tx.sabine.delinquent_taxes: tax_delinquency
   va.stafford.delinquent_real_estate: tax_delinquency
   al.coosa.tax_lien_list: tax_delinquency
+  ia.warren.delinquent_tax_list: tax_delinquency
+  il.st_clair.delinquent_real_estate: tax_delinquency
   ri.pawtucket.tax_sale: tax_delinquency
   mn.lac_qui_parle.delinquent_taxes: tax_delinquency
   ny.steuben.delinquent_taxes: tax_delinquency

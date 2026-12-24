@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "amount_due": "6,287.00",
+   "district": "",
+   "item": "1",
+   "legal": "TESTOWNER 42885A",
+   "owner": "TESTOWNER 504BAE",
+   "parcel": "01000060222"
+  },
+  {
+   "amount_due": "1,978.00",
+   "district": "",
+   "item": "2",
+   "legal": "TESTOWNER 503ABA",
+   "owner": "TESTOWNER 7854CD",
+   "parcel": "01000070842"
+  }
+ ],
+ "url": "https://www.warrencountyia.gov/wp-content/uploads/2026/06/2026-Tax-Sale-Publication-List.pdf"
+}

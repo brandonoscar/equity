@@ -323,7 +323,8 @@ rules:
             sd.meade.delinquent_taxes, ca.el_dorado.tax_sale,
             de.kent.sheriff_sale_results, va.northampton.unpaid_bills,
             ms.jackson.tax_sale, tx.real.delinquent_taxes, al.coosa.tax_lien_list,
-            va.wythe.delinquent_personal_property]
+            va.wythe.delinquent_personal_property, ia.warren.delinquent_tax_list,
+            il.st_clair.delinquent_real_estate]
     every_hours: 720
     mode: listing
     listing_table: instrument
