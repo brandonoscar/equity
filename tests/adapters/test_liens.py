@@ -1634,8 +1634,39 @@ def test_socrata_enrich_joins_every_match(tmp_path: Path, monkeypatch: pytest.Mo
             Fetched(cls.source_id, "x", AT, 200, json.dumps({"rows": rows}).encode(), "")
         ) if r.table == "party"}  # fmt: skip
         assert names == {"ANN LEE", "BO RAY"}
-    assert ("https://e.test", "buy-0001") in liens._SOCRATA_TABLES
+    assert ("https://e.test", "buy-0001", "") in liens._SOCRATA_TABLES
     liens._SOCRATA_TABLES.clear()
+
+
+def test_a_file_list_reads_its_parcel_key_from_a_filtered_state_dataset(tmp_path: Path) -> None:
+    from urllib.parse import parse_qs, urlparse
+
+    from equity.adapters.http import PoliteClient
+
+    asked: list[str] = []
+
+    def transport(url: str, headers: Any, timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("robots.txt"):
+            return 404, b"", ""
+        if "list.csv" in url:
+            return 200, b"account,sold,left\n00029350,2021-06-14,10.00\n00099999,2021-06-14,5\n", ""
+        asked.append(parse_qs(urlparse(url).query)["$where"][0])
+        return 200, json.dumps([{"acct": "00029350", "full": "160200029350"}]).encode(), ""
+
+    cfg = _cfg(tmp_path, api="csv", url="https://f.test/list.csv", portal=None, dataset=None,
+               released_on=None, date_field="sold", uid=["account"], amount="left",
+               enrich={"socrata": "https://e.test", "dataset": "roll-0001", "key": "acct",
+                       "field": "account", "columns": ["full"], "where": "county = '16'"},
+               parcel={"kind": "pin", "field": "full", "county_fips": "24031",
+                       "rewrite": {"pattern": "^16([0-9]{10})$", "replace": r"\1"}},
+               parties=[{"role": "other", "const": "County"}])  # fmt: skip
+    client = PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None)
+    a = lien_adapter_for(load_lien_config(cfg))(client)
+    got = a.fetch(FetchRequest({}))
+    assert [r["full"] for r in json.loads(got.content)["rows"]] == ["160200029350", None]
+    assert asked == ["acct IN ('00029350', '00099999') AND (county = '16')"]
+    lots = [r.row["parcel_uid"] for r in a.normalize(got) if r.table == "instrument_parcel"]
+    assert lots == ["24031-0200029350"]
 
 
 def test_amount_in_text_and_use_restrictions(tmp_path: Path) -> None:

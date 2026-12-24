@@ -9,9 +9,9 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 1 | `money_judgments` Money judgments | yes | 119 | 21 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 218 | 25 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 532 | 49 | 3 | — |
+| 4 | `tax_liens` Tax liens | yes | 533 | 49 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
-| 6 | `surplus_funds` Surplus funds | yes | 20 | 8 | 1 | — |
+| 6 | `surplus_funds` Surplus funds | yes | 22 | 9 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | yes | 147 | 16 | 1 | — |
@@ -68,8 +68,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.coosa.tax_lien_list`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale` and 334 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NJ, NM, NV, NY, OH, OK, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.coosa.tax_lien_list`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500` and 500 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.coosa.tax_lien_list`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale` and 335 more | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NJ, NM, NV, NY, OH, OK, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.coosa.tax_lien_list`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `az.yuma.recorder_index`, `ca.cdtfa.top500` and 501 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, ID, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)
@@ -88,7 +88,7 @@ Excess proceeds of a tax or foreclosure sale held for the former owner or junior
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.osceola.excess_funds`, `fl.pasco.excess_funds`, `fl.volusia.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds`, `ga.gwinnett.excess_funds`, `md.worcester.excess_proceeds` and 8 more | AZ, CA, FL, GA, MD, NV, TX, WA |
+| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.fresno.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ca.stanislaus.excess_proceeds`, `fl.osceola.excess_funds`, `fl.pasco.excess_funds`, `fl.volusia.excess_funds`, `ga.clarke.excess_funds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds`, `ga.gwinnett.excess_funds`, `md.montgomery.excess_proceeds` and 10 more | AZ, CA, FL, GA, MD, NV, NY, TX, WA |
 
 Lists published by the holder (county) only; rows often name the parcel, not the former owner. Each list row loads as a forced_sale; the derived facts on it (surplus_minus_junior_liens, winning_bid_minus_debt, days_to_surplus_deadline) need what these lists do not print (the enforced lien, the sale date, a claim deadline), so they are empty for them. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are surplus government land, not money, and are left out.
 

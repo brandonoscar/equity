@@ -157,7 +157,8 @@ Config keys:
                       so an id that names two lots ties none (a crosswalk where the other
                       id is the parcel key).
                       socrata (also a list of specs): {socrata: portal, dataset, key, field,
-                      columns}: every row of that dataset whose key is the row's field; each
+                      columns, where (optional: a filter on that dataset, e.g. one county of
+                      a state file)}: every row of that dataset whose key is the row's field; each
                       column's distinct values joined with ' | ' (read with split: ' | '),
                       e.g. the additional buyers of a transfer declaration
   date_is_text        arcgis: date_field is ISO text, so windows compare strings, not DATEs
@@ -731,7 +732,7 @@ def _amount(value: Any) -> Decimal | None:
 
 ENRICH_LOOKUP_MAX = 2_000  # Socrata enrich: more keys than this read the whole table once
 # Socrata enrich tables read whole, by (portal, dataset): {key: [rows]} for this process.
-_SOCRATA_TABLES: dict[tuple[str, str], dict[str, list[dict[str, Any]]]] = {}
+_SOCRATA_TABLES: dict[tuple[str, str, str], dict[str, list[dict[str, Any]]]] = {}
 # ArcGIS enrich layers read whole, by (layer, key, columns...): {key: [columns]}, sorted.
 _ARCGIS_TABLES: dict[tuple[str, ...], dict[str, list[dict[str, Any]]]] = {}
 DOLLARS = re.compile(r"\$\s*([0-9][0-9,]*(?:\.[0-9]{1,2})?)")
@@ -1810,17 +1811,19 @@ class LienAdapter(Adapter):
         cols = [str(c) for c in spec["columns"]]
         keys = sorted({str(r[field]) for r in rows if r.get(field) not in (None, "")})
         portal, dataset = str(spec["socrata"]), str(spec["dataset"])
+        only = str(spec.get("where") or "")
         if len(keys) > ENRICH_LOOKUP_MAX:
-            table = _SOCRATA_TABLES.get((portal, dataset))
+            table = _SOCRATA_TABLES.get((portal, dataset, only))
             if table is None:
-                table = self._socrata_table(portal, dataset, key, cols, "1=1")
-                _SOCRATA_TABLES[(portal, dataset)] = table
+                table = self._socrata_table(portal, dataset, key, cols, only or "1=1")
+                _SOCRATA_TABLES[(portal, dataset, only)] = table
         else:
             table = {}
             for i in range(0, len(keys), 100):
                 # Column names come from repo config; keys are quoted with '' doubled.
                 quoted = ", ".join("'" + k.replace("'", "''") + "'" for k in keys[i : i + 100])
-                part = self._socrata_table(portal, dataset, key, cols, f"{key} IN ({quoted})")
+                where = f"{key} IN ({quoted})" + (f" AND ({only})" if only else "")
+                part = self._socrata_table(portal, dataset, key, cols, where)
                 table.update(part)
         out = []
         for r in rows:
@@ -2032,6 +2035,7 @@ class LienAdapter(Adapter):
             if dated:
                 as_of = url_date(url, str(dated["pattern"]))
                 rows_x = [{**r, str(dated["field"]): as_of} for r in rows_x]
+            rows_x = self._enrich(rows_x)
             body_x = canonical_json({"url": url, "rows": rows_x})
             return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,
                            "application/json")  # fmt: skip

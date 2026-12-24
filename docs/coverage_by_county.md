@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1779). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1782). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -32,13 +32,13 @@ Cost model as the source rows state it: free (1779). Adapters never log in or pa
 | KY | 120 | 6 | 17 | 3 | parcels (4), recorder (2), sales (1), court (3), tax (3), liens (3), other (1) | tax (2), other (1) |
 | LA | 64 | 8 | 27 | 0 | parcels (7), sales (2), court (2), tax (2), liens (1), other (13) | — |
 | MA | 14 | 3 | 4 | 2 | tax (1), liens (1), other (2) | parcels (1), sales (1) |
-| MD | 24 | 10 | 27 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (9) | parcels (1), sales (3), liens (1), other (2) |
+| MD | 24 | 10 | 28 | 7 | parcels (9), sales (2), court (2), tax (4), liens (1), other (10) | parcels (1), sales (3), liens (1), other (2) |
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 19 | 27 | 6 | parcels (7), sales (7), court (3), tax (5), other (5) | parcels (2), sales (1), tax (2), other (1) |
 | MO | 115 | 6 | 18 | 12 | parcels (6), court (1), tax (1), other (10) | other (12) |
 | MS | 82 | 5 | 6 | 1 | recorder (3), tax (3) | parcels (1) |
-| MT | 56 | 14 | 14 | 2 | recorder (2), tax (12) | parcels (1), other (1) |
+| MT | 56 | 15 | 15 | 2 | recorder (2), tax (13) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 27 | 27 | 2 | tax (27) | parcels (1), other (1) |
 | NE | 93 | 73 | 98 | 4 | parcels (35), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
@@ -46,7 +46,7 @@ Cost model as the source rows state it: free (1779). Adapters never log in or pa
 | NJ | 21 | 16 | 29 | 7 | parcels (1), recorder (3), court (16), tax (9) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 10 | 30 | 0 | parcels (7), recorder (3), sales (6), court (2), tax (6), other (6) | — |
-| NY | 62 | 9 | 38 | 51 | recorder (3), court (2), tax (12), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
+| NY | 62 | 10 | 39 | 51 | recorder (3), court (2), tax (12), liens (5), other (17) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
@@ -668,6 +668,7 @@ Cost model as the source rows state it: free (1779). Adapters never log in or pa
 | Montgomery County | 24031 | Other | `md.montgomery.alcohol_licenses` | api | free | by hand |  |  |  |  |  |
 | Montgomery County | 24031 | Other | `md.montgomery.county_spending` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | Montgomery County | 24031 | Other | `md.montgomery.electrical_businesses` | api | free | by hand |  |  |  |  |  |
+| Montgomery County | 24031 | Other | `md.montgomery.excess_proceeds` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Montgomery County | 24031 | Other | `md.montgomery.fire_system_licenses` | api | free | by hand |  |  |  |  |  |
 | Montgomery County | 24031 | Other | `md.montgomery.housing_code_violations` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Montgomery County | 24031 | Other | `md.montgomery.master_electricians` | api | free | by hand |  |  |  |  |  |
@@ -821,6 +822,7 @@ Cost model as the source rows state it: free (1779). Adapters never log in or pa
 | (state) | 30 | Other | `mt.bogc.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Big Horn County | 30003 | Tax | `mt.big_horn.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Cascade County | 30013 | Tax | `mt.cascade.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Chouteau County | 30015 | Tax | `mt.chouteau.delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Daniels County | 30019 | Tax | `mt.daniels.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Fergus County | 30027 | Tax | `mt.fergus.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Hill County | 30041 | Tax | `mt.hill.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
@@ -1165,6 +1167,7 @@ Cost model as the source rows state it: free (1779). Adapters never log in or pa
 | Albany County | 36001 | Tax | `ny.dtf.top100_businesses` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Albany County | 36001 | Tax | `ny.dtf.top100_individuals` | html | free | every 720 h, rebuild |  |  |  |  |  |
 | Albany County | 36001 | Liens / other debts | `ny.dtf.child_support_warrants` | api | free | every 168 h, rebuild |  |  |  |  |  |
+| Broome County | 36007 | Other | `ny.broome.excess_proceeds` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Dutchess County | 36027 | Recorder index | `ny.dutchess.clerk_index` | html | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Recorder index | `ny.erie.clerk_index` | api | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Tax | `ny.erie.in_rem_delinquent_taxes` | bulk | free | every 168 h, append |  |  |  |  |  |
