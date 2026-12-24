@@ -401,6 +401,14 @@ class JournalSite(Adapter):
             raise RuntimeError(f"{self.source_id}: HTTP {resp.status} on {url}")
         return resp.content
 
+    def _pdf(self, issue: str) -> tuple[str, bytes]:
+        """An issue's PDF and its address. Some links lead to the site's 'Page Not Found' page."""
+        url = self.pdf_url(issue)
+        pdf = self._get(url)
+        if b"<title>Page Not Found" in pdf[:2000]:
+            raise NotPosted(f"{self.source_id}: {issue}: its PDF is not on the site")
+        return url, pdf
+
     def _page(self, url: str) -> str:
         page = self._get(url).decode("utf-8", errors="replace")
         marker = challenge_marker(page)
@@ -474,12 +482,12 @@ class LegalJournalJudgments(JournalSite):
         """(the PDF's address, its section read) of one issue."""
         cfg = self.config
         try:
-            url = self.pdf_url(issue)
+            url, pdf = self._pdf(issue)
         except NotPosted:
             none = {"entries": [], "unread": 0, "left_out": 0, "not_printed": []}
             return f"{self.index_url(1)}/{issue}", {**none, "not_posted": True}
         body = read_section(
-            column_lines(self._get(url), cfg.column_split, cfg.entry_edges), cfg.entry_edges, cfg
+            column_lines(pdf, cfg.column_split, cfg.entry_edges), cfg.entry_edges, cfg
         )
         total = len(body["entries"]) + body["left_out"] + body["unread"]
         empty = total == 0 and not body["not_printed"] and not body.get("no_lists")

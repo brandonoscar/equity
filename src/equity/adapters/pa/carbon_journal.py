@@ -187,10 +187,10 @@ class CarbonJournalMortgages(JournalSite):
     def read_issue(self, issue: str) -> dict[str, Any]:
         cfg = self.config
         try:
-            url = self.pdf_url(issue)
+            _, pdf = self._pdf(issue)
         except NotPosted:
             return {"issue": issue, "entries": [], "unread": 0, "not_posted": True}
-        body = read_mortgages(page_lines(self._get(url), cfg.column_split), cfg.entry_edges)
+        body = read_mortgages(page_lines(pdf, cfg.column_split), cfg.entry_edges)
         total = len(body["entries"]) + body["unread"]
         if body["unread"] > max(MAX_UNREAD * total, 2):
             raise ValueError(f"{self.source_id}: {issue}: {body['unread']} of {total} entries "

@@ -220,12 +220,12 @@ class WayneJournal(JournalSite):
         issues: list[dict[str, Any]] = []
         for title in titles:
             try:
-                url = self.pdf_url(title)
+                url, pdf = self._pdf(title)
             except NotPosted:
                 issues.append({"issue": title, "pdf": None, "not_posted": True, "judgments": [],
                                "actions": [], "unread": 0})  # fmt: skip
                 continue
-            body = read_issue(issue_lines(self._get(url)), self.config)
+            body = read_issue(issue_lines(pdf), self.config)
             rows = len(body["judgments"]) + len(body["actions"])
             if body["unread"] > max(MAX_UNREAD * (rows + body["unread"]), 1):
                 raise ValueError(f"{self.source_id}: {title}: {body['unread']} rows unread, "

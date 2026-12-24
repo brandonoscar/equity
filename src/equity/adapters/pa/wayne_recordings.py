@@ -248,11 +248,11 @@ class WayneRecordings(JournalSite):
     def read_issue(self, issue: str) -> dict[str, Any]:
         cfg = self.config
         try:
-            url = self.pdf_url(issue)
+            _, pdf = self._pdf(issue)
         except NotPosted:
             return {"issue": issue, "entries": [], "unread": 0, "not_posted": True}
         try:
-            body = read_recordings(rows_of(self._get(url), cfg.column_split), cfg.column_split)
+            body = read_recordings(rows_of(pdf, cfg.column_split), cfg.column_split)
         except ValueError as exc:
             raise ValueError(f"{self.source_id}: {issue}: {exc}") from exc
         total = len(body["entries"]) + body["unread"]

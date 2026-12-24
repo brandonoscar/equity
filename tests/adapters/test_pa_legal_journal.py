@@ -136,6 +136,9 @@ def test_an_issue_put_up_without_its_file_is_logged() -> None:
     _, body = empty.read_issue("Vol.-1")
     rows = _normalize(body)
     assert [r["issue_code"] for r in rows["data_issue"]] == ["issue_not_posted"]
+    gone = _adapter({page: f'<a href="{SITE}/x/../journals/pdf/a.pdf">'.encode(),
+                     f"{SITE}/journals/pdf/a.pdf": b"<html><title>Page Not Found - X"})  # fmt: skip
+    assert gone.read_issue("Vol.-1")[1]["not_posted"]
     with pytest.raises(RuntimeError, match="links no PDF"):
         _adapter({page: b"<a href='/'>Home</a>"}).read_issue("Vol.-1")
 
