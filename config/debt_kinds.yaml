@@ -406,6 +406,8 @@ sources:
   tx.angelina.tax_roll_delinquent: tax_delinquency
   tx.real.tax_roll_delinquent: tax_delinquency
   tx.san_patricio.tax_roll_delinquent: tax_delinquency
+  tx.kerr.tax_roll_delinquent: tax_delinquency
+  tx.red_river.tax_roll_delinquent: tax_delinquency
   tx.gillespie.tax_roll_delinquent: tax_delinquency
   tx.hood.tax_roll_delinquent: tax_delinquency
   tx.kendall.tax_roll_delinquent: tax_delinquency

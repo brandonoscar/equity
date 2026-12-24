@@ -2,12 +2,13 @@ source_id: tx.county_sites.sale_notices
 state: TX
 county_fips: "48"   # each row's county comes from its site (county_name_field)
 # Notices of trustee's (foreclosure) sale that Texas county clerks post on their own websites,
-# one PDF per notice (Tex. Prop. Code 51.002: filed with the clerk and posted 21 days before a
-# first-Tuesday sale). Read 2026-12-23. Most counties post scans with no text layer: those files
-# give no row, so a county here holds only the notices whose PDF carries text, never all of them.
-# A county that posts only scans is not listed.
-# One NOTICE_OF_SALE instrument per PDF (keyed by the file's hash), dated by the sale date printed
-# (the day the notice was filed is a stamp few text layers hold), the borrowers as debtor at the
+# one PDF per notice, or in Bastrop and Lampasas one per month (Tex. Prop. Code 51.002: filed
+# with the clerk and posted 21 days before a first-Tuesday sale). Read 2026-12-23. Most counties
+# post scans with no text layer: those files give no row, so a county here holds only the notices
+# whose PDF carries text, never all of them. A county that posts only scans is not listed.
+# One NOTICE_OF_SALE instrument per notice (keyed by the file's hash and the notice's place in
+# the file), dated by the sale date printed (the day the notice was filed is a stamp few text
+# layers hold), the borrowers as debtor at the
 # property where the notice says its street address, the current mortgagee as creditor, and a
 # forced_sale row. 'scheduled' is what a notice says; whether the sale took place is not posted.
 # No amount: the notice prints the loan's original principal, not what is owed. That figure and
@@ -22,10 +23,15 @@ sites:   # each site: the page that links the notices; every PDF linked there on
          # robots.txt, newtools.cira was not checked, and Hill's page links 276 of Harrison County's
   archer: {county: Archer, page: "https://www.co.archer.tx.us/page/archer.Foreclosure.Trustee.Notice", link: '(?i)(\.pdf|/page/open/)', all: true}
   armstrong: {county: Armstrong, page: "https://www.co.armstrong.tx.us/page/armstrong.County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}
+  atascosa: {county: Atascosa, page: "https://co.atascosa.tx.us/county-clerk/", link: '(?i)(\.pdf|/page/open/)', all: true}
+  bastrop: {county: Bastrop, page: "https://www.co.bastrop.tx.us/page/co.county_clerk_foreclosure", link: '(?i)(\.pdf|/page/open/)', all: true}
   brown: {county: Brown, page: "https://www.browncountytx.gov/page/brown.ForeclosureNotices", link: '(?i)(\.pdf|/page/open/)', all: true}
+  carson: {county: Carson, page: "https://www.co.carson.tx.us/page/carson.County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}
+  colorado: {county: Colorado, page: "https://www.co.colorado.tx.us/page/colorado.PublicNotices", link: '(?i)(\.pdf|/page/open/)', all: true}
   cooke: {county: Cooke, page: "https://www.co.cooke.tx.us/page/cooke.ForeclosureNotices", link: '(?i)(\.pdf|/page/open/)', all: true}
   crane: {county: Crane, page: "https://www.co.crane.tx.us/page/crane.County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}
   dewitt: {county: DeWitt, page: "https://www.co.dewitt.tx.us/page/Foreclosures", link: '(?i)(\.pdf|/page/open/)', all: true}
+  falls: {county: Falls, page: "https://www.co.falls.tx.us/page/County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}
   franklin: {county: Franklin, page: "https://www.co.franklin.tx.us/page/franklin.Foreclosure", link: '(?i)(\.pdf|/page/open/)', all: true}
   frio: {county: Frio, page: "https://www.co.frio.tx.us/page/co.noticeo-trustee-sales", link: '(?i)(\.pdf|/page/open/)', all: true}
   gaines: {county: Gaines, page: "https://www.co.gaines.tx.us/page/gaines.ForeclosuresandSales", link: '(?i)(\.pdf|/page/open/)', all: true}
@@ -34,11 +40,16 @@ sites:   # each site: the page that links the notices; every PDF linked there on
   jones: {county: Jones, page: "https://www.co.jones.tx.us/page/jones.ForeclosureNotices", link: '(?i)(\.pdf|/page/open/)', all: true}
   kimble: {county: Kimble, page: "https://www.co.kimble.tx.us/page/ForeclosureNotice", link: '(?i)(\.pdf|/page/open/)', all: true}
   kinney: {county: Kinney, page: "https://www.co.kinney.tx.us/page/Foreclosures", link: '(?i)(\.pdf|/page/open/)', all: true}
+  lamar: {county: Lamar, page: "https://www.co.lamar.tx.us/page/Foreclosure.Sales", link: '(?i)(\.pdf|/page/open/)', all: true}
   lamb: {county: Lamb, page: "https://www.co.lamb.tx.us/page/Forclosurenotices", link: '(?i)(\.pdf|/page/open/)', all: true}
+  lampasas: {county: Lampasas, page: "https://www.co.lampasas.tx.us/page/lampasas.ForeclosureSaleSite", link: '(?i)(\.pdf|/page/open/)', all: true}
+  lavaca: {county: Lavaca, page: "https://www.co.lavaca.tx.us/page/Foreclosure", link: '(?i)(\.pdf|/page/open/)', all: true}
   oldham: {county: Oldham, page: "https://www.co.oldham.tx.us/page/ForeclosureNotices", link: '(?i)(\.pdf|/page/open/)', all: true}
+  red_river: {county: Red River, page: "https://www.co.red-river.tx.us/page/redriver.County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}
   san_patricio: {county: San Patricio, page: "https://www.sanpatriciocountytx.gov/page/county.clerk.foreclosures", link: '(?i)(\.pdf|/page/open/)', all: true}
   sutton: {county: Sutton, page: "https://www.co.sutton.tx.us/page/sutton.Foreclosures", link: '(?i)(\.pdf|/page/open/)', all: true}
   swisher: {county: Swisher, page: "https://www.co.swisher.tx.us/page/swisher.FORECLOSURETRUSTEESALES", link: '(?i)(\.pdf|/page/open/)', all: true}
+  washington: {county: Washington, page: "https://www.co.washington.tx.us/page/washington.County.Clerk", link: '(?i)(\.pdf|/page/open/)', all: true}
   yoakum: {county: Yoakum, page: "https://www.co.yoakum.tx.us/page/Public.Notices", link: '(?i)(\.pdf|/page/open/)', all: true}
 row_key: [county, notice_key]
 county_name_field: county

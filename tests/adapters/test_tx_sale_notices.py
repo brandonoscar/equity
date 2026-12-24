@@ -118,11 +118,36 @@ def test_clean_name(raw: str, name: str | None) -> None:
 
 def test_trustee_notice(monkeypatch: pytest.MonkeyPatch) -> None:
     assert trustee_notice(b"<html>") == []
-    monkeypatch.setattr(tx_sale_notices, "pdf_text", lambda _c: "")
+    monkeypatch.setattr(tx_sale_notices, "pdf_pages", lambda _c: [""])
     assert trustee_notice(b"%PDF scan") == []
-    monkeypatch.setattr(tx_sale_notices, "pdf_text", lambda _c: NUMBERED)
+    monkeypatch.setattr(tx_sale_notices, "pdf_pages", lambda _c: [NUMBERED])
     [row] = trustee_notice(b"%PDF text")
     assert len(row["notice_key"]) == 16 and row["sale_date"] == "2027-01-05"
+
+
+def _lot(n: int, buyer: str) -> list[str]:
+    """A developer's two-page notice; the second page repeats a heading."""
+    return ["FILED Notice of Substitute Trustee's Sale Date: Nov 9, 2026 Lender: TEST LAND LP "
+            "Recording information: A Special Warranty Deed with Vendor's Lien dated June 9, 2020, "
+            f"executed by TEST LAND LP to {buyer}, recorded under Clerk's Document No. 2020{n:05d} "
+            f"and being further secured by Deed of Trust of even date therewith from {buyer}, to "
+            "PAT TESTTRUSTEE, Trustee, recorded. Date of Sale: January 5, 2027",
+            "Notice of Sale (continued) the property is sold as is"]  # fmt: skip
+
+
+def test_a_file_of_a_months_notices_is_split(monkeypatch: pytest.MonkeyPatch) -> None:
+    pages = _lot(1, "ANN TESTOWNER") + _lot(2, "BOB TESTOWNER AND CAT TESTOWNER") + ["", ""]
+    monkeypatch.setattr(tx_sale_notices, "pdf_pages", lambda _c: pages)
+    rows = trustee_notice(b"%PDF text")
+    assert [(r["grantors"], r["deed_of_trust_no"], r["mortgagee"]) for r in rows] == [
+        ("ANN TESTOWNER", "202000001", "TEST LAND LP"),
+        ("BOB TESTOWNER | CAT TESTOWNER", "202000002", "TEST LAND LP")]  # fmt: skip
+    assert rows[1]["notice_key"] == rows[0]["notice_key"] + "-2"
+    # the same notice twice in a file is one row; a short file is never split
+    monkeypatch.setattr(tx_sale_notices, "pdf_pages", lambda _c: _lot(1, "ANN TESTOWNER") * 3)
+    assert len(trustee_notice(b"%PDF text")) == 1
+    monkeypatch.setattr(tx_sale_notices, "pdf_pages", lambda _c: pages[:4])
+    assert len(trustee_notice(b"%PDF text")) == 1
 
 
 class _Adapter(LienAdapter):
@@ -136,7 +161,7 @@ class _Adapter(LienAdapter):
 
 
 def test_every_linked_notice_is_read(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(tx_sale_notices, "pdf_text", lambda _c: NUMBERED)
+    monkeypatch.setattr(tx_sale_notices, "pdf_pages", lambda _c: [NUMBERED])
     names = (b"a 1.pdf", b"a 1.pdf", b"b.pdf", b"c")
     page = b"".join(b'<a href="/%s">x</a>' % n for n in names)
     page += b'<a href="https://other.test/not-this-county.pdf">x</a>'

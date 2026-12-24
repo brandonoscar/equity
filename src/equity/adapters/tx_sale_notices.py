@@ -37,6 +37,8 @@ from pdfminer.pdftypes import stream_value
 from pdfminer.psparser import PSException
 
 PAGES = 4  # a notice is one to four pages
+MAX_PAGES = 300  # of a file that holds a month's notices (the largest seen has 113)
+TITLE_WITHIN = 320  # characters: a clerk's stamp or an address block can stand above the title
 # Page content, unpacked, past which a file is no letter: 230 notices held at most 170 KB, one map
 # sheet 31 MB, and laying out its 100,000 pieces of text took all the memory the machine had.
 MAX_PAGE_BYTES = 2_000_000
@@ -69,11 +71,18 @@ GRANTORS = tuple(re.compile(p) for p in (
     # 'Grantor: JANE TESTOWNER, 1 TEST ST, TESTVILLE, Texas 70000 Beneficiary: ...'
     rf"(?i:\bgrantor(?:\(s\)|s)?\s*:\s*){_NAME},?\s+(?=(?i:p\.?\s?o\.?\s+box\s+)?\d)",
     rf"(?i:\bthe\s+debtors?\s+(?:is|are)?\s*){_NAME}\.\s+\d\.",
+    # a developer's lot: 'secured by Deed of Trust of even date therewith from JANE TESTOWNER, to
+    # A TRUSTEE, Trustee' (the deed named before it is the developer's own)
+    rf"(?i:\bdeed\s+of\s+trust\s+of\s+even\s+date\s+(?:t?here)?with,?\s+(?:executed\s+)?"
+    rf"(?:(?:from|by)\s+)?){_NAME},?\s+(?i:to)\s+{_NAME},?\s+(?i:trustee)\b",
+    rf"(?i:\bdeed\s+of\s+trust\s+dated\b[^:;]{{0,40}}?executed\s+by\s+){_NAME},?\s+(?i:to)\s+"
+    rf"{_NAME},?\s+(?i:trustee)\b",
 ))  # fmt: skip
 MORTGAGEES = tuple(re.compile(p) for p in (
     rf"(?i:\bcurrent\s+mortgagee\s*:\s*){_NAME}\s+(?i:mortgage\s+servicer|current|property|deed)\b",
     rf"[.)]\s+{_NAME}\s+(?i:is\s+the\s+current\s+mortgagee)\b",
     rf"(?i:\bmortgagee\s*:\s*){_NAME}\s+(?i:mortgage\s+servicer|trustee|note|property)\b",
+    rf"(?i:\blender\s*:\s*){_NAME}\s+(?i:recording\s+information)\b",
 ))  # fmt: skip
 # An owners' association's lien: 'a lien against the lots to secure payment of assessments'.
 HOA = re.compile(r"\blien\b.{0,120}?\bsecur\w+\s+(?:the\s+)?payment\s+of\s+(?:\w+\s+){0,3}"
@@ -211,25 +220,65 @@ def notice_row(text: str) -> dict[str, Any] | None:
     }
 
 
+def pdf_pages(content: bytes) -> list[str]:
+    """The text of each page, as far as MAX_PAGES; [] for a sheet too large to be a notice, and
+    a file of several notices is read up to such a sheet."""
+    size, pages = 0, 0
+    for n, page in enumerate(PDFPage.create_pages(PDFDocument(PDFParser(io.BytesIO(content))))):
+        size = size if n < PAGES else 0
+        size += sum(len(stream_value(part).get_data()) for part in page.contents)
+        if n == MAX_PAGES or size > MAX_PAGE_BYTES:
+            break
+        pages = n + 1
+    if size > MAX_PAGE_BYTES and pages < PAGES:
+        return []
+    return extract_text(io.BytesIO(content), maxpages=pages).split("\f")[:pages]
+
+
 def pdf_text(content: bytes) -> str:
     """The text of a PDF's first pages; '' for a sheet too large to be a notice."""
-    size = 0
-    for n, page in enumerate(PDFPage.create_pages(PDFDocument(PDFParser(io.BytesIO(content))))):
-        if n == PAGES:
-            break
-        size += sum(len(stream_value(part).get_data()) for part in page.contents)
-        if size > MAX_PAGE_BYTES:
-            return ""
-    return extract_text(io.BytesIO(content), maxpages=PAGES)
+    return "\f".join(pdf_pages(content)[:PAGES])
+
+
+def split_notices(pages: list[str]) -> list[str]:
+    """The texts of the notices in one file. A file of up to PAGES pages is one notice. A longer
+    one is a month's notices scanned together (Bastrop, Atascosa) when a later page opens with
+    the title; a page so opening that reads as no notice by itself belongs to the one before."""
+    if len(pages) <= PAGES:
+        return ["\f".join(pages)]
+    found: list[list[str]] = []
+    for page in pages:
+        title = TITLE.search(" ".join(page.split()))
+        if not found or (title and title.start() < TITLE_WITHIN):
+            found.append([page])
+        else:
+            found[-1].append(page)
+    out: list[list[str]] = []
+    for part in found:
+        if out and notice_row("\f".join(part[:PAGES])) is None:
+            out[-1] += part
+        else:
+            out.append(part)
+    return ["\f".join(part[:PAGES]) for part in out]
 
 
 def trustee_notice(content: bytes) -> list[dict[str, Any]]:
-    """Listing parser: the one notice in a PDF (its first four pages), keyed by the file's hash."""
+    """Listing parser: the notices in a PDF, keyed by the file's hash and, after the first, their
+    place in it. A later one that names nobody and no recording number is not told from a page
+    of the one before it, and is left out."""
     if not content.startswith(b"%PDF"):
         return []
     try:
-        text = pdf_text(content)
+        texts = split_notices(pdf_pages(content))
     except (PDFSyntaxError, PSException, ValueError, KeyError, TypeError):
         return []  # a damaged file on the page is skipped, as a scan without text is
-    row = notice_row(text)
-    return [{"notice_key": hashlib.sha256(content).hexdigest()[:16], **row}] if row else []
+    key = hashlib.sha256(content).hexdigest()[:16]
+    rows: list[dict[str, Any]] = []
+    for n, text in enumerate(texts):
+        row = notice_row(text)
+        if row is None or {"notice_key": None, **row} in rows:
+            continue
+        if n and not (row["grantors"] or row["deed_of_trust_no"]):
+            continue
+        rows.append({"notice_key": None, **row})
+    return [{**r, "notice_key": key if i == 0 else f"{key}-{i + 1}"} for i, r in enumerate(rows)]

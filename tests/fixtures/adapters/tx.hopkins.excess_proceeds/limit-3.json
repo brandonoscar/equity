@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "amount_held": "1,000.50",
+   "beneficiary": "TESTOWNER,ANN",
+   "cause_number": "TX00001",
+   "sequence": "00001",
+   "through": "11/30/2026"
+  },
+  {
+   "amount_held": "2,000.00",
+   "beneficiary": "TESTOWNER,BOB",
+   "cause_number": "TX00001",
+   "sequence": "00002",
+   "through": "11/30/2026"
+  },
+  {
+   "amount_held": "300.25",
+   "beneficiary": "TESTCO LLC",
+   "cause_number": "TX00002",
+   "sequence": "00001",
+   "through": "11/30/2026"
+  }
+ ],
+ "url": "https://www.hopkinscountytx.org/upload/page/3028/2026/NOVEMBEREXCESSPROCEEDS.pdf"
+}

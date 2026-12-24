@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1628). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1631). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -55,7 +55,7 @@ Cost model as the source rows state it: free (1628). Adapters never log in or pa
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
-| TX | 254 | 81 | 145 | 24 | parcels (41), recorder (36), sales (4), court (9), tax (27), other (28) | parcels (2), court (2), tax (2), liens (1), other (17) |
+| TX | 254 | 84 | 148 | 24 | parcels (41), recorder (36), sales (4), court (9), tax (29), other (29) | parcels (2), court (2), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -1492,12 +1492,14 @@ Cost model as the source rows state it: free (1628). Adapters never log in or pa
 | Hill County | 48217 | Parcels / owners | `tx.hill.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Hood County | 48221 | Sales / transfers | `tx.hood.transfers` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Hood County | 48221 | Tax | `tx.hood.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Hopkins County | 48223 | Other | `tx.hopkins.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Howard County | 48227 | Parcels / owners | `tx.howard.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Jefferson County | 48245 | Tax | `tx.jefferson.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Kaufman County | 48257 | Parcels / owners | `tx.kaufman.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Kaufman County | 48257 | Recorder index | `tx.kaufman.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Kendall County | 48259 | Tax | `tx.kendall.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Kenedy County | 48261 | Parcels / owners | `tx.kenedy.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Kerr County | 48265 | Tax | `tx.kerr.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Kimble County | 48267 | Parcels / owners | `tx.kimble.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Lamar County | 48277 | Recorder index | `tx.lamar.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Lampasas County | 48281 | Recorder index | `tx.lampasas.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1520,6 +1522,7 @@ Cost model as the source rows state it: free (1628). Adapters never log in or pa
 | Palo Pinto County | 48363 | Recorder index | `tx.palo_pinto.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Randall County | 48381 | Recorder index | `tx.randall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Real County | 48385 | Tax | `tx.real.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| Red River County | 48387 | Tax | `tx.red_river.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Rockwall County | 48397 | Recorder index | `tx.rockwall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | San Patricio County | 48409 | Parcels / owners | `tx.san_patricio.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | San Patricio County | 48409 | Tax | `tx.san_patricio.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |

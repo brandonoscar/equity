@@ -2189,6 +2189,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "tx.kendall.tax_roll_delinquent",
                                "tx.real.tax_roll_delinquent",
                                "tx.san_patricio.tax_roll_delinquent",
+                               "tx.kerr.tax_roll_delinquent",
+                               "tx.red_river.tax_roll_delinquent",
                                "tx.trinity.tax_roll_delinquent",
                                "tx.walker.tax_roll_delinquent"],
                    "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
