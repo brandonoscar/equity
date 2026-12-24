@@ -39,3 +39,15 @@ rule_sets:
     - {class: other_lien, in: text, pattern: '\bNOTICE OF LIEN\b|\b(STATUTORY|CITY|MUNICIPAL|MECHANICS?) LIEN\b|^LIEN NOTICE\b'}
     - {class: judgment_lien, in: type, pattern: '\bJUDG(E?MENT)?/? ?(LIEN|LN)\b'}
     - {class: judgment_lien, in: text, pattern: '\bJUDGE?MENT LIEN\b'}
+  # Walton FL (LandmarkWeb): the legal line names the paper ("CERT COPY: JUDGMENT: FINES &
+  # COSTS", "DEFAULT FINAL JUDGMENT"), not a case number. Criminal fines and costs are left out
+  # by the source's own config (exclude_legal; some spellings got past it), and family
+  # court papers are not kept. A FINAL JUDGMENT does not say it is for money: unclear.
+  fl.walton.:
+    - {class: drop, in: text, pattern: '\bFINES?\b|\bJUDGMENT:? COSTS\b'}
+    - {class: drop, in: text, pattern: '\bDISSOLUTION\b|\bSUPPORT\b|\bALIMONY\b|\bPATERNITY\b|\bADOPTION\b|\bNAME CHANGE\b|\bCHANGE OF NAME\b|\bINJUNCTION\b'}
+    - {class: criminal_case_judgment, in: text, pattern: '\bPROBATION\b|\bRESTITUTION\b'}
+  # Gadsden FL prints the court and most often a case number; CF, MM and CT are criminal and
+  # traffic cases. COUNTY COURT or CIRCUIT COURT alone does not say money: unclear.
+  fl.gadsden.:
+    - {class: criminal_case_judgment, in: text, pattern: '\b\d{2,4} ?-? ?(CF|MM|CT) ?-? ?\d'}

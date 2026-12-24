@@ -75,6 +75,8 @@ sources:
   tx.mills.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT JUDGMENT: assignment}
   tx.navarro.recorder_index: {ABSTRACT JUDGEMENT: abstract, ASGMT JUDGEMENT: assignment}
   tx.palo_pinto.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  tx.potter.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
+                             ASSIGNMENT OF JUDGMENT: assignment}  # code ASJ
   tx.randall.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
   tx.rockwall.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.winkler.recorder_index: {ABSTRACT OF JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
@@ -88,6 +90,8 @@ sources:
   tx.lampasas.recorder_index: {ABSTRACT JUDGMENT: abstract}
   tx.llano.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   tx.mitchell.recorder_index: {ABSTRACT OF JUDGEMENT: abstract}
+  tx.fayette.recorder_index: {ABSTRACT JUDGMENT: abstract, ABSTRACT JUDGEMENT ETC: abstract,
+                              ASSIGNMENT OF JUDGMENT: assignment}
   tx.washington.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   # California: an abstract of judgment recorded with the county recorder (CCP 697.310).
   # Renewal: CCP 683.110-683.180 (application for renewal, notice of renewal).
@@ -99,6 +103,20 @@ sources:
                                 "APPLIC FOR & RENEWAL OF JDGMT": renewal}
   ca.modoc.recorder_index: {ABST JDGT: abstract, JUDGEMENT RENEWAL: renewal}
   ca.nevada.recorder_index: {ABSTRACT OF JUDGEMENT: abstract}
+  # Support abstracts stay out (family-support records), and so does Trinity: its two JUDGEMENT
+  # ABSTRACT codes (JABF, JABS) print the same name and one may be the support form.
+  ca.calaveras.recorder_index: {ABST JUDGT: abstract}
+  ca.contra_costa.recorder_index: {ABSTRACT JUDGMENT: abstract}
+  ca.del_norte.recorder_index: {JUDGMENT ABSTRACT CIVIL: abstract,
+                                JUDGMENT ABSTRACT NON SUPPORT: abstract,
+                                JUDGMENT RENEWAL OF: renewal}
+  ca.humboldt.recorder_index: {ABST JDG: abstract, ABST JDG (GOVT): abstract,
+                               ABST JDG (OTHER): abstract}
+  ca.inyo.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
+                           ASSIGNMENT OF JUDGMENT: assignment}  # code 89
+  ca.lake.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
+                           ABSTRACT OF JUDGMENT RENEWAL: renewal, JUDGMENT RENEWAL: renewal}
+  ca.san_benito.recorder_index: {ABSTRACT OF JUDGMENT: abstract, RENEWAL OF JUDGMENT: renewal}
   # Florida: a judgment recorded in the clerk's Official Records.
   fl.hillsborough.or: {CCJ: certified_copy, JUD: certified_copy}
   fl.putnam.or: {CCJ: certified_copy, JUD: certified_copy}
@@ -119,6 +137,13 @@ sources:
   fl.brevard.recorder_index: {JUDGMENT: certified_copy}
   fl.highlands.recorder_index: {FJ: certified_copy, J: certified_copy}
   fl.volusia.recorder_index: {JUDGMENT/ORDER: certified_copy}
+  # Amended and summary judgments, and Okaloosa's HIDDEN (confidential) types, are not listed.
+  fl.gadsden.recorder_index: {FINAL JUDGMENT: certified_copy, JUDGMENT: certified_copy}
+  fl.okaloosa.recorder_index: {FINAL JUDGMENT: certified_copy, JUDGMENT: certified_copy,
+                               FOREIGN JUDGMENT: foreign_registration,
+                               ASSIGNMENT OF JUDGMENT: assignment}  # codes AJ, AJH
+  fl.walton.recorder_index: {JUDGMENT: certified_copy,
+                             CERTIFIED COPY OF A COURT JUDGMENT: certified_copy}
   # New York: a transcript of a judgment docketed with the county clerk (CPLR 5018); a
   # renewal judgment (CPLR 5014; 138 RENEWAL JUDGMENT, 138T) and an assignment of a judgment
   # (10A ASSIGN JUDGMENT; 103 ASSIGNMENT, in the clerk's judgment-family list) cite the
@@ -132,11 +157,37 @@ sources:
   id.ada.recorder_index: {ABSTRACT JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
   id.blaine.recorder_index: {ABSTRACT JUDGMENT: abstract,
                              FOREIGN JUDGMENT: foreign_registration}
+  id.bonneville.recorder_index: {"JUDGMENT, ABSTRACT OF": abstract,
+                                 JUDGMENT ASSIGNMENT: assignment}
   id.teton.recorder_index: {"JUDGMENT, ABSTRACT OF": abstract}
   id.washington.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
   # Nevada: a copy or abstract of a judgment recorded with the county recorder is the lien
   # (NRS 17.150(2)); the index names it only JUDGMENT, as Florida's does.
   nv.esmeralda.recorder_index: {JUDGMENT: certified_copy, DEFAULT JUDGMENT: certified_copy}
+  nv.churchill.recorder_index: {JUDGMENT: certified_copy, DEFAULT JUDGMENT: certified_copy}
+  nv.elko.recorder_index: {JUDGMENT: certified_copy}
+  nv.nye.recorder_index: {JUDGMENT: certified_copy}
+  # Colorado: a certified transcript of the judgment record, recorded with the county clerk and
+  # recorder, is the lien (C.R.S. 13-52-102(1)). A plain JUDGMENT, DEFAULT JUDGMENT or ABSTRACT
+  # OF JUDGEMENT (San Miguel) is not listed: the statute names the transcript. The State is the
+  # creditor on many (99 of 229 of Eagle's), which the index does not explain: some may be
+  # restitution or costs of a criminal case.
+  co.costilla.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript}
+  co.eagle.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript}
+  co.grand.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript}
+  co.larimer.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript}
+  co.montrose.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript}
+  co.ouray.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript}
+  co.rio_grande.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript,
+                                 ASSIGNMENT OF TRANSCRIPT OF JUDGMENT: assignment}  # code ASTJ
+  co.san_miguel.recorder_index: {TRANSCRIPT OF JUDGMENT: transcript}
+  # New Mexico: a transcript of the judgment docket filed with the county clerk is the lien
+  # (NMSA 1978, 39-1-6). A plain JUDGMENT is not listed.
+  nm.rio_arriba.recorder_index: {TRANSCRIPT OF JUDGEMENT: transcript}
+  # Oklahoma: a Statement of Judgment filed with the county clerk is the lien (12 O.S. 706).
+  # JUDGEMENT and JUDGEMENT (NON-STATEMENT) are not listed.
+  ok.canadian.recorder_index: {STATEMENT OF JUDGEMENT: abstract,
+                               ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
   # New York: the county clerk dockets a judgment (CPLR 5018). Dutchess indexes the clerk's
   # own (minutes) and default judgments it docketed, and transcripts from other courts;
   # Orleans' JUDG family (JUDGSAT, JUDGEXEC, JUDGASGN) is the clerk's judgment docket.
@@ -179,16 +230,9 @@ sources:
   # are judgment liens in Arizona is still the owner's call.
   az.yuma.recorder_index: {JUDGMENT ASSIGN.: assignment}  # code JDA
   or.klamath.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
-  ok.canadian.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
-  tx.fayette.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
   wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
   az.gila.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
-  ca.inyo.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code 89
-  co.rio_grande.recorder_index: {ASSIGNMENT OF TRANSCRIPT OF JUDGMENT: assignment}  # code ASTJ
-  fl.okaloosa.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # codes AJ, AJH
-  id.bonneville.recorder_index: {JUDGMENT ASSIGNMENT: assignment}  # code 868
   ok.oklahoma.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AJDG
-  tx.potter.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code ASJ
   # West Virginia: a judgment is docketed with the county clerk, whose judgment lien docket
   # makes the lien good against a buyer of land (W. Va. Code 38-3-5 to 38-3-7). Owner ruling
   # 2026-12-23: count every recorded judgment and label its exact type

@@ -390,6 +390,12 @@ def test_the_2026_12_22_states_list_only_the_documents_that_make_the_lien() -> N
     assert cfg["nv.esmeralda.recorder_index"]["JUDGMENT"] == "certified_copy"
     assert cfg["or.malheur.recorder_index"]["CERTIFICATE OF EXTENSION OF JUDGMENT"] == "renewal"
     assert cfg["tn.shelby.recorder_index"]["COURT DECREE"] == "certified_copy"
+    assert cfg["co.eagle.recorder_index"] == {"TRANSCRIPT OF JUDGMENT": "transcript"}
+    assert cfg["nm.rio_arriba.recorder_index"] == {"TRANSCRIPT OF JUDGEMENT": "transcript"}
+    assert cfg["ok.canadian.recorder_index"]["STATEMENT OF JUDGEMENT"] == "abstract"
+    # California: the abstract is the lien (CCP 697.310); family-support abstracts stay out.
+    assert not any("SUPP" in r and "NON SUPPORT" not in r for s, c in cfg.items()
+                   if s.startswith("ca.") for r in c)  # fmt: skip
     # A plain Idaho JUDGMENT may quiet title; only the abstract is the lien (I.C. 10-1110).
     assert "JUDGMENT" not in cfg["id.blaine.recorder_index"]
     # Oregon's LIEN RECORD ABSTRACT also titles Department of Revenue tax liens.
@@ -443,6 +449,27 @@ def test_a_west_virginia_judgment_is_labelled_by_what_its_entry_prints(
     assert [r["judgment_class"] for r in judgment_filings.filings([row], cfg)] == (
         [label] if label else []
     )
+
+
+@pytest.mark.parametrize(
+    ("source", "text", "label"),
+    [
+        ("fl.walton", "CERT COPY: JUDGMENT: FINES & COSTS", None),
+        ("fl.walton", "FINAL JUDGMENT OF DISSOLUTION", None),
+        ("fl.walton", "CERT COPY: JUDGMENT PROBATION FEES", "criminal_case_judgment"),
+        ("fl.walton", "CERT. COPY: CIVIL JUDGMENT FOR RESTITUTION", "criminal_case_judgment"),
+        ("fl.walton", "DEFAULT FINAL JUDGMENT", "unclear"),
+        ("fl.gadsden", "20-CF-12 CIRCUIT COURT", "criminal_case_judgment"),
+        ("fl.gadsden", "20-CC-12 COUNTY COURT", "unclear"),
+    ],
+)
+def test_florida_fines_and_family_papers_are_not_money_judgments(
+    source: str, text: str, label: str | None
+) -> None:
+    sid = f"{source}.recorder_index"
+    row = {**_inst("f1", "JUDGMENT", source=sid), "legal_desc_raw": text}
+    got = [r["judgment_class"] for r in judgment_filings.filings([row], judgment_filings.load())]
+    assert got == ([label] if label else [])
 
 
 def test_a_source_without_a_rule_set_has_no_class() -> None:

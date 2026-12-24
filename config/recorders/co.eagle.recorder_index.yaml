@@ -47,8 +47,8 @@
 # (266 of 285), transcripts of judgment (228 of 229), state and federal tax liens (all).
 #
 # TODO(Brandon): confirm every mapping. In particular:
-#  - CO: which recorded documents are judgment liens under CO law is not settled here (no
-#    judgment_filings.yaml entry). TRANSCRIPT OF JUDGMENT is ABSTRACT_OF_JUDGMENT (debtor,
+#  - CO: a recorded transcript of judgment is the lien (C.R.S. 13-52-102), listed in
+#    config/judgment_filings.yaml. TRANSCRIPT OF JUDGMENT is ABSTRACT_OF_JUDGMENT (debtor,
 #    creditor), as co.montrose maps TJ; JUDGMENT is COURT_ORDER other/other (mixed direction),
 #    as co.montrose maps JUD.
 #  - LIEN is STATUTORY_LIEN (debtor, creditor): mostly HOA assessment liens, also county and
