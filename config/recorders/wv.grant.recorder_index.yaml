@@ -73,10 +73,10 @@ codes:
   "APPT OF SUBSTITUTE TRUSTEE": {name: "APPT OF SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "APPT OF SUCCESSOR TRUSTEE": {name: "APPT OF SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "ARTICLES": {name: "ARTICLES", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENT (NO FEE)": {name: "ASSIGNMENT (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT (NO FEE)": {name: "ASSIGNMENT (NO FEE)", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSIGNMENT OF RENTS": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASSIGNMENT OF RENTS and LEASES": {name: "ASSIGNMENT OF RENTS and LEASES", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
-  "ASSIGNMENTS": {name: "ASSIGNMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENTS": {name: "ASSIGNMENTS", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "CERT OF LIMITED LIABILITY CO": {name: "CERT OF LIMITED LIABILITY CO", doc_type: OTHER, grantors: other, grantees: other}
   "CERT OF TRADE NAME (NO FEE)": {name: "CERT OF TRADE NAME (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
@@ -96,7 +96,7 @@ codes:
   "CHANGE OF NAME": {name: "CHANGE OF NAME", doc_type: OTHER, grantors: other, grantees: other}
   "CHANGE OF NAME (NO FEE)": {name: "CHANGE OF NAME (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
   "CHURCH TRUSTEES": {name: "CHURCH TRUSTEES", doc_type: OTHER, grantors: other, grantees: other}
-  "CLAIM OF LIEN": {name: "CLAIM OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM OF LIEN": {name: "CLAIM OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "CODICIL": {name: "CODICIL", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "COVENANT": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
@@ -109,7 +109,7 @@ codes:
   "DECLARATION-OIL & GAS NOTICE": {name: "DECLARATION-OIL & GAS NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEED & PLAT": {name: "DEED & PLAT", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED (NO FEE)": {name: "DEED (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED (NO FEE)": {name: "DEED (NO FEE)", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEED - CONV": {name: "DEED - CONV", doc_type: OTHER, grantors: other, grantees: other}
   "DEED WITHOUT CONSIDERATION": {name: "DEED WITHOUT CONSIDERATION", doc_type: OTHER, grantors: other, grantees: other}
   "DEED, NO CONSIDERATION 2 PLATS": {name: "DEED, NO CONSIDERATION 2 PLATS", doc_type: OTHER, grantors: other, grantees: other}
@@ -127,7 +127,7 @@ codes:
   "ESTATE TAX CLOSING DOCUMENT": {name: "ESTATE TAX CLOSING DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ESTATE TAX LIEN": {name: "ESTATE TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "EXECUTION": {name: "EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}
-  "EXECUTION (NO FEE)": {name: "EXECUTION (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "EXECUTION (NO FEE)": {name: "EXECUTION (NO FEE)", doc_type: EXECUTION, grantors: other, grantees: other}
   "EXTENSION & RENEWAL AGREEMENT": {name: "EXTENSION & RENEWAL AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "EXTENSION OF OIL & GAS LEASE": {name: "EXTENSION OF OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "FEDERAL NOTICE OF LIEN": {name: "FEDERAL NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
@@ -148,18 +148,18 @@ codes:
   "FOREIGN CERTIFICATE": {name: "FOREIGN CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "INDENTURE": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
-  "JUDGMENT (NO FEE)": {name: "JUDGMENT (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT (NO FEE)": {name: "JUDGMENT (NO FEE)", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LEASE & PLAT": {name: "LEASE & PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE WITH CONSIDERATION": {name: "LEASE WITH CONSIDERATION", doc_type: OTHER, grantors: other, grantees: other}
   "LIMITED PARTNERSHIP": {name: "LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
-  "LIS PENDENS (NO FEE)": {name: "LIS PENDENS (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS (NO FEE)": {name: "LIS PENDENS (NO FEE)", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LOAN MODIFICATION": {name: "LOAN MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MAP": {name: "MAP", doc_type: OTHER, grantors: other, grantees: other}
   "MAP (NO FEE)": {name: "MAP (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
   "MECHANICS LIEN": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
-  "MECHANICS LIEN (NO FEE)": {name: "MECHANICS LIEN (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "MECHANICS LIEN (NO FEE)": {name: "MECHANICS LIEN (NO FEE)", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "MEMO OF SUBLEASE": {name: "MEMO OF SUBLEASE", doc_type: OTHER, grantors: other, grantees: other}
   "MEMO SUBLEASE & PURCHASE OPT": {name: "MEMO SUBLEASE & PURCHASE OPT", doc_type: OTHER, grantors: other, grantees: other}
   "MEMORANDOM OF AGREEMENT": {name: "MEMORANDOM OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -179,7 +179,7 @@ codes:
   "NOTICE OF CLAIM": {name: "NOTICE OF CLAIM", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF DISQUALIFICATION": {name: "NOTICE OF DISQUALIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE OF ESTATE TAX LIEN": {name: "NOTICE OF ESTATE TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE OF LIEN": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOTICE/BOND ENCUMBRANCE (NO FEE)": {name: "NOTICE/BOND ENCUMBRANCE (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
   "OFFER": {name: "OFFER", doc_type: OTHER, grantors: other, grantees: other}
   "OIL & GAS LEASE": {name: "OIL & GAS LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
@@ -191,7 +191,7 @@ codes:
   "ORDER-INCLUDE ON TRANSFER LIST": {name: "ORDER-INCLUDE ON TRANSFER LIST", doc_type: OTHER, grantors: other, grantees: other}
   "ORDINANCE (NO FEE)": {name: "ORDINANCE (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "PARTIAL RELEASE (NO FEE)": {name: "PARTIAL RELEASE (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE (NO FEE)": {name: "PARTIAL RELEASE (NO FEE)", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PETITION TO CLOSE ESTATE": {name: "PETITION TO CLOSE ESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
@@ -212,7 +212,7 @@ codes:
   "RATIFICATION": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "RECORD OF FIRM NAMES": {name: "RECORD OF FIRM NAMES", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
-  "RELEASE (NO FEE)": {name: "RELEASE (NO FEE)", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE (NO FEE)": {name: "RELEASE (NO FEE)", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE WITH CONSIDERATION": {name: "RELEASE WITH CONSIDERATION", doc_type: OTHER, grantors: other, grantees: other}
   "REMOVAL OF TRUSTEE": {name: "REMOVAL OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "REPORT OF TRUSTEES SALE": {name: "REPORT OF TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}

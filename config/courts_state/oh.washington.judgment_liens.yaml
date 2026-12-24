@@ -1,0 +1,27 @@
+# Washington County (OH) Clerk of Courts: certificates of judgment and state tax liens on the clerk's
+# CourtView eServices search (https://cveaccess.washingtongov.org/eservices/). Read by
+# src/equity/adapters/courtview_eservices.py (see its docstring).
+#
+# Many liens are the clerk's own, for court costs (creditor WASHINGTON COUNTY CLERK OF COURTS):
+# they load with that creditor named. TODO(Brandon): keep them?
+platform: courtview
+source_id: oh.washington.judgment_liens
+county: Washington
+fips: "39167"
+base_url: https://cveaccess.washingtongov.org/eservices/
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
+# too. TODO(Brandon): confirm for judgments.
+first_day: 2016-12-11
+index_lag_days: 3
+health_day: 2022-06-08
+# The search form's case type codes. name: the type as the case page prints it. State tax liens
+# and state certificates are claims of the state, so their judgment_type is other.
+case_types:
+  "JL": {name: JUDGMENT LIEN, judgment_type: money}
+  "TL": {name: TAX LIEN, judgment_type: other}
+terms:
+  url: https://cveaccess.washingtongov.org/eservices/
+  summary: "Washington County OH Clerk of Courts CourtView eServices public search, by case type and file date: free, no login, CAPTCHA, key or account. The home page's notice only disclaims accuracy and liability; it names no limit on automated access, reuse or commercial use. cveaccess.washingtongov.org/robots.txt answers HTTP 404 (no rules). Dates of birth, attorneys, images and docket text are not kept."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -32,6 +32,9 @@ Tables (every row keeps its source_id; full rows stay in the lake under the same
   instrument_parties, cases, case_parties, judgments, businesses, business_roles
   debtor_owner_candidates  v_debtor_owner_candidates stored by compact (fast to filter)
   trust_facts      what each name prints about a trust (name, revocability, date), by compact
+  instrument_cases, court_land  rule outputs (recorded document -> court case by printed case
+                   number; a court judgment's satisfactions and renewals on each side),
+                   loaded with the supplements whenever their files change
 
 name_key is the matcher's key (equity.matching.resolve): upper-case name words, letters and
 digits only, without JR/SR/AND/TR/..., de-duplicated and sorted. street_key is the matcher's
@@ -212,6 +215,13 @@ CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid V
 CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
     record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
     amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
+-- Forced sales a sale list prints (forced_sale, V0025: sheriff, tax deed and trustee sales),
+-- as printed: the status, the scheduled and held dates, the parcel and the lien or judgment
+-- enforced where the list names them (config/liens/ `forced_sale` or `surplus`).
+CREATE TABLE IF NOT EXISTS forced_sales (source_id VARCHAR, sale_uid VARCHAR,
+    sale_type VARCHAR, parcel_uid VARCHAR, case_uid VARCHAR, foreclosed_uid VARCHAR,
+    status VARCHAR, scheduled_on DATE, held_on DATE, opening_bid DECIMAL(14,2),
+    winning_bid DECIMAL(14,2), surplus_amount DECIMAL(14,2), record_key VARCHAR);
 -- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
@@ -226,6 +236,17 @@ CREATE TABLE IF NOT EXISTS listing_numbers (source_id VARCHAR, instrument_uid VA
     instrument_number VARCHAR);
 CREATE TABLE IF NOT EXISTS listing_sites (source_id VARCHAR, instrument_uid VARCHAR,
     street_key VARCHAR, zip5 VARCHAR);
+-- Rule outputs (written into the lake after a source's build, by rules): a recorded document
+-- linked to its court case by the case number its recorder's index prints (instrument_case,
+-- V0042, equity.case_links; source_id is the recorder source), and a court judgment's
+-- satisfaction dates and renewals beside the documents recorded for it (rule_output rows of
+-- rules court_land.*, equity.court_land; source_id is the court source, subject_id the
+-- judgment_uid, result and citations the rule's JSON as written).
+CREATE TABLE IF NOT EXISTS instrument_cases (source_id VARCHAR, row_id VARCHAR,
+    rule_version VARCHAR, instrument_uid VARCHAR, recorded_on DATE, case_number_norm VARCHAR,
+    case_uid VARCHAR, case_source_id VARCHAR, court_id VARCHAR, case_filed_on DATE);
+CREATE TABLE IF NOT EXISTS court_land (source_id VARCHAR, row_id VARCHAR, rule_id VARCHAR,
+    rule_version VARCHAR, subject_id VARCHAR, result VARCHAR, citations VARCHAR);
 """
 
 # Every value the index holds for a parcel, one row per value with its basis (named after the
@@ -313,6 +334,34 @@ SELECT o.source_id, o.judgment_uid, j.case_uid, o.party_id,
 FROM judgment_obligors o
 LEFT JOIN judgment_ids j ON j.source_id = o.source_id AND j.judgment_uid = o.judgment_uid
 LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id;
+-- Each recorded document tied to a court case, and how: 'instrument_case' (the case number
+-- its recorder's index prints equals the case's, rule case_link.exact_case_number) or
+-- 'judgment.lien_instrument_uid' (the court source names the document as its judgment's lien
+-- instrument). link_ref cites the row. A document with no row is not shown to have no case.
+CREATE OR REPLACE VIEW v_instrument_case AS
+SELECT ic.source_id AS instrument_source_id, ic.instrument_uid, ic.recorded_on,
+       ic.case_source_id, ic.case_uid, ic.case_source_id || ':' || ic.case_uid AS case_ref,
+       ic.court_id, ic.case_number_norm AS case_number, 'instrument_case' AS link,
+       'instrument_case:' || ic.row_id AS link_ref
+FROM instrument_cases ic
+UNION ALL
+SELECT NULL, t.lien_instrument_uid, NULL, t.source_id, t.case_uid,
+       t.source_id || ':' || t.case_uid, c.court_id, c.case_number,
+       'judgment.lien_instrument_uid', 'judgment:' || t.source_id || ':' || t.judgment_uid
+FROM judgment_terms t
+LEFT JOIN (SELECT source_id, case_uid, any_value(court_id) AS court_id,
+                  any_value(case_number) AS case_number FROM cases GROUP BY ALL) c
+  ON c.source_id = t.source_id AND c.case_uid = t.case_uid
+WHERE t.lien_instrument_uid IS NOT NULL;
+-- The court_land rule rows (equity.court_land) with the judgment's case: rule_id
+-- court_land.satisfaction_dates, court_land.renewal_dates or court_land.renewal_pair; result
+-- is the rule's JSON (docs/definitions.md). Filter on case_ref or judgment_uid.
+CREATE OR REPLACE VIEW v_court_land AS
+SELECT l.source_id, l.subject_id AS judgment_uid, j.case_uid,
+       l.source_id || ':' || j.case_uid AS case_ref, l.rule_id, l.rule_version, l.result,
+       l.citations, l.row_id
+FROM court_land l
+LEFT JOIN judgment_ids j ON j.source_id = l.source_id AND j.judgment_uid = l.subject_id;
 -- Several judgments of one creditor against one debtor, by name key (a saved search, not a
 -- conclusion: same name key is a lead, not proof of one person or one creditor). One row per
 -- (debtor name key, creditor name key, state): each court judgment counted once however many
@@ -720,10 +769,12 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
-             ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
+             ("tax_sale_events", "parcel_uid"), ("forced_sales", "parcel_uid"),
+             ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
              ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
-             ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"))  # fmt: skip
+             ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"),
+             ("instrument_cases", "instrument_uid"), ("court_land", "subject_id"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -1052,6 +1103,15 @@ class FileSource:
     def files(self, source_id: str, table: str) -> list[str]:
         return sorted(str(p) for p in (self.lake / source_id / table).glob("*.parquet"))
 
+    def stamp(self, source_id: str, table: str, name: str | None = None) -> str:
+        """A short hash of a table's Parquet files (names, sizes, modification times), or of
+        the one file so named: it changes when a rule rewrites them."""
+        h = hashlib.sha256()
+        for p in sorted((self.lake / source_id / table).glob(name or "*.parquet")):
+            st = p.stat()
+            h.update(f"{p.name}:{st.st_size}:{st.st_mtime_ns};".encode())
+        return h.hexdigest()[:12]
+
     def tables(self, source_id: str) -> set[str]:
         """Lake tables this source built rows for (its _counts.json)."""
         counts = json.loads((self.lake / source_id / "_counts.json").read_text() or "{}")
@@ -1123,6 +1183,16 @@ class RemoteSource:
         counts = json.loads(json.loads(self._bundles[source_id]).get("_counts.json", "{}"))
         return {t for t, n in counts.items() if n}
 
+    def stamp(self, source_id: str, table: str, name: str | None = None) -> str:
+        """A short hash of a table's Parquet files in the bucket (names and sizes), or of the
+        one file so named: it changes when a rule rewrites them."""
+        files, _ = self.store.list_dir(f"{source_id}/{table}/")
+        h = hashlib.sha256()
+        for n, size in sorted(files.items()):
+            if n.endswith(".parquet") and (name is None or n == name):
+                h.update(f"{n}:{size};".encode())
+        return h.hexdigest()[:12]
+
     def files(self, source_id: str, table: str) -> list[str]:
         files, _ = self.store.list_dir(f"{source_id}/{table}/")
         base = f"{self.store.base_url}/object/{self.store.bucket}/{source_id}/{table}"
@@ -1190,18 +1260,34 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                           "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "forced_sales": ("forced_sale", ("source_id", "sale_uid", "sale_type", "parcel_uid",
+                     "case_uid", "foreclosed_uid", "status", "scheduled_on", "held_on",
+                     "opening_bid", "winning_bid", "surplus_amount", "record_key"), ()),
     "parcel_points": ("parcel_geometry", ("source_id", "parcel_uid", "lon", "lat",
                       "location_method"), ("lon",)),
     "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),
                         ("instrument_number",)),
     "role_last_seen": ("business_role", ("source_id", "sos_id", "party_id", "role", "valid_to"),
                        ("valid_to",)),
+    "instrument_cases": ("instrument_case", ("source_id", "row_id", "rule_version",
+                         "instrument_uid", "recorded_on", "case_number_norm", "case_uid",
+                         "case_source_id", "court_id", "case_filed_on"), ()),
+    "court_land": ("rule_output", ("source_id", "row_id", "rule_id", "rule_version",
+                   "subject_id", "result", "citations"), ()),
 }  # fmt: skip
+# Lake tables rules write after a source's build (not in its _counts.json, and not part of its
+# version): their supplements load whenever the files a table reads change (Source.stamp).
+RULE_TABLES = frozenset({"instrument_case", "rule_output"})
+# Supplements that read only some files of their lake table (by file name).
+SUPPLEMENT_FILES: dict[str, str] = {"court_land": "court_land.parquet"}
 # Supplements read from only some sources (the rest get no rows): the listing numbers of the
 # sources config/parcel_context.yaml lists.
 SUPPLEMENT_SOURCES: dict[str, Any] = {"listing_numbers": parcel_context.numbered_source}
 # A further condition on the lake rows, used when the lake table has the column it names.
-SUPPLEMENT_WHERE: dict[str, tuple[str, str]] = {"parcel_points": ("valid_to", "valid_to IS NULL")}
+SUPPLEMENT_WHERE: dict[str, tuple[str, str]] = {
+    "parcel_points": ("valid_to", "valid_to IS NULL"),
+    "court_land": ("rule_id", "rule_id LIKE 'court_land.%'"),
+}
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
                       "value_parts")  # fmt: skip
@@ -1233,13 +1319,14 @@ def index_supplements(
         legacy = hashlib.sha256(("1" + version).encode()).hexdigest()[:16]
         if before == legacy:  # written before per-table versions: the first nine tables at "1"
             before, versions = version, {t: "1" for t in LEGACY_SUPPLEMENTS}
+        want_versions = _supplement_versions(source, sid)
         if force or before != version:
             tables = list(SUPPLEMENTS)
         else:
-            tables = [t for t in SUPPLEMENTS if versions.get(t) != SUPPLEMENT_VERSIONS[t]]
+            tables = [t for t in SUPPLEMENTS if versions.get(t) != want_versions[t]]
         if not tables:
             continue
-        has = source.tables(sid) & lakes
+        has = (source.tables(sid) | RULE_TABLES) & lakes
         con.execute("BEGIN TRANSACTION")
         try:
             row = con.execute("SELECT counts FROM supplement_runs WHERE source_id = ?",
@@ -1252,6 +1339,9 @@ def index_supplements(
                 only = SUPPLEMENT_SOURCES.get(table)
                 files = source.files(sid, lake) if lake in has and (
                     only is None or only(sid)) else []  # fmt: skip
+                if table in SUPPLEMENT_FILES:
+                    files = [f for f in files
+                             if f.rsplit("/", 1)[-1] == SUPPLEMENT_FILES[table]]  # fmt: skip
                 if not files:
                     continue
                 present = _columns(con, files)
@@ -1264,7 +1354,11 @@ def index_supplements(
                 col, cond = SUPPLEMENT_WHERE.get(table, ("", ""))
                 if col in present:
                     conds.append(cond)
-                select = ", ".join(c if c in present else f"NULL AS {c}" for c in cols)
+                # a rule's table may carry no source_id: the folder's source is its source
+                sid_sql = "'" + sid.replace("'", "''") + "'"
+                select = ", ".join(c if c in present
+                                   else f"{sid_sql} AS source_id" if c == "source_id"
+                                   else f"NULL AS {c}" for c in cols)  # fmt: skip
                 where = f" WHERE {' AND '.join(conds)}" if conds else ""
                 reader = "read_parquet(?, union_by_name = true)"
                 con.execute(f"INSERT INTO {table} SELECT {select} FROM {reader}{where}",  # noqa: S608
@@ -1276,7 +1370,7 @@ def index_supplements(
             con.execute("DELETE FROM supplement_runs WHERE source_id = ?", [sid])
             con.execute("INSERT INTO supplement_runs VALUES (?, ?, ?, ?)",
                         [sid, version, datetime.now(UTC),
-                         json.dumps({**counts, "_versions": SUPPLEMENT_VERSIONS})])  # fmt: skip
+                         json.dumps({**counts, "_versions": want_versions})])  # fmt: skip
             con.execute("COMMIT")
         except Exception:
             con.execute("ROLLBACK")
@@ -1286,6 +1380,18 @@ def index_supplements(
         if loaded:
             log(f"supplements {sid}: " + ", ".join(f"{k} {v:,}" for k, v in loaded.items()))
     return done
+
+
+def _supplement_versions(source: Any, sid: str) -> dict[str, str]:
+    """Each supplement's version for one source: SUPPLEMENT_VERSIONS, and for a table read
+    from a rule's lake table (RULE_TABLES) that plus a stamp of the files it reads, so a rule
+    rerun reloads it without a new build of the source."""
+    out = dict(SUPPLEMENT_VERSIONS)
+    stamp = getattr(source, "stamp", None)
+    for table, (lake, _cols, _keep) in SUPPLEMENTS.items():
+        if lake in RULE_TABLES and stamp is not None:
+            out[table] += ":" + stamp(sid, lake, SUPPLEMENT_FILES.get(table))
+    return out
 
 
 MATCHER = ("matches", "debtor_summary", "people", "person_of", "bankruptcy_flags",
@@ -1785,7 +1891,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                     AND g.role = 'grantor' AND gn.name_key = c.name_key)  -- out, not in
     GROUP BY owned.lead_id
 ), bk AS (  -- the matcher's bankruptcy flags on a debtor record
-    SELECT dp.lead_id, list(DISTINCT b.chapter || ' ' || coalesce(b.status, '')) AS flags
+    SELECT dp.lead_id, list(DISTINCT trim(coalesce(b.chapter, '') || ' ' || coalesce(b.status, '')))
+             AS flags
     FROM dp JOIN m_bankruptcy_flags b ON b.debtor_party_id = dp.pid
     GROUP BY dp.lead_id
 ), gate AS (  -- equity.matching.gate on the debtor records: eligible rows, else why not
@@ -1798,14 +1905,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     FROM dp JOIN m_death_flags f ON f.debtor_party_id = dp.pid
     GROUP BY dp.lead_id
 ), bkname AS (  -- the same name on a bankruptcy case in the state (a lead, not a match)
-    SELECT c.lead_id, count(DISTINCT bc.case_uid) AS cases,
-           max(bc.petition_on) AS last_petition_on,
-           bool_or(bc.discharge_on IS NOT NULL) AS any_discharge
-    FROM c JOIN names n ON n.name_key = c.name_key
-    JOIN sources s ON s.source_id = n.source_id AND s.state = c.state
-    JOIN case_parties cp ON cp.source_id = n.source_id AND cp.party_id = n.party_id
-    JOIN bankruptcies bc ON bc.source_id = cp.source_id AND bc.case_uid = cp.case_uid
-    GROUP BY c.lead_id
+    SELECT c.lead_id, b.cases, b.last_petition_on, b.any_discharge
+    FROM c JOIN _bk_same b ON b.state = c.state AND b.name_key = c.name_key
 )
 SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        CASE WHEN lien.lead_id IS NOT NULL OR mm.auto OR addr.lead_id IS NOT NULL THEN 'A'
@@ -2243,6 +2344,9 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
         con.execute("DROP TABLE IF EXISTS _judgments_new")
         con.execute("CREATE OR REPLACE TABLE _judgments_done (state VARCHAR, bucket INTEGER, "
                     "buckets INTEGER)")  # fmt: skip
+    bankruptcy_facts.begin_coverage(  # its same-name counts are the leads'
+        con, "judgments_ranked", resume and {"_judgments_new", "_judgments_done"} <= have, "leads"
+    )
     done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
         "SELECT state, bucket, buckets FROM _judgments_done").fetchall()}  # fmt: skip
     for state, buckets in chunks:
@@ -2267,6 +2371,7 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CREATE TABLE judgments_ranked AS SELECT * FROM _judgments_new "
                 "ORDER BY state, recoverable DESC NULLS LAST, amount DESC NULLS LAST")  # fmt: skip
     con.execute("DROP TABLE _judgments_new")
+    bankruptcy_facts.finish_coverage(con, "judgments_ranked")
     con.execute("DROP TABLE IF EXISTS _judgments_done")
     con.execute("CHECKPOINT")
     row = con.execute("SELECT count(*) FROM judgments_ranked").fetchone()
@@ -2313,6 +2418,9 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
                     "buckets INTEGER)")  # fmt: skip
     done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
         "SELECT state, bucket, buckets FROM _leads_done").fetchall()}  # fmt: skip
+    # how far a same-name count of 0 can be trusted
+    bankruptcy_facts.begin_coverage(con, "leads", resume and {"_leads_new", "_leads_done"} <= have)
+    bankruptcy_facts.same_name_counts(con, "SELECT name_key FROM debtor_owner_candidates")
     for state, buckets in chunks:
         for bucket in range(buckets):
             if (state, bucket, buckets) in done:
@@ -2334,6 +2442,7 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("DROP TABLE IF EXISTS leads")
     con.execute("CREATE TABLE leads AS SELECT * FROM _leads_new ORDER BY lead_id")
     con.execute("DROP TABLE _leads_new")
+    bankruptcy_facts.finish_coverage(con, "leads")
     con.execute("DROP TABLE IF EXISTS _leads_done")
     con.execute("CHECKPOINT")
 

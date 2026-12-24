@@ -17,6 +17,7 @@ RSS = "us.ohnb.rss"
 LIENS = "oh.testcounty.liens"
 CIVIL = "oh.testcounty.civil"
 SOS = "oh.sos.business"
+ROLL = "oh.testcounty.parcels"
 
 
 def _name(con: duckdb.DuckDBPyConnection, src: str, pid: str, raw: str, kind: str) -> None:
@@ -38,7 +39,14 @@ def _case(con: duckdb.DuckDBPyConnection, src: str, uid: str, court: str, filed:
 @pytest.fixture
 def idx(tmp_path: Path) -> duckdb.DuckDBPyConnection:
     con = connect(tmp_path / "bk.duckdb")
-    for sid, st in ((CL, "US"), (RSS, "OH"), (LIENS, "OH"), (CIVIL, "OH"), (SOS, "OH")):
+    for sid, st in (
+        (CL, "US"),
+        (RSS, "OH"),
+        (LIENS, "OH"),
+        (CIVIL, "OH"),
+        (SOS, "OH"),
+        (ROLL, "OH"),
+    ):
         con.execute("INSERT INTO sources VALUES (?, ?, '1', now(), '{}')", [sid, st])
     alpha = "TESTOWNER ALPHA"
     # Three filings by one name in Ohio's bankruptcy courts, one of them joint; a fourth on
@@ -108,6 +116,14 @@ def idx(tmp_path: Path) -> duckdb.DuckDBPyConnection:
     _name(con, SOS, "m1", alpha, "unknown")
     con.execute("INSERT INTO business_roles VALUES (?, 'B1', 'm1', 'officer', 'President')",
                 [SOS])  # fmt: skip
+    # Owners of record: ALPHA with DELTA on P1; ALPHA alone on P2 (listed twice, one name);
+    # DELTA and EPSILON on P3 (neither has a bankruptcy).
+    for pid, raw, parcel in (("w1", alpha, "39001-P1"), ("w2", "TESTOWNER DELTA", "39001-P1"),
+                             ("w3", alpha, "39001-P2"), ("w4", "ALPHA TESTOWNER", "39001-P2"),
+                             ("w5", "TESTOWNER DELTA", "39001-P3"),
+                             ("w6", "TESTOWNER EPSILON", "39001-P3")):  # fmt: skip
+        _name(con, ROLL, pid, raw, "unknown")
+        con.execute("INSERT INTO owners VALUES (?, ?, ?, DATE '2026-01-01')", [ROLL, pid, parcel])
     return con
 
 
@@ -240,3 +256,22 @@ def test_dossier_lists_the_facts_of_the_record_its_cases_and_documents(
     assert owed is not None
     assert {(f["fact"], f["subject_id"]) for f in owed.bankruptcy_facts} == {
         ("holder_in_bankruptcy", "ohx:cv-1")}  # fmt: skip
+
+
+def test_co_owner_in_bankruptcy_needs_another_owner_by_name(
+    built: duckdb.DuckDBPyConnection,
+) -> None:
+    rows = _facts(built, "co_owner_in_bankruptcy")
+    alpha = {"ohnb:0:20-bk-00001", "ohnb:0:23-bk-00002", "ohsb:2:23-bk-00005",
+             "ohsb:2:25-bk-00006"}  # fmt: skip
+    # P1 only: P2's two records print one name (one owner), P3's owners have no case
+    assert {(r["subject_kind"], r["subject_id"]) for r in rows} == {("parcel", "39001-P1")}
+    assert {r["related_id"] for r in rows} == alpha
+    one = next(r for r in rows if r["related_id"] == "ohnb:0:20-bk-00001")
+    assert one["rule_id"] == "bankruptcy_facts.co_owner_in_bankruptcy.person_name"
+    assert one["value_text"] == "TESTOWNER ALPHA" and one["match_key"] == "ALPHA TESTOWNER"
+    assert one["citations"] == [f"{ROLL}:w1", f"{ROLL}:w2", f"{CL}:c1",
+                                f"{CL}:ohnb:0:20-bk-00001"]  # fmt: skip
+    assert one["case_filed_on"] == date(2020, 1, 10)
+    got = facts_for(built, ["39001-P1"])
+    assert got is not None and {r["fact"] for r in got} == {"co_owner_in_bankruptcy"}

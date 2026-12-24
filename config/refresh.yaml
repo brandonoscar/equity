@@ -20,6 +20,13 @@
 #   append   polled feed: each poll is a new part; rows already stored are dropped from it
 #
 # Every refresh writes _snapshots/<date>.json (row counts per table): the source's history.
+#
+# A rebuild whose main table (or another of 50 rows up) comes back empty, or with fewer than half its rows, does not replace
+# the stored one (equity.refresh.refusal). may_shrink lists sources (patterns) where the smaller
+# build is right and the owner accepts it. A sale list needs no entry: it may shrink, and an
+# empty one is believed after three empty reads over two days.
+may_shrink: []
+
 rules:
   # Court RSS: the feeds hold about a day of entries, so they are due on every run of the
   # refresh workflow (every 6 hours; it was every 2 until bucket egress went over the plan).
@@ -127,7 +134,7 @@ rules:
             in.delaware.tax_sale, in.delaware.tax_sale_results, mn.dakota.sheriff_sales,
             mn.wright.tax_forfeited_land, mn.mille_lacs.tax_forfeited_land,
             mn.carlton.tax_forfeited_land_sale, co.douglas.tax_lien_sale,
-            co.saguache.tax_lien_sale, ut.box_elder.tax_sale, ak.kenai_peninsula.land_sale,
+            ut.box_elder.tax_sale, ak.kenai_peninsula.land_sale,
             ak.fairbanks_north_star.tax_foreclosures, ga.dekalb.surplus_property,
             ga.dekalb.excess_funds, nv.washoe.excess_proceeds, az.mohave.excess_proceeds, la.shreveport.adjudicated_property,
             nm.valencia.tax_auction, ks.linn.tax_sale, pa.cumberland.tax_sales, sc.york.tax_sale,
@@ -418,6 +425,10 @@ publisher_updates:
   ca.siskiyou.recorder_index: null
   fl.brevard.recorder_index: null
   fl.highlands.recorder_index: null
+  # Gadsden FL (Creative Data Solutions Public Inquiry, by 7-day window) and Walton FL
+  # (LandmarkWeb, by recording day): neither site states a posting cadence.
+  fl.gadsden.recorder_index: null
+  fl.walton.recorder_index: null
   nj.hudson.recorder_index: null
   sc.pickens.recorder_index: null
   pa.dauphin.recorder_index: null
@@ -572,6 +583,36 @@ publisher_updates:
   wa.lincoln.recorder_index: null
   ca.san_luis_obispo.recorder_index: null
   ok.cleveland.recorder_index: null
+  ok.oklahoma.recorder_index: null
+  nm.rio_arriba.recorder_index: null
+  tx.potter.recorder_index: null
+  id.bonneville.recorder_index: null
+  nv.nye.recorder_index: null
+  tx.lavaca.recorder_index: null
+  ca.humboldt.recorder_index: null
+  ca.inyo.recorder_index: null
+  ca.calaveras.recorder_index: null
+  al.shelby.recorder_index: null
+  az.gila.recorder_index: null
+  ca.del_norte.recorder_index: null
+  ca.lake.recorder_index: null
+  ca.san_benito.recorder_index: null
+  ca.trinity.recorder_index: null
+  co.costilla.recorder_index: null
+  co.ouray.recorder_index: null
+  co.rio_grande.recorder_index: null
+  co.san_miguel.recorder_index: null
+  fl.okaloosa.recorder_index: null
+  ia.cerro_gordo.recorder_index: null
+  ia.hamilton.recorder_index: null
+  ks.reno.recorder_index: null
+  mn.mille_lacs.recorder_index: null
+  mt.gallatin.recorder_index: null
+  mt.lake.recorder_index: null
+  pa.beaver.recorder_index: null
+  pa.cambria.recorder_index: null
+  pa.lackawanna.recorder_index: null
+  pa.lancaster.recorder_index: null
   # Day-index recorder searches (BIS NC, eDocTec TX, DuProcess MS): no cadence checked yet.
   nc.avery.recorder_index: null
   nc.columbus.recorder_index: null
@@ -613,6 +654,34 @@ publisher_updates:
   nc.surry.recorder_index: null
   # Minnesota eCRV public search: no cadence checked yet.
   mn.statewide.ecrv: null
+  # cogov.net (OK) and eDocTec WebForms (TX): the sites say they are updated daily; not measured.
+  ok.canadian.recorder_index: null
+  tx.fayette.recorder_index: null
+  # Tyler EagleWeb (guest sessions) and Tyler Self-Service counties added with them: no
+  # cadence checked yet.
+  ca.mendocino.recorder_index: null
+  mt.lewis_and_clark.recorder_index: null
+  nc.johnston.recorder_index: null
+  nm.grant.recorder_index: null
+  ut.box_elder.recorder_index: null
+  ut.iron.recorder_index: null
+  ut.kane.recorder_index: null
+  ut.sevier.recorder_index: null
+  ut.summit.recorder_index: null
+  ut.tooele.recorder_index: null
+  wa.benton.recorder_index: null
+  wa.clallam.recorder_index: null
+  wa.grant.recorder_index: null
+  wa.island.recorder_index: null
+  wa.jefferson.recorder_index: null
+  wa.kitsap.recorder_index: null
+  wa.lewis.recorder_index: null
+  wa.pacific.recorder_index: null
+  wa.spokane.recorder_index: null
+  wa.thurston.recorder_index: null
+  wa.walla_walla.recorder_index: null
+  wa.whitman.recorder_index: null
+  wy.fremont.recorder_index: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.

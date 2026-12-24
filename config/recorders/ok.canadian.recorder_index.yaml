@@ -1,0 +1,287 @@
+# Canadian County, OK: county clerk's land records index by Dimensional Concepts
+# (https://search.cogov.net/okcana/). Read by the generic adapter
+# src/equity/adapters/cogov_index.py (platform: cogov_index).
+#
+# Drafted on 2026-12-22 from the site's own document type list with
+# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler config;
+# rule = a name pattern; default = OTHER; _neutral = other/other roles outside Texas;
+# hand = set by hand from the name and the direction sampled below):
+# default 97, excluded 8, hand 25, lexicon 95, lexicon_neutral 4, rule 12, rule_neutral 2.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction, sampled over 921 documents (2024-09-09 to 12, 2025-06-03, 2026-12-18):
+#    mortgages run from people to organizations; statements of judgment, state and federal
+#    tax liens and their releases and assessment liens from the creditor;
+#  - SJ (Statement of Judgement) is loaded as ABSTRACT_OF_JUDGMENT: the creditor files it
+#    with the county clerk to make a court judgment a lien on land, as an abstract does in
+#    Texas. No judgment_filings.yaml entry until you confirm it;
+#  - the amount is a deed's price, or what a mortgage, lien or judgment secures or claims.
+#  - exclude_codes: vital, family, child-support (DHS judgments), guardianship, medical and
+#    military records are dropped before anything is stored (data minimization), as is every
+#    document in the military-discharge (D-) and physicians' (Y-) books: exclude_prefixes.
+platform: cogov_index
+source_id: ok.canadian.recorder_index
+name: "Canadian County OK Clerk land records index (cogov.net)"
+state: OK
+county_name: Canadian
+county_fips: "40017"
+base_url: https://search.cogov.net/okcana/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://search.cogov.net/okcana/
+  summary: "Canadian County's Public Information Access Service disclaimer (read in full 2026-12-22) covers accuracy, liability and indemnity; no clause on automated access, robots, scraping, bulk download or redistribution. The index search needs no login (an account is offered, not required); no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "The information provided by Canadian County is provided 'as is' and for reference only. The user expressly agrees that the use of Canadian County's web site is at the user's sole risk. Canadian County does not warrant that the service will be uninterrupted or error free. Any information published on this server could contain technical inaccuracies or typographical errors. Changes may be made periodically to the tax laws, administrative rules, tax releases and similar materials; these changes may or may not be incorporated in any new materials on the web site. Canadian County makes every effort to produce and publish the most current and accurate information possible. No warranties, expressed or implied, are provided for the data provided, its use, or its interpretation. Canadian County does not guarantee the accuracy of the material contained herein and is not responsible for any misuse or misrepresentation of this information or its derivatives. If you have obtained information from a source other than Canadian County, be aware that electronic data can be altered subsequent to original distribution. Data can also quickly become out-of-date. It is recommended that careful attention be paid to the contents of any data associated with a file, and that the originator of the data or information be contacted with any questions regarding appropriate use. You should always use the original recorded documents for legal transactions. In no event shall Canadian County become liable to users of this data, or any other party, for any loss or damages, consequential or otherwise, including but not limited to time, money, or goodwill, arising from the use, misuse, operation or modification of the data. In using the data, users further agree to indemnify, defend, and hold harmless Canadian County for any and all liability of any nature arising out of or resulting from the lack of accuracy, currency or completeness, or correctness of the data, the use or misuse of the data. In addition, the information on this server, or site, is subject to change without notice and does not represent a commitment on the part of Canadian County in the future. Images available here may have been altered or enhanced for clarity. We encourage you to review the actual documents that are available for viewing and photocopying at the County Clerk's office from 8:00am-4:30pm Monday-Friday. Should you need any assistance, please feel free to call our office at 405-295-6122. This website contains information on Notices of Federal Tax Lien and other lien documents that is not identical in content to documents presented to this office by IRS. Therefore, the results of a search of this indexing system cannot be relied upon in judicial or administrative proceedings related to title or transfer of property, including but not limited to searches relative to sales of property and foreclosure proceedings, in determining ownership interests in property on which a Notice of Federal Tax Lien attaches. For assistance in obtaining a copy of the required document as filed by IRS, please contact the County Clerk's Office at 405-295-6122."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "AA": {name: "Assumption Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "ABS": {name: "Assignment / Bill of Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "ACL": {name: "Affidavit of Cancellation of Lien", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ACU": {name: "Assignment & Continuation of UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "AD": {name: "Administrator's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "ADD": {name: "Addendum", doc_type: OTHER, grantors: other, grantees: other}
+  "AF": {name: "Affidavit", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFS": {name: "Assignment of Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "AG": {name: "Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "AI": {name: "Assignment Interest", doc_type: OTHER, grantors: other, grantees: other}
+  "AJ": {name: "Affidavit of Joint/Life Tenant", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AL": {name: "Assignment of Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "ALL": {name: "Allotment", doc_type: OTHER, grantors: other, grantees: other}
+  "AM": {name: "Assignment of Mortgage", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "AMFS": {name: "Amended Financial Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "AML": {name: "Amended Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "AMM": {name: "Amended Mortgage", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "AMML": {name: "Amended Mechanic's Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "AMOG": {name: "Amended Mortgage Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "AMT": {name: "Amendment", doc_type: OTHER, grantors: other, grantees: other}
+  "AMU": {name: "Amendment of UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "AN": {name: "Annexation", doc_type: OTHER, grantors: other, grantees: other}
+  "AO": {name: "Assignment of Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "AORR": {name: "Assignment Overriding Royalty Interest", doc_type: OTHER, grantors: other, grantees: other}
+  "AP": {name: "Appointment", doc_type: OTHER, grantors: other, grantees: other}
+  "APL": {name: "Amended Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "APP": {name: "Application", doc_type: OTHER, grantors: other, grantees: other}
+  "AR": {name: "Assignment of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ARD": {name: "Articles of Dissolution", doc_type: OTHER, grantors: other, grantees: other}
+  "ARI": {name: "Articles of Incorporation", doc_type: OTHER, grantors: other, grantees: other}
+  "ASG": {name: "Assignment", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASJ": {name: "Assignment of Statement of Judgement", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "AST": {name: "Assessment Lien", doc_type: HOA_LIEN, grantors: creditor, grantees: debtor}
+  "ASTR": {name: "Affidavit of Successor Trustee", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ATL": {name: "Attorney's Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "ATODD": {name: "Affidavit of Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: other, grantees: other}
+  "ATR": {name: "Affidavit of Trustee", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AU": {name: "Assignment of UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "BA": {name: "Bankruptcy", doc_type: OTHER, grantors: other, grantees: other}
+  "BB": {name: "Bail Bond Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "BI": {name: "Bond Indenture", doc_type: OTHER, grantors: other, grantees: other}
+  "BID": {name: "Bid", doc_type: OTHER, grantors: other, grantees: other}
+  "BL": {name: "By-Laws", doc_type: OTHER, grantors: other, grantees: other}
+  "BO": {name: "Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "CA": {name: "Certificate of Annexation", doc_type: OTHER, grantors: other, grantees: other}
+  "CAV": {name: "Caveat", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {name: "Contract for Deed", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "CE": {name: "Cemetery Deed", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CF": {name: "Continuation Fixture File", doc_type: OTHER, grantors: other, grantees: other}
+  "CFN": {name: "Cancellation of Fictitious Name", doc_type: OTHER, grantors: other, grantees: other}
+  "CFS": {name: "Continuation of Financing Stmt", doc_type: OTHER, grantors: other, grantees: other}
+  "CI": {name: "Certificate of Incorporation", doc_type: OTHER, grantors: other, grantees: other}
+  "CL": {name: "Claims", doc_type: OTHER, grantors: other, grantees: other}
+  "CMB": {name: "Commissioners - Budget", doc_type: OTHER, grantors: other, grantees: other}
+  "CMD": {name: "Commissioners - Donation", doc_type: OTHER, grantors: other, grantees: other}
+  "CME": {name: "Commissioners - Estimate", doc_type: OTHER, grantors: other, grantees: other}
+  "CML": {name: "Commissioners - Letter", doc_type: OTHER, grantors: other, grantees: other}
+  "CMM": {name: "Commissioners - Memorandum", doc_type: OTHER, grantors: other, grantees: other}
+  "CMN": {name: "Commissioners - Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "CMP": {name: "Commissioners - Proposal", doc_type: OTHER, grantors: other, grantees: other}
+  "CMS": {name: "Commissioners - Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "CMT": {name: "Commissioners - Transfer", doc_type: OTHER, grantors: other, grantees: other}
+  "CND": {name: "Certificate of Non Development", doc_type: OTHER, grantors: other, grantees: other}
+  "CO": {name: "Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "COA": {name: "Change of Address", doc_type: OTHER, grantors: other, grantees: other}
+  "CREBL": {name: "Commercial Real Estate Broker Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "CS": {name: "Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "CT": {name: "Certificate", doc_type: OTHER, grantors: other, grantees: other}
+  "CU": {name: "Continuation of UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "CV": {name: "Conveyance", doc_type: OTHER, grantors: other, grantees: other}
+  "D": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DD": {name: "Dedication", doc_type: OTHER, grantors: other, grantees: other}
+  "DE": {name: "Decree", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DIS": {name: "Disclaimer", doc_type: OTHER, grantors: other, grantees: other}
+  "DISP": {name: "Disposal", doc_type: OTHER, grantors: other, grantees: other}
+  "DL": {name: "Declaration", doc_type: OTHER, grantors: other, grantees: other}
+  "DLC": {name: "Declaration of Condominium", doc_type: OTHER, grantors: other, grantees: other}
+  "DM": {name: "Dismissal", doc_type: OTHER, grantors: other, grantees: other}
+  "DSL": {name: "Dissolution", doc_type: OTHER, grantors: other, grantees: other}
+  "DT": {name: "Decree Determining Death", doc_type: OTHER, grantors: other, grantees: other}
+  "EA": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ED": {name: "Executor's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EMCO": {name: "Employment Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTL": {name: "Expiration Of State Tax Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "ETC": {name: "Estate Tax Closing Letter", doc_type: OTHER, grantors: other, grantees: other}
+  "EX": {name: "Execution", doc_type: OTHER, grantors: other, grantees: other}
+  "FC": {name: "Foreclosure", doc_type: OTHER, grantors: other, grantees: other}
+  "FD": {name: "Decree of Final Distribution", doc_type: OTHER, grantors: other, grantees: other}
+  "FF": {name: "Fixture Filing", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FN": {name: "Fictitious Name Affidavit", doc_type: OTHER, grantors: other, grantees: other}
+  "FS": {name: "Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "FTL": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "GRN": {name: "Grant", doc_type: OTHER, grantors: other, grantees: other}
+  "JE": {name: "Journal Entry", doc_type: OTHER, grantors: other, grantees: other}
+  "JNS": {name: "Judgement (Non-Statement)", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "JU": {name: "Judgement", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LA": {name: "Lot Line Adjustment", doc_type: OTHER, grantors: other, grantees: other}
+  "LE": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "LN": {name: "Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "LP": {name: "Lis Pendens Notice", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LR": {name: "Release of Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "LT": {name: "Letters of Testamentary", doc_type: OTHER, grantors: other, grantees: other}
+  "LTR": {name: "Letter", doc_type: OTHER, grantors: other, grantees: other}
+  "M": {name: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MA": {name: "Mortgage Agreement/Ext", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MD": {name: "Mineral Deed", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MF": {name: "Master Form", doc_type: OTHER, grantors: other, grantees: other}
+  "MG": {name: "Merger", doc_type: OTHER, grantors: other, grantees: other}
+  "ML": {name: "Mechanic's Lien", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MM": {name: "Mortgage Modification", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MMOG": {name: "Mortgage Modification of Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "MOG": {name: "Mortgage Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "MS": {name: "Marshall's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "MT": {name: "Memorandum of Trust", doc_type: OTHER, grantors: other, grantees: other}
+  "NC": {name: "Name Change", doc_type: OTHER, grantors: other, grantees: other}
+  "NFI": {name: "Notice of Federal Interest", doc_type: OTHER, grantors: other, grantees: other}
+  "NO": {name: "Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "NPT": {name: "Nunc Pro Tunc Order", doc_type: OTHER, grantors: other, grantees: other}
+  "OA": {name: "Owner's Association", doc_type: OTHER, grantors: other, grantees: other}
+  "OGL": {name: "Oil & Gas Lease", doc_type: LEASE, grantors: other, grantees: other}
+  "OGM": {name: "Oil, Gas, & Minerals", doc_type: OTHER, grantors: other, grantees: other}
+  "OOO": {name: "Oath", doc_type: OTHER, grantors: other, grantees: other}
+  "OR": {name: "Order", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORD": {name: "Ordinance", doc_type: OTHER, grantors: other, grantees: other}
+  "ORR": {name: "Overriding Royalty Interest", doc_type: OTHER, grantors: other, grantees: other}
+  "OS": {name: "Order Confirming Sale", doc_type: OTHER, grantors: other, grantees: other}
+  "PA": {name: "Purchase Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "PASG": {name: "Partial Assignment", doc_type: OTHER, grantors: other, grantees: other}
+  "PC": {name: "Protective Covenant", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "PD": {name: "Personal Representative's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PDM": {name: "Partial Dismissal", doc_type: OTHER, grantors: other, grantees: other}
+  "PE": {name: "Petition", doc_type: OTHER, grantors: other, grantees: other}
+  "PF": {name: "Proof of Death & Heirship", doc_type: OTHER, grantors: other, grantees: other}
+  "PFT": {name: "Partial Release of Federal Tax Lien", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "PL": {name: "Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "PMT": {name: "Permit", doc_type: OTHER, grantors: other, grantees: other}
+  "PO": {name: "Power of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "POL": {name: "Policy", doc_type: OTHER, grantors: other, grantees: other}
+  "POR": {name: "Revocation Power of Attorney", doc_type: OTHER, grantors: other, grantees: other}
+  "PP": {name: "Patent Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "PPL": {name: "Personal Property Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "PR": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRC": {name: "Proclamation", doc_type: OTHER, grantors: other, grantees: other}
+  "PRF": {name: "Partial Release Fixture File", doc_type: OTHER, grantors: other, grantees: other}
+  "PRJ": {name: "Partial Release of Judgement", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRL": {name: "Partial Release of Lien", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PRM": {name: "Partial Release of Mortgage", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PRMD": {name: "Personal Representitive's Mineral Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "PRML": {name: "Partial Release of Mechanics Lien", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PSL": {name: "Partial Release of State Tax Lien", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "PSR": {name: "Partial Release of State of Judgement", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  "PUB": {name: "Publication", doc_type: OTHER, grantors: other, grantees: other}
+  "PV": {name: "Partial Vacation of Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "QC": {name: "Quit Claim Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "QM": {name: "Quit Claim Mineral Deed", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "QT": {name: "Quiet Title Decree", doc_type: OTHER, grantors: other, grantees: other}
+  "RA": {name: "Ratification", doc_type: OTHER, grantors: other, grantees: other}
+  "RAG": {name: "Release of Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "RAL": {name: "Release of Assesment Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RAT": {name: "Release of Attorney's Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "RB": {name: "Release of Bail Bond Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "RC": {name: "Royalty Conveyance", doc_type: OTHER, grantors: other, grantees: other}
+  "RCB": {name: "Release of Cash/Surety Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "RCEBL": {name: "Release of Commercial Real Estate Broker Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "RCPT": {name: "Receipt", doc_type: OTHER, grantors: other, grantees: other}
+  "RD": {name: "Resale Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RDO": {name: "Rental Division Order", doc_type: OTHER, grantors: other, grantees: other}
+  "RE": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RESC": {name: "Rescission", doc_type: OTHER, grantors: other, grantees: other}
+  "RET": {name: "Release of Estate Tax", doc_type: OTHER, grantors: other, grantees: other}
+  "RF": {name: "Release of Fixture Filing", doc_type: OTHER, grantors: other, grantees: other}
+  "RFN": {name: "Revocation Fictitious Name", doc_type: OTHER, grantors: other, grantees: other}
+  "RFT": {name: "Release of Federal Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RJ": {name: "Release of Judgement", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RJN": {name: "Release of Judgement (Non-Statement)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RL": {name: "Release of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RLP": {name: "Release of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RM": {name: "Release of Mortgage", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RML": {name: "Release of Mechanic's Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "RMOG": {name: "Release of Mortgage of Oil & Gas", doc_type: OTHER, grantors: other, grantees: other}
+  "RN": {name: "Release of Notice", doc_type: OTHER, grantors: other, grantees: other}
+  "RNJ": {name: "Renewal of Judgement", doc_type: OTHER, grantors: other, grantees: other}
+  "RO": {name: "Release of Oil & Gas Lease", doc_type: OTHER, grantors: other, grantees: other}
+  "ROC": {name: "Report of Commissioner", doc_type: OTHER, grantors: other, grantees: other}
+  "RPD": {name: "Repudiation", doc_type: OTHER, grantors: other, grantees: other}
+  "RPL": {name: "Release of Personal Property Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "RPT": {name: "Report (Miscellaneous)", doc_type: OTHER, grantors: other, grantees: other}
+  "RRM": {name: "Rescission of Release of Mortgage", doc_type: OTHER, grantors: other, grantees: other}
+  "RS": {name: "Resolution", doc_type: OTHER, grantors: other, grantees: other}
+  "RSJ": {name: "Release Statement of Judgement", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RSL": {name: "Release of State Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "RSN": {name: "Resignation", doc_type: OTHER, grantors: other, grantees: other}
+  "RT": {name: "Restrictions (Declaration of)", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "RU": {name: "Release of UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "RUP": {name: "Release of UCC, Partial", doc_type: OTHER, grantors: other, grantees: other}
+  "RV": {name: "Revocation", doc_type: OTHER, grantors: other, grantees: other}
+  "RWY": {name: "Right of Way Agreement", doc_type: EASEMENT, grantors: other, grantees: other}
+  "SA": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SC": {name: "Sale Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "SD": {name: "Sheriff's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SI": {name: "Sign-In Sheet", doc_type: OTHER, grantors: other, grantees: other}
+  "SJ": {name: "Statement of Judgement", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "SOI": {name: "Stipulation of Interest", doc_type: OTHER, grantors: other, grantees: other}
+  "STL": {name: "State Tax Lien", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor}
+  "STR": {name: "State Tax Lien Refile", doc_type: OTHER, grantors: other, grantees: other}
+  "SU": {name: "Survey", doc_type: OTHER, grantors: other, grantees: other}
+  "TC": {name: "Tort Claim", doc_type: OTHER, grantors: other, grantees: other}
+  "TD": {name: "Trustee's Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TI": {name: "Trust Indenture", doc_type: OTHER, grantors: other, grantees: other}
+  "TM": {name: "Termination Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "TMD": {name: "Trustee's Mineral Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "TODD": {name: "Transfer on Death Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TS": {name: "Title Sheet", doc_type: OTHER, grantors: other, grantees: other}
+  "TSCR": {name: "Transcript", doc_type: OTHER, grantors: other, grantees: other}
+  "TX": {name: "Tax Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "VA": {name: "Vacation", doc_type: OTHER, grantors: other, grantees: other}
+  "VL": {name: "Vendor's Lien", doc_type: OTHER, grantors: other, grantees: other}
+  "VO": {name: "Void", doc_type: OTHER, grantors: other, grantees: other}
+  "VR": {name: "Variance", doc_type: OTHER, grantors: other, grantees: other}
+  "WA": {name: "Waiver", doc_type: OTHER, grantors: other, grantees: other}
+  "WD": {name: "Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WFT": {name: "Withdrawal Federal Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "WI": {name: "Will", doc_type: OTHER, grantors: other, grantees: other}
+  "WN": {name: "Withdrawn Instrument", doc_type: OTHER, grantors: other, grantees: other}
+  "WSL": {name: "Withdrawal State Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+exclude_prefixes: ["D", "Y"]
+exclude_codes:
+  "BC": "Birth Certificate"
+  "DC": "Death Certificate"
+  "DG": "Discharge"
+  "DV": "Decree of Divorce"
+  "GD": "Guardian's Deed"
+  "HL": "Hospital Lien"
+  "JDHS": "Judgment - DHS"
+  "MC": "Marriage Certificate"
+  "MED": "Medical Lien"
+  "MEL": "Medical License"
+  "PHL": "Physician's Lien"
+  "REP": "Report of Physicians"
+  "RHL": "Release of Hospital Lien"
+  "RJDHS": "Release Judgement - DHS"
+  "RMED": "Release of Medical Lien"
+  "RNJDHS": "Renewal of Judgment - DHS"
+  "RPH": "Release of Physicians Lien"

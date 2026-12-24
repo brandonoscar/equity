@@ -42,7 +42,8 @@ FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
 CONFIG_DIR = Path(__file__).parents[2] / "config"
 ENABLED = ("de.sussex.recorder_index", "fl.indian_river.recorder_index",
            "fl.martin.recorder_index", "fl.okeechobee.recorder_index",
-           "fl.wakulla.recorder_index", "nh.merrimack.recorder_index",
+           "fl.wakulla.recorder_index", "fl.walton.recorder_index",
+           "nh.merrimack.recorder_index",
            "nv.churchill.recorder_index", "nv.elko.recorder_index")  # fmt: skip
 # Configs written but switched off, awaiting an owner decision (Larimer: its frequent-user
 # agreement).

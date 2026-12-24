@@ -76,7 +76,7 @@ codes:
   "CHANGE OF NAME": {name: "CHANGE OF NAME", doc_type: OTHER, grantors: other, grantees: other}
   "CHURCH TRUSTEE": {name: "CHURCH TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "COMMISSION MINUTES": {name: "COMMISSION MINUTES", doc_type: OTHER, grantors: other, grantees: other}
-  "COMPENSATION LIEN": {name: "COMPENSATION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "COMPENSATION LIEN": {name: "COMPENSATION LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "CONTINUATION": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT BOND": {name: "CONTRACT BOND", doc_type: OTHER, grantors: other, grantees: other}
   "CORPORATION": {name: "CORPORATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -84,13 +84,13 @@ codes:
   "CORRECTION DEED NO FEE": {name: "CORRECTION DEED NO FEE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COUNTY COMMISSION ORDER": {name: "COUNTY COMMISSION ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "COUNTY JUDGMENT LIEN": {name: "COUNTY JUDGMENT LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "COURT/ORDER": {name: "COURT/ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "COURT/ORDER": {name: "COURT/ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "COURT/ORDER/FEE": {name: "COURT/ORDER/FEE", doc_type: OTHER, grantors: other, grantees: other}
   "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEFAULT": {name: "DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "DELINQUENT TAX": {name: "DELINQUENT TAX", doc_type: OTHER, grantors: other, grantees: other}
-  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "DEPOSITION/WILL": {name: "DEPOSITION/WILL", doc_type: OTHER, grantors: other, grantees: other}
   "DEPT OF HIGHWAYS": {name: "DEPT OF HIGHWAYS", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
@@ -142,7 +142,6 @@ codes:
   "ORDER SETTLEMENT": {name: "ORDER SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER WILL": {name: "ORDER WILL", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER-LIEN": {name: "ORDER-LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "OUT OF COUNTY DEATH": {name: "OUT OF COUNTY DEATH", doc_type: OTHER, grantors: other, grantees: other}
   "PARTITION DEED": {name: "PARTITION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "PAYMENT BOND": {name: "PAYMENT BOND", doc_type: OTHER, grantors: other, grantees: other}
   "PERFORMANCE BOND": {name: "PERFORMANCE BOND", doc_type: OTHER, grantors: other, grantees: other}
@@ -175,11 +174,11 @@ codes:
   "SMALL ESTATE INTESTATE": {name: "SMALL ESTATE INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE RESCISSION": {name: "SMALL ESTATE RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE TESTATE": {name: "SMALL ESTATE TESTATE", doc_type: OTHER, grantors: other, grantees: other}
-  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STATE TAX LIEN": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STATE TAX WITHDRAWAL": {name: "STATE TAX WITHDRAWAL", doc_type: RELEASE, grantors: other, grantees: other}
   "STATUTORY LIEN": {name: "STATUTORY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
-  "STRAW DEED": {name: "STRAW DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "STRAW DEED": {name: "STRAW DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SUBSTITUTE TRUSTEE": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "SURRENDER OF OIL & GAS LS": {name: "SURRENDER OF OIL & GAS LS", doc_type: OTHER, grantors: other, grantees: other}
@@ -188,10 +187,10 @@ codes:
   "TERMINATION OF LEASE": {name: "TERMINATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATION STATEMENTS": {name: "TERMINATION STATEMENTS", doc_type: OTHER, grantors: other, grantees: other}
   "TIMBER CONTRACT": {name: "TIMBER CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST": {name: "TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TRUSTEE DEED": {name: "TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TRUSTEES REPORT": {name: "TRUSTEES REPORT", doc_type: OTHER, grantors: other, grantees: other}
-  "UNIFORM TRANS ON DEATH": {name: "UNIFORM TRANS ON DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "UNIFORM TRANS ON DEATH": {name: "UNIFORM TRANS ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "WILL PROBATE": {name: "WILL PROBATE", doc_type: OTHER, grantors: other, grantees: other}
   "WILL/MISC": {name: "WILL/MISC", doc_type: OTHER, grantors: other, grantees: other}
@@ -200,6 +199,7 @@ exclude_codes:
   "BIRTH-ALIVE": "BIRTH-ALIVE"
   "BIRTH-DEAD": "BIRTH-DEAD"
   "DEATH": "DEATH"
+  "OUT OF COUNTY DEATH": "OUT OF COUNTY DEATH"
   "DIVORCE": "DIVORCE"
   "MARRIAGE APPLICATION": "MARRIAGE APPLICATION"
   "MILITARY DISCHARGE": "MILITARY DISCHARGE"

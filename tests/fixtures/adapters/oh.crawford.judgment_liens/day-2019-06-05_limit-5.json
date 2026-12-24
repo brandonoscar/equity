@@ -1,0 +1,198 @@
+{
+ "cases": [
+  {
+   "amounts": [
+    {
+     "Amount": "$306.81",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/05/2019",
+   "lien": {
+    "Rendered Date": "12/10/2018"
+   },
+   "number": "JL 20190339",
+   "parties": [
+    {
+     "address": [
+      "7460 TEST ST",
+      "Bucyrus, Oh 44820"
+     ],
+     "name": "TESTOWNER B560D5 INC",
+     "role": "plaintiff"
+    },
+    {
+     "address": [
+      "4564 TEST ST",
+      "Bucyrus, Oh 44820"
+     ],
+     "name": "TESTOWNER 9259A2",
+     "role": "defendant"
+    }
+   ],
+   "status": "",
+   "type": "Judgment Lien"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "$452.26",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/05/2019",
+   "lien": {
+    "Rendered Date": "12/10/2018"
+   },
+   "number": "JL 20190340",
+   "parties": [
+    {
+     "address": [
+      "7460 TEST ST",
+      "Bucyrus, Oh 44820"
+     ],
+     "name": "TESTOWNER B560D5 INC",
+     "role": "plaintiff"
+    },
+    {
+     "address": [
+      "4861 TEST ST",
+      "Marion, Oh 43302"
+     ],
+     "name": "TESTOWNER 718DCE",
+     "role": "defendant"
+    },
+    {
+     "address": [
+      "4861 TEST ST",
+      "Marion, Oh 43302"
+     ],
+     "name": "TESTOWNER 2518A1",
+     "role": "defendant"
+    }
+   ],
+   "status": "",
+   "type": "Judgment Lien"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "$1,022.42",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [],
+   "filed": "06/05/2019",
+   "lien": {
+    "Rendered Date": "07/25/2018"
+   },
+   "number": "JL 20190341",
+   "parties": [
+    {
+     "address": [
+      "6958 TEST ST",
+      "San Diego, Ca 92108"
+     ],
+     "name": "TESTOWNER 84C670 LLC",
+     "role": "plaintiff"
+    },
+    {
+     "address": [
+      "2297 TEST ST",
+      "Bucyrus, Oh 44820"
+     ],
+     "name": "TESTOWNER 57CDA3",
+     "role": "defendant"
+    }
+   ],
+   "status": "",
+   "type": "Judgment Lien"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "$1,039.46",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [
+    "08/23/2019"
+   ],
+   "filed": "06/05/2019",
+   "lien": {
+    "Rendered Date": "02/11/2019"
+   },
+   "number": "JL 20190342",
+   "parties": [
+    {
+     "address": [
+      "6207 TEST ST",
+      "Broadview Heights, Oh 44147"
+     ],
+     "name": "TESTOWNER 1AEF0B",
+     "role": "plaintiff"
+    },
+    {
+     "address": [
+      "4770 TEST ST",
+      "Galion, Oh 44833"
+     ],
+     "name": "TESTOWNER 407E7D",
+     "role": "defendant"
+    }
+   ],
+   "status": "",
+   "type": "Judgment Lien"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "$36,807.00",
+     "Cost": "",
+     "Interest": "",
+     "Per": ""
+    }
+   ],
+   "docket_released": [
+    "01/27/2020"
+   ],
+   "filed": "06/05/2019",
+   "lien": {
+    "Rendered Date": "02/11/2019"
+   },
+   "number": "JL 20190343",
+   "parties": [
+    {
+     "address": [
+      "5599 TEST ST",
+      "Galion, Oh 44833"
+     ],
+     "name": "TESTOWNER 1AEF0B",
+     "role": "plaintiff"
+    },
+    {
+     "address": [
+      "3426 TEST ST",
+      "Galion, Oh 44833"
+     ],
+     "name": "TESTOWNER 8BBEFB",
+     "role": "defendant"
+    }
+   ],
+   "status": "",
+   "type": "Judgment Lien"
+  }
+ ],
+ "day": "2019-06-05",
+ "listed": 5
+}

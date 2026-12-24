@@ -238,3 +238,31 @@ def test_allows_only_the_link_click_recaptcha_on_the_archive_results_page() -> N
     for url, text in refused:
         with pytest.raises(ChallengeError):
             page(url, text)
+
+
+def test_an_empty_results_page_is_asked_again_then_refused(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The archive sometimes answers a session's later search with an empty 200 page; the
+    search is sent again after each wait, and refused only once the waits run out."""
+    sleeps: list[float] = []
+    monkeypatch.setattr(wa.time, "sleep", sleeps.append)
+    monkeypatch.setattr(wa.WADigitalArchives, "EMPTY_RETRY_WAITS", (1.0, 2.0))
+    rows = [_row("BB02", "TESTOWNER", "BOB", "Debtor", "JUDGEMENT")]
+    inner = _site({"": rows})
+    empties = [2]  # the first two results pages come back empty
+
+    def flaky(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if method == "GET" and empties[0]:
+            empties[0] -= 1
+            return 200, ""
+        return inner(method, url, form)
+
+    a, site = _adapter(flaky)
+    found = a.search_year(2025)
+    assert found["rows"] == 1 and sleeps == [1.0, 2.0]
+    assert [c[0] for c in site.calls if not c[1].endswith("robots.txt")] == [
+        "POST", "GET", "POST", "GET", "POST", "GET"]  # a fresh search each time  # fmt: skip
+    b, _ = _adapter(lambda m, u, f: (200, '{"Redirect": 1}') if m == "POST" else (200, " "))
+    with pytest.raises(wa.EmptyAnswer, match="empty page"):
+        b.search_year(2025)

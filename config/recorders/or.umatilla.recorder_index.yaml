@@ -183,12 +183,12 @@ codes:
   "CONSENT": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "CONSENT TERMINATION": {name: "CONSENT TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "CONST LIEN - SATISFACTION W/O WAIVER OF DEBT": {name: "CONST LIEN - SATISFACTION W/O WAIVER OF DEBT", doc_type: OTHER, grantors: other, grantees: other}
-  "CONSTRUCTION - LIEN": {name: "CONSTRUCTION - LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN": {name: "CONSTRUCTION - LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "CONSTRUCTION - LIEN AFFIDAVIT OF POSTING": {name: "CONSTRUCTION - LIEN AFFIDAVIT OF POSTING", doc_type: OTHER, grantors: other, grantees: other}
   "CONSTRUCTION - LIEN BOND": {name: "CONSTRUCTION - LIEN BOND", doc_type: OTHER, grantors: other, grantees: other}
   "CONSTRUCTION - LIEN CANCELLATION": {name: "CONSTRUCTION - LIEN CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
   "CONSTRUCTION - LIEN PARTIAL RELEASE": {name: "CONSTRUCTION - LIEN PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "CONSTRUCTION - LIEN RELEASE": {name: "CONSTRUCTION - LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSTRUCTION - LIEN RELEASE": {name: "CONSTRUCTION - LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "CONSTRUCTION - LIEN SATISFACTION": {name: "CONSTRUCTION - LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN": {name: "CONSTRUCTION - LIEN WAVIER OF CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "CONSTRUCTION - OLD COMPLETION LIEN CORRECTION": {name: "CONSTRUCTION - OLD COMPLETION LIEN CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -283,7 +283,7 @@ codes:
   "DEED - PARTIAL SATISFACTION OF JUDGMENT": {name: "DEED - PARTIAL SATISFACTION OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
   "DEED - PARTITION PLAT": {name: "DEED - PARTITION PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "DEED - PERSONAL REPRESENTATIVES DEED": {name: "DEED - PERSONAL REPRESENTATIVES DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED - QUITCLAIM": {name: "DEED - QUITCLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - QUITCLAIM": {name: "DEED - QUITCLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEED - ROAD MAINTENANCE AGREEMENT": {name: "DEED - ROAD MAINTENANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "DEED - ROAD VACATION": {name: "DEED - ROAD VACATION", doc_type: OTHER, grantors: other, grantees: other}
   "DEED - SHERIFFS DEED": {name: "DEED - SHERIFFS DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -302,7 +302,7 @@ codes:
   "DEED - TRUSTEES DEED": {name: "DEED - TRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}
   "DEED - TRUSTEES DEED RECISSION": {name: "DEED - TRUSTEES DEED RECISSION", doc_type: OTHER, grantors: other, grantees: other}
   "DEED - US GOVT EXEMPT TRANSACTIONS": {name: "DEED - US GOVT EXEMPT TRANSACTIONS", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED - WARRANTY DEED": {name: "DEED - WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED - WARRANTY DEED": {name: "DEED - WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEED BANKRUPTCY PROCEEDING": {name: "DEED BANKRUPTCY PROCEEDING", doc_type: OTHER, grantors: other, grantees: other}
   "DEED INHERITANCE TAX RECIEPT": {name: "DEED INHERITANCE TAX RECIEPT", doc_type: OTHER, grantors: other, grantees: other}
   "DEED RECORD ADDENDUM": {name: "DEED RECORD ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
@@ -350,7 +350,7 @@ codes:
   "HARARDOUS SUBSTANCES CERTIFICATE AND INDEMNITY": {name: "HARARDOUS SUBSTANCES CERTIFICATE AND INDEMNITY", doc_type: OTHER, grantors: other, grantees: other}
   "HAZARDOUS SUBSTANCE ACTIVITY": {name: "HAZARDOUS SUBSTANCE ACTIVITY", doc_type: OTHER, grantors: other, grantees: other}
   "HAZARDOUS SUBSTANCE CERTIFICATE AND INDEMNITY RELEASE": {name: "HAZARDOUS SUBSTANCE CERTIFICATE AND INDEMNITY RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "HOSPITAL - LIEN": {name: "HOSPITAL - LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSPITAL - LIEN": {name: "HOSPITAL - LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "HOSPITAL - LIEN SATISFACTION": {name: "HOSPITAL - LIEN SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "HOSPITAL LIEN - RELEASE": {name: "HOSPITAL LIEN - RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "INTERGOVERNMENTAL FEES-FEDERAL": {name: "INTERGOVERNMENTAL FEES-FEDERAL", doc_type: OTHER, grantors: other, grantees: other}
@@ -454,7 +454,7 @@ codes:
   "MORTGAGE - ADDENDUM": {name: "MORTGAGE - ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - AGREEMENT": {name: "MORTGAGE - AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - AMENDMENT OF MORTGAGE": {name: "MORTGAGE - AMENDMENT OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
-  "MORTGAGE - ASSIGNMENT": {name: "MORTGAGE - ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - ASSIGNMENT": {name: "MORTGAGE - ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "MORTGAGE - ASSIGNMENT OF RENTS": {name: "MORTGAGE - ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - ASSUMPTION AGREEMENT": {name: "MORTGAGE - ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - COLLATERAL ASSIGNMENT": {name: "MORTGAGE - COLLATERAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -462,7 +462,7 @@ codes:
   "MORTGAGE - EXTENSION OF MORTGAGE": {name: "MORTGAGE - EXTENSION OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - MASTER FORM": {name: "MORTGAGE - MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - MISCELLANEOUS RECORDINGS": {name: "MORTGAGE - MISCELLANEOUS RECORDINGS", doc_type: OTHER, grantors: other, grantees: other}
-  "MORTGAGE - MODIFICATION": {name: "MORTGAGE - MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE - MODIFICATION": {name: "MORTGAGE - MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "MORTGAGE - MORTGAGE AND ASSIGNMENT": {name: "MORTGAGE - MORTGAGE AND ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - NEW CORRECTED MORTGAGE": {name: "MORTGAGE - NEW CORRECTED MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE - NOTICE INTENT TO FILE LES PENDENS": {name: "MORTGAGE - NOTICE INTENT TO FILE LES PENDENS", doc_type: OTHER, grantors: other, grantees: other}
@@ -544,10 +544,10 @@ codes:
   "TRUST DEED - AMENDED NOTICE OF SALE": {name: "TRUST DEED - AMENDED NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - AMENDMENT OF TRUST DEED": {name: "TRUST DEED - AMENDMENT OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - APPOINTMENT OF SUCCESSOR TRUSTEE": {name: "TRUST DEED - APPOINTMENT OF SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE": {name: "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE": {name: "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
   "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE & RECON. WITHOUT SATISFACTION": {name: "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE & RECON. WITHOUT SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE & RECONVEYANCE (FULL OR PARTIAL)": {name: "TRUST DEED - APPOINTMENT OR SUBSTITUTION OF TRUSTEE & RECONVEYANCE (FULL OR PARTIAL)", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUST DEED - ASSIGNMENT": {name: "TRUST DEED - ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED - ASSIGNMENT": {name: "TRUST DEED - ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "TRUST DEED - ASSIGNMENT LEASES RENTS CORR": {name: "TRUST DEED - ASSIGNMENT LEASES RENTS CORR", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - ASSIGNMENT OF ESCROW ACCOUNT": {name: "TRUST DEED - ASSIGNMENT OF ESCROW ACCOUNT", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - ASSIGNMENT OF LEASES & RENTS": {name: "TRUST DEED - ASSIGNMENT OF LEASES & RENTS", doc_type: OTHER, grantors: other, grantees: other}
@@ -569,7 +569,7 @@ codes:
   "TRUST DEED - EXTENSION OF TRUST DEED": {name: "TRUST DEED - EXTENSION OF TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - MASTER FORM": {name: "TRUST DEED - MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - MISCELLANEOUS RECORDING": {name: "TRUST DEED - MISCELLANEOUS RECORDING", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUST DEED - MODIFICATION": {name: "TRUST DEED - MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST DEED - MODIFICATION": {name: "TRUST DEED - MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "TRUST DEED - MODIFICATION CORRECTION": {name: "TRUST DEED - MODIFICATION CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - NEW CORRECTED TRUST DEED": {name: "TRUST DEED - NEW CORRECTED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED - NOTICE (DEFAULTS, DAMAGE, REMEDY)": {name: "TRUST DEED - NOTICE (DEFAULTS, DAMAGE, REMEDY)", doc_type: OTHER, grantors: other, grantees: other}

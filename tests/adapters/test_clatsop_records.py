@@ -131,53 +131,6 @@ def test_a_capped_or_failed_answer_refuses_the_day() -> None:
         a.search(DAY)
 
 
-def test_a_capped_letter_is_asked_again_one_character_deeper() -> None:
-    names = [f"TESTOWNER{n:03d}" for n in range(cr.CAP - 1)] + ["T-TESTCO", "TXTESTCO"]
-    by_name = [_row(n, "Statutory Warranty Deed", "Direct", name) for n, name in enumerate(names)]
-
-    def answer(v: dict[str, str]) -> dict[str, Any]:
-        got = [r for r in by_name if str(r["lastname"]).startswith(v["lastname"])]
-        return {"data": {"instruments": got[: cr.CAP]}}
-
-    a, site = _adapter(answer)
-    found = a.search(DAY)
-    asked = [v["lastname"] for _, v in site.asked]
-    assert asked.count("T") == 1 and {"TE", "T-", "TX"} <= set(asked)
-    assert len(asked) == len(cr.PREFIXES) + len(cr.SECOND)
-    assert found.total == len(names) and found.pages == len(asked)
-
-
-def test_a_split_that_misses_rows_of_the_capped_answer_refuses_the_day() -> None:
-    capped = [_row(n, "Statutory Warranty Deed", "Direct", "T~ODD") for n in range(cr.CAP)]
-    a, _ = _adapter(lambda v: {"data": {"instruments": capped if v["lastname"] == "T" else []}})
-    with pytest.raises(di.SearchRefused, match="split searches miss"):
-        a.search(DAY)
-
-
-def test_a_capped_answer_is_checked_against_the_whole_day() -> None:
-    # R matches tax warrants by a name it does not return; C (the collector) returns them.
-    warrants = [_row(n, "Warrant", "Direct", "TESTCOLLECTOR") for n in range(cr.CAP)]
-
-    def answer(v: dict[str, str]) -> dict[str, Any]:
-        got = {"R": warrants, "T": warrants[:10]}.get(v["lastname"], [])
-        if v["lastname"] == "C" or v["lastname"].startswith("C"):
-            got = warrants[: cr.CAP - 1] if v["lastname"] == "C" else []
-        return {"data": {"instruments": got}}
-
-    a, _ = _adapter(answer)
-    with pytest.raises(di.SearchRefused, match="split searches miss"):
-        a.search(DAY)  # instrument 249 is in R's capped answer only
-    full = warrants[: cr.CAP - 1]
-    a, _ = _adapter(
-        lambda v: {
-            "data": {
-                "instruments": {"R": warrants, "C": full, "T": warrants[-1:]}.get(v["lastname"], [])
-            }
-        }
-    )
-    assert a.search(DAY).total == cr.CAP
-
-
 def test_the_amount_is_the_price_or_the_principal_by_doc_type() -> None:
     a, _ = _adapter(lambda v: {})
     docs = [

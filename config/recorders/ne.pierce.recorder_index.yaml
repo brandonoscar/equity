@@ -50,7 +50,7 @@ codes:
   "ATP": {name: "AFFIDAVIT OF TRANSFER W/O PROB", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "C/MLR": {name: "CONSTR/MECH LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "CD": {name: "COURT DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {name: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "CE": {name: "CONSERVATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CL": {name: "CONST LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
@@ -83,8 +83,8 @@ codes:
   "LEA": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LEARLS": {name: "LEASE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "LEAS": {name: "LEASE IN EXCESS OF 1 YEAR", doc_type: OTHER, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "LMA": {name: "LOAN MODIFICATION AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "LMA": {name: "LOAN MODIFICATION AGREE", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "LMW": {name: "LANDLORD & MORTGAGEE WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "LOA": {name: "LEVY OF ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MAINAG": {name: "MAINTENANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -132,11 +132,11 @@ codes:
   "ROW": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "RRDEED": {name: "RERECORDED DEEDS", doc_type: OTHER, grantors: other, grantees: other}
-  "RRDOT": {name: "RERECORDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "RRDOT": {name: "RERECORDED DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "RRNOC": {name: "RERECORDED NOTICES", doc_type: OTHER, grantors: other, grantees: other}
   "RRPLAT": {name: "RERECORDED PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

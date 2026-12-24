@@ -21,8 +21,10 @@
 # a document that cites nothing gives no row. Today Erie (138, 10A, 103: detail page links),
 # the Tyler Self-Service counties' ASSIGNMENT OF JUDGMENT codes (Delta ASSIGNJDG, Ector,
 # Kaufman, Lamar, Randall, Winkler and Navarro ASJ, Mills JUDGE, Yuma JDA, Ada 335, Orleans
-# JUDGASGN, Garfield ASJUDGE) and the Helion Oregon counties' (Harney, Klamath, Lincoln,
-# Polk, Wasco, Yamhill) write those refs (ref assigns: the document's related documents);
+# JUDGASGN, Garfield ASJUDGE, Cleveland OK ASJ), the Helion counties' (Harney, Klamath,
+# Lincoln, Polk, Wasco, Yamhill OR; Whatcom WA), the EagleWeb counties' (Sevier and Summit UT,
+# Kitsap WA), Canadian OK (cogov.net) and Fayette TX (eDocTec) write those refs
+# (ref assigns: the document's related documents);
 # Orange and San Mateo do not (their codes carry no ref), so their renewals and assignments
 # are listed but give no row yet. Partial assignments (Ector, Kaufman, Lamar, Randall,
 # Winkler PAJ) stay out (below).
@@ -123,19 +125,71 @@ sources:
   # judgment on the detail page (instrument_ref extends / assigns).
   ny.erie.clerk_index: {"100": transcript, "138": renewal, 138T: renewal, 10A: assignment,
                         "103": assignment}
-  # Assignments of a judgment only, in recorders whose judgment documents are not listed
-  # above (which recorded documents are judgment liens in AZ, ID, NY Orleans, OR and WA is
-  # the owner's call). The recorder's type list names each as an assignment of a judgment and
-  # the config loads it with ref assigns, so the row is a filing of the document it cites
-  # (judgment_uid = that cited record); no lien is claimed for the cited document.
-  az.yuma.recorder_index: {JUDGMENT ASSIGN.: assignment}  # code JDA
-  id.ada.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code 335
-  ny.orleans.recorder_index: {JUDGMENT ASSIGNMENT: assignment}  # code JUDGASGN
-  wa.garfield.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code ASJUDGE
-  # Helion Digital Research Room (Oregon): the stored type is the type's name.
+  # Idaho: a transcript or abstract of a judgment recorded with the county recorder
+  # (Idaho Code 10-1110); a foreign judgment filed under Idaho Code 10-1301 to 10-1308.
+  # A plain JUDGMENT, DEFAULT or SUMMARY JUDGMENT code is not listed: the index does not say
+  # whether it is a money judgment or one quieting title, and only the abstract is the lien.
+  id.ada.recorder_index: {ABSTRACT JUDGMENT: abstract, ASSIGNMENT OF JUDGMENT: assignment}
+  id.blaine.recorder_index: {ABSTRACT JUDGMENT: abstract,
+                             FOREIGN JUDGMENT: foreign_registration}
+  id.teton.recorder_index: {"JUDGMENT, ABSTRACT OF": abstract}
+  id.washington.recorder_index: {ABSTRACT OF JUDGMENT: abstract}
+  # Nevada: a copy or abstract of a judgment recorded with the county recorder is the lien
+  # (NRS 17.150(2)); the index names it only JUDGMENT, as Florida's does.
+  nv.esmeralda.recorder_index: {JUDGMENT: certified_copy, DEFAULT JUDGMENT: certified_copy}
+  # New York: the county clerk dockets a judgment (CPLR 5018). Dutchess indexes the clerk's
+  # own (minutes) and default judgments it docketed, and transcripts from other courts;
+  # Orleans' JUDG family (JUDGSAT, JUDGEXEC, JUDGASGN) is the clerk's judgment docket.
+  ny.dutchess.clerk_index: {"Clerk's Minutes Judgment (C)": docketed,
+                            Default Judgment: docketed, Transcript of Judgment: transcript}
+  ny.orleans.recorder_index: {JUDGMENT: docketed, JUDGMENT ASSIGNMENT: assignment}
+  # Oregon: a judgment is a lien in another county when a certified copy or a lien record
+  # abstract is recorded there (ORS 18.152, 18.170), extended by a certificate of extension
+  # (ORS 18.182). LIEN RECORD ABSTRACT is not listed: the same title is used for the
+  # Department of Revenue's tax liens (Clatsop's rows name the state as the creditor).
+  or.benton.recorder_index: {CLERKS - LIEN TRANSCRIPT OF JUDGEMENT: transcript}
   or.harney.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
-  or.klamath.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
-  or.lincoln.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
-  or.polk.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment}  # code ASJ, spelt as listed
+  or.lincoln.recorder_index: {ABSTRACT OF JUDGMENT: abstract,
+                              ASSIGNMENT OF JUDGMENT: assignment}
+  or.malheur.recorder_index: {ABSTRACT JUDGMENT: abstract,
+                              CERTIFICATE OF EXTENSION OF JUDGMENT: renewal}
+  or.polk.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment}
+  or.tillamook.recorder_index: {ABSTRACT OF JUDGMENT: abstract, JUDGMENT RENEWAL: renewal,
+                                JUDGEMENT EXTENSION: renewal, ASSIGN OF JUDGMENT: assignment}
+  or.umatilla.recorder_index: {DEED-ABSTRACT OF JUDGMENT: abstract,
+                               CLERKS - LIEN TRANSCRIPT OF JUDGEMENT: transcript,
+                               JUDGMENT ACTING AS LIEN: certified_copy,
+                               CLERKS LIEN - JUDGMENT EXTENSION: renewal,
+                               CLERKS LIEN - ASSIGNMENT OF JUDGMENT: assignment,
+                               CLERKS LIEN - TRANSCRIPT OF JUDGEMENT ASSIGNMENT: assignment}
   or.wasco.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
-  or.yamhill.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment}
+  or.yamhill.recorder_index: {ASSIGNMENT OF JUDGEMENT: assignment,
+                              CERTIFICATE OF EXTENSION OF JUDGEMENT: renewal}
+  # Washington: a superior court judgment is a lien from entry in the county where it is
+  # entered (RCW 4.56.190-.200), not from a recording, so a recorded JUDGMENT is not listed.
+  wa.garfield.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  # Tennessee: a certified copy of a judgment recorded with the register is the lien
+  # (T.C.A. 25-5-101). Shelby indexes it as COURT DECREE: on 2025-06-02, 222 of 728 documents,
+  # people on the grantor side and banks, debt buyers and finance companies on the grantee
+  # side, no legal description. Some decrees may be of another kind (divorce, title); the
+  # index does not say which, so a filing here claims a recorded decree, not a money judgment.
+  tn.shelby.recorder_index: {COURT DECREE: certified_copy}
+  # Assignments of a judgment only (rule version 2: a filing of the record each cites, by
+  # ref assigns; no lien is claimed for the cited document). Which other recorded documents
+  # are judgment liens in Arizona is still the owner's call.
+  az.yuma.recorder_index: {JUDGMENT ASSIGN.: assignment}  # code JDA
+  or.klamath.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
+  ok.canadian.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # code ASJ
+  tx.fayette.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  wa.whatcom.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}
+  ut.sevier.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # Tyler EagleWeb
+  ut.summit.recorder_index: {JUDGEMENT ASSIGNMENT: assignment}  # Tyler EagleWeb, spelt as listed
+  wa.kitsap.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # Tyler EagleWeb
+  ok.cleveland.recorder_index: {ASSIGNMENT OF STATEMENT OF JUDGEMENT: assignment}  # Tyler Self-Service, code ASJ
+  az.gila.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AOJ
+  ca.inyo.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code 89
+  co.rio_grande.recorder_index: {ASSIGNMENT OF TRANSCRIPT OF JUDGMENT: assignment}  # code ASTJ
+  fl.okaloosa.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # codes AJ, AJH
+  id.bonneville.recorder_index: {JUDGMENT ASSIGNMENT: assignment}  # code 868
+  ok.oklahoma.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code AJDG
+  tx.potter.recorder_index: {ASSIGNMENT OF JUDGMENT: assignment}  # code ASJ

@@ -46,6 +46,16 @@ renewal and recorded renewal of the same judgment. result: court_event, court_on
 land_instrument_uid, land_on, land_minus_court_days, land_link (how the document is the
 judgment's: judgment_lien_filing or instrument_case).
 
+Rule court_land.renewal_dates, version 1 (subject: the court judgment): each side's renewals
+of one judgment, whether or not the other side has any (renewal_pair holds only pairs).
+Written when the judgment has a recorded renewal, or has a court renewal and at least one
+recorded judgment. result: court_renewal_dates and land_renewal_dates (distinct dates,
+ascending; empty when that side has none loaded), court_renewals and land_renewals (counts),
+court_events (the event or filing kinds), land_instrument_uids, land_links,
+recorded_judgment_uids, and court_source_renewal_events (how many court renewals the
+judgment's source holds in all, of any judgment: 0 says the court source loads none, so an
+empty court side there says nothing about the court).
+
 Rows cite 'table:id' refs (judgment, judgment_event, clock_event, judgment_lien_filing,
 instrument_case, instrument). Output: data/lake/<court source>/rule_output/court_land.parquet
 (rewritten each run; a source with no rows keeps no file), so the lake catalog's rule_output
@@ -74,6 +84,7 @@ TABLE = "rule_output"
 FILE = "court_land.parquet"
 SATISFACTION_RULE = "court_land.satisfaction_dates"
 RENEWAL_RULE = "court_land.renewal_pair"
+RENEWAL_DATES_RULE = "court_land.renewal_dates"
 RULE_VERSION = "1"
 RECORDING_KINDS = ("docketed", "certified_copy", "abstract", "certificate", "transcript",
                    "renewal", "revival", "foreign_registration")  # fmt: skip
@@ -201,6 +212,20 @@ SELECT DISTINCT judgment_uid, event, on_date, cite FROM (
     FROM cl_judgment_lien_filing f JOIN cl_j j ON j.judgment_uid = f.judgment_uid
     WHERE f.venue = 'court' AND f.filing_kind IN ('renewal', 'revival') AND f.filed_on IS NOT NULL
 );
+-- Every court renewal a court source holds, of any judgment (court_source_renewal_events).
+CREATE OR REPLACE TEMP TABLE cl_src_ren AS
+SELECT source_id, count(*) AS n FROM (
+    SELECT source_id FROM cl_judgment_event WHERE event IN ('renewed', 'revived')
+      AND event_date IS NOT NULL
+    UNION ALL
+    SELECT j.source_id FROM cl_clock_event c
+    JOIN (SELECT DISTINCT judgment_uid, source_id FROM cl_judgment) j
+      ON j.judgment_uid = c.judgment_uid
+    WHERE c.event IN ('renewal_granted', 'revived') AND c.event_date IS NOT NULL
+    UNION ALL
+    SELECT source_id FROM cl_judgment_lien_filing
+    WHERE venue = 'court' AND filing_kind IN ('renewal', 'revival') AND filed_on IS NOT NULL
+) GROUP BY source_id;
 CREATE OR REPLACE TEMP TABLE cl_lr AS
 SELECT DISTINCT judgment_uid, instrument_uid, on_date, link, cite FROM (
     SELECT j.judgment_uid, f.instrument_uid, f.filed_on AS on_date,
@@ -292,7 +317,44 @@ def rows(con: duckdb.DuckDBPyConnection, computed_on: date) -> list[dict[str, An
         key = f"{event}|{c_on}|{inst}|{link}"
         cites = [f"judgment:{jrow}", c_cite, l_cite, f"instrument:{inst}"]
         out.append(_row(RENEWAL_RULE, j, source, key, result, cites, computed_on))
+    out += _renewal_dates(con, jud, rj, computed_on)
     return sorted({r["row_id"]: r for r in out}.values(), key=lambda r: r["row_id"])
+
+
+def _renewal_dates(con: duckdb.DuckDBPyConnection, jud: Mapping[str, tuple[str, str]],
+                   rj: Mapping[str, list[tuple[str, str]]],
+                   computed_on: date) -> list[dict[str, Any]]:  # fmt: skip
+    """Rule court_land.renewal_dates (module docstring): each side's renewals of a judgment."""
+    src_ren = dict(con.execute("SELECT source_id, n FROM cl_src_ren").fetchall())
+    cr: dict[str, list[tuple[str, date, str]]] = defaultdict(list)
+    for j, event, on, cite in con.execute("SELECT * FROM cl_cr ORDER BY ALL").fetchall():
+        cr[j].append((event, on, cite))
+    lr: dict[str, list[tuple[str, date, str, str]]] = defaultdict(list)
+    for j, inst, on, link, cite in con.execute("SELECT * FROM cl_lr ORDER BY ALL").fetchall():
+        lr[j].append((inst, on, link, cite))
+    out: list[dict[str, Any]] = []
+    for j in sorted(set(lr) | {j for j in cr if j in rj}):
+        source, jrow = jud[j]
+        court, land = cr.get(j, []), lr.get(j, [])
+        result = {
+            "court_renewal_dates": sorted({on.isoformat() for _, on, _ in court}),
+            "land_renewal_dates": sorted({on.isoformat() for _, on, _, _ in land}),
+            "court_renewals": len(court), "land_renewals": len(land),
+            "court_events": sorted({e for e, _, _ in court}),
+            "land_instrument_uids": sorted({i for i, _, _, _ in land}),
+            "land_links": sorted({link for _, _, link, _ in land}),
+            "recorded_judgment_uids": sorted({i for i, _ in rj.get(j, ())}),
+            "court_source_renewal_events": int(src_ren.get(source, 0)),
+        }  # fmt: skip
+        cites = [
+            f"judgment:{jrow}",
+            *(c for _, _, c in court),
+            *(c for *_, c in land),
+            *(c for _, c in rj.get(j, ())),
+            *(f"instrument:{i}" for i, *_ in land),
+        ]
+        out.append(_row(RENEWAL_DATES_RULE, j, source, "", result, cites, computed_on))
+    return out
 
 
 def write(rows: list[dict[str, Any]], out: Path) -> int:

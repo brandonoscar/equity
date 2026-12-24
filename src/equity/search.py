@@ -139,6 +139,12 @@ class Entity:
     # Permits, rental registrations and short-term rental licences naming a party with this
     # name key (equity.parcel_context.same_name_listings): leads, never identity.
     listings_same_name: list[dict[str, Any]] = field(default_factory=list)
+    # Organizations the IRS Exempt Organizations Business Master File lists (EXEMPT_ORG_SOURCES)
+    # under this name key (two or more words): EIN, name and exemption status as the file
+    # prints them (the index keeps no ruling date). A same-name lead that the obligor may be a
+    # recognized tax-exempt organization, never identity; what that means for enforcement is
+    # the buyer's call.
+    exempt_org_same_name: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -765,6 +771,14 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         ORDER BY c.filed_on DESC NULLS LAST, c.case_uid
     """, [source_id, party_id])  # fmt: skip
     add_case_obligors(con, source_id, e.cases)
+    links = case_links(con, [(source_id, d["instrument_uid"]) for d in e.documents])
+    for d in e.documents:
+        d["linked_cases"] = links.get((source_id, d["instrument_uid"]), [])
+    case_refs = [f"{source_id}:{c['case_uid']}" for c in e.cases]
+    docs, land = case_documents(con, case_refs), court_land_facts(con, case_refs)
+    for c, ref in zip(e.cases, case_refs, strict=True):
+        c["recorded_documents"] = docs.get(ref, [])
+        c["court_land"] = land.get(ref, [])
     e.businesses = _rows(con, f"""
         SELECT b.sos_id, b.name, b.org_form, b.status, r.role, r.title, {_role_to(con)}
         FROM business_roles r JOIN businesses b USING (source_id, sos_id)
@@ -779,6 +793,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         ORDER BY n.source_id, n.party_id LIMIT 50
     """, [n["name_key"], source_id, party_id])  # noqa: S608  # fmt: skip
     e.held_as_creditor = held_as_creditor(con, n["name_key"])
+    e.exempt_org_same_name = exempt_org_same_name(con, n["name_key"])
     from equity.parcel_context import same_name_listings
 
     e.listings_same_name = same_name_listings(con, n["name_key"])
@@ -828,16 +843,144 @@ def add_case_obligors(con: duckdb.DuckDBPyConnection, source_id: str,
         c["obligors"] = by_case.get(c["case_uid"], [])
 
 
+COURT_LAND_SHOWN = ("court_land.satisfaction_dates", "court_land.renewal_dates")
+
+
+def court_land_facts(con: duckdb.DuckDBPyConnection,
+                     case_refs: Iterable[str]) -> dict[str, list[dict[str, Any]]]:  # fmt: skip
+    """Each court case's court_land rule rows (equity.court_land, v_court_land), one entry per
+    judgment of the case: its satisfaction dates and renewals on each side as the rules wrote
+    them (`satisfaction`: court_land.satisfaction_dates, `renewals`: court_land.renewal_dates;
+    null when the rule wrote no row) and the rows cited (`refs`). {} for an index without the
+    table, and no entry for a case with no row (nothing on either side loaded)."""
+    refs = {r for r in case_refs if r and ":" in r}
+    if not refs or not _has(con, "court_land"):
+        return {}
+    sids = {r.split(":", 1)[0] for r in refs}
+    rows = _rows(con, f"""
+        SELECT case_ref, source_id || ':' || judgment_uid AS judgment_ref, rule_id,
+               CAST(result AS VARCHAR) AS result, row_id
+        FROM v_court_land WHERE source_id IN {_in(sids)} AND rule_id IN {_in(COURT_LAND_SHOWN)}
+        ORDER BY judgment_ref, rule_id, row_id""", [])  # noqa: S608  # fmt: skip
+    out: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+    for r in rows:
+        if r["case_ref"] not in refs:
+            continue
+        j = out[r["case_ref"]].setdefault(r["judgment_ref"], {
+            "judgment_ref": r["judgment_ref"], "satisfaction": None, "renewals": None,
+            "refs": []})  # fmt: skip
+        key = "satisfaction" if r["rule_id"].endswith("satisfaction_dates") else "renewals"
+        j[key] = json.loads(r["result"])
+        j["refs"].append(f"court_land:{r['row_id']}")
+    return {c: list(js.values()) for c, js in out.items()}
+
+
+def case_links(
+    con: duckdb.DuckDBPyConnection, docs: Iterable[tuple[str, str]]
+) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    """The court cases each recorded document (source_id, instrument_uid) is tied to
+    (v_instrument_case): by the case number its recorder's index prints ('instrument_case',
+    rule case_link.exact_case_number) or because the court names it as its judgment's lien
+    instrument ('judgment.lien_instrument_uid'); each with the case's court_land facts
+    (court_land_facts). {} for an index without the tables; a document with no entry is not
+    shown to have no case."""
+    want = {(s, u) for s, u in docs if s and u}
+    if not want or not _has(con, "instrument_cases"):
+        return {}
+    rows = _rows(con, f"""
+        SELECT DISTINCT instrument_source_id, instrument_uid, case_ref, court_id, case_number,
+               link, link_ref
+        FROM v_instrument_case WHERE instrument_uid IN {_in(u for _s, u in want)}
+        ORDER BY case_ref, link, link_ref""", [])  # noqa: S608  # fmt: skip
+    facts = court_land_facts(con, {r["case_ref"] for r in rows})
+    out: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        src = r.pop("instrument_source_id")
+        uid = r.pop("instrument_uid")
+        r["court_land"] = facts.get(r["case_ref"], [])
+        for key in [(src, uid)] if src else [k for k in want if k[1] == uid]:
+            if key in want:
+                out[key].append(r)
+    return dict(out)
+
+
+def case_documents(con: duckdb.DuckDBPyConnection,
+                   case_refs: Iterable[str]) -> dict[str, list[dict[str, Any]]]:  # fmt: skip
+    """The recorded documents tied to each court case (v_instrument_case, the reverse of
+    case_links): ref (source_id:instrument_uid, or the bare instrument_uid when the court
+    names a lien instrument without its source), doc type and date where the index holds the
+    document, link and link_ref. {} for an index without the tables."""
+    refs = {r for r in case_refs if r and ":" in r}
+    if not refs or not _has(con, "instrument_cases"):
+        return {}
+    rows = _rows(con, f"""
+        SELECT DISTINCT v.case_ref, v.instrument_source_id, v.instrument_uid, i.doc_type,
+               i.doc_type_raw, coalesce(i.recorded_on, v.recorded_on) AS recorded_on,
+               v.link, v.link_ref
+        FROM v_instrument_case v
+        LEFT JOIN instruments i ON i.instrument_uid = v.instrument_uid
+             AND (v.instrument_source_id IS NULL OR i.source_id = v.instrument_source_id)
+        WHERE v.case_uid IN {_in(r.split(":", 1)[1] for r in refs)}
+        ORDER BY v.case_ref, recorded_on, v.instrument_uid, v.link""", [])  # noqa: S608  # fmt: skip
+    out: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        if r["case_ref"] in refs:
+            src, uid = r.pop("instrument_source_id"), r.pop("instrument_uid")
+            out[r.pop("case_ref")].append({"ref": f"{src}:{uid}" if src else uid, **r})
+    return dict(out)
+
+
+def add_case_links(con: duckdb.DuckDBPyConnection,
+                   rows: list[dict[str, Any]]) -> list[dict[str, Any]]:  # fmt: skip
+    """On judgment rows (as judgments() lists them): a recorded judgment's linked_cases
+    (case_links) and a court judgment's recorded_documents (case_documents) and court_land
+    facts (court_land_facts); empty lists where the index ties none."""
+    recorded = {(r["source_id"], r["judgment_ref"][len(r["source_id"]) + 1:]): r
+                for r in rows if r.get("debt_kind") != "court_judgment"}  # fmt: skip
+    court = [r for r in rows if r.get("debt_kind") == "court_judgment"]
+    links = case_links(con, recorded)
+    for key, r in recorded.items():
+        r["linked_cases"] = links.get(key, [])
+    refs = {r["judgment_ref"] for r in court}
+    docs, facts = case_documents(con, refs), court_land_facts(con, refs)
+    for r in court:
+        r["recorded_documents"] = docs.get(r["judgment_ref"], [])
+        r["court_land"] = facts.get(r["judgment_ref"], [])
+    return rows
+
+
 CREDITOR_SIDE = ("creditor", "lender", "assignee", "plaintiff")
+# Sources listing IRS-recognized tax-exempt organizations (equity.adapters.federal.irs_eo).
+EXEMPT_ORG_SOURCES = ("us.irs.eo_bmf",)
+
+
+def exempt_org_same_name(con: duckdb.DuckDBPyConnection, key: str) -> list[dict[str, Any]]:
+    """Businesses of EXEMPT_ORG_SOURCES with this name key (two or more words, else none):
+    a same-name lead, as the Entity field says."""
+    if not key or len(key.split()) < 2:
+        return []
+    return _rows(con, f"""
+        SELECT source_id || ':' || sos_id AS ref, sos_id, name, status
+        FROM businesses WHERE name_key = ? AND source_id IN {_in(EXEMPT_ORG_SOURCES)}
+        ORDER BY sos_id LIMIT 20""", [key])  # noqa: S608  # fmt: skip
+
+
+# The vendor on a recorded land contract (role grantor) is owed the contract price: seller
+# financing, a receivable the vendor holds.
+VENDOR_ROLES = ("grantor",)
+LAND_CONTRACT_TYPES = ("LAND_CONTRACT",)
 
 
 def held_as_creditor(con: duckdb.DuckDBPyConnection, key: str) -> list[dict[str, Any]]:
     """Documents and cases where a party with this name key is the one owed (CREDITOR_SIDE
-    roles): debts the debtor may hold. A key of one word names no one and returns nothing;
-    every row is a same-name lead until the record is read."""
+    roles, and the vendor, role grantor, on a LAND_CONTRACT): debts the debtor may hold. A
+    key of one word names no one and returns nothing; every row is a same-name lead until
+    the record is read."""
     if not key or len(key.split()) < 2:
         return []
     roles = ", ".join(f"'{r}'" for r in CREDITOR_SIDE)
+    vendor = ", ".join(f"'{r}'" for r in VENDOR_ROLES)
+    contracts = ", ".join(f"'{t}'" for t in LAND_CONTRACT_TYPES)
     return _rows(con, f"""
         WITH n AS (SELECT source_id, party_id FROM names WHERE name_key = ?
                    {not_restricted("source_id")})
@@ -848,6 +991,7 @@ def held_as_creditor(con: duckdb.DuckDBPyConnection, key: str) -> list[dict[str,
         FROM n JOIN instrument_parties ip USING (source_id, party_id)
         JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.role IN ({roles})
+           OR (ip.role IN ({vendor}) AND i.doc_type IN ({contracts}))
         UNION ALL
         SELECT 'case', cp.source_id || ':' || cp.party_id, cp.role, c.case_uid, c.case_type,
                c.filed_on, j.principal
@@ -1096,6 +1240,9 @@ def show_parcel(
     cfacts = chain_of_title.chain_facts(con, uids) if uids else None
 
     tags = {u: parcel_categories(con, [u]) for u in uids}
+    from equity.bankruptcy_facts import facts_for
+
+    bk = (facts_for(con, uids) or []) if uids else []  # co_owner_in_bankruptcy (a lead)
     owner_keys: dict[str, set[str]] = defaultdict(set)
     for o in owner_rows:
         n = named.get((o["source_id"], o["party_id"]))
@@ -1133,6 +1280,7 @@ def show_parcel(
         r["equity"] = equity.get(uid)
         r["parcel_facts"] = pfacts.get(uid)
         r["categories"] = tags.get(uid, [])
+        r["bankruptcy_facts"] = [f for f in bk if uid in (f["subject_id"], f["related_id"])]
         r["context"] = {
             "listings": listings.get(uid, {}),
             "nearest": None if near is None else {
@@ -1157,8 +1305,8 @@ def show_parcel(
 def _parcel_extras(
     con: duckdb.DuckDBPyConnection, uids: set[str]
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    """Per parcel: tax delinquency listings, tax-sale stages, links to other parcels (splits,
-    merges, condo units), land and building values, and owner types."""
+    """Per parcel: tax delinquency listings, tax-sale stages, forced sales, links to other
+    parcels (splits, merges, condo units), land and building values, and owner types."""
     if not uids:
         return {}
     q = {
@@ -1177,6 +1325,11 @@ def _parcel_extras(
     if _has(con, "tax_sale_events"):  # indexes built before it lack the table
         q["tax_sale_events"] = ("SELECT * FROM tax_sale_events WHERE parcel_uid IN {u} "
                                 "ORDER BY event_date DESC, source_id, status_raw")  # fmt: skip
+    if _has(con, "forced_sales"):  # forced sales a sale list prints on the parcel, as printed
+        q["forced_sales"] = ("SELECT source_id || ':' || sale_uid AS sale_ref, * "
+                             "FROM forced_sales WHERE parcel_uid IN {u} "
+                             "ORDER BY coalesce(held_on, scheduled_on) DESC NULLS LAST, "
+                             "source_id, sale_uid")  # fmt: skip
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for key, sql in q.items():
         by: dict[str, list[dict[str, Any]]] = {}
@@ -1260,8 +1413,11 @@ def network(
     """Walk the catalog's links outward from one party, breadth first, up to `hops` steps.
 
     Edges: owns (party-parcel), party_to (party-document), in_case (party-case),
-    role (party-business), recorded_against (document-parcel), same_address (parties with
-    one address_id) and same_name (parties in other sources with the same name_key).
+    role (party-business), recorded_against (document-parcel), co_owner (another owner of
+    record of a parcel the party owns), co_grantee (another grantee on a DEED the party is a
+    grantee of), same_address (parties with one address_id) and same_name (parties in other
+    sources with the same name_key). co_owner and co_grantee are what the records print
+    (shared title), not a relationship.
     same_name and same_address are name- or address-only: leads to check, not established
     identity. Creditors, lenders, plaintiffs, trustees and assignees are shown but not walked
     through, and names held by more than MAX_SAME_NAME records are not followed."""
@@ -1297,11 +1453,17 @@ def network(
             nodes.setdefault(n, {"kind": "parcel", "label": r["parcel_uid"]})
             edges.add((pnode[(r["source_id"], r["party_id"])], n, "owns"))
         uids = {r["parcel_uid"] for r in own}
+        held = {(r["source_id"], r["party_id"], r["parcel_uid"]) for r in own}
         for r in _rows(con, "SELECT source_id, party_id, parcel_uid FROM owners "  # noqa: S608
                             f"WHERE parcel_uid IN {_in(uids)}", []) if uids else []:  # fmt: skip
             nxt.add((r["source_id"], r["party_id"]))
-            edges.add((f"party:{r['source_id']}:{r['party_id']}", f"parcel:{r['parcel_uid']}",
-                       "owns"))  # fmt: skip
+            owner_node = f"party:{r['source_id']}:{r['party_id']}"
+            edges.add((owner_node, f"parcel:{r['parcel_uid']}", "owns"))
+            # co_owner: another owner of record of a parcel this party owns (a party-party
+            # edge beside the two owns edges; the same record's own row is not one)
+            for s_, p_, u_ in held:
+                if u_ == r["parcel_uid"] and (s_, p_) != (r["source_id"], r["party_id"]):
+                    edges.add((pnode[(s_, p_)], owner_node, "co_owner"))
         # documents and cases, and their other parties
         for table, key, kind, label in (
             ("instrument_parties", "instrument_uid", "party_to", "doc"),
@@ -1317,13 +1479,23 @@ def network(
                 edges.add((pnode[(r["source_id"], r["party_id"])], n, f"{kind}:{r['role']}"))
             ks = {r["k"] for r in mine}
             by_key = _doc_table(con) if table == "instrument_parties" else table
+            # co_grantee: on a DEED, another grantee beside a grantee this party is
+            deeds = {str(x[0]) for x in con.execute(
+                f"SELECT DISTINCT instrument_uid FROM instruments WHERE instrument_uid IN "  # noqa: S608
+                f"{_in({r['k'] for r in mine if r['role'] == 'grantee'})} AND doc_type = 'DEED'"
+            ).fetchall()} if table == "instrument_parties" else set()  # fmt: skip
+            grantee = {(r["source_id"], r["k"]): pnode[(r["source_id"], r["party_id"])]
+                       for r in mine if r["role"] == "grantee" and r["k"] in deeds}  # fmt: skip
             for r in _rows(con, f"SELECT source_id, party_id, {key} AS k, role FROM {by_key} "  # noqa: S608
                                 f"WHERE {key} IN {_in(ks)}", []) if ks else []:  # fmt: skip
                 if r["role"] not in HUB_ROLES:  # a county treasurer is on every lien
                     nxt.add((r["source_id"], r["party_id"]))
-                edges.add((f"party:{r['source_id']}:{r['party_id']}",
-                           f"{label}:{r['source_id']}:{r['k']}",
+                me_node = f"party:{r['source_id']}:{r['party_id']}"
+                edges.add((me_node, f"{label}:{r['source_id']}:{r['k']}",
                            f"{kind}:{r['role']}"))  # fmt: skip
+                g = grantee.get((r["source_id"], r["k"]))
+                if r["role"] == "grantee" and g is not None and g != me_node:
+                    edges.add((g, me_node, "co_grantee"))
         # documents recorded against a parcel
         docs = {n.split(":", 2)[2] for n in nodes if n.startswith("doc:")}
         q = "SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels "
@@ -1520,7 +1692,7 @@ def judgments(
         flag_creditor_is_debtor(con, batch)
         out += [r for r in add_collect_grade(con, batch)
                 if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
-    return label_amounts(out[:limit])
+    return add_case_links(con, label_amounts(out[:limit]))
 
 
 # Instrument references that make two recorded judgments one claim: a correction or a
@@ -1549,9 +1721,12 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
     listed for several leads or parcels), and a recorded judgment that corrects or re-records
     another listed one (instrument_refs SAME_CLAIM_REFS, same source) joins its claim. A
     claim's amount is that of its latest-recorded member that states one; a claim no member
-    of which states an amount is counted in claims_amount_unknown and never valued. Recorded
-    judgments are not tied to court cases here (instrument_case is not in the index), so an
-    abstract and the court judgment it abstracts can be two claims."""
+    of which states an amount is counted in claims_amount_unknown and never valued. A
+    recorded judgment tied to a court case (case_links: the case number its index prints, or
+    the court naming it as its judgment's lien instrument) joins that case's court judgment
+    row when one is listed, and two recorded judgments tied to one case join when the case
+    has exactly one judgment in the index (judgment_ids), so an abstract and the judgment it
+    abstracts count once. merge_basis says, per merged row, which rule joined it."""
     label_amounts(rows)
     by_ref = {r["judgment_ref"]: r for r in rows}
     parent = {ref: ref for ref in by_ref}
@@ -1562,15 +1737,40 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
             ref = parent[ref]
         return ref
 
-    if by_ref and _has(con, "instrument_refs"):
-        uid = {(r["source_id"], r["judgment_ref"][len(r["source_id"]) + 1 :]): ref
-               for ref, r in by_ref.items()}  # fmt: skip
+    basis_of: dict[str, str] = {}
+
+    def join(a: str, b: str, why: str) -> None:
+        ra, rb = root(a), root(b)
+        if ra != rb:
+            parent[ra] = rb
+            basis_of.setdefault(a, why)
+            basis_of.setdefault(ra, why)
+
+    uid = {(r["source_id"], r["judgment_ref"][len(r["source_id"]) + 1 :]): ref
+           for ref, r in by_ref.items() if r.get("debt_kind") != "court_judgment"}  # fmt: skip
+    if uid and _has(con, "instrument_refs"):
         sql = f"""SELECT source_id, from_uid, to_uid FROM instrument_refs
                   WHERE ref_type IN {_in(SAME_CLAIM_REFS)}
                     AND source_id IN {_in({sid for sid, _ in uid})}"""  # noqa: S608
         for sid, a, b in con.execute(sql).fetchall():
             if (sid, a) in uid and (sid, b) in uid:
-                parent[root(uid[(sid, a)])] = root(uid[(sid, b)])
+                join(uid[(sid, a)], uid[(sid, b)], "same_claim_ref")
+    links = {k: by_ref[ref]["linked_cases"] for k, ref in uid.items()
+             if "linked_cases" in by_ref[ref]}  # fmt: skip
+    if len(links) < len(uid):
+        links |= case_links(con, [k for k in uid if k not in links])
+    by_case: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for key, cases in links.items():
+        for c in cases:
+            by_case[c["case_ref"]].append((uid[key], c["link"]))
+    single = _single_judgment_cases(con, by_case)
+    for case_ref, linked in sorted(by_case.items()):
+        first = min(ref for ref, _link in linked)
+        for ref, link in sorted(linked):
+            if case_ref in by_ref:  # the case's own court judgment row is listed
+                join(ref, case_ref, link)
+            elif case_ref in single and ref != first:
+                join(ref, first, link)
     claims: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for ref in sorted(by_ref):
         claims[root(ref)].append(by_ref[ref])
@@ -1587,7 +1787,21 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
     return {"rows": len(rows), "claims": len(claims),
             "claims_with_amount": len(claims) - unknown, "amount_total": total,
             "claims_amount_unknown": unknown, "amount_basis": dict(sorted(basis.items())),
-            "merged": sorted(ref for ref in by_ref if root(ref) != ref)}  # fmt: skip
+            "merged": sorted(ref for ref in by_ref if root(ref) != ref),
+            "merge_basis": dict(sorted(basis_of.items()))}  # fmt: skip
+
+
+def _single_judgment_cases(con: duckdb.DuckDBPyConnection,
+                           cases: Iterable[str]) -> set[str]:  # fmt: skip
+    """The case refs (source_id:case_uid) that hold exactly one judgment in judgment_ids."""
+    refs = {c for c in cases if ":" in c}
+    if not refs or not _has(con, "judgment_ids"):
+        return set()
+    rows = con.execute(f"""
+        SELECT source_id || ':' || case_uid FROM judgment_ids
+        WHERE case_uid IN {_in(c.split(":", 1)[1] for c in refs)}
+        GROUP BY source_id, case_uid HAVING count(DISTINCT judgment_uid) = 1""").fetchall()  # noqa: S608
+    return {str(r[0]) for r in rows} & refs
 
 
 def flag_creditor_is_debtor(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]) -> None:
@@ -1661,6 +1875,17 @@ def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None =
             )
         if r.get("obligors"):
             print("     owed by " + "; ".join(obligor_text(o) for o in r["obligors"]))
+        for c in r.get("linked_cases") or []:
+            print(
+                f"     court case {c['case_ref']} {c.get('case_number') or ''} "
+                f"({c['link']}, {c['link_ref']}){_court_land_line(c.get('court_land'))}"
+            )
+        if r.get("recorded_documents"):
+            print("     recorded " + "; ".join(
+                f"{d.get('doc_type') or '?'} {d.get('recorded_on') or '?'} {d['ref']} "
+                f"({d['link']})" for d in r["recorded_documents"]))  # fmt: skip
+        if r.get("court_land"):
+            print(f"    {_court_land_line(r['court_land'])}")
         if r.get("partial_satisfied_on"):
             print(f"     partly satisfied {r['partial_satisfied_on']}: "
                   f"{r.get('partial_satisfaction_text') or ''}")  # fmt: skip
@@ -1682,6 +1907,22 @@ def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None =
                 + f"missing {', '.join(r['collect_missing']) or 'nothing'}"
             )
         print(f"     -> {r['judgment_ref']}  debtor {r['debtor_ref']}")
+
+
+def _court_land_line(entries: list[dict[str, Any]] | None) -> str:
+    """'; satisfied court 2025-01-10 / recorded none loaded; renewed court 2025-05-01 /
+    recorded none loaded' over a case's court_land entries (court_land_facts)."""
+    out = ""
+    for f in entries or []:
+        sat, ren = f.get("satisfaction"), f.get("renewals")
+        if sat:
+            out += (f"; satisfied court {sat.get('court_satisfied_on') or 'none loaded'} / "
+                    f"recorded {sat.get('land_satisfied_on') or 'none loaded'}")  # fmt: skip
+        if ren:
+            court = ", ".join(ren.get("court_renewal_dates") or []) or "none loaded"
+            land = ", ".join(ren.get("land_renewal_dates") or []) or "none loaded"
+            out += f"; renewed court {court} / recorded {land}"
+    return out
 
 
 def docket_search(

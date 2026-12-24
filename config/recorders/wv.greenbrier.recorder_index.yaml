@@ -47,7 +47,7 @@ codes:
   "ADMIN FEE": {name: "ADMIN FEE", doc_type: OTHER, grantors: other, grantees: other}
   "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDED DEED OF TRUST": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED DEED OF TRUST": {name: "AMENDED DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMENDED INVENTORY": {name: "AMENDED INVENTORY", doc_type: OTHER, grantors: other, grantees: other}
   "ANCILLARY AFFIDAVIT INTESTATE": {name: "ANCILLARY AFFIDAVIT INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "ANCILLARY AFFIDAVIT TESTATE": {name: "ANCILLARY AFFIDAVIT TESTATE", doc_type: OTHER, grantors: other, grantees: other}

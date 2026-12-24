@@ -17,7 +17,7 @@ import duckdb
 import pytest
 import yaml
 
-from equity import facts, forensic, search, title_report, watch
+from equity import court_land, facts, forensic, search, title_report, watch
 from equity.rules import searches
 from equity.search_index import (
     FileSource,
@@ -64,9 +64,39 @@ def _same(got: Any, want: Any) -> bool:
     return bool(got == want)
 
 
+def _step(got: Any, part: str) -> Any:
+    """One part of a dotted path: a dict key, or a list index (0, 1, ...)."""
+    if isinstance(got, dict):
+        return got.get(part)
+    if isinstance(got, list) and part.isdigit():
+        return got[int(part)] if int(part) < len(got) else None
+    return None
+
+
 def _check_fields(where: str, got: dict[str, Any], want: dict[str, Any]) -> list[str]:
     return [f"{where}.{k}: got {got.get(k)!r}, want {v!r}" for k, v in want.items()
             if not _same(got.get(k), v)]  # fmt: skip
+
+
+def _walk(got: Any, path: str) -> Any:
+    """A dotted path into nested dicts and lists (a list index is a number)."""
+    for part in path.split("."):
+        if isinstance(got, dict):
+            got = got.get(part)
+        elif isinstance(got, list) and part.isdigit() and int(part) < len(got):
+            got = got[int(part)]
+        else:
+            return None
+    return got
+
+
+RULES = {"court_land": lambda lake: court_land.run(lake, log=lambda _m: None, computed_on=AS_OF)}
+
+
+def _rules(lake: Path, names: list[str]) -> None:
+    """Lake rules a scenario asks for (its `rules`), run on its lake before indexing."""
+    for name in names:
+        RULES[name](lake)
 
 
 def _index(lake: Path, db: Path) -> duckdb.DuckDBPyConnection:
@@ -128,6 +158,10 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
             rel = sorted(d["instrument_uid"] for d in s["encumbrances"] if d["released"])
             if rel != sorted(x["released"]):
                 out.append(f"stack {x['parcel']}: released {rel}, want {x['released']}")
+        for path, want in x.get("fields", {}).items():  # the whole stack, by dotted path
+            got = _walk(s, path)
+            if not _same(got, want):
+                out.append(f"stack {x['parcel']}.{path}: got {got!r}, want {want!r}")
         return out + _check_fields("stack.position", s.get("position") or {},
                                    x.get("position", {}))  # fmt: skip
     if kind == "badges":
@@ -183,9 +217,18 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                    for h in sheet["held_as_creditor"]]  # fmt: skip
             if not _same(got, x["held_as_creditor"]):
                 out.append(f"facts.held_as_creditor: {got}, want {x['held_as_creditor']}")
+        for path, want in x.get("fields", {}).items():  # the sheet, by dotted path
+            got = _walk(sheet, path)
+            if not _same(got, want):
+                out.append(f"facts.{path}: got {got!r}, want {want!r}")
+        if "bankruptcy_facts" in x:  # [fact, subject_id, related_id], in order
+            got = [[f["fact"], f["subject_id"], f["related_id"]]
+                   for f in sheet["bankruptcy_facts"]]  # fmt: skip
+            if got != x["bankruptcy_facts"]:
+                out.append(f"facts.bankruptcy_facts: {got}, want {x['bankruptcy_facts']}")
         return out
     if kind == "saved_search":  # a config/searches file over the scenario's derived run
-        return _check_saved_search(x, cfg.parent / "derived")
+        return _check_saved_search(x, cfg.parent / "derived", con)
     if kind == "parcel":
         recs = search.show_parcel(con, x["parcel"])
         if not recs:
@@ -193,8 +236,7 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         out = []
         for path, want in x.get("fields", {}).items():
             got = recs[0]
-            for part in path.split("."):
-                got = got.get(part) if isinstance(got, dict) else None
+            got = _walk(got, path)
             if not _same(got, want):
                 out.append(f"parcel {x['parcel']}.{path}: got {got!r}, want {want!r}")
         return out
@@ -206,7 +248,7 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         for path, want in x.get("fields", {}).items():
             got: Any = asdict(e)
             for part in path.split("."):
-                got = got.get(part) if isinstance(got, dict) else None
+                got = _step(got, part)
             if not _same(got, want):
                 out.append(f"show {x['ref']}.{path}: got {got!r}, want {want!r}")
         return out
@@ -236,6 +278,22 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
         got = [(r["creditor"], int(r["leads"])) for r in rows]
         want = [tuple(w) for w in x["creditors"]]
         return [] if got == want else [f"portfolios: {got}, want {want}"]
+    if kind == "network":  # edges [from, to, kind] the walk must and must not have
+        g = search.network(con, x["ref"], x.get("hops", 2))
+        have = {(e["from"], e["to"], e["kind"]) for e in g["edges"]}
+        out = [f"network: missing edge {tuple(w)}" for w in x.get("edges_include", [])
+               if tuple(w) not in have]  # fmt: skip
+        out += [f"network: must not have edge {tuple(w)}" for w in x.get("edges_exclude", [])
+                if tuple(w) in have]  # fmt: skip
+        return out
+    if kind == "rights_map":  # forensic.rights_map on a petition date, by dotted path
+        m = forensic.rights_map(con, x["debtor"], date.fromisoformat(str(x["as_of_petition"])))
+        out = []
+        for path, want in x.get("fields", {}).items():
+            got = _walk(m, path)
+            if not _same(got, want):
+                out.append(f"rights_map.{path}: got {got!r}, want {want!r}")
+        return out
     if kind == "timeline":
         kinds = [ev["kind"] for ev in forensic.timeline(con, x["debtor"])["events"]]
         it = iter(kinds)
@@ -245,16 +303,23 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
     raise AssertionError(f"unknown expectation {kind}")
 
 
-def _check_saved_search(x: dict[str, Any], derived: Path) -> list[str]:
+def _check_saved_search(x: dict[str, Any], derived: Path,
+                        con: duckdb.DuckDBPyConnection) -> list[str]:  # fmt: skip
     """Run one saved search (its file's params, with the scenario's on top) on the run
-    `x['run']` and compare the `key` column of its rows, in order, and fields of some rows."""
+    `x['run']` (or, for an `over: index` search, on the scenario's search index) and compare
+    the `key` column of its rows, in order, and fields of some rows."""
     name, key = x["name"], x.get("key", "claim_uid")
     spec = searches.load(searches.SEARCH_DIR / f"{name}.yaml")
-    spec["params"] = {**spec["params"], **x.get("params", {})}
-    res = searches.run_search(spec, x["run"], derived)
+    if searches.over(spec) == "index":
+        out_dir = derived.parent / "index_searches"
+        res = searches.run_index_search(spec, con, out_dir, x.get("params", {}))
+        path = out_dir / f"{name}.parquet"
+    else:
+        spec["params"] = {**spec["params"], **x.get("params", {})}
+        res = searches.run_search(spec, x["run"], derived)
+        path = derived / x["run"].lower() / "searches" / f"{name}.parquet"
     if "skipped" in res:
         return [f"saved search {name}: skipped ({res['skipped']})"]
-    path = derived / x["run"].lower() / "searches" / f"{name}.parquet"
     c = duckdb.connect()
     cur = c.execute("SELECT * FROM read_parquet(?)", [path.as_posix()])
     cols = [d[0] for d in cur.description]
@@ -324,6 +389,7 @@ def test_scenario(path: Path, tmp_path: Path) -> None:
     lake, db = tmp_path / "lake", tmp_path / "index.duckdb"
     write_sources(lake, sc["sources"])
     write_derived(lake, sc.get("derived", {}))
+    _rules(lake, sc.get("rules", []))
     cfg = _config(tmp_path, sc.get("config", {}))
     con = _index(lake, db)
     baselines: dict[int, Path] = {}
@@ -334,6 +400,7 @@ def test_scenario(path: Path, tmp_path: Path) -> None:
     if sc.get("then"):
         con.close()
         write_sources(lake, sc["then"])
+        _rules(lake, sc.get("rules", []))
         con = _index(lake, db)
     failures = [f for i, e in enumerate(sc["expect"]) for f in check(con, e, cfg, baselines, i)]
     con.close()

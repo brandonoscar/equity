@@ -1,0 +1,92 @@
+name: saved_search_debtor_plaintiff_pending
+doc: 'debtor_plaintiff_pending (over the index) lists a lead with open debts whose name is a
+  plaintiff on a court case with no judgment, not closed and not settled by its printed
+  status, as a name-match lead; a case with a judgment, a settled case and a closed case are
+  left out, and so is a plaintiff with another name.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER ALPHA SMITH
+      address_id: a1
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      appraised_total: 200000
+    address:
+    - address_id: a1
+      line1: 1 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+  oh.testcounty.liens:
+    party:
+    - party_id: d1
+      raw_name: TESTOWNER ALPHA SMITH
+      address_id: a1
+    instrument:
+    - instrument_uid: i1
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2025-01-15'
+      principal_amount: 25000
+    instrument_party:
+    - {instrument_uid: i1, party_id: d1, role: debtor}
+    address: []
+  oh.testcounty.civil:
+    party:
+    - {party_id: p1, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: p2, raw_name: TESTOWNER DELTA GREEN}
+    - {party_id: p3, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: p4, raw_name: TESTOWNER EPSILON HALL}
+    - {party_id: p5, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: p6, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: p7, raw_name: TESTOWNER ZETA KING}
+    court_case:
+    - {case_uid: c1, court_id: testcounty, case_number_raw: 26-CV-1, case_type: CONTRACT,
+       filed_on: '2026-05-01', status: OPEN}
+    - {case_uid: c2, court_id: testcounty, case_number_raw: 26-CV-2, case_type: CONTRACT,
+       filed_on: '2026-04-01', status: OPEN}
+    - {case_uid: c3, court_id: testcounty, case_number_raw: 26-CV-3, case_type: CONTRACT,
+       filed_on: '2026-03-01', status: SETTLED}
+    - {case_uid: c4, court_id: testcounty, case_number_raw: 26-CV-4, case_type: CONTRACT,
+       filed_on: '2026-02-01', closed_on: '2026-06-01'}
+    - {case_uid: c5, court_id: testcounty, case_number_raw: 26-CV-5, case_type: CONTRACT,
+       filed_on: '2026-01-01', status: OPEN}
+    case_party:
+    - {case_uid: c1, party_id: p1, role: plaintiff}
+    - {case_uid: c1, party_id: p2, role: defendant}
+    - {case_uid: c2, party_id: p3, role: plaintiff}
+    - {case_uid: c2, party_id: p4, role: defendant}
+    - {case_uid: c3, party_id: p5, role: plaintiff}
+    - {case_uid: c4, party_id: p6, role: plaintiff}
+    - {case_uid: c5, party_id: p7, role: plaintiff}
+    judgment:
+    - {judgment_uid: jg2, case_uid: c2, entered_on: '2026-09-01', principal: 5000}
+expect:
+- saved_search:
+    name: debtor_plaintiff_pending
+    key: case_ref
+    params:
+      state: OH
+    rows: [oh.testcounty.civil:c1]
+    on:
+      oh.testcounty.civil:c1:
+        plaintiff_ref: oh.testcounty.civil:p1
+        debtor_name: TESTOWNER ALPHA SMITH
+        open_debts: 1
+        defendant_names: [TESTOWNER DELTA GREEN]
+        match_label: name_match_lead
+        case_number: 26-CV-1
+- saved_search:
+    name: debtor_plaintiff_pending
+    key: case_ref
+    params:
+      state: OH
+      closed_status_pattern: '(?i)dismiss'
+    rows: [oh.testcounty.civil:c1, oh.testcounty.civil:c3]

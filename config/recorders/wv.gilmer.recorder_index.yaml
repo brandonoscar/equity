@@ -69,7 +69,7 @@ codes:
   "ASSIGNMENT OF OIL AND GAS": {name: "ASSIGNMENT OF OIL AND GAS", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT OF RENTS": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASSIGNMENT OTHER - LEASE": {name: "ASSIGNMENT OTHER - LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "Agreement/Deed of trust": {name: "Agreement/Deed of trust", doc_type: OTHER, grantors: other, grantees: other}
+  "Agreement/Deed of trust": {name: "Agreement/Deed of trust", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "BACK AR": {name: "BACK AR", doc_type: OTHER, grantors: other, grantees: other}
   "BILL OF INVENTORY": {name: "BILL OF INVENTORY", doc_type: OTHER, grantors: other, grantees: other}
   "BOND": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
@@ -93,7 +93,7 @@ codes:
   "DEED OF TRUST EXTENSION NOTICE": {name: "DEED OF TRUST EXTENSION NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "DEED OF TRUST MODIFICATION": {name: "DEED OF TRUST MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "DEED OF TRUST NO FEE": {name: "DEED OF TRUST NO FEE", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "DEED OF TRUST WITH ASSIGNMENT": {name: "DEED OF TRUST WITH ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST WITH ASSIGNMENT": {name: "DEED OF TRUST WITH ASSIGNMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DESCIPTION OF SURVEY": {name: "DESCIPTION OF SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}

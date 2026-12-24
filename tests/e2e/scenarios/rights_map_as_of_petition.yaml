@@ -1,0 +1,90 @@
+name: rights_map_as_of_petition
+doc: 'forensic.rights_map cuts the debtor''s parts to a petition date: the parcel it held then
+  (by the last deed recorded by then), the judgment entered by then, a suit filed before and
+  judged after the date as pending, a lis pendens recorded before it and released after it as
+  open, a suit filed after the date left out, and a sale scheduled after the date marked
+  on_or_after.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - {party_id: o9, raw_name: TESTOWNER OMEGA BUYER}
+    owner_snapshot:
+    - {party_id: o9, parcel_uid: 39001-0001, observed_on: '2026-11-01'}
+    parcel:
+    - {parcel_uid: 39001-0001, jurisdiction: '39001'}
+    parcel_assessment:
+    - {parcel_uid: 39001-0001, tax_year: 2025, appraised_total: 200000}
+  oh.testcounty.recorder:
+    party:
+    - {party_id: s0, raw_name: TESTOWNER SELLER LLC, party_kind: org}
+    - {party_id: g1, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: g2, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: b9, raw_name: TESTOWNER OMEGA BUYER}
+    - {party_id: p1, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: k1, raw_name: TESTOWNER BANK NA, party_kind: org}
+    instrument:
+    - {instrument_uid: dd1, doc_type: DEED, recorded_on: '2015-01-01', consideration: 150000}
+    - {instrument_uid: dd2, doc_type: DEED, recorded_on: '2026-05-01', consideration: 210000}
+    - {instrument_uid: lp1, doc_type: LIS_PENDENS, recorded_on: '2025-10-01'}
+    - {instrument_uid: rl1, doc_type: RELEASE, recorded_on: '2026-03-01'}
+    instrument_party:
+    - {instrument_uid: dd1, party_id: s0, role: grantor}
+    - {instrument_uid: dd1, party_id: g1, role: grantee}
+    - {instrument_uid: dd2, party_id: g2, role: grantor}
+    - {instrument_uid: dd2, party_id: b9, role: grantee}
+    - {instrument_uid: lp1, party_id: p1, role: defendant}
+    - {instrument_uid: lp1, party_id: k1, role: plaintiff}
+    instrument_parcel:
+    - {instrument_uid: dd1, parcel_uid: 39001-0001}
+    - {instrument_uid: dd2, parcel_uid: 39001-0001}
+    - {instrument_uid: lp1, parcel_uid: 39001-0001}
+    instrument_ref:
+    - {from_uid: rl1, to_uid: lp1, ref_type: releases}
+  oh.testcounty.court:
+    party:
+    - {party_id: d1, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: d2, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: d3, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: c1, raw_name: TESTOWNER CREDIT LLC, party_kind: org}
+    court_case:
+    - {case_uid: cv1, court_id: testcounty, case_number_raw: 24-CV-1, case_type: CONTRACT,
+       filed_on: '2024-02-01'}
+    - {case_uid: cv2, court_id: testcounty, case_number_raw: 25-CV-2, case_type: CONTRACT,
+       filed_on: '2025-06-01'}
+    - {case_uid: cv3, court_id: testcounty, case_number_raw: 26-CV-3, case_type: CONTRACT,
+       filed_on: '2026-02-01'}
+    case_party:
+    - {case_uid: cv1, party_id: d1, role: defendant}
+    - {case_uid: cv1, party_id: c1, role: plaintiff}
+    - {case_uid: cv2, party_id: d2, role: defendant}
+    - {case_uid: cv3, party_id: d3, role: defendant}
+    judgment:
+    - {judgment_uid: j1, case_uid: cv1, entered_on: '2024-09-01', principal: 20000}
+    - {judgment_uid: j2, case_uid: cv2, entered_on: '2026-04-01', principal: 9000}
+    forced_sale:
+    - {sale_uid: fs1, parcel_uid: 39001-0001, case_uid: cv1, status: scheduled,
+       scheduled_on: '2026-02-15', opening_bid: 100000}
+expect:
+- rights_map:
+    debtor: oh.testcounty.court:d1
+    as_of_petition: '2026-01-15'
+    fields:
+      as_of_petition: '2026-01-15'
+      parcels.0.parcel_uid: 39001-0001
+      parcels.0.basis: [last_deed_grantee]
+      judgments.0.ref: oh.testcounty.court:cv1
+      judgments.1: null
+      pending_suits.0.ref: oh.testcounty.court:cv2
+      pending_suits.1: null
+      lis_pendens.0.instrument_uid: lp1
+      lis_pendens.0.names_debtor: true
+      forced_sales.0.sale_uid: fs1
+      forced_sales.0.relative_to_petition: on_or_after
+- rights_map:
+    debtor: oh.testcounty.court:d1
+    as_of_petition: '2026-06-01'
+    fields:
+      parcels: []
+      pending_suits.0.ref: oh.testcounty.court:cv3
+      lis_pendens: []
+      judgments.1.ref: oh.testcounty.court:cv2

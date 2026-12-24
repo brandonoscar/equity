@@ -7,7 +7,7 @@ Date: 2026-11-15. Cost: $0. No paid source, login, CAPTCHA or signed agreement w
   `rules/`, `matching/`, `schema/` and `quality/`, the no-AI guard, the secrets scan, the tests
   and the coverage floors. Locally: **149 passed**, coverage **99%** overall
   (`rules/` and `matching/` have no code yet, so their 95% floors pass trivially).
-- **GitHub Actions** (`.github/workflows/ci.yml`) runs on every push and PR as separate jobs
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs on every PR and on pushes to `main`, as separate jobs
   (lint, types, no-ai-guard, secrets, tests) plus one aggregate job, **`all-green`**, which is
   the single check to require in branch protection.
 - **Nightly** (`nightly.yml`): live adapter health (opens an issue on failure) and mutmut on

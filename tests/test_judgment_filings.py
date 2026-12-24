@@ -379,3 +379,20 @@ def test_a_helion_assignment_of_judgment_is_stored_by_name_and_listed() -> None:
     assert got == [(f"{src}:1", "assignment")]
     # Without the cited record there is no row: the document is not tied by its name.
     assert list(judgment_filings.filings(rows, cfg, {})) == []
+
+
+def test_the_2026_12_22_states_list_only_the_documents_that_make_the_lien() -> None:
+    cfg = judgment_filings.load()
+    assert cfg["id.ada.recorder_index"]["ABSTRACT JUDGMENT"] == "abstract"
+    assert cfg["ny.dutchess.clerk_index"]["TRANSCRIPT OF JUDGMENT"] == "transcript"
+    assert cfg["nv.esmeralda.recorder_index"]["JUDGMENT"] == "certified_copy"
+    assert cfg["or.malheur.recorder_index"]["CERTIFICATE OF EXTENSION OF JUDGMENT"] == "renewal"
+    assert cfg["tn.shelby.recorder_index"]["COURT DECREE"] == "certified_copy"
+    # A plain Idaho JUDGMENT may quiet title; only the abstract is the lien (I.C. 10-1110).
+    assert "JUDGMENT" not in cfg["id.blaine.recorder_index"]
+    # Oregon's LIEN RECORD ABSTRACT also titles Department of Revenue tax liens.
+    assert not any("LIEN RECORD ABSTRACT" in r for c in cfg.values() for r in c)
+    # A WA or NC judgment is a lien from entry or docketing in court, not from a recording:
+    # only assignments of a judgment (filings of the record they cite) are listed there.
+    assert all(set(c.values()) == {"assignment"} for s, c in cfg.items()
+               if s.startswith(("wa.", "nc.")))  # fmt: skip

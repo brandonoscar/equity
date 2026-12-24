@@ -1,0 +1,29 @@
+# Crawford County (OH) Common Pleas clerk: judgment liens on the clerk's CaseLook search
+# (https://caselook.crawford-co.org/search/1701). Read by src/equity/adapters/caselook.py (see its
+# docstring).
+#
+# June 1995 has liens; June 5, 1990 has none. Other days before 1995 were not looked at.
+# Amounts: present on every lien sampled from 1995 to 2021; $0.00 on all five sampled from October
+# 2025 on (after the clerk's system change), so those have no amount.
+platform: caselook
+source_id: oh.crawford.judgment_liens
+county: Crawford
+fips: "39033"
+base_url: https://caselook.crawford-co.org/
+# The agency number in the site's paths.
+department: "1701"
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), applied here
+# too. TODO(Brandon): confirm for judgments.
+first_day: 2016-12-11
+index_lag_days: 3
+health_day: 2019-06-05
+# The search form's case type code. The clerk files the state's tax liens under the same type, so
+# they are not told apart here.
+case_types:
+  "JL": {name: Judgment Lien, judgment_type: money}
+terms:
+  url: https://caselook.crawford-co.org/disclaimer/1701
+  summary: "Crawford County OH Common Pleas Court CaseLook public search, by case type and file date: free, no login, CAPTCHA, key or account. Its disclaimer, accepted with a Continue link, covers accuracy only: 'any reliance on the data displayed on the screen is at your own risk and liability', 'The Court, Clerk of Court, their agents, and the developers of this web site assume no liability whatsoever associated with the use or misuse of the data contained herein.' It names no limit on automated access, reuse or commercial use. robots.txt allows everything (empty Disallow). Dates of birth, attorneys and docket text are not kept."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

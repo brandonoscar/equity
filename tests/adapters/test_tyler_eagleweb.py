@@ -246,3 +246,37 @@ def test_normalize_keys_by_book_page_and_links_refs() -> None:
     assert ("party_list_split_ambiguous", "12152820") in issues
     assert ("unknown_doc_code", "12152820") in issues
     assert not any(code == "ref_target_not_found" for code, _ in issues)
+
+
+def _site_with_later_pages(first: str) -> FakeSite:
+    return FakeSite(
+        {
+            "/ChesterRecorder/eagleweb/docSearchPOST.jsp POST": (200, first),
+            "/ChesterRecorder/eagleweb/docSearchResults.jsp GET": (200, PAGE1),
+        }
+    )
+
+
+LINK = "<a href='../eagleweb/docSearchResults.jsp?searchId=0&c=1'>*3 results</a>"
+
+
+def test_later_pages_use_the_search_id_of_this_search() -> None:
+    assert LINK in PAGE1
+    site = _site_with_later_pages(
+        PAGE1.replace(
+            LINK,
+            "<a href='docSearchResults.jsp?searchId=7&c=1'>*101 results</a></li>"
+            "<li><a href='docSearchResults.jsp?searchId=0&c=1'>3 results</a>",
+        )
+    )
+    adapter, _ = _adapter(site)
+    adapter.fetch(FetchRequest({"day": "2026-12-01"}))
+    asked = [u for _, u, _ in site.calls if "docSearchResults" in u]
+    assert len(asked) == 1 and asked[0].endswith("?searchId=7&page=2")
+
+
+def test_a_second_page_without_a_search_id_stops_the_day() -> None:
+    page = PAGE1.replace(LINK, "<b>*101 results</b>").replace("searchId=", "id=")
+    adapter, _ = _adapter(_site_with_later_pages(page))
+    with pytest.raises(SearchRefused, match="no searchId"):
+        adapter.fetch(FetchRequest({"day": "2026-12-01"}))

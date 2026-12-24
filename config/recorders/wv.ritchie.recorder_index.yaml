@@ -153,7 +153,7 @@ codes:
   "COR R OF W": {name: "COR R OF W", doc_type: OTHER, grantors: other, grantees: other}
   "COR REL NC": {name: "COR REL NC", doc_type: OTHER, grantors: other, grantees: other}
   "COR RELEASE": {name: "COR RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "COR/DEED": {name: "COR/DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "COR/DEED": {name: "COR/DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COR/PART/A": {name: "COR/PART/A", doc_type: OTHER, grantors: other, grantees: other}
   "CORP RECORD": {name: "CORP RECORD", doc_type: OTHER, grantors: other, grantees: other}
   "COUNTY ORDINANCE": {name: "COUNTY ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
@@ -220,7 +220,7 @@ codes:
   "LAND REDEMPTION": {name: "LAND REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
   "LAND/CONT": {name: "LAND/CONT", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIMITED POA": {name: "LIMITED POA", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "M/DEED": {name: "M/DEED", doc_type: OTHER, grantors: other, grantees: other}
@@ -232,7 +232,7 @@ codes:
   "MIL DISCHAR": {name: "MIL DISCHAR", doc_type: OTHER, grantors: other, grantees: other}
   "MISC N/C": {name: "MISC N/C", doc_type: OTHER, grantors: other, grantees: other}
   "MISC OTHER": {name: "MISC OTHER", doc_type: OTHER, grantors: other, grantees: other}
-  "MOD AGREE": {name: "MOD AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD AGREE": {name: "MOD AGREE", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MODIFICAT": {name: "MODIFICAT", doc_type: OTHER, grantors: other, grantees: other}
   "MODIFY O&GL": {name: "MODIFY O&GL", doc_type: OTHER, grantors: other, grantees: other}
   "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
@@ -283,7 +283,7 @@ codes:
   "REL O&GL": {name: "REL O&GL", doc_type: OTHER, grantors: other, grantees: other}
   "REL R OF W": {name: "REL R OF W", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
-  "RELEASE IRS": {name: "RELEASE IRS", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE IRS": {name: "RELEASE IRS", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE LB": {name: "RELEASE LB", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE NC": {name: "RELEASE NC", doc_type: RELEASE, grantors: other, grantees: other}
   "RELEASE R1": {name: "RELEASE R1", doc_type: OTHER, grantors: other, grantees: other}
@@ -317,7 +317,7 @@ codes:
   "SPL POA/AGT": {name: "SPL POA/AGT", doc_type: OTHER, grantors: other, grantees: other}
   "STATEMENT": {name: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "STIP INTS": {name: "STIP INTS", doc_type: OTHER, grantors: other, grantees: other}
-  "SUB AGREE": {name: "SUB AGREE", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB AGREE": {name: "SUB AGREE", doc_type: SUBORDINATION, grantors: other, grantees: other}
   "SUB TRUSTEE": {name: "SUB TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
   "SUB&PRIOR/A": {name: "SUB&PRIOR/A", doc_type: OTHER, grantors: other, grantees: other}
   "SUB/D OF T": {name: "SUB/D OF T", doc_type: OTHER, grantors: other, grantees: other}
@@ -331,7 +331,7 @@ codes:
   "T/STATEMENT": {name: "T/STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TAX LIEN": {name: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "TAX LIEN ST": {name: "TAX LIEN ST", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX LIEN ST": {name: "TAX LIEN ST", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "TAXDEED PMT": {name: "TAXDEED PMT", doc_type: OTHER, grantors: other, grantees: other}
   "TERM OF POA": {name: "TERM OF POA", doc_type: OTHER, grantors: other, grantees: other}
   "TERM/LAND/C": {name: "TERM/LAND/C", doc_type: OTHER, grantors: other, grantees: other}
