@@ -2357,7 +2357,8 @@ STATES: dict[str, dict[str, Any]] = {
     # list yet: federal court judgments and the national debt lists (SBA) against their owners.
     "MT": {"debtors": [], "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS},
     "ID": {"debtors": ["id.canyon.sheriff_sales"],
-           "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels"],
+           "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels",
+                      "id.bonner.parcels"],
            "courts": FEDERAL_COURTS},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
     "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
@@ -2716,7 +2717,11 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
                     "va.spotsylvania.last_sale"],
     "WA": ["wa.thurston.last_sale"],
 }  # fmt: skip
-for _run, _sales in COUNTY_LAST_SALES.items():
+# Parcel layers that carry several past sales each, read the same way.
+COUNTY_SALE_HISTORIES: dict[str, list[str]] = {
+    "VA-COUNTIES": ["va.halifax.sales_history"],  # keyed as va.halifax.parcels
+}
+for _run, _sales in [*COUNTY_LAST_SALES.items(), *COUNTY_SALE_HISTORIES.items()]:
     STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
 
 

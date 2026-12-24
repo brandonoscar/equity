@@ -218,3 +218,25 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
 def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
     for cls in all_deed_adapters():
         check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+
+
+def test_a_row_with_several_sales_is_one_deed_per_sale(tmp_path: Path) -> None:
+    slots = {"count": 3, "fields": {"rec": "D_{n}", "price": "P_{n}", "buyer": "OWN_{n}"}}
+    over: dict[str, Any] = {"sales_per_row": slots, "uid": ["span", "rec"], "partition": "oid",
+                            "date_format": {"rec": "mmddyyyy"}}  # fmt: skip
+    cls = deed_adapter_for(load_deed_config(_cfg(tmp_path, **over)))
+    assert {"OWN_1", "OWN_2", "OWN_3"} <= set(cls.pii_fields)  # masked in fixtures
+    row = {"span": "78625010932", "D_1": "05222023", "P_1": 90000, "OWN_1": "JANE ROE",
+           "D_2": "01022001", "P_2": 0, "OWN_2": "JOHN DOE", "D_3": "05222062"}  # fmt: skip
+    facts = _facts(cls, [row])
+    deeds = [r for t, r in facts if t == "instrument"]
+    assert {(str(d["recorded_on"]), d["doc_type"]) for d in deeds} == {
+        ("2023-05-22", "DEED"), ("2001-01-02", "DEED")}  # fmt: skip
+    assert {r["raw_name"] for t, r in facts if t == "party"} == {"JANE ROE", "JOHN DOE"}
+    assert len({r["parcel_uid"] for t, r in facts if t == "instrument_parcel"}) == 1
+    for bad in ({**slots, "count": 1}, {**slots, "fields": {"rec": "D_1"}},
+                {**slots, "fields": {"price": "P_{n}"}}):  # fmt: skip
+        with pytest.raises(LienConfigError, match="sales_per_row"):
+            load_deed_config(_cfg(tmp_path, **{**over, "sales_per_row": bad}))
+    with pytest.raises(LienConfigError, match="read the source whole"):
+        load_deed_config(_cfg(tmp_path, **{**over, "partition": "year"}))

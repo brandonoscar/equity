@@ -1889,6 +1889,9 @@ class LienAdapter(Adapter):
             return None if not any(parts) else "-".join(p or "" for p in parts)
         return _join(row, spec)
 
+    def _raw_rows(self, fetched: Fetched) -> Iterator[Mapping[str, Any]]:
+        yield from json.loads(fetched.content).get("rows") or []
+
     def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
         """Rows sharing a uid are one lien: status versions (NY warrants), one row per debtor
         (CT), or one per docket entry or lot (foreclosures, evictions). They are merged: all
@@ -1897,7 +1900,7 @@ class LienAdapter(Adapter):
         groups: dict[str, list[Mapping[str, Any]]] = {}
         amend = cfg.get("amendments")
         amended: dict[str, list[Mapping[str, Any]]] = {}
-        for raw in json.loads(fetched.content).get("rows") or []:
+        for raw in self._raw_rows(fetched):
             row = self._derive(raw)
             if cfg.get("listed_on"):  # a current list with no per-row date: the fetch date
                 listed = cfg.get("list_date") or fetched.retrieved_at.date()
