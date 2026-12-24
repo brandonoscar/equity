@@ -180,7 +180,20 @@ def pdf_page_lines(pdf: bytes) -> list[Line]:
     return out
 
 
+# Part of a Social Security number, or a birth date, after a name: never kept.
+_PRIVATE = re.compile(
+    r"[\s,(]*\b(?:SSN?|S\.S\.N?\.?|social security(?: (?:number|no\.?))?|DOB"
+    r"|D\.O\.B\.?|date of birth)"
+    r"[\s:.#]*[\dX*][\dX*/-]{2,}\)?|[\s,(]*[\dX*]{0,3}-[X*]{2}-[\w*]{0,4}\)?"
+    r"|[\s,(]*\b\d{3}-\d\d-\d{4}\b\)?"
+    r"|[\s,(]*\blast (?:four|4)\b\D{0,40}\d{4}\)?|[\s,(]*\bSSN\b[\s:.#]*",
+    re.I,
+)
+_UNKNOWN = re.compile(r"[\s,(\"“]*\bwhose (?:true|real|full)\b.*", re.I)
+
+
 def _bare(text: str) -> str:
+    text = _UNKNOWN.sub("", _PRIVATE.sub("", text))
     return _ASIDE.sub("", _ASIDE_NO.sub("", text)).strip(" *|_§)")
 
 
@@ -188,6 +201,7 @@ def split_names(text: str) -> list[str]:
     """The names in one stretch of a caption, without what each is ('an individual'), its trade
     names and the unnamed 'John Does 1-10'."""
     out: dict[str, str] = {}
+    text = _PRIVATE.sub("", text)  # again: it can run over two lines
     marked = _ORG_END.sub(r"\1\n", _WHAT.sub("\n", text).replace(";", "\n"))
     for part in marked.split("\n"):
         part = re.sub(r"^(?:[\s,.&]|and\b)+", "", part, flags=re.I)
