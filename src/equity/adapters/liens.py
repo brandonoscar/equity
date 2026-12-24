@@ -32,7 +32,8 @@ Config keys:
                       key. A site {county, link: regex} instead reads the first document linked
                       on site_page ('{site}' standing for the key) whose href matches (no such
                       link: no rows, a list taken down); with all: true it reads every
-                      document linked there (one notice per file; a dead link is skipped),
+                      document linked there on the page's own host (one notice per file; a
+                      dead link is skipped),
                       and `page` is a page of its own instead of site_page; link_year:
                       {into, field, year} fills the date field `into` with `field`, or, on a
                       document that prints no date, with January 1 of the year in the file name (the
@@ -1696,12 +1697,13 @@ class LienAdapter(Adapter):
     def _site_link(self, key: str) -> list[tuple[str, str]]:
         """(the link regex's first group, url) of the document one listing site links on its
         site_page (or its own `page`): the first match, or none; every match when the site has
-        `all: true`. Read once per process."""
+        `all: true`, but only files on the page's own host, each once. Read once per process."""
         if key not in self._site_links:
             spec = self.config["sites"][key]
             page = str(spec.get("page") or self.config["site_page"]).replace("{site}", key)
             links = self._links_on(page, str(spec["link"]))
-            every = {url: (k, url) for k, url in links}  # a page can link one file twice
+            host = urllib.parse.urlsplit(page).netloc  # another site's files are not this county's
+            every = {u: (k, u) for k, u in links if urllib.parse.urlsplit(u).netloc == host}
             self._site_links[key] = list(every.values()) if spec.get("all") else links[:1]
         return self._site_links[key]
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import re
 from datetime import UTC, date, datetime
 from types import SimpleNamespace
 from typing import Any
@@ -140,6 +139,7 @@ def test_every_linked_notice_is_read(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(tx_sale_notices, "pdf_text", lambda _c: NUMBERED)
     names = (b"a 1.pdf", b"a 1.pdf", b"b.pdf", b"c")
     page = b"".join(b'<a href="/%s">x</a>' % n for n in names)
+    page += b'<a href="https://other.test/not-this-county.pdf">x</a>'
     seen: list[str] = []
 
     def get(url: str, *_: Any, **__: Any) -> SimpleNamespace:
@@ -216,10 +216,3 @@ def test_a_map_sheet_is_not_laid_out(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(tx_sale_notices, "extract_text", None)  # must not be reached
     lines = b"0 0 m 9 9 l S " * (tx_sale_notices.MAX_PAGE_BYTES // 14 + 1)
     assert tx_sale_notices.pdf_text(_pdf(lines)) == ""
-
-
-def test_files_on_the_barred_host_are_not_asked_for() -> None:
-    for site in by_source_id(SID)().config["sites"].values():  # type: ignore[attr-defined]
-        assert re.search(site["link"], "/upload/page/1/notice.pdf")
-        assert not re.search(site["link"], "http://tools.cira.state.tx.us/users/1/a.pdf")
-        assert not re.search(site["link"], "https://newtools.cira.state.tx.us/upload/a.pdf")
