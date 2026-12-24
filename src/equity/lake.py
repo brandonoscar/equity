@@ -228,6 +228,14 @@ def build(source_id: str, raw_dir: Path = DATA / "raw") -> dict[str, int]:
     plan_path = out / "_plan.json"
     if plan_path.exists():
         requests = json.loads(plan_path.read_text())
+        if getattr(adapter, "rolling_plan", False):
+            # A source that lists only its current partitions (a weekly file kept two weeks):
+            # partitions listed now and not yet planned are appended, so finished parts keep
+            # their numbers and a later build reads the new ones.
+            new = [p for p in partitions(adapter) if p not in requests]
+            if new:
+                requests += new
+                plan_path.write_text(json.dumps(requests, indent=1))
     else:
         requests = list(partitions(adapter))
         plan_path.write_text(json.dumps(requests, indent=1))

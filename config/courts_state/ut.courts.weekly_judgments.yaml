@@ -1,0 +1,87 @@
+# Utah district court weekly Judgments Report (src/equity/adapters/ut_judgments.py).
+source_id: ut.courts.weekly_judgments
+# The page that lists the current files (two weeks: posted each Monday, Tuesday after a Monday
+# holiday). Older weeks are taken down, so a week not read while listed is gone from this
+# source; the lake keeps every file it reads.
+list_url: https://legacy.utcourts.gov/records/weeklyreports/view.php
+file_base: https://legacy.utcourts.gov/records/weeklyreports/
+# Kept: civil case types that end in a money judgment between parties, by the court's case type
+# code (titles from utcourts.gov/en/court-records-publications/records/xchange/case.html,
+# checked 2026-12-22). Every other row is dropped before anything is stored: criminal and
+# traffic (FS, MO, MD, TC, IF, RN), family and support (DA, CS, PA, UC, UF, CL, NC; the file
+# says it excludes domestic types, yet carries some), probate and guardianship (ES, GB),
+# evictions (EV) and Workforce Services liens (WL: wage and benefit matters).
+# TODO(Brandon): confirm the kept list; WL (1,040 rows in weeks 51-52 of 2026) and EV (449) are
+# the large ones left out.
+case_types:
+  DC: Debt Collection
+  AJ: Abstract of Judgment
+  FJ: Foreign Judgment
+  JC: Judgment by Confession
+  CN: Contracts
+  CF: "Contract: Fraud"
+  AW: Arbitration Award
+  TA: Automobile Tort
+  TI: Intentional Tort
+  LB: Slander/Libel/Defamation
+  MM: Malpractice-Medical Tort
+  ML: Malpractice-Legal Tort; Other
+  WT: Wrongful Termination
+  CR: Civil Rights
+  SC: Small Claims
+  ST: Small Claims Trial De Novo
+  LM: Lien/Mortgage Foreclosures
+  PR: Property Rights
+# The court location (locn_code) -> county: each district court sits in the county its city is
+# in (Business and Chancery Court is statewide: the state). Codes seen in weeks 51-52 of
+# 2026 only; a row at a location not listed is counted in the fetched body and not stored.
+locations:
+  "0102": Beaver
+  "0211": Box Elder
+  "0318": Cache
+  "0427": Carbon
+  "0506": Daggett
+  "0604": Davis
+  "0609": Davis
+  "0615": Davis
+  "0709": Duchesne
+  "0718": Duchesne
+  "0801": Emery
+  "0909": Garfield
+  "1011": Grand
+  "1103": Iron
+  "1216": Juab
+  "1306": Kane
+  "1411": Millard
+  "1508": Morgan
+  "1604": Piute
+  "1868": Salt Lake
+  "1869": STATE
+  "1873": Salt Lake
+  "1911": San Juan
+  "2015": Sanpete
+  "2122": Sevier
+  "2218": Summit
+  "2343": Tooele
+  "2416": Uintah
+  "2502": Utah
+  "2550": Utah
+  "2558": Utah
+  "2606": Wasatch
+  "2714": Washington
+  "2807": Wayne
+  "2921": Weber
+# party_code -> case_party.role. The file prints no judgment code table (the court's link to
+# its code list answers 404, checked 2026-12-22), so who the judgment is for is not known: no
+# party is named debtor or creditor and no judgment_obligor row is written.
+party_roles:
+  PLA: plaintiff
+  DEF: defendant
+  PET: other
+  RES: other
+terms:
+  url: https://legacy.utcourts.gov/records/weeklyreports/
+  summary: "Utah State Courts publish the weekly district court Case Filings, Judgment Disposition and Judgments reports as CSV files for anyone to download (no login, account, CAPTCHA or fee); the page says they include only cases classified Public under UCJA Rule 4-202.02 and names no limit on use or on automated download (checked 2026-12-22). robots.txt (legacy.utcourts.gov) disallows /records/weeklyreports/show.asp and /records/monthlyreports/ for all agents, not view.php or the current/ files, and names no Anthropic agent. Amounts and addresses are not in the file (Xchange, a paid subscription, has them)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

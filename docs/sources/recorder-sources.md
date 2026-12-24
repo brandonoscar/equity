@@ -74,7 +74,7 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
 | MD | **opendata.maryland.gov SDAT Real Property (`ed4q-f8tm`)** | Last 3 transfers: grantor, consideration, **Mtg$**, date, liber/folio | Statewide | **Yes** |
 | MA | None. MassLandRecords is search only. Cambridge has old historical grantee and price tables. | (sales) | Cambridge, historical | No |
 | MI | Detroit Property Sales (ArcGIS) | Sales: G/G, price, liber/page, instrument | Detroit, 2011 on | Yes (city) |
-| MN | None bulk. The eCRV public search is per query and the eCRV download API is for local governments only. | n/a | n/a | No |
+| MN | None bulk. The eCRV public search is built as `mn.statewide.ecrv` (county-month form posts); the eCRV download API is for local governments only. | n/a | n/a | No |
 | MS | None found (ND) | n/a | n/a | No |
 | MO | St. Louis City property sales dataset (fields unverified) (ND) | (sales) | St. Louis City | Unverified |
 | MT | None found (ND) | n/a | n/a | No |
@@ -292,11 +292,14 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
 - **eCRV**: the data is public by statute, but:
   - The web-services download returns at most 100 records per request and only for the user's own
     local government.
-  - The public eCRV search (ecrvsearch.revenue.mn.gov) is a per-query site, which is out of scope.
+  - The public eCRV search (ecrvsearch.revenue.mn.gov) was first ruled a per-query site, out of
+    scope. Under the owner's 2026-12-11 ruling (search-form posts allowed with no login or
+    CAPTCHA) it is **built** as `mn.statewide.ecrv`: one Custom Search post per county and month
+    gives every completed eCRV's buyer, seller, sale date and gross price, statewide.
 - DOR annual sales listings exist; whether they carry names is unverified.
 - Hennepin publishes yearly sales feature services on services.arcgis.com/afSMGVsC7QlRK1kZ (fields
   unverified).
-- Verdict: no free statewide bulk.
+- Verdict: no free statewide bulk download; the statewide eCRV search is built (no parcel link).
 
 ### Massachusetts
 

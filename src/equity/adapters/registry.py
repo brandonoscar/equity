@@ -42,6 +42,7 @@ from equity.adapters.death_records import (
 from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.duprocess import duprocess_adapters
 from equity.adapters.dutchess_clerk import dutchess_clerk_adapters
+from equity.adapters.eagleweb import eagleweb_adapters
 from equity.adapters.edoctec_records import edoctec_records_adapters
 from equity.adapters.edoctec_webforms import edoctec_webforms_adapters
 from equity.adapters.federal.census_acs import CensusAcs5
@@ -127,8 +128,10 @@ from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
 from equity.adapters.missoula_research import missoula_research_adapters
+from equity.adapters.mn_ecrv import MnEcrv
 from equity.adapters.mtcounty_webx import mtcounty_webx_adapters
 from equity.adapters.name_changes import ColoradoNameChanges, ConnecticutNameChanges
+from equity.adapters.nc_nwpub import nc_nwpub_adapters
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
 from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
 from equity.adapters.newvision_browserview import browserview_adapters
@@ -180,16 +183,19 @@ from equity.adapters.tx.tarrant_taxroll import (
     TarrantPersonalPropertyDelinquent,
     TarrantTaxRollDelinquent,
 )
+from equity.adapters.tx.williamson_jp import WilliamsonJpCivil
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
 from equity.adapters.tyler_eagleweb import all_tyler_eagleweb_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
+from equity.adapters.ut_judgments import UtWeeklyJudgments
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
 from equity.adapters.wa_digital_archives import wa_digital_archives_adapters
+from equity.adapters.wa_judgments import WaSuperiorJudgments
 from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
@@ -217,6 +223,7 @@ _ALL: tuple[type[Adapter], ...] = (
     DCBusiness,
     BaltimoreCitationLiens,
     DouglasTaxLiens,
+    MnEcrv,  # Minnesota eCRV public search: every completed sale certificate (deeds)
     TexasStratMapParcels,
     *CAD_ROLLS,  # Dallas, Harris and Travis appraisal district roll exports
     CookCountyParcels,
@@ -287,6 +294,11 @@ _ALL: tuple[type[Adapter], ...] = (
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
+    *eagleweb_adapters(),  # Tyler EagleWeb recorders, guest sessions (WA, CO, MT, NM, UT, WY, CA)
+    *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)
+    *missoula_research_adapters(),  # Missoula County MT Land Research documents (JSON)
+    *greenwood_docsearch_adapters(),  # Greenwood County SC Register of Deeds (JSON)
+    *nc_nwpub_adapters(),  # Surry County NC Register of Deeds (XML search service)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
@@ -294,12 +306,9 @@ _ALL: tuple[type[Adapter], ...] = (
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
     *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
-    *missoula_research_adapters(),  # Missoula MT Land Records Research
-    *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (Surry NC)
+    *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (no county configured)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
-    *clatsop_records_adapters(),  # Clatsop OR Records search (GraphQL)
-    *greenwood_docsearch_adapters(),  # Greenwood SC Register of Deeds Document Search
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
     *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
@@ -376,6 +385,9 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisJPCivilJudgments,
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
+    WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
+    UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
+    WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
