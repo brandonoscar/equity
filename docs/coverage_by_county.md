@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1800). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1801). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -39,7 +39,7 @@ Cost model as the source rows state it: free (1800). Adapters never log in or pa
 | MO | 115 | 7 | 20 | 12 | parcels (6), court (1), tax (1), other (12) | other (12) |
 | MS | 82 | 6 | 7 | 1 | recorder (3), tax (4) | parcels (1) |
 | MT | 56 | 15 | 15 | 2 | recorder (2), tax (13) | parcels (1), other (1) |
-| NC | 100 | 21 | 29 | 2 | parcels (1), recorder (8), tax (11), liens (1), other (8) | parcels (1), other (1) |
+| NC | 100 | 21 | 30 | 2 | parcels (1), recorder (8), tax (12), liens (1), other (8) | parcels (1), other (1) |
 | ND | 53 | 27 | 27 | 2 | tax (27) | parcels (1), other (1) |
 | NE | 93 | 73 | 98 | 4 | parcels (35), recorder (61), sales (1), tax (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 1 | 1 | 3 | recorder (1) | parcels (2), other (1) |
@@ -873,6 +873,7 @@ Cost model as the source rows state it: free (1800). Adapters never log in or pa
 | Robeson County | 37155 | Recorder index | `nc.robeson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Stanly County | 37167 | Tax | `nc.stanly.tax_liens_2025` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Surry County | 37171 | Recorder index | `nc.surry.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Surry County | 37171 | Tax | `nc.elkin.delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Surry County | 37171 | Tax | `nc.surry.tax_liens_2025` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Swain County | 37173 | Parcels / owners | `nc.swain.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Transylvania County | 37175 | Recorder index | `nc.transylvania.recorder_index` | html | free | by hand | not stated |  |  |  |  |

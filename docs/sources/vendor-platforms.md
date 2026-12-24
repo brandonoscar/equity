@@ -26,7 +26,7 @@ Raw probe responses were kept out of the repository (they hold real names).
 | GovOS / Kofile PublicSearch (`*.publicsearch.us`) | 116 rows | **Out** | robots.txt disallows `/` and names Claude crawlers; the search answers 403 with a challenge. |
 | OKCountyRecords (KellPro) | 66 (OK) | **Out** | Home page answers 403 with a challenge page. |
 | Kofile CountyFusion | 63 rows | **Out** | Search is behind a guest login. Shiawassee MI, surveyed as county-built, is CountyFusion too (its "Search Public Records" link is countyfusion2.kofiletech.us loginDisplay, checked 2026-12-18). |
-| Cott Systems | 47 rows | **Out** | "Sign in as Guest" plus reCAPTCHA. Johnson IA rechecked 2026-12-22: opens as "Guest User" by itself, and the search page still carries a CAPTCHA. |
+| Cott Systems | 47 rows | **Out** | "Sign in as Guest" plus reCAPTCHA. Johnson IA rechecked 2026-12-22: opens as "Guest User" by itself, and the search page still carries a CAPTCHA. The eight NC counties that run it on their own server were checked 2026-12-24: Buncombe, Granville, Jackson, Lenoir, Onslow, Rowan and Wayne load a reCAPTCHA; Pitt has none, but its "Sign in as a Guest" button answers our client 401 Access is denied. |
 | SearchIQS | 52 rows | **Out** | "Search as Guest" session. |
 | Courthouse Computer Systems (NC, OH, SC) | 35 | **Out** | Cloudflare challenge. Lincoln NC (lincolnrod.com, a county page whose site-config.js points at `us5.courthousecomputersystems.com/lincolnnc2/`), checked 2026-12-18: the hosted search page carries a reCAPTCHA ("Please Verify You are Not a Robot") behind Cloudflare's challenge script; not attempted. The same vendor's older ASP index on a county's own host is a separate row (Surry NC, built). |
 | Ingenuity probate (AL) | 50 | **Out** | Site terms prohibit bots, scrapers and other automated tools. |
@@ -174,6 +174,7 @@ page markers, robots.txt and one county per cluster; no adapter came out of it.
 | Surry County NC tax lien advertisement (yearly PDF) | 1 (NC) | **Built** (`api: pdf`): `nc.surry.tax_liens_2025` | Checked 2026-12-24: 2,165 lines, $1,041,619.20, dated March 25, 2026; the parcel number is the id in `nc.statewide.parcels`; free, no login; robots.txt is empty |
 | Stanly County NC tax lien advertisement (yearly PDF) | 1 (NC) | **Built** (`api: pdf`): `nc.stanly.tax_liens_2025` | Checked 2026-12-24: 3,112 lines, $2,413,902.18, payments through March 6, 2026; free, no login; robots.txt does not bar the file |
 | Edgecombe County NC delinquent tax liens (yearly PDF) | 1 (NC) | **Built** (`api: pdf`): `nc.edgecombe.tax_liens_2025` | Checked 2026-12-24: 3,369 lines, $1,773,876.27, unpaid as of June 1, 2026; free, no login; the file host's robots.txt allows PDF files |
+| Town of Elkin NC delinquent property taxes (PDF) | 1 (NC) | **Built** (`api: pdf`): `nc.elkin.delinquent_taxes` | Checked 2026-12-24: 507 lines, $181,933.91, February 2026; free, no login; the file host's robots.txt allows PDF files |
 | Union, Chatham County and Rocky Mount NC tax lists | 3 (NC) | Out | The sites answer 403 (checked 2026-12-24) |
 | Gloucester County VA delinquent tax lists (PDF) | 1 (VA) | Out | The file host answers 403 (checked 2026-12-24) |
 | Warren MA tax title list (PDF) | 1 (MA) | Not built | Prints owners and lots but no amounts (checked 2026-12-24) |

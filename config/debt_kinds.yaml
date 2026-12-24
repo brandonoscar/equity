@@ -507,6 +507,7 @@ sources:
   nc.surry.tax_liens_2025: tax_delinquency
   nc.stanly.tax_liens_2025: tax_delinquency
   nc.edgecombe.tax_liens_2025: tax_delinquency
+  nc.elkin.delinquent_taxes: tax_delinquency
   mt.chouteau.delinquent_taxes: tax_delinquency
   sd.perkins.delinquent_taxes: tax_delinquency
   # county garbage fees, a lien on the property served (Miss. Code 19-5-22)
