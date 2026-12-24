@@ -224,6 +224,9 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
         "parcel_uid": best.get("parcel_uid"),
         "checks": best["collect_checks"],
     }
+    bk = next(c for c in best["collect_checks"] if c["check"] == "bankruptcy")
+    if bk["status"] == "unknown" and not flags["same_name_bankruptcies"]:
+        sheet["unknown"].append(bk["fact"])  # a count of 0 is not "none"
     return sheet
 
 

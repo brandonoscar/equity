@@ -77,7 +77,7 @@ codes:
   "CHURCH TRUSTEES": {name: "CHURCH TRUSTEES", doc_type: OTHER, grantors: other, grantees: other}
   "COMMISSIONERS REPORT": {name: "COMMISSIONERS REPORT", doc_type: OTHER, grantors: other, grantees: other}
   "COMMITTEE QUALIFICATION": {name: "COMMITTEE QUALIFICATION", doc_type: OTHER, grantors: other, grantees: other}
-  "COMPENSATION LIEN": {name: "COMPENSATION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "COMPENSATION LIEN": {name: "COMPENSATION LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "CONTINUATION": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
   "CONTRACT BOND": {name: "CONTRACT BOND", doc_type: OTHER, grantors: other, grantees: other}
   "CORPORATION": {name: "CORPORATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -88,7 +88,7 @@ codes:
   "DEED NO FEE": {name: "DEED NO FEE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEFAULT": {name: "DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "DELINQUENT LAND": {name: "DELINQUENT LAND", doc_type: OTHER, grantors: other, grantees: other}
-  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "DEPOSITION/WILL": {name: "DEPOSITION/WILL", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER NO FEE": {name: "DISCLAIMER NO FEE", doc_type: OTHER, grantors: other, grantees: other}
@@ -176,9 +176,9 @@ codes:
   "SMALL ESTATE INTESTATE": {name: "SMALL ESTATE INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE RESCISSION": {name: "SMALL ESTATE RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE TESTATE": {name: "SMALL ESTATE TESTATE", doc_type: OTHER, grantors: other, grantees: other}
-  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STATUTORY LIEN": {name: "STATUTORY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
-  "STRAW DEED": {name: "STRAW DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "STRAW DEED": {name: "STRAW DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SUBSTITUTE TRUSTEE": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "SURRNDR OIL & GAS LEASE": {name: "SURRNDR OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}

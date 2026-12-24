@@ -59,7 +59,7 @@ codes:
   "APPRAISEMENT": {name: "APPRAISEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "APPRAISEMENT NO FEE": {name: "APPRAISEMENT NO FEE", doc_type: OTHER, grantors: other, grantees: other}
   "APPRAISMENT WITH COMMISSIONER": {name: "APPRAISMENT WITH COMMISSIONER", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSIGNMENTS": {name: "ASSIGNMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENTS": {name: "ASSIGNMENTS", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSUMPTION AGRMNT/REL": {name: "ASSUMPTION AGRMNT/REL", doc_type: OTHER, grantors: other, grantees: other}
   "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
   "BOND ENCUMBRANCE": {name: "BOND ENCUMBRANCE", doc_type: OTHER, grantors: other, grantees: other}
@@ -105,7 +105,7 @@ codes:
   "MISCELLANEOUS NO FEE": {name: "MISCELLANEOUS NO FEE", doc_type: OTHER, grantors: other, grantees: other}
   "NEW BOND ADMIN": {name: "NEW BOND ADMIN", doc_type: OTHER, grantors: other, grantees: other}
   "NEW BOND EXECUTOR": {name: "NEW BOND EXECUTOR", doc_type: OTHER, grantors: other, grantees: other}
-  "NO FEE RELEASE": {name: "NO FEE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "NO FEE RELEASE": {name: "NO FEE RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "O&G ASSIGNMENT": {name: "O&G ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "O&G DEED W/ CONSIDERATION": {name: "O&G DEED W/ CONSIDERATION", doc_type: OTHER, grantors: other, grantees: other}
   "O&G DEED W/O CONSIDERATION": {name: "O&G DEED W/O CONSIDERATION", doc_type: OTHER, grantors: other, grantees: other}

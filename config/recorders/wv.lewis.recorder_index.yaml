@@ -85,7 +85,7 @@ codes:
   "CITY LIEN BACK INDEXED DOCUMENT": {name: "CITY LIEN BACK INDEXED DOCUMENT", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "CONTINUATION BOND": {name: "CONTINUATION BOND", doc_type: OTHER, grantors: other, grantees: other}
   "CORRECTIVE DEED": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "CORRECTIVE DEED OF TRUST": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRECTIVE DEED OF TRUST": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COUNTY SALE BOOK MISC": {name: "COUNTY SALE BOOK MISC", doc_type: OTHER, grantors: other, grantees: other}
   "COVENANT & RESTRICTIONS": {name: "COVENANT & RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

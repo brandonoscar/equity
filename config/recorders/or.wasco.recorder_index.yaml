@@ -70,7 +70,7 @@ codes:
   "EMP DEPT LIEN": {name: "EMP DEPT LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "EMP DEPT LIEN REL": {name: "EMP DEPT LIEN REL", doc_type: OTHER, grantors: other, grantees: other}
   "EXEMPT MANUF STRUCTURE": {name: "EXEMPT MANUF STRUCTURE", doc_type: OTHER, grantors: other, grantees: other}
-  "FEDERAL LIEN": {name: "FEDERAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDERAL LIEN": {name: "FEDERAL LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
   "FEDERAL LIEN RELEASE": {name: "FEDERAL LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "FEDERAL PARTIAL LIEN RELEASE": {name: "FEDERAL PARTIAL LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "FINAL DECISION": {name: "FINAL DECISION", doc_type: OTHER, grantors: other, grantees: other}
@@ -86,8 +86,8 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LEASE SUBORDINATION": {name: "LEASE SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
   "LICENSE": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN RELEASE": {name: "LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "LIEN RELEASE": {name: "LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "LINE OF CREDIT": {name: "LINE OF CREDIT", doc_type: OTHER, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MASTER FORM": {name: "MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
@@ -104,14 +104,14 @@ codes:
   "PARTIAL REL OF JUDGMENT": {name: "PARTIAL REL OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTIAL SATIS OF JUDGMENT": {name: "PARTIAL SATIS OF JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL SATISFACTION": {name: "PARTIAL SATISFACTION", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
   "PARTITION": {name: "PARTITION", doc_type: OTHER, grantors: other, grantees: other}
   "PERMIT": {name: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
   "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "POST MONUMENTATION": {name: "POST MONUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
   "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "PROOF OF SERVICE": {name: "PROOF OF SERVICE", doc_type: OTHER, grantors: other, grantees: other}
-  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RECONVEYANCE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "RELEASE OF CLAIMS AND WAIVER": {name: "RELEASE OF CLAIMS AND WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "RELEASE OF JUDGMENT": {name: "RELEASE OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
@@ -121,7 +121,7 @@ codes:
   "RIGHT OF FIRST REFUSAL": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "RIGHT OF WAY": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "ROAD": {name: "ROAD", doc_type: OTHER, grantors: other, grantees: other}
-  "SATISFACTION": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFACTION": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "SATISFACTION OF JUDGMENT": {name: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
   "STATE LIEN": {name: "STATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "STATE LIEN RELEASE": {name: "STATE LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}

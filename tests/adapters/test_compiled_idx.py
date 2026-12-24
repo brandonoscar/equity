@@ -693,3 +693,22 @@ def test_recorded_fixture_is_pseudonymized_and_loads(
     n = empty_db.execute("SELECT count(*) FROM instrument").fetchone()
     assert n is not None and n[0] > 0
     assert provenance_violations(empty_db) == []
+
+
+def test_a_plain_tax_lien_takes_its_type_from_the_creditor() -> None:
+    def kind(name: str, **sides: list[str]) -> tuple[str, str, str]:
+        return ci.tax_lien_spec(name, CodeSpec("OTHER", "other", "other"), sides).mapping
+
+    who = ["TESTOWNER PAT"]
+    assert kind("TAX LIEN", CREDITOR=["WV STATE TAX DEPARTMENT"], DEBTOR=who)[0] == "TAX_LIEN_STATE"
+    assert kind("TAX LIEN NO FEE", CREDITOR=["INTERNAL REVENUE SERVICE"], DEBTOR=who)[0] == (
+        "TAX_LIEN_FEDERAL"
+    )
+    assert kind("TAX LIEN", GRANTOR=who, GRANTEE=["WEST VIRGINIA TAX DIVISION"]) == (
+        "TAX_LIEN_STATE", "debtor", "creditor")  # fmt: skip
+    # No tax office, both, another type, or a debtor whose name holds the words: unchanged.
+    assert kind("TAX LIEN", CREDITOR=["FIRST UNITED BANK"], DEBTOR=who)[0] == "OTHER"
+    both = ["STATE TAX DEPARTMENT", "INTERNAL REVENUE SERVICE"]
+    assert kind("TAX LIEN", CREDITOR=both, DEBTOR=who)[0] == "OTHER"
+    assert kind("TAX LIEN DEED", CREDITOR=["STATE TAX DEPARTMENT"])[0] == "OTHER"
+    assert kind("TAX LIEN", CREDITOR=who, DEBTOR=["STATE TAX DEPARTMENT"])[0] == "OTHER"

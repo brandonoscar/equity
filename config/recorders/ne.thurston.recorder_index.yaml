@@ -67,7 +67,7 @@ codes:
   "ASSA": {name: "ASSIGNMENT OF SECURITY AGGREE", doc_type: OTHER, grantors: other, grantees: other}
   "ASSI": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSIM": {name: "ASSIGNMENT MISC", doc_type: OTHER, grantors: other, grantees: other}
-  "AST": {name: "APPOINTMENT SUCCESSOR TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "AST": {name: "APPOINTMENT SUCCESSOR TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "ASUB": {name: "AMENDED SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
   "AWE": {name: "ANIMAL WASTE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
@@ -110,7 +110,7 @@ codes:
   "CORE": {name: "CORRECTED EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CORPD": {name: "CORPORATION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORQD": {name: "CORP QUIT CALIM DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CORTD": {name: "CORRECTED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORTD": {name: "CORRECTED TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COSA": {name: "CERTIFICATE OF SERVICE AFFIDAV", doc_type: OTHER, grantors: other, grantees: other}
   "COSWD": {name: "CORRECTED SURV WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "COT": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
@@ -181,11 +181,11 @@ codes:
   "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JUA": {name: "JOINT USE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LA": {name: "LOAN AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "LC": {name: "LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "LC": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "LEAG": {name: "LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LEWD": {name: "LIFE ESTATE WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "LHDOT": {name: "LEASEHOLD DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "LHDOT": {name: "LEASEHOLD DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "LHMT": {name: "LEASEHOLD MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "LISP": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LL": {name: "LIEN LIABILITY", doc_type: OTHER, grantors: other, grantees: other}
@@ -212,7 +212,7 @@ codes:
   "MEMWFL": {name: "MEMORANDUM OF WIND FARM LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "MF": {name: "MASTER FORM", doc_type: OTHER, grantors: other, grantees: other}
   "MIND": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
-  "MM": {name: "MORTGAGE MODIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MM": {name: "MORTGAGE MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "MODA": {name: "MODIFCATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MODOFE": {name: "MODIFICATION OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MOPA": {name: "MODIFICATION PURCHASE AGREE", doc_type: OTHER, grantors: other, grantees: other}
@@ -235,7 +235,7 @@ codes:
   "NOLC": {name: "NOTICE OF LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "NOLF": {name: "NOTICE OF LIEN FOR FINE", doc_type: OTHER, grantors: other, grantees: other}
   "NOLFDU": {name: "NOTICE OF LIEN DELINQUENT UTIL", doc_type: OTHER, grantors: other, grantees: other}
-  "NOLV": {name: "NOTICE OF LEVY", doc_type: OTHER, grantors: other, grantees: other}
+  "NOLV": {name: "NOTICE OF LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
   "NOP": {name: "NOTICE OF PROBATE", doc_type: OTHER, grantors: other, grantees: other}
   "NOS": {name: "NOTICE OF SUIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTE": {name: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
@@ -293,7 +293,7 @@ codes:
   "RDOR": {name: "REQUEST FOR DEED OF RECONVEYAN", doc_type: OTHER, grantors: other, grantees: other}
   "RDOT": {name: "RELEASE DEED OF TRUST", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "REA": {name: "RECIPROCAL EASEMENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "REC": {name: "REAL ESTATE CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "REC": {name: "REAL ESTATE CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "RECONV": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "REDOT": {name: "RE-RECORDS DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "REGTN": {name: "REGISTRATION OF TRADE NAME", doc_type: OTHER, grantors: other, grantees: other}
@@ -333,13 +333,13 @@ codes:
   "ROS": {name: "RELEASE OF SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
   "ROSA": {name: "RELEASE SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
-  "RTDD": {name: "REVOCABLE TRANSFER DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RTDD": {name: "REVOCABLE TRANSFER DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "RUC": {name: "RESTRICTIVE USE COVENANAT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RUSA": {name: "RESTRICTIVE USE SUB AGREEMNT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SAFF": {name: "SCRIVENER AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "SAM": {name: "SUBORDINATION AGREEMENT MISC", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SATA": {name: "SATISFACTION OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SATASS": {name: "SATISFACTION OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SATC": {name: "SATIFACTIONS OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
@@ -358,7 +358,7 @@ codes:
   "SNAFF": {name: "SAME NAME AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "SNOI": {name: "SATISFACTION OF NOTICE OF INTE", doc_type: OTHER, grantors: other, grantees: other}
   "SOJ": {name: "SATISFACTION OF JUDGEMENT", doc_type: RELEASE, grantors: other, grantees: other}
-  "SOL": {name: "SATISFACTION OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SOL": {name: "SATISFACTION OF LIEN", doc_type: RELEASE, grantors: other, grantees: other}
   "SOT": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
   "SPAD": {name: "SPECIAL ADMINISTRATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SPAS": {name: "SPECIAL ASSESMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -386,7 +386,7 @@ codes:
   "SURN/C": {name: "SURVEY NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "SWD": {name: "SURVIVORSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "TD": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "TD&A": {name: "TRUST DEED & ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TD&A": {name: "TRUST DEED & ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "TDA": {name: "TRUST DEED ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
   "TDD": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "TDM": {name: "TRUST DEED MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}

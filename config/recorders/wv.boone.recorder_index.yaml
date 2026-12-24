@@ -83,7 +83,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LEASE COAL": {name: "LEASE COAL", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE OG": {name: "LEASE OG", doc_type: OTHER, grantors: other, grantees: other}
-  "LIENS": {name: "LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "LIENS": {name: "LIENS", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LIS PENDENS NO FEE": {name: "LIS PENDENS NO FEE", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LIST OF FIDUCIARIES": {name: "LIST OF FIDUCIARIES", doc_type: OTHER, grantors: other, grantees: other}

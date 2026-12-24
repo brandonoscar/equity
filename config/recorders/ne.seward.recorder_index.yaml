@@ -67,7 +67,7 @@ codes:
   "AGTCER": {name: "AGENT CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "AMAFF": {name: "AMENDED AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "AMCERT": {name: "AMENDED CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
-  "AMCNLN": {name: "AMENDED CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "AMCNLN": {name: "AMENDED CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "AMDACC": {name: "AMENDEED ACCESS AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMDCNL": {name: "CONSTRUCTION LIEN AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMDEAS": {name: "AMENDMENT TO EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -80,7 +80,7 @@ codes:
   "AMNDEC": {name: "AMENDMENT OF DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "AMNTDF": {name: "AMENDED NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "AMRCOV": {name: "AMENDED RESTRCTVE COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
-  "APPTRS": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APPTRS": {name: "APPOINTMENT OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "ASSAGR": {name: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSDCT": {name: "ASSIGNMENT OF DECLARANT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSGLE": {name: "ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
@@ -113,7 +113,7 @@ codes:
   "CORASR": {name: "CORRECTED ASSIGN OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "CORDEE": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORDOR": {name: "CORRECTIVE DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOT": {name: "CORRECTED DEED OF TR", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COREAS": {name: "CORRECTIVE EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CORMEM": {name: "CORRECTIVE MEMO/REDEV AGRMNT", doc_type: OTHER, grantors: other, grantees: other}
   "COROTP": {name: "CORRECTED OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
@@ -126,7 +126,7 @@ codes:
   "CORRDD": {name: "CORRECTIVE DEED OF DISTRIBUTIO", doc_type: OTHER, grantors: other, grantees: other}
   "CORRSR": {name: "CORRECTIVE SUBST/RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "CORRST": {name: "CORRECTIVE SUB OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRTD": {name: "CORRECTED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRTD": {name: "CORRECTED TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORRWD": {name: "CORRECTIVE WARANTY D", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORSUB": {name: "CORRECTIVE SUBORDINATION AGRMT", doc_type: OTHER, grantors: other, grantees: other}
   "CORTRD": {name: "CORRECTIVE TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -190,7 +190,7 @@ codes:
   "HAZCER": {name: "HAZARD SUB CERT IND AGREE", doc_type: OTHER, grantors: other, grantees: other}
   "JUSLN": {name: "JUSTICE LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LL&MWV": {name: "LANDLORD & MORTGAGEE WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "LOTSPT": {name: "LOT SPLIT APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -334,7 +334,7 @@ codes:
   "RTRFWL": {name: "RIGHT OF FRST REFUSL/WELL AGR", doc_type: OTHER, grantors: other, grantees: other}
   "RVTRDD": {name: "REVOCABLE TRANS OF DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
   "SASA": {name: "SUB ASSIGN & SEC AGREE", doc_type: OTHER, grantors: other, grantees: other}
-  "SATIS": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATIS": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SCRAFF": {name: "SCRIVENERS AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "SECAGR": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SECDOT": {name: "SECOND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}

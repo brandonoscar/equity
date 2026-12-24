@@ -168,7 +168,6 @@ codes:
   "ORDER BOOK": {name: "ORDER BOOK", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER BOOK MISCELLANEOUS": {name: "ORDER BOOK MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
   "ORDER IN CHANCERY": {name: "ORDER IN CHANCERY", doc_type: OTHER, grantors: other, grantees: other}
-  "OUT OF COUNTY DEATH": {name: "OUT OF COUNTY DEATH", doc_type: OTHER, grantors: other, grantees: other}
   "OVERSIZE MAP": {name: "OVERSIZE MAP", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL APPRAISEMENT": {name: "PARTIAL APPRAISEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "PARTIAL RELEASE": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
@@ -195,7 +194,7 @@ codes:
   "SECURITY AGREEMENT": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SETTLEMENT": {name: "SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SETTLEMENT (HISTORIC)": {name: "SETTLEMENT (HISTORIC)", doc_type: OTHER, grantors: other, grantees: other}
-  "STRAW DEED": {name: "STRAW DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "STRAW DEED": {name: "STRAW DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUB LEASE": {name: "SUB LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "SUB LEASE AGREEMENT": {name: "SUB LEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SUBORDINATION AGREEMENT": {name: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other}
@@ -212,7 +211,7 @@ codes:
   "TRUST DEED": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TRUST DEED & AGREEMENT": {name: "TRUST DEED & AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "TRUST DEED CORRECTION": {name: "TRUST DEED CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
-  "TRUST INDENTURE": {name: "TRUST INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUST INDENTURE": {name: "TRUST INDENTURE", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "VENDORS LIEN": {name: "VENDORS LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -224,6 +223,7 @@ codes:
 exclude_codes:
   "BIRTH": "BIRTH"
   "DEATH": "DEATH"
+  "OUT OF COUNTY DEATH": "OUT OF COUNTY DEATH"
   "H MARRIAGE": "H MARRIAGE"
   "MARRIAGE": "MARRIAGE"
   "MARRIAGE (CLASS)": "MARRIAGE (CLASS)"

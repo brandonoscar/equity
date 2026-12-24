@@ -28,7 +28,11 @@ names the fact it read; unknown means the fact is not collected yet, never that 
   homestead       no homestead exemption on the parcel; in an unlimited-homestead state a
                   homestead parcel fails
   transfers       no deed out after the judgment where the county's deeds are loaded
-  bankruptcy      no bankruptcy linked by the matcher (fail) or under the same name (unknown)
+  bankruptcy      no bankruptcy linked by the matcher (fail) or under the same name (unknown).
+                  No case found passes only when every bankruptcy court of the state is loaded
+                  and checked to within bankruptcy_max_age_days of today
+                  (equity.bankruptcy_facts, bankruptcy_coverage) and the debtor's record holds
+                  one plain name; else unknown, with the date the courts were checked to
   deceased        no death record matched
   licensing       the action gate (config/action_gate.yaml) allows the action
 
@@ -39,6 +43,7 @@ the number of unknown checks allows (max_unknown).
 from __future__ import annotations
 
 import re
+from datetime import UTC, date, datetime
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -46,7 +51,9 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import bankruptcy_facts
 from equity.matching import holders
+from equity.matching.names import debtor_name_variants
 
 CONFIG = Path(__file__).resolve().parents[2] / "config" / "collect_grade.yaml"
 ORDER = "ABCDF"
@@ -129,14 +136,36 @@ def _check(name: str, status: str, fact: str) -> dict[str, str]:
     return {"check": name, "status": status, "fact": fact}
 
 
+def _no_bankruptcy(r: dict[str, Any], cfg: dict[str, Any], today: date,
+                   covered: dict[str, tuple[date | None, list[str]]] | None
+                   ) -> dict[str, str]:  # fmt: skip
+    """The check when no case has the debtor's name: a pass only when one would be here."""
+    none = "no bankruptcy case found with this name"
+    if debtor_name_variants(r.get("debtor_name")):
+        return _check("bankruptcy", "unknown", f"{none}, but the record holds several names "
+                      "or an alias: search each one")  # fmt: skip
+    through, held_by = (covered or {}).get(str(r.get("state")), (None, []))
+    if through is None:
+        why = f"no history loaded for {', '.join(held_by)}" if held_by else "coverage not known"
+        return _check("bankruptcy", "unknown", f"{none}, but the state's courts are not all "
+                      f"checked ({why})")  # fmt: skip
+    if (today - through).days > int(cfg.get("bankruptcy_max_age_days", 0)):
+        return _check("bankruptcy", "unknown", f"{none}, but filings after {through} are not "
+                      f"all loaded ({', '.join(held_by)})")  # fmt: skip
+    return _check("bankruptcy", "pass", f"{none} in the state's courts, checked to {through}")
+
+
 def checks(
     r: dict[str, Any],
     owners: int | None,
     cfg: dict[str, Any],
     assigned: list[dict[str, Any]] | None = None,
+    covered: dict[str, tuple[date | None, list[str]]] | None = None,
+    today: date | None = None,
 ) -> list[dict[str, str]]:
     """The checklist for one row (with its statute dates already added: search.add_clock).
-    `assigned`: its assignments of record (m_claim_assignment rows), None when not loaded."""
+    `assigned`: its assignments of record (m_claim_assignment rows), None when not loaded.
+    `covered`: bankruptcy_facts.checked_through."""
     court = r.get("doc_type") == "COURT_JUDGMENT"  # a court_judgments row: a case, no recording
     status = str(r.get("case_status") or "")
     out = []
@@ -235,7 +264,7 @@ def checks(
     elif bk:
         out.append(_check("bankruptcy", "unknown", f"{bk} bankruptcy records with this name"))
     elif bk == 0:
-        out.append(_check("bankruptcy", "pass", "no bankruptcy record with this name"))
+        out.append(_no_bankruptcy(r, cfg, today or datetime.now(UTC).date(), covered))
     else:
         out.append(_check("bankruptcy", "unknown", "bankruptcy not checked"))
     dec = r.get("deceased_flag")
@@ -266,12 +295,14 @@ def add_collect_grade(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]
     cfg = rubric(path)
     owners = _co_owners(con, rows)
     assigned = _assignments(con, rows)
+    covered = bankruptcy_facts.checked_through(con)
     for r in rows:
         cl = checks(
             r,
             owners.get(str(r.get("parcel_uid"))),
             cfg,
             None if assigned is None else assigned.get(_claim_key(r), []),
+            covered,
         )
         r["collect_checks"] = cl
         r["collect_grade"] = grade(cl, r.get("grade"), cfg)

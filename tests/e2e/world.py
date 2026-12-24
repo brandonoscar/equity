@@ -95,6 +95,12 @@ COLUMNS: dict[str, dict[str, str]] = {
                        "event": "VARCHAR", "event_date": "DATE", "tax_year": "INTEGER",
                        "amount": "DECIMAL(14,2)", "certificate_no": "VARCHAR",
                        "status_raw": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
+    "forced_sale": {"source_id": "VARCHAR", "sale_uid": "VARCHAR", "sale_type": "VARCHAR",
+                    "parcel_uid": "VARCHAR", "case_uid": "VARCHAR", "foreclosed_uid": "VARCHAR",
+                    "status": "VARCHAR", "scheduled_on": "DATE", "held_on": "DATE",
+                    "opening_bid": "DECIMAL(14,2)", "winning_bid": "DECIMAL(14,2)",
+                    "surplus_amount": "DECIMAL(14,2)", "record_key": "VARCHAR",
+                    "superseded_at": "TIMESTAMPTZ"},
     "docket_entry": {"source_id": "VARCHAR", "case_uid": "VARCHAR", "entry_no": "INTEGER",
                      "entry_date": "DATE", "text": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
     "parcel_geometry": {"source_id": "VARCHAR", "parcel_uid": "VARCHAR", "acres": "DOUBLE",
@@ -131,6 +137,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "owner_snapshot": {"observed_on": "2026-11-01"},
     "instrument_parcel": {"method": "index_parcel_id"},
     "judgment_obligor": {"role": "principal", "liability": "unknown"},
+    "forced_sale": {"sale_type": "sheriff_execution", "status": "scheduled"},
     "instrument_case": {"rule_version": "3"},
 }
 
