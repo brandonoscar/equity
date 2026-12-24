@@ -200,3 +200,11 @@ def test_a_poll_reads_the_last_days_and_a_fixture_is_masked(
 
 def test_registered() -> None:
     assert by_source_id("ut.courts.judgment_documents") is ut.UtJudgmentDocuments
+
+
+def test_bare_id_digits_and_address_lines_are_not_kept_as_names() -> None:
+    assert ut.split_names("TESTOWNER ALPHA 1234") == ["TESTOWNER ALPHA"]
+    assert ut.split_names("TESTOWNER 1234 BRAVO") == ["TESTOWNER BRAVO"]
+    assert ut.split_names("PROVO, UT 84601") == []
+    assert ut.split_names("TESTHOUSE FLATS AT 1400 W") == ["TESTHOUSE FLATS AT 1400 W"]
+    assert ut.split_names("TESTFUND 2019 LLC") == ["TESTFUND 2019 LLC"]

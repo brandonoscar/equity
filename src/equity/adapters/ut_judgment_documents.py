@@ -194,6 +194,12 @@ _PRIVATE = re.compile(
 _UNKNOWN = re.compile(r"[\s,(\"“]*\bwhose (?:true|real|full)\b.*", re.I)
 
 
+# A caption can print the last four digits of an ID number bare after a person's name. No person's
+# name holds four digits, so they are cut there; 'AT 1400 W' (an apartment house) is kept.
+_BARE_FOUR = re.compile(r"[\s,'(#]*(?<![\w-])(?<!\bAT )\d{4}\b(?!-?\w)\)?", re.I)
+_PLACE = re.compile(r"\bUT\b\W*\d{5}\b")  # 'PROVO, UT 84601': an address line, not a name
+
+
 def _bare(text: str) -> str:
     text = _UNKNOWN.sub("", _PRIVATE.sub("", text))
     return _ASIDE.sub("", _ASIDE_NO.sub("", text)).strip(" *|_§)")
@@ -217,6 +223,8 @@ def split_names(text: str) -> list[str]:
             named = [part]
         for name in named:
             name = " ".join(_ALIAS.sub("", name).split()).strip(" ,(")
+            if classify(name).party_kind != "org":
+                name = "" if _PLACE.search(name) else _BARE_FOUR.sub("", name).strip(" ,(")
             if len(re.sub(r"[^A-Za-z]", "", name)) > 2 and not _DOES.search(name):
                 out.setdefault(clean(name), name)
     return list(out.values())
