@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1998). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1999). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -44,7 +44,7 @@ Cost model as the source rows state it: free (1998). Adapters never log in or pa
 | NE | 93 | 64 | 69 | 4 | parcels (5), recorder (61), sales (1), tax (1), other (1) | parcels (1), sales (1), tax (2) |
 | NH | 10 | 5 | 6 | 20 | recorder (1), sales (5) | parcels (19), other (1) |
 | NJ | 21 | 16 | 21 | 7 | parcels (1), recorder (3), court (16), tax (1) | parcels (1), sales (1), liens (2), other (3) |
-| NM | 33 | 9 | 10 | 1 | parcels (7), sales (1), tax (1), other (1) | tax (1) |
+| NM | 33 | 9 | 11 | 1 | parcels (8), sales (1), tax (1), other (1) | tax (1) |
 | NV | 17 | 7 | 18 | 0 | parcels (3), recorder (3), sales (3), court (2), tax (1), other (6) | — |
 | NY | 62 | 10 | 39 | 51 | recorder (3), sales (2), court (2), tax (11), liens (5), other (16) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 62 | 164 | 3 | parcels (56), recorder (4), sales (49), court (10), tax (21), liens (3), other (21) | parcels (1), other (2) |
@@ -1177,6 +1177,7 @@ Cost model as the source rows state it: free (1998). Adapters never log in or pa
 | Otero County | 35035 | Parcels / owners | `nm.otero.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sandoval County | 35043 | Parcels / owners | `nm.sandoval.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Santa Fe County | 35049 | Parcels / owners | `nm.santa_fe.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Valencia County | 35061 | Parcels / owners | `nm.valencia.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Valencia County | 35061 | Tax | `nm.valencia.tax_auction` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 
 ## NV
