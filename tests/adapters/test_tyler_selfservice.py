@@ -178,7 +178,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 63
+    assert len(COUNTIES) == 65
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -250,6 +250,10 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                     "LETTERS GUARD",
                     "CHILD",
                     "WELFARE",
+                    # Liens and reports that name a patient's care (Cleveland OK).
+                    "HOSPITAL",
+                    "PHYSIC",  # the county spells it PHYSICAN
+                    "AMBULANCE",
                 )
             )
             or desc.upper() == "DISCHARGE"
@@ -561,6 +565,25 @@ def test_a_category_after_the_row_type_is_dropped_only_when_needed() -> None:
     assert burnet.key(full) == full
 
 
+def test_a_number_listed_under_several_titles_is_one_instrument_named_by_its_lien() -> None:
+    def row(desc: str, docid: str) -> dict[str, Any]:
+        cols = {"Recording Date": {"count": 1, "values": ["06/02/2025 09:00 AM"]},
+                "Grantor": {"count": 1, "values": ["TESTOWNER AA"]},
+                "Grantee": {"count": 1, "values": ["TESTOWNER BANK NA"]}}  # fmt: skip
+        return {"docid": docid, "number": "2025000301", "volref": None, "desc": desc,
+                "stamp": None, "cols": cols}  # fmt: skip
+
+    data = {"day": "2025-06-02", "limited": True, "listed": 3, "total": 3, "search_id": "X",
+            "pages": 1, "rows": [row("ASSIGNMENT", "D1"), row("DEED OF TRUST", "D2"),
+                                 row("RELEASE", "D3")]}  # fmt: skip
+    a, _ = _adapter()
+    rows = _rows(a, json.dumps(data).encode())
+    (inst,) = _of(rows, "instrument")
+    assert (inst["instrument_number"], inst["doc_type"]) == ("2025000301", "DEED_OF_TRUST")
+    (issue,) = [i for i in _of(rows, "data_issue") if i["issue_code"] == "conflicting_doc_types"]
+    assert issue["detail"]["doc_types"] == ["ASSIGNMENT", "DEED OF TRUST", "RELEASE"]
+
+
 def test_heading_and_book_page_shapes() -> None:
     rows = parse_rows(
         _row("D1", ["25-2234", "B: OPR V: 1095 P: 518", "DEED"], _col("Grantor", ["X"]))
@@ -581,6 +604,8 @@ def test_heading_and_book_page_shapes() -> None:
         + _row("D11", ["267385", "B: ORB V: 1043 P: 23 B: ORB V: 1044 P: 1", "DEED"], "")
         # The number alone in the heading and the type in a Description column (Humboldt).
         + _row("D12", ["2025-007038"], _col("Description", ["DEED"]))
+        # Book type, book and page before the number (Cleveland OK).
+        + _row("D13", ["BT: RB B: 6809 P: 1221", "R2025-14540", "WARRANTY DEED"], "")
     )
     assert [(r["number"], r["desc"], r["stamp"]) for r in rows] == [
         ("25-2234", "DEED", None),
@@ -595,6 +620,7 @@ def test_heading_and_book_page_shapes() -> None:
         ("267384", "WARRANTY DEED", None),
         ("267385", "B: ORB V: 1043 P: 23 B: ORB V: 1044 P: 1 | DEED", None),
         ("2025-007038", "DEED", None),
+        ("R2025-14540", "WARRANTY DEED", None),
     ]
     assert [book_page(r) for r in rows] == [
         ("OPR", "1095", "518"),
@@ -609,6 +635,7 @@ def test_heading_and_book_page_shapes() -> None:
         ("ORB", "1043", "23"),
         (None, None, None),
         (None, None, None),
+        ("RB", "6809", "1221"),
     ]
     assert book_page({"volref": "V: 0 P: 0"}) == (None, None, None)
     assert us_date("12/01/2026 08:07 AM") == date(2026, 12, 1) and us_date("x") is None

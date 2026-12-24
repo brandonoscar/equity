@@ -199,9 +199,9 @@ in batch 2 and not loaded, see below).
 
 | Candidate | Why not |
 |---|---|
-| Wisconsin DOR real estate transfer returns (eRETR) | The historical data page now redirects to My Tax Account (tap.revenue.wi.gov), a JavaScript session app; no plain file. Phase 2 (portal). |
+| Wisconsin DOR real estate transfer returns (eRETR) | Rechecked 2026-12-22: monthly statewide CSV/XML files (Jan 2021 to Nov 2026, about 15k returns and 20 MB a month; grantor and grantee names and addresses, parcel, price, document type) download through a guest (not logged-on) My Tax Account session (tap.revenue.wi.gov): no login, no CAPTCHA in the flow, robots 404. The DOR site terms say its material is "for the noncommercial use of the general public": owner's call before loading. |
 | Minnesota eCRV weekly sales extract | Given on request (ecrv.support@state.mn.us); the public eCRV search is per record. Phase 2. Statewide MN prices come from `mn.statewide.last_sale` instead (60 counties). |
-| New York ORPTS SalesWeb (sales outside NYC, 10 years) | An application in the Municipal Data Portal behind a NY.gov ID login. No bulk file found. |
+| New York ORPTS SalesWeb (sales outside NYC, 10 years) | Rechecked 2026-12-22: no longer behind a login; an anonymous JSON service (`pad.tax.ny.gov/api/nimu-pad-sales-web/...`) answers searches by county and sale-date range (2,739,375 sales since 2016-11; buyer and seller names, price, SWIS and print key, address). The tax.ny.gov copyright page says the material "is not to be reproduced, used, or disclosed except upon written authorization": owner's call before loading. |
 | King County WA assessor sales | The data download page requires accepting an acknowledgment of RCW 42.56.070(9) (no use of lists of individuals for commercial purposes) before the files. Not loaded. |
 | Connecticut OPM "Real Estate Sales 2001-2024 GL" (data.ct.gov 5mzw-sjtu) | Town, address, price and dates, but no parcel id: it can be linked only by address. Checked in batch 2: not linked (see below). |
 | Maine GeoLibrary last sale (`me.statewide.parcels` LS_PRICE) | 66,078 of 522,253 rows have a price above zero. Deferred. |

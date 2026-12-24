@@ -71,13 +71,13 @@ Verdict key:
 | AL | None (Alacourt is a paid subscription; judgments recorded with probate) | — | NONE |
 | AK | None (CourtView search; bulk at the administrative director's discretion, Admin R. 37.8) | — | NONE |
 | AZ | None free. Maricopa Justice Courts monthly bulk is $33/month plus a dissemination agreement and insurance; Recorder bulk is $250/day | — | NONE (paid) |
-| AR | None (search only) [UNVERIFIED] | — | NONE |
+| AR | OPAD statewide case search (`caseinfo.arcourts.gov/opad`, Contexte JSON, checked 2026-12-22): cases by filing date and docket code (JUDGMENT-DEFAULT, CV FOREIGN JUDGMENT FILED...), parties with roles, no login or CAPTCHA. Its disclaimer bars commercial use "to the extent that it conflicts with" Administrative Order 19: owner's call | Arkansas circuit and district courts | HELD (owner) |
 | CA | None. SOS JL1 judgment liens: paid bulk orders. Recorder abstracts: no open data found | — | NONE |
 | CO | data.colorado.gov UCC filing data: IRS, hospital and statutory liens, no judgments | Statewide | PARTIAL (adjacent liens) |
 | CT | data.ct.gov `xfev-8smz`: SOTS lien filings, including judgment liens on personal property and municipal liens | Statewide | FREE-BULK (small judgment slice) |
 | DE | None [UNVERIFIED] | — | NONE |
 | DC | None (Recorder of Deeds search runs on a vendor site; Superior Court search only) | — | NONE |
-| FL | Broward Official Records FTP index [UNVERIFIED free] (Hillsborough already loaded) | Broward | CANDIDATE |
+| FL | Broward Official Records (checked 2026-12-23): robots.txt has 31 `Disallow: /` lines and the AcclaimWeb search answers a Cloudflare "Attention Required" challenge (HTTP 403); no free FTP index was found | Broward | OUT |
 | GA | None (GSCCCA lien index is a subscription) | — | NONE |
 | HI | None (bulk at the administrative director's discretion, Rule 10.17) | — | NONE |
 | ID | None [UNVERIFIED] | — | NONE |
@@ -111,11 +111,12 @@ Verdict key:
 | SC | None (county public indexes are search only) [UNVERIFIED] | — | NONE |
 | SD | None [UNVERIFIED] | — | NONE |
 | TN | None (Shelby Register is search only) | — | NONE |
-| TX | Harris County JP Public Data Extract (civil and eviction) | Harris County justice courts | CANDIDATE |
-| UT | None. Xchange is a subscription; bulk fee is set by the State Court Administrator | — | NONE (paid) |
+| TX | Harris County JP Public Data Extract (civil and eviction): built as `tx.harris.jp.civil_judgments` (src/equity/adapters/tx/harris_jp.py) | Harris County justice courts | BUILT |
+| TX | Williamson County **Odyssey Public Access** (`judicialrecords.wilco.org`, checked 2026-12-22): anonymous civil search by filing day at JP1-JP4 (about 630 civil cases a week), then each case page: parties and roles, dispositions with "Judgment of $", "Awarded To" and "Awarded Against", and events (Release of Judgment). Built as `tx.williamson.jp_civil_judgments` (debt claims, small claims, evictions; a day is read 150 days after filing). The County Clerk, County Court at Law and District Clerk locations answer 0 cases to a civil filed-date search, so county and district court judgments are not read | Williamson County justice courts | BUILT |
+| UT | District court **weekly Judgments Report** CSV (`legacy.utcourts.gov/records/weeklyreports/`, checked 2026-12-22): location, case type and number, judgment date and code, party names and codes; about 4,900 rows a week; no amount or address; only the two latest weeks are posted. Built as `ut.courts.weekly_judgments` (civil money case types only; criminal, family, probate, evictions and Workforce Services liens dropped; no debtor named because the judgment codes are unpublished). **Run it at least every two weeks.** Xchange (amounts) is a subscription | Utah district courts | BUILT |
 | VT | None [UNVERIFIED] | — | NONE |
 | VA | None (OES publishes aggregate caseload statistics; GDC search only) | — | NONE |
-| WA | None. AOC data dissemination charges fees; JIS-Link is paid; King County Recorder is search only | — | NONE |
+| WA | Statewide superior court **Judgment Search** (Tyler Odyssey, `prdodypub.courts.wa.gov`, checked 2026-12-22): anonymous JSON search by day signed, 2.57M judgments from 37 counties (not King or Pierce) with county, case number, type, status, total awarded and debtors; the per-judgment detail adds creditors, status date, fees with interest and a parcel number on property awards. Built as `wa.courts.superior_judgments`, held (`enabled: false`) until the owner rules on the JIS Data Dissemination Policy (bulk by contract, no commercial solicitation). Also: Snohomish daily Judgment Audit PDFs (no amount). Bulk from the AOC is by paid dissemination agreement; JIS-Link is paid | Washington superior courts | BUILT, HELD |
 | WV | None (see `wv-state-federal.md`) | — | NONE |
 | WI | None. WCCA REST interface is a paid subscription | — | NONE (paid) |
 | WY | None [UNVERIFIED] | — | NONE |

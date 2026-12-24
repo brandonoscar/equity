@@ -2380,7 +2380,9 @@ STATES: dict[str, dict[str, Any]] = {
                      "mn.statewide.last_sale", "mn.minneapolis.property_sales",
                      "mn.minneapolis.property_sales_2002_2016",
                      "mn.minneapolis.property_sales_2014_2015",
-                     "mn.minneapolis.property_sales_2017"]},
+                     "mn.minneapolis.property_sales_2017",
+                     # Statewide eCRV public search: buyer, seller, price; no parcel link.
+                     "mn.statewide.ecrv"]},
     "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},

@@ -581,6 +581,8 @@ publisher_updates:
   tx.wood.recorder_index: null
   wa.garfield.recorder_index: null
   wa.lincoln.recorder_index: null
+  ca.san_luis_obispo.recorder_index: null
+  ok.cleveland.recorder_index: null
   ok.oklahoma.recorder_index: null
   nm.rio_arriba.recorder_index: null
   tx.potter.recorder_index: null
@@ -643,9 +645,43 @@ publisher_updates:
   or.wheeler.recorder_index: null
   or.yamhill.recorder_index: null
   wa.whatcom.recorder_index: null
+  # Clatsop County Records (OR): no cadence checked yet.
+  or.clatsop.recorder_index: null
+  # Missoula County Land Research (MT): no cadence checked yet.
+  mt.missoula.recorder_index: null
+  # Greenwood County Document Search (SC): no cadence checked yet.
+  sc.greenwood.recorder_index: null
+  nc.surry.recorder_index: null
+  # Minnesota eCRV public search: no cadence checked yet.
+  mn.statewide.ecrv: null
   # cogov.net (OK) and eDocTec WebForms (TX): the sites say they are updated daily; not measured.
   ok.canadian.recorder_index: null
   tx.fayette.recorder_index: null
+  # Tyler EagleWeb (guest sessions) and Tyler Self-Service counties added with them: no
+  # cadence checked yet.
+  ca.mendocino.recorder_index: null
+  mt.lewis_and_clark.recorder_index: null
+  nc.johnston.recorder_index: null
+  nm.grant.recorder_index: null
+  ut.box_elder.recorder_index: null
+  ut.iron.recorder_index: null
+  ut.kane.recorder_index: null
+  ut.sevier.recorder_index: null
+  ut.summit.recorder_index: null
+  ut.tooele.recorder_index: null
+  wa.benton.recorder_index: null
+  wa.clallam.recorder_index: null
+  wa.grant.recorder_index: null
+  wa.island.recorder_index: null
+  wa.jefferson.recorder_index: null
+  wa.kitsap.recorder_index: null
+  wa.lewis.recorder_index: null
+  wa.pacific.recorder_index: null
+  wa.spokane.recorder_index: null
+  wa.thurston.recorder_index: null
+  wa.walla_walla.recorder_index: null
+  wa.whitman.recorder_index: null
+  wy.fremont.recorder_index: null
   # Computer Arts Recorded Documents (ID): no cadence checked yet.
   id.washington.recorder_index: null
   # BIS name-pick search (Forsyth NC): no cadence checked yet.
@@ -654,18 +690,10 @@ publisher_updates:
   mt.lincoln.recorder_index: null
   # BIS The Lookup, Tennessee form (Shelby TN): no cadence checked yet.
   tn.shelby.recorder_index: null
-  # Missoula County Land Records Research (MT): no cadence checked yet.
-  mt.missoula.recorder_index: null
-  # Courthouse Computer Systems ASP land index (Surry NC): no cadence checked yet.
-  nc.surry.recorder_index: null
   # Burlington County Clerk PRESS (NJ): monthly partitions; no cadence checked yet.
   nj.burlington.recorder_index: null
   # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
   ny.dutchess.clerk_index: null
-  # Clatsop County Records search (OR): daily partitions; no cadence checked yet.
-  or.clatsop.recorder_index: null
-  # Greenwood County Register of Deeds Document Search (SC): daily partitions; no cadence checked yet.
-  sc.greenwood.recorder_index: null
   # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
   wa.cowlitz.recorder_index: null
   # WA State Archives land records: yearly partitions, a year loaded 90 days after it ends.

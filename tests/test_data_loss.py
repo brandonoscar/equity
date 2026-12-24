@@ -16,6 +16,7 @@ from collections.abc import Callable, Iterator, Mapping
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, ClassVar
+from urllib.parse import urlencode
 
 import duckdb
 import pytest
@@ -641,8 +642,9 @@ def test_missoulas_empty_list_is_believed_only_while_the_site_answers_other_days
     class Site(DownSite):
         up = True
 
-        def get(self, url: str, *args: Any, **kw: Any) -> Response:
-            page = json.dumps([document] if self.up and "startdate=12012026" in url else [])
+        def get(self, url: str, params: Any = None, *args: Any, **kw: Any) -> Response:
+            asked = f"{url}?{urlencode(params)}" if isinstance(params, dict) else url
+            page = json.dumps([document] if self.up and "startdate=12012026" in asked else [])
             return Response(url, 200, page.encode(), "application/json", NOW)
 
     site = Site(b"")

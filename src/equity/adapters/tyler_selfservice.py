@@ -155,6 +155,9 @@ _TAG = re.compile(r"<[^>]+>")
 _CATEGORY = re.compile(r"^(.*\S)\s*\([^()]*\)$")
 # Heading part naming the book type alone: "BT: REAL ESTATE" (Montrose CO).
 _BOOK_TYPE = re.compile(r"^BT:\s")
+# Book type, book and page heading the row, before the number (Cleveland OK):
+# "BT: RB B: 6809 P: 1221".
+_BT_BOOK_PAGE = re.compile(r"^BT:\s*(\S+)\s+B:\s*(\S+)\s+P:\s*(\S+)$")
 # Result row layouts: labelled columns under a "number • [book] type [• stamp]" heading
 # (most counties), the parties in the heading and the type on the document page, or a
 # "[legal •] type" heading over a Document Number column (legal_heading).
@@ -439,6 +442,9 @@ def parse_rows(page: str, layout: str = "columns") -> list[dict[str, Any]]:
             names = {}
             parts = [_text(p) for p in h1.group(1).split("&#149;")] if h1 else []
             parts = [p for p in parts if p]
+            # A book reference can lead the heading, before the number (Cleveland OK).
+            if len(parts) > 1 and _BT_BOOK_PAGE.match(parts[0]):
+                parts = [parts[1], parts[0], *parts[2:]]
         legal: list[str] = []
         if layout == "legal_heading":
             # "[legal description •] type" (Rio Arriba NM): the number is read from its column
@@ -559,11 +565,14 @@ def between_date(day: date) -> str:
 
 def book_page(row: Mapping[str, Any]) -> tuple[str | None, str | None, str | None]:
     """(book_type, book, page) from 'B: OR V: 2642 P: 198', 'V: 426 P: 442', the spelled-out
-    'Book: OR Volume: 2596 Page: 116' or a Book/Page column '1234/567'; zeros and blanks are
-    none."""
+    'Book: OR Volume: 2596 Page: 116', 'BT: RB B: 6809 P: 1221' or a Book/Page column
+    '1234/567'; zeros and blanks are none."""
     m = _VOLREF.match(row.get("volref") or "")
+    bt = _BT_BOOK_PAGE.match(row.get("volref") or "")
     if m is not None:
         kind, book, page = m.group(1), m.group(2), m.group(3)
+    elif bt is not None:
+        kind, book, page = bt.group(1), bt.group(2), bt.group(3)
     else:
         col = (row.get("cols") or {}).get("Book/Page") or {}
         vals = col.get("values") or []
