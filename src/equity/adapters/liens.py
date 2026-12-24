@@ -21,6 +21,9 @@ Config keys:
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
                       two-line headers) and kept when each `require` column matches its regex)
+                      or nd_cpt (+ url, cid: a North Dakota county on ndpropertytax.org, slices:
+                      how many partitions its parcels are read in): the parcels with a tax past
+                      its last due date (equity.adapters.nd_cpt_tax)
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key; key_field: the
@@ -343,6 +346,7 @@ from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
+from equity.adapters.nd_cpt_tax import delinquent, parcel_numbers
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
@@ -366,10 +370,11 @@ REQUIRED = ("source_id", "state", "date_field", "uid", "doc_type", "doc_type_raw
 API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
-            "listing": ("url", "parser")}  # fmt: skip
+            "listing": ("url", "parser"),
+            "nd_cpt": ("url", "cid", "slices")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
-          "listing": "html"}  # fmt: skip
+          "listing": "html", "nd_cpt": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -1247,6 +1252,7 @@ class LienAdapter(Adapter):
         ua = str(self.config.get("user_agent") or USER_AGENT)
         gap = float(self.config.get("min_interval_s", 2.0))
         self.client = client or PoliteClient(min_interval_s=gap, user_agent=ua)
+        self._cpt_parcels: list[str] | None = None  # api nd_cpt: the county's parcel numbers
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -1279,7 +1285,7 @@ class LienAdapter(Adapter):
             return f"{self.config['portal']}/datastore/{self.config['resource_id']}"
         if self.api == "arcgis":
             return str(self.config.get("layer_url") or self.config["layer_urls"][0])
-        if self.api in (*FILE_APIS, "listing"):
+        if self.api in (*FILE_APIS, "listing", "nd_cpt"):
             return str(self.config["url"])
         if self.api == "carto":
             return f"{self.config['carto']}?table={self.config['table']}"
@@ -1320,6 +1326,10 @@ class LienAdapter(Adapter):
         if self.api == "listing":
             for key in self.config.get("sites") or {"all": None}:
                 yield {"site": str(key)}  # one county's site (or the one page), in full
+            return
+        if self.api == "nd_cpt":
+            for i in range(int(self.config["slices"])):
+                yield {"slice": str(i)}  # a run of the county's sorted parcel numbers
             return
         if self.api in FILE_APIS and (self.config.get("link_from") or {}).get("all"):
             for key in dict(self.file_links()):
@@ -1808,6 +1818,17 @@ class LienAdapter(Adapter):
             _county, urls = self._site(key)
             body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
             return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
+                           "application/json")  # fmt: skip
+        if self.api == "nd_cpt":
+            url, cid = str(self.config["url"]), str(self.config["cid"])
+            if self._cpt_parcels is None:  # the county's parcel list, read once per process
+                self._cpt_parcels = parcel_numbers(self.client, url, cid)
+            parts, part = int(self.config["slices"]), int(request.params.get("slice", 0))
+            n = len(self._cpt_parcels)
+            run = self._cpt_parcels[part * n // parts : (part + 1) * n // parts]
+            rows_c = delinquent(self.client, url, cid, run, int(limit) if limit else None)
+            body_c = canonical_json({"url": url, "rows": rows_c})
+            return Fetched(self.source_id, url, datetime.now(UTC), 200, body_c,
                            "application/json")  # fmt: skip
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
@@ -2362,6 +2383,9 @@ class LienAdapter(Adapter):
             meta = get_json(self.client, layers[-1], {"f": "json"})  # newest layer's fields
             fields = tuple(sorted(str(f["name"]) for f in meta.get("fields") or []))
             return HealthReport(self.source_id, n > 0, now, f"{n} rows", fields, n)
+        if self.api == "nd_cpt":  # up when the county's parcels are listed
+            n_c = len(parcel_numbers(self.client, str(self.config["url"]), str(self.config["cid"])))
+            return HealthReport(self.source_id, n_c > 0, now, f"{n_c} parcels")
         if self.api == "listing":  # the first site listing a sale (a county can list none)
             for key in list(self.config.get("sites") or {"all": None})[:3]:
                 rows_s = self.listing_rows(str(key), 1)
