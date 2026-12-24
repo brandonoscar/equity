@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Industrial",
+   "OBJECTID": 1,
+   "PIN": "721727326005",
+   "PRIMARY_ADDR1": "TESTOWNER 0FC4D3",
+   "PRIMARY_ADDR2": "TESTOWNER ED2B04",
+   "PRIMARY_CTYSTZP": "Pittsburgh, PA  15212-5862",
+   "PRIMARY_NAME1": "TESTOWNER 8B4E85 CORP",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2020",
+   "RECDOC1_PAGE": "   198",
+   "TOTAL_LNDVAL": 1176250,
+   "TOTAL_VALUE": 8354290
+  },
+  {
+   "ADDRESS": "4851 TEST ST",
+   "CLASS": "Commercial",
+   "OBJECTID": 2,
+   "PIN": "721727303003",
+   "PRIMARY_ADDR1": "TESTOWNER 43C54A",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Albia, IA  52531",
+   "PRIMARY_NAME1": "TESTOWNER 88D303 INC",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2021",
+   "RECDOC1_PAGE": "  1698",
+   "TOTAL_LNDVAL": 66300,
+   "TOTAL_VALUE": 436700
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Industrial",
+   "OBJECTID": 3,
+   "PIN": "721727326005",
+   "PRIMARY_ADDR1": "TESTOWNER 0FC4D3",
+   "PRIMARY_ADDR2": "TESTOWNER ED2B04",
+   "PRIMARY_CTYSTZP": "Pittsburgh, PA  15212-5862",
+   "PRIMARY_NAME1": "TESTOWNER 8B4E85 CORP",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2020",
+   "RECDOC1_PAGE": "   198",
+   "TOTAL_LNDVAL": 1176250,
+   "TOTAL_VALUE": 8354290
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Agricultural",
+   "OBJECTID": 4,
+   "PIN": "711617100004",
+   "PRIMARY_ADDR1": "TESTOWNER 198D7E",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Albia, IA  52531-8560",
+   "PRIMARY_NAME1": "TESTOWNER A303CA",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   349",
+   "RECDOC1_PAGE": "    40",
+   "TOTAL_LNDVAL": 16550,
+   "TOTAL_VALUE": 16550
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Agricultural",
+   "OBJECTID": 5,
+   "PIN": "711617100005",
+   "PRIMARY_ADDR1": "TESTOWNER 10D565",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Albia, IA  52531",
+   "PRIMARY_NAME1": "TESTOWNER 37210D LLC",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2025",
+   "RECDOC1_PAGE": "   150",
+   "TOTAL_LNDVAL": 18540,
+   "TOTAL_VALUE": 18540
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Agricultural",
+   "OBJECTID": 6,
+   "PIN": "711617200003",
+   "PRIMARY_ADDR1": "TESTOWNER 10D565",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Albia, IA  52531",
+   "PRIMARY_NAME1": "TESTOWNER 37210D LLC",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2025",
+   "RECDOC1_PAGE": "   150",
+   "TOTAL_LNDVAL": 32980,
+   "TOTAL_VALUE": 32980
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Agricultural",
+   "OBJECTID": 7,
+   "PIN": "711631300004",
+   "PRIMARY_ADDR1": "TESTOWNER FAA742",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Elkhart, IA  50073",
+   "PRIMARY_NAME1": "TESTOWNER 3DBA84",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2023",
+   "RECDOC1_PAGE": "   782",
+   "TOTAL_LNDVAL": 14810,
+   "TOTAL_VALUE": 14810
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Agricultural",
+   "OBJECTID": 8,
+   "PIN": "711714100004",
+   "PRIMARY_ADDR1": "TESTOWNER E7E969",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "West Des Moines, IA  50266-0000",
+   "PRIMARY_NAME1": "TESTOWNER 0E8E79 INC",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   247",
+   "RECDOC1_PAGE": "    85",
+   "TOTAL_LNDVAL": 33490,
+   "TOTAL_VALUE": 33490
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 9,
+   "PIN": "711927453028",
+   "PRIMARY_ADDR1": "TESTOWNER F4D54C",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-0000",
+   "PRIMARY_NAME1": "TESTOWNER 96D0F6",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   293",
+   "RECDOC1_PAGE": "    37",
+   "TOTAL_LNDVAL": 6680,
+   "TOTAL_VALUE": 19330
+  },
+  {
+   "ADDRESS": "8674 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 10,
+   "PIN": "711927453027",
+   "PRIMARY_ADDR1": "TESTOWNER F4D54C",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-0000",
+   "PRIMARY_NAME1": "TESTOWNER 96D0F6",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   293",
+   "RECDOC1_PAGE": "    37",
+   "TOTAL_LNDVAL": 6740,
+   "TOTAL_VALUE": 14880
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 11,
+   "PIN": "711927453026",
+   "PRIMARY_ADDR1": "TESTOWNER F4D54C",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-0000",
+   "PRIMARY_NAME1": "TESTOWNER 96D0F6",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   293",
+   "RECDOC1_PAGE": "    37",
+   "TOTAL_LNDVAL": 6180,
+   "TOTAL_VALUE": 42220
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 12,
+   "PIN": "711927478022",
+   "PRIMARY_ADDR1": "TESTOWNER 1251D3",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569",
+   "PRIMARY_NAME1": "TESTOWNER 51BBC5",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2013",
+   "RECDOC1_PAGE": "   393",
+   "TOTAL_LNDVAL": 6440,
+   "TOTAL_VALUE": 6440
+  },
+  {
+   "ADDRESS": "8225 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 13,
+   "PIN": "711927478021",
+   "PRIMARY_ADDR1": "TESTOWNER 1251D3",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569",
+   "PRIMARY_NAME1": "TESTOWNER 51BBC5",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2013",
+   "RECDOC1_PAGE": "   393",
+   "TOTAL_LNDVAL": 6560,
+   "TOTAL_VALUE": 15710
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 14,
+   "PIN": "711927478020",
+   "PRIMARY_ADDR1": "TESTOWNER E0E629",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-8609",
+   "PRIMARY_NAME1": "TESTOWNER FD5AC5",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2019",
+   "RECDOC1_PAGE": "   945",
+   "TOTAL_LNDVAL": 6620,
+   "TOTAL_VALUE": 23950
+  },
+  {
+   "ADDRESS": "7876 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 15,
+   "PIN": "711927478019",
+   "PRIMARY_ADDR1": "TESTOWNER E0E629",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-8609",
+   "PRIMARY_NAME1": "TESTOWNER FD5AC5",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2019",
+   "RECDOC1_PAGE": "   945",
+   "TOTAL_LNDVAL": 6620,
+   "TOTAL_VALUE": 68190
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 16,
+   "PIN": "711933403015",
+   "PRIMARY_ADDR1": "TESTOWNER 226D83",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Des Moines, IA  50315",
+   "PRIMARY_NAME1": "TESTOWNER 68DB3C",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2024",
+   "RECDOC1_PAGE": "   534",
+   "TOTAL_LNDVAL": 4370,
+   "TOTAL_VALUE": 26820
+  },
+  {
+   "ADDRESS": "6102 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 17,
+   "PIN": "711933403007",
+   "PRIMARY_ADDR1": "TESTOWNER 92FC5E",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Adel, IA  50003-0000",
+   "PRIMARY_NAME1": "TESTOWNER 5079CE",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   393",
+   "RECDOC1_PAGE": "   214",
+   "TOTAL_LNDVAL": 4370,
+   "TOTAL_VALUE": 11100
+  },
+  {
+   "ADDRESS": "6102 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 18,
+   "PIN": "711933403008",
+   "PRIMARY_ADDR1": "TESTOWNER 92FC5E",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Adel, IA  50003-0000",
+   "PRIMARY_NAME1": "TESTOWNER 5079CE",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   393",
+   "RECDOC1_PAGE": "   214",
+   "TOTAL_LNDVAL": 4370,
+   "TOTAL_VALUE": 4370
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 19,
+   "PIN": "711933403009",
+   "PRIMARY_ADDR1": "TESTOWNER 7CAA90",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-0000",
+   "PRIMARY_NAME1": "TESTOWNER A64964",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2020",
+   "RECDOC1_PAGE": "   203",
+   "TOTAL_LNDVAL": 4370,
+   "TOTAL_VALUE": 18950
+  },
+  {
+   "ADDRESS": "6276 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 20,
+   "PIN": "711933405003",
+   "PRIMARY_ADDR1": "TESTOWNER BBA618",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-0000",
+   "PRIMARY_NAME1": "TESTOWNER 22E825",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "   391",
+   "RECDOC1_PAGE": "   280",
+   "TOTAL_LNDVAL": 4370,
+   "TOTAL_VALUE": 16960
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 21,
+   "PIN": "711933405010",
+   "PRIMARY_ADDR1": "TESTOWNER 9942AF",
+   "PRIMARY_ADDR2": "TESTOWNER 913420",
+   "PRIMARY_CTYSTZP": "Berwick, IA  50032-0000",
+   "PRIMARY_NAME1": "TESTOWNER 4C1E3B",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2012",
+   "RECDOC1_PAGE": "  1656",
+   "TOTAL_LNDVAL": 4370,
+   "TOTAL_VALUE": 44440
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 22,
+   "PIN": "711933406007",
+   "PRIMARY_ADDR1": "TESTOWNER 7AFBBB",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569",
+   "PRIMARY_NAME1": "TESTOWNER 51467E",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2013",
+   "RECDOC1_PAGE": "  1481",
+   "TOTAL_LNDVAL": 2730,
+   "TOTAL_VALUE": 2730
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 23,
+   "PIN": "711933402017",
+   "PRIMARY_ADDR1": "TESTOWNER 859F92",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Saint Marys, IA  50241-0000",
+   "PRIMARY_NAME1": "TESTOWNER 68929A",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2015",
+   "RECDOC1_PAGE": "  1136",
+   "TOTAL_LNDVAL": 4370,
+   "TOTAL_VALUE": 170480
+  },
+  {
+   "ADDRESS": "2136 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 24,
+   "PIN": "711933401038",
+   "PRIMARY_ADDR1": "TESTOWNER 775DA8",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "St Marys, IA  50241",
+   "PRIMARY_NAME1": "TESTOWNER 18D8E6",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2020",
+   "RECDOC1_PAGE": "  1472",
+   "TOTAL_LNDVAL": 2730,
+   "TOTAL_VALUE": 2730
+  },
+  {
+   "ADDRESS": "6778 TEST ST",
+   "CLASS": "Residential",
+   "OBJECTID": 25,
+   "PIN": "711933401044",
+   "PRIMARY_ADDR1": "TESTOWNER DD2B98",
+   "PRIMARY_ADDR2": "",
+   "PRIMARY_CTYSTZP": "Melrose, IA  52569-0000",
+   "PRIMARY_NAME1": "TESTOWNER C4083F",
+   "PRIMARY_NAME2": "",
+   "RECDOC1_BOOK": "  2015",
+   "RECDOC1_PAGE": "  1091",
+   "TOTAL_LNDVAL": 5180,
+   "TOTAL_VALUE": 33840
+  }
+ ],
+ "layer": "https://services3.arcgis.com/rPGIngGsuNJl5jbk/arcgis/rest/services/Monroe_Features/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.8071855,
+    41.0068777
+   ]
+  },
+  {
+   "centroid": [
+    -92.8076575,
+    41.0066314
+   ]
+  },
+  {
+   "centroid": [
+    -92.8072602,
+    41.0073203
+   ]
+  },
+  {
+   "centroid": [
+    -92.7324077,
+    40.9513153
+   ]
+  },
+  {
+   "centroid": [
+    -92.7276192,
+    40.9513361
+   ]
+  },
+  {
+   "centroid": [
+    -92.7230177,
+    40.9513665
+   ]
+  },
+  {
+   "centroid": [
+    -92.7514081,
+    40.9005081
+   ]
+  },
+  {
+   "centroid": [
+    -92.7902543,
+    40.9514367
+   ]
+  },
+  {
+   "centroid": [
+    -93.0264718,
+    40.9147091
+   ]
+  },
+  {
+   "centroid": [
+    -93.0267262,
+    40.9147166
+   ]
+  },
+  {
+   "centroid": [
+    -93.0269838,
+    40.9147356
+   ]
+  },
+  {
+   "centroid": [
+    -93.0254544,
+    40.9146793
+   ]
+  },
+  {
+   "centroid": [
+    -93.0257087,
+    40.9146868
+   ]
+  },
+  {
+   "centroid": [
+    -93.0259631,
+    40.9146942
+   ]
+  },
+  {
+   "centroid": [
+    -93.0262175,
+    40.9147017
+   ]
+  },
+  {
+   "centroid": [
+    -93.0486135,
+    40.9033597
+   ]
+  },
+  {
+   "centroid": [
+    -93.0483252,
+    40.9036308
+   ]
+  },
+  {
+   "centroid": [
+    -93.0480349,
+    40.90363
+   ]
+  },
+  {
+   "centroid": [
+    -93.0477446,
+    40.9036292
+   ]
+  },
+  {
+   "centroid": [
+    -93.0471831,
+    40.9039852
+   ]
+  },
+  {
+   "centroid": [
+    -93.0468226,
+    40.9039842
+   ]
+  },
+  {
+   "centroid": [
+    -93.0462243,
+    40.9041079
+   ]
+  },
+  {
+   "centroid": [
+    -93.0480373,
+    40.904083
+   ]
+  },
+  {
+   "centroid": [
+    -93.0468413,
+    40.9052029
+   ]
+  },
+  {
+   "centroid": [
+    -93.045844,
+    40.9053009
+   ]
+  }
+ ],
+ "where": "1=1"
+}

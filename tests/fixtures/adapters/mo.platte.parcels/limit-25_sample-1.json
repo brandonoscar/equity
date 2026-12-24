@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "3582 TEST ST",
+   "Curr_Tot_1": 41130,
+   "Curr_Total": 216472.555,
+   "DEEDHOLDER": "TESTOWNER 34D5A9",
+   "DEEDHOLD_1": " ",
+   "FID": 1,
+   "HOUSENUM": "TESTOWNER 97504C",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER 04FFD4",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-034.000"
+  },
+  {
+   "ADDRESS": "3582 TEST ST",
+   "Curr_Tot_1": 35473,
+   "Curr_Total": 186700.265,
+   "DEEDHOLDER": "TESTOWNER 4CBD30",
+   "DEEDHOLD_1": " ",
+   "FID": 2,
+   "HOUSENUM": "TESTOWNER 08C5CA",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER C3C0CB",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-035.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 36280,
+   "Curr_Total": 190947.07,
+   "DEEDHOLDER": "TESTOWNER 4CD40A LLC",
+   "DEEDHOLD_1": " ",
+   "FID": 3,
+   "HOUSENUM": "TESTOWNER 0EA98B",
+   "Mailing__1": " ",
+   "Mailing__2": "AUSTIN",
+   "Mailing__3": "TX",
+   "Mailing__4": "78746-1053",
+   "Mailing_ad": "TESTOWNER 35F21A",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-043.000"
+  },
+  {
+   "ADDRESS": "3582 TEST ST",
+   "Curr_Tot_1": 41606,
+   "Curr_Total": 218975.525,
+   "DEEDHOLDER": "TESTOWNER 61BFBF LTD",
+   "DEEDHOLD_1": " ",
+   "FID": 4,
+   "HOUSENUM": "TESTOWNER 164DEB",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64163-1508",
+   "Mailing_ad": "TESTOWNER 06B422",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-038.000"
+  },
+  {
+   "ADDRESS": "3582 TEST ST",
+   "Curr_Tot_1": 39790,
+   "Curr_Total": 209423.935,
+   "DEEDHOLDER": "TESTOWNER E10A25",
+   "DEEDHOLD_1": " ",
+   "FID": 5,
+   "HOUSENUM": "TESTOWNER 60EE53",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER DA68D1",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-039.000"
+  },
+  {
+   "ADDRESS": "2523 TEST ST",
+   "Curr_Tot_1": 35087,
+   "Curr_Total": 184669.035,
+   "DEEDHOLDER": "TESTOWNER 780335",
+   "DEEDHOLD_1": " ",
+   "FID": 6,
+   "HOUSENUM": "TESTOWNER 4A70B5",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-1231",
+   "Mailing_ad": "TESTOWNER 264F2A",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-041.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 44811,
+   "Curr_Total": 235845.955,
+   "DEEDHOLDER": "TESTOWNER 0337BF",
+   "DEEDHOLD_1": " ",
+   "FID": 7,
+   "HOUSENUM": "TESTOWNER EF9AB6",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER D05B30",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-044.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 37988,
+   "Curr_Total": 199936.465,
+   "DEEDHOLDER": "TESTOWNER 40F6B4",
+   "DEEDHOLD_1": " ",
+   "FID": 8,
+   "HOUSENUM": "TESTOWNER 2FB170",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER 4691DB",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-045.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 30498,
+   "Curr_Total": 160518.695,
+   "DEEDHOLDER": "TESTOWNER 877EEE",
+   "DEEDHOLD_1": " ",
+   "FID": 9,
+   "HOUSENUM": "TESTOWNER C8742C",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-1306",
+   "Mailing_ad": "TESTOWNER F8A850",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-046.000"
+  },
+  {
+   "ADDRESS": "6044 TEST ST",
+   "Curr_Tot_1": 33720,
+   "Curr_Total": 177475,
+   "DEEDHOLDER": "TESTOWNER D7AD81",
+   "DEEDHOLD_1": " ",
+   "FID": 10,
+   "HOUSENUM": "TESTOWNER 0EA98B",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER E23B7B",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-042.000"
+  },
+  {
+   "ADDRESS": "3582 TEST ST",
+   "Curr_Tot_1": 32297,
+   "Curr_Total": 169985.555,
+   "DEEDHOLDER": "TESTOWNER 08FDCC",
+   "DEEDHOLD_1": " ",
+   "FID": 11,
+   "HOUSENUM": "TESTOWNER 1F9BF9",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-1223",
+   "Mailing_ad": "TESTOWNER 5AEAF3",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-037.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 31760,
+   "Curr_Total": 167155.115,
+   "DEEDHOLDER": "TESTOWNER A2A1D3",
+   "DEEDHOLD_1": " ",
+   "FID": 12,
+   "HOUSENUM": "TESTOWNER E68FA8",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER 82259B",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-049.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 27318,
+   "Curr_Total": 143775.36,
+   "DEEDHOLDER": "TESTOWNER F09038",
+   "DEEDHOLD_1": " ",
+   "FID": 13,
+   "HOUSENUM": "TESTOWNER E27097",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64117-0000",
+   "Mailing_ad": "TESTOWNER F82D90",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-048.000"
+  },
+  {
+   "ADDRESS": "3582 TEST ST",
+   "Curr_Tot_1": 27514,
+   "Curr_Total": 144812.73,
+   "DEEDHOLDER": "TESTOWNER 550193",
+   "DEEDHOLD_1": " ",
+   "FID": 14,
+   "HOUSENUM": "TESTOWNER F94B57",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER 4C0665",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-040.000"
+  },
+  {
+   "ADDRESS": "3582 TEST ST",
+   "Curr_Tot_1": 37214,
+   "Curr_Total": 195863.7,
+   "DEEDHOLDER": "TESTOWNER BFF9CB",
+   "DEEDHOLD_1": " ",
+   "FID": 15,
+   "HOUSENUM": "TESTOWNER 42C6D8",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER 82384C",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-036.000"
+  },
+  {
+   "ADDRESS": "6044 TEST ST",
+   "Curr_Tot_1": 42952,
+   "Curr_Total": 226064.22,
+   "DEEDHOLDER": "TESTOWNER 80CAED",
+   "DEEDHOLD_1": " ",
+   "FID": 16,
+   "HOUSENUM": "TESTOWNER E0576B",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-1320",
+   "Mailing_ad": "TESTOWNER ED16B9",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-011.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 38464,
+   "Curr_Total": 202438.29,
+   "DEEDHOLDER": "TESTOWNER 252E25",
+   "DEEDHOLD_1": " ",
+   "FID": 17,
+   "HOUSENUM": "TESTOWNER DAA71F",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER B16152",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-050.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 39355,
+   "Curr_Total": 207135.08,
+   "DEEDHOLDER": "TESTOWNER BA4961",
+   "DEEDHOLD_1": " ",
+   "FID": 18,
+   "HOUSENUM": "TESTOWNER 062C4B",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER CE3366",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-051.000"
+  },
+  {
+   "ADDRESS": "6044 TEST ST",
+   "Curr_Tot_1": 29723,
+   "Curr_Total": 156440.205,
+   "DEEDHOLDER": "TESTOWNER 66CAC0",
+   "DEEDHOLD_1": " ",
+   "FID": 19,
+   "HOUSENUM": "TESTOWNER C8742C",
+   "Mailing__1": " ",
+   "Mailing__2": "LIBERTY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64068-1497",
+   "Mailing_ad": "TESTOWNER 9B6F97",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-002.000"
+  },
+  {
+   "ADDRESS": "6044 TEST ST",
+   "Curr_Tot_1": 31200,
+   "Curr_Total": 164209.03,
+   "DEEDHOLDER": "TESTOWNER FFCEBF",
+   "DEEDHOLD_1": " ",
+   "FID": 20,
+   "HOUSENUM": "TESTOWNER A00B8A",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64155-1548",
+   "Mailing_ad": "TESTOWNER 5D1030",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-001.000"
+  },
+  {
+   "ADDRESS": "6044 TEST ST",
+   "Curr_Tot_1": 32418,
+   "Curr_Total": 170618.74,
+   "DEEDHOLDER": "TESTOWNER F2F722",
+   "DEEDHOLD_1": " ",
+   "FID": 21,
+   "HOUSENUM": "TESTOWNER 2FB170",
+   "Mailing__1": " ",
+   "Mailing__2": "PLATTE CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64079-0000",
+   "Mailing_ad": "TESTOWNER 00A4A7",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-057.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 33897,
+   "Curr_Total": 178402.45,
+   "DEEDHOLDER": "TESTOWNER 760B67",
+   "DEEDHOLD_1": " ",
+   "FID": 22,
+   "HOUSENUM": "TESTOWNER 1F9BF9",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER 8A3B21",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-055.000"
+  },
+  {
+   "ADDRESS": "2666 TEST ST",
+   "Curr_Tot_1": 30978,
+   "Curr_Total": 163039.985,
+   "DEEDHOLDER": "TESTOWNER F731A1",
+   "DEEDHOLD_1": " ",
+   "FID": 23,
+   "HOUSENUM": "TESTOWNER 9F81D4",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-0000",
+   "Mailing_ad": "TESTOWNER 04FDC1",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-047.000"
+  },
+  {
+   "ADDRESS": "6044 TEST ST",
+   "Curr_Tot_1": 37315,
+   "Curr_Total": 196393.835,
+   "DEEDHOLDER": "TESTOWNER B66BBA",
+   "DEEDHOLD_1": " ",
+   "FID": 24,
+   "HOUSENUM": "TESTOWNER DAA71F",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64154-1316",
+   "Mailing_ad": "TESTOWNER F6279A",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-006.000"
+  },
+  {
+   "ADDRESS": "6044 TEST ST",
+   "Curr_Tot_1": 36168,
+   "Curr_Total": 190355.105,
+   "DEEDHOLDER": "TESTOWNER 12B093",
+   "DEEDHOLD_1": " ",
+   "FID": 25,
+   "HOUSENUM": "TESTOWNER E68FA8",
+   "Mailing__1": " ",
+   "Mailing__2": "KANSAS CITY",
+   "Mailing__3": "MO",
+   "Mailing__4": "64151-0000",
+   "Mailing_ad": "TESTOWNER 839C7B",
+   "Parcel_Cla": "Residential",
+   "Parcel_PIN": "19-2.0-09-100-005-005.000"
+  }
+ ],
+ "layer": "https://services.arcgis.com/KP64F8Xif9MkUwD4/arcgis/rest/services/Parkville_Parcels_2024/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -94.6099548,
+    39.2508944
+   ]
+  },
+  {
+   "centroid": [
+    -94.6096017,
+    39.2508909
+   ]
+  },
+  {
+   "centroid": [
+    -94.6078786,
+    39.2515294
+   ]
+  },
+  {
+   "centroid": [
+    -94.6085424,
+    39.2508803
+   ]
+  },
+  {
+   "centroid": [
+    -94.6081893,
+    39.2508767
+   ]
+  },
+  {
+   "centroid": [
+    -94.6074923,
+    39.2508975
+   ]
+  },
+  {
+   "centroid": [
+    -94.6081766,
+    39.2513638
+   ]
+  },
+  {
+   "centroid": [
+    -94.6085416,
+    39.2512767
+   ]
+  },
+  {
+   "centroid": [
+    -94.6089402,
+    39.2512979
+   ]
+  },
+  {
+   "centroid": [
+    -94.6077149,
+    39.251215
+   ]
+  },
+  {
+   "centroid": [
+    -94.6088955,
+    39.2508838
+   ]
+  },
+  {
+   "centroid": [
+    -94.6100272,
+    39.2512712
+   ]
+  },
+  {
+   "centroid": [
+    -94.6096464,
+    39.2513053
+   ]
+  },
+  {
+   "centroid": [
+    -94.6078362,
+    39.2508732
+   ]
+  },
+  {
+   "centroid": [
+    -94.6092486,
+    39.2508873
+   ]
+  },
+  {
+   "centroid": [
+    -94.6114299,
+    39.2515012
+   ]
+  },
+  {
+   "centroid": [
+    -94.610599,
+    39.2513466
+   ]
+  },
+  {
+   "centroid": [
+    -94.6105022,
+    39.2517267
+   ]
+  },
+  {
+   "centroid": [
+    -94.6088864,
+    39.2522657
+   ]
+  },
+  {
+   "centroid": [
+    -94.6085351,
+    39.2522083
+   ]
+  },
+  {
+   "centroid": [
+    -94.6082557,
+    39.2519384
+   ]
+  },
+  {
+   "centroid": [
+    -94.6089276,
+    39.2518474
+   ]
+  },
+  {
+   "centroid": [
+    -94.6092933,
+    39.2513016
+   ]
+  },
+  {
+   "centroid": [
+    -94.6103179,
+    39.2522717
+   ]
+  },
+  {
+   "centroid": [
+    -94.6099575,
+    39.2522716
+   ]
+  }
+ ],
+ "where": "1=1"
+}
