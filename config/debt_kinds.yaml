@@ -689,6 +689,7 @@ sources:
   mn.maple_grove.unpaid_utility_charges: utility_lien
   mn.monticello.unpaid_utility_charges: utility_lien
   mn.otsego.unpaid_utility_charges: utility_lien
+  mn.roseville.certified_charges: code_enforcement_charge
   mn.roseville.unpaid_utility_charges: utility_lien
   mn.st_anthony_hennepin.unpaid_utility_charges: utility_lien
   mn.st_anthony_ramsey.unpaid_utility_charges: utility_lien

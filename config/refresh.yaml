@@ -151,6 +151,7 @@ rules:
             mn.maple_grove.unpaid_utility_charges,
             mn.monticello.unpaid_utility_charges,
             mn.otsego.unpaid_utility_charges,
+            mn.roseville.certified_charges,
             mn.roseville.unpaid_utility_charges,
             mn.st_anthony_hennepin.unpaid_utility_charges,
             mn.st_anthony_ramsey.unpaid_utility_charges,
