@@ -2219,7 +2219,7 @@ STATES: dict[str, dict[str, Any]] = {
     # sheriff's sale notices name the judgment debtors (defendants) and the judgment amount.
     "CO": {"debtors": ["co.douglas.tax_lien_sale", "co.lake.tax_lien_sale",
                        "co.saguache.tax_lien_sale", "co.sos.ucc", "co.douglas.sheriff_sales",
-                       "co.larimer.sheriff_sales"],
+                       "co.larimer.sheriff_sales", "co.pueblo.tax_lien_sale"],
            "debtor_doc_types": {"co.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "owners": ["co.statewide.parcels", "co.chaffee.parcels"],
            "registries": ["co.sos.business"],
@@ -2561,7 +2561,8 @@ STATES: dict[str, dict[str, Any]] = {
     "CA": {"debtors": ["ca.sonoma.defaulted_tax",
                     "ca.cdtfa.top500", "ca.ftb.top500_corporate", "ca.ftb.top500_personal",
                        "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures",
-                       "ca.modoc.tax_default_list", "ca.modoc.impending_power_to_sell"],
+                       "ca.modoc.tax_default_list", "ca.modoc.impending_power_to_sell",
+                       "ca.el_dorado.tax_sale"],
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",
                       "ca.sanbernardino.parcels", "ca.sandiego.parcels", "ca.alameda.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
@@ -2636,7 +2637,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.sumter.parcels"],
            "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
-    "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
+    "SD": {"debtors": ["sd.dor.top_delinquent_business", "sd.meade.delinquent_taxes"],
+           "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
                       "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
     # tennesseetrustee.org counties and towns name the parcel by GISLINK, the tn.owners.parcels key.

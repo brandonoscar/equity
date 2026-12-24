@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1764). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1767). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,8 +16,8 @@ Cost model as the source rows state it: free (1764). Adapters never log in or pa
 | AL | 67 | 17 | 22 | 1 | parcels (16), sales (4), tax (1), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 38 | 0 | parcels (15), recorder (1), sales (1), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 17 | 51 | 10 | parcels (5), recorder (5), court (5), tax (5), other (31) | parcels (1), tax (3), other (6) |
-| CO | 64 | 21 | 31 | 11 | parcels (1), recorder (3), sales (5), court (2), tax (12), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
+| CA | 58 | 18 | 52 | 10 | parcels (5), recorder (5), court (5), tax (6), other (31) | parcels (1), tax (3), other (6) |
+| CO | 64 | 22 | 32 | 11 | parcels (1), recorder (3), sales (5), court (2), tax (13), other (8) | parcels (1), sales (1), liens (1), business (1), other (7) |
 | CT | 8 | 1 | 1 | 9 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (1764). Adapters never log in or pa
 | PA | 67 | 20 | 65 | 6 | parcels (15), recorder (3), sales (7), court (15), tax (15), liens (1), other (9) | tax (1), liens (2), business (1), other (2) |
 | RI | 5 | 2 | 5 | 6 | parcels (1), sales (1), tax (2), other (1) | parcels (4), business (1), other (1) |
 | SC | 46 | 33 | 49 | 0 | parcels (13), recorder (3), sales (8), tax (24), other (1) | — |
-| SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
+| SD | 66 | 7 | 7 | 1 | parcels (6), tax (1) | tax (1) |
 | TN | 95 | 23 | 34 | 2 | parcels (5), recorder (1), sales (4), tax (20), other (4) | parcels (2) |
 | TX | 254 | 47 | 89 | 23 | parcels (8), recorder (33), court (9), tax (14), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 7 | 4 | parcels (4), recorder (1), tax (2) | parcels (2), tax (1), other (1) |
@@ -181,6 +181,7 @@ Cost model as the source rows state it: free (1764). Adapters never log in or pa
 | Alameda County | 06001 | Parcels / owners | `ca.alameda.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Alameda County | 06001 | Other | `ca.alameda.latest_document` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | Alameda County | 06001 | Other | `ca.berkeley.business_licenses` | api | free | by hand |  |  |  |  |  |
+| El Dorado County | 06017 | Tax | `ca.el_dorado.tax_sale` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Fresno County | 06019 | Other | `ca.fresno.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
 | Los Angeles County | 06037 | Parcels / owners | `ca.losangeles.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Court cases | `ca.los_angeles.lahd_eviction_notices` | api | free | by hand |  |  |  |  |  |
@@ -272,6 +273,7 @@ Cost model as the source rows state it: free (1764). Adapters never log in or pa
 | Larimer County | 08069 | Court cases | `co.larimer.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | Montrose County | 08085 | Recorder index | `co.montrose.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Ouray County | 08091 | Tax | `co.ouray.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
+| Pueblo County | 08101 | Tax | `co.pueblo.tax_lien_sale` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Saguache County | 08109 | Tax | `co.saguache.delinquent_taxes` | html | free | every 720 h, listing |  |  |  |  |  |
 | Saguache County | 08109 | Tax | `co.saguache.tax_lien_sale` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Washington County | 08121 | Sales / transfers | `co.washington.property_sales` | html | free | every 720 h, rebuild |  |  |  |  |  |
@@ -1491,6 +1493,7 @@ Cost model as the source rows state it: free (1764). Adapters never log in or pa
 | Beadle County | 46005 | Parcels / owners | `sd.beadle.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Codington County | 46029 | Parcels / owners | `sd.codington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lincoln County | 46083 | Parcels / owners | `sd.lincoln.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Meade County | 46093 | Tax | `sd.meade.delinquent_taxes` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Miner County | 46097 | Parcels / owners | `sd.miner.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Minnehaha County | 46099 | Parcels / owners | `sd.minnehaha.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Pennington County | 46103 | Parcels / owners | `sd.pennington.parcels` | arcgis | free | by hand |  |  |  |  |  |

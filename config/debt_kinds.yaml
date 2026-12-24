@@ -480,10 +480,13 @@ sources:
   ky.county_clerks.delinquent_tax_bills: tax_delinquency
   ky.dor.delinquent_tax_bills: tax_delinquency
   ky.jefferson.delinquent_tax_bills: tax_delinquency
+  ca.el_dorado.tax_sale: tax_delinquency
   ca.modoc.impending_power_to_sell: tax_delinquency
   ca.modoc.tax_default_list: tax_delinquency
   ct.enfield.delinquent_taxes: tax_delinquency
+  co.pueblo.tax_lien_sale: tax_delinquency
   ri.east_providence.tax_sale: tax_delinquency
+  sd.meade.delinquent_taxes: tax_delinquency
   ri.pawtucket.tax_sale: tax_delinquency
   mn.lac_qui_parle.delinquent_taxes: tax_delinquency
   ny.steuben.delinquent_taxes: tax_delinquency

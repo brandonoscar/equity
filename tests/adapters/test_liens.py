@@ -478,6 +478,43 @@ def test_pdf_blocks_columns_down_joins_a_block_over_a_page_break(
     assert liens.text_date(rows[0][2]) == "2026-04-15"
 
 
+def test_unwrap_lines_tells_a_wrapped_name_from_a_second_owner() -> None:
+    from equity.adapters.liens import unwrap_lines
+
+    assert unwrap_lines("TESTOWNER A // TESTOWNER B", " // ", 28) == "TESTOWNER A // TESTOWNER B"
+    assert unwrap_lines("TESTOWNER ANN LIVING // TRUSTEES // TESTOWNER B", " // ", 28) == (
+        "TESTOWNER ANN LIVING TRUSTEES // TESTOWNER B"
+    )
+    assert unwrap_lines("TESTOWNER", " // ", 28) == "TESTOWNER"
+
+
+def test_pdf_blocks_line_tolerance_keeps_a_raised_stamp_on_its_line(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from equity.adapters import liens
+    from equity.adapters.pdf_table import Text
+
+    texts = [Text(0, 90, "1 TESTOWNER A", 0),
+             Text(200, 65, "Redeemed", 0), Text(0, 60, "2 TESTOWNER B", 0)]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: texts)
+    spec = {"start": "^[0-9]", "run_sep": " ", "require": ["id"],
+            "fields": {"id": "^([0-9])", "mark": "(Redeemed)"}}  # fmt: skip
+    assert liens.pdf_block_rows(b"", spec)[1:] == [["1", "Redeemed"], ["2", ""]]  # the wrong one
+    rows = liens.pdf_block_rows(b"", {**spec, "line_tolerance": 6.5})[1:]
+    assert rows == [["1", ""], ["2", "Redeemed"]]
+
+
+def test_slash_separates_names_but_not_a_date() -> None:
+    import re
+
+    from equity.adapters.liens import SLASH
+
+    assert re.split(SLASH, "TESTOWNER A TR DTD 8/2/21/TESTOWNER B") == [
+        "TESTOWNER A TR DTD 8/2/21",
+        "TESTOWNER B",
+    ]
+
+
 def test_pdf_pages_follow_the_page_tree() -> None:
     from equity.adapters.pdf_table import _page_order
 

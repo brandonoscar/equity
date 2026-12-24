@@ -111,7 +111,16 @@ Config keys:
                       end (a regex, in place of start): the block ends with the line matching
                       it (a parcel's total printed under its owner and years), and the next
                       line read begins the next one; lines after the last match, or above a
-                      carry heading, are not a block
+                      carry heading, are not a block,
+                      full_line (a number of characters: in a value read over several lines,
+                      a line that with the next line's first word reaches it ran on and is
+                      joined with a space; after a shorter one line_sep stays, so a second
+                      owner printed under the first can be split off with parties' split),
+                      one_line (with full_line: fields whose lines are always joined with a
+                      space, e.g. a city printed over two lines),
+                      line_tolerance (points, default 2: how far below a line's first run
+                      another run still belongs to the line, for a stamp such as 'Redeemed'
+                      set a little above the line it marks)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -1002,6 +1011,20 @@ def _groups(m: re.Match[str] | None) -> str:
     return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
 
 
+def unwrap_lines(value: str, sep: str, full: int) -> str:
+    """A value read over several lines: a line that was full (it and the next line's first word
+    come to `full` characters or more) ran on, so the two are joined with a space. A shorter
+    line ended there, and `sep` stays (a second owner printed under the first)."""
+    out, *rest = lines = value.split(sep)
+    for last, line in zip(lines, rest, strict=False):
+        ran_on = len(last) + 1 + len(line.split(" ")[0]) >= full
+        out += (" " if ran_on else sep) + line
+    return out
+
+
+# a "/" that separates names, not the parts of a date ("TR DTD 8/2/21")
+SLASH = r"(?<![0-9])/|/(?![0-9])"
+
 NOT_A_COUPLE = {
     "LLC", "INC", "CORP", "CO", "COMPANY", "LP", "LLP", "LTD", "TRUST", "TRUSTEE", "TRUSTEES",
     "ESTATE", "EST", "REVOCABLE", "IRREVOCABLE", "LIVING", "FAMILY", "LIFE", "CHURCH", "BANK",
@@ -1049,8 +1072,10 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
+    full, one_line = int(spec.get("full_line", 0)), set(spec.get("one_line") or ())
     rotate, down = bool(spec.get("rotate")), bool(spec.get("columns_down"))
-    lines = _block_lines(pdf, spec.get("columns"), rotate, down)
+    near = float(spec.get("line_tolerance", TOLERANCE))
+    lines = _block_lines(pdf, spec.get("columns"), rotate, down, near)
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
@@ -1100,6 +1125,11 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
                                    for runs in block])  # fmt: skip
         row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        if full:
+            row = [
+                v.replace(line_sep, " ") if k in one_line else unwrap_lines(v, line_sep, full)
+                for k, v in zip(fields, row, strict=True)
+            ]
         row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
             out.append(row)
@@ -1126,12 +1156,15 @@ def month_period(text: str) -> date | None:
 COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
 
 
-def _block_lines(pdf: bytes, columns: Any, rotate: bool, down: bool = False) -> list[list[Text]]:
+def _block_lines(
+    pdf: bytes, columns: Any, rotate: bool, down: bool = False, tolerance: float = TOLERANCE
+) -> list[list[Text]]:
     """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
     page is printed sideways (a report turned to landscape), so each run's position is turned
     back first. columns: a regex; on a page with runs matching it, their x positions are the
     columns' left edges and the page is read column by column (a page without any is one
-    column). down: each column is read through every page before the next column."""
+    column). down: each column is read through every page before the next column. tolerance:
+    how far below a line's first run another still belongs to it (points)."""
     texts = page_texts(pdf)
     if rotate:
         texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
@@ -1158,7 +1191,7 @@ def _block_lines(pdf: bytes, columns: Any, rotate: bool, down: bool = False) -> 
         lines: list[list[Text]] = []
         top = 0.0  # baseline of the line being built
         for t in sorted(groups[key], key=lambda t: -t.y):
-            if lines and top - t.y <= TOLERANCE:
+            if lines and top - t.y <= tolerance:
                 lines[-1].append(t)
             else:
                 lines.append([t])
@@ -2496,7 +2529,7 @@ class LienAdapter(Adapter):
                 spec = p.get("split")
                 seps = [s for s in (str(x).strip() for x in (
                     spec if isinstance(spec, list) else [spec or ""])) if s]  # fmt: skip
-                splitter = "|".join(re.escape(s) for s in seps)
+                splitter = "|".join(SLASH if s == "/" else re.escape(s) for s in seps)
                 names = [n.strip() for n in re.split(splitter, raw)] if raw and seps else [raw]
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
