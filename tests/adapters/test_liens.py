@@ -1026,14 +1026,14 @@ def test_one_per_adds_an_accounts_lines_and_keeps_its_latest() -> None:
             "suit": "T1",
             "legal": "NEW",
         },
-        {"id": "P2", "yr": "2025", "tax": "7.90", "paid": "", "suit": "", "legal": "SHOP"},
+        {"id": "P2", "yr": "2025", "tax": "7.90", "paid": "$0.40", "suit": "", "legal": "SHOP"},
     ]
     spec = {"by": ["id"], "latest": "yr", "sum": {"due": ["tax", "-paid"]},
             "span": {"years": "yr"}, "join": {"suits": "suit"}}  # fmt: skip
     one, two = liens.one_per(rows, spec)
     assert (one["due"], one["years"], one["suits"], one["legal"]) == (
         "1004.38", "2009-2025", "T1", "NEW")  # fmt: skip
-    assert (two["due"], two["years"], two["suits"]) == ("7.90", "2025", "")
+    assert (two["due"], two["years"], two["suits"]) == ("7.50", "2025", "")
     with pytest.raises(InvalidOperation):
         liens.one_per([{"id": "R1", "yr": "2025", "tax": "n/a"}], spec)
 

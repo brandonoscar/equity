@@ -45,9 +45,9 @@ rules:
   - match: [mn.dor.liquor_posting, mn.dor.cannabis_posting]
     every_hours: 168
     mode: append
-  # Sabine County TX delinquent tax roll: replaced weekly; a paid account drops off, so the roll
-  # is rebuilt and dated copies are kept.
-  - match: [tx.sabine.delinquent_taxes]
+  # Sabine County TX and Stafford County VA delinquent tax lists: replaced weekly; a paid account
+  # drops off, so the list is rebuilt and dated copies are kept.
+  - match: [tx.sabine.delinquent_taxes, va.stafford.delinquent_real_estate]
     every_hours: 168
     mode: listing
     listing_table: instrument

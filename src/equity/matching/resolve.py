@@ -2691,7 +2691,8 @@ STATES: dict[str, dict[str, Any]] = {
            # and Skamania wa.<county>.property_sales) until those counties have one.
            "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
-                    "va.fauquier.delinquent_taxes", "va.northampton.unpaid_bills"],
+                    "va.fauquier.delinquent_taxes", "va.northampton.unpaid_bills",
+                    "va.stafford.delinquent_real_estate"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",

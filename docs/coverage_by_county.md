@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1774). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1775). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -57,7 +57,7 @@ Cost model as the source rows state it: free (1774). Adapters never log in or pa
 | TN | 95 | 23 | 34 | 2 | parcels (5), recorder (1), sales (4), tax (20), other (4) | parcels (2) |
 | TX | 254 | 49 | 91 | 23 | parcels (8), recorder (33), court (9), tax (16), other (25) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 7 | 4 | parcels (4), recorder (1), tax (2) | parcels (2), tax (1), other (1) |
-| VA | 133 | 34 | 57 | 4 | parcels (23), sales (10), tax (14), other (10) | other (4) |
+| VA | 133 | 35 | 58 | 4 | parcels (23), sales (10), tax (15), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 21 | 40 | 11 | parcels (8), recorder (6), sales (10), court (2), tax (2), other (12) | parcels (1), tax (1), other (9) |
 | WI | 72 | 2 | 4 | 1 | court (1), tax (1), other (2) | parcels (1) |
@@ -1734,6 +1734,7 @@ Cost model as the source rows state it: free (1774). Adapters never log in or pa
 | Roanoke County | 51161 | Sales / transfers | `va.roanoke_county.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Spotsylvania County | 51177 | Parcels / owners | `va.spotsylvania.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Spotsylvania County | 51177 | Sales / transfers | `va.spotsylvania.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Stafford County | 51179 | Tax | `va.stafford.delinquent_real_estate` | html | free | every 168 h, listing |  |  |  |  |  |
 | Suffolk city | 51800 | Parcels / owners | `va.suffolk_city.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Surry County | 51181 | Tax | `va.surry.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |
 | Sussex County | 51183 | Tax | `va.sussex.delinquent_taxes` | html | free | every 2160 h, listing |  |  |  |  |  |

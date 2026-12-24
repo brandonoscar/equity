@@ -873,7 +873,8 @@ def one_per(rows: list[dict[str, Any]], spec: Mapping[str, Any]) -> list[dict[st
             total = Decimal(0)
             for r in lines:
                 for f in fields:
-                    value = Decimal(str(r.get(f.lstrip("-")) or "0").replace(",", ""))
+                    text = str(r.get(f.lstrip("-")) or "0")
+                    value = Decimal(text.replace(",", "").replace("$", ""))
                     total += -value if f.startswith("-") else value
             row[name] = str(total.quantize(Decimal("0.01")))
         for name, f in (spec.get("span") or {}).items():
