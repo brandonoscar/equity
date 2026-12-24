@@ -404,6 +404,8 @@ sources:
   tx.harris.jp.judgments: court_judgment           # duplicate of tx.harris.jp.civil_judgments; in no run
   tx.travis.tax_delinquent: tax_delinquency
   tx.angelina.tax_roll_delinquent: tax_delinquency
+  tx.real.tax_roll_delinquent: tax_delinquency
+  tx.san_patricio.tax_roll_delinquent: tax_delinquency
   tx.gillespie.tax_roll_delinquent: tax_delinquency
   tx.hood.tax_roll_delinquent: tax_delinquency
   tx.kendall.tax_roll_delinquent: tax_delinquency

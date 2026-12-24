@@ -452,6 +452,17 @@ def test_young_excess_proceeds_fixture_reads_the_updated_date() -> None:
     }
 
 
+def test_montague_excess_proceeds_fixture_names_the_defendant() -> None:
+    out = _fixture_rows("tx.montague.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len({r["instrument_uid"] for r in inst}) == 6
+    assert {(r["doc_type"], str(r["recorded_on"])) for r in inst} == {("OTHER", "2026-11-04")}
+    others = {r["party_id"] for t, r in out if t == "instrument_party" and r["role"] == "other"}
+    names = {r["raw_name"] for t, r in out if t == "party" and r["party_id"] in others}
+    assert sum(n.startswith("TESTOWNER") for n in names) == 6 and not any("VS" in n for n in names)
+    assert sum(t == "forced_sale" for t, _ in out) == 6
+
+
 def test_matagorda_excess_proceeds_fixture_holds_the_balance_after_withdrawals() -> None:
     out = _fixture_rows("tx.matagorda.excess_proceeds")
     inst = [r for t, r in out if t == "instrument"]

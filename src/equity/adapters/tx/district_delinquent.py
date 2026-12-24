@@ -1,7 +1,8 @@
 """Delinquent tax rolls that eight Texas districts collecting their county's property tax
-(Bell, Brown, Calhoun, Gillespie, Hood, Kendall, Trinity and Walker) and one county tax office
-(Angelina) post with their downloads (all read 2026-12-23). Each account with
-past-due tax is one instrument owed by its owner, as in equity.adapters.tx.tarrant_taxroll,
+(Bell, Brown, Calhoun, Gillespie, Hood, Kendall, Trinity and Walker) and three county tax
+offices (Angelina, Real, San Patricio) post with their downloads (all read 2026-12-23).
+Each account with past-due tax is one instrument owed by its owner, as in
+equity.adapters.tx.tarrant_taxroll,
 whose normalization is shared: TAX_LIEN_STATE dated January 1 of the earliest unpaid year, or
 COURT_ORDER dated the judgment where the roll prints one. Amounts are the base tax still due,
 without penalty, interest or fees.
@@ -29,6 +30,10 @@ without penalty, interest or fees.
       2026-12-23 was run 2025-11-04), so 'past due' is judged on its run date, and bills
       paid since are still in it. A suit code (A or J) has no stated meaning beyond 'suit is
       pending': kept in the raw label, not read as a judgment.
+  tx.san_patricio           the same TRW file, run 2026-12-07. Roll code I (262 accounts) has no
+      stated meaning: kept in the raw label.
+  tx.real                   a PDF with text, read by equity.adapters.tx.real_delinquent. It prints
+      no property type; the raw label says none.
 
 All property types are loaded; the type is in the raw label. Only real property (R) is linked to
 a parcel: its account is the district's property id, PROP_ID in tx.statewide.parcels.
@@ -55,6 +60,7 @@ from equity.adapters.rows import canonical_json
 from equity.adapters.tx import dallas_trw
 from equity.adapters.tx.cad_rolls import RemoteZip, mdy
 from equity.adapters.tx.pacs_districts import ANCHOR, SHEET, newest_export
+from equity.adapters.tx.real_delinquent import CITY, real_accounts
 from equity.adapters.tx.tarrant_taxroll import TarrantTaxRollDelinquent
 
 # (name, start, end): 1-based inclusive positions of coll_dat.txt
@@ -319,7 +325,8 @@ class DistrictDelinquent(TarrantTaxRollDelinquent):
                        "application/json")  # fmt: skip
 
     def notes(self, row: Mapping[str, Any]) -> list[str]:
-        out = [TYPES.get(str(row.get("prop_type") or ""), "")]
+        kind = str(row.get("prop_type") or "")
+        out = [TYPES.get(kind, f"roll code {kind}" if kind else "")]
         if row.get("deferred"):
             out.append("tax deferral")
         if row.get("years_cut"):
@@ -511,16 +518,21 @@ class AngelinaDelinquent(DistrictDelinquent):
         "disallows /wp-admin/ and /wp-content/uploads/wpforms/ only."
     )
 
+    @staticmethod
+    def order(m: re.Match[str]) -> tuple[int, ...]:
+        """Where a link's file stands in time, newest highest: here its month, day and year."""
+        return int(m[4]), int(m[2]), int(m[3])
+
     def file_url(self) -> str:
         resp = self.ranges.get(self.page)
         if resp.status != 200:
             raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {self.page}")
-        found: list[tuple[str, str]] = [
-            (m[4] + m[2] + m[3], urljoin(self.page, m[1]))
+        found = [(self.order(m), urljoin(self.page, m[1]))
                  for m in self.link.finditer(resp.content.decode("utf-8", "replace"))]  # fmt: skip
         if not found:
             raise RuntimeError(f"{self.source_id}: no delinquent roll link on {self.page}")
-        return max(found)[1]
+        _, url = max(found)
+        return str(url)
 
     def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
         resp = self.ranges.get(url)
@@ -529,6 +541,73 @@ class AngelinaDelinquent(DistrictDelinquent):
         return trw_accounts(resp.content)
 
 
+class SanPatricioDelinquent(AngelinaDelinquent):
+    source_id: ClassVar[str] = "tx.san_patricio.tax_roll_delinquent"
+    county: ClassVar[str] = "48409"
+    label: ClassVar[str] = "San Patricio County"
+    creditor: ClassVar[str] = "San Patricio County Tax Assessor-Collector"
+    page: ClassVar[str] = "https://www.sanpatriciocountytx.gov/page/tax.assessor.collector"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r'href="([^"]*/trwfile\.([0-9]+)\.zip)"', re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "San Patricio County Tax Assessor-Collector page, 'Tax Roll File': a free zip, no login, "
+        "CAPTCHA or fee. The site's disclaimer (/page/web-disclaimer) is about accuracy and "
+        "liability; no limit on use, copying or automated access. No robots.txt (404)."
+    )
+
+    @staticmethod
+    def order(m: re.Match[str]) -> tuple[int, ...]:
+        return (int(m[2]),)  # the office's job number, higher for a later run
+
+    def parcel_key(self, row: Mapping[str, Any]) -> str | None:
+        """The account of a real property bill is the appraisal district's property id. The
+        ids that begin with R or have 15 digits are other numbers, not in the district's roll."""
+        account = str(row["account"])
+        real = row.get("prop_type") == "R" and account.isdigit() and len(account) <= 7
+        return account.lstrip("0") or None if real else None
+
+
+class RealDelinquent(AngelinaDelinquent):
+    source_id: ClassVar[str] = "tx.real.tax_roll_delinquent"
+    county: ClassVar[str] = "48385"
+    label: ClassVar[str] = "Real County"
+    creditor: ClassVar[str] = "Real County Tax Assessor-Collector"
+    page: ClassVar[str] = "https://www.co.real.tx.us/page/County.Assessor.Collector"
+    link: ClassVar[re.Pattern[str]] = re.compile(
+        r'href="([^"]+\.pdf)"[^>]*>(?:\s|<[^>]*>)*(20[0-9]{2}) Delinquent Tax Roll',
+        re.I)  # fmt: skip
+    terms: ClassVar[str] = (
+        "Real County Tax Assessor-Collector page, 'Delinquent Tax Roll': a free PDF with text, "
+        "no login, CAPTCHA or fee. The site's disclaimer (/page/web-disclaimer) states no limit "
+        "on use, copying or automated access. robots.txt does not bar the page or the file."
+    )
+
+    @staticmethod
+    def order(m: re.Match[str]) -> tuple[int, ...]:
+        return (int(m[2]),)
+
+    def accounts(self, url: str, today: date) -> list[dict[str, Any]]:
+        resp = self.ranges.get(url)
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} for {url}")
+        out = []
+        for a in real_accounts(resp.content):
+            mail = [m for m in a["mail"] if m]
+            city = CITY.fullmatch(mail[-1]) if mail else None
+            out.append({"account": a["account"], "owner1": a["owner"],
+                        "addr1": " ".join(mail[:-1] if city else mail),
+                        "city": city[1] if city else "", "state": city[2] if city else "",
+                        "zip": city[3] or "" if city else "", "amount": f"{a['balance']:.2f}",
+                        "years": a["years"], "legal": " ".join(x for x in a["legal"] if x),
+                        "judged": None})  # fmt: skip
+        return [r for r in out if not NOBODY.match(r["owner1"])]
+
+    def parcel_key(self, row: Mapping[str, Any]) -> str | None:
+        """The account is the appraisal district's property id (tx.statewide.parcels PROP_ID)."""
+        return str(row["account"])
+
+
 DISTRICT_DELINQUENT = (AngelinaDelinquent, BellDelinquent, BrownDelinquent,
                        CalhounDelinquent, GillespieDelinquent, HoodDelinquent,
-                       KendallDelinquent, TrinityDelinquent, WalkerDelinquent)  # fmt: skip
+                       KendallDelinquent, RealDelinquent, SanPatricioDelinquent,
+                       TrinityDelinquent, WalkerDelinquent)  # fmt: skip

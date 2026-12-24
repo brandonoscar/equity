@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1625). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1628). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -55,7 +55,7 @@ Cost model as the source rows state it: free (1625). Adapters never log in or pa
 | SC | 46 | 15 | 28 | 0 | parcels (13), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 6 | 1 | parcels (6) | tax (1) |
 | TN | 95 | 6 | 16 | 2 | parcels (5), recorder (1), sales (4), tax (2), other (4) | parcels (2) |
-| TX | 254 | 79 | 142 | 24 | parcels (41), recorder (36), sales (4), court (9), tax (25), other (27) | parcels (2), court (2), tax (2), liens (1), other (17) |
+| TX | 254 | 81 | 145 | 24 | parcels (41), recorder (36), sales (4), court (9), tax (27), other (28) | parcels (2), court (2), tax (2), liens (1), other (17) |
 | UT | 29 | 5 | 6 | 3 | parcels (4), recorder (1), tax (1) | parcels (2), other (1) |
 | VA | 133 | 24 | 47 | 4 | parcels (23), sales (10), tax (4), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -1510,6 +1510,7 @@ Cost model as the source rows state it: free (1625). Adapters never log in or pa
 | Medina County | 48325 | Parcels / owners | `tx.medina.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Mills County | 48333 | Recorder index | `tx.mills.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Mitchell County | 48335 | Recorder index | `tx.mitchell.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Montague County | 48337 | Other | `tx.montague.excess_proceeds` | bulk | free | every 168 h, listing |  |  |  |  |  |
 | Montgomery County | 48339 | Parcels / owners | `tx.montgomery.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Navarro County | 48349 | Parcels / owners | `tx.navarro.parcels` | bulk | free | by hand |  |  |  |  |  |
 | Navarro County | 48349 | Recorder index | `tx.navarro.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -1518,8 +1519,10 @@ Cost model as the source rows state it: free (1625). Adapters never log in or pa
 | Orange County | 48361 | Other | `tx.orange.trust_property` | html | free | every 168 h, listing |  |  |  |  |  |
 | Palo Pinto County | 48363 | Recorder index | `tx.palo_pinto.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Randall County | 48381 | Recorder index | `tx.randall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Real County | 48385 | Tax | `tx.real.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Rockwall County | 48397 | Recorder index | `tx.rockwall.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | San Patricio County | 48409 | Parcels / owners | `tx.san_patricio.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
+| San Patricio County | 48409 | Tax | `tx.san_patricio.tax_roll_delinquent` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Shackelford County | 48417 | Parcels / owners | `tx.shackelford.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Shelby County | 48419 | Parcels / owners | `tx.shelby.cad_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | Somervell County | 48425 | Recorder index | `tx.somervell.recorder_index` | html | free | by hand | not stated |  |  |  |  |

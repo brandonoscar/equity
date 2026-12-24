@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from equity.adapters.base import Fetched
+from equity.adapters.tx import real_delinquent
 from equity.adapters.tx.district_delinquent import (
     COLL,
     DISTRICT_DELINQUENT,
@@ -23,6 +24,8 @@ from equity.adapters.tx.district_delinquent import (
     CalhounDelinquent,
     HoodDelinquent,
     KendallDelinquent,
+    RealDelinquent,
+    SanPatricioDelinquent,
     TrinityDelinquent,
     WalkerDelinquent,
     bell_accounts,
@@ -166,6 +169,65 @@ def test_trw_must_equal_its_report(change: dict[str, str]) -> None:
         trw_accounts(_trw(**change))
 
 
+def test_san_patricio_links_only_district_ids_and_takes_the_latest_run() -> None:
+    a = trw_accounts(_trw())[0]
+    rows = [{**a, "account": n} for n in ("0042", "R00042", "000000000000042")]
+    rows.append({**a, "account": "77", "prop_type": "I"})
+    out = _tables(SanPatricioDelinquent, rows)
+    assert [x["parcel_uid"] for t, x in out if t == "instrument_parcel"] == ["48409-42"]
+    raw = {x["instrument_number"]: x["doc_type_raw"] for t, x in out if t == "instrument"}
+    assert "roll code I" in raw["77"]
+    page = b"".join(b'<a href="/page/open/1/0/trwfile.%s.zip">' % n for n in (b"99", b"100"))
+    s = SanPatricioDelinquent()
+    s.ranges = SimpleNamespace(get=lambda _u: SimpleNamespace(status=200, content=page))  # type: ignore[assignment]
+    assert s.file_url().endswith("trwfile.100.zip")
+
+
+def _cells(*rows: list[tuple[int, str]]) -> list[list[tuple[float, str]]]:
+    return [[(float(x), t) for x, t in row] for row in rows]
+
+
+REAL = _cells(
+    [(28, "Acct:"), (58, "1042"), (223, "Owner:"), (269, "TESTOWNER ONE")],
+    [(28, "Legal:"), (56, "LOT 1 TEST SUBDIVISION"), (269, "PO BOX 1")],
+    [(56, "BLK 2"), (269, "LEAKEY,  TX   78873")],
+    [(34, "01R"), (66, "2024"), (100, "Improvement"), (477, "50.00"), (543, "40.00")],
+    [(66, "2023"), (100, "Land")],  # a balance equal to the one above is left blank
+    [(66, "2024"), (100, "Land"), (477, "50.00"), (543, "40.00")],
+    [(382, "Totals:"), (466, "100.00"), (532, "80.00")],
+    [(28, "Acct:"), (58, "1043"), (223, "Owner:"), (269, "TEST RANCH LLC")],
+    [(28, "Legal:"), (56, "ABS 1")],
+    [(34, "01R"), (66, "2025"), (477, "5.00"), (543, "5.00")],
+    [(382, "Totals:"), (466, "5.00"), (532, "5.00")],
+    [(28, "Grand Totals:"), (447, "105.00")],
+    [(514, "85.00")],
+    [(28, "Number of Accounts:"), (158, "2")],
+)
+
+
+def test_real_roll_takes_the_printed_account_total(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(real_delinquent, "_rows", lambda _pdf: iter(REAL))
+    a = RealDelinquent()
+    a.ranges = SimpleNamespace(get=lambda _u: SimpleNamespace(status=200, content=b""))  # type: ignore[assignment]
+    rows = a.accounts("u", TODAY)
+    assert [(r["account"], r["amount"], r["years"]) for r in rows] == [
+        ("1042", "80.00", [2023, 2024]), ("1043", "5.00", [2025])]  # fmt: skip
+    assert (rows[0]["addr1"], rows[0]["city"], rows[0]["zip"]) == ("PO BOX 1", "LEAKEY", "78873")
+    out = _tables(RealDelinquent, rows)
+    inst = [x for t, x in out if t == "instrument"]
+    assert inst[0]["legal_desc_raw"] == "LOT 1 TEST SUBDIVISION BLK 2"
+    assert [x["parcel_uid"] for t, x in out if t == "instrument_parcel"] == [
+        "48385-1042", "48385-1043"]  # fmt: skip
+
+
+@pytest.mark.parametrize("drop", [6, 12, 13])
+def test_real_roll_must_equal_its_last_page(drop: int, monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = REAL[:drop] + REAL[drop + 1 :]
+    monkeypatch.setattr(real_delinquent, "_rows", lambda _pdf: iter(rows))
+    with pytest.raises(ValueError, match="real_accounts"):
+        real_delinquent.real_accounts(b"")
+
+
 def test_angelina_newest_link() -> None:
     page = b"".join(b'<a href="/files/x/trwfile.%s.zip">' % d for d in (b"120124", b"110125"))
     a = AngelinaDelinquent()
@@ -190,7 +252,7 @@ def test_the_newest_prior_year_roll_is_read() -> None:
                  (TrinityDelinquent, "DTR-AS-OF-11.02.2026.zip")):  # fmt: skip
         page = f'<a href="{up}2026-PAID-UNPAID.zip">Roll</a><a href="{up}{f}">Delinquent</a>'
         assert (newest_export(page, c.page, c.link) or "").endswith(f)
-    assert len({c.county for c in DISTRICT_DELINQUENT}) == 9
+    assert len({c.county for c in DISTRICT_DELINQUENT}) == 11
 
 
 def test_bell_condensed_roll() -> None:

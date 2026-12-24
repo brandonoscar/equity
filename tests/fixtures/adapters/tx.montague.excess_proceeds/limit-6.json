@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount_held": "1,000.00",
+   "cause_number": "2018-0100M-CV",
+   "style": "TEST COUNTY VS. TESTOWNER AA, ET AL",
+   "updated": "2026-11-04"
+  },
+  {
+   "amount_held": "2,000.25",
+   "cause_number": "2019-0101M-CV",
+   "style": "TEST ISD VS TESTOWNER BB",
+   "updated": "2026-11-04"
+  },
+  {
+   "amount_held": "3,000.50",
+   "cause_number": "2020-0102M-CV",
+   "style": "CITY OF TEST V. TESTOWNER CC",
+   "updated": "2026-11-04"
+  },
+  {
+   "amount_held": "4,000.75",
+   "cause_number": "2021-0103M-CV",
+   "style": "TEST COUNTY VS. TESTOWNER DD, ET AL",
+   "updated": "2026-11-04"
+  },
+  {
+   "amount_held": "5,001.00",
+   "cause_number": "22-104-DCCV-1004",
+   "style": "TEST ISD VS TESTOWNER EE",
+   "updated": "2026-11-04"
+  },
+  {
+   "amount_held": "6,001.25",
+   "cause_number": "22-105-DCCV-1005",
+   "style": "CITY OF TEST V. TESTOWNER FF",
+   "updated": "2026-11-04"
+  }
+ ],
+ "url": "https://www.co.montague.tx.us/upload/page/4795/docs/EXCESS%20PROCEEDS11.4.26.pdf"
+}

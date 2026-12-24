@@ -247,7 +247,7 @@ class TarrantTaxRollDelinquent(Adapter):
                 recorded_on=judged or date(years[0], 1, 1), recorded_seq=None,
                 executed_on=None, consideration=None, principal_amount=amount,
                 max_secured_amount=None, maturity_date=None, amount_source="index",
-                legal_desc_raw=None,
+                legal_desc_raw=r.get("legal") or None,
             )  # fmt: skip
             cad = self.parcel_key(r)
             if cad:

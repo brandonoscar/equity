@@ -1,0 +1,50 @@
+source_id: tx.montague.excess_proceeds
+state: TX
+county_fips: "48337"   # Montague County
+# Montague County District Clerk 'Current Excess Proceeds' list (PDF, one page dated November
+# 4, 2026, 23 rows on 2026-12-23): money left over after a sale of property under a tax
+# judgment and held in the court's registry for the former owner and other claimants until the
+# court orders it paid out (Tax Code 34.03-34.04): style of the case ('Montague County vs.
+# OWNER'), cause number and amount.
+# SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is OTHER (amount =
+# the amount held); the style's defendant is named with role 'other' (a possible claimant, not
+# a debtor). No sale or deposit date and no parcel is printed: each row is dated by the list.
+# A new file at each update (the date in its name), linked from the District Clerk's page.
+api: pdf
+url: https://www.co.montague.tx.us/upload/page/4795/docs/EXCESS%20PROCEEDS11.4.26.pdf
+link_from:
+  page: https://www.co.montague.tx.us/page/montague.District.Clerk
+  pattern: '(?i)/upload/page/4795/docs/[^"]*excess[^"]*proceeds[^"]*\.pdf$'
+header: STYLE OF CASE
+pdf_blocks:
+  start: '[0-9]{4}(?:M-CV)?\s*\$?[0-9][0-9,]*\.[0-9]{2}$'
+  regions:
+    style: [0, 500]
+    cause: [500, 660]
+    amount: [660, 9999]
+  fields:
+    style: {region: style, pattern: '^(.+)$'}
+    cause_number: {region: cause, pattern: '^([0-9][0-9A-Z-]+)$'}
+    amount_held: {region: amount, pattern: '^\$?([0-9][0-9,]*\.[0-9]{2})$'}
+  doc_fields:
+    updated: 'EXCESS PROCEEDS\s+([A-Z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [style, cause_number, amount_held, updated]
+text_dates: [updated]
+date_field: updated
+uid: [cause_number, amount_held]
+doc_type: OTHER
+doc_type_raw: Montague County District Clerk tax sale excess proceeds
+amount: amount_held
+caption_field: style
+# Each row is also a forced_sale (tax sale, excess in the court registry).
+surplus: {sale_type: tax_deed, holder: court_registry}
+parties:
+  - {role: other, name: caption_defendant}
+  - {role: other, const: Montague County District Clerk, person_names: false}
+extra_pii: [style, caption_plaintiff, caption_defendant]
+terms:
+  url: https://www.co.montague.tx.us/page/montague.District.Clerk
+  summary: "Montague County TX District Clerk public PDF, linked ('Excess Proceeds') from the District Clerk's page on the county's site, free, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file. robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
