@@ -1,0 +1,131 @@
+name: saved_search_tax_lien_vs_value
+doc: 'tax_lien_vs_value (over the index) puts each parcel''s open recorded tax liens beside its
+  latest value as the source gives it, appraised else assessed, with the basis and tax year,
+  never adjusted; a released lien is left out, a ratio is given only when every lien states an
+  amount, and a delinquency listing with no recorded lien is kept only while
+  include_listed_only.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER ALPHA SMITH
+    - party_id: o2
+      raw_name: TESTOWNER BETA JONES
+    - party_id: o3
+      raw_name: TESTOWNER GAMMA BROWN
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+    - party_id: o2
+      parcel_uid: 39001-0002
+    - party_id: o3
+      parcel_uid: 39001-0003
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+    - parcel_uid: 39001-0002
+      jurisdiction: '39001'
+    - parcel_uid: 39001-0003
+      jurisdiction: '39001'
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2024
+      appraised_total: 100000
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      appraised_total: 120000
+      assessed_value: 42000
+    - parcel_uid: 39001-0002
+      tax_year: 2025
+      assessed_value: 35000
+    - parcel_uid: 39001-0003
+      tax_year: 2025
+      appraised_total: 80000
+  oh.testcounty.liens:
+    party:
+    - party_id: d1
+      raw_name: TESTOWNER ALPHA SMITH
+    - party_id: d2
+      raw_name: TESTOWNER BETA JONES
+    instrument:
+    - instrument_uid: t1
+      doc_type: TAX_LIEN_STATE
+      recorded_on: '2024-03-01'
+      principal_amount: 6000
+    - instrument_uid: t2
+      doc_type: TAX_LIEN_FEDERAL
+      recorded_on: '2025-05-01'
+      principal_amount: 7000
+    - instrument_uid: t3
+      doc_type: TAX_LIEN_STATE
+      recorded_on: '2020-01-10'
+      principal_amount: 5000
+    - instrument_uid: r3
+      doc_type: RELEASE
+      recorded_on: '2021-01-10'
+    instrument_party:
+    - instrument_uid: t1
+      party_id: d1
+      role: debtor
+    - instrument_uid: t2
+      party_id: d2
+      role: debtor
+    - instrument_uid: t3
+      party_id: d1
+      role: debtor
+    instrument_parcel:
+    - instrument_uid: t1
+      parcel_uid: 39001-0001
+    - instrument_uid: t2
+      parcel_uid: 39001-0002
+    - instrument_uid: t3
+      parcel_uid: 39001-0001
+    instrument_ref:
+    - from_uid: r3
+      to_uid: t3
+      ref_type: releases
+  oh.testcounty.tax_delinquency:
+    tax_delinquency_snapshot:
+    - parcel_uid: 39001-0003
+      certificate_no: C9
+      status_raw: DELINQUENT
+      times_listed: 2
+      observed_on: '2026-06-01'
+expect:
+- saved_search:
+    name: tax_lien_vs_value
+    key: parcel_uid
+    params:
+      state: OH
+    rows: [39001-0002, 39001-0001, 39001-0003]
+    on:
+      39001-0001:
+        tax_liens: 1
+        tax_lien_refs: [oh.testcounty.liens:t1]
+        tax_lien_amount_stated: 6000
+        value: 120000
+        value_basis: appraised
+        value_tax_year: 2025
+        tax_lien_amount_to_value: 0.05
+      39001-0002:
+        tax_lien_refs: [oh.testcounty.liens:t2]
+        value: 35000
+        value_basis: assessed
+        tax_lien_amount_to_value: 0.2
+      39001-0003:
+        tax_liens: 0
+        delinquency_refs: [oh.testcounty.tax_delinquency:C9]
+        value: 80000
+        tax_lien_amount_to_value: null
+- saved_search:
+    name: tax_lien_vs_value
+    key: parcel_uid
+    params:
+      state: OH
+      include_listed_only: false
+      min_tax_lien_amount: 6500
+    rows: [39001-0002]
+- saved_search:
+    name: tax_lien_vs_value
+    key: parcel_uid
+    rows: []

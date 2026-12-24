@@ -58,7 +58,7 @@ from zoneinfo import ZoneInfo
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import PoliteClient
-from equity.adapters.recorder_platform import money
+from equity.adapters.recorder_platform import ChallengeError, money
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR, doc_types
 from equity.matching.orgs import classify, clean
@@ -101,8 +101,13 @@ _TAG = re.compile(r"<[^>]+>")
 _MS_DATE = re.compile(r"^/Date\((-?\d+)\)/$")
 
 
-class CaptchaRequired(RuntimeError):
+class CaptchaRequired(ChallengeError):
     """The site asks for a CAPTCHA (or has switched its CAPTCHA on): stop, never attempt it."""
+
+
+class DayRefused(RuntimeError):
+    """One day's answer cannot be read as that day (no grid, another day's rows, a total that
+    moved): nothing of it is kept, and a lake build leaves the day for its next run."""
 
 
 @dataclass(frozen=True)
@@ -421,6 +426,11 @@ def record_time(value: Any, timezone: str | None) -> str:
     if timezone is None:
         raise RuntimeError(f"grid date {text!r} needs the county's timezone in its config")
     at = datetime.fromtimestamp(int(m.group(1)) / 1000, UTC).astimezone(ZoneInfo(timezone))
+    # A Windows server applies today's kind of daylight saving to every old year, so a day it
+    # stored as midnight comes out an hour early where the zone had none (Chelan WA: midnight on
+    # 1913-10-25 reads 1913-10-24 23:00:00). Offices do not record at exactly 23:00:00.
+    if at.year < 1987 and not at.dst() and (at.hour, at.minute, at.second) == (23, 0, 0):
+        at = (at.replace(tzinfo=None) + timedelta(hours=1)).replace(tzinfo=at.tzinfo)
     return at.strftime("%Y/%m/%d %H:%M:%S")
 
 
@@ -497,6 +507,10 @@ def record_day(value: str) -> date | None:
         return date(int(parts[2]), int(parts[0]), int(parts[1]))
     except ValueError:
         return None
+
+
+def _other_days(rows: list[dict[str, Any]], day: date) -> list[dict[str, Any]]:
+    return [r for r in rows if record_day(r["recorded"]) not in (None, day)]
 
 
 def parcel_uid(number: str, cfg: AcclaimConfig) -> str | None:
@@ -590,11 +604,15 @@ class AcclaimRecorderIndex(Adapter):
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "html"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
+    # A CAPTCHA, a refused request or a changed page still stops the build.
+    skip_errors: ClassVar[tuple[type[Exception], ...]] = (DayRefused,)
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.config = load_config(self.config_file)
+        self._session: CookieTransport | None = None
         if client is None:
-            t = CookieTransport()  # one session: the form POST holds the day the grid reads
+            # one session: the form POST holds the day the grid reads
+            t = self._session = CookieTransport()
             client = PoliteClient(
                 min_interval_s=self.config.min_interval_s,
                 timeout_s=120.0,
@@ -695,7 +713,7 @@ class AcclaimRecorderIndex(Adapter):
                 return True
         if cfg.empty_day_echoes_form and _echoes_day(page, cfg, fields):
             return False
-        raise RuntimeError(f"{self.source_id}: no results grid for {day}")
+        raise DayRefused(f"{self.source_id}: no results grid for {day}")
 
     def _grid(self, page_no: int, page_size: int) -> tuple[int, list[dict[str, Any]]]:
         fields = {
@@ -703,8 +721,28 @@ class AcclaimRecorderIndex(Adapter):
         }
         return parse_grid(self._post(self.config.grid_url, fields), self.config)
 
-    def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]]]:
-        """Every grid row of one day, page by page; (Total, rows)."""
+    def _day_rows(self, day: date) -> tuple[int, list[dict[str, Any]], int]:
+        """Every grid row of one day, page by page: (Total, rows, rows of other days left out).
+
+        Rows dated another day can be an earlier search's grid, so the day is asked for again in a
+        new session, where there is none. When they come back they are the site's own answer
+        (Highlands FL returns one deed of Sunday 2019-04-07 for the Saturday too), and their own
+        day holds them."""
+        total, rows = self._read_day(day)
+        others = _other_days(rows, day)
+        if others and self._session is not None:
+            self._session.jar.clear()
+            self._form = None
+            self._search_form()
+            total, rows = self._read_day(day)
+            others = _other_days(rows, day)
+            rows = [r for r in rows if r not in others]
+        elif others:
+            on = record_day(others[0]["recorded"])
+            raise DayRefused(f"{self.source_id}: the grid for {day} holds a row of {on}")
+        return total - len(others), rows, len(others)
+
+    def _read_day(self, day: date) -> tuple[int, list[dict[str, Any]]]:
         size = self.config.page_size
         if not self._search(day):
             return 0, []
@@ -713,12 +751,8 @@ class AcclaimRecorderIndex(Adapter):
         for page_no in range(2, pages + 1):
             again, more = self._grid(page_no, size)
             if again != total:
-                raise RuntimeError(f"{self.source_id}: {day} total changed while paging")
+                raise DayRefused(f"{self.source_id}: {day} total changed while paging")
             rows.extend(more)
-        for r in rows:
-            on = record_day(r["recorded"])
-            if on is not None and on != day:
-                raise RuntimeError(f"{self.source_id}: the grid for {day} holds a row of {on}")
         return total, rows
 
     def fetch(self, request: FetchRequest) -> Fetched:
@@ -730,7 +764,7 @@ class AcclaimRecorderIndex(Adapter):
             raise RuntimeError(
                 f"{self.source_id}: {day} is after the released-through date {released}"
             )
-        total, rows = self._day_rows(day)
+        total, rows, other_days = self._day_rows(day)
         unique = list({row_id(r): r for r in rows}.values())
         docs = documents(unique, cfg.doc_key)
         kept = [d for d in docs if not self._excluded(d)]
@@ -752,6 +786,8 @@ class AcclaimRecorderIndex(Adapter):
             "excluded": excluded,
             "rows": [r for d in kept for r in d],
         }
+        if other_days:
+            body["other_days"] = other_days
         return Fetched(
             source_id=self.source_id,
             request=f"{cfg.form_url}?day={day.isoformat()}",

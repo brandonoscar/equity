@@ -79,7 +79,7 @@ codes:
   "CORRECTIVE DEATH DEED": {name: "CORRECTIVE DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
   "COUNTY COMMISSION MINUTES": {name: "COUNTY COMMISSION MINUTES", doc_type: OTHER, grantors: other, grantees: other}
   "COUNTY COMMISSION RECORD": {name: "COUNTY COMMISSION RECORD", doc_type: OTHER, grantors: other, grantees: other}
-  "COURT/ORDER": {name: "COURT/ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "COURT/ORDER": {name: "COURT/ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "DEATH ARCHIVE": {name: "DEATH ARCHIVE", doc_type: OTHER, grantors: other, grantees: other}
   "DEATH DEED": {name: "DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -143,10 +143,10 @@ codes:
   "SMALL ESTATE INTESTATE": {name: "SMALL ESTATE INTESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE RESCISSION": {name: "SMALL ESTATE RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "SMALL ESTATE TESTATE": {name: "SMALL ESTATE TESTATE", doc_type: OTHER, grantors: other, grantees: other}
-  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPECIAL COMM DEED": {name: "SPECIAL COMM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STATUTORY LIEN": {name: "STATUTORY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "STATUTORY RELEASE": {name: "STATUTORY RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
-  "STRAW DEED": {name: "STRAW DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "STRAW DEED": {name: "STRAW DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SUBSTITUTE TRUSTEE": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "SUCCESSOR OF TRUSTEE": {name: "SUCCESSOR OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}

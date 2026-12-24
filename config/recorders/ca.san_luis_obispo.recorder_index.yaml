@@ -1,0 +1,378 @@
+# San Luis Obispo, CA: San Luis Obispo County Clerk-Recorder official records index on Tyler Technologies
+# Self-Service (https://sanluisobispocountyca-web.tylerhost.net/SLOWeb/). Read by the generic adapter
+# src/equity/adapters/tyler_selfservice.py (platform: tyler_selfservice); see
+# tx.burnet.recorder_index.yaml for how a day is read.
+#
+# Drafted by equity.adapters.tyler_scaffold on 2026-12-18 from the
+# site's own lists: search DOCSEARCH262S5 (of 5 search form(s)
+# linked from the records menu) and its 329 document types
+# (POST search/documentTypes/DOCSEARCH262S5).
+# How each type was mapped: default 256, excluded 1, lexicon 45, lexicon_conflict 1, lexicon_neutral 4, rule 20, rule_neutral 2 (lexicon = same description in a reviewed Tyler config; rule = a description
+# pattern in tyler_scaffold.RULES; default = OTHER; _neutral = other/other roles outside
+# Texas).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was not sampled in this county: a creditor side is found only
+#    by the United States' name; deeds, deeds of trust and releases that name one
+#    use Tyler's grantor/grantee order as Texas showed it; other liens, judgments,
+#    abstracts and bare releases are other/other;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+#  - CA: which recorded documents are judgment liens under CA law is not
+#    settled here; no judgment_filings.yaml entry until it is.
+#  - hand-mapped 2026-12-18 (the draft left them OTHER): the grant/quitclaim deed group and
+#    trustee's deeds as DEED; reconveyances as releases; the judgment/abstract group and
+#    attachments as COURT_ORDER, the free abstract as ABSTRACT_OF_JUDGMENT, levies as
+#    EXECUTION, lis pendens, federal and state tax liens and their releases, all with neutral
+#    roles but federal liens; EXTENSION LIEN set back to OTHER (not a loan extension).
+platform: tyler_selfservice
+source_id: ca.san_luis_obispo.recorder_index
+name: San Luis Obispo County Clerk-Recorder official public records index (Tyler Self-Service)
+state: CA
+county_name: San Luis Obispo
+fips: "06079"
+base_url: https://sanluisobispocountyca-web.tylerhost.net/SLOWeb/
+search_id: DOCSEARCH262S5
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://sanluisobispocountyca-web.tylerhost.net/SLOWeb/user/disclaimer
+  summary: "San Luis Obispo County Clerk-Recorder disclaimer (read in full 2026-12-18): This search site is provided as a service to our customers. All data contained herein is subject to change without notice.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "0001": {desc: "JUDGEMENTS / ABSTRACTS OF JDGMNT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "0002": {desc: "PARTIAL JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "0003": {desc: "MODIFICATION OF JUDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0004": {desc: "AMEND TO JDGMNT/ABS OF JDGMNT", doc_type: OTHER, grantors: other, grantees: other}
+  "0005": {desc: "AFFIDAVITS", doc_type: OTHER, grantors: other, grantees: other}
+  "0006": {desc: "AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0007": {desc: "AGREEMENTS TO CONVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "0008": {desc: "AGREEMENTS TO PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
+  "0009": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "0010": {desc: "EASEMENT AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0011": {desc: "LICENSE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0012": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0013": {desc: "OPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0014": {desc: "COVENANT/AGREEMENT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0015": {desc: "MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "0016": {desc: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0017": {desc: "TRUST AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0018": {desc: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "0019": {desc: "AMENDMENT TO AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0020": {desc: "AMENDMENT TO SECURITY AGRMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0021": {desc: "AMENDMENT TO TRUST AGREEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0022": {desc: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "0023": {desc: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "0024": {desc: "ASSIGNMENT LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0025": {desc: "ASSIGNMENT-GENERAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0026": {desc: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "0027": {desc: "AMENDMENT OT ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0028": {desc: "DECREE OF DISTRIBUTION (MISC)", doc_type: OTHER, grantors: other, grantees: other}
+  "0029": {desc: "DECREE OF CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0030": {desc: "DECREE OF DISSOLUTION OF MARRG", doc_type: OTHER, grantors: other, grantees: other}
+  "0031": {desc: "DECREE OF QUIETING TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "0032": {desc: "DEC OF IDENTIFICATION (DEATH)", doc_type: OTHER, grantors: other, grantees: other}
+  "0033": {desc: "INTERLOCUTORY DECREE (DIS MAR)", doc_type: OTHER, grantors: other, grantees: other}
+  "0034": {desc: "DECREE ASSIGNING ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "0035": {desc: "AMENDMENT TO DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "0036": {desc: "AMENDMENT TO DECREE OF CONDEMN", doc_type: OTHER, grantors: other, grantees: other}
+  "0037": {desc: "DEED (GRANT,JOINT TENANCY,QUIT)", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0038": {desc: "EASEMENT DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  "0039": {desc: "MINERAL DEED (MINERAL RIGHTS)", doc_type: OTHER, grantors: other, grantees: other}
+  "0040": {desc: "RIGHT OF WAY DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  "0041": {desc: "AMENDMENTS TO DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "0042": {desc: "AMENDMENT TO EASEMENT DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "0043": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "0044": {desc: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "0045": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "0046": {desc: "CONSTRUCTION OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "0047": {desc: "FICTITIOUS DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "0048": {desc: "FICTITIOUS MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "0049": {desc: "ASSUMPTION OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "0050": {desc: "AMENDMENT TO DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "0051": {desc: "AMENDMENT TO MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "0052": {desc: "ATTACHMENTS", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "0053": {desc: "LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "0054": {desc: "LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
+  "0055": {desc: "LEASE WITH OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0056": {desc: "LEASE WITH ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0057": {desc: "MODIFICATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0058": {desc: "AMENDMENT TO LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0059": {desc: "FINANCING STATEMENTS-CROPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0060": {desc: "FIN. STMTS AMENDMENTS-CROPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0061": {desc: "FIN. STMST. ASSIGMENT-CROPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0062": {desc: "FIN. STMT. CONTINUATION-CROPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0063": {desc: "FIN. STMT. PART RELEASE-CROPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0064": {desc: "FIN. STMTS. RELEASE-CROPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0065": {desc: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "0066": {desc: "MECHANICS LIEN EXTENSION", doc_type: OTHER, grantors: other, grantees: other}
+  "0067": {desc: "AMENDMENT TO MECHANICS LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "0068": {desc: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "0069": {desc: "ABANDONMENT OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "0070": {desc: "ACCEPTANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0071": {desc: "AFFIDAVIT TERM. JOINT TENANCY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "0072": {desc: "AFFIDAVIT TERM. LIFE ESTATE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "0073": {desc: "AFFIDAVIT TERM. HOMESTEAD", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "0074": {desc: "AFFIDAVIT TERM. COM. PROPERTY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "0075": {desc: "AFFIDAVIT SMALL VALUE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "0076": {desc: "AFFIDAVIT DEATH OF TRUSTEE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "0077": {desc: "AGRICULTURAL PRESERVE", doc_type: OTHER, grantors: other, grantees: other}
+  "0078": {desc: "ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0079": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0080": {desc: "AVIGATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0081": {desc: "BANKRUPTCY PETITION", doc_type: OTHER, grantors: other, grantees: other}
+  "0082": {desc: "BANKRUPTCY ORDER APPNT TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "0083": {desc: "BANKRUPTCY APPROVE TRUSTEE BND", doc_type: OTHER, grantors: other, grantees: other}
+  "0084": {desc: "BANKRUPTCY ORD.AUTH.CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0085": {desc: "ORDER OF SALE/BNKRPCY ORD SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "0086": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "0087": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "0088": {desc: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "0089": {desc: "CERTIFICATE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0090": {desc: "CERT. OF CONDITIONAL COMPLIANC", doc_type: OTHER, grantors: other, grantees: other}
+  "0091": {desc: "CERTIFICATE OF CORRECTING MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "0092": {desc: "CERTIFICATE OF LOT MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "0093": {desc: "CERTIFICATE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "0094": {desc: "CERTIFICATE OF OCCUPANCY", doc_type: OTHER, grantors: other, grantees: other}
+  "0095": {desc: "CERTIFICATE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "0096": {desc: "CONDOMINIUM PLAN", doc_type: OTHER, grantors: other, grantees: other}
+  "0097": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0098": {desc: "CONTRACT (BOARD OF SUPERVISOR)", doc_type: OTHER, grantors: other, grantees: other}
+  "0099": {desc: "DECLARATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "0100": {desc: "COVENANT & AGREEMENT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0101": {desc: "DECLARATION OF ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0102": {desc: "DECLARATION OF RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0103": {desc: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "0104": {desc: "DISCLAIMER & DISC. OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "0105": {desc: "DECLARATION OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0106": {desc: "JOINT VENTURE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0107": {desc: "LETTERS OF ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0108": {desc: "LETTERS OF CONSERVATORSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "0110": {desc: "LETTERS OF TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "0111": {desc: "LETTERS OF TRUSTEESHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "0112": {desc: "LIS PENDENS-NOTICE OF ACTIONS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "0113": {desc: "NOTICE OF ADVANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0114": {desc: "NOTICE OF ASSMNT (DELINQUENT)", doc_type: OTHER, grantors: other, grantees: other}
+  "0115": {desc: "NOTICE OF CONSENT TO USE LAND", doc_type: OTHER, grantors: other, grantees: other}
+  "0116": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "0117": {desc: "NOTICE OF NUISANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0118": {desc: "NOTICE OF OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "0119": {desc: "OFFER TO DEDICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "0120": {desc: "OPTION TO LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0121": {desc: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0122": {desc: "ORDERS (MISC. ORDERS)", doc_type: OTHER, grantors: other, grantees: other}
+  "0123": {desc: "PARTNERSHIPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0124": {desc: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0125": {desc: "REQUEST FOR NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "0126": {desc: "RESOLUTIONS (MISC.)", doc_type: OTHER, grantors: other, grantees: other}
+  "0127": {desc: "REVOCATION OF DEC. OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "0128": {desc: "REVOCATION / RECISSION OF DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "0129": {desc: "REVOCATION OF PWR OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "0130": {desc: "STMT OF UNINCORPORATED ASSN", doc_type: OTHER, grantors: other, grantees: other}
+  "0131": {desc: "SUBSTITUTION OF LIABILITY", doc_type: OTHER, grantors: other, grantees: other}
+  "0132": {desc: "WAIVERS", doc_type: OTHER, grantors: other, grantees: other}
+  "0133": {desc: "WATER LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "0134": {desc: "WEED ABATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0135": {desc: "MAP NOTES/CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0136": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0137": {desc: "DECLARATION (MISC.)", doc_type: OTHER, grantors: other, grantees: other}
+  "0138": {desc: "CERTIFICATE OF REDEMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "0139": {desc: "DECLARATION OF DE-ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0140": {desc: "VACATING PORTION OF ROAD", doc_type: OTHER, grantors: other, grantees: other}
+  "0141": {desc: "CERTIFICATES (MISC.)", doc_type: OTHER, grantors: other, grantees: other}
+  "0142": {desc: "CEMETARY DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0143": {desc: "ORDER APPOINTING ADMINISTRATOR", doc_type: OTHER, grantors: other, grantees: other}
+  "0144": {desc: "ORDER APPOINTING TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "0145": {desc: "PETITION FOR REV. OF ASSMNT RO", doc_type: OTHER, grantors: other, grantees: other}
+  "0146": {desc: "ORDER APPOINTING CONSERVATOR", doc_type: OTHER, grantors: other, grantees: other}
+  "0147": {desc: "RESOLUTION OF ABONDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0148": {desc: "DETACH BY BOARD OS SUPERVISORS", doc_type: OTHER, grantors: other, grantees: other}
+  "0149": {desc: "PERMIT BY CITY OR STATE", doc_type: OTHER, grantors: other, grantees: other}
+  "0150": {desc: "CERT. OF INTEREST IN REAL PROP", doc_type: OTHER, grantors: other, grantees: other}
+  "0151": {desc: "FORMATION BY BOARD OD SUP.", doc_type: OTHER, grantors: other, grantees: other}
+  "0152": {desc: "CEMETARY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "0153": {desc: "NOTICE TO EXECUTE SEC. AGRMNT", doc_type: OTHER, grantors: other, grantees: other}
+  "0154": {desc: "CERT. OF NON ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0155": {desc: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "0156": {desc: "TRUST INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "0157": {desc: "PART. CANCEL OF LAND CONTRACTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0158": {desc: "RESTRICTIVE COVENANT MOD.", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0159": {desc: "HISTORIC RESOURCES DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0160": {desc: "AMENDMENT TO ORDER OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "0161": {desc: "AMEND TO CERT. OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0162": {desc: "AMEND TO PARTNERSHIPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0163": {desc: "AMEND TO CONDOMINIUM PLANS", doc_type: OTHER, grantors: other, grantees: other}
+  "0164": {desc: "AMEND CONTRACTS (BOARD SUPERV)", doc_type: OTHER, grantors: other, grantees: other}
+  "0165": {desc: "AMEND TO HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "0166": {desc: "AMEND DECLARATION RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "0167": {desc: "AMEND TO ORDERS (MISC)", doc_type: OTHER, grantors: other, grantees: other}
+  "0168": {desc: "AMEND TO NOTICE OF ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "0169": {desc: "AMEND TO NOTICE OF NUISANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0170": {desc: "AMEND TO DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "0171": {desc: "AMENDMENT TO INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0172": {desc: "AMEND TO JOINT VENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "0173": {desc: "AMEND OF NOTICE OF ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0174": {desc: "NOTICE OF MINING LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0175": {desc: "AMEND TO NOTICE OF LOCATIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "0176": {desc: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "0177": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "0178": {desc: "NOTICE INTENDED SALE BULK TRFR", doc_type: OTHER, grantors: other, grantees: other}
+  "0179": {desc: "NOTICE OF NON-RESPONSIBILITY", doc_type: OTHER, grantors: other, grantees: other}
+  "0180": {desc: "NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "0181": {desc: "NOTICE OF VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0182": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "0183": {desc: "NOTICE OF NON-ACCEPT OF DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "0184": {desc: "NOTICE OF LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  "0185": {desc: "AMEND NOTICE OF INTENDED SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "0186": {desc: "AMEND TO POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "0187": {desc: "PROOF OF LABOR (MINING CLAIMS)", doc_type: OTHER, grantors: other, grantees: other}
+  "0188": {desc: "AMEND PROOF LABOR MINING CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "0189": {desc: "RECONVEYANCES", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "0190": {desc: "PARTIAL RECONVEYANCES", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "0191": {desc: "AMEND TO RECONVEYANCES", doc_type: OTHER, grantors: other, grantees: other}
+  "0192": {desc: "AMEND TO PARTIAL RECONVEYANCES", doc_type: OTHER, grantors: other, grantees: other}
+  "0193": {desc: "RELEASE OF LIEN (INHERITANCE)", doc_type: OTHER, grantors: other, grantees: other}
+  "0194": {desc: "RELEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "0195": {desc: "RELEASE OF EQUITY", doc_type: OTHER, grantors: other, grantees: other}
+  "0196": {desc: "RELEASE OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "0197": {desc: "RELEASE LEVY, ATTACH, EXECUTN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "0198": {desc: "RELEASE LIS PENDENS NOT. ACTN.", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "0199": {desc: "RELEASE OF MECHANIC'S LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "0200": {desc: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "0201": {desc: "SATISFACTION OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "0202": {desc: "SATISFACTION OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "0203": {desc: "SURRENDER/CANCEL OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0204": {desc: "RELEASE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0205": {desc: "CANCEL/RECISSION DEFAULT NOTIC", doc_type: OTHER, grantors: other, grantees: other}
+  "0206": {desc: "DISMISSAL OF NOTICE OF ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "0207": {desc: "CONDITIONAL RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0208": {desc: "RELEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0209": {desc: "PARTIAL RELEASE NOTICE OF ACTN", doc_type: OTHER, grantors: other, grantees: other}
+  "0210": {desc: "RELEASE NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "0211": {desc: "RELEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0212": {desc: "PARTIAL RELEASE JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "0213": {desc: "RELEASE NOTICE OF ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0214": {desc: "TERMINATION OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0215": {desc: "RELEASE NOTICE OF VIOLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0216": {desc: "RELINQUISHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0217": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "0218": {desc: "CANCEL NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "0219": {desc: "PARTIAL CANCELLATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0220": {desc: "CANCELLATION OF PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "0221": {desc: "PARTIAL SATISFACTN OF JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "0222": {desc: "PARTIAL RELEASE OF JUDGMENT", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "0223": {desc: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "0224": {desc: "REVOCATION DECLARATN RESTRICTN", doc_type: OTHER, grantors: other, grantees: other}
+  "0225": {desc: "REVOCATION OF JOINT VENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "0226": {desc: "RELEASE OF NOTICE OF NUISANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0227": {desc: "DISSOLUTION OF PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "0228": {desc: "DISSOLUTION (BY BOARD OF SUPER", doc_type: OTHER, grantors: other, grantees: other}
+  "0229": {desc: "TERMINATION OF LEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0230": {desc: "REVOCATION OF WATER LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "0231": {desc: "PARTIAL RELEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0232": {desc: "PARTIAL RELEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0233": {desc: "PARTIAL RELEASE LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0234": {desc: "CANCEL OF OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "0235": {desc: "CANCELLATION OF ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0236": {desc: "RESCISSN TRUSTEE DEED ON SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "0237": {desc: "RESCISSN DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "0238": {desc: "RELEASE RT. REDEMPTION BY IRS", doc_type: OTHER, grantors: other, grantees: other}
+  "0239": {desc: "WITHDRAWL FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "0240": {desc: "AMEND TO RELEASE MECHANIC LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0241": {desc: "AMEND TO SATISFACTN JUDGMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0242": {desc: "AMEND TO RELEASE NOTICE ACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "0243": {desc: "AMEND TO RELEASE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0244": {desc: "TRUSTEES DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "0245": {desc: "AMEND TO TRUSTEES DEEDS", doc_type: OTHER, grantors: other, grantees: other}
+  "0246": {desc: "TAX LIENS - FEDERAL (IRS)", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "0247": {desc: "SUBORDINATN OF FEDERAL TAXLIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0248": {desc: "TAX LIENS ST, COUNTY, CITY ETC", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "0249": {desc: "EXTENSION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0250": {desc: "SUBORDN TAX LIEN STATE/CTY/ETC", doc_type: OTHER, grantors: other, grantees: other}
+  "0251": {desc: "FINANCING STATEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0252": {desc: "FINANCING STMTS - AMENDMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0253": {desc: "FINANCING STMTS - ASSIGNMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0254": {desc: "FINANCING STMTS - CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "0255": {desc: "FINANCING STMTS - RQST SEARCH", doc_type: OTHER, grantors: other, grantees: other}
+  "0256": {desc: "FINANCING STMTS - SUBORDINATNS", doc_type: OTHER, grantors: other, grantees: other}
+  "0257": {desc: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "0258": {desc: "FINANCING STMTS - OTHER", doc_type: OTHER, grantors: other, grantees: other}
+  "0259": {desc: "AMEND TO FINANCING STMTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0260": {desc: "AMEND TO FIXTURE FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "0261": {desc: "RELEASES (FINANCING STMTS RLS)", doc_type: OTHER, grantors: other, grantees: other}
+  "0262": {desc: "RELEASES FINANCING STMT PARTL", doc_type: OTHER, grantors: other, grantees: other}
+  "0263": {desc: "TERMINATIONS FINANCING STMTS", doc_type: OTHER, grantors: other, grantees: other}
+  "0264": {desc: "COPIES", doc_type: OTHER, grantors: other, grantees: other}
+  "0265": {desc: "ASSESSMENT MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0266": {desc: "PARCEL MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0267": {desc: "LICENSE SURVEYS OR RECORD OF", doc_type: OTHER, grantors: other, grantees: other}
+  "0268": {desc: "AMEND TO ASSESSMENT MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0269": {desc: "AMEND TO PARCEL MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0270": {desc: "AMEND LICENSE/RECORD OF SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "0271": {desc: "SUBDIVISION TRACT MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0272": {desc: "AMEND TO SUBDIVISION TRACT MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "0273": {desc: "NOTICE OF CESSATION OF LABOR", doc_type: OTHER, grantors: other, grantees: other}
+  "0274": {desc: "FILED DOC - BLDG CONSTR. CONTR", doc_type: OTHER, grantors: other, grantees: other}
+  "0275": {desc: "FILED DOC - DELINQUENT TAXLIST", doc_type: OTHER, grantors: other, grantees: other}
+  "0276": {desc: "FILED DOC - STATE HIGHWAY MAP", doc_type: OTHER, grantors: other, grantees: other}
+  "0277": {desc: "FILED DOCUMENT - NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "0279": {desc: "NOTICE OF CONSERVATION EASEMNT", doc_type: OTHER, grantors: other, grantees: other}
+  "0280": {desc: "CONSERVATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0281": {desc: "MISCELLANEOUS MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "0282": {desc: "NOTICE OF SUPPORT JUDGMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0283": {desc: "SUBSTITUTION OF PAYEE, NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "0284": {desc: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "0285": {desc: "STATEMENT REDEVELOPMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "0286": {desc: "FREE ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "0287": {desc: "RELEASES-GOVT", doc_type: OTHER, grantors: other, grantees: other}
+  "0288": {desc: "REQUEST COPY TRUSTEE'S DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "0289": {desc: "NOTICE IND SOLAR ENERGY CONTRA", doc_type: OTHER, grantors: other, grantees: other}
+  "0290": {desc: "FAMILY LAW ATTORNEY'S LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0291": {desc: "POSTPONED PROPERTY TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0292": {desc: "REL. POSTPONED PROP TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0293": {desc: "NOTICE OF LIEN-STORAGE TANKS", doc_type: OTHER, grantors: other, grantees: other}
+  "0294": {desc: "AGREE DEED RESTRICT IRRIGATION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0295": {desc: "TAX LIEN STATE NON-RESIDENT", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
+  "0296": {desc: "RELEASE TAX LIEN NON-RESIDENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "0297": {desc: "LIEN EXTENSION NON-RES", doc_type: OTHER, grantors: other, grantees: other}
+  "0298": {desc: "RELEASE-ERRONEOUS LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0299": {desc: "NOTICE OF AFFORDABILITY RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0300": {desc: "REVOCABLE TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "0301": {desc: "REVOCATION OF REVOCABLE TRANSFER ON DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "0302": {desc: "CERTIFICATE OF LIEN - MUNICIPAL UTILITY DISTRICT", doc_type: OTHER, grantors: other, grantees: other}
+  "0303": {desc: "ENVIRONMENTAL RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "0304": {desc: "BYLAWS BYLAWS MUTUAL WATER COMUTUAL WATER CO", doc_type: OTHER, grantors: other, grantees: other}
+  "0305": {desc: "REVOCATION/RESCISSION OF CERTIFICATE OF RELEASE OF FEDERAL TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "0306": {desc: "Affidavit Of Death", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "0307": {desc: "Declaration of Severance of Joint Tenacy", doc_type: OTHER, grantors: other, grantees: other}
+  "0308": {desc: "DEFAULT CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "9999": {desc: "PRE 1970 MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "CLKPOST": {desc: "CLERK POSTING", doc_type: OTHER, grantors: other, grantees: other}
+  "FBN": {desc: "FBN STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FBNAB": {desc: "FBN ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FBNWD": {desc: "FBN WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "FISH": {desc: "FISH AND WILDLIFE FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "MULTI": {desc: "MULTI-TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTOATH": {desc: "NOTARY OATH", doc_type: OTHER, grantors: other, grantees: other}
+  "PCOR": {desc: "PCOR", doc_type: OTHER, grantors: other, grantees: other}
+  "PLACEHOLDER": {desc: "PLACEHOLDER", doc_type: OTHER, grantors: other, grantees: other}
+  "REGLDA": {desc: "LEGAL DOC ASSIST REG", doc_type: OTHER, grantors: other, grantees: other}
+  "REGPHOTO": {desc: "PROF PHOTOCOPIER REG", doc_type: OTHER, grantors: other, grantees: other}
+  "REGPS": {desc: "PROCESS SERVER REG", doc_type: OTHER, grantors: other, grantees: other}
+  "REGUDA": {desc: "UNLAWFUL DETAINER ASSIST REG", doc_type: OTHER, grantors: other, grantees: other}
+  "Recording": {desc: "Recording", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingMapAssessment": {desc: "Recording Map Assessment", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingMapHighway": {desc: "Recording Map Highway", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingMapOther": {desc: "Recording Map Other", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingMapParcel": {desc: "Recording Map Parcel", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingMapSurvey": {desc: "Recording Map Survey", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingMapTract": {desc: "Recording Map Tract", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "0109": "LETTERS OF GUARDIANSHIP"

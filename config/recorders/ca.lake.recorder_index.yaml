@@ -1,0 +1,205 @@
+# Lake County, California: Recorder official records index on Tyler Technologies
+# Self-Service (https://lakecountyca-web.tylerhost.net/web/, version 2026.1.5, read 2026-12-15).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search ("Land Record Search - Web", DOCSEARCH4S3) with Recording Date =
+# that day, read every result page (58 documents in 1 page on 2026-12-01), and for releases,
+# assignments, modifications, extensions, subordinations and trustee substitutions read the
+# row's Related Documents. Result rows give document number, document type
+# description, grantee, grantor, recording date.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH4S3,
+# read 2026-12-15), mapped to config/doc_types.yaml. Rows carry the description, not the code;
+# a description not listed here loads as OTHER with the description kept in doc_type_raw (and
+# an unknown_doc_code data_issue).
+# ROW_* codes are descriptions seen only in 2026-12-01 result rows ("<code> <subtype>"), not
+# in the published list; they map like their subtype. Other such pairs load as OTHER.
+#
+# Party direction (grantors / grantees roles) was read from the 2026-12-01 result rows (party classes only):
+#  - NOTICE OF LIEN: grantee = a government agency in all 5 rows (debtor -> creditor)
+#  - RELEASE OF LIEN GOVERNMENT: grantor = the agency (3 rows); RECONVEYANCE: grantor = a business
+#    (the trustee) in 8 rows; SUBSTITUTION OF TRUSTEE: grantor includes a person (the borrower) in
+#    all 8 rows
+#  - deeds of trust and mortgages: grantor = the borrower in every county sampled; releases,
+#    reconveyances and satisfactions: grantor = the lender / lienholder
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT is COURT_ORDER (as ca.orange: the abstract, not the judgment, is the lien, CCP
+#    697.310); ABSTRACT OF JUDGMENT is debtor -> creditor as in ca.orange and ca.san_mateo.
+#  - no row on the test day showed which side is the debtor for these lien types, so their roles are
+#    other/other until a sample is read: ABSTRACT OF JUDGMENT CHILD SUPPORT, MECHANICS LIEN.
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", hospital / health-care liens and city or county liens are
+#    OTHER: the index does not say which statute or side.
+#  - state tax liens have no creditor_side here (CREDITOR_NAMES only knows us_government,
+#    texas_state and attorney_general); the grantors / grantees roles apply.
+#  - corrected, re-recorded and amended instruments are OTHER with their roles (the Texas configs'
+#    rule); amendments of a mortgage or deed of trust are MODIFICATION.
+#  - exclude_codes: vital, family, guardianship / conservatorship, medical power of attorney,
+#    military and protection-order records are dropped before anything is stored (data
+#    minimization).
+# Ported to main 2026-12-23 from claude/clever-pasteur-uotygw, where this county was built
+# and loaded into the shared lake on 2026-12-15. On the port, judgments', liens' and releases'
+# creditor/debtor roles became other/other unless a government is named (main's rule outside
+# Texas, PR #240: no direction was sampled, and a bare release could close an owner's mortgage
+# by name). The lake's rows from the 2026-12-15 build keep the roles they were built with.
+# Codes for four types main added after the build (V0057: restrictive covenants, homestead
+# declarations, affidavits of affixation, transfer on death deeds) load as those types.
+platform: tyler_selfservice
+source_id: ca.lake.recorder_index
+name: Lake County Recorder official records index (Tyler Self-Service)
+state: CA
+county_name: Lake
+fips: "06033"
+base_url: https://lakecountyca-web.tylerhost.net/web/
+search_id: DOCSEARCH4S3
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://lakecountyca-web.tylerhost.net/web/user/disclaimer
+  summary: "Lake County Recorder Self-Service disclaimer (read in full 2026-12-15): 'This search site is provided as a service to our customers ... By using this service, in any form, the user agrees to indemnify and hold harmless the County and anyone involved in storing, retrieving, or displaying this information ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "1": {desc: "ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "10": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "100": {desc: "RELEASE OF LIEN GOVERNMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "101": {desc: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
+  "102": {desc: "REQUEST FOR NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "103": {desc: "REQUEST OF DISMISSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "104": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "105": {desc: "REVOCABLE TOD DEED ( TRANSFER ON DEATH DEED)", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "106": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "107": {desc: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "108": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "109": {desc: "STATEMENT OF PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "11": {desc: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "110": {desc: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: borrower, grantees: trustee, ref: substitutes_trustee}
+  "111": {desc: "SUBORDINATION AGREEMENT", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "112": {desc: "SURRENDER LEASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "113": {desc: "TAX COLLECTOR CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "114": {desc: "TAX DEFAULT PROPERTY LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "115": {desc: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "117": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "118": {desc: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "119": {desc: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "12": {desc: "BLANK", doc_type: OTHER, grantors: other, grantees: other}
+  "120": {desc: "WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "121": {desc: "WRIT ATTACH", doc_type: OTHER, grantors: other, grantees: other}
+  "122": {desc: "CERTIFICATE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "123": {desc: "AMENDMENT UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "124": {desc: "OTHER", doc_type: OTHER, grantors: other, grantees: other}
+  "13": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "14": {desc: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "15": {desc: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "16": {desc: "CANCELLATION OF TAX DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "17": {desc: "CC&R", doc_type: OTHER, grantors: other, grantees: other}
+  "18": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "19": {desc: "CERTIFICATE OF NO TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "2": {desc: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "20": {desc: "CERTIFICATE OF OCCUPANCY (433)", doc_type: OTHER, grantors: other, grantees: other}
+  "21": {desc: "CERTIFICATE OF FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "22": {desc: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "23": {desc: "CERTIFICATE OF WATER LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "24": {desc: "CESSATION LABOR", doc_type: OTHER, grantors: other, grantees: other}
+  "25": {desc: "COMPLAINT", doc_type: OTHER, grantors: other, grantees: other}
+  "26": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "27": {desc: "CONTINUATION OF FINANCIAL STATEMENT (UCC)", doc_type: OTHER, grantors: other, grantees: other}
+  "28": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "29": {desc: "CORPORATION ASSIGNMENT DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "3": {desc: "ABSTRACT OF JUDGMENT RENEWAL", doc_type: EXTENSION, grantors: other, grantees: other, ref: extends}
+  "30": {desc: "CONSERVATIN EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "31": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "32": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "33": {desc: "DECLARATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "34": {desc: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "35": {desc: "DEDICATION OF CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "36": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "37": {desc: "DEED EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "38": {desc: "DEED TAX", doc_type: OTHER, grantors: other, grantees: other}
+  "39": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "40": {desc: "DISMISSAL OF LIS PEN (NOTICE OF PENDING ACTION)", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "42": {desc: "ENCROACHMENT LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "43": {desc: "ENGINEERS REPORT", doc_type: OTHER, grantors: other, grantees: other}
+  "44": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "45": {desc: "FICTITIOUS ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "46": {desc: "FICTITIOUS DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "47": {desc: "TERMINATION OF UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "48": {desc: "FINANCIAL STATEMENT (UCC 1)", doc_type: OTHER, grantors: other, grantees: other}
+  "49": {desc: "FIXTURE FILING", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "5": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "50": {desc: "HOMESTEAD DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "51": {desc: "INDEMNITY", doc_type: OTHER, grantors: other, grantees: other}
+  "52": {desc: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "53": {desc: "JUDGMENT RENEWAL", doc_type: EXTENSION, grantors: other, grantees: other, ref: extends}
+  "54": {desc: "LICENSE FOR WATER USE ( CERIFICATE)", doc_type: OTHER, grantors: other, grantees: other}
+  "55": {desc: "LIS PENDENCY (NOTICE OF PENDING ACTION)", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "56": {desc: "LOT LINE ADJUSTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "57": {desc: "MAPS", doc_type: OTHER, grantors: other, grantees: other}
+  "58": {desc: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "59": {desc: "MEMORANDUM LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
+  "6": {desc: "AFFIDAVIT OF DEATH OF JOINT TENANT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "60": {desc: "MEMORANDUM AGREEMENT OF SALE", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "61": {desc: "MODIFICATION DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "62": {desc: "MODIFICATION FICTITIOUS DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "63": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "64": {desc: "NOTARY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "65": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "66": {desc: "NOTICE OF BULK TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "67": {desc: "NOTICE OF INTENT TO TRANSFER (ABC)", doc_type: OTHER, grantors: other, grantees: other}
+  "68": {desc: "NOTICE OF COMPLETION", doc_type: OTHER, grantors: other, grantees: other}
+  "69": {desc: "NOTICE OF COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "7": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "70": {desc: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "71": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "72": {desc: "NOTICE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "73": {desc: "NOTICE OF NON-COMPLIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "74": {desc: "NOTICE OF NUISANCE AND ABATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "75": {desc: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "76": {desc: "OFFER OF DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "77": {desc: "OPTION TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
+  "78": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "79": {desc: "ORDER APPOINTING", doc_type: OTHER, grantors: other, grantees: other}
+  "8": {desc: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "80": {desc: "ORDER CONFIRMING SALE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "81": {desc: "ORDER COFIRMING TRUSTEE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "82": {desc: "ORDER DETERMINING TITLE ( LETTERS OF ADMINISTRATION)", doc_type: OTHER, grantors: other, grantees: other}
+  "84": {desc: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "85": {desc: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "86": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "87": {desc: "PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "88": {desc: "PERMISSION TO USE", doc_type: OTHER, grantors: other, grantees: other}
+  "89": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "9": {desc: "ARTICLES OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "90": {desc: "PROOF OF LABOR (BLM AFFIDAVIT ANNUAL ASSESSMENT)", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "91": {desc: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "92": {desc: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "93": {desc: "RE-ASSIGNMNET", doc_type: OTHER, grantors: other, grantees: other}
+  "94": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "95": {desc: "RESCISSION OF NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "96": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "97": {desc: "RELEASE OF SOLAR CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "98": {desc: "RELEASE OF JUDGMENT", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "99": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "MULTI": {desc: "MULTI TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "PCOR": {desc: "PCOR", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW_124_RECONVEYANCE": {desc: "124 RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "ROW_124_SUBSTITUTION_OF_TRUSTEE": {desc: "124 SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: borrower, grantees: trustee, ref: substitutes_trustee}
+  "ROW_7_MODIFICATION_DEED_OF_TRUST": {desc: "7 MODIFICATION DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "RecordingCeRTNAFiled": {desc: "Recording CeRTNA Filed Document (Not Used?)", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingCeRTNALienNotification": {desc: "Recording CeRTNA Lien Notification (Not Used?)", doc_type: OTHER, grantors: other, grantees: other}
+  "RecordingCeRTNARecordingMap": {desc: "Recording CeRTNA Recording Map (Not Used?)", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+# Child support, medical assistance, Medicaid, welfare and health care directive types are
+# excluded too (privacy categories; the Acclaim and Hamilton counties exclude them), 2026-12-15.
+exclude_codes:
+  "4": "ABSTRACT OF JUDGMENT CHILD SUPPORT"
+  "83": "ORDER CHILD SUPORT PAYMENTS"
+  "116": "TEMP PROTECTION ORDER"
+  "41": "DISSOLUTION OF MARRIAGE / JUDGMENT"

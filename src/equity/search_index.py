@@ -215,6 +215,17 @@ CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid V
 CREATE TABLE IF NOT EXISTS tax_sale_events (source_id VARCHAR, parcel_uid VARCHAR,
     record_key VARCHAR, event VARCHAR, event_date DATE, tax_year INTEGER,
     amount DECIMAL(14,2), certificate_no VARCHAR, status_raw VARCHAR);
+-- The bank, mortgage company or tax service a tax roll names for a parcel (V0061): what kind of
+-- value it is, never a recorded mortgage.
+CREATE TABLE IF NOT EXISTS lender_listings (source_id VARCHAR, parcel_uid VARCHAR,
+    listed_as VARCHAR, code_name VARCHAR, listing_kind VARCHAR, tax_year INTEGER, observed_on DATE);
+-- Forced sales a sale list prints (forced_sale, V0025: sheriff, tax deed and trustee sales),
+-- as printed: the status, the scheduled and held dates, the parcel and the lien or judgment
+-- enforced where the list names them (config/liens/ `forced_sale` or `surplus`).
+CREATE TABLE IF NOT EXISTS forced_sales (source_id VARCHAR, sale_uid VARCHAR,
+    sale_type VARCHAR, parcel_uid VARCHAR, case_uid VARCHAR, foreclosed_uid VARCHAR,
+    status VARCHAR, scheduled_on DATE, held_on DATE, opening_bid DECIMAL(14,2),
+    winning_bid DECIMAL(14,2), surplus_amount DECIMAL(14,2), record_key VARCHAR);
 -- What each recorder's code table calls a DEED code (equity.chain_of_title.subtypes), refilled
 -- from config/recorders/ by compact and pull: the chain's deed_subtype.
 CREATE TABLE IF NOT EXISTS deed_subtypes (source_id VARCHAR, doc_type_raw VARCHAR,
@@ -762,7 +773,9 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
-             ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
+             ("lender_listings", "parcel_uid"),
+             ("tax_sale_events", "parcel_uid"), ("forced_sales", "parcel_uid"),
+             ("ownership_sales", "parcel_uid"),
              ("value_estimates", "parcel_uid"), ("parcel_points", "parcel_uid"),
              ("listing_numbers", "instrument_uid"), ("role_last_seen", "sos_id"),
              ("judgment_ids", "case_uid"), ("judgment_obligors", "party_id"),
@@ -1252,6 +1265,11 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                           "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
+    "lender_listings": ("parcel_lender_listing", ("source_id", "parcel_uid", "listed_as",
+                        "code_name", "listing_kind", "tax_year", "observed_on"), ()),
+    "forced_sales": ("forced_sale", ("source_id", "sale_uid", "sale_type", "parcel_uid",
+                     "case_uid", "foreclosed_uid", "status", "scheduled_on", "held_on",
+                     "opening_bid", "winning_bid", "surplus_amount", "record_key"), ()),
     "parcel_points": ("parcel_geometry", ("source_id", "parcel_uid", "lon", "lat",
                       "location_method"), ("lon",)),
     "listing_numbers": ("instrument", ("source_id", "instrument_uid", "instrument_number"),
@@ -1880,7 +1898,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                     AND g.role = 'grantor' AND gn.name_key = c.name_key)  -- out, not in
     GROUP BY owned.lead_id
 ), bk AS (  -- the matcher's bankruptcy flags on a debtor record
-    SELECT dp.lead_id, list(DISTINCT b.chapter || ' ' || coalesce(b.status, '')) AS flags
+    SELECT dp.lead_id, list(DISTINCT trim(coalesce(b.chapter, '') || ' ' || coalesce(b.status, '')))
+             AS flags
     FROM dp JOIN m_bankruptcy_flags b ON b.debtor_party_id = dp.pid
     GROUP BY dp.lead_id
 ), gate AS (  -- equity.matching.gate on the debtor records: eligible rows, else why not
@@ -1893,14 +1912,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     FROM dp JOIN m_death_flags f ON f.debtor_party_id = dp.pid
     GROUP BY dp.lead_id
 ), bkname AS (  -- the same name on a bankruptcy case in the state (a lead, not a match)
-    SELECT c.lead_id, count(DISTINCT bc.case_uid) AS cases,
-           max(bc.petition_on) AS last_petition_on,
-           bool_or(bc.discharge_on IS NOT NULL) AS any_discharge
-    FROM c JOIN names n ON n.name_key = c.name_key
-    JOIN sources s ON s.source_id = n.source_id AND s.state = c.state
-    JOIN case_parties cp ON cp.source_id = n.source_id AND cp.party_id = n.party_id
-    JOIN bankruptcies bc ON bc.source_id = cp.source_id AND bc.case_uid = cp.case_uid
-    GROUP BY c.lead_id
+    SELECT c.lead_id, b.cases, b.last_petition_on, b.any_discharge
+    FROM c JOIN _bk_same b ON b.state = c.state AND b.name_key = c.name_key
 )
 SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        CASE WHEN lien.lead_id IS NOT NULL OR mm.auto OR addr.lead_id IS NOT NULL THEN 'A'
@@ -2338,6 +2351,9 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
         con.execute("DROP TABLE IF EXISTS _judgments_new")
         con.execute("CREATE OR REPLACE TABLE _judgments_done (state VARCHAR, bucket INTEGER, "
                     "buckets INTEGER)")  # fmt: skip
+    bankruptcy_facts.begin_coverage(  # its same-name counts are the leads'
+        con, "judgments_ranked", resume and {"_judgments_new", "_judgments_done"} <= have, "leads"
+    )
     done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
         "SELECT state, bucket, buckets FROM _judgments_done").fetchall()}  # fmt: skip
     for state, buckets in chunks:
@@ -2362,6 +2378,7 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CREATE TABLE judgments_ranked AS SELECT * FROM _judgments_new "
                 "ORDER BY state, recoverable DESC NULLS LAST, amount DESC NULLS LAST")  # fmt: skip
     con.execute("DROP TABLE _judgments_new")
+    bankruptcy_facts.finish_coverage(con, "judgments_ranked")
     con.execute("DROP TABLE IF EXISTS _judgments_done")
     con.execute("CHECKPOINT")
     row = con.execute("SELECT count(*) FROM judgments_ranked").fetchone()
@@ -2408,6 +2425,9 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
                     "buckets INTEGER)")  # fmt: skip
     done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
         "SELECT state, bucket, buckets FROM _leads_done").fetchall()}  # fmt: skip
+    # how far a same-name count of 0 can be trusted
+    bankruptcy_facts.begin_coverage(con, "leads", resume and {"_leads_new", "_leads_done"} <= have)
+    bankruptcy_facts.same_name_counts(con, "SELECT name_key FROM debtor_owner_candidates")
     for state, buckets in chunks:
         for bucket in range(buckets):
             if (state, bucket, buckets) in done:
@@ -2429,6 +2449,7 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("DROP TABLE IF EXISTS leads")
     con.execute("CREATE TABLE leads AS SELECT * FROM _leads_new ORDER BY lead_id")
     con.execute("DROP TABLE _leads_new")
+    bankruptcy_facts.finish_coverage(con, "leads")
     con.execute("DROP TABLE IF EXISTS _leads_done")
     con.execute("CHECKPOINT")
 

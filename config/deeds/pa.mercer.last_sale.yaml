@@ -1,0 +1,29 @@
+source_id: pa.mercer.last_sale
+state: PA
+county_fips: "42085"
+# Mercer County PA (Sharon, Hermitage), the county's own parcel layer 'MercerParcels_SurfaceOwners'
+# (58,076 parcels, data of 21 August 2026): each parcel's latest sale with its date, price and deed
+# reference ('2016 -7824' year and instrument, '74DR -152' book and page). 11,325 rows dated
+# 2000-01-01 with no price are the county's placeholder and are left out, like rows dated after
+# 2026. The layer's owner is the current one, not the parties to the sale: no parties. Price 1 is a
+# transfer for $1. The parcel id is pa.mercer.parcels Parcel_Id without its spaces.
+api: arcgis
+layer_url: https://services1.arcgis.com/SYHqSXDZS8JuIyMg/arcgis/rest/services/MercerParcels_SurfaceOwners/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, LAST_SALE_DATE, LAST_SALE_PRICE, DEED_REFERENCE]
+where: "PARCEL_ID IS NOT NULL AND LAST_SALE_DATE <> DATE '2000-01-01'"
+date_field: LAST_SALE_DATE
+partition: year
+first_year: 1900
+uid: [PARCEL_ID, LAST_SALE_DATE, DEED_REFERENCE]
+doc_type: DEED
+doc_type_raw: Mercer County PA parcel layer latest sale
+consideration: LAST_SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "42085", strip: " ", evidence: [DEED_REFERENCE]}   # = pa.mercer.parcels Parcel_Id without spaces
+terms:
+  url: https://www.arcgis.com/home/item.html?id=abf3b05919184c4d91266474be024450
+  summary: "Mercer County PA ArcGIS Online item 'MercerParcels_SurfaceOwners', public hosted feature service of the county's organization, free, no login, token or fee; license, access and description fields empty. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

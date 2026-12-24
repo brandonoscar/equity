@@ -1,0 +1,1111 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 241,
+ "pages": 3,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1D919D"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:14 PM"
+     ]
+    }
+   },
+   "desc": "NOTARY OATH",
+   "docid": "DOC641S67165",
+   "number": "N2025000112",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 43FEFA LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER FC56D7",
+      "TESTOWNER 4FDE71"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:46 PM"
+     ]
+    }
+   },
+   "desc": "DEED (GRANT,JOINT TENANCY,QUIT)",
+   "docid": "DOC641S67194",
+   "number": "2025015379",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6203FB"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B8F9CF LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:11 PM"
+     ]
+    }
+   },
+   "desc": "RESCISSN DEED OF RECONVEYANCE",
+   "docid": "DOC641S67184",
+   "number": "2025015369",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E450AA",
+      "TESTOWNER 8AE8F3"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 13A55A",
+      "TESTOWNER A7CC39",
+      "TESTOWNER E18ED4"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:11 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT DEATH OF TRUSTEE",
+   "docid": "DOC641S67182",
+   "number": "2025015367",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 428838"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:09 PM"
+     ]
+    }
+   },
+   "desc": "CERTIFICATE OF OCCUPANCY",
+   "docid": "DOC641S67177",
+   "number": "2025015362",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 4FB38D INC",
+      "TESTOWNER 733790",
+      "TESTOWNER 794F87 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2AFD3A"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:09 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF RENTS",
+   "docid": "DOC643S33842",
+   "number": "2025015361",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 4FB38D INC",
+      "TESTOWNER 733790",
+      "TESTOWNER 794F87 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2AFD3A"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:09 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC641S67176",
+   "number": "2025015361",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 2658BD",
+      "TESTOWNER C2C762",
+      "TESTOWNER 2D7DB2"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:59 PM"
+     ]
+    }
+   },
+   "desc": "CANCEL/RECISSION DEFAULT NOTIC",
+   "docid": "DOC643S33839",
+   "number": "2025015358",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 40A3CC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 02906E"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:41 PM"
+     ]
+    }
+   },
+   "desc": "SATISFACTION OF JUDGMENT",
+   "docid": "DOC643S33835",
+   "number": "2025015357",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED (GRANT,JOINT TENANCY,QUIT)",
+     "number": "2025014551",
+     "recorded": "05/23/2025"
+    },
+    {
+     "book_page": "",
+     "desc": "NOTICE OF SUPPORT JUDGMENT",
+     "number": "2015048861",
+     "recorded": "09/25/2015"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 1DACD1",
+      "TESTOWNER 2D149C",
+      "TESTOWNER B89064"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 823E9B CO",
+      "TESTOWNER 1DACD1",
+      "TESTOWNER 2D149C",
+      "TESTOWNER B89064"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:37 PM"
+     ]
+    }
+   },
+   "desc": "SUBSTITUTION OF TRUSTEE",
+   "docid": "DOC643S33828",
+   "number": "2025015354",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "2025009616",
+     "recorded": "04/08/2025"
+    },
+    {
+     "book_page": "",
+     "desc": "ASSIGNMENT OF RENTS",
+     "number": "2025009616",
+     "recorded": "04/08/2025"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0196D8"
+     ]
+    },
+    "Grantor": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:37 PM"
+     ]
+    }
+   },
+   "desc": "RECONVEYANCES",
+   "docid": "DOC641S67169",
+   "number": "2025015354",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "2025009616",
+     "recorded": "04/08/2025"
+    },
+    {
+     "book_page": "",
+     "desc": "ASSIGNMENT OF RENTS",
+     "number": "2025009616",
+     "recorded": "04/08/2025"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1D919D"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:14 PM"
+     ]
+    }
+   },
+   "desc": "BOND",
+   "docid": "DOC641S67166",
+   "number": "2025015350",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER BEF092",
+      "TESTOWNER 68E701",
+      "TESTOWNER A65C7E LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:12 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF TRUSTEE'S SALE",
+   "docid": "DOC643S33820",
+   "number": "2025015349",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3676E3 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 764E4F"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:01 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE IND SOLAR ENERGY CONTRA",
+   "docid": "DOC641S67162",
+   "number": "2025015346",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 519258"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:27 PM"
+     ]
+    }
+   },
+   "desc": "ACCEPTANCE",
+   "docid": "DOC641S67124",
+   "number": "2025015308",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 519258"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A60D0C"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:27 PM"
+     ]
+    }
+   },
+   "desc": "EASEMENT DEED",
+   "docid": "DOC641S67123",
+   "number": "2025015308",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 13C58F"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6C587D INC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:49 PM"
+     ]
+    }
+   },
+   "desc": "SECURITY AGREEMENT",
+   "docid": "DOC643S33794",
+   "number": "2025015296",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 13C58F"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6C587D INC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:49 PM"
+     ]
+    }
+   },
+   "desc": "FIXTURE FILING",
+   "docid": "DOC641S67117",
+   "number": "2025015296",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D550F4"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 35D0B3",
+      "TESTOWNER AB20F6"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:27 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF DEED OF TRUST",
+   "docid": "DOC643S33783",
+   "number": "2025015293",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "DEED OF TRUST",
+     "number": "2012051315",
+     "recorded": "09/12/2012"
+    },
+    {
+     "book_page": "",
+     "desc": "ASSIGNMENT OF RENTS",
+     "number": "2012051315",
+     "recorded": "09/12/2012"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7BECDB"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 534701 LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:59 AM"
+     ]
+    }
+   },
+   "desc": "MODIFICATION OF DEED OF TRUST",
+   "docid": "DOC643S33777",
+   "number": "2025015288",
+   "related": [
+    {
+     "book_page": "",
+     "desc": "FIXTURE FILING",
+     "number": "2026000206",
+     "recorded": "01/05/2026"
+    },
+    {
+     "book_page": "",
+     "desc": "MODIFICATION OF DEED OF TRUST",
+     "number": "2026000205",
+     "recorded": "01/05/2026"
+    },
+    {
+     "book_page": "",
+     "desc": "MODIFICATION OF DEED OF TRUST",
+     "number": "2024013725",
+     "recorded": "05/22/2024"
+    },
+    {
+     "book_page": "",
+     "desc": "MODIFICATION OF DEED OF TRUST",
+     "number": "2021048508",
+     "recorded": "07/12/2021"
+    }
+   ],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 84FD98",
+      "TESTOWNER 7AF293"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DB3AAE",
+      "TESTOWNER 0230F6 LLP"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:56 AM"
+     ]
+    }
+   },
+   "desc": "TRUSTEES DEEDS",
+   "docid": "DOC641S67104",
+   "number": "2025015287",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D70E45"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1B8AEF LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:51 AM"
+     ]
+    }
+   },
+   "desc": "TERMINATIONS FINANCING STMTS",
+   "docid": "DOC643S33773",
+   "number": "2025015281",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 90C20B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F3A5DE INC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:43 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE NOTICE",
+   "docid": "DOC641S67064",
+   "number": "2025015277",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 7BECDB"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E3888A"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "JUDGEMENTS / ABSTRACTS OF JDGMNT",
+   "docid": "DOC641S67090",
+   "number": "2025015272",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER DE398B",
+      "TESTOWNER 457632",
+      "TESTOWNER C7105D"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 28E6C7",
+      "TESTOWNER 7F2E48"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT TERM. JOINT TENANCY",
+   "docid": "DOC641S67084",
+   "number": "2025015266",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 868D11",
+      "TESTOWNER A18D7C",
+      "TESTOWNER 0D5B2E"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0CEFD1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "ORDERS (MISC. ORDERS)",
+   "docid": "DOC641S67082",
+   "number": "2025015264",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 5,
+     "values": [
+      "TESTOWNER FD97D4",
+      "TESTOWNER 68C5A0",
+      "TESTOWNER FBD5E2",
+      "TESTOWNER 627CA4",
+      "TESTOWNER AD7BB2"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVITS",
+   "docid": "DOC641S67081",
+   "number": "2025015263",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3ABCB0"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A6217F"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "RELEASES-GOVT",
+   "docid": "DOC641S67077",
+   "number": "2025015259",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 3E4C77",
+      "TESTOWNER ADA682"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:36 AM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF COMPLETION",
+   "docid": "DOC641S67076",
+   "number": "2025015258",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2ED768 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 4173AD LLC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:12 AM"
+     ]
+    }
+   },
+   "desc": "NOTICE INTENDED SALE BULK TRFR",
+   "docid": "DOC641S67055",
+   "number": "2025015247",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D550F4"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 514632",
+      "TESTOWNER 20D89F"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:33 AM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE",
+   "docid": "DOC643S33734",
+   "number": "2025015213",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 6,
+     "values": [
+      "TESTOWNER 3C0428",
+      "TESTOWNER F64A8F",
+      "TESTOWNER 1AE153",
+      "TESTOWNER 2B86AD",
+      "TESTOWNER 5B123C"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:17 AM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF DEFAULT",
+   "docid": "DOC641S66970",
+   "number": "2025015199",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER E609D4",
+      "TESTOWNER 38A261",
+      "TESTOWNER D64E64"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:16 AM"
+     ]
+    }
+   },
+   "desc": "REQUEST FOR NOTICE OF DEFAULT",
+   "docid": "DOC641S66987",
+   "number": "2025015198",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FFB7D1"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FA4FB5"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:02 AM"
+     ]
+    }
+   },
+   "desc": "NOTICE OF SUPPORT JUDGMENT",
+   "docid": "DOC643S33689",
+   "number": "2025015191",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 661DD0 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 1717BF"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:24 PM"
+     ]
+    }
+   },
+   "desc": "FBN STATEMENT",
+   "docid": "DOC643S33692",
+   "number": "20251175",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 66DDA9"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 72EA2C"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:57 AM"
+     ]
+    }
+   },
+   "desc": "FBN ABANDONMENT",
+   "docid": "DOC643S33749",
+   "number": "20251167",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH262S5",
+ "total": 241
+}

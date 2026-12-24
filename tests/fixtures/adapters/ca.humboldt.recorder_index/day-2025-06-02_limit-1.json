@@ -1,0 +1,699 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 77,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "DEED"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 5C77E8",
+      "TESTOWNER FAFDFC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER DEB345"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC615S175",
+   "number": "2025-007038",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "LDA BOND"
+     ]
+    },
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 79F564",
+      "TESTOWNER DC1EF1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "LDA BOND",
+   "docid": "DOC615S172",
+   "number": "2025-007035",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "NOTARY BOND"
+     ]
+    },
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3AF7B9"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "NOTARY BOND",
+   "docid": "DOC615S169",
+   "number": "2025-007034",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "NT DFLT"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 90A6BC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E95E41"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "NT DFLT",
+   "docid": "DOC615S164",
+   "number": "2025-007033",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "SUBST TR"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 90A6BC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E95E41",
+      "TESTOWNER 8192D1"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "SUBST TR",
+   "docid": "DOC615S163",
+   "number": "2025-007032",
+   "related": [],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "ASGT RENTS"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 9D7F10 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 623376",
+      "TESTOWNER B1DBB0"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "ASGT RENTS",
+   "docid": "DOC615S166",
+   "number": "2025-007031",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "TRUST DEED"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER 9D7F10 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 623376",
+      "TESTOWNER B1DBB0"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "TRUST DEED",
+   "docid": "DOC615S162",
+   "number": "2025-007031",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "NT ASSESSMENT"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CD2A34"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E3C50E"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "NT ASSESSMENT",
+   "docid": "DOC615S157",
+   "number": "2025-007026",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "NT TRS SALE"
+     ]
+    },
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 7F2B9D LLC",
+      "TESTOWNER CF7C96 INC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "NT TRS SALE",
+   "docid": "DOC615S152",
+   "number": "2025-007025",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "REVOKE TRANSFER ON DEATH DEED"
+     ]
+    },
+    "Grantee": {
+     "count": 0,
+     "values": []
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8CA0E7"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "REVOKE TRANSFER ON DEATH DEED",
+   "docid": "DOC615S147",
+   "number": "2025-007019",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "RECON"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E3213B"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C716CE CO"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "RECON",
+   "docid": "DOC615S145",
+   "number": "2025-007017",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "ABST JDG"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 026EB0 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 3CC9A9",
+      "TESTOWNER 416315",
+      "TESTOWNER 24BDD4",
+      "TESTOWNER E7FBBC"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "ABST JDG",
+   "docid": "DOC615S140",
+   "number": "2025-007016",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "EASEMENT DEED"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 02838C INC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 011E4F",
+      "TESTOWNER 10D5B5"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "EASEMENT DEED",
+   "docid": "DOC615S139",
+   "number": "2025-007015",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "TAX LIEN STATE"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A2DB44"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER ED72A4"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "TAX LIEN STATE",
+   "docid": "DOC615S136",
+   "number": "2025-007013",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "RELEASE LIEN (STATE)"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6201EC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER A2DB44"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "RELEASE LIEN (STATE)",
+   "docid": "DOC615S127",
+   "number": "2025-007005",
+   "related": [],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "ASGT T DEED"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 62C1B1"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 794F87 INC",
+      "TESTOWNER A6EE0E INC",
+      "TESTOWNER E46272",
+      "TESTOWNER D6F865"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "ASGT T DEED",
+   "docid": "DOC615S122",
+   "number": "2025-007004",
+   "related": [],
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "ABST SUPP JDG"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F0B513"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 53FB5C"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "ABST SUPP JDG",
+   "docid": "DOC615S25",
+   "number": "2025-006999",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "REQ NT DFLT"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 56CB17"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER F6336D",
+      "TESTOWNER 30C2B0"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "REQ NT DFLT",
+   "docid": "DOC615S36",
+   "number": "2025-006993",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "NT INSTALL"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F0B513"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 09137C"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "NT INSTALL",
+   "docid": "DOC615S24",
+   "number": "2025-006981",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Description": {
+     "count": 1,
+     "values": [
+      "CLERK FISH AND WILDLIFE FILING"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER F29DFE",
+      "TESTOWNER 03A9C9"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 3657C4"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    }
+   },
+   "desc": "CLERK FISH AND WILDLIFE FILING",
+   "docid": "DOC615S176",
+   "number": "12-2025-077",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH201S8",
+ "total": 77
+}

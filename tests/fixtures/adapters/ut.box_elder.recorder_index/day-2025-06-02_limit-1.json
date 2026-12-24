@@ -1,0 +1,356 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AED2E2 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER CF4052",
+    "TESTOWNER 828423"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487694",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER DD859B",
+    "TESTOWNER 0EE6C1"
+   ],
+   "grantors": [
+    "TESTOWNER A253D6 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487695",
+   "page": null,
+   "refs": [
+    "00487152"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TERMINATION UCC",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FEFDD7"
+   ],
+   "grantors": [
+    "TESTOWNER 0FA476"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487697",
+   "page": null,
+   "refs": [
+    "00452948"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUB OF TRUSTEE & RECONV",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FF4E48"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 9AA19B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487698",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C83280",
+    "TESTOWNER BBABBC"
+   ],
+   "grantors": [
+    "TESTOWNER 1F5808",
+    "TESTOWNER C7D68A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487699",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 713B83"
+   ],
+   "grantors": [
+    "TESTOWNER 15DF00"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487706",
+   "page": null,
+   "refs": [
+    "00411040"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7A6F5A LLC",
+    "TESTOWNER DE4FFD"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487707",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 89A38C"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487714",
+   "page": null,
+   "refs": [
+    "00360208"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER ADE173",
+    "TESTOWNER C46ADA"
+   ],
+   "grantors": [
+    "TESTOWNER 89A38C"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487715",
+   "page": null,
+   "refs": [
+    "00360208"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 7B9812",
+    "TESTOWNER 3DF9AE",
+    "TESTOWNER 9FEB4A",
+    "TESTOWNER 2C3E75"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487716",
+   "page": null,
+   "refs": [
+    "00368290"
+   ]
+  },
+  {
+   "book": null,
+   "code": "PERSONAL REP DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D64BF5"
+   ],
+   "grantors": [
+    "TESTOWNER 7B9812",
+    "TESTOWNER 8FABA2",
+    "TESTOWNER 53BBDA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487717",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7B9812"
+   ],
+   "grantors": [
+    "TESTOWNER D64BF5"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487718",
+   "page": null,
+   "refs": [
+    "00079298"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBDIVISION PLAT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CA13B5"
+   ],
+   "grantors": [
+    "TESTOWNER AB50C8",
+    "TESTOWNER 5F4D90"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487729",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0B390B"
+   ],
+   "grantors": [
+    "TESTOWNER AB50C8",
+    "TESTOWNER 5F4D90"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487730",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SPEC WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 93AA19",
+    "TESTOWNER 61DE57"
+   ],
+   "grantors": [
+    "TESTOWNER AE7040",
+    "TESTOWNER 2DD486"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "487731",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 0C38C1"
+   ],
+   "grantors": [
+    "TESTOWNER F88FF3 LLC"
+   ],
+   "legal": [],
+   "number": "487734",
+   "page": null,
+   "refs": [
+    "00485612"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ABSTRACT OF JUDGEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 567DAB"
+   ],
+   "grantors": [
+    "TESTOWNER 85D819 INC"
+   ],
+   "legal": [],
+   "number": "487741",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2557DB"
+   ],
+   "grantors": [
+    "TESTOWNER A6921A"
+   ],
+   "legal": [],
+   "number": "487742",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "JUDGEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 02F51B"
+   ],
+   "grantors": [
+    "TESTOWNER FCAB9F LLC"
+   ],
+   "legal": [],
+   "number": "487751",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 59,
+ "total": 59,
+ "unit": "documents"
+}

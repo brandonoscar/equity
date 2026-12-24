@@ -10,6 +10,7 @@ import yaml
 
 from equity.adapters import compiled_idx as ci
 from equity.adapters import compiled_idx_scaffold as sc
+from equity.adapters.recorder_platform import ALWAYS_EXCLUDED
 from equity.adapters.tyler_scaffold import Lexicon, Spec
 
 LEX = Lexicon({}, {}, frozenset())
@@ -74,7 +75,7 @@ def test_vital_family_and_support_records_are_excluded(name: str) -> None:
     assert sc.map_type(name, "WV", LEX).spec is None
     # Whatever the config says, the adapter drops the obvious ones too.
     if not any(w in name for w in ("GUARDIAN", "MINISTER", "CONFIDENTIAL", "NAME CHANGE")):
-        assert ci.ALWAYS_EXCLUDED.search(name), name
+        assert ALWAYS_EXCLUDED.search(name), name
 
 
 def test_fee_suffixes() -> None:

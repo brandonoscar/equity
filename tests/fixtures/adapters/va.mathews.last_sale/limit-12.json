@@ -1,0 +1,78 @@
+{
+ "layer": "https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer/6",
+ "rows": [
+  {
+   "MapID": "10-10-A",
+   "OBJECTID": 3,
+   "Sale1Amt": "240000",
+   "Sale1D": "01/14/2025"
+  },
+  {
+   "MapID": "10-10-B",
+   "OBJECTID": 4,
+   "Sale1Amt": "434595",
+   "Sale1D": "10/12/2021"
+  },
+  {
+   "MapID": "10-10-C",
+   "OBJECTID": 5,
+   "Sale1Amt": "405",
+   "Sale1D": "10/12/2021"
+  },
+  {
+   "MapID": "10-11-4",
+   "OBJECTID": 6,
+   "Sale1Amt": "0",
+   "Sale1D": "12/02/2024"
+  },
+  {
+   "MapID": "10-11-7",
+   "OBJECTID": 7,
+   "Sale1Amt": "0",
+   "Sale1D": "12/02/2024"
+  },
+  {
+   "MapID": "10-12-B",
+   "OBJECTID": 8,
+   "Sale1Amt": "0",
+   "Sale1D": "05/02/2006"
+  },
+  {
+   "MapID": "10-13-A",
+   "OBJECTID": 9,
+   "Sale1Amt": "239000",
+   "Sale1D": "10/18/2021"
+  },
+  {
+   "MapID": "10-13-C",
+   "OBJECTID": 10,
+   "Sale1Amt": "152000",
+   "Sale1D": "10/26/2000"
+  },
+  {
+   "MapID": "10-13-D",
+   "OBJECTID": 11,
+   "Sale1Amt": "0",
+   "Sale1D": "04/16/2009"
+  },
+  {
+   "MapID": "10-14-A",
+   "OBJECTID": 12,
+   "Sale1Amt": "0",
+   "Sale1D": "01/29/2018"
+  },
+  {
+   "MapID": "10-14-A",
+   "OBJECTID": 13,
+   "Sale1Amt": "0",
+   "Sale1D": "01/29/2018"
+  },
+  {
+   "MapID": "10-15-1",
+   "OBJECTID": 15,
+   "Sale1Amt": "0",
+   "Sale1D": "09/15/2025"
+  }
+ ],
+ "where": "(Sale1D LIKE '%/%/%' AND Sale1D <> '01/01/1900')"
+}

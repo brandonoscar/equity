@@ -7,6 +7,7 @@ registered there.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 import duckdb
@@ -34,6 +35,16 @@ def _count(con: duckdb.DuckDBPyConnection, sql: str) -> int:
 def _tables_present(con: duckdb.DuckDBPyConnection) -> set[str]:
     rows = con.execute("SELECT table_name FROM information_schema.tables").fetchall()
     return {str(r[0]) for r in rows}
+
+
+def filled_tables(con: duckdb.DuckDBPyConnection, tables: Iterable[str]) -> set[str]:
+    """Those of `tables` with at least one row. Every gate counts rows of the table it names,
+    so an empty table passes them all: skipping it changes no result, and a partition fills
+    about 6 of the 80-odd tables (the skipped queries were most of a build's CPU time)."""
+    return {
+        t for t in tables
+        if con.execute(f"SELECT 1 FROM {t} LIMIT 1").fetchone() is not None  # noqa: S608
+    }  # fmt: skip
 
 
 def provenance_violations(
@@ -96,8 +107,12 @@ def provenance_violations(
 
 def invariant_violations(con: duckdb.DuckDBPyConnection, doc_types: DocTypes) -> list[Violation]:
     out: list[Violation] = []
+    # entity and entity_link are checked below and are not fact tables.
+    filled = filled_tables(con, sorted({*FACT_TABLES, "entity", "entity_link"}))
 
     def check(name: str, table: str, sql: str, detail: str) -> None:
+        if table not in filled:
+            return
         n = _count(con, sql)
         if n:
             out.append(Violation(name, table, n, detail))
@@ -184,6 +199,7 @@ def invariant_violations(con: duckdb.DuckDBPyConnection, doc_types: DocTypes) ->
         ("judgment_event", "judgment_uid", "judgment", "judgment_uid"),
         ("business_role", "party_id", "party", "party_id"),
         ("parcel_assessment", "parcel_uid", "parcel", "parcel_uid"),
+        ("parcel_lender_listing", "parcel_uid", "parcel", "parcel_uid"),
         ("tax_bill", "parcel_uid", "parcel", "parcel_uid"),
         ("tax_sale_event", "parcel_uid", "parcel", "parcel_uid"),
     ]

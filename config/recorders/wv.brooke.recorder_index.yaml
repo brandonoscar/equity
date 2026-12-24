@@ -116,9 +116,9 @@ codes:
   "DEED OF TRUST EXPIRATION": {name: "DEED OF TRUST EXPIRATION", doc_type: OTHER, grantors: other, grantees: other}
   "DEED OF TRUST MODIFICATION": {name: "DEED OF TRUST MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "DEED OF TRUST ORDER": {name: "DEED OF TRUST ORDER", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED OF TRUST WITH ASSIGNMENT": {name: "DEED OF TRUST WITH ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "DEED ON DEATH": {name: "DEED ON DEATH", doc_type: OTHER, grantors: other, grantees: other}
-  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED OF TRUST WITH ASSIGNMENT": {name: "DEED OF TRUST WITH ASSIGNMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DEED ON DEATH": {name: "DEED ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "DEMOLITION LIEN": {name: "DEMOLITION LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "DISCHARGE": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
   "DISCLAIMER": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "Delinquent List": {name: "Delinquent List", doc_type: OTHER, grantors: other, grantees: other}

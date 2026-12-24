@@ -38,7 +38,7 @@ terms:
   cost_model: free
   owner_decision: "2026-12-11: owner allowed search-form postbacks (no login, no CAPTCHA); 2026-12-15: a bare copyright footer is not a bar"
 codes:
-  "A-CL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "A-CL": {name: "AMENDED CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "A/CONT": {name: "ACQUISITION CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "A/LEAS": {name: "ASSIGN/ASSUMP OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "A/LIEN": {name: "AGREEMENT WITH LIENHOLDER", doc_type: OTHER, grantors: other, grantees: other}
@@ -90,7 +90,7 @@ codes:
   "CD": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CDOD": {name: "CORRECTED DEED OF DIST", doc_type: OTHER, grantors: other, grantees: other}
   "CDOR": {name: "CORRECTIVE DEED OF RECONVEYANC", doc_type: OTHER, grantors: other, grantees: other}
-  "CDOT": {name: "CORRECTED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTED DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CERTF": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CERTIF": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "CJTD": {name: "CORPORATION JOINT TENANCY WD", doc_type: OTHER, grantors: other, grantees: other}
@@ -140,7 +140,7 @@ codes:
   "L/T/F": {name: "LICENSE TO FARM", doc_type: OTHER, grantors: other, grantees: other}
   "LEAS": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "LIC/AG": {name: "LICENSE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIENS", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIENS", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS/P": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LLCWD": {name: "LIMITED LIABILITY COMPANY WD", doc_type: OTHER, grantors: other, grantees: other}
   "M-DOT": {name: "MODIFICATION OF DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
@@ -156,7 +156,7 @@ codes:
   "MOT": {name: "MOTION", doc_type: OTHER, grantors: other, grantees: other}
   "MTA": {name: "MEMORANDUM OF TOWER ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
   "MTGADM": {name: "MORTGAGE ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
-  "MUN/D": {name: "MUNICIPAL DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MUN/D": {name: "MUNICIPAL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "MUN/L": {name: "MUNICIPAL LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "N/ENC": {name: "NOTICE OF ENCUMBRANCE", doc_type: OTHER, grantors: other, grantees: other}
   "NCN": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
@@ -191,8 +191,8 @@ codes:
   "PRCLMG": {name: "PARTIAL CLAIM MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
   "PRD": {name: "PERS REP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "PRECON": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
-  "PSREL": {name: "PARTIAL STATE TAX RELEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "PSTREL": {name: "PARTIAL STATE TAX RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PSREL": {name: "PARTIAL STATE TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
+  "PSTREL": {name: "PARTIAL STATE TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "PTALA": {name: "PARTIAL TERM & ASSI LEASE AGMT", doc_type: OTHER, grantors: other, grantees: other}
   "PTN/WD": {name: "PARTNERSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "PTNQCD": {name: "PARTNERSHIP QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -230,9 +230,9 @@ codes:
   "ROW": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "RPC&IA": {name: "REAL PRO CER & INDEMNITY AGMT", doc_type: OTHER, grantors: other, grantees: other}
   "RSEV": {name: "RELEASE SEVERANCE AGR", doc_type: OTHER, grantors: other, grantees: other}
-  "RTODD": {name: "REVOCABLE TRANSFER DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "RTODD": {name: "REVOCABLE TRANSFER DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -245,7 +245,7 @@ codes:
   "SPO": {name: "SALES PROPOSAL OUTLINE", doc_type: OTHER, grantors: other, grantees: other}
   "SPWD": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
-  "STL-C": {name: "STATE TAX LIEN CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STL-C": {name: "STATE TAX LIEN CONTINUATION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STREC": {name: "SUB OF TRUSTEE/RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "STT": {name: "STATE TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "SUR": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}

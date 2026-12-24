@@ -109,9 +109,9 @@ codes:
   "ASMTDT": {name: "ASSIGNMENT OF DT/ASMT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "ASMTEA": {name: "ASSIGNMENT EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ASMTLE": {name: "ASSIGNMENT/ASMT LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ASMTLR": {name: "ASSIGNMENT / LEASES & RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASMTLR": {name: "ASSIGNMENT / LEASES & RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASMTLS": {name: "ASSIGNMENT LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ASMTRE": {name: "ASSIGNMENT / RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASMTRE": {name: "ASSIGNMENT / RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASMTRR": {name: "ASMT OF RENTS-RE RECORD", doc_type: OTHER, grantors: other, grantees: other}
   "ASMTST": {name: "ASSMT/SUB TR/RECON", doc_type: OTHER, grantors: other, grantees: other}
   "ASRPOA": {name: "ASMT RERECORD/AFDT/POA", doc_type: OTHER, grantors: other, grantees: other}
@@ -133,7 +133,7 @@ codes:
   "CAOBI": {name: "COLL ASSGN BENEFICIAL INT", doc_type: OTHER, grantors: other, grantees: other}
   "CC": {name: "CERTIFIED COPY", doc_type: OTHER, grantors: other, grantees: other}
   "CCNOFE": {name: "CERTIFIED COPY-NO FEE", doc_type: OTHER, grantors: other, grantees: other}
-  "CD": {name: "COURT DECREE", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {name: "COURT DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "CEDIST": {name: "CERT OF DISCHARGE OF FED TAX L", doc_type: OTHER, grantors: other, grantees: other}
   "CEMDEE": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CERCCP": {name: "CERTIFICATE COUNTY COURT PRO", doc_type: OTHER, grantors: other, grantees: other}
@@ -184,7 +184,7 @@ codes:
   "CORNTC": {name: "CORRECTIVE NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "CORQCD": {name: "CORP QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORRAS": {name: "CORRECTIVE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CORRTD": {name: "CORRECTIVE TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CORTD": {name: "CORRECTIVE TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORTOD": {name: "CORRECTIVE TRANSFER DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "CORWD": {name: "CORP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -210,7 +210,7 @@ codes:
   "DEECOR": {name: "DEED-CORRECTIVE", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDGU": {name: "GUARDIANS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DEEDNF": {name: "DEED NO FEE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEEDNF": {name: "DEED NO FEE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDRS": {name: "DEED RESTRICTION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DEMIJP": {name: "DEMAND - INSTITUTE JUD. PROC.", doc_type: OTHER, grantors: other, grantees: other}
   "DESAUT": {name: "DESIGNATION OF AUTHORITY", doc_type: OTHER, grantors: other, grantees: other}
@@ -264,11 +264,11 @@ codes:
   "FE": {name: "FED ESTATE TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
   "FEDREL": {name: "FED ESTATE TAX LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
   "FEDTAX": {name: "FEDERAL TAX LIEN-NOTICE", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
-  "FEDTXA": {name: "FEDERAL TAX LIEN AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDTXA": {name: "FEDERAL TAX LIEN AMENDMENT", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other}
   "FEDWD": {name: "FED TAX LIEN-WITHDRAWAL", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
   "FEDWIT": {name: "FEDERAL TAX LIEN WITHDRAWAL", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
   "FIDAST": {name: "FIDUCIARY ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "FIDEED": {name: "FIDUCIARY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "FIDEED": {name: "FIDUCIARY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "FIELDN": {name: "FIELD NOTE/SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "FINDEC": {name: "FINAL DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "FINREP": {name: "FINAL REPORT", doc_type: OTHER, grantors: other, grantees: other}
@@ -305,7 +305,7 @@ codes:
   "JUDGMT": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "LANCON": {name: "LANDLORDS CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "LANEC": {name: "LANDLRDS ESTOPPEL CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
-  "LCON": {name: "LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "LCON": {name: "LAND CONTRACT", doc_type: LAND_CONTRACT, grantors: other, grantees: other}
   "LEAAGR": {name: "LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
   "LEACAN": {name: "LEASE - CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
   "LEAPA": {name: "LEASE PURCHASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -315,10 +315,10 @@ codes:
   "LETRPR": {name: "LETTERS OF PR", doc_type: OTHER, grantors: other, grantees: other}
   "LICAGR": {name: "LICENSE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LICENS": {name: "LICENSE", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIENAF": {name: "LIEN/AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "LIENG": {name: "LIEN GUARANTY", doc_type: OTHER, grantors: other, grantees: other}
-  "LIENRE": {name: "LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "LIENRE": {name: "LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
   "LIMWD": {name: "LIMITED WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LISPEN": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "LOROFA": {name: "LIMITATION OF RIGHT OF FUT ADV", doc_type: OTHER, grantors: other, grantees: other}
@@ -371,7 +371,7 @@ codes:
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTINT": {name: "NOTICE OF INTENTION", doc_type: OTHER, grantors: other, grantees: other}
   "NOTLEA": {name: "NOTICE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTLIE": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTLIE": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NOTLL": {name: "NOTICE OF LIEN LIABILITY", doc_type: OTHER, grantors: other, grantees: other}
   "NOTLP": {name: "NOTICE LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "NOTMTG": {name: "NOTICE/MORTGAGEE", doc_type: OTHER, grantors: other, grantees: other}
@@ -501,7 +501,7 @@ codes:
   "RORRE": {name: "RIGHT OF REFUSAL-RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "ROWGR": {name: "RIGHT OF WAY GRANT", doc_type: OTHER, grantors: other, grantees: other}
   "RRCASS": {name: "RIGHT OF REFUSAL-CASS CO", doc_type: OTHER, grantors: other, grantees: other}
-  "SATIS": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATIS": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SECADD": {name: "SECOND ADDENDUM/AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SECAGM": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SECATC": {name: "SECOND AMENDMENT TO COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
@@ -519,8 +519,8 @@ codes:
   "SOTPOA": {name: "SUBSTITUTION OF TRUSTEE/POA", doc_type: OTHER, grantors: other, grantees: other}
   "SPADDE": {name: "SPECIAL ADMINISTRATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SPAJTD": {name: "SPECIAL ADMINISTRATORS JT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "STCONT": {name: "STATE TAX LIEN-CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
-  "STCORR": {name: "STATE TAX LIEN-CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "STCONT": {name: "STATE TAX LIEN-CONTINUATION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
+  "STCORR": {name: "STATE TAX LIEN-CORRECTION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STL": {name: "STATE TAX LIEN-NOTICE", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "STMTAY": {name: "STATEMENT OF AUTHORITY", doc_type: OTHER, grantors: other, grantees: other}
   "STPREL": {name: "STATE TAX LIEN PT RELEASE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}

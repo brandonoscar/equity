@@ -1,0 +1,163 @@
+# County recorder and court-docket backfills the GitHub loader builds (.github/workflows/lake.yml,
+# equity.lake.recorder_groups), so they go on with no session open. Owner decision 2026-12-22.
+#
+# - A source listed here must not also be built in a session: two builds would double the load on
+#   the county's site and overwrite each other's progress. Stop and push the session's build first.
+# - Tyler Self-Service counties stay out: at most 2 run at once (owner ruling 2026-12-17), and
+#   sessions rotate through them.
+# - A county that answers with a CAPTCHA, a challenge, a login or HTTP 401/403 gets a
+#   _stopped.json and is not tried again. To try it again after the owner says so, delete that file
+#   in the lake folder and push the source (equity.lake_sync push --only <source>).
+
+jobs: 4          # GitHub jobs the sites are spread over; each site stays in one job
+parallel: 25     # builds at once in a job, at most one per site
+push_every_s: 1800
+
+sources:
+  - co.eagle.recorder_index
+  - co.grand.recorder_index
+  - fl.brevard.recorder_index
+  - fl.highlands.recorder_index
+  - fl.osceola.recorder_index
+  - id.washington.recorder_index
+  - ms.copiah.recorder_index
+  - ms.lowndes.recorder_index
+  - mt.lincoln.recorder_index
+  - nc.avery.recorder_index
+  - nc.columbus.recorder_index
+  - nc.mcdowell.recorder_index
+  - nc.robeson.recorder_index
+  - nc.transylvania.recorder_index
+  - nc.yancey.recorder_index
+  - ne.adams.recorder_index
+  - ne.antelope.recorder_index
+  - ne.banner.recorder_index
+  - ne.boone.recorder_index
+  - ne.box_butte.recorder_index
+  - ne.boyd.recorder_index
+  - ne.brown.recorder_index
+  - ne.burt.recorder_index
+  - ne.butler.recorder_index
+  - ne.cass.recorder_index
+  - ne.cedar.recorder_index
+  - ne.chase.recorder_index
+  - ne.clay.recorder_index
+  - ne.colfax.recorder_index
+  - ne.cuming.recorder_index
+  - ne.dakota.recorder_index
+  - ne.dawes.recorder_index
+  - ne.dawson.recorder_index
+  - ne.fillmore.recorder_index
+  - ne.frontier.recorder_index
+  - ne.furnas.recorder_index
+  - ne.gage.recorder_index
+  - ne.garden.recorder_index
+  - ne.garfield.recorder_index
+  - ne.gosper.recorder_index
+  - ne.greeley.recorder_index
+  - ne.hall.recorder_index
+  - ne.hamilton.recorder_index
+  - ne.harlan.recorder_index
+  - ne.hitchcock.recorder_index
+  - ne.howard.recorder_index
+  - ne.jefferson.recorder_index
+  - ne.johnson.recorder_index
+  - ne.kearney.recorder_index
+  - ne.keith.recorder_index
+  - ne.knox.recorder_index
+  - ne.madison.recorder_index
+  - ne.merrick.recorder_index
+  - ne.nance.recorder_index
+  - ne.nemaha.recorder_index
+  - ne.nuckolls.recorder_index
+  - ne.pawnee.recorder_index
+  - ne.perkins.recorder_index
+  - ne.phelps.recorder_index
+  - ne.pierce.recorder_index
+  - ne.platte.recorder_index
+  - ne.red_willow.recorder_index
+  - ne.rock.recorder_index
+  - ne.saline.recorder_index
+  - ne.saunders.recorder_index
+  - ne.scotts_bluff.recorder_index
+  - ne.seward.recorder_index
+  - ne.sioux.recorder_index
+  - ne.stanton.recorder_index
+  - ne.thayer.recorder_index
+  - ne.thurston.recorder_index
+  - ne.valley.recorder_index
+  - ne.washington.recorder_index
+  - ne.wayne.recorder_index
+  - ne.webster.recorder_index
+  - ne.york.recorder_index
+  - nh.merrimack.recorder_index
+  - nv.churchill.recorder_index
+  - nv.elko.recorder_index
+  - nv.esmeralda.recorder_index
+  - oh.crawford.recorder_index
+  - oh.meigs.recorder_index
+  - oh.noble.recorder_index
+  - or.benton.recorder_index
+  - or.harney.recorder_index
+  - or.klamath.recorder_index
+  - or.lincoln.recorder_index
+  - or.malheur.recorder_index
+  - or.polk.recorder_index
+  - or.tillamook.recorder_index
+  - or.umatilla.recorder_index
+  - or.wasco.recorder_index
+  - or.wheeler.recorder_index
+  - or.yamhill.recorder_index
+  - pa.butler.civil_judgments
+  - pa.dauphin.civil_judgments
+  - pa.dauphin.recorder_index
+  - pa.lancaster.civil_judgments
+  - pa.york.civil_judgments
+  - sc.pickens.recorder_index
+  - tn.shelby.recorder_index
+  - tx.camp.recorder_index
+  - tx.comanche.recorder_index
+  - tx.coryell.recorder_index
+  - tx.falls.recorder_index
+  - tx.hardeman.recorder_index
+  - tx.lampasas.recorder_index
+  - tx.llano.recorder_index
+  - tx.mitchell.recorder_index
+  - tx.washington.recorder_index
+  - wa.chelan.recorder_index
+  - wa.douglas.recorder_index
+  - wa.pend_oreille.recorder_index
+  - wv.boone.recorder_index
+  - wv.brooke.recorder_index
+  - wv.cabell.recorder_index
+  - wv.doddridge.recorder_index
+  - wv.fayette.recorder_index
+  - wv.gilmer.recorder_index
+  - wv.grant.recorder_index
+  - wv.greenbrier.recorder_index
+  - wv.hancock.recorder_index
+  - wv.jefferson.recorder_index
+  - wv.lewis.recorder_index
+  - wv.lincoln.recorder_index
+  - wv.logan.recorder_index
+  - wv.marion.recorder_index
+  - wv.marshall.recorder_index
+  - wv.mason.recorder_index
+  - wv.mineral.recorder_index
+  - wv.mingo.recorder_index
+  - wv.nicholas.recorder_index
+  - wv.ohio.recorder_index
+  - wv.pendleton.recorder_index
+  - wv.pleasants.recorder_index
+  - wv.pocahontas.recorder_index
+  - wv.preston.recorder_index
+  - wv.randolph.recorder_index
+  - wv.ritchie.recorder_index
+  - wv.roane.recorder_index
+  - wv.summers.recorder_index
+  - wv.taylor.recorder_index
+  - wv.tucker.recorder_index
+  - wv.tyler.recorder_index
+  - wv.wayne.recorder_index
+  - wv.wirt.recorder_index
+  - wv.wood.recorder_index

@@ -62,6 +62,9 @@ sources:
   us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
+  wa.courts.superior_judgments: court_judgment     # WA statewide superior court Judgment Search
+  ut.courts.weekly_judgments: court_judgment       # UT district court weekly Judgments Report
+  tx.williamson.jp_civil_judgments: court_judgment # Williamson County TX justice courts
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
   tx.tceq.civil_judgments: court_judgment
   fl.hillsborough.civil.cases: court_judgment
@@ -136,6 +139,39 @@ sources:
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  wa.wahkiakum.recorder_index: recorded_judgment_or_lien   # the county's document table (ArcGIS)
+  ca.san_luis_obispo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ok.cleveland.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ok.oklahoma.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  nm.rio_arriba.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.potter.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  id.bonneville.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  nv.nye.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.lavaca.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.humboldt.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.inyo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.calaveras.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service (county host)
+  al.shelby.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  az.gila.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.del_norte.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.lake.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.san_benito.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.trinity.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.costilla.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.ouray.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.rio_grande.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  co.san_miguel.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  fl.okaloosa.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ia.cerro_gordo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ia.hamilton.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ks.reno.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mn.mille_lacs.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mt.gallatin.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  mt.lake.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.beaver.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.cambria.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.lackawanna.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  pa.lancaster.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ne.adams.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.antelope.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.banner.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
@@ -264,20 +300,24 @@ sources:
   or.wheeler.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.yamhill.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   wa.whatcom.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.clatsop.recorder_index: recorded_judgment_or_lien   # Clatsop County Records (GraphQL)
+  mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula County Land Research (JSON)
+  sc.greenwood.recorder_index: recorded_judgment_or_lien   # Greenwood County Document Search (JSON)
+  nc.surry.recorder_index: recorded_judgment_or_lien       # Surry County public records search (XML)
   ok.canadian.recorder_index: recorded_judgment_or_lien   # cogov.net (Dimensional Concepts)
   tx.fayette.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
   tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
-  mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
-  nc.surry.recorder_index: recorded_judgment_or_lien   # Courthouse Computer Systems ASP index
   nj.burlington.recorder_index: recorded_judgment_or_lien   # Burlington NJ County Clerk PRESS
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
   fl.wakulla.recorder_index: recorded_judgment_or_lien
   fl.okeechobee.recorder_index: recorded_judgment_or_lien
+  fl.walton.recorder_index: recorded_judgment_or_lien   # LandmarkWeb
+  fl.gadsden.recorder_index: recorded_judgment_or_lien   # CDS Public Inquiry
   nh.merrimack.recorder_index: recorded_judgment_or_lien
   nv.churchill.recorder_index: recorded_judgment_or_lien
   nv.elko.recorder_index: recorded_judgment_or_lien
@@ -297,8 +337,6 @@ sources:
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
-  or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
-  sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
   wa.adams.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
   wa.klickitat.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
@@ -350,6 +388,8 @@ sources:
   pa.dli.uc_liens: tax_lien
   ne.dor.delinquent_taxpayers: tax_lien
   sd.dor.top_delinquent_business: tax_lien       # report states a lien was filed on each
+  co.dor.delinquent_taxpayers: tax_delinquency   # over $20,000 unpaid six months; no lien stated
+  or.dor.delinquent_taxpayers: tax_lien          # each debtor shown with its lien numbers
   ca.ftb.top500_personal: tax_lien
   ca.ftb.top500_corporate: tax_lien
   ca.cdtfa.top500: tax_delinquency
@@ -358,11 +398,14 @@ sources:
   de.revenue.top_delinquent_business: tax_delinquency
   de.revenue.top_delinquent_personal: tax_delinquency
   wi.milwaukee.delinquent_taxes: tax_delinquency
+  wi.kenosha.delinquent_taxes: tax_delinquency
   oh.hamilton.delinquent_taxes: tax_delinquency
   dc.otr.delinquent_taxes: tax_delinquency
   az.maricopa.unsold_tax_liens: tax_lien
   tx.harris.delinquent_taxes: tax_delinquency
   oh.mahoning.delinquent_taxes: tax_delinquency
+  ut.morgan.delinquent_taxes: tax_delinquency
+  va.newport_news.delinquent_taxes: tax_delinquency
   va.virginia_beach.delinquent_taxes: tax_delinquency
   ms.harrison.tax_sale_parcels: tax_delinquency
   az.cochise.tax_liens: tax_lien                 # certificate of purchase sold
@@ -377,6 +420,7 @@ sources:
   az.tucson.code_liens: code_enforcement_lien
   ky.louisville.code_liens: code_enforcement_lien
   fl.lee.nuisance_liens: code_enforcement_lien
+  fl.cape_coral.code_enforcement_balances: code_enforcement_charge
   fl.miami_dade.code_liens: code_enforcement_lien
   fl.miami_dade.code_collections: code_enforcement_lien
   fl.miami_dade.building_liens: code_enforcement_lien
@@ -458,6 +502,7 @@ sources:
   va.richmond.tax_delinquent: tax_delinquency
   # government sale lists (gap report rank 6)
   wi.milwaukee.foreclosure_sales: foreclosure          # sheriff sale; price and purchaser once sold
+  wi.racine.sheriff_sales: foreclosure                  # sheriff foreclosure sale, no amount or result
   oh.lucas.forfeited_land_sale: tax_delinquency
   co.lake.tax_lien_sale: tax_delinquency
   in.st_joseph.tax_sale: tax_delinquency
@@ -504,6 +549,7 @@ sources:
   # government sale lists: tax-sale, forfeiture and sheriff-sale parcels (2026-11-25)
   az.navajo.back_tax_auction: tax_delinquency
   co.douglas.tax_lien_sale: tax_lien
+  co.douglas.tax_liens: tax_lien
   co.saguache.tax_lien_sale: tax_lien
   in.delaware.tax_sale_results: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
@@ -559,6 +605,7 @@ sources:
   ca.los_angeles.defaulted_tax: tax_delinquency
   az.maricopa.delinquent_tax_parcels: tax_delinquency
   or.sos.ucc: statutory_lien                       # UCC filings and federal tax liens
+  or.sos.farm_liens: statutory_lien                # lenders' liens on crops and livestock
   ia.dnr.ust_liens: statutory_lien                 # UST Fund environmental liens on a property
   # Midwest tax sales, recorded foreclosure suits, scofflaws and code tickets (2026-11-25)
   il.cook.annual_tax_sale: tax_lien                 # certificate of purchase sold (or forfeited)
@@ -629,5 +676,6 @@ sources:
   mi.wayne.forfeited_property: tax_delinquency
   # special assessments and utility liens on the tax roll (none is in a match run)
   ca.los_angeles.special_assessment_liens: special_assessment
+  fl.cape_coral.assessment_payoffs: special_assessment
   oh.clermont.special_assessments: special_assessment
   oh.clermont.delinquent_utility_assessments: utility_lien

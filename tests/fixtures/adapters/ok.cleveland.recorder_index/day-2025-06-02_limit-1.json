@@ -1,0 +1,1003 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 219,
+ "pages": 9,
+ "rows": [
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C1D7B6 CO"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4ECD2F",
+      "TESTOWNER 7B685E"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:48 PM"
+     ]
+    }
+   },
+   "desc": "FIXTURE FILING",
+   "docid": "DOC356S6480",
+   "number": "R2025-14540",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1221"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 02EC3A LLC"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 14632D"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:24 PM"
+     ]
+    }
+   },
+   "desc": "PARTIAL RELEASE OF MORTGAGE",
+   "docid": "DOC356S6479",
+   "number": "R2025-14539",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1220"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 549E83",
+      "TESTOWNER AF8DF7"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 057698",
+      "TESTOWNER 0C1CDC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:08 PM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED",
+   "docid": "DOC356S6476",
+   "number": "R2025-14538",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1216"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 822A93"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 584B3E LLC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:48 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF MORTGAGE",
+   "docid": "DOC356S6471",
+   "number": "R2025-14536",
+   "related": [
+    {
+     "book_page": "BT: RB B: 6394 P: 484",
+     "desc": "",
+     "number": "",
+     "recorded": ""
+    }
+   ],
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1209"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 80FA25"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E57676 LLC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:45 PM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT OF MORTGAGE",
+   "docid": "DOC356S6475",
+   "number": "R2025-14535",
+   "related": [
+    {
+     "book_page": "BT: RB B: 5179 P: 948",
+     "desc": "MORTGAGE",
+     "number": "R2013-28518",
+     "recorded": "07/15/2013"
+    }
+   ],
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1208"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER D9A7D4",
+      "TESTOWNER 08B82E"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 2ED95D",
+      "TESTOWNER E03414",
+      "TESTOWNER 74CFCD",
+      "TESTOWNER 1B318F LLC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:53 PM"
+     ]
+    }
+   },
+   "desc": "AGREEMENT",
+   "docid": "DOC357S427",
+   "number": "R2025-14533",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1195"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 068907 INC"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 94F922 LTD"
+     ]
+    },
+    "Legal Summary": {
+     "count": 60,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:46 PM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOC356S6464",
+   "number": "R2025-14531",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1187"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0B8E75 LLC"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 86DA1A INC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 60,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:46 PM"
+     ]
+    }
+   },
+   "desc": "PARTIAL RELEASE",
+   "docid": "DOC356S6463",
+   "number": "R2025-14530",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1185"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8BC780"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER B67FD1",
+      "TESTOWNER C4D1B9"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:38 PM"
+     ]
+    }
+   },
+   "desc": "EASEMENT",
+   "docid": "DOC356S6461",
+   "number": "R2025-14528",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1177"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9B609A",
+      "TESTOWNER B32330"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 9B609A",
+      "TESTOWNER 03ECCA"
+     ]
+    },
+    "Legal Summary": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:14 PM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT OF JOINT TENANT",
+   "docid": "DOC357S426",
+   "number": "R2025-14527",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1171"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F6168E"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER ABF45B"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:11 PM"
+     ]
+    }
+   },
+   "desc": "POWER OF ATTORNEY",
+   "docid": "DOC357S425",
+   "number": "R2025-14525",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1159"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0031CA CO"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 042895"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:01 PM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE MODIFICATION",
+   "docid": "DOC357S424",
+   "number": "R2025-14524",
+   "related": [
+    {
+     "book_page": "BT: RB B: 5435 P: 630",
+     "desc": "MORTGAGE",
+     "number": "R2015-21204",
+     "recorded": "06/23/2015"
+    }
+   ],
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1155"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER ACAEFF LLC"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER B425A4"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:32 PM"
+     ]
+    }
+   },
+   "desc": "MINERAL DEED",
+   "docid": "DOC356S6445",
+   "number": "R2025-14520",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1132"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER F429F4"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER C69767",
+      "TESTOWNER 73D8BC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:07 PM"
+     ]
+    }
+   },
+   "desc": "QUIT CLAIM DEED",
+   "docid": "DOC356S6437",
+   "number": "R2025-14518",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1121"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 9C7E89"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8C63D5"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:10 PM"
+     ]
+    }
+   },
+   "desc": "NOTICE",
+   "docid": "DOC357S407",
+   "number": "R2025-14506",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1097"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5D0670"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 8C63D5"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:10 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF NOTICE",
+   "docid": "DOC357S406",
+   "number": "R2025-14505",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1096"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER E91583",
+      "TESTOWNER EF458C"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 5,
+     "values": [
+      "TESTOWNER 833D0C",
+      "TESTOWNER A80A83",
+      "TESTOWNER 85E4AE",
+      "TESTOWNER E91583",
+      "TESTOWNER EF458C"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:53 AM"
+     ]
+    }
+   },
+   "desc": "MEMORANDUM OF TRUST",
+   "docid": "DOC357S405",
+   "number": "R2025-14502",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1082"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2A3DA1"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 7D8366",
+      "TESTOWNER 93FD69"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:46 AM"
+     ]
+    }
+   },
+   "desc": "PROOF OF DEATH & HEIRSHIP",
+   "docid": "DOC357S400",
+   "number": "R2025-14497",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1060"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 31EC6E",
+      "TESTOWNER 7E5471"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 22EC7F",
+      "TESTOWNER BA0B10"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:44 AM"
+     ]
+    }
+   },
+   "desc": "DECREE OF FINAL DISTRIBUTION",
+   "docid": "DOC357S396",
+   "number": "R2025-14493",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 1050"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 0C3F0D",
+      "TESTOWNER 7B1EC6",
+      "TESTOWNER 406EEF"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0C3F0D"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:41 AM"
+     ]
+    }
+   },
+   "desc": "BENEFICIARY DEED",
+   "docid": "DOC357S338",
+   "number": "R2025-14466",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 977"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D40787"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER BD3123"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:19 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF FIXTURE FILING",
+   "docid": "DOC357S313",
+   "number": "R2025-14461",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 967"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5C0DA3"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 66DFC8 LLC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 09:53 AM"
+     ]
+    }
+   },
+   "desc": "MORTGAGE",
+   "docid": "DOC357S309",
+   "number": "R2025-14457",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: RB B: 6809 P: 960"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 4FF650 LLC",
+      "TESTOWNER 822A93",
+      "TESTOWNER 359BB5"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER D69E03"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 03:48 PM"
+     ]
+    }
+   },
+   "desc": "RELEASE STATEMENT OF JUDGMENT",
+   "docid": "DOC356S6472",
+   "number": "M2025-7902",
+   "related": [],
+   "stamp": null,
+   "volref": "BT: M B: 329 P: 1483"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 69B2CE"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 07D07C INC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:05 PM"
+     ]
+    }
+   },
+   "desc": "STATEMENT OF JUDGMENT",
+   "docid": "DOC357S420",
+   "number": "M2025-7901",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: M B: 329 P: 1481"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2F59CE"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 033E45"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:05 PM"
+     ]
+    }
+   },
+   "desc": "RENEWAL OF JUDGMENT",
+   "docid": "DOC357S419",
+   "number": "M2025-7900",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: M B: 329 P: 1480"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 4C70F7",
+      "TESTOWNER 027C1F"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E2886E LLC"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:57 AM"
+     ]
+    }
+   },
+   "desc": "AMENDED LIEN",
+   "docid": "DOC357S351",
+   "number": "M2025-7872",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: M B: 329 P: 1448"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 5D6F33",
+      "TESTOWNER D7C7B6"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 02338A"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:16 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF STATE TAX LIEN",
+   "docid": "DOC356S6390",
+   "number": "M2025-7838",
+   "related": [],
+   "stamp": null,
+   "volref": "BT: M B: 329 P: 1405"
+  },
+  {
+   "cols": {
+    "Grantee/Name 2": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 0E9783",
+      "TESTOWNER 918A6F"
+     ]
+    },
+    "Grantor/Name 1": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 02338A"
+     ]
+    },
+    "Legal Summary": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 08:15 AM"
+     ]
+    }
+   },
+   "desc": "STATE TAX LIEN",
+   "docid": "DOC356S6345",
+   "number": "M2025-7793",
+   "related": null,
+   "stamp": null,
+   "volref": "BT: M B: 329 P: 1360"
+  }
+ ],
+ "search_id": "DOCSEARCH26S2",
+ "total": 219
+}

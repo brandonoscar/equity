@@ -52,13 +52,13 @@ codes:
   "AFFSUC": {name: "AFFIDAVIT OF SUCCESSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFTR": {name: "AFFIDAVIT OF TRANSFER OF RE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGRMT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDOT": {name: "AMENDED DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMFS": {name: "AMENDMENT FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AMPR": {name: "AMENDMENT TO PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "AODOT": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "AOPOSS": {name: "AFFIDAVIT OF POSSESSION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AOST": {name: "ACCEPT SUCCESSOR TRUSTEESHIP", doc_type: OTHER, grantors: other, grantees: other}
-  "APOT": {name: "APPOINTMENT OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "APOT": {name: "APPOINTMENT OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other}
   "AS": {name: "ADMIN SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "ASSI": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSOR": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
@@ -66,7 +66,7 @@ codes:
   "BOSIOL": {name: "BILL OF SALE IOLL", doc_type: OTHER, grantors: other, grantees: other}
   "CDOR": {name: "CORRECTIVE DEED OF RECONVEYANC", doc_type: OTHER, grantors: other, grantees: other}
   "CDOT": {name: "CONSTRUCTION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "CDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDT": {name: "CORRECTIVE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CJTQD": {name: "CORRECTIVE JT TENANCY QC DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CL": {name: "CONST LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
@@ -122,7 +122,7 @@ codes:
   "JCD": {name: "JUDGEMENT & CONSENT DECREE", doc_type: OTHER, grantors: other, grantees: other}
   "JTD": {name: "JOIN TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LLR": {name: "LANDLORDS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "LLW": {name: "LANDLORDS WAIVER", doc_type: OTHER, grantors: other, grantees: other}
   "LPW": {name: "LIVESTOCK PROXIMITY WAIVER", doc_type: OTHER, grantors: other, grantees: other}
@@ -149,7 +149,7 @@ codes:
   "NOD": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOE": {name: "NOTICE OF ENCUMBRANCE", doc_type: OTHER, grantors: other, grantees: other}
   "NOF": {name: "NOTICE OF FORCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOL": {name: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NOL": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "NONO": {name: "NOTICE OF NO OCCUPANCY", doc_type: OTHER, grantors: other, grantees: other}
   "NOTE": {name: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
@@ -199,7 +199,7 @@ codes:
   "RSA": {name: "RELEASE SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
   "SAD": {name: "SPECIAL ADMINISTRATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SCRAFF": {name: "SCRIVENER AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -209,7 +209,7 @@ codes:
   "SHR": {name: "SECOND HOME RIDER", doc_type: OTHER, grantors: other, grantees: other}
   "SM": {name: "SUBORDINATE MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "SOT": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
-  "SOTDOR": {name: "SUB OF TRUSTEE-DEED OF RECON", doc_type: OTHER, grantors: other, grantees: other}
+  "SOTDOR": {name: "SUB OF TRUSTEE-DEED OF RECON", doc_type: RELEASE, grantors: other, grantees: other}
   "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "STMT": {name: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "STP": {name: "STATE PARTIAL TERMINATION", doc_type: OTHER, grantors: other, grantees: other}

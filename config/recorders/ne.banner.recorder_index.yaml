@@ -57,7 +57,7 @@ codes:
   "AS": {name: "ADMIN SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
   "ASMTLR": {name: "ASSIGN LEASES/RENTS", doc_type: OTHER, grantors: other, grantees: other}
   "ASMTLS": {name: "ASSIGN OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ASMTMT": {name: "ASSIGN OF MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASMTMT": {name: "ASSIGN OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASMTOG": {name: "ASSIGN OF OIL & GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "ASMTR": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
   "ASRI": {name: "ASSIGNMENT OF ROYALTY INTEREST", doc_type: OTHER, grantors: other, grantees: other}
@@ -77,7 +77,7 @@ codes:
   "CNDEED": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CNOD": {name: "CANCEL NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "COM": {name: "CERTIFICATE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
-  "COMMD": {name: "COMMISSIONERS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMD": {name: "COMMISSIONERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CON": {name: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "COND": {name: "CONDEMNATION ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "CONT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
@@ -86,12 +86,12 @@ codes:
   "CORCER": {name: "CORRECTIVE CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
   "CORDEE": {name: "CORRECTIVE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "CORDOD": {name: "CORRECT DEED OF DISTRIB", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOR": {name: "CORR DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
-  "CORDOT": {name: "CORR DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CORDOR": {name: "CORR DEED OF RECONVEYANCE", doc_type: RELEASE, grantors: other, grantees: other}
+  "CORDOT": {name: "CORR DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "COREXA": {name: "CORR EXTENSION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CORLSE": {name: "CORR LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "CORMIN": {name: "CORRECTIVE MINERAL DEED", doc_type: OTHER, grantors: other, grantees: other}
-  "CORMTG": {name: "CORR MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "CORMTG": {name: "CORR MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "CORPCD": {name: "CORR PARTIAL CLAIM DOT", doc_type: OTHER, grantors: other, grantees: other}
   "CORPCM": {name: "CORR PARTIAL CLAIM MTG", doc_type: OTHER, grantors: other, grantees: other}
   "CORPDR": {name: "CORR PARTIAL DOR", doc_type: OTHER, grantors: other, grantees: other}
@@ -129,7 +129,7 @@ codes:
   "JTD": {name: "JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JTQTD": {name: "JOINT TENANCY QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LES": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
   "MEM": {name: "MEMORANDUM OF LICENSE", doc_type: OTHER, grantors: other, grantees: other}
   "MEMO": {name: "MEMO", doc_type: OTHER, grantors: other, grantees: other}
@@ -168,18 +168,18 @@ codes:
   "RAT": {name: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
   "RDOR": {name: "REQ FOR DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "REFDE": {name: "REFEREES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "RELAR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "RELAR": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: RELEASE, grantors: other, grantees: other}
   "RES": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "REVTOD": {name: "REVOCATION OF TRANSFER DEATH", doc_type: OTHER, grantors: other, grantees: other}
   "RLS": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
   "RNOD": {name: "REQUEST NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
   "ROD": {name: "ROYALTY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
-  "RRDOT": {name: "RERECORDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "RRDOT": {name: "RERECORDED DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "RRWD": {name: "RERECORDED WARRENTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "S-TR": {name: "SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -187,7 +187,7 @@ codes:
   "SPWD": {name: "SPECIAL WARRENTY DEED", doc_type: OTHER, grantors: other, grantees: other}
   "STIP": {name: "STIPULATION OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
   "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
-  "STLC": {name: "STATE TAX LIEN CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STLC": {name: "STATE TAX LIEN CONTINUATION", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
   "STT": {name: "STATE TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
   "SUR": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
   "SWD": {name: "SURVIVORSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

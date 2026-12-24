@@ -1,0 +1,40 @@
+source_id: or.sos.farm_liens
+state: OR
+county_fips: "41"   # statewide filing office; no county or parcel on the record
+# Oregon Secretary of State "Farm Products Master List" (data.oregon.gov 3qaz-7u98, Public
+# Domain, replaced monthly): every effective financing statement on crops and livestock that has
+# not lapsed (ORS 80.118), one row per product, county and party. 125,310 rows on 2026-12-23:
+# 8,136 filings that belong to 3,112 liens, with 7,550 debtor names. entity_type DB is the farmer
+# with an address, SP the lender. or.sos.ucc reads the office's current filings from a list that
+# names no debtor; this one names them for the farm filings.
+# One instrument per lien (the number before the dash; '314157-10' is an amendment of it), dated
+# by its earliest filing still listed, with every party its rows name; maturity_date is the
+# latest lapse date. A lender's claim on farm products, not a debt judgment and not on land:
+# FIXTURE_FILING as the EFS rows of or.sos.ucc. 366 filings name no party. The product and
+# county of each row are not kept.
+portal: https://data.oregon.gov
+dataset: 3qaz-7u98
+order_by: [lien, filing_date, file_number, entity_type, ":id"]
+select: [lien, lien_type, file_number, filing_date, lapse_date, entity_type, entity_name,
+         address_1, address_2, city, state, zip_code]
+date_field: filing_date
+lapse_date: lapse_date
+single_partition: true
+uid: lien
+doc_type: FIXTURE_FILING
+doc_type_raw: {field: lien_type}
+parties:
+  - role: debtor
+    name: entity_name
+    when: {entity_type: DB}
+    address: {line1: [address_1, address_2], city: city, state: state, zip: zip_code}
+  - role: creditor
+    name: entity_name
+    when: {entity_type: SP}
+    address: {line1: [address_1, address_2], city: city, state: state, zip: zip_code}
+terms:
+  url: https://data.oregon.gov/d/3qaz-7u98
+  summary: "Oregon Open Data (Socrata), Secretary of State Corporation Division, 'Farm Products Master List', license Public Domain (read 2026-12-23), free, no login or app token, published monthly. No amounts. data.oregon.gov robots.txt allows /resource/ (Crawl-delay 1)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

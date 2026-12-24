@@ -27,7 +27,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterable, Iterator
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
@@ -39,7 +39,11 @@ BUCKET = "lake"
 MAX_BYTES = 4_900_000_000
 # Small files that describe a source's build state; push also bundles them, with every
 # finished-part marker, into one _state.json per source so a fresh machine needs one download.
+# A hosted recorder the county's site refused (equity.lake.note_refusal): not built again until
+# the owner says so. Stored with the state, so every machine sees it.
+STOPPED = "_stopped.json"
 STATE_FILES = (
+    STOPPED,
     "_plan.json",
     "_counts.json",
     "_offloaded",
@@ -327,7 +331,10 @@ def push(
         return done
 
     with ThreadPoolExecutor(WORKERS) as pool:
-        for done in pool.map(push_source, sources):
+        # Not pool.map: when one source fails it cancels the sources not yet started.
+        pushes = [pool.submit(push_source, src) for src in sources]
+        wait(pushes)
+        for done in (p.result() for p in pushes):
             report.uploaded += done.uploaded
             report.unchanged += done.unchanged
             report.too_big.extend(done.too_big)
@@ -380,11 +387,14 @@ def pull_parts(
     for src in sources:
         top, folders = store.list_dir(f"{src}/")
         counts = lake / src / "_counts.json"
-        if BUNDLE in top and not counts.exists():
+        made: dict[str, dict[str, int]] = {}  # rows per table of each finished part
+        if BUNDLE in top:
+            bundle: dict[str, str] = json.loads(store.download(f"{src}/{BUNDLE}"))
+            made = {Path(rel).stem: json.loads(text).get("counts", {})
+                    for rel, text in bundle.items() if rel.startswith("_parts/")}  # fmt: skip
             # The finished-build marker, from the state bundle: a match run counts a source
             # without it as missing (a build that did not finish).
-            bundle: dict[str, str] = json.loads(store.download(f"{src}/{BUNDLE}"))
-            if "_counts.json" in bundle:
+            if "_counts.json" in bundle and not counts.exists():
                 counts.parent.mkdir(parents=True, exist_ok=True)
                 counts.write_text(bundle["_counts.json"])
         if folders:
@@ -396,6 +406,10 @@ def pull_parts(
             remote, _ = store.list_dir(f"{src}/{table}/")
             for name, size in sorted(remote.items()):
                 dest = lake / src / table / name
+                # A part re-made with no rows in this table leaves its old file in storage.
+                part = re.split(r"[_.]", name)[0]
+                if part in made and not made[part].get(table):
+                    continue
                 if not name.endswith(".parquet") or (dest.exists() and dest.stat().st_size == size):
                     continue
                 jobs.append((f"{src}/{table}/{name}", dest))

@@ -1,183 +1,183 @@
-# Missoula County, MT: Clerk and Recorder index on the county's Land Records Research site (https://gis.missoulacounty.us/Research/DOC/ByAdvanced). Read by the generic adapter
+# Missoula County, MT: Clerk and Recorder documents in the county's Land Research site
+# (https://gis.missoulacounty.us/Research/DOC/ByAdvanced), read through its JSON API by
 # src/equity/adapters/missoula_research.py (platform: missoula_research).
 #
-# Drafted on 2026-12-18 from the 136 document types the site's type lookup names (code and name), with party directions read from the 82 documents recorded on 2025-06-02 and the FTL and ML documents of 2025-01 to 2025-06. Each type was mapped with
-# equity.adapters.tyler_scaffold.map_type (lexicon = same name in a reviewed Texas Tyler
-# config; rule = a name pattern; default = OTHER; _neutral = other/other roles outside
-# Texas): default 76, excluded 2, lexicon 45, lexicon_conflict 1, lexicon_neutral 3, rule 9.
+# Codes and names are the API's recorder.DocumentType lookup (136 codes, read 2026-12-18).
+#
+# Volume and party direction (live, 30 weekdays from 2025-04-01, 2,011 documents, at most
+# 107 a day; names classified by kind, never printed): DT 347, WD 247, FR 165, STR 163, QCD
+# 89, ST 79, CR 62, DH 55, E 52, BD 46, NOT 43, NRL 42, MUC 41, TI 39, D 33. The Grantor side
+# is the borrower on DT (person > company 279 of 347), MUC and TI; the trustee or lender on FR
+# (company > person 124 of 165); the government on FTL and RTL (2 of 2 each); the claimant on
+# LM (company > person 6 of 9). No JUD was filed in the sample.
 #
 # TODO(Brandon): confirm every mapping. In particular:
-#  - party direction: each document lists grantors and grantees; on 2025-06-02 DT runs
-#    from people to lenders and trustees (borrower/lender), FR and STR from trustees and
-#    lenders to people (releases keep other/other roles);
-#  - VBC (birth certificate) and VDC (death certificate) are excluded.
 #  - MT: judgment liens are docketed with the clerk of district court (MCA 25-9-301), not
-#    recorded here; JUD (none in 2025-01 to 2025-06) stays COURT_ORDER and no
-#    judgment_filings.yaml entry. ATT (attachments and writs), CTL (county tax lien), LM
-#    (liens miscellaneous), NRL and the tax-sale types stay as drafted: owner's call.
-#  - FTL (13 in 2025 H1): the IRS is the grantor side, the taxpayer the grantee side;
-#    creditor_side picks it. ML (26): the claimant is the grantor side.
-#  - hand-corrected after drafting: FTL, RTL, PTL (creditor_side, other/other roles), STR
-#    (substitution of trustee and reconveyance: a release, ref releases), STPR, ST
-#    (substitution of trustee), SA (subordination), JUD, TI (a Montana trust indenture is
-#    the deed of trust of the Small Tract Financing Act, MCA 71-1-301 et seq.).
-#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
-#    before anything is stored (data minimization).
+#    recorded here (as mt.lincoln); JUD stays COURT_ORDER and no judgment_filings.yaml entry.
+#  - CTL (county tax lien), LM (liens miscellaneous) are STATUTORY_LIEN and ML MECHANICS_LIEN,
+#    with the grantor the creditor; NRL (notice of right to claim a lien, a construction
+#    pre-lien notice), TRC (tax redemption certificate), NOT (notice; most name the county)
+#    and STR, SAT, REL keep other/other or OTHER.
+#  - BD (beneficiary deed) is TRANSFER_ON_DEATH_DEED; NPI (notice of purchaser's interest) and
+#    CD are LAND_CONTRACT.
+#  - Parcel tax ids are loaded in the legal text ("Tax ID 0418044008"): the statewide parcels
+#    (mt.statewide.parcels) are keyed by geocode, so they are not parcel links.
+#  - exclude_codes: birth and death certificates are dropped before anything is stored.
 platform: missoula_research
 source_id: mt.missoula.recorder_index
-name: "Missoula County MT recorder index (Land Records Research)"
+name: "Missoula County MT recorded documents (Land Research)"
 state: MT
 county_name: Missoula
 county_fips: "30063"
-base_url: https://gis.missoulacounty.us/ResearchAPI/
+base_url: https://gis.missoulacounty.us/
 first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # A day is loaded once it is this many days old (names are indexed after recording;
 # a built day is not re-read).
 index_lag_days: 14
-skip_names: ["PUBLIC", "THE PUBLIC"]
+skip_names: []
 terms:
   url: https://gis.missoulacounty.us/Research/DOC/ByAdvanced
-  summary: "Missoula County's Land Records Research document search shows no login, fee or CAPTCHA; its only notice is the page disclaimer quoted (informational, no warranty; nothing forbids automation). The page's script reads the county's JSON API under /ResearchAPI/; robots.txt is 404 on the host (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  summary: "Missoula County Land Research footer (read 2026-12-18): informational, for reference only, no warranty of completeness or accuracy; no clause on automated access, robots, scraping or bulk download. No login, click-through or CAPTCHA. gis.missoulacounty.us/robots.txt is 404 (RFC 9309: no restrictions). One request a day, spaced min_interval_s apart (config/sources.yaml)."
   quote: "The material displayed on this page is informational and should be used for reference only. No reliance should be placed thereon without verification by the user. Missoula County does not warrant that the information is either complete or accurate. No representation, warranties or covenants of any kind are made by Missoula County. Before acting on the information contained on this page the user should consult original documents."
   checked_on: 2026-12-18
   robots_checked_on: 2026-12-18
   cost_model: free
-  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA); 2026-12-09: informational-use terms are not a bar when nothing forbids automation"
+  owner_decision: "2026-12-09: informational-use terms are not a bar when nothing forbids automation"
 codes:
-  "A": {name: "Assignment Of Ownership", doc_type: OTHER, grantors: other, grantees: other}
-  "AA": {name: "Assumption Agreement", doc_type: OTHER, grantors: other, grantees: other}
-  "AAP": {name: "Articles & Partnerships", doc_type: OTHER, grantors: other, grantees: other}
-  "AC": {name: "Affidavit Of Correction", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "ACT": {name: "Amended Condominium/Townhome", doc_type: OTHER, grantors: other, grantees: other}
-  "AD": {name: "Affidavit of Death", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "MPP": {name: "Aff Mailing Posting Publication", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFF": {name: "Affidavit", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "AM": {name: "Affidavit Of Mailing", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AMC": {name: "Affidavit Of Annual Representation", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AC": {name: "Affidavit Of Correction", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AD": {name: "Affidavit of Death", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AM": {name: "Affidavit Of Mailing", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AP": {name: "Affidavit Of Posting", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "ACT": {name: "Amended Condominium/Townhome", doc_type: OTHER, grantors: other, grantees: other}
+  "INH": {name: "Application For Inheritance", doc_type: OTHER, grantors: other, grantees: other}
   "APP": {name: "Application For Tax Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "AR": {name: "Assignment Of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
-  "AS": {name: "Assignment", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
-  "ATD": {name: "Assignment Of Tax Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "ATT": {name: "Attachments & Writs", doc_type: OTHER, grantors: other, grantees: other}
+  "AAP": {name: "Articles & Partnerships", doc_type: OTHER, grantors: other, grantees: other}
+  "AS": {name: "Assignment", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "AUC": {name: "Assignment Of Financing St", doc_type: OTHER, grantors: other, grantees: other}
+  "A": {name: "Assignment Of Ownership", doc_type: OTHER, grantors: other, grantees: other}
+  "AR": {name: "Assignment Of Rents", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ATD": {name: "Assignment Of Tax Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "AA": {name: "Assumption Agreement", doc_type: OTHER, grantors: other, grantees: other}
+  "ATT": {name: "Attachments & Writs", doc_type: EXECUTION, grantors: other, grantees: other}
   "AUD": {name: "Auditor's Report", doc_type: OTHER, grantors: other, grantees: other}
-  "AVIG": {name: "Avigation Easement", doc_type: OTHER, grantors: other, grantees: other}
-  "B": {name: "Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "AVIG": {name: "Avigation Easement", doc_type: EASEMENT, grantors: other, grantees: other}
   "BD": {name: "Beneficiary Deed", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
-  "BID": {name: "County Bid", doc_type: OTHER, grantors: other, grantees: other}
-  "BL": {name: "Bylaws", doc_type: OTHER, grantors: other, grantees: other}
-  "BM": {name: "Board Minutes", doc_type: OTHER, grantors: other, grantees: other}
   "BS": {name: "Bill Of Sale", doc_type: OTHER, grantors: other, grantees: other}
-  "CA": {name: "Contracts & Agreements", doc_type: OTHER, grantors: other, grantees: other}
-  "CAD": {name: "County Appl For Tax Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "CAN": {name: "Petition For Annexation", doc_type: OTHER, grantors: other, grantees: other}
-  "CAR": {name: "City Annexation Removal Petition", doc_type: OTHER, grantors: other, grantees: other}
-  "CCA": {name: "County Contract", doc_type: OTHER, grantors: other, grantees: other}
-  "CD": {name: "Contract For Deed", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
-  "CDBG": {name: "Community Dev Block Grants", doc_type: OTHER, grantors: other, grantees: other}
+  "BM": {name: "Board Minutes", doc_type: OTHER, grantors: other, grantees: other}
+  "B": {name: "Bond", doc_type: OTHER, grantors: other, grantees: other}
+  "BL": {name: "Bylaws", doc_type: OTHER, grantors: other, grantees: other}
   "CF": {name: "Candidate Filing", doc_type: OTHER, grantors: other, grantees: other}
-  "CJ": {name: "Commissioners Journal", doc_type: OTHER, grantors: other, grantees: other}
   "CML": {name: "Certificate Of Mining Location", doc_type: OTHER, grantors: other, grantees: other}
-  "CON": {name: "Condominium", doc_type: OTHER, grantors: other, grantees: other}
-  "CONS": {name: "Conservation Easements", doc_type: OTHER, grantors: other, grantees: other}
-  "COR": {name: "City Ordinance", doc_type: OTHER, grantors: other, grantees: other}
+  "SPA": {name: "Certificate Of Subdivision Pl", doc_type: OTHER, grantors: other, grantees: other}
   "COS": {name: "Certificate of Survey", doc_type: OTHER, grantors: other, grantees: other}
-  "COV": {name: "Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
-  "COZ": {name: "County Zoning Exemption", doc_type: OTHER, grantors: other, grantees: other}
-  "CR": {name: "Corner Recordation", doc_type: OTHER, grantors: other, grantees: other}
+  "CAR": {name: "City Annexation Removal Petition", doc_type: OTHER, grantors: other, grantees: other}
+  "COR": {name: "City Ordinance", doc_type: OTHER, grantors: other, grantees: other}
   "CRE": {name: "City Resolution", doc_type: OTHER, grantors: other, grantees: other}
-  "CSE": {name: "County Stove Declaration", doc_type: OTHER, grantors: other, grantees: other}
-  "CTL": {name: "County Tax Lien", doc_type: OTHER, grantors: other, grantees: other}
-  "CTP": {name: "Consent To Plat", doc_type: OTHER, grantors: other, grantees: other}
-  "CUC": {name: "Continuation Of Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
   "CVA": {name: "City Vacation Petition", doc_type: OTHER, grantors: other, grantees: other}
   "CZ": {name: "City Zoning Exemption", doc_type: OTHER, grantors: other, grantees: other}
-  "D": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DD": {name: "Deed Of Distribution", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DE": {name: "Deed Exhibit", doc_type: OTHER, grantors: other, grantees: other}
+  "CJ": {name: "Commissioners Journal", doc_type: OTHER, grantors: other, grantees: other}
+  "CDBG": {name: "Community Dev Block Grants", doc_type: OTHER, grantors: other, grantees: other}
+  "CON": {name: "Condominium", doc_type: OTHER, grantors: other, grantees: other}
+  "CTP": {name: "Consent To Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "CONS": {name: "Conservation Easements", doc_type: EASEMENT, grantors: other, grantees: other}
+  "CUC": {name: "Continuation Of Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {name: "Contract For Deed", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "CA": {name: "Contracts & Agreements", doc_type: OTHER, grantors: other, grantees: other}
+  "CR": {name: "Corner Recordation", doc_type: OTHER, grantors: other, grantees: other}
+  "CAD": {name: "County Appl For Tax Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "BID": {name: "County Bid", doc_type: OTHER, grantors: other, grantees: other}
+  "CCA": {name: "County Contract", doc_type: OTHER, grantors: other, grantees: other}
+  "CSE": {name: "County Stove Declaration", doc_type: OTHER, grantors: other, grantees: other}
+  "CTL": {name: "County Tax Lien", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor}
+  "COZ": {name: "County Zoning Exemption", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {name: "Covenants", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DH": {name: "Declaration Of Homestead", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
-  "DM": {name: "Declarations Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
   "DOU": {name: "Declaration of Unit Ownership", doc_type: OTHER, grantors: other, grantees: other}
-  "DRA": {name: "Deed Restriction Agreement", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DM": {name: "Declarations Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "D": {name: "Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DE": {name: "Deed Exhibit", doc_type: OTHER, grantors: other, grantees: other}
+  "DD": {name: "Deed Of Distribution", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DT": {name: "Deed Of Trust", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DRA": {name: "Deed Restriction Agreement", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "E": {name: "Easement", doc_type: EASEMENT, grantors: other, grantees: other}
-  "EP": {name: "Encroachment Permit", doc_type: OTHER, grantors: other, grantees: other}
   "ER": {name: "Election Results", doc_type: OTHER, grantors: other, grantees: other}
-  "EXT": {name: "Extension Agreement", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "EP": {name: "Encroachment Permit", doc_type: OTHER, grantors: other, grantees: other}
+  "EXT": {name: "Extension Agreement", doc_type: EXTENSION, grantors: other, grantees: other}
+  "FTL": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "UCC": {name: "Financing Statement", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
   "F": {name: "Fire Districts & Rosters", doc_type: OTHER, grantors: other, grantees: other}
-  "FR": {name: "Full Reconveyance", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
-  "FTL": {name: "Federal Tax Lien", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "FR": {name: "Full Reconveyance", doc_type: RELEASE, grantors: trustee, grantees: borrower}
   "HAZ": {name: "Hazardous Chemicals", doc_type: OTHER, grantors: other, grantees: other}
-  "INH": {name: "Application For Inheritance", doc_type: OTHER, grantors: other, grantees: other}
   "JTC": {name: "Judges Training Certificate", doc_type: OTHER, grantors: other, grantees: other}
   "JUD": {name: "Judgment", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "L": {name: "Lease", doc_type: LEASE, grantors: other, grantees: other}
-  "LIS": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
-  "LM": {name: "Liens Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
   "LW": {name: "Lien Waiver (Landlord)", doc_type: OTHER, grantors: other, grantees: other}
-  "MD": {name: "Mobile Home Movement Declaration", doc_type: OTHER, grantors: other, grantees: other}
-  "MFR": {name: "Monthly Financial Report", doc_type: OTHER, grantors: other, grantees: other}
-  "MIS": {name: "Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
-  "ML": {name: "Mechanics Lien", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "LM": {name: "Liens Miscellaneous", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor}
+  "LIS": {name: "Lis Pendens", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "ML": {name: "Mechanics Lien", doc_type: MECHANICS_LIEN, grantors: creditor, grantees: debtor}
   "MMP": {name: "Mining Claim Maintenance Fee Payment", doc_type: OTHER, grantors: other, grantees: other}
-  "MOD": {name: "Modification Of Mortgage Or", doc_type: OTHER, grantors: other, grantees: other}
-  "MPP": {name: "Aff Mailing Posting Publication", doc_type: OTHER, grantors: other, grantees: other}
+  "MIS": {name: "Miscellaneous", doc_type: OTHER, grantors: other, grantees: other}
+  "MD": {name: "Mobile Home Movement Declaration", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD": {name: "Modification Of Mortgage Or", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "MFR": {name: "Monthly Financial Report", doc_type: OTHER, grantors: other, grantees: other}
   "MTG": {name: "Mortgage", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
-  "MUC": {name: "Mortgage & Financing State", doc_type: OTHER, grantors: other, grantees: other}
+  "MUC": {name: "Mortgage & Financing State", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NC": {name: "Notary Certificate", doc_type: OTHER, grantors: other, grantees: other}
-  "NE": {name: "Notice of Election", doc_type: OTHER, grantors: other, grantees: other}
   "NOT": {name: "Notice", doc_type: OTHER, grantors: other, grantees: other}
-  "NPI": {name: "Notice Of Purchasers Interest", doc_type: OTHER, grantors: other, grantees: other}
+  "NE": {name: "Notice of Election", doc_type: OTHER, grantors: other, grantees: other}
+  "NPI": {name: "Notice Of Purchasers Interest", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
   "NRL": {name: "Notice Of Right To Claim A Lien", doc_type: OTHER, grantors: other, grantees: other}
   "NTS": {name: "Notice Of Trustee's Sale", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
-  "OD": {name: "Order & Decree", doc_type: OTHER, grantors: other, grantees: other}
   "OO": {name: "Oath Of Office", doc_type: OTHER, grantors: other, grantees: other}
-  "OR": {name: "Ownership Report", doc_type: OTHER, grantors: other, grantees: other}
+  "OD": {name: "Order & Decree", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "ORD": {name: "Ordinance", doc_type: OTHER, grantors: other, grantees: other}
   "OUC": {name: "Other Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "OR": {name: "Ownership Report", doc_type: OTHER, grantors: other, grantees: other}
+  "PR": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
+  "PTL": {name: "Partial Release Federal Tax Lien", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "PUC": {name: "Partial Release Of Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
   "P": {name: "Patent", doc_type: OTHER, grantors: other, grantees: other}
-  "PA": {name: "Power Of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
-  "PAR": {name: "Power Of Attorney & Revok", doc_type: OTHER, grantors: other, grantees: other}
+  "CAN": {name: "Petition For Annexation", doc_type: OTHER, grantors: other, grantees: other}
   "PET": {name: "Petitions", doc_type: OTHER, grantors: other, grantees: other}
   "PL": {name: "Plat", doc_type: OTHER, grantors: other, grantees: other}
+  "PA": {name: "Power Of Attorney", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PAR": {name: "Power Of Attorney & Revok", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PRELIM": {name: "Preliminary Declaration Of Condo", doc_type: OTHER, grantors: other, grantees: other}
   "PN": {name: "Promissory Note", doc_type: OTHER, grantors: other, grantees: other}
   "PP": {name: "Proof Of Publication", doc_type: OTHER, grantors: other, grantees: other}
-  "PR": {name: "Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "PRELIM": {name: "Preliminary Declaration Of Condo", doc_type: OTHER, grantors: other, grantees: other}
-  "PTL": {name: "Partial Release Federal Tax Lien", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
-  "PUC": {name: "Partial Release Of Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
   "QCD": {name: "Quit Claim Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "RBD": {name: "Revocation of Beneficiary Deed", doc_type: OTHER, grantors: other, grantees: other}
-  "REL": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REL": {name: "Release", doc_type: RELEASE, grantors: other, grantees: other}
+  "RTL": {name: "Release Of Federal Tax Lien", doc_type: RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "SML": {name: "Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other}
+  "RLP": {name: "Release of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other}
+  "RNRL": {name: "Release Of Notice Of Right To Claim A Lien", doc_type: OTHER, grantors: other, grantees: other}
   "RES": {name: "Resolution", doc_type: OTHER, grantors: other, grantees: other}
   "RL": {name: "Retail License", doc_type: OTHER, grantors: other, grantees: other}
-  "RLP": {name: "Release of Lis Pendens", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "RNRL": {name: "Release Of Notice Of Right To Claim A Lien", doc_type: OTHER, grantors: other, grantees: other}
-  "RTL": {name: "Release Of Federal Tax Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases, creditor_side: us_government}
-  "SA": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
-  "SAC": {name: "Subdivision Checklist", doc_type: OTHER, grantors: other, grantees: other}
-  "SAT": {name: "Satisfaction", doc_type: OTHER, grantors: other, grantees: other}
-  "SML": {name: "Release Of Lien", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "SPA": {name: "Certificate Of Subdivision Pl", doc_type: OTHER, grantors: other, grantees: other}
+  "RBD": {name: "Revocation of Beneficiary Deed", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "Satisfaction", doc_type: RELEASE, grantors: other, grantees: other}
   "SS": {name: "Sheriff's Sale", doc_type: OTHER, grantors: other, grantees: other}
-  "ST": {name: "Substitution Of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: other, grantees: other, ref: substitutes_trustee}
+  "SAC": {name: "Subdivision Checklist", doc_type: OTHER, grantors: other, grantees: other}
+  "SA": {name: "Subordination Agreement", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "ST": {name: "Substitution Of Trustee", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
   "STPR": {name: "Substitution Of Trustee & Partial Release", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other}
-  "STR": {name: "Substitution Of Trustee & R", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
-  "TC": {name: "Training Certificate", doc_type: OTHER, grantors: other, grantees: other}
-  "TCT": {name: "Termination of Condominium/Townhome", doc_type: OTHER, grantors: other, grantees: other}
+  "STR": {name: "Substitution Of Trustee & R", doc_type: RELEASE, grantors: other, grantees: other}
   "TD": {name: "Tax Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "TI": {name: "Trust Indenture", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "TJT": {name: "Terminate Joint Tenancy", doc_type: OTHER, grantors: other, grantees: other}
-  "TOWN": {name: "Townhome", doc_type: OTHER, grantors: other, grantees: other}
   "TRC": {name: "Tax Redemption Certificate", doc_type: OTHER, grantors: other, grantees: other}
   "TS": {name: "Tax Sale", doc_type: OTHER, grantors: other, grantees: other}
   "TSC": {name: "Tax Sale Certificate", doc_type: OTHER, grantors: other, grantees: other}
+  "TJT": {name: "Terminate Joint Tenancy", doc_type: OTHER, grantors: other, grantees: other}
+  "TCT": {name: "Termination of Condominium/Townhome", doc_type: OTHER, grantors: other, grantees: other}
   "TUC": {name: "Termination Of Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
-  "UCC": {name: "Financing Statement", doc_type: OTHER, grantors: other, grantees: other}
+  "TOWN": {name: "Townhome", doc_type: OTHER, grantors: other, grantees: other}
+  "TC": {name: "Training Certificate", doc_type: OTHER, grantors: other, grantees: other}
+  "TI": {name: "Trust Indenture", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "VAR": {name: "Variance", doc_type: OTHER, grantors: other, grantees: other}
   "WD": {name: "Warranty Deed", doc_type: DEED, grantors: grantor, grantees: grantee}
   "ZO": {name: "Zoning Restriction", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "ZVN": {name: "Zoning Violation Notice", doc_type: OTHER, grantors: other, grantees: other}
 exclude_codes:
-  "VBC": "Birth Certificate"
-  "VDC": "DEATH CERTIFICATE"
+  - VBC   # Birth Certificate
+  - VDC   # DEATH CERTIFICATE

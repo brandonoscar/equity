@@ -1,0 +1,208 @@
+# Fremont County, WY: recorder index on Tyler EagleWeb (https://fremontcountywy-recorder.tylerhost.net/recorder/). Read by the generic
+# adapter src/equity/adapters/eagleweb.py (platform: eagleweb) as a free guest session ("Public
+# Login": no password, no account, no CAPTCHA), allowed by the owner on 2026-12-22.
+#
+# Drafted on 2026-12-22 from the county's own type list (the document search's type select, by
+# name). Each type was mapped with equity.adapters.tyler_scaffold.map_type (lexicon = same name
+# in a reviewed config; rule = a name pattern; default = OTHER; _neutral = other/other roles
+# outside Texas): default 112, excluded 7, lexicon 47, lexicon_neutral 1, rule 4.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction: Grantors are the grantor side, Grantees the grantee side (detail page);
+#  - WY: which recorded documents are judgment liens is not settled here; no
+#    judgment_filings.yaml entry.
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before any detail page is read (data minimization).
+platform: eagleweb
+source_id: wy.fremont.recorder_index
+name: "Fremont County WY recorder index (Tyler EagleWeb, guest)"
+state: WY
+county_name: Fremont
+county_fips: "56013"
+base_url: https://fremontcountywy-recorder.tylerhost.net/recorder/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://fremontcountywy-recorder.tylerhost.net/recorder/web/
+  summary: "Fremont County's EagleWeb disclaimer (read 2026-12-22) limits liability and accuracy; no clause on automated access, robots, scraping, data mining or bulk download. The index is searched in a free guest session (Public Login: no password, no account, no CAPTCHA). robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "DISCLAIMER FREMONT COUNTY MAKES NO WARRANTIES OR REPRESENTATIONS, EXPRESSED OR IMPLIED, CONCERNING THE ACCURACY OF THIS INFORMATION INDEX. ANY OTHER INFORMATION INCLUDED ON THIS INDEX IS PROVIDED STRICTLY FOR THE CONVENIENCE OF OUR CUSTOMERS. ORIGINAL PLATS AND CORNERS ARE AT THE COUNTY CLERK'S OFFICE IF YOU NEED A CLEARER REPRODUCTION. Acknowledge the Disclaimer to enter Julie A. Freese, County Clerk Copyright \u00a9 2008, Tyler Technologies, Inc . All Rights Reserved Fremont County, Wyoming"
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed free guest sessions (no password, no account, no CAPTCHA) where no terms ban automation; 2026-12-11: search-form posts and disclaimer click-throughs"
+codes:
+  "ABANDONMENT **HISTORICAL CODE**": {name: "ABANDONMENT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ACKNOWLEDGE **HISTORICAL CODE**": {name: "ACKNOWLEDGE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFD ASGN MTG **HISTORICAL CODE**": {name: "AFFD ASGN MTG **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFID MAINT FEE **HISTORICAL CODE**": {name: "AFFID MAINT FEE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFIDAVIT ESTOPPEL": {name: "AFFIDAVIT ESTOPPEL", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED FS **HISTORICAL CODE**": {name: "AMENDED FS **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPEAL **HISTORICAL CODE**": {name: "APPEAL **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "APPLICATION **HISTORICAL CODE**": {name: "APPLICATION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "APPOINTMENT **HISTORICAL CODE**": {name: "APPOINTMENT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ART DISSOLUTION **HISTORICAL CODE**": {name: "ART DISSOLUTION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTICLES": {name: "ARTICLES", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN EASEMENT **HISTORICAL CODE**": {name: "ASGN EASEMENT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN ESCROW **HISTORICAL CODE**": {name: "ASGN ESCROW **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN LEASE **HISTORICAL CODE**": {name: "ASGN LEASE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN MINE LEASE **HISTORICAL CODE**": {name: "ASGN MINE LEASE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN MORTGAGE **HISTORICAL CODE**": {name: "ASGN MORTGAGE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSESSMENT **HISTORICAL CODE**": {name: "ASSESSMENT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT RELEASE": {name: "ASSIGNMENT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSUMPTION": {name: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND **HISTORICAL CODE**": {name: "BOND **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "BY-LAWS": {name: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "CASH REGISTER O **HISTORICAL CODE**": {name: "CASH REGISTER O **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT OWNER **HISTORICAL CODE**": {name: "CERT OWNER **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT PURCH **HISTORICAL CODE**": {name: "CERT PURCH **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE OF CLEARANCE": {name: "CERTIFICATE OF CLEARANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATE": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CHANGE NAME **HISTORICAL CODE**": {name: "CHANGE NAME **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMISSIONERS DEED": {name: "COMMISSIONERS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSENT": {name: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONVEYANCE **HISTORICAL CODE**": {name: "CONVEYANCE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "CORNERS": {name: "CORNERS", doc_type: OTHER, grantors: other, grantees: other}
+  "CORR O&G LEASE **HISTORICAL CODE**": {name: "CORR O&G LEASE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "COVENANTS": {name: "COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECLARATION": {name: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DECREE": {name: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEED CONTRACT": {name: "DEED CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DESCRIPTION **HISTORICAL CODE**": {name: "DESCRIPTION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "DESIGNATION **HISTORICAL CODE**": {name: "DESIGNATION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER **HISTORICAL CODE**": {name: "DISCLAIMER **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "DISCLAIMER INTR **HISTORICAL CODE**": {name: "DISCLAIMER INTR **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT DEED **HISTORICAL CODE**": {name: "EASEMENT DEED **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FINANCING STMT": {name: "FINANCING STMT", doc_type: OTHER, grantors: other, grantees: other}
+  "INST SALES CONT **HISTORICAL CODE**": {name: "INST SALES CONT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT LIEN **HISTORICAL CODE**": {name: "JUDGMENT LIEN **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDGMENT": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LAND PATENT": {name: "LAND PATENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LEASE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LETTERS TESTAMENTARY": {name: "LETTERS TESTAMENTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "LICENSE **HISTORICAL CODE**": {name: "LICENSE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN WITHDRAWAL **HISTORICAL CODE**": {name: "LIEN WITHDRAWAL **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIS PENDENS **HISTORICAL CODE**": {name: "LIS PENDENS **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORANDUM": {name: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MINERAL DEED": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MINERAL QCD": {name: "MINERAL QCD", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING AFFIDAVIT": {name: "MINING AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING AGREEMENT": {name: "MINING AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING ASSIGNMENT": {name: "MINING ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING DECLAR **HISTORICAL CODE**": {name: "MINING DECLAR **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING DEED **HISTORICAL CODE**": {name: "MINING DEED **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING EASEMENT": {name: "MINING EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING LEASE": {name: "MINING LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING LOCATION": {name: "MINING LOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING MISCELLANEOUS": {name: "MINING MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING MORTGAGE **HISTORICAL CODE**": {name: "MINING MORTGAGE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING PROOF OF LABOR": {name: "MINING PROOF OF LABOR", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING QCD": {name: "MINING QCD", doc_type: OTHER, grantors: other, grantees: other}
+  "MINING SHER CRT **HISTORICAL CODE**": {name: "MINING SHER CRT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION **HISTORICAL CODE**": {name: "MODIFICATION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "MODIFICATION": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE ASGN **HISTORICAL CODE**": {name: "MORTGAGE ASGN **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG SUPPLEMENT **HISTORICAL CODE**": {name: "MTG SUPPLEMENT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "NOMINATION **HISTORICAL CODE**": {name: "NOMINATION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTARY": {name: "NOTARY", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE HOLD MC **HISTORICAL CODE**": {name: "NOTICE HOLD MC **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICE": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOVATION **HISTORICAL CODE**": {name: "NOVATION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "NUMBER NOT USED **HISTORICAL CODE**": {name: "NUMBER NOT USED **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "O&G LEASE ASSIGNMENT": {name: "O&G LEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "O&G LEASE RELEASE": {name: "O&G LEASE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "O&G LEASE": {name: "O&G LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "O&G MISCELLANEOUS": {name: "O&G MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "O&G RATIFICATION": {name: "O&G RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH **HISTORICAL CODE**": {name: "OATH **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "OPTION **HISTORICAL CODE**": {name: "OPTION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORDINANCE": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "PERMIT **HISTORICAL CODE**": {name: "PERMIT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "PERS REPS DEED **HISTORICAL CODE**": {name: "PERS REPS DEED **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "PETITION": {name: "PETITION", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT VACATION": {name: "PLAT VACATION", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTY": {name: "POWER OF ATTY", doc_type: OTHER, grantors: other, grantees: other}
+  "PROMIS NOTE **HISTORICAL CODE**": {name: "PROMIS NOTE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "PTL ASGN O&G **HISTORICAL CODE**": {name: "PTL ASGN O&G **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "QUIT CLAIM DEED": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "REDEMPTION CERTIFICATE": {name: "REDEMPTION CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "REL COVENANTS **HISTORICAL CODE**": {name: "REL COVENANTS **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL DISCLAIMER **HISTORICAL CODE**": {name: "REL DISCLAIMER **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL FED TAX LIEN **HISTORICAL CODE**": {name: "REL FED TAX LIEN **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL FINANCE ST **HISTORICAL CODE**": {name: "REL FINANCE ST **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL JUDGMENT **HISTORICAL CODE**": {name: "REL JUDGMENT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL LIS PENDENS **HISTORICAL CODE**": {name: "REL LIS PENDENS **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL LOAN MODIFY **HISTORICAL CODE**": {name: "REL LOAN MODIFY **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL MINING MTG **HISTORICAL CODE**": {name: "REL MINING MTG **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL OF EASEMENT **HISTORICAL CODE**": {name: "REL OF EASEMENT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL OF LEASE **HISTORICAL CODE**": {name: "REL OF LEASE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL OF LIEN **HISTORICAL CODE**": {name: "REL OF LIEN **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL POWER ATTY **HISTORICAL CODE**": {name: "REL POWER ATTY **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REL SUBORD AGRE **HISTORICAL CODE**": {name: "REL SUBORD AGRE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE MTG **HISTORICAL CODE**": {name: "RELEASE MTG **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE PARTIAL": {name: "RELEASE PARTIAL", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE": {name: "RELEASE", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "REPORT **HISTORICAL CODE**": {name: "REPORT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIGNATION": {name: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESOLUTION": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTITUTION **HISTORICAL CODE**": {name: "RESTITUTION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION POA **HISTORICAL CODE**": {name: "REVOCATION POA **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION TITLE TRANSFER ON DEATH": {name: "REVOCATION TITLE TRANSFER ON DEATH", doc_type: OTHER, grantors: other, grantees: other}
+  "REVOCATION": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RIGHT OF WAY **HISTORICAL CODE**": {name: "RIGHT OF WAY **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "ROYALTY INT **HISTORICAL CODE**": {name: "ROYALTY INT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "SALE **HISTORICAL CODE**": {name: "SALE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "SECURITY AGREEMENT": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFF CERTIFICATE ASSIGNMENT": {name: "SHERIFF CERTIFICATE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFF CERTIFICATE": {name: "SHERIFF CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "SHERIFF DEED": {name: "SHERIFF DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "STATEMENT OF CONSIDERATION": {name: "STATEMENT OF CONSIDERATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STIPULATION **HISTORICAL CODE**": {name: "STIPULATION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUMMARY **HISTORICAL CODE**": {name: "SUMMARY **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "SURVEY": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX DEED": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAX LIEN PARTIAL RELEASE": {name: "TAX LIEN PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX LIEN RELEASE": {name: "TAX LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX LIEN WITHDRAWAL": {name: "TAX LIEN WITHDRAWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "TAX LIEN": {name: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATE AGREE **HISTORICAL CODE**": {name: "TERMINATE AGREE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATE LEASE **HISTORICAL CODE**": {name: "TERMINATE LEASE **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "TEST **HISTORICAL CODE**": {name: "TEST **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "TITLE TRANSFER ON DEATH": {name: "TITLE TRANSFER ON DEATH", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRANSFER ON DEATH DEED": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TRUSTEES DEED": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UNUSED FILE NUMBER": {name: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "VACATION **HISTORICAL CODE**": {name: "VACATION **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "VARIANCE": {name: "VARIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANT **HISTORICAL CODE**": {name: "WARRANT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "WARRANTY DEED": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WATER CERT **HISTORICAL CODE**": {name: "WATER CERT **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "WILL": {name: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAW TAX LN **HISTORICAL CODE**": {name: "WITHDRAW TAX LN **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "WITHDRAWAL **HISTORICAL CODE**": {name: "WITHDRAWAL **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+  "WRIT OF FREEMAN **HISTORICAL CODE**": {name: "WRIT OF FREEMAN **HISTORICAL CODE**", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "BIRTH CERT **HISTORICAL CODE**": "BIRTH CERT **HISTORICAL CODE**"
+  "DEATH CERT **HISTORICAL CODE**": "DEATH CERT **HISTORICAL CODE**"
+  "GUARDIANSHIP **HISTORICAL CODE**": "GUARDIANSHIP **HISTORICAL CODE**"
+  "LIEN FOR MEDICAL ASSISTANCE": "LIEN FOR MEDICAL ASSISTANCE"
+  "MARRIAGE APPLICATION": "MARRIAGE APPLICATION"
+  "MARRIAGE CERTIFICATE": "MARRIAGE CERTIFICATE"
+  "MILITARY DISCHARGE": "MILITARY DISCHARGE"

@@ -68,7 +68,7 @@ codes:
   "ASSIGNMENT OF LEASE": {name: "ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNMENT OF MORTGAGE": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSIGNMENT RENTS": {name: "ASSIGNMENT RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
-  "ASSN": {name: "ASSN", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSN": {name: "ASSN", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
   "ASSUMPTION MTG": {name: "ASSUMPTION MTG", doc_type: OTHER, grantors: other, grantees: other}
   "AUDITORS DEED": {name: "AUDITORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "BILL OF SALE": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
@@ -107,7 +107,7 @@ codes:
   "LEASE": {name: "LEASE", doc_type: LEASE, grantors: grantor, grantees: grantee}
   "LEASE ABANDONMENT": {name: "LEASE ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
   "LEASE ADDEN": {name: "LEASE ADDEN", doc_type: OTHER, grantors: other, grantees: other}
-  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "LIS PENDENS": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   "MANUFACTURED HOME": {name: "MANUFACTURED HOME", doc_type: OTHER, grantors: other, grantees: other}
   "MASTER MORTGAGE": {name: "MASTER MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
@@ -185,7 +185,7 @@ codes:
   "TRUST": {name: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
   "WAIVER MORTGAGE": {name: "WAIVER MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
-  "WORK COMP LIEN": {name: "WORK COMP LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "WORK COMP LIEN": {name: "WORK COMP LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "WTHD F T L": {name: "WTHD F T L", doc_type: OTHER, grantors: other, grantees: other}
 exclude_codes:
   "CHILD SUPPORT": "CHILD SUPPORT"

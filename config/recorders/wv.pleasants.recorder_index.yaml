@@ -46,7 +46,7 @@ terms:
 codes:
   "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AGREEMENT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "AMENDED DEED OF TRUST": {name: "AMENDED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDED DEED OF TRUST": {name: "AMENDED DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
   "AMENDED INVENTORY": {name: "AMENDED INVENTORY", doc_type: OTHER, grantors: other, grantees: other}
   "ANCILLARY ADMIN NO WILL": {name: "ANCILLARY ADMIN NO WILL", doc_type: OTHER, grantors: other, grantees: other}
   "ANCILLARY ADMINISTRATION": {name: "ANCILLARY ADMINISTRATION", doc_type: OTHER, grantors: other, grantees: other}

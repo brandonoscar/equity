@@ -67,7 +67,7 @@ codes:
   "FF": {name: "FIXTURE FILINGS", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
   "IND": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
   "JTD": {name: "JOIN TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "LEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LEN": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
   "MDOT": {name: "MODIFICATIION OF DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "MDT": {name: "MASTER DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "MEMO": {name: "MEMO", doc_type: OTHER, grantors: other, grantees: other}
@@ -100,7 +100,7 @@ codes:
   "ROF": {name: "RIGHT OF FIRST REFUSAL TO PURC", doc_type: OTHER, grantors: other, grantees: other}
   "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
-  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: RELEASE, grantors: other, grantees: other}
   "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

@@ -97,3 +97,49 @@ def test_cli_with_the_runs_claim_amounts(tmp_path: Path, capsys: pytest.CaptureF
     assert deal_ledger.main(["add", "--claim", "c1", "--kind", "paid", "--amount", "1",
                              "--on", "not a date", *base]) == 1  # fmt: skip
     assert deal_ledger.read(tmp_path / "missing.jsonl") == []
+
+
+def test_tasks_name_who_and_what_and_done_carries_the_proof(tmp_path: Path) -> None:
+    path = tmp_path / "ledger.jsonl"
+    deal_ledger.add("c1", "paid", "1000", path=path, now=T)
+    t1 = deal_ledger.add("c1", "task", responsible="TESTOWNER AGENT ONE",
+                         act="record the abstract", due="2027-01-15", path=path, now=T)  # fmt: skip
+    assert (t1["responsible"], t1["act"], t1["due"]) == (
+        "TESTOWNER AGENT ONE", "record the abstract", "2027-01-15")  # fmt: skip
+    assert "amount" not in t1 and "on" not in t1
+    t2 = deal_ledger.add("c1", "task", responsible="TESTOWNER AGENT TWO", act="serve the writ",
+                         path=path, now=T)  # fmt: skip
+    t3 = deal_ledger.add("c2", "task", responsible="TESTOWNER AGENT ONE", act="call",
+                         path=path, now=T)  # fmt: skip
+    for bad, error in (
+        ({"kind": "done", "of": t1["id"]}, "needs proof"),
+        ({"kind": "done", "of": t3["id"], "proof": "x"}, "no task"),  # another claim's task
+        ({"kind": "done", "of": "nope", "proof": "x"}, "no task"),
+        ({"kind": "task", "act": "no one"}, "responsible person and an act"),
+        (
+            {"kind": "task", "responsible": "TESTOWNER AGENT ONE", "act": "x", "amount": "5"},
+            "no amount",
+        ),
+        ({"kind": "paid", "amount": "5", "responsible": "TESTOWNER AGENT ONE"}, "only a task"),
+        ({"kind": "paid", "amount": "5", "proof": "x"}, "only a done"),
+    ):
+        with pytest.raises(ValueError, match=error):
+            deal_ledger.add("c1", path=path, now=T, **bad)
+    done = deal_ledger.add("c1", "done", of=t1["id"], proof="recorded as 2027-000123",
+                           on="2027-01-10", path=path, now=T)  # fmt: skip
+    assert (done["of"], done["proof"], done["on"]) == (t1["id"], "recorded as 2027-000123",
+                                                       "2027-01-10")  # fmt: skip
+    with pytest.raises(ValueError, match="already done"):
+        deal_ledger.add("c1", "done", of=t1["id"], proof="again", path=path, now=T)
+    deal_ledger.add("c1", "void", of=t2["id"], note="not needed", path=path, now=T)
+    with pytest.raises(ValueError, match="void"):
+        deal_ledger.add("c1", "done", of=t2["id"], proof="x", path=path, now=T)
+    entries = deal_ledger.read(path)
+    listed = deal_ledger.tasks(entries)
+    assert [(t["id"], t["completed"] and t["completed"]["proof"]) for t in listed] == [
+        (t1["id"], "recorded as 2027-000123"), (t3["id"], None)]  # fmt: skip
+    assert [t["id"] for t in deal_ledger.tasks(entries, open_only=True)] == [t3["id"]]
+    # tasks are not money: the summary is the paid entry alone
+    assert deal_ledger.summary(entries) == [
+        {"claim_uid": "c1", "entries": 1, "first_on": "2026-12-15", "last_on": "2026-12-15",
+         "paid": "1000.00", "spent": "0.00", "collected": "0.00", "net": "-1000.00"}]  # fmt: skip

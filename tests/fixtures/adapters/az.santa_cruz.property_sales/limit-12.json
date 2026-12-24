@@ -1,0 +1,90 @@
+{
+ "layer": "https://services1.arcgis.com/ZrefO5k0ipEAOFhn/arcgis/rest/services/LatestParcelSales/FeatureServer/2",
+ "rows": [
+  {
+   "OBJECTID_1": 1,
+   "PARCELNO": "10134002A",
+   "RECEPTIONNO": "20110007002",
+   "SALEDATE": "2011-09-01",
+   "SALEPRICE": 54900
+  },
+  {
+   "OBJECTID_1": 2,
+   "PARCELNO": "10520081",
+   "RECEPTIONNO": "20180006595",
+   "SALEDATE": "2018-10-01",
+   "SALEPRICE": 14500
+  },
+  {
+   "OBJECTID_1": 3,
+   "PARCELNO": "10521015",
+   "RECEPTIONNO": "20080004700",
+   "SALEDATE": "1800-01-01",
+   "SALEPRICE": 0
+  },
+  {
+   "OBJECTID_1": 4,
+   "PARCELNO": "11507394",
+   "RECEPTIONNO": "20040111671",
+   "SALEDATE": "2004-10-07",
+   "SALEPRICE": 5500
+  },
+  {
+   "OBJECTID_1": 5,
+   "PARCELNO": "11511138",
+   "RECEPTIONNO": "20040000414153",
+   "SALEDATE": "2004-12-07",
+   "SALEPRICE": 0
+  },
+  {
+   "OBJECTID_1": 6,
+   "PARCELNO": "12002301",
+   "RECEPTIONNO": "20160000508",
+   "SALEDATE": "2016-01-27",
+   "SALEPRICE": 0
+  },
+  {
+   "OBJECTID_1": 7,
+   "PARCELNO": "13303327",
+   "RECEPTIONNO": "19960003482",
+   "SALEDATE": "1996-05-06",
+   "SALEPRICE": 0
+  },
+  {
+   "OBJECTID_1": 8,
+   "PARCELNO": "10538007",
+   "RECEPTIONNO": "20040013853",
+   "SALEDATE": "2004-11-30",
+   "SALEPRICE": 175000
+  },
+  {
+   "OBJECTID_1": 9,
+   "PARCELNO": "11211049",
+   "RECEPTIONNO": "19920001476",
+   "SALEDATE": "1992-02-24",
+   "SALEPRICE": 25000
+  },
+  {
+   "OBJECTID_1": 10,
+   "PARCELNO": "11307007F",
+   "RECEPTIONNO": "19930003946",
+   "SALEDATE": "1993-06-08",
+   "SALEPRICE": 337500
+  },
+  {
+   "OBJECTID_1": 11,
+   "PARCELNO": "11450171",
+   "RECEPTIONNO": "20150004563",
+   "SALEDATE": "2015-08-01",
+   "SALEPRICE": 25000
+  },
+  {
+   "OBJECTID_1": 12,
+   "PARCELNO": "11506370",
+   "RECEPTIONNO": "20220007387",
+   "SALEDATE": "2022-09-01",
+   "SALEPRICE": 0
+  }
+ ],
+ "where": "(RECEPTIONNO IS NOT NULL AND PARCELNO IS NOT NULL)"
+}

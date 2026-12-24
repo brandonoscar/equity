@@ -26,6 +26,7 @@ from equity.adapters.acclaim import (
     record_time,
 )
 from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.fl.citrus_civil import CookieTransport
 from equity.adapters.http import PoliteClient
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.registry import REGISTRY, by_source_id
@@ -962,3 +963,54 @@ def test_captcha_switches_and_released_dates() -> None:
     assert acclaim.released_through("Released through date: 12/9/2026 |") == date(2026, 12, 9)
     assert acclaim.released_through("Verified through: 12/16/2026 | Last CFN") == date(2026, 12, 16)
     assert acclaim.released_through("As of 12/17/2026") is None
+
+
+def test_a_build_leaves_an_unreadable_day_but_never_a_captcha() -> None:
+    skip = acclaim.AcclaimRecorderIndex.skip_errors
+    assert issubclass(acclaim.DayRefused, skip)
+    assert not issubclass(acclaim.CaptchaRequired, skip)
+    assert not issubclass(RuntimeError, skip)
+
+
+def test_an_old_midnight_read_under_daylight_saving_keeps_its_day() -> None:
+    def ms(*at: int) -> str:
+        return f"/Date({int(datetime(*at, tzinfo=UTC).timestamp() * 1000)})/"  # type: ignore[misc, arg-type]
+
+    la = "America/Los_Angeles"
+    # Midnight on 1913-10-25 as a server at UTC-7 sends it; the zone was at UTC-8 that year.
+    assert acclaim.record_time(ms(1913, 10, 25, 7), la) == "1913/10/25 00:00:00"
+    assert (
+        acclaim.record_time(ms(1913, 10, 25, 12), la) == "1913/10/25 04:00:00"
+    )  # other hours stay
+    assert acclaim.record_time(ms(1913, 11, 3, 8), la) == "1913/11/03 00:00:00"
+    assert acclaim.record_time(ms(2026, 12, 2, 7), la) == "2026/12/01 23:00:00"  # a real 11 pm
+
+
+def test_another_days_row_is_left_out_only_when_a_new_session_shows_it_again() -> None:
+    sid = "fl.highlands.recorder_index"
+    cfg = _cfg(sid)
+    own = _raw(cfg, instrument="100", recorded="2026/12/01", doc_type="DEED")
+    other = _raw(cfg, instrument="101", recorded="2026/12/02", doc_type="DEED")
+    # The site itself answers with the next day's document.
+    t = FakeAcclaim(cfg, [own, other])
+    a = _adapter(sid, t)
+    a._session = CookieTransport()
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert (body["total"], body["other_days"], len(body["rows"])) == (1, 1, 1)
+    assert len(t.gets) == 2  # the form was read again in a new session
+
+    # An earlier search's grid: the new session shows this day's own document.
+    class Stale(FakeAcclaim):
+        def get(self, url: str, headers: Mapping[str, str],
+                timeout: float) -> tuple[int, bytes, str]:  # fmt: skip
+            if len(self.gets) == 1:
+                self.rows = [own]
+            return super().get(url, headers, timeout)
+
+    a = _adapter(sid, Stale(cfg, [other]))
+    a._session = CookieTransport()
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["total"] == 1 and "other_days" not in body
+    # Without a session to renew, the day is refused.
+    with pytest.raises(acclaim.DayRefused, match="holds a row of 2026-12-02"):
+        _adapter(sid, FakeAcclaim(cfg, [other])).fetch(FetchRequest({"day": "2026-12-01"}))

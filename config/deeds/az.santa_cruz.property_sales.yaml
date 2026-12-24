@@ -1,0 +1,42 @@
+source_id: az.santa_cruz.property_sales
+state: AZ
+county_fips: "04023"
+# Santa Cruz County AZ (Nogales), the county GIS office's 'LatestParcelSales' service: every
+# document the assessor ties to a parcel (table 2 AccountSales, 101,485 rows on 2026-12-23) with
+# its date and price from the Sales table (3, 86,742 documents), joined on the document number.
+# The Sales table's GRANTOR, GRANTEE and DEEDDESCRIPTION hold one same value on all 86,742 rows
+# (a failed join at the county), so they are NOT read: no parties and no deed type here. A row
+# with a price is a DEED; one with none (0) is OTHER, as the document may be any kind. Dates
+# outside 1930-2026 (mostly the placeholder 1800-01-01, about 2,000 rows) are left out.
+api: arcgis
+layer_url: https://services1.arcgis.com/ZrefO5k0ipEAOFhn/arcgis/rest/services/LatestParcelSales/FeatureServer/2
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, PARCELNO, RECEPTIONNO]
+where: "RECEPTIONNO IS NOT NULL AND PARCELNO IS NOT NULL"
+partition: oid
+oid_field: OBJECTID_1
+oid_window: 20000
+enrich:
+  arcgis: https://services1.arcgis.com/ZrefO5k0ipEAOFhn/arcgis/rest/services/LatestParcelSales/FeatureServer/3
+  key: RECEPTIONNO
+  field: RECEPTIONNO
+  columns: [SALEDATE, SALEPRICE]
+  whole_layer: true
+date_field: SALEDATE
+rewrite:
+  SALEDATE: {pattern: '^(?!19[3-9]\d|20[01]\d|202[0-6]).*$', replace: ''}
+uid: [RECEPTIONNO, PARCELNO]
+doc_type:
+  field: SALEPRICE
+  map: {"0": OTHER, "0.0": OTHER, "": OTHER}
+  default: DEED
+doc_type_raw: Santa Cruz County AZ assessor sale record
+consideration: SALEPRICE
+parties: []   # the names in the Sales table are one repeated value
+parcel: {kind: pin, field: PARCELNO, county_fips: "04023", evidence: [RECEPTIONNO]}   # = az.santa_cruz.parcels APN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ddd112cde692454e801875fc51130d2c
+  summary: "Santa Cruz County (AZ) GIS ArcGIS Online item 'LatestParcelSales', public hosted feature service, free, no login, token or fee; no license, access or use-constraint text on the item. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
