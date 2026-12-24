@@ -22,7 +22,10 @@ uid: [PropertyNumber, DateRecord, deed_bkpg, DeedType]   # a parcel drawn as sev
 doc_type:
   field: DeedType
   default: OTHER
-  map: {"WD": DEED, "SP WD": DEED, "TRWD": DEED, "CRPWD": DEED, "CORWD": DEED, "SPTWD": DEED, "COCWD": DEED, "SPCWD": DEED, "QC": DEED, "TRQC": DEED, "CORQC": DEED, "CRPQC": DEED, "DEED": DEED, "AFF": AFFIDAVIT, "ESMT": EASEMENT, "EASEMENT": EASEMENT, "LEASE": LEASE}
+  map: {"WD": DEED, "SP WD": DEED, "TRWD": DEED,
+        "CRPWD": DEED,   # pragma: allowlist secret (a deed code, not a password)
+        "CORWD": DEED, "SPTWD": DEED, "COCWD": DEED, "SPCWD": DEED, "QC": DEED, "TRQC": DEED, "CORQC": DEED, "CRPQC": DEED,
+        "DEED": DEED, "AFF": AFFIDAVIT, "ESMT": EASEMENT, "EASEMENT": EASEMENT, "LEASE": LEASE}
 doc_type_raw: {field: DeedType}
 parties: []   # the layer names the current owner, not the parties to the document
 parcel: {kind: pin, field: PropertyNumber, county_fips: "29213"}   # = mo.taney.parcels PropertyNumber
