@@ -2673,10 +2673,12 @@ STATES: dict[str, dict[str, Any]] = {
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
                       "wa.kitsap.parcels", "wa.pierce.parcels", "wa.chelan.parcels",
                       "wa.skamania.parcels", "wa.wahkiakum.parcels",
-                      "wa.walla_walla.parcels", "wa.pend_oreille.parcels"],
-           # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
-           # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
-           "deeds": ["wa.grant.parcel_sales", "wa.pend_oreille.recorder_index"],
+                      "wa.walla_walla.parcels", "wa.pend_oreille.parcels",
+                      "wa.benton.parcels", "wa.grays_harbor.parcels", "wa.whitman.parcels"],
+           # Grant County qualifying sales by excise affidavit; Benton's sales by parcel.
+           # wa.clark.taxlot_sales is not read: no run has a Clark owner layer.
+           "deeds": ["wa.grant.parcel_sales", "wa.benton.sales_history",
+                     "wa.pend_oreille.recorder_index"],
            "mortgages": ["wa.pend_oreille.recorder_index"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes", "va.staunton_city.delinquent_taxes"],

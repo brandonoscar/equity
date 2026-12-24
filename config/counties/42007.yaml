@@ -2,7 +2,7 @@ source_id: pa.beaver.parcels
 state: PA
 # Beaver County (PA) parcels with the assessment office's record (90,313 rows, 89,913 with an
 # owner, on 2026-12-23, data of January 2024): owner, mailing and property address, 2023
-# assessed and market values, deed book and page, year built. Later buyers are not in it.
+# assessed value, deed book and page, year built. Later buyers are not in it.
 # Lender_Name (who gets the tax bill for the lender) is not read here.
 layer_url: https://services7.arcgis.com/l2BIXyqwNP1AZou5/arcgis/rest/services/Parcels_Tyler/FeatureServer/0
 filter: "Parcel_ID > ' ' AND Owner_Name1 > ' '"
@@ -20,15 +20,12 @@ fields:
   mail_city_state_zip: {join: [Mail_City, Mail_Zipcode]}   # 'ALIQUIPPA PA' + '15001'
   situs_line1: {join: [Location_Number, Location_Street]}
   situs_state: {const: PA}
-  land_value: Land_Mark_Value
-  bldg_value: Building_Mark_Value
-  total_value: Total_Mark_Value
   assessed_value: Total_Value
   deed_book: Book
   deed_page: Page
   land_use_desc: Landuse
   year_built: Year_Built
-value_basis: "Land / Building / Total_Mark_Value = the county's market values and Total_Value = the assessed value, a stated Ratio of it (0.5 on 89,438 of 89,913 parcels), for Assessment_Year (2023 on every row)."
+value_basis: "Total_Value = the assessed value for Assessment_Year (2023 on every row), a stated Ratio (0.5 on most parcels) of an old base-year value. The base-year Land / Building / Total_Mark_Value are not mapped: they are not market value (the 2,021 homes sold in 2023 went for a median 3.7 times them)."
 terms:
   url: https://www.arcgis.com/home/item.html?id=26e83ddfbcfd42d399ee117ac7583a10
   summary: "Beaver County, PA (Planning Commission) ArcGIS Online account, item 'Parcels_Tyler' ('Beaver County parcels'), public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."

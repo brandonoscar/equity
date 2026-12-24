@@ -1,0 +1,35 @@
+source_id: wa.benton.parcels
+state: WA
+# Benton County (WA) parcels with the assessor's record (80,217 rows, 79,921 with an owner, on
+# 2026-12-23, edited 2026-11-12), published by Yakima County GIS and credited to Benton County:
+# owner, mailing and property address, values, year built. SITUS_ADDR is 'street CR LF city, WA'.
+layer_url: https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Benton_County_Parcels/FeatureServer/0
+filter: "GEO_ID > ' ' AND OWNER_NAME > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "005"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: GEO_ID          # the 15-character tax parcel number
+  tax_year: {as_retrieved: true}
+  owner1: OWNER_NAME
+  mail_line1: {join: [ADDR_LINE1, ADDR_LINE2, ADDR_LINE3]}
+  mail_city: ADDR_CITY
+  mail_state: ADDR_STATE
+  mail_zip: ADDR_ZIP
+  situs_full: SITUS_ADDR
+  situs_state: {const: WA}
+  land_value: LANDVA
+  bldg_value: IMPRV_VAL
+  total_value: APPRAISED_
+  land_use_code: PRIMARY_US
+  year_built: YEAR_BLT
+value_basis: "LANDVA / IMPRV_VAL / APPRAISED_ = the Assessor's land, improvement and appraised values (Washington assesses at 100% of true and fair value, RCW 84.40.030). The layer states no roll year, so values are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1b877de44ccb4d1fa14bbaa476844638
+  summary: "Yakima County GIS ArcGIS Online organization (urlKey YakimaCounty), item 'Benton_County_Parcels' (credit 'Benton County'), public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
