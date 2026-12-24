@@ -128,3 +128,19 @@ def test_a_debt_list_linking_too_many_owner_parcels_is_flagged() -> None:
     flagged = outliers(con)
     assert [o["source_id"] for o in flagged] == ["zz.roll"]
     assert flagged[0]["share"] == 1.0
+
+
+def test_temp_limit_follows_the_free_disk(monkeypatch: pytest.MonkeyPatch) -> None:
+    usage = type("Usage", (), {"free": 60 * 10**9})
+    from equity.matching.resolve import temp_limit
+
+    monkeypatch.delenv("EQUITY_TEMP_LIMIT", raising=False)
+    monkeypatch.setattr("equity.matching.resolve.shutil.disk_usage", lambda _: usage)
+    assert temp_limit() == "55GB"
+    usage.free = 2 * 10**9  # a nearly full disk still gets a cap, and the run fails cleanly
+    assert temp_limit() == "1GB"
+    monkeypatch.setenv("EQUITY_TEMP_LIMIT", "8 gb")
+    assert temp_limit() == "8GB"
+    monkeypatch.setenv("EQUITY_TEMP_LIMIT", "all of it")
+    with pytest.raises(ValueError, match="EQUITY_TEMP_LIMIT"):
+        temp_limit()

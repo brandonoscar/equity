@@ -104,26 +104,30 @@ WHERE 'owner:' || o.party_id IN (SELECT src FROM graph_edges UNION SELECT dst FR
   AND ((o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '')
        OR (o.party_kind <> 'org' AND name_words(o.name_key) >= 2));
 CREATE OR REPLACE TEMP TABLE g_group AS
-WITH c AS (
-    SELECT o.party_id, o.party_kind, o.suffix_key, o.mail_zip,
-           CASE WHEN o.party_kind = 'org' THEN 'org:' || o.org_name_norm
-                ELSE 'person:' || o.name_key END AS k,
-           coalesce(mb.base_key, o.mail_key) AS mail, coalesce(sb.base_key, o.situs_key) AS situs
-    FROM owners o
-    LEFT JOIN addr_base mb ON mb.addr_key = o.mail_key
-    LEFT JOIN addr_base sb ON sb.addr_key = o.situs_key
-    WHERE coalesce(o.name_variant, 'alias') = 'alias'
+WITH s AS MATERIALIZED (  -- the seeded names' owners first: every owner's addresses do not fit
+    SELECT * FROM (
+        SELECT party_id, party_kind, suffix_key, mail_zip, mail_key, situs_key,
+               CASE WHEN party_kind = 'org' THEN 'org:' || org_name_norm
+                    ELSE 'person:' || name_key END AS k
+        FROM owners WHERE coalesce(name_variant, 'alias') = 'alias')
+    WHERE k IN (SELECT k FROM g_seed)
+), c AS MATERIALIZED (
+    SELECT s.party_id, s.party_kind, s.suffix_key, s.mail_zip, s.k,
+           coalesce(mb.base_key, s.mail_key) AS mail, coalesce(sb.base_key, s.situs_key) AS situs
+    FROM s
+    LEFT JOIN addr_base mb ON mb.addr_key = s.mail_key
+    LEFT JOIN addr_base sb ON sb.addr_key = s.situs_key
 )
 SELECT DISTINCT party_id, k AS grp, 'owner_org_name' AS rule_id, 'auto' AS decision
-FROM c WHERE party_kind = 'org' AND k IN (SELECT k FROM g_seed)
+FROM c WHERE party_kind = 'org'
 UNION ALL
 SELECT DISTINCT party_id, k || '|' || suffix_key || '|' || a, 'owner_name_address', 'auto'
 FROM (SELECT party_id, k, suffix_key, mail AS a FROM c WHERE party_kind <> 'org'
       UNION SELECT party_id, k, suffix_key, situs FROM c WHERE party_kind <> 'org')
-WHERE a IS NOT NULL AND k IN (SELECT k FROM g_seed)
+WHERE a IS NOT NULL
 UNION ALL
 SELECT DISTINCT party_id, k || '|' || suffix_key || '|zip:' || mail_zip, 'owner_name_zip', 'review'
-FROM c WHERE party_kind <> 'org' AND mail_zip IS NOT NULL AND k IN (SELECT k FROM g_seed);
+FROM c WHERE party_kind <> 'org' AND mail_zip IS NOT NULL;
 INSERT INTO graph_edges
 WITH hub AS (SELECT grp, rule_id, min(party_id) AS h FROM g_group GROUP BY grp, rule_id)
 SELECT DISTINCT 'owner:' || g.party_id, 'owner:' || hub.h, 'same_owner', g.rule_id, g.decision
@@ -178,7 +182,7 @@ INSERT INTO graph_edges
 SELECT DISTINCT 'officer:' || c.party_id, 'company:' || b.sos_id, 'member_company',
        'org_name_registry', CASE WHEN len(k.ids) > 1 THEN 'review' ELSE 'auto' END
 FROM company_people c JOIN biz_by_key k ON k.org_key = org_key(c.name)
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
 WHERE (c.party_kind = 'org' OR org_key(c.name) <> upper(trim(c.name)))
   AND org_key(c.name) <> '' AND b.sos_id <> c.sos_id;
 INSERT INTO graph_edges
@@ -194,19 +198,25 @@ WHERE len(k.ids) > 1 AND x.id <> k.ids[1];
 # the debtor: these edges have decision 'household' and join no set (comp_auto, comp_any).
 HOUSEHOLD_SQL = """
 CREATE OR REPLACE TEMP TABLE households AS
+WITH n AS MATERIALIZED (  -- names first (resolve.addr_names), then whose they are
+    SELECT *, list_filter(string_split(d_name, ' '),
+                          lambda w: list_contains(string_split(o_name, ' '), w))[1] AS surname
+    FROM addr_names
+    WHERE name_words(d_name) = 2 AND name_words(o_name) = 2
+      AND len(name_only(d_name, o_name)) = 1 AND len(name_only(o_name, d_name)) = 1
+      AND length(list_filter(string_split(d_name, ' '),
+                             lambda w: list_contains(string_split(o_name, ' '), w))[1]) >= 2
+      AND name_only(d_name, o_name)[1] IN (SELECT name FROM first_names)
+      AND name_only(o_name, d_name)[1] IN (SELECT name FROM first_names)
+      AND nick_key(d_name) <> nick_key(o_name)
+)
 SELECT DISTINCT po.person_id, o.party_id AS owner_party_id, o.parcel_uid, d.raw_name AS debtor_name,
-       o.name_key AS owner_name_key, aa.k2 AS addr_key,
-       list_filter(string_split(d.name_key, ' '),
-                   lambda w: list_contains(string_split(o.name_key, ' '), w))[1] AS surname
-FROM debtors d JOIN person_of po ON po.party_id = d.party_id
-JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) = 2 AND name_words(o.name_key) = 2
-  AND len(name_only(d.name_key, o.name_key)) = 1 AND len(name_only(o.name_key, d.name_key)) = 1
-  AND length(list_filter(string_split(d.name_key, ' '),
-                         lambda w: list_contains(string_split(o.name_key, ' '), w))[1]) >= 2
-  AND name_only(d.name_key, o.name_key)[1] IN (SELECT name FROM first_names)
-  AND name_only(o.name_key, d.name_key)[1] IN (SELECT name FROM first_names)
-  AND nick_key(d.name_key) <> nick_key(o.name_key);
+       n.o_name AS owner_name_key, n.o_addr AS addr_key, n.surname
+FROM n JOIN debtors d ON d.addr_key = n.d_addr AND d.name_key = n.d_name
+                     AND d.suffix_key = n.d_suffix
+JOIN person_of po ON po.party_id = d.party_id
+JOIN o_by_addr o ON o.k = n.o_addr AND o.name_key = n.o_name AND o.suffix_key = n.o_suffix
+WHERE d.party_kind <> 'org';
 INSERT INTO graph_edges
 SELECT DISTINCT 'person:' || person_id, 'owner:' || owner_party_id, 'household',
        'same_surname_address', 'household'
@@ -366,7 +376,7 @@ def compute(
         con.execute(OFFICER_SQL)
     if _has(con, "company_people") and _has(con, "biz_by_key"):
         con.execute(COMPANY_SQL)
-    if _has(con, "o_by_addr") and _has(con, "first_names"):
+    if _has(con, "addr_names") and _has(con, "first_names"):
         con.execute(HOUSEHOLD_SQL)
     else:
         con.execute("CREATE OR REPLACE TEMP TABLE households (person_id VARCHAR, "

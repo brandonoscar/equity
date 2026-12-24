@@ -95,13 +95,17 @@ FROM debtors
 WHERE NOT released AND doc_type <> 'LIS_PENDENS' AND recorded_on IS NOT NULL
   AND NOT starts_with(party_id, 'owner-of:');
 CREATE TEMP TABLE transfer_hits AS
-SELECT DISTINCT o.party_id, o.debt_uid, o.debt_on, o.name_key, o.county,
-       g.instrument_uid AS deed_uid
-FROM open_debt o JOIN deed_party g ON g.role = 'grantor'
- AND ((o.party_kind <> 'org' AND coalesce(g.party_kind, '') <> 'org'
-       AND name_words(o.name_key) >= 2 AND g.name_key = o.name_key)
-      OR (o.party_kind = 'org' AND g.party_kind = 'org'
-          AND coalesce(o.org_name_norm, '') <> '' AND g.org_name_norm = o.org_name_norm));
+-- One equality join per kind of name: an OR of the two would compare every debtor with every
+-- grantor.
+SELECT o.party_id, o.debt_uid, o.debt_on, o.name_key, o.county, g.instrument_uid AS deed_uid
+FROM open_debt o JOIN deed_party g ON g.name_key = o.name_key
+WHERE g.role = 'grantor' AND o.party_kind <> 'org' AND coalesce(g.party_kind, '') <> 'org'
+  AND name_words(o.name_key) >= 2
+UNION
+SELECT o.party_id, o.debt_uid, o.debt_on, o.name_key, o.county, g.instrument_uid
+FROM open_debt o JOIN deed_party g ON g.org_name_norm = o.org_name_norm
+WHERE g.role = 'grantor' AND o.party_kind = 'org' AND g.party_kind = 'org'
+  AND coalesce(o.org_name_norm, '') <> '';
 CREATE TEMP TABLE grantee_summary AS
 SELECT instrument_uid, list(DISTINCT raw_name ORDER BY raw_name) AS grantees,
        bool_or(party_kind = 'org') AS grantee_org,
@@ -147,9 +151,10 @@ CREATE TEMP TABLE nominee AS
 SELECT DISTINCT f.debtor_party_id, f.deed_uid, b.sos_id
 FROM transfer_flags f
 JOIN debtors d ON d.party_id = f.debtor_party_id
-JOIN grantee_summary g ON g.instrument_uid = f.deed_uid
-JOIN biz_by_key k ON list_contains(g.orgs, k.org_key)
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+JOIN (SELECT instrument_uid, unnest(orgs) AS org FROM grantee_summary) g
+  ON g.instrument_uid = f.deed_uid
+JOIN biz_key_id k ON k.org_key = g.org
+JOIN biz b ON b.sos_id = k.sos_id
 JOIN company_people c ON c.sos_id = b.sos_id AND c.name_key = d.name_key
 WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2;
 UPDATE transfer_flags SET nominee_llc = true, nominee_sos_id = n.sos_id

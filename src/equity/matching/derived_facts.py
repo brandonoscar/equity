@@ -263,6 +263,7 @@ from equity.config import _load
 from equity.matching import claim_events
 from equity.matching.resolve import (
     STOP,
+    _q,
     _table_exists,
     _view,
     debt_kinds,
@@ -373,6 +374,15 @@ def obligor_classes(config_dir: Path | None = None) -> list[tuple[str, str]]:
     expressions searched in an organization debtor's name in upper case."""
     data = _load(CONFIG, config_dir)
     return [(str(k), str(v)) for k, v in (data.get("obligor_class") or {}).items()]
+
+
+def obligor_sql(patterns: list[tuple[str, str]]) -> str:
+    """OBLIGOR_SQL for the (class, pattern) pairs, in order."""
+    whens = [f"WHEN regexp_matches(name, {_q(p)})" for _, p in patterns]
+    return OBLIGOR_SQL.format(
+        classes=" ".join(f"{w} THEN {_q(c)}" for w, (c, _) in zip(whens, patterns, strict=True)),
+        orders=" ".join(f"{w} THEN {i}" for i, w in enumerate(whens)),
+    )
 
 
 def run_id(as_of: dt.date | None, sources: Iterable[str]) -> str:
@@ -600,7 +610,7 @@ REGISTRY_SQL = """
 CREATE OR REPLACE TEMP TABLE df_grantee_biz AS
 SELECT DISTINCT ge.instrument_uid AS deed_uid, b.sos_id
 FROM deed_party ge JOIN biz_by_key k ON k.org_key = ge.org_name_norm
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
 WHERE ge.role = 'grantee' AND ge.party_kind = 'org' AND coalesce(ge.org_name_norm, '') <> ''
   AND ge.instrument_uid IN (SELECT deed_uid FROM df_scope);
 INSERT INTO df_rows BY NAME
@@ -813,16 +823,18 @@ GROUP BY c.sos_id;
 """
 
 # Obligor class of a debtor that is not a person, from words in its name
-# (config/derived_facts.yaml obligor_class, df_obligor_pat): the first class that matches.
+# (config/derived_facts.yaml obligor_class): the first class that matches. The patterns are
+# written into the SQL, so each is compiled once; read from a table it is compiled per row.
 OBLIGOR_SQL = """
 INSERT INTO df_rows BY NAME
 SELECT 'derived_facts.obligor_class' AS rule_id, 'party' AS subject_kind,
        d.party_id AS subject_id, 'obligor_class' AS fact,
-       arg_min(p.cls, p.ord) AS value_text, [d.party_id] AS citations
-FROM (SELECT DISTINCT party_id, raw_name, party_kind FROM debtors
-      WHERE coalesce(party_kind, '') <> 'person' AND coalesce(raw_name, '') <> ''
-        AND NOT starts_with(party_id, 'owner-of:')) d
-JOIN df_obligor_pat p ON regexp_matches(upper(d.raw_name), p.pattern)
+       arg_min(d.cls, d.ord) AS value_text, [d.party_id] AS citations
+FROM (SELECT party_id, CASE {classes} END AS cls, CASE {orders} END AS ord
+      FROM (SELECT DISTINCT party_id, upper(raw_name) AS name FROM debtors
+            WHERE coalesce(party_kind, '') <> 'person' AND coalesce(raw_name, '') <> ''
+              AND NOT starts_with(party_id, 'owner-of:'))) d
+WHERE d.cls IS NOT NULL
 GROUP BY d.party_id;
 """
 
@@ -1113,13 +1125,22 @@ SELECT 'derived_facts.assignment_names_assignee' AS rule_id, 'instrument' AS sub
 FROM df_chain_doc c
 WHERE c.doc_uid IN (SELECT instrument_uid FROM m_ip);
 INSERT INTO df_rows BY NAME
+WITH chained AS (
+    SELECT DISTINCT l.lien_uid, l.release_uid
+    FROM lien_status l
+    JOIN (SELECT instrument_uid, list(DISTINCT k) AS ks FROM m_names
+          WHERE role = 'lender' AND k IS NOT NULL GROUP BY instrument_uid) s
+      ON s.instrument_uid = l.release_uid
+    JOIN (SELECT mortgage_uid, list(DISTINCT k) AS ks FROM df_chain_name
+          WHERE role IN ('lender', 'assignee') AND k IS NOT NULL GROUP BY mortgage_uid) c
+      ON c.mortgage_uid = l.lien_uid
+    WHERE list_has_any(s.ks, c.ks)
+)
 SELECT DISTINCT 'derived_facts.release_party_in_assignment_chain' AS rule_id,
        'instrument' AS subject_kind, l.lien_uid AS subject_id, 'instrument' AS related_kind,
        l.release_uid AS related_id, 'release_party_in_assignment_chain' AS fact,
-       EXISTS (SELECT 1 FROM m_names s JOIN df_chain_name c ON c.k = s.k
-               WHERE s.instrument_uid = l.release_uid AND s.role = 'lender'
-                 AND c.mortgage_uid = l.lien_uid
-                 AND c.role IN ('lender', 'assignee')) AS value_bool,
+       EXISTS (SELECT 1 FROM chained c WHERE c.lien_uid = l.lien_uid
+                                         AND c.release_uid = l.release_uid) AS value_bool,
        [l.lien_uid, l.release_uid] AS citations
 FROM lien_status l
 WHERE l.legal_form = 'recorded_mortgage' AND l.status = 'release_matched'
@@ -1143,13 +1164,16 @@ WITH day AS (
     JOIN day m ON m.instrument_uid = l.lien_uid
     WHERE l.status = 'release_matched' AND r.recorded_on IS NOT NULL
       AND m.recorded_on IS NOT NULL AND l.legal_form = 'recorded_mortgage'
-), lk AS (
-    SELECT DISTINCT ip.instrument_uid,
-           coalesce(nullif(p.org_name_norm, ''),
-                    CASE WHEN name_words(name_key(p.raw_name)) >= 2
-                         THEN name_key(p.raw_name) END) AS k
-    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
-    WHERE ip.role = 'lender'
+), lk AS (  -- each instrument's lender keys, as one list: joined on the key itself, a big
+           -- bank's mortgages would pair with each other
+    SELECT instrument_uid, list(DISTINCT k) AS ks FROM (
+        SELECT ip.instrument_uid,
+               coalesce(nullif(p.org_name_norm, ''),
+                        CASE WHEN name_words(name_key(p.raw_name)) >= 2
+                             THEN name_key(p.raw_name) END) AS k
+        FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+        WHERE ip.role = 'lender')
+    WHERE k IS NOT NULL GROUP BY instrument_uid
 ), later AS (
     SELECT DISTINCT l.parcel_uid, i.instrument_uid, i.recorded_on
     FROM m_lot l JOIN m_inst i ON i.instrument_uid = l.instrument_uid
@@ -1159,9 +1183,9 @@ WITH day AS (
            date_diff('day', rel.release_on, n.recorded_on) AS days
     FROM rel JOIN later n ON n.parcel_uid = rel.parcel_uid AND n.instrument_uid <> rel.lien_uid
                          AND n.recorded_on > rel.mortgage_on
-    WHERE EXISTS (SELECT 1 FROM lk a JOIN lk b ON b.k = a.k
-                  WHERE a.instrument_uid = rel.lien_uid AND b.instrument_uid = n.instrument_uid
-                    AND a.k IS NOT NULL)
+    JOIN lk a ON a.instrument_uid = rel.lien_uid
+    JOIN lk b ON b.instrument_uid = n.instrument_uid
+    WHERE list_has_any(a.ks, b.ks)
     QUALIFY row_number() OVER (PARTITION BY rel.lien_uid
                                ORDER BY abs(days), days, n.instrument_uid) = 1
 )
@@ -1286,13 +1310,19 @@ WITH cred AS (
 ), own AS (
     SELECT DISTINCT instrument_uid, party_id FROM debtors
 ), hits AS (
-    SELECT d.party_id AS debtor_party_id, c.uid, c.party_id AS creditor_party_id, c.role
-    FROM deb d JOIN cred c
-      ON (d.party_kind = 'org' AND d.org IS NOT NULL AND d.org = c.org)
-      OR (coalesce(d.party_kind, '') <> 'org' AND c.org IS NULL
-          AND name_words(d.k) >= 2 AND d.k = c.k)
-    WHERE NOT EXISTS (SELECT 1 FROM own o WHERE o.instrument_uid = c.uid
-                      AND o.party_id = d.party_id)
+    SELECT * FROM (
+        -- One equality join per kind of name: an OR of the two would compare every debtor
+        -- with every creditor.
+        SELECT d.party_id AS debtor_party_id, c.uid, c.party_id AS creditor_party_id, c.role
+        FROM deb d JOIN cred c ON d.org = c.org
+        WHERE d.party_kind = 'org'
+        UNION ALL
+        SELECT d.party_id, c.uid, c.party_id, c.role
+        FROM deb d JOIN cred c ON d.k = c.k
+        WHERE coalesce(d.party_kind, '') <> 'org' AND c.org IS NULL AND name_words(d.k) >= 2
+    ) x
+    WHERE NOT EXISTS (SELECT 1 FROM own o WHERE o.instrument_uid = x.uid
+                      AND o.party_id = x.debtor_party_id)
 )
 SELECT 'derived_facts.debtor_named_as_creditor' AS rule_id, 'party' AS subject_kind,
        debtor_party_id AS subject_id, 'instrument' AS related_kind, uid AS related_id,
@@ -1950,12 +1980,8 @@ def compute(
         con.execute(CONTROL_COUNT_SQL.format(roles=roles))
     if _table_exists(con, "debtor_company_parcels"):
         con.execute(COMPANY_SITUS_SQL)
-    con.execute("CREATE OR REPLACE TEMP TABLE df_obligor_pat (cls VARCHAR, pattern VARCHAR, "
-                "ord INTEGER)")  # fmt: skip
-    pats = [(c, p, i) for i, (c, p) in enumerate(obligor_classes(config_dir))]
-    if pats:
-        con.executemany("INSERT INTO df_obligor_pat VALUES (?, ?, ?)", pats)
-    con.execute(OBLIGOR_SQL)
+    if patterns := obligor_classes(config_dir):
+        con.execute(obligor_sql(patterns))
     _view(con, "df_parcel", lake, owner_sources, "parcel", PARCEL_COLS)
     con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR, "
                 "manufactured VARCHAR, published VARCHAR, code_table VARCHAR)")  # fmt: skip

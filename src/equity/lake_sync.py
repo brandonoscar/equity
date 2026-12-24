@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -117,7 +118,9 @@ class Store:
         for attempt in range(self.retries + 1):
             try:
                 return self.transport(method, url, data, self._headers(headers))
-            except (OSError, urllib.error.HTTPError) as exc:
+            # HTTPException: a connection cut off partway through a file (IncompleteRead) is
+            # not an OSError.
+            except (OSError, http.client.HTTPException) as exc:
                 if attempt == self.retries:
                     raise
                 self.log(f"retry {method} {url}: {exc}")

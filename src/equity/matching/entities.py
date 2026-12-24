@@ -109,6 +109,9 @@ SELECT org_key, list(DISTINCT sos_id ORDER BY sos_id) AS ids FROM (
     SELECT sos_id, org_key(name) AS org_key FROM r_business
     WHERE sos_id IS NOT NULL AND name IS NOT NULL)
 WHERE org_key <> '' GROUP BY org_key;
+-- The same, one row per id, to join on: list_contains(ids, sos_id) in a join compares every
+-- name with every entity.
+CREATE TEMP TABLE biz_key_id AS SELECT org_key, unnest(ids) AS sos_id FROM biz_by_key;
 -- The same with AND / & / THE, spaces and punctuation dropped (resolve.org_loose): "SMITH AND
 -- SONS LLC" on the roll reaches the registry's "SMITH & SONS, LLC".
 CREATE TEMP TABLE biz_by_loose AS
@@ -116,6 +119,7 @@ SELECT org_loose(org_key) AS loose, list(DISTINCT sos_id ORDER BY sos_id) AS ids
     SELECT sos_id, org_key(name) AS org_key FROM r_business
     WHERE sos_id IS NOT NULL AND name IS NOT NULL)
 WHERE org_loose(org_key) <> '' GROUP BY 1;
+CREATE TEMP TABLE biz_loose_id AS SELECT loose, unnest(ids) AS sos_id FROM biz_by_loose;
 CREATE TEMP TABLE company_people AS
 SELECT DISTINCT r.sos_id, b.business_name, r.role, r.title, p.party_id, p.raw_name AS name,
        p.party_kind, name_key(p.raw_name) AS name_key, suffix_key(p.raw_name) AS suffix_key,
@@ -136,27 +140,32 @@ CREATE TEMP TABLE owner_companies AS
 SELECT DISTINCT o.parcel_uid, o.party_id AS owner_party_id, o.raw_name AS owner_name,
        b.sos_id, b.business_name, b.status, len(k.ids) > 1 AS ambiguous
 FROM owners o JOIN biz_by_key k ON k.org_key = o.org_name_norm
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
 WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '';
 INSERT INTO owner_companies
 SELECT DISTINCT o.parcel_uid, o.party_id, o.raw_name, b.sos_id, b.business_name, b.status,
        len(k.ids) > 1
 FROM owners o JOIN biz_by_loose k ON k.loose = org_loose(o.org_name_norm)
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+JOIN biz_loose_id i ON i.loose = k.loose JOIN biz b ON b.sos_id = i.sos_id
 WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> ''
   AND (o.party_id, o.parcel_uid) NOT IN (SELECT (owner_party_id, parcel_uid) FROM owner_companies);
 CREATE TEMP TABLE debtor_companies AS
+WITH debtor_place AS MATERIALIZED (  -- addresses first: joined all at once, every debtor could be
+                                     -- paired with every officer before the address is checked
+    SELECT d.party_id, d.raw_name, d.name_key, d.suffix_key, aa.k2 AS place
+    FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key WHERE d.party_kind <> 'org'
+)
 SELECT DISTINCT d.party_id AS debtor_party_id, d.raw_name AS debtor_name, b.sos_id,
        b.business_name, 'org_name_registry' AS rule_id, 'auto' AS decision,
        len(k.ids) > 1 AS ambiguous
 FROM debtors d JOIN biz_by_key k ON k.org_key = d.org_name_norm
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
 WHERE d.party_kind = 'org' AND coalesce(d.org_name_norm, '') <> ''
 UNION
 SELECT DISTINCT d.party_id, d.raw_name, b.sos_id, b.business_name, 'org_name_registry_loose',
        'auto', len(k.ids) > 1
 FROM debtors d JOIN biz_by_loose k ON k.loose = org_loose(d.org_name_norm)
-JOIN biz b ON list_contains(k.ids, b.sos_id)
+JOIN biz_loose_id i ON i.loose = k.loose JOIN biz b ON b.sos_id = i.sos_id
 WHERE d.party_kind = 'org' AND coalesce(d.org_name_norm, '') <> ''
   AND d.org_name_norm NOT IN (SELECT org_key FROM biz_by_key)
 UNION
@@ -184,9 +193,12 @@ SELECT DISTINCT d.party_id, d.raw_name, c.sos_id, c.business_name,
        CASE WHEN nick_key(d.name_key) = nick_key(c.name_key) THEN 'person_officer_nickname'
             ELSE 'person_officer_typo' END,
        'review', false
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
-JOIN company_people c ON c.addr_key = aa.k2 OR c.base_key = aa.k2
-WHERE d.party_kind <> 'org' AND c.party_kind <> 'org' AND name_words(d.name_key) >= 2
+FROM debtor_place d
+JOIN (SELECT *, addr_key AS k FROM company_people
+      UNION ALL
+      SELECT *, base_key FROM company_people WHERE base_key IS DISTINCT FROM addr_key) c
+  ON c.k = d.place
+WHERE c.party_kind <> 'org' AND name_words(d.name_key) >= 2
   AND d.name_key <> c.name_key AND NOT suffix_conflict(d.suffix_key, c.suffix_key)
   AND (nick_key(d.name_key) = nick_key(c.name_key)
        OR (name_typo(d.name_key, c.name_key)

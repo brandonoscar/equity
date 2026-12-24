@@ -996,12 +996,7 @@ def test_obligor_class_reads_the_names_words() -> None:
         ('p3', 'SMITH FAMILY FOUNDATION INC', 'org'), ('p4', 'ACME HOLDINGS LLC', 'org'),
         ('p5', 'SHIRLEY TEMPLE', 'person'), ('p6', 'TEMPLE FOUNDATION', 'org'),
         ('owner-of:x', 'TOWN OF Y', 'org')""")
-    con.execute("CREATE TABLE df_obligor_pat (cls VARCHAR, pattern VARCHAR, ord INTEGER)")
-    con.executemany(
-        "INSERT INTO df_obligor_pat VALUES (?, ?, ?)",
-        [(c, p, i) for i, (c, p) in enumerate(derived_facts.obligor_classes())],
-    )
-    con.execute(derived_facts.OBLIGOR_SQL)
+    con.execute(derived_facts.obligor_sql(derived_facts.obligor_classes()))
     got = con.execute("SELECT subject_id, value_text FROM df_rows ORDER BY 1").fetchall()
     # A person is never classed; the first class in config order wins (religious before
     # nonprofit); an owner placeholder is not a debtor of record.
