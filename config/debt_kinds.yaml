@@ -62,6 +62,9 @@ sources:
   us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
+  wa.courts.superior_judgments: court_judgment     # WA statewide superior court Judgment Search
+  ut.courts.weekly_judgments: court_judgment       # UT district court weekly Judgments Report
+  tx.williamson.jp_civil_judgments: court_judgment # Williamson County TX justice courts
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
   tx.tceq.civil_judgments: court_judgment
   fl.hillsborough.civil.cases: court_judgment
@@ -136,6 +139,8 @@ sources:
   ny.orleans.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.garfield.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   wa.lincoln.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ca.san_luis_obispo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ok.cleveland.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ok.oklahoma.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   nm.rio_arriba.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.potter.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
@@ -294,14 +299,16 @@ sources:
   or.wheeler.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   or.yamhill.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
   wa.whatcom.recorder_index: recorded_judgment_or_lien   # Helion Digital Research Room
+  or.clatsop.recorder_index: recorded_judgment_or_lien   # Clatsop County Records (GraphQL)
+  mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula County Land Research (JSON)
+  sc.greenwood.recorder_index: recorded_judgment_or_lien   # Greenwood County Document Search (JSON)
+  nc.surry.recorder_index: recorded_judgment_or_lien       # Surry County public records search (XML)
   ok.canadian.recorder_index: recorded_judgment_or_lien   # cogov.net (Dimensional Concepts)
   tx.fayette.recorder_index: recorded_judgment_or_lien   # eDocTec WebForms
   id.washington.recorder_index: recorded_judgment_or_lien   # Computer Arts Recorded Documents
   nc.forsyth.recorder_index: recorded_judgment_or_lien   # BIS name-pick search
   mt.lincoln.recorder_index: recorded_judgment_or_lien   # mtcounty.com Document Search
   tn.shelby.recorder_index: recorded_judgment_or_lien   # BIS The Lookup (TN form)
-  mt.missoula.recorder_index: recorded_judgment_or_lien   # Missoula Land Records Research
-  nc.surry.recorder_index: recorded_judgment_or_lien   # Courthouse Computer Systems ASP index
   nj.burlington.recorder_index: recorded_judgment_or_lien   # Burlington NJ County Clerk PRESS
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
@@ -329,8 +336,6 @@ sources:
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
-  or.clatsop.recorder_index: recorded_judgment_or_lien  # Clatsop OR Records search
-  sc.greenwood.recorder_index: recorded_judgment_or_lien  # Greenwood SC Document Search
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
   wa.adams.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
   wa.klickitat.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated

@@ -1,0 +1,174 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AED2E2 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 7738D9"
+   ],
+   "legal": [],
+   "number": "788335",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F5901E"
+   ],
+   "grantors": [
+    "TESTOWNER F87555 INC"
+   ],
+   "legal": [],
+   "number": "788344",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WARRANTY/QCD",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER EA924D"
+   ],
+   "grantors": [
+    "TESTOWNER 8CD147"
+   ],
+   "legal": [],
+   "number": "788352",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "EASEMENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 789E46"
+   ],
+   "grantors": [
+    "TESTOWNER FA298B"
+   ],
+   "legal": [],
+   "number": "788348",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "STATE LIENS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 68E134"
+   ],
+   "grantors": [
+    "TESTOWNER EC9242"
+   ],
+   "legal": [],
+   "number": "788343",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "COM PROP AGMT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FB162B"
+   ],
+   "grantors": [
+    "TESTOWNER DB9DCF"
+   ],
+   "legal": [],
+   "number": "788345",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SURVEYS",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "788350",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGN DOT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 16AF71"
+   ],
+   "grantors": [
+    "TESTOWNER 63329D INC"
+   ],
+   "legal": [],
+   "number": "788351",
+   "page": null,
+   "refs": [
+    "771309"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE AGMT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 39B374 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 852D93 INC"
+   ],
+   "legal": [],
+   "number": "788341",
+   "page": null,
+   "refs": [
+    "788294"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [],
+   "number": "788340",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "UCC TERMINATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 39B374 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 852D93 INC"
+   ],
+   "legal": [],
+   "number": "788342",
+   "page": null,
+   "refs": [
+    "788295"
+   ]
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 32,
+ "total": 32,
+ "unit": "documents"
+}

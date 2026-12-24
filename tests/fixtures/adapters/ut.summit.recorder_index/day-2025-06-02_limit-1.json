@@ -1,0 +1,363 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "WARRANTY DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 3FE7B4"
+   ],
+   "grantors": [
+    "TESTOWNER D643E0 LTD",
+    "TESTOWNER 250531 LP"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236462",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CD28A7"
+   ],
+   "grantors": [
+    "TESTOWNER 102575 CO"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236463",
+   "page": null,
+   "refs": [
+    "01184530"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYENCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4F343E"
+   ],
+   "grantors": [
+    "TESTOWNER CD28A7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236464",
+   "page": null,
+   "refs": [
+    "01184530"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE AND DEED OF RECONVEYENCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A5E98A",
+    "TESTOWNER 644188"
+   ],
+   "grantors": [
+    "TESTOWNER FC62B1"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236469",
+   "page": null,
+   "refs": [
+    "01133847"
+   ]
+  },
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2642D5 NA"
+   ],
+   "grantors": [
+    "TESTOWNER C2D713",
+    "TESTOWNER 55ED31",
+    "TESTOWNER 7A46D1",
+    "TESTOWNER 877B4D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236474",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "REQUEST FOR NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 435896",
+    "TESTOWNER 984BF0 NA"
+   ],
+   "grantors": [
+    "TESTOWNER FA9887"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236475",
+   "page": null,
+   "refs": [
+    "01131596"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D8D82B"
+   ],
+   "grantors": [
+    "TESTOWNER 2D7636",
+    "TESTOWNER 5FD4C3",
+    "TESTOWNER A429D7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236476",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "MODIFICATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D8D82B"
+   ],
+   "grantors": [
+    "TESTOWNER 3842D8",
+    "TESTOWNER 42605A INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236479",
+   "page": null,
+   "refs": [
+    "01202289"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D8D82B"
+   ],
+   "grantors": [
+    "TESTOWNER 8B5292",
+    "TESTOWNER 625E50 LTD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236481",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "NOTICE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D8D82B"
+   ],
+   "grantors": [
+    "TESTOWNER A3EB54"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236484",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "UNIFORM COMMERCIAL CODE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 2EC006 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER E7D52D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236490",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "QUIT CLAIM DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER CBE086"
+   ],
+   "grantors": [
+    "TESTOWNER 827098"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236493",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RESTRICTIVE COVENANTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F5C836"
+   ],
+   "grantors": [
+    "TESTOWNER 60D868"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236504",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 16AF71"
+   ],
+   "grantors": [
+    "TESTOWNER B3A51A INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236505",
+   "page": null,
+   "refs": [
+    "00986281"
+   ]
+  },
+  {
+   "book": null,
+   "code": "CANCELLATION",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 77F77D"
+   ],
+   "grantors": [
+    "TESTOWNER 154837"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236509",
+   "page": null,
+   "refs": [
+    "01230992"
+   ]
+  },
+  {
+   "book": null,
+   "code": "EASEMENTS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D8D82B"
+   ],
+   "grantors": [
+    "TESTOWNER C7528A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236515",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "WATER DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4E9B82"
+   ],
+   "grantors": [
+    "TESTOWNER 17358B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236518",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "TRANSFER ON DEATH DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E5DC0D",
+    "TESTOWNER C63146",
+    "TESTOWNER 4BAC8A"
+   ],
+   "grantors": [
+    "TESTOWNER CF92B9",
+    "TESTOWNER 0E7F06"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236519",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "LIS PENDENS",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D0BE04 LLC",
+    "TESTOWNER 77FBAE",
+    "TESTOWNER BDFE22 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 4A05BE LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "01236520",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 68,
+ "total": 68,
+ "unit": "documents"
+}

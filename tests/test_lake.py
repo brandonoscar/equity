@@ -469,3 +469,27 @@ def test_replay_renormalizes_from_raw_responses_without_fetching(
         f.unlink()
     with pytest.raises(RuntimeError, match="raw responses missing"):
         lake.replay("test.tiny", raw_dir=raw)
+
+
+def test_a_rolling_plan_appends_newly_listed_partitions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from .test_ingest import Planned
+
+    listed = [{"ids": "1"}]
+
+    class Rolling(Planned):
+        rolling_plan = True
+
+        def partitions(self):  # type: ignore[no-untyped-def]
+            yield from listed
+
+    monkeypatch.setattr(lake, "LAKE", tmp_path / "lake")
+    monkeypatch.setattr(lake, "WORK", tmp_path / "work")
+    monkeypatch.setattr("equity.adapters.registry.by_source_id", lambda sid: Rolling)
+    assert lake.build("test.tiny", raw_dir=tmp_path / "raw")["parcel"] == 1
+    listed[:] = [{"ids": "2,3"}]  # the old partition is no longer listed, a new one is
+    assert lake.build("test.tiny", raw_dir=tmp_path / "raw")["parcel"] == 3
+    out = tmp_path / "lake" / "test.tiny"
+    assert json.loads((out / "_plan.json").read_text()) == [{"ids": "1"}, {"ids": "2,3"}]
+    assert sorted(p.name for p in (out / "_parts").glob("*.json")) == ["00000.json", "00001.json"]

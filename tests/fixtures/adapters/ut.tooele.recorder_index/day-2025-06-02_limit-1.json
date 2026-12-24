@@ -1,0 +1,237 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "book": null,
+   "code": "TRUST DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FEF6F6 CO",
+    "TESTOWNER 8837F2"
+   ],
+   "grantors": [
+    "TESTOWNER C5706D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619289",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "DEED",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER A158F0",
+    "TESTOWNER 4799FD"
+   ],
+   "grantors": [
+    "TESTOWNER C37678",
+    "TESTOWNER A6BB10"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619290",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "RELEASE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER 1C8D59 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619291",
+   "page": null,
+   "refs": [
+    "610141"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RELEASE OF LIEN",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 03EDA3",
+    "TESTOWNER BC7FBE"
+   ],
+   "grantors": [
+    "TESTOWNER 03EDA3",
+    "TESTOWNER BC7FBE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619297",
+   "page": null,
+   "refs": [
+    "612015"
+   ]
+  },
+  {
+   "book": null,
+   "code": "ASSIGNMENT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8F9D4E LP"
+   ],
+   "grantors": [
+    "TESTOWNER 49BD25"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619301",
+   "page": null,
+   "refs": [
+    "556917"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SUB OF TRUST/RECON",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7F286C LLC",
+    "TESTOWNER 0CA013",
+    "TESTOWNER C5F660"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 12167C LLC",
+    "TESTOWNER 7F286C LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619305",
+   "page": null,
+   "refs": [
+    "598412"
+   ]
+  },
+  {
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 836379"
+   ],
+   "grantors": [
+    "TESTOWNER AE6ADC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619313",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "PLAT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER D2BAE1",
+    "TESTOWNER 29A670"
+   ],
+   "grantors": [
+    "TESTOWNER D2BAE1",
+    "TESTOWNER 29A670"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619322",
+   "page": null,
+   "refs": []
+  },
+  {
+   "book": null,
+   "code": "SUBSTITUTION OF TRUSTEE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7C8DCF"
+   ],
+   "grantors": [
+    "TESTOWNER 794F87 INC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619335",
+   "page": null,
+   "refs": [
+    "606788"
+   ]
+  },
+  {
+   "book": null,
+   "code": "RECONVEYANCE",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 15649E"
+   ],
+   "grantors": [
+    "TESTOWNER 7C8DCF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619336",
+   "page": null,
+   "refs": [
+    "606788"
+   ]
+  },
+  {
+   "book": null,
+   "code": "AFFIDAVIT",
+   "filed": "06/02/2025",
+   "grantees": [
+    "PUBLIC"
+   ],
+   "grantors": [
+    "TESTOWNER CD573E",
+    "TESTOWNER 7D9471"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "619339",
+   "page": null,
+   "refs": [
+    "515428"
+   ]
+  },
+  {
+   "book": null,
+   "code": "SCANNED IMAGES",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "DOC874S5446",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 100,
+ "total": 281,
+ "unit": "documents"
+}

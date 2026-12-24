@@ -1,0 +1,294 @@
+{
+ "cap": null,
+ "day": "2025-06-02",
+ "docs": [
+  {
+   "amount": null,
+   "book": null,
+   "code": "Appointment of Successor Trustee",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FC9084 LLC",
+    "TESTOWNER CF594C"
+   ],
+   "grantors": [
+    "TESTOWNER 2EE553"
+   ],
+   "legal": [],
+   "number": "202502701",
+   "page": null,
+   "refs": [
+    "201404193"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "Reconveyance of Trust Deed",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER FC9084 LLC",
+    "TESTOWNER 2EE553"
+   ],
+   "grantors": [
+    "TESTOWNER 15F3C2"
+   ],
+   "legal": [],
+   "number": "202502702",
+   "page": null,
+   "refs": [
+    "201404193"
+   ]
+  },
+  {
+   "amount": 613835.34,
+   "book": null,
+   "code": "Modification of Deed of Trust",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C45F46 INC",
+    "TESTOWNER BF9882 LLC",
+    "TESTOWNER C7CF59"
+   ],
+   "grantors": [
+    "TESTOWNER 457E32",
+    "TESTOWNER DDB3C3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502703",
+   "page": null,
+   "refs": [
+    "202301131"
+   ]
+  },
+  {
+   "amount": 105000,
+   "book": null,
+   "code": "Deed of Trust (or Trust Deed)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER C45F46 INC",
+    "TESTOWNER 4028F0 LLC",
+    "TESTOWNER C7CF59"
+   ],
+   "grantors": [
+    "TESTOWNER F10262",
+    "TESTOWNER F305C2"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502704",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": 5811.2,
+   "book": null,
+   "code": "Second Mortgage (record as mortgage)",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER F33199"
+   ],
+   "grantors": [
+    "TESTOWNER E06BE6"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502705",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": 654093,
+   "book": null,
+   "code": "Statutory Warranty Deed",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 7E19F0",
+    "TESTOWNER D0CE49"
+   ],
+   "grantors": [
+    "TESTOWNER 86FCE3",
+    "TESTOWNER CACF0D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502706",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "Bargain and Sale Deed",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 833062",
+    "TESTOWNER EFED2E",
+    "TESTOWNER AA48E9"
+   ],
+   "grantors": [
+    "TESTOWNER 2AF867",
+    "TESTOWNER AA6096"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502708",
+   "page": null,
+   "refs": [
+    "202501176"
+   ]
+  },
+  {
+   "amount": 46680.75,
+   "book": null,
+   "code": "Distraint Warrant for Collection of State Personal Income Taxes and Oregon Employment Department",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 8E3072"
+   ],
+   "grantors": [
+    "TESTOWNER 868B09"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502710",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "Notice of Lien Release - Dept. of Revenue",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 4828D4"
+   ],
+   "grantors": [
+    "TESTOWNER 868B09"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502711",
+   "page": null,
+   "refs": [
+    "202401891"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "Substitution of Trustee and Full Reconveyance",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 012E81",
+    "TESTOWNER 9DE227"
+   ],
+   "grantors": [
+    "TESTOWNER 6C1647 INC",
+    "TESTOWNER C45F46 INC",
+    "TESTOWNER C7CF59",
+    "TESTOWNER 1E0423",
+    "TESTOWNER 342B75"
+   ],
+   "legal": [],
+   "number": "202502712",
+   "page": null,
+   "refs": [
+    "202406738"
+   ]
+  },
+  {
+   "amount": 750000,
+   "book": null,
+   "code": "Assignment of Beneficial Interest In Deed of Trust",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER E1F6E7",
+    "TESTOWNER 01F464",
+    "TESTOWNER CA357E",
+    "TESTOWNER B57B2C",
+    "TESTOWNER E7E81F",
+    "TESTOWNER 8B560A",
+    "TESTOWNER 12BF25",
+    "TESTOWNER 20B0E0"
+   ],
+   "grantors": [
+    "TESTOWNER 85489B"
+   ],
+   "legal": [],
+   "number": "202502720",
+   "page": null,
+   "refs": [
+    "200909047"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "Power of Attorney",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER AE7F81 CORP",
+    "TESTOWNER 83717C",
+    "TESTOWNER 1A1D1A LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 410BF6"
+   ],
+   "legal": [],
+   "number": "202502722",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": 500,
+   "book": null,
+   "code": "Quitclaim Deed",
+   "filed": "06/02/2025",
+   "grantees": [
+    "TESTOWNER 04685F",
+    "TESTOWNER 8E274E",
+    "TESTOWNER 04E39D"
+   ],
+   "grantors": [
+    "TESTOWNER 491049"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502726",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": 653000,
+   "book": null,
+   "code": "Deed of Trust, Assignment of Rents, Security Agreement and Fixture Filing",
+   "filed": "06/02/2025",
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER A22071 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202502736",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 5,
+ "partial": true,
+ "read": 35,
+ "total": 35,
+ "unit": "documents"
+}
