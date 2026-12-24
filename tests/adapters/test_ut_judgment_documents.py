@@ -88,6 +88,9 @@ def test_a_caption_without_the_word_defendant_is_not_guessed() -> None:
                ("JOHN ROE", ""), ("Principal: $ 10.00", "")]  # fmt: skip
     body = ["Judgment is entered for", "the plaintiff"]
     assert ut.read_document(_paper(caption, body))["skip"] == "caption_unread"
+    no_vs = [("" if left == "v." else left, right) for left, right in caption]
+    late = [*no_vs, ("Costs: $ 1.00", ""), ("Defendant", "")]
+    assert ut.read_document(_paper(late, body))["skip"] == "caption_unread"
     told = [*caption[:-1], ("Defendant", "")]
     assert ut.read_document(_paper(told, body))["plaintiffs"] == [{"name": "ACME, INC."}]
 

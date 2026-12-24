@@ -334,12 +334,12 @@ def read_document(lines: Sequence[Line]) -> dict[str, Any]:
         first_end, second, last = ends[0], ends[0] + 1, ends[1]
     else:
         later = [i for i in roles if i > vs]
-        # Without the word Defendant under the names, the next one is in the paper's text.
-        if not later or later[0] - vs > MAX_SIDE or any(
-            _TEXT.search(whole[i]) for i in range(vs, later[0])
-        ):  # fmt: skip
+        if not later:
             return {"skip": "caption_unread", "case": case[1]}
         first_end, second, last = vs, vs, later[0]
+    # Without the word Defendant under the names, the next one is in the paper's text.
+    if last - second > MAX_SIDE or any(_TEXT.search(t) for t in whole[second:last]):
+        return {"skip": "caption_unread", "case": case[1]}
     start = max((i for i in court if i < first_end), default=-1) + 1
     left = [_bare(a) for a, _ in lines]
     over = [_bare(_ROLE.split(lines[i][0])[0]) for i in range(len(lines))]
