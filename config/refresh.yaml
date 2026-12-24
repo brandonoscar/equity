@@ -322,6 +322,11 @@ rules:
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild
+  # Ohio county auditors' transfer histories: each file is read whole (40-280 MB a county) and
+  # only its last days are new, so monthly.
+  - match: ["oh.*.auditor_transfers", oh.medina.transfers, oh.trumbull.transfers]
+    every_hours: 720
+    mode: rebuild
   # Overpaid property taxes: refunds issued (NYC DOF), open tax certiorari petitions (NYC),
   # assessment appeals decided (Cook Board of Review and Assessor, Clermont Board of Revision).
   # New refunds, petitions and decisions land weekly to yearly: monthly. Listed before the
@@ -389,7 +394,10 @@ rules:
             "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
-    exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*"]
+    # Nassau NY is paused: the county site's robots.txt disallows every path for all bots (read
+    # 2026-12-23). The stored lists stay; drop the entry if the site opens again.
+    exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
+              "ny.nassau.delinquent_*"]
     every_hours: 168
     mode: rebuild
 

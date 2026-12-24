@@ -394,6 +394,7 @@ def test_use_restrictions_are_recorded_in_source_terms(tmp_path: Path) -> None:
         ("123 N MAIN ST , MADISON, WI 53703", ("123 N MAIN ST", "MADISON", "WI", "53703")),
         ("PO BOX 9 , EAU CLAIRE, wi 54701-1234", ("PO BOX 9", "EAU CLAIRE", "WI", "54701")),
         ("123 MAIN ST ANYTOWN WI 53703", ("123 MAIN ST ANYTOWN WI 53703", None, None, None)),
+        ("PO BOX 1\r\nHOPE, KS 67449", ("PO BOX 1", "HOPE", "KS", "67449")),
     ],
 )
 def test_parse_full_address(text: str, parsed: tuple[str | None, ...]) -> None:
@@ -531,6 +532,7 @@ def test_state_health_respects_paging_mode(tmp_path: Path) -> None:
         ("WASHINGTON DC 20001-1234", ("WASHINGTON", "DC", "20001")),
         ("Saint Paul, mn 55101", ("Saint Paul", "MN", "55101")),
         ("CHALMETTE LA 70043-    ", ("CHALMETTE", "LA", "70043")),
+        ("FLORENCE     SC29501-0001", ("FLORENCE", "SC", "29501")),
         ("NOWHERE", (None, None, None)),
     ],
 )
@@ -627,6 +629,16 @@ def test_nc_deed_ref_reads_only_a_full_book_and_page() -> None:
     none = (None, None)
     assert got == [("3893", "2370"), ("3322", "44"), *[none] * 5, ("757", "30"),
                    ("505", "481"), *[none] * 6]  # fmt: skip
+
+
+def test_ms_deed_ref_reads_only_a_plain_book_and_page() -> None:
+    cfg = load_config(Path("config/states/ms.yaml"))
+    assert cfg.fields["deed_ref"] == "DEEDREF" and cfg.deed_ref_pattern is not None
+    a = adapter_for(cfg)()
+    got = [a._deed({"DEEDREF": ref}) for ref in (
+        "815 - 635", "0815 - 0035", "99A - 635", "AA12 - 100", "WB -", " -", "0 - 0",
+        "815 - 0", "12-3-45", "2012 - 1234", "", None, "1026 - 7")]  # fmt: skip
+    assert got == [("815", "635"), ("815", "35"), *[(None, None)] * 10, ("1026", "7")]
 
 
 @pytest.mark.parametrize(

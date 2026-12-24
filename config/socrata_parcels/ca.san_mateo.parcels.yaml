@@ -1,0 +1,26 @@
+source_id: ca.san_mateo.parcels
+state: CA
+api: socrata
+# San Mateo County 'Parcels' (active parcels) on the county's open-data portal (data.smcgov.org):
+# 235,348 rows for 224,719 APNs, last updated 2024-08-14 (read 2026-12-23). APN and situs only: NO
+# OWNER NAMES, MAILING ADDRESS or VALUES. Added so recorded documents and tax lists that name an
+# APN or a street address can be tied to a San Mateo parcel.
+layer_url: https://data.smcgov.org/resource/nr6j-72z7.json
+filter: "apn IS NOT NULL"
+order_by: objectid
+page_size: 10000
+row_window: 100000
+min_interval_s: 1.0           # robots.txt Crawl-delay: 1
+county: {constant: "081"}
+fields:
+  parcel_id: apn              # nine digits without dashes, '102241150'
+  situs_line1: situs_addr     # '1004 SAN ANTONIO CIR #109'
+  situs_city: situs_city
+  situs_state: {const: CA}
+value_basis: "No values are emitted: the table has no Assessor value, owner or mailing columns. shape (a polygon in California State Plane feet, not degrees) is not mapped."
+terms:
+  url: https://data.smcgov.org/d/nr6j-72z7
+  summary: "County of San Mateo open-data portal (Socrata), dataset nr6j-72z7, licence 'Public Domain'; free, no login or app token (read 2026-12-23). data.smcgov.org robots.txt allows /resource/ with Crawl-delay: 1."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -60,6 +60,8 @@ LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.a
                # Layer taken down by its owner (HTTP 400 "Invalid URL", 2026-12-22): the last
                # copy, read 2026-11-30, is kept.
                "co.saguache.tax_lien_sale",
+               # Paused 2026-12-23: the county site's robots.txt disallows all bots.
+               "ny.nassau.delinquent_*",
                "nv.las_vegas.foreclosure_notices_2020")  # fmt: skip
 
 
