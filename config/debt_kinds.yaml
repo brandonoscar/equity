@@ -470,6 +470,7 @@ sources:
   al.houston.tax_liens: tax_delinquency             # 2026 tax lien auction list
   al.mobile.tax_liens: tax_delinquency              # official 2025 tax lien list
   la.vermilion.delinquent_taxes: tax_delinquency    # sheriff's 2026 list
+  mo.st_francois.delinquent_taxes: tax_delinquency   # Collector Ch.140 certificate sale list
   ms.warren.unredeemed_tax_sales: tax_delinquency   # sold in 2024, not redeemed by August 2026
   in.county_sites.tax_sales: tax_delinquency        # 16 county auditors' 2026 tax sale notices
   in.vanderburgh.tax_sale_2026: tax_delinquency
