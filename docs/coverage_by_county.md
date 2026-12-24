@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1786). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1788). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -36,7 +36,7 @@ Cost model as the source rows state it: free (1786). Adapters never log in or pa
 | ME | 16 | 0 | 0 | 1 | — | parcels (1) |
 | MI | 83 | 13 | 37 | 1 | parcels (12), recorder (1), sales (3), court (1), tax (10), liens (1), other (9) | other (1) |
 | MN | 87 | 19 | 27 | 6 | parcels (7), sales (7), court (3), tax (5), other (5) | parcels (2), sales (1), tax (2), other (1) |
-| MO | 115 | 7 | 19 | 12 | parcels (6), court (1), tax (1), other (11) | other (12) |
+| MO | 115 | 7 | 20 | 12 | parcels (6), court (1), tax (1), other (12) | other (12) |
 | MS | 82 | 6 | 7 | 1 | recorder (3), tax (4) | parcels (1) |
 | MT | 56 | 15 | 15 | 2 | recorder (2), tax (13) | parcels (1), other (1) |
 | NC | 100 | 18 | 25 | 2 | parcels (1), recorder (8), tax (7), liens (1), other (8) | parcels (1), other (1) |
@@ -46,7 +46,7 @@ Cost model as the source rows state it: free (1786). Adapters never log in or pa
 | NJ | 21 | 16 | 29 | 7 | parcels (1), recorder (3), court (16), tax (9) | parcels (1), sales (1), liens (2), other (3) |
 | NM | 33 | 6 | 7 | 1 | parcels (5), tax (1), other (1) | tax (1) |
 | NV | 17 | 10 | 30 | 0 | parcels (7), recorder (3), sales (6), court (2), tax (6), other (6) | — |
-| NY | 62 | 10 | 39 | 51 | recorder (3), court (2), tax (12), liens (5), other (17) | parcels (5), recorder (2), tax (1), business (1), other (42) |
+| NY | 62 | 11 | 40 | 51 | recorder (3), court (2), tax (12), liens (5), other (18) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 25 | 80 | 3 | parcels (18), recorder (4), sales (13), court (5), tax (17), liens (3), other (20) | parcels (1), other (2) |
 | OK | 77 | 4 | 6 | 5 | parcels (3), sales (1), court (1), other (1) | court (1), tax (1), other (3) |
 | OR | 36 | 18 | 29 | 9 | parcels (9), recorder (12), sales (5), court (2), other (1) | court (1), liens (1), business (1), other (6) |
@@ -784,6 +784,7 @@ Cost model as the source rows state it: free (1786). Adapters never log in or pa
 | (state) | 29 | Other | `mo.oa.state_expenditures_2025` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 29 | Other | `mo.treasurer.unclaimed_owners` | html | free | by hand |  |  |  |  |  |
 | Greene County | 29077 | Parcels / owners | `mo.greene.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| Greene County | 29077 | Other | `mo.greene.excess_proceeds` | bulk | free | every 720 h, listing |  |  |  |  |  |
 | Jackson County | 29095 | Parcels / owners | `mo.jackson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kansas_city.dangerous_buildings` | api | free | every 24 h, listing |  |  |  |  |  |
 | Jackson County | 29095 | Other | `mo.kansas_city.demolished_dangerous_buildings` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1173,6 +1174,7 @@ Cost model as the source rows state it: free (1786). Adapters never log in or pa
 | Dutchess County | 36027 | Recorder index | `ny.dutchess.clerk_index` | html | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Recorder index | `ny.erie.clerk_index` | api | free | by hand | not stated |  |  |  |  |
 | Erie County | 36029 | Tax | `ny.erie.in_rem_delinquent_taxes` | bulk | free | every 168 h, append |  |  |  |  |  |
+| Franklin County | 36033 | Other | `ny.franklin.excess_proceeds` | html | free | every 720 h, listing |  |  |  |  |  |
 | Nassau County | 36059 | Tax | `ny.nassau.delinquent_general_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Nassau County | 36059 | Tax | `ny.nassau.delinquent_school_taxes` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | New York County | 36061 | Court cases | `ny.nyc.evictions` | api | free | every 168 h, rebuild |  |  |  |  |  |

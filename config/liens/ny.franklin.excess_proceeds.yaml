@@ -1,0 +1,37 @@
+source_id: ny.franklin.excess_proceeds
+state: NY
+county_fips: "36033"   # Franklin County (Malone)
+# Franklin County Treasurer, table of tax foreclosure surplus funds: money left over from the
+# county's foreclosure auctions, held for the former owner and lienholders who claim it through the
+# court (RPTL article 11, title 6). Each row has the foreclosure's index number, the former owner,
+# the tax map number, the surplus, the balance still held after claims paid, whether the property
+# was residential, and the deadline to file a claim where one is set. Kept current on the page (133
+# rows, $2,556,982.27 of surplus, $1,189,324.17 still held on 79). Rows with nothing left are not
+# loaded. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is OTHER with
+# the remaining balance as amount and the former owner in role 'other' (a possible claimant, not a
+# debtor). The tax map number is not tied to the State roll's key (it needs the town's SWIS code).
+api: html
+url: https://www.franklincountyny.gov/departments/finance/treasurer/tax_foreclosure.php
+header_row: 0
+header_names: [index_no, former_owner, tax_map_no, surplus, balance_remaining, residential, claim_deadline]
+min_interval_s: 5.0
+as_of: {field: updated_on, after: "LAST UPDATED ON"}
+text_dates: [claim_deadline]
+date_field: updated_on
+uid: [index_no, tax_map_no, former_owner]
+doc_type: OTHER
+doc_type_raw: Franklin County tax foreclosure surplus still held
+amount: balance_remaining
+positive_amount: true
+# Each row is also a forced_sale (tax foreclosure auction, surplus held for claimants).
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: former_owner}
+  - {role: other, const: Franklin County Treasurer, person_names: false}
+extra_pii: [former_owner]
+terms:
+  url: https://www.franklincountyny.gov/departments/finance/treasurer/tax_foreclosure.php
+  summary: "Franklin County NY's surplus funds table, on the Treasurer's public tax foreclosure page; no login, CAPTCHA or fee; no reuse restriction stated. www.franklincountyny.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
