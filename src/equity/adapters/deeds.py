@@ -29,6 +29,12 @@ equity.adapters.liens) plus:
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer. A list
                   of them is applied in order (one adds zeros, the next cuts to width)
+  sales_per_row   {count: N, fields: {NAME: 'SOLD_{n}', ...}}: a parcel row that carries its last
+                  N sales side by side is read as up to N rows, NAME filled from the n-th
+                  column (n from 1), every other column kept. date_field must be one of the
+                  NAMEs and partition none or oid (the date is no column of the layer, so there
+                  is no window); a slot without a date, dated before first_year or after the day
+                  it was read, gives no row
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -36,17 +42,20 @@ parties, the price as consideration), linked to the parcel the row names.
 
 from __future__ import annotations
 
+import json
 import re
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from equity.adapters.base import Fetched
 from equity.adapters.liens import (
     FILE_APIS,
     LienAdapter,
     LienConfig,
     LienConfigError,
+    _date,
     load_lien_config,
 )
 from equity.adapters.liens import us_date as _us_date
@@ -165,6 +174,21 @@ def load_deed_config(path: Path) -> LienConfig:
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")
         re.compile(str(spec["pattern"]))
+    slots = cfg.get("sales_per_row")
+    if slots is not None:
+        fields = slots.get("fields") or {}
+        if not (isinstance(slots.get("count"), int) and slots["count"] > 1) or not all(
+            "{n}" in str(v) for v in fields.values()
+        ):
+            raise LienConfigError(f"{path.name}: sales_per_row needs count above 1 and a {{n}} "
+                                  "in every field")  # fmt: skip
+        if cfg["date_field"] not in fields or not whole:
+            raise LienConfigError(f"{path.name}: sales_per_row must hold the date_field and be "
+                                  "read whole (partition oid or none)")  # fmt: skip
+        # The raw columns behind a name are masked in fixtures like the name itself.
+        named = [str(fields[f]).format(n=n) for f in cfg.pii_fields if f in fields
+                 for n in range(1, slots["count"] + 1)]  # fmt: skip
+        cfg = LienConfig({**cfg.data, "extra_pii": [*(cfg.get("extra_pii") or []), *named]})
     return cfg
 
 
@@ -186,6 +210,25 @@ class DeedAdapter(LienAdapter):
             year = params["from"][:4]
             clauses.append(f"({f} LIKE '%/{year} %' OR {f} LIKE '%/{year}')")
         return " AND ".join(clauses)
+
+    def _raw_rows(self, fetched: Fetched) -> Iterator[Mapping[str, Any]]:
+        slots = self.config.get("sales_per_row")
+        if not slots:
+            yield from super()._raw_rows(fetched)
+            return
+        columns = [{name: str(col).format(n=n) for name, col in slots["fields"].items()}
+                   for n in range(1, slots["count"] + 1)]  # fmt: skip
+        since = int(self.config.get("first_year", 0))  # a source's 1900-01-01 is no date
+        numbered = {col for slot in columns for col in slot.values()}
+        for row in json.loads(fetched.content).get("rows") or []:
+            parcel = {k: v for k, v in row.items() if k not in numbered}
+            for slot in columns:
+                sale = {**parcel, **{name: row.get(col) for name, col in slot.items()}}
+                # A sale dated after the day it was read is a typing error at the source; kept,
+                # it would read as a transfer made after any debt.
+                sold = _date(self._derive(sale).get(self.config["date_field"]))
+                if sold and since <= sold.year and sold <= fetched.retrieved_at.date():
+                    yield sale
 
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
         out = dict(row)

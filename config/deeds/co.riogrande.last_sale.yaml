@@ -1,0 +1,29 @@
+source_id: co.riogrande.last_sale
+state: CO
+county_fips: "08105"
+# Rio Grande County CO Assessor accounts ('RioGrandeCOFeatures', table Account; 17,854 accounts,
+# synced nightly): the latest sale of the 3,773 accounts that name its seller and buyer, with
+# date, price and reception number. co.statewide.last_sale already has the date and price of the
+# county's other sales, with no names. The named sales run from July 2006 to March 2025.
+api: arcgis
+layer_url: https://services8.arcgis.com/S4XaDWnt7zDg1erG/arcgis/rest/services/RioGrandeCOFeatures/FeatureServer/3
+where: "SALEGRANTOR > ' ' AND SALEDATE IS NOT NULL AND PARCELNUMBER <> '0'"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELNUMBER, SALEDOCUMENTNUMBER, SALEDATE, SALEDOCUMENTTYPE, SALEPRICE,
+         SALEGRANTOR, SALEGRANTEE]
+date_field: SALEDATE
+partition: none
+uid: [PARCELNUMBER, SALEDATE, SALEDOCUMENTNUMBER]
+doc_type: DEED
+doc_type_raw: {field: SALEDOCUMENTTYPE}
+consideration: SALEPRICE
+parties:
+  - {role: grantor, name: SALEGRANTOR}
+  - {role: grantee, name: SALEGRANTEE}
+parcel: {kind: pin, field: PARCELNUMBER, county_fips: "08105"}   # = co.statewide.parcels parcel_id (3,389 of 3,769)
+terms:
+  url: https://www.arcgis.com/home/item.html?id=487d9278075e462f9b689a3c4d41a1c4
+  summary: "Rio Grande County Assessor's Office ArcGIS Online item 'RioGrandeCOFeatures', public, no login, token or fee. licenseInfo and accessInformation are empty (read 2026-12-24): no use, resale or redistribution clause. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
