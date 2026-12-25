@@ -94,12 +94,22 @@ EDGES: dict[str, str] = {
 #                       (a common name in a ZIP is not one person)                 review
 # Each group is a star around its smallest record id, so the edges grow with the records.
 # A joint or trust variant of an owner string is not its own owner, so it groups nothing.
+# The owner records the graph holds so far. Only their ends of the edges are read: a big
+# registry adds tens of millions of links whose other end is a company.
+OWNERS_SQL = """
+CREATE OR REPLACE TEMP TABLE g_owner AS
+SELECT DISTINCT substr(node, 7) AS party_id FROM (
+    SELECT src AS node FROM graph_edges WHERE starts_with(src, 'owner:')
+    UNION ALL
+    SELECT dst FROM graph_edges WHERE starts_with(dst, 'owner:'));
+"""
+
 CLUSTER_SQL = """
 CREATE OR REPLACE TEMP TABLE g_seed AS
 SELECT DISTINCT CASE WHEN o.party_kind = 'org' THEN 'org:' || o.org_name_norm
                      ELSE 'person:' || o.name_key END AS k
 FROM owners o
-WHERE 'owner:' || o.party_id IN (SELECT src FROM graph_edges UNION SELECT dst FROM graph_edges)
+WHERE o.party_id IN (SELECT party_id FROM g_owner)
   AND coalesce(o.name_variant, 'alias') = 'alias'
   AND ((o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '')
        OR (o.party_kind <> 'org' AND name_words(o.name_key) >= 2));
@@ -275,21 +285,19 @@ INSERT INTO graph_edges
 SELECT DISTINCT 'owner:' || o.party_id, 'parcel:' || o.parcel_uid, 'owns', 'owner_roll', 'auto'
 FROM owners o
 WHERE o.parcel_uid IS NOT NULL
-  AND 'owner:' || o.party_id IN (SELECT src FROM graph_edges UNION SELECT dst FROM graph_edges);
+  AND o.party_id IN (SELECT party_id FROM g_owner);
 """
 
 NODES_SQL = """
 CREATE OR REPLACE TEMP TABLE graph_nodes AS
-WITH n AS (SELECT src AS node FROM graph_edges UNION SELECT dst FROM graph_edges),
-deg AS (
+WITH deg AS (
     SELECT node, count(*) AS degree FROM (
         SELECT src AS node FROM graph_edges UNION ALL SELECT dst FROM graph_edges)
     GROUP BY node
 )
-SELECT n.node, split_part(n.node, ':', 1) AS kind,
-       split_part(n.node, ':', 1) IN ('company', 'officer')
-           AND deg.degree > {hub_max} AS hub
-FROM n JOIN deg USING (node);
+SELECT node, split_part(node, ':', 1) AS kind,
+       split_part(node, ':', 1) IN ('company', 'officer') AND degree > {hub_max} AS hub
+FROM deg WHERE node IS NOT NULL;
 """
 
 
@@ -371,6 +379,7 @@ def compute(
                     if _has(con, "company_people") else "false")  # fmt: skip
         con.execute(IDENT_SQL.format(officers=officers, max_shared=int(ID_MAX_SHARED)))
     if _has(con, "owners") and _has(con, "addr_base"):
+        con.execute(OWNERS_SQL)
         con.execute(CLUSTER_SQL)
     if _has(con, "company_people") and _has(con, "addr_alias"):
         con.execute(OFFICER_SQL)
@@ -382,6 +391,7 @@ def compute(
         con.execute("CREATE OR REPLACE TEMP TABLE households (person_id VARCHAR, "
                     "owner_party_id VARCHAR, parcel_uid VARCHAR, debtor_name VARCHAR, "
                     "owner_name_key VARCHAR, addr_key VARCHAR, surname VARCHAR)")  # fmt: skip
+    con.execute(OWNERS_SQL)  # again: the steps above added owners
     con.execute(OWNS_SQL)
     con.execute(NODES_SQL.format(hub_max=int(HUB_MAX_DEGREE)))
     _components(con, ("auto",), "comp_auto")

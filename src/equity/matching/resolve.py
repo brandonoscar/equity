@@ -2039,6 +2039,7 @@ def run(
         holders.compute(con, lake, run_sources)  # reads claims
     tables.extend(holders.TABLES)
     # last: it reads every step's links (and identifiers from every source the run reads)
+    drop_tables(con, "addr")  # 3 GB in a big state, and nothing below reads it
     with step(con, "graph"):
         graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
