@@ -63,7 +63,8 @@ _PAGER_LINK = re.compile(
     r"__doPostBack\(&#39;(ctl00\$ContentPlaceHolder1\$dgdDeedMort\$ctl01\$ctl\d+)&#39;,"
     r"&#39;&#39;\)\"><font[^>]*>([^<]*)</font>"
 )
-_HEADER = ("Type", "Direct Party", "Indirect Party", "Instrument #", "Recorded")
+# Compared without letter case: some types' grids say "indirect Party" (LSE99).
+_HEADER = ("type", "direct party", "indirect party", "instrument #", "recorded")
 
 
 def _text(fragment: str) -> str:
@@ -89,7 +90,7 @@ def parse_grid(page: str) -> tuple[str, list[dict[str, Any]]] | None:
     if m is None:
         return "", []
     trs = _TR.findall(m.group(1))
-    if len(trs) < 2 or tuple(_text(c) for c in _TD.findall(trs[1]))[:5] != _HEADER:
+    if len(trs) < 2 or tuple(_text(c).lower() for c in _TD.findall(trs[1]))[:5] != _HEADER:
         return None
     rows = []
     for tr in trs[2:]:
