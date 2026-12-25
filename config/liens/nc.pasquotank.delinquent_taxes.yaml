@@ -1,0 +1,33 @@
+source_id: nc.pasquotank.delinquent_taxes
+state: NC
+county_fips: "37139"   # Pasquotank County (Elizabeth City)
+# Pasquotank County Tax Administrator, 'Delinquent Taxes': the yearly notice of tax liens on real
+# estate for the 2024 taxes, dated April 15, 2025 and still the county's web list on 2026-12-24
+# (a 2026 list ran in the newspaper only, so some lines are likely paid by now). 1,906 lines,
+# $1,658,627.67 as added from the page; it prints no total. Fixed-width text: the owner on the
+# day the taxes became delinquent, the county's map number and the principal amount of the
+# taxes (no interest). A line with one taxpayer number in the Social Security layout ahead of
+# the name loses that number while it is read: it is never stored. The map number
+# ('P112-31', '55-E-58, 59') is not the PIN in nc.statewide.parcels, so rows match by name. The
+# date is the delinquency date the notice prints. Debt kind: tax_delinquency.
+api: html
+url: https://www.pasquotankcountync.org/delinquent-taxes
+html_lines:
+  names: [owner, map_number, amount_due]
+  line: '^\s*(?:[0-9]{3}-[0-9]{2}-[0-9]{4}\s+)?(.*?)\s+((?:ON |IN )?P?[0-9]+[A-Z]?-.*?)\s*\$ ?([0-9,]+\.[0-9]{2})'
+as_of: {field: delinquent_on, after: "taxes became delinquent"}
+date_field: delinquent_on
+uid: [owner, map_number, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Pasquotank County delinquent real estate tax notice
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Pasquotank County Tax Administrator, person_names: false}
+extra_pii: [owner]
+terms:
+  url: https://www.pasquotankcountync.org/delinquent-taxes
+  summary: "Pasquotank County NC's yearly notice of delinquent real estate taxes, printed on a public county web page; no login, CAPTCHA or fee; no reuse restriction stated on the page. robots.txt gives every crawler, AI ones included, the same rules: system folders only."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

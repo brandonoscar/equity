@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "41-1340-01000-101",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "DICKINSON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 099AEB",
+   "mail_zip": "58601",
+   "oldest_due_date": "2026-10-15",
+   "owner": "TESTOWNER 863A4B LLC",
+   "past_due": "2095.47",
+   "penalty": "118.61",
+   "real_account": "41-1340-01000-101",
+   "site_address": "4153 TEST ST",
+   "site_city": "DICKINSON",
+   "site_zip": "58601",
+   "status": "Delinquent",
+   "tax": "1976.86",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "41-0310-01000-600",
+   "as_of": "2026-12-23",
+   "interest": "382.08",
+   "mail_city": "DICKINSON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 91E9A1",
+   "mail_zip": "58601",
+   "oldest_due_date": "2025-03-03",
+   "owner": "TESTOWNER 2458FC LLC",
+   "past_due": "7515.65",
+   "penalty": "589.01",
+   "real_account": "41-0310-01000-600",
+   "site_address": "3058 TEST ST",
+   "site_city": "DICKINSON",
+   "site_zip": "58601",
+   "status": "Delinquent",
+   "tax": "6544.56",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/StarkND"
+}

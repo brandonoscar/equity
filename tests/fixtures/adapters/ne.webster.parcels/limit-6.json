@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER C7F97E",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER D9D8CA",
+   "Owner 2": "TESTOWNER EF5B0C",
+   "Parcel": "000104100",
+   "Site Address": "4295 TEST ST",
+   "Site City": "RED CLOUD",
+   "Site Zip": "68970",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER A1FDF8",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 04AD86",
+   "Owner 2": "",
+   "Parcel": "000318000",
+   "Site Address": "3168 TEST ST",
+   "Site City": "BLUE HILL",
+   "Site Zip": "68930",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER A1FDF8",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3110C6 LLC",
+   "Owner 2": "TESTOWNER E7A6E7",
+   "Parcel": "000330000",
+   "Site Address": "3608 TEST ST",
+   "Site City": "BLUE HILL",
+   "Site Zip": "68930",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER A1FDF8",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 04AD86",
+   "Owner 2": "",
+   "Parcel": "000330100",
+   "Site Address": "8825 TEST ST",
+   "Site City": "BLUE HILL",
+   "Site Zip": "68930",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER AC398C",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER B99E85",
+   "Owner 2": "",
+   "Parcel": "000613000",
+   "Site Address": "4978 TEST ST",
+   "Site City": "GUIDE ROCK",
+   "Site Zip": "68942",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 7A9A5D",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER C7FF8C",
+   "Owner 2": "TESTOWNER 2B134C",
+   "Parcel": "000617000",
+   "Site Address": "4200 TEST ST",
+   "Site City": "GUIDE ROCK",
+   "Site Zip": "68942",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

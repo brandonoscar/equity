@@ -1,0 +1,31 @@
+{
+ "rows": [
+  {
+   "amount_due": "34,063.20",
+   "care_of": "",
+   "city": "Beaver Meadows",
+   "mail_state": "PA",
+   "map_no": "125B-3-5",
+   "owner": "TESTOWNER 6F5331",
+   "revised_on": "2026-07-01",
+   "sale": "Upset Sale",
+   "sale_date": "2023-11-03",
+   "street": "TESTOWNER F64A14",
+   "zip": "18216"
+  },
+  {
+   "amount_due": "19,110.20",
+   "care_of": "",
+   "city": "Lansford",
+   "mail_state": "PA",
+   "map_no": "122A4-22-K40",
+   "owner": "TESTOWNER F33DC4",
+   "revised_on": "2026-07-01",
+   "sale": "Upset Sale",
+   "sale_date": "2023-11-03",
+   "street": "TESTOWNER 47F73B",
+   "zip": "18232"
+  }
+ ],
+ "url": "https://www.carboncountypa.gov/Document%20Center/Service/Tax%20Claim%20Bureau/2026/UNCLAIMED-EXCESS%20FUNDS%20LIST%20-%20Revised%207-1-2026.pdf?t=202607010904390"
+}

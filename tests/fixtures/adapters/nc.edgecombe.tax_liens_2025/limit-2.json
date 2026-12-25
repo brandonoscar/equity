@@ -1,0 +1,19 @@
+{
+ "rows": [
+  {
+   "amount_due": "8,030.22",
+   "owner": "TESTOWNER 6390AE",
+   "property": "TESTOWNER 784AD4 INC",
+   "street": "",
+   "unpaid_as_of": "2026-06-01"
+  },
+  {
+   "amount_due": "157.54",
+   "owner": "TESTOWNER 7C7CC9 LLC",
+   "property": "TESTOWNER 0DB761",
+   "street": "TESTOWNER 1EC144",
+   "unpaid_as_of": "2026-06-01"
+  }
+ ],
+ "url": "https://cms5.revize.com/revize/edgecombecountync/Departments/Tax%20Assessor/179165_ECTC_2025%20Delinquent%20Tax%20Listings.pdf"
+}

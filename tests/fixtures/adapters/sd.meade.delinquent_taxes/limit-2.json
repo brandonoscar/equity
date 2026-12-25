@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "amount_due": "9,171.25",
+   "legal_description": "STURGIS ORIGINAL TOWN LOTS 9,10 BLK 15",
+   "owner": "TESTOWNER 370781 LLC",
+   "parcel_no": "01.71.15.09",
+   "tax_year": "2025",
+   "unpaid_part": "Full"
+  },
+  {
+   "amount_due": "324.49",
+   "legal_description": "STURGIS ORIGINAL TOWN LOTS 9,10 BLK 15",
+   "owner": "TESTOWNER 370781 LLC",
+   "parcel_no": "01.71.15.09",
+   "tax_year": "2025",
+   "unpaid_part": "Full"
+  }
+ ],
+ "url": "https://www.meadecounty.org/s/WEB-MEADE-COUNTY-2026-PAPER-LIST-RE-ONLY-2.pdf"
+}

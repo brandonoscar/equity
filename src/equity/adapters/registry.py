@@ -18,6 +18,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
+from equity.adapters.bristol_north import bristol_north_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.caselook import all_caselook_adapters
@@ -32,8 +33,10 @@ from equity.adapters.compiled_idx import compiled_idx_adapters
 from equity.adapters.computer_arts import computer_arts_adapters
 from equity.adapters.cott_esearch import cott_esearch_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
+from equity.adapters.countysuite_listing import all_countysuite_listing_adapters
 from equity.adapters.courtview_eservices import all_courtview_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
+from equity.adapters.ctrack_judgments import all_ctrack_judgment_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
     CookBurials,
@@ -297,6 +300,8 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
+    *all_countysuite_listing_adapters(),  # the same on CountySuite's older ASP.NET search
+    *all_ctrack_judgment_adapters(),  # Pennsylvania prothonotary judgments on C-Track
     *all_caselook_adapters(),  # Ohio certificates of judgment on CaseLook
     *all_courtview_adapters(),  # Ohio certificates of judgment on CourtView eServices
     CarbonJournalMortgages,  # Carbon County PA: mortgages printed in its journal
@@ -326,8 +331,9 @@ _ALL: tuple[type[Adapter], ...] = (
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
-    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (no county configured)
+    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
+    *bristol_north_adapters(),  # Northern Bristol MA Registry of Deeds (Taunton)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)

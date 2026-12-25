@@ -1,0 +1,108 @@
+source_id: ny.steuben.delinquent_taxes
+state: NY
+county_fips: "36101"   # Steuben County (Bath)
+# Steuben County Finance, "2026 List of Delinquent Taxes" (run 08/14/2026): every parcel with
+# delinquent taxes from January 1, 2026 or before, by city, town and village: tax map number,
+# owner and amount due. 2,319 parcels, $5,567,547.95 (read 2026-12-23). The county's page says
+# that what is still unpaid on November 1, 2026 is filed with the County Clerk, which makes a
+# notice of pendency against each parcel; this is the list before that filing, so some have paid
+# since. The list prints no years and no split of tax and interest.
+# SWIS code (from the town's name) + the State's 20-digit SBL is ny.statewide.parcels' id.
+# Owners are printed last name first; a couple is one text ('Doe John F Doe Mary E'), cut at the
+# repeated surname. Two owners of different surnames stay as printed, one text.
+# Debt kind: tax_delinquency.
+api: pdf
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.steubencountyny.gov/DocumentCenter/View/9471/August-Courtesy-Advertising-PDF
+link_from:
+  page: https://www.steubencountyny.gov/345/Taxes
+  pattern: "/DocumentCenter/View/[0-9]+/[^\"]*(?:Courtesy|Delinquent)[^\"]*"
+header: Town Name
+pdf_blocks:   # the file cuts some words and numbers into pieces: joined as printed, by region
+  start: '[0-9]{3}\.[0-9]{2}-[0-9]{2}-[0-9]{3}'
+  drop: '^[0-9]{2}/[0-9]{2}/[0-9]{4}|List of|Town Name'
+  regions: {town: [0, 70], map: [70, 150], who: [150, 300], due: [300, 400]}
+  line_sep: " // "
+  fields:
+    town: {region: town, pattern: '^(.+)$'}
+    tax_map: {region: map, pattern: '^([0-9]{3}\.[0-9]{2}-[0-9]{2}-[0-9]{3}\.[0-9]{3}(?:/[0-9]+)?)$'}
+    owner: {region: who, pattern: '^(.+)$'}
+    amount_due: {region: due, pattern: '^([0-9,]+\.[0-9]{2})$'}
+as_of: {field: run_on, after: ""}
+value_codes:
+  swis:
+    field: town
+    codes:
+      Addison Town: "462089"
+      Addison Village: "462001"
+      Almond: "465201"
+      Arkport: "465203"
+      Avoca Town: "462289"
+      Avoca Village: "462201"
+      Bath Town: "462489"
+      Bath Village: "462401"
+      Bradford: "462600"
+      Cameron: "462800"
+      Campbell: "463000"
+      Canisteo Town: "463289"
+      Canisteo Village: "463201"
+      Caton: "463400"
+      Cohocton Town: "463689"
+      Cohocton Village: "463601"
+      Corning City: "460300"
+      Corning Riverside: "463801"
+      Corning Town: "463889"
+      Dansville: "464000"
+      Erwin: "464289"
+      Fremont: "464400"
+      Greenwood: "464600"
+      Hammondsport: "467201"
+      Hartsville: "464800"
+      Hornby: "465000"
+      Hornell City: "460600"
+      Hornellsville: "465289"
+      Howard: "465400"
+      Jasper: "465600"
+      Lindley: "465800"
+      North Hornell: "465205"
+      Painted Post: "464201"
+      Prattsburgh: "466000"
+      Pulteney: "466200"
+      Rathbone: "466400"
+      Savona: "462403"
+      South Corning: "463803"
+      Thurston: "466600"
+      Troupsburg: "466800"
+      Tuscarora: "467000"
+      Urbana: "467289"
+      Wayland Town: "467489"
+      Wayland Village: "467401"
+      Wayne: "467600"
+      West Union: "467800"
+      Wheeler: "468000"
+      Woodhull: "468200"
+couples: {owner: co_owner}
+join_fields:
+  swis_tax_map: {fields: [swis, tax_map], sep: " "}
+date_field: run_on
+uid: [swis, tax_map]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Steuben County NY list of delinquent taxes, 2026
+amount: amount_due
+parties:
+  - {role: debtor, name: [owner, co_owner]}
+  - {role: creditor, const: County of Steuben, person_names: false}
+parcel:
+  kind: pin
+  field: swis_tax_map
+  county_fips: "36101"
+  # '460300 299.11-02-041.000' -> '460300' + '299' '011' '0002' '041' '000' '0000'
+  rewrite: {pattern: '^([0-9]{6}) ([0-9]{3})\.([0-9]{2})-([0-9]{2})-([0-9]{3})\.([0-9]{3})$', replace: '\g<1>\g<2>0\g<3>00\g<4>\g<5>\g<6>0000'}
+  match: '^[0-9]{26}$'
+extra_pii: [owner, co_owner]
+terms:
+  url: https://www.steubencountyny.gov/345/Taxes
+  summary: "Steuben County NY's list of delinquent taxes, a free PDF on the county's Taxes page, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file. www.steubencountyny.gov/robots.txt: neither the wildcard group nor the one naming Claude crawlers disallows the page or the file; Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

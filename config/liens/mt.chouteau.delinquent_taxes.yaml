@@ -1,0 +1,43 @@
+source_id: mt.chouteau.delinquent_taxes
+state: MT
+county_fips: "30015"   # Chouteau County (Fort Benton)
+# Chouteau County Treasurer, 'Delinquent Tax Report' (Unpaid Receipts Register, run July 20,
+# 2026, delinquent only): 395 taxpayers by the report's own count, $461,194.39 in all, for tax
+# years 1997 to 2026 (printed 97 to 26). One line per property type, year and tax ID, added up here
+# per tax ID and type. The amounts are tax without interest or penalty as far as the report says;
+# it names no parcel or address, and cuts names at about 25 characters, so rows match by name.
+# Property type REAL is a lien on land, PERS personal property, MOBI a mobile home.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://www.chouteaucountymt.gov/s/report.pdf
+header: (every line)
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{1,2}\s+[0-9]+\s+\S.*[0-9]\.[0-9]{2}\s*$'
+  drop: 'Total|Page:|TA-TX190A|Tax ID|^\s*Year|^\s*-|# of Delq'
+  run_sep: ' '
+  carry: {type: 'Type:\s*[0-9]-([A-Z]+)'}
+  fields:
+    year: '^\s*([0-9]{1,2})\s'
+    tax_id: '^\s*[0-9]{1,2}\s+([0-9]+)\s'
+    name: '^\s*[0-9]{1,2}\s+[0-9]+\s+(.*?)\s+-?[0-9,]*\.[0-9]{2}\s+-?[0-9,]*\.[0-9]{2}\s+-?[0-9,]*\.[0-9]{2}\s*$'
+    amount: '(-?[0-9,]*\.[0-9]{2})\s*$'
+  doc_fields:
+    run_on: '([0-9]{2}/[0-9]{2}/[0-9]{2})\s'
+  require: [year, tax_id, name, amount]
+one_per: {by: [type, tax_id], latest: year, sum: {total_due: [amount]}, join: {tax_years: year}}
+us_short_dates: [run_on]
+date_field: run_on
+uid: [type, tax_id]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Chouteau County delinquent property tax
+amount: total_due
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Chouteau County Treasurer, person_names: false}
+terms:
+  url: https://www.chouteaucountymt.gov/treasurer
+  summary: "Chouteau County MT Treasurer's delinquent tax report, a free PDF on the county's site; no login, CAPTCHA or fee; no reuse restriction stated. www.chouteaucountymt.gov/robots.txt bars config, search, account, API and query-string paths only, for every crawler it names."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

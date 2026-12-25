@@ -1,0 +1,47 @@
+source_id: tx.sabine.delinquent_taxes
+state: TX
+county_fips: "48403"   # Sabine County (Hemphill)
+# Sabine County TX Tax Assessor-Collector, "Delinquent Tax Roll as of 12-16-2026", a spreadsheet the
+# office's page says is updated weekly: one line per account, tax year and taxing unit still unpaid,
+# with owner, mailing address, legal description, tax, part paid, and bankruptcy, lawsuit, deferral
+# and payment-plan marks. 52,917 lines of 2,858 accounts: tax $2,574,059.81 less $241,365.26 paid
+# leaves $2,332,694.55 (read 2026-12-24; the file prints no total of its own). Read as one row per
+# account, balance = tax less paid over all its lines, court costs and added fees included, penalty
+# and interest not (the file gives none). Owner and address are the same on all of an account's lines.
+# R accounts are real property, P business personal property, M mobile homes. An R number is the
+# parcel id tx.statewide.parcels keeps: 1,776 of 2,233 are in its 2026 file, 1,765 with the same first
+# word in the owner's name; the rest are mostly old accounts. Debt kind: tax_delinquency.
+api: xlsx
+url: https://www.co.sabine.tx.us/media/q5yivga1/delinquent-roll-as-of-12-16-2026.xlsm
+link_from:
+  page: https://www.co.sabine.tx.us/government/county-tax-assessor-collector/
+  pattern: '/media/[^"]*delinquent-roll-as-of-[^"]*\.xls[mx]?$'
+url_date: {field: as_of, pattern: 'as-of-([0-9]{1,2})-([0-9]{1,2})-([0-9]{4})'}
+header_row: 0
+regex_fields:
+  parcel: {field: id, pattern: '^(?:(R[0-9]+)|.*)$'}
+  mail: {field: owner_line1, pattern: '^(?:NO KNOWN ADDRESS.*|(.*))$'}
+one_per:
+  by: [id]
+  latest: yr
+  sum: {balance: [tax, -paid], levy: [tax], part_paid: [paid]}
+  span: {years: yr}
+  join: {suits: suitnum}
+date_field: as_of
+uid: [id, as_of]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Sabine County delinquent property tax account
+amount: balance
+parties:
+  - role: debtor
+    name: owner_name
+    address: {line1: [mail, owner_line2, owner_line3], city: owner_city, state: owner_state, zip: owner_zip}
+  - {role: creditor, const: Sabine County Tax Assessor-Collector, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "48403"}
+extra_pii: [owner_name, owner_incareof, owner_line1, owner_line2, owner_line3, mail, legal, situsstreet, situsnum]
+terms:
+  url: https://www.co.sabine.tx.us/government/county-tax-assessor-collector/
+  summary: "Sabine County TX Tax Assessor-Collector's delinquent tax roll, a free spreadsheet linked from the office's page ('Listing is updated weekly'); no login, CAPTCHA or fee; no reuse restriction stated on the page. www.co.sabine.tx.us/robots.txt bars /bin/, /config/, /install/, /umbraco/, /views/ and /sandbox/ for every crawler, not /media/ or /government/."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

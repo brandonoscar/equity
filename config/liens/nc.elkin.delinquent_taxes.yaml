@@ -1,0 +1,45 @@
+source_id: nc.elkin.delinquent_taxes
+state: NC
+county_fips: "37171"   # Surry County (Elkin; a small part of the town is in Wilkes County)
+# Town of Elkin, 'February 2026 Delinquent Property Tax' (file made February 9, 2026): every unpaid
+# town tax bill by account and tax year, 507 lines, $181,933.91 as added from the file; it prints
+# no total. 209 lines are real property and carry the 12-digit parcel number of NC OneMap
+# (nc.statewide.parcels); parcels on the Wilkes County side of town are not in Surry's set. The
+# others are vehicles, mobile homes and business property under the town's own reference number.
+# The county's own bills are in nc.surry.tax_liens_2025. The town's tax page links no newer list,
+# and this one's address names the month, so a new list needs its new address here.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://cms6.revize.com/revize/elkinnc/FEBRUARY%202026%20DELINQUENT%20TAX%20LIST.pdf
+header: (every line)
+pdf_blocks:
+  start: '^\s*0[0-9]{11}'
+  drop: '^(?!\s*0[0-9]{11}).*$'   # every other line is the heading
+  run_sep: ' | '
+  fields:
+    account: '^\s*(0[0-9]{11})'
+    tax_year: '^\s*0[0-9]{11} *\| *([0-9]{4})'
+    owner: '^\s*0[0-9]{11} *\| *[0-9]{4} *\| *([^|]+?) *\|'
+    parcel_number: '\| *([0-9]{12}) *\|'
+    reference: '^\s*0[0-9]{11} *\| *[0-9]{4} *\| *[^|]+\| *([^|$]*?) *[|$]'
+    property: '^\s*0[0-9]{11} *\| *[0-9]{4} *\| *[^|]+\| *[^|]*\| *(.*?) *\|? *\$'
+    amount_due: '\$ *([0-9,]+\.[0-9]{2})\s*$'
+  require: [account, tax_year, owner, amount_due]
+listed_on: listed_on
+list_date: "2026-02-09"
+date_field: listed_on
+uid: [account, tax_year, reference, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Elkin delinquent property tax
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Town of Elkin Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "37171"}
+extra_pii: [owner, property]
+terms:
+  url: https://cms6.revize.com/revize/elkinnc/FEBRUARY%202026%20DELINQUENT%20TAX%20LIST.pdf
+  summary: "Town of Elkin NC delinquent property tax list, a free PDF; no login, CAPTCHA or fee; no reuse restriction stated in the file. The file host's robots.txt allows PDF files."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

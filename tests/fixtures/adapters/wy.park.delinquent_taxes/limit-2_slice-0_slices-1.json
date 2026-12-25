@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "0000000005410",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "22179.38",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2020-05-10",
+   "owner": "",
+   "past_due": "47106.69",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "24927.31",
+   "tax_years": "2019 2020 2021 2022 2023",
+   "type": "SA"
+  },
+  {
+   "account": "0000000008577",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "3065.90",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2020-05-10",
+   "owner": "",
+   "past_due": "5864.96",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2799.06",
+   "tax_years": "2019 2020 2021 2022",
+   "type": "SA"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/ParkWY"
+}

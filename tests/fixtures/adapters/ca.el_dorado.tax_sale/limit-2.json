@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "apn": "009-194-010-000",
+   "item_no": "1",
+   "last_assessee": "TESTOWNER 001AF1",
+   "minimum_price": "25,300.00",
+   "sale_on": "2026-11-06",
+   "status": "Withdrawn"
+  },
+  {
+   "apn": "025-765-024-000",
+   "item_no": "2",
+   "last_assessee": "TESTOWNER 8D6A6C",
+   "minimum_price": "51,500.00",
+   "sale_on": "2026-11-06",
+   "status": "Withdrawn"
+  }
+ ],
+ "url": "https://www.eldoradocounty.ca.gov/files/assets/county/v/11/documents/government/treasurer/public-auction-tax-sale/2026-auction/tax-sale-list-11032026.pdf"
+}
