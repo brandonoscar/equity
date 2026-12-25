@@ -557,6 +557,7 @@ publisher_updates:
   ne.york.recorder_index: null
   # Compiled Technologies IDX counties (OH, WV): searched by date window, no stated cadence.
   oh.crawford.recorder_index: null
+  oh.gallia.recorder_index: null
   oh.meigs.recorder_index: null
   oh.noble.recorder_index: null
   wv.boone.recorder_index: null
@@ -615,6 +616,7 @@ publisher_updates:
   id.bonneville.recorder_index: null
   nv.nye.recorder_index: null
   tx.lavaca.recorder_index: null
+  tx.wichita.recorder_index: null
   ca.humboldt.recorder_index: null
   ca.inyo.recorder_index: null
   ca.calaveras.recorder_index: null
