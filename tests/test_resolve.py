@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import runpy
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -2676,3 +2677,98 @@ def test_a_stated_share_without_recorder_sources(lake: Path, tmp_path: Path) -> 
         .fetchall()
     }
     assert "stated_share_pct" in cols and "equity_share_est" not in cols
+
+
+def test_names_are_compared_only_at_a_shared_address(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """20,000 debtors and 20,000 owners, all at addresses of their own but three: the work is
+    three pairs, not 400 million. The weekly run lost most states to a plan that joined every
+    debtor to every owner with as many words in their name before looking at the address."""
+    n = 20_000
+    lk = tmp_path / "lake"
+    con = duckdb.connect()
+    # A number as five letters, so every name is a person's and no two are a typo apart.
+    con.execute("CREATE MACRO word(i) AS translate(lpad((i * 7919 % 99991)::VARCHAR, 5, '0'),"
+                " '0123456789', 'BCDFGHJKLM')")  # fmt: skip
+
+    def table(src: str, name: str, sql: str) -> None:
+        path = lk / src / name / "0.parquet"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        con.execute(f"COPY ({sql}) TO '{path.as_posix()}' (FORMAT PARQUET)")
+
+    for src, side, first, planted in (
+        ("zz.debts", "d", 1, "('BOB SMITHSON'), ('MARY A JONES'), ('CARL ANDERSEN')"),
+        ("zz.parcels", "o", n + 1, "('SMITHSON ROBERT'), ('JONES MARY ANN'), ('ANDERSON CARL')"),
+    ):
+        table(src, "party", f"SELECT '{side}' || i AS party_id, word(i) || ' ' || word(i + 50000) "
+              f"AS raw_name, 'person' AS party_kind, NULL::VARCHAR AS org_name_norm, 'a' || i AS "
+              f"address_id FROM range({first}, {first + n}) t(i) UNION ALL "
+              f"SELECT '{side}x' || row_number() OVER (), v, 'person', NULL, "
+              f"'x' || row_number() OVER () FROM (VALUES {planted}) p(v)")  # fmt: skip
+        table(src, "address", f"SELECT 'a' || i AS address_id, i || ' MAIN ST' AS line1, "
+              f"'10001' AS zip5 FROM range({first}, {first + n}) t(i) UNION ALL "
+              "SELECT 'x' || i, i || ' ELM AVE', '10002' FROM range(1, 4) t(i)")  # fmt: skip
+    parties = f"'{(lk / 'zz.debts/party/0.parquet').as_posix()}'"
+    table(
+        "zz.debts",
+        "instrument_party",
+        f"SELECT 'i' || party_id AS instrument_uid, party_id, 'debtor' AS role FROM {parties}",
+    )
+    table(
+        "zz.debts",
+        "instrument",
+        "SELECT 'i' || party_id AS instrument_uid, 'zz.debts' AS source_id, 'TAX_LIEN_STATE' AS "
+        f"doc_type, DATE '2025-01-01' AS recorded_on, 100.0 AS principal_amount FROM {parties}",
+    )
+    parties = f"'{(lk / 'zz.parcels/party/0.parquet').as_posix()}'"
+    table(
+        "zz.parcels",
+        "owner_snapshot",
+        f"SELECT 'p' || party_id AS parcel_uid, party_id FROM {parties}",
+    )
+
+    # Stop a run that compares everyone with everyone instead of leaving it for hours.
+    real, timers = resolve.connect, []
+
+    def connect(*args: Any, **kwargs: Any) -> duckdb.DuckDBPyConnection:
+        db = real(*args, **kwargs)
+        timers.append(threading.Timer(90, db.interrupt))
+        timers[0].start()
+        return db
+
+    monkeypatch.setattr(resolve, "connect", connect)
+    try:
+        run(lk, tmp_path / "out", ["zz.debts"], ["zz.parcels"])
+    finally:
+        for t in timers:
+            t.cancel()
+    matches = f"'{(tmp_path / 'out/matches.parquet').as_posix()}'"
+    found = con.execute(
+        f"SELECT debtor_party_id, owner_party_id, rule_id FROM {matches} ORDER BY 1"
+    ).fetchall()
+    assert found == [("dx1", "ox1", "person_nickname_address"),
+                     ("dx2", "ox2", "person_middle_name_address"),
+                     ("dx3", "ox3", "person_name_typo_address")]  # fmt: skip
+
+
+def test_compact_gives_temp_space_back_and_keeps_the_tables(tmp_path: Path) -> None:
+    """A small table written after a big one holds the temp file open once the big one is
+    dropped; compact() frees the file and leaves the small table as it was."""
+    con = duckdb.connect()
+    con.execute("SET memory_limit = '200MB'; SET threads = 2")
+    con.execute(f"SET temp_directory = '{(tmp_path / 'tmp').as_posix()}'")
+    rows = "SELECT md5(CAST(i * {k} AS VARCHAR)) AS a, i::HUGEINT AS n FROM range({n}) t(i)"
+    con.execute("CREATE TEMP TABLE big AS " + rows.format(k=1, n=5_000_000))
+    con.execute("CREATE TEMP TABLE small AS " + rows.format(k=3, n=1_500_000))
+    digest = "SELECT sum(hash(a, n, rowid)), count(*), any_value(typeof(n)) FROM small"
+    want = con.execute(digest).fetchall()
+    con.execute("CREATE TEMP TABLE big2 AS " + rows.format(k=5, n=3_000_000))
+    con.execute("DROP TABLE big; DROP TABLE big2")
+    size = "SELECT coalesce(sum(size), 0) FROM duckdb_temporary_files()"
+    before = con.execute(size).fetchall()[0][0]
+    assert before > 0
+    resolve.compact(con, tmp_path)
+    assert con.execute(size).fetchall()[0][0] < before / 2
+    assert con.execute(digest).fetchall() == want
+    assert not list(tmp_path.glob("compact*"))

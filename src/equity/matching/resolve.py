@@ -177,7 +177,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     with its evidence and rule; match_decision_log.parquet keeps every run's
                     decisions, append-only (see .decisions)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
-                    sets and the parcels each person reaches through chains (see .graph)
+                    sets and the parcels each person reaches through chains (see .graph;
+                    a set with over 1,000,000 person-parcel pairs lists its automatic ones)
 and a summary with counts only, printed and written to summary.json.
 """
 
@@ -187,7 +188,12 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -199,17 +205,96 @@ from equity.geo import state_fips
 
 LAKE = Path("data/lake")
 DERIVED = Path("data/derived")
-TEMP_LIMIT = "30GB"
+# Disk a run leaves free when it spills: room for its own output and the machine's other work.
+DISK_RESERVE_GB = 5
+
+
+def _size_setting(name: str) -> str | None:
+    raw = os.environ.get(name, "").strip().upper()
+    if not raw:
+        return None
+    if not re.fullmatch(r"[0-9]+(\.[0-9]+)?\s*(KB|MB|GB|TB)", raw):
+        raise ValueError(f"{name} must look like '6GB', not {raw!r}")
+    return raw.replace(" ", "")
 
 
 def memory_limit() -> str | None:
     """EQUITY_MEMORY_LIMIT ('6GB', '512MB'), validated; None leaves DuckDB's default."""
-    raw = os.environ.get("EQUITY_MEMORY_LIMIT", "").strip().upper()
-    if not raw:
-        return None
-    if not re.fullmatch(r"[0-9]+(\.[0-9]+)?\s*(KB|MB|GB|TB)", raw):
-        raise ValueError(f"EQUITY_MEMORY_LIMIT must look like '6GB', not {raw!r}")
-    return raw.replace(" ", "")
+    return _size_setting("EQUITY_MEMORY_LIMIT")
+
+
+def temp_limit() -> str:
+    """The most disk a run may spill to: EQUITY_TEMP_LIMIT, else what is free where DuckDB
+    spills (.tmp in the working directory) less DISK_RESERVE_GB. A fixed 30 GB failed the big
+    states on a runner with room left, and would fill a smaller disk."""
+    if limit := _size_setting("EQUITY_TEMP_LIMIT"):
+        return limit
+    free = shutil.disk_usage(".").free // 10**9
+    return f"{max(free - DISK_RESERVE_GB, 1)}GB"
+
+
+# What match() leaves and later steps only read: in New York 17 GB of temp space, kept as
+# Parquet (spool) so the steps after it have that room.
+MATCH_TABLES = (
+    "addr", "addr_alias", "addr_base", "addr_names", "claim_creditor", "claims", "debtors",
+    "match_subject", "matches", "o_by_addr", "owners", "parcel_value", "people", "person_of",
+    "subject_of", "subjects",
+)  # fmt: skip
+
+
+def spool(con: duckdb.DuckDBPyConnection, folder: Path, *tables: str) -> None:
+    """Move finished tables to Parquet in folder, each read from there on through a view of the
+    same name: compressed it takes a fraction of the temp space."""
+    for table in tables:
+        path = (folder / f"{table}.parquet").as_posix()
+        con.execute(f"COPY {table} TO '{path}' (FORMAT PARQUET, COMPRESSION ZSTD)")
+        con.execute(f"DROP TABLE {table}")
+        con.execute(f"CREATE TEMP VIEW {table} AS SELECT * FROM read_parquet('{path}')")  # noqa: S608
+
+
+def compact(con: duckdb.DuckDBPyConnection, folder: Path) -> None:
+    """Give the temp files' free space back to the disk: DuckDB cannot shorten a temp file past
+    the last block a live table holds, so a few small tables can pin gigabytes. Move them to a
+    file and back; does nothing when nothing has gone to disk."""
+    used = con.execute("SELECT coalesce(sum(size), 0) FROM duckdb_temporary_files()").fetchone()
+    if used is None or not used[0]:
+        return
+    sql = "SELECT table_name FROM duckdb_tables() WHERE temporary ORDER BY 1"
+    held = [r[0] for r in con.execute(sql).fetchall()]
+    path = folder / "compact.duckdb"
+    con.execute(f"ATTACH '{path.as_posix()}' AS compacting")
+    for table in held:
+        con.execute(f"CREATE TABLE compacting.main.{table} AS SELECT * FROM {table}")  # noqa: S608
+        con.execute(f"DROP TABLE {table}")
+    for table in held:
+        con.execute(f"CREATE TEMP TABLE {table} AS SELECT * FROM compacting.main.{table}")  # noqa: S608
+    con.execute("DETACH compacting")
+    path.unlink()
+
+
+def unspool(con: duckdb.DuckDBPyConnection, folder: Path, *tables: str) -> None:
+    """Drop spooled tables no later step reads, and their files."""
+    for table in tables:
+        con.execute(f"DROP VIEW IF EXISTS {table}")
+        (folder / f"{table}.parquet").unlink(missing_ok=True)
+
+
+def drop_tables(con: duckdb.DuckDBPyConnection, *tables: str) -> None:
+    for table in tables:
+        con.execute(f"DROP TABLE IF EXISTS {table}")
+
+
+@contextmanager
+def step(con: duckdb.DuckDBPyConnection, name: str) -> Iterator[None]:
+    """Print a step's name to stderr when it starts, and its seconds and the temporary disk
+    space in use when it ends, so a run that is cut off shows where it was."""
+    print(f"step {name} ...", file=sys.stderr, flush=True)
+    start = time.monotonic()
+    yield
+    row = con.execute("SELECT coalesce(sum(size), 0) FROM duckdb_temporary_files()").fetchone()
+    temp = (row[0] if row else 0) / 1e9
+    took = time.monotonic() - start
+    print(f"step {name}: {took:.1f}s, temp {temp:.1f} GB", file=sys.stderr, flush=True)
 
 
 DEBT_KINDS = CONFIG_DIR / "debt_kinds.yaml"
@@ -434,7 +519,7 @@ def connect(
     con = duckdb.connect()
     # Large runs (NY: ~5M debtors x ~5M owners) spill to disk; cap it so a run fails cleanly
     # instead of filling the machine's disk.
-    con.execute(f"SET max_temp_directory_size = '{TEMP_LIMIT}'")
+    con.execute(f"SET max_temp_directory_size = '{temp_limit()}'")
     # DuckDB takes 80% of the machine's memory by default; a container shared with other jobs
     # is killed by the kernel first. EQUITY_MEMORY_LIMIT (e.g. '6GB') caps it so it spills.
     limit = memory_limit()
@@ -476,7 +561,8 @@ def connect(
 
     street_macro(con)
     con.execute(UNIT_MACRO)
-    con.execute(f"""
+    with step(con, "addresses"):
+        con.execute("""
         CREATE TEMP TABLE addr AS
         SELECT DISTINCT address_id,
                CASE WHEN street_norm(line1) <> '' AND zip5 IS NOT NULL
@@ -490,6 +576,9 @@ def connect(
                          AND zip5 IS NOT NULL
                     THEN street_norm(unit_strip(line1)) || '|' || zip5 END AS base_key
         FROM addr_all;
+        """)
+    with step(con, "debtors"):
+        con.execute(f"""
         CREATE TEMP TABLE debtors AS
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
                ip.instrument_uid, i.source_id, i.doc_type, i.recorded_on, i.principal_amount,
@@ -508,6 +597,9 @@ def connect(
         UPDATE debtors SET county = i.jurisdiction FROM d_inst i
         WHERE i.instrument_uid = debtors.instrument_uid
           AND regexp_full_match(coalesce(i.jurisdiction, ''), '[0-9]{{5}}');
+        """)  # noqa: S608 - doc types come from STATES (repo config), quoted
+    with step(con, "owners"):
+        con.execute("""
         CREATE TEMP TABLE owners AS
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm, s.parcel_uid,
                name_key(p.raw_name) AS name_key, suffix_key(p.raw_name) AS suffix_key,
@@ -522,21 +614,24 @@ def connect(
         ALTER TABLE owners ADD COLUMN owner_basis VARCHAR DEFAULT 'roll';
         ALTER TABLE owners ADD COLUMN owner_seen_on DATE;
         ALTER TABLE owners ADD COLUMN name_variant VARCHAR;
-    """)  # noqa: S608 - doc types come from STATES (repo config), quoted
+        """)
     if record_owner_sources:
-        _record_owners(con, lake, record_owner_sources)
+        with step(con, "record owners"):
+            _record_owners(con, lake, record_owner_sources)
     if out_of_state and out_of_state[0].exists():
         # Parcels in other states whose tax bill is mailed into this one (crossstate.INDEX).
         from equity.matching import crossstate
 
         crossstate.load(con, out_of_state[0], out_of_state[1])
-    _owner_name_variants(con)
+    with step(con, "owner name variants"):
+        _owner_name_variants(con)
     if court_sources:
         _court_debtors(con, lake, court_sources)
     if writ_sources:
         _writ_debtors(con, lake, writ_sources)
     if parcel_on_lien:
-        con.execute(LOTS_SQL)
+        with step(con, "lots"):
+            con.execute(LOTS_SQL)
         # A lien that names a parcel but no debtor (Allegheny tax liens, foreclosures) is owed
         # by whoever owns that parcel: one stand-in debtor per parcel, "owner-of:<parcel_uid>".
         # debtor_doc_types limits these too: a recorder index's deeds and trust deeds name a
@@ -555,7 +650,8 @@ def connect(
                 SELECT 1 FROM d_ip ip WHERE ip.instrument_uid = i.instrument_uid
                   AND ip.role = 'debtor') {doc_filter};
         """)  # noqa: S608 - doc types come from STATES (repo config), quoted
-    _debtor_name_variants(con)
+    with step(con, "debtor name variants"):
+        _debtor_name_variants(con)
     return con
 
 
@@ -656,7 +752,6 @@ def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: st
     temporary CSV. A business alias keeps its org name (orgs.classify); other names are
     people. Used for owners, debtors, bankruptcy filers, deed parties and company officers."""
     import csv
-    import tempfile
 
     from equity.matching.names import debtor_name_variants
     from equity.matching.orgs import classify
@@ -830,14 +925,20 @@ CREATE TEMP TABLE lots AS
 SELECT DISTINCT instrument_uid, parcel_uid FROM d_lot
 UNION
 SELECT instrument_uid, any_value(parcel_uid) FROM (
-    SELECT DISTINCT ip.instrument_uid, pc.parcel_uid
-    FROM d_ip ip
-    JOIN d_party p ON p.party_id = ip.party_id
-    JOIN addr a ON a.address_id = p.address_id
-    JOIN addr sa ON (a.addr_key IS NOT NULL AND sa.addr_key = a.addr_key)
-                 OR (a.town_key IS NOT NULL AND sa.town_key = a.town_key)
-    JOIN o_parcel pc ON pc.situs_address_id = sa.address_id
-    WHERE ip.role = 'other' AND p.raw_name = 'CITED PROPERTY')
+    -- One equality join per key: an OR of the two would compare every pair of addresses.
+    WITH cited AS (
+        SELECT DISTINCT ip.instrument_uid, a.addr_key, a.town_key
+        FROM d_ip ip
+        JOIN d_party p ON p.party_id = ip.party_id
+        JOIN addr a ON a.address_id = p.address_id
+        WHERE ip.role = 'other' AND p.raw_name = 'CITED PROPERTY'
+    ), same_place AS (
+        SELECT c.instrument_uid, sa.address_id FROM cited c JOIN addr sa ON sa.addr_key = c.addr_key
+        UNION
+        SELECT c.instrument_uid, sa.address_id FROM cited c JOIN addr sa ON sa.town_key = c.town_key
+    )
+    SELECT DISTINCT sp.instrument_uid, pc.parcel_uid
+    FROM same_place sp JOIN o_parcel pc ON pc.situs_address_id = sp.address_id)
 GROUP BY instrument_uid HAVING count(*) = 1;
 """
 COURT_COUNTY_SQL = """
@@ -1109,7 +1210,6 @@ FROM debtors d JOIN lots l ON l.instrument_uid = d.instrument_uid
 WHERE l.parcel_uid IN (SELECT parcel_uid FROM o_parcel)
   AND (NOT starts_with(d.party_id, 'owner-of:') OR d.party_id = 'owner-of:' || l.parcel_uid);
 """
-# One name key is the other plus exactly one single-letter word (a middle initial).
 # Every address and the addresses it counts as: itself, and, for a unit, its building
 # without the unit ("12 MAIN ST APT 3" <-> "12 MAIN ST"; two different units never pair).
 # Every address rule below joins through addr_alias, so a unit never hides a match.
@@ -1124,29 +1224,65 @@ CREATE TEMP TABLE addr_alias AS
 SELECT DISTINCT addr_key AS k, addr_key AS k2 FROM addr WHERE addr_key IS NOT NULL
 UNION SELECT a, b FROM unit_pair;
 """
-INITIAL_SQL = """
+NAMES_AT_ADDRESS_SQL = """
+CREATE TEMP TABLE debtor_name_at AS
+SELECT DISTINCT d.addr_key, d.name_key, d.suffix_key, aa.k2 AS place
+FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
+WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2;
+-- Owners at an address where a debtor is (all of Florida's took 8 GB).
 CREATE TEMP TABLE o_by_addr AS
+WITH place AS MATERIALIZED (SELECT DISTINCT place FROM debtor_name_at)
 SELECT party_id, parcel_uid, name_key, suffix_key, mail_key AS k FROM owners
-WHERE party_kind <> 'org' AND mail_key IS NOT NULL AND name_words(name_key) >= 2
+WHERE party_kind <> 'org' AND mail_key IN (SELECT place FROM place) AND name_words(name_key) >= 2
 UNION
 SELECT party_id, parcel_uid, name_key, suffix_key, situs_key FROM owners
-WHERE party_kind <> 'org' AND situs_key IS NOT NULL AND name_words(name_key) >= 2;
-INSERT INTO candidates
-SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
-       'person_name_initial_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND d.name_key <> o.name_key
-  AND abs(name_words(d.name_key) - name_words(o.name_key)) = 1
-  AND (list_has_all(string_split(o.name_key, ' '), string_split(d.name_key, ' '))
-       OR list_has_all(string_split(d.name_key, ' '), string_split(o.name_key, ' ')))
-  AND length(list_filter(
-        string_split(CASE WHEN name_words(o.name_key) > name_words(d.name_key)
-                          THEN o.name_key ELSE d.name_key END, ' '),
-        lambda w: NOT list_contains(string_split(CASE WHEN name_words(o.name_key) >
-            name_words(d.name_key) THEN d.name_key ELSE o.name_key END, ' '), w))[1]) = 1;
+WHERE party_kind <> 'org' AND situs_key IN (SELECT place FROM place) AND name_words(name_key) >= 2;
+-- Every two different person names, a debtor's and an owner's, found at one address (or its
+-- building), once each however many liens and lots they stand for. The rules below compare
+-- names only here. Joined to the debtors themselves, a rule that also asks for equal word
+-- counts let the planner join every debtor to every owner on that count before looking at
+-- the address: hours for a state with a few thousand real pairs (run 50778706763).
+CREATE TEMP TABLE addr_names AS
+SELECT DISTINCT d.addr_key AS d_addr, d.name_key AS d_name, d.suffix_key AS d_suffix,
+       o.k AS o_addr, o.name_key AS o_name, o.suffix_key AS o_suffix,
+       suffix_conflict(d.suffix_key, o.suffix_key) AS suffixes_differ
+FROM debtor_name_at d
+JOIN (SELECT DISTINCT k, name_key, suffix_key FROM o_by_addr) o ON o.k = d.place
+WHERE d.name_key <> o.name_key;
+DROP TABLE debtor_name_at;
 """
+
+
+def _near_name_sql(rule: str, same: str) -> str:
+    """SQL adding a rule's candidates: debtors and owners at one address whose names (d_name,
+    o_name of addr_names) meet the condition `same` and whose suffixes do not conflict."""
+    return f"""
+INSERT INTO candidates
+WITH n AS MATERIALIZED (
+    SELECT * FROM addr_names WHERE NOT suffixes_differ AND {same.strip()}
+)
+SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid, '{rule}', d.name_key
+FROM n JOIN debtors d ON d.addr_key = n.d_addr AND d.name_key = n.d_name
+                     AND d.suffix_key = n.d_suffix
+JOIN o_by_addr o ON o.k = n.o_addr AND o.name_key = n.o_name AND o.suffix_key = n.o_suffix
+WHERE d.party_kind <> 'org';
+"""  # noqa: S608 - rule names and conditions are constants
+
+
+# One name key is the other plus exactly one single-letter word (a middle initial).
+INITIAL_RULE_SQL = _near_name_sql(
+    "person_name_initial_address",
+    """
+    abs(name_words(d_name) - name_words(o_name)) = 1
+    AND (list_has_all(string_split(o_name, ' '), string_split(d_name, ' '))
+         OR list_has_all(string_split(d_name, ' '), string_split(o_name, ' ')))
+    AND length(list_filter(
+        string_split(CASE WHEN name_words(o_name) > name_words(d_name)
+                          THEN o_name ELSE d_name END, ' '),
+        lambda w: NOT list_contains(string_split(CASE WHEN name_words(o_name) >
+            name_words(d_name) THEN d_name ELSE o_name END, ' '), w))[1]) = 1
+""",
+)
 # Same name, and one address is the other without its unit ("12 MAIN ST APT 3" on the lien,
 # "12 MAIN ST" on the roll, or the reverse). Two different units of one building never pair.
 UNIT_SQL = """
@@ -1165,75 +1301,62 @@ JOIN owners o ON o.org_name_norm = d.org_name_norm AND u.b IN (o.mail_key, o.sit
 WHERE d.party_kind = 'org' AND o.party_kind = 'org' AND d.org_name_norm <> '';
 """
 # Same address, and the same name once nicknames are read as formal names (o_by_addr is
-# INITIAL_SQL's owners-by-address table).
-NICK_SQL = """
-INSERT INTO candidates
-SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
-       'person_nickname_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND d.name_key <> o.name_key AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND nick_key(d.name_key) = nick_key(o.name_key);
-"""
+# NAMES_AT_ADDRESS_SQL's owners-by-address table).
+NICK_SQL = _near_name_sql(
+    "person_nickname_address",
+    """
+    nick_key(d_name) = nick_key(o_name)
+""",
+)
 
 # Same address, the same number of name words, and exactly one word on each side differs
 # from the other by one edit. Both words at least 3 letters, the words they share include a
 # full word (not only initials), and not two real first names (first_names table).
-TYPO_SQL = """
-INSERT INTO candidates
-SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
-       'person_name_typo_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND name_typo(d.name_key, o.name_key)
-  AND NOT two_first_names(name_only(d.name_key, o.name_key)[1],
-                          name_only(o.name_key, d.name_key)[1]);
-"""
+TYPO_SQL = _near_name_sql(
+    "person_name_typo_address",
+    """
+    name_typo(d_name, o_name)
+    AND NOT two_first_names(name_only(d_name, o_name)[1], name_only(o_name, d_name)[1])
+""",
+)
 # Same address; one name is the other plus one full word (a middle name, a second surname),
 # or the two differ only in a middle initial against a middle name that starts with it.
-MIDDLE_SQL = """
-INSERT INTO candidates
-SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
-       'person_middle_name_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2 AND name_words(o.name_key) >= 2
-  AND d.name_key <> o.name_key AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND (
+MIDDLE_SQL = _near_name_sql(
+    "person_middle_name_address",
+    """
+    name_words(o_name) >= 2 AND (
     -- one extra full word on one side, every other word shared
-    (abs(name_words(d.name_key) - name_words(o.name_key)) = 1
-     AND least(name_words(d.name_key), name_words(o.name_key)) >= 2
-     AND ((len(name_only(d.name_key, o.name_key)) = 0
-           AND len(name_only(o.name_key, d.name_key)) = 1
-           AND length(name_only(o.name_key, d.name_key)[1]) >= 2)
-          OR (len(name_only(o.name_key, d.name_key)) = 0
-              AND len(name_only(d.name_key, o.name_key)) = 1
-              AND length(name_only(d.name_key, o.name_key)[1]) >= 2)))
+    (abs(name_words(d_name) - name_words(o_name)) = 1
+     AND least(name_words(d_name), name_words(o_name)) >= 2
+     AND ((len(name_only(d_name, o_name)) = 0
+           AND len(name_only(o_name, d_name)) = 1
+           AND length(name_only(o_name, d_name)[1]) >= 2)
+          OR (len(name_only(o_name, d_name)) = 0
+              AND len(name_only(d_name, o_name)) = 1
+              AND length(name_only(d_name, o_name)[1]) >= 2)))
     -- an initial against a full word that starts with it
-    OR (name_words(d.name_key) = name_words(o.name_key)
-        AND len(name_only(d.name_key, o.name_key)) = 1
-        AND len(name_only(o.name_key, d.name_key)) = 1
-        AND least(length(name_only(d.name_key, o.name_key)[1]),
-                  length(name_only(o.name_key, d.name_key)[1])) = 1
-        AND greatest(length(name_only(d.name_key, o.name_key)[1]),
-                     length(name_only(o.name_key, d.name_key)[1])) >= 2
-        AND left(name_only(d.name_key, o.name_key)[1], 1)
-            = left(name_only(o.name_key, d.name_key)[1], 1)));
-"""
+    OR (name_words(d_name) = name_words(o_name)
+        AND len(name_only(d_name, o_name)) = 1
+        AND len(name_only(o_name, d_name)) = 1
+        AND least(length(name_only(d_name, o_name)[1]),
+                  length(name_only(o_name, d_name)[1])) = 1
+        AND greatest(length(name_only(d_name, o_name)[1]),
+                     length(name_only(o_name, d_name)[1])) >= 2
+        AND left(name_only(d_name, o_name)[1], 1)
+            = left(name_only(o_name, d_name)[1], 1)))
+""",
+)
 # Same address and the same letters once spaces are dropped (name keys keep apostrophes as
 # word breaks: O'BRIEN is "O BRIEN"; a source that prints OBRIEN, DELACRUZ or MCDONALD is
 # the same name).
-SPACING_SQL = """
-INSERT INTO candidates
-SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
-       'person_name_spacing_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND d.name_key <> o.name_key AND name_words(d.name_key) <> name_words(o.name_key)
-  AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND list_sort(string_split(replace(d.name_key, ' ', ''), ''))
-      = list_sort(string_split(replace(o.name_key, ' ', ''), ''));
-"""
+SPACING_SQL = _near_name_sql(
+    "person_name_spacing_address",
+    """
+    name_words(d_name) <> name_words(o_name)
+    AND list_sort(string_split(replace(d_name, ' ', ''), ''))
+        = list_sort(string_split(replace(o_name, ' ', ''), ''))
+""",
+)
 
 
 # Every name rule at once: loose_letters(k) is the sorted letters of a name key's full words
@@ -1248,42 +1371,37 @@ CREATE OR REPLACE MACRO loose_letters(k) AS array_to_string(list_sort(string_spl
     '')), '');
 CREATE OR REPLACE MACRO loose_letters_all(k) AS array_to_string(list_sort(string_split(
     replace(nick_key(k), ' ', ''), '')), '');
-INSERT INTO candidates
-SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
-       'person_loose_name_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND d.name_key <> o.name_key AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND len(list_filter(string_split(d.name_key, ' '), lambda w: length(w) >= 2)) >= 2
-  AND len(list_filter(string_split(o.name_key, ' '), lambda w: length(w) >= 2)) >= 2
-  AND (loose_letters(d.name_key) = loose_letters(o.name_key)
-       OR loose_letters_all(d.name_key) = loose_letters_all(o.name_key))
-  AND (len(initials(d.name_key)) = 0 OR len(initials(o.name_key)) = 0
-       OR initials(d.name_key) = initials(o.name_key));
-"""
+""" + _near_name_sql(
+    "person_loose_name_address",
+    """
+    len(list_filter(string_split(d_name, ' '), lambda w: length(w) >= 2)) >= 2
+  AND len(list_filter(string_split(o_name, ' '), lambda w: length(w) >= 2)) >= 2
+  AND (loose_letters(d_name) = loose_letters(o_name)
+       OR loose_letters_all(d_name) = loose_letters_all(o_name))
+  AND (len(initials(d_name)) = 0 OR len(initials(o_name)) = 0
+       OR initials(d_name) = initials(o_name))
+""",
+)
 
 
-NAME_CHANGE_SQL = """
-INSERT INTO candidates
-SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
-       'person_name_change_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN o_by_addr o ON o.k = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND name_words(d.name_key) = name_words(o.name_key)
-  AND NOT suffix_conflict(d.suffix_key, o.suffix_key)
-  AND len(name_only(d.name_key, o.name_key)) = 1 AND len(name_only(o.name_key, d.name_key)) = 1
-  AND length(name_only(d.name_key, o.name_key)[1]) >= 2
-  AND length(name_only(o.name_key, d.name_key)[1]) >= 2
-  AND damerau_levenshtein(name_only(d.name_key, o.name_key)[1],
-                          name_only(o.name_key, d.name_key)[1]) > 1
-  AND NOT (name_only(d.name_key, o.name_key)[1] IN (SELECT name FROM first_names)
-           AND name_only(o.name_key, d.name_key)[1] IN (SELECT name FROM first_names))
+NAME_CHANGE_SQL = _near_name_sql(
+    "person_name_change_address",
+    """
+    name_words(d_name) = name_words(o_name)
+  AND len(name_only(d_name, o_name)) = 1 AND len(name_only(o_name, d_name)) = 1
+  AND length(name_only(d_name, o_name)[1]) >= 2
+  AND length(name_only(o_name, d_name)[1]) >= 2
+  AND damerau_levenshtein(name_only(d_name, o_name)[1],
+                          name_only(o_name, d_name)[1]) > 1
+  AND NOT (name_only(d_name, o_name)[1] IN (SELECT name FROM first_names)
+           AND name_only(o_name, d_name)[1] IN (SELECT name FROM first_names))
   -- the shared words hold the first name
-  AND EXISTS (SELECT 1 FROM unnest(string_split(d.name_key, ' ')) t(w)
-              WHERE list_contains(string_split(o.name_key, ' '), t.w)
+  AND EXISTS (SELECT 1 FROM unnest(string_split(d_name, ' ')) t(w)
+              WHERE list_contains(string_split(o_name, ' '), t.w)
                 AND t.w IN (SELECT name FROM first_names))
-  AND nick_key(d.name_key) <> nick_key(o.name_key);
-"""
+  AND nick_key(d_name) <> nick_key(o_name)
+""",
+)
 
 
 def first_names(con: duckdb.DuckDBPyConnection) -> None:
@@ -1390,78 +1508,133 @@ WHERE d.party_kind = 'org' AND o.party_kind = 'org' AND d.org_name_norm <> ''
 # Two addresses one name is known at: a deed, mortgage or owner-role record's party at the
 # parcel's property address and at their own address; and one owner name at two mailing
 # addresses for one parcel (across roll years). Both directions are kept.
+# One table per step, so each is planned knowing how small the one before came out: New York's
+# records name 93 million parties, and as one query this filled the disk.
 HISTORY_FROM_RECORDS_SQL = """
-INSERT INTO addr_history
-SELECT DISTINCT name_key(p.raw_name), sa.addr_key, pa.addr_key
-FROM ro_ip ip JOIN ro_party p ON p.party_id = ip.party_id
-JOIN ro_lot l ON l.instrument_uid = ip.instrument_uid
+-- The record parties' printed names that are a debtor's, each normalized once.
+CREATE OR REPLACE TEMP TABLE ro_name AS
+SELECT raw_name, name_key(raw_name) AS name_key
+FROM (SELECT DISTINCT raw_name FROM ro_party
+      WHERE coalesce(party_kind, '') <> 'org' AND raw_name IS NOT NULL)
+WHERE name_key(raw_name) IN (SELECT name_key FROM debtors WHERE party_kind <> 'org');
+CREATE OR REPLACE TEMP TABLE ro_debtor AS
+SELECT DISTINCT p.party_id, n.name_key, a.addr_key
+FROM ro_party p JOIN ro_name n ON n.raw_name = p.raw_name
+JOIN addr a ON a.address_id = p.address_id
+WHERE coalesce(p.party_kind, '') <> 'org' AND name_words(n.name_key) >= 2
+  AND a.addr_key IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE ro_seen AS
+SELECT DISTINCT ip.instrument_uid, d.name_key, d.addr_key
+FROM ro_ip ip JOIN ro_debtor d ON d.party_id = ip.party_id
+WHERE ip.role IN ('grantor', 'grantee', 'borrower', 'owner');
+DROP TABLE ro_debtor;
+CREATE OR REPLACE TEMP TABLE ro_place AS
+SELECT DISTINCT l.instrument_uid, a.addr_key
+FROM (SELECT instrument_uid, parcel_uid FROM ro_lot
+      WHERE instrument_uid IN (SELECT instrument_uid FROM ro_seen)) l
 JOIN roll_lot rl ON rl.k = parcel_key(l.parcel_uid)
 JOIN o_parcel pc ON pc.parcel_uid = rl.parcel_uid
-JOIN addr sa ON sa.address_id = pc.situs_address_id
-JOIN addr pa ON pa.address_id = p.address_id
-WHERE ip.role IN ('grantor', 'grantee', 'borrower', 'owner')
-  AND coalesce(p.party_kind, '') <> 'org' AND name_words(name_key(p.raw_name)) >= 2
-  AND sa.addr_key IS NOT NULL AND pa.addr_key IS NOT NULL AND sa.addr_key <> pa.addr_key;
+JOIN addr a ON a.address_id = pc.situs_address_id
+WHERE a.addr_key IS NOT NULL;
+INSERT INTO addr_history
+SELECT DISTINCT s.name_key, p.addr_key, s.addr_key
+FROM ro_seen s JOIN ro_place p ON p.instrument_uid = s.instrument_uid
+WHERE p.addr_key <> s.addr_key;
+DROP TABLE ro_seen;
+DROP TABLE ro_place;
 """
-# Who owned each parcel on a lien's date: the grantee(s) of the latest deed recorded on or
-# before it (roll_lot and the ro_* record views, see RECORD_OWNERS_SQL).
 AT_LIEN_SQL = """
-CREATE OR REPLACE TEMP TABLE deed_grantee AS
+CREATE OR REPLACE TEMP TABLE deed_held AS
 WITH deeds AS (
     SELECT DISTINCT rl.parcel_uid, i.instrument_uid, i.recorded_on
     FROM ro_inst i JOIN ro_lot l ON l.instrument_uid = i.instrument_uid
     JOIN roll_lot rl ON rl.k = parcel_key(l.parcel_uid)
     WHERE i.doc_type = 'DEED' AND i.recorded_on IS NOT NULL
 )
-SELECT d.parcel_uid, d.instrument_uid, d.recorded_on, name_key(p.raw_name) AS name_key,
+SELECT parcel_uid, instrument_uid, recorded_on,
+       -- how long each deed to a person was the parcel's latest: until the next one's date
+       min(recorded_on) OVER (PARTITION BY parcel_uid ORDER BY recorded_on
+                              RANGE BETWEEN INTERVAL 1 DAY FOLLOWING AND UNBOUNDED FOLLOWING)
+           AS next_on
+FROM deeds WHERE instrument_uid IN (
+    SELECT ip.instrument_uid FROM ro_ip ip JOIN ro_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'grantee' AND coalesce(p.party_kind, '') <> 'org');
+CREATE OR REPLACE TEMP TABLE deed_grantee AS
+WITH named AS MATERIALIZED (  -- only the grantees with a debtor's name
+    SELECT p.party_id, p.raw_name, n.name_key, p.address_id
+    FROM ro_party p JOIN ro_name n ON n.raw_name = p.raw_name
+    WHERE coalesce(p.party_kind, '') <> 'org'
+)
+SELECT d.parcel_uid, d.instrument_uid, d.recorded_on, d.next_on, p.name_key,
        suffix_key(p.raw_name) AS suffix_key, a.addr_key, a.zip5
-FROM deeds d JOIN ro_ip ip ON ip.instrument_uid = d.instrument_uid AND ip.role = 'grantee'
-JOIN ro_party p ON p.party_id = ip.party_id
-LEFT JOIN addr a ON a.address_id = p.address_id
-WHERE coalesce(p.party_kind, '') <> 'org';
+FROM deed_held d JOIN ro_ip ip ON ip.instrument_uid = d.instrument_uid AND ip.role = 'grantee'
+JOIN named p ON p.party_id = ip.party_id
+LEFT JOIN addr a ON a.address_id = p.address_id;
+DROP TABLE deed_held;
+DROP TABLE ro_name;
 CREATE OR REPLACE TEMP TABLE linked_lot AS
 SELECT DISTINCT debtor_party_id AS party_id, instrument_uid, parcel_uid FROM candidates;
 INSERT INTO candidates
+WITH g AS (
+    SELECT dg.*, sa.addr_key AS situs_key, sa.zip5 AS situs_zip
+    FROM deed_grantee dg
+    LEFT JOIN o_parcel pc ON pc.parcel_uid = dg.parcel_uid
+    LEFT JOIN addr sa ON sa.address_id = pc.situs_address_id
+), gz AS (
+    -- An address key ends in its ZIP, so an address in common is a ZIP in common: joining on
+    -- name and ZIP keeps every hit and never builds all the pairs of a common name.
+    SELECT *, zip5 AS at_zip FROM g WHERE zip5 IS NOT NULL
+    UNION ALL
+    SELECT *, situs_zip FROM g WHERE situs_zip IS NOT NULL AND situs_zip IS DISTINCT FROM zip5
+)
 SELECT DISTINCT dt.party_id, dt.instrument_uid, NULL, g.parcel_uid,
-       CASE WHEN dt.addr_key IS NOT NULL AND EXISTS (
-                SELECT 1 FROM addr_alias aa WHERE aa.k = dt.addr_key
-                  AND aa.k2 IN (g.addr_key, sa.addr_key))
+       CASE WHEN EXISTS (SELECT 1 FROM addr_alias aa
+                         WHERE aa.k = dt.addr_key AND aa.k2 = g.addr_key)
+              OR EXISTS (SELECT 1 FROM addr_alias aa
+                         WHERE aa.k = dt.addr_key AND aa.k2 = g.situs_key)
             THEN 'person_owned_at_lien_address' ELSE 'person_owned_at_lien_zip' END,
        dt.name_key
-FROM debtors dt JOIN deed_grantee g ON g.name_key = dt.name_key
+FROM debtors dt JOIN gz g ON g.name_key = dt.name_key AND g.at_zip = dt.zip5
      AND g.recorded_on <= dt.recorded_on
-LEFT JOIN o_parcel pc ON pc.parcel_uid = g.parcel_uid
-LEFT JOIN addr sa ON sa.address_id = pc.situs_address_id
+     -- the latest deed on the parcel on or before the lien
+     AND (g.next_on IS NULL OR g.next_on > dt.recorded_on)
 WHERE dt.party_kind <> 'org' AND name_words(dt.name_key) >= 2
   AND NOT suffix_conflict(dt.suffix_key, g.suffix_key)
-  -- the latest deed on the parcel on or before the lien
-  AND NOT EXISTS (SELECT 1 FROM deed_grantee g2 WHERE g2.parcel_uid = g.parcel_uid
-                  AND g2.recorded_on > g.recorded_on AND g2.recorded_on <= dt.recorded_on)
   -- only parcels no other rule links the lien to (a current owner match says more)
   AND NOT EXISTS (SELECT 1 FROM linked_lot k WHERE k.party_id = dt.party_id
-                  AND k.instrument_uid = dt.instrument_uid AND k.parcel_uid = g.parcel_uid)
-  AND ((dt.addr_key IS NOT NULL AND EXISTS (
-            SELECT 1 FROM addr_alias aa WHERE aa.k = dt.addr_key
-              AND aa.k2 IN (g.addr_key, sa.addr_key)))
-       OR (dt.zip5 IS NOT NULL AND dt.zip5 IN (g.zip5, sa.zip5)));
+                  AND k.instrument_uid = dt.instrument_uid AND k.parcel_uid = g.parcel_uid);
 """
 FORMER_SQL = """
 INSERT INTO addr_history
 SELECT DISTINCT o1.name_key, o1.mail_key, o2.mail_key
 FROM owners o1 JOIN owners o2 ON o2.parcel_uid = o1.parcel_uid AND o2.name_key = o1.name_key
 WHERE o1.party_kind <> 'org' AND name_words(o1.name_key) >= 2
+  AND o1.name_key IN (SELECT name_key FROM debtors WHERE party_kind <> 'org')
   AND coalesce(o1.name_variant, 'alias') = 'alias'
   AND o1.mail_key IS NOT NULL AND o2.mail_key IS NOT NULL AND o1.mail_key <> o2.mail_key;
 CREATE OR REPLACE TEMP TABLE addr_hist AS
 SELECT name_key, a, b FROM addr_history UNION SELECT name_key, b, a FROM addr_history;
 INSERT INTO candidates
+WITH dp AS MATERIALIZED (
+    SELECT d.party_id, d.instrument_uid, d.name_key, d.suffix_key, d.addr_key, aa.k2 AS place
+    FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
+    WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
+), other AS MATERIALIZED (  -- each debtor's other addresses first: joined on the name alone,
+                            -- every debtor of a common name met every owner of it in the state
+    SELECT DISTINCT d.party_id, d.instrument_uid, d.name_key, d.suffix_key, h.b AS place
+    FROM dp d JOIN addr_hist h ON h.name_key = d.name_key AND h.a = d.place
+    WHERE h.b <> d.addr_key
+), ow AS MATERIALIZED (
+    SELECT party_id, parcel_uid, name_key, suffix_key, mail_key AS place FROM owners
+    WHERE party_kind <> 'org' AND name_key IN (SELECT name_key FROM other)
+    UNION
+    SELECT party_id, parcel_uid, name_key, suffix_key, situs_key FROM owners
+    WHERE party_kind <> 'org' AND name_key IN (SELECT name_key FROM other)
+)
 SELECT DISTINCT d.party_id, d.instrument_uid, o.party_id, o.parcel_uid,
        'person_name_former_address', d.name_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
-JOIN addr_hist h ON h.name_key = d.name_key AND h.a = aa.k2
-JOIN owners o ON o.name_key = d.name_key AND h.b IN (o.mail_key, o.situs_key)
-WHERE d.party_kind <> 'org' AND o.party_kind <> 'org' AND name_words(d.name_key) >= 2
-  AND NOT suffix_conflict(d.suffix_key, o.suffix_key) AND h.b <> d.addr_key;
+FROM other d JOIN ow o ON o.name_key = d.name_key AND o.place = d.place
+WHERE NOT suffix_conflict(d.suffix_key, o.suffix_key);
 """
 
 # Parcels no source names an owner for (California rolls publish none): a debtor whose own
@@ -1489,12 +1662,14 @@ FROM nameless_lots GROUP BY addr_key HAVING count(DISTINCT parcel_uid) = 1;
 -- no lead, and a unit's homeowner exemption says nothing about its neighbour: a lot reached
 -- through its unit pair is person_at_property.
 INSERT INTO candidates
-WITH hits AS (
-    SELECT DISTINCT d.party_id, d.instrument_uid, d.addr_key, n.parcel_uid,
-           n.owner_occupied AND aa.k = aa.k2 AS occupied
+WITH dp AS MATERIALIZED (  -- addresses first, so debtors are never paired with every lot
+    SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place
     FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
-    JOIN nameless_one n ON n.addr_key = aa.k2
     WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
+), hits AS (
+    SELECT DISTINCT d.party_id, d.instrument_uid, d.addr_key, n.parcel_uid,
+           n.owner_occupied AND d.addr_key = d.place AS occupied
+    FROM dp d JOIN nameless_one n ON n.addr_key = d.place
 ), one AS (
     SELECT addr_key FROM hits GROUP BY addr_key HAVING count(DISTINCT parcel_uid) = 1
 )
@@ -1532,10 +1707,14 @@ WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '' AND o.mail_ke
   AND NOT EXISTS (SELECT 1 FROM own_lot l
                   WHERE l.org_name_norm = o.org_name_norm AND l.situs_key = o.mail_key);
 INSERT INTO candidates
+WITH dp AS MATERIALIZED (  -- addresses first, never every debtor with every owner
+    SELECT d.party_id, d.instrument_uid, d.addr_key, aa.k2 AS place
+    FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
+    WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
+)
 SELECT DISTINCT d.party_id, d.instrument_uid, m.party_id, m.parcel_uid,
        'person_at_org_owner_mailing', d.addr_key
-FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key JOIN org_mail m ON m.mail_key = aa.k2
-WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2;
+FROM dp d JOIN org_mail m ON m.mail_key = d.place;
 """  # noqa: S608 - the cap is a constant
 
 
@@ -1568,40 +1747,50 @@ def match(
     parcel_on_lien: bool = False,
     courts: bool = False,
 ) -> None:
-    con.execute(ADDR_ALIAS_SQL)
-    con.execute(MATCH_SQL)
-    con.execute(COURT_COUNTY_SQL)
-    con.execute(INITIAL_SQL)
+    def timed(name: str, sql: str) -> None:
+        with step(con, name):
+            con.execute(sql)
+
+    timed("addr_alias", ADDR_ALIAS_SQL)
+    timed("match", MATCH_SQL)
+    timed("court_county", COURT_COUNTY_SQL)
+    timed("names_at_address", NAMES_AT_ADDRESS_SQL)
+    timed("initial_rule", INITIAL_RULE_SQL)
     nick_macro(con)
-    con.execute(NICK_SQL)
+    timed("nick", NICK_SQL)
     first_names(con)
-    con.execute(TYPO_SQL)
-    con.execute(MIDDLE_SQL)
-    con.execute(SPACING_SQL)
+    timed("typo", TYPO_SQL)
+    timed("middle", MIDDLE_SQL)
+    timed("spacing", SPACING_SQL)
     con.execute(ORG_LOOSE_MACRO)
-    con.execute(ORG_LOOSE_SQL)
-    con.execute(CITY_SQL)
+    timed("org_loose", ORG_LOOSE_SQL)
+    timed("city", CITY_SQL)
     con.execute("CREATE OR REPLACE TEMP TABLE addr_history (name_key VARCHAR, a VARCHAR, "
                 "b VARCHAR)")  # fmt: skip
     if _table_exists(con, "roll_lot"):
-        con.execute(HISTORY_FROM_RECORDS_SQL)
-        con.execute(AT_LIEN_SQL)
-    con.execute(FORMER_SQL)
-    con.execute(LOOSE_SQL)
-    con.execute(NAME_CHANGE_SQL)
-    con.execute(UNIT_SQL)
+        timed("history_from_records", HISTORY_FROM_RECORDS_SQL)
+        timed("at_lien", AT_LIEN_SQL)
+    timed("former", FORMER_SQL)
+    timed("loose", LOOSE_SQL)
+    timed("name_change", NAME_CHANGE_SQL)
+    timed("unit", UNIT_SQL)
     if parcel_on_lien:
-        con.execute(PARCEL_ON_LIEN_SQL)
+        timed("parcel_on_lien", PARCEL_ON_LIEN_SQL)
     if street_town:
-        con.execute(STREET_TOWN_SQL)
-    con.execute(NAMELESS_SQL)
-    con.execute(ORG_MAILING_SQL)
+        timed("street_town", STREET_TOWN_SQL)
+    timed("nameless", NAMELESS_SQL)
+    timed("org_mailing", ORG_MAILING_SQL)
+    # Read only by the rules above: a big state's would sit in temp space to the end of the run.
+    drop_tables(con, "nameless_lots", "nameless_one", "org_mail", "addr_hist", "addr_history",
+                "linked_lot", "deed_grantee")  # fmt: skip
     ranks = " ".join(f"WHEN '{r}' THEN {n}" for r, _, n in RULES)
     tenancy = tenancy_sql("raw_name")
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
     evidence = " ".join(f"WHEN '{r}' THEN '{k}'" for k, rules in EVIDENCE_KIND.items()
                         for r in rules)  # fmt: skip
-    con.execute(f"""
+    timed(
+        "decide",
+        f"""
         CREATE TEMP TABLE matches AS
         SELECT debtor_party_id, instrument_uid, owner_party_id, parcel_uid, rule_id,
                CASE rule_id {decisions} END AS decision, key
@@ -1727,10 +1916,13 @@ def match(
         FROM rules r
         JOIN liens l ON l.party_id = r.debtor_party_id
         JOIN props p ON p.debtor_party_id = r.debtor_party_id;
-    """)  # noqa: S608 - rule names are constants
-    con.execute(PEOPLE_SQL)
-    for _ in range(PEOPLE_PASSES):
-        con.execute(PEOPLE_MERGE_STEP_SQL)
+    """,  # noqa: S608 - rule names are constants
+    )
+    drop_tables(con, "candidates", "roll_lot", "owner_name_variant", "debtor_name_variant")
+    timed("people groups", PEOPLE_SQL)
+    with step(con, "people merge"):
+        for _ in range(PEOPLE_PASSES):
+            con.execute(PEOPLE_MERGE_STEP_SQL)
     con.execute("CREATE OR REPLACE TEMP TABLE debt_kind (source_id VARCHAR, kind VARCHAR)")
     kinds = sorted(debt_kinds().items())
     if kinds:
@@ -1741,7 +1933,7 @@ def match(
     if forms:
         con.executemany("INSERT INTO debt_form VALUES (?, ?)", forms)
     signal = ", ".join(f"'{f}'" for f in SIGNAL_FORMS)
-    con.execute(PEOPLE_SUMMARY_SQL.format(signal_forms=signal))
+    timed("people", PEOPLE_SUMMARY_SQL.format(signal_forms=signal))
     con.execute(CREDITOR_SQL)
     if _table_exists(con, "c_cp"):
         con.execute(COURT_CREDITOR_SQL)
@@ -1765,7 +1957,9 @@ def match(
     )
     if _table_exists(con, "c_holder"):
         con.execute(CLAIM_ATTORNEY_SQL)
-    con.execute(CLAIMS_SQL.format(signal_forms=signal))
+    timed("claims", CLAIMS_SQL.format(signal_forms=signal))
+    drop_tables(con, "debtor_identity", "person_groups", "person_edges", "unit_pair",
+                "claim_detail", "claim_case", "claim_attorney")  # fmt: skip
 
 
 # A debt list that links more than this share of a run's owner parcels (and at least
@@ -1884,8 +2078,17 @@ def run(
                   writ_sources, debtor_doc_types, record_owner_sources,
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
-    review.build(con)
-    decisions.build(con)
+    out.mkdir(parents=True, exist_ok=True)
+    spooled = tempfile.TemporaryDirectory(dir=out, prefix=".spool-")
+    folder = Path(spooled.name)
+    with step(con, "spool"):
+        spool(con, folder, *MATCH_TABLES)
+        compact(con, folder)
+    with step(con, "review"):
+        review.build(con)
+    with step(con, "decisions"):
+        decisions.build(con)
+        spool(con, folder, "match_decision", "review_queue")
     tables = [
         "matches",
         "debtor_summary",
@@ -1897,44 +2100,72 @@ def run(
     ]
     tables.extend(decisions.TABLES)
     if registry_sources:
-        entities.compute(con, lake, registry_sources, state_fips)
+        with step(con, "companies"):
+            entities.compute(con, lake, registry_sources, state_fips)
+            spool(con, folder, *entities.TABLES, "biz", "biz_key_id")
+            compact(con, folder)
         tables.extend(entities.TABLES)
     if bankruptcy_sources:
-        bankruptcy.compute(con, lake, bankruptcy_sources, state_fips)
+        with step(con, "bankruptcy"):
+            bankruptcy.compute(con, lake, bankruptcy_sources, state_fips)
+            drop_tables(con, "bk_debtor", "bk_name_variant")
         tables.extend(bankruptcy.TABLES)
     if deed_sources:  # after entities: the nominee check reads company_people
-        transfers.compute(con, lake, deed_sources)
+        with step(con, "transfers"):
+            transfers.compute(con, lake, deed_sources)
+            drop_tables(con, "transfer_hits", "grantee_summary", "open_debt",
+                        "deed_name_variant", "petition_after_deed")  # fmt: skip
+            spool(con, folder, "deed_inst", "deed_lot", "deed_party", "transfer_flags")
+            compact(con, folder)
         tables.extend(transfers.TABLES)
         limit = transfers.nominal_max()
         con.execute(SALE_VALUE_SQL.format(above=0.0 if limit is None else limit))
     if mortgage_sources:
-        equity.compute(con, lake, mortgage_sources, link_sources or [])
-        lien_status.compute(con, lake, mortgage_sources)
+        with step(con, "mortgages"):
+            equity.compute(con, lake, mortgage_sources, link_sources or [])
+            lien_status.compute(con, lake, mortgage_sources)
+            drop_tables(con, "m_docs", "m_ks", "ls_mortgage", "ls_release", "cited",
+                        "party_release", "debtor_mortgages", "debtor_checked")  # fmt: skip
+            spool(con, folder, "m_names", "mortgage_status")
         tables.append("mortgage_status")
     lien_status.add_judgments(con, lake, sorted(set(debtor_sources) | set(court_sources or [])))
+    drop_tables(con, "ls_ce")
     tables.extend(lien_status.TABLES)
     stated_share(con, lake, owner_sources, bool(mortgage_sources))
+    spool(con, folder, "debtor_summary", "value_estimates", "lien_status")
+    compact(con, folder)
     # after every step whose tables it reads (transfers, entities, equity, lien_status)
     run_sources = sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
         *(writ_sources or []), *(deed_sources or []), *(record_owner_sources or []),
         *(mortgage_sources or [])})  # fmt: skip
-    derived_facts.compute(con, lake, run_sources, owner_sources, deed_sources, court_sources,
-                          registry_sources, mortgage_sources)  # fmt: skip
+    with step(con, "derived facts"):
+        derived_facts.compute(con, lake, folder, run_sources, owner_sources, deed_sources,
+                              court_sources, registry_sources, mortgage_sources)  # fmt: skip
     tables.extend(derived_facts.TABLES)
+    unspool(con, folder, "deed_lot", "deed_party", "m_names", "match_subject", "subject_of",
+            "subjects", "parcel_value")  # fmt: skip
+    compact(con, folder)
     ucc_filings(con, lake, debtor_sources)
     tables.append("ucc_filings")
     coverage(con, lake, run_sources, court_sources or [])
     tables.append("coverage")
-    holders.compute(con, lake, run_sources)  # reads claims
+    with step(con, "holders"):
+        holders.compute(con, lake, run_sources)  # reads claims
     tables.extend(holders.TABLES)
     # last: it reads every step's links (and identifiers from every source the run reads)
-    graph.compute(con, lake, run_sources)
+    with step(con, "graph"):
+        graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
-    out.mkdir(parents=True, exist_ok=True)
-    for table in tables:
-        con.execute(f"COPY {table} TO '{(out / (table + '.parquet')).as_posix()}' "
-                    "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+    with step(con, "write"):
+        for table in tables:
+            path, done = out / f"{table}.parquet", folder / f"{table}.parquet"
+            if done.exists():  # spooled: the file itself, not a second copy on a full disk
+                path.unlink(missing_ok=True)
+                path.hardlink_to(done)
+                continue
+            con.execute(f"COPY {table} TO '{path.as_posix()}' "
+                        "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
     result["review"] = review.summary(con)
     result["decisions"] = decisions.append_log(con, out)
@@ -1950,6 +2181,8 @@ def run(
     result["derived_facts"] = derived_facts.summary(con)
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
+    con.close()
+    spooled.cleanup()
     return result
 
 

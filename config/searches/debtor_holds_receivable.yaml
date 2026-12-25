@@ -16,6 +16,7 @@ sql: |
       SELECT subject_id AS debtor_party_id, related_id AS receivable_uid, value_text AS role
       FROM derived_fact
       WHERE fact = 'debtor_named_as_creditor' AND subject_kind = 'party'
+        AND related_id IS NOT NULL  -- a bank's row that only counts its records
   ), own AS (
       SELECT party_id, count(*) AS own_open_claims, sum(amount) AS own_open_amount
       FROM (SELECT unnest(debtor_party_ids) AS party_id, amount
