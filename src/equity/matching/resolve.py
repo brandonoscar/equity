@@ -251,6 +251,13 @@ def spool(con: duckdb.DuckDBPyConnection, folder: Path, *tables: str) -> None:
         con.execute(f"CREATE TEMP VIEW {table} AS SELECT * FROM read_parquet('{path}')")  # noqa: S608
 
 
+def unspool(con: duckdb.DuckDBPyConnection, folder: Path, *tables: str) -> None:
+    """Drop spooled tables no later step reads, and their files."""
+    for table in tables:
+        con.execute(f"DROP VIEW IF EXISTS {table}")
+        (folder / f"{table}.parquet").unlink(missing_ok=True)
+
+
 def drop_tables(con: duckdb.DuckDBPyConnection, *tables: str) -> None:
     for table in tables:
         con.execute(f"DROP TABLE IF EXISTS {table}")
@@ -2073,17 +2080,19 @@ def run(
     if registry_sources:
         with step(con, "companies"):
             entities.compute(con, lake, registry_sources, state_fips)
-            spool(con, folder, *entities.TABLES)
+            spool(con, folder, *entities.TABLES, "biz", "biz_key_id")
         tables.extend(entities.TABLES)
     if bankruptcy_sources:
         with step(con, "bankruptcy"):
             bankruptcy.compute(con, lake, bankruptcy_sources, state_fips)
+            drop_tables(con, "bk_debtor", "bk_name_variant")
         tables.extend(bankruptcy.TABLES)
     if deed_sources:  # after entities: the nominee check reads company_people
         with step(con, "transfers"):
             transfers.compute(con, lake, deed_sources)
-            drop_tables(con, "transfer_hits", "grantee_summary", "open_debt")
-            spool(con, folder, "deed_party", "transfer_flags")
+            drop_tables(con, "transfer_hits", "grantee_summary", "open_debt",
+                        "deed_name_variant", "petition_after_deed")  # fmt: skip
+            spool(con, folder, "deed_inst", "deed_lot", "deed_party", "transfer_flags")
         tables.extend(transfers.TABLES)
         limit = transfers.nominal_max()
         con.execute(SALE_VALUE_SQL.format(above=0.0 if limit is None else limit))
@@ -2091,11 +2100,15 @@ def run(
         with step(con, "mortgages"):
             equity.compute(con, lake, mortgage_sources, link_sources or [])
             lien_status.compute(con, lake, mortgage_sources)
-            drop_tables(con, "m_docs", "m_ks", "ls_mortgage", "ls_release")
+            drop_tables(con, "m_docs", "m_ks", "ls_mortgage", "ls_release", "cited",
+                        "party_release", "debtor_mortgages", "debtor_checked")  # fmt: skip
+            spool(con, folder, "m_names", "mortgage_status")
         tables.append("mortgage_status")
     lien_status.add_judgments(con, lake, sorted(set(debtor_sources) | set(court_sources or [])))
+    drop_tables(con, "ls_ce")
     tables.extend(lien_status.TABLES)
     stated_share(con, lake, owner_sources, bool(mortgage_sources))
+    spool(con, folder, "debtor_summary", "value_estimates", "lien_status")
     # after every step whose tables it reads (transfers, entities, equity, lien_status)
     run_sources = sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
@@ -2105,6 +2118,8 @@ def run(
         derived_facts.compute(con, lake, folder, run_sources, owner_sources, deed_sources,
                               court_sources, registry_sources, mortgage_sources)  # fmt: skip
     tables.extend(derived_facts.TABLES)
+    unspool(con, folder, "deed_lot", "deed_party", "m_names", "match_subject", "subject_of",
+            "subjects", "parcel_value")  # fmt: skip
     ucc_filings(con, lake, debtor_sources)
     tables.append("ucc_filings")
     coverage(con, lake, run_sources, court_sources or [])
@@ -2118,7 +2133,12 @@ def run(
     tables.extend(graph.TABLES)
     with step(con, "write"):
         for table in tables:
-            con.execute(f"COPY {table} TO '{(out / (table + '.parquet')).as_posix()}' "
+            path, done = out / f"{table}.parquet", folder / f"{table}.parquet"
+            if done.exists():  # spooled: the file itself, not a second copy on a full disk
+                path.unlink(missing_ok=True)
+                path.hardlink_to(done)
+                continue
+            con.execute(f"COPY {table} TO '{path.as_posix()}' "
                         "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
     result["review"] = review.summary(con)

@@ -252,6 +252,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import shutil
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -1891,7 +1892,7 @@ SELECT substr(sha256($run_id || '|' || rule_id || '|' || fact || '|' || subject_
        $run_id AS run_id, rule_id, $version AS rule_version, subject_kind, subject_id,
        related_kind, related_id, fact, value_num, value_bool, value_date, value_text,
        CAST($as_of AS DATE) AS as_of, to_json(citations) AS citations
-FROM df_all WHERE fact = $fact
+FROM df_all
 ORDER BY subject_kind, subject_id, related_kind, related_id, rule_id, value_text
 ) TO '{path}' (FORMAT PARQUET, COMPRESSION ZSTD);
 """
@@ -1967,13 +1968,17 @@ def compute(
     tables = land_use_tables(config_dir)
     attrs, _restricted = kind_attributes()
     kinds = debt_kinds()
-    parts: list[str] = []
+    made = folder / "df_rows"  # fact=<fact>/<part>.parquet
+    parts = 0
 
     def flush() -> None:
-        path = (folder / f"df_rows_{len(parts)}.parquet").as_posix()
-        con.execute(f"COPY df_rows TO '{path}' (FORMAT PARQUET, COMPRESSION ZSTD)")
+        nonlocal parts
+        parts += 1
+        con.execute(
+            f"COPY df_rows TO '{made.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD, "
+            f"PARTITION_BY (fact), OVERWRITE_OR_IGNORE, FILENAME_PATTERN 'part{parts}_{{i}}')"
+        )
         con.execute(ROWS_SQL)  # an empty df_rows again
-        parts.append(path)
 
     con.execute(ROWS_SQL)
     con.execute("CREATE OR REPLACE TEMP TABLE df_kind (source_id VARCHAR, legal_form VARCHAR)")
@@ -2119,17 +2124,26 @@ def compute(
         "SELECT table_name FROM duckdb_tables() WHERE starts_with(table_name, 'df_') "
         "AND table_name <> 'df_as_of'").fetchall()]  # fmt: skip
     drop_tables(con, *used)
-    con.execute(f"CREATE OR REPLACE TEMP VIEW df_all AS SELECT * FROM read_parquet({parts})")  # noqa: S608
     values = {"run_id": run_id(as_of, sources), "version": RULE_VERSION, "as_of": as_of}
-    facts = [r[0] for r in con.execute("SELECT DISTINCT fact FROM df_all ORDER BY 1").fetchall()]
     done: list[str] = []
-    for fact in facts or [""]:  # one fact at a time (no facts: one empty file)
+    for part in sorted(made.glob("fact=*")):  # one fact at a time, each freed once sorted
+        con.execute("CREATE OR REPLACE TEMP VIEW df_all AS SELECT * FROM read_parquet("  # noqa: S608
+                    f"'{part.as_posix()}/*.parquet', hive_partitioning = true, "
+                    "hive_types = {'fact': VARCHAR})")  # fmt: skip
         path = (folder / f"derived_fact_{len(done)}.parquet").as_posix()
-        con.execute(FINAL_SQL.format(path=path), values | {"fact": fact})
+        con.execute(FINAL_SQL.format(path=path), values)
         done.append(path)
-    for part in parts:
-        Path(part).unlink()
-    con.execute(f"CREATE TEMP VIEW derived_fact AS SELECT * FROM read_parquet({done})")  # noqa: S608
+        shutil.rmtree(part)
+    whole = (folder / "derived_fact.parquet").as_posix()
+    if not done:  # no facts: an empty table
+        con.execute(ROWS_SQL.replace("df_rows", "df_all"))
+        con.execute(FINAL_SQL.format(path=whole), values)
+    else:
+        con.execute(f"COPY (SELECT * FROM read_parquet({done})) TO '{whole}' "  # noqa: S608
+                    "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+    for path in done:
+        Path(path).unlink()
+    con.execute(f"CREATE TEMP VIEW derived_fact AS SELECT * FROM read_parquet('{whole}')")  # noqa: S608
 
 
 def _extras(table: LandUseTable | None, pattern: str) -> tuple[str | None, str | None, str | None]:
