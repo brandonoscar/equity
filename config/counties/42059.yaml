@@ -1,0 +1,28 @@
+source_id: pa.greene.parcels
+state: PA
+# Greene County (PA) parcels with owner, mailing address and deed book and page, as the county
+# published them on 2023-11-15 (31,042 rows, 30,422 with an owner, on 2026-12-23). Owners who
+# bought since then are not in it. A tax id with no owner row is not read ('NULL' is no id).
+layer_url: https://services7.arcgis.com/0JhPFgxDlwicqVHq/arcgis/rest/services/GreeneParcels111423/FeatureServer/0
+filter: "Tax_ID_Num > ' ' AND Tax_ID_Num <> 'NULL' AND Name > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "059"}
+deed_ref_pattern: '^\s*(?P<book>\d{2,4})\s*/\s*(?P<page>\d{1,4})\s*$'
+fields:
+  parcel_id: Tax_ID_Num    # '20-06-165'
+  owner1: Name
+  mail_line1: Address
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  deed_ref: Deed_Book_     # '577/1120'
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3ac4aabb87c94bee94f234f441b4980e
+  summary: "Greene County, PA ArcGIS Online account (gis_GreeneCounty), item 'GreeneParcels111423', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). The county also sells its current bulk parcel layer."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

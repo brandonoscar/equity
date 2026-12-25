@@ -1,0 +1,41 @@
+source_id: ri.glocester.parcels
+state: RI
+# Town of Glocester (RI, Providence County) parcels with the assessor's records (4,916 rows with
+# an owner on 2026-12-23, edited 2026-12-19): owner, co-owner, mailing address, property address,
+# values. The assessor's records on the layer run to March 2025: later buyers are not in it.
+# ri.statewide.parcels has no owner names.
+layer_url: https://services9.arcgis.com/nSuGIoEWPiLSutd5/arcgis/rest/services/GlocesterParcels_Link/FeatureServer/0
+filter: "PIN IS NOT NULL AND Owner_1 > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "007"}
+# PIN is unique only within the town: 'GL ' is its code in RIDEM's ids.
+parcel_id_prefix: "GL "
+fields:
+  parcel_id: PIN
+  owner1: Owner_1
+  owner2: Co_Owner
+  mail_line1: Add_1
+  mail_line2: Add_2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: Loc
+  situs_state: {const: RI}
+  deed_book: Book
+  deed_page: Page
+  land_use_code: LUC
+  land_use_desc: UCD
+  land_value: TAL
+  bldg_value: TAI
+  total_value: TAPV
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's appraised values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8c2bc3d45c4b439fa0817b8029c2cd6e
+  summary: "Town of Glocester, RI ArcGIS Online account, item 'GlocesterParcels_Link', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

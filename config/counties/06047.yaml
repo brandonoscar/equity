@@ -1,0 +1,33 @@
+source_id: ca.merced.parcels
+state: CA
+# Merced County (CA) assessor roll joined to the county parcel fabric, as published by the City of
+# Los Banos for its permit system (item 'TylerEPLWebService', layer 4; 90,129 rows on 2026-12-23,
+# assessee name on 90,073): assessee, mailing address, situs, land use, latest document number
+# and date. The rows are dated 2024-10-05 (GIS_DATE), so owners are as of that extract, not today.
+layer_url: https://services6.arcgis.com/r3g6ysNsK8V5Pvm6/arcgis/rest/services/TylerEPLWebService/FeatureServer/4
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "047"}
+fields:
+  parcel_id: PARCEL_NO       # '030-123-012' (book-page-block parcel)
+  owner1: AssesseeNa         # 'LAST FIRST M TRUSTEE'; Owner1/Owner2 parts repeat it
+  mail_line1: AddressStr
+  mail_city: AddressCit
+  mail_state: AddressSta
+  mail_zip: AddressZip
+  situs_line1: FormattedS
+  situs_city: City
+  situs_state: State
+  land_use_code: LandUse1
+  land_use_desc: LandUse1Te
+  deed_number: CurrentDoc    # '2018R0011829'
+  deed_date: {date_of: CurrentD_1}
+value_basis: "The layer has no value or roll-year column, so no assessment facts are emitted. CurrentDoc / CurrentD_1 are the assessor's current document number and its date; the layer names no document type."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=68e653207efc42878e83a647263cc2ed
+  summary: "City of Los Banos (CA) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no description, credits or licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

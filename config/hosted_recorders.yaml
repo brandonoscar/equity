@@ -107,6 +107,7 @@ sources:
   - oh.noble.recorder_index
   - oh.portsmouth.municipal_civil_judgments
   - oh.rocky_river.municipal_civil_judgments
+  - oh.sandusky.county_civil_judgments
   - oh.sandusky.judgment_liens
   - oh.warren.county_civil_judgments
   - oh.wayne.judgment_liens
@@ -133,6 +134,7 @@ sources:
   - tx.camp.recorder_index
   - tx.comanche.recorder_index
   - tx.coryell.recorder_index
+  - tx.denton.county_civil_judgments
   - tx.denton.jp_civil_judgments
   - tx.falls.recorder_index
   - tx.hardeman.recorder_index

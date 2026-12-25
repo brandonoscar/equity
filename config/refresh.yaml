@@ -49,6 +49,16 @@ rules:
   - match: [ak.courts.general_civil_filed]
     every_hours: 24
     mode: append
+  # Judgments, mortgages and deeds printed weekly in Pennsylvania journals: one part per issue;
+  # then a weekly poll reads the newest four issues, rows already stored dropped.
+  - match: [pa.montgomery.civil_judgments, pa.carbon.journal_mortgages, pa.wayne.journal_deeds]
+    every_hours: 168
+    mode: append
+  # Wayne County (PA) legal journal: a satisfaction can only be tied to its judgment with the whole
+  # archive read together (about 390 issues, 25 minutes), so it is read again monthly.
+  - match: [pa.wayne.civil_judgments]
+    every_hours: 720
+    mode: rebuild
   # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.
@@ -104,14 +114,23 @@ rules:
   - match: [az.phoenix.eviction_filings]
     every_hours: 168
     mode: append
-  # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
-  # and Fresno County excess proceeds lists and King County WA excess funds lists: each page
+  # Sugar Hill GA and St. John the Baptist LA tax sale notices, Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
+  # and Fresno County excess proceeds lists, Imperial, San Diego, Humboldt, San Joaquin
+  # and Lassen County CA power-to-sell,
+  # tax default and excess proceeds lists and King County WA excess funds lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
   # already stored dropped).
   - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
             ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
-            ca.fresno.excess_proceeds, wa.king.excess_proceeds]
+            ca.fresno.excess_proceeds, wa.king.excess_proceeds, ca.imperial.excess_proceeds,
+            ca.imperial.impending_power_to_sell, ca.imperial.tax_default_list,
+            ca.san_diego.impending_power_to_sell, ca.humboldt.excess_proceeds,
+            ca.san_joaquin.impending_power_to_sell, ca.san_joaquin.tax_default_list,
+            ca.san_diego.tax_default_list, ca.shasta.tax_default_list,
+            ca.lassen.impending_power_to_sell,
+            ga.sugar_hill.tax_sale, pa.berks.deed_transfers,
+            la.st_john_the_baptist.delinquent_taxes]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
@@ -120,14 +139,18 @@ rules:
   # Clayton GA excess funds, Worcester MD excess proceeds, Pasco FL tax deed surplus,
   # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily; Tom Green,
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
-  # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change):
+  # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
+  # Frederick and Carroll MD tax sale surplus lists, updated a few times a year or yearly):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds]
+            fl.osceola.excess_funds, fl.volusia.excess_funds, md.frederick.excess_proceeds,
+            md.carroll.surplus_funds, md.harford.surplus_funds, md.caroline.surplus_funds,
+            md.queen_annes.excess_funds, md.calvert.surplus_checks,
+            mn.morrison.delinquent_taxes]
     every_hours: 168
     mode: listing
     listing_table: instrument

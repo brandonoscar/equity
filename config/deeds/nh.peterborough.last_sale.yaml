@@ -1,0 +1,31 @@
+source_id: nh.peterborough.last_sale
+state: NH
+county_fips: "33011"
+# Peterborough NH parcel layer (the layer nh.peterborough.parcels reads; 3,083 rows, 3,004 with
+# SLH_SALE_DATE on 2026-12-23): each parcel's latest sale as the assessor carries it, with its
+# price. No seller is published. One DEED instrument per parcel and sale date, linked to
+# 33011-PETERBOROUGH <PIN>: the nh.peterborough.parcels key. Placeholder dates (1776 or 1900) are
+# not read.
+api: arcgis
+layer_url: https://services1.arcgis.com/TBWWZRJoZeMDaqgb/arcgis/rest/services/Parcels_Current_PNH/FeatureServer/0
+where: "SLH_SALE_DATE > '1800'"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SLH_SALE_DATE, SLH_PRICE, SLH_BOOK, SLH_PAGE, SLH_QUALIFIED]
+date_field: SLH_SALE_DATE
+date_is_text: true   # ISO text
+partition: year
+first_year: 1800
+rewrite:   # nh.peterborough.parcels parcel_id_prefix
+  PIN: {pattern: "^", replace: "PETERBOROUGH "}
+uid: [PIN, SLH_SALE_DATE]
+doc_type: DEED
+doc_type_raw: Peterborough NH assessor last sale
+consideration: SLH_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "33011"}   # = nh.peterborough.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=707fa7575979407581baab91e59cbe6d
+  summary: "Town of Peterborough, NH ArcGIS Online account, item 'Parcels Current PNH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

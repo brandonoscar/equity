@@ -1,0 +1,231 @@
+{
+ "layer": "https://sites7.integritygis.com/Geocortex/Essentials/REST/sites/Republic_County_KS/map/mapservices/14/rest/services/x/MapServer/7",
+ "rows": [
+  {
+   "Book": "2021",
+   "CAMANUM": "079-107-35-0-00-00-005.00-0",
+   "OBJECTID": 1,
+   "Page": "000121-122",
+   "Price": null,
+   "SaleDate": 1553126400000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2026",
+   "CAMANUM": "079-107-36-0-00-00-006.00-0",
+   "OBJECTID": 2,
+   "Page": "000327",
+   "Price": null,
+   "SaleDate": 1777507200000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2026",
+   "CAMANUM": "079-107-36-0-00-00-005.00-0",
+   "OBJECTID": 3,
+   "Page": "000327",
+   "Price": null,
+   "SaleDate": 1777507200000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2025",
+   "CAMANUM": "079-109-31-0-00-00-004.00-0",
+   "OBJECTID": 4,
+   "Page": "000192",
+   "Price": null,
+   "SaleDate": 1741132800000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2026",
+   "CAMANUM": "079-107-36-0-00-00-007.00-0",
+   "OBJECTID": 5,
+   "Page": "000327",
+   "Price": null,
+   "SaleDate": 1777507200000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2026",
+   "CAMANUM": "079-108-33-0-00-00-005.00-0",
+   "OBJECTID": 7,
+   "Page": "000573",
+   "Price": null,
+   "SaleDate": 1783641600000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2024",
+   "CAMANUM": "079-107-36-0-00-00-009.01-0",
+   "OBJECTID": 8,
+   "Page": "000659",
+   "Price": null,
+   "SaleDate": 1725321600000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2020",
+   "CAMANUM": "079-108-34-0-00-00-002.01-0",
+   "OBJECTID": 9,
+   "Page": "000196",
+   "Price": null,
+   "SaleDate": 1583280000000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2025",
+   "CAMANUM": "079-107-35-0-00-00-004.00-0",
+   "OBJECTID": 10,
+   "Page": "000250",
+   "Price": null,
+   "SaleDate": 1743033600000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "403",
+   "CAMANUM": "079-109-32-0-00-00-003.00-0",
+   "OBJECTID": 13,
+   "Page": "506",
+   "Price": 365000.0,
+   "SaleDate": 1444608000000,
+   "TransferValidityDesc": "Valid Sale - 0"
+  },
+  {
+   "Book": null,
+   "CAMANUM": "079-109-32-0-00-00-004.00-0",
+   "OBJECTID": 14,
+   "Page": null,
+   "Price": 77500.0,
+   "SaleDate": 980985600000,
+   "TransferValidityDesc": "Valid Sale - 0"
+  },
+  {
+   "Book": "2026",
+   "CAMANUM": "079-109-32-0-00-00-006.01-0",
+   "OBJECTID": 15,
+   "Page": "000270",
+   "Price": 600000.0,
+   "SaleDate": 1776211200000,
+   "TransferValidityDesc": "Valid Sale - 0"
+  },
+  {
+   "Book": "2021",
+   "CAMANUM": "079-108-33-0-00-00-004.00-0",
+   "OBJECTID": 16,
+   "Page": "000482",
+   "Price": null,
+   "SaleDate": 1618272000000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "403",
+   "CAMANUM": "079-107-35-0-00-00-006.00-0",
+   "OBJECTID": 17,
+   "Page": "139",
+   "Price": null,
+   "SaleDate": 1434412800000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2022",
+   "CAMANUM": "079-107-36-0-00-00-004.00-0",
+   "OBJECTID": 18,
+   "Page": "000783",
+   "Price": null,
+   "SaleDate": 1659484800000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2026",
+   "CAMANUM": "079-107-36-0-00-00-008.00-0",
+   "OBJECTID": 19,
+   "Page": "000326",
+   "Price": 435000.0,
+   "SaleDate": 1777507200000,
+   "TransferValidityDesc": "Not Open Market - 2"
+  },
+  {
+   "Book": "2024",
+   "CAMANUM": "079-108-33-0-00-00-003.00-0",
+   "OBJECTID": 21,
+   "Page": "000330",
+   "Price": null,
+   "SaleDate": 1716163200000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2021",
+   "CAMANUM": "079-107-35-0-00-00-007.00-0",
+   "OBJECTID": 22,
+   "Page": "000592",
+   "Price": null,
+   "SaleDate": 1624233600000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": null,
+   "CAMANUM": "079-107-36-0-00-00-009.00-0",
+   "OBJECTID": 23,
+   "Page": null,
+   "Price": 72000.0,
+   "SaleDate": 1057017600000,
+   "TransferValidityDesc": "Change After Sale - 3"
+  },
+  {
+   "Book": "2020",
+   "CAMANUM": "079-109-31-0-00-00-003.00-0",
+   "OBJECTID": 24,
+   "Page": "000484",
+   "Price": null,
+   "SaleDate": 1591056000000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2021",
+   "CAMANUM": "079-109-31-0-00-00-001.00-0",
+   "OBJECTID": 26,
+   "Page": "000436",
+   "Price": null,
+   "SaleDate": 1620864000000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "423",
+   "CAMANUM": "079-108-33-0-00-00-001.00-0",
+   "OBJECTID": 27,
+   "Page": "221-223",
+   "Price": 650000.0,
+   "SaleDate": 1534809600000,
+   "TransferValidityDesc": "Valid Sale - 0"
+  },
+  {
+   "Book": "423",
+   "CAMANUM": "079-109-32-0-00-00-002.01-0",
+   "OBJECTID": 28,
+   "Page": "153",
+   "Price": null,
+   "SaleDate": 1537833600000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2022",
+   "CAMANUM": "079-109-32-0-00-00-001.00-0",
+   "OBJECTID": 30,
+   "Page": "000783",
+   "Price": null,
+   "SaleDate": 1659484800000,
+   "TransferValidityDesc": null
+  },
+  {
+   "Book": "2025",
+   "CAMANUM": "079-108-34-0-00-00-002.00-0",
+   "OBJECTID": 31,
+   "Page": "000250",
+   "Price": null,
+   "SaleDate": 1743033600000,
+   "TransferValidityDesc": null
+  }
+ ],
+ "where": "(SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

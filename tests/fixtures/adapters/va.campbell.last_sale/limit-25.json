@@ -1,0 +1,206 @@
+{
+ "layer": "https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/6",
+ "rows": [
+  {
+   "GRANTOR1": "TESTOWNER 4231EA",
+   "INSTRUMENT": "W220000785                      ",
+   "MAP_NUMBER": "47C-3-1",
+   "OBJECTID": 517972,
+   "SALE1AMT": 0,
+   "SALE1D": 1660194000000
+  },
+  {
+   "GRANTOR1": "TESTOWNER D6259D",
+   "INSTRUMENT": "070005223                       ",
+   "MAP_NUMBER": "20L-1-54",
+   "OBJECTID": 517973,
+   "SALE1AMT": 184000,
+   "SALE1D": 1183093200000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 55C40B CO",
+   "INSTRUMENT": "S120007197                      ",
+   "MAP_NUMBER": "21O-2-1",
+   "OBJECTID": 517974,
+   "SALE1AMT": 249900,
+   "SALE1D": 1355979600000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 126B81",
+   "INSTRUMENT": "130003619                       ",
+   "MAP_NUMBER": "83A-11-91-3",
+   "OBJECTID": 517975,
+   "SALE1AMT": 35200,
+   "SALE1D": 1371704400000
+  },
+  {
+   "GRANTOR1": "TESTOWNER C1B0D3",
+   "INSTRUMENT": "W080000222                      ",
+   "MAP_NUMBER": "17-A-14J",
+   "OBJECTID": 517976,
+   "SALE1AMT": 0,
+   "SALE1D": 1208149200000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 6A76BB",
+   "INSTRUMENT": "080004474                       ",
+   "MAP_NUMBER": "17-A-89",
+   "OBJECTID": 517979,
+   "SALE1AMT": 50000,
+   "SALE1D": 1214888400000
+  },
+  {
+   "GRANTOR1": "TESTOWNER E6ADF7",
+   "INSTRUMENT": "W100000597                      ",
+   "MAP_NUMBER": "74A-1-6",
+   "OBJECTID": 517980,
+   "SALE1AMT": 0,
+   "SALE1D": 1291698000000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 44CE40",
+   "INSTRUMENT": "S040010315                      ",
+   "MAP_NUMBER": "32D-2-7",
+   "OBJECTID": 517981,
+   "SALE1AMT": 18000,
+   "SALE1D": 1101877200000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 5898BB",
+   "INSTRUMENT": "210007162                       ",
+   "MAP_NUMBER": "17-A-85",
+   "OBJECTID": 517982,
+   "SALE1AMT": 215000,
+   "SALE1D": 1632718800000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 455867 LLC",
+   "INSTRUMENT": "S210002262                      ",
+   "MAP_NUMBER": "27-B-5",
+   "OBJECTID": 517983,
+   "SALE1AMT": 259000,
+   "SALE1D": 1616994000000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 013CF6",
+   "INSTRUMENT": "170006330                       ",
+   "MAP_NUMBER": "91D-2-5",
+   "OBJECTID": 517984,
+   "SALE1AMT": 0,
+   "SALE1D": 1513573200000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 37267F",
+   "INSTRUMENT": "S070009670                      ",
+   "MAP_NUMBER": "15-A-10C",
+   "OBJECTID": 517985,
+   "SALE1AMT": 0,
+   "SALE1D": 1196744400000
+  },
+  {
+   "GRANTOR1": "TESTOWNER E7528A",
+   "INSTRUMENT": "240002072                       ",
+   "MAP_NUMBER": "34A-17-A-18",
+   "OBJECTID": 517986,
+   "SALE1AMT": 0,
+   "SALE1D": 1714712400000
+  },
+  {
+   "GRANTOR1": "TESTOWNER D2A0EC LLC",
+   "INSTRUMENT": "S180000712                      ",
+   "MAP_NUMBER": "20-A-53",
+   "OBJECTID": 517987,
+   "SALE1AMT": 270000,
+   "SALE1D": 1519189200000
+  },
+  {
+   "GRANTOR1": "",
+   "INSTRUMENT": "                                ",
+   "MAP_NUMBER": "42-A-78",
+   "OBJECTID": 517988,
+   "SALE1AMT": 31000,
+   "SALE1D": 946702800000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 6D9F25",
+   "INSTRUMENT": "                                ",
+   "MAP_NUMBER": "17-1-8A",
+   "OBJECTID": 517989,
+   "SALE1AMT": 10500,
+   "SALE1D": 796539600000
+  },
+  {
+   "GRANTOR1": "",
+   "INSTRUMENT": "                                ",
+   "MAP_NUMBER": "83A-3-32",
+   "OBJECTID": 517990,
+   "SALE1AMT": 0,
+   "SALE1D": 951368400000
+  },
+  {
+   "GRANTOR1": "TESTOWNER B02EB8",
+   "INSTRUMENT": "150000111                       ",
+   "MAP_NUMBER": "42H-1-31",
+   "OBJECTID": 517991,
+   "SALE1AMT": 65000,
+   "SALE1D": 1421038800000
+  },
+  {
+   "GRANTOR1": "TESTOWNER A9DF53",
+   "INSTRUMENT": "W240000336                      ",
+   "MAP_NUMBER": "103C-51-3-3",
+   "OBJECTID": 517992,
+   "SALE1AMT": 0,
+   "SALE1D": 1712034000000
+  },
+  {
+   "GRANTOR1": "TESTOWNER EF1A6F",
+   "INSTRUMENT": "S230004906                      ",
+   "MAP_NUMBER": "20C-1-28",
+   "OBJECTID": 517993,
+   "SALE1AMT": 240000,
+   "SALE1D": 1697432400000
+  },
+  {
+   "GRANTOR1": "TESTOWNER DFBD4B",
+   "INSTRUMENT": "W240000832                      ",
+   "MAP_NUMBER": "72-A-12A",
+   "OBJECTID": 517994,
+   "SALE1AMT": 0,
+   "SALE1D": 1725858000000
+  },
+  {
+   "GRANTOR1": "",
+   "INSTRUMENT": "                                ",
+   "MAP_NUMBER": "21-A-79A",
+   "OBJECTID": 517995,
+   "SALE1AMT": 3500,
+   "SALE1D": 816584400000
+  },
+  {
+   "GRANTOR1": "TESTOWNER 0F738E",
+   "INSTRUMENT": "250005069                       ",
+   "MAP_NUMBER": "38-2-6",
+   "OBJECTID": 517996,
+   "SALE1AMT": 205500,
+   "SALE1D": 1759122000000
+  },
+  {
+   "GRANTOR1": "TESTOWNER D3E933",
+   "INSTRUMENT": "S180000779                      ",
+   "MAP_NUMBER": "58-A-5C",
+   "OBJECTID": 517997,
+   "SALE1AMT": 130000,
+   "SALE1D": 1519621200000
+  },
+  {
+   "GRANTOR1": "TESTOWNER B16152",
+   "INSTRUMENT": "240004356                       ",
+   "MAP_NUMBER": "43P-1-1",
+   "OBJECTID": 517998,
+   "SALE1AMT": 0,
+   "SALE1D": 1725339600000
+  }
+ ],
+ "where": "(SALE1D >= DATE '1901-01-01' AND SALE1D <= CURRENT_TIMESTAMP)"
+}

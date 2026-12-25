@@ -1,0 +1,27 @@
+source_id: oh.ashtabula.last_sale
+state: OH
+county_fips: "39007"
+# Ashtabula County OH Auditor 'Property Sales 2020 to 2026' (16,876 rows on 2026-12-23): the most
+# recent sale of each parcel sold between January 2020 and July 2026, with its price. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, linked to
+# 39007-<PIN_NO_DASHES>: the oh.ashtabula.parcels key. The layer's appeal form columns (phone,
+# e-mail, comments) are never requested.
+api: arcgis
+layer_url: https://services3.arcgis.com/LbREO35fKGJZptlq/arcgis/rest/services/Property_Sales_2020_to_2023/FeatureServer/11
+order_by: [OBJECTID]
+select: [OBJECTID, PIN_NO_DASHES, Sale_Date, Sale_Price_Int]
+date_field: Sale_Date
+partition: year
+first_year: 2020
+uid: [PIN_NO_DASHES, Sale_Date]
+doc_type: DEED
+doc_type_raw: Ashtabula County OH assessor last sale
+consideration: Sale_Price_Int
+parties: []
+parcel: {kind: pin, field: PIN_NO_DASHES, county_fips: "39007"}   # = oh.ashtabula.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6b6546a440ae496a90649c691c88590f
+  summary: "Ashtabula County (OH) Auditor GIS ArcGIS Online organization, item 'Property Sales 2020 to 2026', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

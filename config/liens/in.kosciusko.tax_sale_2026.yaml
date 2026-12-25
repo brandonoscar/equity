@@ -1,0 +1,33 @@
+source_id: in.kosciusko.tax_sale_2026
+state: IN
+county_fips: "18085"   # Kosciusko County (Warsaw)
+# Kosciusko County IN 2026 tax sale parcels ('tax_sale_parcels_2026' of the county GIS office;
+# 237 parcels on 2026-12-23): the state parcel number, owner and tax bill number. No amount is
+# published. The list is the county's as last edited 2026-10-12, so that is its date: a parcel
+# redeemed or sold since stays on it. Delinquent Indiana property taxes are a lien on the
+# parcel (IC 6-1.1-22-13); a senior lien, not a judgment. STATE_NO is the in.statewide.parcels
+# and in.dlgf.parcels key (237 of 237 match). Indiana limits commercial use of agency name and
+# address lists (IC 5-14-3-3(f)): tagged as the other Indiana sources are, on the owner's
+# decision of 2026-11-28. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/WKdLGJwPvtthLrmN/arcgis/rest/services/tax_sale_parcels_2026/FeatureServer/0
+single_partition: true
+order_by: [FID]
+select: [FID, STATE_NO, Owner_Name, TAX_NO]
+listed_on: listed_on
+list_date: 2026-10-12
+date_field: listed_on
+uid: STATE_NO
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Kosciusko County 2026 tax sale parcel
+parties:
+  - {role: debtor, name: Owner_Name}
+  - {role: creditor, const: Kosciusko County Treasurer, person_names: false}
+parcel: {kind: pin, field: STATE_NO, county_fips: "18085"}
+use_restrictions: [no_commercial_name_address_lists]
+terms:
+  url: https://services3.arcgis.com/WKdLGJwPvtthLrmN/arcgis/rest/services/tax_sale_parcels_2026/FeatureServer
+  summary: "Kosciusko County GIS public ArcGIS Online feature service, no login, token or fee; no license text. Indiana IC 5-14-3-3(f) limits commercial use of agency name and address lists: tagged no_commercial_name_address_lists."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

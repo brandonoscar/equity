@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "04-10-01-307-004",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 761A23",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 6EEC4E",
+   "site_addre": "TESTOWNER 5D4564"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "04-10-03-418-007",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 05A94C",
+   "owner1_csz": "PEKIN IL 615540000",
+   "owner1_nam": "TESTOWNER 231EB6",
+   "site_addre": "TESTOWNER 9B665E"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "04-10-03-418-008",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 74D60B",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 1121E4",
+   "site_addre": "TESTOWNER B575ED"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "04-10-03-312-020",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 2CE29D",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 0B1675",
+   "site_addre": "TESTOWNER 4397C6"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "04-10-03-312-019",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 69E2A4",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER FC0FA9",
+   "site_addre": "TESTOWNER 0EEB41"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "04-10-03-312-018",
+   "class": "0040",
+   "owner1_add": "TESTOWNER C3D961",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 92A025",
+   "site_addre": "TESTOWNER 667704"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "04-10-03-312-017",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 112D25",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER D5D1D0",
+   "site_addre": "TESTOWNER 9E0BCF"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "04-10-03-312-016",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 9D8CA0",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 68D3BE",
+   "site_addre": "TESTOWNER 24D17D"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "04-10-03-312-015",
+   "class": "0030",
+   "owner1_add": "TESTOWNER 6EEF2E",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 68D3BE",
+   "site_addre": "TESTOWNER 90978E"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "04-10-03-312-014",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 9B06CE",
+   "owner1_csz": "PEKIN IL 615540000",
+   "owner1_nam": "TESTOWNER C14686",
+   "site_addre": "TESTOWNER 328E09"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "04-10-03-312-013",
+   "class": "0090",
+   "owner1_add": "TESTOWNER B48AA7",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 3FDA99",
+   "site_addre": "TESTOWNER 600DDB"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "04-10-03-312-012",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 49967B",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 8B5073",
+   "site_addre": "TESTOWNER D5098F"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "04-10-03-312-011",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 4F2AB4",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 1FDC3C",
+   "site_addre": "TESTOWNER 699B4F"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "04-10-03-311-019",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 008E38",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 648F04",
+   "site_addre": "TESTOWNER 9A4B2D"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "04-10-03-311-018",
+   "class": "0040",
+   "owner1_add": "TESTOWNER AE6DB3",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER BF7615",
+   "site_addre": "TESTOWNER F19872"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "10-10-12-109-006",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 57A69A",
+   "owner1_csz": "PEKIN IL 615540000",
+   "owner1_nam": "TESTOWNER 70B371",
+   "site_addre": "TESTOWNER B517CD"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "10-10-12-311-033",
+   "class": "0040",
+   "owner1_add": "TESTOWNER E4D1DE",
+   "owner1_csz": "PEKIN IL 615540000",
+   "owner1_nam": "TESTOWNER BD3671",
+   "site_addre": "TESTOWNER 8DD3A5"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "10-10-12-109-013",
+   "class": "0040",
+   "owner1_add": "TESTOWNER BB8962",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER C44E06",
+   "site_addre": "TESTOWNER C51ED3"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "10-10-12-109-001",
+   "class": "0030",
+   "owner1_add": "TESTOWNER 3E7CC1",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER FBA49D",
+   "site_addre": "TESTOWNER 45AEC0"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "10-10-12-311-003",
+   "class": "0040",
+   "owner1_add": "TESTOWNER DAF118",
+   "owner1_csz": "PEKIN IL 615540000",
+   "owner1_nam": "TESTOWNER 9673C8",
+   "site_addre": "TESTOWNER EBCD32"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "10-10-12-109-009",
+   "class": "0030",
+   "owner1_add": "TESTOWNER C23984",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 476531",
+   "site_addre": "TESTOWNER AA5E66"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "10-10-11-213-007",
+   "class": "0040",
+   "owner1_add": "TESTOWNER 578EF9",
+   "owner1_csz": "PEKIN IL 615540000",
+   "owner1_nam": "TESTOWNER AA46AB",
+   "site_addre": "TESTOWNER 2C8B26"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "04-10-02-327-014",
+   "class": "0060",
+   "owner1_add": "TESTOWNER 3B59BE",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER B676B5",
+   "site_addre": "TESTOWNER AA7B8C"
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "04-10-02-327-003",
+   "class": "0040",
+   "owner1_add": "TESTOWNER F14257",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER 060584",
+   "site_addre": "TESTOWNER 341BA9"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "04-10-02-326-015",
+   "class": "0040",
+   "owner1_add": "TESTOWNER E48701",
+   "owner1_csz": "PEKIN IL 61554",
+   "owner1_nam": "TESTOWNER D42B14",
+   "site_addre": "TESTOWNER 40BDFE"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/zF57IEmKEOzdoQDi/arcgis/rest/services/Parcels_County/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.6220519,
+    40.5557669
+   ]
+  },
+  {
+   "centroid": [
+    -89.6488866,
+    40.5558959
+   ]
+  },
+  {
+   "centroid": [
+    -89.6486976,
+    40.5558966
+   ]
+  },
+  {
+   "centroid": [
+    -89.6553687,
+    40.5558744
+   ]
+  },
+  {
+   "centroid": [
+    -89.6555126,
+    40.5558752
+   ]
+  },
+  {
+   "centroid": [
+    -89.6556566,
+    40.5558759
+   ]
+  },
+  {
+   "centroid": [
+    -89.6558006,
+    40.5558766
+   ]
+  },
+  {
+   "centroid": [
+    -89.6559445,
+    40.5558774
+   ]
+  },
+  {
+   "centroid": [
+    -89.6560885,
+    40.5558781
+   ]
+  },
+  {
+   "centroid": [
+    -89.6562325,
+    40.5558788
+   ]
+  },
+  {
+   "centroid": [
+    -89.6563764,
+    40.5558796
+   ]
+  },
+  {
+   "centroid": [
+    -89.6565204,
+    40.5558803
+   ]
+  },
+  {
+   "centroid": [
+    -89.6566644,
+    40.555881
+   ]
+  },
+  {
+   "centroid": [
+    -89.6569894,
+    40.5559716
+   ]
+  },
+  {
+   "centroid": [
+    -89.6571323,
+    40.5558834
+   ]
+  },
+  {
+   "centroid": [
+    -89.6233379,
+    40.5459217
+   ]
+  },
+  {
+   "centroid": [
+    -89.6238812,
+    40.5454812
+   ]
+  },
+  {
+   "centroid": [
+    -89.6220638,
+    40.5459305
+   ]
+  },
+  {
+   "centroid": [
+    -89.6241015,
+    40.5458241
+   ]
+  },
+  {
+   "centroid": [
+    -89.6260698,
+    40.5449428
+   ]
+  },
+  {
+   "centroid": [
+    -89.622184,
+    40.5466495
+   ]
+  },
+  {
+   "centroid": [
+    -89.6275025,
+    40.54669
+   ]
+  },
+  {
+   "centroid": [
+    -89.6385811,
+    40.5561124
+   ]
+  },
+  {
+   "centroid": [
+    -89.6390274,
+    40.5561145
+   ]
+  },
+  {
+   "centroid": [
+    -89.6396032,
+    40.5561173
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '' AND current_as > 0) AND (1=1)"
+}

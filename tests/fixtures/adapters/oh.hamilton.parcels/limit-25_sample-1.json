@@ -1,0 +1,658 @@
+{
+ "attributes": [
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 840,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 1,
+   "OWNAD1": "TESTOWNER 4F0C48",
+   "OWNAD1A": null,
+   "OWNADCITY": "JACKSONVILLE",
+   "OWNADSTATE": "FL",
+   "OWNADZIP": "32202",
+   "OWNNM1": "TESTOWNER 3D5409",
+   "OWNNM2": "TESTOWNER AF141B",
+   "PARCELID": "015900660103",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 840,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 2,
+   "OWNAD1": "TESTOWNER 4F0C48",
+   "OWNAD1A": null,
+   "OWNADCITY": "JACKSONVILLE",
+   "OWNADSTATE": "FL",
+   "OWNADZIP": "32202",
+   "OWNNM1": "TESTOWNER 3D5409",
+   "OWNNM2": "TESTOWNER AF141B",
+   "PARCELID": "015900660104",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 840,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 0,
+   "MKT_TOTAL_VAL": 0,
+   "OBJECTID": 3,
+   "OWNAD1": "TESTOWNER 96E384",
+   "OWNAD1A": "TESTOWNER A404AC",
+   "OWNADCITY": "KOKOMO",
+   "OWNADSTATE": "IN",
+   "OWNADZIP": "46903-0554",
+   "OWNNM1": "TESTOWNER 2F5EA7",
+   "OWNNM2": null,
+   "PARCELID": "015900660113",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER 26992C",
+   "ADDRSF": "TESTOWNER 5D9955",
+   "ADDRST": "TESTOWNER D74096",
+   "CLASS": 640,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 1020,
+   "MKT_TOTAL_VAL": 1020,
+   "OBJECTID": 4,
+   "OWNAD1": "TESTOWNER 0C2728",
+   "OWNAD1A": "TESTOWNER 2C2461",
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45202-5704",
+   "OWNNM1": "TESTOWNER 5090DC",
+   "OWNNM2": null,
+   "PARCELID": "000700020009",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER 99A042",
+   "ADDRSF": "TESTOWNER A425FF",
+   "ADDRST": "TESTOWNER A3C7A1",
+   "CLASS": 500,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 1430,
+   "MKT_TOTAL_VAL": 1430,
+   "OBJECTID": 5,
+   "OWNAD1": "TESTOWNER 9B5C21",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45211",
+   "OWNNM1": "TESTOWNER 323563",
+   "OWNNM2": null,
+   "PARCELID": "015900670079",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER 46FF82",
+   "ADDRSF": "TESTOWNER A425FF",
+   "ADDRST": "TESTOWNER A3C7A1",
+   "CLASS": 400,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 1180,
+   "MKT_TOTAL_VAL": 1180,
+   "OBJECTID": 6,
+   "OWNAD1": "TESTOWNER 77A87F",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45233",
+   "OWNNM1": "TESTOWNER 8264CD",
+   "OWNNM2": "TESTOWNER 394E3C INC",
+   "PARCELID": "015900670080",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER F2D14F",
+   "ADDRSF": "TESTOWNER A425FF",
+   "ADDRST": "TESTOWNER A3C7A1",
+   "CLASS": 400,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 12040,
+   "MKT_TOTAL_VAL": 12040,
+   "OBJECTID": 7,
+   "OWNAD1": "TESTOWNER 667043",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204",
+   "OWNNM1": "TESTOWNER 3EE1FE",
+   "OWNNM2": null,
+   "PARCELID": "015900670081",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER 4B46CD",
+   "ADDRSF": "TESTOWNER A425FF",
+   "ADDRST": "TESTOWNER A3C7A1",
+   "CLASS": 400,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 230,
+   "MKT_TOTAL_VAL": 230,
+   "OBJECTID": 8,
+   "OWNAD1": "TESTOWNER 667043",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204",
+   "OWNNM1": "TESTOWNER 3154C6",
+   "OWNNM2": null,
+   "PARCELID": "015900670086",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER A96E34",
+   "ADDRSF": "TESTOWNER A425FF",
+   "ADDRST": "TESTOWNER A3C7A1",
+   "CLASS": 465,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 22630,
+   "MKTLND": 5140,
+   "MKT_TOTAL_VAL": 27770,
+   "OBJECTID": 9,
+   "OWNAD1": "TESTOWNER 667043",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204",
+   "OWNNM1": "TESTOWNER 3154C6",
+   "OWNNM2": null,
+   "PARCELID": "015900670087",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER 2084F2",
+   "ADDRSF": "TESTOWNER 07F530",
+   "ADDRST": "TESTOWNER 310BEA",
+   "CLASS": 510,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 353400,
+   "MKTLND": 61600,
+   "MKT_TOTAL_VAL": 415000,
+   "OBJECTID": 10,
+   "OWNAD1": "TESTOWNER F2A242",
+   "OWNAD1A": null,
+   "OWNADCITY": "LOVELAND",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45140",
+   "OWNNM1": "TESTOWNER 91B7F8",
+   "OWNNM2": null,
+   "PARCELID": "062001800464",
+   "RED_25_FLAG": "Y"
+  },
+  {
+   "ADDRNO": "TESTOWNER B9CA21",
+   "ADDRSF": "TESTOWNER 24A774",
+   "ADDRST": "TESTOWNER 9385A3",
+   "CLASS": 510,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 374700,
+   "MKTLND": 156250,
+   "MKT_TOTAL_VAL": 530950,
+   "OBJECTID": 11,
+   "OWNAD1": "TESTOWNER C3EB33",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45249",
+   "OWNNM1": "TESTOWNER F24882",
+   "OWNNM2": null,
+   "PARCELID": "062001800515",
+   "RED_25_FLAG": "Y"
+  },
+  {
+   "ADDRNO": "TESTOWNER ED3852",
+   "ADDRSF": "TESTOWNER 07F530",
+   "ADDRST": "TESTOWNER AB299F",
+   "CLASS": 510,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 296150,
+   "MKTLND": 85100,
+   "MKT_TOTAL_VAL": 381250,
+   "OBJECTID": 12,
+   "OWNAD1": "TESTOWNER 8766F4",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45249-1777",
+   "OWNNM1": "TESTOWNER 6E3090",
+   "OWNNM2": "TESTOWNER 1D69F7",
+   "PARCELID": "062002100432",
+   "RED_25_FLAG": "Y"
+  },
+  {
+   "ADDRNO": "TESTOWNER F37D50",
+   "ADDRSF": "TESTOWNER A425FF",
+   "ADDRST": "TESTOWNER A3C7A1",
+   "CLASS": 510,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 35230,
+   "MKTLND": 5670,
+   "MKT_TOTAL_VAL": 40900,
+   "OBJECTID": 13,
+   "OWNAD1": "TESTOWNER 667043",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204",
+   "OWNNM1": "TESTOWNER 0FE50F",
+   "OWNNM2": null,
+   "PARCELID": "015900670116",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 510,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 14,
+   "OWNAD1": "TESTOWNER 667043",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204",
+   "OWNNM1": "TESTOWNER 0FE50F",
+   "OWNNM2": null,
+   "PARCELID": "015900670117",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 520,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 15,
+   "OWNAD1": "TESTOWNER 08AD96",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 00C4BE",
+   "OWNNM2": "TESTOWNER EDE6AA",
+   "PARCELID": "015900670118",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 520,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 16,
+   "OWNAD1": "TESTOWNER 08AD96",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 00C4BE",
+   "OWNNM2": "TESTOWNER EDE6AA",
+   "PARCELID": "015900670119",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 520,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 17,
+   "OWNAD1": "TESTOWNER 08AD96",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 00C4BE",
+   "OWNNM2": "TESTOWNER EDE6AA",
+   "PARCELID": "015900670120",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 520,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 18,
+   "OWNAD1": "TESTOWNER 08AD96",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 00C4BE",
+   "OWNNM2": "TESTOWNER EDE6AA",
+   "PARCELID": "015900670121",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": "TESTOWNER 315213",
+   "ADDRSF": "TESTOWNER 5D9955",
+   "ADDRST": "TESTOWNER CA385A",
+   "CLASS": 500,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 2030,
+   "MKT_TOTAL_VAL": 2030,
+   "OBJECTID": 19,
+   "OWNAD1": "TESTOWNER 47AD09",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 058298",
+   "OWNNM2": null,
+   "PARCELID": "015900670122",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": "TESTOWNER 08BF7C",
+   "ADDRSF": "TESTOWNER 07F530",
+   "ADDRST": "TESTOWNER 310BEA",
+   "CLASS": 510,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 318970,
+   "MKTLND": 61600,
+   "MKT_TOTAL_VAL": 380570,
+   "OBJECTID": 20,
+   "OWNAD1": "TESTOWNER F888B7",
+   "OWNAD1A": null,
+   "OWNADCITY": "LOVELAND",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45140",
+   "OWNNM1": "TESTOWNER 9FE848",
+   "OWNNM2": null,
+   "PARCELID": "062001800460",
+   "RED_25_FLAG": "Y"
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 520,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 21,
+   "OWNAD1": "TESTOWNER 08AD96",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 00C4BE",
+   "OWNNM2": "TESTOWNER EDE6AA",
+   "PARCELID": "015900670126",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 520,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 22,
+   "OWNAD1": "TESTOWNER 08AD96",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 00C4BE",
+   "OWNNM2": "TESTOWNER EDE6AA",
+   "PARCELID": "015900670127",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 500,
+   "LOC_ST_DIR": null,
+   "MKTIMP": null,
+   "MKTLND": null,
+   "MKT_TOTAL_VAL": null,
+   "OBJECTID": 23,
+   "OWNAD1": "TESTOWNER 47AD09",
+   "OWNAD1A": null,
+   "OWNADCITY": "CINCINNATI",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45204-1067",
+   "OWNNM1": "TESTOWNER 058298",
+   "OWNNM2": null,
+   "PARCELID": "015900670128",
+   "RED_25_FLAG": null
+  },
+  {
+   "ADDRNO": "TESTOWNER DD1526",
+   "ADDRSF": "TESTOWNER 24A774",
+   "ADDRST": "TESTOWNER 043E9C",
+   "CLASS": 500,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 61600,
+   "MKT_TOTAL_VAL": 61600,
+   "OBJECTID": 24,
+   "OWNAD1": "TESTOWNER C4512F",
+   "OWNAD1A": null,
+   "OWNADCITY": "LOVELAND",
+   "OWNADSTATE": "OH",
+   "OWNADZIP": "45140",
+   "OWNNM1": "TESTOWNER B057D2",
+   "OWNNM2": null,
+   "PARCELID": "062001900380",
+   "RED_25_FLAG": "N"
+  },
+  {
+   "ADDRNO": null,
+   "ADDRSF": null,
+   "ADDRST": null,
+   "CLASS": 840,
+   "LOC_ST_DIR": null,
+   "MKTIMP": 0,
+   "MKTLND": 0,
+   "MKT_TOTAL_VAL": 0,
+   "OBJECTID": 25,
+   "OWNAD1": "TESTOWNER 4F0C48",
+   "OWNAD1A": null,
+   "OWNADCITY": "JACKSONVILLE",
+   "OWNADSTATE": "FL",
+   "OWNADZIP": "32202",
+   "OWNNM1": "TESTOWNER 3D5409",
+   "OWNNM2": "TESTOWNER AF141B",
+   "PARCELID": "015900680002",
+   "RED_25_FLAG": "N"
+  }
+ ],
+ "layer": "https://services.arcgis.com/JyZag7oO4NteHGiq/arcgis/rest/services/Parcel_Polygons/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.6031328,
+    39.0766078
+   ]
+  },
+  {
+   "centroid": [
+    -84.6025275,
+    39.0766607
+   ]
+  },
+  {
+   "centroid": [
+    -84.6037849,
+    39.0765739
+   ]
+  },
+  {
+   "centroid": [
+    -84.4172782,
+    39.0835744
+   ]
+  },
+  {
+   "centroid": [
+    -84.6042681,
+    39.0770254
+   ]
+  },
+  {
+   "centroid": [
+    -84.6043542,
+    39.077016
+   ]
+  },
+  {
+   "centroid": [
+    -84.6044439,
+    39.0770057
+   ]
+  },
+  {
+   "centroid": [
+    -84.6045379,
+    39.0769964
+   ]
+  },
+  {
+   "centroid": [
+    -84.6046372,
+    39.0770021
+   ]
+  },
+  {
+   "centroid": [
+    -84.3125467,
+    39.2768034
+   ]
+  },
+  {
+   "centroid": [
+    -84.3168878,
+    39.2773024
+   ]
+  },
+  {
+   "centroid": [
+    -84.3174507,
+    39.2776053
+   ]
+  },
+  {
+   "centroid": [
+    -84.6055454,
+    39.0768544
+   ]
+  },
+  {
+   "centroid": [
+    -84.6056369,
+    39.0768546
+   ]
+  },
+  {
+   "centroid": [
+    -84.6057229,
+    39.0768767
+   ]
+  },
+  {
+   "centroid": [
+    -84.6058107,
+    39.0768758
+   ]
+  },
+  {
+   "centroid": [
+    -84.6058991,
+    39.0768742
+   ]
+  },
+  {
+   "centroid": [
+    -84.6059859,
+    39.0768736
+   ]
+  },
+  {
+   "centroid": [
+    -84.6060724,
+    39.0768721
+   ]
+  },
+  {
+   "centroid": [
+    -84.3118067,
+    39.2771192
+   ]
+  },
+  {
+   "centroid": [
+    -84.6059567,
+    39.0767161
+   ]
+  },
+  {
+   "centroid": [
+    -84.605783,
+    39.0767138
+   ]
+  },
+  {
+   "centroid": [
+    -84.6060872,
+    39.0767181
+   ]
+  },
+  {
+   "centroid": [
+    -84.3116261,
+    39.2791326
+   ]
+  },
+  {
+   "centroid": [
+    -84.6066808,
+    39.0763173
+   ]
+  }
+ ],
+ "where": "(OWNNM1 IS NOT NULL) AND (1=1)"
+}

@@ -1,0 +1,37 @@
+source_id: wa.whitman.parcels
+state: WA
+# City of Pullman (Whitman County, WA) tax parcels with the county assessor's record (8,242 rows,
+# 7,829 with an owner, on 2026-12-23, attributes updated about monthly): owner, mailing and
+# property address, values. Pullman only: the rest of the county is not in it, and the city says
+# some parcels are missing.
+layer_url: https://services7.arcgis.com/Tg1NKl9jSAarBGJc/arcgis/rest/services/Tax_Parcels/FeatureServer/8
+filter: "AssrTaxParcelID > '0' AND AssrTaxParcelID < 'A' AND OwnerFullName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "075"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: AssrTaxParcelID   # the 15-digit parcel number
+  tax_year: {as_retrieved: true}
+  owner1: OwnerFullName        # 'LAST, FIRST'
+  mail_line1: OwnerAddress1
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: FullAddress
+  situs_city: {const: Pullman}
+  situs_state: {const: WA}
+  land_value: MarketLandValue
+  bldg_value: MarketBuildingValue
+  total_value: TotalMarketValue
+  land_use_desc: AssrParcel_DORCode
+value_basis: "MarketLandValue / MarketBuildingValue / TotalMarketValue = the county Assessor's market values (Washington assesses at 100% of true and fair value, RCW 84.40.030), supplied to the city about monthly. The layer states no roll year, so values are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ee134ecec0cb47f9b99d16d0fc977a24
+  summary: "City of Pullman, WA ArcGIS Online organization (urlKey Pullman), item 'Tax Parcels', public hosted feature service, no login, token or fee. The licence text says how the parcels were drawn, that some are missing, and that boundaries must be set by a surveyor; no use, bulk or redistribution restriction (read in full 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

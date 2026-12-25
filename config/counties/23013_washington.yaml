@@ -1,0 +1,29 @@
+source_id: me.washington.parcels
+state: ME
+# Town of Washington (ME, Knox County) parcels with the assessor's records (1,486 rows with an
+# owner on 2026-12-23, data edited 2026-09-23): owner, property address. me.statewide.parcels
+# also names owners, but as each town last sent them in, years ago for most towns; this is the
+# town's own current list. No mailing address is published. The state table has no rows for
+# Washington.
+layer_url: https://services8.arcgis.com/EvllkkFm8v8CygAm/arcgis/rest/services/Washington_Tax_Parcels/FeatureServer/1
+filter: "MAPBKLOT IS NOT NULL AND Owner_Name > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "013"}
+# The state's id is the town geocode, '_' and the map-lot. The town writes its map-lots
+# differently from the state table, so the two do not meet on one parcel id.
+parcel_id_prefix: "13180_"
+fields:
+  parcel_id: MAPBKLOT
+  owner1: Owner_Name
+  situs_line1: [Street_Num, Street_Name]
+  situs_state: {const: ME}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0654aa51b14f4e398557fcf4f008e896
+  summary: "Town of Washington, ME ArcGIS Online item 'Washington Tax Parcels', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

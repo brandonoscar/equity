@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PARCEL": "A01-032530",
+   "PPAddress": "3477 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 306700,
+   "PPLandValue": 133900,
+   "PPOwner": "TESTOWNER 50DEAE",
+   "PPTotalValue": 440600,
+   "TaxPAddr": "TESTOWNER D20134",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "OBJECTID": 2,
+   "PARCEL": "A01-035150",
+   "PPAddress": "8253 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 272100,
+   "PPLandValue": 133900,
+   "PPOwner": "TESTOWNER B0B554",
+   "PPTotalValue": 406000,
+   "TaxPAddr": "TESTOWNER 246F0F",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 3,
+   "PARCEL": "A01-032325",
+   "PPAddress": "4524 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 441400,
+   "PPLandValue": 70400,
+   "PPOwner": "TESTOWNER 6D88AD",
+   "PPTotalValue": 511800,
+   "TaxPAddr": "TESTOWNER 3212F7",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "OBJECTID": 4,
+   "PARCEL": "A01-034550",
+   "PPAddress": "4939 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 280500,
+   "PPLandValue": 333300,
+   "PPOwner": "TESTOWNER 1F0B3F",
+   "PPTotalValue": 613800,
+   "TaxPAddr": "TESTOWNER 8911F3",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 5,
+   "PARCEL": "A01-035300",
+   "PPAddress": "4503 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 169200,
+   "PPLandValue": 1091600,
+   "PPOwner": "TESTOWNER 960CA3",
+   "PPTotalValue": 1260800,
+   "TaxPAddr": "TESTOWNER AAFC28",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 6,
+   "PARCEL": "A01-085150",
+   "PPAddress": "6848 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 242800,
+   "PPLandValue": 136000,
+   "PPOwner": "TESTOWNER 9B6014",
+   "PPTotalValue": 378800,
+   "TaxPAddr": "TESTOWNER E5F482",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 7,
+   "PARCEL": "A02-000300",
+   "PPAddress": "4475 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 193200,
+   "PPLandValue": 157500,
+   "PPOwner": "TESTOWNER 2A5C6D",
+   "PPTotalValue": 350700,
+   "TaxPAddr": "TESTOWNER 13B5AA",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 8,
+   "PARCEL": "A01-085148",
+   "PPAddress": "2877 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 232300,
+   "PPLandValue": 68800,
+   "PPOwner": "TESTOWNER AC2200",
+   "PPTotalValue": 301100,
+   "TaxPAddr": "TESTOWNER F92326",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 9,
+   "PARCEL": "A02-000200",
+   "PPAddress": "8768 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 381400,
+   "PPLandValue": 587900,
+   "PPOwner": "TESTOWNER A06766",
+   "PPTotalValue": 969300,
+   "TaxPAddr": "TESTOWNER ABCC13",
+   "TaxPCity": "DAYTON",
+   "TaxPState": "OH",
+   "TaxPZip": 45429
+  },
+  {
+   "OBJECTID": 10,
+   "PARCEL": "A02-001000",
+   "PPAddress": "2505 TEST ST",
+   "PPClassNumber": 513,
+   "PPImprValue": 319700,
+   "PPLandValue": 283500,
+   "PPOwner": "TESTOWNER 2F9F39",
+   "PPTotalValue": 603200,
+   "TaxPAddr": "TESTOWNER 7B438A",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 11,
+   "PARCEL": "A02-000970",
+   "PPAddress": "8841 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 292700,
+   "PPLandValue": 136000,
+   "PPOwner": "TESTOWNER 7855BA",
+   "PPTotalValue": 428700,
+   "TaxPAddr": "TESTOWNER 2AEC26",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 12,
+   "PARCEL": "A01-085152",
+   "PPAddress": "990 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 198500,
+   "PPLandValue": 136000,
+   "PPOwner": "TESTOWNER 499F2C",
+   "PPTotalValue": 334500,
+   "TaxPAddr": "TESTOWNER EEEDAD",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 13,
+   "PARCEL": "A02-000960",
+   "PPAddress": "3867 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 481100,
+   "PPLandValue": 154100,
+   "PPOwner": "TESTOWNER 68822A",
+   "PPTotalValue": 635200,
+   "TaxPAddr": "TESTOWNER D53CA6",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 14,
+   "PARCEL": "A02-000900",
+   "PPAddress": "1537 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 190100,
+   "PPLandValue": 795400,
+   "PPOwner": "TESTOWNER 97199F LLC",
+   "PPTotalValue": 985500,
+   "TaxPAddr": "TESTOWNER 23E4D4",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 15,
+   "PARCEL": "A01-085146",
+   "PPAddress": "8890 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 257300,
+   "PPLandValue": 73000,
+   "PPOwner": "TESTOWNER 667101",
+   "PPTotalValue": 330300,
+   "TaxPAddr": "TESTOWNER CFBE58",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 16,
+   "PARCEL": "A02-000950",
+   "PPAddress": "4923 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 219900,
+   "PPLandValue": 83500,
+   "PPOwner": "TESTOWNER BF3F33",
+   "PPTotalValue": 303400,
+   "TaxPAddr": "TESTOWNER 4DB5CF",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 17,
+   "PARCEL": "A02-000600",
+   "PPAddress": "146 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 99400,
+   "PPLandValue": 125500,
+   "PPOwner": "TESTOWNER 297306",
+   "PPTotalValue": 224900,
+   "TaxPAddr": "TESTOWNER 692364",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 18,
+   "PARCEL": "A01-031400",
+   "PPAddress": "3588 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 295300,
+   "PPLandValue": 743800,
+   "PPOwner": "TESTOWNER 6A7F03",
+   "PPTotalValue": 1039100,
+   "TaxPAddr": "TESTOWNER F603B6",
+   "TaxPCity": "TROY",
+   "TaxPState": "OH",
+   "TaxPZip": 45373
+  },
+  {
+   "OBJECTID": 19,
+   "PARCEL": "A01-035200",
+   "PPAddress": "4211 TEST ST",
+   "PPClassNumber": 102,
+   "PPImprValue": 247300,
+   "PPLandValue": 715200,
+   "PPOwner": "TESTOWNER FFF4F3",
+   "PPTotalValue": 962500,
+   "TaxPAddr": "TESTOWNER C7EFD5",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 20,
+   "PARCEL": "A01-034650",
+   "PPAddress": "3656 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 136600,
+   "PPLandValue": 51300,
+   "PPOwner": "TESTOWNER 380CDB",
+   "PPTotalValue": 187900,
+   "TaxPAddr": "TESTOWNER 932A4F",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 21,
+   "PARCEL": "A01-085154",
+   "PPAddress": "277 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 375700,
+   "PPLandValue": 136000,
+   "PPOwner": "TESTOWNER B3BFB8",
+   "PPTotalValue": 511700,
+   "TaxPAddr": "TESTOWNER F90B3F",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 22,
+   "PARCEL": "A01-085144",
+   "PPAddress": "7356 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 204500,
+   "PPLandValue": 68800,
+   "PPOwner": "TESTOWNER 5A9BA7",
+   "PPTotalValue": 273300,
+   "TaxPAddr": "TESTOWNER BECEA6",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 23,
+   "PARCEL": "A01-034625",
+   "PPAddress": "2229 TEST ST",
+   "PPClassNumber": 512,
+   "PPImprValue": 493000,
+   "PPLandValue": 84100,
+   "PPOwner": "TESTOWNER E5E2EA",
+   "PPTotalValue": 577100,
+   "TaxPAddr": "TESTOWNER 971B11",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 24,
+   "PARCEL": "A01-085142",
+   "PPAddress": "1968 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 158500,
+   "PPLandValue": 55200,
+   "PPOwner": "TESTOWNER 0B09A4",
+   "PPTotalValue": 213700,
+   "TaxPAddr": "TESTOWNER B14AE0",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "OBJECTID": 25,
+   "PARCEL": "A01-085140",
+   "PPAddress": "773 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 183400,
+   "PPLandValue": 54900,
+   "PPOwner": "TESTOWNER 910E44",
+   "PPTotalValue": 238300,
+   "TaxPAddr": "TESTOWNER 98E007",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  }
+ ],
+ "layer": "https://services3.arcgis.com/wCWf4EGMg4PzHwzA/ArcGIS/rest/services/parcel_joined/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.0702016,
+    39.9624698
+   ]
+  },
+  {
+   "centroid": [
+    -84.1214489,
+    39.9603741
+   ]
+  },
+  {
+   "centroid": [
+    -84.0692203,
+    39.9605965
+   ]
+  },
+  {
+   "centroid": [
+    -84.1341912,
+    39.9698022
+   ]
+  },
+  {
+   "centroid": [
+    -84.1248317,
+    39.9698532
+   ]
+  },
+  {
+   "centroid": [
+    -84.111028,
+    39.9694207
+   ]
+  },
+  {
+   "centroid": [
+    -84.0957126,
+    39.9685873
+   ]
+  },
+  {
+   "centroid": [
+    -84.1097157,
+    39.9692825
+   ]
+  },
+  {
+   "centroid": [
+    -84.0938139,
+    39.9657636
+   ]
+  },
+  {
+   "centroid": [
+    -84.0907282,
+    39.9673141
+   ]
+  },
+  {
+   "centroid": [
+    -84.0891631,
+    39.9687312
+   ]
+  },
+  {
+   "centroid": [
+    -84.1123503,
+    39.9686084
+   ]
+  },
+  {
+   "centroid": [
+    -84.088641,
+    39.9676172
+   ]
+  },
+  {
+   "centroid": [
+    -84.0860279,
+    39.965397
+   ]
+  },
+  {
+   "centroid": [
+    -84.1103336,
+    39.9686345
+   ]
+  },
+  {
+   "centroid": [
+    -84.0841328,
+    39.9686199
+   ]
+  },
+  {
+   "centroid": [
+    -84.0814027,
+    39.968639
+   ]
+  },
+  {
+   "centroid": [
+    -84.0755252,
+    39.9655391
+   ]
+  },
+  {
+   "centroid": [
+    -84.1254875,
+    39.9662327
+   ]
+  },
+  {
+   "centroid": [
+    -84.1357373,
+    39.9680388
+   ]
+  },
+  {
+   "centroid": [
+    -84.1135405,
+    39.9676908
+   ]
+  },
+  {
+   "centroid": [
+    -84.1109516,
+    39.9680659
+   ]
+  },
+  {
+   "centroid": [
+    -84.1347229,
+    39.9677922
+   ]
+  },
+  {
+   "centroid": [
+    -84.1113638,
+    39.9677731
+   ]
+  },
+  {
+   "centroid": [
+    -84.1116971,
+    39.967547
+   ]
+  }
+ ],
+ "where": "(PPOwner IS NOT NULL) AND (1=1)"
+}

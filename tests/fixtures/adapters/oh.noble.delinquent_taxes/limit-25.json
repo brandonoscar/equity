@@ -1,0 +1,156 @@
+{
+ "layer": "https://services3.arcgis.com/FZ09CBe0jFkql45S/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "DELQ": 1,
+   "Name": "010050097001",
+   "OBJECTID_1": 798976,
+   "OWNERA": "TESTOWNER 77D497"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050097000",
+   "OBJECTID_1": 798994,
+   "OWNERA": "TESTOWNER 77D497"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050113001",
+   "OBJECTID_1": 799013,
+   "OWNERA": "TESTOWNER 713137"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021153000",
+   "OBJECTID_1": 799028,
+   "OWNERA": "TESTOWNER 77D497"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050023000",
+   "OBJECTID_1": 799054,
+   "OWNERA": "TESTOWNER 95214C"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050025000",
+   "OBJECTID_1": 799056,
+   "OWNERA": "TESTOWNER 95214C"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021154000",
+   "OBJECTID_1": 799058,
+   "OWNERA": "TESTOWNER 77D497"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021147000",
+   "OBJECTID_1": 799081,
+   "OWNERA": "TESTOWNER 673062"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021157000",
+   "OBJECTID_1": 799093,
+   "OWNERA": "TESTOWNER ADDBAE"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021132000",
+   "OBJECTID_1": 799135,
+   "OWNERA": "TESTOWNER 02866A"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021205001",
+   "OBJECTID_1": 799169,
+   "OWNERA": "TESTOWNER C90D8B"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021297000",
+   "OBJECTID_1": 799185,
+   "OWNERA": "TESTOWNER 274C87"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050035000",
+   "OBJECTID_1": 799186,
+   "OWNERA": "TESTOWNER 492819"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021328001",
+   "OBJECTID_1": 799209,
+   "OWNERA": "TESTOWNER 74EF2D"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021122001",
+   "OBJECTID_1": 799213,
+   "OWNERA": "TESTOWNER 9BE64B"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021179000",
+   "OBJECTID_1": 799217,
+   "OWNERA": "TESTOWNER 12591B"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050122001",
+   "OBJECTID_1": 799229,
+   "OWNERA": "TESTOWNER 74EF2D"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021330000",
+   "OBJECTID_1": 799230,
+   "OWNERA": "TESTOWNER 74EF2D"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050027000",
+   "OBJECTID_1": 799236,
+   "OWNERA": "TESTOWNER 12591B"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021329000",
+   "OBJECTID_1": 799237,
+   "OWNERA": "TESTOWNER 74EF2D"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050048000",
+   "OBJECTID_1": 799238,
+   "OWNERA": "TESTOWNER 74EF2D"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021115000",
+   "OBJECTID_1": 799250,
+   "OWNERA": "TESTOWNER B85E58"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021115001",
+   "OBJECTID_1": 799251,
+   "OWNERA": "TESTOWNER 9BE64B"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010050085000",
+   "OBJECTID_1": 799324,
+   "OWNERA": "TESTOWNER 7EC178"
+  },
+  {
+   "DELQ": 1,
+   "Name": "010021107000",
+   "OBJECTID_1": 799344,
+   "OWNERA": "TESTOWNER DBD10C"
+  }
+ ],
+ "where": "(DELQ = 1 AND OWNERA IS NOT NULL)"
+}

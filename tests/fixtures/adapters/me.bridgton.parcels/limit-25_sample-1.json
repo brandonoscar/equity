@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "MapLot": "021-001-C",
+   "Owner": "TESTOWNER C8D92C",
+   "StreetName": "TESTOWNER 6ED78C",
+   "StreetNum": "TESTOWNER 773D67"
+  },
+  {
+   "FID": 2,
+   "MapLot": "057-004-053",
+   "Owner": "TESTOWNER E2B83D LLC",
+   "StreetName": "TESTOWNER 4E3C83",
+   "StreetNum": "TESTOWNER 339582"
+  },
+  {
+   "FID": 3,
+   "MapLot": "057-001-055",
+   "Owner": "TESTOWNER 97486D",
+   "StreetName": "TESTOWNER 6CF264",
+   "StreetNum": "TESTOWNER 10EE0C"
+  },
+  {
+   "FID": 4,
+   "MapLot": "006-006-A",
+   "Owner": "TESTOWNER F90317",
+   "StreetName": "TESTOWNER B6662D",
+   "StreetNum": "TESTOWNER 283F9B"
+  },
+  {
+   "FID": 5,
+   "MapLot": "014-002-A",
+   "Owner": "TESTOWNER 4002E0",
+   "StreetName": "TESTOWNER 9AF7C4",
+   "StreetNum": "TESTOWNER 57EA17"
+  },
+  {
+   "FID": 6,
+   "MapLot": "006-007",
+   "Owner": "TESTOWNER 2EDBB8",
+   "StreetName": "TESTOWNER 98B541",
+   "StreetNum": "TESTOWNER C0B062"
+  },
+  {
+   "FID": 7,
+   "MapLot": "012-029-A",
+   "Owner": "TESTOWNER 7D7CFA",
+   "StreetName": "TESTOWNER 9DE603",
+   "StreetNum": "TESTOWNER 571772"
+  },
+  {
+   "FID": 8,
+   "MapLot": "033-015",
+   "Owner": "TESTOWNER E0EA2B",
+   "StreetName": "TESTOWNER E81339",
+   "StreetNum": "TESTOWNER 5B56A5"
+  },
+  {
+   "FID": 9,
+   "MapLot": "043-007-D",
+   "Owner": "TESTOWNER B35AD5",
+   "StreetName": "TESTOWNER 46722B",
+   "StreetNum": "TESTOWNER 1BEF57"
+  },
+  {
+   "FID": 10,
+   "MapLot": "056-039",
+   "Owner": "TESTOWNER BCEBBD",
+   "StreetName": "TESTOWNER 96EA5F",
+   "StreetNum": "TESTOWNER 283F9B"
+  },
+  {
+   "FID": 11,
+   "MapLot": "003-040-C",
+   "Owner": "TESTOWNER AA0C6D",
+   "StreetName": "TESTOWNER 5F373A",
+   "StreetNum": "TESTOWNER 283F9B"
+  },
+  {
+   "FID": 12,
+   "MapLot": "005-021",
+   "Owner": "TESTOWNER 5D36B2",
+   "StreetName": "TESTOWNER 45BDDF",
+   "StreetNum": "TESTOWNER F065EB"
+  },
+  {
+   "FID": 13,
+   "MapLot": "010-031",
+   "Owner": "TESTOWNER B2767C",
+   "StreetName": "TESTOWNER 0D32A0",
+   "StreetNum": "TESTOWNER 8E0DE3"
+  },
+  {
+   "FID": 14,
+   "MapLot": "027-029",
+   "Owner": "TESTOWNER 6B95C5",
+   "StreetName": "TESTOWNER B6662D",
+   "StreetNum": "TESTOWNER 4CD28F"
+  },
+  {
+   "FID": 15,
+   "MapLot": "057-004-015",
+   "Owner": "TESTOWNER EB90A7",
+   "StreetName": "TESTOWNER D49D48",
+   "StreetNum": "TESTOWNER DB9CC5"
+  },
+  {
+   "FID": 16,
+   "MapLot": "017-013",
+   "Owner": "TESTOWNER 69B5CC",
+   "StreetName": "TESTOWNER 720CCD",
+   "StreetNum": "TESTOWNER 283F9B"
+  },
+  {
+   "FID": 17,
+   "MapLot": "057-001-019",
+   "Owner": "TESTOWNER 98F002",
+   "StreetName": "TESTOWNER A0C755",
+   "StreetNum": "TESTOWNER C3B3D5"
+  },
+  {
+   "FID": 18,
+   "MapLot": "006-025",
+   "Owner": "TESTOWNER 805FBC",
+   "StreetName": "TESTOWNER B6662D",
+   "StreetNum": "TESTOWNER 88C077"
+  },
+  {
+   "FID": 19,
+   "MapLot": "010-046",
+   "Owner": "TESTOWNER 84CDFD",
+   "StreetName": "TESTOWNER 0D32A0",
+   "StreetNum": "TESTOWNER 186D2C"
+  },
+  {
+   "FID": 20,
+   "MapLot": "060-002",
+   "Owner": "TESTOWNER 928A8F",
+   "StreetName": "TESTOWNER BEEA13",
+   "StreetNum": "TESTOWNER 9933F4"
+  },
+  {
+   "FID": 21,
+   "MapLot": "057-002-018",
+   "Owner": "TESTOWNER 952606",
+   "StreetName": "TESTOWNER D49D48",
+   "StreetNum": "TESTOWNER 83404F"
+  },
+  {
+   "FID": 22,
+   "MapLot": "018-031-075",
+   "Owner": "TESTOWNER B963AD",
+   "StreetName": "TESTOWNER 759575",
+   "StreetNum": "TESTOWNER 283304"
+  },
+  {
+   "FID": 23,
+   "MapLot": "039-020",
+   "Owner": "TESTOWNER 776284",
+   "StreetName": "TESTOWNER 37802B",
+   "StreetNum": "TESTOWNER FC6A0A"
+  },
+  {
+   "FID": 24,
+   "MapLot": "013-007-A",
+   "Owner": "TESTOWNER 5BDDBF",
+   "StreetName": "TESTOWNER 2525AA",
+   "StreetNum": "TESTOWNER 6949E4"
+  },
+  {
+   "FID": 25,
+   "MapLot": "051-006",
+   "Owner": "TESTOWNER DDFDD0",
+   "StreetName": "TESTOWNER F94DDA",
+   "StreetNum": "TESTOWNER D3858F"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/u6ji7FwySp1Vr9ra/arcgis/rest/services/Parcels_2026_External/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.6951725,
+    44.1273558
+   ]
+  },
+  {
+   "centroid": [
+    -70.8166265,
+    44.0711078
+   ]
+  },
+  {
+   "centroid": [
+    -70.816147,
+    44.0776213
+   ]
+  },
+  {
+   "centroid": [
+    -70.6848161,
+    44.0193541
+   ]
+  },
+  {
+   "centroid": [
+    -70.6989754,
+    44.0693641
+   ]
+  },
+  {
+   "centroid": [
+    -70.6743077,
+    44.0222419
+   ]
+  },
+  {
+   "centroid": [
+    -70.8281537,
+    44.0735376
+   ]
+  },
+  {
+   "centroid": [
+    -70.6538152,
+    44.0209322
+   ]
+  },
+  {
+   "centroid": [
+    -70.7152491,
+    44.0617217
+   ]
+  },
+  {
+   "centroid": [
+    -70.8155902,
+    44.0617667
+   ]
+  },
+  {
+   "centroid": [
+    -70.7029712,
+    43.990929
+   ]
+  },
+  {
+   "centroid": [
+    -70.709536,
+    44.0233098
+   ]
+  },
+  {
+   "centroid": [
+    -70.6825543,
+    44.0436058
+   ]
+  },
+  {
+   "centroid": [
+    -70.7015816,
+    44.0478884
+   ]
+  },
+  {
+   "centroid": [
+    -70.8189288,
+    44.0725737
+   ]
+  },
+  {
+   "centroid": [
+    -70.7683658,
+    44.0989047
+   ]
+  },
+  {
+   "centroid": [
+    -70.8177625,
+    44.0767191
+   ]
+  },
+  {
+   "centroid": [
+    -70.6811094,
+    44.0131529
+   ]
+  },
+  {
+   "centroid": [
+    -70.6729185,
+    44.0379227
+   ]
+  },
+  {
+   "centroid": [
+    -70.8069556,
+    44.0716446
+   ]
+  },
+  {
+   "centroid": [
+    -70.8211742,
+    44.0737052
+   ]
+  },
+  {
+   "centroid": [
+    -70.7562195,
+    44.1011032
+   ]
+  },
+  {
+   "centroid": [
+    -70.7018214,
+    44.1023321
+   ]
+  },
+  {
+   "centroid": [
+    -70.7860796,
+    44.068577
+   ]
+  },
+  {
+   "centroid": [
+    -70.74165,
+    44.0350844
+   ]
+  }
+ ],
+ "where": "(MapLot IS NOT NULL AND Owner > ' ') AND (1=1)"
+}

@@ -80,6 +80,12 @@ TRANSIENT_400_PREFIX = "Cannot perform query"
 TRANSIENT_400_DETAIL = "Unable to perform query"
 
 
+# A hosted layer over its per-minute query quota answers 200 with this code and "Retry after
+# 60 sec." (Linn County IA, 2026-12-23), so the wait is that minute, not the short backoff.
+QUOTA_ERROR_CODE = 429
+QUOTA_WAIT_S = 65.0
+
+
 def _is_transient(body: bytes) -> bool:
     """An empty or cut-off body, a 5xx error object, or ArcGIS Online's generic busy-400."""
     try:
@@ -89,7 +95,7 @@ def _is_transient(body: bytes) -> bool:
     err = data.get("error") if isinstance(data, dict) else None
     if not isinstance(err, dict):
         return False
-    if err.get("code") in TRANSIENT_ERROR_CODES:
+    if err.get("code") in TRANSIENT_ERROR_CODES or err.get("code") == QUOTA_ERROR_CODE:
         return True
     if err.get("code") != 400:
         return False
@@ -97,6 +103,18 @@ def _is_transient(body: bytes) -> bool:
     return str(err.get("message", "")).startswith(TRANSIENT_400_PREFIX) or (
         not err.get("message") and details.startswith(TRANSIENT_400_DETAIL)
     )
+
+
+def _retry_wait(client: PoliteClient, body: bytes, attempt: int) -> float:
+    """Seconds to wait before asking again: the quota's minute, else the client's backoff."""
+    backoff = float(client.backoff_s * 2**attempt)
+    try:
+        data = json.loads(body)
+    except ValueError:
+        return backoff
+    err = data.get("error") if isinstance(data, dict) else None
+    over = isinstance(err, dict) and err.get("code") == QUOTA_ERROR_CODE
+    return max(backoff, QUOTA_WAIT_S) if over else backoff
 
 
 def get_json(client: PoliteClient, url: str, params: Mapping[str, str]) -> Any:
@@ -107,7 +125,7 @@ def get_json(client: PoliteClient, url: str, params: Mapping[str, str]) -> Any:
         resp = client.get(url, params)
         if not _is_transient(resp.content) or attempt >= client.retries:
             return json.loads(resp.content)
-        client.sleep(client.backoff_s * 2**attempt)
+        client.sleep(_retry_wait(client, resp.content, attempt))
         attempt += 1
 
 
@@ -119,7 +137,7 @@ def get_page(client: PoliteClient, query: ArcGISQuery, offset: int) -> Response:
         resp = client.get(query.layer_url + "/query", query.params(offset))
         if resp.status != 200 or not _is_transient(resp.content) or attempt >= client.retries:
             return resp
-        client.sleep(client.backoff_s * (2**attempt))
+        client.sleep(_retry_wait(client, resp.content, attempt))
         attempt += 1
 
 

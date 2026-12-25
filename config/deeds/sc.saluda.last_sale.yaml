@@ -1,0 +1,29 @@
+source_id: sc.saluda.last_sale
+state: SC
+county_fips: "45081"
+# Saluda County SC parcel layer (the layer sc.saluda.parcels reads;
+# 15,628 rows, 12,333 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price, deed book and page and the previous owner.
+# Buyers are not published as such. One DEED instrument per parcel and date, linked to
+# 45081-<SDE.DBO.Parcels.TaxMapNumber>: the sc.saluda.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://saludacountysc.net/arcgis/rest/services/ParcelViewers/PublicWebsite_Pro/MapServer/4
+where: "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD > 19000102"
+order_by: [SDE.DBO.Parcels.OBJECTID]
+select: [SDE.DBO.Parcels.OBJECTID, SDE.DBO.Parcels.TaxMapNumber, SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD, SDE.DBO.AssessorData.Consideration__, SDE.DBO.AssessorData.Deed_Book, SDE.DBO.AssessorData.Deed_Page, SDE.DBO.AssessorData.Prev_Owner]
+date_field: SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD
+single_partition: true
+date_format: {SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD: ymd}
+uid: [SDE.DBO.Parcels.TaxMapNumber, SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD]
+doc_type: DEED
+doc_type_raw: Saluda County SC assessor last sale
+consideration: SDE.DBO.AssessorData.Consideration__
+parties:
+  - {role: grantor, name: SDE.DBO.AssessorData.Prev_Owner}
+parcel: {kind: pin, field: SDE.DBO.Parcels.TaxMapNumber, county_fips: "45081"}   # = sc.saluda.parcels parcel_id
+terms:
+  url: https://saludacountysc.net/arcgis/rest/services/ParcelViewers/PublicWebsite_Pro/MapServer
+  summary: 'The sc.saluda.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). saludacountysc.net/robots.txt answers 404 (no rules). Seller names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

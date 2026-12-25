@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "MailAddr": "TESTOWNER FE9CA1",
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER E2A7AD",
+   "PID": "0110100000001000",
+   "PropAddr": "TESTOWNER D15A36",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 8310
+  },
+  {
+   "MailAddr": "TESTOWNER 7AACBC",
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER 1C6316",
+   "PID": "0110100000002010",
+   "PropAddr": "TESTOWNER CB551F",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 102640
+  },
+  {
+   "MailAddr": "TESTOWNER 7DB589",
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER D41B79",
+   "PID": "0110200000003000",
+   "PropAddr": "TESTOWNER DC7669",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 690
+  },
+  {
+   "MailAddr": "TESTOWNER 3A0D0C",
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 07FD47",
+   "PID": "0110100000005000",
+   "PropAddr": "TESTOWNER 3896DA",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 156330
+  },
+  {
+   "MailAddr": "TESTOWNER 337DC2",
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER 6B6390",
+   "PID": "0110200000002000",
+   "PropAddr": "TESTOWNER DC7669",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 750
+  },
+  {
+   "MailAddr": "TESTOWNER 66A2E8",
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 7926D3",
+   "PID": "0110100000004000",
+   "PropAddr": "TESTOWNER 31312D",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 239040
+  },
+  {
+   "MailAddr": "TESTOWNER 4A331D",
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER DA0E85",
+   "PID": "0110200000001000",
+   "PropAddr": "TESTOWNER D4DBEE",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 214960
+  },
+  {
+   "MailAddr": "TESTOWNER 0798CA",
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 8FF812",
+   "PID": "0110200000001010",
+   "PropAddr": "TESTOWNER B7F094",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 334450
+  },
+  {
+   "MailAddr": "TESTOWNER 9D9397",
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER BEE427",
+   "PID": "0110200000004000",
+   "PropAddr": "TESTOWNER DC7669",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 5000
+  },
+  {
+   "MailAddr": "TESTOWNER 42F18C",
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER 632A20",
+   "PID": "0110200000005000",
+   "PropAddr": "TESTOWNER 36C621",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 165940
+  },
+  {
+   "MailAddr": "TESTOWNER 84DCE5",
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER 4E68EB",
+   "PID": "0110200000006000",
+   "PropAddr": "TESTOWNER 0EB140",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 4000
+  },
+  {
+   "MailAddr": "TESTOWNER FA3C88",
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER B4D846",
+   "PID": "0110200000010000",
+   "PropAddr": "TESTOWNER 3A22E3",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 3420
+  },
+  {
+   "MailAddr": "TESTOWNER FA3C88",
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER B4D846",
+   "PID": "0110100000009000",
+   "PropAddr": "TESTOWNER 98326A",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 35630
+  },
+  {
+   "MailAddr": "TESTOWNER FE9CA1",
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER E2A7AD",
+   "PID": "0110100000008000",
+   "PropAddr": "TESTOWNER 3A22E3",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 6590
+  },
+  {
+   "MailAddr": "TESTOWNER D8E572",
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER 54F836",
+   "PID": "0110100000006000",
+   "PropAddr": "TESTOWNER 22CED6",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 58140
+  },
+  {
+   "MailAddr": "TESTOWNER 4C883E",
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 1D4AFF",
+   "PID": "0110200000007000",
+   "PropAddr": "TESTOWNER 3A22E3",
+   "PropType": "A",
+   "TaxYear": 2025,
+   "TotalValue": 3250
+  },
+  {
+   "MailAddr": "TESTOWNER EE18E9",
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER 08BC39",
+   "PID": "0110200000009000",
+   "PropAddr": "TESTOWNER 972C30",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 147180
+  },
+  {
+   "MailAddr": "TESTOWNER 4C883E",
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 1D4AFF",
+   "PID": "0110200000008000",
+   "PropAddr": "TESTOWNER D4936B",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 248490
+  },
+  {
+   "MailAddr": "TESTOWNER DAEDDE",
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER 0DBAF6",
+   "PID": "0110100000007000",
+   "PropAddr": "TESTOWNER 7543C1",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 347200
+  },
+  {
+   "MailAddr": "TESTOWNER B0957D",
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER 7E5E64",
+   "PID": "0111100000008000",
+   "PropAddr": "TESTOWNER EAC41D",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 467830
+  },
+  {
+   "MailAddr": "TESTOWNER 1909E6",
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER 2E03CB",
+   "PID": "0111100000007000",
+   "PropAddr": "TESTOWNER C0A4BB",
+   "PropType": "P",
+   "TaxYear": 2025,
+   "TotalValue": 92990
+  },
+  {
+   "MailAddr": "TESTOWNER 4F015F",
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER 01DAD1",
+   "PID": "0111100000006000",
+   "PropAddr": "TESTOWNER 1BD880",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 337020
+  },
+  {
+   "MailAddr": "TESTOWNER B7A84E",
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 81331B",
+   "PID": "0111100000005000",
+   "PropAddr": "TESTOWNER 45EEBE",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 284260
+  },
+  {
+   "MailAddr": "TESTOWNER DD4E5D",
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER B0CE24",
+   "PID": "0111100000005010",
+   "PropAddr": "TESTOWNER A63F40",
+   "PropType": "R",
+   "TaxYear": 2025,
+   "TotalValue": 214290
+  },
+  {
+   "MailAddr": "TESTOWNER A6FD39",
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER 07A7B4",
+   "PID": "0111100000004000",
+   "PropAddr": "TESTOWNER 66FCED",
+   "PropType": "F",
+   "TaxYear": 2025,
+   "TotalValue": 139380
+  }
+ ],
+ "layer": "https://services6.arcgis.com/oXYiywfeFWIPu8JL/arcgis/rest/services/Sumner_County_Assessor_Data_(Public)/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -97.1565208,
+    37.4727932
+   ]
+  },
+  {
+   "centroid": [
+    -97.1632284,
+    37.4724548
+   ]
+  },
+  {
+   "centroid": [
+    -97.1875633,
+    37.475164
+   ]
+  },
+  {
+   "centroid": [
+    -97.1711597,
+    37.4740004
+   ]
+  },
+  {
+   "centroid": [
+    -97.1831603,
+    37.4751724
+   ]
+  },
+  {
+   "centroid": [
+    -97.1689133,
+    37.4726641
+   ]
+  },
+  {
+   "centroid": [
+    -97.1725403,
+    37.4749206
+   ]
+  },
+  {
+   "centroid": [
+    -97.1760337,
+    37.4727941
+   ]
+  },
+  {
+   "centroid": [
+    -97.1835286,
+    37.472738
+   ]
+  },
+  {
+   "centroid": [
+    -97.1858587,
+    37.4707405
+   ]
+  },
+  {
+   "centroid": [
+    -97.1825674,
+    37.4690306
+   ]
+  },
+  {
+   "centroid": [
+    -97.174837,
+    37.4686096
+   ]
+  },
+  {
+   "centroid": [
+    -97.1547882,
+    37.4649499
+   ]
+  },
+  {
+   "centroid": [
+    -97.159303,
+    37.4671592
+   ]
+  },
+  {
+   "centroid": [
+    -97.166046,
+    37.4669782
+   ]
+  },
+  {
+   "centroid": [
+    -97.1829065,
+    37.4656467
+   ]
+  },
+  {
+   "centroid": [
+    -97.1747458,
+    37.4653021
+   ]
+  },
+  {
+   "centroid": [
+    -97.1793162,
+    37.4647386
+   ]
+  },
+  {
+   "centroid": [
+    -97.1600047,
+    37.4641164
+   ]
+  },
+  {
+   "centroid": [
+    -97.1855892,
+    37.4626062
+   ]
+  },
+  {
+   "centroid": [
+    -97.1842889,
+    37.4625912
+   ]
+  },
+  {
+   "centroid": [
+    -97.183355,
+    37.4625609
+   ]
+  },
+  {
+   "centroid": [
+    -97.1816022,
+    37.4618125
+   ]
+  },
+  {
+   "centroid": [
+    -97.180905,
+    37.4633954
+   ]
+  },
+  {
+   "centroid": [
+    -97.1797251,
+    37.4617336
+   ]
+  }
+ ],
+ "where": "(PID IS NOT NULL AND PID <> '' AND OwnerName > ' ' AND TaxYear > 0) AND (1=1)"
+}

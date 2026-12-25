@@ -1,0 +1,26 @@
+source_id: ga.henry.parcels
+state: GA
+# Henry County (GA) parcels, published by the Henry County Water Authority: owner name, street
+# address and land use code (no mailing address, no values) (98,372 rows on 2026-12-23, data last
+# edited 2026-08).
+layer_url: https://services1.arcgis.com/W8nsWsU3ZKxVPuk7/arcgis/rest/services/HenryCountyParcels/FeatureServer/0
+filter: "PARCEL_ID IS NOT NULL AND PARCEL_ID <> '' AND OWNER_NAME > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "151"}
+fields:
+  parcel_id: PARCEL_ID    # '006-01021000'
+  owner1: OWNER_NAME
+  situs_line1: STREET_ADDRESS   # '220 LOVEJOY RD'; '0' where there is none
+  situs_state: {const: GA}
+  year_built: BldgActualYearBuilt
+  land_use_code: LAND_USE_CODE
+value_basis: "No value fields and no mailing address in this layer. About 4,000 parcels have STREET_ADDRESS '0' (no address assigned), kept as published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=892f7876a1254749a852291fbdf58b0c
+  summary: "Henry County Water Authority (GA) GIS ArcGIS Online organization (owner HCWA_GIS), item 'HenryCountyParcels' ('Henry County Parcels'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

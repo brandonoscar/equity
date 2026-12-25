@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 2980,
+   "FinalTotal": 2980,
+   "OBJECTID_1": 1,
+   "OWNER1": "TESTOWNER C9924A",
+   "PID": "2451502010001000",
+   "PartyAddress": "4578 TEST ST",
+   "PropertyAddress": "213 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 1600,
+   "FinalTotal": 1600,
+   "OBJECTID_1": 2,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451503001001000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "4222 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 2200,
+   "FinalLand": 7070,
+   "FinalTotal": 9270,
+   "OBJECTID_1": 3,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451601002003000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "213 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 3100,
+   "FinalTotal": 3100,
+   "OBJECTID_1": 4,
+   "OWNER1": "TESTOWNER F97CC0",
+   "PID": "2451601002009000",
+   "PartyAddress": "8021 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 5350,
+   "FinalTotal": 5350,
+   "OBJECTID_1": 5,
+   "OWNER1": "TESTOWNER 446F7A",
+   "PID": "2351500000002000",
+   "PartyAddress": "3055 TEST ST",
+   "PropertyAddress": "5529 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 10,
+   "FinalTotal": 10,
+   "OBJECTID_1": 6,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451601002010000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 1370,
+   "FinalTotal": 1370,
+   "OBJECTID_1": 7,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451601002011000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 10,
+   "FinalTotal": 10,
+   "OBJECTID_1": 8,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451601002012000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 3140,
+   "FinalLand": 4990,
+   "FinalTotal": 8130,
+   "OBJECTID_1": 9,
+   "OWNER1": "TESTOWNER 729BE7",
+   "PID": "2451601005003000",
+   "PartyAddress": "8021 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 2990,
+   "FinalTotal": 2990,
+   "OBJECTID_1": 10,
+   "OWNER1": "TESTOWNER F97CC0",
+   "PID": "2451601005004000",
+   "PartyAddress": "8021 TEST ST",
+   "PropertyAddress": "4256 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 16980,
+   "FinalLand": 8000,
+   "FinalTotal": 24980,
+   "OBJECTID_1": 11,
+   "OWNER1": "TESTOWNER 522A45",
+   "PID": "2451502008002000",
+   "PartyAddress": "2441 TEST ST",
+   "PropertyAddress": "8473 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 1810,
+   "FinalTotal": 1810,
+   "OBJECTID_1": 12,
+   "OWNER1": "TESTOWNER C9924A",
+   "PID": "2451502009002000",
+   "PartyAddress": "4578 TEST ST",
+   "PropertyAddress": "2911 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 6210,
+   "FinalLand": 6440,
+   "FinalTotal": 12650,
+   "OBJECTID_1": 13,
+   "OWNER1": "TESTOWNER 4A4FFC",
+   "PID": "2451601005002000",
+   "PartyAddress": "8021 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 3330,
+   "FinalTotal": 3330,
+   "OBJECTID_1": 14,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451601005001000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "2916 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 910,
+   "FinalLand": 8000,
+   "FinalTotal": 8910,
+   "OBJECTID_1": 15,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451502008001000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "6151 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 3790,
+   "FinalTotal": 3790,
+   "OBJECTID_1": 16,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451502009001000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "2916 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 3420,
+   "FinalTotal": 3420,
+   "OBJECTID_1": 17,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451601002013000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 4140,
+   "FinalTotal": 4140,
+   "OBJECTID_1": 18,
+   "OWNER1": "TESTOWNER 34C663 LLC",
+   "PID": "2541800000004000",
+   "PartyAddress": "6335 TEST ST",
+   "PropertyAddress": "3523 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 11780,
+   "FinalTotal": 11780,
+   "OBJECTID_1": 19,
+   "OWNER1": "TESTOWNER A0E1EA INC",
+   "PID": "2541800000003000",
+   "PartyAddress": "8350 TEST ST",
+   "PropertyAddress": "5967 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 1640,
+   "FinalTotal": 1640,
+   "OBJECTID_1": 20,
+   "OWNER1": "TESTOWNER F6A0F3",
+   "PID": "2451502005004000",
+   "PartyAddress": "5032 TEST ST",
+   "PropertyAddress": "2911 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 170,
+   "FinalTotal": 170,
+   "OBJECTID_1": 21,
+   "OWNER1": "TESTOWNER 79AAD5",
+   "PID": "2451502005005000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "2911 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 2620,
+   "FinalTotal": 2620,
+   "OBJECTID_1": 22,
+   "OWNER1": "TESTOWNER 6F6BD7",
+   "PID": "2451601004003000",
+   "PartyAddress": "7628 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 0,
+   "FinalLand": 1180,
+   "FinalTotal": 1180,
+   "OBJECTID_1": 23,
+   "OWNER1": "TESTOWNER CEE80D",
+   "PID": "2451600000003000",
+   "PartyAddress": "838 TEST ST",
+   "PropertyAddress": "6191 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 1980,
+   "FinalLand": 4530,
+   "FinalTotal": 6510,
+   "OBJECTID_1": 24,
+   "OWNER1": "TESTOWNER F9912F",
+   "PID": "2451601002014000",
+   "PartyAddress": "8021 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  },
+  {
+   "FinalBuilding": 6900,
+   "FinalLand": 5210,
+   "FinalTotal": 12110,
+   "OBJECTID_1": 25,
+   "OWNER1": "TESTOWNER 479872",
+   "PID": "2451601002015010",
+   "PartyAddress": "9008 TEST ST",
+   "PropertyAddress": "8519 TEST ST",
+   "TaxYr1": 2024
+  }
+ ],
+ "layer": "https://services6.arcgis.com/GKq4RnDdbsaLi3mo/arcgis/rest/services/Harper_Owner_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -98.1806735,
+    37.0005784
+   ]
+  },
+  {
+   "centroid": [
+    -98.179497,
+    36.999353
+   ]
+  },
+  {
+   "centroid": [
+    -98.186212,
+    37.0008843
+   ]
+  },
+  {
+   "centroid": [
+    -98.1843801,
+    37.0009879
+   ]
+  },
+  {
+   "centroid": [
+    -98.0694655,
+    37.0003468
+   ]
+  },
+  {
+   "centroid": [
+    -98.1843799,
+    37.0012968
+   ]
+  },
+  {
+   "centroid": [
+    -98.1843797,
+    37.0015028
+   ]
+  },
+  {
+   "centroid": [
+    -98.1843797,
+    37.0016401
+   ]
+  },
+  {
+   "centroid": [
+    -98.1835588,
+    37.0015031
+   ]
+  },
+  {
+   "centroid": [
+    -98.183046,
+    37.0015032
+   ]
+  },
+  {
+   "centroid": [
+    -98.1819801,
+    37.0015119
+   ]
+  },
+  {
+   "centroid": [
+    -98.1810168,
+    37.0015223
+   ]
+  },
+  {
+   "centroid": [
+    -98.1835585,
+    37.001915
+   ]
+  },
+  {
+   "centroid": [
+    -98.1830458,
+    37.0019152
+   ]
+  },
+  {
+   "centroid": [
+    -98.1819801,
+    37.0019239
+   ]
+  },
+  {
+   "centroid": [
+    -98.1806062,
+    37.0017739
+   ]
+  },
+  {
+   "centroid": [
+    -98.1843795,
+    37.0019697
+   ]
+  },
+  {
+   "centroid": [
+    -98.3331252,
+    36.9988502
+   ]
+  },
+  {
+   "centroid": [
+    -98.3425534,
+    37.0003819
+   ]
+  },
+  {
+   "centroid": [
+    -98.179305,
+    37.0018016
+   ]
+  },
+  {
+   "centroid": [
+    -98.1780039,
+    37.0018155
+   ]
+  },
+  {
+   "centroid": [
+    -98.1835583,
+    37.002375
+   ]
+  },
+  {
+   "centroid": [
+    -98.1962335,
+    37.000264
+   ]
+  },
+  {
+   "centroid": [
+    -98.1844723,
+    37.0023432
+   ]
+  },
+  {
+   "centroid": [
+    -98.1843545,
+    37.0025108
+   ]
+  }
+ ],
+ "where": "1=1"
+}

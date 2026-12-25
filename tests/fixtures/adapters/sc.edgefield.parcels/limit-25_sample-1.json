@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Address_1": "4515 TEST ST",
+   "Address_2": "NORTH AUGUSTA SC",
+   "Deed_Book": "2152",
+   "Deed_Page": "330",
+   "Name": "TESTOWNER BD0C10",
+   "Name_2": " ",
+   "OBJECTID_1": 1,
+   "PIN": "004-00-00-001-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298410000
+  },
+  {
+   "Address_1": "1116 TEST ST",
+   "Address_2": "Evans GA",
+   "Deed_Book": "1960",
+   "Deed_Page": "209",
+   "Name": "TESTOWNER CD54C7 LLC",
+   "Name_2": " ",
+   "OBJECTID_1": 2,
+   "PIN": "004-00-00-062-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 308090000
+  },
+  {
+   "Address_1": "7167 TEST ST",
+   "Address_2": "Edgefield SC",
+   "Deed_Book": "1460",
+   "Deed_Page": "258",
+   "Name": "TESTOWNER 146B1E",
+   "Name_2": " ",
+   "OBJECTID_1": 3,
+   "PIN": "004-00-00-006-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298240000
+  },
+  {
+   "Address_1": "7167 TEST ST",
+   "Address_2": "Edgefield SC",
+   "Deed_Book": "807",
+   "Deed_Page": "40",
+   "Name": "TESTOWNER 146B1E",
+   "Name_2": " ",
+   "OBJECTID_1": 4,
+   "PIN": "004-00-00-007-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298240000
+  },
+  {
+   "Address_1": "345 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1458",
+   "Deed_Page": "128",
+   "Name": "TESTOWNER 13A121",
+   "Name_2": "TESTOWNER 03CEA8",
+   "OBJECTID_1": 5,
+   "PIN": "004-00-00-008-000",
+   "Street_Nam": "TESTOWNER BC236F",
+   "Street_Num": "TESTOWNER 9EC735",
+   "Year_Built": 1958,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "8951 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "102",
+   "Deed_Page": "148",
+   "Name": "TESTOWNER 24911C",
+   "Name_2": " ",
+   "OBJECTID_1": 6,
+   "PIN": "004-00-00-010-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "6034 TEST ST",
+   "Address_2": "North Augusta SC",
+   "Deed_Book": "1986",
+   "Deed_Page": "270",
+   "Name": "TESTOWNER 3173DF",
+   "Name_2": " ",
+   "OBJECTID_1": 7,
+   "PIN": "004-00-00-011-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298600000
+  },
+  {
+   "Address_1": "4649 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1630",
+   "Deed_Page": "295",
+   "Name": "TESTOWNER 398E19",
+   "Name_2": "TESTOWNER A97CE6",
+   "OBJECTID_1": 8,
+   "PIN": "004-00-00-068-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "3451 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1507",
+   "Deed_Page": "310",
+   "Name": "TESTOWNER 7A805A",
+   "Name_2": " ",
+   "OBJECTID_1": 9,
+   "PIN": "004-00-00-014-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "1837 TEST ST",
+   "Address_2": "Evans GA",
+   "Deed_Book": "1368",
+   "Deed_Page": "272",
+   "Name": "TESTOWNER 59AC17",
+   "Name_2": " ",
+   "OBJECTID_1": 10,
+   "PIN": "004-00-00-015-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 308090000
+  },
+  {
+   "Address_1": "4997 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "757",
+   "Deed_Page": "26",
+   "Name": "TESTOWNER 467A68",
+   "Name_2": " ",
+   "OBJECTID_1": 11,
+   "PIN": "004-00-00-016-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "7990 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1708",
+   "Deed_Page": "236",
+   "Name": "TESTOWNER 1C400E",
+   "Name_2": " ",
+   "OBJECTID_1": 12,
+   "PIN": "004-00-00-017-000",
+   "Street_Nam": "TESTOWNER E36197",
+   "Street_Num": "TESTOWNER E8442F",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "8054 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1901",
+   "Deed_Page": "334",
+   "Name": "TESTOWNER 13A121",
+   "Name_2": " ",
+   "OBJECTID_1": 13,
+   "PIN": "004-00-00-020-000",
+   "Street_Nam": "TESTOWNER E36197",
+   "Street_Num": "TESTOWNER 9EDD05",
+   "Year_Built": 1998,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "951 TEST ST",
+   "Address_2": "Edgefield SC",
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Name": "TESTOWNER 190E23",
+   "Name_2": "TESTOWNER 52A003",
+   "OBJECTID_1": 14,
+   "PIN": "004-00-00-064-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298240000
+  },
+  {
+   "Address_1": "1109 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "757",
+   "Deed_Page": "32",
+   "Name": "TESTOWNER 5B9ED7",
+   "Name_2": " ",
+   "OBJECTID_1": 15,
+   "PIN": "004-00-00-022-000",
+   "Street_Nam": "TESTOWNER E36197",
+   "Street_Num": "TESTOWNER 4603DC",
+   "Year_Built": 1920,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "6277 TEST ST",
+   "Address_2": "MODOC SC",
+   "Deed_Book": "2133",
+   "Deed_Page": "262",
+   "Name": "TESTOWNER 1A4AE8",
+   "Name_2": " ",
+   "OBJECTID_1": 16,
+   "PIN": "004-00-00-023-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "6277 TEST ST",
+   "Address_2": "MODOC SC",
+   "Deed_Book": "2133",
+   "Deed_Page": "262",
+   "Name": "TESTOWNER 1A4AE8",
+   "Name_2": " ",
+   "OBJECTID_1": 17,
+   "PIN": "004-00-00-024-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 2023,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "1881 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1373",
+   "Deed_Page": "2",
+   "Name": "TESTOWNER 198AB2",
+   "Name_2": "TESTOWNER 282BC5",
+   "OBJECTID_1": 18,
+   "PIN": "004-00-00-025-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "1109 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "105",
+   "Deed_Page": "57",
+   "Name": "TESTOWNER 5B9ED7",
+   "Name_2": " ",
+   "OBJECTID_1": 19,
+   "PIN": "004-00-00-026-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "7161 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1935",
+   "Deed_Page": "259",
+   "Name": "TESTOWNER DF6AF2",
+   "Name_2": " ",
+   "OBJECTID_1": 20,
+   "PIN": "004-00-00-027-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "6102 TEST ST",
+   "Address_2": "Appling GA",
+   "Deed_Book": "57",
+   "Deed_Page": "304",
+   "Name": "TESTOWNER DD1D10",
+   "Name_2": "TESTOWNER F32848",
+   "OBJECTID_1": 21,
+   "PIN": "004-00-00-028-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 308020000
+  },
+  {
+   "Address_1": "3451 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "675",
+   "Deed_Page": "0.5",
+   "Name": "TESTOWNER 7A805A",
+   "Name_2": " ",
+   "OBJECTID_1": 22,
+   "PIN": "004-00-00-029-000",
+   "Street_Nam": " ",
+   "Street_Num": " ",
+   "Year_Built": 0,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "4997 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "75",
+   "Deed_Page": "139",
+   "Name": "TESTOWNER 32109F",
+   "Name_2": " ",
+   "OBJECTID_1": 23,
+   "PIN": "004-00-00-030-000",
+   "Street_Nam": "TESTOWNER E36197",
+   "Street_Num": "TESTOWNER 5CD02C",
+   "Year_Built": 1979,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "7367 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "135",
+   "Deed_Page": "149",
+   "Name": "TESTOWNER B0C79B",
+   "Name_2": " ",
+   "OBJECTID_1": 24,
+   "PIN": "004-00-00-031-000",
+   "Street_Nam": "TESTOWNER E36197",
+   "Street_Num": "TESTOWNER 8ADFDD",
+   "Year_Built": 1999,
+   "Zip_Code": 298380000
+  },
+  {
+   "Address_1": "3452 TEST ST",
+   "Address_2": "Modoc SC",
+   "Deed_Book": "1377",
+   "Deed_Page": "278",
+   "Name": "TESTOWNER 7D04BB INC",
+   "Name_2": " ",
+   "OBJECTID_1": 25,
+   "PIN": "004-00-00-033-000",
+   "Street_Nam": "TESTOWNER 113D51",
+   "Street_Num": "TESTOWNER 6A8B27",
+   "Year_Built": 1973,
+   "Zip_Code": 298380000
+  }
+ ],
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Edgefield_McCormick_Greenwood_Web_Map_WFL1/FeatureServer/9",
+ "shapes": [
+  {
+   "centroid": [
+    -82.1807028,
+    33.7301887
+   ]
+  },
+  {
+   "centroid": [
+    -82.1716155,
+    33.7289351
+   ]
+  },
+  {
+   "centroid": [
+    -82.165714,
+    33.7367807
+   ]
+  },
+  {
+   "centroid": [
+    -82.1617891,
+    33.7364264
+   ]
+  },
+  {
+   "centroid": [
+    -82.1666713,
+    33.7322555
+   ]
+  },
+  {
+   "centroid": [
+    -82.1723445,
+    33.7272167
+   ]
+  },
+  {
+   "centroid": [
+    -82.1658664,
+    33.7285851
+   ]
+  },
+  {
+   "centroid": [
+    -82.1647623,
+    33.7250995
+   ]
+  },
+  {
+   "centroid": [
+    -82.1675569,
+    33.7236924
+   ]
+  },
+  {
+   "centroid": [
+    -82.1676238,
+    33.7254445
+   ]
+  },
+  {
+   "centroid": [
+    -82.1696811,
+    33.7247068
+   ]
+  },
+  {
+   "centroid": [
+    -82.1703325,
+    33.726108
+   ]
+  },
+  {
+   "centroid": [
+    -82.1722197,
+    33.7264897
+   ]
+  },
+  {
+   "centroid": [
+    -82.1797424,
+    33.7264846
+   ]
+  },
+  {
+   "centroid": [
+    -82.1721603,
+    33.7249201
+   ]
+  },
+  {
+   "centroid": [
+    -82.1726358,
+    33.7236937
+   ]
+  },
+  {
+   "centroid": [
+    -82.172053,
+    33.7239725
+   ]
+  },
+  {
+   "centroid": [
+    -82.1707449,
+    33.7242422
+   ]
+  },
+  {
+   "centroid": [
+    -82.1700768,
+    33.7237167
+   ]
+  },
+  {
+   "centroid": [
+    -82.1710491,
+    33.7230568
+   ]
+  },
+  {
+   "centroid": [
+    -82.1703594,
+    33.722837
+   ]
+  },
+  {
+   "centroid": [
+    -82.1696242,
+    33.7234024
+   ]
+  },
+  {
+   "centroid": [
+    -82.1691026,
+    33.7233923
+   ]
+  },
+  {
+   "centroid": [
+    -82.1639392,
+    33.7211982
+   ]
+  },
+  {
+   "centroid": [
+    -82.1756437,
+    33.7197076
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '' AND Name > ' ') AND (1=1)"
+}

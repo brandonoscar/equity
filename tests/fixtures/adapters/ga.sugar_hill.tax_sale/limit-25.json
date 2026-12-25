@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "amount_due": "467.92",
+   "crh_csz": "TESTOWNER 09C668",
+   "crh_street": "TESTOWNER C2E161",
+   "deed_book": "12210/80",
+   "defendant": "TESTOWNER A88488 INC",
+   "parcel": "R7253 027",
+   "record_holder": "TESTOWNER 2BC4B0 INC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "1,055.88",
+   "crh_csz": "TESTOWNER 09C668",
+   "crh_street": "TESTOWNER 460B81",
+   "deed_book": "51587/835",
+   "defendant": "TESTOWNER 264FBB LLC",
+   "parcel": "R7253 098",
+   "record_holder": "TESTOWNER 880DC6 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024"
+  },
+  {
+   "amount_due": "1,219.21",
+   "crh_csz": "TESTOWNER 0E9868",
+   "crh_street": "TESTOWNER F56BA2",
+   "deed_book": "62343/560",
+   "defendant": "TESTOWNER 10FC38 LLC",
+   "parcel": "R7253 146",
+   "record_holder": "TESTOWNER BFEC12",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024"
+  },
+  {
+   "amount_due": "1,371.08",
+   "crh_csz": "TESTOWNER 494771",
+   "crh_street": "TESTOWNER 26F3AF",
+   "deed_book": "54957/263",
+   "defendant": "TESTOWNER DFBAFF LLC",
+   "parcel": "R7253 151",
+   "record_holder": "TESTOWNER BACC42 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 201",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 202",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 203",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 204",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 205",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 206",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 207",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 208",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 209",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 210",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 211",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 212",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 213",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 214",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 215",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 216",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 217",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 218",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 219",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "457.86",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 220",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  },
+  {
+   "amount_due": "462.76",
+   "crh_csz": "TESTOWNER FC766C",
+   "crh_street": "TESTOWNER 85BDFD",
+   "deed_book": "52109/805",
+   "defendant": "TESTOWNER 02D92F LLC",
+   "parcel": "R7253 221",
+   "record_holder": "TESTOWNER 51D359 LLC",
+   "sale_date": "2026-09-01",
+   "tax_years": "2025, 2024, 2023, 2022, 2021"
+  }
+ ],
+ "url": "https://cityofsugarhill.com/wp-content/uploads/2026/08/City-of-Sugar-Hill-Sept-1-2026-Legal-Ad.pdf"
+}

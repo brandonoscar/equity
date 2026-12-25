@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "MAD_MAIL_A": "TESTOWNER 71DD1A",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER A67109",
+   "REM_PID": 3721,
+   "REM_PRCL_L": "TESTOWNER 5199B3"
+  },
+  {
+   "FID": 2,
+   "MAD_MAIL_A": "TESTOWNER 681746",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER FBC657",
+   "REM_PID": 3720,
+   "REM_PRCL_L": "TESTOWNER 63C444"
+  },
+  {
+   "FID": 3,
+   "MAD_MAIL_A": "TESTOWNER 6A918C",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER E0EC58",
+   "REM_PID": 3717,
+   "REM_PRCL_L": "TESTOWNER 424A61"
+  },
+  {
+   "FID": 4,
+   "MAD_MAIL_A": "TESTOWNER C63E79",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER B7DE56",
+   "REM_PID": 3718,
+   "REM_PRCL_L": "TESTOWNER 5F2D99"
+  },
+  {
+   "FID": 5,
+   "MAD_MAIL_A": "TESTOWNER A4372B",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER C5EA91",
+   "REM_PID": 3671,
+   "REM_PRCL_L": "TESTOWNER 6C4555"
+  },
+  {
+   "FID": 6,
+   "MAD_MAIL_A": "TESTOWNER 88E3C0",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 62EFCF",
+   "REM_PID": 3811,
+   "REM_PRCL_L": "TESTOWNER 0C64AC"
+  },
+  {
+   "FID": 7,
+   "MAD_MAIL_A": "TESTOWNER C008AB",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 87BC05",
+   "REM_PID": 4134,
+   "REM_PRCL_L": "TESTOWNER 034604"
+  },
+  {
+   "FID": 8,
+   "MAD_MAIL_A": "TESTOWNER 023D05",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 089A48",
+   "REM_PID": 4135,
+   "REM_PRCL_L": "TESTOWNER 79F8A4"
+  },
+  {
+   "FID": 9,
+   "MAD_MAIL_A": "TESTOWNER 0FDD85",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 3DA83E",
+   "REM_PID": 4136,
+   "REM_PRCL_L": "TESTOWNER A1B719"
+  },
+  {
+   "FID": 10,
+   "MAD_MAIL_A": "TESTOWNER 9396FC",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 920AC6",
+   "REM_PID": 4137,
+   "REM_PRCL_L": "TESTOWNER B9666D"
+  },
+  {
+   "FID": 11,
+   "MAD_MAIL_A": "TESTOWNER FB3514",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER FDD278",
+   "REM_PID": 4979,
+   "REM_PRCL_L": "TESTOWNER ACBE00"
+  },
+  {
+   "FID": 12,
+   "MAD_MAIL_A": "TESTOWNER 9361B6",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 3E6433",
+   "REM_PID": 4976,
+   "REM_PRCL_L": "TESTOWNER 7775EB"
+  },
+  {
+   "FID": 13,
+   "MAD_MAIL_A": "TESTOWNER 82C720",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 60C9FC",
+   "REM_PID": 4989,
+   "REM_PRCL_L": "TESTOWNER 095736"
+  },
+  {
+   "FID": 14,
+   "MAD_MAIL_A": "TESTOWNER 006494",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER D8C1B5",
+   "REM_PID": 4991,
+   "REM_PRCL_L": "TESTOWNER 473F00"
+  },
+  {
+   "FID": 15,
+   "MAD_MAIL_A": "TESTOWNER 9A98F2",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 584BF2",
+   "REM_PID": 4990,
+   "REM_PRCL_L": "TESTOWNER C76C90"
+  },
+  {
+   "FID": 16,
+   "MAD_MAIL_A": "TESTOWNER 0B3241",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER C4E90D",
+   "REM_PID": 5281,
+   "REM_PRCL_L": "TESTOWNER 624C19"
+  },
+  {
+   "FID": 17,
+   "MAD_MAIL_A": "TESTOWNER 96C94D",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110-0163",
+   "OWN_NAME1": "TESTOWNER 608D69",
+   "REM_PID": 511,
+   "REM_PRCL_L": "TESTOWNER B15212"
+  },
+  {
+   "FID": 19,
+   "MAD_MAIL_A": "TESTOWNER FDAA64",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER F73DF1",
+   "REM_PID": 6049,
+   "REM_PRCL_L": "TESTOWNER 9632CF"
+  },
+  {
+   "FID": 20,
+   "MAD_MAIL_A": "TESTOWNER F26FFF",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 701602",
+   "REM_PID": 6048,
+   "REM_PRCL_L": "TESTOWNER 0ED9F8"
+  },
+  {
+   "FID": 21,
+   "MAD_MAIL_A": "TESTOWNER D5B5B2",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 5B512A",
+   "REM_PID": 6050,
+   "REM_PRCL_L": "TESTOWNER 4905C6"
+  },
+  {
+   "FID": 22,
+   "MAD_MAIL_A": "TESTOWNER FDD079",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER BB79B7",
+   "REM_PID": 6047,
+   "REM_PRCL_L": "TESTOWNER 669A1B"
+  },
+  {
+   "FID": 23,
+   "MAD_MAIL_A": "TESTOWNER ABBAA5",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 4FFBDF",
+   "REM_PID": 6045,
+   "REM_PRCL_L": "TESTOWNER F95448"
+  },
+  {
+   "FID": 24,
+   "MAD_MAIL_A": "TESTOWNER C80C6C",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 8440E4",
+   "REM_PID": 6057,
+   "REM_PRCL_L": "TESTOWNER 2146E8"
+  },
+  {
+   "FID": 25,
+   "MAD_MAIL_A": "TESTOWNER 7FFEDB",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 0E601D",
+   "REM_PID": 6046,
+   "REM_PRCL_L": "TESTOWNER 6C885E"
+  },
+  {
+   "FID": 26,
+   "MAD_MAIL_A": "TESTOWNER 7DA5B5",
+   "MAD_MAIL_C": "BEDFORD",
+   "MAD_MAIL_S": "NH",
+   "MAD_MAIL_Z": "03110",
+   "OWN_NAME1": "TESTOWNER 43B727 LLC",
+   "REM_PID": 4640,
+   "REM_PRCL_L": "TESTOWNER B6774D"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/14BiTE6uy1ugBpOk/arcgis/rest/services/Parcels_COPY_shp/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.4768647,
+    42.9364678
+   ]
+  },
+  {
+   "centroid": [
+    -71.4762116,
+    42.9364575
+   ]
+  },
+  {
+   "centroid": [
+    -71.4751203,
+    42.9364444
+   ]
+  },
+  {
+   "centroid": [
+    -71.4746733,
+    42.9358269
+   ]
+  },
+  {
+   "centroid": [
+    -71.4731586,
+    42.9344142
+   ]
+  },
+  {
+   "centroid": [
+    -71.4714316,
+    42.9332235
+   ]
+  },
+  {
+   "centroid": [
+    -71.5167131,
+    42.9294362
+   ]
+  },
+  {
+   "centroid": [
+    -71.51696,
+    42.9289913
+   ]
+  },
+  {
+   "centroid": [
+    -71.5173948,
+    42.9285833
+   ]
+  },
+  {
+   "centroid": [
+    -71.517426,
+    42.9279867
+   ]
+  },
+  {
+   "centroid": [
+    -71.5165144,
+    42.9230119
+   ]
+  },
+  {
+   "centroid": [
+    -71.5185982,
+    42.9197703
+   ]
+  },
+  {
+   "centroid": [
+    -71.5178596,
+    42.920179
+   ]
+  },
+  {
+   "centroid": [
+    -71.5177321,
+    42.9188464
+   ]
+  },
+  {
+   "centroid": [
+    -71.5172757,
+    42.9193476
+   ]
+  },
+  {
+   "centroid": [
+    -71.5011602,
+    42.9149732
+   ]
+  },
+  {
+   "centroid": [
+    -71.6139146,
+    42.9676459
+   ]
+  },
+  {
+   "centroid": [
+    -71.5565123,
+    42.9037629
+   ]
+  },
+  {
+   "centroid": [
+    -71.556654,
+    42.9041963
+   ]
+  },
+  {
+   "centroid": [
+    -71.5564107,
+    42.9033113
+   ]
+  },
+  {
+   "centroid": [
+    -71.5569597,
+    42.9046229
+   ]
+  },
+  {
+   "centroid": [
+    -71.5575488,
+    42.9063415
+   ]
+  },
+  {
+   "centroid": [
+    -71.5567279,
+    42.9057928
+   ]
+  },
+  {
+   "centroid": [
+    -71.5574077,
+    42.9052939
+   ]
+  },
+  {
+   "centroid": [
+    -71.5530158,
+    42.9114911
+   ]
+  }
+ ],
+ "where": "(REM_PID IS NOT NULL AND OWN_NAME1 > '0') AND (1=1)"
+}

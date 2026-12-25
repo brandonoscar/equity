@@ -1,0 +1,98 @@
+{
+ "issues": [
+  {
+   "entries": [
+    {
+     "amount": "95000.00",
+     "borrower": "TESTOWNER FCDC8E",
+     "lender": "TESTOWNER 4BE516",
+     "page": 5,
+     "place": "E. Penn",
+     "recorded": "2026-02-18"
+    },
+    {
+     "amount": "623000.00",
+     "borrower": "TESTOWNER 241E2B LLC",
+     "lender": "TESTOWNER C24428 INC",
+     "page": 5,
+     "place": "Kidder",
+     "recorded": "2026-02-18"
+    },
+    {
+     "amount": "141313.00",
+     "borrower": "TESTOWNER 1D52F1",
+     "lender": "TESTOWNER 51263E INC",
+     "page": 5,
+     "place": "Sum. Hill",
+     "recorded": "2026-02-18"
+    },
+    {
+     "amount": "244489.00",
+     "borrower": "TESTOWNER C616AB",
+     "lender": "TESTOWNER 51263E INC",
+     "page": 5,
+     "place": "Penn For.",
+     "recorded": "2026-02-18"
+    },
+    {
+     "amount": "196377.00",
+     "borrower": "TESTOWNER 1679B9",
+     "lender": "TESTOWNER A20D7A NA",
+     "page": 5,
+     "place": "Banks",
+     "recorded": "2026-02-18"
+    },
+    {
+     "amount": "184000.00",
+     "borrower": "TESTOWNER F8FFDC",
+     "lender": "TESTOWNER 51263E INC",
+     "page": 5,
+     "place": "J. Thorpe",
+     "recorded": "2026-02-18"
+    },
+    {
+     "amount": "371500.00",
+     "borrower": "TESTOWNER B85C1B",
+     "lender": "TESTOWNER 51263E INC",
+     "page": 5,
+     "place": "Kidder",
+     "recorded": "2026-02-18"
+    },
+    {
+     "amount": "200000.00",
+     "borrower": "TESTOWNER 1B1CD3",
+     "lender": "TESTOWNER 5CB6A2",
+     "page": 5,
+     "place": "Penn For.",
+     "recorded": "2026-02-19"
+    },
+    {
+     "amount": "196000.00",
+     "borrower": "TESTOWNER C0ED2B",
+     "lender": "TESTOWNER 51263E INC",
+     "page": 5,
+     "place": "Palmrtn.",
+     "recorded": "2026-02-19"
+    },
+    {
+     "amount": "146400.00",
+     "borrower": "TESTOWNER 6270C2",
+     "lender": "TESTOWNER 93CA6A",
+     "page": 5,
+     "place": "E. Side",
+     "recorded": "2026-02-19"
+    },
+    {
+     "amount": "124000.00",
+     "borrower": "TESTOWNER 9D5408 LLC",
+     "lender": "TESTOWNER 51263E INC",
+     "page": 5,
+     "place": "Banks",
+     "recorded": "2026-02-19"
+    }
+   ],
+   "issue": "Carbon-County-Vol.-XXVI-No.-51",
+   "unread": 0
+  }
+ ]
+}

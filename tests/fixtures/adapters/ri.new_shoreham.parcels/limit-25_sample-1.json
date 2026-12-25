@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "MAD_MAIL_A": "TESTOWNER F5E293",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 1,
+   "OWN_NAME1": "TESTOWNER 5B467D",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "13:42"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 243F64",
+   "MAD_MAIL_C": "SMITHFIELD",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02917",
+   "OBJECTID": 2,
+   "OWN_NAME1": "TESTOWNER FB9401",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "13:40"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER F5E293",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 3,
+   "OWN_NAME1": "TESTOWNER 5B467D",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "12:14"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER D28CD9",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 4,
+   "OWN_NAME1": "TESTOWNER 5B467D",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "12:15"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER E1ECB2",
+   "MAD_MAIL_C": "JACKSONVILLE",
+   "MAD_MAIL_S": "FL",
+   "MAD_MAIL_Z": "32223",
+   "OBJECTID": 5,
+   "OWN_NAME1": "TESTOWNER 9F2819",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:33"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 4F7A75",
+   "MAD_MAIL_C": "KATONAH",
+   "MAD_MAIL_S": "NY",
+   "MAD_MAIL_Z": "10536",
+   "OBJECTID": 6,
+   "OWN_NAME1": "TESTOWNER 27C973",
+   "OWN_NAME2": "TESTOWNER 18079B",
+   "PLATLOTSUB": "13:41"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 472A31",
+   "MAD_MAIL_C": "PALO ALTO",
+   "MAD_MAIL_S": "CA",
+   "MAD_MAIL_Z": "94301",
+   "OBJECTID": 7,
+   "OWN_NAME1": "TESTOWNER 1FC047",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:34"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 52881C",
+   "MAD_MAIL_C": "CHARLOTTSVILLE",
+   "MAD_MAIL_S": "VA",
+   "MAD_MAIL_Z": "22911",
+   "OBJECTID": 8,
+   "OWN_NAME1": "TESTOWNER 49AD49",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:31"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 61F8DF",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 9,
+   "OWN_NAME1": "TESTOWNER BA3BF9",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:32-2"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER F5E293",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 10,
+   "OWN_NAME1": "TESTOWNER 5B467D",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:32-1"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER F5E293",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 11,
+   "OWN_NAME1": "TESTOWNER 5B467D",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:29"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER BBCDE6",
+   "MAD_MAIL_C": "NEW CANAAN",
+   "MAD_MAIL_S": "CT",
+   "MAD_MAIL_Z": "06840",
+   "OBJECTID": 12,
+   "OWN_NAME1": "TESTOWNER 3EC7F1 LLC",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:26"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER F5E293",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 13,
+   "OWN_NAME1": "TESTOWNER 5B467D",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:28"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 29254E",
+   "MAD_MAIL_C": "WOONSOCKET",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02895",
+   "OBJECTID": 14,
+   "OWN_NAME1": "TESTOWNER E473CB LLC",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:27"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 00B5E2",
+   "MAD_MAIL_C": "BLOCK ISLAND",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02807",
+   "OBJECTID": 15,
+   "OWN_NAME1": "TESTOWNER 0F8685",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:21"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER C7D2A4",
+   "MAD_MAIL_C": "NEW YORK",
+   "MAD_MAIL_S": "NY",
+   "MAD_MAIL_Z": "10128",
+   "OBJECTID": 16,
+   "OWN_NAME1": "TESTOWNER 0958FE",
+   "OWN_NAME2": "TESTOWNER B1BF91",
+   "PLATLOTSUB": "9:50"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 706A68",
+   "MAD_MAIL_C": "SHERBORN",
+   "MAD_MAIL_S": "MA",
+   "MAD_MAIL_Z": "01770",
+   "OBJECTID": 17,
+   "OWN_NAME1": "TESTOWNER 2296DE",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "9:51"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER F5E293",
+   "MAD_MAIL_C": "PROVIDENCE",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02906",
+   "OBJECTID": 18,
+   "OWN_NAME1": "TESTOWNER 5B467D",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:30"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER A1B8FB",
+   "MAD_MAIL_C": "MT KISCO",
+   "MAD_MAIL_S": "NY",
+   "MAD_MAIL_Z": "10549",
+   "OBJECTID": 19,
+   "OWN_NAME1": "TESTOWNER E360FA",
+   "OWN_NAME2": "TESTOWNER FF59BF",
+   "PLATLOTSUB": "9:52"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 210D2E",
+   "MAD_MAIL_C": "MONTAUK",
+   "MAD_MAIL_S": "NY",
+   "MAD_MAIL_Z": "11954",
+   "OBJECTID": 20,
+   "OWN_NAME1": "TESTOWNER 54AB26",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "9:66-1"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 243F64",
+   "MAD_MAIL_C": "SMITHFIELD",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02917",
+   "OBJECTID": 21,
+   "OWN_NAME1": "TESTOWNER FB9401",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "13:39"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 4F7A75",
+   "MAD_MAIL_C": "KATONAH",
+   "MAD_MAIL_S": "NY",
+   "MAD_MAIL_Z": "10536",
+   "OBJECTID": 22,
+   "OWN_NAME1": "TESTOWNER 5F9E7A",
+   "OWN_NAME2": "TESTOWNER 2475CE",
+   "PLATLOTSUB": "13:43"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 1E7470",
+   "MAD_MAIL_C": "NEW YORK",
+   "MAD_MAIL_S": "NY",
+   "MAD_MAIL_Z": "10178",
+   "OBJECTID": 23,
+   "OWN_NAME1": "TESTOWNER 640C0B",
+   "OWN_NAME2": "TESTOWNER D7BFA9 LLC",
+   "PLATLOTSUB": "9:53-6"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER D662A1",
+   "MAD_MAIL_C": "ENGLEWOOD",
+   "MAD_MAIL_S": "NJ",
+   "MAD_MAIL_Z": "07631",
+   "OBJECTID": 24,
+   "OWN_NAME1": "TESTOWNER 4E9ECC",
+   "OWN_NAME2": " ",
+   "PLATLOTSUB": "11:23"
+  },
+  {
+   "MAD_MAIL_A": "TESTOWNER 5EE783",
+   "MAD_MAIL_C": "BLOCK ISLAND",
+   "MAD_MAIL_S": "RI",
+   "MAD_MAIL_Z": "02807",
+   "OBJECTID": 25,
+   "OWN_NAME1": "TESTOWNER 3B3FDD LLC",
+   "OWN_NAME2": "TESTOWNER 3AF22F",
+   "PLATLOTSUB": "9:53-8"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/sM9etn5CxYxjHglg/arcgis/rest/services/Parcels2018/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.5936065,
+    41.1474433
+   ]
+  },
+  {
+   "centroid": [
+    -71.599781,
+    41.1476827
+   ]
+  },
+  {
+   "centroid": [
+    -71.5895246,
+    41.1480696
+   ]
+  },
+  {
+   "centroid": [
+    -71.5883272,
+    41.1484324
+   ]
+  },
+  {
+   "centroid": [
+    -71.5774535,
+    41.1486035
+   ]
+  },
+  {
+   "centroid": [
+    -71.5962876,
+    41.1482492
+   ]
+  },
+  {
+   "centroid": [
+    -71.5764117,
+    41.1486911
+   ]
+  },
+  {
+   "centroid": [
+    -71.5792493,
+    41.1489136
+   ]
+  },
+  {
+   "centroid": [
+    -71.578583,
+    41.1489459
+   ]
+  },
+  {
+   "centroid": [
+    -71.5779334,
+    41.1489387
+   ]
+  },
+  {
+   "centroid": [
+    -71.5804939,
+    41.1492611
+   ]
+  },
+  {
+   "centroid": [
+    -71.5832975,
+    41.149161
+   ]
+  },
+  {
+   "centroid": [
+    -71.5812192,
+    41.1493386
+   ]
+  },
+  {
+   "centroid": [
+    -71.582101,
+    41.1493272
+   ]
+  },
+  {
+   "centroid": [
+    -71.5839388,
+    41.1497976
+   ]
+  },
+  {
+   "centroid": [
+    -71.5744114,
+    41.1493859
+   ]
+  },
+  {
+   "centroid": [
+    -71.5736885,
+    41.1494052
+   ]
+  },
+  {
+   "centroid": [
+    -71.5798744,
+    41.1494847
+   ]
+  },
+  {
+   "centroid": [
+    -71.5730048,
+    41.1496916
+   ]
+  },
+  {
+   "centroid": [
+    -71.5666627,
+    41.1496124
+   ]
+  },
+  {
+   "centroid": [
+    -71.5986093,
+    41.1490816
+   ]
+  },
+  {
+   "centroid": [
+    -71.5961903,
+    41.1498011
+   ]
+  },
+  {
+   "centroid": [
+    -71.5727461,
+    41.150397
+   ]
+  },
+  {
+   "centroid": [
+    -71.5856988,
+    41.149654
+   ]
+  },
+  {
+   "centroid": [
+    -71.5740224,
+    41.150579
+   ]
+  }
+ ],
+ "where": "(PLATLOTSUB IS NOT NULL AND OWN_NAME1 > ' ') AND (1=1)"
+}

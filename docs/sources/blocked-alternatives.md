@@ -291,6 +291,9 @@ The owner approved four held sources (API keys stay on hold):
 | Brazoria TX delinquent tax roll | The page found by search now answers 404; no other official link found. |
 | Texas delinquent mineral interest taxes | **Built:** `tx.tarrant.mineral_tax_delinquent` (roll 03, 243,044 accounts, $17.3M, 466 tax-suit judgments; linked to the interest's `48439-MIN-` parcel in `tx.tarrant.mineral_interests`), `tx.denton.mineral_tax_delinquent` (roll 003, 23,019, $0.78M), `tx.dallas.mineral_tax_delinquent` (roll N, 1,366, $0.2M), in their county runs. Mobile home rolls are left out on the owner's instruction (2026-11-28). |
 | Vanderburgh IN 2026 tax sale | **Built:** `in.vanderburgh.tax_sale_2026`, 513 parcels, $4.58M due before the sale (list as of 2026-08-03), parcel-linked to `in.vanderburgh.parcels`, tagged `no_commercial_name_address_lists`; the server answered on the retry. |
+| Kosciusko IN 2026 tax sale | **Built:** `in.kosciusko.tax_sale_2026`, 237 parcels with owner, no amounts (list as last edited 2026-10-12), all on `in.statewide.parcels`, tagged `no_commercial_name_address_lists` |
+| Albany County WY 2026 tax sale | **Built:** `wy.albany.tax_sale_2026`, the 139 parcels of the list posted 2026-07-14, $185,495 due, owner and mailing address, all on `wy.statewide.parcels` |
+| Kenton County KY 'delinquent_property_tax' layer | Not built: dated 2024-12-18, before those bills were due, and not refreshed since |
 | Guilford NC tax lien foreclosures | **Built:** `nc.guilford.tax_foreclosures`, 933 parcels in the county's mortgage-style tax foreclosure (G.S. 105-374) with status and owner, parcel-linked to `nc.statewide.parcels` (PIN + '-000'); new lien option `parcel.suffix`. |
 | Harris County delinquent tax sale listing | Not loaded: no owner names; its 241 accounts are tax-suit judgments already in `tx.harris.tax_judgments`, so it would add only the sale date and minimum bid. |
 | Nassau NY DQ106 lien summaries | Not loaded: lien number, amounts and status per parcel with no owner, and Nassau parcels link to no owner source, so the liens would attach to nothing. |
@@ -544,3 +547,15 @@ Not built:
 | NY | NYC water-only lien-sale notices | already in `ny.nyc.tax_lien_sale` (above). |
 | CA | Other counties' secured-roll direct assessments (sewer, trash and weed-abatement charges) | none found as open data beyond LA County by these searches. |
 | LA, NJ, MI, GA, AL, TX, NC, SC | — | no machine-readable list of water, sewer or trash liens found by the searches above. In NJ and MI unpaid municipal utility charges are generally collected through the municipal tax sale or the tax roll [UNVERIFIED], so they may already sit inside tax-sale lists where built (`nj.north_bergen.tax_sale`, `mi.wayne.forfeited_property`) without being broken out. |
+
+## Owner parcel layers looked at and not used (ArcGIS Online sweep, 2026-12-23)
+
+| State | Candidate | Reason |
+|---|---|---|
+| CA | San Luis Obispo parcel layer with owners | its licence text (ParcelQuest data) forbids this use. |
+| VA | Madison County parcel layer | marked "For Internal Use Only". |
+| GA, PA, SD, SC, OK, KS | Hall and Troup GA, Beaver PA, Lawrence SD, Chesterfield SC, Pittsburg and Muskogee OK, Osage, Logan and Cloud KS | the only layer with owners sits in a vendor's or consultant's account, not the county's. |
+| CA, MI, VA | Tuolumne and Yuba CA, Delta and Leelanau MI, Hampton VA | copies in a student's, association's or university's account. |
+| MI, PA, OK | Marquette MI (2023), Lackawanna PA (2018), Payne OK (2016), Calhoun MI (August 2024) | stale owners. |
+| SC | Fairfield | the layer has no owner names. |
+| MI, MO, UT, KS, NC, TX | Midland MI delinquent (273) and foreclosures (14), Franklin MO tax sales 2023 and 2024, Sevier UT, McPherson, Harvey and Franklin KS, Burke and Rocky Mount NC, Paris TX | tax-sale layers of a few rows, or years old. |

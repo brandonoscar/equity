@@ -1,0 +1,44 @@
+source_id: ca.nevada.excess_proceeds
+state: CA
+county_fips: "06057"   # Nevada County
+# Nevada County CA Treasurer-Tax Collector '2025 Auction Results and Claim Status' (xlsx; the
+# results are its fourth sheet): parcels sold at the November 13, 2025 tax auction and by sealed
+# bid, the last assessed owner, sale amount, purchaser, the estimated excess proceeds (before the
+# cost of claims) and whether a claim is pending. Rows without an excess are left out. SURPLUS
+# FUNDS: no doc type holds money owed back to an owner, so each row is OTHER (amount = the
+# excess). A second auction was held January 28, 2026; every parcel sold is on the November
+# list, so rows are dated by the November auction.
+api: xlsx
+url: https://www.nevadacountyca.gov/DocumentCenter/View/69973/2025-Auction-Results-and-Claim-Status-
+sheet: 3
+header_row: 6
+skip_rows: {parcel_number: '(?i)^(parcel number|sealed bid|\*)'}
+listed_on: sold_on
+list_date: 2025-11-13
+date_field: sold_on
+uid: [parcel_number, sold_on]
+append_polls: true   # one list per year's sale: earlier ones are kept
+doc_type: OTHER
+doc_type_raw: Nevada County tax auction excess proceeds
+amount: excess_proceeds_estimated
+consideration: sale_amount
+positive_amount: true
+# Each row is also a forced_sale (tax-defaulted property sale, excess held by the county).
+surplus: {sale_type: tax_deed, holder: county, winning_bid: sale_amount}
+parties:
+  - {role: other, name: last_assessed_owner}
+  - {role: other, const: Nevada County Treasurer-Tax Collector, person_names: false}
+parcel:   # 'Bundle 2 - 062-070-006-000/ 062-070-007-000': two parcels sold as one
+  kind: pin
+  field: parcel_number
+  split: "/"
+  county_fips: "06057"
+  # = ca.nevada.parcels APN, twelve digits
+  rewrite: {pattern: '^.*?([0-9]{3})-([0-9]{3})-([0-9]{3})-([0-9]{3})\s*$', replace: '\1\2\3\4'}
+extra_pii: [purchaser]
+terms:
+  url: https://www.nevadacountyca.gov/957/Auction-Property-Tax-Sale
+  summary: "Nevada County CA Treasurer-Tax Collector's auction results, a free xlsx linked from the tax auction page, no login, CAPTCHA or fee; neither the page nor the file states a license or a limit on reuse (read 2026-12-23). nevadacountyca.gov/robots.txt lets general crawlers read /DocumentCenter/ and asks for a crawl delay of 10 seconds."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

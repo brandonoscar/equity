@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "1390 TEST ST",
+   "ADDRESS2": "7345 TEST ST",
+   "CITY": "VALDOSTA",
+   "CURR_VAL": 558000,
+   "FID": 1,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 0,
+   "LASTNAME": "TESTOWNER 95CD98",
+   "PARCEL_NO": "043    001",
+   "STATE": "GA",
+   "STREET_NAM": " ",
+   "ZIP_1": "31603"
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": "4179 TEST ST",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 15900,
+   "FID": 2,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 158,
+   "LASTNAME": "TESTOWNER 68AD89",
+   "PARCEL_NO": "023A   025A",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER EBA1EF",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "2042 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "STOCKTON",
+   "CURR_VAL": 124900,
+   "FID": 3,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 204,
+   "LASTNAME": "TESTOWNER CD3D07",
+   "PARCEL_NO": "022    001",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER 2FD42C",
+   "ZIP_1": "31649"
+  },
+  {
+   "ADDRESS1": "7711 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "STOCKTON",
+   "CURR_VAL": 65900,
+   "FID": 4,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 4062,
+   "LASTNAME": "TESTOWNER 950ED4",
+   "PARCEL_NO": "022    009",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER B9DEF1",
+   "ZIP_1": "31649"
+  },
+  {
+   "ADDRESS1": "8972 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 58470,
+   "FID": 5,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 4011,
+   "LASTNAME": "TESTOWNER B11504",
+   "PARCEL_NO": "022    008",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER B9DEF1",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "898 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "STOCKTON",
+   "CURR_VAL": 58163,
+   "FID": 6,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 220,
+   "LASTNAME": "TESTOWNER 2DD623",
+   "PARCEL_NO": "022    003",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER F90DE3",
+   "ZIP_1": "31649"
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": "342 TEST ST",
+   "CITY": "STOCKTON",
+   "CURR_VAL": 129280,
+   "FID": 7,
+   "HOMEEXEMPT": "S1",
+   "HOUSE_NO": 3947,
+   "LASTNAME": "TESTOWNER F5D92B",
+   "PARCEL_NO": "022    005",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER B9DEF1",
+   "ZIP_1": "31649"
+  },
+  {
+   "ADDRESS1": "4122 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "STOCKTON",
+   "CURR_VAL": 37013,
+   "FID": 8,
+   "HOMEEXEMPT": "S1",
+   "HOUSE_NO": 256,
+   "LASTNAME": "TESTOWNER EA5B98",
+   "PARCEL_NO": "022    004",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER F90DE3",
+   "ZIP_1": "31649"
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": "6887 TEST ST",
+   "CITY": "STOCKTON",
+   "CURR_VAL": 21400,
+   "FID": 9,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 3927,
+   "LASTNAME": "TESTOWNER CCC878",
+   "PARCEL_NO": "022    005F",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER B9DEF1",
+   "ZIP_1": "31649"
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": "3495 TEST ST",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 256210,
+   "FID": 10,
+   "HOMEEXEMPT": "S1",
+   "HOUSE_NO": 235,
+   "LASTNAME": "TESTOWNER 62B44D",
+   "PARCEL_NO": "011    012A",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER 1A9477",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "2963 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "VALDOSTA",
+   "CURR_VAL": 1438400,
+   "FID": 11,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 0,
+   "LASTNAME": "TESTOWNER 6F48F7 CO",
+   "PARCEL_NO": "002    001J",
+   "STATE": "GA",
+   "STREET_NAM": " ",
+   "ZIP_1": "31601"
+  },
+  {
+   "ADDRESS1": "3378 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 173822,
+   "FID": 12,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 155,
+   "LASTNAME": "TESTOWNER 86A23F",
+   "PARCEL_NO": "011    007",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER ABEBE0",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "573 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 18000,
+   "FID": 13,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 0,
+   "LASTNAME": "TESTOWNER CB5B1B",
+   "PARCEL_NO": "011    006",
+   "STATE": "GA",
+   "STREET_NAM": " ",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "4668 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "ADEL",
+   "CURR_VAL": 59200,
+   "FID": 14,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 3473,
+   "LASTNAME": "TESTOWNER 04B037",
+   "PARCEL_NO": "011A   006",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER D87B2B",
+   "ZIP_1": "31620"
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": "5580 TEST ST",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 16500,
+   "FID": 15,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 0,
+   "LASTNAME": "TESTOWNER 9AD2E4",
+   "PARCEL_NO": "011A   002",
+   "STATE": "GA",
+   "STREET_NAM": " ",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "3446 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 74400,
+   "FID": 16,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 3464,
+   "LASTNAME": "TESTOWNER 8B001E",
+   "PARCEL_NO": "011A   008",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER D87B2B",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": "1890 TEST ST",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 200500,
+   "FID": 17,
+   "HOMEEXEMPT": "S4",
+   "HOUSE_NO": 1464,
+   "LASTNAME": "TESTOWNER 6A9231",
+   "PARCEL_NO": "011A   003",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER DB94D0",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "4147 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 159545,
+   "FID": 18,
+   "HOMEEXEMPT": "S1",
+   "HOUSE_NO": 3449,
+   "LASTNAME": "TESTOWNER 651784",
+   "PARCEL_NO": "011A   005",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER D87B2B",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "7571 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 254300,
+   "FID": 19,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 263,
+   "LASTNAME": "TESTOWNER 833C79",
+   "PARCEL_NO": "023B   010",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER 0D5898",
+   "ZIP_1": "31636"
+  },
+  {
+   "ADDRESS1": "1777 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "NAYLOR",
+   "CURR_VAL": 338400,
+   "FID": 20,
+   "HOMEEXEMPT": "S1",
+   "HOUSE_NO": 1247,
+   "LASTNAME": "TESTOWNER F909BC",
+   "PARCEL_NO": "011    008",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER DB94D0",
+   "ZIP_1": "31641"
+  },
+  {
+   "ADDRESS1": "2361 TEST ST",
+   "ADDRESS2": "7620 TEST ST",
+   "CITY": "VALDOSTA",
+   "CURR_VAL": 31666,
+   "FID": 21,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 1482,
+   "LASTNAME": "TESTOWNER 9B4CCB",
+   "PARCEL_NO": "011A   002A",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER DB94D0",
+   "ZIP_1": "31602"
+  },
+  {
+   "ADDRESS1": "4720 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "VALDOSTA",
+   "CURR_VAL": 18900,
+   "FID": 22,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 0,
+   "LASTNAME": "TESTOWNER 71A9D5",
+   "PARCEL_NO": "055A   001",
+   "STATE": "GA",
+   "STREET_NAM": " ",
+   "ZIP_1": "31601"
+  },
+  {
+   "ADDRESS1": "1469 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "VALDOSTA",
+   "CURR_VAL": 5000,
+   "FID": 23,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 1622,
+   "LASTNAME": "TESTOWNER 9E096E",
+   "PARCEL_NO": "011    002",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER DB94D0",
+   "ZIP_1": "31602"
+  },
+  {
+   "ADDRESS1": "4720 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "VALDOSTA",
+   "CURR_VAL": 1800,
+   "FID": 24,
+   "HOMEEXEMPT": "S0",
+   "HOUSE_NO": 0,
+   "LASTNAME": "TESTOWNER 71A9D5",
+   "PARCEL_NO": "011A   009",
+   "STATE": "GA",
+   "STREET_NAM": " ",
+   "ZIP_1": "31601"
+  },
+  {
+   "ADDRESS1": " ",
+   "ADDRESS2": "4239 TEST ST",
+   "CITY": "LAKE PARK",
+   "CURR_VAL": 79750,
+   "FID": 25,
+   "HOMEEXEMPT": "S1",
+   "HOUSE_NO": 1361,
+   "LASTNAME": "TESTOWNER 928878",
+   "PARCEL_NO": "006    020C",
+   "STATE": "GA",
+   "STREET_NAM": "TESTOWNER 3B6CF2",
+   "ZIP_1": "31636"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/HA2thkMWRBDb77XN/arcgis/rest/services/Echols_Tax_Parcels/FeatureServer/11",
+ "shapes": [
+  {
+   "centroid": [
+    -82.9471067,
+    30.8608122
+   ]
+  },
+  {
+   "centroid": [
+    -83.0067164,
+    30.8252643
+   ]
+  },
+  {
+   "centroid": [
+    -83.0063039,
+    30.8553272
+   ]
+  },
+  {
+   "centroid": [
+    -83.0030108,
+    30.8426608
+   ]
+  },
+  {
+   "centroid": [
+    -83.0041486,
+    30.8412227
+   ]
+  },
+  {
+   "centroid": [
+    -83.0097497,
+    30.8400071
+   ]
+  },
+  {
+   "centroid": [
+    -83.0050579,
+    30.8391387
+   ]
+  },
+  {
+   "centroid": [
+    -83.0099287,
+    30.8392124
+   ]
+  },
+  {
+   "centroid": [
+    -83.0052818,
+    30.8381128
+   ]
+  },
+  {
+   "centroid": [
+    -83.0592002,
+    30.8347294
+   ]
+  },
+  {
+   "centroid": [
+    -83.0461686,
+    30.7350433
+   ]
+  },
+  {
+   "centroid": [
+    -83.0484899,
+    30.8322586
+   ]
+  },
+  {
+   "centroid": [
+    -83.0504071,
+    30.832069
+   ]
+  },
+  {
+   "centroid": [
+    -83.0550728,
+    30.8313055
+   ]
+  },
+  {
+   "centroid": [
+    -83.0580995,
+    30.8305259
+   ]
+  },
+  {
+   "centroid": [
+    -83.0541175,
+    30.8307105
+   ]
+  },
+  {
+   "centroid": [
+    -83.0573531,
+    30.8304033
+   ]
+  },
+  {
+   "centroid": [
+    -83.0552228,
+    30.830424
+   ]
+  },
+  {
+   "centroid": [
+    -83.0159994,
+    30.8157724
+   ]
+  },
+  {
+   "centroid": [
+    -83.0501798,
+    30.8291291
+   ]
+  },
+  {
+   "centroid": [
+    -83.0582064,
+    30.8301924
+   ]
+  },
+  {
+   "centroid": [
+    -82.9076653,
+    30.8276291
+   ]
+  },
+  {
+   "centroid": [
+    -83.0638701,
+    30.8300171
+   ]
+  },
+  {
+   "centroid": [
+    -83.0539304,
+    30.8299425
+   ]
+  },
+  {
+   "centroid": [
+    -83.1182343,
+    30.7138248
+   ]
+  }
+ ],
+ "where": "(PARCEL_NO IS NOT NULL AND PARCEL_NO NOT IN ('', ' ')) AND (1=1)"
+}

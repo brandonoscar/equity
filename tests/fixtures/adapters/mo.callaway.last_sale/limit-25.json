@@ -1,0 +1,231 @@
+{
+ "layer": "https://services3.arcgis.com/k5ZxPyOENfo6kVaE/arcgis/rest/services/Assessor_Data/FeatureServer/11",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "RECORDING": "511/751",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1709078400000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER BAE240",
+   "parcelid": "27-01.0-01.0-00-000-064.000"
+  },
+  {
+   "OBJECTID": 2,
+   "RECORDING": "424/550",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1253664000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 33BAA3",
+   "parcelid": "27-01.0-01.0-00-000-013.000"
+  },
+  {
+   "OBJECTID": 3,
+   "RECORDING": "316/956",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 757296000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "",
+   "parcelid": "27-01.0-01.0-00-000-015.000"
+  },
+  {
+   "OBJECTID": 4,
+   "RECORDING": "491/506",
+   "SALE_AMOUNT": 5000,
+   "SALE_DATE": 1616457600000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 6FDC24",
+   "parcelid": "27-01.0-01.0-00-000-066.004"
+  },
+  {
+   "OBJECTID": 5,
+   "RECORDING": "401/369",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1143072000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 99750F",
+   "parcelid": "27-01.0-01.0-00-000-066.002"
+  },
+  {
+   "OBJECTID": 7,
+   "RECORDING": "523/463",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1761264000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER D7E5A8",
+   "parcelid": "27-01.0-02.0-10-001-001.002"
+  },
+  {
+   "OBJECTID": 8,
+   "RECORDING": "504/690",
+   "SALE_AMOUNT": 173000,
+   "SALE_DATE": 1672876800000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER FFDA94",
+   "parcelid": "27-01.0-02.0-10-001-001.003"
+  },
+  {
+   "OBJECTID": 9,
+   "RECORDING": "503/798",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1667433600000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER C13E79",
+   "parcelid": "27-01.0-02.0-10-001-014.004"
+  },
+  {
+   "OBJECTID": 10,
+   "RECORDING": "350/404",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 933292800000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 6EB6C0",
+   "parcelid": "27-01.0-02.0-10-001-014.005"
+  },
+  {
+   "OBJECTID": 11,
+   "RECORDING": "530/360",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1790640000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 4FF29D",
+   "parcelid": "27-01.0-02.0-10-001-002.002"
+  },
+  {
+   "OBJECTID": 12,
+   "RECORDING": "428/763",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1283212800000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 1A9265",
+   "parcelid": "27-01.0-02.0-10-001-002.001"
+  },
+  {
+   "OBJECTID": 13,
+   "RECORDING": "384/156",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1067385600000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 35B019",
+   "parcelid": "27-01.0-02.0-10-001-003.003"
+  },
+  {
+   "OBJECTID": 14,
+   "RECORDING": "4782/145",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1572998400000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 0E1666",
+   "parcelid": "27-01.0-02.0-10-001-003.002"
+  },
+  {
+   "OBJECTID": 15,
+   "RECORDING": "441/518",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1354838400000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "",
+   "parcelid": "27-01.0-02.0-10-001-014.003"
+  },
+  {
+   "OBJECTID": 17,
+   "RECORDING": "377/751",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1047427200000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 573671",
+   "parcelid": "27-01.0-02.0-10-001-014.009"
+  },
+  {
+   "OBJECTID": 18,
+   "RECORDING": "348/519",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 924739200000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 1C0789",
+   "parcelid": "27-01.0-02.0-10-001-014.008"
+  },
+  {
+   "OBJECTID": 20,
+   "RECORDING": "487/987",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1600905600000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER EEC0B4",
+   "parcelid": "27-01.0-02.0-10-001-013.000"
+  },
+  {
+   "OBJECTID": 21,
+   "RECORDING": "348/005 & 472/487",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 922233600000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER EDE083",
+   "parcelid": "27-01.0-02.0-10-001-014.007"
+  },
+  {
+   "OBJECTID": 22,
+   "RECORDING": "317/172",
+   "SALE_AMOUNT": 118000,
+   "SALE_DATE": 748656000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 47A708",
+   "parcelid": "27-01.0-02.0-10-001-016.000"
+  },
+  {
+   "OBJECTID": 23,
+   "RECORDING": "375/482",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1038787200000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 0F7754",
+   "parcelid": "27-01.0-02.0-30-004-017.000"
+  },
+  {
+   "OBJECTID": 25,
+   "RECORDING": "502/500+492/407",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1661904000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 10C8D5 LLC",
+   "parcelid": "27-01.0-12.0-00-000-010.000"
+  },
+  {
+   "OBJECTID": 28,
+   "RECORDING": "523/548",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 1761782400000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER F9CC74 CO",
+   "parcelid": "27-01.0-11.0-00-000-001.034"
+  },
+  {
+   "OBJECTID": 29,
+   "RECORDING": "422/525",
+   "SALE_AMOUNT": 125900,
+   "SALE_DATE": 1247184000000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 70715C",
+   "parcelid": "27-01.0-11.0-00-000-001.027"
+  },
+  {
+   "OBJECTID": 31,
+   "RECORDING": "329/551",
+   "SALE_AMOUNT": 0,
+   "SALE_DATE": 830390400000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 116567",
+   "parcelid": "27-01.0-11.0-00-000-001.028"
+  },
+  {
+   "OBJECTID": 32,
+   "RECORDING": "482/488",
+   "SALE_AMOUNT": 179900,
+   "SALE_DATE": 1573516800000,
+   "SALE_TYPE": "Deed",
+   "SELLER": "TESTOWNER 92A11E",
+   "parcelid": "27-01.0-11.0-00-000-001.015"
+  }
+ ],
+ "where": "(SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP)"
+}

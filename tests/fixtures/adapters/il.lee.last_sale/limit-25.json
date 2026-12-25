@@ -1,0 +1,181 @@
+{
+ "layer": "https://services5.arcgis.com/JWj1A2PtNVQG9vfS/arcgis/rest/services/Parcel_Polygons_122326/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "dbo_gis_data_date_of_sale": 1578009600000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "082028300002",
+   "dbo_gis_data_sale_amount": 256000
+  },
+  {
+   "OBJECTID": 13,
+   "dbo_gis_data_date_of_sale": 1103155200000,
+   "dbo_gis_data_document_no1": "200409743",
+   "dbo_gis_data_parcel_number": "192230300001",
+   "dbo_gis_data_sale_amount": 170000
+  },
+  {
+   "OBJECTID": 16,
+   "dbo_gis_data_date_of_sale": 1579219200000,
+   "dbo_gis_data_document_no1": "2020000342     ",
+   "dbo_gis_data_parcel_number": "192230400002",
+   "dbo_gis_data_sale_amount": 1070000
+  },
+  {
+   "OBJECTID": 27,
+   "dbo_gis_data_date_of_sale": 1026777600000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "192236200013",
+   "dbo_gis_data_sale_amount": 10500
+  },
+  {
+   "OBJECTID": 30,
+   "dbo_gis_data_date_of_sale": 1553299200000,
+   "dbo_gis_data_document_no1": "2019000946     ",
+   "dbo_gis_data_parcel_number": "132112478012",
+   "dbo_gis_data_sale_amount": 4300
+  },
+  {
+   "OBJECTID": 32,
+   "dbo_gis_data_date_of_sale": 1361232000000,
+   "dbo_gis_data_document_no1": "2013000941     ",
+   "dbo_gis_data_parcel_number": "051726300006",
+   "dbo_gis_data_sale_amount": 0
+  },
+  {
+   "OBJECTID": 33,
+   "dbo_gis_data_date_of_sale": 1302307200000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132112355013",
+   "dbo_gis_data_sale_amount": 5000
+  },
+  {
+   "OBJECTID": 38,
+   "dbo_gis_data_date_of_sale": 1431475200000,
+   "dbo_gis_data_document_no1": "2015001941     ",
+   "dbo_gis_data_parcel_number": "132111330001",
+   "dbo_gis_data_sale_amount": 11000
+  },
+  {
+   "OBJECTID": 39,
+   "dbo_gis_data_date_of_sale": 1686700800000,
+   "dbo_gis_data_document_no1": "2023002015     ",
+   "dbo_gis_data_parcel_number": "132112330015",
+   "dbo_gis_data_sale_amount": 17000
+  },
+  {
+   "OBJECTID": 41,
+   "dbo_gis_data_date_of_sale": 1687651200000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132112405024",
+   "dbo_gis_data_sale_amount": 35000
+  },
+  {
+   "OBJECTID": 44,
+   "dbo_gis_data_date_of_sale": 1493424000000,
+   "dbo_gis_data_document_no1": "2017001877     ",
+   "dbo_gis_data_parcel_number": "132112402009",
+   "dbo_gis_data_sale_amount": 60900
+  },
+  {
+   "OBJECTID": 45,
+   "dbo_gis_data_date_of_sale": 1599177600000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "192207303025",
+   "dbo_gis_data_sale_amount": 10000
+  },
+  {
+   "OBJECTID": 47,
+   "dbo_gis_data_date_of_sale": 1434730959673,
+   "dbo_gis_data_document_no1": "2015002041     ",
+   "dbo_gis_data_parcel_number": "132112329027",
+   "dbo_gis_data_sale_amount": 8000
+  },
+  {
+   "OBJECTID": 48,
+   "dbo_gis_data_date_of_sale": 1340409600000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132111429018",
+   "dbo_gis_data_sale_amount": 4800
+  },
+  {
+   "OBJECTID": 49,
+   "dbo_gis_data_date_of_sale": 1599696000000,
+   "dbo_gis_data_document_no1": "2020004465     ",
+   "dbo_gis_data_parcel_number": "192207329008",
+   "dbo_gis_data_sale_amount": 15000
+  },
+  {
+   "OBJECTID": 50,
+   "dbo_gis_data_date_of_sale": 1218153600000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132111204007",
+   "dbo_gis_data_sale_amount": 4500
+  },
+  {
+   "OBJECTID": 51,
+   "dbo_gis_data_date_of_sale": 1777075200000,
+   "dbo_gis_data_document_no1": "2026002091     ",
+   "dbo_gis_data_parcel_number": "132111203011",
+   "dbo_gis_data_sale_amount": 22250
+  },
+  {
+   "OBJECTID": 53,
+   "dbo_gis_data_date_of_sale": 1622505600000,
+   "dbo_gis_data_document_no1": "2021003095     ",
+   "dbo_gis_data_parcel_number": "132112103010",
+   "dbo_gis_data_sale_amount": 6000
+  },
+  {
+   "OBJECTID": 55,
+   "dbo_gis_data_date_of_sale": 1532822400000,
+   "dbo_gis_data_document_no1": "2018002862     ",
+   "dbo_gis_data_parcel_number": "132111130028",
+   "dbo_gis_data_sale_amount": 2500
+  },
+  {
+   "OBJECTID": 56,
+   "dbo_gis_data_date_of_sale": 1305504000000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132111128007",
+   "dbo_gis_data_sale_amount": 14000
+  },
+  {
+   "OBJECTID": 57,
+   "dbo_gis_data_date_of_sale": 1717200000000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132112105006",
+   "dbo_gis_data_sale_amount": 14900
+  },
+  {
+   "OBJECTID": 60,
+   "dbo_gis_data_date_of_sale": 1717200000000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132112105005",
+   "dbo_gis_data_sale_amount": 13500
+  },
+  {
+   "OBJECTID": 61,
+   "dbo_gis_data_date_of_sale": 1658102400000,
+   "dbo_gis_data_document_no1": "2022003133     ",
+   "dbo_gis_data_parcel_number": "132111128021",
+   "dbo_gis_data_sale_amount": 32000
+  },
+  {
+   "OBJECTID": 62,
+   "dbo_gis_data_date_of_sale": 1394841600000,
+   "dbo_gis_data_document_no1": "",
+   "dbo_gis_data_parcel_number": "132112226032",
+   "dbo_gis_data_sale_amount": 10000
+  },
+  {
+   "OBJECTID": 63,
+   "dbo_gis_data_date_of_sale": 1727740800000,
+   "dbo_gis_data_document_no1": "2024003827     ",
+   "dbo_gis_data_parcel_number": "132111130013",
+   "dbo_gis_data_sale_amount": 30000
+  }
+ ],
+ "where": "(dbo_gis_data_date_of_sale > DATE '1900-01-02' AND dbo_gis_data_date_of_sale <= CURRENT_TIMESTAMP)"
+}

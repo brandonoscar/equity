@@ -1,0 +1,181 @@
+{
+ "layer": "https://services6.arcgis.com/rdrF6CgpwvNG5KF2/arcgis/rest/services/Parcels/FeatureServer/2",
+ "rows": [
+  {
+   "LastSaleDate": 1386547200000,
+   "LastSaleGrossPrice": 50000,
+   "LastSaleNetPrice": 50000,
+   "OBJECTID": 4,
+   "ParcelNumber": "111417351017"
+  },
+  {
+   "LastSaleDate": 1125360000000,
+   "LastSaleGrossPrice": 25350,
+   "LastSaleNetPrice": 25350,
+   "OBJECTID": 5,
+   "ParcelNumber": "010116127006"
+  },
+  {
+   "LastSaleDate": 1679270400000,
+   "LastSaleGrossPrice": 55500,
+   "LastSaleNetPrice": 55500,
+   "OBJECTID": 8,
+   "ParcelNumber": "010116127009"
+  },
+  {
+   "LastSaleDate": 1687392000000,
+   "LastSaleGrossPrice": 107000,
+   "LastSaleNetPrice": 107000,
+   "OBJECTID": 9,
+   "ParcelNumber": "010116127010"
+  },
+  {
+   "LastSaleDate": 1755302400000,
+   "LastSaleGrossPrice": 0,
+   "LastSaleNetPrice": 0,
+   "OBJECTID": 14,
+   "ParcelNumber": "010116101011"
+  },
+  {
+   "LastSaleDate": 1377734400000,
+   "LastSaleGrossPrice": 26500,
+   "LastSaleNetPrice": 26500,
+   "OBJECTID": 22,
+   "ParcelNumber": "010116103019"
+  },
+  {
+   "LastSaleDate": 1120176000000,
+   "LastSaleGrossPrice": 24000,
+   "LastSaleNetPrice": 24000,
+   "OBJECTID": 23,
+   "ParcelNumber": "010116103020"
+  },
+  {
+   "LastSaleDate": 1365465600000,
+   "LastSaleGrossPrice": 17500,
+   "LastSaleNetPrice": 17500,
+   "OBJECTID": 29,
+   "ParcelNumber": "010116126007"
+  },
+  {
+   "LastSaleDate": 1396828800000,
+   "LastSaleGrossPrice": 99000,
+   "LastSaleNetPrice": 99000,
+   "OBJECTID": 32,
+   "ParcelNumber": "010116126010"
+  },
+  {
+   "LastSaleDate": 1305763200000,
+   "LastSaleGrossPrice": 18000,
+   "LastSaleNetPrice": 18000,
+   "OBJECTID": 33,
+   "ParcelNumber": "010116126011"
+  },
+  {
+   "LastSaleDate": 1503619200000,
+   "LastSaleGrossPrice": 10,
+   "LastSaleNetPrice": 10,
+   "OBJECTID": 34,
+   "ParcelNumber": "010116126012"
+  },
+  {
+   "LastSaleDate": 1723766400000,
+   "LastSaleGrossPrice": 199900,
+   "LastSaleNetPrice": 199900,
+   "OBJECTID": 37,
+   "ParcelNumber": "111418429010"
+  },
+  {
+   "LastSaleDate": 1688515200000,
+   "LastSaleGrossPrice": 46000,
+   "LastSaleNetPrice": 46000,
+   "OBJECTID": 43,
+   "ParcelNumber": "010116101009"
+  },
+  {
+   "LastSaleDate": 1650585600000,
+   "LastSaleGrossPrice": 1016000,
+   "LastSaleNetPrice": 1016000,
+   "OBJECTID": 44,
+   "ParcelNumber": "010118200001"
+  },
+  {
+   "LastSaleDate": 1654819200000,
+   "LastSaleGrossPrice": 14000,
+   "LastSaleNetPrice": 14000,
+   "OBJECTID": 45,
+   "ParcelNumber": "010116101013"
+  },
+  {
+   "LastSaleDate": 1597881600000,
+   "LastSaleGrossPrice": 50000,
+   "LastSaleNetPrice": 50000,
+   "OBJECTID": 48,
+   "ParcelNumber": "010116101004"
+  },
+  {
+   "LastSaleDate": 1277078400000,
+   "LastSaleGrossPrice": 1000,
+   "LastSaleNetPrice": 1000,
+   "OBJECTID": 59,
+   "ParcelNumber": "010116103009"
+  },
+  {
+   "LastSaleDate": 1128384000000,
+   "LastSaleGrossPrice": 566,
+   "LastSaleNetPrice": 566,
+   "OBJECTID": 61,
+   "ParcelNumber": "010116103011"
+  },
+  {
+   "LastSaleDate": 1568764800000,
+   "LastSaleGrossPrice": 20000,
+   "LastSaleNetPrice": 20000,
+   "OBJECTID": 62,
+   "ParcelNumber": "010116103012"
+  },
+  {
+   "LastSaleDate": 1538784000000,
+   "LastSaleGrossPrice": 8000,
+   "LastSaleNetPrice": 8000,
+   "OBJECTID": 64,
+   "ParcelNumber": "010116103014"
+  },
+  {
+   "LastSaleDate": 1731888000000,
+   "LastSaleGrossPrice": 210000,
+   "LastSaleNetPrice": 210000,
+   "OBJECTID": 66,
+   "ParcelNumber": "010118200002"
+  },
+  {
+   "LastSaleDate": 1719273600000,
+   "LastSaleGrossPrice": 155000,
+   "LastSaleNetPrice": 155000,
+   "OBJECTID": 68,
+   "ParcelNumber": "111418429004"
+  },
+  {
+   "LastSaleDate": 1538524800000,
+   "LastSaleGrossPrice": 129000,
+   "LastSaleNetPrice": 129000,
+   "OBJECTID": 70,
+   "ParcelNumber": "010117226004"
+  },
+  {
+   "LastSaleDate": 1736121600000,
+   "LastSaleGrossPrice": 100,
+   "LastSaleNetPrice": 100,
+   "OBJECTID": 74,
+   "ParcelNumber": "010117226001"
+  },
+  {
+   "LastSaleDate": 1702512000000,
+   "LastSaleGrossPrice": 80000,
+   "LastSaleNetPrice": 80000,
+   "OBJECTID": 75,
+   "ParcelNumber": "010116126001"
+  }
+ ],
+ "where": "((FirstOwnerName IS NOT NULL AND FirstOwnerName <> '') AND LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP)"
+}

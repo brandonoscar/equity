@@ -1,0 +1,113 @@
+{
+ "rows": [
+  {
+   "excess_proceeds_claim": "Pending",
+   "excess_proceeds_estimated": "14900",
+   "last_assessed_owner": "TESTOWNER 38F8D4",
+   "parcel_number": "038-190-011-000",
+   "purchaser": "TESTOWNER 4D54E7",
+   "sale_amount": "29621.81",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "Pending",
+   "excess_proceeds_estimated": "30200",
+   "last_assessed_owner": "TESTOWNER 758864 INC",
+   "parcel_number": "Bundle 2 - 062-070-006-000/               062-070-007-000",
+   "purchaser": "TESTOWNER 79BBB4",
+   "sale_amount": "62140.67",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "Pending",
+   "excess_proceeds_estimated": "2900",
+   "last_assessed_owner": "TESTOWNER 758864 INC",
+   "parcel_number": "062-090-012-000",
+   "purchaser": "TESTOWNER E239A0",
+   "sale_amount": "8764.9",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "Pending",
+   "excess_proceeds_estimated": "9400",
+   "last_assessed_owner": "TESTOWNER 5A23BF",
+   "parcel_number": "002-450-012-000",
+   "purchaser": "TESTOWNER C9A09B LLC",
+   "sale_amount": "99688.34",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "Pending",
+   "excess_proceeds_estimated": "63200",
+   "last_assessed_owner": "TESTOWNER 27444A",
+   "parcel_number": "012-730-038-000",
+   "purchaser": "TESTOWNER A9F80F LP",
+   "sale_amount": "79517.96",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "",
+   "excess_proceeds_estimated": "900",
+   "last_assessed_owner": "TESTOWNER 24DD34",
+   "parcel_number": "013-250-012-530",
+   "purchaser": "TESTOWNER 2B5DAF",
+   "sale_amount": "4646.68",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "",
+   "excess_proceeds_estimated": "800",
+   "last_assessed_owner": "TESTOWNER 24DD34",
+   "parcel_number": "013-250-013-510",
+   "purchaser": "TESTOWNER 2B5DAF",
+   "sale_amount": "4566.34",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "Pending",
+   "excess_proceeds_estimated": "45500",
+   "last_assessed_owner": "TESTOWNER D53153",
+   "parcel_number": "052-360-058-000",
+   "purchaser": "TESTOWNER B04A83 LLC",
+   "sale_amount": "60655.82",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "Pending",
+   "excess_proceeds_estimated": "15500",
+   "last_assessed_owner": "TESTOWNER 007088",
+   "parcel_number": "024-320-005-000",
+   "purchaser": "TESTOWNER 79BBB4",
+   "sale_amount": "21472.37",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "",
+   "excess_proceeds_estimated": "3152",
+   "last_assessed_owner": "TESTOWNER 2DBE69 LLC",
+   "parcel_number": "023-590-016-000",
+   "purchaser": "TESTOWNER E93555",
+   "sale_amount": "7508.25",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "",
+   "excess_proceeds_estimated": "443",
+   "last_assessed_owner": "TESTOWNER 2DBE69 LLC",
+   "parcel_number": "024-370-002-000",
+   "purchaser": "TESTOWNER 032286",
+   "sale_amount": "4572.5",
+   "sale_status": "SOLD"
+  },
+  {
+   "excess_proceeds_claim": "",
+   "excess_proceeds_estimated": "893",
+   "last_assessed_owner": "TESTOWNER 73ACA3",
+   "parcel_number": "028-070-017-000",
+   "purchaser": "TESTOWNER D5F536",
+   "sale_amount": "3004.3",
+   "sale_status": "SOLD"
+  }
+ ],
+ "url": "https://www.nevadacountyca.gov/DocumentCenter/View/69973/2025-Auction-Results-and-Claim-Status-"
+}

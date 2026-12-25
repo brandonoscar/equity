@@ -403,6 +403,54 @@ def test_parse_full_address(text: str, parsed: tuple[str | None, ...]) -> None:
     assert parse_full_address(text) == parsed
 
 
+@pytest.mark.parametrize(
+    ("text", "parsed"),
+    [
+        ("PO BOX 100 \r\nANYTOWN, KS 67502-3108", ("PO BOX 100", "ANYTOWN", "KS", "67502")),
+        ("C/O X\n1 MAIN ST\nANYTOWN, NM 88310", ("C/O X 1 MAIN ST", "ANYTOWN", "NM", "88310")),
+        ("1 MAIN ST ANYTOWN, KS 67502", None),
+        ("1 MAIN ST\nUNIT 2", None),
+        ("", None),
+    ],
+)
+def test_parse_address_lines(text: str, parsed: tuple[str | None, ...] | None) -> None:
+    from equity.adapters.state_parcels import parse_address_lines
+
+    assert parse_address_lines(text) == parsed
+
+
+def test_first_of_owner_columns_are_personal_data(tmp_path: Path) -> None:
+    """The fixture recorder masks pii_fields: every column of a first_of owner must be there."""
+    fields = {"parcel_id": "PID", "owner1": {"first_of": ["FULL", "SHORT"]}}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"FULL", "SHORT"} <= set(cls.pii_fields)
+
+
+def test_mail_lines_take_the_city_from_the_last_filled_line(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": {"lines": ["A1", "A2", "A3"]}}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"A1", "A2", "A3"} <= set(cls.fields) & set(cls.pii_fields)
+    row = {"CO": "061", "OWN": "X"}
+    out = _rows(cls, [
+        {**row, "OID": 1, "PID": "1", "A1": "1 MAIN ST", "A2": "ANYTOWN    MN 56236", "A3": " "},
+        {**row, "OID": 2, "PID": "2", "A1": "C/O Y, LLC", "A2": "2 OAK ST",
+         "A3": "SMALLTOWN, IA 51201"},
+        {**row, "OID": 3, "PID": "3", "A1": "3 ELM ST", "A2": None, "A3": None},
+        {**row, "OID": 4, "PID": "4", "A1": None, "A2": None, "A3": None},
+    ])  # fmt: skip
+    assert [r["norm_key"] for t, r in out if t == "address"] == [
+        "1 MAIN ST|ANYTOWN|MN|56236", "C O Y LLC 2 OAK ST|SMALLTOWN|IA|51201", "3 ELM ST|||",
+    ]  # fmt: skip
+
+
+def test_mail_full_on_separate_lines_gets_its_city(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "ADDR"}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    out = _rows(cls, [{"OID": 1, "PID": "1", "CO": "061", "OWN": "X",
+                       "ADDR": "1 MAIN ST\r\nANYTOWN, KS 67502"}])  # fmt: skip
+    assert [r["norm_key"] for t, r in out if t == "address"] == ["1 MAIN ST|ANYTOWN|KS|67502"]
+
+
 def test_gap_laid_out_mailing_address_and_placeholder_situs(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": "OWN", "mail_full": "ADDR", "situs_line1": "SIT",
               "total_value": "TV", "tax_year": {"const": 2025}}  # fmt: skip
@@ -869,6 +917,41 @@ def test_part_of_needs_one_group(tmp_path: Path) -> None:
         load_config(_cfg(tmp_path, fields=fields))
 
 
+def test_a_whole_number_column_keeps_its_digits(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "situs_line1": ["NO", "ST"]}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"})))
+    situs = cls()._situs({"NO": 2106.0, "ST": "PULASKI HWY"})
+    assert situs is not None and situs["line1"] == "2106 PULASKI HWY"
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("1175 TWP RD 1996 ASHLAND OH 44805", ("1175 TWP RD 1996", "ASHLAND", "OH", "44805")),
+    ("100 N. US ROUTE 23 S WAVERLY OH 45690", ("100 N. US ROUTE 23 S", "WAVERLY", "OH", "45690")),
+    ("20 ST RT 36 APT 2 URBANA OH 43078", ("20 ST RT 36 APT 2", "URBANA", "OH", "43078")),
+    ("PO BOX 126 CALEDONIA OH 43314-0126", ("PO BOX 126", "CALEDONIA", "OH", "43314")),
+    ("8 OAK VIEW RD CELINA OH 45822", ("8 OAK VIEW RD", "CELINA", "OH", "45822")),
+    ("5 MAIN ST 716A CELINA OH 45822", ("5 MAIN ST 716A", "CELINA", "OH", "45822")),
+])  # fmt: skip
+def test_no_city_starts_with_a_road_or_box_number(
+    text: str, expected: tuple[str, str, str, str]
+) -> None:
+    from equity.adapters.state_parcels import parse_line_city_state_zip
+
+    line, city, st, zip5 = parse_line_city_state_zip(text)
+    assert (line, city, st, zip5) == expected
+
+
+def test_a_situs_that_ends_in_the_state_without_a_zip_is_split() -> None:
+    from equity.adapters.state_parcels import parse_line_city_state_zip
+
+    assert parse_line_city_state_zip("7 LAKE RD CELINA OH", "OH") == (
+        "7 LAKE RD", "CELINA", "OH", None)  # fmt: skip
+    assert parse_line_city_state_zip("5345 COUNTY RD 39 OH", "OH") == (
+        "5345 COUNTY RD 39", None, "OH", None)  # fmt: skip
+    assert parse_line_city_state_zip("7 LAKE RD OH", "OH") == ("7 LAKE RD", None, "OH", None)
+    assert parse_line_city_state_zip("7 LAKE RD OH") == ("7 LAKE RD OH", None, None, None)
+
+
 def test_columns_listed_for_a_pii_field_are_all_pii(tmp_path: Path) -> None:
     """situs_line1: [A1, A2] joins two columns; both must be scrubbed from fixtures."""
     fields = {"parcel_id": "PID", "owner1": "OWN", "situs_line1": ["A1", "A2"],
@@ -906,6 +989,25 @@ def test_first_of_takes_the_first_non_empty_column(tmp_path: Path) -> None:
     assert sorted(r["parcel_uid"] for t, r in out if t == "parcel") == ["54061-G-7", "54061-P-8"]
 
 
+def test_first_of_beside_never_mixes_two_peoples_addresses(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "owner1": "OWN",
+              "mail_line1": {"first_of": ["O1", "M1"], "beside": ["O2", "M2"]},
+              "mail_city_state_zip": {"first_of": ["O2", "M2"], "beside": ["O1", "M1"]},
+              }  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert {"O1", "O2", "M1", "M2"} <= set(cls.fields)
+    row = {"CO": "061", "OWN": "X", "M1": "9 BILL ST", "M2": "BILLTOWN IL 61349"}
+    out = _rows(cls, [
+        {**row, "OID": 1, "PID": "1", "O1": "1 MAIN ST", "O2": "ANYTOWN IL 61021"},
+        {**row, "OID": 2, "PID": "2", "O1": "2 OAK ST", "O2": " "},
+        {**row, "OID": 3, "PID": "3", "O1": "", "O2": "ANYTOWN IL 61021"},
+        {**row, "OID": 4, "PID": "4", "O1": "", "O2": "", "M2": None},
+    ])  # fmt: skip
+    lines = [(r["line1"], r["city"], r["zip5"]) for t, r in out if t == "address"]
+    assert Counter(lines) == {("1 MAIN ST", "ANYTOWN", "61021"): 1,
+                              ("9 BILL ST", "BILLTOWN", "61349"): 2}  # fmt: skip
+
+
 def test_nyc_bbl10_builds_the_acris_parcel_key() -> None:
     from equity.adapters.liens import BOROUGHS
     from equity.adapters.state_parcels import NYC_SWIS, nyc_parcel_id
@@ -917,6 +1019,13 @@ def test_nyc_bbl10_builds_the_acris_parcel_key() -> None:
     ] * 5
     # the same borough -> SWIS prefixes the NYC lien and deed sources use
     assert {b: BOROUGHS[b][1] for b in NYC_SWIS} == NYC_SWIS
+
+
+def test_parse_ymd_reads_only_real_eight_digit_dates() -> None:
+    from equity.adapters.state_parcels import parse_ymd
+
+    assert parse_ymd("20130410") == parse_ymd(20130410) == date(2013, 4, 10)
+    assert [parse_ymd(v) for v in (None, "", 0, "2013041", "20130230", "2013-04-10")] == [None] * 6
 
 
 def test_parse_mmddyy_uses_the_configured_century_pivot() -> None:
@@ -999,7 +1108,7 @@ def test_deed_book_without_deed_date_stays_on_owner_rows_only(tmp_path: Path) ->
         ({"fields": {"parcel_id": "P", "deed_date": {"mmddyy": "D"}}}, "century_pivot"),
         ({"fields": {"parcel_id": "P", "deed_date": {"mmddyy": "D", "century_pivot": 140}}},
          "century_pivot"),
-        ({"fields": {"parcel_id": "P", "deed_date": {"ymd": "D"}}}, "deed_date is a field"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"dmy": "D"}}}, "deed_date is a field"),
         ({"fields": {"parcel_id": "P", "deed_type": "T"}, "deed_types": {"1": ["GIFT", "x"]}},
          "DOC_TYPE"),
         ({"fields": {"parcel_id": "P"}, "deed_types": {"1": ["DEED", "x"]}}, "fields.deed_type"),
@@ -1009,3 +1118,36 @@ def test_deed_book_without_deed_date_stays_on_owner_rows_only(tmp_path: Path) ->
 def test_deed_date_and_type_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(StateConfigError, match=message):
         load_config(_cfg(tmp_path, **over))
+
+
+def test_line_city_state_zip_forms_split_an_address_without_commas(tmp_path: Path) -> None:
+    from equity.adapters.state_parcels import parse_line_city_state_zip as split
+
+    assert split("748 GEORGE ST BELPRE OH 45714") == ("748 GEORGE ST", "BELPRE", "OH", "45714")
+    assert split("12 ELM RD NEW MADISON OH 45346-1234") == ("12 ELM RD", "NEW MADISON", "OH",
+                                                            "45346")  # fmt: skip
+    # No street suffix: the state and ZIP are certain, the city is not, so it stays on the line.
+    assert split("8 PARK CENTER BELPRE OH 45714") == ("8 PARK CENTER BELPRE", None, "OH", "45714")
+    # A box number ends the line as surely as a suffix does.
+    assert split("PO BOX 7 BELPRE OH 45714") == ("PO BOX 7", "BELPRE", "OH", "45714")
+    assert split("748 GEORGE ST") == ("748 GEORGE ST", None, None, None)
+    fields = {"parcel_id": "PID", "mail_full": "MF", "situs_full": "SF"}
+    form = "line_city_state_zip"
+    a = {"MF": "9 OAK ST ERIE PA 16501", "SF": "748 GEORGE ST BELPRE OH 45714"}
+    county = {"constant": "001"}
+    with_form = adapter_for(load_config(_cfg(tmp_path, fields=fields, situs_form=form,
+                                             mail_form=form, county=county)))()  # fmt: skip
+    mail, situs = with_form._address(a), with_form._situs(a)
+    assert mail is not None
+    assert (mail["city"], mail["state"], mail["zip5"]) == ("ERIE", "PA", "16501")
+    assert situs is not None and situs["zip5"] == "45714"
+    plain = adapter_for(load_config(_cfg(tmp_path, fields=fields, county=county)))()
+    assert plain._address(a)["zip5"] is None  # opt-in only
+
+
+def test_undashed_parcel_id_equals_the_plain_form(tmp_path: Path) -> None:
+    cfg = load_config(_cfg(tmp_path, fields={"parcel_id": {"undashed": "PIN"}, "owner1": "OWN"}))
+    adapter = adapter_for(cfg)()
+    assert "PIN" in cfg.source_fields
+    assert adapter._get({"PIN": "05-00184.000"}, "parcel_id") == "0500184000"
+    assert adapter._get({"PIN": " - "}, "parcel_id") is None

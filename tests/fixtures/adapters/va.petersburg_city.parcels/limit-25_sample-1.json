@@ -1,0 +1,683 @@
+{
+ "attributes": [
+  {
+   "City": "Petersburg",
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "FID": 1,
+   "Improvemen": 240400,
+   "Land_Value": 204800,
+   "Owner": "TESTOWNER 87DC28 INC",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23803",
+   "Owner_Mail": "TESTOWNER C74014",
+   "Parcel": "065120014",
+   "Property_U": "434",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 24A8C8",
+   "Total_Valu": 445200,
+   "Year_Built": 0,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2025",
+   "Deed_Page": "1494",
+   "FID": 2,
+   "Improvemen": 208600,
+   "Land_Value": 28000,
+   "Owner": "TESTOWNER DF2310",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 4B7DA4",
+   "Parcel": "083050008",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 060119",
+   "Total_Valu": 236600,
+   "Year_Built": 1974,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "363",
+   "Deed_Page": "401",
+   "FID": 3,
+   "Improvemen": 205200,
+   "Land_Value": 32000,
+   "Owner": "TESTOWNER 2C1F7B",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23803",
+   "Owner_Mail": "TESTOWNER 83D35B",
+   "Parcel": "083010003",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER CE492F",
+   "Total_Valu": 237200,
+   "Year_Built": 1962,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2025",
+   "Deed_Page": "3264",
+   "FID": 4,
+   "Improvemen": 1435500,
+   "Land_Value": 435000,
+   "Owner": "TESTOWNER 98F6C9 LLC",
+   "Owner_2": " ",
+   "Owner_Ma_1": "MIDLOTHIAN",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23112",
+   "Owner_Mail": "TESTOWNER 36886F",
+   "Parcel": "066110801",
+   "Property_U": "306",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER A22DD3",
+   "Total_Valu": 1870500,
+   "Year_Built": 1987,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2026",
+   "Deed_Page": "2189",
+   "FID": 5,
+   "Improvemen": 144600,
+   "Land_Value": 31200,
+   "Owner": "TESTOWNER AE1438 LLC",
+   "Owner_2": " ",
+   "Owner_Ma_1": "HOUSTON",
+   "Owner_Ma_2": "TX",
+   "Owner_Ma_3": "77036",
+   "Owner_Mail": "TESTOWNER 8A07F6",
+   "Parcel": "080120014",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 662BA3",
+   "Total_Valu": 175800,
+   "Year_Built": 1958,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2010",
+   "Deed_Page": "1801",
+   "FID": 6,
+   "Improvemen": 176400,
+   "Land_Value": 21200,
+   "Owner": "TESTOWNER 1C8F38",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER A96AAB",
+   "Parcel": "067280011",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 433DC9",
+   "Total_Valu": 197600,
+   "Year_Built": 1953,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2025",
+   "Deed_Page": "3902",
+   "FID": 7,
+   "Improvemen": 158700,
+   "Land_Value": 31200,
+   "Owner": "TESTOWNER 8C3D2F",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 500C6F",
+   "Parcel": "089010003",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER D78ACA",
+   "Total_Valu": 189900,
+   "Year_Built": 1976,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2024",
+   "Deed_Page": "4318",
+   "FID": 8,
+   "Improvemen": 203400,
+   "Land_Value": 63700,
+   "Owner": "TESTOWNER 259162",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER E1280C",
+   "Parcel": "067240007",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 3365AB",
+   "Total_Valu": 267100,
+   "Year_Built": 1948,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "541",
+   "Deed_Page": "59",
+   "FID": 9,
+   "Improvemen": 198500,
+   "Land_Value": 31200,
+   "Owner": "TESTOWNER 1F329F",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 083354",
+   "Parcel": "080120009",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER A84635",
+   "Total_Valu": 229700,
+   "Year_Built": 1956,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2023",
+   "Deed_Page": "1271",
+   "FID": 10,
+   "Improvemen": 162300,
+   "Land_Value": 29000,
+   "Owner": "TESTOWNER 87769F",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER DB7945",
+   "Parcel": "066110053",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 61AE52",
+   "Total_Valu": 191300,
+   "Year_Built": 1955,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2022",
+   "Deed_Page": "1931",
+   "FID": 11,
+   "Improvemen": 226700,
+   "Land_Value": 42500,
+   "Owner": "TESTOWNER A352F1",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 679561",
+   "Parcel": "067040007",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER E645D8",
+   "Total_Valu": 269200,
+   "Year_Built": 1947,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2012",
+   "Deed_Page": "0752",
+   "FID": 12,
+   "Improvemen": 202900,
+   "Land_Value": 42500,
+   "Owner": "TESTOWNER 40200F",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 7EB2B6",
+   "Parcel": "067240012",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER B4A333",
+   "Total_Valu": 245400,
+   "Year_Built": 1960,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2020",
+   "Deed_Page": "0846",
+   "FID": 13,
+   "Improvemen": 168600,
+   "Land_Value": 21200,
+   "Owner": "TESTOWNER B08522",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 47823A",
+   "Parcel": "067160033",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 28A62B",
+   "Total_Valu": 189800,
+   "Year_Built": 1954,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2020",
+   "Deed_Page": "2869",
+   "FID": 14,
+   "Improvemen": 44500,
+   "Land_Value": 42500,
+   "Owner": "TESTOWNER C72256",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 228C06",
+   "Parcel": "066080015",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER D6A894",
+   "Total_Valu": 87000,
+   "Year_Built": 1967,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2004",
+   "Deed_Page": "1182",
+   "FID": 15,
+   "Improvemen": 147500,
+   "Land_Value": 63700,
+   "Owner": "TESTOWNER CCAC28",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER A5F945",
+   "Parcel": "066080014",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 55D4D3",
+   "Total_Valu": 211200,
+   "Year_Built": 1952,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "565",
+   "Deed_Page": "402",
+   "FID": 16,
+   "Improvemen": 155200,
+   "Land_Value": 42500,
+   "Owner": "TESTOWNER E7C17E",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER AEDBA7",
+   "Parcel": "066080012",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 43A8B6",
+   "Total_Valu": 197700,
+   "Year_Built": 1955,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "572",
+   "Deed_Page": "350",
+   "FID": 17,
+   "Improvemen": 221900,
+   "Land_Value": 42500,
+   "Owner": "TESTOWNER BE559F",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER C725E1",
+   "Parcel": "067230011",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 657F31",
+   "Total_Valu": 264400,
+   "Year_Built": 1947,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2014",
+   "Deed_Page": "0926",
+   "FID": 18,
+   "Improvemen": 88300,
+   "Land_Value": 26200,
+   "Owner": "TESTOWNER BB4DD7",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 5372CE",
+   "Parcel": "067300004",
+   "Property_U": "151",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 1B780A",
+   "Total_Valu": 114500,
+   "Year_Built": 1960,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2003",
+   "Deed_Page": "2707",
+   "FID": 19,
+   "Improvemen": 160500,
+   "Land_Value": 85000,
+   "Owner": "TESTOWNER C72205",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER 4B5071",
+   "Parcel": "067240008",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 5A774A",
+   "Total_Valu": 245500,
+   "Year_Built": 1956,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "631",
+   "Deed_Page": "482",
+   "FID": 20,
+   "Improvemen": 131600,
+   "Land_Value": 21200,
+   "Owner": "TESTOWNER 41ABB6",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER F0F1D6",
+   "Parcel": "067280010",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER E73E7E",
+   "Total_Valu": 152800,
+   "Year_Built": 1953,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2009",
+   "Deed_Page": "3659",
+   "FID": 21,
+   "Improvemen": 251700,
+   "Land_Value": 42500,
+   "Owner": "TESTOWNER A80E90",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER DBCCED",
+   "Parcel": "067230002",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 1CD156",
+   "Total_Valu": 294200,
+   "Year_Built": 1951,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2009",
+   "Deed_Page": "2042",
+   "FID": 22,
+   "Improvemen": 235000,
+   "Land_Value": 63700,
+   "Owner": "TESTOWNER E37E7E",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER BEDB17",
+   "Parcel": "068120006",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 15A79D",
+   "Total_Valu": 298700,
+   "Year_Built": 1963,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2008",
+   "Deed_Page": "4504",
+   "FID": 23,
+   "Improvemen": 439400,
+   "Land_Value": 61800,
+   "Owner": "TESTOWNER F42A81",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23803",
+   "Owner_Mail": "TESTOWNER C74014",
+   "Parcel": "065120013",
+   "Property_U": "426",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER C722FE",
+   "Total_Valu": 501200,
+   "Year_Built": 1984,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "2023",
+   "Deed_Page": "4163",
+   "FID": 24,
+   "Improvemen": 221000,
+   "Land_Value": 21200,
+   "Owner": "TESTOWNER 957F6B",
+   "Owner_2": " ",
+   "Owner_Ma_1": "PETERSBURG",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23805",
+   "Owner_Mail": "TESTOWNER E00D1C",
+   "Parcel": "067160032",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER 979205",
+   "Total_Valu": 242200,
+   "Year_Built": 1954,
+   "Zip": " "
+  },
+  {
+   "City": "Petersburg",
+   "Deed_Book": "636",
+   "Deed_Page": "514",
+   "FID": 25,
+   "Improvemen": 252300,
+   "Land_Value": 42500,
+   "Owner": "TESTOWNER 56C4C2",
+   "Owner_2": " ",
+   "Owner_Ma_1": "CHESTER",
+   "Owner_Ma_2": "VA",
+   "Owner_Ma_3": "23836",
+   "Owner_Mail": "TESTOWNER E980ED",
+   "Parcel": "067230010",
+   "Property_U": "101",
+   "State": "VA",
+   "Street_Nam": "TESTOWNER F4CC98",
+   "Total_Valu": 294800,
+   "Year_Built": 1954,
+   "Zip": " "
+  }
+ ],
+ "layer": "https://services6.arcgis.com/7nIw60gynaQXpDji/arcgis/rest/services/Recent_Public_Hearing_Items_Map_WFL2/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -77.3748343,
+    37.1945571
+   ]
+  },
+  {
+   "centroid": [
+    -77.3476652,
+    37.1895282
+   ]
+  },
+  {
+   "centroid": [
+    -77.3521306,
+    37.1895683
+   ]
+  },
+  {
+   "centroid": [
+    -77.377501,
+    37.1945396
+   ]
+  },
+  {
+   "centroid": [
+    -77.3789381,
+    37.1898449
+   ]
+  },
+  {
+   "centroid": [
+    -77.3925702,
+    37.1949981
+   ]
+  },
+  {
+   "centroid": [
+    -77.383792,
+    37.1854042
+   ]
+  },
+  {
+   "centroid": [
+    -77.3953743,
+    37.1947999
+   ]
+  },
+  {
+   "centroid": [
+    -77.3801877,
+    37.1898492
+   ]
+  },
+  {
+   "centroid": [
+    -77.3853355,
+    37.1949346
+   ]
+  },
+  {
+   "centroid": [
+    -77.3974824,
+    37.1980201
+   ]
+  },
+  {
+   "centroid": [
+    -77.3942144,
+    37.1949525
+   ]
+  },
+  {
+   "centroid": [
+    -77.3914077,
+    37.1949932
+   ]
+  },
+  {
+   "centroid": [
+    -77.3807649,
+    37.1948453
+   ]
+  },
+  {
+   "centroid": [
+    -77.3802537,
+    37.1948441
+   ]
+  },
+  {
+   "centroid": [
+    -77.3797374,
+    37.1948415
+   ]
+  },
+  {
+   "centroid": [
+    -77.3964161,
+    37.1949824
+   ]
+  },
+  {
+   "centroid": [
+    -77.3884596,
+    37.1947346
+   ]
+  },
+  {
+   "centroid": [
+    -77.3948909,
+    37.1949565
+   ]
+  },
+  {
+   "centroid": [
+    -77.3923768,
+    37.1950633
+   ]
+  },
+  {
+   "centroid": [
+    -77.3972904,
+    37.1950389
+   ]
+  },
+  {
+   "centroid": [
+    -77.3995102,
+    37.194998
+   ]
+  },
+  {
+   "centroid": [
+    -77.3744557,
+    37.1946694
+   ]
+  },
+  {
+   "centroid": [
+    -77.3912148,
+    37.1950761
+   ]
+  },
+  {
+   "centroid": [
+    -77.3961322,
+    37.1951043
+   ]
+  }
+ ],
+ "where": "(Parcel IS NOT NULL AND Parcel <> '') AND (1=1)"
+}

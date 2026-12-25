@@ -84,11 +84,22 @@ Config keys:
                       over onto the next, so the two are joined with a space),
                       end (a regex: a block closes at the line matching it, and the next line
                       opens the next one whatever it says, for records that end with their
-                      amount and whose owner may take two lines; `start` opens the first),
+                      amount and whose owner may take two lines; `start` opens the first.
+                      Without `start` every line read is in a block (a parcel's total printed
+                      under its owner and years), and lines after the last match, or above a
+                      carry heading, are not a block),
                       doc_run_sep (run_sep for the text doc_fields read, default run_sep:
                       '' where a scanned cover page's text layer is one run per glyph) and
                       keep_spaces (true: a fixed-width report printed as text lines, whose
-                      spaces between columns are kept so fields can be cut by position)
+                      spaces between columns are kept so fields can be cut by position) and
+                      join_hyphens (true: newspaper columns that break words: 'JACK-' over 'SON'
+                      reads JACKSON, and a number keeps its hyphen, '432-' over '174' = 432-174).
+                      join_unindented (true: a report that starts every name with a space and
+                      its overrun without one: a line with no leading space is joined to the
+                      line above with a space, not line_sep; needs pdf_engine pdfminer) and
+                      stream (true: each run is a line, in the order the file draws them, not by
+                      position: a table whose rows are drawn cell by cell, some pages with a hidden
+                      shifted copy under the text; the copy's rows then repeat the same uid)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -105,6 +116,8 @@ Config keys:
   regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
                       field, or the whole value when it does not match (a case key cut from a
                       reference number that numbers each co-obligor)
+  first_filled        file apis: {new field: [fields]}: the first of the fields the row fills
+                      (after the date rewrites), e.g. the sale date, else the transfer date
   text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
                       into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
@@ -273,7 +286,9 @@ Config keys:
                       of the same portal read in the same fetch, their rows renamed into this
                       config's fields (fields not renamed are dropped) and added to the
                       dataset's rows (Oregon's current UCC secured-party list beside its
-                      monthly filings list)
+                      monthly filings list). exclude: true reads one for its uids only: a row
+                      with a uid it holds is dropped (Norfolk's past sales files, less the
+                      sales its current file, a source of its own, still lists)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
   parties             list of {role, name: field|[fields] | const: text, split (optional
@@ -284,7 +299,10 @@ Config keys:
                                before it in each name, e.g. ',' for 'DOE LLC, 1 MAIN ST,
                                CANTON OH;'),
                                address: {line1: field|[fields], city | city_const, state |
-                               state_const, zip}, when (optional {field: value}: the party
+                               state_const, zip} (or csz: one field holding 'CITY ST 12345';
+                               or lines: [fields], a mailing address over several fields
+                               whose last filled one is the city line, with the street
+                               before it), when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
                                list with one row per party and a party-type column),
                                role_by_type (optional {DOC_TYPE: role}: the party's role on
@@ -458,6 +476,7 @@ class LienConfig:
             if p.get("person_names", True):
                 out |= set(_fields(p.get("name")))
             out |= set(_fields((p.get("address") or {}).get("line1")))
+            out |= set(_fields((p.get("address") or {}).get("lines")))
         out |= set(_fields((self.data.get("property_address") or {}).get("line1")))
         return tuple(sorted(out | set(self.data.get("extra_pii") or ())))
 
@@ -700,8 +719,10 @@ def _date(value: Any) -> date | None:
         if 1800 <= v <= 2200:
             return date(v, 1, 1)
         # Epoch milliseconds, negative before 1970 (deeds back to 1880). Under a day of them is no
-        # date: a YYYYMMDD number, an Excel serial day or a 0 that stands for none.
-        if abs(v) >= 86_400_000:
+        # date: a YYYYMMDD number, an Excel serial day or a 0 that stands for none. Within four
+        # months of 1970 a number could be epoch seconds, so only a whole hour, as a day's
+        # midnight is, counts there.
+        if abs(v) >= 10**10 or (abs(v) >= 86_400_000 and v % 3_600_000 == 0):
             try:
                 return (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(milliseconds=v)).date()
             except (OverflowError, OSError, ValueError):
@@ -1038,20 +1059,33 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
     carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
     regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
-    start = re.compile(str(spec["start"]))
+    start = re.compile(str(spec["start"])) if spec.get("start") else None
     end = re.compile(str(spec["end"])) if spec.get("end") else None
+    if start is None and end is None:
+        raise ValueError("pdf_blocks needs either start or end")
     drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
     wrapped = bool(spec.get("join_wrapped"))
     spaced = bool(spec.get("keep_spaces"))
-    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+    hyphens = bool(spec.get("join_hyphens"))
+    unindented = bool(spec.get("join_unindented"))
+    lines = ([[t] for t in page_texts(pdf)] if spec.get("stream")
+             else _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate"))))  # fmt: skip
 
     def text_of(chunk: list[str]) -> str:
         parts: list[str] = []
         for ln in (c for c in chunk if c.strip()):
-            if parts:
-                parts.append(" " if wrapped and parts[-1].endswith(" ") else line_sep)
+            broken = (
+                re.search(r"([A-Za-z0-9])-$", parts[-1].rstrip()) if hyphens and parts else None
+            )
+            if broken and re.match(r"\s*[A-Za-z0-9]", ln):
+                letters = broken[1].isalpha() and ln.lstrip()[0].isalpha()
+                parts[-1] = parts[-1].rstrip()[:-1] if letters else parts[-1].rstrip()
+            elif parts:
+                runs_on = (wrapped and parts[-1].endswith(" ")) or (
+                    unindented and not ln.startswith(" "))  # fmt: skip
+                parts.append(" " if runs_on else line_sep)
             if spaced:  # a fixed-width report: the spaces between columns are kept
                 parts.append(ln.rstrip())
                 continue
@@ -1063,7 +1097,7 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
     held = dict.fromkeys(carry, "")
     blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
-    ended = False  # the last line closed a block (only with `end`)
+    ended = start is None  # with `end`: the next line read begins a block
     inside = False
     for runs in lines:
         line = "".join(t.text for t in runs)
@@ -1072,9 +1106,14 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
         heads = {k: _groups(rx.search(line)) for k, rx in carry.items() if rx.search(line)}
         if heads:
             held.update(heads)
+            if start is None and blocks and not ended:  # text above a heading is no block
+                blocks.pop()
+                ended, inside = True, False
             continue
         if end is None:
-            opens = bool(start.search(line))
+            opens = start is not None and bool(start.search(line))
+        elif start is None:
+            opens = ended
         else:
             opens = bool(line.strip()) and (ended or (not inside and bool(start.search(line))))
         if opens:
@@ -1084,6 +1123,8 @@ def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
             blocks[-1][0].append(runs)
         if end is not None and inside and end.search(line):
             ended, inside = True, False
+    if start is None and blocks and not ended:
+        blocks.pop()
     names = [*fields, *carry, *docs]
     need = [names.index(str(n)) for n in spec.get("require") or fields]
     out = [names]
@@ -1288,6 +1329,17 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         return {"line1": full, "city": None, "state": None, "zip": None}
     return {"line1": ", ".join(parts[:-2]), "city": parts[-2], "state": tail["state"],
             "zip": tail["zip"]}  # fmt: skip
+
+
+def mail_lines(lines: Sequence[Any]) -> tuple[str | None, str | None]:
+    """(street, city line) of a mailing address printed over several fields, whose city moves
+    down a field when a 'C/O ...' line comes first: the last filled line is the city, state
+    and ZIP, and the line before it the street, unless that is the C/O line itself."""
+    filled = [t for t in (_text(v) for v in lines) if t]
+    street = filled[-2] if len(filled) > 1 else None
+    if street and re.match(r"C/O\b", street, re.IGNORECASE):
+        street = None
+    return street, filled[-1] if filled else None
 
 
 COUNTRY = re.compile(r"^(USA|US|UNITED STATES(?: OF AMERICA)?)$")
@@ -1791,6 +1843,8 @@ class LienAdapter(Adapter):
                 out[f] = us_date(out.get(f))
             for f in cfg.get("us_short_dates") or ():
                 out[f] = us_short_date(out.get(f), datetime.now(UTC).date())
+            for name, fields in (cfg.get("first_filled") or {}).items():
+                out[name] = next((v for v in (out.get(f) for f in fields) if v), None)
             if split:
                 parts = split_address(out.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():
@@ -1932,7 +1986,12 @@ class LienAdapter(Adapter):
         rows = self._enrich(rows)
         also = self.config.get("also_datasets") or []
         for spec in also:
-            rows.extend(self._also_rows(spec, int(limit) if limit else None))
+            if not spec.get("exclude"):
+                rows.extend(self._also_rows(spec, int(limit) if limit else None))
+        for spec in also:  # read whole even for a sample: a partial list would let rows through
+            if spec.get("exclude"):
+                held = {self._uid(self._derive(r)) for r in self._also_rows(spec, None)}
+                rows = [r for r in rows if self._uid(self._derive(r)) not in held]
         body = canonical_json(
             {
                 "dataset": self.config["dataset"],
@@ -2054,6 +2113,11 @@ class LienAdapter(Adapter):
             return None if not any(parts) else "-".join(p or "" for p in parts)
         return _join(row, spec)
 
+    def _possible_date(self, day: date, retrieved: date) -> bool:
+        """Whether the source can have meant this date. A lien list may date its rows ahead (an
+        auction, a hearing), so every date stands here; deeds.py is stricter."""
+        return True
+
     def _raw_rows(self, fetched: Fetched) -> Iterator[Mapping[str, Any]]:
         yield from json.loads(fetched.content).get("rows") or []
 
@@ -2084,6 +2148,8 @@ class LienAdapter(Adapter):
                 and (due > fetched.retrieved_at.date() - timedelta(days=int(grace)))
             ):
                 continue  # a current bill, not yet delinquent: a balance, not a debt
+            if due is not None and not self._possible_date(due, fetched.retrieved_at.date()):
+                continue
             if uid_raw and due is not None:
                 groups.setdefault(uid_raw, []).append(row)  # no key or no date: skipped
         for uid_raw in sorted(groups):
@@ -2427,15 +2493,20 @@ class LienAdapter(Adapter):
                          else _text(a.get("state_const")))  # fmt: skip
                 city = (_text(row.get(a["city"])) if a.get("city")
                         else _text(a.get("city_const")))  # fmt: skip
-                if a.get("csz"):  # one field holding "CITY ST 12345" or "City, ST 12345"
-                    text = row.get(a["csz"])
+                street, tail = (
+                    _join(row, a.get("line1")),
+                    row.get(a["csz"]) if a.get("csz") else None,
+                )
+                if a.get("lines"):
+                    street, tail = mail_lines([row.get(f) for f in a["lines"]])
+                if tail:  # one field holding "CITY ST 12345" or "City, ST 12345"
+                    text = tail
                     form = "city_state_zip" if "," in str(text or "") else "city_st_zip"
                     csz = split_address(text, form)
                     city = city or csz["city"]
                     state = state or csz["state"]
                     zip5 = zip5 or csz["zip"]
-                addr = normalized_address(_join(row, a.get("line1")), city, state,
-                                          zip5) if a else None  # fmt: skip
+                addr = normalized_address(street, city, state, zip5) if a else None
                 role = (p.get("role_by_type") or {}).get(self._doc_type(row), p["role"])
                 by_name = found.setdefault(role, {})
                 for name in names:

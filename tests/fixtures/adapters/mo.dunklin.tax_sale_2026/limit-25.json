@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "owner": "TESTOWNER 69A698",
+   "parcel_id": "20-6.0-23-000-000-007.000000",
+   "total": "4,156.08",
+   "tract": "1"
+  },
+  {
+   "owner": "TESTOWNER 69A698",
+   "parcel_id": "20-6.0-23-000-000-008.000000",
+   "total": "617.92",
+   "tract": "2"
+  },
+  {
+   "owner": "TESTOWNER 69A698",
+   "parcel_id": "20-7.0-36-000-000-002.000000",
+   "total": "2,052.10",
+   "tract": "4"
+  },
+  {
+   "owner": "TESTOWNER 3F1480",
+   "parcel_id": "20-7.0-36-000-000-003.000000",
+   "total": "6,015.93",
+   "tract": "5"
+  },
+  {
+   "owner": "TESTOWNER EC4A8C",
+   "parcel_id": "20-8.1-34-000-000-011.000000",
+   "total": "784.67",
+   "tract": "6"
+  },
+  {
+   "owner": "TESTOWNER 9C65DF LLC",
+   "parcel_id": "22-1.0-01-000-000-022.001000",
+   "total": "3,231.06",
+   "tract": "7"
+  },
+  {
+   "owner": "TESTOWNER 31C1F3",
+   "parcel_id": "22-1.0-01-000-000-25.000000",
+   "total": "1,902.86",
+   "tract": "8"
+  },
+  {
+   "owner": "TESTOWNER 9C65DF LLC",
+   "parcel_id": "22-1.0-01-001-002-022.000000",
+   "total": "161.63",
+   "tract": "9"
+  },
+  {
+   "owner": "TESTOWNER 303668",
+   "parcel_id": "22-1.0-01-001-004-002.000000",
+   "total": "2,163.82",
+   "tract": "10"
+  },
+  {
+   "owner": "TESTOWNER DA28DF",
+   "parcel_id": "22-1.0-12-000-000-006.000000",
+   "total": "1,209.28",
+   "tract": "11"
+  },
+  {
+   "owner": "TESTOWNER 638DE6",
+   "parcel_id": "22-1.0-12-000-000-007.000000",
+   "total": "786.22",
+   "tract": "12"
+  },
+  {
+   "owner": "TESTOWNER 638DE6",
+   "parcel_id": "22-1.0-12-000-000-023.000000",
+   "total": "1,116.23",
+   "tract": "13"
+  },
+  {
+   "owner": "TESTOWNER 31B77E",
+   "parcel_id": "22-2.0-03-000-000-006.000000",
+   "total": "210.93",
+   "tract": "14"
+  },
+  {
+   "owner": "TESTOWNER B3CB2A",
+   "parcel_id": "22-2.0-03-003-003-004.000000",
+   "total": "560.29",
+   "tract": "15"
+  },
+  {
+   "owner": "TESTOWNER 7DFE72",
+   "parcel_id": "22-2.0-03-004-001-014.000000",
+   "total": "309.35",
+   "tract": "19"
+  },
+  {
+   "owner": "TESTOWNER FADF55",
+   "parcel_id": "22-2.0-03-004-001-014.001000",
+   "total": "330.54",
+   "tract": "20"
+  },
+  {
+   "owner": "TESTOWNER 262C4A",
+   "parcel_id": "22-2.0-03-004-011-009.000000",
+   "total": "2,411.31",
+   "tract": "21"
+  },
+  {
+   "owner": "TESTOWNER 69A698",
+   "parcel_id": "22-2.0-03-004-015-001.002000",
+   "total": "498.51",
+   "tract": "23"
+  },
+  {
+   "owner": "TESTOWNER 087569",
+   "parcel_id": "22-2.0-10-001-002 - 005.000000",
+   "total": "483.45",
+   "tract": "26"
+  },
+  {
+   "owner": "TESTOWNER 9C65DF LLC",
+   "parcel_id": "22-2.0-10-001-004-001.000000",
+   "total": "218.00",
+   "tract": "28"
+  },
+  {
+   "owner": "TESTOWNER 924451",
+   "parcel_id": "22-2.0-10-001-006-003.000000",
+   "total": "1,000.34",
+   "tract": "29"
+  },
+  {
+   "owner": "TESTOWNER EA58B3",
+   "parcel_id": "22-2.0-10-001-021-002.000101",
+   "total": "1,197.50",
+   "tract": "32"
+  },
+  {
+   "owner": "TESTOWNER 69DFCF",
+   "parcel_id": "22-2.0-10-001-023-007.000000",
+   "total": "242.63",
+   "tract": "33"
+  },
+  {
+   "owner": "TESTOWNER 25B3C7",
+   "parcel_id": "22-2.0-10-001-024-002.000000",
+   "total": "203.57",
+   "tract": "34"
+  },
+  {
+   "owner": "TESTOWNER 69A698",
+   "parcel_id": "22-5.2-16-000-000-013.000000",
+   "total": "1,078.92",
+   "tract": "40"
+  }
+ ],
+ "url": "https://dunklincounty.gov/wp-content/uploads/2026/07/2026-Tax-Sale-Listing-Fixed.pdf"
+}

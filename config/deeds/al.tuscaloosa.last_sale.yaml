@@ -1,0 +1,27 @@
+source_id: al.tuscaloosa.last_sale
+state: AL
+county_fips: "01125"
+# Tuscaloosa County AL parcel layer (the layer al.tuscaloosa.parcels reads; 111,811 rows, 110,888
+# with deedDATE on 2026-12-23): each parcel's latest sale as the layer carries it. deedBOOK /
+# deedPAGE are the deed book and page. No price is published. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, linked to 01125-<pclnum>: the
+# al.tuscaloosa.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services.arcgis.com/AWzSDaKZ41uuVges/arcgis/rest/services/Parcels/FeatureServer/0
+where: "deedDATE >= DATE '1901-01-01' AND deedDATE <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, pclnum, deedDATE, deedBOOK, deedPAGE]
+date_field: deedDATE
+single_partition: true
+uid: [pclnum, deedDATE]
+doc_type: DEED
+doc_type_raw: Tuscaloosa County AL assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: pclnum, county_fips: "01125"}   # = al.tuscaloosa.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fd22fb624a9f488db9a60eafe1e51b7e
+  summary: "Tuscaloosa County ArcGIS Online item 'Parcels hosted on AGOL' (owner Tuscco; accessInformation 'Orignal data from the Tuscaloosa County Tax Assessor's Office'), public hosted feature service, no login, token or fee; item modified 2026-11-20. licenseInfo (read 2026-11-24): data 'provided AS IS', reference use only, no warranty, and 'Any further distribution of this data requires the permission of the Tuscaloosa Co. Tax Assessor' / 'of Tuscaloosa County' (recorded as no_redistribution). No mailing-list clause; nothing forbids automated access. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free
+use_restrictions: [no_redistribution]

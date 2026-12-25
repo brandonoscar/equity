@@ -1,0 +1,206 @@
+{
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/KitCarson_ParcelPolyJoin/FeatureServer/0",
+ "rows": [
+  {
+   "DEEDTYPE": "PR",
+   "OBJECTID": 1,
+   "PIN": "00541140849007",
+   "RECEPTION_NO": 579868,
+   "SALEDT": "2019-12-17 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "PR",
+   "OBJECTID": 2,
+   "PIN": "00541140849007",
+   "RECEPTION_NO": 579868,
+   "SALEDT": "2019-12-17 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "PR",
+   "OBJECTID": 3,
+   "PIN": "00541140849008",
+   "RECEPTION_NO": 588708,
+   "SALEDT": "2023-04-11 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 4,
+   "PIN": "00571040949023",
+   "RECEPTION_NO": 582096,
+   "SALEDT": "2020-10-23 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "BD",
+   "OBJECTID": 5,
+   "PIN": "00571040949022",
+   "RECEPTION_NO": 582248,
+   "SALEDT": "2020-11-16 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 6,
+   "PIN": "00571040949024",
+   "RECEPTION_NO": 594688,
+   "SALEDT": "2025-11-04 00:00:00",
+   "SALEP": 12200
+  },
+  {
+   "DEEDTYPE": "ST",
+   "OBJECTID": 7,
+   "PIN": "00571040949017",
+   "RECEPTION_NO": 587633,
+   "SALEDT": "2022-11-16 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 8,
+   "PIN": "00571040949020",
+   "RECEPTION_NO": 547108,
+   "SALEDT": "2007-04-20 00:00:00",
+   "SALEP": 4000
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 9,
+   "PIN": "00571040949016",
+   "RECEPTION_NO": 563632,
+   "SALEDT": "2013-07-17 00:00:00",
+   "SALEP": 37500
+  },
+  {
+   "DEEDTYPE": "MSC",
+   "OBJECTID": 10,
+   "PIN": "00575120941029",
+   "RECEPTION_NO": 588844,
+   "SALEDT": "2023-04-28 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "MSC",
+   "OBJECTID": 12,
+   "PIN": "00575120941030",
+   "RECEPTION_NO": 588844,
+   "SALEDT": "2023-04-28 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "MSC",
+   "OBJECTID": 13,
+   "PIN": "00575120941029",
+   "RECEPTION_NO": 588844,
+   "SALEDT": "2023-04-28 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 14,
+   "PIN": "00573200950004",
+   "RECEPTION_NO": 594067,
+   "SALEDT": "2025-07-30 00:00:00",
+   "SALEP": 148000
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 16,
+   "PIN": "00000018000022",
+   "RECEPTION_NO": 593561,
+   "SALEDT": "2025-05-30 00:00:00",
+   "SALEP": 94000
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 17,
+   "PIN": "00000018000021",
+   "RECEPTION_NO": 552560,
+   "SALEDT": "2009-05-04 00:00:00",
+   "SALEP": 350000
+  },
+  {
+   "DEEDTYPE": "MSC",
+   "OBJECTID": 18,
+   "PIN": "00575010951060",
+   "RECEPTION_NO": 589545,
+   "SALEDT": "2023-08-15 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "MSC",
+   "OBJECTID": 19,
+   "PIN": "00575010951059",
+   "RECEPTION_NO": 589545,
+   "SALEDT": "2023-08-15 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 20,
+   "PIN": "00000022003018",
+   "RECEPTION_NO": 584608,
+   "SALEDT": "2021-10-27 00:00:00",
+   "SALEP": 279000
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 21,
+   "PIN": "00000022003016",
+   "RECEPTION_NO": 583865,
+   "SALEDT": "2021-06-28 00:00:00",
+   "SALEP": 274400
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 22,
+   "PIN": "00000022003015",
+   "RECEPTION_NO": 586466,
+   "SALEDT": "2022-06-07 00:00:00",
+   "SALEP": 310000
+  },
+  {
+   "DEEDTYPE": "ST",
+   "OBJECTID": 23,
+   "PIN": "00537340851007",
+   "RECEPTION_NO": 585988,
+   "SALEDT": "2022-04-07 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "ST",
+   "OBJECTID": 24,
+   "PIN": "00537340851006",
+   "RECEPTION_NO": 585988,
+   "SALEDT": "2022-04-07 00:00:00",
+   "SALEP": 0
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 25,
+   "PIN": "00839171149002",
+   "RECEPTION_NO": 545590,
+   "SALEDT": "2006-09-22 00:00:00",
+   "SALEP": 64800
+  },
+  {
+   "DEEDTYPE": "WD",
+   "OBJECTID": 26,
+   "PIN": "00807101049001",
+   "RECEPTION_NO": 541987,
+   "SALEDT": "2005-06-07 00:00:00",
+   "SALEP": 206000
+  },
+  {
+   "DEEDTYPE": "TD",
+   "OBJECTID": 27,
+   "PIN": "00807021049001",
+   "RECEPTION_NO": 560433,
+   "SALEDT": "2012-06-08 00:00:00",
+   "SALEP": 397000
+  }
+ ],
+ "where": "(SALEDT IS NOT NULL AND SALEDT <> ' ')"
+}

@@ -1,0 +1,29 @@
+source_id: pa.bradford.last_sale
+state: PA
+county_fips: "42015"
+# Bradford County PA parcel layer (the layer pa.bradford.parcels reads; 35,020 rows, 35,020 with
+# SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALEDATE is
+# M/D/YYYY text. DEEDBOOK / DEEDPAGE or Instrument is the deed reference. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as consideration
+# (0 or blank = none), linked to 42015-<ParcelJoin>: the pa.bradford.parcels key. Read whole in
+# one pass.
+api: arcgis
+layer_url: https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/2
+where: "SALEDATE > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelJoin, SALEDATE, PRICE, DEEDBOOK, DEEDPAGE, Instrument]
+date_field: SALEDATE
+date_format: {SALEDATE: mdy}
+single_partition: true
+uid: [ParcelJoin, SALEDATE]
+doc_type: DEED
+doc_type_raw: Bradford County PA assessor last sale
+consideration: PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelJoin, county_fips: "42015"}   # = pa.bradford.parcels parcel_id
+terms:
+  url: https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/2
+  summary: "Bradford County (PA) GIS ArcGIS Server (bcmaps.bradfordco.org), service Parcel, layer 'TaxParcels12042026'. Public REST, no login, token or fee; 35,020 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). bcmaps.bradfordco.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

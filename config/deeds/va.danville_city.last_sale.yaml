@@ -1,0 +1,28 @@
+source_id: va.danville_city.last_sale
+state: VA
+county_fips: "51590"
+# City of Danville VA parcel layer (the layer va.danville_city.parcels reads; 25,340 rows, 24,520
+# with SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALEDATE is
+# M/D/YYYY text. BOOK / PAGE are the deed book and page. No seller or buyer is published. One
+# DEED instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 51590-<ACCOUNT>: the va.danville_city.parcels key.
+api: arcgis
+layer_url: https://services3.arcgis.com/b7ay1OgWNo9QMMMz/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: [FID]
+select: [FID, ACCOUNT, SALEDATE, SALEPRICE, BOOK, PAGE]
+date_field: SALEDATE
+date_format: {SALEDATE: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [ACCOUNT, SALEDATE]
+doc_type: DEED
+doc_type_raw: City of Danville VA assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ACCOUNT, county_fips: "51590"}   # = va.danville_city.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aba80670d30c458c919f2877a3e6f8b7
+  summary: "City of Danville (VA) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

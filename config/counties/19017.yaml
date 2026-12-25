@@ -1,0 +1,33 @@
+source_id: ia.bremer.parcels
+state: IA
+# Bremer County (IA) tax parcels, the county GIS office's reference map: deed holders, tax
+# mailing address, property address and class (no values) (20,016 rows on 2026-12-23, data last
+# edited 2026-02).
+layer_url: https://services8.arcgis.com/5fdnasK4g70Ve01j/arcgis/rest/services/Bremer_County_Reference_Map/FeatureServer/8
+filter: "PARCELPIN IS NOT NULL AND PARCELPIN <> '' AND DEEDHOLDER IS NOT NULL"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  parcel_id: PARCELPIN    # '09-35-433-012'
+  owner1: DEEDHOLDER
+  owner2: DEEDHOLDER2
+  mail_line1: MAILTO_ADDRESS1
+  mail_line2: MAILTO_ADDRESS2
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: [HOUSENUM, ADDRESS]
+  situs_city: CITY
+  situs_state: {const: IA}
+  situs_zip: ZIP
+  land_use_code: CLASSCODE
+value_basis: "No value fields in this layer. MAILTO_CONTACT (the tax mailing name) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f2d335b3b1444918a87eb234ea037c7a
+  summary: "Bremer County (IA) GIS ArcGIS Online organization (owner BremerCountyGIS), item 'Bremer County Reference Map', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "GIS_Account_Number": "R055242",
+   "GIS_Final_Actual_Value": 13516,
+   "GIS_Improvements_Actual_Value": 0,
+   "GIS_Land_Actual_Value": 13516,
+   "GIS_Owner1": "TESTOWNER 7AEE5D",
+   "GIS_Owner1_Address": "6694 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 1,
+   "Site": null,
+   "SiteCity": null,
+   "SiteZip": null
+  },
+  {
+   "GIS_Account_Number": "R013690",
+   "GIS_Final_Actual_Value": 131328,
+   "GIS_Improvements_Actual_Value": 117601,
+   "GIS_Land_Actual_Value": 13727,
+   "GIS_Owner1": "TESTOWNER 539FE7",
+   "GIS_Owner1_Address": "2388 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 2,
+   "Site": "TESTOWNER 306B77",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R022218",
+   "GIS_Final_Actual_Value": 225101,
+   "GIS_Improvements_Actual_Value": 198131,
+   "GIS_Land_Actual_Value": 26970,
+   "GIS_Owner1": "TESTOWNER 466178",
+   "GIS_Owner1_Address": "1632 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 3,
+   "Site": "TESTOWNER D3E804",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R016566",
+   "GIS_Final_Actual_Value": 78672,
+   "GIS_Improvements_Actual_Value": 68141,
+   "GIS_Land_Actual_Value": 10531,
+   "GIS_Owner1": "TESTOWNER 21E2E8",
+   "GIS_Owner1_Address": "1001 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 4,
+   "Site": "TESTOWNER 2B8FBB",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R031464",
+   "GIS_Final_Actual_Value": 138925,
+   "GIS_Improvements_Actual_Value": 119925,
+   "GIS_Land_Actual_Value": 19000,
+   "GIS_Owner1": "TESTOWNER FBE88A",
+   "GIS_Owner1_Address": "7920 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 5,
+   "Site": "TESTOWNER FBCA54",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R041587",
+   "GIS_Final_Actual_Value": 117252,
+   "GIS_Improvements_Actual_Value": 108094,
+   "GIS_Land_Actual_Value": 9158,
+   "GIS_Owner1": "TESTOWNER 42AD4B",
+   "GIS_Owner1_Address": "6003 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 6,
+   "Site": "TESTOWNER AFE360",
+   "SiteCity": "MAYHILL",
+   "SiteZip": "88339"
+  },
+  {
+   "GIS_Account_Number": "R040717",
+   "GIS_Final_Actual_Value": 349988,
+   "GIS_Improvements_Actual_Value": 278950,
+   "GIS_Land_Actual_Value": 71038,
+   "GIS_Owner1": "TESTOWNER 07EC8F",
+   "GIS_Owner1_Address": "6272 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 7,
+   "Site": "TESTOWNER 0056CD",
+   "SiteCity": "MAYHILL",
+   "SiteZip": "88339"
+  },
+  {
+   "GIS_Account_Number": "R040728",
+   "GIS_Final_Actual_Value": 363567,
+   "GIS_Improvements_Actual_Value": 338114,
+   "GIS_Land_Actual_Value": 25453,
+   "GIS_Owner1": "TESTOWNER DCC60B",
+   "GIS_Owner1_Address": "2193 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 8,
+   "Site": "TESTOWNER DE8CB6",
+   "SiteCity": "MAYHILL",
+   "SiteZip": "88339"
+  },
+  {
+   "GIS_Account_Number": "R012708",
+   "GIS_Final_Actual_Value": 124189,
+   "GIS_Improvements_Actual_Value": 109699,
+   "GIS_Land_Actual_Value": 14490,
+   "GIS_Owner1": "TESTOWNER 513157",
+   "GIS_Owner1_Address": "5102 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 9,
+   "Site": "TESTOWNER F4BF53",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R025080",
+   "GIS_Final_Actual_Value": 42485,
+   "GIS_Improvements_Actual_Value": 30774,
+   "GIS_Land_Actual_Value": 11711,
+   "GIS_Owner1": "TESTOWNER 9C252F INC",
+   "GIS_Owner1_Address": "6116 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 10,
+   "Site": "TESTOWNER 6F3A28",
+   "SiteCity": "TULAROSA",
+   "SiteZip": "88352"
+  },
+  {
+   "GIS_Account_Number": "R040747",
+   "GIS_Final_Actual_Value": 137000,
+   "GIS_Improvements_Actual_Value": 0,
+   "GIS_Land_Actual_Value": 137000,
+   "GIS_Owner1": "TESTOWNER D1F47B",
+   "GIS_Owner1_Address": "3301 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 11,
+   "Site": "TESTOWNER 639EF0",
+   "SiteCity": "MAYHILL",
+   "SiteZip": "88339"
+  },
+  {
+   "GIS_Account_Number": "R016655",
+   "GIS_Final_Actual_Value": 12920,
+   "GIS_Improvements_Actual_Value": 0,
+   "GIS_Land_Actual_Value": 12920,
+   "GIS_Owner1": "TESTOWNER 1728C5",
+   "GIS_Owner1_Address": "1520 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 12,
+   "Site": "TESTOWNER 2F4869",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R055712",
+   "GIS_Final_Actual_Value": 161517,
+   "GIS_Improvements_Actual_Value": 126017,
+   "GIS_Land_Actual_Value": 35500,
+   "GIS_Owner1": "TESTOWNER 6C684B",
+   "GIS_Owner1_Address": "4042 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 13,
+   "Site": "TESTOWNER E4D506",
+   "SiteCity": "TULAROSA",
+   "SiteZip": "88352"
+  },
+  {
+   "GIS_Account_Number": "R021740",
+   "GIS_Final_Actual_Value": 316803,
+   "GIS_Improvements_Actual_Value": 272203,
+   "GIS_Land_Actual_Value": 44600,
+   "GIS_Owner1": "TESTOWNER 56ED51",
+   "GIS_Owner1_Address": "507 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 14,
+   "Site": "TESTOWNER 327C79",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R039150",
+   "GIS_Final_Actual_Value": 11000,
+   "GIS_Improvements_Actual_Value": 0,
+   "GIS_Land_Actual_Value": 11000,
+   "GIS_Owner1": "TESTOWNER 949503",
+   "GIS_Owner1_Address": "2107 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 15,
+   "Site": null,
+   "SiteCity": null,
+   "SiteZip": null
+  },
+  {
+   "GIS_Account_Number": "R056367",
+   "GIS_Final_Actual_Value": 330425,
+   "GIS_Improvements_Actual_Value": 308753,
+   "GIS_Land_Actual_Value": 21672,
+   "GIS_Owner1": "TESTOWNER 92CA46",
+   "GIS_Owner1_Address": "5385 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 16,
+   "Site": "TESTOWNER B6A557",
+   "SiteCity": "TULAROSA",
+   "SiteZip": "88352"
+  },
+  {
+   "GIS_Account_Number": "R055235",
+   "GIS_Final_Actual_Value": 600000,
+   "GIS_Improvements_Actual_Value": 0,
+   "GIS_Land_Actual_Value": 600000,
+   "GIS_Owner1": "TESTOWNER B2B95F",
+   "GIS_Owner1_Address": "2027 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 17,
+   "Site": null,
+   "SiteCity": null,
+   "SiteZip": null
+  },
+  {
+   "GIS_Account_Number": "R020062",
+   "GIS_Final_Actual_Value": 160134,
+   "GIS_Improvements_Actual_Value": 141634,
+   "GIS_Land_Actual_Value": 18500,
+   "GIS_Owner1": "TESTOWNER 134607",
+   "GIS_Owner1_Address": "1836 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 18,
+   "Site": "TESTOWNER F4779B",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R013568",
+   "GIS_Final_Actual_Value": 129935,
+   "GIS_Improvements_Actual_Value": 115612,
+   "GIS_Land_Actual_Value": 14323,
+   "GIS_Owner1": "TESTOWNER 184364",
+   "GIS_Owner1_Address": "6280 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 19,
+   "Site": "TESTOWNER 56406D",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R037614",
+   "GIS_Final_Actual_Value": 130601,
+   "GIS_Improvements_Actual_Value": 115339,
+   "GIS_Land_Actual_Value": 15262,
+   "GIS_Owner1": "TESTOWNER 86AC1D",
+   "GIS_Owner1_Address": "5415 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 20,
+   "Site": "TESTOWNER 389823",
+   "SiteCity": "MAYHILL",
+   "SiteZip": "88339"
+  },
+  {
+   "GIS_Account_Number": "R021970",
+   "GIS_Final_Actual_Value": 379154,
+   "GIS_Improvements_Actual_Value": 307696,
+   "GIS_Land_Actual_Value": 71458,
+   "GIS_Owner1": "TESTOWNER 0DB57A",
+   "GIS_Owner1_Address": "1918 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 21,
+   "Site": "TESTOWNER D4EE0E",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R040724",
+   "GIS_Final_Actual_Value": 393927,
+   "GIS_Improvements_Actual_Value": 337627,
+   "GIS_Land_Actual_Value": 56300,
+   "GIS_Owner1": "TESTOWNER EB7A6F",
+   "GIS_Owner1_Address": "5234 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 22,
+   "Site": "TESTOWNER C5CA1E",
+   "SiteCity": "MAYHILL",
+   "SiteZip": "88339"
+  },
+  {
+   "GIS_Account_Number": "R040740",
+   "GIS_Final_Actual_Value": 252661,
+   "GIS_Improvements_Actual_Value": 231955,
+   "GIS_Land_Actual_Value": 20706,
+   "GIS_Owner1": "TESTOWNER 149A66",
+   "GIS_Owner1_Address": "5092 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 23,
+   "Site": "TESTOWNER 8CC0C2",
+   "SiteCity": "MAYHILL",
+   "SiteZip": "88339"
+  },
+  {
+   "GIS_Account_Number": "R019390",
+   "GIS_Final_Actual_Value": 16421,
+   "GIS_Improvements_Actual_Value": 900,
+   "GIS_Land_Actual_Value": 15521,
+   "GIS_Owner1": "TESTOWNER 440D39",
+   "GIS_Owner1_Address": "3760 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 24,
+   "Site": "TESTOWNER 1BD568",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  },
+  {
+   "GIS_Account_Number": "R010378",
+   "GIS_Final_Actual_Value": 178232,
+   "GIS_Improvements_Actual_Value": 166136,
+   "GIS_Land_Actual_Value": 12096,
+   "GIS_Owner1": "TESTOWNER F7BC36",
+   "GIS_Owner1_Address": "1901 TEST ST",
+   "GIS_Tax_Year": 2025,
+   "ObjectId2": 25,
+   "Site": "TESTOWNER 5D4374",
+   "SiteCity": "ALAMOGORDO",
+   "SiteZip": "88310"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/Qzsv71UymdXsOPnR/arcgis/rest/services/Parcel_OteroNM/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -105.9695713,
+    33.0955033
+   ]
+  },
+  {
+   "centroid": [
+    -105.9443893,
+    32.9182377
+   ]
+  },
+  {
+   "centroid": [
+    -105.9493199,
+    32.8741823
+   ]
+  },
+  {
+   "centroid": [
+    -105.9545396,
+    32.875907
+   ]
+  },
+  {
+   "centroid": [
+    -105.9404737,
+    32.8232672
+   ]
+  },
+  {
+   "centroid": [
+    -105.6175082,
+    32.9404321
+   ]
+  },
+  {
+   "centroid": [
+    -105.5951253,
+    32.9341647
+   ]
+  },
+  {
+   "centroid": [
+    -105.5921545,
+    32.93669
+   ]
+  },
+  {
+   "centroid": [
+    -105.9307936,
+    32.8987968
+   ]
+  },
+  {
+   "centroid": [
+    -106.0166385,
+    33.0731998
+   ]
+  },
+  {
+   "centroid": [
+    -105.5900878,
+    32.9318139
+   ]
+  },
+  {
+   "centroid": [
+    -105.9518884,
+    32.8780289
+   ]
+  },
+  {
+   "centroid": [
+    -106.0821929,
+    33.0922182
+   ]
+  },
+  {
+   "centroid": [
+    -105.9605537,
+    32.864371
+   ]
+  },
+  {
+   "centroid": [
+    -105.6183749,
+    32.9404179
+   ]
+  },
+  {
+   "centroid": [
+    -106.0969081,
+    33.3195117
+   ]
+  },
+  {
+   "centroid": [
+    -105.9495514,
+    33.1277007
+   ]
+  },
+  {
+   "centroid": [
+    -105.9933438,
+    32.855936
+   ]
+  },
+  {
+   "centroid": [
+    -105.9362267,
+    32.9043865
+   ]
+  },
+  {
+   "centroid": [
+    -105.6153086,
+    32.9287243
+   ]
+  },
+  {
+   "centroid": [
+    -105.9269285,
+    32.885269
+   ]
+  },
+  {
+   "centroid": [
+    -105.5902587,
+    32.9382027
+   ]
+  },
+  {
+   "centroid": [
+    -105.5917182,
+    32.9355077
+   ]
+  },
+  {
+   "centroid": [
+    -105.9482079,
+    32.8758056
+   ]
+  },
+  {
+   "centroid": [
+    -105.9799986,
+    32.8579161
+   ]
+  }
+ ],
+ "where": "1=1"
+}

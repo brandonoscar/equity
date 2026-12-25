@@ -1,0 +1,30 @@
+source_id: nh.goffstown.parcels
+state: NH
+# Town of Goffstown (NH, Hillsborough County) parcels with the assessor's records (6,933 rows
+# with an owner on 2026-12-23, edited 2026-07-22): owner, co-owner, mailing address. Mailing-
+# label table: no property address, and condominium units share a LINK_ID (6,990 rows, 5,876
+# ids), so only the first unit's owner is kept. nh.statewide.parcels has no owner names.
+layer_url: https://services.arcgis.com/9Ryy1DsyVOP8MR2j/arcgis/rest/services/Parcels_MassGIS_2_view/FeatureServer/1
+filter: "LINK_ID IS NOT NULL AND D_GIS_OWNER1 > ' '"
+order_by: OBJECTID
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "011"}
+# LINK_ID is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "GOFFSTOWN "
+fields:
+  parcel_id: LINK_ID
+  owner1: D_GIS_OWNER1
+  owner2: D_GIS_OWNER2
+  mail_line1: D_GIS_OWN_ADDR1
+  mail_line2: D_GIS_OWN_ADDR2
+  mail_city: D_GIS_OWN_CITY
+  mail_state: D_GIS_OWN_STATE
+  mail_zip: D_GIS_OWN_ZIP
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=65426714380e4d449bdb6200daff6005
+  summary: "Town of Goffstown, NH ArcGIS Online account, item 'Parcel Owner Information', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

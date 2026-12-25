@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "ACCTID": "01000012",
+   "ADDRESS": "6969 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 1,
+   "OWNADD1": "TESTOWNER 04317D",
+   "OWNCITY": "FEDERALSBURG",
+   "OWNERZIP": "21632",
+   "OWNNAME1": "TESTOWNER 333426",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000020",
+   "ADDRESS": "4761 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 2,
+   "OWNADD1": "TESTOWNER 67F117",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER EF87C2",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000039",
+   "ADDRESS": "5298 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 3,
+   "OWNADD1": "TESTOWNER 789420",
+   "OWNCITY": "SEAFORD",
+   "OWNERZIP": "19973",
+   "OWNNAME1": "TESTOWNER 8D517E",
+   "OWNNAME2": "TESTOWNER 0AED5E",
+   "OWNSTATE": "DE",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000047",
+   "ADDRESS": "1550 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 4,
+   "OWNADD1": "TESTOWNER 0EFE1F",
+   "OWNCITY": "MILLSBORO",
+   "OWNERZIP": "19966",
+   "OWNNAME1": "TESTOWNER 8EE4B7 LLC",
+   "OWNNAME2": " ",
+   "OWNSTATE": "DE",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000055",
+   "ADDRESS": "4581 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 5,
+   "OWNADD1": "TESTOWNER 0EFE1F",
+   "OWNCITY": "MILLSBORO",
+   "OWNERZIP": "19966",
+   "OWNNAME1": "TESTOWNER 8EE4B7 LLC",
+   "OWNNAME2": " ",
+   "OWNSTATE": "DE",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000063",
+   "ADDRESS": "2141 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 6,
+   "OWNADD1": "TESTOWNER AE9A07",
+   "OWNCITY": "SEAFORD",
+   "OWNERZIP": "19973",
+   "OWNNAME1": "TESTOWNER 16C8E6 LLC",
+   "OWNNAME2": " ",
+   "OWNSTATE": "DE",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000071",
+   "ADDRESS": "5915 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 7,
+   "OWNADD1": "TESTOWNER 2D4228",
+   "OWNCITY": "ARLINGTON",
+   "OWNERZIP": "22204",
+   "OWNNAME1": "TESTOWNER 7B27AF",
+   "OWNNAME2": " ",
+   "OWNSTATE": "VA",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000098",
+   "ADDRESS": " ",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 8,
+   "OWNADD1": "TESTOWNER ABB07C",
+   "OWNCITY": "SEAFORD",
+   "OWNERZIP": "19973",
+   "OWNNAME1": "TESTOWNER C8AB77 LLC",
+   "OWNNAME2": " ",
+   "OWNSTATE": "DE",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000128",
+   "ADDRESS": "1666 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 9,
+   "OWNADD1": "TESTOWNER 292617",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER 593941",
+   "OWNNAME2": "TESTOWNER C45DCE",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000136",
+   "ADDRESS": " ",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 10,
+   "OWNADD1": "TESTOWNER 6F837E",
+   "OWNCITY": "HURLOCK",
+   "OWNERZIP": "21643",
+   "OWNNAME1": "TESTOWNER A17F8E",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000144",
+   "ADDRESS": "3133 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 11,
+   "OWNADD1": "TESTOWNER 036DE8",
+   "OWNCITY": "FEDERALSBURG",
+   "OWNERZIP": "21632",
+   "OWNNAME1": "TESTOWNER A2CF25",
+   "OWNNAME2": "TESTOWNER 768522",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000152",
+   "ADDRESS": "764 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 12,
+   "OWNADD1": "TESTOWNER C6466F",
+   "OWNCITY": "FEDERALSBURG",
+   "OWNERZIP": "21632",
+   "OWNNAME1": "TESTOWNER 2CAB61",
+   "OWNNAME2": "TESTOWNER 93559E",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000160",
+   "ADDRESS": "2749 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 13,
+   "OWNADD1": "TESTOWNER 827B31",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER 83BA2A",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000179",
+   "ADDRESS": "4175 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 14,
+   "OWNADD1": "TESTOWNER 3A9BBD",
+   "OWNCITY": "READING",
+   "OWNERZIP": "19606",
+   "OWNNAME1": "TESTOWNER 3F6FE3",
+   "OWNNAME2": " ",
+   "OWNSTATE": "PA",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000187",
+   "ADDRESS": "3862 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 15,
+   "OWNADD1": "TESTOWNER BE21E9",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER 45767A",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000209",
+   "ADDRESS": "6864 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 16,
+   "OWNADD1": "TESTOWNER FBD414",
+   "OWNCITY": "FEDERALSBURG",
+   "OWNERZIP": "21632",
+   "OWNNAME1": "TESTOWNER 35CD7E",
+   "OWNNAME2": "TESTOWNER B7C21A",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000217",
+   "ADDRESS": "6453 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 17,
+   "OWNADD1": "TESTOWNER 317AE6",
+   "OWNCITY": "FEDERALSBURG",
+   "OWNERZIP": "21632",
+   "OWNNAME1": "TESTOWNER 3F519F",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000225",
+   "ADDRESS": "4866 TEST ST",
+   "CITY": "FEDERALSBURG",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 18,
+   "OWNADD1": "TESTOWNER F7DB8D",
+   "OWNCITY": "QUEEN ANNE",
+   "OWNERZIP": "21657",
+   "OWNNAME1": "TESTOWNER 72B21A",
+   "OWNNAME2": "TESTOWNER 635D09",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21632"
+  },
+  {
+   "ACCTID": "01000233",
+   "ADDRESS": "2432 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 19,
+   "OWNADD1": "TESTOWNER B46F4C",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER F1D7CB",
+   "OWNNAME2": "TESTOWNER 75B2DC",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000241",
+   "ADDRESS": "2794 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 20,
+   "OWNADD1": "TESTOWNER 920EB9",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER 04DB9E",
+   "OWNNAME2": "TESTOWNER CC69BC",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000268",
+   "ADDRESS": "8575 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 21,
+   "OWNADD1": "TESTOWNER C96242",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER 85AF19",
+   "OWNNAME2": "TESTOWNER 6BCEB2",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000276",
+   "ADDRESS": "8082 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 22,
+   "OWNADD1": "TESTOWNER 9D5B53",
+   "OWNCITY": "SHARPTOWN",
+   "OWNERZIP": "21861",
+   "OWNNAME1": "TESTOWNER A4A5FB LLC",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000284",
+   "ADDRESS": " ",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Agricultural",
+   "LU": "A",
+   "OBJECTID": 23,
+   "OWNADD1": "TESTOWNER 2E52D7",
+   "OWNCITY": "GAMBRILLS",
+   "OWNERZIP": "21054",
+   "OWNNAME1": "TESTOWNER 8462D1 LLC",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000292",
+   "ADDRESS": "5500 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 24,
+   "OWNADD1": "TESTOWNER 0AA4FB",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER 0B304F",
+   "OWNNAME2": "TESTOWNER 82CD39",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  },
+  {
+   "ACCTID": "01000314",
+   "ADDRESS": "7117 TEST ST",
+   "CITY": "RHODESDALE",
+   "DESCLU": "Residential",
+   "LU": "R",
+   "OBJECTID": 25,
+   "OWNADD1": "TESTOWNER 9CC5D2",
+   "OWNCITY": "RHODESDALE",
+   "OWNERZIP": "21659",
+   "OWNNAME1": "TESTOWNER 7DB70A",
+   "OWNNAME2": " ",
+   "OWNSTATE": "MD",
+   "ZIPCODE": "21659"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/yqhlYKSnzjiOzQig/arcgis/rest/services/PropParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -75.7469993,
+    38.6559712
+   ]
+  },
+  {
+   "centroid": [
+    -75.7867486,
+    38.5532819
+   ]
+  },
+  {
+   "centroid": [
+    -75.7229673,
+    38.6208049
+   ]
+  },
+  {
+   "centroid": [
+    -75.749393,
+    38.6542771
+   ]
+  },
+  {
+   "centroid": [
+    -75.7656398,
+    38.6762042
+   ]
+  },
+  {
+   "centroid": [
+    -75.716976,
+    38.6079047
+   ]
+  },
+  {
+   "centroid": [
+    -75.7077509,
+    38.6346352
+   ]
+  },
+  {
+   "centroid": [
+    -75.7290142,
+    38.56127
+   ]
+  },
+  {
+   "centroid": [
+    -75.7898326,
+    38.5865336
+   ]
+  },
+  {
+   "centroid": [
+    -75.7583509,
+    38.6548728
+   ]
+  },
+  {
+   "centroid": [
+    -75.7564134,
+    38.6787363
+   ]
+  },
+  {
+   "centroid": [
+    -75.7582372,
+    38.6804522
+   ]
+  },
+  {
+   "centroid": [
+    -75.7764621,
+    38.6113801
+   ]
+  },
+  {
+   "centroid": [
+    -75.7903907,
+    38.5819809
+   ]
+  },
+  {
+   "centroid": [
+    -75.7822094,
+    38.5754385
+   ]
+  },
+  {
+   "centroid": [
+    -75.7625396,
+    38.6331424
+   ]
+  },
+  {
+   "centroid": [
+    -75.7627019,
+    38.6358265
+   ]
+  },
+  {
+   "centroid": [
+    -75.7652442,
+    38.6489022
+   ]
+  },
+  {
+   "centroid": [
+    -75.752436,
+    38.6089434
+   ]
+  },
+  {
+   "centroid": [
+    -75.7583643,
+    38.6052203
+   ]
+  },
+  {
+   "centroid": [
+    -75.7909159,
+    38.5727578
+   ]
+  },
+  {
+   "centroid": [
+    -75.7910159,
+    38.5732079
+   ]
+  },
+  {
+   "centroid": [
+    -75.8045852,
+    38.5797562
+   ]
+  },
+  {
+   "centroid": [
+    -75.8026033,
+    38.5725306
+   ]
+  },
+  {
+   "centroid": [
+    -75.8013407,
+    38.5729019
+   ]
+  }
+ ],
+ "where": "(ACCTID > '0' AND OWNNAME1 > ' ') AND (1=1)"
+}

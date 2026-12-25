@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/QoaW7St2YeQIjL6d/arcgis/rest/services/Wythe_County_VA_WFL1/FeatureServer/6",
+ "rows": [
+  {
+   "LS_BOOK": "190001366",
+   "LS_DATE": 1558396800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 30000,
+   "OBJECTID": 1,
+   "SMAPNUM": "1-1"
+  },
+  {
+   "LS_BOOK": "394705",
+   "LS_DATE": 702518400000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 24000,
+   "OBJECTID": 2,
+   "SMAPNUM": "10-1"
+  },
+  {
+   "LS_BOOK": "10001704",
+   "LS_DATE": 989280000000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 6000,
+   "OBJECTID": 3,
+   "SMAPNUM": "10-1-1"
+  },
+  {
+   "LS_BOOK": "70001894",
+   "LS_DATE": 1179100800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 149900,
+   "OBJECTID": 4,
+   "SMAPNUM": "10-1-10"
+  },
+  {
+   "LS_BOOK": "70001894",
+   "LS_DATE": 1179100800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 149900,
+   "OBJECTID": 5,
+   "SMAPNUM": "10-1-11"
+  },
+  {
+   "LS_BOOK": "70001894",
+   "LS_DATE": 1179100800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 149900,
+   "OBJECTID": 6,
+   "SMAPNUM": "10-1-12"
+  },
+  {
+   "LS_BOOK": "220000482",
+   "LS_DATE": 1645142400000,
+   "LS_PAGE": null,
+   "LS_PRICE": 65000,
+   "OBJECTID": 7,
+   "SMAPNUM": "10-1-12A"
+  },
+  {
+   "LS_BOOK": "220000482",
+   "LS_DATE": 1645142400000,
+   "LS_PAGE": null,
+   "LS_PRICE": 65000,
+   "OBJECTID": 8,
+   "SMAPNUM": "10-1-13"
+  },
+  {
+   "LS_BOOK": "220000482",
+   "LS_DATE": 1645142400000,
+   "LS_PAGE": null,
+   "LS_PRICE": 65000,
+   "OBJECTID": 9,
+   "SMAPNUM": "10-1-14"
+  },
+  {
+   "LS_BOOK": "190000052",
+   "LS_DATE": 1546819200000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 0,
+   "OBJECTID": 10,
+   "SMAPNUM": "10-1-15"
+  },
+  {
+   "LS_BOOK": "190000052",
+   "LS_DATE": 1546819200000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 0,
+   "OBJECTID": 11,
+   "SMAPNUM": "10-1-16"
+  },
+  {
+   "LS_BOOK": "120001222",
+   "LS_DATE": 1335916800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 0,
+   "OBJECTID": 12,
+   "SMAPNUM": "10-1-17"
+  },
+  {
+   "LS_BOOK": "120001222",
+   "LS_DATE": 1335916800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 0,
+   "OBJECTID": 13,
+   "SMAPNUM": "10-1-18"
+  },
+  {
+   "LS_BOOK": "120001222",
+   "LS_DATE": 1335916800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 0,
+   "OBJECTID": 14,
+   "SMAPNUM": "10-1-19"
+  },
+  {
+   "LS_BOOK": "10001704",
+   "LS_DATE": 989280000000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 6000,
+   "OBJECTID": 15,
+   "SMAPNUM": "10-1-2"
+  },
+  {
+   "LS_BOOK": "120001222",
+   "LS_DATE": 1335916800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 0,
+   "OBJECTID": 16,
+   "SMAPNUM": "10-1-20"
+  },
+  {
+   "LS_BOOK": "120001222",
+   "LS_DATE": 1335916800000,
+   "LS_PAGE": "0",
+   "LS_PRICE": 0,
+   "OBJECTID": 17,
+   "SMAPNUM": "10-1-21"
+  },
+  {
+   "LS_BOOK": "220001777",
+   "LS_DATE": 1655164800000,
+   "LS_PAGE": null,
+   "LS_PRICE": 80000,
+   "OBJECTID": 18,
+   "SMAPNUM": "10-1-22"
+  },
+  {
+   "LS_BOOK": "220001777",
+   "LS_DATE": 1655164800000,
+   "LS_PAGE": null,
+   "LS_PRICE": 80000,
+   "OBJECTID": 19,
+   "SMAPNUM": "10-1-23"
+  },
+  {
+   "LS_BOOK": "220001777",
+   "LS_DATE": 1655164800000,
+   "LS_PAGE": null,
+   "LS_PRICE": 80000,
+   "OBJECTID": 20,
+   "SMAPNUM": "10-1-23A"
+  },
+  {
+   "LS_BOOK": "220001777",
+   "LS_DATE": 1655164800000,
+   "LS_PAGE": null,
+   "LS_PRICE": 80000,
+   "OBJECTID": 21,
+   "SMAPNUM": "10-1-24"
+  },
+  {
+   "LS_BOOK": "260001311",
+   "LS_DATE": 1779926400000,
+   "LS_PAGE": null,
+   "LS_PRICE": null,
+   "OBJECTID": 22,
+   "SMAPNUM": "10-1-25"
+  },
+  {
+   "LS_BOOK": "260001311",
+   "LS_DATE": 1779926400000,
+   "LS_PAGE": null,
+   "LS_PRICE": null,
+   "OBJECTID": 23,
+   "SMAPNUM": "10-1-26"
+  },
+  {
+   "LS_BOOK": "250002960",
+   "LS_DATE": 1765411200000,
+   "LS_PAGE": null,
+   "LS_PRICE": null,
+   "OBJECTID": 24,
+   "SMAPNUM": "10-1-27"
+  },
+  {
+   "LS_BOOK": "250002960",
+   "LS_DATE": 1765411200000,
+   "LS_PAGE": null,
+   "LS_PRICE": null,
+   "OBJECTID": 25,
+   "SMAPNUM": "10-1-28"
+  }
+ ],
+ "where": "(OWNER1 IS NOT NULL AND SMAPNUM IS NOT NULL AND LS_DATE >= DATE '1901-01-01' AND LS_DATE <= CURRENT_TIMESTAMP)"
+}

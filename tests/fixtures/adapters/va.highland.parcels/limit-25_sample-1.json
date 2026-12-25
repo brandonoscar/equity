@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "AMADR1": "TESTOWNER 332165",
+   "AMADR2": null,
+   "AMADR3": "MONTEREY VA",
+   "AMIPVL": 6700,
+   "AMLDVL": 32700,
+   "AMMAP_": "31A3 1 B1-8",
+   "AMMKVL": 165000,
+   "AMNAME": "TESTOWNER D1FCF2",
+   "AMYBLT": 1937,
+   "AMZIP1": 24465,
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER C3C278"
+  },
+  {
+   "AMADR1": "TESTOWNER 309BA2",
+   "AMADR2": null,
+   "AMADR3": "WEST ROXBURY MA",
+   "AMIPVL": 3000,
+   "AMLDVL": 263000,
+   "AMMAP_": "66 A 20",
+   "AMMKVL": 355700,
+   "AMNAME": "TESTOWNER 13063C",
+   "AMYBLT": 1854,
+   "AMZIP1": 2132,
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER 6F8F91"
+  },
+  {
+   "AMADR1": "TESTOWNER 06A9E4",
+   "AMADR2": null,
+   "AMADR3": "MCDOWELL VA",
+   "AMIPVL": 0,
+   "AMLDVL": 1000,
+   "AMMAP_": "46A A 32",
+   "AMMKVL": 1000,
+   "AMNAME": "TESTOWNER DEE32A",
+   "AMYBLT": 0,
+   "AMZIP1": 24458,
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 8D2E1D"
+  },
+  {
+   "AMADR1": "TESTOWNER 06A9E4",
+   "AMADR2": null,
+   "AMADR3": "MCDOWELL VA",
+   "AMIPVL": 0,
+   "AMLDVL": 1000,
+   "AMMAP_": "46A A 32",
+   "AMMKVL": 1000,
+   "AMNAME": "TESTOWNER DEE32A",
+   "AMYBLT": 0,
+   "AMZIP1": 24458,
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 8D2E1D"
+  },
+  {
+   "AMADR1": "TESTOWNER EDC05F",
+   "AMADR2": "TESTOWNER 9A8ACE",
+   "AMADR3": "WARM SPRINGS VA",
+   "AMIPVL": 0,
+   "AMLDVL": 1074400,
+   "AMMAP_": "8 A 10",
+   "AMMKVL": 1074400,
+   "AMNAME": "TESTOWNER 71932F",
+   "AMYBLT": 0,
+   "AMZIP1": 24484,
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER A9BED4"
+  },
+  {
+   "AMADR1": "TESTOWNER D50C74",
+   "AMADR2": null,
+   "AMADR3": "STAUNTON VA",
+   "AMIPVL": 0,
+   "AMLDVL": 215500,
+   "AMMAP_": "34 A 5",
+   "AMMKVL": 215500,
+   "AMNAME": "TESTOWNER 39E3B0 LLC",
+   "AMYBLT": 0,
+   "AMZIP1": 24401,
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER A647A9 LLC"
+  },
+  {
+   "AMADR1": "TESTOWNER 53E2B9",
+   "AMADR2": null,
+   "AMADR3": "BOLAR VA",
+   "AMIPVL": 3800,
+   "AMLDVL": 81600,
+   "AMMAP_": "76 A 28",
+   "AMMKVL": 85400,
+   "AMNAME": "TESTOWNER 60F6B5",
+   "AMYBLT": 0,
+   "AMZIP1": 24484,
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 788DAD"
+  },
+  {
+   "AMADR1": "TESTOWNER 95970B",
+   "AMADR2": null,
+   "AMADR3": "PORT REPUBLIC VA",
+   "AMIPVL": 6000,
+   "AMLDVL": 318200,
+   "AMMAP_": "45 A 2",
+   "AMMKVL": 324200,
+   "AMNAME": "TESTOWNER F7A79B",
+   "AMYBLT": 0,
+   "AMZIP1": 24471,
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 0DC182"
+  },
+  {
+   "AMADR1": "TESTOWNER 33EDD1",
+   "AMADR2": null,
+   "AMADR3": "MONTEREY VA",
+   "AMIPVL": 9200,
+   "AMLDVL": 160800,
+   "AMMAP_": "16 A 15",
+   "AMMKVL": 299700,
+   "AMNAME": "TESTOWNER 12E83F",
+   "AMYBLT": 1978,
+   "AMZIP1": 24465,
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER F642FB"
+  },
+  {
+   "AMADR1": "TESTOWNER B7E680",
+   "AMADR2": null,
+   "AMADR3": "CHARLOTTE NC",
+   "AMIPVL": 15000,
+   "AMLDVL": 506900,
+   "AMMAP_": "16 A 11",
+   "AMMKVL": 521900,
+   "AMNAME": "TESTOWNER D1C421",
+   "AMYBLT": 0,
+   "AMZIP1": 28216,
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER 8988B1"
+  },
+  {
+   "AMADR1": "TESTOWNER 480186",
+   "AMADR2": null,
+   "AMADR3": "SMITHFIELD VA",
+   "AMIPVL": 0,
+   "AMLDVL": 2000,
+   "AMMAP_": "66 A 6B",
+   "AMMKVL": 2000,
+   "AMNAME": "TESTOWNER A857E6",
+   "AMYBLT": 0,
+   "AMZIP1": 23430,
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER CFE676"
+  },
+  {
+   "AMADR1": "TESTOWNER 2D7BBD",
+   "AMADR2": null,
+   "AMADR3": "MONTEREY VA",
+   "AMIPVL": 5000,
+   "AMLDVL": 243500,
+   "AMMAP_": "14 A 31",
+   "AMMKVL": 248500,
+   "AMNAME": "TESTOWNER 1380C2",
+   "AMYBLT": 0,
+   "AMZIP1": 24465,
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER 910A2A"
+  },
+  {
+   "AMADR1": null,
+   "AMADR2": null,
+   "AMADR3": null,
+   "AMIPVL": 0,
+   "AMLDVL": 100,
+   "AMMAP_": "5 A 14",
+   "AMMKVL": 100,
+   "AMNAME": "TESTOWNER B06D18",
+   "AMYBLT": 0,
+   "AMZIP1": 0,
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER 54DE84"
+  },
+  {
+   "AMADR1": "TESTOWNER D7DF5E",
+   "AMADR2": null,
+   "AMADR3": "ELKINS WV",
+   "AMIPVL": 0,
+   "AMLDVL": 6000,
+   "AMMAP_": "5 A 6",
+   "AMMKVL": 6000,
+   "AMNAME": "TESTOWNER 76188C",
+   "AMYBLT": 0,
+   "AMZIP1": 26241,
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER BBBBCC"
+  },
+  {
+   "AMADR1": "TESTOWNER 135C58",
+   "AMADR2": null,
+   "AMADR3": "BROADWAY VA",
+   "AMIPVL": 0,
+   "AMLDVL": 5000,
+   "AMMAP_": "5 A 2",
+   "AMMKVL": 5000,
+   "AMNAME": "TESTOWNER D989CA",
+   "AMYBLT": 0,
+   "AMZIP1": 22815,
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER 1D76F6"
+  },
+  {
+   "AMADR1": "TESTOWNER B9B61E",
+   "AMADR2": null,
+   "AMADR3": "BLUE GRASS VA",
+   "AMIPVL": 2700,
+   "AMLDVL": 25000,
+   "AMMAP_": "10 A 41B",
+   "AMMKVL": 155700,
+   "AMNAME": "TESTOWNER 26A111",
+   "AMYBLT": 1986,
+   "AMZIP1": 24413,
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 3075B1"
+  },
+  {
+   "AMADR1": "TESTOWNER EBE52F",
+   "AMADR2": null,
+   "AMADR3": "BLUE GRASS VA",
+   "AMIPVL": 0,
+   "AMLDVL": 48800,
+   "AMMAP_": "10 A 29",
+   "AMMKVL": 73800,
+   "AMNAME": "TESTOWNER 453DDB",
+   "AMYBLT": 1914,
+   "AMZIP1": 24413,
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER EB4DE5"
+  },
+  {
+   "AMADR1": "TESTOWNER 98F8E2",
+   "AMADR2": null,
+   "AMADR3": "DAYTON VA",
+   "AMIPVL": 0,
+   "AMLDVL": 159600,
+   "AMMAP_": "10 A 33",
+   "AMMKVL": 159600,
+   "AMNAME": "TESTOWNER A189AF",
+   "AMYBLT": 0,
+   "AMZIP1": 22821,
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 6D1BBA"
+  },
+  {
+   "AMADR1": "TESTOWNER 98F8E2",
+   "AMADR2": null,
+   "AMADR3": "DAYTON VA",
+   "AMIPVL": 0,
+   "AMLDVL": 6000,
+   "AMMAP_": "10 A 39",
+   "AMMKVL": 6000,
+   "AMNAME": "TESTOWNER A189AF",
+   "AMYBLT": 0,
+   "AMZIP1": 22821,
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER 6D1BBA"
+  },
+  {
+   "AMADR1": "TESTOWNER 58C32F",
+   "AMADR2": null,
+   "AMADR3": "BLUE GRASS VA",
+   "AMIPVL": 32700,
+   "AMLDVL": 30000,
+   "AMMAP_": "10 A 41A",
+   "AMMKVL": 246200,
+   "AMNAME": "TESTOWNER 0EF62A",
+   "AMYBLT": 1976,
+   "AMZIP1": 24413,
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER DA0070"
+  },
+  {
+   "AMADR1": "TESTOWNER DAA733",
+   "AMADR2": null,
+   "AMADR3": "MCDOWELL VA",
+   "AMIPVL": 29200,
+   "AMLDVL": 324000,
+   "AMMAP_": "45 A 1B",
+   "AMMKVL": 496100,
+   "AMNAME": "TESTOWNER 926F1A",
+   "AMYBLT": 2001,
+   "AMZIP1": 24458,
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER 7BC5C5"
+  },
+  {
+   "AMADR1": "TESTOWNER 0AA071",
+   "AMADR2": null,
+   "AMADR3": "DOE HILL VA",
+   "AMIPVL": 60600,
+   "AMLDVL": 57500,
+   "AMMAP_": "45 A 7",
+   "AMMKVL": 402000,
+   "AMNAME": "TESTOWNER 735E76",
+   "AMYBLT": 2014,
+   "AMZIP1": 24433,
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER F351AA"
+  },
+  {
+   "AMADR1": "TESTOWNER 63B76A",
+   "AMADR2": null,
+   "AMADR3": "ARLINGTON VA",
+   "AMIPVL": 26600,
+   "AMLDVL": 47900,
+   "AMMAP_": "45 A 6",
+   "AMMKVL": 185100,
+   "AMNAME": "TESTOWNER C836FA",
+   "AMYBLT": 1894,
+   "AMZIP1": 22201,
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER A64FF6"
+  },
+  {
+   "AMADR1": "TESTOWNER 480D6F",
+   "AMADR2": null,
+   "AMADR3": "MECHANICSVILLE VA",
+   "AMIPVL": 0,
+   "AMLDVL": 18500,
+   "AMMAP_": "45A 1 9",
+   "AMMKVL": 18500,
+   "AMNAME": "TESTOWNER 677454",
+   "AMYBLT": 0,
+   "AMZIP1": 23116,
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER A2C658"
+  },
+  {
+   "AMADR1": "TESTOWNER 0AA071",
+   "AMADR2": null,
+   "AMADR3": "DOE HILL VA",
+   "AMIPVL": 0,
+   "AMLDVL": 30000,
+   "AMMAP_": "45 A 11",
+   "AMMKVL": 30000,
+   "AMNAME": "TESTOWNER 81B384",
+   "AMYBLT": 0,
+   "AMZIP1": 24433,
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER A70567"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/nMfXWhdCyTwElIOK/arcgis/rest/services/Parcels_Temp/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.5834278,
+    38.4079452
+   ]
+  },
+  {
+   "centroid": [
+    -79.6374396,
+    38.2536803
+   ]
+  },
+  {
+   "centroid": [
+    -79.4901695,
+    38.3355504
+   ]
+  },
+  {
+   "centroid": [
+    -79.4901113,
+    38.3351671
+   ]
+  },
+  {
+   "centroid": [
+    -79.6429665,
+    38.5056278
+   ]
+  },
+  {
+   "centroid": [
+    -79.4931642,
+    38.4049756
+   ]
+  },
+  {
+   "centroid": [
+    -79.6489957,
+    38.2441585
+   ]
+  },
+  {
+   "centroid": [
+    -79.5141614,
+    38.3694208
+   ]
+  },
+  {
+   "centroid": [
+    -79.5383999,
+    38.4758686
+   ]
+  },
+  {
+   "centroid": [
+    -79.5350266,
+    38.4814752
+   ]
+  },
+  {
+   "centroid": [
+    -79.6597982,
+    38.2864996
+   ]
+  },
+  {
+   "centroid": [
+    -79.5942401,
+    38.4816622
+   ]
+  },
+  {
+   "centroid": [
+    -79.5525724,
+    38.5529275
+   ]
+  },
+  {
+   "centroid": [
+    -79.5644759,
+    38.5441283
+   ]
+  },
+  {
+   "centroid": [
+    -79.5674734,
+    38.5594398
+   ]
+  },
+  {
+   "centroid": [
+    -79.5464049,
+    38.5142664
+   ]
+  },
+  {
+   "centroid": [
+    -79.5477762,
+    38.5018904
+   ]
+  },
+  {
+   "centroid": [
+    -79.5436509,
+    38.5086324
+   ]
+  },
+  {
+   "centroid": [
+    -79.5470953,
+    38.512525
+   ]
+  },
+  {
+   "centroid": [
+    -79.5466137,
+    38.5137234
+   ]
+  },
+  {
+   "centroid": [
+    -79.522572,
+    38.3730522
+   ]
+  },
+  {
+   "centroid": [
+    -79.5067941,
+    38.3599651
+   ]
+  },
+  {
+   "centroid": [
+    -79.5032129,
+    38.3574806
+   ]
+  },
+  {
+   "centroid": [
+    -79.5019561,
+    38.3516788
+   ]
+  },
+  {
+   "centroid": [
+    -79.5093428,
+    38.3528228
+   ]
+  }
+ ],
+ "where": "(AMMAP_ IS NOT NULL AND AMMAP_ NOT IN ('', '456', '678')) AND (1=1)"
+}
