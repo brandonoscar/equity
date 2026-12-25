@@ -1,0 +1,29 @@
+# City of San Diego, Office of the City Treasurer, "Business Tax Certificates" (data.sandiego.gov,
+# ODC PDDL): every business registered with the city, active and closed, with the owner's name
+# (a person for the sole proprietors: 24,924 of the 59,508 active on 2026-12-25), the trade name,
+# the business address and the start date. Six CSV files, rewritten daily.
+source_id: ca.san_diego.businesses
+state: CA
+jurisdiction: "06073"
+fetch: csv
+urls:
+  - https://seshat.datasd.org/business_tax_certificates/sd_businesses_active_datasd.csv
+  - https://seshat.datasd.org/business_tax_certificates/sd_businesses_inactive_2015tocurr_datasd.csv
+  - https://seshat.datasd.org/business_tax_certificates/sd_businesses_inactive_2010to2015_datasd.csv
+  - https://seshat.datasd.org/business_tax_certificates/sd_businesses_inactive_2000to2010_datasd.csv
+  - https://seshat.datasd.org/business_tax_certificates/sd_businesses_inactive_1990to2000_datasd.csv
+  - https://seshat.datasd.org/business_tax_certificates/sd_businesses_inactive_pre1990_datasd.csv
+key: account_key
+id_prefix: "SD-BTC:"
+terms_url: https://data.sandiego.gov/datasets/business-tax-certificates/
+terms_summary: "City of San Diego open data, Open Data Commons Public Domain Dedication and License (PDDL): any use, no login."
+checked_on: 2026-12-25
+license:
+  name: [dba_name, business_owner_name]
+  type: naics_description
+  status: account_status
+  issued_on: date_business_start
+  address: {street: [address_no, address_no_fraction, address_pd, address_road, address_sfx, address_suite], city: address_city, state: address_state, zip: address_zip}
+holders:
+  - {role: other, title: OWNER, with_type: false, name: business_owner_name, address: {street: [address_no, address_no_fraction, address_pd, address_road, address_sfx, address_suite], city: address_city, state: address_state, zip: address_zip}}
+pii_fields: [business_owner_name, dba_name, address_no, address_road, address_po_box, address_pmb_box, account_key, lat, lng]

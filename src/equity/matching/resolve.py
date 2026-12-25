@@ -2817,13 +2817,19 @@ TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument
 # boards, as extra registries filtered to the run's state; they are optional: a run never
 # fails for want of them (missing_sources leaves them out), and --list-sources names them
 # under "optional_sources" so a loader can pull them.
-NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.msha_mines", "us.fcc.uls_amateur",
+#
+# us.irs.ptin_holders is searched but not read here: its trade names are mostly the firm that
+# employs the preparer, so it says where a person works, not what they own.
+NATIONAL_REGISTRIES = ["us.cms.nppes", "us.dol.form5500", "us.dol.msha_mines",
+                       "us.epa.frs.owners_operators", "us.fcc.uls_amateur",
                        "us.fcc.uls_gmrs", "us.fcc.uls_land_mobile_broadcast",
                        "us.fcc.uls_land_mobile_commercial", "us.fcc.uls_land_mobile_private",
                        "us.fmcsa.carrier_census", "us.irs.990_officers", "us.sec.form_d",
                        "us.sec.iapd_advisers", "us.sec.insiders",
                        "us.senate.lda_registrants", "us.uspto.patent_assignments",
                        "us.uspto.trademark_assignments", "us.uspto.trademark_owners"]  # fmt: skip
+# Single-state lists of the people behind businesses that are not license configs.
+STATE_REGISTRIES = {"TX": ["tx.rrc.p5_organizations"]}
 
 
 def run_state(state: str) -> str:
@@ -2837,7 +2843,7 @@ def optional_registries(state: str) -> list[str]:
 
     prefix = run_state(state).lower() + "."
     boards = {a.source_id for a in all_license_adapters() if a.source_id.startswith(prefix)}
-    return sorted(set(NATIONAL_REGISTRIES) | boards)
+    return sorted({*NATIONAL_REGISTRIES, *STATE_REGISTRIES.get(run_state(state), []), *boards})
 
 
 def bankruptcy_sources(state: str) -> list[str]:

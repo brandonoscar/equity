@@ -294,6 +294,13 @@ rules:
   - match: [ca.cslb.license_master, ca.cslb.personnel]
     every_hours: 168
     mode: rebuild
+  # Identity sources rewritten monthly by their publishers (Form 5500 sponsors, EPA facility
+  # owners, Texas RRC P-5 organizations); the IRS PTIN files change about twice a year and San
+  # Diego's certificates daily, both read monthly: new names, not events with a deadline.
+  - match: [us.dol.form5500, us.epa.frs.owners_operators, tx.rrc.p5_organizations,
+            us.irs.ptin_holders, ca.san_diego.businesses]
+    every_hours: 720
+    mode: rebuild
   # FMCSA Licensing and Insurance (Motus "All With History" datasets, refreshed daily):
   # authority status, insurance on file and policy cancellations change daily; read weekly.
   - match: [us.fmcsa.licensing_insurance]
