@@ -1,0 +1,35 @@
+source_id: oh.muskingum.delinquent_taxes
+state: OH
+county_fips: "39119"
+# Muskingum County OH parcels that owe real property tax from earlier years: the county parcel
+# layer (the layer oh.muskingum.parcels reads; data of 2026-12-14), which carries the auditor's
+# tax columns, filtered to rows with PriorTax above 0 and Paid below it (1,418 parcels,
+# $2,658,334, on 2026-12-23). PriorTax is the tax carried over from years before TaxYear (2025)
+# and is the amount, as published; Paid (all payments in the year) is not subtracted. Rows where
+# Paid covers PriorTax are left out. Delinquent taxes are a lien on the parcel (ORC 5721.10): a
+# senior lien, not a judgment. No delinquency date is published, so the date is the day the list
+# was read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Parcel/FeatureServer/0
+where: "TaxYear > 0 AND PriorTax > 0 AND Paid < PriorTax"
+single_partition: true
+order_by: [FID]
+select: [FID, PARCELNUM, OwnerConta, OwnerCon_1, OwnerCon_2, OwnerCon_3, OwnerCon_4, PriorTax, Paid, TaxYear]
+listed_on: listed_on
+date_field: listed_on
+uid: PARCELNUM
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Muskingum County delinquent real property tax
+amount: PriorTax
+parties:
+  - role: debtor
+    name: OwnerConta
+    address: {line1: OwnerCon_1, city: OwnerCon_2, state: OwnerCon_3, zip: OwnerCon_4}
+  - {role: creditor, const: Muskingum County Treasurer, person_names: false}
+parcel: {kind: pin, field: PARCELNUM, county_fips: "39119", strip: '-'}   # = oh.muskingum.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aad4c1fd3f5f408499a748b84d245180
+  summary: "Muskingum County GIS ArcGIS Online organization, item 'Parcel', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

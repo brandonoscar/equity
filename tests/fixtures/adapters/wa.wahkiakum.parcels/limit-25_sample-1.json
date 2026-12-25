@@ -1,0 +1,503 @@
+{
+ "attributes": [
+  {
+   "Geographic": "010805110001",
+   "MailingAddress1": "8569 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "",
+   "OBJECTID": 1,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "9600",
+   "Primary_Use_Name": "Undeveloped Land And Water Areas",
+   "Property_O": "TESTOWNER 873169",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010805220001",
+   "MailingAddress1": "8569 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "",
+   "OBJECTID": 2,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "9600",
+   "Primary_Use_Name": "Undeveloped Land And Water Areas",
+   "Property_O": "TESTOWNER 873169",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010805230001",
+   "MailingAddress1": "5547 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "LONGVIEW",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98632",
+   "OBJECTID": 3,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "8800",
+   "Primary_Use_Name": "Resource Production And Extraction",
+   "Property_O": "TESTOWNER 2A3FF1",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010805310005",
+   "MailingAddress1": "8569 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "",
+   "OBJECTID": 4,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "9600",
+   "Primary_Use_Name": "Undeveloped Land And Water Areas",
+   "Property_O": "TESTOWNER 873169",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806110001",
+   "MailingAddress1": "9009 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 5,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "8800",
+   "Primary_Use_Name": "Resource Production And Extraction",
+   "Property_O": "TESTOWNER 3C9085",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806110003",
+   "MailingAddress1": "9009 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 7,
+   "Parcel_Add": "TESTOWNER CEEFD8",
+   "Primary_Use_Code": "1101",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 3C9085",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806130001",
+   "MailingAddress1": "6537 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 8,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "8800",
+   "Primary_Use_Name": "Resource Production And Extraction",
+   "Property_O": "TESTOWNER 95DB64",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806130003",
+   "MailingAddress1": "6537 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 9,
+   "Parcel_Add": "TESTOWNER AEE374",
+   "Primary_Use_Code": "8801",
+   "Primary_Use_Name": "Resource Production And Extraction",
+   "Property_O": "TESTOWNER C33639",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806140001",
+   "MailingAddress1": "6204 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "SEATTLE",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98104",
+   "OBJECTID": 10,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "8800",
+   "Primary_Use_Name": "Resource Production And Extraction",
+   "Property_O": "TESTOWNER 9E6D48 INC",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806210002",
+   "MailingAddress1": "4858 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 11,
+   "Parcel_Add": "TESTOWNER 56B1EE",
+   "Primary_Use_Code": "1100",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 42ED76",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806210004",
+   "MailingAddress1": "2272 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 13,
+   "Parcel_Add": "TESTOWNER DB7A4A",
+   "Primary_Use_Code": "1151",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 96D66C",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806210005",
+   "MailingAddress1": "8461 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 14,
+   "Parcel_Add": "TESTOWNER DF6A11",
+   "Primary_Use_Code": "1101",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 6CB6FF",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806210006",
+   "MailingAddress1": "5472 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 15,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "9100",
+   "Primary_Use_Name": "Undeveloped Land And Water Areas",
+   "Property_O": "TESTOWNER 4B082A",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806210009",
+   "MailingAddress1": "8424 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 17,
+   "Parcel_Add": "TESTOWNER 5468FF",
+   "Primary_Use_Code": "1100",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 304A27",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806240001",
+   "MailingAddress1": "4870 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CENTRALIA",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98531",
+   "OBJECTID": 18,
+   "Parcel_Add": null,
+   "Primary_Use_Code": "8800",
+   "Primary_Use_Name": "Resource Production And Extraction",
+   "Property_O": "TESTOWNER FC51EE LLC",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806240002",
+   "MailingAddress1": "5273 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 19,
+   "Parcel_Add": "TESTOWNER BD21A5",
+   "Primary_Use_Code": "9600",
+   "Primary_Use_Name": "Undeveloped Land And Water Areas",
+   "Property_O": "TESTOWNER 48155B",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806310001",
+   "MailingAddress1": "2865 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 20,
+   "Parcel_Add": "TESTOWNER 6DC393",
+   "Primary_Use_Code": "8801",
+   "Primary_Use_Name": "Resource Production And Extraction",
+   "Property_O": "TESTOWNER 30FB4A",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806310002",
+   "MailingAddress1": "5865 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 21,
+   "Parcel_Add": "TESTOWNER 5B61EF",
+   "Primary_Use_Code": "1151",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 93C4B5",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806310004",
+   "MailingAddress1": "5156 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 22,
+   "Parcel_Add": "TESTOWNER A2B757",
+   "Primary_Use_Code": "9101",
+   "Primary_Use_Name": "Undeveloped Land And Water Areas",
+   "Property_O": "TESTOWNER 0FB6FB LLC",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806310005",
+   "MailingAddress1": "5621 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 23,
+   "Parcel_Add": "TESTOWNER 292F85",
+   "Primary_Use_Code": "1100",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 5F630C",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806310006",
+   "MailingAddress1": "8568 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 24,
+   "Parcel_Add": "TESTOWNER EAAAEA",
+   "Primary_Use_Code": "9100",
+   "Primary_Use_Name": "Undeveloped Land And Water Areas",
+   "Property_O": "TESTOWNER 560C88",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806310007",
+   "MailingAddress1": "1757 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 25,
+   "Parcel_Add": "TESTOWNER 3F4C11",
+   "Primary_Use_Code": "1100",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER A5FCC0",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806310008",
+   "MailingAddress1": "436 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 26,
+   "Parcel_Add": "TESTOWNER C43886",
+   "Primary_Use_Code": "1151",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 2714FD",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806340002",
+   "MailingAddress1": "8848 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 27,
+   "Parcel_Add": "TESTOWNER 583B8A",
+   "Primary_Use_Code": "1100",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER DFFF87",
+   "Zoning": "Unincorporated: No Zoning"
+  },
+  {
+   "Geographic": "010806340003",
+   "MailingAddress1": "1689 TEST ST",
+   "MailingAddress2": "",
+   "MailingAddress4City": "CATHLAMET",
+   "MailingAddress5State": "WA",
+   "MailingAddress6Code": "98612",
+   "OBJECTID": 28,
+   "Parcel_Add": "TESTOWNER 88D402",
+   "Primary_Use_Code": "1100",
+   "Primary_Use_Name": "Residential",
+   "Property_O": "TESTOWNER 43303D",
+   "Zoning": "Unincorporated: No Zoning"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/SQaKrZ90pTH1GKNW/arcgis/rest/services/Wahkiakum_County_Web_Map_Assessor_WFL1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -123.2384745,
+    46.2094478
+   ]
+  },
+  {
+   "centroid": [
+    -123.2497506,
+    46.2093651
+   ]
+  },
+  {
+   "centroid": [
+    -123.25526,
+    46.2048838
+   ]
+  },
+  null,
+  {
+   "centroid": [
+    -123.3584756,
+    46.2105976
+   ]
+  },
+  {
+   "centroid": [
+    -123.3572071,
+    46.2123681
+   ]
+  },
+  {
+   "centroid": [
+    -123.3648951,
+    46.21074
+   ]
+  },
+  {
+   "centroid": [
+    -123.3624107,
+    46.2106789
+   ]
+  },
+  {
+   "centroid": [
+    -123.3607733,
+    46.2083342
+   ]
+  },
+  {
+   "centroid": [
+    -123.3659677,
+    46.2139904
+   ]
+  },
+  {
+   "centroid": [
+    -123.3684707,
+    46.2145289
+   ]
+  },
+  {
+   "centroid": [
+    -123.3640391,
+    46.2134287
+   ]
+  },
+  {
+   "centroid": [
+    -123.3651024,
+    46.2134797
+   ]
+  },
+  {
+   "centroid": [
+    -123.3667856,
+    46.2140263
+   ]
+  },
+  {
+   "centroid": [
+    -123.3688866,
+    46.2100073
+   ]
+  },
+  {
+   "centroid": [
+    -123.3764183,
+    46.2135243
+   ]
+  },
+  {
+   "centroid": [
+    -123.3688127,
+    46.2048808
+   ]
+  },
+  {
+   "centroid": [
+    -123.3712823,
+    46.2020432
+   ]
+  },
+  {
+   "centroid": [
+    -123.3699922,
+    46.2011353
+   ]
+  },
+  {
+   "centroid": [
+    -123.3703038,
+    46.2017817
+   ]
+  },
+  {
+   "centroid": [
+    -123.3714306,
+    46.2014771
+   ]
+  },
+  {
+   "centroid": [
+    -123.3710555,
+    46.2013228
+   ]
+  },
+  {
+   "centroid": [
+    -123.3705681,
+    46.2012833
+   ]
+  },
+  {
+   "centroid": [
+    -123.3681755,
+    46.2027622
+   ]
+  },
+  {
+   "centroid": [
+    -123.3710825,
+    46.2025872
+   ]
+  }
+ ],
+ "where": "((Confidential_Parcel IS NULL OR Confidential_Parcel <> 'T') AND (PACs_Deleted_Property IS NULL OR PACs_Deleted_Property <> 'D') AND RetiredByRecord IS NULL) AND (1=1)"
+}

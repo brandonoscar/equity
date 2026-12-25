@@ -1,0 +1,181 @@
+{
+ "layer": "https://gis.auglaizecounty.org/arcgis/rest/services/BasemapServices/Parcels_and_Addresses_2019/MapServer/0",
+ "rows": [
+  {
+   "OBJECTID": 46,
+   "PAGE": "5938",
+   "PARID": "K3202001000",
+   "Transfer_Date": 1722229200000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 83,
+   "PAGE": "325",
+   "PARID": "K3201604300",
+   "Transfer_Date": 1716267600000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 114,
+   "PAGE": "5458",
+   "PARID": "E1503702400",
+   "Transfer_Date": 1733806800000,
+   "VOL": "OR 730"
+  },
+  {
+   "OBJECTID": 119,
+   "PAGE": "3460",
+   "PARID": "K3117700200",
+   "Transfer_Date": 1731906000000,
+   "VOL": "OR 730"
+  },
+  {
+   "OBJECTID": 128,
+   "PAGE": "5867",
+   "PARID": "K3200700300",
+   "Transfer_Date": 1722229200000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 131,
+   "PAGE": "5377",
+   "PARID": "J2703300301",
+   "Transfer_Date": 1715317200000,
+   "VOL": "OR 727"
+  },
+  {
+   "OBJECTID": 133,
+   "PAGE": "2509",
+   "PARID": "G2101800302",
+   "Transfer_Date": 1718686800000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 181,
+   "PAGE": "1866",
+   "PARID": "L3303300204",
+   "Transfer_Date": 1730178000000,
+   "VOL": "OR 730"
+  },
+  {
+   "OBJECTID": 182,
+   "PAGE": "1747",
+   "PARID": "K3100600501",
+   "Transfer_Date": 1730178000000,
+   "VOL": "OR 730"
+  },
+  {
+   "OBJECTID": 193,
+   "PAGE": "2469",
+   "PARID": "F1900501100",
+   "Transfer_Date": 1707973200000,
+   "VOL": "OR 726"
+  },
+  {
+   "OBJECTID": 197,
+   "PAGE": "5662",
+   "PARID": "B0536100400",
+   "Transfer_Date": 1727672400000,
+   "VOL": "OR 729"
+  },
+  {
+   "OBJECTID": 208,
+   "PAGE": "4014",
+   "PARID": "B0783302500",
+   "Transfer_Date": 1726030800000,
+   "VOL": "OR 729"
+  },
+  {
+   "OBJECTID": 257,
+   "PAGE": "4850",
+   "PARID": "B0709202600",
+   "Transfer_Date": 1733202000000,
+   "VOL": "OR 730"
+  },
+  {
+   "OBJECTID": 266,
+   "PAGE": "3327",
+   "PARID": "M3602301202",
+   "Transfer_Date": 1706504400000,
+   "VOL": "OR 726"
+  },
+  {
+   "OBJECTID": 273,
+   "PAGE": "5819",
+   "PARID": "B0770100200",
+   "Transfer_Date": 1715749200000,
+   "VOL": "OR 727"
+  },
+  {
+   "OBJECTID": 289,
+   "PAGE": "417",
+   "PARID": "H2303401800",
+   "Transfer_Date": 1734584400000,
+   "VOL": "OR 731"
+  },
+  {
+   "OBJECTID": 331,
+   "PAGE": "3503",
+   "PARID": "K3103907300",
+   "Transfer_Date": 1706763600000,
+   "VOL": "OR 726"
+  },
+  {
+   "OBJECTID": 332,
+   "PAGE": "5938",
+   "PARID": "K3205303400",
+   "Transfer_Date": 1722229200000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 384,
+   "PAGE": "8",
+   "PARID": "E1500703100",
+   "Transfer_Date": 1734325200000,
+   "VOL": "OR 731"
+  },
+  {
+   "OBJECTID": 394,
+   "PAGE": "807",
+   "PARID": "K3202802700",
+   "Transfer_Date": 1734930000000,
+   "VOL": "OR 731"
+  },
+  {
+   "OBJECTID": 403,
+   "PAGE": "1667",
+   "PARID": "M3900105800",
+   "Transfer_Date": 1717650000000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 408,
+   "PAGE": "3137",
+   "PARID": "L3401300601",
+   "Transfer_Date": 1719378000000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 414,
+   "PAGE": "1682",
+   "PARID": "F1701900105",
+   "Transfer_Date": 1711947600000,
+   "VOL": "OR 727"
+  },
+  {
+   "OBJECTID": 418,
+   "PAGE": "4799",
+   "PARID": "N4201700300",
+   "Transfer_Date": 1721019600000,
+   "VOL": "OR 728"
+  },
+  {
+   "OBJECTID": 438,
+   "PAGE": "340",
+   "PARID": "L3320003100",
+   "Transfer_Date": 1710219600000,
+   "VOL": "OR 727"
+  }
+ ],
+ "where": "Transfer_Date >= DATE '2024-01-01' AND Transfer_Date < DATE '2025-01-01'"
+}

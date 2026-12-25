@@ -1,0 +1,83 @@
+{
+ "rows": [
+  {
+   "location": "TESTOWNER 0389CE",
+   "owner": "TESTOWNER 4C87D4",
+   "parcel_id": "010-066",
+   "tax_due": "236.54"
+  },
+  {
+   "location": "TESTOWNER E66967",
+   "owner": "TESTOWNER 9491FA",
+   "parcel_id": "124-018-1",
+   "tax_due": "1,347.06"
+  },
+  {
+   "location": "TESTOWNER A228B4",
+   "owner": "TESTOWNER AC1AF3",
+   "parcel_id": "118-019",
+   "tax_due": "1,422.56"
+  },
+  {
+   "location": "TESTOWNER 385D87",
+   "owner": "TESTOWNER B67EDB",
+   "parcel_id": "149-002",
+   "tax_due": "5,132.04"
+  },
+  {
+   "location": "TESTOWNER 7CFC13",
+   "owner": "TESTOWNER 08D3FA LLC",
+   "parcel_id": "148-090",
+   "tax_due": "5,874.09"
+  },
+  {
+   "location": "TESTOWNER 588F39",
+   "owner": "TESTOWNER 5686BF",
+   "parcel_id": "011-016",
+   "tax_due": "6,025.12"
+  },
+  {
+   "location": "TESTOWNER 62061B",
+   "owner": "TESTOWNER E47960 LLC",
+   "parcel_id": "044-044",
+   "tax_due": "11,412.22"
+  },
+  {
+   "location": "TESTOWNER B27D04",
+   "owner": "TESTOWNER 4E99C9 LLC",
+   "parcel_id": "202-007",
+   "tax_due": "15,340.32"
+  },
+  {
+   "location": "TESTOWNER 6DEB5C",
+   "owner": "TESTOWNER 88C65C",
+   "parcel_id": "133-050",
+   "tax_due": "17,204.66"
+  },
+  {
+   "location": "TESTOWNER 2E87DA",
+   "owner": "TESTOWNER F55AD9 LLC",
+   "parcel_id": "147-030",
+   "tax_due": "17,838.43"
+  },
+  {
+   "location": "TESTOWNER 203F26",
+   "owner": "TESTOWNER 7E25CA",
+   "parcel_id": "134-040",
+   "tax_due": "1,717.08"
+  },
+  {
+   "location": "TESTOWNER CAD1AA",
+   "owner": "TESTOWNER EBE5CE",
+   "parcel_id": "066-006",
+   "tax_due": "18,746.49"
+  },
+  {
+   "location": "TESTOWNER A74567",
+   "owner": "TESTOWNER F59601 LLC",
+   "parcel_id": "124-017",
+   "tax_due": "32,394.64"
+  }
+ ],
+ "url": "https://wellesleyma.gov/DocumentCenter/View/54590"
+}

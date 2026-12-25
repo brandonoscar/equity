@@ -1,0 +1,27 @@
+source_id: il.iroquois.last_sale
+state: IL
+county_fips: "17075"
+# Iroquois County IL parcel layer (the layer il.iroquois.parcels reads;
+# 28,244 rows, 12,322 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 17075-<ParcelNumber>: the il.iroquois.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services6.arcgis.com/6FZQl5a5SiSFMv8P/arcgis/rest/services/Parcels/FeatureServer/0
+where: "(Owner IS NOT NULL AND Owner <> '') AND LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, LastSaleDate, LastSalePrice]
+date_field: LastSaleDate
+single_partition: true
+uid: [ParcelNumber, LastSaleDate]
+doc_type: DEED
+doc_type_raw: Iroquois County IL assessor last sale
+consideration: LastSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "17075"}   # = il.iroquois.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5e97cb022b3149878dfb811302f06a6c
+  summary: 'The il.iroquois.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

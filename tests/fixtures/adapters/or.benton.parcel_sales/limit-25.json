@@ -1,0 +1,181 @@
+{
+ "layer": "https://gis.co.benton.or.us/arcgis/rest/services/Public/Appraisal/MapServer/1",
+ "rows": [
+  {
+   "ACCT": "144539                    ",
+   "DATE_SALE": "2022-08-26",
+   "DEED": "2022-630986                   ",
+   "OBJECTID": 1,
+   "SALE_PRICE": 530000
+  },
+  {
+   "ACCT": "144414                    ",
+   "DATE_SALE": "2021-10-27",
+   "DEED": "2021-620609                   ",
+   "OBJECTID": 2,
+   "SALE_PRICE": 375000
+  },
+  {
+   "ACCT": "144695                    ",
+   "DATE_SALE": "2021-05-25",
+   "DEED": "2021-613213                   ",
+   "OBJECTID": 3,
+   "SALE_PRICE": 400000
+  },
+  {
+   "ACCT": "144679                    ",
+   "DATE_SALE": "2021-05-21",
+   "DEED": "2021-613093                   ",
+   "OBJECTID": 4,
+   "SALE_PRICE": 535000
+  },
+  {
+   "ACCT": "145312                    ",
+   "DATE_SALE": "2022-05-27",
+   "DEED": "2022-627870                   ",
+   "OBJECTID": 5,
+   "SALE_PRICE": 313000
+  },
+  {
+   "ACCT": "396499                    ",
+   "DATE_SALE": "2022-05-09",
+   "DEED": "2022-627324                   ",
+   "OBJECTID": 6,
+   "SALE_PRICE": 785000
+  },
+  {
+   "ACCT": "396501                    ",
+   "DATE_SALE": "2021-06-10",
+   "DEED": "2021-614000                   ",
+   "OBJECTID": 7,
+   "SALE_PRICE": 547834
+  },
+  {
+   "ACCT": "396514                    ",
+   "DATE_SALE": "2021-10-28",
+   "DEED": "2021-620685                   ",
+   "OBJECTID": 8,
+   "SALE_PRICE": 620000
+  },
+  {
+   "ACCT": "144158                    ",
+   "DATE_SALE": "2022-09-22",
+   "DEED": "2022-631699                   ",
+   "OBJECTID": 9,
+   "SALE_PRICE": 685000
+  },
+  {
+   "ACCT": "416778                    ",
+   "DATE_SALE": "2022-09-27",
+   "DEED": "2022-631795                   ",
+   "OBJECTID": 10,
+   "SALE_PRICE": 126000
+  },
+  {
+   "ACCT": "407085                    ",
+   "DATE_SALE": "2021-11-09",
+   "DEED": "2021-621140                   ",
+   "OBJECTID": 11,
+   "SALE_PRICE": 499000
+  },
+  {
+   "ACCT": "141501                    ",
+   "DATE_SALE": "2022-04-29",
+   "DEED": "2022-627057                   ",
+   "OBJECTID": 12,
+   "SALE_PRICE": 979000
+  },
+  {
+   "ACCT": "145056                    ",
+   "DATE_SALE": "2022-04-18",
+   "DEED": "2022-626678                   ",
+   "OBJECTID": 13,
+   "SALE_PRICE": 706875
+  },
+  {
+   "ACCT": "396895                    ",
+   "DATE_SALE": "2021-10-14",
+   "DEED": "2021-620005                   ",
+   "OBJECTID": 14,
+   "SALE_PRICE": 560000
+  },
+  {
+   "ACCT": "416775                    ",
+   "DATE_SALE": "2021-08-11",
+   "DEED": "2021-617257                   ",
+   "OBJECTID": 15,
+   "SALE_PRICE": 126000
+  },
+  {
+   "ACCT": "145015                    ",
+   "DATE_SALE": "2022-03-14",
+   "DEED": "2022-625577                   ",
+   "OBJECTID": 16,
+   "SALE_PRICE": 97972
+  },
+  {
+   "ACCT": "399193                    ",
+   "DATE_SALE": "2022-08-15",
+   "DEED": "2022-630544                   ",
+   "OBJECTID": 17,
+   "SALE_PRICE": 520000
+  },
+  {
+   "ACCT": "144133                    ",
+   "DATE_SALE": "2021-08-05",
+   "DEED": "2021-617001                   ",
+   "OBJECTID": 18,
+   "SALE_PRICE": 444500
+  },
+  {
+   "ACCT": "396879                    ",
+   "DATE_SALE": "2021-10-29",
+   "DEED": "2021-620772                   ",
+   "OBJECTID": 19,
+   "SALE_PRICE": 535000
+  },
+  {
+   "ACCT": "139430                    ",
+   "DATE_SALE": "2021-01-20",
+   "DEED": "2021-606891                   ",
+   "OBJECTID": 20,
+   "SALE_PRICE": 454500
+  },
+  {
+   "ACCT": "276414                    ",
+   "DATE_SALE": "2022-08-10",
+   "DEED": "2022-630446                   ",
+   "OBJECTID": 21,
+   "SALE_PRICE": 365000
+  },
+  {
+   "ACCT": "144869                    ",
+   "DATE_SALE": "2021-01-19",
+   "DEED": "2021-606778                   ",
+   "OBJECTID": 22,
+   "SALE_PRICE": 375000
+  },
+  {
+   "ACCT": "408235                    ",
+   "DATE_SALE": "2021-06-10",
+   "DEED": "2021-614012                   ",
+   "OBJECTID": 23,
+   "SALE_PRICE": 375000
+  },
+  {
+   "ACCT": "399317                    ",
+   "DATE_SALE": "2021-01-04",
+   "DEED": "2021-605815                   ",
+   "OBJECTID": 24,
+   "SALE_PRICE": 380000
+  },
+  {
+   "ACCT": "138952                    ",
+   "DATE_SALE": "2022-07-20",
+   "DEED": "2022-629792                   ",
+   "OBJECTID": 25,
+   "SALE_PRICE": 515000
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PPAddress": "5470 TEST ST",
+   "PPClassNumber": 518,
+   "PPImprValue": 11910,
+   "PPLandValue": 15830,
+   "PPOwner": "TESTOWNER 1ED176",
+   "PPTotalValue": 27740,
+   "Parcel2": "180150290000"
+  },
+  {
+   "OBJECTID": 2,
+   "PPAddress": "4066 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 37630,
+   "PPLandValue": 36860,
+   "PPOwner": "TESTOWNER BE62EC",
+   "PPTotalValue": 74490,
+   "Parcel2": "040250050000"
+  },
+  {
+   "OBJECTID": 3,
+   "PPAddress": "8093 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 274230,
+   "PPLandValue": 122060,
+   "PPOwner": "TESTOWNER 36429D LLC",
+   "PPTotalValue": 396290,
+   "Parcel2": "160030100000"
+  },
+  {
+   "OBJECTID": 4,
+   "PPAddress": "7565 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 91000,
+   "PPLandValue": 4860,
+   "PPOwner": "TESTOWNER 93AE23",
+   "PPTotalValue": 95860,
+   "Parcel2": "010260570000"
+  },
+  {
+   "OBJECTID": 5,
+   "PPAddress": "8828 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 124060,
+   "PPLandValue": 18710,
+   "PPOwner": "TESTOWNER 39AFFC",
+   "PPTotalValue": 142770,
+   "Parcel2": "210020230000"
+  },
+  {
+   "OBJECTID": 6,
+   "PPAddress": "5403 TEST ST",
+   "PPClassNumber": 111,
+   "PPImprValue": 485830,
+   "PPLandValue": 238940,
+   "PPOwner": "TESTOWNER 345F18",
+   "PPTotalValue": 724770,
+   "Parcel2": "240180050000"
+  },
+  {
+   "OBJECTID": 7,
+   "PPAddress": "6714 TEST ST",
+   "PPClassNumber": 599,
+   "PPImprValue": 710,
+   "PPLandValue": 4860,
+   "PPOwner": "TESTOWNER 4A4189",
+   "PPTotalValue": 5570,
+   "Parcel2": "010260080000"
+  },
+  {
+   "OBJECTID": 8,
+   "PPAddress": "7315 TEST ST",
+   "PPClassNumber": 325,
+   "PPImprValue": 11200,
+   "PPLandValue": 121340,
+   "PPOwner": "TESTOWNER A9C345 LLC",
+   "PPTotalValue": 132540,
+   "Parcel2": "180320150000"
+  },
+  {
+   "OBJECTID": 9,
+   "PPAddress": "1897 TEST ST",
+   "PPClassNumber": 500,
+   "PPImprValue": 0,
+   "PPLandValue": 3510,
+   "PPOwner": "TESTOWNER 99302F LLC",
+   "PPTotalValue": 3510,
+   "Parcel2": "030180270000"
+  },
+  {
+   "OBJECTID": 10,
+   "PPAddress": "8820 TEST ST",
+   "PPClassNumber": 452,
+   "PPImprValue": 134970,
+   "PPLandValue": 51170,
+   "PPOwner": "TESTOWNER DD7D8E LLC",
+   "PPTotalValue": 186140,
+   "Parcel2": "053704012000"
+  },
+  {
+   "OBJECTID": 11,
+   "PPAddress": "8584 TEST ST",
+   "PPClassNumber": 100,
+   "PPImprValue": 0,
+   "PPLandValue": 68090,
+   "PPOwner": "TESTOWNER 193218",
+   "PPTotalValue": 68090,
+   "Parcel2": "030050060000"
+  },
+  {
+   "OBJECTID": 12,
+   "PPAddress": "7749 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 14510,
+   "PPLandValue": 3570,
+   "PPOwner": "TESTOWNER B0A422",
+   "PPTotalValue": 18080,
+   "Parcel2": "320020021000"
+  },
+  {
+   "OBJECTID": 13,
+   "PPAddress": "3744 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 91030,
+   "PPLandValue": 27230,
+   "PPOwner": "TESTOWNER B404C2",
+   "PPTotalValue": 118260,
+   "Parcel2": "100260150000"
+  },
+  {
+   "OBJECTID": 14,
+   "PPAddress": "5498 TEST ST",
+   "PPClassNumber": 111,
+   "PPImprValue": 93060,
+   "PPLandValue": 68110,
+   "PPOwner": "TESTOWNER 583980",
+   "PPTotalValue": 161170,
+   "Parcel2": "240040040000"
+  },
+  {
+   "OBJECTID": 15,
+   "PPAddress": "1699 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 57460,
+   "PPLandValue": 29710,
+   "PPOwner": "TESTOWNER E8A9DE",
+   "PPTotalValue": 87170,
+   "Parcel2": "320200130000"
+  },
+  {
+   "OBJECTID": 16,
+   "PPAddress": "5503 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 155630,
+   "PPLandValue": 21600,
+   "PPOwner": "TESTOWNER BFF88C",
+   "PPTotalValue": 177230,
+   "Parcel2": "060220110000"
+  },
+  {
+   "OBJECTID": 17,
+   "PPAddress": "6772 TEST ST",
+   "PPClassNumber": 111,
+   "PPImprValue": 76910,
+   "PPLandValue": 183600,
+   "PPOwner": "TESTOWNER 70FD7B",
+   "PPTotalValue": 260510,
+   "Parcel2": "290290050000"
+  },
+  {
+   "OBJECTID": 18,
+   "PPAddress": "8362 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 203030,
+   "PPLandValue": 34290,
+   "PPOwner": "TESTOWNER 10B282",
+   "PPTotalValue": 237320,
+   "Parcel2": "040300260000"
+  },
+  {
+   "OBJECTID": 19,
+   "PPAddress": "4488 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 73400,
+   "PPLandValue": 34770,
+   "PPOwner": "TESTOWNER 52A706",
+   "PPTotalValue": 108170,
+   "Parcel2": "100270010000"
+  },
+  {
+   "OBJECTID": 20,
+   "PPAddress": "1992 TEST ST",
+   "PPClassNumber": 111,
+   "PPImprValue": 114940,
+   "PPLandValue": 137740,
+   "PPOwner": "TESTOWNER 74356D",
+   "PPTotalValue": 252680,
+   "Parcel2": "020160110000"
+  },
+  {
+   "OBJECTID": 21,
+   "PPAddress": "4704 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 170340,
+   "PPLandValue": 29540,
+   "PPOwner": "TESTOWNER 28938F",
+   "PPTotalValue": 199880,
+   "Parcel2": "040260100000"
+  },
+  {
+   "OBJECTID": 22,
+   "PPAddress": "1436 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 42030,
+   "PPLandValue": 15800,
+   "PPOwner": "TESTOWNER 75D447",
+   "PPTotalValue": 57830,
+   "Parcel2": "053701018000"
+  },
+  {
+   "OBJECTID": 23,
+   "PPAddress": "4692 TEST ST",
+   "PPClassNumber": 101,
+   "PPImprValue": 98630,
+   "PPLandValue": 91060,
+   "PPOwner": "TESTOWNER 4798C2",
+   "PPTotalValue": 189690,
+   "Parcel2": "090100030000"
+  },
+  {
+   "OBJECTID": 24,
+   "PPAddress": "4976 TEST ST",
+   "PPClassNumber": 120,
+   "PPImprValue": 60630,
+   "PPLandValue": 20490,
+   "PPOwner": "TESTOWNER 294372",
+   "PPTotalValue": 81120,
+   "Parcel2": "210060230000"
+  },
+  {
+   "OBJECTID": 25,
+   "PPAddress": "244 TEST ST",
+   "PPClassNumber": 518,
+   "PPImprValue": 158430,
+   "PPLandValue": 28340,
+   "PPOwner": "TESTOWNER 2DF25A",
+   "PPTotalValue": 186770,
+   "Parcel2": "040220130000"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/ToWOUVqNUhbTXzVc/arcgis/rest/services/parcel_joinedMonroeOH/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.8885801,
+    39.760671
+   ]
+  },
+  {
+   "centroid": [
+    -81.0456773,
+    39.74622
+   ]
+  },
+  {
+   "centroid": [
+    -81.0839572,
+    39.6777046
+   ]
+  },
+  {
+   "centroid": [
+    -80.944115,
+    39.7686844
+   ]
+  },
+  {
+   "centroid": [
+    -81.2869551,
+    39.8658473
+   ]
+  },
+  {
+   "centroid": [
+    -81.0232878,
+    39.8279836
+   ]
+  },
+  {
+   "centroid": [
+    -80.9454316,
+    39.7675621
+   ]
+  },
+  {
+   "centroid": [
+    -80.8656395,
+    39.7530977
+   ]
+  },
+  {
+   "centroid": [
+    -81.2574375,
+    39.6123638
+   ]
+  },
+  {
+   "centroid": [
+    -81.117173,
+    39.759732
+   ]
+  },
+  {
+   "centroid": [
+    -81.2184476,
+    39.6625182
+   ]
+  },
+  {
+   "centroid": [
+    -81.2141753,
+    39.750057
+   ]
+  },
+  {
+   "centroid": [
+    -81.006904,
+    39.5663436
+   ]
+  },
+  {
+   "centroid": [
+    -81.0235124,
+    39.8513597
+   ]
+  },
+  {
+   "centroid": [
+    -81.1527382,
+    39.6966979
+   ]
+  },
+  {
+   "centroid": [
+    -81.2711379,
+    39.7063685
+   ]
+  },
+  {
+   "centroid": [
+    -81.1546679,
+    39.5792046
+   ]
+  },
+  {
+   "centroid": [
+    -81.1621953,
+    39.7627164
+   ]
+  },
+  {
+   "centroid": [
+    -81.0176397,
+    39.5733778
+   ]
+  },
+  {
+   "centroid": [
+    -81.0749529,
+    39.5978489
+   ]
+  },
+  {
+   "centroid": [
+    -81.0802773,
+    39.7605852
+   ]
+  },
+  {
+   "centroid": [
+    -81.1155063,
+    39.7639739
+   ]
+  },
+  {
+   "centroid": [
+    -80.9950885,
+    39.7245394
+   ]
+  },
+  {
+   "centroid": [
+    -81.2438074,
+    39.8451525
+   ]
+  },
+  {
+   "centroid": [
+    -81.1054834,
+    39.7715241
+   ]
+  }
+ ],
+ "where": "(PPOwner IS NOT NULL) AND (1=1)"
+}

@@ -1,0 +1,28 @@
+source_id: wa.walla_walla.last_sale
+state: WA
+county_fips: "53071"
+# Walla Walla County WA parcel layer (the layer wa.walla_walla.parcels reads;
+# 31,112 rows, 28,735 with a real date on 2026-12-23): each parcel's latest deed as the
+# assessor carries it, with the deed number. No seller is published. One DEED
+# instrument per parcel and date, linked to 53071-<geo_id>: the wa.walla_walla.parcels key.
+# Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services8.arcgis.com/COL6rRPkF9w28VGX/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+where: "((py_confidential_flag IS NULL OR py_confidential_flag <> 'T') AND (py_address_suppress_flag IS NULL OR py_address_suppress_flag NOT IN ('1','T'))) AND deed_book_dt > DATE '1900-01-02' AND deed_book_dt <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, geo_id, deed_book_dt, deed_num]
+date_field: deed_book_dt
+partition: year
+first_year: 1901
+uid: [geo_id, deed_book_dt]
+doc_type: DEED
+doc_type_raw: Walla Walla County WA assessor last sale
+use_restrictions: [no_commercial_name_address_lists]
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: geo_id, county_fips: "53071"}   # = wa.walla_walla.parcels parcel_id
+terms:
+  url: https://services8.arcgis.com/COL6rRPkF9w28VGX/arcgis/rest/services/Tax_Parcels/FeatureServer
+  summary: 'Walla Walla County GIS hosted feature service, public, no login, token or fee. Item licenseInfo (read 2026-12-23): as is, no warranty, indemnify / release; release of the data does not authorize the party to redistribute or resell it (the project keeps the data internal). The hosted arcgis.com /robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington''s Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties).'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

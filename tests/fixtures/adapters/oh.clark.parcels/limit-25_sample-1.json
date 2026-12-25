@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "PIN": "2500100001000052",
+   "PPAddress": "1263 TEST ST",
+   "PPClassNumber": 510,
+   "PPOwner": "TESTOWNER 7072D3",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER 3773B0"
+  },
+  {
+   "OBJECTID_1": 2,
+   "PIN": "2500100001000078",
+   "PPAddress": "536 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 049C46",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER 3E136C"
+  },
+  {
+   "OBJECTID_1": 3,
+   "PIN": "2500100002000018",
+   "PPAddress": "5534 TEST ST",
+   "PPClassNumber": 111,
+   "PPOwner": "TESTOWNER 95CA9A",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER 4C4322"
+  },
+  {
+   "OBJECTID_1": 4,
+   "PIN": "2500100002000029",
+   "PPAddress": "4459 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 4B9C9E",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER 9E7FAE"
+  },
+  {
+   "OBJECTID_1": 5,
+   "PIN": "2500100001000111",
+   "PPAddress": "7563 TEST ST",
+   "PPClassNumber": 110,
+   "PPOwner": "TESTOWNER 4114E0",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45504 ",
+   "TaxPayerStreet": "TESTOWNER 1A78B0"
+  },
+  {
+   "OBJECTID_1": 6,
+   "PIN": "2500100001000004",
+   "PPAddress": "4400 TEST ST",
+   "PPClassNumber": 111,
+   "PPOwner": "TESTOWNER 238E6B",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER 896C1D"
+  },
+  {
+   "OBJECTID_1": 7,
+   "PIN": "2500100001000013",
+   "PPAddress": "5421 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 1C77DD",
+   "TaxPayerCityStateZip": "NEW CARLISLE OH 45344 ",
+   "TaxPayerStreet": "TESTOWNER 718644"
+  },
+  {
+   "OBJECTID_1": 8,
+   "PIN": "2500100001000021",
+   "PPAddress": "1820 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER DF7449",
+   "TaxPayerCityStateZip": "NEW CARLISLE OH 45344 ",
+   "TaxPayerStreet": "TESTOWNER DAA238"
+  },
+  {
+   "OBJECTID_1": 9,
+   "PIN": "2500100001000027",
+   "PPAddress": "4099 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 25CCA2",
+   "TaxPayerCityStateZip": "NEW CARLISLE OH 45344 ",
+   "TaxPayerStreet": "TESTOWNER B16C59"
+  },
+  {
+   "OBJECTID_1": 10,
+   "PIN": "2500100001000030",
+   "PPAddress": "1456 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 927ACC",
+   "TaxPayerCityStateZip": "NEW CARLISLE OH 45344 ",
+   "TaxPayerStreet": "TESTOWNER FAC76C"
+  },
+  {
+   "OBJECTID_1": 11,
+   "PIN": "2500100001000031",
+   "PPAddress": "2281 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER C458C4",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER B82290"
+  },
+  {
+   "OBJECTID_1": 12,
+   "PIN": "2500100001000032",
+   "PPAddress": "1860 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 2B3811",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER AA19A0"
+  },
+  {
+   "OBJECTID_1": 13,
+   "PIN": "2500100001000033",
+   "PPAddress": "5815 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER FD457E",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER B344F7"
+  },
+  {
+   "OBJECTID_1": 14,
+   "PIN": "2500100001000034",
+   "PPAddress": "3536 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 3FE02C",
+   "TaxPayerCityStateZip": "NEW CARLISLE OH 45344 ",
+   "TaxPayerStreet": "TESTOWNER 982ABA"
+  },
+  {
+   "OBJECTID_1": 15,
+   "PIN": "2500100001000036",
+   "PPAddress": "1375 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER B652CF",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER DB1329"
+  },
+  {
+   "OBJECTID_1": 16,
+   "PIN": "2500100001000041",
+   "PPAddress": "2475 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER DEF5C0",
+   "TaxPayerCityStateZip": "NEW CARLISLE OH 45344 ",
+   "TaxPayerStreet": "TESTOWNER C25C5F"
+  },
+  {
+   "OBJECTID_1": 17,
+   "PIN": "2500100001000042",
+   "PPAddress": "6668 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 1A0DD6",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER F1B2D5"
+  },
+  {
+   "OBJECTID_1": 18,
+   "PIN": "2500100001000050",
+   "PPAddress": "6025 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 8E84D7",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER A4DBC8"
+  },
+  {
+   "OBJECTID_1": 19,
+   "PIN": "2500100001000051",
+   "PPAddress": "5748 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER C169F2",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502-9614 ",
+   "TaxPayerStreet": "TESTOWNER 36B37E"
+  },
+  {
+   "OBJECTID_1": 20,
+   "PIN": "2500100001000056",
+   "PPAddress": "8400 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 0F9F8F",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45504 ",
+   "TaxPayerStreet": "TESTOWNER E11535"
+  },
+  {
+   "OBJECTID_1": 21,
+   "PIN": "2500100001000060",
+   "PPAddress": "5971 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 69E64C",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER F1FC00"
+  },
+  {
+   "OBJECTID_1": 22,
+   "PIN": "2500100001000062",
+   "PPAddress": "5919 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 7AA2AE",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER 8327A3"
+  },
+  {
+   "OBJECTID_1": 23,
+   "PIN": "2500100001000122",
+   "PPAddress": "7259 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 3ABA0D",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER A29C13"
+  },
+  {
+   "OBJECTID_1": 24,
+   "PIN": "2500100001000069",
+   "PPAddress": "3998 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 13DB29",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER B5284C"
+  },
+  {
+   "OBJECTID_1": 25,
+   "PIN": "2500100001000075",
+   "PPAddress": "6940 TEST ST",
+   "PPClassNumber": 511,
+   "PPOwner": "TESTOWNER 1267ED",
+   "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+   "TaxPayerStreet": "TESTOWNER ACF242"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/parcel_joined/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.9369315,
+    39.9633828
+   ]
+  },
+  {
+   "centroid": [
+    -83.9392958,
+    39.9658685
+   ]
+  },
+  {
+   "centroid": [
+    -83.9303616,
+    39.9771816
+   ]
+  },
+  {
+   "centroid": [
+    -83.9279372,
+    39.9764931
+   ]
+  },
+  {
+   "centroid": [
+    -83.9382218,
+    39.9672091
+   ]
+  },
+  {
+   "centroid": [
+    -83.9340898,
+    39.9737559
+   ]
+  },
+  {
+   "centroid": [
+    -83.9467447,
+    39.9619915
+   ]
+  },
+  {
+   "centroid": [
+    -83.9354532,
+    39.961325
+   ]
+  },
+  {
+   "centroid": [
+    -83.9419994,
+    39.9616154
+   ]
+  },
+  {
+   "centroid": [
+    -83.9387423,
+    39.9614991
+   ]
+  },
+  {
+   "centroid": [
+    -83.9381258,
+    39.9614006
+   ]
+  },
+  {
+   "centroid": [
+    -83.9406596,
+    39.9616214
+   ]
+  },
+  {
+   "centroid": [
+    -83.9401029,
+    39.9615996
+   ]
+  },
+  {
+   "centroid": [
+    -83.9394214,
+    39.9615542
+   ]
+  },
+  {
+   "centroid": [
+    -83.9400289,
+    39.9754624
+   ]
+  },
+  {
+   "centroid": [
+    -83.9324547,
+    39.9612408
+   ]
+  },
+  {
+   "centroid": [
+    -83.9411985,
+    39.9700666
+   ]
+  },
+  {
+   "centroid": [
+    -83.9370599,
+    39.9617102
+   ]
+  },
+  {
+   "centroid": [
+    -83.9370394,
+    39.9623464
+   ]
+  },
+  {
+   "centroid": [
+    -83.9367236,
+    39.9640096
+   ]
+  },
+  {
+   "centroid": [
+    -83.943177,
+    39.9615562
+   ]
+  },
+  {
+   "centroid": [
+    -83.9402611,
+    39.9744425
+   ]
+  },
+  {
+   "centroid": [
+    -83.9405143,
+    39.9736221
+   ]
+  },
+  {
+   "centroid": [
+    -83.9445636,
+    39.9623411
+   ]
+  },
+  {
+   "centroid": [
+    -83.9369967,
+    39.9627568
+   ]
+  }
+ ],
+ "where": "(PPOwner IS NOT NULL) AND (1=1)"
+}

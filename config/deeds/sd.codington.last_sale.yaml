@@ -1,0 +1,28 @@
+source_id: sd.codington.last_sale
+state: SD
+county_fips: "46029"
+# Codington County SD parcel layer (the layer sd.codington.parcels reads; 18,486 rows, 0 with
+# INSTRUMENT on 2026-12-23): each parcel's latest sale as the layer carries it. INSTRUMENT is
+# M/D/YYYY text. INSTRUMENT is the deed's instrument date, BOOK / PAGE its recording reference.
+# SALE_PR belongs to the last assessed sale, not always this deed, so no price is read. No seller
+# or buyer is published. One DEED instrument per parcel and sale date, no parties, linked to
+# 46029-<RECORD>: the sd.codington.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Codington/codingtonparcels/MapServer/10
+where: "INSTRUMENT > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, RECORD, INSTRUMENT, BOOK, PAGE, DEED_TYPE]
+date_field: INSTRUMENT
+date_format: {INSTRUMENT: mdy}
+single_partition: true
+uid: [RECORD, INSTRUMENT]
+doc_type: DEED
+doc_type_raw: {field: DEED_TYPE}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: RECORD, county_fips: "46029"}   # = sd.codington.parcels parcel_id
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Codington/codingtonparcels/MapServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server MapServer, 'Official GIS Application for Codington County & Watertown, SD'; no login, token or fee. iteminfo licenseInfo, accessInformation and copyrightText are empty (read 2026-11-25); no use-constraint text found. www.1stdistrict.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

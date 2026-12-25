@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Address1": "8298 TEST ST",
+   "Address2": " ",
+   "City": "LITHONIA",
+   "DeedBook": " 2989",
+   "DeedPage": "  310",
+   "OBJECTID": 1,
+   "OwnersName": "TESTOWNER 7CF533",
+   "PARCEL_NO": "00010-00000-001-000",
+   "ParcelAddr": "TESTOWNER 5CA659",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "300384209"
+  },
+  {
+   "Address1": "3040 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": "  283",
+   "DeedPage": "  158",
+   "OBJECTID": 2,
+   "OwnersName": "TESTOWNER 977EBF",
+   "PARCEL_NO": "00010-00000-002-A00",
+   "ParcelAddr": "TESTOWNER 2E4729",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "6204 TEST ST",
+   "Address2": " ",
+   "City": "MADISON",
+   "DeedBook": "  256",
+   "DeedPage": "  591",
+   "OBJECTID": 3,
+   "OwnersName": "TESTOWNER F7A65A",
+   "PARCEL_NO": "00010-00000-003-000",
+   "ParcelAddr": "TESTOWNER BDAAD6",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30650"
+  },
+  {
+   "Address1": "677 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 2653",
+   "DeedPage": "  601",
+   "OBJECTID": 4,
+   "OwnersName": "TESTOWNER 639D8D",
+   "PARCEL_NO": "00010-00000-004-000",
+   "ParcelAddr": "TESTOWNER EC1F7C",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "3040 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": "  337",
+   "DeedPage": "  645",
+   "OBJECTID": 5,
+   "OwnersName": "TESTOWNER 58BAF1",
+   "PARCEL_NO": "00010-00000-004-A00",
+   "ParcelAddr": "TESTOWNER DBC3AA",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "652 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4230",
+   "DeedPage": "  204",
+   "OBJECTID": 6,
+   "OwnersName": "TESTOWNER 3A3574",
+   "PARCEL_NO": "00010-00000-005-000",
+   "ParcelAddr": "TESTOWNER 60F63F",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "2084 TEST ST",
+   "Address2": " ",
+   "City": "CONYERS",
+   "DeedBook": " 1570",
+   "DeedPage": "  314",
+   "OBJECTID": 7,
+   "OwnersName": "TESTOWNER 00E0A1",
+   "PARCEL_NO": "00010-00000-006-000",
+   "ParcelAddr": "TESTOWNER 96A89C",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30013"
+  },
+  {
+   "Address1": "6347 TEST ST",
+   "Address2": " ",
+   "City": "MACON",
+   "DeedBook": " 4578",
+   "DeedPage": "  113",
+   "OBJECTID": 8,
+   "OwnersName": "TESTOWNER 35913E LLC",
+   "PARCEL_NO": "00010-00000-007-000",
+   "ParcelAddr": "TESTOWNER ED0E57",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "31210"
+  },
+  {
+   "Address1": "8056 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": "  700",
+   "DeedPage": "  525",
+   "OBJECTID": 9,
+   "OwnersName": "TESTOWNER 0E4CAD",
+   "PARCEL_NO": "00010-00000-008-000",
+   "ParcelAddr": "TESTOWNER 2D65A0",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "300164485"
+  },
+  {
+   "Address1": "2794 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4101",
+   "DeedPage": "  258",
+   "OBJECTID": 10,
+   "OwnersName": "TESTOWNER 141C7C",
+   "PARCEL_NO": "00010-00000-008-A00",
+   "ParcelAddr": "TESTOWNER 76C83E",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "300164433"
+  },
+  {
+   "Address1": "2084 TEST ST",
+   "Address2": " ",
+   "City": "CONYERS",
+   "DeedBook": "  282",
+   "DeedPage": "  584",
+   "OBJECTID": 11,
+   "OwnersName": "TESTOWNER BF5857",
+   "PARCEL_NO": "00010-00000-008-C00",
+   "ParcelAddr": "TESTOWNER CD0659",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30013"
+  },
+  {
+   "Address1": "7489 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 2635",
+   "DeedPage": "  339",
+   "OBJECTID": 12,
+   "OwnersName": "TESTOWNER A2FE2E",
+   "PARCEL_NO": "00010-00000-009-000",
+   "ParcelAddr": "TESTOWNER B96B2E",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "300164485"
+  },
+  {
+   "Address1": "802 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4468",
+   "DeedPage": "   51",
+   "OBJECTID": 13,
+   "OwnersName": "TESTOWNER 264F6B CORP",
+   "PARCEL_NO": "00010-00000-010-000",
+   "ParcelAddr": "TESTOWNER 722225",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "4220 TEST ST",
+   "Address2": " ",
+   "City": "CONYERS",
+   "DeedBook": " 3823",
+   "DeedPage": "   25",
+   "OBJECTID": 14,
+   "OwnersName": "TESTOWNER 834705 LLC",
+   "PARCEL_NO": "00010-00000-011-000",
+   "ParcelAddr": "TESTOWNER 9E1369",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30094"
+  },
+  {
+   "Address1": "1692 TEST ST",
+   "Address2": " ",
+   "City": "WOODSTOCK",
+   "DeedBook": " 1178",
+   "DeedPage": "  355",
+   "OBJECTID": 15,
+   "OwnersName": "TESTOWNER 8E35FB",
+   "PARCEL_NO": "00010-00000-012-000",
+   "ParcelAddr": "TESTOWNER 76C83E",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30188"
+  },
+  {
+   "Address1": "8650 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 3711",
+   "DeedPage": "  531",
+   "OBJECTID": 16,
+   "OwnersName": "TESTOWNER A2804F",
+   "PARCEL_NO": "00010-00000-013-000",
+   "ParcelAddr": "TESTOWNER 19D715",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "4614 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4293",
+   "DeedPage": "  261",
+   "OBJECTID": 17,
+   "OwnersName": "TESTOWNER 883789",
+   "PARCEL_NO": "00010-00000-014-000",
+   "ParcelAddr": "TESTOWNER 808D47",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "3373 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4283",
+   "DeedPage": "  315",
+   "OBJECTID": 18,
+   "OwnersName": "TESTOWNER CC21FC",
+   "PARCEL_NO": "00010-00000-015-000",
+   "ParcelAddr": "TESTOWNER 721CB9",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "4457 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 3567",
+   "DeedPage": "  352",
+   "OBJECTID": 19,
+   "OwnersName": "TESTOWNER 3107B3",
+   "PARCEL_NO": "00010-00000-016-000",
+   "ParcelAddr": "TESTOWNER E64577",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "5548 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 2436",
+   "DeedPage": "    6",
+   "OBJECTID": 20,
+   "OwnersName": "TESTOWNER 8A9039",
+   "PARCEL_NO": "00010-00000-017-000",
+   "ParcelAddr": "TESTOWNER ECD106",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "5986 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4493",
+   "DeedPage": "  387",
+   "OBJECTID": 21,
+   "OwnersName": "TESTOWNER 187713 LLC",
+   "PARCEL_NO": "00010-00000-018-000",
+   "ParcelAddr": "TESTOWNER 76C83E",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30015"
+  },
+  {
+   "Address1": "2607 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4517",
+   "DeedPage": "  747",
+   "OBJECTID": 22,
+   "OwnersName": "TESTOWNER 1670B4",
+   "PARCEL_NO": "00010-00000-019-000",
+   "ParcelAddr": "TESTOWNER AB4AB3",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "6012 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4329",
+   "DeedPage": "   45",
+   "OBJECTID": 23,
+   "OwnersName": "TESTOWNER AEC2F2",
+   "PARCEL_NO": "00010-00000-020-000",
+   "ParcelAddr": "TESTOWNER C1E411",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "8386 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 4437",
+   "DeedPage": "  756",
+   "OBJECTID": 24,
+   "OwnersName": "TESTOWNER 9BEE77",
+   "PARCEL_NO": "00010-00000-021-000",
+   "ParcelAddr": "TESTOWNER 2B495C",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "30016"
+  },
+  {
+   "Address1": "7524 TEST ST",
+   "Address2": " ",
+   "City": "COVINGTON",
+   "DeedBook": " 3192",
+   "DeedPage": "  246",
+   "OBJECTID": 25,
+   "OwnersName": "TESTOWNER 91B36C",
+   "PARCEL_NO": "00010-00000-023-000",
+   "ParcelAddr": "TESTOWNER BA88E6",
+   "ParcelCity": "Covington",
+   "ParcelZip": "30016",
+   "State": "GA",
+   "ZipCode": "300168907"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Walkability_Plan__DRAFT__WFL1/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -84.0214598,
+    33.5497401
+   ]
+  },
+  {
+   "centroid": [
+    -84.0233213,
+    33.5487527
+   ]
+  },
+  {
+   "centroid": [
+    -84.0235463,
+    33.5476278
+   ]
+  },
+  {
+   "centroid": [
+    -84.0214235,
+    33.5474664
+   ]
+  },
+  {
+   "centroid": [
+    -84.0220193,
+    33.5475026
+   ]
+  },
+  {
+   "centroid": [
+    -84.0208816,
+    33.5474192
+   ]
+  },
+  {
+   "centroid": [
+    -84.0199693,
+    33.5473495
+   ]
+  },
+  {
+   "centroid": [
+    -84.0172121,
+    33.5465591
+   ]
+  },
+  {
+   "centroid": [
+    -84.0199375,
+    33.546588
+   ]
+  },
+  {
+   "centroid": [
+    -84.0182574,
+    33.5459943
+   ]
+  },
+  {
+   "centroid": [
+    -84.0191247,
+    33.5470863
+   ]
+  },
+  {
+   "centroid": [
+    -84.0191718,
+    33.5453236
+   ]
+  },
+  {
+   "centroid": [
+    -84.0205971,
+    33.5440581
+   ]
+  },
+  {
+   "centroid": [
+    -84.0267474,
+    33.5447555
+   ]
+  },
+  {
+   "centroid": [
+    -84.0188606,
+    33.5442285
+   ]
+  },
+  {
+   "centroid": [
+    -84.0189805,
+    33.5429006
+   ]
+  },
+  {
+   "centroid": [
+    -84.0194845,
+    33.5420401
+   ]
+  },
+  {
+   "centroid": [
+    -84.0205365,
+    33.541327
+   ]
+  },
+  {
+   "centroid": [
+    -84.0203132,
+    33.5405812
+   ]
+  },
+  {
+   "centroid": [
+    -84.0209021,
+    33.5402529
+   ]
+  },
+  {
+   "centroid": [
+    -84.021127,
+    33.5396573
+   ]
+  },
+  {
+   "centroid": [
+    -84.0214767,
+    33.5391468
+   ]
+  },
+  {
+   "centroid": [
+    -84.0238197,
+    33.5399933
+   ]
+  },
+  {
+   "centroid": [
+    -84.0262489,
+    33.5396008
+   ]
+  },
+  {
+   "centroid": [
+    -84.025589,
+    33.5385957
+   ]
+  }
+ ],
+ "where": "(PARCEL_NO IS NOT NULL) AND (1=1)"
+}

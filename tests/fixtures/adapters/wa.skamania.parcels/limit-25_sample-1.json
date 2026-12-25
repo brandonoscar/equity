@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER 2F38A6",
+   "MailAdd2": "TESTOWNER 9F79F7",
+   "MrkImpVal": 296200,
+   "MrkLndVal": 255300,
+   "MrkTotVal": 551500,
+   "OBJECTID": 1,
+   "OwnerFirst": "TESTOWNER 42902B",
+   "OwnerLast": "TESTOWNER 2C7D4B",
+   "PARCEL_ID": "01051900050000",
+   "Situs": "TESTOWNER 83F3DA",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "PORTLAND",
+   "DOR_Code": "91 - Undeveloped - Land",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER D34BC1",
+   "MrkImpVal": 0,
+   "MrkLndVal": 350000,
+   "MrkTotVal": 350000,
+   "OBJECTID": 2,
+   "OwnerFirst": "",
+   "OwnerLast": "TESTOWNER 2D62AA",
+   "PARCEL_ID": "01051900060000",
+   "Situs": "TESTOWNER D80EF8",
+   "State": "OR",
+   "Zip": "97232"
+  },
+  {
+   "City": "PORTLAND",
+   "DOR_Code": "72 - Recreational - Public assembly",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER 5F1328",
+   "MrkImpVal": 45500,
+   "MrkLndVal": 107500,
+   "MrkTotVal": 153000,
+   "OBJECTID": 3,
+   "OwnerFirst": "TESTOWNER CEBA9F",
+   "OwnerLast": "TESTOWNER CECBFD",
+   "PARCEL_ID": "01051700150000",
+   "Situs": "TESTOWNER 1537F4",
+   "State": "OR",
+   "Zip": "97236"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "83 - Resource - Agriculture Current Use",
+   "MailAdd1": "TESTOWNER E13D0C",
+   "MailAdd2": "TESTOWNER D74741",
+   "MrkImpVal": 0,
+   "MrkLndVal": 100000,
+   "MrkTotVal": 100000,
+   "OBJECTID": 4,
+   "OwnerFirst": "TESTOWNER C204CC",
+   "OwnerLast": "TESTOWNER B66D79",
+   "PARCEL_ID": "01052000010500",
+   "Situs": "",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "68 - Services - Educational",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER D87C35",
+   "MrkImpVal": 0,
+   "MrkLndVal": 0,
+   "MrkTotVal": 0,
+   "OBJECTID": 5,
+   "OwnerFirst": "",
+   "OwnerLast": "TESTOWNER 3CD406",
+   "PARCEL_ID": "01051800090000",
+   "Situs": "TESTOWNER C1C8E7",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER EEFA97",
+   "MrkImpVal": 39900,
+   "MrkLndVal": 237500,
+   "MrkTotVal": 277400,
+   "OBJECTID": 6,
+   "OwnerFirst": "TESTOWNER 7E004B",
+   "OwnerLast": "TESTOWNER 5CD633",
+   "PARCEL_ID": "01051800080000",
+   "Situs": "TESTOWNER F0CED0",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER 283EFE",
+   "MrkImpVal": 452300,
+   "MrkLndVal": 126300,
+   "MrkTotVal": 578600,
+   "OBJECTID": 7,
+   "OwnerFirst": "TESTOWNER DBA148",
+   "OwnerLast": "TESTOWNER 2BFB13",
+   "PARCEL_ID": "01051700140000",
+   "Situs": "TESTOWNER 8A5790",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER 1F5213",
+   "MrkImpVal": 121700,
+   "MrkLndVal": 233800,
+   "MrkTotVal": 355500,
+   "OBJECTID": 8,
+   "OwnerFirst": "TESTOWNER 21D3D1",
+   "OwnerLast": "TESTOWNER 483A67",
+   "PARCEL_ID": "01051800040500",
+   "Situs": "TESTOWNER B2EC83",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER DE92AE",
+   "MailAdd2": "TESTOWNER EEDADB",
+   "MrkImpVal": 1013200,
+   "MrkLndVal": 157500,
+   "MrkTotVal": 1170700,
+   "OBJECTID": 9,
+   "OwnerFirst": "TESTOWNER 2A811D",
+   "OwnerLast": "TESTOWNER 940BDA",
+   "PARCEL_ID": "01051800030100",
+   "Situs": "TESTOWNER 492039",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "BRUSH PRAIRIE",
+   "DOR_Code": "88 - Resource - Designated Forest Land",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER CBB45D",
+   "MrkImpVal": 0,
+   "MrkLndVal": 5500,
+   "MrkTotVal": 5500,
+   "OBJECTID": 10,
+   "OwnerFirst": "",
+   "OwnerLast": "TESTOWNER B96CB1 LLC",
+   "PARCEL_ID": "01051800020100",
+   "Situs": "",
+   "State": "WA",
+   "Zip": "98606"
+  },
+  {
+   "City": "PORTLAND",
+   "DOR_Code": "88 - Resource - Designated Forest Land",
+   "MailAdd1": "TESTOWNER 75AED4",
+   "MailAdd2": "TESTOWNER 2D5C22",
+   "MrkImpVal": 0,
+   "MrkLndVal": 5600,
+   "MrkTotVal": 5600,
+   "OBJECTID": 11,
+   "OwnerFirst": "TESTOWNER 5823BF",
+   "OwnerLast": "TESTOWNER A7F01E",
+   "PARCEL_ID": "01050700080100",
+   "Situs": "",
+   "State": "OR",
+   "Zip": "97218"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "88 - Resource - Designated Forest Land",
+   "MailAdd1": "TESTOWNER 9452D7",
+   "MailAdd2": "TESTOWNER 98858F",
+   "MrkImpVal": 0,
+   "MrkLndVal": 8100,
+   "MrkTotVal": 8100,
+   "OBJECTID": 12,
+   "OwnerFirst": "TESTOWNER EC1773",
+   "OwnerLast": "TESTOWNER 361F5D",
+   "PARCEL_ID": "01050700080200",
+   "Situs": "",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER B59B86",
+   "MrkImpVal": 377300,
+   "MrkLndVal": 367500,
+   "MrkTotVal": 744800,
+   "OBJECTID": 13,
+   "OwnerFirst": "",
+   "OwnerLast": "TESTOWNER 680F12 LLC",
+   "PARCEL_ID": "01050900060000",
+   "Situs": "TESTOWNER 2272CB",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "HOOD RIVER",
+   "DOR_Code": "67 - Services - Governmental",
+   "MailAdd1": "TESTOWNER 4DD1D3",
+   "MailAdd2": "TESTOWNER A40B91",
+   "MrkImpVal": 0,
+   "MrkLndVal": 0,
+   "MrkTotVal": 0,
+   "OBJECTID": 14,
+   "OwnerFirst": "",
+   "OwnerLast": "TESTOWNER 19A9F0",
+   "PARCEL_ID": "01050900062700",
+   "Situs": "",
+   "State": "OR",
+   "Zip": "97031"
+  },
+  {
+   "City": "HOOD RIVER",
+   "DOR_Code": "67 - Services - Governmental",
+   "MailAdd1": "TESTOWNER 4DD1D3",
+   "MailAdd2": "TESTOWNER A40B91",
+   "MrkImpVal": 0,
+   "MrkLndVal": 0,
+   "MrkTotVal": 0,
+   "OBJECTID": 15,
+   "OwnerFirst": "",
+   "OwnerLast": "TESTOWNER 19A9F0",
+   "PARCEL_ID": "01050900062600",
+   "Situs": "TESTOWNER A2F19B",
+   "State": "OR",
+   "Zip": "97031"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER 3AF7CD",
+   "MailAdd2": "TESTOWNER 0F1DCB",
+   "MrkImpVal": 338800,
+   "MrkLndVal": 233800,
+   "MrkTotVal": 572600,
+   "OBJECTID": 16,
+   "OwnerFirst": "TESTOWNER 5AF3FD",
+   "OwnerLast": "TESTOWNER F2541A",
+   "PARCEL_ID": "01050800081200",
+   "Situs": "TESTOWNER F14D61",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER 13A3F9",
+   "MailAdd2": "TESTOWNER 0310BF",
+   "MrkImpVal": 509500,
+   "MrkLndVal": 217500,
+   "MrkTotVal": 727000,
+   "OBJECTID": 17,
+   "OwnerFirst": "TESTOWNER 42897B",
+   "OwnerLast": "TESTOWNER 40A9E9",
+   "PARCEL_ID": "01051120070000",
+   "Situs": "TESTOWNER 686EEA",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER 13A3F9",
+   "MailAdd2": "TESTOWNER 0310BF",
+   "MrkImpVal": 115600,
+   "MrkLndVal": 217500,
+   "MrkTotVal": 333100,
+   "OBJECTID": 18,
+   "OwnerFirst": "TESTOWNER 42897B",
+   "OwnerLast": "TESTOWNER 40A9E9",
+   "PARCEL_ID": "01051120070400",
+   "Situs": "TESTOWNER F65FC9",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER 201F97",
+   "MailAdd2": "TESTOWNER 93F5A2",
+   "MrkImpVal": 590600,
+   "MrkLndVal": 126300,
+   "MrkTotVal": 716900,
+   "OBJECTID": 19,
+   "OwnerFirst": "TESTOWNER 36BEB5",
+   "OwnerLast": "TESTOWNER A80B9D",
+   "PARCEL_ID": "01050800080000",
+   "Situs": "TESTOWNER B02E0C",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER 75C758",
+   "MrkImpVal": 378700,
+   "MrkLndVal": 167500,
+   "MrkTotVal": 546200,
+   "OBJECTID": 20,
+   "OwnerFirst": "TESTOWNER F8A5D4",
+   "OwnerLast": "TESTOWNER FED251",
+   "PARCEL_ID": "01051110220000",
+   "Situs": "TESTOWNER 1246B0",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER E9AAC7",
+   "MrkImpVal": 98300,
+   "MrkLndVal": 192500,
+   "MrkTotVal": 290800,
+   "OBJECTID": 21,
+   "OwnerFirst": "TESTOWNER FE638A",
+   "OwnerLast": "TESTOWNER D0E1C1",
+   "PARCEL_ID": "01051120030100",
+   "Situs": "TESTOWNER 3C0F20",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHINGTON",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER 3296D3",
+   "MailAdd2": "TESTOWNER EBA379",
+   "MrkImpVal": 198900,
+   "MrkLndVal": 147500,
+   "MrkTotVal": 346400,
+   "OBJECTID": 22,
+   "OwnerFirst": "TESTOWNER DED12B",
+   "OwnerLast": "TESTOWNER 986ECD",
+   "PARCEL_ID": "01051110210000",
+   "Situs": "TESTOWNER AF0EC4",
+   "State": "UT",
+   "Zip": "84780"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "TESTOWNER 2861CD",
+   "MailAdd2": "TESTOWNER 1A8346",
+   "MrkImpVal": 106900,
+   "MrkLndVal": 217500,
+   "MrkTotVal": 324400,
+   "OBJECTID": 23,
+   "OwnerFirst": "TESTOWNER C808D5",
+   "OwnerLast": "TESTOWNER BCC003",
+   "PARCEL_ID": "01051120040300",
+   "Situs": "TESTOWNER 5FFDD6",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER 005BD9",
+   "MrkImpVal": 385300,
+   "MrkLndVal": 217500,
+   "MrkTotVal": 602800,
+   "OBJECTID": 24,
+   "OwnerFirst": "TESTOWNER BD6430",
+   "OwnerLast": "TESTOWNER 583AAC",
+   "PARCEL_ID": "01051120030000",
+   "Situs": "TESTOWNER 91C209",
+   "State": "WA",
+   "Zip": "98671"
+  },
+  {
+   "City": "WASHOUGAL",
+   "DOR_Code": "11 - Residential - Single Family",
+   "MailAdd1": "",
+   "MailAdd2": "TESTOWNER 9BA073",
+   "MrkImpVal": 440700,
+   "MrkLndVal": 217500,
+   "MrkTotVal": 658200,
+   "OBJECTID": 25,
+   "OwnerFirst": "TESTOWNER B9A739",
+   "OwnerLast": "TESTOWNER 9EE031",
+   "PARCEL_ID": "01051120030300",
+   "Situs": "TESTOWNER 7B87E9",
+   "State": "WA",
+   "Zip": "98671"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/uKh72TYBlxpm42Cm/arcgis/rest/services/Parcel/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -122.2356747,
+    45.56213
+   ]
+  },
+  {
+   "centroid": [
+    -122.2375567,
+    45.5620464
+   ]
+  },
+  {
+   "centroid": [
+    -122.2271687,
+    45.5637021
+   ]
+  },
+  {
+   "centroid": [
+    -122.2228678,
+    45.5636398
+   ]
+  },
+  {
+   "centroid": [
+    -122.2300478,
+    45.5639398
+   ]
+  },
+  {
+   "centroid": [
+    -122.2298666,
+    45.5654859
+   ]
+  },
+  {
+   "centroid": [
+    -122.223936,
+    45.5658215
+   ]
+  },
+  {
+   "centroid": [
+    -122.2299378,
+    45.5672732
+   ]
+  },
+  {
+   "centroid": [
+    -122.2382862,
+    45.5727062
+   ]
+  },
+  {
+   "centroid": [
+    -122.2455873,
+    45.5725725
+   ]
+  },
+  {
+   "centroid": [
+    -122.2413962,
+    45.5781862
+   ]
+  },
+  {
+   "centroid": [
+    -122.2464701,
+    45.5782122
+   ]
+  },
+  {
+   "centroid": [
+    -122.2046312,
+    45.5838888
+   ]
+  },
+  {
+   "centroid": [
+    -122.2032016,
+    45.5833187
+   ]
+  },
+  {
+   "centroid": [
+    -122.2013611,
+    45.5845807
+   ]
+  },
+  {
+   "centroid": [
+    -122.2191125,
+    45.5858359
+   ]
+  },
+  {
+   "centroid": [
+    -122.1630793,
+    45.5868929
+   ]
+  },
+  {
+   "centroid": [
+    -122.1649279,
+    45.5868198
+   ]
+  },
+  {
+   "centroid": [
+    -122.222145,
+    45.5862874
+   ]
+  },
+  {
+   "centroid": [
+    -122.1570195,
+    45.5876323
+   ]
+  },
+  {
+   "centroid": [
+    -122.158112,
+    45.5878409
+   ]
+  },
+  {
+   "centroid": [
+    -122.1565742,
+    45.5879581
+   ]
+  },
+  {
+   "centroid": [
+    -122.1611617,
+    45.5873196
+   ]
+  },
+  {
+   "centroid": [
+    -122.1603784,
+    45.5874999
+   ]
+  },
+  {
+   "centroid": [
+    -122.1593578,
+    45.5879234
+   ]
+  }
+ ],
+ "where": "1=1"
+}

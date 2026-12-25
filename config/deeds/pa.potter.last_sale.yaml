@@ -1,0 +1,27 @@
+source_id: pa.potter.last_sale
+state: PA
+county_fips: "42105"
+# Potter County PA parcel layer (the layer pa.potter.parcels reads; 17,702 rows, 16,035 with
+# Sale_Date on 2026-12-23): each parcel's latest sale as the layer carries it. Deed_Book /
+# Deed_Page are the deed reference. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 42105-<Map_Number>: the pa.potter.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
+where: "Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Map_Number, Sale_Date, Sale_Amount, Deed_Book, Deed_Page]
+date_field: Sale_Date
+single_partition: true
+uid: [Map_Number, Sale_Date]
+doc_type: DEED
+doc_type_raw: Potter County PA assessor last sale
+consideration: Sale_Amount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Map_Number, county_fips: "42105"}   # = pa.potter.parcels parcel_id
+terms:
+  url: https://maps.pottercountypa.net/arcgis/rest/services/TaxParcel/TaxParcels/MapServer/0
+  summary: "Potter County (PA) GIS ArcGIS Server, service TaxParcel/TaxParcels. Public REST, no login, token or fee; 17,700 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). maps.pottercountypa.net/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

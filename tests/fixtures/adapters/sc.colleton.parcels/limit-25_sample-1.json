@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerAddress1": "5144 TEST ST",
+   "OwnerCity": "WALTERBORO                                                      ",
+   "OwnerName1": "TESTOWNER 1403A5",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29488           ",
+   "PIN": "353-00-00-002.000",
+   "PropertyAddress": "5142 TEST ST",
+   "PropertyCity": "                                ",
+   "PropertyClass": "FEDERAL GOVERNMENT- USA       ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "                ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerAddress1": "6340 TEST ST",
+   "OwnerCity": "AIKEN                                                           ",
+   "OwnerName1": "TESTOWNER 49774F",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29801           ",
+   "PIN": "354-16-00-012.000",
+   "PropertyAddress": "3578 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerAddress1": "8605 TEST ST",
+   "OwnerCity": "ORANGEBURG                                                      ",
+   "OwnerName1": "TESTOWNER 2AB345 LP",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29115           ",
+   "PIN": "354-16-00-018.000",
+   "PropertyAddress": "8204 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerAddress1": "4479 TEST ST",
+   "OwnerCity": "CAMDEN                                                          ",
+   "OwnerName1": "TESTOWNER 917202",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29020           ",
+   "PIN": "354-16-00-011.000",
+   "PropertyAddress": "1036 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerAddress1": "7528 TEST ST",
+   "OwnerCity": "ORANGEBURG                                                      ",
+   "OwnerName1": "TESTOWNER 6BE70B",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29115           ",
+   "PIN": "354-16-00-019.000",
+   "PropertyAddress": "5461 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerAddress1": "5882 TEST ST",
+   "OwnerCity": "ORANGEBURG                                                      ",
+   "OwnerName1": "TESTOWNER 0DD21F",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29118           ",
+   "PIN": "354-16-00-020.000",
+   "PropertyAddress": "4236 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerAddress1": "292 TEST ST",
+   "OwnerCity": "EDISTO ISLAND                                                   ",
+   "OwnerName1": "TESTOWNER 8944F9",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29438           ",
+   "PIN": "354-16-00-042.000",
+   "PropertyAddress": "8328 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerAddress1": "8865 TEST ST",
+   "OwnerCity": "ATLANTA                                                         ",
+   "OwnerName1": "TESTOWNER 369005",
+   "OwnerName2": "TESTOWNER 61BA73",
+   "OwnerState": "GA  ",
+   "OwnerZip": "30306           ",
+   "PIN": "354-16-00-037.000",
+   "PropertyAddress": "8956 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerAddress1": "3448 TEST ST",
+   "OwnerCity": "WALTERBORO                                                      ",
+   "OwnerName1": "TESTOWNER 486DC3",
+   "OwnerName2": "TESTOWNER E65AA0",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29488           ",
+   "PIN": "354-16-00-040.000",
+   "PropertyAddress": "6587 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerAddress1": "5380 TEST ST",
+   "OwnerCity": "EDISTO ISLAND                                                   ",
+   "OwnerName1": "TESTOWNER 81604A",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29438           ",
+   "PIN": "354-16-00-043.000",
+   "PropertyAddress": "763 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerAddress1": "8938 TEST ST",
+   "OwnerCity": "CHARLESTON                                                      ",
+   "OwnerName1": "TESTOWNER 13821D",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29401           ",
+   "PIN": "354-16-00-024.000",
+   "PropertyAddress": "2283 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerAddress1": "6070 TEST ST",
+   "OwnerCity": "CHARLESTON                                                      ",
+   "OwnerName1": "TESTOWNER C443B6 LLC",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29412           ",
+   "PIN": "354-16-00-039.000",
+   "PropertyAddress": "3691 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerAddress1": "224 TEST ST",
+   "OwnerCity": "AUSTIN                                                          ",
+   "OwnerName1": "TESTOWNER CC84BE",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "TX  ",
+   "OwnerZip": "78705           ",
+   "PIN": "354-16-00-044.000",
+   "PropertyAddress": "4206 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "VACANT RESIDENTIAL            ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerAddress1": "224 TEST ST",
+   "OwnerCity": "AUSTIN                                                          ",
+   "OwnerName1": "TESTOWNER CC84BE",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "TX  ",
+   "OwnerZip": "78705           ",
+   "PIN": "354-16-00-045.000",
+   "PropertyAddress": "1331 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerAddress1": "6052 TEST ST",
+   "OwnerCity": "WILLIAMSTON                                                     ",
+   "OwnerName1": "TESTOWNER 4EBC81",
+   "OwnerName2": "TESTOWNER B93B27",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29697           ",
+   "PIN": "354-16-00-056.000",
+   "PropertyAddress": "717 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerAddress1": "3586 TEST ST",
+   "OwnerCity": "HANAHAN                                                         ",
+   "OwnerName1": "TESTOWNER 434667",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29410           ",
+   "PIN": "354-16-00-036.000",
+   "PropertyAddress": "7979 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerAddress1": "1716 TEST ST",
+   "OwnerCity": "MOUNT PLEASANT                                                  ",
+   "OwnerName1": "TESTOWNER 8F10A0 LLC",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29464           ",
+   "PIN": "354-16-00-046.000",
+   "PropertyAddress": "7610 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerAddress1": "1999 TEST ST",
+   "OwnerCity": "EDISTO ISLAND                                                   ",
+   "OwnerName1": "TESTOWNER BBB040",
+   "OwnerName2": "TESTOWNER BFB7E5",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29438           ",
+   "PIN": "354-16-00-035.000",
+   "PropertyAddress": "6499 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerAddress1": "5058 TEST ST",
+   "OwnerCity": "EDISTO ISLAND                                                   ",
+   "OwnerName1": "TESTOWNER ACC0A5",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29438           ",
+   "PIN": "354-16-00-047.000",
+   "PropertyAddress": "4204 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerAddress1": "6888 TEST ST",
+   "OwnerCity": "EDISTO ISLAND                                                   ",
+   "OwnerName1": "TESTOWNER 8C2F65",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29438           ",
+   "PIN": "354-16-00-034.000",
+   "PropertyAddress": "6763 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerAddress1": "248 TEST ST",
+   "OwnerCity": "GREENWOOD                                                       ",
+   "OwnerName1": "TESTOWNER E47B66",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29649           ",
+   "PIN": "354-12-00-146.000",
+   "PropertyAddress": "1522 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerAddress1": "1945 TEST ST",
+   "OwnerCity": "SIMPSONVILLE                                                    ",
+   "OwnerName1": "TESTOWNER B1294E",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29681           ",
+   "PIN": "354-12-00-112.000",
+   "PropertyAddress": "1288 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerAddress1": "4415 TEST ST",
+   "OwnerCity": "BIRMINGHAM                                                      ",
+   "OwnerName1": "TESTOWNER 6693F3",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "AL  ",
+   "OwnerZip": "35226           ",
+   "PIN": "354-12-00-113.000",
+   "PropertyAddress": "8575 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerAddress1": "479 TEST ST",
+   "OwnerCity": "HOLLY HILL                                                      ",
+   "OwnerName1": "TESTOWNER E7BC34",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29059           ",
+   "PIN": "354-12-00-111.000",
+   "PropertyAddress": "5293 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerAddress1": "3937 TEST ST",
+   "OwnerCity": "WALTERBORO                                                      ",
+   "OwnerName1": "TESTOWNER 0C2547",
+   "OwnerName2": "                                                                ",
+   "OwnerState": "SC  ",
+   "OwnerZip": "29488           ",
+   "PIN": "354-12-00-147.000",
+   "PropertyAddress": "6947 TEST ST",
+   "PropertyCity": "EDISTO ISLAND                   ",
+   "PropertyClass": "SINGLE FAMILY DWELLING        ",
+   "PropertyState": "SC  ",
+   "PropertyZip": "29438           ",
+   "ZoningCode": null
+  }
+ ],
+ "layer": "https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/ColletonWebData/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.3903105,
+    32.4765231
+   ]
+  },
+  {
+   "centroid": [
+    -80.3332547,
+    32.4783394
+   ]
+  },
+  {
+   "centroid": [
+    -80.3350838,
+    32.4781752
+   ]
+  },
+  {
+   "centroid": [
+    -80.3328588,
+    32.4781039
+   ]
+  },
+  {
+   "centroid": [
+    -80.3355171,
+    32.4782405
+   ]
+  },
+  {
+   "centroid": [
+    -80.3357541,
+    32.4782966
+   ]
+  },
+  {
+   "centroid": [
+    -80.3339607,
+    32.4789293
+   ]
+  },
+  {
+   "centroid": [
+    -80.3352376,
+    32.4790127
+   ]
+  },
+  {
+   "centroid": [
+    -80.3344938,
+    32.4789435
+   ]
+  },
+  {
+   "centroid": [
+    -80.3336877,
+    32.4789508
+   ]
+  },
+  {
+   "centroid": [
+    -80.3367897,
+    32.4787028
+   ]
+  },
+  {
+   "centroid": [
+    -80.3347414,
+    32.4789953
+   ]
+  },
+  {
+   "centroid": [
+    -80.3334188,
+    32.4789974
+   ]
+  },
+  {
+   "centroid": [
+    -80.3331569,
+    32.479067
+   ]
+  },
+  {
+   "centroid": [
+    -80.3351664,
+    32.4791989
+   ]
+  },
+  {
+   "centroid": [
+    -80.3354141,
+    32.47916
+   ]
+  },
+  {
+   "centroid": [
+    -80.3329047,
+    32.4791587
+   ]
+  },
+  {
+   "centroid": [
+    -80.3356427,
+    32.4792241
+   ]
+  },
+  {
+   "centroid": [
+    -80.3326805,
+    32.4792621
+   ]
+  },
+  {
+   "centroid": [
+    -80.3358713,
+    32.4792882
+   ]
+  },
+  {
+   "centroid": [
+    -80.3362545,
+    32.4793954
+   ]
+  },
+  {
+   "centroid": [
+    -80.3340632,
+    32.4794535
+   ]
+  },
+  {
+   "centroid": [
+    -80.3343457,
+    32.4794664
+   ]
+  },
+  {
+   "centroid": [
+    -80.3337814,
+    32.4794733
+   ]
+  },
+  {
+   "centroid": [
+    -80.3364855,
+    32.4794601
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL) AND (1=1)"
+}

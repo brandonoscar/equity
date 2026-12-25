@@ -1,0 +1,32 @@
+source_id: or.jefferson.parcels
+state: OR
+# Jefferson County (OR) tax lots with the assessor's record (13,347 rows on 2026-12-23, published
+# July 2026 by the City of Madras): owner, mailing and property address, property class. No values.
+layer_url: https://services9.arcgis.com/dIA9AjOhvJOMDUJZ/arcgis/rest/services/Jefferson_County_Taxlots/FeatureServer/0
+filter: "MapTaxlot > ' ' AND OWNER > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "031"}
+fields:
+  parcel_id: MapTaxlot     # map number and tax lot
+  owner1: OWNER
+  mail_line1: M_ADDRESS
+  mail_city: M_CITY
+  mail_state: M_STATE
+  mail_zip: M_ZIP
+  situs_line1: SITUS
+  situs_city: CITY
+  situs_state: STATE
+  situs_zip: ZIP
+  land_use_code: PROPERTY_C
+  land_use_desc: CLASS_DESC
+  zoning: PLAN_ZONE
+value_basis: "No value fields on this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f6a0ffc5b5f94a7286b0d40409a66d1a
+  summary: "City of Madras, OR ArcGIS Online account (nicholassnead), item 'Jefferson County Taxlots' ('For Jefferson County, OR. Published in July of 2026'), public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

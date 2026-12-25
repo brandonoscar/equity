@@ -1,0 +1,33 @@
+source_id: va.salem_city.parcels
+state: VA
+# City of Salem (VA) tax parcels, the city GIS division's own layer: owner, mailing address,
+# land, improvement and total assessment (10,683 rows on 2026-12-23, data last edited 2026-12).
+layer_url: https://services7.arcgis.com/RL8aZgZHmJOdyNXk/arcgis/rest/services/TaxParcels/FeatureServer/5
+filter: "tax_map_number IS NOT NULL AND tax_map_number <> ''"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "775"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: tax_map_number   # '103-6-3'
+  owner1: owner
+  mail_line1: owner_address1   # care-of line, mostly blank
+  mail_line2: owner_address2   # street line
+  mail_city_state_zip: {join: [owner_city_state, owner_zip]}   # 'SALEM, VA' + '24153'
+  situs_line1: FullAddress
+  situs_state: {const: VA}
+  situs_zip: zip_code
+  land_value: land_assessment
+  bldg_value: improvement_assessment
+  total_value: total_assessment
+  year_built: year_built
+  land_use_desc: class_code
+value_basis: "land / improvement / total assessment are the city assessor's values (Virginia assesses at 100%). The layer states no roll year, so they are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=56334a3c28a848619f3b404a7cb0f014
+  summary: "City of Salem (VA) GIS ArcGIS Online organization, item 'TaxParcels' ('City of Salem, Virginia tax parcel layer'; credit 'City of Salem, Virginia Community Development Department, Geographic Information Systems (GIS) Division'). licenseInfo: the data 'should only be used for graphic representation and should not be considered as positionally accurate', is provided 'as is', and the user must 'use the data in an appropriate and responsible manner'; no redistribution, commercial-use or mailing-list clause, public hosted feature service, no login, token or fee. (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

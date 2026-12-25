@@ -1,0 +1,34 @@
+source_id: mn.clay.delinquent_taxes
+state: MN
+county_fips: "27027"
+# Clay County MN (Moorhead) tax parcel layer: parcels with prior-year taxes still due
+# (PRIOR_YEAR_TAX_DELQ_DUE > 0; 306 rows on 2026-12-23), with the taxpayer and mailing address.
+# The current year's balance (TAX_BALANCE_DUE) is not delinquent yet and is not read. Property
+# tax is a perpetual lien on the parcel (Minn. Stat. 272.31); a senior lien, not a judgment. No
+# delinquency date is published, so the date is the day the list was read. PIN is the county's
+# key, not the statewide layer's. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://map.claycountymn.gov/arcgis/rest/services/Authoritative/Tax_Parcels_with_Tax_Data_in_State_Standard/FeatureServer/0
+where: "PRIOR_YEAR_TAX_DELQ_DUE > 0"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, TAX_NAME, TAX_ADD_L1, TAX_ADD_L2, TAX_ADD_L3, TAX_ADD_L4,
+         PRIOR_YEAR_TAX_DELQ_DUE]
+listed_on: listed_on
+date_field: listed_on
+uid: PIN
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Clay County prior-year delinquent property tax
+amount: PRIOR_YEAR_TAX_DELQ_DUE
+parties:
+  - role: debtor
+    name: TAX_NAME
+    address: {line1: TAX_ADD_L1, city: TAX_ADD_L2, state: TAX_ADD_L3, zip: TAX_ADD_L4}
+  - {role: creditor, const: Clay County Auditor-Treasurer}
+parcel: {kind: pin, field: PIN, county_fips: "27027"}   # = mn.clay.parcels / mn.clay.parcel_sales PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9f9d7c8662bc4fd98d8340272bcd888d
+  summary: "Clay County, MN GIS public feature service, no login, token or fee. The county's GIS terms on its parcel items: 'public domain and may be used without permission'; no ban on reproduction, commercial or automated use (read 2026-12-22). map.claycountymn.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,181 @@
+{
+ "layer": "https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/7",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "Parcel": "45353.1012",
+   "document_date": 1435046400000,
+   "excise_nbr": "201508621",
+   "gross_sale_price": 300000.0
+  },
+  {
+   "OBJECTID": 2,
+   "Parcel": "45351.1604",
+   "document_date": 1434355200000,
+   "excise_nbr": "201507786",
+   "gross_sale_price": 289900.0
+  },
+  {
+   "OBJECTID": 3,
+   "Parcel": "45353.0304",
+   "document_date": 1432022400000,
+   "excise_nbr": "201507644",
+   "gross_sale_price": 190000.0
+  },
+  {
+   "OBJECTID": 4,
+   "Parcel": "45364.9088",
+   "document_date": 1424246400000,
+   "excise_nbr": "201501921",
+   "gross_sale_price": 89900.0
+  },
+  {
+   "OBJECTID": 5,
+   "Parcel": "45343.9097",
+   "document_date": 1433491200000,
+   "excise_nbr": "201508562",
+   "gross_sale_price": 559000.0
+  },
+  {
+   "OBJECTID": 6,
+   "Parcel": "45353.1014",
+   "document_date": 1424764800000,
+   "excise_nbr": "201502062",
+   "gross_sale_price": 275000.0
+  },
+  {
+   "OBJECTID": 7,
+   "Parcel": "45354.9118",
+   "document_date": 1431504000000,
+   "excise_nbr": "201506037",
+   "gross_sale_price": 280000.0
+  },
+  {
+   "OBJECTID": 8,
+   "Parcel": "44031.0916",
+   "document_date": 1426492800000,
+   "excise_nbr": "201503047",
+   "gross_sale_price": 70000.0
+  },
+  {
+   "OBJECTID": 9,
+   "Parcel": "45342.2802",
+   "document_date": 1429516800000,
+   "excise_nbr": "201504918",
+   "gross_sale_price": 250000.0
+  },
+  {
+   "OBJECTID": 10,
+   "Parcel": "45342.0405",
+   "document_date": 1426147200000,
+   "excise_nbr": "201503423",
+   "gross_sale_price": 255000.0
+  },
+  {
+   "OBJECTID": 11,
+   "Parcel": "45342.0503",
+   "document_date": 1431504000000,
+   "excise_nbr": "201506206",
+   "gross_sale_price": 265000.0
+  },
+  {
+   "OBJECTID": 12,
+   "Parcel": "45353.0204",
+   "document_date": 1424419200000,
+   "excise_nbr": "201502002",
+   "gross_sale_price": 277572.0
+  },
+  {
+   "OBJECTID": 13,
+   "Parcel": "45351.0514",
+   "document_date": 1437552000000,
+   "excise_nbr": "201509980",
+   "gross_sale_price": 283000.0
+  },
+  {
+   "OBJECTID": 14,
+   "Parcel": "45354.0603",
+   "document_date": 1430121600000,
+   "excise_nbr": "201505152",
+   "gross_sale_price": 427000.0
+  },
+  {
+   "OBJECTID": 15,
+   "Parcel": "45351.1701",
+   "document_date": 1432108800000,
+   "excise_nbr": "201507106",
+   "gross_sale_price": 279500.0
+  },
+  {
+   "OBJECTID": 16,
+   "Parcel": "45344.0207",
+   "document_date": 1433145600000,
+   "excise_nbr": "201507976",
+   "gross_sale_price": 340000.0
+  },
+  {
+   "OBJECTID": 17,
+   "Parcel": "45264.1552",
+   "document_date": 1429776000000,
+   "excise_nbr": "201505668",
+   "gross_sale_price": 95100.0
+  },
+  {
+   "OBJECTID": 18,
+   "Parcel": "45274.1111",
+   "document_date": 1429257600000,
+   "excise_nbr": "201504591",
+   "gross_sale_price": 186000.0
+  },
+  {
+   "OBJECTID": 19,
+   "Parcel": "45361.9029",
+   "document_date": 1435046400000,
+   "excise_nbr": "201508332",
+   "gross_sale_price": 151500.0
+  },
+  {
+   "OBJECTID": 20,
+   "Parcel": "45274.0405",
+   "document_date": 1434614400000,
+   "excise_nbr": "201508213",
+   "gross_sale_price": 198900.0
+  },
+  {
+   "OBJECTID": 21,
+   "Parcel": "45264.1555",
+   "document_date": 1432627200000,
+   "excise_nbr": "201506913",
+   "gross_sale_price": 205900.0
+  },
+  {
+   "OBJECTID": 22,
+   "Parcel": "45352.2003",
+   "document_date": 1437724800000,
+   "excise_nbr": "201510197",
+   "gross_sale_price": 457500.0
+  },
+  {
+   "OBJECTID": 23,
+   "Parcel": "45342.1705",
+   "document_date": 1437638400000,
+   "excise_nbr": "201510390",
+   "gross_sale_price": 275000.0
+  },
+  {
+   "OBJECTID": 24,
+   "Parcel": "45274.1001",
+   "document_date": 1437984000000,
+   "excise_nbr": "201510431",
+   "gross_sale_price": 176900.0
+  },
+  {
+   "OBJECTID": 25,
+   "Parcel": "45262.0205",
+   "document_date": 1427961600000,
+   "excise_nbr": "201503881",
+   "gross_sale_price": 174000.0
+  }
+ ],
+ "where": "(document_date IS NOT NULL AND document_date <= CURRENT_TIMESTAMP AND excise_nbr <> 'PLACEHOLDER')"
+}

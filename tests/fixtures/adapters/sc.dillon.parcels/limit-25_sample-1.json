@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CAMA_PIN": "100-00-00-005",
+   "FID": 1,
+   "taxAddre2": "TESTOWNER A2D8EB",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "707",
+   "taxDeedPag": "41",
+   "taxName": "TESTOWNER 5ECF89",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  },
+  {
+   "CAMA_PIN": "033-00-00-091",
+   "FID": 2,
+   "taxAddre2": "TESTOWNER 80EDA3",
+   "taxAddre3": "FLORENCE S C",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "617",
+   "taxDeedPag": "29",
+   "taxName": "TESTOWNER 8B9CBE",
+   "taxYearBui": " ",
+   "taxZipCode": "29501"
+  },
+  {
+   "CAMA_PIN": "141-00-00-001",
+   "FID": 3,
+   "taxAddre2": "TESTOWNER A42A8C",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "741",
+   "taxDeedPag": "103",
+   "taxName": "TESTOWNER 448404 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "28277"
+  },
+  {
+   "CAMA_PIN": "033-00-00-009",
+   "FID": 4,
+   "taxAddre2": " ",
+   "taxAddre3": " ",
+   "taxClass1": " ",
+   "taxDeedBoo": "542",
+   "taxDeedPag": "14",
+   "taxName": "TESTOWNER 461803",
+   "taxYearBui": " ",
+   "taxZipCode": "29567"
+  },
+  {
+   "CAMA_PIN": "045-00-00-033",
+   "FID": 5,
+   "taxAddre2": "TESTOWNER 432960",
+   "taxAddre3": "EXETER NH",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "588",
+   "taxDeedPag": "29",
+   "taxName": "TESTOWNER 5C558A LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "03833-0011"
+  },
+  {
+   "CAMA_PIN": "033-00-00-456",
+   "FID": 6,
+   "taxAddre2": "TESTOWNER A980A4",
+   "taxAddre3": "DILLON SC",
+   "taxClass1": "LR6",
+   "taxDeedBoo": "522",
+   "taxDeedPag": "51",
+   "taxName": "TESTOWNER 65707D",
+   "taxYearBui": " ",
+   "taxZipCode": "29536"
+  },
+  {
+   "CAMA_PIN": "037-00-00-014",
+   "FID": 7,
+   "taxAddre2": "TESTOWNER D9D446",
+   "taxAddre3": "FLORENCE SC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "530",
+   "taxDeedPag": "17",
+   "taxName": "TESTOWNER 641216",
+   "taxYearBui": "0",
+   "taxZipCode": "29501"
+  },
+  {
+   "CAMA_PIN": "036-00-00-020",
+   "FID": 8,
+   "taxAddre2": "TESTOWNER 4153D1",
+   "taxAddre3": "BENNETTSVILLE SC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "103",
+   "taxDeedPag": "3",
+   "taxName": "TESTOWNER 9D2D36",
+   "taxYearBui": " ",
+   "taxZipCode": "29512"
+  },
+  {
+   "CAMA_PIN": "143-00-00-003",
+   "FID": 9,
+   "taxAddre2": "TESTOWNER A2D8EB",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "712",
+   "taxDeedPag": "88",
+   "taxName": "TESTOWNER 08B947 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  },
+  {
+   "CAMA_PIN": "129-00-00-003",
+   "FID": 10,
+   "taxAddre2": "TESTOWNER A2D8EB",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "707",
+   "taxDeedPag": "1",
+   "taxName": "TESTOWNER 08B947 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  },
+  {
+   "CAMA_PIN": "154-00-00-005",
+   "FID": 11,
+   "taxAddre2": "TESTOWNER A2D8EB",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "712",
+   "taxDeedPag": "88",
+   "taxName": "TESTOWNER 08B947 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  },
+  {
+   "CAMA_PIN": "129-00-00-005",
+   "FID": 12,
+   "taxAddre2": "TESTOWNER A2D8EB",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "707",
+   "taxDeedPag": "1",
+   "taxName": "TESTOWNER 08B947 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  },
+  {
+   "CAMA_PIN": "026-00-00-102",
+   "FID": 13,
+   "taxAddre2": "TESTOWNER 249D7F",
+   "taxAddre3": "DILLON SC",
+   "taxClass1": "LR4",
+   "taxDeedBoo": "267",
+   "taxDeedPag": "212",
+   "taxName": "TESTOWNER ECF7DF",
+   "taxYearBui": " ",
+   "taxZipCode": "29536"
+  },
+  {
+   "CAMA_PIN": "130-00-00-002",
+   "FID": 14,
+   "taxAddre2": "TESTOWNER A2D8EB",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "712",
+   "taxDeedPag": "88",
+   "taxName": "TESTOWNER 08B947 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  },
+  {
+   "CAMA_PIN": "115-00-00-004",
+   "FID": 15,
+   "taxAddre2": "TESTOWNER 718992",
+   "taxAddre3": "LATTA SC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": " ",
+   "taxDeedPag": " ",
+   "taxName": "TESTOWNER 149DFE",
+   "taxYearBui": " ",
+   "taxZipCode": "29565"
+  },
+  {
+   "CAMA_PIN": "031-00-00-003",
+   "FID": 16,
+   "taxAddre2": "TESTOWNER E613BB",
+   "taxAddre3": "MONROE NC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "731",
+   "taxDeedPag": "82",
+   "taxName": "TESTOWNER 802A28 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "28111"
+  },
+  {
+   "CAMA_PIN": "031-00-00-002",
+   "FID": 17,
+   "taxAddre2": "TESTOWNER 96F8D8",
+   "taxAddre3": "RALEIGH NC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "616",
+   "taxDeedPag": "142",
+   "taxName": "TESTOWNER D0F832",
+   "taxYearBui": " ",
+   "taxZipCode": "27613-1101"
+  },
+  {
+   "CAMA_PIN": "047-00-00-004",
+   "FID": 18,
+   "taxAddre2": "TESTOWNER E613BB",
+   "taxAddre3": "MONROE NC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "646",
+   "taxDeedPag": "211",
+   "taxName": "TESTOWNER 856E1A",
+   "taxYearBui": " ",
+   "taxZipCode": "28111"
+  },
+  {
+   "CAMA_PIN": "101-00-00-007",
+   "FID": 19,
+   "taxAddre2": "TESTOWNER E9C611",
+   "taxAddre3": "MARION SC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "FILE",
+   "taxDeedPag": "2033",
+   "taxName": "TESTOWNER 4DF902",
+   "taxYearBui": " ",
+   "taxZipCode": "29571"
+  },
+  {
+   "CAMA_PIN": "101-00-00-008",
+   "FID": 20,
+   "taxAddre2": "TESTOWNER ED1C88",
+   "taxAddre3": " ",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "788",
+   "taxDeedPag": "41",
+   "taxName": "TESTOWNER D8978F",
+   "taxYearBui": " ",
+   "taxZipCode": "29565"
+  },
+  {
+   "CAMA_PIN": "114-00-00-005",
+   "FID": 21,
+   "taxAddre2": "TESTOWNER A2D8EB",
+   "taxAddre3": "CHARLOTTE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "712",
+   "taxDeedPag": "128",
+   "taxName": "TESTOWNER 5ECF89",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  },
+  {
+   "CAMA_PIN": "017-00-00-001",
+   "FID": 22,
+   "taxAddre2": "TESTOWNER 896497",
+   "taxAddre3": "CLIO SC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "646",
+   "taxDeedPag": "22",
+   "taxName": "TESTOWNER CF2D52 LLC",
+   "taxYearBui": " ",
+   "taxZipCode": "29525"
+  },
+  {
+   "CAMA_PIN": "042-00-00-033",
+   "FID": 23,
+   "taxAddre2": "TESTOWNER 4022C5",
+   "taxAddre3": "DILLON SC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "WILL",
+   "taxDeedPag": "1110",
+   "taxName": "TESTOWNER 22EF8F",
+   "taxYearBui": " ",
+   "taxZipCode": "29536"
+  },
+  {
+   "CAMA_PIN": "126-00-00-050",
+   "FID": 24,
+   "taxAddre2": "TESTOWNER 2C47DD",
+   "taxAddre3": "LAKE CITY SC",
+   "taxClass1": "AG4",
+   "taxDeedBoo": "328",
+   "taxDeedPag": "1",
+   "taxName": "TESTOWNER 3F5A29 LP",
+   "taxYearBui": " ",
+   "taxZipCode": "29560"
+  },
+  {
+   "CAMA_PIN": "002-00-00-002",
+   "FID": 25,
+   "taxAddre2": "TESTOWNER F273F7",
+   "taxAddre3": "CHARLOTTLE NC",
+   "taxClass1": "AG6U",
+   "taxDeedBoo": "423",
+   "taxDeedPag": "232",
+   "taxName": "TESTOWNER 53B8F5",
+   "taxYearBui": " ",
+   "taxZipCode": "28273"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/kIUSrhB16MDdazrs/arcgis/rest/services/Dillon_County_Parcels2026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.6037844,
+    34.3337009
+   ]
+  },
+  {
+   "centroid": [
+    -79.3805004,
+    34.4730263
+   ]
+  },
+  {
+   "centroid": [
+    -79.1088339,
+    34.2909572
+   ]
+  },
+  {
+   "centroid": [
+    -79.3837113,
+    34.4729605
+   ]
+  },
+  {
+   "centroid": [
+    -79.5156135,
+    34.4279499
+   ]
+  },
+  {
+   "centroid": [
+    -79.3621026,
+    34.4812162
+   ]
+  },
+  {
+   "centroid": [
+    -79.4811415,
+    34.4656288
+   ]
+  },
+  {
+   "centroid": [
+    -79.5141947,
+    34.4705147
+   ]
+  },
+  {
+   "centroid": [
+    -79.5643039,
+    34.2753115
+   ]
+  },
+  {
+   "centroid": [
+    -79.5718329,
+    34.3070881
+   ]
+  },
+  {
+   "centroid": [
+    -79.5295033,
+    34.256256
+   ]
+  },
+  {
+   "centroid": [
+    -79.5602622,
+    34.2945544
+   ]
+  },
+  {
+   "centroid": [
+    -79.3752141,
+    34.4956242
+   ]
+  },
+  {
+   "centroid": [
+    -79.5382453,
+    34.29435
+   ]
+  },
+  {
+   "centroid": [
+    -79.5616436,
+    34.3159673
+   ]
+  },
+  {
+   "centroid": [
+    -79.452549,
+    34.4746829
+   ]
+  },
+  {
+   "centroid": [
+    -79.4593716,
+    34.4708686
+   ]
+  },
+  {
+   "centroid": [
+    -79.454414,
+    34.4431285
+   ]
+  },
+  {
+   "centroid": [
+    -79.5701434,
+    34.3226461
+   ]
+  },
+  {
+   "centroid": [
+    -79.5681343,
+    34.3216903
+   ]
+  },
+  {
+   "centroid": [
+    -79.619059,
+    34.3138832
+   ]
+  },
+  {
+   "centroid": [
+    -79.4948319,
+    34.5258095
+   ]
+  },
+  {
+   "centroid": [
+    -79.2758866,
+    34.4499614
+   ]
+  },
+  {
+   "centroid": [
+    -79.1157457,
+    34.3219717
+   ]
+  },
+  {
+   "centroid": [
+    -79.4357037,
+    34.6012072
+   ]
+  }
+ ],
+ "where": "(CAMA_PIN IS NOT NULL AND CAMA_PIN <> '' AND taxName > ' ') AND (1=1)"
+}

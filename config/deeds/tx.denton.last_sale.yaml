@@ -1,0 +1,28 @@
+source_id: tx.denton.last_sale
+state: TX
+county_fips: "48121"
+# Denton County TX parcel layer (the layer tx.denton.parcels reads; 387,777 rows, 361,845 with
+# deedDt on 2026-12-23): each parcel's latest sale as the layer carries it. deedDt is a YYYYMMDD
+# number; instrumentNum is the clerk's document number, deedType is kept as doc_type_raw. Texas
+# sale prices are not public. No seller or buyer is published. One DEED instrument per parcel and
+# sale date, no parties, linked to 48121-<pid>: the tx.denton.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://gis.dentoncounty.gov/arcgis/rest/services/Parcels_FC/MapServer/0
+where: "deedDt >= 19010101"
+order_by: [OBJECTID]
+select: [OBJECTID, pid, deedDt, instrumentNum, page, deedType]
+date_field: deedDt
+date_format: {deedDt: ymd}
+single_partition: true
+uid: [pid, deedDt]
+doc_type: DEED
+doc_type_raw: {field: deedType}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: pid, county_fips: "48121"}   # = tx.denton.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4cc6f4b95e174ff69246ed2e032a71ec
+  summary: "Denton County GIS (ArcGIS Online item owner DentonCountyGIS), 'Parcels from the Denton Central Appraisal District' / 'Parcel data for Denton County, provided by Denton Central Appraisal District (DCAD)'; public map service on gis.dentoncounty.gov, no login, token or fee. No licence, use constraint, copyright or disclaimer on the item (licenseInfo empty), service or layer (read 2026-12-19); no resale, redistribution, commercial-use or mailing-list clause found. gis.dentoncounty.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

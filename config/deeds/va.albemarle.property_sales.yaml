@@ -1,0 +1,32 @@
+source_id: va.albemarle.property_sales
+state: VA
+county_fips: "51003"
+# Albemarle County VA sales history ('p_info__sales' table of the county's parcel_info service;
+# 175,663 rows on 2026-12-23): every recorded transfer of each parcel with date, price, deed book
+# and page and the assessor's validity text (Valid Improved, Foreclosure Sale, Short Sale ...).
+# One DEED instrument per parcel, date and deed. The table names the new owner of each row under
+# 'currowner', whose meaning is not documented, so no party is read. saledate is the county's
+# text date (saledate_plus1, one day later, only serves the date filter). REM_PIN is the
+# va.albemarle.parcels key. va.albemarle.last_sale holds only the latest sale.
+api: arcgis
+layer_url: https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/2
+where: "saledate_plus1 >= DATE '1901-01-01' AND saledate_plus1 <= CURRENT_TIMESTAMP"
+single_partition: true
+order_by: [ESRI_OID]
+select: [ESRI_OID, REM_PIN, saledate, saledate_plus1, saleprice, deedbook, deedpage,
+         ValidityCode]
+date_field: saledate
+date_format: {saledate: mdy}
+uid: [REM_PIN, saledate, deedbook, deedpage]
+doc_type: DEED
+doc_type_raw: Albemarle County VA recorded sale
+consideration: saleprice
+facts: {sale_validity: ValidityCode}
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: REM_PIN, county_fips: "51003"}   # = va.albemarle.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aa56c3e06a344f1c8a40b109dfbb4076
+  summary: "Albemarle County, VA ArcGIS org (urlKey albemarle, item owner AGOL_Data_Publisher) item 'Parcels', public hosted feature service, no login, token or fee; description: 'updated on a weekly basis', data last edited 2026-11-22. licenseInfo (read 2026-11-24): 'provided by Albemarle County for informational and general reference purposes. Users may view, download, and use the data for lawful purposes, subject to applicable laws, regulations, and County policies', no warranty; no resale, redistribution or mailing-list clause. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

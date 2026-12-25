@@ -1,0 +1,28 @@
+source_id: sd.miner.last_sale
+state: SD
+county_fips: "46097"
+# Miner County SD parcel layer (the layer sd.miner.parcels reads; 5,302 rows, 0 with INSTRUMENT
+# on 2026-12-23): each parcel's latest sale as the layer carries it. INSTRUMENT is M/D/YYYY text.
+# INSTRUMENT is the deed's instrument date, BOOK / PAGE its recording reference. SALE_PR belongs
+# to the last assessed sale, not always this deed, so no price is read. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, linked to 46097-<RECORD>:
+# the sd.miner.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Miner/minerparcelswfs/MapServer/0
+where: "INSTRUMENT > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, RECORD, INSTRUMENT, BOOK, PAGE, DEED_TYPE]
+date_field: INSTRUMENT
+date_format: {INSTRUMENT: mdy}
+single_partition: true
+uid: [RECORD, INSTRUMENT]
+doc_type: DEED
+doc_type_raw: {field: DEED_TYPE}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: RECORD, county_fips: "46097"}   # = sd.miner.parcels parcel_id
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Miner/minerparcelswfs/MapServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server MapServer for Miner County; no login, token or fee. No licenseInfo, copyright or use-constraint text on the service (read 2026-11-25). www.1stdistrict.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

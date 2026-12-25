@@ -1,0 +1,28 @@
+source_id: pa.monroe.last_sale
+state: PA
+county_fips: "42089"
+# Monroe County PA parcel layer (the layer pa.monroe.parcels reads; 98,200 rows, 98,072 with
+# SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALEDATE is
+# M/D/YYYY text. DEEDBOOK / DEEDPAGE are the deed reference. No seller or buyer is published. One
+# DEED instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 42089-<PARID>: the pa.monroe.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://www.monroegis.org/webadaptor/rest/services/Tylers_IAS/Parcels_PublicView/MapServer/0
+where: "SALEDATE > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, PARID, SALEDATE, SALEAMT, DEEDBOOK, DEEDPAGE]
+date_field: SALEDATE
+date_format: {SALEDATE: mdy}
+single_partition: true
+uid: [PARID, SALEDATE]
+doc_type: DEED
+doc_type_raw: Monroe County PA assessor last sale
+consideration: SALEAMT
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARID, county_fips: "42089"}   # = pa.monroe.parcels parcel_id
+terms:
+  url: https://www.monroegis.org/webadaptor/rest/services/Tylers_IAS/Parcels_PublicView/MapServer/0
+  summary: "Monroe County (PA) GIS ArcGIS Server, folder Tylers_IAS, service Parcels_PublicView ('Tax Parcels'). Public REST, no login, token or fee; 98,200 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). www.monroegis.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

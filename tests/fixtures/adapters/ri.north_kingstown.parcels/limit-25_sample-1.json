@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "006-004",
+   "CoOwnerName": null,
+   "OBJECTID": 1,
+   "OwnerAddress": "4790 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 4AF3F3",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "3829 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-026",
+   "CoOwnerName": null,
+   "OBJECTID": 2,
+   "OwnerAddress": "6085 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER C01F0F",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "6362 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-025",
+   "CoOwnerName": null,
+   "OBJECTID": 3,
+   "OwnerAddress": "585 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "N KINGSTOWN",
+   "OwnerName": "TESTOWNER DFF225",
+   "OwnerState": "RI",
+   "OwnerZip": "02852",
+   "PropertyAddress": "2215 TEST ST"
+  },
+  {
+   "CamaFullNumber": "006-002",
+   "CoOwnerName": null,
+   "OBJECTID": 4,
+   "OwnerAddress": "5750 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER CF5E73",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "4117 TEST ST"
+  },
+  {
+   "CamaFullNumber": "005-003",
+   "CoOwnerName": null,
+   "OBJECTID": 5,
+   "OwnerAddress": "6885 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 591AA5 LLC",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "1110 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-001",
+   "CoOwnerName": null,
+   "OBJECTID": 6,
+   "OwnerAddress": "7037 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER A6C8DB",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "8138 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-001",
+   "CoOwnerName": null,
+   "OBJECTID": 7,
+   "OwnerAddress": "2394 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 0FCAC6",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "6682 TEST ST"
+  },
+  {
+   "CamaFullNumber": "005-001",
+   "CoOwnerName": null,
+   "OBJECTID": 8,
+   "OwnerAddress": "3187 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 30E53E",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "1005 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-002",
+   "CoOwnerName": null,
+   "OBJECTID": 9,
+   "OwnerAddress": "5438 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 5EC208",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "7248 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-027",
+   "CoOwnerName": null,
+   "OBJECTID": 10,
+   "OwnerAddress": "1011 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER AEE611",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "545 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-010",
+   "CoOwnerName": null,
+   "OBJECTID": 11,
+   "OwnerAddress": "7079 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 60B64C",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "6855 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-003",
+   "CoOwnerName": null,
+   "OBJECTID": 12,
+   "OwnerAddress": "3805 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 1CC232",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "1025 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-036",
+   "CoOwnerName": null,
+   "OBJECTID": 13,
+   "OwnerAddress": "581 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NARRAGANSETT",
+   "OwnerName": "TESTOWNER 09D0F6",
+   "OwnerState": "RI",
+   "OwnerZip": "02882",
+   "PropertyAddress": "8906 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-002",
+   "CoOwnerName": null,
+   "OBJECTID": 14,
+   "OwnerAddress": "7533 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER BA7DF2",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "4877 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-013",
+   "CoOwnerName": null,
+   "OBJECTID": 15,
+   "OwnerAddress": "7581 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 16FE1F",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "1335 TEST ST"
+  },
+  {
+   "CamaFullNumber": "005-009",
+   "CoOwnerName": null,
+   "OBJECTID": 16,
+   "OwnerAddress": "8382 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NARRAGANSETT",
+   "OwnerName": "TESTOWNER 7EC75A LLC",
+   "OwnerState": "RI",
+   "OwnerZip": "02882",
+   "PropertyAddress": "423 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-001",
+   "CoOwnerName": null,
+   "OBJECTID": 17,
+   "OwnerAddress": "5970 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "N KINGSTOWN",
+   "OwnerName": "TESTOWNER A88156",
+   "OwnerState": "RI",
+   "OwnerZip": "02852",
+   "PropertyAddress": "7053 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-011",
+   "CoOwnerName": null,
+   "OBJECTID": 18,
+   "OwnerAddress": "1474 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER 303A76 INC",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "7509 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-015",
+   "CoOwnerName": null,
+   "OBJECTID": 19,
+   "OwnerAddress": "6085 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER E67F37",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "9040 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-030",
+   "CoOwnerName": null,
+   "OBJECTID": 20,
+   "OwnerAddress": "509 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER C4F114",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "1277 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-002",
+   "CoOwnerName": null,
+   "OBJECTID": 21,
+   "OwnerAddress": "5691 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER B108A2",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "4082 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-035",
+   "CoOwnerName": null,
+   "OBJECTID": 22,
+   "OwnerAddress": "2946 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "CRANSTON",
+   "OwnerName": "TESTOWNER 8253CC LLC",
+   "OwnerState": "RI",
+   "OwnerZip": "02921",
+   "PropertyAddress": "9056 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-003-07",
+   "CoOwnerName": null,
+   "OBJECTID": 23,
+   "OwnerAddress": "337 TEST ST",
+   "OwnerAddress2": "8291 TEST ST",
+   "OwnerCity": "PROVIDENCE",
+   "OwnerName": "TESTOWNER 9BBD99 LLC",
+   "OwnerState": "RI",
+   "OwnerZip": "02903",
+   "PropertyAddress": "7452 TEST ST"
+  },
+  {
+   "CamaFullNumber": "009-016",
+   "CoOwnerName": null,
+   "OBJECTID": 24,
+   "OwnerAddress": "7873 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAUNDERSTOWN",
+   "OwnerName": "TESTOWNER EC241B",
+   "OwnerState": "RI",
+   "OwnerZip": "02874",
+   "PropertyAddress": "4304 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-020",
+   "CoOwnerName": null,
+   "OBJECTID": 25,
+   "OwnerAddress": "5322 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NARRAGANSETT",
+   "OwnerName": "TESTOWNER 696ECD",
+   "OwnerState": "RI",
+   "OwnerZip": "02882",
+   "PropertyAddress": "8233 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/sX7pEdnB4m3F1tmB/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.4843701,
+    41.4982275
+   ]
+  },
+  {
+   "centroid": [
+    -71.4984719,
+    41.498817
+   ]
+  },
+  {
+   "centroid": [
+    -71.4991675,
+    41.4989911
+   ]
+  },
+  {
+   "centroid": [
+    -71.4827763,
+    41.4984215
+   ]
+  },
+  {
+   "centroid": [
+    -71.4591758,
+    41.4992554
+   ]
+  },
+  {
+   "centroid": [
+    -71.5000684,
+    41.4993956
+   ]
+  },
+  {
+   "centroid": [
+    -71.4565484,
+    41.4996056
+   ]
+  },
+  {
+   "centroid": [
+    -71.4604562,
+    41.4993912
+   ]
+  },
+  {
+   "centroid": [
+    -71.5044315,
+    41.4999334
+   ]
+  },
+  {
+   "centroid": [
+    -71.5019733,
+    41.4998138
+   ]
+  },
+  {
+   "centroid": [
+    -71.4544661,
+    41.4999473
+   ]
+  },
+  {
+   "centroid": [
+    -71.5064076,
+    41.5002249
+   ]
+  },
+  {
+   "centroid": [
+    -71.4556612,
+    41.5002528
+   ]
+  },
+  {
+   "centroid": [
+    -71.4573135,
+    41.5001164
+   ]
+  },
+  {
+   "centroid": [
+    -71.5031763,
+    41.5002178
+   ]
+  },
+  {
+   "centroid": [
+    -71.459978,
+    41.5002077
+   ]
+  },
+  {
+   "centroid": [
+    -71.4965782,
+    41.4992685
+   ]
+  },
+  {
+   "centroid": [
+    -71.4531573,
+    41.5004723
+   ]
+  },
+  {
+   "centroid": [
+    -71.4984109,
+    41.4999878
+   ]
+  },
+  {
+   "centroid": [
+    -71.5074814,
+    41.5005489
+   ]
+  },
+  {
+   "centroid": [
+    -71.4917485,
+    41.4990589
+   ]
+  },
+  {
+   "centroid": [
+    -71.4565122,
+    41.5006841
+   ]
+  },
+  {
+   "centroid": [
+    -71.4565034,
+    41.501036
+   ]
+  },
+  {
+   "centroid": [
+    -71.4995332,
+    41.5002933
+   ]
+  },
+  {
+   "centroid": [
+    -71.4544752,
+    41.5006762
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber > ' ' AND OwnerName > ' ') AND (1=1)"
+}

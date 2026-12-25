@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "R26-000039-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 1,
+   "OwnerAddress": "3149 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 750E63",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "7551 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U4-000201-000000",
+   "CoOwnerName": "TESTOWNER C7AB8A",
+   "OBJECTID1": 2,
+   "OwnerAddress": "6937 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER C2B5CA",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "8486 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U4-000219-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 3,
+   "OwnerAddress": "6733 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER F64ED2",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "3906 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R23-000049-000007",
+   "CoOwnerName": "TESTOWNER 2AA8D3",
+   "OBJECTID1": 4,
+   "OwnerAddress": "7156 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "DANVILLE",
+   "OwnerName": "TESTOWNER 79687B",
+   "OwnerState": "NH",
+   "OwnerZip": "03819",
+   "PropertyAddress": "6101 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U6-000016-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 5,
+   "OwnerAddress": "598 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 3F7F11",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "3864 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R39-000036-000000",
+   "CoOwnerName": "TESTOWNER D7A89D",
+   "OBJECTID1": 6,
+   "OwnerAddress": "423 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER F2F857",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "8595 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0R3-000012-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 7,
+   "OwnerAddress": "6735 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 289260",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "1653 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U4-000202-000000",
+   "CoOwnerName": "TESTOWNER 82FAFE",
+   "OBJECTID1": 8,
+   "OwnerAddress": "2206 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 5B2062",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "5416 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R39-00036B-000002",
+   "CoOwnerName": "TESTOWNER 5D2501",
+   "OBJECTID1": 9,
+   "OwnerAddress": "2481 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER D8F4EA",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "350 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U4-000227-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 10,
+   "OwnerAddress": "2305 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER BB9275",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "8323 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0R3-000004-000025",
+   "CoOwnerName": "TESTOWNER CAF0B9",
+   "OBJECTID1": 11,
+   "OwnerAddress": "535 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 806055",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "4312 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R23-000058-000000",
+   "CoOwnerName": "TESTOWNER 4B524D",
+   "OBJECTID1": 12,
+   "OwnerAddress": "8655 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 9E3107",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "6909 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R42-00001A-000000",
+   "CoOwnerName": "TESTOWNER C7FAD0",
+   "OBJECTID1": 13,
+   "OwnerAddress": "2112 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER F9B59D",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "2870 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0R3-000004-000024",
+   "CoOwnerName": "TESTOWNER 3521CE",
+   "OBJECTID1": 14,
+   "OwnerAddress": "6620 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER A75532",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "2036 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R23-000032-000006",
+   "CoOwnerName": "TESTOWNER 7453DF",
+   "OBJECTID1": 15,
+   "OwnerAddress": "1432 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER EDBEB5",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "1223 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U4-000214-000000",
+   "CoOwnerName": "TESTOWNER B36B76",
+   "OBJECTID1": 16,
+   "OwnerAddress": "473 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 6720D2",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "1998 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R38-00020D-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 17,
+   "OwnerAddress": "3843 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 25820B",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "8824 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U6-000017-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 18,
+   "OwnerAddress": "598 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 3F7F11",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "2959 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0R3-000004-000026",
+   "CoOwnerName": "TESTOWNER 34394B",
+   "OBJECTID1": 19,
+   "OwnerAddress": "3117 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 6EA1F9",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "3084 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U4-000232-000000",
+   "CoOwnerName": "TESTOWNER E5C232",
+   "OBJECTID1": 20,
+   "OwnerAddress": "5494 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 5228EB",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "7480 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R42-000001-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 21,
+   "OwnerAddress": "3468 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER D21366",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "6384 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0U4-000005-000000",
+   "CoOwnerName": "",
+   "OBJECTID1": 22,
+   "OwnerAddress": "6040 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WESTBURY",
+   "OwnerName": "TESTOWNER 6EF24F",
+   "OwnerState": "NY",
+   "OwnerZip": "11590",
+   "PropertyAddress": "5312 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0R3-000004-000027",
+   "CoOwnerName": "TESTOWNER 891154",
+   "OBJECTID1": 23,
+   "OwnerAddress": "5057 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER AB013F",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "2999 TEST ST"
+  },
+  {
+   "CamaFullNumber": "R23-000033-000000",
+   "CoOwnerName": "TESTOWNER 796C8E",
+   "OBJECTID1": 24,
+   "OwnerAddress": "1838 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 0B676C",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "7379 TEST ST"
+  },
+  {
+   "CamaFullNumber": "0R3-000004-000028",
+   "CoOwnerName": "TESTOWNER 90ABAC",
+   "OBJECTID1": 25,
+   "OwnerAddress": "1928 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "KINGSTON",
+   "OwnerName": "TESTOWNER 6F36FD",
+   "OwnerState": "NH",
+   "OwnerZip": "03848",
+   "PropertyAddress": "6686 TEST ST"
+  }
+ ],
+ "layer": "https://services.arcgis.com/SLzneayHFSyBPe4O/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.0508543,
+    42.9166507
+   ]
+  },
+  {
+   "centroid": [
+    -71.0717288,
+    42.9170178
+   ]
+  },
+  {
+   "centroid": [
+    -71.0736606,
+    42.9170523
+   ]
+  },
+  {
+   "centroid": [
+    -71.0949493,
+    42.9168186
+   ]
+  },
+  {
+   "centroid": [
+    -71.0587943,
+    42.9168742
+   ]
+  },
+  {
+   "centroid": [
+    -71.0329308,
+    42.9508853
+   ]
+  },
+  {
+   "centroid": [
+    -71.0787508,
+    42.8582306
+   ]
+  },
+  {
+   "centroid": [
+    -71.0717333,
+    42.9171467
+   ]
+  },
+  {
+   "centroid": [
+    -71.0332698,
+    42.9516257
+   ]
+  },
+  {
+   "centroid": [
+    -71.076,
+    42.9170069
+   ]
+  },
+  {
+   "centroid": [
+    -71.0860231,
+    42.8595311
+   ]
+  },
+  {
+   "centroid": [
+    -71.093673,
+    42.9168221
+   ]
+  },
+  {
+   "centroid": [
+    -71.0787437,
+    42.9515729
+   ]
+  },
+  {
+   "centroid": [
+    -71.0857001,
+    42.8595359
+   ]
+  },
+  {
+   "centroid": [
+    -71.0846602,
+    42.9169322
+   ]
+  },
+  {
+   "centroid": [
+    -71.0731553,
+    42.9168319
+   ]
+  },
+  {
+   "centroid": [
+    -71.0286401,
+    42.9517204
+   ]
+  },
+  {
+   "centroid": [
+    -71.058664,
+    42.9171038
+   ]
+  },
+  {
+   "centroid": [
+    -71.0864531,
+    42.8597968
+   ]
+  },
+  {
+   "centroid": [
+    -71.0768381,
+    42.9171826
+   ]
+  },
+  {
+   "centroid": [
+    -71.0770361,
+    42.9525551
+   ]
+  },
+  {
+   "centroid": [
+    -71.0752247,
+    42.9171552
+   ]
+  },
+  {
+   "centroid": [
+    -71.0866261,
+    42.8599697
+   ]
+  },
+  {
+   "centroid": [
+    -71.0835592,
+    42.9171653
+   ]
+  },
+  {
+   "centroid": [
+    -71.0864161,
+    42.8601602
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

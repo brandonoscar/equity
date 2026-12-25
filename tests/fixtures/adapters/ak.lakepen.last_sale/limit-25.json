@@ -1,0 +1,206 @@
+{
+ "layer": "https://services5.arcgis.com/WksF4eh55tBXkYCI/arcgis/rest/services/LakeandPenCadastralOnline/FeatureServer/5",
+ "rows": [
+  {
+   "DeedRecordDate": 986289180000,
+   "DeedRecordNumber": "2001-000168-0",
+   "DeedType": "NATIVE ALLOTMENT",
+   "OBJECTID": 1,
+   "ParcelID": "EGK-03-48",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 986289180000,
+   "DeedRecordNumber": "2001-000168-0",
+   "DeedType": "NATIVE ALLOTMENT",
+   "OBJECTID": 2,
+   "ParcelID": "EGK-03-47",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 1389883680000,
+   "DeedRecordNumber": "2014-000019-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 5,
+   "ParcelID": "EGK-02-67",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 1764596160000,
+   "DeedRecordNumber": "2025-000193-0",
+   "DeedType": "STAT WARRANTY DEED",
+   "OBJECTID": 6,
+   "ParcelID": "EGK-01-45",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 1264585020000,
+   "DeedRecordNumber": "2010-000020-0",
+   "DeedType": "WARRANTY DEED",
+   "OBJECTID": 7,
+   "ParcelID": "EGK-02-29",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 915118500000,
+   "DeedRecordNumber": "1998-000522-0",
+   "DeedType": "STAT WARRANTY DEED",
+   "OBJECTID": 15,
+   "ParcelID": "EGK-03-19",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 916047000000,
+   "DeedRecordNumber": "1999-000013-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 16,
+   "ParcelID": "EGK-03-18",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 1301051220000,
+   "DeedRecordNumber": "2011-000062-0",
+   "DeedType": "WARRANTY DEED",
+   "OBJECTID": 19,
+   "ParcelID": "EGK-03-20",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 777911100000,
+   "DeedRecordNumber": "1994-000387-0",
+   "DeedType": "QUITCLAIM",
+   "OBJECTID": 20,
+   "ParcelID": "EGK-03-25",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 1632831420000,
+   "DeedRecordNumber": "2021-000177-0",
+   "DeedType": "QUIT CLAIM DEED",
+   "OBJECTID": 21,
+   "ParcelID": "EGK-03-23",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 777911100000,
+   "DeedRecordNumber": "1994-000386-0",
+   "DeedType": "QUITCLAIM",
+   "OBJECTID": 23,
+   "ParcelID": "EGK-03-22",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 1166611080000,
+   "DeedRecordNumber": "2006-000478-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 24,
+   "ParcelID": "EGK-03-38",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 841404960000,
+   "DeedRecordNumber": "1996-000388-0",
+   "DeedType": "TIDELANDS PATENT",
+   "OBJECTID": 26,
+   "ParcelID": "EGK-01-04",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 887112900000,
+   "DeedRecordNumber": "1998-000042-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 27,
+   "ParcelID": "EGK-02-68",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 906736800000,
+   "DeedRecordNumber": "1998-000368-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 29,
+   "ParcelID": "EGK-05-14",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 906736860000,
+   "DeedRecordNumber": "1998-000370-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 30,
+   "ParcelID": "EGK-05-15",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 935503200000,
+   "DeedRecordNumber": "1999-000325-0",
+   "DeedType": "COMMISSIONERS QUITCLAIM DEED",
+   "OBJECTID": 31,
+   "ParcelID": "EGK-04-06",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 935503200000,
+   "DeedRecordNumber": "1999-000325-0",
+   "DeedType": "COMMISSIONERS QUITCLAIM DEED",
+   "OBJECTID": 32,
+   "ParcelID": "EGK-04-01",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 935503200000,
+   "DeedRecordNumber": "1999-000325-0",
+   "DeedType": "COMMISSIONERS QUITCLAIM DEED",
+   "OBJECTID": 33,
+   "ParcelID": "EGK-04-05",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 935503200000,
+   "DeedRecordNumber": "1999-000325-0",
+   "DeedType": "COMMISSIONERS QUITCLAIM DEED",
+   "OBJECTID": 34,
+   "ParcelID": "EGK-04-03",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 935503200000,
+   "DeedRecordNumber": "1999-000325-0",
+   "DeedType": "COMMISSIONERS QUITCLAIM DEED",
+   "OBJECTID": 35,
+   "ParcelID": "EGK-04-04",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 935503200000,
+   "DeedRecordNumber": "1999-000325-0",
+   "DeedType": "COMMISSIONERS QUITCLAIM DEED",
+   "OBJECTID": 36,
+   "ParcelID": "EGK-04-07",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 887112900000,
+   "DeedRecordNumber": "1998-000042-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 37,
+   "ParcelID": "EGK-04-11",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 887112900000,
+   "DeedRecordNumber": "1998-000042-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 38,
+   "ParcelID": "EGK-04-14",
+   "RecordDistrict": "310 - Kvichak"
+  },
+  {
+   "DeedRecordDate": 832860900000,
+   "DeedRecordNumber": "1996-000209-0",
+   "DeedType": "QUITCLAIM DEED",
+   "OBJECTID": 39,
+   "ParcelID": "EGK-04-20",
+   "RecordDistrict": "310 - Kvichak"
+  }
+ ],
+ "where": "((ParcelID IS NOT NULL AND ParcelID <> '' AND ParcelID NOT LIKE '%-00') AND DeedRecordDate > DATE '1900-01-02' AND DeedRecordDate <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,206 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Codington/codingtonparcels/MapServer/10",
+ "rows": [
+  {
+   "BOOK": "419",
+   "DEED_TYPE": "W/D",
+   "INSTRUMENT": "04/09/2007",
+   "OBJECTID": 1,
+   "PAGE": "957",
+   "RECORD": 15337.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "07/20/2011",
+   "OBJECTID": 2,
+   "PAGE": "4644",
+   "RECORD": 2531.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "W/D",
+   "INSTRUMENT": "05/26/2009",
+   "OBJECTID": 3,
+   "PAGE": "1725",
+   "RECORD": 12990.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "07/22/2019",
+   "OBJECTID": 4,
+   "PAGE": "4233",
+   "RECORD": 15901.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "03/16/2012",
+   "OBJECTID": 5,
+   "PAGE": "5151",
+   "RECORD": 3859.0
+  },
+  {
+   "BOOK": "375",
+   "DEED_TYPE": "QT CL",
+   "INSTRUMENT": "11/28/1994",
+   "OBJECTID": 6,
+   "PAGE": "706",
+   "RECORD": 15073.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "05/07/2019",
+   "OBJECTID": 7,
+   "PAGE": "3962",
+   "RECORD": 10134.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "05/28/2021",
+   "OBJECTID": 8,
+   "PAGE": "6692",
+   "RECORD": 7409.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "01/10/2014",
+   "OBJECTID": 9,
+   "PAGE": "7522",
+   "RECORD": 13403.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "08/02/2013",
+   "OBJECTID": 10,
+   "PAGE": "6956",
+   "RECORD": 2815.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "W/D",
+   "INSTRUMENT": "05/30/2008",
+   "OBJECTID": 11,
+   "PAGE": "538",
+   "RECORD": 4396.0
+  },
+  {
+   "BOOK": "421",
+   "DEED_TYPE": "QT CL",
+   "INSTRUMENT": "10/05/2007",
+   "OBJECTID": 12,
+   "PAGE": "704",
+   "RECORD": 5096.0
+  },
+  {
+   "BOOK": "4L",
+   "DEED_TYPE": "AFFADAVIT",
+   "INSTRUMENT": "10/21/1999",
+   "OBJECTID": 13,
+   "PAGE": "932",
+   "RECORD": 4950.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "07/24/2023",
+   "OBJECTID": 14,
+   "PAGE": "9939",
+   "RECORD": 4872.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "06/12/2013",
+   "OBJECTID": 15,
+   "PAGE": "6784",
+   "RECORD": 2700.0
+  },
+  {
+   "BOOK": "391",
+   "DEED_TYPE": "W/D",
+   "INSTRUMENT": "03/31/1998",
+   "OBJECTID": 16,
+   "PAGE": "368",
+   "RECORD": 3151.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "03/23/2021",
+   "OBJECTID": 17,
+   "PAGE": "6426",
+   "RECORD": 606.0
+  },
+  {
+   "BOOK": "259",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "11/09/1974",
+   "OBJECTID": 18,
+   "PAGE": "174",
+   "RECORD": 2664.0
+  },
+  {
+   "BOOK": "423",
+   "DEED_TYPE": "PD",
+   "INSTRUMENT": "10/10/2014",
+   "OBJECTID": 19,
+   "PAGE": "8522",
+   "RECORD": 12007.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "03/21/2019",
+   "OBJECTID": 20,
+   "PAGE": "3812",
+   "RECORD": 5578.0
+  },
+  {
+   "BOOK": "427",
+   "DEED_TYPE": "QD",
+   "INSTRUMENT": "02/13/2026",
+   "OBJECTID": 21,
+   "PAGE": "2448",
+   "RECORD": 10292.0
+  },
+  {
+   "BOOK": "4P",
+   "DEED_TYPE": "CERT OF REDEMPT",
+   "INSTRUMENT": "07/27/2001",
+   "OBJECTID": 22,
+   "PAGE": "94",
+   "RECORD": 6730.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "10/23/2020",
+   "OBJECTID": 23,
+   "PAGE": "5858",
+   "RECORD": 12870.0
+  },
+  {
+   "BOOK": "425",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "01/31/2022",
+   "OBJECTID": 24,
+   "PAGE": "7776",
+   "RECORD": 9117.0
+  },
+  {
+   "BOOK": "427",
+   "DEED_TYPE": "WD",
+   "INSTRUMENT": "06/12/2026",
+   "OBJECTID": 25,
+   "PAGE": "2809",
+   "RECORD": 8061.0
+  }
+ ],
+ "where": "(INSTRUMENT > ' ')"
+}

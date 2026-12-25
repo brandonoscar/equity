@@ -1,0 +1,256 @@
+{
+ "layer": "https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer/0",
+ "rows": [
+  {
+   "Book": "2414      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 1,
+   "Page": "562       ",
+   "ParcelNumber": "25387",
+   "Qualified": 1,
+   "SaleDate": 1424995200000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2802      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 2,
+   "Page": "739       ",
+   "ParcelNumber": "22403",
+   "Qualified": 0,
+   "SaleDate": 1785283200000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2236      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 3,
+   "Page": "346       ",
+   "ParcelNumber": "25763",
+   "Qualified": 1,
+   "SaleDate": 1302048000000,
+   "SalesPrice": 60000.0
+  },
+  {
+   "Book": "2632      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 4,
+   "Page": "764       ",
+   "ParcelNumber": "16557",
+   "Qualified": 0,
+   "SaleDate": 1617667200000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2237      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 5,
+   "Page": "647       ",
+   "ParcelNumber": "28710",
+   "Qualified": 1,
+   "SaleDate": 1303171200000,
+   "SalesPrice": 40000.0
+  },
+  {
+   "Book": "2583      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 6,
+   "Page": "545       ",
+   "ParcelNumber": "57596",
+   "Qualified": 1,
+   "SaleDate": 1566777600000,
+   "SalesPrice": 174000.0
+  },
+  {
+   "Book": "2730      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 7,
+   "Page": "381       ",
+   "ParcelNumber": "41985",
+   "Qualified": 1,
+   "SaleDate": 1707696000000,
+   "SalesPrice": 250000.0
+  },
+  {
+   "Book": "          ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 8,
+   "Page": "          ",
+   "ParcelNumber": "18310",
+   "Qualified": 0,
+   "SaleDate": 946684800000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2432      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 9,
+   "Page": "492       ",
+   "ParcelNumber": "39635",
+   "Qualified": 1,
+   "SaleDate": 1438300800000,
+   "SalesPrice": 135000.0
+  },
+  {
+   "Book": "2663      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 10,
+   "Page": "395       ",
+   "ParcelNumber": "23310",
+   "Qualified": 1,
+   "SaleDate": 1646697600000,
+   "SalesPrice": 225000.0
+  },
+  {
+   "Book": "2443      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 11,
+   "Page": "276       ",
+   "ParcelNumber": "52795",
+   "Qualified": 1,
+   "SaleDate": 1447027200000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2696      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 12,
+   "Page": "768       ",
+   "ParcelNumber": "25057",
+   "Qualified": 1,
+   "SaleDate": 1673222400000,
+   "SalesPrice": 450000.0
+  },
+  {
+   "Book": "2008      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 13,
+   "Page": "782       ",
+   "ParcelNumber": "47083",
+   "Qualified": 0,
+   "SaleDate": 1166659200000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "1917      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 14,
+   "Page": "575       ",
+   "ParcelNumber": "20835",
+   "Qualified": 0,
+   "SaleDate": 1116374400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2267      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 15,
+   "Page": "341       ",
+   "ParcelNumber": "23325",
+   "Qualified": 0,
+   "SaleDate": 1323734400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "1411      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 16,
+   "Page": "240       ",
+   "ParcelNumber": "11369",
+   "Qualified": 0,
+   "SaleDate": 766108800000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2360      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 17,
+   "Page": "844       ",
+   "ParcelNumber": "45969",
+   "Qualified": 1,
+   "SaleDate": 1387324800000,
+   "SalesPrice": 500000.0
+  },
+  {
+   "Book": "1780      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 18,
+   "Page": "19        ",
+   "ParcelNumber": "11306",
+   "Qualified": 1,
+   "SaleDate": 1024531200000,
+   "SalesPrice": 288500.0
+  },
+  {
+   "Book": "828       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 19,
+   "Page": "886       ",
+   "ParcelNumber": "11293",
+   "Qualified": 1,
+   "SaleDate": 352944000000,
+   "SalesPrice": 1600.0
+  },
+  {
+   "Book": "2675      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 20,
+   "Page": "441       ",
+   "ParcelNumber": "54590",
+   "Qualified": 1,
+   "SaleDate": 1654214400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "1966      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 21,
+   "Page": "539       ",
+   "ParcelNumber": "39546",
+   "Qualified": 0,
+   "SaleDate": 1145491200000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2595      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 22,
+   "Page": "393       ",
+   "ParcelNumber": "52449",
+   "Qualified": 0,
+   "SaleDate": 1579046400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "Book": "2533      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 23,
+   "Page": "635       ",
+   "ParcelNumber": "54594",
+   "Qualified": 1,
+   "SaleDate": 1539734400000,
+   "SalesPrice": 115000.0
+  },
+  {
+   "Book": "2640      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 24,
+   "Page": "192       ",
+   "ParcelNumber": "54593",
+   "Qualified": 1,
+   "SaleDate": 1624492800000,
+   "SalesPrice": 180000.0
+  },
+  {
+   "Book": "2107      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 25,
+   "Page": "136       ",
+   "ParcelNumber": "54592",
+   "Qualified": 1,
+   "SaleDate": 1214179200000,
+   "SalesPrice": 121000.0
+  }
+ ],
+ "where": "(SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,31 @@
+source_id: va.highland.parcels
+state: VA
+# Highland County (VA) parcels joined to the county's assessment master, the county's own ArcGIS Online
+# organization (item 'Parcels_Temp', 'GIS Mapping for Highland Co, VA'; 4,342 rows on 2026-12-23, data last
+# edited 2026-05): owner, mailing address, market, land and improvement values. ParcelAddress1/2 mix
+# property and mailing addresses ('WILLIAMSVILLE VA 24487', '0'), so no site address is mapped.
+layer_url: https://services7.arcgis.com/nMfXWhdCyTwElIOK/arcgis/rest/services/Parcels_Temp/FeatureServer/0
+filter: "AMMAP_ IS NOT NULL AND AMMAP_ NOT IN ('', '456', '678')"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "091"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: AMMAP_          # map number as the county writes it: '41 A 47E'
+  owner1: {first_of: [OwnerName, AMNAME]}   # OwnerName is the full string; AMNAME is cut at the first name line
+  mail_line1: AMADR1
+  mail_line2: AMADR2
+  mail_city_state_zip: {join: [AMADR3, AMZIP1]}   # 'STUARTS DRAFT VA' + 24477
+  land_value: AMLDVL
+  bldg_value: AMIPVL
+  total_value: AMMKVL
+  year_built: AMYBLT
+value_basis: "AMMKVL is the assessor's market value (Virginia assesses at 100%). The layer states no roll year, so it is dated by retrieval. InstrumentNumber ('LR 2007 118') has no date and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d98d754458e142c6b65a171518fa251d
+  summary: "County of Highland (VA) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

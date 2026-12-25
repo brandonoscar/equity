@@ -1,0 +1,231 @@
+{
+ "layer": "https://services7.arcgis.com/GDh5B8c0QIrErtao/arcgis/rest/services/Logan_County_Parcels/FeatureServer/60",
+ "rows": [
+  {
+   "Considerat": 168000,
+   "Date_Conve": "10/1/2024 12:00:00 AM",
+   "Deed_Page": "4955",
+   "Deed_Volum": "1421",
+   "FID": 2,
+   "PIN": "360071301008000",
+   "Valid_Sale": "True"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "7/25/2024 12:00:00 AM",
+   "Deed_Page": "3688",
+   "Deed_Volum": "1420",
+   "FID": 65,
+   "PIN": "230340000038008",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "7/25/2024 12:00:00 AM",
+   "Deed_Page": "3688",
+   "Deed_Volum": "1420",
+   "FID": 67,
+   "PIN": "230340000039000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 33000,
+   "Date_Conve": "10/22/2024 12:00:00 AM",
+   "Deed_Page": "1553",
+   "Deed_Volum": "1422",
+   "FID": 85,
+   "PIN": "240481107002000",
+   "Valid_Sale": "True"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "10/4/2024 12:00:00 AM",
+   "Deed_Page": "5359",
+   "Deed_Volum": "1421",
+   "FID": 88,
+   "PIN": "240481108013000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 300000,
+   "Date_Conve": "5/23/2024 12:00:00 AM",
+   "Deed_Page": "2355",
+   "Deed_Volum": "1419",
+   "FID": 123,
+   "PIN": "510740000023000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 151000,
+   "Date_Conve": "4/30/2024 12:00:00 AM",
+   "Deed_Page": "5988",
+   "Deed_Volum": "1418",
+   "FID": 139,
+   "PIN": "430051614008000",
+   "Valid_Sale": "True"
+  },
+  {
+   "Considerat": 1570257,
+   "Date_Conve": "12/16/2024 12:00:00 AM",
+   "Deed_Page": "1814",
+   "Deed_Volum": "1423",
+   "FID": 184,
+   "PIN": "341000000024000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "12/19/2024 12:00:00 AM",
+   "Deed_Page": "2453",
+   "Deed_Volum": "1423",
+   "FID": 223,
+   "PIN": "170911220003000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "12/19/2024 12:00:00 AM",
+   "Deed_Page": "2453",
+   "Deed_Volum": "1423",
+   "FID": 225,
+   "PIN": "170911220008000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "11/4/2024 12:00:00 AM",
+   "Deed_Page": "3220",
+   "Deed_Volum": "1422",
+   "FID": 247,
+   "PIN": "081060000044000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "11/4/2024 12:00:00 AM",
+   "Deed_Page": "3225",
+   "Deed_Volum": "1422",
+   "FID": 248,
+   "PIN": "081060000044003",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 560000,
+   "Date_Conve": "11/26/2024 12:00:00 AM",
+   "Deed_Page": "111",
+   "Deed_Volum": "1423",
+   "FID": 311,
+   "PIN": "510870000004006",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 560000,
+   "Date_Conve": "11/26/2024 12:00:00 AM",
+   "Deed_Page": "111",
+   "Deed_Volum": "1423",
+   "FID": 313,
+   "PIN": "510870000004007",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 140000,
+   "Date_Conve": "11/26/2024 12:00:00 AM",
+   "Deed_Page": "77",
+   "Deed_Volum": "1423",
+   "FID": 314,
+   "PIN": "510870000004010",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 465000,
+   "Date_Conve": "10/14/2024 12:00:00 AM",
+   "Deed_Page": "299",
+   "Deed_Volum": "1422",
+   "FID": 341,
+   "PIN": "170920000022511",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 738000,
+   "Date_Conve": "2/9/2024 12:00:00 AM",
+   "Deed_Page": "4717",
+   "Deed_Volum": "1417",
+   "FID": 355,
+   "PIN": "230490000021004",
+   "Valid_Sale": "True"
+  },
+  {
+   "Considerat": 738000,
+   "Date_Conve": "2/9/2024 12:00:00 AM",
+   "Deed_Page": "4717",
+   "Deed_Volum": "1417",
+   "FID": 357,
+   "PIN": "230490000021005",
+   "Valid_Sale": "True"
+  },
+  {
+   "Considerat": 50000,
+   "Date_Conve": "11/19/2024 12:00:00 AM",
+   "Deed_Page": "5096",
+   "Deed_Volum": "1422",
+   "FID": 364,
+   "PIN": "120930000050055",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "9/25/2024 12:00:00 AM",
+   "Deed_Page": " ",
+   "Deed_Volum": " ",
+   "FID": 375,
+   "PIN": "470171418007000",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 200000,
+   "Date_Conve": "6/20/2024 12:00:00 AM",
+   "Deed_Page": " ",
+   "Deed_Volum": " ",
+   "FID": 390,
+   "PIN": "430050000015000",
+   "Valid_Sale": "True"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "7/9/2024 12:00:00 AM",
+   "Deed_Page": "1710",
+   "Deed_Volum": "1420",
+   "FID": 393,
+   "PIN": "370340000032001",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "7/9/2024 12:00:00 AM",
+   "Deed_Page": "1710",
+   "Deed_Volum": "1420",
+   "FID": 394,
+   "PIN": "370340000032002",
+   "Valid_Sale": "False"
+  },
+  {
+   "Considerat": 579900,
+   "Date_Conve": "5/6/2024 12:00:00 AM",
+   "Deed_Page": "439",
+   "Deed_Volum": "1419",
+   "FID": 403,
+   "PIN": "291480000018002",
+   "Valid_Sale": "True"
+  },
+  {
+   "Considerat": 124000,
+   "Date_Conve": "2/20/2024 12:00:00 AM",
+   "Deed_Page": "5466",
+   "Deed_Volum": "1417",
+   "FID": 424,
+   "PIN": "170911124026000",
+   "Valid_Sale": "False"
+  }
+ ],
+ "where": "(Date_Conve LIKE '%/2024 %' OR Date_Conve LIKE '%/2024')"
+}

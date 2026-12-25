@@ -1,0 +1,31 @@
+source_id: ok.kay.parcels
+state: OK
+# Kay County (OK) Assessor parcels, the county's own ArcGIS Online organization (item 'Basemap1', 'Kay
+# County Parcels'; 30,464 rows on 2026-12-23, data last edited 2024-04): owner, mailing address,
+# property address, class and deed book/page. Owners are as of April 2024, not today. address1 holds
+# the rest of a long owner name on some rows, so it is not mapped. Property addresses print a
+# five-digit house number ('01008 N 5TH').
+layer_url: https://services6.arcgis.com/1096yitfwoXld7mE/arcgis/rest/services/Basemap1/FeatureServer/0
+filter: "account IS NOT NULL AND account NOT IN ('', ' ')"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "071"}
+fields:
+  parcel_id: account         # assessor account '360017149'
+  owner1: ownername
+  mail_line1: address2
+  mail_city_state_zip: {join: [citystate, zipcode]}   # 'TONKAWA OK' + '74653-0000'
+  situs_line1: situs
+  situs_state: {const: OK}
+  deed_ref: bookpage         # '1892-0332'
+  land_use_code: propclass
+deed_ref_pattern: '^\s*(?P<book>\d+)-(?P<page>\d+)\s*$'
+value_basis: "totalvalue (market) and totalcap (capped taxable) are present, but the copy is from April 2024 and states no tax year, so no values are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c5335fd4514949e484c561ecf182d485
+  summary: "County of Kay (OK) Assessor ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -12,10 +12,16 @@ Config keys (see config/states/README.md):
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
-           or {first_of: [fields]} (the first non-empty one);
+           or {first_of: [fields]} (the first non-empty one), or with {beside: [fields]} the
+           first whose column in the same place of `beside` is filled too, so a street and a
+           city are never taken from two different people's addresses;
            or {undouble: field} (a street line printing its house number twice, read once);
            or {part_of: field, pattern: regex} (the pattern's one group, for a column that
            holds a whole address: 'URB X, 5 CALLE 2, PR, Puerto Rico, 00956'; no match, no value);
+           mail_full may be {lines: [fields]}: address lines in print order, the last filled one
+           being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
+           mail_form / situs_form: line_city_state_zip splits a one-string address without
+           commas ('748 GEORGE ST BELPRE OH 45714') after its street suffix;
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -26,6 +32,8 @@ Config keys (see config/states/README.md):
            or {lookup: [fields], codes: {code: value}} (the publisher's code table: a listed
            code in any of the fields gives its value; an unlisted or blank code gives nothing,
            and listed codes that disagree across the fields give nothing)
+           or {undashed: field} (a parcel number without its punctuation, so it equals the
+           plain form the statewide layer or the county's tax lists use)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
   parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
@@ -39,6 +47,7 @@ The last recorded document (deed) of a parcel:
   number or a full book and page, or without a valid date, writes nothing. deed_date is one of
     field name           ISO text 'YYYY-MM-DD' (anything after the 10th character ignored)
     {date_of: field}     an ArcGIS date field (epoch milliseconds, UTC)
+    {ymd: field}         eight digits YYYYMMDD, number or text
     {mmddyy: field, century_pivot: P}
                          six-digit text MMDDYY. The two-digit year rule is fixed per config,
                          never chosen per row: YY < P is 20YY, YY >= P is 19YY (P = 40 reads
@@ -181,6 +190,16 @@ def parse_full_address(text: str) -> tuple[str, str | None, str | None, str | No
             m.group("st").upper(), m.group("zip"))  # fmt: skip
 
 
+def parse_address_lines(text: str) -> tuple[str, str, str | None, str | None] | None:
+    """An address printed on separate lines, the last of them 'CITY, ST 12345[-6789]'
+    ('PO BOX 100 \\nALTO, NM 88312') -> (line, city, state, zip5). None for any other layout."""
+    lines = [" ".join(x.split()) for x in text.splitlines() if x.strip()]
+    if len(lines) < 2:
+        return None
+    city, st, zip5 = parse_city_state_zip(lines[-1])
+    return (" ".join(lines[:-1]), city, st, zip5) if city else None
+
+
 def parse_gap_address(text: str) -> tuple[str, str | None, str | None, str | None]:
     """'12 OAK ST   BRADFORD PA 16701' -> (line, city, state, zip5), split at the last run of
     two or more spaces. Text with no such run, or no 'CITY ST ZIP' after it, stays whole."""
@@ -203,33 +222,80 @@ STREET_SUFFIXES = frozenset({
 })  # fmt: skip
 _DIRECTIONS = frozenset({"N", "S", "E", "W", "NE", "NW", "SE", "SW"})
 _UNITS = frozenset({"APT", "UNIT", "STE", "SUITE", "#", "LOT", "BLDG", "FL"})
+# A line that ends in a number, not a suffix: a numbered road ('1175 TWP RD 1996', '100 N US
+# ROUTE 23 S') or a post office box.
+_NUMBERED_LINE = re.compile(
+    r"^(?:\d\S*\s+)?(?:[NSEW]\.?\s+)?"
+    r"(?:(?:US|STATE|ST|COUNTY|CO|CTY|TOWNSHIP|TWP|TOWN)\.?\s+"
+    r"(?:ROUTE|RTE?|HWY|HIGHWAY|ROAD|RD)\.?|US|SR|CR|TR)"
+    r"\s+\d+[A-Z]?(?:\s+(?:[NSEW]|[NS][EW]))?(?=\s|$)"
+    r"|^P\.?\s*O\.?\s*BOX\s+\d+[A-Z]?(?=\s|$)", re.IGNORECASE)  # fmt: skip
+# Suffixes that follow another suffix word on one street name ('OAK VIEW RD') and start no city.
+_LAST_SUFFIXES = frozenset({"RD", "ROAD", "LN", "LANE", "DR", "DRIVE"})
 
 
 def parse_line_city_zip(text: str) -> tuple[str, str | None, str | None]:
     """'20 22 JACK ROUSH WY MANCHESTER 45144' -> ('20 22 JACK ROUSH WY', 'MANCHESTER', '45144').
     The street line ends at the first street suffix after the street name (a suffix right
     after the house number is the name: '12 COURT ST', '9 ST CLAIR AVE'); a direction and a
-    unit after it stay on the line, the rest is the city. With no trailing ZIP, or no suffix,
-    the text stays whole as the line (with the ZIP split off when there is one)."""
+    unit after it stay on the line, the rest is the city. A numbered road or a PO box ends at its
+    number ('1175 TWP RD 1996 ASHLAND 44805'), and no city starts with a digit. With no trailing
+    ZIP, or no suffix, the text stays whole as the line (with the ZIP split off if there is one)."""
     words = " ".join(text.split())
     m = _TRAILING_ZIP.match(words)
     if m is None:
         return words, None, None
-    tokens, zip5 = m.group("rest").split(" "), m.group("zip")
+    line, city = _split_line_city(m.group("rest"))
+    return line, city, m.group("zip")
+
+
+def _split_line_city(rest: str) -> tuple[str, str | None]:
+    """The street line and the city of one 'STREET CITY' text (rules: parse_line_city_zip)."""
+    tokens = rest.split(" ")
+    if numbered := _NUMBERED_LINE.match(rest):
+        end = len(numbered.group(0).split(" "))
+        if end + 1 < len(tokens) and tokens[end].upper() in _UNITS:
+            end += 2
+        return " ".join(tokens[:end]), " ".join(tokens[end:]) or None
     first = 1 if tokens and tokens[0][:1].isdigit() else 0
     while first < len(tokens) and tokens[first][:1].isdigit():  # '20 22 ...', '1/2'
         first += 1
     end = next((i for i in range(first + 1, len(tokens)) if tokens[i].upper() in STREET_SUFFIXES),
-               None)  # fmt: skip
-    if end is None:
-        return m.group("rest"), None, zip5
+               -1)  # fmt: skip
+    if end < 0:
+        return rest, None
     end += 1
+    if end + 1 < len(tokens) and tokens[end].upper() in _LAST_SUFFIXES:
+        end += 1
     if end < len(tokens) and tokens[end].upper() in _DIRECTIONS:
         end += 1
     if end + 1 < len(tokens) and tokens[end].upper() in _UNITS:
         end += 2
-    line, city = " ".join(tokens[:end]), " ".join(tokens[end:]) or None
-    return line, city, zip5
+    while end < len(tokens) and tokens[end][:1].isdigit():
+        end += 1
+    return " ".join(tokens[:end]), " ".join(tokens[end:]) or None
+
+
+_TRAILING_STATE_ZIP = re.compile(
+    r"^(?P<rest>.*\S)\s+(?P<st>[A-Za-z]{2})\s+(?P<zip>\d{5}(?:-\d{4})?)\s*$")  # fmt: skip
+
+
+def parse_line_city_state_zip(
+    text: str, state: str | None = None
+) -> tuple[str, str | None, str | None, str | None]:
+    """'748 GEORGE ST BELPRE OH 45714' -> ('748 GEORGE ST', 'BELPRE', 'OH', '45714'): the state
+    and ZIP come off the end, the rest is split like parse_line_city_zip. Without a trailing
+    state and ZIP the text stays whole as the line, unless it ends in the given state (a county
+    that prints no ZIP: '145 SCOTCH HILL RD OH')."""
+    words = " ".join(text.split())
+    m = _TRAILING_STATE_ZIP.match(words)
+    if m is None:
+        if state and words.upper().endswith(f" {state}"):
+            line, city = _split_line_city(words[: -len(state)].rstrip())
+            return line, city, state, None
+        return words, None, None, None
+    line, city, zip5 = parse_line_city_zip(f"{m.group('rest')} {m.group('zip')}")
+    return line, city, m.group("st").upper(), zip5
 
 
 _NULLS = {"", "NULL", "NONE", "N/A", "<NULL>"}
@@ -271,9 +337,10 @@ class StateConfig:
     base_filter: str | None = None
     # How a one-string situs is laid out when it is not 'LINE, CITY, ST ZIP':
     # line_city_zip = 'NUMBER STREET SUFFIX CITY ZIP' with no commas (Ohio's statewide view).
+    # line_city_state_zip = the same with a state before the ZIP (Ohio auditors' joined layers).
     situs_form: str | None = None
-    # How a comma-less mail_full is laid out: gap = 'STREET   CITY ST ZIP', a run of 2+ spaces
-    # between the street and the city (McKean PA).
+    # How a one-string, comma-less mail_full is laid out: line_city_state_zip, or gap =
+    # 'STREET   CITY ST ZIP', a run of 2+ spaces between the street and the city (McKean PA).
     mail_form: str | None = None
     # Situs lines that are the source's word for no address ('UNASSIGNED'): not an address.
     skip_situs: frozenset[str] = frozenset()
@@ -331,7 +398,10 @@ class StateConfig:
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "join" in v for x in v["join"]}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
-                  if isinstance(v, dict) and "first_of" in v for x in v["first_of"]}  # fmt: skip
+                  if isinstance(v, dict) and "first_of" in v
+                  for x in [*v["first_of"], *(v.get("beside") or [])]}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "lines" in v for x in v["lines"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
         names |= {str(v["present"]) for v in self.fields.values()
@@ -340,10 +410,10 @@ class StateConfig:
                   if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
         names |= {str(v["positive"]) for v in self.fields.values()
                   if isinstance(v, dict) and "positive" in v}  # fmt: skip
-        names |= {str(v["undouble"]) for v in self.fields.values()
-                  if isinstance(v, dict) and "undouble" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "mmddyy", "part_of") if k in v}  # fmt: skip
+                  for k in ("undouble", "undashed") if k in v}  # fmt: skip
+        names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
+                  for k in ("date_of", "ymd", "mmddyy", "part_of") if k in v}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -358,7 +428,7 @@ class StateConfig:
             if isinstance(spec, list):  # several columns joined, e.g. [PropAddr1, PropAddr2]
                 mapped |= {str(x) for x in spec}
             elif isinstance(spec, dict):
-                mapped |= {str(x) for k in ("join", "first_of") for x in spec.get(k) or ()}
+                mapped |= {str(x) for k in ("join", "first_of", "lines") for x in spec.get(k) or ()}
                 mapped |= {str(spec[k]) for k in ("undouble", "part_of") if k in spec}
         # a named "lender" is sometimes the owner or another person
         if self.lender_listing is not None and self.lender_listing.values == "names":
@@ -513,7 +583,7 @@ def _iso_date(name: str, value: Any) -> date | None:
 def _check_deed_date(name: str, spec: Any) -> None:
     if spec is None or isinstance(spec, str):
         return
-    if isinstance(spec, dict) and "date_of" in spec:
+    if isinstance(spec, dict) and ("date_of" in spec or "ymd" in spec):
         return
     if isinstance(spec, dict) and "mmddyy" in spec:
         pivot = spec.get("century_pivot")
@@ -521,8 +591,20 @@ def _check_deed_date(name: str, spec: Any) -> None:
             return
         raise StateConfigError(f"{name}: deed_date mmddyy needs century_pivot (0-100)")
     raise StateConfigError(
-        f"{name}: deed_date is a field, {{date_of}} or {{mmddyy, century_pivot}}"
+        f"{name}: deed_date is a field, {{date_of}}, {{ymd}} or {{mmddyy, century_pivot}}"
     )
+
+
+def parse_ymd(value: Any) -> date | None:
+    """20130410, number or text -> 2013-04-10. Anything but eight digits naming a real date is
+    None."""
+    text = _text(value) or ""
+    if not re.fullmatch(r"\d{8}", text):
+        return None
+    try:
+        return date(int(text[:4]), int(text[4:6]), int(text[6:]))
+    except ValueError:
+        return None
 
 
 def parse_mmddyy(text: Any, century_pivot: int) -> date | None:
@@ -840,7 +922,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         if isinstance(spec, dict) and "first_of" in spec:
             # Fallback columns: the first non-empty one (e.g. a district id that a compiled
             # layer leaves blank in some counties and carries in another column).
-            return next((v for f in spec["first_of"] if _text(v := attrs.get(str(f)))), None)
+            beside = spec.get("beside") or spec["first_of"]
+            return next((v for f, b in zip(spec["first_of"], beside, strict=True)
+                         if _text(v := attrs.get(str(f))) and _text(attrs.get(str(b)))),
+                        None)  # fmt: skip
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
         if isinstance(spec, dict) and "present" in spec:
@@ -867,11 +952,19 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             found = {table[c] for f in spec["lookup"]
                      if (c := _code(attrs.get(str(f)))) is not None and c in table}  # fmt: skip
             return found.pop() if len(found) == 1 else None
+        if isinstance(spec, dict) and "undashed" in spec:
+            # The same parcel number without its punctuation, where the state layer or the
+            # county's lists write it plain ('05-00184.000' -> '0500184000').
+            return (
+                re.sub(r"[^0-9A-Za-z]", "", _text(attrs.get(str(spec["undashed"]))) or "") or None
+            )
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.
             words = [t for f in spec["join"] if (t := _text(attrs.get(str(f))))]
             return " ".join(words) or None
+        if isinstance(spec, dict) and "lines" in spec:
+            return "\n".join(t for f in spec["lines"] if (t := _text(attrs.get(str(f))))) or None
         if isinstance(spec, str):
             return attrs.get(spec)
         if isinstance(spec, list):
@@ -1049,6 +1142,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             if not isinstance(ms, int | float) or isinstance(ms, bool):
                 return None
             return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
+        if isinstance(spec, dict) and "ymd" in spec:
+            return parse_ymd(a.get(str(spec["ymd"])))
         if isinstance(spec, dict) and "mmddyy" in spec:
             return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
         return None
@@ -1097,7 +1192,9 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         'LINE, CITY, ST ZIP' layout; otherwise it is kept whole as the street line."""
         spec = self.config.fields.get("situs_line1")
         if isinstance(spec, list):  # house number, prefix, street, suffix: joined, gaps skipped
-            line = _text(" ".join(p for p in (_text(a.get(str(f))) for f in spec) if p))
+            # A numeric column gives 2106.0: the house number is '2106', never '21060'.
+            line = _text(" ".join(_WHOLE.sub(r"\1", p)
+                                  for p in (_text(a.get(str(f))) for f in spec) if p))  # fmt: skip
         else:
             line = _text(self._get(a, "situs_line1"))
         if line and line.upper() in self.config.skip_situs:
@@ -1110,6 +1207,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             line, city, st, zip5 = parse_full_address(full)
             if city is None and self.config.situs_form == "line_city_zip":
                 line, city, zip5 = parse_line_city_zip(full)
+            elif city is None and self.config.situs_form == "line_city_state_zip":
+                line, city, st, zip5 = parse_line_city_state_zip(full, self.config.state)
         if not (line or city or zip5):
             return None
         return normalized_address(line, city, st or self.config.state, zip5)
@@ -1123,11 +1222,14 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         csz = _text(self._get(a, "mail_city_state_zip"))
         if csz and not (city or zip5):
             city, st, zip5 = parse_city_state_zip(csz)
-        full = _text(self._get(a, "mail_full"))
+        raw = self._get(a, "mail_full")
+        full = _text(raw)
         if full and not (lines or city or zip5):
-            line, city, st, zip5 = parse_full_address(full)
-            if city is None and self.config.mail_form == "gap":
-                line, city, st, zip5 = parse_gap_address(str(self._get(a, "mail_full")))
+            line, city, st, zip5 = parse_address_lines(str(raw)) or parse_full_address(full)
+            if city is None and self.config.mail_form == "line_city_state_zip":
+                line, city, st, zip5 = parse_line_city_state_zip(full)
+            elif city is None and self.config.mail_form == "gap":
+                line, city, st, zip5 = parse_gap_address(str(raw))
             lines = [line]
         if not (lines or city or zip5):
             return None

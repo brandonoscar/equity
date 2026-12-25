@@ -1,0 +1,231 @@
+{
+ "layer": "https://cedarcomogis.integritygis.com/Geocortex/Essentials/REST/sites/Cedar_County_MO/map/mapservices/0/rest/services/x/MapServer/26",
+ "rows": [
+  {
+   "OBJECTID": 2,
+   "PARCELPIN": "01-0.4-17-000-000-001.00",
+   "RECORDING": "RL22                     ~1132",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1029715200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 3,
+   "PARCELPIN": "01-0.4-17-000-000-001.01",
+   "RECORDING": "2025                     ~2632",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1765756800000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 0B7DED"
+  },
+  {
+   "OBJECTID": 4,
+   "PARCELPIN": "01-0.4-17-000-000-001.02",
+   "RECORDING": "2022                     ~297",
+   "SALE_AMOUNT": 315000.0,
+   "SALE_DATE": 1644192000000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 845535"
+  },
+  {
+   "OBJECTID": 5,
+   "PARCELPIN": "01-0.4-17-000-000-001.03",
+   "RECORDING": "2025                     ~2632",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1765756800000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 81BE9A"
+  },
+  {
+   "OBJECTID": 6,
+   "PARCELPIN": "01-0.4-18-000-000-001.00",
+   "RECORDING": "2012                     ~1922",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1346371200000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER DD7297"
+  },
+  {
+   "OBJECTID": 7,
+   "PARCELPIN": "01-0.4-18-000-000-002.00",
+   "RECORDING": "2019                     ~2146",
+   "SALE_AMOUNT": 435000.0,
+   "SALE_DATE": 1574035200000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER A4F41B"
+  },
+  {
+   "OBJECTID": 8,
+   "PARCELPIN": "01-0.4-18-000-000-002.01",
+   "RECORDING": "RL75                     ~976",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1166659200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 9,
+   "PARCELPIN": "01-0.4-18-000-000-003.00",
+   "RECORDING": "RL41                     ~895",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1077580800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 10,
+   "PARCELPIN": "01-0.4-18-000-000-004.00",
+   "RECORDING": "233                      ~213",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 837734400000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 11,
+   "PARCELPIN": "01-0.4-18-000-000-005.00",
+   "RECORDING": "2020                     ~584",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1585180800000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 714A69 LTD"
+  },
+  {
+   "OBJECTID": 13,
+   "PARCELPIN": "01-0.4-18-000-000-005.02",
+   "RECORDING": "2017                     ~586",
+   "SALE_AMOUNT": 123000.0,
+   "SALE_DATE": 1490572800000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 714A69 LTD"
+  },
+  {
+   "OBJECTID": 14,
+   "PARCELPIN": "01-0.4-18-000-000-005.03",
+   "RECORDING": "2026                     ~1247",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1781568000000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 48E337"
+  },
+  {
+   "OBJECTID": 15,
+   "PARCELPIN": "01-0.4-18-000-000-006.00",
+   "RECORDING": "2026                     ~1355",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1782691200000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER C13399"
+  },
+  {
+   "OBJECTID": 16,
+   "PARCELPIN": "01-0.4-18-000-000-007.00",
+   "RECORDING": "RL29                     ~788",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1048550400000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 17,
+   "PARCELPIN": "01-0.4-18-000-000-008.00",
+   "RECORDING": "RL33                     ~1103",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1058227200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 18,
+   "PARCELPIN": "01-0.4-18-000-000-009.00",
+   "RECORDING": "221                      ~222",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 764553600000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 19,
+   "PARCELPIN": "01-0.4-18-000-000-010.00",
+   "RECORDING": "RL34                     ~641",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1059436800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 20,
+   "PARCELPIN": "01-0.4-18-000-000-011.00",
+   "RECORDING": "2019                     ~132",
+   "SALE_AMOUNT": 39000.0,
+   "SALE_DATE": 1548201600000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER BB4CC3"
+  },
+  {
+   "OBJECTID": 21,
+   "PARCELPIN": "01-0.4-18-000-000-013.01",
+   "RECORDING": "RL33                     ~1101",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1058227200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 22,
+   "PARCELPIN": "01-0.4-18-000-000-014.00",
+   "RECORDING": "2013                     ~2007",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1378425600000,
+   "SALE_TYPE": "Beneficiary Deed",
+   "SELLER": "TESTOWNER 7D1422"
+  },
+  {
+   "OBJECTID": 23,
+   "PARCELPIN": "01-0.4-18-000-000-015.00",
+   "RECORDING": "232                      ~109",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 839980800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 24,
+   "PARCELPIN": "01-0.4-18-000-000-015.00",
+   "RECORDING": "232                      ~109",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 839980800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 25,
+   "PARCELPIN": "01-0.4-18-000-000-015.00",
+   "RECORDING": "232                      ~109",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 839980800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 26,
+   "PARCELPIN": "01-0.4-18-000-000-015.00",
+   "RECORDING": "232                      ~109",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 839980800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": ""
+  },
+  {
+   "OBJECTID": 27,
+   "PARCELPIN": "01-0.4-18-000-000-015.01",
+   "RECORDING": "2023                     ~1846",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1693872000000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER E8FDA9"
+  }
+ ],
+ "where": "(SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP)"
+}

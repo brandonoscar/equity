@@ -1,0 +1,27 @@
+source_id: oh.columbiana.last_sale
+state: OH
+county_fips: "39029"
+# Columbiana County OH parcel layer (the layer oh.columbiana.parcels reads; 74,985 rows, 67,073
+# with SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. ValidSale
+# (Y/N) is kept as doc_type_raw. No price is published. The newest sale is from December 2024. No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, linked
+# to 39029-<ParcelNumber>: the oh.columbiana.parcels key.
+api: arcgis
+layer_url: https://services8.arcgis.com/234WKrCI77bh5yOY/arcgis/rest/services/Parcels_Public/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, SaleDate, ValidSale]
+date_field: SaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [ParcelNumber, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: ValidSale}
+facts: {sale_validity: ValidSale}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "39029"}   # = oh.columbiana.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3a00cf36bfda416ea34fab7544f65eca
+  summary: "Columbiana County (OH) GIS ArcGIS Online account, item 'Parcels_Public', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

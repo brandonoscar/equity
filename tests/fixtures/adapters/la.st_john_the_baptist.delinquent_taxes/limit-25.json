@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,157.08",
+   "debtor": "TESTOWNER 0431C4 LLC",
+   "head": "follows:",
+   "notice": "19345",
+   "now_owner": "",
+   "parcel": "0420023500",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "7,590.40",
+   "debtor": "TESTOWNER 71CF7C LLC",
+   "head": "follows:",
+   "notice": "16730",
+   "now_owner": "",
+   "parcel": "0400484300",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "2,308.84",
+   "debtor": "TESTOWNER 6D4CFE LLC",
+   "head": "follows:",
+   "notice": "14994",
+   "now_owner": "TESTOWNER E59FA6 LLC",
+   "parcel": "0400312690",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "320.73",
+   "debtor": "TESTOWNER 47DB7D INC",
+   "head": "follows:",
+   "notice": "11889",
+   "now_owner": "",
+   "parcel": "0400000400",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "317.46",
+   "debtor": "TESTOWNER 224025",
+   "head": "follows:",
+   "notice": "30493",
+   "now_owner": "",
+   "parcel": "1400000400",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,917.96",
+   "debtor": "TESTOWNER 64C0A4 LLC",
+   "head": "follows:",
+   "notice": "18344",
+   "now_owner": "",
+   "parcel": "0410071300",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "789.75",
+   "debtor": "TESTOWNER 64C0A4 LLC",
+   "head": "follows:",
+   "notice": "22396",
+   "now_owner": "",
+   "parcel": "0450069600",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,576.87",
+   "debtor": "TESTOWNER FEFA1A",
+   "head": "follows:",
+   "notice": "11901",
+   "now_owner": "TESTOWNER E59FA6 LLC",
+   "parcel": "0400001800",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "282.36",
+   "debtor": "TESTOWNER 88AC5F LP",
+   "head": "follows:",
+   "notice": "34845",
+   "now_owner": "",
+   "parcel": "971000000317",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "343.32",
+   "debtor": "TESTOWNER 4E42FE LP",
+   "head": "follows:",
+   "notice": "10195",
+   "now_owner": "",
+   "parcel": "0100019000",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,400.12",
+   "debtor": "TESTOWNER 1723CA",
+   "head": "follows:",
+   "notice": "26223",
+   "now_owner": "TESTOWNER 45F4E7",
+   "parcel": "0500003200",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,183.50",
+   "debtor": "TESTOWNER 67884E",
+   "head": "follows:",
+   "notice": "28775",
+   "now_owner": "",
+   "parcel": "0500263900",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "14,604.70",
+   "debtor": "TESTOWNER EC3939",
+   "head": "follows:",
+   "notice": "13085",
+   "now_owner": "",
+   "parcel": "0400120800",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "330.69",
+   "debtor": "TESTOWNER 0CC5C5",
+   "head": "follows:",
+   "notice": "29211",
+   "now_owner": "",
+   "parcel": "0600001710",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "8,428.69",
+   "debtor": "TESTOWNER 2F3CE8",
+   "head": "follows:",
+   "notice": "29202",
+   "now_owner": "",
+   "parcel": "0600001150",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,826.12",
+   "debtor": "TESTOWNER BAF77B",
+   "head": "follows:",
+   "notice": "23163",
+   "now_owner": "",
+   "parcel": "0450144310",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,380.18",
+   "debtor": "TESTOWNER 530904",
+   "head": "follows:",
+   "notice": "11987",
+   "now_owner": "",
+   "parcel": "0400010100",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "268.24",
+   "debtor": "TESTOWNER F5AFB8",
+   "head": "follows:",
+   "notice": "11990",
+   "now_owner": "TESTOWNER 8089B8",
+   "parcel": "0400010423",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,214.48",
+   "debtor": "TESTOWNER 7035AA",
+   "head": "follows:",
+   "notice": "34892",
+   "now_owner": "",
+   "parcel": "972000000289",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "724.25",
+   "debtor": "TESTOWNER A07CD8",
+   "head": "follows:",
+   "notice": "14538",
+   "now_owner": "",
+   "parcel": "0400267200",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "524.75",
+   "debtor": "TESTOWNER B89C5C",
+   "head": "follows:",
+   "notice": "18879",
+   "now_owner": "",
+   "parcel": "0410123000",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "738.09",
+   "debtor": "TESTOWNER C9A0F3",
+   "head": "follows:",
+   "notice": "11155",
+   "now_owner": "",
+   "parcel": "0300004600",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "357.00",
+   "debtor": "TESTOWNER 371717",
+   "head": "follows:",
+   "notice": "10033",
+   "now_owner": "",
+   "parcel": "0100003400",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "291.27",
+   "debtor": "",
+   "head": "follows:",
+   "notice": "32620",
+   "now_owner": "",
+   "parcel": "96200042507",
+   "sale_date": "2026-06-25"
+  },
+  {
+   "amount_due": "1,236.84",
+   "debtor": "TESTOWNER B5AB24",
+   "head": "follows:",
+   "notice": "34897",
+   "now_owner": "",
+   "parcel": "972000000305",
+   "sale_date": "2026-06-25"
+  }
+ ],
+ "url": "https://stjohnsheriff.org/wp-content/uploads/2026/05/St-John-the-Baptist_NewsAd_05_18_2026.pdf"
+}

@@ -1,0 +1,181 @@
+{
+ "layer": "https://services3.arcgis.com/uPUVi2srVxNIkSU7/arcgis/rest/services/Parcel_WayneIL/FeatureServer/0",
+ "rows": [
+  {
+   "DocumentNumber": "2024-0962",
+   "NetConsideration": 699000,
+   "OBJECTID": 1,
+   "ParcelNumber": "22-50-031-007",
+   "SaleDate": "4/22/2024 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2023-0026",
+   "NetConsideration": 36000,
+   "OBJECTID": 2,
+   "ParcelNumber": "22-50-001-003",
+   "SaleDate": "12/6/2022 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2020-COAF",
+   "NetConsideration": 0,
+   "OBJECTID": 3,
+   "ParcelNumber": "22-50-001-004",
+   "SaleDate": "12/4/2020 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2021-1877",
+   "NetConsideration": 0,
+   "OBJECTID": 4,
+   "ParcelNumber": "21-50-048-003",
+   "SaleDate": "5/21/2021 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2021-0765",
+   "NetConsideration": 0,
+   "OBJECTID": 5,
+   "ParcelNumber": "21-50-065-003",
+   "SaleDate": "2/23/2021 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2017-CORR",
+   "NetConsideration": 0,
+   "OBJECTID": 7,
+   "ParcelNumber": "21-50-022-015",
+   "SaleDate": "12/27/2017 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2026-1718",
+   "NetConsideration": 0,
+   "OBJECTID": 10,
+   "ParcelNumber": "10-56-043-010",
+   "SaleDate": "6/30/2026 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2023-NAME",
+   "NetConsideration": 0,
+   "OBJECTID": 12,
+   "ParcelNumber": "02-55-024-015-10",
+   "SaleDate": "5/1/2024 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2025-COAF",
+   "NetConsideration": 0,
+   "OBJECTID": 14,
+   "ParcelNumber": "21-50-067-004",
+   "SaleDate": "12/18/2025 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2025-COAF",
+   "NetConsideration": 0,
+   "OBJECTID": 15,
+   "ParcelNumber": "21-50-067-002",
+   "SaleDate": "12/18/2025 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2024-CORR",
+   "NetConsideration": 0,
+   "OBJECTID": 16,
+   "ParcelNumber": "21-50-004-002",
+   "SaleDate": "2/24/2025 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2022-2095",
+   "NetConsideration": 0,
+   "OBJECTID": 18,
+   "ParcelNumber": "21-50-004-004",
+   "SaleDate": "7/21/2022 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2022-2095",
+   "NetConsideration": 0,
+   "OBJECTID": 19,
+   "ParcelNumber": "21-50-004-005",
+   "SaleDate": "7/21/2022 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2026-1981",
+   "NetConsideration": 53825,
+   "OBJECTID": 20,
+   "ParcelNumber": "21-50-090-015-00",
+   "SaleDate": "8/5/2026 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2022-2095",
+   "NetConsideration": 0,
+   "OBJECTID": 22,
+   "ParcelNumber": "21-50-004-012",
+   "SaleDate": "7/21/2022 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2024-CORR",
+   "NetConsideration": 0,
+   "OBJECTID": 23,
+   "ParcelNumber": "21-50-004-002",
+   "SaleDate": "2/24/2025 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2019-2489",
+   "NetConsideration": 5000,
+   "OBJECTID": 24,
+   "ParcelNumber": "21-50-004-013",
+   "SaleDate": "10/29/2019 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2023-1738",
+   "NetConsideration": 41000,
+   "OBJECTID": 25,
+   "ParcelNumber": "21-50-004-010",
+   "SaleDate": "8/1/2023 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2018-2485",
+   "NetConsideration": 40000,
+   "OBJECTID": 26,
+   "ParcelNumber": "21-50-004-009",
+   "SaleDate": "10/26/2018 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2026-COAF",
+   "NetConsideration": 0,
+   "OBJECTID": 27,
+   "ParcelNumber": "21-50-004-011",
+   "SaleDate": "8/5/2026 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2017-CORR",
+   "NetConsideration": 0,
+   "OBJECTID": 28,
+   "ParcelNumber": "21-50-004-014",
+   "SaleDate": "12/27/2017 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2021-3314",
+   "NetConsideration": 32000,
+   "OBJECTID": 34,
+   "ParcelNumber": "21-50-005-006",
+   "SaleDate": "10/25/2021 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2023-1169",
+   "NetConsideration": 0,
+   "OBJECTID": 35,
+   "ParcelNumber": "21-50-005-007",
+   "SaleDate": "5/9/2023 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2021-COAF",
+   "NetConsideration": 0,
+   "OBJECTID": 36,
+   "ParcelNumber": "21-50-005-005",
+   "SaleDate": "4/25/2022 12:00:00 AM"
+  },
+  {
+   "DocumentNumber": "2026-0011",
+   "NetConsideration": 45000,
+   "OBJECTID": 37,
+   "ParcelNumber": "09-05-015-016",
+   "SaleDate": "12/1/2025 12:00:00 AM"
+  }
+ ],
+ "where": "((Name1 IS NOT NULL AND Name1 <> '' AND Name1 <> ' ') AND SaleDate IS NOT NULL AND SaleDate <> ' ')"
+}

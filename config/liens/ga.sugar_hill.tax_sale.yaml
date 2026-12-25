@@ -1,0 +1,56 @@
+source_id: ga.sugar_hill.tax_sale
+state: GA
+county_fips: "13135"   # Gwinnett County
+# City of Sugar Hill (Gwinnett County) delinquent property tax sale notice: the legal ad for the
+# September 1, 2026 sale (32 pages, 109 parcels, $300,886.97 due): parcel, defendant in fi. fa.
+# (who owes the tax), current record holder and that holder's mailing address (CRH), amount due,
+# tax years owed and deed book/page. The two names differ on 31 parcels (trustees, heirs, later
+# owners), so the address goes on the record holder only. Taxes paid before the sale, and what
+# sold, are not marked. The address of the file changes with each sale, so it is found on the
+# city's delinquent tax page; the date is the sale date the notice prints. Debt kind:
+# tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://cityofsugarhill.com/wp-content/uploads/2026/08/City-of-Sugar-Hill-Sept-1-2026-Legal-Ad.pdf
+link_from:
+  page: https://cityofsugarhill.com/services/property-tax/delinquent-property-tax-information/
+  pattern: "/wp-content/uploads/[^\"]*Legal-Ad[^\"]*\\.pdf"
+header: (every line)
+pdf_blocks:
+  start: '^\s*Map ?& ?Parcel:'
+  run_sep: ' '
+  line_sep: ' // '
+  fields:
+    parcel: 'Parcel: *(.*?) *// *Defendant'
+    defendant: 'Defendant in Fi-?Fa: *(.*?)(?: *// *(.*?))?(?: *// *(.*?))? *// *Current Record Holder'
+    record_holder: 'Current Record Holder: *(.*?)(?: *// *(.*?))?(?: *// *(.*?))? *// *CRH Address'
+    crh_street: 'CRH Address: *(.*?)(?: *// *([^/]*?))? *// *[^/]*? *// *Amount Due'
+    crh_csz: 'CRH Address: .*?([^/]*? [0-9]{5})(?: *- *[0-9]{4})? *// *Amount Due'   # '30307 - 3414'
+    amount_due: 'Amount Due: *\$? *([0-9,]+\.[0-9]{2})'
+    tax_years: 'Tax Years Due: *(.*?) *// *Deed Book'
+    deed_book: 'Deed Book: *(.*?) *// *Legal'
+  doc_fields:
+    sale_date: 'the same *(?:// *)?being ([A-Z][a-z]+ [0-9]+)(?:st|nd|rd|th)?,? *(?:// *)?(20[0-9]{2})'
+  require: [parcel, defendant, amount_due]
+text_dates: [sale_date]
+date_field: sale_date
+uid: [parcel, sale_date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Sugar Hill property tax sale notice
+amount: amount_due
+parties:
+  - {role: debtor, name: defendant}
+  - role: owner
+    name: record_holder
+    address: {lines: [crh_street, crh_csz]}
+  - {role: creditor, const: City of Sugar Hill, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "13135"}   # = ga.gwinnett.parcels TAXPIN
+tax_sale_events:
+  - {stage: offered, date: sale_date, amount: amount_due}
+append_polls: true   # one sale a year: earlier notices are kept
+terms:
+  url: https://cityofsugarhill.com/services/property-tax/delinquent-property-tax-information/
+  summary: "City of Sugar Hill GA delinquent tax page: the legal ad is a free PDF, no login, CAPTCHA or fee; the page and its footer state no terms, license or limit on reuse (read 2026-12-23). cityofsugarhill.com/robots.txt disallows only /wp-admin/. The city's full delinquent list is on a SharePoint site whose robots.txt bans all robots, so it is not read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

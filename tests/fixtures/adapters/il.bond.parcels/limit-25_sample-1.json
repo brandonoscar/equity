@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "7551 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER ADC478",
+   "owner2_name": "",
+   "parcel_number": "041331304001",
+   "site_address": "525 TEST ST"
+  },
+  {
+   "OBJECTID_1": 2,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "8026 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER 49C6DD",
+   "owner2_name": "",
+   "parcel_number": "041331305001",
+   "site_address": "1835 TEST ST"
+  },
+  {
+   "OBJECTID_1": 3,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "3646 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER 4CCBC1",
+   "owner2_name": "",
+   "parcel_number": "041331404001",
+   "site_address": "5634 TEST ST"
+  },
+  {
+   "OBJECTID_1": 4,
+   "SiteCity": "CARLYLE ",
+   "SiteZip": "62231",
+   "class": "0040",
+   "owner1_address1": "1832 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "CARLYLE IL 62231",
+   "owner1_name": "TESTOWNER 6665DF LLC",
+   "owner2_name": "",
+   "parcel_number": "041333405001",
+   "site_address": "4708 TEST ST"
+  },
+  {
+   "OBJECTID_1": 5,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0021",
+   "owner1_address1": "1259 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "BREESE IL 62230",
+   "owner1_name": "TESTOWNER 189425 LTD",
+   "owner2_name": "",
+   "parcel_number": "071236404001",
+   "site_address": "1758 TEST ST"
+  },
+  {
+   "OBJECTID_1": 6,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "4243 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "ALHAMBRA IL 62001",
+   "owner1_name": "TESTOWNER 9875DC",
+   "owner2_name": "",
+   "parcel_number": "073233403024",
+   "site_address": "142 TEST ST"
+  },
+  {
+   "OBJECTID_1": 7,
+   "SiteCity": "CARLYLE ",
+   "SiteZip": "62231",
+   "class": "0040",
+   "owner1_address1": "5854 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "CARLYLE IL 62231",
+   "owner1_name": "TESTOWNER B79E7F",
+   "owner2_name": "",
+   "parcel_number": "041334406001",
+   "site_address": "6263 TEST ST"
+  },
+  {
+   "OBJECTID_1": 8,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0021",
+   "owner1_address1": "1259 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "BREESE IL 62230",
+   "owner1_name": "TESTOWNER 189425 LTD",
+   "owner2_name": "",
+   "parcel_number": "071236312001",
+   "site_address": "6773 TEST ST"
+  },
+  {
+   "OBJECTID_1": 9,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "3264 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER 6ED54F",
+   "owner2_name": "",
+   "parcel_number": "071235308001",
+   "site_address": "2482 TEST ST"
+  },
+  {
+   "OBJECTID_1": 10,
+   "SiteCity": "",
+   "SiteZip": "IL ",
+   "class": "0021",
+   "owner1_address1": "844 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER AC07C6",
+   "owner2_name": "",
+   "parcel_number": "071236406001",
+   "site_address": ""
+  },
+  {
+   "OBJECTID_1": 11,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "1713 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER 13E14B",
+   "owner2_name": "",
+   "parcel_number": "071234413001",
+   "site_address": "7871 TEST ST"
+  },
+  {
+   "OBJECTID_1": 12,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0021",
+   "owner1_address1": "468 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "CLAYTON MO 63105",
+   "owner1_name": "TESTOWNER E2EE2E LLC",
+   "owner2_name": "",
+   "parcel_number": "071235408001",
+   "site_address": "4070 TEST ST"
+  },
+  {
+   "OBJECTID_1": 13,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0011",
+   "owner1_address1": "5766 TEST ST",
+   "owner1_address2": "8101 TEST ST",
+   "owner1_csz": "HIGHLAND IL 62249",
+   "owner1_name": "TESTOWNER 5AB912",
+   "owner2_name": "",
+   "parcel_number": "071232412001",
+   "site_address": "4732 TEST ST"
+  },
+  {
+   "OBJECTID_1": 14,
+   "SiteCity": "",
+   "SiteZip": "IL ",
+   "class": "0021",
+   "owner1_address1": "3802 TEST ST",
+   "owner1_address2": "4638 TEST ST",
+   "owner1_csz": "BREESE IL 62230",
+   "owner1_name": "TESTOWNER F3D2D9",
+   "owner2_name": "",
+   "parcel_number": "011431307001",
+   "site_address": "611 TEST ST"
+  },
+  {
+   "OBJECTID_1": 15,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "5884 TEST ST",
+   "owner1_address2": "7278 TEST ST",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER B0D9BB",
+   "owner2_name": "",
+   "parcel_number": "041331307001",
+   "site_address": "4929 TEST ST"
+  },
+  {
+   "OBJECTID_1": 16,
+   "SiteCity": "KEYESPORT ",
+   "SiteZip": "62253",
+   "class": "0040",
+   "owner1_address1": "3915 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "KEYESPORT IL 62253",
+   "owner1_name": "TESTOWNER 8D9A1D",
+   "owner2_name": "",
+   "parcel_number": "011431305001",
+   "site_address": "2137 TEST ST"
+  },
+  {
+   "OBJECTID_1": 17,
+   "SiteCity": "KEYESPORT ",
+   "SiteZip": "62253",
+   "class": "0040",
+   "owner1_address1": "1411 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "KEYESPORT IL 62253",
+   "owner1_name": "TESTOWNER 93C641",
+   "owner2_name": "",
+   "parcel_number": "011431405001",
+   "site_address": "3286 TEST ST"
+  },
+  {
+   "OBJECTID_1": 18,
+   "SiteCity": "CARLYLE ",
+   "SiteZip": "62231",
+   "class": "0011",
+   "owner1_address1": "1802 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "CARLYLE IL 62231",
+   "owner1_name": "TESTOWNER 6591C5",
+   "owner2_name": "",
+   "parcel_number": "041333303001",
+   "site_address": "1188 TEST ST"
+  },
+  {
+   "OBJECTID_1": 19,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "4816 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER 58ACEB",
+   "owner2_name": "",
+   "parcel_number": "073233403016",
+   "site_address": "6876 TEST ST"
+  },
+  {
+   "OBJECTID_1": 20,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0011",
+   "owner1_address1": "4816 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER 57BE62",
+   "owner2_name": "",
+   "parcel_number": "073233403015",
+   "site_address": "4400 TEST ST"
+  },
+  {
+   "OBJECTID_1": 21,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0040",
+   "owner1_address1": "1119 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER FDB346",
+   "owner2_name": "",
+   "parcel_number": "073233403025",
+   "site_address": "4945 TEST ST"
+  },
+  {
+   "OBJECTID_1": 22,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0011",
+   "owner1_address1": "2665 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "POCAHONTAS IL 62275",
+   "owner1_name": "TESTOWNER 3CD6D4",
+   "owner2_name": "",
+   "parcel_number": "073233403026",
+   "site_address": "5466 TEST ST"
+  },
+  {
+   "OBJECTID_1": 23,
+   "SiteCity": "GREENVILLE ",
+   "SiteZip": "62246",
+   "class": "0021",
+   "owner1_address1": "3436 TEST ST",
+   "owner1_address2": "3571 TEST ST",
+   "owner1_csz": "CARLYLE IL 62231",
+   "owner1_name": "TESTOWNER A11174",
+   "owner2_name": "",
+   "parcel_number": "041335304001",
+   "site_address": "5217 TEST ST"
+  },
+  {
+   "OBJECTID_1": 24,
+   "SiteCity": "POCAHONTAS ",
+   "SiteZip": "62275",
+   "class": "0021",
+   "owner1_address1": "4304 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "COLLINSVILLE IL 62234",
+   "owner1_name": "TESTOWNER 6FADA6",
+   "owner2_name": "",
+   "parcel_number": "071236409001",
+   "site_address": "4337 TEST ST"
+  },
+  {
+   "OBJECTID_1": 25,
+   "SiteCity": "GREENVILLE ",
+   "SiteZip": "62246",
+   "class": "0021",
+   "owner1_address1": "3436 TEST ST",
+   "owner1_address2": "3571 TEST ST",
+   "owner1_csz": "CARLYLE IL 62231",
+   "owner1_name": "TESTOWNER A11174",
+   "owner2_name": "",
+   "parcel_number": "041335305001",
+   "site_address": "5217 TEST ST"
+  }
+ ],
+ "layer": "https://services.arcgis.com/VbP0KHITyLTMBTy3/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.4778137,
+    38.740932
+   ]
+  },
+  {
+   "centroid": [
+    -89.4768708,
+    38.740947
+   ]
+  },
+  {
+   "centroid": [
+    -89.4658355,
+    38.7411181
+   ]
+  },
+  {
+   "centroid": [
+    -89.4321325,
+    38.7411331
+   ]
+  },
+  {
+   "centroid": [
+    -89.4891288,
+    38.7413425
+   ]
+  },
+  {
+   "centroid": [
+    -89.545249,
+    38.7420947
+   ]
+  },
+  {
+   "centroid": [
+    -89.4158967,
+    38.7412948
+   ]
+  },
+  {
+   "centroid": [
+    -89.4938309,
+    38.7414274
+   ]
+  },
+  {
+   "centroid": [
+    -89.5156172,
+    38.7417532
+   ]
+  },
+  {
+   "centroid": [
+    -89.4844357,
+    38.7414851
+   ]
+  },
+  {
+   "centroid": [
+    -89.5264931,
+    38.7418431
+   ]
+  },
+  {
+   "centroid": [
+    -89.5077501,
+    38.7419047
+   ]
+  },
+  {
+   "centroid": [
+    -89.5621145,
+    38.7432826
+   ]
+  },
+  {
+   "centroid": [
+    -89.3714075,
+    38.7416769
+   ]
+  },
+  {
+   "centroid": [
+    -89.4786855,
+    38.7417339
+   ]
+  },
+  {
+   "centroid": [
+    -89.3575509,
+    38.7416909
+   ]
+  },
+  {
+   "centroid": [
+    -89.3520905,
+    38.741805
+   ]
+  },
+  {
+   "centroid": [
+    -89.439425,
+    38.7418111
+   ]
+  },
+  {
+   "centroid": [
+    -89.5385101,
+    38.7425746
+   ]
+  },
+  {
+   "centroid": [
+    -89.5396416,
+    38.742601
+   ]
+  },
+  {
+   "centroid": [
+    -89.5407731,
+    38.7426274
+   ]
+  },
+  {
+   "centroid": [
+    -89.5419047,
+    38.7426538
+   ]
+  },
+  {
+   "centroid": [
+    -89.4080947,
+    38.7419254
+   ]
+  },
+  {
+   "centroid": [
+    -89.4844896,
+    38.7428518
+   ]
+  },
+  {
+   "centroid": [
+    -89.405746,
+    38.7419363
+   ]
+  }
+ ],
+ "where": "(parcel_number IS NOT NULL AND parcel_number <> '' AND owner1_name > ' ') AND (1=1)"
+}

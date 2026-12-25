@@ -1,0 +1,256 @@
+{
+ "layer": "https://services2.arcgis.com/AtoBX9sHdZu4i3gx/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "Book": "1278",
+   "Document": "00114,414",
+   "DocumentType": "WD",
+   "GISPin": "01-32-300-005",
+   "LastSaleDate": 1679616000000,
+   "LastSalePrice": 60000,
+   "OBJECTID": 2,
+   "Page": "94"
+  },
+  {
+   "Book": "405",
+   "Document": "0049,850",
+   "DocumentType": "WD",
+   "GISPin": "01-33-400-003",
+   "LastSaleDate": 973036800000,
+   "LastSalePrice": 52000,
+   "OBJECTID": 8,
+   "Page": "98"
+  },
+  {
+   "Book": null,
+   "Document": "202600119793",
+   "DocumentType": "WD",
+   "GISPin": "01-35-400-006",
+   "LastSaleDate": 1770595200000,
+   "LastSalePrice": 230000,
+   "OBJECTID": 15,
+   "Page": null
+  },
+  {
+   "Book": "267",
+   "Document": "0035912",
+   "DocumentType": "WD",
+   "GISPin": "01-33-300-004",
+   "LastSaleDate": 867110400000,
+   "LastSalePrice": 63250,
+   "OBJECTID": 20,
+   "Page": "92"
+  },
+  {
+   "Book": "708",
+   "Document": "0072,981",
+   "DocumentType": "WD",
+   "GISPin": "01-35-300-005",
+   "LastSaleDate": 1160524800000,
+   "LastSalePrice": 240000,
+   "OBJECTID": 21,
+   "Page": "22"
+  },
+  {
+   "Book": "690",
+   "Document": "0071,611",
+   "DocumentType": "IND ADM",
+   "GISPin": "01-34-300-010",
+   "LastSaleDate": 1148515200000,
+   "LastSalePrice": 0,
+   "OBJECTID": 35,
+   "Page": "331"
+  },
+  {
+   "Book": "1001",
+   "Document": "0095,820",
+   "DocumentType": "WD",
+   "GISPin": "01-32-400-004",
+   "LastSaleDate": 1409270400000,
+   "LastSalePrice": 43500,
+   "OBJECTID": 37,
+   "Page": "156"
+  },
+  {
+   "Book": "1206",
+   "Document": "00109,671",
+   "DocumentType": "WDIT",
+   "GISPin": "01-35-300-004",
+   "LastSaleDate": 1215388800000,
+   "LastSalePrice": 1000000,
+   "OBJECTID": 38,
+   "Page": "60"
+  },
+  {
+   "Book": "762",
+   "Document": "0077,376",
+   "DocumentType": "WD",
+   "GISPin": "01-31-300-003",
+   "LastSaleDate": 1004054400000,
+   "LastSalePrice": 80000,
+   "OBJECTID": 39,
+   "Page": "177"
+  },
+  {
+   "Book": "540",
+   "Document": "0060,452",
+   "DocumentType": "CO-EX DEED",
+   "GISPin": "01-34-300-008",
+   "LastSaleDate": 1048550400000,
+   "LastSalePrice": 0,
+   "OBJECTID": 43,
+   "Page": "298"
+  },
+  {
+   "Book": "690",
+   "Document": "0071,611",
+   "DocumentType": "IND ADM",
+   "GISPin": "01-34-400-003",
+   "LastSaleDate": 1148515200000,
+   "LastSalePrice": 0,
+   "OBJECTID": 44,
+   "Page": "331"
+  },
+  {
+   "Book": "540",
+   "Document": "0060,452",
+   "DocumentType": "CO-EX DEED",
+   "GISPin": "01-34-300-006",
+   "LastSaleDate": 1048550400000,
+   "LastSalePrice": 0,
+   "OBJECTID": 45,
+   "Page": "298"
+  },
+  {
+   "Book": "1269",
+   "Document": "00113,803",
+   "DocumentType": "WD",
+   "GISPin": "01-33-300-002",
+   "LastSaleDate": 1669852800000,
+   "LastSalePrice": 502160,
+   "OBJECTID": 47,
+   "Page": "51"
+  },
+  {
+   "Book": "540",
+   "Document": "0060,452",
+   "DocumentType": "CO-EX DEED",
+   "GISPin": "01-34-300-005",
+   "LastSaleDate": 1048550400000,
+   "LastSalePrice": 0,
+   "OBJECTID": 48,
+   "Page": "298"
+  },
+  {
+   "Book": "690",
+   "Document": "0071,611",
+   "DocumentType": "IND ADM",
+   "GISPin": "01-34-400-002",
+   "LastSaleDate": 1148515200000,
+   "LastSalePrice": 0,
+   "OBJECTID": 50,
+   "Page": "331"
+  },
+  {
+   "Book": "690",
+   "Document": "0071,611",
+   "DocumentType": "IND ADM",
+   "GISPin": "01-34-300-004",
+   "LastSaleDate": 1148515200000,
+   "LastSalePrice": 0,
+   "OBJECTID": 52,
+   "Page": "331"
+  },
+  {
+   "Book": "762",
+   "Document": "0077,376",
+   "DocumentType": "WD",
+   "GISPin": "01-31-300-001",
+   "LastSaleDate": 1004054400000,
+   "LastSalePrice": 80000,
+   "OBJECTID": 54,
+   "Page": "177"
+  },
+  {
+   "Book": "1043",
+   "Document": "0098,869",
+   "DocumentType": "WD",
+   "GISPin": "01-31-300-002",
+   "LastSaleDate": 1450051200000,
+   "LastSalePrice": 520000,
+   "OBJECTID": 55,
+   "Page": "154"
+  },
+  {
+   "Book": "675",
+   "Document": "0070,276",
+   "DocumentType": "WD",
+   "GISPin": "01-31-400-002",
+   "LastSaleDate": 822441600000,
+   "LastSalePrice": 80250,
+   "OBJECTID": 56,
+   "Page": "89"
+  },
+  {
+   "Book": "754",
+   "Document": "0076,738",
+   "DocumentType": "WD",
+   "GISPin": "01-32-300-001",
+   "LastSaleDate": 1197158400000,
+   "LastSalePrice": 328800,
+   "OBJECTID": 57,
+   "Page": "318"
+  },
+  {
+   "Book": "1206",
+   "Document": "00109,671",
+   "DocumentType": "WDIT",
+   "GISPin": "01-32-300-002",
+   "LastSaleDate": 1215388800000,
+   "LastSalePrice": 1000000,
+   "OBJECTID": 58,
+   "Page": "60"
+  },
+  {
+   "Book": "1140",
+   "Document": "00105,444",
+   "DocumentType": "TRUSTEE'S",
+   "GISPin": "01-33-400-001",
+   "LastSaleDate": 1546214400000,
+   "LastSalePrice": 0,
+   "OBJECTID": 60,
+   "Page": "315"
+  },
+  {
+   "Book": "708",
+   "Document": "0072,981",
+   "DocumentType": "WD",
+   "GISPin": "01-35-300-001",
+   "LastSaleDate": 1160524800000,
+   "LastSalePrice": 240000,
+   "OBJECTID": 64,
+   "Page": "22"
+  },
+  {
+   "Book": "690",
+   "Document": "0071,606",
+   "DocumentType": "IND ADM",
+   "GISPin": "01-35-300-002",
+   "LastSaleDate": 1148515200000,
+   "LastSalePrice": 0,
+   "OBJECTID": 65,
+   "Page": "320"
+  },
+  {
+   "Book": "690",
+   "Document": "0071,606",
+   "DocumentType": "IND ADM",
+   "GISPin": "01-35-300-003",
+   "LastSaleDate": 1148515200000,
+   "LastSalePrice": 0,
+   "OBJECTID": 66,
+   "Page": "320"
+  }
+ ],
+ "where": "((Owner IS NOT NULL AND Owner <> '') AND LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP)"
+}

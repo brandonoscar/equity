@@ -1,0 +1,33 @@
+source_id: sc.colleton.parcels
+state: SC
+# Colleton County (SC) parcels, the county GIS org's web layer (item 'ColletonWebData'; 34,083 rows on
+# 2026-12-23, data last edited 2026-11): owners, owner address, property address, class and zoning.
+# The layer has no value or deed column.
+layer_url: https://services1.arcgis.com/m0cnLGKdhwao8WvM/arcgis/rest/services/ColletonWebData/FeatureServer/0
+filter: "PIN IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "029"}
+fields:
+  parcel_id: PIN             # '163-11-00-118.000'
+  owner1: OwnerName1
+  owner2: OwnerName2
+  mail_line1: OwnerAddress1
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_city: PropertyCity
+  situs_state: PropertyState
+  situs_zip: PropertyZip
+  land_use_desc: PropertyClass
+  zoning: ZoningCode
+value_basis: "The layer has no value or roll-year column, so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=751ecadcf939401cbbb7b173ee568b0d
+  summary: "Colleton County (SC) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text; the county's sibling item 'Public_Data' says 'THIS DATA IS PROVIDED FOR REFERENCE PURPOSES ONLY!' (read 2026-12-23). No use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

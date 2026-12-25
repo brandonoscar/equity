@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "HOUSENO": null,
+   "LNDUSECD": 511,
+   "OWNADR1": "TESTOWNER 7417CA",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER E140CA",
+   "OWNNAM2": "TESTOWNER 5DC63E",
+   "PARCEL": "18-3100-01-001.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 2,
+   "HOUSENO": null,
+   "LNDUSECD": 511,
+   "OWNADR1": "TESTOWNER 0207CC",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 307552",
+   "OWNNAM2": "TESTOWNER 465684",
+   "PARCEL": "18-3100-01-001.002",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 3,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER 09F7B5",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 7C34EA LLC",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-01-002.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 4,
+   "HOUSENO": null,
+   "LNDUSECD": 599,
+   "OWNADR1": "TESTOWNER 09F7B5",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 902534",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-01-002.001",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 5,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER 80BBB7",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER D5D87E LLC",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-01-003.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 6,
+   "HOUSENO": null,
+   "LNDUSECD": 199,
+   "OWNADR1": "TESTOWNER 80BBB7",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER F4F2ED",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-01-003.001",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 7,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER 80BBB7",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER AA6605",
+   "OWNNAM2": "TESTOWNER BC326C",
+   "PARCEL": "18-3100-01-004.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 8,
+   "HOUSENO": null,
+   "LNDUSECD": 511,
+   "OWNADR1": "TESTOWNER C84172",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 9D82DA",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-01-004.001",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 9,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER 09F7B5",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER D505B2 INC",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-02-001.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 10,
+   "HOUSENO": null,
+   "LNDUSECD": 511,
+   "OWNADR1": "TESTOWNER 6AF929",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER F24781",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-02-001.004",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 11,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER 09F7B5",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER A78E90",
+   "OWNNAM2": "TESTOWNER C70743",
+   "PARCEL": "18-3100-02-002.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 12,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER BF1F01",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 6DA3F5 LLC",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-02-003.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 13,
+   "HOUSENO": null,
+   "LNDUSECD": 511,
+   "OWNADR1": "TESTOWNER 7A1397",
+   "OWNADR2": "LIMA OH 45807",
+   "OWNNAM1": "TESTOWNER AA141E",
+   "OWNNAM2": "TESTOWNER 904830",
+   "PARCEL": "27-3500-03-004.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 14,
+   "HOUSENO": null,
+   "LNDUSECD": 511,
+   "OWNADR1": "TESTOWNER 710C57",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 873D2D",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-02-005.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 15,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER B5E7C0",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 358C90",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-03-001.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 16,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER B5E7C0",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 67AC0F",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-03-002.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 17,
+   "HOUSENO": null,
+   "LNDUSECD": 512,
+   "OWNADR1": "TESTOWNER E6C04F",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER A3B954",
+   "OWNNAM2": "TESTOWNER 717326",
+   "PARCEL": "18-3100-03-002.001",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 18,
+   "HOUSENO": null,
+   "LNDUSECD": 501,
+   "OWNADR1": "TESTOWNER 80BBB7",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 89DE13",
+   "OWNNAM2": "TESTOWNER AB8F3A",
+   "PARCEL": "18-3100-04-001.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 19,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER 80BBB7",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER AA6605",
+   "OWNNAM2": "TESTOWNER BC326C",
+   "PARCEL": "18-3100-04-001.001",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 20,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER 80BBB7",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER D5D87E LLC",
+   "OWNNAM2": " ",
+   "PARCEL": "18-3100-04-002.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 21,
+   "HOUSENO": null,
+   "LNDUSECD": 111,
+   "OWNADR1": "TESTOWNER 2F34BA",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 88EC2F",
+   "OWNNAM2": "TESTOWNER AC8869",
+   "PARCEL": "18-3100-04-002.001",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 22,
+   "HOUSENO": null,
+   "LNDUSECD": 110,
+   "OWNADR1": "TESTOWNER F0DFFD",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER EBEA97",
+   "OWNNAM2": "TESTOWNER AB8F3A",
+   "PARCEL": "18-3100-04-003.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 23,
+   "HOUSENO": null,
+   "LNDUSECD": 199,
+   "OWNADR1": "TESTOWNER 80BBB7",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 89DE13",
+   "OWNNAM2": "TESTOWNER AB8F3A",
+   "PARCEL": "18-3100-04-003.001",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 24,
+   "HOUSENO": null,
+   "LNDUSECD": 511,
+   "OWNADR1": "TESTOWNER F0DFFD",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER CE32A3",
+   "OWNNAM2": "TESTOWNER 402DC6",
+   "PARCEL": "18-3100-04-003.002",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  },
+  {
+   "FID": 25,
+   "HOUSENO": null,
+   "LNDUSECD": 111,
+   "OWNADR1": "TESTOWNER 732C58",
+   "OWNADR2": "COLUMBUS GROVE OH 45830",
+   "OWNNAM1": "TESTOWNER 89DE13",
+   "OWNNAM2": "TESTOWNER AB8F3A",
+   "PARCEL": "18-3100-04-004.000",
+   "STREET": null,
+   "ST_DESC": null,
+   "ST_DIR": null
+  }
+ ],
+ "layer": "https://services3.arcgis.com/CMorYfgNoMMl9pPf/arcgis/rest/services/CurrentParcels_Sanitary/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.9765418,
+    40.9197004
+   ]
+  },
+  {
+   "centroid": [
+    -83.9774682,
+    40.9196948
+   ]
+  },
+  {
+   "centroid": [
+    -83.9784694,
+    40.9178874
+   ]
+  },
+  {
+   "centroid": [
+    -83.9791035,
+    40.9196849
+   ]
+  },
+  {
+   "centroid": [
+    -83.9832242,
+    40.9145659
+   ]
+  },
+  {
+   "centroid": [
+    -83.9833443,
+    40.9127187
+   ]
+  },
+  {
+   "centroid": [
+    -83.9785159,
+    40.9143789
+   ]
+  },
+  {
+   "centroid": [
+    -83.9768648,
+    40.915068
+   ]
+  },
+  {
+   "centroid": [
+    -83.9867414,
+    40.9180068
+   ]
+  },
+  {
+   "centroid": [
+    -83.9882916,
+    40.91942
+   ]
+  },
+  {
+   "centroid": [
+    -83.9939805,
+    40.9179432
+   ]
+  },
+  {
+   "centroid": [
+    -83.9901377,
+    40.9144099
+   ]
+  },
+  {
+   "centroid": [
+    -84.0320834,
+    40.8180717
+   ]
+  },
+  {
+   "centroid": [
+    -83.994117,
+    40.9130219
+   ]
+  },
+  {
+   "centroid": [
+    -83.987045,
+    40.9088306
+   ]
+  },
+  {
+   "centroid": [
+    -83.9917328,
+    40.9090386
+   ]
+  },
+  {
+   "centroid": [
+    -83.9928689,
+    40.9060286
+   ]
+  },
+  {
+   "centroid": [
+    -83.9795379,
+    40.9104572
+   ]
+  },
+  {
+   "centroid": [
+    -83.9780633,
+    40.9114604
+   ]
+  },
+  {
+   "centroid": [
+    -83.9831981,
+    40.9104604
+   ]
+  },
+  {
+   "centroid": [
+    -83.9833481,
+    40.9122372
+   ]
+  },
+  {
+   "centroid": [
+    -83.9806822,
+    40.9071823
+   ]
+  },
+  {
+   "centroid": [
+    -83.9768751,
+    40.908572
+   ]
+  },
+  {
+   "centroid": [
+    -83.9845234,
+    40.9057562
+   ]
+  },
+  {
+   "centroid": [
+    -83.978426,
+    40.9094373
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,27 @@
+source_id: va.pittsylvania.last_sale
+state: VA
+county_fips: "51143"
+# Pittsylvania County VA parcel layer (the layer va.pittsylvania.parcels reads; 50,381 rows, 0
+# with Date_Recorded on 2026-12-23): each parcel's latest sale as the layer carries it. No seller
+# or buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 51143-<ASSESSED_G>: the va.pittsylvania.parcels
+# key. Read whole in one pass.
+api: arcgis
+layer_url: https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Assessed_Parcels/FeatureServer/4
+where: "Date_Recorded >= DATE '1901-01-01' AND Date_Recorded <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ASSESSED_G, Date_Recorded, Sale_Price]
+date_field: Date_Recorded
+single_partition: true
+uid: [ASSESSED_G, Date_Recorded]
+doc_type: DEED
+doc_type_raw: Pittsylvania County VA assessor last sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ASSESSED_G, county_fips: "51143"}   # = va.pittsylvania.parcels parcel_id
+terms:
+  url: https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Assessed_Parcels/FeatureServer
+  summary: "Pittsylvania County, Virginia ArcGIS Online organization, hosted feature service Assessed_Parcels, public, free, no login, token or fee. The layer has no description, copyrightText or licenseInfo (read 2026-12-14) and the item carries no license text; the county maps page's only fee table is for printed maps, and the county also runs a free open data hub (open-data-pittsylvania.hub.arcgis.com). No resale, redistribution, mailing-list or commercial-use restriction found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.pittsylvaniacountyva.gov/robots.txt (200) allows these paths."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

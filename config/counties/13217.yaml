@@ -1,0 +1,34 @@
+source_id: ga.newton.parcels
+state: GA
+# Newton County (GA) parcels as published by the Georgia Association of Regional Commissions (item
+# 'Walkability Plan _DRAFT_', layer 1, credits 'Newton County Tax Assessors Office'; 47,858 rows on
+# 2026-12-23, data last edited 2025-07): owner, mailing address, property address and deed book/page.
+# Owners are as of mid-2025, not today.
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Walkability_Plan__DRAFT__WFL1/FeatureServer/1
+filter: "PARCEL_NO IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "217"}
+fields:
+  parcel_id: PARCEL_NO       # '00280-00000-572-000'
+  owner1: OwnersName
+  mail_line1: Address1
+  mail_line2: Address2
+  mail_city: City
+  mail_state: State
+  mail_zip: ZipCode
+  situs_line1: ParcelAddr
+  situs_city: ParcelCity
+  situs_state: {const: GA}
+  situs_zip: ParcelZip
+  deed_book: DeedBook
+  deed_page: DeedPage
+value_basis: "TotalParce (total parcel value) is present, but the copy is from mid-2025 and states no digest year, so no values are mapped and no assessment facts are emitted; HomeSteadE (homestead exemption) is not mapped for the same reason: homestead is only recorded with an assessment fact."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=789415a451874ded8191baab27570540
+  summary: "Georgia Association of Regional Commissions ArcGIS Online organization; layer credits: Newton County Tax Assessors Office, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

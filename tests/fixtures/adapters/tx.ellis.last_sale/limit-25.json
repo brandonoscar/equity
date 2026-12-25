@@ -1,0 +1,206 @@
+{
+ "layer": "https://services7.arcgis.com/URKkSE6MsjA926qB/arcgis/rest/services/Ellis_County_Parcel_Ownership/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "deeddt": 1721952000000,
+   "instrument": "2424955",
+   "page": "DG",
+   "pid": 139519,
+   "volume": "20240808"
+  },
+  {
+   "FID": 2,
+   "deeddt": 1703721600000,
+   "instrument": "2403027",
+   "page": "DG",
+   "pid": 139527,
+   "volume": "20240201"
+  },
+  {
+   "FID": 3,
+   "deeddt": 1415059200000,
+   "instrument": "SR",
+   "page": "1349",
+   "pid": 139528,
+   "volume": "2799"
+  },
+  {
+   "FID": 4,
+   "deeddt": 1435536000000,
+   "instrument": "1515752",
+   "page": "MV",
+   "pid": 139532,
+   "volume": "201507W2"
+  },
+  {
+   "FID": 5,
+   "deeddt": 1405900800000,
+   "instrument": "CH",
+   "page": "0592",
+   "pid": 139536,
+   "volume": "2779"
+  },
+  {
+   "FID": 6,
+   "deeddt": 1752192000000,
+   "instrument": "2522876",
+   "page": "DG",
+   "pid": 139592,
+   "volume": "20250714"
+  },
+  {
+   "FID": 7,
+   "deeddt": 1271808000000,
+   "instrument": "DM",
+   "page": "0193",
+   "pid": 138920,
+   "volume": "2514"
+  },
+  {
+   "FID": 8,
+   "deeddt": 1655942400000,
+   "instrument": "2225676",
+   "page": "DG",
+   "pid": 166938,
+   "volume": "20220623"
+  },
+  {
+   "FID": 9,
+   "deeddt": 1123027200000,
+   "instrument": "0",
+   "page": "0463",
+   "pid": 140454,
+   "volume": "2146"
+  },
+  {
+   "FID": 11,
+   "deeddt": 1626912000000,
+   "instrument": "2132205",
+   "page": "DG",
+   "pid": 169163,
+   "volume": "20210722"
+  },
+  {
+   "FID": 12,
+   "deeddt": 1654041600000,
+   "instrument": "2223094",
+   "page": "DG",
+   "pid": 139679,
+   "volume": "20220603"
+  },
+  {
+   "FID": 13,
+   "deeddt": 1138233600000,
+   "instrument": " ",
+   "page": "1537",
+   "pid": 138973,
+   "volume": "2191"
+  },
+  {
+   "FID": 14,
+   "deeddt": 1460678400000,
+   "instrument": "1610721",
+   "page": "DG",
+   "pid": 139735,
+   "volume": "201604W3"
+  },
+  {
+   "FID": 15,
+   "deeddt": 593136000000,
+   "instrument": "0",
+   "page": "00702",
+   "pid": 157677,
+   "volume": "00802"
+  },
+  {
+   "FID": 16,
+   "deeddt": 1535587200000,
+   "instrument": "1825545",
+   "page": "IG",
+   "pid": 167017,
+   "volume": "201809W1"
+  },
+  {
+   "FID": 17,
+   "deeddt": 1453939200000,
+   "instrument": "1602801",
+   "page": "DG",
+   "pid": 139742,
+   "volume": "201602W1"
+  },
+  {
+   "FID": 18,
+   "deeddt": 1415750400000,
+   "instrument": "SR",
+   "page": "1768",
+   "pid": 139748,
+   "volume": "2800"
+  },
+  {
+   "FID": 19,
+   "deeddt": 1377561600000,
+   "instrument": "BCL",
+   "page": "1263",
+   "pid": 139791,
+   "volume": "2722"
+  },
+  {
+   "FID": 20,
+   "deeddt": 1758585600000,
+   "instrument": "2532187",
+   "page": "DG",
+   "pid": 139772,
+   "volume": "20250925"
+  },
+  {
+   "FID": 21,
+   "deeddt": 1729468800000,
+   "instrument": "2433775",
+   "page": "DG",
+   "pid": 139778,
+   "volume": "20241022"
+  },
+  {
+   "FID": 22,
+   "deeddt": 1320883200000,
+   "instrument": "MS",
+   "page": "2265",
+   "pid": 139779,
+   "volume": "2597"
+  },
+  {
+   "FID": 23,
+   "deeddt": 1605484800000,
+   "instrument": "2042674",
+   "page": "DG",
+   "pid": 139785,
+   "volume": "20201119"
+  },
+  {
+   "FID": 24,
+   "deeddt": 1517443200000,
+   "instrument": "1803089",
+   "page": "DG",
+   "pid": 156653,
+   "volume": "201801W5"
+  },
+  {
+   "FID": 25,
+   "deeddt": 1200355200000,
+   "instrument": "SW",
+   "page": "0289",
+   "pid": 156660,
+   "volume": "2365"
+  },
+  {
+   "FID": 26,
+   "deeddt": 1566950400000,
+   "instrument": "1926178",
+   "page": "DG",
+   "pid": 139794,
+   "volume": "20190904"
+  }
+ ],
+ "where": "(deeddt > DATE '1900-01-02' AND deeddt <= CURRENT_TIMESTAMP)"
+}

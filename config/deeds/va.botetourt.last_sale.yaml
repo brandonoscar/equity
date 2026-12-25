@@ -1,0 +1,27 @@
+source_id: va.botetourt.last_sale
+state: VA
+county_fips: "51023"
+# Botetourt County VA parcel layer (the layer va.botetourt.parcels reads; 21,613 rows, 17,192
+# with Sale1D on 2026-12-23): each parcel's latest sale as the layer carries it. One DEED
+# instrument per parcel and sale date, the seller as grantor, the price as consideration (0 or
+# blank = none), linked to 51023-<RPC>: the va.botetourt.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services6.arcgis.com/6h5xc2eGkGuRiFia/arcgis/rest/services/Parcels/FeatureServer/3
+where: "Sale1D >= DATE '1901-01-01' AND Sale1D <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, RPC, Sale1D, Sale1Amt, Doc1Ref, Grantor1]
+date_field: Sale1D
+single_partition: true
+uid: [RPC, Sale1D]
+doc_type: DEED
+doc_type_raw: Botetourt County VA assessor last sale
+consideration: Sale1Amt
+parties:
+  - {role: grantor, name: Grantor1}
+parcel: {kind: pin, field: RPC, county_fips: "51023"}   # = va.botetourt.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c5f003d7cc0e4e209aa649ed2b11ce66
+  summary: "Botetourt County, Virginia ArcGIS Online organization (botetourt.maps.arcgis.com; open data hub botetourt-county-open-data-botetourt.hub.arcgis.com, linked from the county's GIS / Property Information page), hosted feature service 'Parcels', public, query only, free, no login, token or fee. The item and layer have no description, copyrightText, licenseInfo or accessInformation (read 2026-12-14); no resale, redistribution, mailing-list or commercial-use restriction found. No llms.txt or AI-access policy on the viewer or service hosts; not a CivQuest site. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.botetourtva.gov/robots.txt (200) allows these pages."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
