@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (2213). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (2214). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -56,7 +56,7 @@ Cost model as the source rows state it: free (2213). Adapters never log in or pa
 | SC | 46 | 25 | 47 | 0 | parcels (22), recorder (3), sales (18), tax (3), other (1) | — |
 | SD | 66 | 6 | 9 | 1 | parcels (6), sales (3) | tax (1) |
 | TN | 95 | 9 | 22 | 2 | parcels (6), recorder (1), sales (8), tax (2), other (5) | parcels (2) |
-| TX | 254 | 53 | 101 | 23 | parcels (8), recorder (36), sales (7), court (10), tax (14), other (26) | parcels (2), court (1), tax (2), liens (1), other (17) |
+| TX | 254 | 54 | 102 | 23 | parcels (8), recorder (37), sales (7), court (10), tax (14), other (26) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 11 | 16 | 4 | parcels (5), recorder (7), tax (4) | parcels (2), court (1), other (1) |
 | VA | 133 | 59 | 99 | 4 | parcels (37), sales (46), tax (6), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -2051,6 +2051,7 @@ Cost model as the source rows state it: free (2213). Adapters never log in or pa
 | Travis County | 48453 | Other | `tx.austin.unclaimed_property` | api | free | by hand |  |  |  |  |  |
 | Travis County | 48453 | Other | `tx.austin.zoning_cases` | api | free | every 24 h, rebuild |  |  |  |  |  |
 | Washington County | 48477 | Recorder index | `tx.washington.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Wichita County | 48485 | Recorder index | `tx.wichita.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Williamson County | 48491 | Parcels / owners | `tx.williamson.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Williamson County | 48491 | Recorder index | `tx.williamson.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | Williamson County | 48491 | Court cases | `tx.williamson.jp_civil_judgments` | html | free | every 168 h, rebuild |  |  |  |  |  |

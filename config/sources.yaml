@@ -261,6 +261,8 @@ nv.nye.recorder_index:
   min_interval_s: 3.0
 tx.lavaca.recorder_index:
   min_interval_s: 3.0
+tx.wichita.recorder_index:
+  min_interval_s: 3.0
 ca.humboldt.recorder_index:
   min_interval_s: 3.0
 ca.inyo.recorder_index:
