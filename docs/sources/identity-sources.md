@@ -5,7 +5,7 @@ an asset. Checked 2026-12-25. Row counts are businesses or licences stored in th
 unless a line says otherwise. Rules: no login, key, payment or CAPTCHA; robots.txt and terms as
 published; commercial use allowed; no Social Security numbers or birth dates stored.
 
-## The top 5 (built)
+## The top 5 (built and loaded 2026-12-25)
 
 Ranked by how many people or companies each one ties to an address or to each other, how much of
 that is not already stored, and how directly it says "owner" or "officer".
@@ -13,18 +13,21 @@ that is not already stored, and how directly it says "owner" or "officer".
 | # | source_id | What it adds | Size | Limits |
 |---|---|---|---|---|
 | 1 | `us.dol.form5500` | Every U.S. employer that files for a benefit plan: EIN, name, trade name, mailing and location address, earlier names, who signed | 958,436 employers (2024 and 2025 filings) | A signer is an employee or officer, not proven an owner |
-| 2 | `us.epa.frs.owners_operators` | Owner, operator and parent company of regulated sites (gas stations, dry cleaners, plants, building sites), at the site's street address | 57 state and territory files; 21,945 sites in a quarter of Florida | Some records are decades old |
+| 2 | `us.epa.frs.owners_operators` | Owner, operator and parent company of regulated sites (gas stations, dry cleaners, plants, building sites), at the site's street address | 1,977,582 sites, 3,060,036 owner, operator and permit-holder names | Some records are decades old |
 | 3 | `ca.san_diego.businesses` | Owner behind every San Diego business, active and closed; most are sole proprietors | 635,176 | One city |
 | 4 | `tx.rrc.p5_organizations` | Officers, partners, owners and agents of Texas oil, gas and pipeline operators, each with an address | 78,489 organizations, 185,708 officer records | One industry; most organizations are inactive |
 | 5 | `us.irs.ptin_holders` | Every paid tax preparer: name, trade name, business address, profession | 784,540 | Says where someone works, so it is searched but not used to link people to property |
+
+The five hold 4,434,223 businesses and sites. State match runs and the search index pick them up at
+their next run after this code is merged; no match run has read them yet.
 
 Two rules protect the matcher, which links a person found at a company officer's address to that
 company automatically:
 
 - One name signs benefit forms for about 50,000 employers. Names on filings of more than five
   employers are left out (4,783 names in the 2024 and 2025 files).
-- People who sign, prepare or hold a permit for a company are stored without an address, so none
-  of them can be taken for the owner of its property.
+- People who only sign a benefit form, file a P-5 for an operator, or hold a site's permit are
+  stored without an address, so none of them can be taken for the owner of its property.
 
 ## Have
 
