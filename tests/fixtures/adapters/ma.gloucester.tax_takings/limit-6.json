@@ -1,0 +1,83 @@
+{
+ "rows": [
+  {
+   "deed_book": "22223",
+   "deed_page": "28",
+   "location": "TESTOWNER E74568",
+   "owner": "TESTOWNER 4C83CA",
+   "parcel_number": "236 59",
+   "subsequent_owner": "",
+   "tax_fy2021": "1,694.63",
+   "tax_fy2022": "",
+   "tax_fy2023": "1,578.33",
+   "tax_fy2024": "1,103.01",
+   "tax_fy2025": "3,497.97"
+  },
+  {
+   "deed_book": "36326",
+   "deed_page": "323",
+   "location": "TESTOWNER 23CF95",
+   "owner": "TESTOWNER DD1264",
+   "parcel_number": "29 10",
+   "subsequent_owner": "",
+   "tax_fy2021": "980.79",
+   "tax_fy2022": "2,328.02",
+   "tax_fy2023": "995.17",
+   "tax_fy2024": "",
+   "tax_fy2025": ""
+  },
+  {
+   "deed_book": "19370",
+   "deed_page": "148",
+   "location": "TESTOWNER D5D99E",
+   "owner": "TESTOWNER EF7051",
+   "parcel_number": "46 38",
+   "subsequent_owner": "TESTOWNER 11F477",
+   "tax_fy2021": "1,066.24",
+   "tax_fy2022": "2,960.00",
+   "tax_fy2023": "5,106.88",
+   "tax_fy2024": "5,804.80",
+   "tax_fy2025": "5,708.17"
+  },
+  {
+   "deed_book": "16611",
+   "deed_page": "374",
+   "location": "TESTOWNER E7B498",
+   "owner": "TESTOWNER 963878",
+   "parcel_number": "14 49",
+   "subsequent_owner": "",
+   "tax_fy2021": "",
+   "tax_fy2022": "4,261.55",
+   "tax_fy2023": "1,997.37",
+   "tax_fy2024": "5,796.23",
+   "tax_fy2025": "6,363.84"
+  },
+  {
+   "deed_book": "23454",
+   "deed_page": "284",
+   "location": "TESTOWNER 16B65F",
+   "owner": "TESTOWNER 57CC89",
+   "parcel_number": "17 118 1",
+   "subsequent_owner": "TESTOWNER CEBB02",
+   "tax_fy2021": "",
+   "tax_fy2022": "1,486.91",
+   "tax_fy2023": "",
+   "tax_fy2024": "",
+   "tax_fy2025": ""
+  },
+  {
+   "deed_book": "",
+   "deed_page": "",
+   "location": "TESTOWNER 42B7BF",
+   "owner": "TESTOWNER C11B7D",
+   "parcel_number": "180 46",
+   "subsequent_owner": "",
+   "tax_fy2021": "",
+   "tax_fy2022": "789.21",
+   "tax_fy2023": "",
+   "tax_fy2024": "",
+   "tax_fy2025": ""
+  }
+ ],
+ "url": "https://www.gloucester-ma.gov/DocumentCenter/View/16040/FY-21---FY-25-Tax-Takings"
+}

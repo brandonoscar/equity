@@ -1,0 +1,98 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "address": "4739 TEST ST",
+   "city": "CARLSBAD",
+   "name": "TESTOWNER 7C17CA",
+   "pidn": "56842716400125",
+   "st_address": "5911 TEST ST",
+   "state": "CA",
+   "taxyear": "2026",
+   "totalval": 8033008,
+   "zip": "92018-2609"
+  },
+  {
+   "OBJECTID_1": 2,
+   "address": "5038 TEST ST",
+   "city": "SHERIDAN",
+   "name": "TESTOWNER 9B4319",
+   "pidn": "56842332200625",
+   "st_address": "4514 TEST ST",
+   "state": "WY",
+   "taxyear": "2026",
+   "totalval": 184118,
+   "zip": "82801-3135"
+  },
+  {
+   "OBJECTID_1": 3,
+   "address": "8606 TEST ST",
+   "city": "DAYTON",
+   "name": "TESTOWNER EAD172",
+   "pidn": "57863213700411",
+   "st_address": "3358 TEST ST",
+   "state": "WY",
+   "taxyear": "2026",
+   "totalval": 338885,
+   "zip": "82836-5049"
+  },
+  {
+   "OBJECTID_1": 4,
+   "address": "4551 TEST ST",
+   "city": "SHERIDAN",
+   "name": "TESTOWNER BB6737 LLC",
+   "pidn": "56842718100125",
+   "st_address": "2658 TEST ST",
+   "state": "WY",
+   "taxyear": "2026",
+   "totalval": 630837,
+   "zip": "82801"
+  },
+  {
+   "OBJECTID_1": 5,
+   "address": "7201 TEST ST",
+   "city": "SHERIDAN",
+   "name": "TESTOWNER C3FD83 LLC",
+   "pidn": "56842232202625",
+   "st_address": "303 TEST ST",
+   "state": "WY",
+   "taxyear": "2026",
+   "totalval": 202483,
+   "zip": "82801-9060"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -106.9562252,
+    44.8021672
+   ]
+  },
+  {
+   "centroid": [
+    -106.9514376,
+    44.8075953
+   ]
+  },
+  {
+   "centroid": [
+    -107.2591593,
+    44.8728306
+   ]
+  },
+  {
+   "centroid": [
+    -106.9562264,
+    44.8005766
+   ]
+  },
+  {
+   "centroid": [
+    -106.9729266,
+    44.8125258
+   ]
+  }
+ ],
+ "where": "1=1"
+}

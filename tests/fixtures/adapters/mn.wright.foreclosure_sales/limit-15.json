@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "address": "8813 TEST ST",
+   "city": "Montrose",
+   "high_bidder": "TESTOWNER 03AE66 LLC",
+   "law_firm": "TESTOWNER 25C9E4",
+   "mortgagor": "TESTOWNER A43D9F",
+   "redemption": "6 Months",
+   "sale_amount": "258,884.02",
+   "sale_date": "2020-05-12"
+  },
+  {
+   "address": "6790 TEST ST",
+   "city": "Monticello",
+   "high_bidder": "TESTOWNER ABC132 LLC",
+   "law_firm": "TESTOWNER FB9716",
+   "mortgagor": "TESTOWNER 8F6ED8",
+   "redemption": "6 Months",
+   "sale_amount": "$7,931.08",
+   "sale_date": "2020-04-29"
+  },
+  {
+   "address": "2469 TEST ST",
+   "city": "Buffalo",
+   "high_bidder": "TESTOWNER 082361 LLC",
+   "law_firm": "TESTOWNER 54EA21",
+   "mortgagor": "TESTOWNER CC676E LLC",
+   "redemption": "6 Months",
+   "sale_amount": "$31,679.33",
+   "sale_date": "2020-03-20"
+  },
+  {
+   "address": "4323 TEST ST",
+   "city": "St Michael",
+   "high_bidder": "TESTOWNER 2EF3D8",
+   "law_firm": "TESTOWNER CBD9C1",
+   "mortgagor": "TESTOWNER A55876",
+   "redemption": "6 Months",
+   "sale_amount": "$266,876.38",
+   "sale_date": "2020-03-17"
+  },
+  {
+   "address": "6333 TEST ST",
+   "city": "South Haven",
+   "high_bidder": "TESTOWNER 5D3723",
+   "law_firm": "TESTOWNER 155C8D",
+   "mortgagor": "TESTOWNER 8FE4C7",
+   "redemption": "6 Months",
+   "sale_amount": "$193,200.00",
+   "sale_date": "2020-03-17"
+  },
+  {
+   "address": "6616 TEST ST",
+   "city": "St Michael",
+   "high_bidder": "TESTOWNER 344133",
+   "law_firm": "TESTOWNER BAA00A",
+   "mortgagor": "TESTOWNER CFBC58",
+   "redemption": "6 Months",
+   "sale_amount": "$5,313.00",
+   "sale_date": "2020-03-11"
+  },
+  {
+   "address": "770 TEST ST",
+   "city": "Monticello",
+   "high_bidder": "TESTOWNER A0792D",
+   "law_firm": "TESTOWNER EFB076",
+   "mortgagor": "TESTOWNER 7F2A45",
+   "redemption": "6 Months",
+   "sale_amount": "$183,120",
+   "sale_date": "2020-03-10"
+  },
+  {
+   "address": "4112 TEST ST",
+   "city": "Monticello",
+   "high_bidder": "TESTOWNER E4A459",
+   "law_firm": "TESTOWNER 155C8D",
+   "mortgagor": "TESTOWNER F0035D",
+   "redemption": "6 Months",
+   "sale_amount": "$205,000.00",
+   "sale_date": "2020-03-05"
+  },
+  {
+   "address": "7238 TEST ST",
+   "city": "Delano",
+   "high_bidder": "TESTOWNER A62407",
+   "law_firm": "TESTOWNER EFB076",
+   "mortgagor": "TESTOWNER 5BAB5C",
+   "redemption": "12 Months",
+   "sale_amount": "$149,000.00",
+   "sale_date": "2020-03-04"
+  },
+  {
+   "address": "8023 TEST ST",
+   "city": "Monticello",
+   "high_bidder": "TESTOWNER D1644A",
+   "law_firm": "TESTOWNER BAA00A",
+   "mortgagor": "TESTOWNER B574A0",
+   "redemption": "6 Months",
+   "sale_amount": "$5,497.26",
+   "sale_date": "2020-02-27"
+  },
+  {
+   "address": "5441 TEST ST",
+   "city": "Monticello",
+   "high_bidder": "TESTOWNER F5A941",
+   "law_firm": "TESTOWNER BAA00A",
+   "mortgagor": "TESTOWNER D37C5D",
+   "redemption": "6 Months",
+   "sale_amount": "$8,924.00",
+   "sale_date": "2020-02-27"
+  },
+  {
+   "address": "3947 TEST ST",
+   "city": "Delano",
+   "high_bidder": "TESTOWNER E4A459",
+   "law_firm": "TESTOWNER 771068",
+   "mortgagor": "TESTOWNER BF0F4C",
+   "redemption": "6 Months",
+   "sale_amount": "$184,616.02",
+   "sale_date": "2020-02-27"
+  },
+  {
+   "address": "6538 TEST ST",
+   "city": "Delano",
+   "high_bidder": "TESTOWNER F45F5B",
+   "law_firm": "TESTOWNER EFB076",
+   "mortgagor": "TESTOWNER DD6209",
+   "redemption": "6 Months",
+   "sale_amount": "$205,519.39",
+   "sale_date": "2020-02-25"
+  },
+  {
+   "address": "7052 TEST ST",
+   "city": "Monticello",
+   "high_bidder": "TESTOWNER C39BD9",
+   "law_firm": "TESTOWNER EFB076",
+   "mortgagor": "TESTOWNER FAB819",
+   "redemption": "6 Months",
+   "sale_amount": "CANCELLED",
+   "sale_date": "2020-02-18"
+  },
+  {
+   "address": "3236 TEST ST",
+   "city": "Montrose",
+   "high_bidder": "TESTOWNER 7C34F0",
+   "law_firm": "TESTOWNER 155C8D",
+   "mortgagor": "TESTOWNER E1DED3",
+   "redemption": "6 Months",
+   "sale_amount": "$132,440.00",
+   "sale_date": "2020-02-13"
+  }
+ ],
+ "url": "https://www.co.wright.mn.us/DocumentCenter/View/19528"
+}

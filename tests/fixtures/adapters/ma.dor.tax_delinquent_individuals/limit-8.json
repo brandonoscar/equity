@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "amount": 26000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 96C824",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 27000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 0C7EBF",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 28000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 24EF72",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 29000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 0C835F",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 30000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 948380",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 31000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 34744A",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 32000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 81AF8D",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 33000,
+   "city": "BOSTON",
+   "indicator": "I",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 9EB153",
+   "state": "MA",
+   "zip": "021110000"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search"
+ ]
+}

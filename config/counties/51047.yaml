@@ -1,0 +1,40 @@
+source_id: va.culpeper.parcels
+state: VA
+# Culpeper County (VA) public parcel layer 'Parcel' (18,771 rows on 2026-12-23, owner on 17,835):
+# owner, owner mailing address, property address, land use, last deed, values. The same rows'
+# last sales are va.culpeper.last_sale. PINFormat repeats on 244 numbers (1,396 rows).
+layer_url: https://services6.arcgis.com/AEbVX3DW2F4wnrFu/arcgis/rest/services/Parcel_View/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 2.0
+county: {constant: "047"}
+fields:
+  parcel_id: PINFormat              # '3-1G'; PIN is the same number padded with spaces
+  owner1: Owner_Full_Name
+  owner2: CoOwner_Full_Name
+  mail_line1: Address_Line_1
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: LOCN
+  situs_city: City_PA
+  situs_state: {const: VA}
+  situs_zip: Zip_PA
+  land_use_code: Use_Code
+  land_use_desc: Description
+  zoning: ZONING
+  deed_book: Book
+  deed_page: Page
+  land_value: Total_Land_Value
+  bldg_value: Total_Building_Value
+  total_value: Total_Appraised_Parcel_Value
+  assessed_value: Total_Assessed_Parcel_Value
+  tax_year: {as_retrieved: true}  # no roll-year field: the values as published on that day
+value_basis: "Total_Land_Value / Total_Building_Value / Total_Appraised_Parcel_Value (appraised) and Total_Assessed_Parcel_Value = the assessor's values as the public layer showed them on the retrieval date; the layer has no tax-year field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=44c3f02c4c0d4f5a94cc16368be52a8b
+  summary: "Culpeper County (VA) GIS ('Parcel_View', described as the read-only view of the authoritative layer) public hosted ArcGIS Online feature service, no login, token or fee. Item licenseInfo (read 2026-12-23) is a disclaimer only: accuracy not guaranteed, not a substitute for a land survey or the official source, and the county and its consultants are not liable for damages from use. No clause on automated access, scraping, bulk copying, resale or redistribution. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

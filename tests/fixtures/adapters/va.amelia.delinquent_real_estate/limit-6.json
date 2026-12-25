@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "amount_due": "580.98",
+   "list_as_of": "2026-10-01",
+   "map": "31A 2 1",
+   "name": "TESTOWNER 20FD88 LLC",
+   "other_name": "",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "984.02",
+   "list_as_of": "2026-10-01",
+   "map": "30 1 1F",
+   "name": "TESTOWNER 36AD96",
+   "other_name": "TESTOWNER 8550DD",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "413.08",
+   "list_as_of": "2026-10-01",
+   "map": "55 6F",
+   "name": "TESTOWNER 30E036",
+   "other_name": "",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "531.98",
+   "list_as_of": "2026-10-01",
+   "map": "10 44C",
+   "name": "TESTOWNER B37EE3",
+   "other_name": "",
+   "years": "2022-2025"
+  },
+  {
+   "amount_due": "1,579.46",
+   "list_as_of": "2026-10-01",
+   "map": "18 54",
+   "name": "TESTOWNER 39F7DF",
+   "other_name": "",
+   "years": "2022-2025"
+  },
+  {
+   "amount_due": "880.40",
+   "list_as_of": "2026-10-01",
+   "map": "52 33",
+   "name": "TESTOWNER C65769",
+   "other_name": "",
+   "years": "2024-2025"
+  }
+ ],
+ "url": "https://www.ameliacova.com/Document%20Center/Department/Treasurer/RE%20delinquent%20list%209.30.2026.pdf?t=202610011401520"
+}

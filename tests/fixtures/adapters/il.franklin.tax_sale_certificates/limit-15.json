@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "certificate": "20250065",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 3EE1DD",
+   "parcel_number": "01-13-452-010",
+   "sale_amount": "1,274.22"
+  },
+  {
+   "certificate": "20250089",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 441ECC",
+   "parcel_number": "03-15-403-016",
+   "sale_amount": "1,291.74"
+  },
+  {
+   "certificate": "20250098",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 8D4E33",
+   "parcel_number": "03-36-451-001",
+   "sale_amount": "3,187.02"
+  },
+  {
+   "certificate": "20250147",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 819145",
+   "parcel_number": "06-17-300-005",
+   "sale_amount": "2,464.15"
+  },
+  {
+   "certificate": "20250157",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER F6F24D",
+   "parcel_number": "06-25-110-006",
+   "sale_amount": "1,213.50"
+  },
+  {
+   "certificate": "20250163",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 1DDA2D",
+   "parcel_number": "06-25-127-007",
+   "sale_amount": "1,054.48"
+  },
+  {
+   "certificate": "20250168",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 425396",
+   "parcel_number": "06-25-130-003",
+   "sale_amount": "1,516.13"
+  },
+  {
+   "certificate": "20250229",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 894682",
+   "parcel_number": "06-26-127-001",
+   "sale_amount": "1,211.65"
+  },
+  {
+   "certificate": "20250232",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER CDEC2A",
+   "parcel_number": "06-26-239-005",
+   "sale_amount": "1,718.94"
+  },
+  {
+   "certificate": "20250240",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER D0653D",
+   "parcel_number": "06-36-126-021",
+   "sale_amount": "1,995.12"
+  },
+  {
+   "certificate": "20250241",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER EE7E10",
+   "parcel_number": "06-36-126-033",
+   "sale_amount": "3,633.71"
+  },
+  {
+   "certificate": "20250244",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 33BEC4",
+   "parcel_number": "07-06-304-007",
+   "sale_amount": "889.01"
+  },
+  {
+   "certificate": "20250350",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 950B78",
+   "parcel_number": "08-17-357-004",
+   "sale_amount": "2,153.87"
+  },
+  {
+   "certificate": "20250426",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER D35A9D",
+   "parcel_number": "08-18-427-025",
+   "sale_amount": "1,508.27"
+  },
+  {
+   "certificate": "20250448",
+   "file": "2025-12-22",
+   "owner": "TESTOWNER 894B78",
+   "parcel_number": "08-19-186-004",
+   "sale_amount": "3,807.33"
+  }
+ ],
+ "url": "https://franklincountyil.gov/wp-content/uploads/2025/12/Tax-Sale-Results-by-Buyer-24pay25.pdf"
+}

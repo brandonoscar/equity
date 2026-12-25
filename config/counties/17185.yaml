@@ -1,0 +1,28 @@
+source_id: il.wabash.parcels
+state: IL
+# Wabash County (IL) GIS parcels, item 'Parcels', 9,917 rows on 2026-12-23, assessment year 2024.
+# Owners, mailing and site address, class.
+layer_url: https://services7.arcgis.com/d0oAi0xAdGJbaKk8/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "185"}
+filter: "parcel_number IS NOT NULL AND parcel_number <> ''"
+fields:
+  parcel_id: parcel_number  # '01-02-003-004[-05]' form
+  owner1: owner1_name
+  owner2: owner2_name
+  mail_line1: mailto_address1
+  mail_line2: mailto_address2
+  mail_city_state_zip: mailto_csz
+  situs_line1: site_address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "The assessment columns split farm from non-farm land and buildings with no total, so no values are mapped. The exemption flags (hel_flag, hes_flag and others) have no published code table and are not mapped. The tax bill and instalment columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4704c0a9257149879bd602196e64fc9c
+  summary: "Wabash County (IL) public ArcGIS Online item, public hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

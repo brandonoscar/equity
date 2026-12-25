@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-100-001-00",
+   "PrimaryAddress": "3574 TEST ST",
+   "PrimaryName": "TESTOWNER 21A4E8",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 43199
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-100-002-00",
+   "PrimaryAddress": "567 TEST ST",
+   "PrimaryName": "TESTOWNER 0E6C66",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 21247
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-100-002-01",
+   "PrimaryAddress": "792 TEST ST",
+   "PrimaryName": "TESTOWNER 102E33",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 21229
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerOccupiedExemption": "Yes",
+   "ParcelNumber": "01-15-19-100-003-00",
+   "PrimaryAddress": "8023 TEST ST",
+   "PrimaryName": "TESTOWNER 8D065C",
+   "PropertyUseCode": 11,
+   "PropertyUseDesc": "Farmland with Buildings",
+   "SiteAddress": "5529 TEST ST",
+   "TotalValue": 41062
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-200-001-00",
+   "PrimaryAddress": "2493 TEST ST",
+   "PrimaryName": "TESTOWNER 5C777C",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 90712
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-300-001-00",
+   "PrimaryAddress": "6220 TEST ST",
+   "PrimaryName": "TESTOWNER 0AF112",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": "817 TEST ST",
+   "TotalValue": 12377
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-300-001-01",
+   "PrimaryAddress": "617 TEST ST",
+   "PrimaryName": "TESTOWNER 340DB4",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 11419
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-300-002-00",
+   "PrimaryAddress": "4867 TEST ST",
+   "PrimaryName": "TESTOWNER 5CEB8F",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 23430
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-300-003-00",
+   "PrimaryAddress": "4867 TEST ST",
+   "PrimaryName": "TESTOWNER 5CEB8F",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 24770
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-300-004-00",
+   "PrimaryAddress": "6446 TEST ST",
+   "PrimaryName": "TESTOWNER 373546 LTD",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 23539
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-400-001-00",
+   "PrimaryAddress": "4867 TEST ST",
+   "PrimaryName": "TESTOWNER 5CEB8F",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 22763
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-400-001-01",
+   "PrimaryAddress": "7974 TEST ST",
+   "PrimaryName": "TESTOWNER 0E828C",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": "7951 TEST ST",
+   "TotalValue": 23680
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-400-002-00",
+   "PrimaryAddress": "5408 TEST ST",
+   "PrimaryName": "TESTOWNER C36D32",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 23275
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-19-400-003-00",
+   "PrimaryAddress": "7653 TEST ST",
+   "PrimaryName": "TESTOWNER 28979E",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 23209
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-100-001-00",
+   "PrimaryAddress": "7271 TEST ST",
+   "PrimaryName": "TESTOWNER 173F2F",
+   "PropertyUseCode": 11,
+   "PropertyUseDesc": "Farmland with Buildings",
+   "SiteAddress": "4879 TEST ST",
+   "TotalValue": 50971
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerOccupiedExemption": "Yes",
+   "ParcelNumber": "01-15-20-100-001-01",
+   "PrimaryAddress": "1072 TEST ST",
+   "PrimaryName": "TESTOWNER 3CCCE8",
+   "PropertyUseCode": 11,
+   "PropertyUseDesc": "Farmland with Buildings",
+   "SiteAddress": "2104 TEST ST",
+   "TotalValue": 46991
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-100-002-00",
+   "PrimaryAddress": "7271 TEST ST",
+   "PrimaryName": "TESTOWNER 173F2F",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 47352
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-200-001-00",
+   "PrimaryAddress": "1489 TEST ST",
+   "PrimaryName": "TESTOWNER F28AAE",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 45965
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerOccupiedExemption": "Yes",
+   "ParcelNumber": "01-15-20-200-002-00",
+   "PrimaryAddress": "5824 TEST ST",
+   "PrimaryName": "TESTOWNER 9C3B8E",
+   "PropertyUseCode": 11,
+   "PropertyUseDesc": "Farmland with Buildings",
+   "SiteAddress": "5196 TEST ST",
+   "TotalValue": 69591
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-200-002-01",
+   "PrimaryAddress": "1489 TEST ST",
+   "PrimaryName": "TESTOWNER F159E4",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": "7951 TEST ST",
+   "TotalValue": 17773
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-300-001-00",
+   "PrimaryAddress": "6374 TEST ST",
+   "PrimaryName": "TESTOWNER 38E494",
+   "PropertyUseCode": 10,
+   "PropertyUseDesc": "Rural Improved Non Farm",
+   "SiteAddress": "6824 TEST ST",
+   "TotalValue": 28061
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-300-001-01",
+   "PrimaryAddress": "6407 TEST ST",
+   "PrimaryName": "TESTOWNER 86C36B",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 21884
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-300-002-00",
+   "PrimaryAddress": "7271 TEST ST",
+   "PrimaryName": "TESTOWNER 173F2F",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 22927
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-300-003-00",
+   "PrimaryAddress": "6407 TEST ST",
+   "PrimaryName": "TESTOWNER 86C36B",
+   "PropertyUseCode": 21,
+   "PropertyUseDesc": "Farmland without Buildings",
+   "SiteAddress": null,
+   "TotalValue": 22920
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerOccupiedExemption": "No",
+   "ParcelNumber": "01-15-20-300-004-00",
+   "PrimaryAddress": "6407 TEST ST",
+   "PrimaryName": "TESTOWNER 86C36B",
+   "PropertyUseCode": 11,
+   "PropertyUseDesc": "Farmland with Buildings",
+   "SiteAddress": "1720 TEST ST",
+   "TotalValue": 93776
+  }
+ ],
+ "layer": "https://services.arcgis.com/Xn3XOQd1zDlYr9z7/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.1354303,
+    39.5641291
+   ]
+  },
+  {
+   "centroid": [
+    -89.1294787,
+    39.5640819
+   ]
+  },
+  {
+   "centroid": [
+    -89.1318529,
+    39.5640512
+   ]
+  },
+  {
+   "centroid": [
+    -89.137584,
+    39.5612554
+   ]
+  },
+  {
+   "centroid": [
+    -89.1235493,
+    39.5641369
+   ]
+  },
+  {
+   "centroid": [
+    -89.1354849,
+    39.5594113
+   ]
+  },
+  {
+   "centroid": [
+    -89.1354727,
+    39.5575733
+   ]
+  },
+  {
+   "centroid": [
+    -89.1306178,
+    39.5585549
+   ]
+  },
+  {
+   "centroid": [
+    -89.1354396,
+    39.5548157
+   ]
+  },
+  {
+   "centroid": [
+    -89.1305739,
+    39.5548706
+   ]
+  },
+  {
+   "centroid": [
+    -89.1211282,
+    39.5586395
+   ]
+  },
+  {
+   "centroid": [
+    -89.1258685,
+    39.5586055
+   ]
+  },
+  {
+   "centroid": [
+    -89.1258348,
+    39.5549162
+   ]
+  },
+  {
+   "centroid": [
+    -89.1210899,
+    39.5549555
+   ]
+  },
+  {
+   "centroid": [
+    -89.1140267,
+    39.5659744
+   ]
+  },
+  {
+   "centroid": [
+    -89.1179849,
+    39.5644052
+   ]
+  },
+  {
+   "centroid": [
+    -89.1140931,
+    39.5622593
+   ]
+  },
+  {
+   "centroid": [
+    -89.1047176,
+    39.5657623
+   ]
+  },
+  {
+   "centroid": [
+    -89.1046855,
+    39.5627693
+   ]
+  },
+  {
+   "centroid": [
+    -89.104666,
+    39.5609329
+   ]
+  },
+  {
+   "centroid": [
+    -89.1182383,
+    39.5588426
+   ]
+  },
+  {
+   "centroid": [
+    -89.1163125,
+    39.5586084
+   ]
+  },
+  {
+   "centroid": [
+    -89.1116993,
+    39.5585449
+   ]
+  },
+  {
+   "centroid": [
+    -89.1163618,
+    39.5549404
+   ]
+  },
+  {
+   "centroid": [
+    -89.1116546,
+    39.5548701
+   ]
+  }
+ ],
+ "where": "(ParcelNumber IS NOT NULL AND ParcelNumber <> '') AND (OBJECTID>=1 AND OBJECTID<50001)"
+}

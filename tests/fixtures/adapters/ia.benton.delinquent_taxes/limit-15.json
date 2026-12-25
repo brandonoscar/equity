@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$825.00",
+   "entry": "17",
+   "owner": "TESTOWNER 170616",
+   "parcel_number": "03032025"
+  },
+  {
+   "amount_due": "$69.00",
+   "entry": "18",
+   "owner": "TESTOWNER D27810",
+   "parcel_number": "03045175"
+  },
+  {
+   "amount_due": "$780.00",
+   "entry": "19",
+   "owner": "TESTOWNER 559D46 LLC",
+   "parcel_number": "03023300"
+  },
+  {
+   "amount_due": "$1,894.00",
+   "entry": "20",
+   "owner": "TESTOWNER 559D46 LLC",
+   "parcel_number": "03039075"
+  },
+  {
+   "amount_due": "$207.00",
+   "entry": "21",
+   "owner": "TESTOWNER 777D50",
+   "parcel_number": "03027075"
+  },
+  {
+   "amount_due": "$989.00",
+   "entry": "22",
+   "owner": "TESTOWNER 73ECD1",
+   "parcel_number": "03012750"
+  },
+  {
+   "amount_due": "$65.00",
+   "entry": "23",
+   "owner": "TESTOWNER 73ECD1",
+   "parcel_number": "03017250"
+  },
+  {
+   "amount_due": "$1,050.00",
+   "entry": "24",
+   "owner": "TESTOWNER B3AC9D",
+   "parcel_number": "03024575"
+  },
+  {
+   "amount_due": "$11.00",
+   "entry": "25",
+   "owner": "TESTOWNER CD51C1",
+   "parcel_number": "03016950"
+  },
+  {
+   "amount_due": "$2,094.00",
+   "entry": "26",
+   "owner": "TESTOWNER A61D3E",
+   "parcel_number": "03018325"
+  },
+  {
+   "amount_due": "$927.00",
+   "entry": "27",
+   "owner": "TESTOWNER 58CCBE",
+   "parcel_number": "03043375"
+  },
+  {
+   "amount_due": "$55.00",
+   "entry": "28",
+   "owner": "TESTOWNER 33DB3F",
+   "parcel_number": "03027525"
+  },
+  {
+   "amount_due": "$3,017.00",
+   "entry": "29",
+   "owner": "TESTOWNER F5F40F",
+   "parcel_number": "03018925"
+  },
+  {
+   "amount_due": "$819.00",
+   "entry": "30",
+   "owner": "TESTOWNER 338783",
+   "parcel_number": "03035750"
+  },
+  {
+   "amount_due": "$220.00",
+   "entry": "31",
+   "owner": "TESTOWNER 808169",
+   "parcel_number": "03049725"
+  }
+ ],
+ "url": "https://www.bentoncountyia.gov/files/treasurer/publication_list_for_tax_sale_59080.pdf"
+}

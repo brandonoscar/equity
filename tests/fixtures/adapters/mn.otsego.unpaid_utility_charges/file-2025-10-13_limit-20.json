@@ -1,0 +1,145 @@
+{
+ "rows": [
+  {
+   "certified": "183.70",
+   "customer": "TESTOWNER 2E553F",
+   "file": "2025-10-13",
+   "parcel_number": "118-205-004050",
+   "service_address": "1470 TEST ST"
+  },
+  {
+   "certified": "1,191.28",
+   "customer": "TESTOWNER E0248B",
+   "file": "2025-10-13",
+   "parcel_number": "118-205-004020",
+   "service_address": "7327 TEST ST"
+  },
+  {
+   "certified": "590.31",
+   "customer": "TESTOWNER 4352AC",
+   "file": "2025-10-13",
+   "parcel_number": "118-197-004060",
+   "service_address": "6255 TEST ST"
+  },
+  {
+   "certified": "1,345.43",
+   "customer": "TESTOWNER 681DA0",
+   "file": "2025-10-13",
+   "parcel_number": "118-228-003130",
+   "service_address": "4701 TEST ST"
+  },
+  {
+   "certified": "3,282.76",
+   "customer": "TESTOWNER B9D32E",
+   "file": "2025-10-13",
+   "parcel_number": "118-071-002180",
+   "service_address": "2951 TEST ST"
+  },
+  {
+   "certified": "3,422.92",
+   "customer": "TESTOWNER D118F8",
+   "file": "2025-10-13",
+   "parcel_number": "118-071-001010",
+   "service_address": "1112 TEST ST"
+  },
+  {
+   "certified": "2,740.78",
+   "customer": "TESTOWNER 95B235",
+   "file": "2025-10-13",
+   "parcel_number": "118-083-001110",
+   "service_address": "8825 TEST ST"
+  },
+  {
+   "certified": "1,257.83",
+   "customer": "TESTOWNER F0F828",
+   "file": "2025-10-13",
+   "parcel_number": "118-088-003050",
+   "service_address": "3179 TEST ST"
+  },
+  {
+   "certified": "3,306.99",
+   "customer": "TESTOWNER 4B288D",
+   "file": "2025-10-13",
+   "parcel_number": "118-088-004060",
+   "service_address": "6855 TEST ST"
+  },
+  {
+   "certified": "2,702.05",
+   "customer": "TESTOWNER 9F2C5C",
+   "file": "2025-10-13",
+   "parcel_number": "118-088-004010",
+   "service_address": "420 TEST ST"
+  },
+  {
+   "certified": "597.29",
+   "customer": "TESTOWNER D95FF1",
+   "file": "2025-10-13",
+   "parcel_number": "118-070-001060",
+   "service_address": "135 TEST ST"
+  },
+  {
+   "certified": "1,146.32",
+   "customer": "TESTOWNER BA6580",
+   "file": "2025-10-13",
+   "parcel_number": "118-070-002050",
+   "service_address": "2613 TEST ST"
+  },
+  {
+   "certified": "2,353.49",
+   "customer": "TESTOWNER A6E38F",
+   "file": "2025-10-13",
+   "parcel_number": "118-073-001010",
+   "service_address": "5234 TEST ST"
+  },
+  {
+   "certified": "294.30",
+   "customer": "TESTOWNER 39209F",
+   "file": "2025-10-13",
+   "parcel_number": "118-075-004010",
+   "service_address": "790 TEST ST"
+  },
+  {
+   "certified": "1,330.63",
+   "customer": "TESTOWNER 722B44",
+   "file": "2025-10-13",
+   "parcel_number": "118-079-003020",
+   "service_address": "7982 TEST ST"
+  },
+  {
+   "certified": "2,480.16",
+   "customer": "TESTOWNER 6BCEFD",
+   "file": "2025-10-13",
+   "parcel_number": "118-079-001040",
+   "service_address": "3451 TEST ST"
+  },
+  {
+   "certified": "481.36",
+   "customer": "TESTOWNER 693628",
+   "file": "2025-10-13",
+   "parcel_number": "118-079-002170",
+   "service_address": "3974 TEST ST"
+  },
+  {
+   "certified": "1,295.98",
+   "customer": "TESTOWNER EF22A1",
+   "file": "2025-10-13",
+   "parcel_number": "118-079-003140",
+   "service_address": "7526 TEST ST"
+  },
+  {
+   "certified": "300.28",
+   "customer": "TESTOWNER 6995E3",
+   "file": "2025-10-13",
+   "parcel_number": "118-089-001150",
+   "service_address": "8420 TEST ST"
+  },
+  {
+   "certified": "540.42",
+   "customer": "TESTOWNER 198D61",
+   "file": "2025-10-13",
+   "parcel_number": "118-185-002200",
+   "service_address": "8487 TEST ST"
+  }
+ ],
+ "url": "https://www.otsegomn.gov/AgendaCenter/ViewFile/Item/242?fileID=7884"
+}

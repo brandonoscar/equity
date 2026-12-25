@@ -1,0 +1,84 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Hand/handmapnetpro/FeatureServer/7",
+ "rows": [
+  {
+   "BOOK": 147.0,
+   "DEED_TYPE": "TD",
+   "FILED_DATE": 1728432000000,
+   "INSTRUMENT": 1721692800000,
+   "OBJECTID": 1,
+   "PAGE": 235.0,
+   "RECORD": "3016",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": "24-0287",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2024.0
+  },
+  {
+   "BOOK": 112.0,
+   "DEED_TYPE": "PD",
+   "FILED_DATE": 839548800000,
+   "INSTRUMENT": 839462400000,
+   "OBJECTID": 2,
+   "PAGE": 482.0,
+   "RECORD": "4665",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": 0.0,
+   "SALE_YEAR": 0.0
+  },
+  {
+   "BOOK": 134.0,
+   "DEED_TYPE": "WD",
+   "FILED_DATE": 1356652800000,
+   "INSTRUMENT": 1356566400000,
+   "OBJECTID": 3,
+   "PAGE": 28.0,
+   "RECORD": "2257",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": "12-0359",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2013.0
+  },
+  {
+   "BOOK": 137.0,
+   "DEED_TYPE": "WD",
+   "FILED_DATE": 1454889600000,
+   "INSTRUMENT": 1454630400000,
+   "OBJECTID": 4,
+   "PAGE": 435.0,
+   "RECORD": "2794",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": "16-0032",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2016.0
+  },
+  {
+   "BOOK": 141.0,
+   "DEED_TYPE": "WD",
+   "FILED_DATE": 1550016000000,
+   "INSTRUMENT": 1546560000000,
+   "OBJECTID": 5,
+   "PAGE": 498.0,
+   "RECORD": "1731",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": "19-0040",
+   "SALE_TYPE": 2.0,
+   "SALE_YEAR": 2019.0
+  },
+  {
+   "BOOK": 115.0,
+   "DEED_TYPE": "WD",
+   "FILED_DATE": 1058918400000,
+   "INSTRUMENT": 1058832000000,
+   "OBJECTID": 6,
+   "PAGE": 555.0,
+   "RECORD": "899",
+   "SALE_PR": 0.0,
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": 0.0,
+   "SALE_YEAR": 0.0
+  }
+ ],
+ "where": "(FILED_DATE >= DATE '1901-01-01' AND FILED_DATE < DATE '2100-01-01') AND OBJECTID >= 1 AND OBJECTID < 2001"
+}

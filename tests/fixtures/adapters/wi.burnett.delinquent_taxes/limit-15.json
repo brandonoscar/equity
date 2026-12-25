@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "amount_due": "$66.10",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2016"
+  },
+  {
+   "amount_due": "$55.87",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2017"
+  },
+  {
+   "amount_due": "$53.82",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2018"
+  },
+  {
+   "amount_due": "$52.29",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2019"
+  },
+  {
+   "amount_due": "$50.59",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2020"
+  },
+  {
+   "amount_due": "$52.95",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2021"
+  },
+  {
+   "amount_due": "$45.51",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "$47.76",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2023"
+  },
+  {
+   "amount_due": "$49.95",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2024"
+  },
+  {
+   "amount_due": "$48.54",
+   "owner": "TESTOWNER D6D6E1 INC",
+   "owner_2": "",
+   "site_address": "5922 TEST ST",
+   "tax_parcel_id": "10171",
+   "tax_year": "2025"
+  },
+  {
+   "amount_due": "$737.47",
+   "owner": "TESTOWNER A2D458 LLC",
+   "owner_2": "",
+   "site_address": "5363 TEST ST",
+   "tax_parcel_id": "13095",
+   "tax_year": "2024"
+  },
+  {
+   "amount_due": "$743.35",
+   "owner": "TESTOWNER A2D458 LLC",
+   "owner_2": "",
+   "site_address": "5363 TEST ST",
+   "tax_parcel_id": "13095",
+   "tax_year": "2025"
+  },
+  {
+   "amount_due": "$2,450.50",
+   "owner": "TESTOWNER 4300AB LLC",
+   "owner_2": "",
+   "site_address": "8131 TEST ST",
+   "tax_parcel_id": "13260",
+   "tax_year": "2025"
+  },
+  {
+   "amount_due": "$717.86",
+   "owner": "TESTOWNER A3A011",
+   "owner_2": "",
+   "site_address": "3548 TEST ST",
+   "tax_parcel_id": "13323",
+   "tax_year": "2024"
+  },
+  {
+   "amount_due": "$734.99",
+   "owner": "TESTOWNER A3A011",
+   "owner_2": "",
+   "site_address": "3548 TEST ST",
+   "tax_parcel_id": "13323",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://www.burnettcountywi.gov/DocumentCenter/View/18837/Delinquent-Parcels---Updated-11_03_2026"
+}

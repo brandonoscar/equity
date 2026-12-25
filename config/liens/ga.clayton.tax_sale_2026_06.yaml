@@ -1,0 +1,51 @@
+source_id: ga.clayton.tax_sale_2026_06
+state: GA
+county_fips: "13063"   # Clayton County
+# Clayton County GA tax sale list for June 2, 2026 (PDF, 'Clayton County Tax Sale
+# Information', 9 parcels): the Tax Commissioner's parcels to be sold on the courthouse steps for
+# unpaid property tax (O.C.G.A. 48-4-1), each with its owner, location, years owed, fair market
+# value and 'Cry-Out Bid'. The amount is the cry-out bid, the opening bid for the taxes and costs
+# owed; the file does not say how it is made up. The list does not say what was sold, and a
+# parcel paid before the sale is still on it, so no sale event is written. The date is the printed
+# sale date. Parcels ('05214A A016' or '05203 203011') as ga.clayton.parcels PARCELID. Debt kind: tax_delinquency.
+api: pdf
+url: https://publicaccess.claytoncountyga.gov/content/PDF/june_2026_tax_sale.pdf
+header: Clayton County Tax Sale Information
+listed_on: listed_on
+list_date: 2026-06-02
+pdf_blocks:
+  start: '[0-9]{5}[A-Z]? (?:[A-Z][0-9]{3}|[0-9]{6})[A-Z]?'
+  drop: '^ *(?:Property|DateParcel#|Location|Clayton County Tax Sale|The following Parcels)'
+  regions:
+    date: [0, 100]
+    name: [100, 202]
+    place: [202, 290]
+    years: [290, 400]
+    value: [400, 490]
+    bid: [490, 700]
+  fields:
+    sale_date: {region: date, pattern: '([0-9]{2}/[0-9]{2}/[0-9]{4})'}
+    parcel_number: {region: name, pattern: '^([0-9]{5}[A-Z]? (?:[A-Z][0-9]{3}|[0-9]{6})[A-Z]?)'}
+    owner: {region: name, pattern: '^[^/]+/ *(.+)$'}
+    location: {region: place, pattern: '^(.+)$'}
+    tax_years: {region: years, pattern: '^([0-9, ]+)$'}
+    fair_market_value: {region: value, pattern: '([0-9,]+)'}
+    cry_out_bid: {region: bid, pattern: '([0-9,]+\.[0-9]{2})'}
+  require: [sale_date, parcel_number, owner, cry_out_bid]
+text_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_number, sale_date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Clayton County tax sale list, June 2026
+amount: cry_out_bid
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Clayton County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "13063"}
+extra_pii: [owner, location]
+terms:
+  url: https://www.claytoncountyga.gov/government/tax-commissioner/tax-sales
+  summary: "Clayton County GA Tax Commissioner's June 2026 tax sale list, a free PDF at publicaccess.claytoncountyga.gov, no login, CAPTCHA or fee; no licence, terms of use or bar on automated access or copying found on the Tax Sales page or in the file (read 2026-12-23). claytoncountyga.gov/robots.txt disallows only one wp-content JSON file; publicaccess.claytoncountyga.gov/robots.txt answers an HTML page, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

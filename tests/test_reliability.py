@@ -34,7 +34,7 @@ def test_lien_sources_give_the_same_facts_whatever_the_row_order() -> None:
         if config is None or not hasattr(config, "pii_fields"):
             continue  # only the config-driven lien adapters (config/liens/*.yaml)
         for path in sorted((FIXTURES / cls.source_id).glob("*.json")):
-            data = json.loads(path.read_text())
+            data = json.loads(path.read_text(encoding="utf-8"))
             rows = data.get("rows")
             if not isinstance(rows, list) or len(rows) < 2:
                 continue

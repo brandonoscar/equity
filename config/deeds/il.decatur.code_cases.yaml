@@ -1,0 +1,36 @@
+source_id: il.decatur.code_cases
+state: IL
+county_fips: "17115"   # Macon County
+# City of Decatur IL active code enforcement cases (city org, item 'Public - Active Code
+# Enforcement Cases': "A feature layer to show ONLY active code enforcement cases for the Public
+# Code Violation Database"; 895 cases, 891 of them loaded, last edited 2026-02-09): case number, type (Housing,
+# Nuisance, 72 Hour, No Garbage, Secure, Demo List, Unfit), status (LEGAL or ACTIVE), start date,
+# address, parcel number and the name on the case. No amount: a case, not a lien. OTHER
+# instruments on 17115-<PIN>, in no match run. START_DATE is M/D/YYYY text, so the layer is read
+# in one go; the four cases opened before the 2016-12-11 data window are left out by their year
+# (no case opened later in 2016). The city's own server (maps.decaturil.gov) disallows robots and is not read.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services3.arcgis.com/cEATg7wEKTfd9Ssj/arcgis/rest/services/Public_Active_Cases_2026/FeatureServer/0
+where: "START_DATE NOT LIKE '%/2011' AND START_DATE NOT LIKE '%/2014' AND START_DATE NOT LIKE '%/2016'"
+order_by: [OBJECTID]
+partition: oid
+oid_window: 100000
+select: [OBJECTID, PRIMARYNAME, PIN, START_DATE, CASE_NUM, ADDRESS, CASE_TYPE, CASE_STATUS, DEMO_LTR,
+         PARCELNUMBER]
+date_field: START_DATE
+date_format: {START_DATE: mdy}
+uid: [CASE_NUM, PIN]
+doc_type: OTHER
+doc_type_raw: {field: CASE_TYPE}
+extra_pii: [ADDRESS]
+parties:
+  - {role: creditor, const: City of Decatur}
+  - {role: other, name: PRIMARYNAME}   # the name on the case; the layer does not say owner or occupant
+parcel: {kind: pin, field: PIN, county_fips: "17115"}   # = il.macon.parcels Name ('01-02-100-004')
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1efae5d4c06c4abb8b36a5a9646d9207
+  summary: "City of Decatur IL public ArcGIS Online item 'Public - Active Code Enforcement Cases', hosted feature service, no login, token or fee. Item licenseInfo and accessInformation empty; no licence, reuse or automation clause (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

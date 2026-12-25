@@ -1,0 +1,257 @@
+{
+ "rows": [
+  {
+   "account": "03086000",
+   "owner": "TESTOWNER F1EACB",
+   "parcel_number": "02-9.0-032-00-000-0068.00",
+   "sale_date": "2025-08-25",
+   "total": "1,049.11"
+  },
+  {
+   "account": "01438055",
+   "owner": "TESTOWNER 1CBE6E",
+   "parcel_number": "04-6.2-023-02-004-0053.00",
+   "sale_date": "2025-08-25",
+   "total": "217.46"
+  },
+  {
+   "account": "01432063",
+   "owner": "TESTOWNER 8069EF",
+   "parcel_number": "04-7.0-025-02-003-0013.00",
+   "sale_date": "2025-08-25",
+   "total": "335.48"
+  },
+  {
+   "account": "01432031",
+   "owner": "TESTOWNER 1D0FE0",
+   "parcel_number": "04-7.0-025-02-005-0014.00",
+   "sale_date": "2025-08-25",
+   "total": "264.02"
+  },
+  {
+   "account": "01434063",
+   "owner": "TESTOWNER 4B6B99",
+   "parcel_number": "04-7.0-025-02-007-0043.00",
+   "sale_date": "2025-08-25",
+   "total": "250.95"
+  },
+  {
+   "account": "01434064",
+   "owner": "TESTOWNER 4B6B99",
+   "parcel_number": "04-7.0-025-02-007-0044.00",
+   "sale_date": "2025-08-25",
+   "total": "241.14"
+  },
+  {
+   "account": "01434065",
+   "owner": "TESTOWNER 4B6B99",
+   "parcel_number": "04-7.0-025-02-007-0045.00",
+   "sale_date": "2025-08-25",
+   "total": "243.10"
+  },
+  {
+   "account": "01434067",
+   "owner": "TESTOWNER 4B6B99",
+   "parcel_number": "04-7.0-025-02-007-0046.00",
+   "sale_date": "2025-08-25",
+   "total": "254.88"
+  },
+  {
+   "account": "01434066",
+   "owner": "TESTOWNER 4B6B99",
+   "parcel_number": "04-7.0-025-02-007-0047.00",
+   "sale_date": "2025-08-25",
+   "total": "286.37"
+  },
+  {
+   "account": "01236000",
+   "owner": "TESTOWNER 6360E3",
+   "parcel_number": "04-7.0-026-03-011-0002.00",
+   "sale_date": "2025-08-25",
+   "total": "235.10"
+  },
+  {
+   "account": "08700000",
+   "owner": "TESTOWNER E58DE1",
+   "parcel_number": "09-9.1-029-04-003-0001.00",
+   "sale_date": "2025-08-25",
+   "total": "284.41"
+  },
+  {
+   "account": "08680002",
+   "owner": "TESTOWNER CD1739",
+   "parcel_number": "09-9.1-029-04-014-0003.00",
+   "sale_date": "2025-08-25",
+   "total": "1,564.57"
+  },
+  {
+   "account": "06451001",
+   "owner": "TESTOWNER 666B1B",
+   "parcel_number": "12-2.0-003-03-015-0005.00",
+   "sale_date": "2025-08-25",
+   "total": "287.89"
+  },
+  {
+   "account": "05851000",
+   "owner": "TESTOWNER 9B55FA",
+   "parcel_number": "12-2.0-003-04-004-0011.00",
+   "sale_date": "2025-08-25",
+   "total": "325.32"
+  },
+  {
+   "account": "06470001",
+   "owner": "TESTOWNER C7A7C4",
+   "parcel_number": "12-2.0-004-04-003-0028.00",
+   "sale_date": "2025-08-25",
+   "total": "332.18"
+  },
+  {
+   "account": "06649000",
+   "owner": "TESTOWNER B5C015",
+   "parcel_number": "12-2.0-010-01-011-0019.00",
+   "sale_date": "2025-08-25",
+   "total": "838.51"
+  },
+  {
+   "account": "00705155",
+   "owner": "TESTOWNER 5B9BA7",
+   "parcel_number": "13-6.0-013-03-000-0013.15",
+   "sale_date": "2025-08-25",
+   "total": "296.02"
+  },
+  {
+   "account": "00722008",
+   "owner": "TESTOWNER 5601A6",
+   "parcel_number": "13-6.0-014-00-000-0014.03",
+   "sale_date": "2025-08-25",
+   "total": "352.80"
+  },
+  {
+   "account": "00753005",
+   "owner": "TESTOWNER 4B54E7",
+   "parcel_number": "13-6.0-014-04-003-0051.00",
+   "sale_date": "2025-08-25",
+   "total": "337.07"
+  },
+  {
+   "account": "00751001",
+   "owner": "TESTOWNER 13AD51",
+   "parcel_number": "13-6.0-014-04-003-0062.00",
+   "sale_date": "2025-08-25",
+   "total": "323.37"
+  },
+  {
+   "account": "00723165",
+   "owner": "TESTOWNER 5E5851",
+   "parcel_number": "13-6.0-023-01-000-0021.18",
+   "sale_date": "2025-08-25",
+   "total": "413.79"
+  },
+  {
+   "account": "00264002",
+   "owner": "TESTOWNER 233F87",
+   "parcel_number": "16-6.0-013-03-002-0007.00",
+   "sale_date": "2025-08-25",
+   "total": "289.18"
+  },
+  {
+   "account": "00412010",
+   "owner": "TESTOWNER 8DA41A",
+   "parcel_number": "16-6.0-013-03-003-0003.00",
+   "sale_date": "2025-08-25",
+   "total": "344.36"
+  },
+  {
+   "account": "00412008",
+   "owner": "TESTOWNER 80D2F8",
+   "parcel_number": "16-6.0-013-03-003-0005.00",
+   "sale_date": "2025-08-25",
+   "total": "284.37"
+  },
+  {
+   "account": "00278001",
+   "owner": "TESTOWNER 80D2F8",
+   "parcel_number": "16-6.0-013-03-003-0007.00",
+   "sale_date": "2025-08-25",
+   "total": "250.69"
+  },
+  {
+   "account": "00418306",
+   "owner": "TESTOWNER 5614B9",
+   "parcel_number": "16-6.0-013-03-005-0007.01",
+   "sale_date": "2025-08-25",
+   "total": "236.33"
+  },
+  {
+   "account": "00418081",
+   "owner": "TESTOWNER ED6211",
+   "parcel_number": "16-6.0-013-03-007-0011.00",
+   "sale_date": "2025-08-25",
+   "total": "238.73"
+  },
+  {
+   "account": "00290000",
+   "owner": "TESTOWNER 7C5559",
+   "parcel_number": "16-6.0-013-03-010-0039.00",
+   "sale_date": "2025-08-25",
+   "total": "371.38"
+  },
+  {
+   "account": "00313000",
+   "owner": "TESTOWNER 73EDA2",
+   "parcel_number": "16-6.0-013-03-011-0020.00",
+   "sale_date": "2025-08-25",
+   "total": "262.78"
+  },
+  {
+   "account": "00346000",
+   "owner": "TESTOWNER 797641",
+   "parcel_number": "16-6.0-013-03-011-0025.00",
+   "sale_date": "2025-08-25",
+   "total": "433.64"
+  },
+  {
+   "account": "00356000",
+   "owner": "TESTOWNER 7FDC07",
+   "parcel_number": "16-6.0-013-03-014-0010.00",
+   "sale_date": "2025-08-25",
+   "total": "578.12"
+  },
+  {
+   "account": "00244000",
+   "owner": "TESTOWNER 0B21E7",
+   "parcel_number": "16-6.0-013-03-019-0038.00",
+   "sale_date": "2025-08-25",
+   "total": "389.30"
+  },
+  {
+   "account": "00401003",
+   "owner": "TESTOWNER D65AA0",
+   "parcel_number": "16-6.0-014-04-005-0062.00",
+   "sale_date": "2025-08-25",
+   "total": "274.76"
+  },
+  {
+   "account": "00393008",
+   "owner": "TESTOWNER AB6FB4",
+   "parcel_number": "16-6.0-014-04-008-0040.00",
+   "sale_date": "2025-08-25",
+   "total": "326.03"
+  },
+  {
+   "account": "06866001",
+   "owner": "TESTOWNER A8E763",
+   "parcel_number": "18-3.0-006-00-000-0006.00M",
+   "sale_date": "2025-08-25",
+   "total": "1,783.08"
+  },
+  {
+   "account": "03399000",
+   "owner": "TESTOWNER 283F71",
+   "parcel_number": "26-3.0-006-00-000-0010.00",
+   "sale_date": "2025-08-25",
+   "total": "535.96"
+  }
+ ],
+ "url": "https://www.stegencounty.gov/utility/openPDF/sgcgmo/2025_TAX_SALE_PROPERTIES_SOLD.pdf?generation=1771436641714037&alt=media"
+}

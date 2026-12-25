@@ -1,0 +1,37 @@
+source_id: wy.natrona.parcel_deeds
+state: WY
+min_interval_s: 2.0
+county_fips: "56025"
+# Natrona County WY parcels, the assessor and county/city GIS layer behind the City of Casper's
+# public 'Land Ownership' map (Natrona Regional Geospatial Cooperative; last edited 2026-05-15):
+# the recorded instrument noted on a parcel, with its number, recording date and type. Only 5,099
+# of the 42,874 parcels on 2026-12-23 have both a number and a date, nearly all recorded 2016 to
+# 2026-05; the rest are not read. No price. A few dates are mistyped (up to 2028) and are kept. The
+# types are written out: Warranty Deed, Corrective Warranty Deed, Quitclaim Deed, Sheriff's Deed,
+# Tax Deed and Deed load as DEED, Affidavit of Survivorship as AFFIDAVIT; Other, Memo, PLAT and
+# rows without a type load as OTHER. The layer names no party. wy.natrona.parcels and
+# wy.statewide.parcels have the owners under the same 14-digit number.
+api: arcgis
+layer_url: https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Land_Ownership_1/FeatureServer/6
+order_by: [OBJECTID]
+select: [OBJECTID, GEOCODE, INSTRUMENT_NUMBER, RECORD_DATE, DEED_TYPE]
+where: "RECORD_DATE >= DATE '1901-01-01' AND INSTRUMENT_NUMBER IS NOT NULL"
+date_field: RECORD_DATE
+date_format: {RECORD_DATE: epoch_ms}
+single_partition: true
+uid: [GEOCODE, INSTRUMENT_NUMBER]
+doc_type:
+  field: DEED_TYPE
+  default: OTHER
+  map: {"WARRANTY DEED": DEED, "CORRECTIVE WARRANTY DEED": DEED, "QUITCLAIM DEED": DEED,
+        "SHERIFF'S DEED": DEED, "TAX DEED": DEED, "DEED": DEED,
+        "AFFIDAVIT OF SURVIVORSHIP": AFFIDAVIT}
+doc_type_raw: {field: DEED_TYPE}
+parties: []
+parcel: {kind: pin, field: GEOCODE, county_fips: "56025"}   # = wy.statewide.parcels parcelnb
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3d72bb85851643df8b49bbd73416c479
+  summary: "City of Casper / Natrona Regional Geospatial Cooperative public item 'Land Ownership', free, no login, token or CAPTCHA. The item states no licence, terms or access note; the layer's copyrightText only credits the Natrona County Assessor and GIS departments (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

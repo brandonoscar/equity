@@ -1,0 +1,41 @@
+source_id: il.boone.tax_sale_certificates
+state: IL
+county_fips: "17007"   # Boone County (Belvidere)
+# Boone County IL Treasurer, 'Real Estate Tax Sales by Buyer' of the annual tax sale of October
+# 30, 2025 (taxes of 2024): 278 parcels, $1,160,303.88 as printed, all sold: parcel, taxes,
+# penalty, costs and total. No owner is named; the buyers are headings over their parcels and
+# are not read. The certificate is the buyer's lien on the parcel for the unpaid taxes (35 ILCS
+# 200/21-75, 21-250). The list is as sold: one may since have been redeemed. The date is the
+# sale's, as the page gives it, and is the file's name below. The mobile home list (27) is not
+# read. Debt kind: tax_lien. A new file each year at a new address.
+api: pdf
+min_interval_s: 2.0
+url: https://boonecountytreasurer.us/tax-sale-information/
+files:
+  "2025-10-30": https://boonecountytreasurer.us/wp-content/uploads/2025/11/2025-Boone-Tax-Sales-by-Buyer-RE.pdf
+header: Parcel
+pdf_blocks:
+  start: '^[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}'
+  run_sep: " "
+  line_sep: " // "
+  word_gap: 1.0
+  fields:
+    parcel_number: '^([0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3})'
+    status: '^[-0-9]{13} +(Sold|No Sale)'
+    sale_amount: '^[-0-9]{13} (?:(?! // )[^$])*(?:\$[0-9,.]+ +){5}\$([0-9,]+\.[0-9]{2})'
+  require: [parcel_number, status, sale_amount]
+date_field: file
+uid: [file, parcel_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Boone County tax sale certificate, annual tax sale
+amount: sale_amount
+parties: []   # no owner is published
+parcel: {kind: pin, field: parcel_number, county_fips: "17007"}
+tax_sale_events:
+  - {stage: certificate_sale, date: file, amount: sale_amount}
+terms:
+  url: https://boonecountytreasurer.us/terms-of-use/
+  summary: "Boone County IL Treasurer's tax sale report, a free PDF on the treasurer's site, no login, CAPTCHA or fee. The site's Terms of Use (read 2026-12-23) are disclaimers of liability, warranty and endorsement with no clause on automated access, copying or reuse. boonecountytreasurer.us/robots.txt disallows only /wp-admin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

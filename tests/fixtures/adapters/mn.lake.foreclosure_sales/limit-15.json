@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "address": "309 TEST ST",
+   "amount": "",
+   "owner": "TESTOWNER 4C07C3",
+   "prop_city": "Silver Bay",
+   "prop_line1": "TESTOWNER ABF539",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-01-16",
+   "sold_to": "TESTOWNER 2C1D94"
+  },
+  {
+   "address": "8509 TEST ST",
+   "amount": "",
+   "owner": "TESTOWNER EDEE51",
+   "prop_city": "Silver Bay",
+   "prop_line1": "TESTOWNER CFF15B",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-01-23",
+   "sold_to": "TESTOWNER 2C1D94"
+  },
+  {
+   "address": "3557 TEST ST",
+   "amount": "$349,900.00",
+   "owner": "TESTOWNER 2841F9",
+   "prop_city": "Silver Bay",
+   "prop_line1": "TESTOWNER 60C688",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-03-20",
+   "sold_to": "TESTOWNER CD663A LLC"
+  },
+  {
+   "address": "972 TEST ST",
+   "amount": "$61,332.49",
+   "owner": "TESTOWNER 8510A8",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER D91780",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-03-20",
+   "sold_to": "TESTOWNER 2AF374"
+  },
+  {
+   "address": "8751 TEST ST",
+   "amount": "$41,496.00",
+   "owner": "TESTOWNER B9BAA2",
+   "prop_city": "Silver Bay",
+   "prop_line1": "TESTOWNER 467D77",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-05-08",
+   "sold_to": "TESTOWNER 6AE431"
+  },
+  {
+   "address": "1249 TEST ST",
+   "amount": "",
+   "owner": "TESTOWNER 1E0EB6",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER 8999C2",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-05-29",
+   "sold_to": "TESTOWNER 2C1D94"
+  },
+  {
+   "address": "4704 TEST ST",
+   "amount": "$202,240.00",
+   "owner": "TESTOWNER 6870C8",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER B4B2C8",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-06-12",
+   "sold_to": "TESTOWNER 3BDC75 LLC"
+  },
+  {
+   "address": "6582 TEST ST",
+   "amount": "$236,253.24",
+   "owner": "TESTOWNER E450BA",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER 9EC392",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-07-10",
+   "sold_to": "TESTOWNER 65BF6D INC"
+  },
+  {
+   "address": "3337 TEST ST",
+   "amount": "",
+   "owner": "TESTOWNER 09BDCE",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER F05DAF",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-07-17",
+   "sold_to": "TESTOWNER 2C1D94"
+  },
+  {
+   "address": "625 TEST ST",
+   "amount": "$57,608.93",
+   "owner": "TESTOWNER C4ACEF",
+   "prop_city": "Silver Bay",
+   "prop_line1": "TESTOWNER 318299",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-08-28",
+   "sold_to": "TESTOWNER A405FE CORP"
+  },
+  {
+   "address": "3536 TEST ST",
+   "amount": "",
+   "owner": "TESTOWNER F703EF",
+   "prop_city": "Finland",
+   "prop_line1": "TESTOWNER 9FBE25",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-09-04",
+   "sold_to": "TESTOWNER 2C1D94"
+  },
+  {
+   "address": "2659 TEST ST",
+   "amount": "$112,259.52",
+   "owner": "TESTOWNER A11F70",
+   "prop_city": "Silver Bay",
+   "prop_line1": "TESTOWNER C59760",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2025-09-18",
+   "sold_to": "TESTOWNER D0DDC3 CORP"
+  },
+  {
+   "address": "4039 TEST ST",
+   "amount": "$70,806.39",
+   "owner": "TESTOWNER 2D1123",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER 6D02C4",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-01-08",
+   "sold_to": "TESTOWNER 75FE03 LLC"
+  },
+  {
+   "address": "3337 TEST ST",
+   "amount": "",
+   "owner": "TESTOWNER 09BDCE",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER F05DAF",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-04-16",
+   "sold_to": "TESTOWNER 2C1D94"
+  },
+  {
+   "address": "7654 TEST ST",
+   "amount": "",
+   "owner": "TESTOWNER 02D4F7",
+   "prop_city": "Two Harbors",
+   "prop_line1": "TESTOWNER A9DE5E",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2026-05-28",
+   "sold_to": "TESTOWNER 2C1D94"
+  }
+ ],
+ "url": "https://www.lakecountymn.gov/504/Foreclosure-Sales"
+}

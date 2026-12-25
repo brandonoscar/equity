@@ -1,0 +1,42 @@
+source_id: ma.bridgewater.tax_takings
+state: MA
+county_fips: "25023"   # Plymouth County (Bridgewater)
+# Town of Bridgewater 'Notice of tax taking' (G.L. c. 60 s. 53), fiscal 2024: 12 parcels,
+# $20,233.53. Each entry is the assessed owner, parcel, location, deed book and page and the fiscal
+# 2024 tax due (the amount). The date loaded is the day named for the taking, May 8, 2026: a parcel
+# paid before then was not taken. Debt kind: tax_lien.
+api: pdf
+url: https://www.bridgewaterma.gov/Documents/Government/Finance/Treasurer%20Collector/Tax%20Title%20Notices/FY24%20Advertising%20Public%20Notices.pdf
+header: 'NOTICE'
+pdf_engine: pdfminer
+pdf_blocks:
+  run_sep: ''
+  line_sep: ' '
+  start: '^\s*[A-Z].*,\s*Parcel:\s*[0-9]'
+  fields:
+    owner: '^\s*(\S.*?)\s*,\s*Parcel:'
+    parcel_number: 'Parcel:\s*([0-9]+-[0-9A-Z-]+)'
+    location: 'located\s+at\s+(\S.*?)\s+in\s+BRIDGEWATER'
+    deed_book: 'Book/Page\s+([0-9]+)/'
+    deed_page: 'Book/Page\s+[0-9]+/([0-9]+)'
+    amount: 'Due\s+\$([0-9][0-9,]*\.[0-9]{2})'
+  require: [owner, parcel_number, amount]
+listed_on: listed_on
+list_date: 2026-05-08
+date_field: listed_on
+positive_amount: true
+uid: [parcel_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Bridgewater notice of tax taking (G.L. c. 60 s. 53)
+amount: amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Town of Bridgewater Collector of Taxes, person_names: false}
+parcel: {kind: pin, field: parcel_number, rewrite: {pattern: '^([^-]+)-([^-]+)$', replace: '42-\1_\2_0'}}
+extra_pii: [location]
+terms:
+  url: https://www.bridgewaterma.gov/
+  summary: "Town of Bridgewater MA notice of tax taking, a free PDF, no login, CAPTCHA or fee. No terms of use found on the site (home page links read 2026-12-23: none on automated access, scraping, data mining, bulk copying or non-commercial use); robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

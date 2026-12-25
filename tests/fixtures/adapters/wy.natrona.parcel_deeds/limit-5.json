@@ -1,0 +1,41 @@
+{
+ "layer": "https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Land_Ownership_1/FeatureServer/6",
+ "rows": [
+  {
+   "DEED_TYPE": "Warranty Deed",
+   "GEOCODE": "33791010901200",
+   "INSTRUMENT_NUMBER": "1091233 & 236 ",
+   "OBJECTID": 327,
+   "RECORD_DATE": 1603152000000
+  },
+  {
+   "DEED_TYPE": "Warranty Deed",
+   "GEOCODE": "33791710001500",
+   "INSTRUMENT_NUMBER": "1091449",
+   "OBJECTID": 1299,
+   "RECORD_DATE": 1603411200000
+  },
+  {
+   "DEED_TYPE": "Warranty Deed",
+   "GEOCODE": "33790921701500",
+   "INSTRUMENT_NUMBER": "1033664",
+   "OBJECTID": 1410,
+   "RECORD_DATE": 1500249600000
+  },
+  {
+   "DEED_TYPE": "Other",
+   "GEOCODE": "33790420100600",
+   "INSTRUMENT_NUMBER": "1149351",
+   "OBJECTID": 1927,
+   "RECORD_DATE": 1703808000000
+  },
+  {
+   "DEED_TYPE": "Warranty Deed",
+   "GEOCODE": "33791031602100",
+   "INSTRUMENT_NUMBER": "1122851",
+   "OBJECTID": 2206,
+   "RECORD_DATE": 1650412800000
+  }
+ ],
+ "where": "(RECORD_DATE >= DATE '1901-01-01' AND INSTRUMENT_NUMBER IS NOT NULL)"
+}

@@ -1,0 +1,104 @@
+{
+ "rows": [
+  {
+   "address": "8020 TEST ST",
+   "caption": "TESTOWNER AF53BA",
+   "listing": "12/23/2026 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "WISCONSIN RAPIDS",
+   "prop_line1": "TESTOWNER 2BA73C",
+   "prop_zip": "54494",
+   "sale_date": "2026-12-23",
+   "status": "Cancelled"
+  },
+  {
+   "address": "7462 TEST ST",
+   "caption": "TESTOWNER 19BF66",
+   "listing": "1/6/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "NEKOOSA",
+   "prop_line1": "TESTOWNER 22793F",
+   "prop_zip": "54457",
+   "sale_date": "2027-01-06",
+   "status": "Open"
+  },
+  {
+   "address": "3734 TEST ST",
+   "caption": "TESTOWNER D62E41",
+   "listing": "1/13/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "PORT EDWARDS",
+   "prop_line1": "TESTOWNER 398A3C",
+   "prop_zip": "54469",
+   "sale_date": "2027-01-13",
+   "status": "Open"
+  },
+  {
+   "address": "3631 TEST ST",
+   "caption": "TESTOWNER B3E123",
+   "listing": "1/13/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "WISCONSIN RAPIDS",
+   "prop_line1": "TESTOWNER EE255C",
+   "prop_zip": "54494",
+   "sale_date": "2027-01-13",
+   "status": "Open"
+  },
+  {
+   "address": "6212 TEST ST",
+   "caption": "TESTOWNER 3FC85D",
+   "listing": "1/20/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "VESPER",
+   "prop_line1": "TESTOWNER 03A8CA",
+   "prop_zip": "54489",
+   "sale_date": "2027-01-20",
+   "status": "Open"
+  },
+  {
+   "address": "2570 TEST ST",
+   "caption": "TESTOWNER 17144F",
+   "listing": "1/20/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "MARSHFIELD",
+   "prop_line1": "TESTOWNER 175BF7",
+   "prop_zip": "54449",
+   "sale_date": "2027-01-20",
+   "status": "Open"
+  },
+  {
+   "address": "3003 TEST ST",
+   "caption": "TESTOWNER 518A73",
+   "listing": "1/20/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "WISCONSIN RAPIDS",
+   "prop_line1": "TESTOWNER A2C4E8",
+   "prop_zip": "54494",
+   "sale_date": "2027-01-20",
+   "status": "Open"
+  },
+  {
+   "address": "4931 TEST ST",
+   "caption": "TESTOWNER 497E2F",
+   "listing": "2/10/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "MARSHFIELD",
+   "prop_line1": "TESTOWNER 39CE3A",
+   "prop_zip": "54449",
+   "sale_date": "2027-02-10",
+   "status": "Open"
+  },
+  {
+   "address": "6071 TEST ST",
+   "caption": "TESTOWNER C8260E",
+   "listing": "2/17/2027 10:00 AM",
+   "notice": "Notice",
+   "prop_city": "NEKOOSA",
+   "prop_line1": "TESTOWNER 75C78E",
+   "prop_zip": "54457",
+   "sale_date": "2027-02-17",
+   "status": "Open"
+  }
+ ],
+ "url": "https://www.co.wood.wi.us/Departments/Sheriff/SheriffSales.aspx"
+}

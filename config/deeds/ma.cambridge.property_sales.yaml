@@ -1,0 +1,33 @@
+source_id: ma.cambridge.property_sales
+state: MA
+county_fips: "25017"   # Middlesex County (Cambridge)
+# City of Cambridge Assessing "Cambridge Property Database FY2016-FY2027" (data.cambridgema.gov
+# eey2-rv59, about 30,000 rows a fiscal year): each year's roll with every property's last sale
+# then: date, price, registry of deeds book and page. ma.statewide.last_sale keeps only the
+# latest one; the twelve rolls together keep earlier sales too: 16,408 sales of 12,457
+# properties dated 2016-12-11 or later on 2026-12-23. One DEED instrument per property and sale
+# date; the same sale repeats on later rolls and the latest roll's price is used (26 sales
+# print two prices, some of them a typing error put right later). A price of 0 is no price. The
+# roll names each year's owner, not the parties to a sale, so no party is loaded. One sale is
+# dated 2027 and is not read. The latest sale of a property is also in ma.statewide.last_sale.
+portal: https://data.cambridgema.gov
+dataset: eey2-rv59
+order_by: [":id"]
+select: [pid, map_lot, saledate, saleprice, book_page, yearofassessment]
+date_field: saledate
+partition: year
+first_year: 2016
+where: "saledate >= '2016-12-11'"
+uid: [pid, saledate]
+latest_by: yearofassessment
+doc_type: DEED
+doc_type_raw: Cambridge MA assessor property sale
+consideration: saleprice
+parties: []
+parcel: {kind: pin, field: map_lot, county_fips: "25017", rewrite: {pattern: '^', replace: '49-'}}   # = ma.statewide.parcels 49-<PROP_ID>
+terms:
+  url: https://data.cambridgema.gov/d/eey2-rv59
+  summary: "Cambridge Open Data (Socrata), Assessing Department; free, no login or CAPTCHA. The dataset states no license (views API read 2026-12-23) and no terms on automated access or bulk use were found. The host's robots.txt allows /resource/ (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

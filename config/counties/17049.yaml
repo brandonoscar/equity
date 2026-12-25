@@ -1,0 +1,30 @@
+source_id: il.effingham.parcels
+state: IL
+# Effingham County (IL) parcels as the City of Effingham publishes them (item snippet: 'Effingham
+# County Parcel Layer. Last Updated 8.28.2026'), 23,731 rows on 2026-12-23. Owners, tax-bill
+# address, site address, class, total assessed value and owner-occupied exemption. Its last-sale
+# columns are not read: il.ptax.transfers carries the county's recorded sales with names.
+layer_url: https://services5.arcgis.com/4aeqJB5xSs86LgEv/arcgis/rest/services/parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 2.0
+county: {constant: "049"}
+filter: "PARCELID IS NOT NULL AND PARCELID <> ''"
+fields:
+  parcel_id: PARCELID       # '01-02-003-004' form
+  owner1: Owner1Name
+  owner2: Owner2Name
+  mail_full: TaxBillAdd
+  situs_full: SiteAddres
+  situs_state: {const: IL}
+  land_use_desc: PropertyCl # '0040 - Residential Improved'
+  assessed_value: TotalAsses
+  tax_year: {as_retrieved: true}   # no roll-year field
+value_basis: "TotalAsses = total assessed value (Illinois: one third of market value; farmland by productivity). The layer has no tax-year field, so the value is recorded as observed on the retrieval date. The land and building columns split farm from non-farm and are not mapped. The exemption columns ('Y - $6000') are not mapped: the homestead reader does not take that form."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e050f66179194321b5cbaeb27e22b584
+  summary: "City of Effingham (IL) public ArcGIS Online item 'parcels' (credit 'JTH'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

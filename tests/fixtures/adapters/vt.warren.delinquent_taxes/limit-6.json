@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "as_of": "2025-12-31",
+   "taxpayer": "TESTOWNER 8CBFD2",
+   "unpaid": "200.00"
+  },
+  {
+   "as_of": "2025-12-31",
+   "taxpayer": "TESTOWNER 5B98B1",
+   "unpaid": "277.60"
+  },
+  {
+   "as_of": "2025-12-31",
+   "taxpayer": "TESTOWNER 18B32F LLC",
+   "unpaid": "9250.56"
+  },
+  {
+   "as_of": "2025-12-31",
+   "taxpayer": "TESTOWNER AE0AD7",
+   "unpaid": "3978.17"
+  },
+  {
+   "as_of": "2025-12-31",
+   "taxpayer": "TESTOWNER AC41A9",
+   "unpaid": "9120.19"
+  },
+  {
+   "as_of": "2025-12-31",
+   "taxpayer": "TESTOWNER EB7A94",
+   "unpaid": "574.67"
+  }
+ ],
+ "url": "https://www.warrenvt.org/wp-content/uploads/2026/02/WARREN-TOWN-REPORT-2025-FINAL.pdf"
+}

@@ -29,7 +29,7 @@ import re
 from abc import abstractmethod
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, ClassVar
 
@@ -83,6 +83,12 @@ CREDITOR_NAMES: dict[str, re.Pattern[str]] = {
         r"|N(?:ORTH)?\.? ?C(?:AROLINA)?\.? DEP(?:ARTMEN)?T OF REVENUE"
         r"|EMPLOYMENT SECURITY COMMISSION|DIVISION OF EMPLOYMENT SECURITY"
     ),
+    "new_mexico_state": re.compile(
+        r"\bSTATE OF NEW MEXICO\b|\bNEW MEXICO,? STATE OF\b|\bN\.?M\.? STATE\b"
+        r"|(?:NEW MEXICO|\bN\.?M\.?) (?:STATE )?(?:DEP(?:ARTMEN)?T|TAX)"
+        r"|\bTAX(?:ATION)? ?(?:&|AND) ?REV"
+        r"|WORKFORCE SOLUTIONS"
+    ),
     "tennessee_state": re.compile(
         r"\bSTATE OF TENNESSEE\b|\bTENNESSEE,? STATE OF\b|TENNESSEE DEP(?:ARTMEN)?T OF REVENUE"
         r"|TENNESSEE DEP(?:ARTMEN)?T OF LABOR"
@@ -96,7 +102,7 @@ TITLE_RULES = ("first", "first_typed")
 PRICED_TYPES = frozenset({"DEED"})
 SECURED_TYPES = frozenset({
     "MORTGAGE", "DEED_OF_TRUST", "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "MECHANICS_LIEN",
-    "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL",
+    "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL", "EXECUTION",
 })  # fmt: skip
 
 # Fields of a document: what every vendor's parser returns for one instrument.
@@ -144,6 +150,8 @@ class DayIndexConfig:
     title_rule: str = "first"
     # Books dropped whole whatever a document's type: the letters its number starts with.
     excluded_prefixes: frozenset[str] = frozenset()
+    # A path that opens a free guest session (tyler_research: the page's guest button).
+    guest_path: str | None = None
 
     def is_excluded(self, code: str) -> bool:
         return dropped(code, self) or any(p.search(code) for p in self.exclude_patterns)
@@ -219,6 +227,7 @@ def load_config(d: Mapping[str, Any]) -> DayIndexConfig:
         exclude_patterns=patterns,
         title_rule=title_rule,
         excluded_prefixes=frozenset(str(x).upper() for x in d.get("exclude_prefixes") or ()),
+        guest_path=str(d["guest_path"]) if d.get("guest_path") else None,
     )
 
 
@@ -276,6 +285,13 @@ def dropped(code: str | None, cfg: DayIndexConfig) -> bool:
     words say it is a vital, family, military, medical or criminal record."""
     c = str(code or "")
     return c in cfg.excluded or (c not in cfg.codes and ALWAYS_EXCLUDED.search(c) is not None)
+
+
+def with_last_day(fetched: Fetched, last: date) -> Fetched:
+    """A fetched day of a vendor that reads a span at a time, with the span's last day in the
+    body as `last`: a document dated inside the span is not a recorded_date_mismatch."""
+    body = {**json.loads(fetched.content), "last": last.isoformat()}
+    return replace(fetched, content=canonical_json(body))
 
 
 def side_roles(

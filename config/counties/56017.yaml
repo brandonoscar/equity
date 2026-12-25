@@ -1,0 +1,36 @@
+source_id: wy.hot_springs.parcels
+state: WY
+# Hot Springs County WY (Thermopolis) assessor parcels, the county GIS office's public view (last
+# edited 2026-06-30): owners, mailing address, situs and value; 3,897 rows on 2026-12-23, all with
+# an owner. It has the owner on some parcels wy.statewide.parcels leaves blank (673 of its 6,837
+# Hot Springs rows name no owner; 149 of 184 tested are here, all named). pidn is the same 14
+# digits as the state layer's parcelnb, so both give 56017-<number>; 374 rows (mobile homes and
+# other accounts) have the account number there instead. The deeds on the same layer are
+# wy.hot_springs.last_deed.
+layer_url: https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/Hot_Springs_County_Parcels_(View)/FeatureServer/1
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "017"}
+fields:
+  parcel_id: pidn           # 14 digits (= wy.statewide.parcels parcelnb)
+  owner1: name1
+  owner2: name2
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  situs_line1: st_address
+  situs_state: {const: WY}
+  land_value: totallandv
+  total_value: totalacctv
+  tax_year: {as_retrieved: true}
+value_basis: "totalacctv and totallandv = the account's total and land value; the layer states no tax year. On 104 sampled rows the total is 1.03 times (median) the 2025 actual value on wy.statewide.parcels, so it is the actual (market) value, not the assessed one."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=affea17a044b4637af47ba8ea66dea7d
+  summary: "Hot Springs County GIS public item 'Hot Springs County Parcels (View)' (owner HSC_GIS_ADMIN), free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services5.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

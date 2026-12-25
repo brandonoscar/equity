@@ -1,0 +1,231 @@
+{
+ "layer": "https://services.arcgis.com/lcU85Lh3UvDs5Naw/arcgis/rest/services/WCParcels5_18/FeatureServer/0",
+ "rows": [
+  {
+   "Deedbook": "2022",
+   "Deedpage": "07799",
+   "FID": 4,
+   "NUTC": 0,
+   "PARCELID": "45020040080",
+   "SLSAMT": 182500,
+   "SLSDATE": 1660262400000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "07879",
+   "FID": 6,
+   "NUTC": 38,
+   "PARCELID": "45020130010",
+   "SLSAMT": 0,
+   "SLSDATE": 1660521600000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "01061",
+   "FID": 12,
+   "NUTC": 17,
+   "PARCELID": "05324001054",
+   "SLSAMT": 152000,
+   "SLSDATE": 1643328000000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "09604",
+   "FID": 28,
+   "NUTC": 1,
+   "PARCELID": "19800008010",
+   "SLSAMT": 0,
+   "SLSDATE": 1665014400000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "09744",
+   "FID": 53,
+   "NUTC": 22,
+   "PARCELID": "05482000320",
+   "SLSAMT": 0,
+   "SLSDATE": 1658707200000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "07193",
+   "FID": 65,
+   "NUTC": 14,
+   "PARCELID": "05321000722",
+   "SLSAMT": 195000,
+   "SLSDATE": 1658275200000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "02384",
+   "FID": 68,
+   "NUTC": 0,
+   "PARCELID": "05322000777",
+   "SLSAMT": 190000,
+   "SLSDATE": 1646092800000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "03654",
+   "FID": 70,
+   "NUTC": 38,
+   "PARCELID": "05322000779",
+   "SLSAMT": 0,
+   "SLSDATE": 1649376000000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "11190",
+   "FID": 71,
+   "NUTC": 0,
+   "PARCELID": "05322000780",
+   "SLSAMT": 198500,
+   "SLSDATE": 1669334400000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "04154",
+   "FID": 81,
+   "NUTC": 0,
+   "PARCELID": "05322000862",
+   "SLSAMT": 189000,
+   "SLSDATE": 1651017600000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "02254",
+   "FID": 84,
+   "NUTC": 1,
+   "PARCELID": "05322000865",
+   "SLSAMT": 0,
+   "SLSDATE": 1643760000000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "01463",
+   "FID": 115,
+   "NUTC": 0,
+   "PARCELID": "21000350462",
+   "SLSAMT": 1200000,
+   "SLSDATE": 1643673600000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "09427",
+   "FID": 151,
+   "NUTC": 0,
+   "PARCELID": "63110000320",
+   "SLSAMT": 315000,
+   "SLSDATE": 1664496000000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "03539",
+   "FID": 188,
+   "NUTC": 0,
+   "PARCELID": "05324001030",
+   "SLSAMT": 178000,
+   "SLSDATE": 1649203200000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "06247",
+   "FID": 190,
+   "NUTC": 0,
+   "PARCELID": "05324001028",
+   "SLSAMT": 218000,
+   "SLSDATE": 1655942400000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "01348",
+   "FID": 219,
+   "NUTC": 1,
+   "PARCELID": "05000200828",
+   "SLSAMT": 0,
+   "SLSDATE": 1644364800000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "09218",
+   "FID": 227,
+   "NUTC": 1,
+   "PARCELID": "03000360260",
+   "SLSAMT": 0,
+   "SLSDATE": 1664323200000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "01463",
+   "FID": 251,
+   "NUTC": 0,
+   "PARCELID": "21000350448",
+   "SLSAMT": 1200000,
+   "SLSDATE": 1643673600000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "09425",
+   "FID": 266,
+   "NUTC": 0,
+   "PARCELID": "63345000070",
+   "SLSAMT": 262900,
+   "SLSDATE": 1664409600000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "07003",
+   "FID": 283,
+   "NUTC": 14,
+   "PARCELID": "05324001039",
+   "SLSAMT": 185000,
+   "SLSDATE": 1657756800000
+  },
+  {
+   "Deedbook": "2023",
+   "Deedpage": "00014",
+   "FID": 289,
+   "NUTC": 0,
+   "PARCELID": "63330000410",
+   "SLSAMT": 242900,
+   "SLSDATE": 1672099200000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "02024",
+   "FID": 291,
+   "NUTC": 0,
+   "PARCELID": "63330000330",
+   "SLSAMT": 210000,
+   "SLSDATE": 1645660800000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "07889",
+   "FID": 300,
+   "NUTC": 1,
+   "PARCELID": "17000050621",
+   "SLSAMT": 0,
+   "SLSDATE": 1660867200000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "00919",
+   "FID": 308,
+   "NUTC": 0,
+   "PARCELID": "21000200487",
+   "SLSAMT": 220000,
+   "SLSDATE": 1642032000000
+  },
+  {
+   "Deedbook": "2022",
+   "Deedpage": "00731",
+   "FID": 312,
+   "NUTC": 1,
+   "PARCELID": "21000150860",
+   "SLSAMT": 0,
+   "SLSDATE": 1641254400000
+  }
+ ],
+ "where": "(SLSDATE >= DATE '2016-12-11') AND SLSDATE >= DATE '2022-01-01' AND SLSDATE < DATE '2023-01-01'"
+}

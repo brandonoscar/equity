@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "account": "483",
+   "balance": "3313.28",
+   "list_as_of": "2026-05-01",
+   "tax_year": "2019",
+   "taxpayer": "TESTOWNER CCB8B0"
+  },
+  {
+   "account": "379",
+   "balance": "375.94",
+   "list_as_of": "2026-05-01",
+   "tax_year": "2020",
+   "taxpayer": "TESTOWNER 567A6C"
+  },
+  {
+   "account": "483",
+   "balance": "3188.62",
+   "list_as_of": "2026-05-01",
+   "tax_year": "2020",
+   "taxpayer": "TESTOWNER CCB8B0"
+  },
+  {
+   "account": "379",
+   "balance": "352.40",
+   "list_as_of": "2026-05-01",
+   "tax_year": "2021",
+   "taxpayer": "TESTOWNER 567A6C"
+  },
+  {
+   "account": "483",
+   "balance": "2943.68",
+   "list_as_of": "2026-05-01",
+   "tax_year": "2021",
+   "taxpayer": "TESTOWNER CCB8B0"
+  },
+  {
+   "account": "422",
+   "balance": "150.55",
+   "list_as_of": "2026-05-01",
+   "tax_year": "2021",
+   "taxpayer": "TESTOWNER A05118"
+  }
+ ],
+ "url": "https://www.pownalmaine.org/uploads/dm/11365/2026_Annual_Report.pdf"
+}

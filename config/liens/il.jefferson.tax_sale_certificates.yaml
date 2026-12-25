@@ -1,0 +1,57 @@
+source_id: il.jefferson.tax_sale_certificates
+state: IL
+county_fips: "17081"   # Jefferson County (Mount Vernon)
+# Jefferson County IL Treasurer, the 'Final Sale List' of each annual tax sale from January 2020
+# to December 2025 (taxes of 2018 to 2024): one line per certificate with its number, the
+# parcel, the owner, the amount the taxes sold for and the buyer (the report of
+# il.madison.tax_sale_certificates). The sale of January 2023 has no final list on the page, so
+# its 'Results by Buyer' is read, whose lines name no buyer. 5,351 certificates,
+# $5,649,109.31 (2026-12-23); each file's count and sum are the totals it prints.
+# The certificate is the buyer's lien on the parcel for the unpaid taxes (35
+# ILCS 200/21-75, 21-250): the owner is the debtor and the buyer (the county trustee where
+# nobody bid) the creditor. The lists are as sold: one may since have been redeemed. A parcel
+# number with letters in it is a mobile home's or another account that is no parcel, so it
+# links by name only. The date is the sale's, printed on every page, and is the file's name
+# below. Debt kind: tax_lien. A new file each year at a new address.
+api: pdf
+min_interval_s: 2.0
+url: https://jeffersoncounty.illinois.gov/services/treasurercollector/annual_tax_auctions.php
+files:
+  "2025-12-09": https://jeffersoncounty.illinois.gov/2024%20Final%20Sale%20List.pdf
+  "2025-01-15": https://jeffersoncounty.illinois.gov/2023%20Final%20Sale%20List.pdf
+  "2024-01-17": https://jeffersoncounty.illinois.gov/2022%20Final%20Sale%20List.pdf
+  "2023-01-05": https://jeffersoncounty.illinois.gov/2021%20Tax%20Sale%20Results%20by%20Buyer.pdf
+  "2022-01-06": https://jeffersoncounty.illinois.gov/2020%20Final%20Sale%20List.pdf
+  "2021-01-26": https://jeffersoncounty.illinois.gov/2019%20Final%20Sale%20List.pdf
+  "2020-01-08": https://jeffersoncounty.illinois.gov/2018%20Final%20Sale%20List.pdf
+header: Certificate
+pdf_blocks:
+  start: '^[0-9]{6,9}'
+  run_sep: " "
+  line_sep: " // "
+  regions: {buyer: [433, 543]}
+  fields:
+    certificate: '^([0-9]{6,9}) '
+    parcel_number: '^[0-9]{6,9} +([0-9]{2}-[0-9A-Z]{2}-[0-9]{3}-[0-9]{1,3}) '
+    owner: '^[0-9]{6,9} +[0-9]{2}-[0-9A-Z]{2}-[0-9]{3}-[0-9]{1,3} +(\S(?:(?! // ).)*?) +[0-9,]+\.[0-9]{2} '
+    sale_amount: ' ([0-9,]+\.[0-9]{2}) '
+    buyer: {region: buyer, pattern: '^\s*([A-Za-z](?:(?! // ).)*?)\s*(?: // |$)'}
+  require: [certificate, parcel_number, owner, sale_amount]
+date_field: file
+uid: [file, certificate]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Jefferson County tax sale certificate, annual tax sale
+amount: sale_amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, name: buyer}
+parcel: {kind: pin, field: parcel_number, county_fips: "17081", match: '[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}'}
+tax_sale_events:
+  - {stage: certificate_sale, date: file, amount: sale_amount, certificate: certificate}
+extra_pii: [owner, buyer]
+terms:
+  url: https://jeffersoncounty.illinois.gov/services/treasurercollector/annual_tax_auctions.php
+  summary: "Jefferson County IL Treasurer's tax sale results, free PDFs on the county's site, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the files. jeffersoncounty.illinois.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

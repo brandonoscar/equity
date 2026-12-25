@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "certificate_type": "Regular",
+   "district": "010000 - BOONE TWP/WAUKEE SCH/WAUKEE CITY FD NO 1",
+   "item_number": "2",
+   "parcel_number": "1608400005",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER EA1714",
+   "publication_amount": "7225",
+   "sale_amount": "7245",
+   "situs_address": "1152 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "010002 - BOONE TWP/WAUKEE SCH/FOX CREEK BENEFITED",
+   "item_number": "5",
+   "parcel_number": "1615154010",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER E50FCC",
+   "publication_amount": "2725",
+   "sale_amount": "2745",
+   "situs_address": "318 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "010003 - BOONE TWP/VAN METER SCH/WAUKEE CITY FD NO",
+   "item_number": "6",
+   "parcel_number": "1629302003",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 82115C",
+   "publication_amount": "420",
+   "sale_amount": "440",
+   "situs_address": "8492 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "010003 - BOONE TWP/VAN METER SCH/WAUKEE CITY FD NO",
+   "item_number": "7",
+   "parcel_number": "1629303008",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 805431",
+   "publication_amount": "1792",
+   "sale_amount": "1812",
+   "situs_address": "595 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "010003 - BOONE TWP/VAN METER SCH/WAUKEE CITY FD NO",
+   "item_number": "8",
+   "parcel_number": "1629303010",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 287985",
+   "publication_amount": "156",
+   "sale_amount": "176",
+   "situs_address": "595 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040005 - VAN METER TWP/VAN METER SCH/VAN METER CIT",
+   "item_number": "10",
+   "parcel_number": "1510251002",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 2E5B1F",
+   "publication_amount": "2909",
+   "sale_amount": "2929",
+   "situs_address": "1772 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040005 - VAN METER TWP/VAN METER SCH/VAN METER CIT",
+   "item_number": "13",
+   "parcel_number": "1515303003",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 2E7843",
+   "publication_amount": "5815",
+   "sale_amount": "5835",
+   "situs_address": "2372 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040005 - VAN METER TWP/VAN METER SCH/VAN METER CIT",
+   "item_number": "14",
+   "parcel_number": "1517400011",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER EE84FC LLC",
+   "publication_amount": "1254",
+   "sale_amount": "1274",
+   "situs_address": "2412 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040005 - VAN METER TWP/VAN METER SCH/VAN METER CIT",
+   "item_number": "15",
+   "parcel_number": "1525100006",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 1B18BA",
+   "publication_amount": "303",
+   "sale_amount": "323",
+   "situs_address": ""
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040005 - VAN METER TWP/VAN METER SCH/VAN METER CIT",
+   "item_number": "18",
+   "parcel_number": "1535226003",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER D2029A",
+   "publication_amount": "7394",
+   "sale_amount": "7414",
+   "situs_address": "6401 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040007 - VAN METER TWP/ADM SCH/DE SOTO CITY FD NO",
+   "item_number": "19",
+   "parcel_number": "1507100008",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER F459E9",
+   "publication_amount": "4066",
+   "sale_amount": "4086",
+   "situs_address": "6632 TEST ST"
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040007 - VAN METER TWP/ADM SCH/DE SOTO CITY FD NO",
+   "item_number": "20",
+   "parcel_number": "1507300004",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER F459E9",
+   "publication_amount": "1295",
+   "sale_amount": "1315",
+   "situs_address": ""
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040007 - VAN METER TWP/ADM SCH/DE SOTO CITY FD NO",
+   "item_number": "21",
+   "parcel_number": "1507400001",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER F459E9",
+   "publication_amount": "1220",
+   "sale_amount": "1240",
+   "situs_address": ""
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040007 - VAN METER TWP/ADM SCH/DE SOTO CITY FD NO",
+   "item_number": "24",
+   "parcel_number": "1531400016",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 51F411 LLC",
+   "publication_amount": "73",
+   "sale_amount": "93",
+   "situs_address": ""
+  },
+  {
+   "certificate_type": "Regular",
+   "district": "040007 - VAN METER TWP/ADM SCH/DE SOTO CITY FD NO",
+   "item_number": "25",
+   "parcel_number": "1531400017",
+   "parcel_type": "RE",
+   "primary_owner": "TESTOWNER 51F411 LLC",
+   "publication_amount": "285",
+   "sale_amount": "305",
+   "situs_address": ""
+  }
+ ],
+ "url": "https://www.dallascountyiowa.gov/DocumentCenter/View/6951/2026-Delinquent-Tax-List-XLS"
+}

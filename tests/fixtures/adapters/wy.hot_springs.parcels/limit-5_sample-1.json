@@ -1,0 +1,108 @@
+{
+ "attributes": [
+  {
+   "FID": 234064,
+   "address1": "286 TEST ST",
+   "address2": " ",
+   "city": "THERMOPOLIS",
+   "name1": "TESTOWNER 40ACC1 INC",
+   "name2": " ",
+   "pidn": "M0000106",
+   "st_address": "7789 TEST ST",
+   "state": "WY",
+   "totalacctv": 4222,
+   "totallandv": 0,
+   "zip": "82443"
+  },
+  {
+   "FID": 234065,
+   "address1": "2039 TEST ST",
+   "address2": " ",
+   "city": "THERMOPOLIS",
+   "name1": "TESTOWNER 00A6C4",
+   "name2": " ",
+   "pidn": "42950210500700",
+   "st_address": "7894 TEST ST",
+   "state": "WY",
+   "totalacctv": 237408,
+   "totallandv": 18131.99,
+   "zip": "82443"
+  },
+  {
+   "FID": 234066,
+   "address1": "2010 TEST ST",
+   "address2": " ",
+   "city": "THERMOPOLIS",
+   "name1": "TESTOWNER 70643C",
+   "name2": " ",
+   "pidn": "42950234600100",
+   "st_address": "3015 TEST ST",
+   "state": "WY",
+   "totalacctv": 471635,
+   "totallandv": 58496.73,
+   "zip": "82443"
+  },
+  {
+   "FID": 234067,
+   "address1": "6400 TEST ST",
+   "address2": " ",
+   "city": "LANDER",
+   "name1": "TESTOWNER 93ED21 LLC",
+   "name2": " ",
+   "pidn": "42950210500800",
+   "st_address": "2242 TEST ST",
+   "state": "WY",
+   "totalacctv": 271494,
+   "totallandv": 22393.92,
+   "zip": "82520-3521"
+  },
+  {
+   "FID": 234068,
+   "address1": "8224 TEST ST",
+   "address2": " ",
+   "city": "THERMOPOLIS",
+   "name1": "TESTOWNER 1192D4",
+   "name2": " ",
+   "pidn": "42950234600200",
+   "st_address": " ",
+   "state": "WY",
+   "totalacctv": 0,
+   "totallandv": 5738,
+   "zip": "82443"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/Hot_Springs_County_Parcels_(View)/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -108.1717406,
+    43.6251682
+   ]
+  },
+  {
+   "centroid": [
+    -108.2213917,
+    43.6438995
+   ]
+  },
+  {
+   "centroid": [
+    -108.2311792,
+    43.6351138
+   ]
+  },
+  {
+   "centroid": [
+    -108.2214712,
+    43.643736
+   ]
+  },
+  {
+   "centroid": [
+    -108.231654,
+    43.6350877
+   ]
+  }
+ ],
+ "where": "1=1"
+}

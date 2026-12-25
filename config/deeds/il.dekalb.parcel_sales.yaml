@@ -1,0 +1,28 @@
+source_id: il.dekalb.parcel_sales
+state: IL
+county_fips: "17037"
+# DeKalb County IL GIS 'Recent_Parcels_Sales' (county org, layer 4 GIS_Parcels_Sales: 'Polygon of
+# parcels with a sale within the last 4 years'; 3,611 rows, sales 2023-01-02 to 2026-09-30, last
+# edited 2026-10-20): the parcel, the sale date and the price as a map label (' $250,000'). No
+# seller, buyer or document number. One DEED instrument per parcel and sale date.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services7.arcgis.com/hEXJrPwm89CLXBYe/arcgis/rest/services/Recent_Parcels_Sales/FeatureServer/4
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_number, date_of_sale, label_sale]
+date_field: date_of_sale
+partition: year
+first_year: 2016
+where: "date_of_sale >= DATE '2016-12-11'"
+uid: [parcel_number, date_of_sale]
+doc_type: DEED
+doc_type_raw: DeKalb County IL GIS recent parcel sale
+consideration: label_sale
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: parcel_number, county_fips: "17037"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=943347b1302e40bfae7d3ac01719196e
+  summary: "DeKalb County IL GIS (owner DeKalbGIS) public ArcGIS Online item 'Recent_Parcels_Sales', hosted feature service, no login, token or fee; the service states no licence, reuse or automation clause (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

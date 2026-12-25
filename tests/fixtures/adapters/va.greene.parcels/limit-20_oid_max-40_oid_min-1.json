@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "3-A-1",
+   "READR1": null,
+   "READR3": null,
+   "REDBK": "0000",
+   "REDPG": 0,
+   "REIMP": 0,
+   "RELAND": 635800,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 74786E",
+   "REZIP1": 0,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "20-A-17A",
+   "READR1": "TESTOWNER 20881B",
+   "READR3": "STANARDSVILLE  VA",
+   "REDBK": "1381",
+   "REDPG": 150,
+   "REIMP": 0,
+   "RELAND": 401400,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER B492CA",
+   "REZIP1": 22973,
+   "REZONE": "A-1"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "5-A-2",
+   "READR1": null,
+   "READR3": null,
+   "REDBK": "0018",
+   "REDPG": 314,
+   "REIMP": 0,
+   "RELAND": 1272600,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 74786E",
+   "REZIP1": 0,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "18-A-55A",
+   "READR1": "TESTOWNER 4E426C",
+   "READR3": "CHESPAPEAKE VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 157400,
+   "RELAND": 46400,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 947C7C",
+   "REZIP1": 23320,
+   "REZONE": "A-1"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "5-A-1",
+   "READR1": null,
+   "READR3": null,
+   "REDBK": "0127",
+   "REDPG": 322,
+   "REIMP": 0,
+   "RELAND": 35700,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 4FCC0B",
+   "REZIP1": 0,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "17-A-22",
+   "READR1": "TESTOWNER 8530CC",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 204600,
+   "RELAND": 66100,
+   "RENAM2": "TESTOWNER D158A8",
+   "RENAME": "TESTOWNER 53EDA9",
+   "REZIP1": 22973,
+   "REZONE": "R-1"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "17-2-1",
+   "READR1": "TESTOWNER A7618D",
+   "READR3": "STANARDSVILLE  VA",
+   "REDBK": "0337",
+   "REDPG": 255,
+   "REIMP": 218400,
+   "RELAND": 36200,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 01C59B",
+   "REZIP1": 22973,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "17-A-15",
+   "READR1": "TESTOWNER 5DE2B4",
+   "READR3": "STANARDSVILLE  VA",
+   "REDBK": "0000",
+   "REDPG": 0,
+   "REIMP": 129500,
+   "RELAND": 31100,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 45A97B",
+   "REZIP1": 22973,
+   "REZONE": "R-1"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "27-A-4B",
+   "READR1": "TESTOWNER 562FD1",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 0,
+   "RELAND": 99200,
+   "RENAM2": "TESTOWNER 4DEB11",
+   "RENAME": "TESTOWNER 8E4CEC",
+   "REZIP1": 22973,
+   "REZONE": "A-1"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "18-A-56H",
+   "READR1": "TESTOWNER FFC9F8",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 277700,
+   "RELAND": 49100,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 684673",
+   "REZIP1": 22973,
+   "REZONE": "A-1"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "18-A-6",
+   "READR1": "TESTOWNER 18F9CB",
+   "READR3": "MIDLAND MI",
+   "REDBK": "0495",
+   "REDPG": 61,
+   "REIMP": 0,
+   "RELAND": 30200,
+   "RENAM2": "TESTOWNER A52220",
+   "RENAME": "TESTOWNER ED7386",
+   "REZIP1": 48642,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "18-11-2",
+   "READR1": "TESTOWNER AF2B6C",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 57300,
+   "RELAND": 43600,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 4F07F7 LLC",
+   "REZIP1": 22973,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "17-2-2",
+   "READR1": "TESTOWNER 6E7059",
+   "READR3": "STANARDSVILLE  VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 204400,
+   "RELAND": 36200,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER F7EC5F",
+   "REZIP1": 22973,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "18-A-5",
+   "READR1": "TESTOWNER 28C5EC",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 212300,
+   "RELAND": 96900,
+   "RENAM2": "TESTOWNER D24B9B",
+   "RENAME": "TESTOWNER ECEAE4",
+   "REZIP1": 22973,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "19-A-24",
+   "READR1": "TESTOWNER 652553",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": "1504",
+   "REDPG": 17,
+   "REIMP": 116600,
+   "RELAND": 77200,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 354A4E",
+   "REZIP1": 22973,
+   "REZONE": "A-1"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "18-A-7",
+   "READR1": "TESTOWNER 28C5EC",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 106300,
+   "RELAND": 5000,
+   "RENAM2": "TESTOWNER 01867D",
+   "RENAME": "TESTOWNER ECEAE4",
+   "REZIP1": 22973,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "18-A-55E",
+   "READR1": "TESTOWNER 0994EE",
+   "READR3": "STANARDSVILLE, VA",
+   "REDBK": "1293",
+   "REDPG": 284,
+   "REIMP": 165600,
+   "RELAND": 50800,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER E63A3A",
+   "REZIP1": 22973,
+   "REZONE": "A-1"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "18-7-D",
+   "READR1": "TESTOWNER C91530",
+   "READR3": "MANASSAS VA",
+   "REDBK": null,
+   "REDPG": 0,
+   "REIMP": 219400,
+   "RELAND": 24700,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER C9AF9D",
+   "REZIP1": 20112,
+   "REZONE": "C-1"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "17-A-13",
+   "READR1": "TESTOWNER DB2EBC",
+   "READR3": "STANARDSVILLE  VA",
+   "REDBK": "0000",
+   "REDPG": 0,
+   "REIMP": 193400,
+   "RELAND": 32800,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 3163A6",
+   "REZIP1": 22973,
+   "REZONE": "R-1"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "18-A-9",
+   "READR1": "TESTOWNER AB4F25",
+   "READR3": "STERLING  VA",
+   "REDBK": "0000",
+   "REDPG": 0,
+   "REIMP": 0,
+   "RELAND": 20000,
+   "RENAM2": null,
+   "RENAME": "TESTOWNER 0AE8BF",
+   "REZIP1": 20164,
+   "REZONE": "C-1"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/OWz71YRmWgyfluIY/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -78.4394366,
+    38.4524801
+   ]
+  },
+  {
+   "centroid": [
+    -78.4174889,
+    38.3360628
+   ]
+  },
+  {
+   "centroid": [
+    -78.4490042,
+    38.4291384
+   ]
+  },
+  {
+   "centroid": [
+    -78.4706381,
+    38.3384793
+   ]
+  },
+  {
+   "centroid": [
+    -78.462132,
+    38.4287302
+   ]
+  },
+  {
+   "centroid": [
+    -78.5121714,
+    38.3377527
+   ]
+  },
+  {
+   "centroid": [
+    -78.5038219,
+    38.3380774
+   ]
+  },
+  {
+   "centroid": [
+    -78.5085197,
+    38.3383639
+   ]
+  },
+  {
+   "centroid": [
+    -78.4610975,
+    38.3008188
+   ]
+  },
+  {
+   "centroid": [
+    -78.4716466,
+    38.3375266
+   ]
+  },
+  {
+   "centroid": [
+    -78.4919099,
+    38.338645
+   ]
+  },
+  {
+   "centroid": [
+    -78.488674,
+    38.338219
+   ]
+  },
+  {
+   "centroid": [
+    -78.5028104,
+    38.3373236
+   ]
+  },
+  {
+   "centroid": [
+    -78.4932296,
+    38.3372364
+   ]
+  },
+  {
+   "centroid": [
+    -78.4614065,
+    38.3374805
+   ]
+  },
+  {
+   "centroid": [
+    -78.4917838,
+    38.3380604
+   ]
+  },
+  {
+   "centroid": [
+    -78.4698815,
+    38.3379422
+   ]
+  },
+  {
+   "centroid": [
+    -78.4913695,
+    38.3378817
+   ]
+  },
+  {
+   "centroid": [
+    -78.5068123,
+    38.3368191
+   ]
+  },
+  {
+   "centroid": [
+    -78.4900115,
+    38.3376971
+   ]
+  }
+ ],
+ "where": "OBJECTID>=1 AND OBJECTID<40"
+}

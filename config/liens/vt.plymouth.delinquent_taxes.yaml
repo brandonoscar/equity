@@ -1,0 +1,45 @@
+source_id: vt.plymouth.delinquent_taxes
+state: VT
+county_fips: "50027"   # Windsor County (Plymouth)
+# Town of Plymouth 2025 town report, 'Delinquent Tax Report as of June 30, 2025': parcel number,
+# name, years and total. The 24 lines add up to the printed $107,140.73; the 12 marked PD (paid in
+# full after June 30, 2025) are not loaded, which leaves 12 lines and $46,121.03. PP lines (a
+# partial payment since) keep the June 30 amount. The list is a snapshot of its date: a debt on it
+# may have been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.plymouthvt.org/wp-content/uploads/2026/03/BOSS-OFFICE-WORKS-FINAL-TOWN-REPORT.pdf
+header: Delinquent
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: Delinquent T ?ax Report as of
+  run_sep: ' '
+  start: ^\s*[0-9]{6}
+  drop: (?i)t ?otal|PD\s*$|PD =|PP =
+  fields:
+    parcel_no: ^\s*([0-9]{6})\s
+    taxpayer: ^\s*[0-9]{6}\s+(\S.*?)\s+(?:20[0-9]{2}(?:-20[0-9]{2})?|204)\s+\$
+    unpaid: \$\s*([0-9][0-9,]*\.[0-9]{2})
+  doc_fields:
+    as_of: ax Report as of\s*(\w+ [0-9]{1,2}, [0-9]{4})
+text_dates:
+- as_of
+date_field: as_of
+uid:
+- parcel_no
+- unpaid
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Plymouth delinquent property tax
+amount: unpaid
+parties:
+- role: debtor
+  name: taxpayer
+- role: creditor
+  const: Town of Plymouth
+  person_names: false
+terms:
+  url: https://www.plymouthvt.org/wp-content/uploads/2026/03/BOSS-OFFICE-WORKS-FINAL-TOWN-REPORT.pdf
+  summary: Town of Plymouth VT annual report, free PDF on the town's site, no login or CAPTCHA; robots.txt
+    allows the path; no terms of use found on the town site.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

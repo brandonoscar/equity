@@ -1,0 +1,51 @@
+{
+ "layer": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID_1": 1,
+   "PIN": "56842716400125",
+   "accountno": "R0011619",
+   "bookpage": "465___ WD 314___",
+   "deed_date": 1121299200000,
+   "pidn": "56842716400125",
+   "recpt_no": "513808"
+  },
+  {
+   "OBJECTID_1": 2,
+   "PIN": "56842332200625",
+   "accountno": "R0010704",
+   "bookpage": " ",
+   "deed_date": 1643241600000,
+   "pidn": "56842332200625",
+   "recpt_no": "2022-776095"
+  },
+  {
+   "OBJECTID_1": 3,
+   "PIN": "57863213700411",
+   "accountno": "R0016570",
+   "bookpage": " ",
+   "deed_date": 1792972800000,
+   "pidn": "57863213700411",
+   "recpt_no": "2026-811365"
+  },
+  {
+   "OBJECTID_1": 4,
+   "PIN": "56842718100125",
+   "accountno": "R0011698",
+   "bookpage": "582 WD 489",
+   "deed_date": 1566259200000,
+   "pidn": "56842718100125",
+   "recpt_no": "752004"
+  },
+  {
+   "OBJECTID_1": 5,
+   "PIN": "56842232202625",
+   "accountno": "R0009772",
+   "bookpage": " ",
+   "deed_date": 1663113600000,
+   "pidn": "56842232202625",
+   "recpt_no": "2022-782227"
+  }
+ ],
+ "where": "(deed_date >= DATE '1880-01-01')"
+}

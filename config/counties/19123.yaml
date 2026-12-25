@@ -1,0 +1,32 @@
+source_id: ia.mahaska.parcels
+state: IA
+# Mahaska County (IA) parcels, item 'Parcels', 22,455 rows on 2026-12-23. A dated copy: last
+# edited 2024-04-02. Deed holder and address, site address, class. The publishing ArcGIS org
+# does not name itself.
+layer_url: https://services7.arcgis.com/zJyxPPclxiaGtLK4/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "123"}
+filter: "DEEDHOLD IS NOT NULL AND DEEDHOLD <> ''"
+fields:
+  parcel_id: PARCELID       # 10 digits
+  owner1: DEEDHOLD
+  owner2: Deedhold2
+  mail_line1: Deedaddr
+  mail_line2: deedaddr1
+  mail_city: deedcity
+  mail_state: deedstate
+  mail_zip: deedzip         # '52577-' on many rows
+  situs_line1: LOCATION
+  situs_city: CITY
+  situs_state: {const: IA}
+  land_use_code: CLASS
+value_basis: "Value names no assessment year and the copy is from 2024, so it is not mapped. CONTRHOLD (contract buyer) and the book and page columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=31b57e809f4d4d5fbdbf1f3a8cd75324
+  summary: "Mahaska County (IA) parcel item on ArcGIS Online (the org is unnamed), public hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

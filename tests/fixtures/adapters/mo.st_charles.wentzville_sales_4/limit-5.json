@@ -1,0 +1,51 @@
+{
+ "layer": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/Wentzville_Parcels/FeatureServer/1",
+ "rows": [
+  {
+   "BookPage4": "00552-000994",
+   "OBJECTID": 2,
+   "Parcel_ID": "2-0026-S001-00-0004.0000000",
+   "PrevOwner4": "",
+   "SaleCode4": "",
+   "SaleDate4": 315532800000,
+   "SalePrice4": 0
+  },
+  {
+   "BookPage4": "00288-000479",
+   "OBJECTID": 3,
+   "Parcel_ID": "2-0025-S005-00-0009.0000000",
+   "PrevOwner4": null,
+   "SaleCode4": "0",
+   "SaleDate4": 315532800000,
+   "SalePrice4": 0
+  },
+  {
+   "BookPage4": "05573-000691",
+   "OBJECTID": 5,
+   "Parcel_ID": "2-0048-S022-00-0003.0110000",
+   "PrevOwner4": "TESTOWNER 66F287",
+   "SaleCode4": "C",
+   "SaleDate4": 1302134400000,
+   "SalePrice4": 211500
+  },
+  {
+   "BookPage4": "00348-000317",
+   "OBJECTID": 11,
+   "Parcel_ID": "2-0044-S015-00-0027.0000000",
+   "PrevOwner4": null,
+   "SaleCode4": "0",
+   "SaleDate4": 315532800000,
+   "SalePrice4": 0
+  },
+  {
+   "BookPage4": "04134-000089",
+   "OBJECTID": 14,
+   "Parcel_ID": "2-0044-S016-00-0032.0000000",
+   "PrevOwner4": "TESTOWNER 5D2523",
+   "SaleCode4": "N",
+   "SaleDate4": 1111708800000,
+   "SalePrice4": 0
+  }
+ ],
+ "where": "(Parcel_ID IS NOT NULL AND SaleDate4 >= DATE '1901-01-01' AND SaleDate4 <= CURRENT_TIMESTAMP)"
+}

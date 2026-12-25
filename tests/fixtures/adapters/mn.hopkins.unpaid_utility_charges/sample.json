@@ -1,0 +1,733 @@
+{
+ "rows": [
+  {
+   "certified": "690.63",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722210024",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2728 TEST ST"
+  },
+  {
+   "certified": "2,001.85",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722220011",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "9093 TEST ST"
+  },
+  {
+   "certified": "892.42",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722230023",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2674 TEST ST"
+  },
+  {
+   "certified": "1,120.31",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722240007",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "4524 TEST ST"
+  },
+  {
+   "certified": "232.29",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722240025",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "163 TEST ST"
+  },
+  {
+   "certified": "1,789.63",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722330014",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3798 TEST ST"
+  },
+  {
+   "certified": "271.49",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722420041",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8779 TEST ST"
+  },
+  {
+   "certified": "1,512.48",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721110002",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6074 TEST ST"
+  },
+  {
+   "certified": "832.02",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721110017",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "4639 TEST ST"
+  },
+  {
+   "certified": "746.44",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721230039",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "7654 TEST ST"
+  },
+  {
+   "certified": "823.26",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240022",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6955 TEST ST"
+  },
+  {
+   "certified": "2,470.86",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240022",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1997 TEST ST"
+  },
+  {
+   "certified": "2,271.65",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240094",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "7789 TEST ST"
+  },
+  {
+   "certified": "802.24",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240207",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "739 TEST ST"
+  },
+  {
+   "certified": "209.91",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240261",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8954 TEST ST"
+  },
+  {
+   "certified": "1,414.09",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721340021",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1366 TEST ST"
+  },
+  {
+   "certified": "882.29",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721340026",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3343 TEST ST"
+  },
+  {
+   "certified": "952.77",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721340033",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6662 TEST ST"
+  },
+  {
+   "certified": "1,356.96",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721340057",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1244 TEST ST"
+  },
+  {
+   "certified": "739.20",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721340137",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8322 TEST ST"
+  },
+  {
+   "certified": "525.07",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721410030",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3034 TEST ST"
+  },
+  {
+   "certified": "406.88",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721440038",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6441 TEST ST"
+  },
+  {
+   "certified": "983.61",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2011721320026",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8309 TEST ST"
+  },
+  {
+   "certified": "196.60",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2011721320056",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "7124 TEST ST"
+  },
+  {
+   "certified": "824.84",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2011721330053",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "194 TEST ST"
+  },
+  {
+   "certified": "1,617.57",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722140014",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3298 TEST ST"
+  },
+  {
+   "certified": "1,102.19",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722140025",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3512 TEST ST"
+  },
+  {
+   "certified": "891.36",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722140030",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3390 TEST ST"
+  },
+  {
+   "certified": "884.09",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722140034",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8149 TEST ST"
+  },
+  {
+   "certified": "775.42",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722140100",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "7513 TEST ST"
+  },
+  {
+   "certified": "1,139.40",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722140111",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1618 TEST ST"
+  },
+  {
+   "certified": "269.28",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722410056",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3209 TEST ST"
+  },
+  {
+   "certified": "1,029.56",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722410089",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "150 TEST ST"
+  },
+  {
+   "certified": "1,043.60",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722410150",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8906 TEST ST"
+  },
+  {
+   "certified": "832.50",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722410151",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1245 TEST ST"
+  },
+  {
+   "certified": "713.32",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722440007",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2382 TEST ST"
+  },
+  {
+   "certified": "1,093.05",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722440024",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "5444 TEST ST"
+  },
+  {
+   "certified": "799.56",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722440043",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3424 TEST ST"
+  },
+  {
+   "certified": "1,067.05",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722440059",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8541 TEST ST"
+  },
+  {
+   "certified": "271.84",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722440121",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "7108 TEST ST"
+  },
+  {
+   "certified": "1,203.91",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722110042",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2566 TEST ST"
+  },
+  {
+   "certified": "1,232.75",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722130036",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "5478 TEST ST"
+  },
+  {
+   "certified": "1,411.41",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722130057",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8099 TEST ST"
+  },
+  {
+   "certified": "355.27",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722130076",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "5190 TEST ST"
+  },
+  {
+   "certified": "203.25",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722130086",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6730 TEST ST"
+  },
+  {
+   "certified": "361.41",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722140093",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "5996 TEST ST"
+  },
+  {
+   "certified": "2,175.04",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722220028",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3361 TEST ST"
+  },
+  {
+   "certified": "351.51",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722230019",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2859 TEST ST"
+  },
+  {
+   "certified": "1,534.04",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722230029",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "589 TEST ST"
+  },
+  {
+   "certified": "722.20",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722230071",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2714 TEST ST"
+  },
+  {
+   "certified": "820.38",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722230073",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "663 TEST ST"
+  },
+  {
+   "certified": "1,388.99",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722230077",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "4432 TEST ST"
+  },
+  {
+   "certified": "2,243.24",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722230152",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2618 TEST ST"
+  },
+  {
+   "certified": "733.72",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722240013",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3620 TEST ST"
+  },
+  {
+   "certified": "803.42",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722240066",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3391 TEST ST"
+  },
+  {
+   "certified": "2,297.06",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722240117",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6432 TEST ST"
+  },
+  {
+   "certified": "429.96",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722310059",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "5638 TEST ST"
+  },
+  {
+   "certified": "418.62",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722320051",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6375 TEST ST"
+  },
+  {
+   "certified": "1,199.03",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722410052",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6972 TEST ST"
+  },
+  {
+   "certified": "614.49",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722410059",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1281 TEST ST"
+  },
+  {
+   "certified": "1,375.62",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722420062",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3779 TEST ST"
+  },
+  {
+   "certified": "1,351.63",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722420090",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8308 TEST ST"
+  },
+  {
+   "certified": "206.49",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722420101",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6089 TEST ST"
+  },
+  {
+   "certified": "487.69",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722420142",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1361 TEST ST"
+  },
+  {
+   "certified": "883.66",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722430044",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3305 TEST ST"
+  },
+  {
+   "certified": "1,294.61",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130005",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1435 TEST ST"
+  },
+  {
+   "certified": "770.60",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130019",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2371 TEST ST"
+  },
+  {
+   "certified": "373.91",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130022",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2698 TEST ST"
+  },
+  {
+   "certified": "379.89",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130031",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "942 TEST ST"
+  },
+  {
+   "certified": "225.21",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130038",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1070 TEST ST"
+  },
+  {
+   "certified": "964.91",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130045",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "4050 TEST ST"
+  },
+  {
+   "certified": "311.34",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130051",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3359 TEST ST"
+  },
+  {
+   "certified": "1,649.80",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130082",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2627 TEST ST"
+  },
+  {
+   "certified": "1,287.83",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130095",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8674 TEST ST"
+  },
+  {
+   "certified": "611.39",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722130096",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3693 TEST ST"
+  },
+  {
+   "certified": "1,081.04",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722140013",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3551 TEST ST"
+  },
+  {
+   "certified": "573.67",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722140040",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3944 TEST ST"
+  },
+  {
+   "certified": "411.23",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722140065",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "628 TEST ST"
+  },
+  {
+   "certified": "1,046.84",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722140070",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1805 TEST ST"
+  },
+  {
+   "certified": "1,317.27",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722140093",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "5352 TEST ST"
+  },
+  {
+   "certified": "630.21",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722140125",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2583 TEST ST"
+  },
+  {
+   "certified": "307.89",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722240021",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1180 TEST ST"
+  },
+  {
+   "certified": "397.41",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722240021",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6960 TEST ST"
+  },
+  {
+   "certified": "323.86",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420005",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "7950 TEST ST"
+  },
+  {
+   "certified": "883.25",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420037",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "4583 TEST ST"
+  },
+  {
+   "certified": "1,644.00",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420037",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "8323 TEST ST"
+  },
+  {
+   "certified": "1,222.76",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420080",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "2061 TEST ST"
+  },
+  {
+   "certified": "818.23",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420081",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "6338 TEST ST"
+  },
+  {
+   "certified": "829.57",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420081",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "1058 TEST ST"
+  },
+  {
+   "certified": "1,075.74",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420082",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "439 TEST ST"
+  },
+  {
+   "certified": "661.44",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722420102",
+   "section": "DELINQUENT UTILITY BILLS",
+   "service_address": "3420 TEST ST"
+  }
+ ],
+ "url": "https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10152019-141"
+}

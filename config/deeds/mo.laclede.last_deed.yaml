@@ -1,0 +1,35 @@
+source_id: mo.laclede.last_deed
+state: MO
+min_interval_s: 2.1
+county_fips: "29105"
+# Laclede County MO parcel layer on IntegrityGIS (the Assessor's public map; 21,999 rows, 19,826
+# with date_acquire on 2026-12-23, 12,618 of them since 2016-12-11, the newest of late 2026): the last
+# deed the Assessor holds for each parcel with the day the owner acquired it. deed_bkpg is
+# the year and number of the instrument on newer deeds (299 of 400 sampled since 2016-12-11), a book and page on the rest.
+# No price, seller or buyer is labelled.
+# deed_docty has no key: codes ending in WD, QC or QCD (warranty and quitclaim deeds) load as
+# DEED. The 7,216 blank rows and every other code (TD, BD, PRD, PLAT, JUDG and so on) load as OTHER
+# with the text kept.
+# Rows dated before 1901 or after today (mistyped) are not read.
+api: arcgis
+layer_url: https://lacledegis.integritygis.com/Geocortex/Essentials/REST/sites/Laclede_County_MO/map/mapservices/0/rest/services/x/MapServer/8
+where: "PARCEL_NUMBER IS NOT NULL AND date_acquire >= DATE '1901-01-01' AND date_acquire <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NUMBER, date_acquire, deed_bkpg, deed_docty]
+date_field: date_acquire
+date_format: {date_acquire: epoch_ms}   # deeds of 1966 to 1973 are small numbers
+single_partition: true
+uid: [PARCEL_NUMBER, date_acquire, deed_bkpg]   # a parcel drawn as several shapes repeats
+doc_type:
+  field: deed_docty
+  default: OTHER
+  map: {"WD": DEED, "CWD": DEED, "TWD": DEED, "SWD": DEED, "TSWD": DEED, "CTWD": DEED, "STWD": DEED, "QC": DEED, "QCD": DEED, "CQCD": DEED, "TQCD": DEED, "TQC": DEED, "DEED": DEED, "AFF": AFFIDAVIT, "EASE": EASEMENT, "EASEMENT": EASEMENT, "POA": POWER_OF_ATTORNEY}
+doc_type_raw: {field: deed_docty}
+parties: []   # the layer names the current owner, not the parties to the deed
+parcel: {kind: pin, field: PARCEL_NUMBER, county_fips: "29105"}
+terms:
+  url: https://lacledegis.integritygis.com/Geocortex/Essentials/REST/sites/Laclede_County_MO
+  summary: "Laclede County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Laclede_County_MO; public, no login, token, CAPTCHA or fee. Map service copyrightText and description are empty (read 2026-12-23); no licence, copyright, redistribution or automated-access text was found for the site. lacledegis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

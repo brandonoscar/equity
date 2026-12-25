@@ -1,0 +1,43 @@
+source_id: mn.koochiching.delinquent_taxes
+state: MN
+county_fips: "27071"   # Koochiching County (International Falls)
+# Koochiching County, the 2026 delinquent tax list, made on March 11, 2026 (the file
+# prints no date of its own): the real property whose delinquent taxes and penalties were filed with
+# the district court administrator (Minn. Stat. 279.05).
+# A printed table, one entry per parcel: the owner over a mailing address, the parcel number
+# over the legal description, the tax year and the amount. 326 parcels,
+# $229,185.09 (2026-12-23).
+# The list is the filing, not the judgment that follows where no objection is filed, so it
+# loads as delinquent tax. A new file each year at a new address.
+# Debt kind: tax_delinquency.
+api: pdf
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.koochiching.gov/DocumentCenter/View/3098/2026-Delinquent-Tax-List
+header: "|"
+pdf_blocks:
+  start: '^\s*\|\s*[^|\s][^|]*\|\s*[0-9]{2}-[0-9]{3}-[0-9]{5,8}\s'
+  line_sep: " // "
+  fields:
+    taxpayer: '^\s*\|\s*([^|\s][^|]*?)\s*\|'
+    parcel_number: '^[^|]*\|[^|]*\|\s*([0-9]{2}-[0-9]{3}-[0-9]{5,8})\s'
+    tax_year: '^(?:[^|]*\|){3}\s*([0-9]{4})\s*\|'
+    amount_due: '^(?:[^|]*\|){4}\s*(\$[0-9,]+\.[0-9]{2})'
+  require: [taxpayer, parcel_number, tax_year, amount_due]
+listed_on: list_date
+list_date: "2026-03-11"
+date_field: list_date
+uid: [parcel_number, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Koochiching County delinquent tax list, 2026
+amount: amount_due
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: County of Koochiching, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27071"}
+extra_pii: [taxpayer]
+terms:
+  url: https://www.koochiching.gov/DocumentCenter/View/3098/2026-Delinquent-Tax-List
+  summary: "Koochiching County MN's delinquent tax list, a statutory public notice (Minn. Stat. 279.05-279.09) posted as a free PDF on the county's site, no login, CAPTCHA or fee; no license or reuse restriction stated in the file. www.koochiching.gov/robots.txt (read 2026-12-23): neither the wildcard group nor one naming Claude crawlers disallows the file; Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

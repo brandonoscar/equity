@@ -1,0 +1,46 @@
+{
+ "layer": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Sex_Offender_Map_WFL1/FeatureServer/40",
+ "rows": [
+  {
+   "DEEDBOOK1": "1037",
+   "DEEDDATE1": 1088121600000,
+   "DOCUMENT_N": " ",
+   "FID": 1,
+   "PAGENO1": "186",
+   "PROPERTY_N": "19-9.0-32-000-000-004.003"
+  },
+  {
+   "DEEDBOOK1": "3802",
+   "DEEDDATE1": 1731369600000,
+   "DOCUMENT_N": "2024009104",
+   "FID": 2,
+   "PAGENO1": "658",
+   "PROPERTY_N": "19-8.0-33-000-000-005.000"
+  },
+  {
+   "DEEDBOOK1": "3765",
+   "DEEDDATE1": 1628121600000,
+   "DOCUMENT_N": "2021008321",
+   "FID": 3,
+   "PAGENO1": "645",
+   "PROPERTY_N": "18-9.0-31-000-000-010.000"
+  },
+  {
+   "DEEDBOOK1": "3410",
+   "DEEDDATE1": 1371513600000,
+   "DOCUMENT_N": "2013007226",
+   "FID": 4,
+   "PAGENO1": "478",
+   "PROPERTY_N": "17-7.0-36-000-000-007.001"
+  },
+  {
+   "DEEDBOOK1": "2635",
+   "DEEDDATE1": 1069718400000,
+   "DOCUMENT_N": " ",
+   "FID": 5,
+   "PAGENO1": "490",
+   "PROPERTY_N": "17-9.0-32-000-000-003.001"
+  }
+ ],
+ "where": "(PROPERTY_N IS NOT NULL AND DEEDDATE1 >= DATE '1901-01-01' AND DEEDDATE1 <= CURRENT_TIMESTAMP)"
+}

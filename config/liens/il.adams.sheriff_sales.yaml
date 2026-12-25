@@ -1,0 +1,37 @@
+source_id: il.adams.sheriff_sales
+state: IL
+county_fips: "17001"
+# Adams County IL Sheriff's Office sales page: the foreclosure sales now listed (7 on
+# 2026-12-23), each with the sale date, court case number, defendant (mostly the surname
+# alone) and property address. An Illinois sheriff's sale here follows a court's judgment of
+# foreclosure (735 ILCS 5/15-1506): one EXECUTION per case, dated by the sale, and a
+# forced_sale with the status the page prints. No plaintiff or judgment amount is printed.
+# Current sales only: each poll is a snapshot. Debt kind: foreclosure.
+adapter_version: "2"
+api: html
+url: https://www.adamscountyil.gov/government/departments/sheriff-jail/sheriff-sales/sheriff-sales-listings/
+html_tables:
+  names: [sale_date, case_number, defendant, address]
+  require: {sale_date: '^\d{1,2}[/-]\d{1,2}[/-]\d{4}', case_number: '\d'}
+us_dates: [sale_date]
+address_split: {field: address, prefix: prop_, form: street_city_state}
+date_field: sale_date
+uid: case_number
+doc_type: EXECUTION
+doc_type_raw: Adams County IL sheriff's sale
+forced_sale:
+  sale_type: mortgage_judicial
+  date: sale_date
+  status: {default: scheduled}
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: prop_line1, city: prop_city, state_const: IL, zip: prop_zip}
+  - {role: other, const: Adams County Sheriff}
+extra_pii: [address]
+terms:
+  url: https://www.adamscountyil.gov/government/departments/sheriff-jail/sheriff-sales/sheriff-sales-listings/
+  summary: "Adams County IL Sheriff's public page, no login, CAPTCHA or fee on it. The site has only a short privacy policy, with no bar on automated access or reuse (read 2026-12-23). robots.txt allows the page."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,159 @@
+{
+ "cases": [
+  {
+   "amount": "$683.96",
+   "case_number": "26-97CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 76EA36"
+   ],
+   "events": [
+    {
+     "event": "CONSENT JUDGMENT",
+     "on": "09/21/2026"
+    }
+   ],
+   "filed": "8/14/2026",
+   "judged": "9/21/2026",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER 63E19A INC"
+   ],
+   "status": "FILED"
+  },
+  {
+   "amount": "$3,000.00",
+   "case_number": "26-85CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 0E6232"
+   ],
+   "events": [
+    {
+     "event": "CONSENT JUDGMENT",
+     "on": "09/22/2026"
+    }
+   ],
+   "filed": "7/8/2026",
+   "judged": "9/22/2026",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER E63887"
+   ],
+   "status": "FILED"
+  },
+  {
+   "amount": "$1,751.57",
+   "case_number": "26-72CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 73DD23"
+   ],
+   "events": [
+    {
+     "event": "CERTIFICATE IN SUPPORT OF DEFAULT JUDGEMENT",
+     "on": "09/14/2026"
+    },
+    {
+     "event": "DEFAULT JUDGMENT",
+     "on": "09/14/2026"
+    }
+   ],
+   "filed": "5/27/2026",
+   "judged": "9/14/2026",
+   "judgment_type": "DEFAULT",
+   "plaintiffs": [
+    "TESTOWNER 964B9C NA"
+   ],
+   "status": "FILED"
+  },
+  {
+   "amount": "$4,511.38",
+   "case_number": "25-135CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER EE016D"
+   ],
+   "events": [
+    {
+     "event": "REQUEST FOR DEFAULT JUDGMENT",
+     "on": "09/14/2026"
+    },
+    {
+     "event": "DEFAULT JUDGMENT",
+     "on": "09/14/2026"
+    }
+   ],
+   "filed": "11/3/2025",
+   "judged": "9/14/2026",
+   "judgment_type": "DEFAULT",
+   "plaintiffs": [
+    "TESTOWNER F3119F"
+   ],
+   "status": "FILED"
+  },
+  {
+   "amount": "$768.83",
+   "case_number": "25-120CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 36DDCE"
+   ],
+   "events": [
+    {
+     "event": "CONSENT JUDGMENT",
+     "on": "11/17/2025"
+    },
+    {
+     "event": "SATISFACTION OF JUDGMENT",
+     "on": "09/30/2026"
+    }
+   ],
+   "filed": "9/24/2025",
+   "judged": "9/30/2026",
+   "judgment_type": "SATISFIED",
+   "plaintiffs": [
+    "TESTOWNER 5C0101 NA"
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "amount": "$6,253.46",
+   "case_number": "24-123CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 09EAC7"
+   ],
+   "events": [
+    {
+     "event": "CONSENT JUDGMENT",
+     "on": "02/03/2025"
+    },
+    {
+     "event": "DEFAULT JUDGEMENT ISSUED ON CONSENT DEFAULT",
+     "on": "09/08/2025"
+    },
+    {
+     "event": "FIFA ISSUED",
+     "on": "09/08/2025"
+    },
+    {
+     "event": "SATISFACTION OF JUDGMENT",
+     "on": "09/11/2026"
+    }
+   ],
+   "filed": "11/18/2024",
+   "judged": "9/11/2026",
+   "judgment_type": "SATISFIED",
+   "plaintiffs": [
+    "TESTOWNER B61AC4 INC"
+   ],
+   "status": "CLOSED"
+  }
+ ],
+ "county": "13249",
+ "listed": 8,
+ "month": "2026-09",
+ "partial": true,
+ "total": 8
+}

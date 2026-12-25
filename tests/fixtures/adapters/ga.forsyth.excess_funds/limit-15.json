@@ -1,0 +1,145 @@
+{
+ "rows": [
+  {
+   "date_sold": "2022-04-05",
+   "defendant_in_fifa": "TESTOWNER 739B56",
+   "defendant_in_fifa_address": "8187 TEST ST",
+   "excess_funds": "$2,423.20",
+   "parcel_id": "0000407677",
+   "property_address": "7782 TEST ST",
+   "purchase_price": "$3,000.00",
+   "total_amount_due": "$576.80"
+  },
+  {
+   "date_sold": "2022-06-07",
+   "defendant_in_fifa": "TESTOWNER 5DD35F",
+   "defendant_in_fifa_address": "4143 TEST ST",
+   "excess_funds": "$10,061.01",
+   "parcel_id": "219 016",
+   "property_address": "8084 TEST ST",
+   "purchase_price": "$12,000.00",
+   "total_amount_due": "$1,938.99"
+  },
+  {
+   "date_sold": "2022-06-07",
+   "defendant_in_fifa": "TESTOWNER 46F577",
+   "defendant_in_fifa_address": "1673 TEST ST",
+   "excess_funds": "$13,232.40",
+   "parcel_id": "269 237",
+   "property_address": "6997 TEST ST",
+   "purchase_price": "$14,000.00",
+   "total_amount_due": "$767.60"
+  },
+  {
+   "date_sold": "2022-06-07",
+   "defendant_in_fifa": "TESTOWNER F7A385 INC",
+   "defendant_in_fifa_address": "5139 TEST ST",
+   "excess_funds": "$57,664.91",
+   "parcel_id": "297 006",
+   "property_address": "4100 TEST ST",
+   "purchase_price": "$59,000.00",
+   "total_amount_due": "$1,335.09"
+  },
+  {
+   "date_sold": "2023-06-06",
+   "defendant_in_fifa": "TESTOWNER F0CAE6",
+   "defendant_in_fifa_address": "2666 TEST ST",
+   "excess_funds": "$3,226.49",
+   "parcel_id": "314 270",
+   "property_address": "1278 TEST ST",
+   "purchase_price": "$12,000.00",
+   "total_amount_due": "$1,124.85"
+  },
+  {
+   "date_sold": "2024-08-06",
+   "defendant_in_fifa": "TESTOWNER AF8818",
+   "defendant_in_fifa_address": "2774 TEST ST",
+   "excess_funds": "$225,704.44",
+   "parcel_id": "020 090",
+   "property_address": "4714 TEST ST",
+   "purchase_price": "$235,000.00",
+   "total_amount_due": "$9,295.56"
+  },
+  {
+   "date_sold": "2025-06-03",
+   "defendant_in_fifa": "TESTOWNER 3F67F6 INC",
+   "defendant_in_fifa_address": "8513 TEST ST",
+   "excess_funds": "$85,127.15",
+   "parcel_id": "173 047",
+   "property_address": "2971 TEST ST",
+   "purchase_price": "$101,000.00",
+   "total_amount_due": "$15,872.85"
+  },
+  {
+   "date_sold": "2025-06-03",
+   "defendant_in_fifa": "TESTOWNER 994062 INC",
+   "defendant_in_fifa_address": "9054 TEST ST",
+   "excess_funds": "$1,867.91",
+   "parcel_id": "220 414",
+   "property_address": "8238 TEST ST",
+   "purchase_price": "$3,000.00",
+   "total_amount_due": "$1,132.09"
+  },
+  {
+   "date_sold": "2025-06-03",
+   "defendant_in_fifa": "TESTOWNER F3EEC7",
+   "defendant_in_fifa_address": "226 TEST ST",
+   "excess_funds": "$1,695.24",
+   "parcel_id": "313 319",
+   "property_address": "7539 TEST ST",
+   "purchase_price": "$2,300.00",
+   "total_amount_due": "$604.76"
+  },
+  {
+   "date_sold": "2025-06-03",
+   "defendant_in_fifa": "TESTOWNER F3EEC7",
+   "defendant_in_fifa_address": "226 TEST ST",
+   "excess_funds": "$952.64",
+   "parcel_id": "313 320",
+   "property_address": "7539 TEST ST",
+   "purchase_price": "$2,000.00",
+   "total_amount_due": "$1,047.36"
+  },
+  {
+   "date_sold": "2025-06-03",
+   "defendant_in_fifa": "TESTOWNER F3EEC7",
+   "defendant_in_fifa_address": "226 TEST ST",
+   "excess_funds": "$1,138.37",
+   "parcel_id": "313 325",
+   "property_address": "7539 TEST ST",
+   "purchase_price": "$2,000.00",
+   "total_amount_due": "$861.63"
+  },
+  {
+   "date_sold": "2025-06-03",
+   "defendant_in_fifa": "TESTOWNER 704DBE LLC",
+   "defendant_in_fifa_address": "4400 TEST ST",
+   "excess_funds": "$26.65",
+   "parcel_id": "313 333",
+   "property_address": "5956 TEST ST",
+   "purchase_price": "$600.00",
+   "total_amount_due": "$573.35"
+  },
+  {
+   "date_sold": "2025-06-03",
+   "defendant_in_fifa": "TESTOWNER 758763",
+   "defendant_in_fifa_address": "8059 TEST ST",
+   "excess_funds": "$201.08",
+   "parcel_id": "322 107",
+   "property_address": "8074 TEST ST",
+   "purchase_price": "$1,700.00",
+   "total_amount_due": "$1,498.92"
+  },
+  {
+   "date_sold": "2025-03-03",
+   "defendant_in_fifa": "TESTOWNER 3BC8BD",
+   "defendant_in_fifa_address": "3268 TEST ST",
+   "excess_funds": "$4,898.76",
+   "parcel_id": "0000401840",
+   "property_address": "4172 TEST ST",
+   "purchase_price": "$5,350.00",
+   "total_amount_due": "$451.24"
+  }
+ ],
+ "url": "https://forsythcountytax.com/excess-funds-listing-2/"
+}

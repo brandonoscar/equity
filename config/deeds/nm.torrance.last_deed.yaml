@@ -1,0 +1,31 @@
+source_id: nm.torrance.last_deed
+state: NM
+min_interval_s: 2.0
+county_fips: "35057"
+# Torrance County NM parcels with the assessor's roll joined, hosted by Sidwell (last edited
+# 2023-09-06): the last deed of each parcel, 13,930 dated rows of 29,023, 1964 to September 2023,
+# with deed type, book, page and reception number. The item does not name the county: its extent
+# and the parcels' towns are Torrance County's. Later deeds are nm.torrance.last_deed_2024. No
+# price. The deed types have no key: WD, SWD (warranty deeds), QC and QCD (quitclaim deeds) load as
+# DEED; every other code (WDJT, WDNS, REC and so on) loads as OTHER with the text kept. A few dates
+# are mistyped (up to 2028) and are kept. The layer names the present owner, not the parties to the
+# deed, so no party is loaded.
+api: arcgis
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/County_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, UPC, AccountNo, SALEDT, DEEDTYPE, BOOK, PAGE, RECEPTION_]
+where: "SALEDT IS NOT NULL AND SALEDT <> ' '"
+date_field: SALEDT
+date_format: {SALEDT: epoch_ms}
+single_partition: true
+uid: [UPC, AccountNo, RECEPTION_, SALEDT]
+doc_type: {field: DEEDTYPE, default: OTHER, map: {"WD": DEED, "SWD": DEED, "QC": DEED, "QCD": DEED}}
+doc_type_raw: {field: DEEDTYPE}
+parties: []
+parcel: {kind: pin, field: UPC, county_fips: "35057"}   # = nm.torrance.parcels UPC
+terms:
+  url: https://www.arcgis.com/home/item.html?id=52da6d159daa413182290a03f24b5ad4
+  summary: "Public hosted feature service in the Sidwell Company's ArcGIS Online organisation (urlKey Sidwell, the company that hosts county parcel sites), item 'County_Parcels', free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

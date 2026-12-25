@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "2092399",
+   "list_as_of": "2026-12-01",
+   "location": "TESTOWNER 29E838",
+   "owner": "TESTOWNER 4BBF85",
+   "parcel_number": "11-28-0",
+   "total_due": "7,041.17"
+  },
+  {
+   "account": "2024661",
+   "list_as_of": "2026-12-01",
+   "location": "TESTOWNER 8B4B66",
+   "owner": "TESTOWNER 749A70",
+   "parcel_number": "31-203-0",
+   "total_due": "693.41"
+  },
+  {
+   "account": "2024660",
+   "list_as_of": "2026-12-01",
+   "location": "TESTOWNER 9A93BE",
+   "owner": "TESTOWNER 749A70",
+   "parcel_number": "31-202-0",
+   "total_due": "11,055.83"
+  },
+  {
+   "account": "21100650",
+   "list_as_of": "2026-12-01",
+   "location": "TESTOWNER BDFFBC",
+   "owner": "TESTOWNER BEF6AE LLC",
+   "parcel_number": "32-137-0",
+   "total_due": "3,281.70"
+  },
+  {
+   "account": "1145736",
+   "list_as_of": "2026-12-01",
+   "location": "TESTOWNER E01ACA",
+   "owner": "TESTOWNER B771EA",
+   "parcel_number": "35-22-0",
+   "total_due": "4,233.33"
+  },
+  {
+   "account": "1356463",
+   "list_as_of": "2026-12-01",
+   "location": "TESTOWNER B71AFE",
+   "owner": "TESTOWNER 3211FC",
+   "parcel_number": "9-391-0",
+   "total_due": "59,865.29"
+  }
+ ],
+ "url": "https://www.athol-ma.gov/DocumentCenter/View/300"
+}

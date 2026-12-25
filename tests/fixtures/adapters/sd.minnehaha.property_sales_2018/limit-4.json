@@ -1,0 +1,38 @@
+{
+ "layer": "https://gis.minnehahacounty.gov/minnemap/rest/services/Equalization/RealEstateSales/MapServer/2",
+ "rows": [
+  {
+   "MergedParcels_TAG": "012333200025000",
+   "SALE_PRICE": 530000,
+   "SalesSpreadsheetBothYearsValues__AG_NA": "N",
+   "SalesSpreadsheetBothYearsValues__ID": 1,
+   "SalesSpreadsheetBothYearsValues__INSTR_DATE": "11/03/17",
+   "SalesSpreadsheetBothYearsValues__INST_TYPE": "WD"
+  },
+  {
+   "MergedParcels_TAG": "012122403015000",
+   "SALE_PRICE": 232000,
+   "SalesSpreadsheetBothYearsValues__AG_NA": "N",
+   "SalesSpreadsheetBothYearsValues__ID": 2,
+   "SalesSpreadsheetBothYearsValues__INSTR_DATE": "11/06/17",
+   "SalesSpreadsheetBothYearsValues__INST_TYPE": "WD"
+  },
+  {
+   "MergedParcels_TAG": "012234277026000",
+   "SALE_PRICE": 275000,
+   "SalesSpreadsheetBothYearsValues__AG_NA": "N",
+   "SalesSpreadsheetBothYearsValues__ID": 3,
+   "SalesSpreadsheetBothYearsValues__INSTR_DATE": "11/07/17",
+   "SalesSpreadsheetBothYearsValues__INST_TYPE": "TD"
+  },
+  {
+   "MergedParcels_TAG": "012403306001000",
+   "SALE_PRICE": 200026,
+   "SalesSpreadsheetBothYearsValues__AG_NA": "N",
+   "SalesSpreadsheetBothYearsValues__ID": 5,
+   "SalesSpreadsheetBothYearsValues__INSTR_DATE": "11/08/17",
+   "SalesSpreadsheetBothYearsValues__INST_TYPE": "WD"
+  }
+ ],
+ "where": "1=1"
+}

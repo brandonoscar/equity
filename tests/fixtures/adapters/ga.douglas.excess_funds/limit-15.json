@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 33F46D",
+   "overage": "$12,001.79",
+   "parcel_number": "07161820002",
+   "sale_date": "2021-09-07",
+   "sale_price": "$13,000.00",
+   "years_open": "2020"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 28A2EA",
+   "overage": "$2,229.81",
+   "parcel_number": "LE000000027",
+   "sale_date": "2021-12-07",
+   "sale_price": "$3,000.00",
+   "years_open": "2020 & 2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER C20C27",
+   "overage": "$1,949.87",
+   "parcel_number": "DR000000076",
+   "sale_date": "2021-12-07",
+   "sale_price": "$2,450.00",
+   "years_open": "2020 & 2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER C9608B",
+   "overage": "$497.71",
+   "parcel_number": "DE000000115",
+   "sale_date": "2021-12-07",
+   "sale_price": "$1,000.00",
+   "years_open": "2020 & 2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER F27BE6",
+   "overage": "$354.14",
+   "parcel_number": "04581820029",
+   "sale_date": "2022-03-02",
+   "sale_price": "$1,200.00",
+   "years_open": "2011-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER A69C89",
+   "overage": "$1,971.14",
+   "parcel_number": "01550250040",
+   "sale_date": "2022-03-02",
+   "sale_price": "$2,800.00",
+   "years_open": "2019-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 127F56",
+   "overage": "$883.53",
+   "parcel_number": "00480150114",
+   "sale_date": "2022-03-02",
+   "sale_price": "$1,600.00",
+   "years_open": "2020-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 0BBAA5",
+   "overage": "$4,548.22",
+   "parcel_number": "04371820035",
+   "sale_date": "2022-03-02",
+   "sale_price": "$5,000.00",
+   "years_open": "2018-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 0BBAA5",
+   "overage": "$3,648.22",
+   "parcel_number": "04371820025",
+   "sale_date": "2022-03-02",
+   "sale_price": "$4,100.00",
+   "years_open": "2018-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 0BBAA5",
+   "overage": "$1,148.22",
+   "parcel_number": "04371820045",
+   "sale_date": "2022-03-02",
+   "sale_price": "$1,600.00",
+   "years_open": "2018-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 8FC113",
+   "overage": "$1,122.79",
+   "parcel_number": "00660250072",
+   "sale_date": "2022-03-02",
+   "sale_price": "$1,500.00",
+   "years_open": "2019-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER C4525A",
+   "overage": "$460.65",
+   "parcel_number": "06491820009",
+   "sale_date": "2022-03-02",
+   "sale_price": "$1,200.00",
+   "years_open": "2011-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER DE1A17",
+   "overage": "$2,723.50",
+   "parcel_number": "01250250050",
+   "sale_date": "2022-03-02",
+   "sale_price": "$5,500.00",
+   "years_open": "2009-2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER CA1DB4 INC",
+   "overage": "$3,224.98",
+   "parcel_number": "01030150019",
+   "sale_date": "2022-09-06",
+   "sale_price": "$5,100.00",
+   "years_open": "2021"
+  },
+  {
+   "claimed": "NO",
+   "delinquent_taxpayer_name": "TESTOWNER 226BE9",
+   "overage": "$3,183.58",
+   "parcel_number": "00850150009",
+   "sale_date": "2022-09-06",
+   "sale_price": "$3,900.00",
+   "years_open": "2021"
+  }
+ ],
+ "url": "https://douglastax.org/excess-funds"
+}

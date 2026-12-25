@@ -1,0 +1,31 @@
+source_id: la.west_feliciana.last_sale
+state: LA
+county_fips: "22125"
+# West Feliciana Parish LA assessor's parcel layer: each parcel's last sale, read only where it has
+# a price above zero (counts on 2026-12-23: 6,611 rows, 1,670 with a price and a sale
+# date in the window, 1,591 once a parcel's repeated shapes are one). Book and Page are the conveyance references; Qualified is the assessor's
+# flag, kept in the source record. The data were last edited 2026-02-23. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as consideration,
+# linked to 22125-<Assessment>: the la.west_feliciana.parcels key (that layer's config is on branch
+# claude/county-parcels-r2-1797615061 and does not carry the price). Only sales dated 2016-12-11 on
+# are read (the project's data window).
+api: arcgis
+layer_url: https://services5.arcgis.com/SkttgSmcq6CPonms/arcgis/rest/services/Tax_Parcels_view/FeatureServer/250
+where: "SalesPrice > 0 AND SaleDate >= DATE '2016-12-11'"
+order_by: [OBJECTID_12]
+select: [OBJECTID_12, Assessment, SaleDate, SalesPrice, Book, Page, Qualified]
+date_field: SaleDate
+partition: year
+first_year: 2016     # the data window starts 2016-12-11 (see where)
+uid: [Assessment, SaleDate]
+doc_type: DEED
+doc_type_raw: West Feliciana Parish LA assessor last sale
+consideration: SalesPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Assessment, county_fips: "22125"}   # = la.west_feliciana.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a845e0106c514e3e8f06cccadd5f2fac
+  summary: "Public hosted feature layer view of West Feliciana Parish Government (ArcGIS Online org 'West Feliciana Parish Government'), no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18 on branch claude/county-parcels-r2-1797615061); no use-constraint text found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-18
+  cost_model: free

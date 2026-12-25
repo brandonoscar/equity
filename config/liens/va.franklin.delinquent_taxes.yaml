@@ -1,0 +1,35 @@
+source_id: va.franklin.delinquent_taxes
+state: VA
+county_fips: "51067"   # Franklin County
+# Franklin County Treasurer, 'Delinquent Taxes for Franklin County, VA', a search page "updated each
+# night": one row a taxpayer, tax type (PP personal property, RE real estate) and tax year with the
+# amount due. The page's own 'Save your search results' button returns a CSV of at most 25,000 rows
+# (the whole list is longer: that file stops at the letter O), so the list is read by the first
+# character of the name, 1-9 and A-Z, each as its own file. The list gives no account, address or
+# parcel, so rows alike in name, type, year and amount load once and no parcel is linked. The list
+# prints no date: the date is the day it was read. Debt kind: tax_delinquency.
+api: csv
+url: https://fcweb.franklincountyva.gov/DelqTaxesOnline/
+search_export:
+  field: txtTheName
+  submit: {btnGoSearch: GO}
+  target: lbExport
+  max_rows: 25000
+  values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", A, B, C, D, E, F, G, H, I, J, K, L, M, "N", O, P, Q, R, S, T, U, V, W, X, "Y", Z]
+wide_first: true
+listed_on: listed_on
+date_field: listed_on
+positive_amount: true
+uid: [taxpayer, propertytype, taxyear, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Franklin County delinquent tax
+amount: amount
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Franklin County, person_names: false}
+terms:
+  url: https://www.franklincountyva.gov/copyright
+  summary: "Franklin County VA Treasurer's delinquent tax search, free page with its own CSV download in a guest session, no login, CAPTCHA or fee; fcweb.franklincountyva.gov has no robots.txt (404). The county site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining, bulk copying or non-commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

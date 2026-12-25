@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "action_type": "Citation - 3rd or subsequent",
+   "address": "480 TEST ST",
+   "cited": "2026-12-21",
+   "complaint_type": "Property Maintenance",
+   "contact_info": "Building Services"
+  },
+  {
+   "action_type": "Citation - 2nd",
+   "address": "6381 TEST ST",
+   "cited": "2026-12-21",
+   "complaint_type": "Property Maintenance",
+   "contact_info": "Building Services"
+  },
+  {
+   "action_type": "Citation - 3rd or subsequent",
+   "address": "4748 TEST ST",
+   "cited": "2026-12-18",
+   "complaint_type": "Property Maintenance",
+   "contact_info": "Building Services"
+  }
+ ],
+ "url": "https://epldata.siouxfalls.gov/Citations.aspx"
+}

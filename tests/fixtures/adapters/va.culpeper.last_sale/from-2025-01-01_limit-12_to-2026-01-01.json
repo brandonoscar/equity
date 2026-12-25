@@ -1,0 +1,138 @@
+{
+ "layer": "https://services6.arcgis.com/AEbVX3DW2F4wnrFu/arcgis/rest/services/Parcel_View/FeatureServer/2",
+ "rows": [
+  {
+   "Account_Number": 8479,
+   "Book": "3779",
+   "Document_Type": "1",
+   "Instr_Num": "250003779",
+   "OBJECTID": 1,
+   "PINFormat": "3-1G",
+   "Page": "1",
+   "Sale_Date_Start": "8/18/2025 0:00",
+   "Sale_Price": 555000
+  },
+  {
+   "Account_Number": 962,
+   "Book": "3779",
+   "Document_Type": "1",
+   "Instr_Num": "250003779",
+   "OBJECTID": 6,
+   "PINFormat": "3-1H",
+   "Page": "1",
+   "Sale_Date_Start": "8/18/2025 0:00",
+   "Sale_Price": 555000
+  },
+  {
+   "Account_Number": 14364,
+   "Book": "1695",
+   "Document_Type": "1",
+   "Instr_Num": "250001695",
+   "OBJECTID": 44,
+   "PINFormat": "2C-1-1",
+   "Page": "1",
+   "Sale_Date_Start": "4/18/2025 0:00",
+   "Sale_Price": 449000
+  },
+  {
+   "Account_Number": 18312,
+   "Book": "65",
+   "Document_Type": "1",
+   "Instr_Num": "250000065",
+   "OBJECTID": 53,
+   "PINFormat": "2-23E2",
+   "Page": "1",
+   "Sale_Date_Start": "1/8/2025 0:00",
+   "Sale_Price": 569900
+  },
+  {
+   "Account_Number": 2609,
+   "Book": "5151",
+   "Document_Type": "1",
+   "Instr_Num": "250005151",
+   "OBJECTID": 58,
+   "PINFormat": "2-19F",
+   "Page": "1",
+   "Sale_Date_Start": "10/27/2025 0:00",
+   "Sale_Price": 414000
+  },
+  {
+   "Account_Number": 8526,
+   "Book": "2296",
+   "Document_Type": "1",
+   "Instr_Num": "220002296",
+   "OBJECTID": 67,
+   "PINFormat": "2-23B",
+   "Page": "1",
+   "Sale_Date_Start": "12/5/2025 0:00",
+   "Sale_Price": null
+  },
+  {
+   "Account_Number": 4065,
+   "Book": "5108",
+   "Document_Type": "1",
+   "Instr_Num": "250005108",
+   "OBJECTID": 108,
+   "PINFormat": "2-18A",
+   "Page": "1",
+   "Sale_Date_Start": "10/24/2025 0:00",
+   "Sale_Price": null
+  },
+  {
+   "Account_Number": 2608,
+   "Book": "4858",
+   "Document_Type": "1",
+   "Instr_Num": "250004858",
+   "OBJECTID": 136,
+   "PINFormat": "2-19",
+   "Page": "1",
+   "Sale_Date_Start": "10/10/2025 0:00",
+   "Sale_Price": null
+  },
+  {
+   "Account_Number": 3184,
+   "Book": "5063",
+   "Document_Type": "1",
+   "Instr_Num": "250005063",
+   "OBJECTID": 209,
+   "PINFormat": "2A-1-35",
+   "Page": "1",
+   "Sale_Date_Start": "10/22/2025 0:00",
+   "Sale_Price": 505000
+  },
+  {
+   "Account_Number": 5210,
+   "Book": "3436",
+   "Document_Type": "1",
+   "Instr_Num": "250003436",
+   "OBJECTID": 252,
+   "PINFormat": "2-26",
+   "Page": "1",
+   "Sale_Date_Start": "7/28/2025 0:00",
+   "Sale_Price": 745000
+  },
+  {
+   "Account_Number": 15580,
+   "Book": "5655",
+   "Document_Type": "1",
+   "Instr_Num": "250005655",
+   "OBJECTID": 300,
+   "PINFormat": "2J-1-13",
+   "Page": "1",
+   "Sale_Date_Start": "11/20/2025 0:00",
+   "Sale_Price": 595000
+  },
+  {
+   "Account_Number": 15576,
+   "Book": "4972",
+   "Document_Type": "1",
+   "Instr_Num": "250004972",
+   "OBJECTID": 320,
+   "PINFormat": "2J-1-11",
+   "Page": "1",
+   "Sale_Date_Start": "10/17/2025 0:00",
+   "Sale_Price": 687500
+  }
+ ],
+ "where": "(Sale_Date_Start LIKE '12/1_/2016 %' OR Sale_Date_Start LIKE '12/2_/2016 %' OR Sale_Date_Start LIKE '12/3_/2016 %' OR NOT Sale_Date_Start LIKE '%/2016 %') AND (Sale_Date_Start LIKE '%/2025 %' OR Sale_Date_Start LIKE '%/2025')"
+}

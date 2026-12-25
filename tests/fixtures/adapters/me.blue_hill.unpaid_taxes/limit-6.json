@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "as_of": "2025-12-31",
+   "tax_original": "14.96",
+   "taxpayer": "TESTOWNER 4FB227 LLC",
+   "unpaid": "15.20"
+  },
+  {
+   "as_of": "2025-12-31",
+   "tax_original": "28.05",
+   "taxpayer": "TESTOWNER 3BADD5 INC",
+   "unpaid": "28.50"
+  },
+  {
+   "as_of": "2025-12-31",
+   "tax_original": "511.45",
+   "taxpayer": "TESTOWNER 51AB02 INC",
+   "unpaid": "1.41"
+  },
+  {
+   "as_of": "2025-12-31",
+   "tax_original": "161.76",
+   "taxpayer": "TESTOWNER 098423 LLC",
+   "unpaid": "0.17"
+  },
+  {
+   "as_of": "2025-12-31",
+   "tax_original": "11,594.00",
+   "taxpayer": "TESTOWNER 0F84B6 LLC",
+   "unpaid": "11,371.04"
+  },
+  {
+   "as_of": "2025-12-31",
+   "tax_original": "1,584.83",
+   "taxpayer": "TESTOWNER 72853F",
+   "unpaid": "1,584.83"
+  }
+ ],
+ "url": "https://bluehillme.gov/wp-content/uploads/2026/03/2025-Town-of-Blue-Hill-Annual-Report-2026-Warrant.pdf"
+}

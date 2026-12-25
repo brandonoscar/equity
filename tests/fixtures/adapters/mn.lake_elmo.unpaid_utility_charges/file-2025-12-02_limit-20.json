@@ -1,0 +1,145 @@
+{
+ "rows": [
+  {
+   "certified": "36.52",
+   "customer": "TESTOWNER 6E098B",
+   "file": "2025-12-02",
+   "parcel_number": "34.029.21.41.0079",
+   "service_address": "7053 TEST ST"
+  },
+  {
+   "certified": "37.67",
+   "customer": "TESTOWNER 8E1BEC",
+   "file": "2025-12-02",
+   "parcel_number": "33.029.21.11.0081",
+   "service_address": "7699 TEST ST"
+  },
+  {
+   "certified": "37.88",
+   "customer": "TESTOWNER 294483",
+   "file": "2025-12-02",
+   "parcel_number": "11.029.21.44.0029",
+   "service_address": "5396 TEST ST"
+  },
+  {
+   "certified": "38.04",
+   "customer": "TESTOWNER 3C06A7",
+   "file": "2025-12-02",
+   "parcel_number": "24.029.21.14.0007",
+   "service_address": "6842 TEST ST"
+  },
+  {
+   "certified": "38.58",
+   "customer": "TESTOWNER 60C9A7",
+   "file": "2025-12-02",
+   "parcel_number": "12.029.21.41.0010",
+   "service_address": "4443 TEST ST"
+  },
+  {
+   "certified": "38.71",
+   "customer": "TESTOWNER E54E73 LLC",
+   "file": "2025-12-02",
+   "parcel_number": "34.029.21.34.0014",
+   "service_address": "8435 TEST ST"
+  },
+  {
+   "certified": "39.40",
+   "customer": "TESTOWNER BD1943",
+   "file": "2025-12-02",
+   "parcel_number": "13.029.21.23.0027",
+   "service_address": "2697 TEST ST"
+  },
+  {
+   "certified": "39.50",
+   "customer": "TESTOWNER 03BD04",
+   "file": "2025-12-02",
+   "parcel_number": "33.029.21.11.0121",
+   "service_address": "5115 TEST ST"
+  },
+  {
+   "certified": "52.81",
+   "customer": "TESTOWNER 6372FE",
+   "file": "2025-12-02",
+   "parcel_number": "01.029.21.13.0011",
+   "service_address": "4510 TEST ST"
+  },
+  {
+   "certified": "52.84",
+   "customer": "TESTOWNER 390C49 INC",
+   "file": "2025-12-02",
+   "parcel_number": "13.029.21.14.0022",
+   "service_address": "447 TEST ST"
+  },
+  {
+   "certified": "54.29",
+   "customer": "TESTOWNER ED263A",
+   "file": "2025-12-02",
+   "parcel_number": "24.029.21.11.0014",
+   "service_address": "1729 TEST ST"
+  },
+  {
+   "certified": "55.05",
+   "customer": "TESTOWNER B90F23",
+   "file": "2025-12-02",
+   "parcel_number": "11.029.21.43.0072",
+   "service_address": "1063 TEST ST"
+  },
+  {
+   "certified": "57.74",
+   "customer": "TESTOWNER 6D20E0",
+   "file": "2025-12-02",
+   "parcel_number": "27.029.21.42.0013",
+   "service_address": "8095 TEST ST"
+  },
+  {
+   "certified": "59.00",
+   "customer": "TESTOWNER FFDACD",
+   "file": "2025-12-02",
+   "parcel_number": "34.029.21.13.0068",
+   "service_address": "3864 TEST ST"
+  },
+  {
+   "certified": "67.02",
+   "customer": "TESTOWNER D49106",
+   "file": "2025-12-02",
+   "parcel_number": "34.029.21.41.0017",
+   "service_address": "2795 TEST ST"
+  },
+  {
+   "certified": "67.98",
+   "customer": "TESTOWNER 654234 LLC",
+   "file": "2025-12-02",
+   "parcel_number": "16.029.21.44.0009",
+   "service_address": "5674 TEST ST"
+  },
+  {
+   "certified": "81.53",
+   "customer": "TESTOWNER 5AA8CE",
+   "file": "2025-12-02",
+   "parcel_number": "34.029.21.32.0002",
+   "service_address": "3696 TEST ST"
+  },
+  {
+   "certified": "84.37",
+   "customer": "TESTOWNER 822997",
+   "file": "2025-12-02",
+   "parcel_number": "09.029.21.44.0020",
+   "service_address": "4358 TEST ST"
+  },
+  {
+   "certified": "90.28",
+   "customer": "TESTOWNER 42E0F7 LLC",
+   "file": "2025-12-02",
+   "parcel_number": "25.029.21.31.0060",
+   "service_address": "2158 TEST ST"
+  },
+  {
+   "certified": "93.30",
+   "customer": "TESTOWNER C277BF",
+   "file": "2025-12-02",
+   "parcel_number": "15.029.21.43.0009",
+   "service_address": "6169 TEST ST"
+  }
+ ],
+ "url": "https://www.lakeelmo.gov/AgendaCenter/ViewFile/Item/457?fileID=3893"
+}

@@ -19,6 +19,9 @@ ny.erie.clerk_index). The site is an AngularJS page over a JSON API (no login, n
                                  and `links`, the documents it acts on (a satisfaction's
                                  judgment). Read only for codes whose config names a ref.
 
+A county whose rows print a parcel number names the column in parcel_column: each number that
+fits the pattern becomes an instrument_parcel row.
+
 The fetched body is the kept search-row fields, the searches made, and the kept detail fields
 as JSON. Instruments are <source_id>:<file_num> (the county file number); a document with no
 file number is <doc_type>:<book>-<page>, the same key a link to it gives.
@@ -35,6 +38,7 @@ encrypted in the browser before the API takes them, read 2026-12-17): neither ha
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
@@ -61,6 +65,7 @@ from equity.adapters.recorder_platform import (
     source_row,
 )
 from equity.adapters.rows import RecordContext, canonical_json
+from equity.schema.ids import sha256_hex
 
 PLATFORM = "newvision_browserview"
 # Search-row fields kept (the cross-party name repeats another row's name; row ids and paging
@@ -81,6 +86,20 @@ TEST_LEGAL = "Lot 1 - TEST SUBDIVISION"
 
 
 @dataclass(frozen=True)
+class ParcelColumn:
+    """Where a county's search rows print a parcel number, and how it becomes a parcel_uid:
+    <county_fips>-<uid with the pattern's groups>."""
+
+    field: str
+    pattern: re.Pattern[str]
+    uid: str
+
+    def parcel_uid(self, county_fips: str, number: str) -> str | None:
+        m = self.pattern.fullmatch(number)
+        return None if m is None else f"{county_fips}-{self.uid.format(*m.groups())}"
+
+
+@dataclass(frozen=True)
 class BrowserViewConfig:
     source_id: str
     name: str
@@ -98,6 +117,11 @@ class BrowserViewConfig:
     terms: Mapping[str, Any]
     # The search rows' party_code of the direct party; every other code is the reverse party.
     direct_party_code: str = "*"
+    parcel: ParcelColumn | None = None
+
+    @property
+    def row_fields(self) -> tuple[str, ...]:
+        return ROW_FIELDS if self.parcel is None else (*ROW_FIELDS, self.parcel.field)
 
     def spec(self, code: str) -> CodeSpec | None:
         return self.codes.get(code)
@@ -109,6 +133,7 @@ def load_config(d: Mapping[str, Any]) -> BrowserViewConfig:
     interval = float(d["min_interval_s"])
     if interval < 2.0:
         raise ValueError(f"{where}: min_interval_s must be at least 2 s")
+    column = d.get("parcel_column")
     return BrowserViewConfig(
         source_id=str(d["source_id"]),
         name=str(d["name"]),
@@ -125,6 +150,11 @@ def load_config(d: Mapping[str, Any]) -> BrowserViewConfig:
         codes=codes,
         terms=d["terms"],
         direct_party_code=str(d.get("direct_party_code", "*")),
+        parcel=None
+        if column is None
+        else ParcelColumn(
+            str(column["field"]), re.compile(str(column["pattern"])), str(column["uid"])
+        ),
     )
 
 
@@ -146,6 +176,15 @@ def captcha_flags(info: Mapping[str, Any]) -> list[str]:
     if str(info.get("encryptData", "0")) == "1":
         on.append("encryptData")
     return on
+
+
+def scrubbed_parcel(number: str, column: ParcelColumn) -> str:
+    """A made-up parcel number for a fixture: the same punctuation, every digit from a hash.
+    A value of another shape (an address typed in the parcel column) becomes a test address."""
+    if column.pattern.fullmatch(number.strip()) is None:
+        return "1 TEST ST"
+    digest = iter(str(int(sha256_hex(number.strip().encode()), 16)))
+    return "".join(next(digest) if ch.isdigit() else ch for ch in number.strip())
 
 
 def trim_detail(d: Mapping[str, Any]) -> dict[str, Any]:
@@ -224,7 +263,7 @@ class NewVisionBrowserView(Adapter):
         if not isinstance(data, list):
             raise RuntimeError(f"{self.source_id}: search {codes} did not return a list")
         total = int(data[0].get("_total_rows") or len(data)) if data else 0
-        return [{k: r.get(k) for k in ROW_FIELDS} for r in data], total
+        return [{k: r.get(k) for k in self.config.row_fields} for r in data], total
 
     def _search_group(
         self, day: date, codes: tuple[str, ...], rows: list[dict[str, Any]],
@@ -300,6 +339,9 @@ class NewVisionBrowserView(Adapter):
                 r["party_name"] = pseudonym("name", name)
             if r.get("legal_1"):
                 r["legal_1"] = TEST_LEGAL
+            column = cls.config.parcel
+            if column is not None and r.get(column.field):
+                r[column.field] = scrubbed_parcel(str(r[column.field]), column)
         for d in data["details"].values():
             if d and d.get("case_num"):
                 d["case_num"] = "TEST-" + pseudonym("case", d["case_num"]).split()[-1]
@@ -427,6 +469,21 @@ class NewVisionBrowserView(Adapter):
             (("direct", spec.first, direct), ("reverse", spec.second, reverse)),
             cfg.skip_names,
         )
+        if cfg.parcel is not None:
+            field = cfg.parcel.field
+            numbers = dict.fromkeys(str(r.get(field) or "").strip() for r in rows)
+            for number in (n for n in numbers if n):
+                puid = cfg.parcel.parcel_uid(cfg.county_fips, number)
+                if puid is None:
+                    yield issue("unparsable_parcel_number", "instrument_parcel", number=number)
+                    continue
+                yield ctx.fact(
+                    "instrument_parcel",
+                    instrument_uid=uid,
+                    parcel_uid=puid,
+                    method="index_parcel_id",
+                    evidence={"parcel_number": number},
+                )
         if spec.ref is None or detail is None:
             return
         for link in detail.get("links") or ():

@@ -1,0 +1,52 @@
+source_id: ma.burlington.tax_takings
+state: MA
+county_fips: "25017"   # Middlesex County (Burlington)
+# Town of Burlington Collector of Taxes, notice of tax taking (G.L. c. 60, s. 53, State Tax Form
+# 6053), May 6, 2026, for a taking set for June 15, 2026: 26 parcels, each with property, parcel,
+# assessed owner, deed book and page, and the tax due by fiscal year. The amount is the sum of
+# the years printed, $178,994.84 in all; no grand total is printed. The date is the taking date.
+# Once the Instrument of Taking is recorded the town holds a tax title lien, redeemable until the
+# Land Court forecloses (c. 60, s. 65); the notice does not say which parcels were paid before
+# the taking. Debt kind: tax_lien.
+api: pdf
+url: https://bpd.org/DocumentCenter/View/21155/Notice-of-Tax-Taking
+header: Parcel
+pdf_engine: pdfminer
+pdf_blocks:
+  columns: '^Parcel:'
+  run_sep: ' '
+  start: '^Property'
+  require: [parcel_number]
+  fields:
+    location: 'Property\s+\S+:\s*(.+?)\s*Parcel:'
+    parcel_number: 'Parcel:\s*(\S+)'
+    owner: 'Assessed Owner:\s*(.+?)\s*(?:,?\s*c/o\b|LAND|MIDDLESEX|[A-Z]+ SO)'
+    tax_2020: '2020 Tax Due\s*\$\s*([0-9,]*\.[0-9]{2})'
+    tax_2021: '2021 Tax Due\s*\$\s*([0-9,]*\.[0-9]{2})'
+    tax_2022: '2022 Tax Due\s*\$\s*([0-9,]*\.[0-9]{2})'
+    tax_2023: '2023 Tax Due\s*\$\s*([0-9,]*\.[0-9]{2})'
+    tax_2024: '2024 Tax Due\s*\$\s*([0-9,]*\.[0-9]{2})'
+    tax_2025: '2025 Tax Due\s*\$\s*([0-9,]*\.[0-9]{2})'
+  doc_fields:
+    taking_date: '(JUNE) \(month\) ([0-9]{1,2})th \(date\).*?May 6th, (2026)'   # its own year is printed '20 26'
+text_dates: [taking_date]
+append_polls: true
+date_field: taking_date
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Burlington notice of tax taking (G.L. c. 60 s. 53)
+amount: [tax_2020, tax_2021, tax_2022, tax_2023, tax_2024, tax_2025]
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, city_const: BURLINGTON, state_const: MA}   # the parcel
+  - {role: creditor, const: Town of Burlington Collector of Taxes, person_names: false}
+# '18-9' is MassGIS PROP_ID '18-9-0', '5-58-4' is '5-58-4', of Burlington (TOWN_ID 48): 26 of 26.
+parcel: {kind: pin, field: parcel_number, county_fips: "25017", suffix: '-0', rewrite: {pattern: '^([^-]+-[^-]+-[^-]+)(?:-0)?$', replace: '48-\1'}}
+extra_pii: [location]
+terms:
+  url: https://bpd.org/
+  summary: "Town of Burlington MA Collector of Taxes statutory notice of tax taking, a free PDF, no login, CAPTCHA or fee. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining or bulk copying; robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

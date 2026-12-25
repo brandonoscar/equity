@@ -1,0 +1,33 @@
+source_id: al.mobile.tax_lien_auction_2022
+state: AL
+county_fips: "01097"   # Mobile County
+# Mobile County AL Revenue Commission tax lien auction list for tax year 2022 (csv, 7,681 rows on
+# 2026-12-23): every real property tax lien listed for the county's yearly auction (Ala. Code
+# 40-10-180 ff.), with the owner, mailing address, parcel, property address, assessed values and
+# the amount due (tax, interest, penalties, fees and costs). One row per lien (LienNum unique).
+# The list is what was owed when it was published: a lien paid before the auction, sold or since
+# redeemed is still on it, and the county publishes no result per lien.
+# The file prints no list date, so the date is the tax year (Jan 1).
+# ParcelNo ('02 08 28 0 000 002.XXX') prints X for each unused digit of the suffix; the
+# al.mobile.parcels key writes '0208280000002.000', and '.01X' as '.01'. Debt kind: tax_delinquency.
+api: csv
+url: https://mobilecopropertytax.com/wp-content/uploads/2023/04/Taxyear2022-Official-Taxlien-Auction-List.csv
+year_dates: [recordyear]
+date_field: recordyear
+uid: [recordyear, liennum]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Mobile County tax lien auction list, tax year 2022
+amount: amtdue
+parties:
+  - role: debtor
+    name: ownername
+    address: {line1: owneraddress1, city: ownercity, state: ownerstate, zip: ownerzip}
+  - {role: creditor, const: Mobile County Revenue Commission, person_names: false}
+parcel: {kind: pin, field: parcelno, county_fips: "01097", strip: ' ', rewrite: [{pattern: '\.XXX$', replace: '.000'}, {pattern: 'X$', replace: ''}]}
+extra_pii: [legal1, legal2, legal3, legal4, legal5, owneraddress1, owneraddress2, owneraddress3, propertyaddress]
+terms:
+  url: https://mobilecopropertytax.com/taxliensale
+  summary: "Mobile County Revenue Commission (AL) tax lien sale page, which publishes each year's list as a CSV or Excel download, no login, CAPTCHA or fee. The page and the tax sale questions page say the information is not legal advice; no terms of use, licence, or bar on automated access, copying or reuse was found on either (read 2026-12-23). robots.txt allows the page and the upload folder."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

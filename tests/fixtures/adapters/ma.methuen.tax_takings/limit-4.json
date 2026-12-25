@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "location": "TESTOWNER 91727D",
+   "map_block_lot": "111-12-1",
+   "n_o_owner": "",
+   "owner": "TESTOWNER C7DA67 LLC",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-23",
+   "tax_unpaid": "1,000.00"
+  },
+  {
+   "location": "TESTOWNER 8AA664",
+   "map_block_lot": "211-22-2",
+   "n_o_owner": "TESTOWNER AD7153",
+   "owner": "TESTOWNER EF21A7",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-23",
+   "tax_unpaid": "2,000.00"
+  },
+  {
+   "location": "TESTOWNER 49C8F5",
+   "map_block_lot": "311-32-3",
+   "n_o_owner": "",
+   "owner": "TESTOWNER F47CA7",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-23",
+   "tax_unpaid": "3,000.00"
+  },
+  {
+   "location": "TESTOWNER BB5BFC",
+   "map_block_lot": "411-42-4",
+   "n_o_owner": "",
+   "owner": "TESTOWNER 0EB349",
+   "subsequent_owner": "",
+   "taking_date": "2026-10-23",
+   "tax_unpaid": "4,000.00"
+  }
+ ],
+ "url": "https://www.cityofmethuen.net/DocumentCenter/View/6221/Fiscal-2024-Notice-of-Tax-Taking-PDF"
+}

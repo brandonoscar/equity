@@ -1,0 +1,45 @@
+source_id: vt.warren.delinquent_taxes
+state: VT
+county_fips: "50023"   # Washington County (Warren)
+# Town of Warren 2025 annual report, 'Delinquent Tax Report': owner, 2025 tax, prior years and
+# total, as of December 31, 2025. The report's 147 lines add up to its printed total, $548,373.43;
+# the lines it marks 'pd' (paid after December 31, 2025) are not loaded, which leaves 134 lines
+# and $500,519.08. 'PP' (partial pay or a payment plan) and 'TS' lines are loaded. No parcel
+# number or address is printed. The list is a snapshot of its date: a debt on it may have been
+# paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.warrenvt.org/wp-content/uploads/2026/02/WARREN-TOWN-REPORT-2025-FINAL.pdf
+header: Delinquent
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: DELINQUENT TAX REPORT PROPERTY|TS ?'25
+  run_sep: ' '
+  start: '[0-9][0-9,]*\.[0-9]{2}\s+[0-9][0-9,]*\.[0-9]{2}\s+[0-9][0-9,]*\.[0-9]{2}\s*$'
+  drop: ^pd\s|TOTAL
+  fields:
+    taxpayer: ^\s*(?:(?:pd|PP|TS ?'25)\s+)*(\S.*?)\s+[0-9][0-9,]*\.[0-9]{2}\s
+    unpaid: '[0-9][0-9,]*\.[0-9]{2}\s+[0-9][0-9,]*\.[0-9]{2}\s+([0-9][0-9,]*\.[0-9]{2})'
+  doc_fields:
+    as_of: paid after\s*(December [0-9]{1,2}, [0-9]{4})
+text_dates:
+- as_of
+date_field: as_of
+uid:
+- taxpayer
+- unpaid
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Warren delinquent property tax
+amount: unpaid
+parties:
+- role: debtor
+  name: taxpayer
+- role: creditor
+  const: Town of Warren
+  person_names: false
+terms:
+  url: https://www.warrenvt.org/wp-content/uploads/2026/02/WARREN-TOWN-REPORT-2025-FINAL.pdf
+  summary: Town of Warren VT annual report, free PDF on the town's site, no login or CAPTCHA; robots.txt
+    allows the path; no terms of use found on the town site.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

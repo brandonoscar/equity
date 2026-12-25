@@ -1,0 +1,206 @@
+{
+ "layer": "https://maps.montva.com/server/rest/services/Land/Parcels_Public/MapServer/1",
+ "rows": [
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "005397",
+   "NSALE_PRIC": 310000.0,
+   "OBJECTID": 12344721,
+   "PARCEL_ID": "018866",
+   "SALE_DATE": "29-JUL-26"
+  },
+  {
+   "DEEDBOOK": "2025",
+   "DEEDPAGE": "007821",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344723,
+   "PARCEL_ID": "012834",
+   "SALE_DATE": "17-DEC-25"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "005397",
+   "NSALE_PRIC": 310000.0,
+   "OBJECTID": 12344737,
+   "PARCEL_ID": "018867",
+   "SALE_DATE": "29-JUL-26"
+  },
+  {
+   "DEEDBOOK": "2024",
+   "DEEDPAGE": "002451",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344746,
+   "PARCEL_ID": "004053",
+   "SALE_DATE": "16-APR-24"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "007051",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344750,
+   "PARCEL_ID": "210280",
+   "SALE_DATE": "15-OCT-26"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "007051",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344751,
+   "PARCEL_ID": "000681",
+   "SALE_DATE": "15-OCT-26"
+  },
+  {
+   "DEEDBOOK": "2019",
+   "DEEDPAGE": "000684",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344752,
+   "PARCEL_ID": "024501",
+   "SALE_DATE": "21-JUN-19"
+  },
+  {
+   "DEEDBOOK": "2025",
+   "DEEDPAGE": "002159",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344757,
+   "PARCEL_ID": "300166",
+   "SALE_DATE": "21-APR-25"
+  },
+  {
+   "DEEDBOOK": "2024",
+   "DEEDPAGE": "002451",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344758,
+   "PARCEL_ID": "004053",
+   "SALE_DATE": "16-APR-24"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "001416",
+   "NSALE_PRIC": 50700.0,
+   "OBJECTID": 12344762,
+   "PARCEL_ID": "024503",
+   "SALE_DATE": "06-MAR-26"
+  },
+  {
+   "DEEDBOOK": "2024",
+   "DEEDPAGE": "002451",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344763,
+   "PARCEL_ID": "004053",
+   "SALE_DATE": "16-APR-24"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "004028",
+   "NSALE_PRIC": 100000.0,
+   "OBJECTID": 12344764,
+   "PARCEL_ID": "015754",
+   "SALE_DATE": "28-MAY-26"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "001420",
+   "NSALE_PRIC": 299000.0,
+   "OBJECTID": 12344768,
+   "PARCEL_ID": "024505",
+   "SALE_DATE": "09-JAN-26"
+  },
+  {
+   "DEEDBOOK": "2021",
+   "DEEDPAGE": "001946",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344769,
+   "PARCEL_ID": "027793",
+   "SALE_DATE": "23-FEB-21"
+  },
+  {
+   "DEEDBOOK": "2021",
+   "DEEDPAGE": "001946",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344770,
+   "PARCEL_ID": "014417",
+   "SALE_DATE": "23-FEB-21"
+  },
+  {
+   "DEEDBOOK": "2017",
+   "DEEDPAGE": "005868",
+   "NSALE_PRIC": 226000.0,
+   "OBJECTID": 12344774,
+   "PARCEL_ID": "120582",
+   "SALE_DATE": "26-JUL-17"
+  },
+  {
+   "DEEDBOOK": "2021",
+   "DEEDPAGE": "001946",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344775,
+   "PARCEL_ID": "002835",
+   "SALE_DATE": "23-FEB-21"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "003324",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344780,
+   "PARCEL_ID": "027792",
+   "SALE_DATE": "20-MAY-26"
+  },
+  {
+   "DEEDBOOK": "2025",
+   "DEEDPAGE": "000828",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344782,
+   "PARCEL_ID": "035014",
+   "SALE_DATE": "11-FEB-25"
+  },
+  {
+   "DEEDBOOK": "2021",
+   "DEEDPAGE": "001946",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344785,
+   "PARCEL_ID": "027794",
+   "SALE_DATE": "23-FEB-21"
+  },
+  {
+   "DEEDBOOK": "2020",
+   "DEEDPAGE": "011410",
+   "NSALE_PRIC": 6410.0,
+   "OBJECTID": 12344786,
+   "PARCEL_ID": "011669",
+   "SALE_DATE": "12-NOV-20"
+  },
+  {
+   "DEEDBOOK": "2026",
+   "DEEDPAGE": "006047",
+   "NSALE_PRIC": 425000.0,
+   "OBJECTID": 12344787,
+   "PARCEL_ID": "027789",
+   "SALE_DATE": "27-AUG-26"
+  },
+  {
+   "DEEDBOOK": "2017",
+   "DEEDPAGE": "006834",
+   "NSALE_PRIC": 74000.0,
+   "OBJECTID": 12344789,
+   "PARCEL_ID": "027791",
+   "SALE_DATE": "30-AUG-17"
+  },
+  {
+   "DEEDBOOK": "2022",
+   "DEEDPAGE": "007584",
+   "NSALE_PRIC": 0.0,
+   "OBJECTID": 12344791,
+   "PARCEL_ID": "006454",
+   "SALE_DATE": "12-SEP-22"
+  },
+  {
+   "DEEDBOOK": "2020",
+   "DEEDPAGE": "011411",
+   "NSALE_PRIC": 116590.0,
+   "OBJECTID": 12344793,
+   "PARCEL_ID": "260086",
+   "SALE_DATE": "12-NOV-20"
+  }
+ ],
+ "where": "(SALE_DATE LIKE '%-17' OR SALE_DATE LIKE '%-18' OR SALE_DATE LIKE '%-19' OR SALE_DATE LIKE '%-2_' OR SALE_DATE IN ('11-DEC-16', '12-DEC-16', '13-DEC-16', '14-DEC-16', '15-DEC-16', '16-DEC-16', '17-DEC-16', '18-DEC-16', '19-DEC-16', '20-DEC-16', '21-DEC-16', '22-DEC-16', '23-DEC-16', '24-DEC-16', '25-DEC-16', '26-DEC-16', '27-DEC-16', '28-DEC-16', '29-DEC-16', '30-DEC-16', '31-DEC-16')) AND OBJECTID >= 12344700 AND OBJECTID < 12345200"
+}

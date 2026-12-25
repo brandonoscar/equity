@@ -1,0 +1,32 @@
+source_id: la.west_baton_rouge.last_sale
+state: LA
+county_fips: "22121"
+# West Baton Rouge Parish LA assessor's parcel layer: each parcel's last sale, read only where it
+# has a price above zero (counts on 2026-12-23: 13181 rows, 1867 with a price and a sale date in
+# the window). AISDeedNum, AISBook and AISPage are the conveyance references; AISQualifi is the
+# assessor's flag, kept in the source record. No seller or buyer is published. One DEED instrument
+# per parcel and sale date, no parties, the price as consideration, linked to 22121-<ParcelNumb>:
+# the la.west_baton_rouge.parcels key (that layer's config is on branch claude/county-
+# parcels-r2-1797615061 and does not carry the price). Only sales dated 2016-12-11 on are read (the
+# project's data window).
+api: arcgis
+layer_url: https://gis3.totaland.com/arcgis/rest/services/WestBatonRougeTaxAssessor/WestBatonRouge/MapServer/1
+where: "AISSalesPr > 0 AND AISSaleDat >= DATE '2016-12-11'"
+order_by: [OBJECTID]
+page_size: 1000      # maxRecordCount 1000
+select: [OBJECTID, ParcelNumb, AISSaleDat, AISSalesPr, AISDeedNum, AISBook, AISPage, AISQualifi]
+date_field: AISSaleDat
+partition: year
+first_year: 2016     # the data window starts 2016-12-11 (see where)
+uid: [ParcelNumb, AISSaleDat]
+doc_type: DEED
+doc_type_raw: West Baton Rouge Parish LA assessor last sale
+consideration: AISSalesPr
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumb, county_fips: "22121"}   # = la.west_baton_rouge.parcels parcel_id
+terms:
+  url: https://gis3.totaland.com/arcgis/rest/services/WestBatonRougeTaxAssessor/WestBatonRouge/MapServer
+  summary: "West Baton Rouge Parish Assessor map service on its mapping vendor's public ArcGIS Server (TotaLand Technologies, gis3.totaland.com); no login, token or fee. Service copyright 'W.B.R. Parish, Fenstermaker', layer copyright 'W.B.R. Assessor', layer source link to wbrassessor.org; no licence or use-constraint text (read 2026-12-18 on branch claude/county-parcels-r2-1797615061). gis3.totaland.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-18
+  cost_model: free

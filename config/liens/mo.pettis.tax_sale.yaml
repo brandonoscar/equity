@@ -1,0 +1,50 @@
+source_id: mo.pettis.tax_sale
+state: MO
+min_interval_s: 2.0
+county_fips: "29159"
+# Pettis County, MO Collector of Revenue, the published notice of the 2026 delinquent land tax
+# sale (RSMo 140.170; third publication, sale August 24, 2026; 46 parcels, three newspaper
+# columns a page): parcel number, owner(s), legal description, property address, the taxes due for each
+# year, the total and which offering it is. Missouri property tax is a lien on the land (RSMo
+# 140.010), and a parcel sold can still be redeemed. The notice does not say which parcels were
+# paid or sold afterwards. It prints no date of its own, so the date is the sale's; the amount
+# is the printed TOTAL. The owner is the first line under the parcel number, with the next line
+# when that has no digit in it (a name that runs on: every legal description line here that
+# follows an owner has one); ' / ' separates owners. Debt kind tax_delinquency.
+api: pdf
+url: https://pettiscomo.gov/wp-content/uploads/2026/08/2026_-_delinquent_tax_sale_publication_08-21-2026_pm.pdf
+header: Parcel
+pdf_blocks:
+  columns: '^Parcel [Nn]o\.'
+  start: '^Parcel [Nn]o\.'
+  run_sep: " "
+  line_sep: " // "
+  fields:
+    parcel_number: '^Parcel [Nn]o\. *([0-9]{2} [0-9]{2} [0-9]{2} [0-9]{3} [0-9]{6})'
+    owner: '^Parcel [Nn]o\. *[0-9 ]+// (.+?) // (?:([^0-9]+?) // )?'
+    situs: ' // ((?:(?! // ).)+) // 20[0-9]{2}: \$'
+    total: 'TOTAL: \$ ?([0-9,]+\.[0-9]{2})'
+    offering: 'TOTAL: [^/]+ // ([0-9A-Z]+ OFFERING)'
+  doc_fields:
+    sale_date: 'on ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}), that being the fourth Monday'
+  require: [parcel_number, owner, total, sale_date]
+text_dates: [sale_date]
+date_field: sale_date
+uid: parcel_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Pettis County MO delinquent land tax sale notice (RSMo 140.170)
+amount: total
+parties:
+  - role: debtor
+    name: owner
+    split: " / "
+    address: {line1: situs, state_const: MO}   # the property (city not printed)
+  - {role: creditor, const: Pettis County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "29159"}
+extra_pii: [owner, situs]
+terms:
+  url: https://pettiscomo.gov/wp-content/uploads/2026/08/2026_-_delinquent_tax_sale_publication_08-21-2026_pm.pdf
+  summary: "Pettis County, MO Collector's statutory notice of the delinquent land tax sale (RSMo 140.170, a published notice), a free PDF on the county site, no login; the notice states no license or use restriction. robots.txt disallows only /wp-admin/."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

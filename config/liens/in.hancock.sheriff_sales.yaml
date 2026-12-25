@@ -1,0 +1,43 @@
+source_id: in.hancock.sheriff_sales
+state: IN
+county_fips: "18059"
+# Hancock County IN Sheriff's page of upcoming foreclosure sales: a paragraph a sale with the date
+# (or CANCELED), 'plaintiff vs', defendant, cause number, address and judgment. An Indiana
+# sheriff's sale follows a court's foreclosure judgment (Ind. Code 32-30-10): one EXECUTION per
+# cause number, dated by the sale, and a forced_sale. A paragraph with extra lines (added costs,
+# notes) is left out: its judgment cannot be told from its other figures. Current sales only: each
+# poll is a snapshot. Debt kind: foreclosure.
+adapter_version: "2"
+api: html
+min_interval_s: 10.0     # robots.txt Crawl-delay
+url: https://hancockin.gov/421/Sheriffs-Sale
+html_blocks:
+  names: [listing, plaintiff_vs, defendant, cause_number, address, judgment]
+  require: {listing: '^\d{1,2}/\d{1,2}/\d\d', cause_number: '^\d\d[A-Z]\d\d-\d{4}-', judgment: '\$[0-9]'}
+regex_fields:
+  sale_date: {field: listing, pattern: '^(\S+)'}
+  plaintiff: {field: plaintiff_vs, pattern: '^(.*?),?\s+(?i:vs?\.?)$'}
+us_short_dates: [sale_date]
+address_split: {field: address, prefix: prop_}
+date_field: sale_date
+uid: cause_number
+doc_type: EXECUTION
+doc_type_raw: Hancock County IN sheriff's sale
+amount: judgment
+amount_in_text: true
+forced_sale:
+  sale_type: mortgage_judicial
+  date: sale_date
+  status: {field: listing, map: {'cancel': cancelled, 'reset|postpone': postponed}, default: scheduled}
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: prop_line1, city: prop_city, state_const: IN, zip: prop_zip}
+  - {role: creditor, name: plaintiff}
+extra_pii: [address, defendant, plaintiff_vs]
+terms:
+  url: https://hancockin.gov/421/Sheriffs-Sale
+  summary: "Hancock County IN Sheriff's public page on the county's own site, no login, CAPTCHA or fee. No terms of use linked, only a privacy policy (looked at 2026-12-23). robots.txt allows the page, for named AI crawlers too, and asks for a 10-second crawl delay, which is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

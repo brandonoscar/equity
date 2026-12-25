@@ -1,0 +1,28 @@
+source_id: ia.butler.last_sale
+state: IA
+county_fips: "19023"
+# County of Butler IA parcels (item 'Parcels Backfilled', snippet 'Parcels202606', 14,044 rows on
+# 2026-12-23): each parcel's latest sale, one DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 = none). The layer names no owner. Class and the
+# assessed values stay in the source record.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services9.arcgis.com/jIUaDZdgfolKpFKx/arcgis/rest/services/Parcels_Backfilled/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, Name, SaleDate, SalePrice, Class, ASV, AssdLandVal, AssdImpVal, AssdDwellVal]
+date_field: SaleDate
+partition: year
+first_year: 2016
+where: "SaleDate >= DATE '2016-12-11'"
+uid: [Name, SaleDate]
+doc_type: DEED
+doc_type_raw: Butler County IA assessor last sale
+consideration: SalePrice
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: Name, county_fips: "19023"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f7eb2db5271a41dfbb072a4a4807955d
+  summary: "County of Butler IA public ArcGIS Online item, hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

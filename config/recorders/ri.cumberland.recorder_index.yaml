@@ -1,0 +1,194 @@
+# Town of Cumberland (RI, Providence County): the land evidence index behind the town's public
+# search (NewVision Systems "BrowserView", http://131.109.113.243/LandEvidenceSearch/, the
+# address the town's records page links). Rhode Island records by city and town, not county.
+# Read by src/equity/adapters/newvision_browserview.py (read ny.erie.clerk_index.yaml's header
+# for the API). clientinfo on 2026-12-22: authentication 0, encryptData 0, no useRecaptcha or
+# useRecaptchaV3 flag, verifyDate 2026-12-10; the optional login is for printing.
+#
+# Sides, read 2026-12-22 on every row of the lien, execution and tax types since 2016-12-11 (up
+# to 1,000 rows a type group) and on 14-day samples of all types from 12 months of 2017-2026:
+# "*" (direct) is the owner, debtor or borrower and "" (reverse) the creditor, lender or
+# government, on the lien AND on its discharge or release (546 of 697 discharges name a bank
+# on the reverse side, 625 name only people on the direct one). An assignment lists the
+# borrower beside or instead of the assignor, so assignments are other/other.
+#
+# Codes read as what the town's own list calls them (the comment on each line). A release of an
+# execution or federal tax lien links the document it ends (index_xref). Mortgage discharges
+# link their mortgage too, but reading those pages (about 7 a day) would add about 10 hours to
+# the load: left to name matching, as in Erie.
+# TODO(Brandon): confirm
+#  - TAX LIEN and NOTICE OF TAX LIEN mix the State and the IRS under one code: OTHER.
+#  - NOTICE OF LIEN - STATE names only "State of Rhode Island", not the agency: STATUTORY_LIEN.
+#  - Rhode Island gives a money judgment no general lien on real estate; an execution or an
+#    attachment is levied on it. JUD and FJ (about 40 in ten years, sides mixed) are
+#    COURT_ORDER other/other and are not in judgment_filings.yaml.
+#
+# legal_1 is the property address and legal_2 the town's plat-lot number ('004-0323-000'),
+# which is the statewide layer's PlatLot after the town code: 2,381 of 2,723 different numbers
+# in the samples are in ri.statewide.parcels as 44007-CU<number>. Condominium units
+# ('054-0032-K04/1104') are not in that layer and give a data issue, not a parcel.
+platform: newvision_browserview
+source_id: ri.cumberland.recorder_index
+name: "Town of Cumberland (RI) land evidence records"
+county_fips: "44007"
+base_url: http://131.109.113.243/LandEvidenceSearch/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+index_lag_days: 21
+# Seconds between requests to the host (one clientinfo and one search a day, plus a page for
+# each release that names what it ends).
+min_interval_s: 2.0
+verified_status: [V]
+skip_names: []
+# The search rows carry no amount.
+amount_doc_types: []
+consideration_doc_types: []
+parcel_column: {field: legal_2, pattern: '(\d{3}-\d{4}-\d{3})', uid: 'CU{0}'}
+# One search a day for every code below (the busiest sampled fortnight had 1,206 rows; the site
+# returns at most 1,000 a search, and the adapter splits a day that has more).
+search_groups:
+  - [EXEC, WRITATTA, WRIT, MOTNATT, JUD, FJ, CONSORDJ, FINDECTA, JUDAVDLI, DISCHEXE, FTL, FTLOLD,
+     FTLREL, RELFTL, FTLREV, FTLWTHDR, STTAXLIE, EMPNOTTL, DLTLIEN, STEMPTAX, TAXLIEN, NOTICETL,
+     INHTAXLI, CORRTAXL, NOTICELIRE, RELSTL, DSCHLIE, DISCHINH, NOTICELI, STNOTLIE, NOTIICEL,
+     LIEN, MECHLIEN, TOWNLIEN, TAXLIENT, NOTICEIN, LIENBAIL, NOTICEDI, ASSGNLIE, CUMBLIEN,
+     DISCHTOW, DISCHLIE, DISCHLIS, LIS, LISPND, NLP, LISPDNBA, NOTICEPE, PETITION, COMPLAIN,
+     COLLCTRE, TRSRET, TRSRETTW, TRSRETWS, TRSRETFR, TAXSALE, TAXSALET, TRSCRTR, TRSCERTR,
+     REDMDEED, ASSGNTAX, RIHRDMDE, RIHDISP, MORT, MORTDEED, CORRMORT, RIHMORT, MORTTOWN, AFFORDMO,
+     SBAMORT, DISCHARG, RIHDISCH, AFFORDDI, CORRDISC, PRTTEL, ASSGN, ASSGNMOR, CORRASSG, BLNKASSG,
+     RIHASSIG, REASSGNM, AMENDMOR, AMENDSBA, MOD, MODAGREE, ASSGNREN, SUBORDINAT, SUBAGREE,
+     SUBOFMOR, SUBTWN, RIHSUB, WD, QCD, TRUSTEED, DEED, EXECDEED, ADMDEED, GUARDDEE, FORDEED,
+     DEEDLIEU, MORTEDEE, BARGSALE, BRGSALE, DEEDTOWN, CLCTDE, COLLCTDE, TAXSALED, TRSDEED,
+     CORRDEED, CORRTRST, CORRBARG, CORRCOLL, RIHDEED, RIHFORCL, RIH-COLDEE]
+# Codes never searched, so never stored (data minimization): military discharges (DD214, DD256,
+# NGB22), death certificates, wills, conservatorships, veteran and senior tax deferments,
+# homesteads, name changes; decrees and orders (the court is not named and may be a family
+# court); UCC filings; municipal lien certificates (a statement of taxes due, not a lien);
+# trusts, powers of attorney, permits, maps, zoning and every other code.
+codes:
+  # executions, attachments and court papers
+  EXEC: {doc_type: EXECUTION, direct: debtor, reverse: creditor}  # Execution
+  WRITATTA: {doc_type: OTHER, direct: other, reverse: other}  # Writ of Attachment
+  WRIT: {doc_type: OTHER, direct: other, reverse: other}  # Writ
+  MOTNATT: {doc_type: OTHER, direct: other, reverse: other}  # Motion to Attach
+  JUD: {doc_type: COURT_ORDER, direct: other, reverse: other}  # Judgement
+  FJ: {doc_type: COURT_ORDER, direct: other, reverse: other}  # Final Judgment
+  CONSORDJ: {doc_type: COURT_ORDER, direct: other, reverse: other}  # Consent Order & Judgment
+  FINDECTA: {doc_type: COURT_ORDER, direct: other, reverse: other}  # Final decree in tax lien case
+  JUDAVDLI: {doc_type: COURT_ORDER, direct: other, reverse: other}  # Judgment to Avoid Judicial Lien
+  DISCHEXE: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}  # Discharge Execution
+  # federal and state tax liens and their ends
+  FTL: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}  # IRS Federal  Tax Lien
+  FTLOLD: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}  # Federal Tax Lien
+  FTLREL: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}  # IRS Federal Tax Release
+  RELFTL: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}  # Release of Federal Tax Lien
+  FTLREV: {doc_type: OTHER, direct: debtor, reverse: creditor}  # IRS Federal Tax Revoked
+  FTLWTHDR: {doc_type: OTHER, direct: debtor, reverse: creditor}  # IRS Federal Tax Withdrawn
+  STTAXLIE: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}  # State Tax Lien
+  EMPNOTTL: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}  # Employer Notice of Tax Lien
+  DLTLIEN: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}  # DLT Tax Lien
+  STEMPTAX: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}  # State Employer Tax
+  TAXLIEN: {doc_type: OTHER, direct: debtor, reverse: creditor}  # Tax Lien
+  NOTICETL: {doc_type: OTHER, direct: debtor, reverse: creditor}  # Notice of Tax Lien
+  INHTAXLI: {doc_type: OTHER, direct: debtor, reverse: creditor}  # Inheritance Tax Lien
+  CORRTAXL: {doc_type: OTHER, direct: debtor, reverse: creditor}  # Corrected Tax Lien
+  NOTICELIRE: {doc_type: EXTENSION, direct: debtor, reverse: creditor}  # Notice of Tax Lien Renewal-State
+  RELSTL: {doc_type: RELEASE, direct: debtor, reverse: creditor}  # Release of State Tax Lien
+  DSCHLIE: {doc_type: RELEASE, direct: debtor, reverse: creditor}  # Discharge of Lien - State
+  DISCHINH: {doc_type: RELEASE, direct: debtor, reverse: creditor}  # Discharge of Inheritance Tax Lien
+  # state, town, mechanic's and other liens; lis pendens
+  NOTICELI: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}  # Notice of Lien - State
+  STNOTLIE: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}  # State - Notice of Lien
+  NOTIICEL: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}  # Notice of Lien -Town
+  LIEN: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}  # Lien
+  MECHLIEN: {doc_type: MECHANICS_LIEN, direct: debtor, reverse: creditor}  # Mechanic's Lien
+  TOWNLIEN: {doc_type: OTHER, direct: other, reverse: other}  # Town Lien
+  TAXLIENT: {doc_type: OTHER, direct: other, reverse: other}  # Tax Lien - Town
+  NOTICEIN: {doc_type: OTHER, direct: other, reverse: other}  # Notice of Intention
+  LIENBAIL: {doc_type: OTHER, direct: other, reverse: other}  # Lien - Bail Bondsmen
+  NOTICEDI: {doc_type: OTHER, direct: other, reverse: other}  # Notice of Disposal of Tax Lien
+  ASSGNLIE: {doc_type: ASSIGNMENT, direct: other, reverse: other}  # Assignment of a Lien
+  CUMBLIEN: {doc_type: RELEASE, direct: other, reverse: other}  # Cumberland Lien Discharge
+  DISCHTOW: {doc_type: RELEASE, direct: other, reverse: other}  # Discharge-Town
+  DISCHLIE: {doc_type: RELEASE, direct: other, reverse: other}  # Discharge Lien Bail Bondsmen
+  DISCHLIS: {doc_type: RELEASE, direct: other, reverse: other}  # Discharge Lis Penden-Bail Bondsmen
+  LIS: {doc_type: LIS_PENDENS, direct: other, reverse: other}  # Lis
+  LISPND: {doc_type: LIS_PENDENS, direct: other, reverse: other}  # Lis Pend
+  NLP: {doc_type: LIS_PENDENS, direct: other, reverse: other}  # Notice of Lis Pendens
+  LISPDNBA: {doc_type: LIS_PENDENS, direct: other, reverse: other}  # Lis Pendens bail bondsmen
+  NOTICEPE: {doc_type: OTHER, direct: other, reverse: other}  # Notice of Filing of Petition
+  PETITION: {doc_type: OTHER, direct: other, reverse: other}  # Petition
+  COMPLAIN: {doc_type: OTHER, direct: other, reverse: other}  # Complaint
+  # tax sale papers
+  COLLCTRE: {doc_type: OTHER, direct: other, reverse: other}  # Collector's Return/Notice
+  TRSRET: {doc_type: OTHER, direct: other, reverse: other}  # Treasurer's Return
+  TRSRETTW: {doc_type: OTHER, direct: other, reverse: other}  # Treasurer's Return-Town
+  TRSRETWS: {doc_type: OTHER, direct: other, reverse: other}  # Water/Sewer Collector Return/Notice
+  TRSRETFR: {doc_type: OTHER, direct: other, reverse: other}  # Fire District Collector Return/Notice
+  TAXSALE: {doc_type: OTHER, direct: other, reverse: other}  # Tax Sale
+  TAXSALET: {doc_type: OTHER, direct: other, reverse: other}  # Tax Sale - Town
+  TRSCRTR: {doc_type: OTHER, direct: other, reverse: other}  # Treasurers Cert - Redemption
+  TRSCERTR: {doc_type: OTHER, direct: other, reverse: other}  # Treasurer's Certificate of Receipt-Town
+  REDMDEED: {doc_type: OTHER, direct: other, reverse: other}  # Redemption Deed
+  ASSGNTAX: {doc_type: OTHER, direct: other, reverse: other}  # Assignment of Tax Title
+  RIHRDMDE: {doc_type: OTHER, direct: other, reverse: other}  # RI Housing Redemption Deed
+  RIHDISP: {doc_type: OTHER, direct: other, reverse: other}  # RI Housing Notice of Disposal
+  # mortgages, their discharges, assignments and changes
+  MORT: {doc_type: MORTGAGE, direct: borrower, reverse: lender}  # Mortgage
+  MORTDEED: {doc_type: MORTGAGE, direct: borrower, reverse: lender}  # Mortgage Deed
+  CORRMORT: {doc_type: MORTGAGE, direct: borrower, reverse: lender}  # Corrective Mortgage
+  RIHMORT: {doc_type: MORTGAGE, direct: borrower, reverse: lender}  # RI Housing Mortgage
+  MORTTOWN: {doc_type: MORTGAGE, direct: borrower, reverse: lender}  # Mortgage-Town
+  AFFORDMO: {doc_type: MORTGAGE, direct: borrower, reverse: lender}  # Affordability Mortgage
+  SBAMORT: {doc_type: MORTGAGE, direct: borrower, reverse: lender}  # SBA MORTGAGE
+  DISCHARG: {doc_type: RELEASE, direct: borrower, reverse: lender}  # Discharge
+  RIHDISCH: {doc_type: RELEASE, direct: borrower, reverse: lender}  # RI Housing Discharge
+  AFFORDDI: {doc_type: RELEASE, direct: borrower, reverse: lender}  # Affordability Discharge
+  CORRDISC: {doc_type: RELEASE, direct: borrower, reverse: lender}  # Corrective Discharge
+  PRTTEL: {doc_type: PARTIAL_RELEASE, direct: other, reverse: other}  # Partial Release
+  ASSGN: {doc_type: ASSIGNMENT, direct: other, reverse: other}  # Assignment
+  ASSGNMOR: {doc_type: ASSIGNMENT, direct: other, reverse: other}  # Assignment of Mortgage
+  CORRASSG: {doc_type: ASSIGNMENT, direct: other, reverse: other}  # Corrective Assignment
+  BLNKASSG: {doc_type: ASSIGNMENT, direct: other, reverse: other}  # Blanket Assignment
+  RIHASSIG: {doc_type: ASSIGNMENT, direct: other, reverse: other}  # RI Housing Assignment
+  REASSGNM: {doc_type: ASSIGNMENT, direct: other, reverse: other}  # Reassisnment of Mortgage
+  AMENDMOR: {doc_type: MODIFICATION, direct: other, reverse: other}  # Amendment of Mortgage
+  AMENDSBA: {doc_type: MODIFICATION, direct: other, reverse: other}  # Amended  SBA Mortgage
+  MOD: {doc_type: MODIFICATION, direct: other, reverse: other}  # Modification
+  MODAGREE: {doc_type: MODIFICATION, direct: other, reverse: other}  # (no name in the list)
+  ASSGNREN: {doc_type: ASSIGNMENT_OF_RENTS, direct: borrower, reverse: lender}  # Assignment of Rent
+  SUBORDINAT: {doc_type: SUBORDINATION, direct: other, reverse: other}  # Subordination
+  SUBAGREE: {doc_type: SUBORDINATION, direct: other, reverse: other}  # Subordinate Agreement
+  SUBOFMOR: {doc_type: SUBORDINATION, direct: other, reverse: other}  # Subordination of Mortgage
+  SUBTWN: {doc_type: SUBORDINATION, direct: other, reverse: other}  # Subordination-Town
+  RIHSUB: {doc_type: SUBORDINATION, direct: other, reverse: other}  # RI Housing Subordination
+  # deeds
+  WD: {doc_type: DEED, direct: grantor, reverse: grantee}  # Warranty Deed
+  QCD: {doc_type: DEED, direct: grantor, reverse: grantee}  # Quit Claim Deed
+  TRUSTEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Trustee's Deed
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Deed
+  EXECDEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Executor's Deed
+  ADMDEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Administrators Deed
+  GUARDDEE: {doc_type: DEED, direct: grantor, reverse: grantee}  # Guardian's Deed
+  FORDEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Foreclosure Deed
+  DEEDLIEU: {doc_type: DEED, direct: grantor, reverse: grantee}  # Deed in Lieu of Foreclosure
+  MORTEDEE: {doc_type: DEED, direct: grantor, reverse: grantee}  # Mortgagee Deed
+  BARGSALE: {doc_type: DEED, direct: grantor, reverse: grantee}  # Bargain and Sale Deed
+  BRGSALE: {doc_type: DEED, direct: grantor, reverse: grantee}  # Bargain and Sale
+  DEEDTOWN: {doc_type: DEED, direct: grantor, reverse: grantee}  # Deed-Town
+  CLCTDE: {doc_type: DEED, direct: grantor, reverse: grantee}  # Collector's Deed
+  COLLCTDE: {doc_type: DEED, direct: grantor, reverse: grantee}  # Collector's Deed-Town
+  TAXSALED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Tax Sale Deed
+  TRSDEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Treasurer's Deed
+  CORRDEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # Corrective Deed
+  CORRTRST: {doc_type: DEED, direct: grantor, reverse: grantee}  # Corrective Trustee's Deed
+  CORRBARG: {doc_type: DEED, direct: grantor, reverse: grantee}  # Corrective Bargain & Sale Deed
+  CORRCOLL: {doc_type: DEED, direct: grantor, reverse: grantee}  # Corrective Collector's Deed
+  RIHDEED: {doc_type: DEED, direct: grantor, reverse: grantee}  # RI Housing Deed
+  RIHFORCL: {doc_type: DEED, direct: grantor, reverse: grantee}  # RI Housing Foreclosure Deed
+  RIH-COLDEE: {doc_type: DEED, direct: grantor, reverse: grantee}  # RI Housing Collector's Deed
+terms:
+  url: http://131.109.113.243/LandEvidenceSearch/
+  summary: "Town of Cumberland RI land evidence search (NewVision BrowserView), read 2026-12-22: the index search needs no login (clientinfo authentication 0) and has no CAPTCHA (no useRecaptcha flag, no reCAPTCHA script); an account and fee apply only to printing images, which are not read. The search page carries no terms, disclaimer or clause on automated access. robots.txt answers 404. Requests are spaced 2 s apart, one recording day at a time."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA)"

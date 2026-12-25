@@ -1,0 +1,31 @@
+source_id: nm.torrance.parcels
+state: NM
+# Torrance County NM (Moriarty, Estancia, Mountainair) parcels with the assessor's roll joined,
+# hosted by Sidwell (last edited 2024-08-08, so owners are as of August 2024): 29,169 polygons on
+# 2026-12-23, 28,723 with an owner. The item does not name the county: its extent and the parcels'
+# towns are Torrance County's. No values. AmountDue and Delinquent, two fields without an
+# explanation or a year, are not used. The deeds are nm.torrance.last_deed and
+# nm.torrance.last_deed_2024.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPoly/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "057"}
+fields:
+  parcel_id: UPC            # 19 digits
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: {join: [STREETNO, DIRECTION, STREETNAME, DESIGNATIO]}
+  situs_state: {const: NM}
+value_basis: "No value or tax-year fields on the layer, so no assessment rows are written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=98b3efb1eb1449bebc618e4c2d6474a7
+  summary: "Public hosted feature service in the Sidwell Company's ArcGIS Online organisation (urlKey Sidwell, the company that hosts county parcel sites), item 'ParcelPoly', free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

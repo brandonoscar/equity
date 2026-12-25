@@ -1,0 +1,37 @@
+source_id: ga.rockdale.delinquent_taxes
+state: GA
+county_fips: "13247"   # Rockdale County (Conyers)
+# Rockdale County GA Tax Commissioner 'Delinquent Tax File' (workbook, issue of 2026-12-02): 4,601
+# unpaid 2026 real property bills, $15,477,283.66 owed, one per parcel, with owner, situs, the
+# original amount, what was paid and the total still owed. Unpaid Georgia property tax is a lien
+# on the parcel from January 1 of the tax year (O.C.G.A. 48-2-56), so that is the date.
+# The workbook also carries taxpayers' e-mail addresses, phone numbers and the office's call notes:
+# `select` keeps those columns out of everything we store.
+# Parcel ids were read as numbers and lost their leading zeros; padded to ten characters, 447 of
+# the 468 parcels of ga.rockdale.tax_sale_properties are here (211 without). Debt kind:
+# tax_delinquency.
+api: xlsx
+url: https://www.rockdaletaxoffice.org/property-tax-sales
+link_from:
+  page: https://www.rockdaletaxoffice.org/property-tax-sales
+  pattern: '(?i)/uploads/[^"]*delinquent[^"]*\.xlsx'
+sheet: 0
+select: [parid, propertytype, priorrollyear, situs, owner, total_amt, paid_amt, original_amount]
+year_dates: [priorrollyear]
+date_field: priorrollyear
+positive_amount: true
+uid: [parid, priorrollyear]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Rockdale County delinquent property tax bill
+amount: total_amt
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Rockdale County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parid, county_fips: "13247", zfill: 10}
+extra_pii: [situs]
+terms:
+  url: https://www.rockdaletaxoffice.org/property-tax-sales
+  summary: "Rockdale County GA Tax Commissioner, Property Tax Sales page: free workbook download, no login, CAPTCHA or fee; no licence, terms of use or bar on automated access or copying found on the page (read 2026-12-23). robots.txt disallows only /cgi-bin/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

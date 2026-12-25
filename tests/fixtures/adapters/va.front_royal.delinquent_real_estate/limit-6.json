@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "amount_due": "7.10",
+   "list_as_of": "2026-07-31",
+   "map": "20A1 1 1 4",
+   "name": "TESTOWNER 838ADF",
+   "other_name": "",
+   "years": "2026-2026"
+  },
+  {
+   "amount_due": "173.76",
+   "list_as_of": "2026-07-31",
+   "map": "20A1 1 1 5A",
+   "name": "TESTOWNER 838ADF",
+   "other_name": "",
+   "years": "2026-2026"
+  },
+  {
+   "amount_due": "28.66",
+   "list_as_of": "2026-07-31",
+   "map": "20A1 1 4 9A",
+   "name": "TESTOWNER D68E51 LLC",
+   "other_name": "",
+   "years": "2026-2026"
+  },
+  {
+   "amount_due": "18.86",
+   "list_as_of": "2026-07-31",
+   "map": "20A1 2 1 24",
+   "name": "TESTOWNER 0EAECC",
+   "other_name": "",
+   "years": "2025-2026"
+  },
+  {
+   "amount_due": "18.86",
+   "list_as_of": "2026-07-31",
+   "map": "20A1 2 1 25",
+   "name": "TESTOWNER 0EAECC",
+   "other_name": "",
+   "years": "2025-2026"
+  },
+  {
+   "amount_due": "390.44",
+   "list_as_of": "2026-07-31",
+   "map": "20A1 2 1 26",
+   "name": "TESTOWNER 0EAECC",
+   "other_name": "",
+   "years": "2025-2026"
+  }
+ ],
+ "url": "https://frontroyalva.com/DocumentCenter/View/623/Delinquent-Real-Estate-Taxes"
+}

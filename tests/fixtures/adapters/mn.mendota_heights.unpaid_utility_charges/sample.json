@@ -1,0 +1,785 @@
+{
+ "rows": [
+  {
+   "certified": "449.74",
+   "file": "2022-11-15",
+   "parcel_number": "277127502260",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "508.72",
+   "file": "2022-11-15",
+   "parcel_number": "276970301020",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "485.68",
+   "file": "2022-11-15",
+   "parcel_number": "270250026020",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "546.78",
+   "file": "2022-11-15",
+   "parcel_number": "270240079060",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "572.60",
+   "file": "2022-11-15",
+   "parcel_number": "270380013020",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "497.78",
+   "file": "2022-11-15",
+   "parcel_number": "270380038040",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "521.74",
+   "file": "2022-11-15",
+   "parcel_number": "270420000170",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "523.96",
+   "file": "2022-11-15",
+   "parcel_number": "277640202030",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "497.46",
+   "file": "2022-11-15",
+   "parcel_number": "273765003070",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "434.80",
+   "file": "2022-11-15",
+   "parcel_number": "272245402010",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "497.68",
+   "file": "2022-11-15",
+   "parcel_number": "272245002060",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "858.76",
+   "file": "2022-11-15",
+   "parcel_number": "274210001040",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "382.42",
+   "file": "2022-11-15",
+   "parcel_number": "272490001070",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "514.50",
+   "file": "2022-11-15",
+   "parcel_number": "271715104010",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "315.56",
+   "file": "2022-11-15",
+   "parcel_number": "278130000062",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "505.86",
+   "file": "2022-11-15",
+   "parcel_number": "273860004070",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "469.08",
+   "file": "2022-11-15",
+   "parcel_number": "275750003080",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "565.46",
+   "file": "2022-11-15",
+   "parcel_number": "275750003120",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "691.04",
+   "file": "2022-11-15",
+   "parcel_number": "271710001160",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "626.62",
+   "file": "2022-11-15",
+   "parcel_number": "271710001210",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "289.12",
+   "file": "2022-11-15",
+   "parcel_number": "273250002050",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "756.32",
+   "file": "2022-11-15",
+   "parcel_number": "277115013040",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "606.50",
+   "file": "2022-11-15",
+   "parcel_number": "277640100050",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "662.44",
+   "file": "2022-11-15",
+   "parcel_number": "274920001021",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "584.02",
+   "file": "2022-11-15",
+   "parcel_number": "273767502020",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "492.34",
+   "file": "2022-11-15",
+   "parcel_number": "277640100241",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "354.02",
+   "file": "2022-11-15",
+   "parcel_number": "276470002050",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "553.16",
+   "file": "2022-11-15",
+   "parcel_number": "276970207140",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "595.38",
+   "file": "2022-11-15",
+   "parcel_number": "270230050021",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "506.66",
+   "file": "2022-11-15",
+   "parcel_number": "275420001071",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "471.30",
+   "file": "2022-11-15",
+   "parcel_number": "276970303120",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "874.70",
+   "file": "2022-11-15",
+   "parcel_number": "270380036051",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "529.32",
+   "file": "2022-11-15",
+   "parcel_number": "273760002010",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "653.58",
+   "file": "2022-11-15",
+   "parcel_number": "272780007060",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "543.38",
+   "file": "2022-11-15",
+   "parcel_number": "272780013030",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "506.66",
+   "file": "2022-11-15",
+   "parcel_number": "272780005090",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "516.12",
+   "file": "2022-11-15",
+   "parcel_number": "271515004020",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "408.66",
+   "file": "2022-11-15",
+   "parcel_number": "274530000230",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "466.96",
+   "file": "2022-11-15",
+   "parcel_number": "271830101200",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "329.16",
+   "file": "2022-11-15",
+   "parcel_number": "271830202130",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "418.36",
+   "file": "2022-11-15",
+   "parcel_number": "273180002110",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "698.52",
+   "file": "2022-11-15",
+   "parcel_number": "272780018060",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "498.44",
+   "file": "2022-11-15",
+   "parcel_number": "272840004110",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "530.26",
+   "file": "2022-11-15",
+   "parcel_number": "274822503060",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "314.64",
+   "file": "2022-11-15",
+   "parcel_number": "271830101010",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "501.42",
+   "file": "2022-11-15",
+   "parcel_number": "276455000080",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "530.92",
+   "file": "2022-11-15",
+   "parcel_number": "274160101090",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "556.52",
+   "file": "2022-11-15",
+   "parcel_number": "271915000070",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "760.60",
+   "file": "2022-11-15",
+   "parcel_number": "274530000140",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "558.00",
+   "file": "2022-11-15",
+   "parcel_number": "271830206110",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "534.62",
+   "file": "2022-11-15",
+   "parcel_number": "274160102010",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "98.16",
+   "file": "2022-11-15",
+   "parcel_number": "270360077011",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "114.20",
+   "file": "2022-11-15",
+   "parcel_number": "270410036011",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "114.20",
+   "file": "2022-11-15",
+   "parcel_number": "273070000060",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "584.14",
+   "file": "2022-11-15",
+   "parcel_number": "270400025010",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "143.76",
+   "file": "2022-11-15",
+   "parcel_number": "271785000450",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "124.30",
+   "file": "2022-11-15",
+   "parcel_number": "272780019120",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "317.20",
+   "file": "2022-11-15",
+   "parcel_number": "274825101010",
+   "section": "CERTIFYING DELINQUENT UTILITY CHARGES"
+  },
+  {
+   "certified": "75.80",
+   "file": "2022-11-15",
+   "parcel_number": "277540001020",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "732.98",
+   "file": "2022-11-15",
+   "parcel_number": "277540001170",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "112.96",
+   "file": "2022-11-15",
+   "parcel_number": "277540001010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "69.30",
+   "file": "2022-11-15",
+   "parcel_number": "275750002110",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "456.14",
+   "file": "2022-11-15",
+   "parcel_number": "275750003120",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "633.58",
+   "file": "2022-11-15",
+   "parcel_number": "271710001160",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "91.00",
+   "file": "2022-11-15",
+   "parcel_number": "275420001071",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "263.94",
+   "file": "2022-11-15",
+   "parcel_number": "274210005020",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "535.94",
+   "file": "2022-11-15",
+   "parcel_number": "271710001210",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "74.66",
+   "file": "2022-11-15",
+   "parcel_number": "274210003040",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "683.42",
+   "file": "2022-11-15",
+   "parcel_number": "273760002010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "74.32",
+   "file": "2022-11-15",
+   "parcel_number": "278130000062",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "128.16",
+   "file": "2022-11-15",
+   "parcel_number": "271715002100",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "205.34",
+   "file": "2022-11-15",
+   "parcel_number": "277640100100",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "232.16",
+   "file": "2022-11-15",
+   "parcel_number": "277640202030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "144.92",
+   "file": "2022-11-15",
+   "parcel_number": "277640100180",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "559.40",
+   "file": "2022-11-15",
+   "parcel_number": "271715005060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "199.48",
+   "file": "2022-11-15",
+   "parcel_number": "273765005030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "121.64",
+   "file": "2022-11-15",
+   "parcel_number": "271785000110",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "154.92",
+   "file": "2022-11-15",
+   "parcel_number": "271785000160",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "628.00",
+   "file": "2022-11-15",
+   "parcel_number": "277110002030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "751.72",
+   "file": "2022-11-15",
+   "parcel_number": "274210001040",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "410.62",
+   "file": "2022-11-15",
+   "parcel_number": "270240079060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "482.18",
+   "file": "2022-11-15",
+   "parcel_number": "270380049010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "258.10",
+   "file": "2022-11-15",
+   "parcel_number": "274920001021",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "230.08",
+   "file": "2022-11-15",
+   "parcel_number": "277105000340",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "82.78",
+   "file": "2022-11-15",
+   "parcel_number": "276400003060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "444.94",
+   "file": "2022-11-15",
+   "parcel_number": "275220001020",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "355.46",
+   "file": "2022-11-15",
+   "parcel_number": "272336503030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "321.38",
+   "file": "2022-11-15",
+   "parcel_number": "272245002060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "1,684.38",
+   "file": "2022-11-15",
+   "parcel_number": "273860004021",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "374.64",
+   "file": "2022-11-15",
+   "parcel_number": "273860004070",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "168.58",
+   "file": "2022-11-15",
+   "parcel_number": "273860002010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "93.92",
+   "file": "2022-11-15",
+   "parcel_number": "272245002150",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "382.10",
+   "file": "2022-11-15",
+   "parcel_number": "276970303120",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "425.84",
+   "file": "2022-11-15",
+   "parcel_number": "273190000040",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "100.46",
+   "file": "2022-11-15",
+   "parcel_number": "270420000170",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "205.52",
+   "file": "2022-11-15",
+   "parcel_number": "276970207140",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "86.78",
+   "file": "2022-11-15",
+   "parcel_number": "271715104010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "460.32",
+   "file": "2022-11-15",
+   "parcel_number": "272920002010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "180.84",
+   "file": "2022-11-15",
+   "parcel_number": "271650001050",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "111.80",
+   "file": "2022-11-15",
+   "parcel_number": "272245402010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "127.74",
+   "file": "2022-11-15",
+   "parcel_number": "273767502020",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "237.94",
+   "file": "2022-11-15",
+   "parcel_number": "270230050021",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "190.82",
+   "file": "2022-11-15",
+   "parcel_number": "275750003080",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "210.10",
+   "file": "2022-11-15",
+   "parcel_number": "272250101030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "199.64",
+   "file": "2022-11-15",
+   "parcel_number": "276470002050",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "215.24",
+   "file": "2022-11-15",
+   "parcel_number": "271985004030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "477.20",
+   "file": "2022-11-15",
+   "parcel_number": "272780007060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "280.34",
+   "file": "2022-11-15",
+   "parcel_number": "272780013030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "141.26",
+   "file": "2022-11-15",
+   "parcel_number": "272780019050",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "107.34",
+   "file": "2022-11-15",
+   "parcel_number": "272780004170",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "123.66",
+   "file": "2022-11-15",
+   "parcel_number": "272780011030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "66.50",
+   "file": "2022-11-15",
+   "parcel_number": "272780004050",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "115.92",
+   "file": "2022-11-15",
+   "parcel_number": "272780003060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "562.40",
+   "file": "2022-11-15",
+   "parcel_number": "272780018060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "255.60",
+   "file": "2022-11-15",
+   "parcel_number": "272780019180",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "78.76",
+   "file": "2022-11-15",
+   "parcel_number": "272780020050",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "93.06",
+   "file": "2022-11-15",
+   "parcel_number": "274860001060",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "123.66",
+   "file": "2022-11-15",
+   "parcel_number": "271830002140",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "91.00",
+   "file": "2022-11-15",
+   "parcel_number": "274822502010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "190.72",
+   "file": "2022-11-15",
+   "parcel_number": "271830101200",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "791.78",
+   "file": "2022-11-15",
+   "parcel_number": "276475001012",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "244.60",
+   "file": "2022-11-15",
+   "parcel_number": "271515004020",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "78.76",
+   "file": "2022-11-15",
+   "parcel_number": "272255501030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "70.58",
+   "file": "2022-11-15",
+   "parcel_number": "271125101010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "140.00",
+   "file": "2022-11-15",
+   "parcel_number": "271125001010",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "95.08",
+   "file": "2022-11-15",
+   "parcel_number": "272840004110",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "704.52",
+   "file": "2022-11-15",
+   "parcel_number": "274160101090",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "118.70",
+   "file": "2022-11-15",
+   "parcel_number": "273250002050",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "107.32",
+   "file": "2022-11-15",
+   "parcel_number": "277105000172",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  },
+  {
+   "certified": "116.34",
+   "file": "2022-11-15",
+   "parcel_number": "274478002030",
+   "section": "CERTIFYING DELINQUENT WATER CHARGES"
+  }
+ ],
+ "url": "https://www.mendotaheightsmn.gov/AgendaCenter/ViewFile/Agenda/_11152022-28"
+}

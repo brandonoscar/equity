@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "account_number": "P140014",
+   "amount_due": "1,442.62",
+   "owner": "TESTOWNER C0BEB0 LLC",
+   "school_district": "180"
+  },
+  {
+   "account_number": "P244140",
+   "amount_due": "1,300.98",
+   "owner": "TESTOWNER 2D5496",
+   "school_district": "010"
+  },
+  {
+   "account_number": "P203511",
+   "amount_due": "107.47",
+   "owner": "TESTOWNER 8CEAD5",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P19",
+   "amount_due": "9.94",
+   "owner": "TESTOWNER 7B11E1",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P168603",
+   "amount_due": "1,451.79",
+   "owner": "TESTOWNER C87F3B",
+   "school_district": "180"
+  },
+  {
+   "account_number": "P239498",
+   "amount_due": "109.83",
+   "owner": "TESTOWNER 106511",
+   "school_district": "010"
+  },
+  {
+   "account_number": "P238135",
+   "amount_due": "1,251.28",
+   "owner": "TESTOWNER 1DB287 LLC",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P151628",
+   "amount_due": "3.62",
+   "owner": "TESTOWNER 61D887 CORP",
+   "school_district": "090"
+  },
+  {
+   "account_number": "P167792",
+   "amount_due": "271.72",
+   "owner": "TESTOWNER ED6C48",
+   "school_district": "090"
+  },
+  {
+   "account_number": "P203004",
+   "amount_due": "983.96",
+   "owner": "TESTOWNER ED6C48",
+   "school_district": "090"
+  },
+  {
+   "account_number": "P196493",
+   "amount_due": "111.70",
+   "owner": "TESTOWNER 9DC438",
+   "school_district": "090"
+  },
+  {
+   "account_number": "P168449",
+   "amount_due": "32.22",
+   "owner": "TESTOWNER F7AA64 LLC",
+   "school_district": "010"
+  },
+  {
+   "account_number": "P184070",
+   "amount_due": "61.61",
+   "owner": "TESTOWNER 07B47C INC",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P40316",
+   "amount_due": "544.57",
+   "owner": "TESTOWNER 9872C9 INC",
+   "school_district": "061"
+  },
+  {
+   "account_number": "P218073",
+   "amount_due": "442.24",
+   "owner": "TESTOWNER 192F92 LLC",
+   "school_district": "051"
+  }
+ ],
+ "url": "https://www.garlandcounty.org/DocumentCenter/View/8619"
+}

@@ -1,0 +1,51 @@
+source_id: mn.otsego.unpaid_utility_charges
+state: MN
+county_fips: "27171"   # Wright County
+# City of Otsego MN: unpaid water, sewer and other utility accounts put to the City Council to be
+# certified to the Wright County auditor and collected with the property tax (Minn. Stat. 444.075).
+# Exhibits of the council's agenda items, one file per council date. They are the lists the
+# council was asked to certify: an account paid before the county's cut-off is not marked, and
+# later payments are not read.
+# The amount is the total: balance plus fee. One line in 2024 and in 2025 has no parcel number and
+# is left out; the 2026 list adds up to its printed total.
+# The name is the billing customer, who may be a tenant, not the owner: loaded as `other`.
+# Debt kind: utility_lien.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.otsegomn.gov/AgendaCenter
+files:
+  "2024-10-14": https://www.otsegomn.gov/AgendaCenter/ViewFile/Item/158?fileID=7883
+  "2025-10-13": https://www.otsegomn.gov/AgendaCenter/ViewFile/Item/242?fileID=7884
+  "2026-10-12": https://www.otsegomn.gov/AgendaCenter/ViewFile/Item/333?fileID=7979
+header: Account
+pdf_blocks:
+  start: '[0-9]{3}-[0-9]{3}-[0-9]{6}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '([0-9]{3}-[0-9]{3}-[0-9]{6})'
+    customer: '^\s*[0-9]{5}-[0-9]{2}\s*\|\s*([^|0-9\s][^|]*?)\s*\|'
+    service_address: '\|\s*([0-9]+ [^|]*?)\s*(?:\|\s*)?[0-9]{3}-[0-9]{3}-[0-9]{6}'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=[\s|]*(?: // |$))'
+  require: [parcel_number, certified]
+date_field: file
+uid: [file, parcel_number, service_address, customer, certified]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Otsego delinquent utility accounts for certification to property taxes
+amount: certified
+parties:
+  - {role: other, name: customer}
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: Otsego, state_const: MN}
+  - {role: creditor, const: City of Otsego, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27171", strip: "-"}
+extra_pii: [service_address, customer]
+terms:
+  url: https://www.otsegomn.gov/copyright
+  summary: "City of Otsego MN council agenda exhibits, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy pages (read 2026-12-23) reserve rights but do not bar automated access, copying or reuse; no separate terms of use were found. www.otsegomn.gov/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

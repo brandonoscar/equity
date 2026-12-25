@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "balance": "97.01",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER F20CDD"
+  },
+  {
+   "balance": "3,306.74",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER F9D29F"
+  },
+  {
+   "balance": "59.22",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER 61FDB4"
+  },
+  {
+   "balance": "3,221.17",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER 670026"
+  },
+  {
+   "balance": "620.28",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER 4507DE INC"
+  },
+  {
+   "balance": "4,496.98",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER 4507DE INC"
+  }
+ ],
+ "url": "https://www.turnermaine.com/wp-content/uploads/2026/03/Town-Report-2026.pdf"
+}

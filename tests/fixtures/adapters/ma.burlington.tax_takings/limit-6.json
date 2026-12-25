@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "location": "TESTOWNER E6B50A",
+   "owner": "TESTOWNER 1EB983",
+   "parcel_number": "18-9",
+   "taking_date": "2026-06-15",
+   "tax_2020": "90.74",
+   "tax_2021": "113.43",
+   "tax_2022": "125.37",
+   "tax_2023": "129.72",
+   "tax_2024": "142.15",
+   "tax_2025": "145.49"
+  },
+  {
+   "location": "TESTOWNER 859765",
+   "owner": "TESTOWNER 75DD23",
+   "parcel_number": "23-256",
+   "taking_date": "2026-06-15",
+   "tax_2020": "",
+   "tax_2021": "24.13",
+   "tax_2022": "97.51",
+   "tax_2023": "101.52",
+   "tax_2024": "111.75",
+   "tax_2025": "118.64"
+  },
+  {
+   "location": "TESTOWNER 314FE3",
+   "owner": "TESTOWNER 181BFB",
+   "parcel_number": "17-248-5",
+   "taking_date": "2026-06-15",
+   "tax_2020": "",
+   "tax_2021": "28.66",
+   "tax_2022": "123.38",
+   "tax_2023": "127.84",
+   "tax_2024": "140.36",
+   "tax_2025": "142.89"
+  },
+  {
+   "location": "TESTOWNER DE426C",
+   "owner": "TESTOWNER 5DC2CC",
+   "parcel_number": "31-126-1",
+   "taking_date": "2026-06-15",
+   "tax_2020": "",
+   "tax_2021": "17.27",
+   "tax_2022": "69.65",
+   "tax_2023": "72.38",
+   "tax_2024": "79.57",
+   "tax_2025": "84.87"
+  },
+  {
+   "location": "TESTOWNER 15E5B4",
+   "owner": "TESTOWNER 850547",
+   "parcel_number": "5-58-4",
+   "taking_date": "2026-06-15",
+   "tax_2020": "",
+   "tax_2021": "",
+   "tax_2022": "",
+   "tax_2023": "127.84",
+   "tax_2024": "140.36",
+   "tax_2025": "142.89"
+  },
+  {
+   "location": "TESTOWNER C5754C",
+   "owner": "TESTOWNER 15F770",
+   "parcel_number": "5-60-1",
+   "taking_date": "2026-06-15",
+   "tax_2020": "",
+   "tax_2021": "",
+   "tax_2022": "",
+   "tax_2023": "",
+   "tax_2024": "",
+   "tax_2025": "6,185.84"
+  }
+ ],
+ "url": "https://bpd.org/DocumentCenter/View/21155/Notice-of-Tax-Taking"
+}

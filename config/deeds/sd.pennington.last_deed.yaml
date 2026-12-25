@@ -1,0 +1,39 @@
+source_id: sd.pennington.last_deed
+state: SD
+min_interval_s: 2.0
+county_fips: "46103"
+# Pennington County SD parcel layer of the Rapid City / Pennington County open data (the layer
+# sd.pennington.parcels reads; 54,804 rows on 2026-12-23): the last recorded instrument of each
+# parcel, with its date, type code, book and page or document number and the grantee named on it
+# (and the grantor, on the few rows that fill it). No price is published.
+# GranteeInstDate is 'mmddyy' with no century: a year after this one is 19yy; any other is read
+# as 20yy only when the document number (GranteeInstDocNo '202413302') starts with that year. A
+# row whose century cannot be told is not loaded. The layer does not say whether the date is the
+# recording or the signing day.
+# GranteeInstType has no published key: WD and QC (warranty and quit claim deed) load as DEED,
+# every other code (OT, blank and so on) as OTHER with its text kept.
+api: arcgis
+layer_url: https://gis.rcgov.org/server/rest/services/OpenData/TaxParcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, TaxID, GranteeInstDate, GranteeInstBook, GranteeInstPage, GranteeInstType,
+         GranteeInstDocNo, GranteeLastName, Grantee1stName, Grantee1stInitial, GrantorLastName,
+         Grantor1stName, Grantor1stInitial, GrantorInstDate, GrantorInstBook, GrantorInstType]
+date_field: GranteeInstDate
+date_format: {GranteeInstDate: mmddyy}
+century_field: {GranteeInstDate: GranteeInstDocNo}
+partition: oid
+uid: [PIN, GranteeInstDate, GranteeInstBook, GranteeInstPage]
+doc_type: {field: GranteeInstType, default: OTHER, map: {"WD": DEED, "QC": DEED}}
+doc_type_raw: {field: GranteeInstType}
+parties:
+  - role: grantee
+    name: [GranteeLastName, Grantee1stName, Grantee1stInitial]
+  - role: grantor
+    name: [GrantorLastName, Grantor1stName, Grantor1stInitial]
+parcel: {kind: pin, field: PIN, county_fips: "46103"}   # = sd.pennington.parcels PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=27362e2709c2472a90e160e09f906ac4
+  summary: "Rapid City / Pennington County (RCPC) joint GIS open-data item 'RCPC Open Data: Parcels', public FeatureServer in the OpenData folder of gis.rcgov.org, free, no login, token or CAPTCHA. The item has no licenseInfo or accessInformation (read 2026-11-24); no resale, redistribution or mailing-list clause found. gis.rcgov.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

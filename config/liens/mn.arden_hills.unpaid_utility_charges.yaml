@@ -1,0 +1,74 @@
+source_id: mn.arden_hills.unpaid_utility_charges
+state: MN
+county_fips: "27123"   # Ramsey County
+# City of Arden Hills MN: unpaid water, sewer and other utility accounts put to the City Council to be
+# certified to the Ramsey County auditor and collected with the property tax (Minn. Stat. 444.075).
+# Exhibits of the council's agenda items, one file per council date. They are the lists the
+# council was asked to certify: an account paid before the county's cut-off is not marked, and
+# later payments are not read.
+# The amount is the assessment total, the 8% certification fee included. The lists name nobody:
+# parcel, account, service address and amounts only. Quarterly, June 2019 to June 2026, 26 lists:
+# 22 add up to their printed total, the others to within 4 cents (read 2026-12-23). The September
+# 2018 list prints no parcel numbers and is not read.
+# Debt kind: utility_lien.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.cityofardenhills.org/AgendaCenter
+files:
+  "2019-06-10": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/6102?fileID=9065
+  "2019-09-23": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/6346?fileID=9337
+  "2019-12-09": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/6557?fileID=9614
+  "2020-06-22": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/7050?fileID=10309
+  "2020-09-28": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/7296?fileID=10731
+  "2020-12-14": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/7506?fileID=11017
+  "2021-06-14": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/8008?fileID=11877
+  "2021-09-27": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/8295?fileID=12408
+  "2021-12-13": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/8586?fileID=12784
+  "2022-04-11": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/8815?fileID=13570
+  "2022-06-27": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/9039?fileID=13997
+  "2022-09-26": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/9323?fileID=14644
+  "2022-11-28": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/9518?fileID=16018
+  "2023-04-10": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/9898?fileID=16572
+  "2023-06-12": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/10136?fileID=16931
+  "2023-09-25": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/10552?fileID=18330
+  "2023-11-27": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/10858?fileID=18606
+  "2024-04-08": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/11289?fileID=19102
+  "2024-06-24": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/11541?fileID=19535
+  "2024-09-23": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/11835?fileID=19953
+  "2024-11-25": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/12059?fileID=20171
+  "2025-04-14": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/12362?fileID=20648
+  "2025-06-23": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/12593?fileID=20993
+  "2025-09-22": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/12933?fileID=21413
+  "2026-04-13": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/13463?fileID=22166
+  "2026-06-22": https://www.cityofardenhills.org/AgendaCenter/ViewFile/Item/13686?fileID=22485
+header: Account
+pdf_blocks:
+  start: '[0-9]{12}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '([0-9]{12})'
+    account: '([0-9]{6}-[0-9]{3})'
+    service_address: '[0-9]{6}-[0-9]{3}\s*(?:\|\s*)?([0-9]+ [^|]*?)\s*\|'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=\s*(?: // |$))'
+  require: [account, parcel_number, certified]
+date_field: file
+uid: [file, account, parcel_number, certified]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Arden Hills delinquent utility accounts for certification to property taxes
+amount: certified
+parties:
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: Arden Hills, state_const: MN}
+  - {role: creditor, const: City of Arden Hills, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27123"}
+extra_pii: [service_address]
+terms:
+  url: https://www.cityofardenhills.org/copyright
+  summary: "City of Arden Hills MN council agenda exhibits, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy pages (read 2026-12-23) reserve rights but do not bar automated access, copying or reuse; no separate terms of use were found. www.cityofardenhills.org/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

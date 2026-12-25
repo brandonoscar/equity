@@ -1,0 +1,34 @@
+{
+ "layer": "https://gis.minnehahacounty.gov/minnemap/rest/services/Equalization/CommercialSales/MapServer/1",
+ "rows": [
+  {
+   "CLASS": 8,
+   "OBJECTID": 1,
+   "Sale_Date": 1742428800000,
+   "Sale_Price": 1480000,
+   "TAG": "011627152058000"
+  },
+  {
+   "CLASS": 8,
+   "OBJECTID": 2,
+   "Sale_Date": 1756339200000,
+   "Sale_Price": 945000,
+   "TAG": "011634178012000"
+  },
+  {
+   "CLASS": 8,
+   "OBJECTID": 3,
+   "Sale_Date": 1749686400000,
+   "Sale_Price": 5800000,
+   "TAG": "011631201001000"
+  },
+  {
+   "CLASS": 7,
+   "OBJECTID": 4,
+   "Sale_Date": 1746576000000,
+   "Sale_Price": 640000,
+   "TAG": "011634480003000"
+  }
+ ],
+ "where": "1=1"
+}

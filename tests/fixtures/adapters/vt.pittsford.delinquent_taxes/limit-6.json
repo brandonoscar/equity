@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "as_of": "2025-06-30",
+   "tax_current": "2,777.77",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER 1EF824"
+  },
+  {
+   "as_of": "2025-06-30",
+   "tax_current": "6,194.31",
+   "tax_prior": "",
+   "taxpayer": "TESTOWNER 3D9791"
+  },
+  {
+   "as_of": "2025-06-30",
+   "tax_current": "1,319.83",
+   "tax_prior": "3,522.96",
+   "taxpayer": "TESTOWNER B3A68D"
+  },
+  {
+   "as_of": "2025-06-30",
+   "tax_current": "238.05",
+   "tax_prior": "567.87",
+   "taxpayer": "TESTOWNER 76A31F"
+  },
+  {
+   "as_of": "2025-06-30",
+   "tax_current": "740.46",
+   "tax_prior": "589.02",
+   "taxpayer": "TESTOWNER 1C48CA"
+  },
+  {
+   "as_of": "2025-06-30",
+   "tax_current": "1,281.84",
+   "tax_prior": "1,140.51",
+   "taxpayer": "TESTOWNER 9BA9A4"
+  }
+ ],
+ "url": "https://www.pittsfordvermont.com/wp-content/uploads/2026/03/FY2025-Annual-Report-Final.pdf"
+}

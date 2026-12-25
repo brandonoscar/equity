@@ -1,0 +1,29 @@
+source_id: mo.buchanan.last_deed
+state: MO
+min_interval_s: 2.0
+county_fips: "29021"
+# Buchanan County MO (St. Joseph) parcels, the county GIS office's own hosted copy of the
+# assessor's parcel layer (TaxParcelFinal, last edited 2025-10-29; 40,045 rows, 40,038 with
+# DEEDDATE1 on 2026-12-23, 22,132 of them since 2016-12-11): the last deed of each parcel with
+# its date, document number, book and page. No price, document type, seller or buyer.
+# The document number starts with the year of the deed on 1,967 of 1,995 rows sampled. Rows dated
+# before 1901 or after today (mistyped) are not read. One DEED instrument per parcel and deed.
+api: arcgis
+layer_url: https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Sex_Offender_Map_WFL1/FeatureServer/40
+where: "PROPERTY_N IS NOT NULL AND DEEDDATE1 >= DATE '1901-01-01' AND DEEDDATE1 <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, PROPERTY_N, DEEDDATE1, DOCUMENT_N, DEEDBOOK1, PAGENO1]
+date_field: DEEDDATE1
+date_format: {DEEDDATE1: epoch_ms}   # deeds of 1966 to 1973 are small numbers
+single_partition: true
+uid: [PROPERTY_N, DEEDDATE1, DOCUMENT_N, DEEDBOOK1, PAGENO1]   # a parcel drawn as several shapes repeats
+doc_type: DEED
+doc_type_raw: Buchanan County MO assessor last deed
+parties: []   # the layer names the current owner, not the parties to the deed
+parcel: {kind: pin, field: PROPERTY_N, county_fips: "29021"}   # 11-9.0-29-000-000-000.000
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8853e247f66241cbbe2bbb5a26e992e6
+  summary: "Public hosted feature service of the Buchanan County, MO GIS office's ArcGIS Online account (buchanancogis), a county web map whose background layer is the parcel layer; free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). Only the parcel layer is read. services2.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

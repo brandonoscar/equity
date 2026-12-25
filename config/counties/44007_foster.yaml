@@ -1,0 +1,37 @@
+source_id: ri.foster.parcels
+state: RI
+# Town of Foster (RI, Providence County) parcels joined to the assessor's CAMA file (2,380 rows on
+# 2026-12-23, owner on 2,319): owner, owner mailing address, property address, land use, last
+# deed book and page, total assessment. The same rows' last sales are ri.foster.last_sale.
+layer_url: https://services3.arcgis.com/8RrO0ekquQVFmkUS/arcgis/rest/services/CAMA_Sept2026_parcels_w_newCama_view/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "007"}
+parcel_id_prefix: "FO "   # with the town code it is ri.statewide.parcels' id (44007-FO17/0085-B)
+fields:
+  parcel_id: parcel_id              # '17/0085-B'
+  owner1: OWN_NAME1
+  owner2: OWN_NAME2
+  mail_line1: MAD_MAIL_ADDR1
+  mail_city: MAD_MAIL_CITY
+  mail_state: MAD_MAIL_STATE
+  mail_zip: MAD_MAIL_ZIP
+  situs_line1: {join: [REM_PRCL_LOCN_NUM_CHAR, REM_PRCL_LOCN_STREET]}
+  situs_city: REM_PRCL_LOCN_CITY
+  situs_state: {const: RI}
+  situs_zip: REM_PRCL_LOCN_ZIP
+  land_use_desc: LND_USE_DESC
+  zoning: LND_ZONE_DESC
+  deed_book: SLH_BOOK
+  deed_page: SLH_PAGE
+  total_value: PRC_TTL_ASSESS
+  tax_year: {as_retrieved: true}  # no roll-year field: the values as published on that day
+value_basis: "PRC_TTL_ASSESS = the assessor's values as the public layer showed them on the retrieval date; the layer has no tax-year field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c8ef80d019fb4f2ebefd9fbd4ac3f148
+  summary: "Town of Foster (RI) ('CAMA_Sept2026_parcels_w_newCama view', parcels as of October 22, 2026) public hosted ArcGIS Online feature service, no login, token or fee. The item has no license, access information or use clause (read 2026-12-23), and no separate terms page was found, so no clause on automated access, scraping, bulk copying, resale or redistribution is known. The host's robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

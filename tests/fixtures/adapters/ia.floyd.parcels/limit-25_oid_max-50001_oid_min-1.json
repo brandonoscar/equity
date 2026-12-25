@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CITY": "",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 3B2584",
+   "LOCATION": " ",
+   "OBJECTID": 1,
+   "PARCELID": "120340000600",
+   "po_addr1": "TESTOWNER 3EBBFB",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-"
+  },
+  {
+   "CITY": "",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 04FF67",
+   "LOCATION": " ",
+   "OBJECTID": 2,
+   "PARCELID": "120310000700",
+   "po_addr1": "TESTOWNER AD7800",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-"
+  },
+  {
+   "CITY": "",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER E342A0",
+   "LOCATION": " ",
+   "OBJECTID": 3,
+   "PARCELID": "121020000200",
+   "po_addr1": "TESTOWNER 5CBA44",
+   "po_addr2": "",
+   "po_city": "Cambridge",
+   "po_state": "IA",
+   "po_zip": "50046"
+  },
+  {
+   "CITY": "",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 701BE5",
+   "LOCATION": " ",
+   "OBJECTID": 4,
+   "PARCELID": "121020000300",
+   "po_addr1": "TESTOWNER 448CC2",
+   "po_addr2": "",
+   "po_city": "Waverly",
+   "po_state": "IA",
+   "po_zip": "50677-0691"
+  },
+  {
+   "CITY": "CHARLES CITY",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 02A644",
+   "LOCATION": "TESTOWNER 8C8D77",
+   "OBJECTID": 5,
+   "PARCELID": "121010000300",
+   "po_addr1": "TESTOWNER 219FBD",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-8845"
+  },
+  {
+   "CITY": "CHARLES CITY",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 3B2584",
+   "LOCATION": "TESTOWNER B841B8",
+   "OBJECTID": 6,
+   "PARCELID": "121010000200",
+   "po_addr1": "TESTOWNER 3EBBFB",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-"
+  },
+  {
+   "CITY": "",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 786E5C",
+   "LOCATION": " ",
+   "OBJECTID": 7,
+   "PARCELID": "121040000200",
+   "po_addr1": "TESTOWNER 2B8025",
+   "po_addr2": "",
+   "po_city": "Marble Rock",
+   "po_state": "IA",
+   "po_zip": "50653-"
+  },
+  {
+   "CITY": "",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 1586EA",
+   "LOCATION": " ",
+   "OBJECTID": 8,
+   "PARCELID": "121040000100",
+   "po_addr1": "TESTOWNER 2B8025",
+   "po_addr2": "",
+   "po_city": "Marble Rock",
+   "po_state": "IA",
+   "po_zip": "50653-"
+  },
+  {
+   "CITY": "",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 11556B",
+   "LOCATION": " ",
+   "OBJECTID": 9,
+   "PARCELID": "121030000300",
+   "po_addr1": "TESTOWNER 4C091B",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-"
+  },
+  {
+   "CITY": "CHARLES CITY",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 96BF8D",
+   "LOCATION": "TESTOWNER E7C203",
+   "OBJECTID": 10,
+   "PARCELID": "121030000100",
+   "po_addr1": "TESTOWNER 7BEA9C",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-"
+  },
+  {
+   "CITY": "CHARLES CITY",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 88F33D",
+   "LOCATION": "TESTOWNER 613A01",
+   "OBJECTID": 11,
+   "PARCELID": "160910000800",
+   "po_addr1": "TESTOWNER C5B804",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-"
+  },
+  {
+   "CITY": "CHARLES CITY",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 9FB0D6",
+   "LOCATION": "TESTOWNER 907BB6",
+   "OBJECTID": 12,
+   "PARCELID": "160620000300",
+   "po_addr1": "TESTOWNER 5A3697",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-8976"
+  },
+  {
+   "CITY": "CHARLES CITY",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER B3687F",
+   "LOCATION": "TESTOWNER 1CB0F8",
+   "OBJECTID": 13,
+   "PARCELID": "160920000700",
+   "po_addr1": "TESTOWNER CA68E5",
+   "po_addr2": "",
+   "po_city": "Charles City",
+   "po_state": "IA",
+   "po_zip": "50616-"
+  },
+  {
+   "CITY": "",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER A09CA7",
+   "LOCATION": " ",
+   "OBJECTID": 14,
+   "PARCELID": "160140000100",
+   "po_addr1": "TESTOWNER 8771F1",
+   "po_addr2": "",
+   "po_city": "New Hampton",
+   "po_state": "IA",
+   "po_zip": "50659-"
+  },
+  {
+   "CITY": "",
+   "CLASS": "C",
+   "DEEDHOLD": "TESTOWNER 2BBA33",
+   "LOCATION": "TESTOWNER C77226",
+   "OBJECTID": 15,
+   "PARCELID": "161220000300",
+   "po_addr1": "TESTOWNER 4FF8F4",
+   "po_addr2": "",
+   "po_city": "Nashua",
+   "po_state": "IA",
+   "po_zip": "50658-"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 327AA1",
+   "LOCATION": "TESTOWNER 7B1959",
+   "OBJECTID": 16,
+   "PARCELID": "152540000400",
+   "po_addr1": "TESTOWNER 90E3B4",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-9253"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER F411AD",
+   "LOCATION": "TESTOWNER 95C638",
+   "OBJECTID": 17,
+   "PARCELID": "152620000200",
+   "po_addr1": "TESTOWNER 22B2BE",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 0BA480",
+   "LOCATION": "TESTOWNER 0D6CBE",
+   "OBJECTID": 18,
+   "PARCELID": "153540000200",
+   "po_addr1": "TESTOWNER 8ED67B",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 1A8773",
+   "LOCATION": "TESTOWNER 6BB75D",
+   "OBJECTID": 19,
+   "PARCELID": "152740000300",
+   "po_addr1": "TESTOWNER 719E85",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-9249"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER BD2D41",
+   "LOCATION": "TESTOWNER 59E8F3",
+   "OBJECTID": 20,
+   "PARCELID": "152740000800",
+   "po_addr1": "TESTOWNER 719E85",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 007961",
+   "LOCATION": "TESTOWNER E8B815",
+   "OBJECTID": 21,
+   "PARCELID": "153410000100",
+   "po_addr1": "TESTOWNER 798C55",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 5D9DA8",
+   "LOCATION": "TESTOWNER 47999B",
+   "OBJECTID": 22,
+   "PARCELID": "152820000100",
+   "po_addr1": "TESTOWNER 42C08B",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 6DE883",
+   "LOCATION": "TESTOWNER 4CBAB2",
+   "OBJECTID": 23,
+   "PARCELID": "153230000100",
+   "po_addr1": "TESTOWNER 825B6B",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 91103A",
+   "LOCATION": "TESTOWNER 0697DB",
+   "OBJECTID": 24,
+   "PARCELID": "152140000100",
+   "po_addr1": "TESTOWNER 4E29CE",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636"
+  },
+  {
+   "CITY": "GREENE",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 651A71",
+   "LOCATION": "TESTOWNER 756774",
+   "OBJECTID": 26,
+   "PARCELID": "151810000200",
+   "po_addr1": "TESTOWNER F73449",
+   "po_addr2": "",
+   "po_city": "Greene",
+   "po_state": "IA",
+   "po_zip": "50636-"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/FVmz1L0MP7r0hO4r/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.6012746,
+    43.0730993
+   ]
+  },
+  {
+   "centroid": [
+    -92.6085549,
+    43.0763722
+   ]
+  },
+  {
+   "centroid": [
+    -92.5964792,
+    43.0653558
+   ]
+  },
+  {
+   "centroid": [
+    -92.5996729,
+    43.0628381
+   ]
+  },
+  {
+   "centroid": [
+    -92.6063684,
+    43.0635063
+   ]
+  },
+  {
+   "centroid": [
+    -92.6112657,
+    43.0634618
+   ]
+  },
+  {
+   "centroid": [
+    -92.5965536,
+    43.0566667
+   ]
+  },
+  {
+   "centroid": [
+    -92.6013665,
+    43.0563305
+   ]
+  },
+  {
+   "centroid": [
+    -92.6078959,
+    43.0557091
+   ]
+  },
+  {
+   "centroid": [
+    -92.6112332,
+    43.0580606
+   ]
+  },
+  {
+   "centroid": [
+    -92.6326436,
+    42.9743177
+   ]
+  },
+  {
+   "centroid": [
+    -92.6538063,
+    42.9911646
+   ]
+  },
+  {
+   "centroid": [
+    -92.6152246,
+    42.9794953
+   ]
+  },
+  {
+   "centroid": [
+    -92.5615692,
+    42.9844105
+   ]
+  },
+  {
+   "centroid": [
+    -92.5656257,
+    42.9793818
+   ]
+  },
+  {
+   "centroid": [
+    -92.6772031,
+    42.9235377
+   ]
+  },
+  {
+   "centroid": [
+    -92.6963525,
+    42.9358541
+   ]
+  },
+  {
+   "centroid": [
+    -92.6989191,
+    42.9076784
+   ]
+  },
+  {
+   "centroid": [
+    -92.7149447,
+    42.9219875
+   ]
+  },
+  {
+   "centroid": [
+    -92.7152536,
+    42.9224396
+   ]
+  },
+  {
+   "centroid": [
+    -92.7314435,
+    42.9187084
+   ]
+  },
+  {
+   "centroid": [
+    -92.7386806,
+    42.9358157
+   ]
+  },
+  {
+   "centroid": [
+    -92.7713988,
+    42.9102549
+   ]
+  },
+  {
+   "centroid": [
+    -92.736775,
+    42.9405537
+   ]
+  },
+  {
+   "centroid": [
+    -92.785636,
+    42.9647668
+   ]
+  }
+ ],
+ "where": "(PARCELID IS NOT NULL AND PARCELID <> '') AND (OBJECTID>=1 AND OBJECTID<50001)"
+}

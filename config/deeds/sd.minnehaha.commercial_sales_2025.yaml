@@ -1,0 +1,30 @@
+source_id: sd.minnehaha.commercial_sales_2025
+state: SD
+min_interval_s: 2.0
+county_fips: "46099"
+# Minnehaha County SD commercial sales, late 2024 and 2025 (112 rows on 2026-12-23).
+# The Director of Equalization's sales layers, one per year: each parcel sold with the day of the
+# instrument and the price; no seller, buyer, book or page (the owner columns are the parcel's
+# owner when the layer was made, not the buyer, and are not read). The layer does not state
+# the kind of deed.
+# TAG is the county parcel number, the key of sd.minnehaha.parcels (which holds only the parcels
+# inside Sioux Falls). A sale of several parcels has one row per parcel. There is no 2022 layer:
+# 2022 has only the sales of its last months, in the 2023 layers.
+api: arcgis
+layer_url: https://gis.minnehahacounty.gov/minnemap/rest/services/Equalization/CommercialSales/MapServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, TAG, Sale_Date, Sale_Price, CLASS]
+date_field: Sale_Date
+single_partition: true
+uid: [TAG, Sale_Date, Sale_Price]
+doc_type: DEED
+doc_type_raw: Minnehaha County SD property sale
+consideration: Sale_Price
+parties: []
+parcel: {kind: pin, field: TAG, county_fips: "46099"}   # = sd.minnehaha.parcels TAG
+terms:
+  url: https://gis.minnehahacounty.gov/minnemap/rest/services/Equalization/CommercialSales/MapServer
+  summary: "Minnehaha County SD public ArcGIS Server, free, no login, token or CAPTCHA. The services' copyright and description text are empty and no terms of use were found on them; the county's main website answers HTTP 403 to this client, so any terms page there was not read. gis.minnehahacounty.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "FullLandVa": 160000,
+   "FullSitus": "TESTOWNER 691166",
+   "FullTotalV": 693330,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER AFDD4B",
+   "MailLine2": " ",
+   "MailPostal": "50266",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 8D9F54",
+   "PARCELID": "1622106002",
+   "PropertyCl": "R",
+   "SitusCityN": "WEST DES MOINES",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 2,
+   "FullLandVa": 10,
+   "FullSitus": " ",
+   "FullTotalV": 10,
+   "MailCity": "WAUKEE",
+   "MailLine1": "TESTOWNER 00AE36",
+   "MailLine2": " ",
+   "MailPostal": "50263",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 6B2803",
+   "PARCELID": "1622105023",
+   "PropertyCl": "R",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 3,
+   "FullLandVa": 10330,
+   "FullSitus": " ",
+   "FullTotalV": 10330,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633200005",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 4,
+   "FullLandVa": 120000,
+   "FullSitus": "TESTOWNER 0A128A",
+   "FullTotalV": 588300,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER 43E28C",
+   "MailLine2": " ",
+   "MailPostal": "50266",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER DFEE74",
+   "PARCELID": "1622105022",
+   "PropertyCl": "R",
+   "SitusCityN": "WEST DES MOINES",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 5,
+   "FullLandVa": 14620,
+   "FullSitus": " ",
+   "FullTotalV": 14620,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633200004",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 6,
+   "FullLandVa": 125000,
+   "FullSitus": "TESTOWNER 200F27",
+   "FullTotalV": 757450,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER 86D730",
+   "MailLine2": " ",
+   "MailPostal": "50266",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 5EF3A1",
+   "PARCELID": "1622105021",
+   "PropertyCl": "R",
+   "SitusCityN": "WEST DES MOINES",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 7,
+   "FullLandVa": 25320,
+   "FullSitus": " ",
+   "FullTotalV": 25320,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633200003",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 8,
+   "FullLandVa": 36360,
+   "FullSitus": " ",
+   "FullTotalV": 36360,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633200001",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 9,
+   "FullLandVa": 35390,
+   "FullSitus": " ",
+   "FullTotalV": 35390,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633100004",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 10,
+   "FullLandVa": 125000,
+   "FullSitus": "TESTOWNER 0839D9",
+   "FullTotalV": 924080,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER 2B0417",
+   "MailLine2": " ",
+   "MailPostal": "50266",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0C7B3D",
+   "PARCELID": "1622105020",
+   "PropertyCl": "R",
+   "SitusCityN": "WEST DES MOINES",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 11,
+   "FullLandVa": 14800,
+   "FullSitus": " ",
+   "FullTotalV": 14800,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633100003",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 12,
+   "FullLandVa": 35020,
+   "FullSitus": " ",
+   "FullTotalV": 35020,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633100002",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 13,
+   "FullLandVa": 13940,
+   "FullSitus": " ",
+   "FullTotalV": 13940,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1633100001",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 14,
+   "FullLandVa": 7220,
+   "FullSitus": " ",
+   "FullTotalV": 7220,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632400005",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 15,
+   "FullLandVa": 18970,
+   "FullSitus": " ",
+   "FullTotalV": 18970,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632400004",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 16,
+   "FullLandVa": 23700,
+   "FullSitus": " ",
+   "FullTotalV": 23700,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632400003",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 17,
+   "FullLandVa": 24030,
+   "FullSitus": " ",
+   "FullTotalV": 24030,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632400002",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 18,
+   "FullLandVa": 16680,
+   "FullSitus": " ",
+   "FullTotalV": 16680,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632400001",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 19,
+   "FullLandVa": 9170,
+   "FullSitus": " ",
+   "FullTotalV": 9170,
+   "MailCity": "URBANDALE",
+   "MailLine1": "TESTOWNER FE511D",
+   "MailLine2": " ",
+   "MailPostal": "50322",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 52ECAC",
+   "PARCELID": "1632300012",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 20,
+   "FullLandVa": 207340,
+   "FullSitus": "TESTOWNER 7F932A",
+   "FullTotalV": 353010,
+   "MailCity": "VAN METER",
+   "MailLine1": "TESTOWNER 8AFB3F",
+   "MailLine2": " ",
+   "MailPostal": "50261",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 683083",
+   "PARCELID": "1632300011",
+   "PropertyCl": "R",
+   "SitusCityN": "BOONEVILLE",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 21,
+   "FullLandVa": 210990,
+   "FullSitus": "TESTOWNER 553C3F",
+   "FullTotalV": 832360,
+   "MailCity": "BOONEVILLE",
+   "MailLine1": "TESTOWNER 06228A",
+   "MailLine2": " ",
+   "MailPostal": "50038",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER F306EF",
+   "PARCELID": "1632300010",
+   "PropertyCl": "R",
+   "SitusCityN": "BOONEVILLE",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 22,
+   "FullLandVa": 14920,
+   "FullSitus": " ",
+   "FullTotalV": 14920,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632300009",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 23,
+   "FullLandVa": 590,
+   "FullSitus": " ",
+   "FullTotalV": 590,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632300008",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 24,
+   "FullLandVa": 58940,
+   "FullSitus": " ",
+   "FullTotalV": 58940,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER 915CE9",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER E50F41 LLC",
+   "PARCELID": "1632300007",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  },
+  {
+   "FID": 25,
+   "FullLandVa": 10570,
+   "FullSitus": " ",
+   "FullTotalV": 10570,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER C261B3",
+   "MailLine2": " ",
+   "MailPostal": "50266-5921",
+   "MailState": "IA",
+   "OwnerName": "TESTOWNER 0F5A90 LLC",
+   "PARCELID": "1632200004",
+   "PropertyCl": "A",
+   "SitusCityN": " ",
+   "TaxYear": 2023
+  }
+ ],
+ "layer": "https://services6.arcgis.com/z18ulWf4F9mAUjih/arcgis/rest/services/parcels_DallasCo1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -93.8466923,
+    41.549978
+   ]
+  },
+  {
+   "centroid": [
+    -93.8460329,
+    41.5474181
+   ]
+  },
+  {
+   "centroid": [
+    -93.8502918,
+    41.5196648
+   ]
+  },
+  {
+   "centroid": [
+    -93.8453838,
+    41.5471753
+   ]
+  },
+  {
+   "centroid": [
+    -93.8501315,
+    41.5160405
+   ]
+  },
+  {
+   "centroid": [
+    -93.8453669,
+    41.5473861
+   ]
+  },
+  {
+   "centroid": [
+    -93.854863,
+    41.5156637
+   ]
+  },
+  {
+   "centroid": [
+    -93.8548998,
+    41.5192571
+   ]
+  },
+  {
+   "centroid": [
+    -93.8596055,
+    41.515273
+   ]
+  },
+  {
+   "centroid": [
+    -93.8454046,
+    41.5476028
+   ]
+  },
+  {
+   "centroid": [
+    -93.8643992,
+    41.5148879
+   ]
+  },
+  {
+   "centroid": [
+    -93.8596437,
+    41.5188768
+   ]
+  },
+  {
+   "centroid": [
+    -93.864402,
+    41.5184966
+   ]
+  },
+  {
+   "centroid": [
+    -93.8691898,
+    41.5060265
+   ]
+  },
+  {
+   "centroid": [
+    -93.8691793,
+    41.5078279
+   ]
+  },
+  {
+   "centroid": [
+    -93.869177,
+    41.5108711
+   ]
+  },
+  {
+   "centroid": [
+    -93.8738722,
+    41.5068782
+   ]
+  },
+  {
+   "centroid": [
+    -93.8739089,
+    41.5104534
+   ]
+  },
+  {
+   "centroid": [
+    -93.8837448,
+    41.5053203
+   ]
+  },
+  {
+   "centroid": [
+    -93.8838422,
+    41.5076026
+   ]
+  },
+  {
+   "centroid": [
+    -93.8844559,
+    41.5102899
+   ]
+  },
+  {
+   "centroid": [
+    -93.8786302,
+    41.5062145
+   ]
+  },
+  {
+   "centroid": [
+    -93.8812678,
+    41.5059769
+   ]
+  },
+  {
+   "centroid": [
+    -93.8790992,
+    41.5115122
+   ]
+  },
+  {
+   "centroid": [
+    -93.8691733,
+    41.5144794
+   ]
+  }
+ ],
+ "where": "(PARCELID IS NOT NULL AND PARCELID <> '') AND (FID>=1 AND FID<50001)"
+}

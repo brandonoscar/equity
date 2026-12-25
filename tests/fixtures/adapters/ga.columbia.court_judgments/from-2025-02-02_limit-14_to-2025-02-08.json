@@ -1,0 +1,311 @@
+{
+ "cases": [
+  {
+   "case_number": "2025ECV0118",
+   "case_type": "CONTRACT",
+   "code": "JUDPLE",
+   "disposed": "5/1/2025",
+   "events": [
+    {
+     "event": "execution_issued",
+     "on": "2026-12-01"
+    }
+   ],
+   "filed": "2/3/2025",
+   "id": "2018618592",
+   "judgment": {
+    "against_defendants": false,
+    "entry_method": "consent",
+    "label": "consent judgment",
+    "one_party": false,
+    "type": "consent"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER 942747 NA",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 5509C5",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0122",
+   "case_type": "CONTRACT",
+   "code": "JUDPLE",
+   "disposed": "11/18/2025",
+   "events": [],
+   "filed": "2/4/2025",
+   "id": "2018618601",
+   "judgment": {
+    "against_defendants": false,
+    "entry_method": "consent",
+    "label": "consent judgment",
+    "one_party": false,
+    "type": "consent"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER 048139",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER C0F027",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0125",
+   "case_type": "CONTRACT",
+   "code": "JUDPLE",
+   "disposed": "1/27/2026",
+   "events": [],
+   "filed": "2/5/2025",
+   "id": "2018618616",
+   "judgment": {
+    "against_defendants": false,
+    "entry_method": "consent",
+    "label": "consent judgment",
+    "one_party": false,
+    "type": "consent"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER 011377",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 81157C",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0127",
+   "case_type": "CONTRACT",
+   "code": "JUDPLE",
+   "disposed": "9/8/2026",
+   "events": [],
+   "filed": "2/5/2025",
+   "id": "2018618618",
+   "judgment": {
+    "against_defendants": true,
+    "entry_method": "summary",
+    "label": "summary judgment",
+    "one_party": false,
+    "type": "other"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER 048139",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 2060B7",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "AP"
+  },
+  {
+   "case_number": "2025ECV0129",
+   "case_type": "CONTRACT",
+   "code": "DEFJUD",
+   "disposed": "6/17/2025",
+   "events": [
+    {
+     "event": "execution_issued",
+     "on": "2025-07-29"
+    }
+   ],
+   "filed": "2/5/2025",
+   "id": "2018618622",
+   "judgment": {
+    "against_defendants": true,
+    "entry_method": "default",
+    "label": "default judgment",
+    "one_party": false,
+    "type": "default"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER B077F4 CO",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 21ED7A",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0138",
+   "case_type": "CONTRACT",
+   "code": "JUDPLE",
+   "disposed": "7/16/2025",
+   "events": [
+    {
+     "event": "satisfied",
+     "on": "2026-12-15"
+    }
+   ],
+   "filed": "2/7/2025",
+   "id": "2018618634",
+   "judgment": {
+    "against_defendants": false,
+    "entry_method": "consent",
+    "label": "consent judgment",
+    "one_party": false,
+    "type": "consent"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER 048139",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 00DA89",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0139",
+   "case_type": "CONTRACT",
+   "code": "DEFJUD",
+   "disposed": "5/27/2025",
+   "events": [],
+   "filed": "2/7/2025",
+   "id": "2018618635",
+   "judgment": {
+    "against_defendants": true,
+    "entry_method": "default",
+    "label": "default judgment",
+    "one_party": false,
+    "type": "default"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER 048139",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 254EE2",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0140",
+   "case_type": "CONTRACT",
+   "code": "DEFJUD",
+   "disposed": "3/18/2026",
+   "events": [],
+   "filed": "2/7/2025",
+   "id": "2018618636",
+   "judgment": {
+    "against_defendants": true,
+    "entry_method": "default",
+    "label": "default judgment",
+    "one_party": false,
+    "type": "default"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER 048139",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 006C6F",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0143",
+   "case_type": "CONTRACT",
+   "code": "JUDPLE",
+   "disposed": "6/9/2025",
+   "events": [
+    {
+     "event": "execution_issued",
+     "on": "2025-09-17"
+    }
+   ],
+   "filed": "2/7/2025",
+   "id": "2018618645",
+   "judgment": {
+    "against_defendants": false,
+    "entry_method": "consent",
+    "label": "consent judgment",
+    "one_party": false,
+    "type": "consent"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER AD4BAA INC",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 8EF91D",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  },
+  {
+   "case_number": "2025ECV0144",
+   "case_type": "CONTRACT",
+   "code": "JUDPLE",
+   "disposed": "6/9/2025",
+   "events": [
+    {
+     "event": "execution_issued",
+     "on": "2025-07-01"
+    }
+   ],
+   "filed": "2/7/2025",
+   "id": "2018618646",
+   "judgment": {
+    "against_defendants": false,
+    "entry_method": "unknown",
+    "label": "final judgment",
+    "one_party": false,
+    "type": "other"
+   },
+   "parties": [
+    {
+     "name": "TESTOWNER AD4BAA INC",
+     "role": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER 036822",
+     "role": "DEFENDANT"
+    }
+   ],
+   "status": "CL"
+  }
+ ],
+ "civil": 35,
+ "disposition_codes": {
+  "DEFJUD": 3,
+  "DISWOP": 6,
+  "DISWP": 3,
+  "JUDPLE": 10,
+  "none": 13
+ },
+ "from": "2025-02-02",
+ "listed": 71,
+ "no_judgment_line": 3,
+ "to": "2025-02-08"
+}

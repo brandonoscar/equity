@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "list_as_of": "2026-01-31",
+   "location": "TESTOWNER 43580E",
+   "owner": "TESTOWNER DDDA32",
+   "parcel_number": "U99-1-0",
+   "title_number": "901",
+   "total_due": "1000.25"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "location": "TESTOWNER 1534D4",
+   "owner": "TESTOWNER B962A7",
+   "parcel_number": "U99-2-0",
+   "title_number": "902",
+   "total_due": "1001.25"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "location": "TESTOWNER EBFA28",
+   "owner": "TESTOWNER DC3430",
+   "parcel_number": "U99-3-0",
+   "title_number": "903",
+   "total_due": "1002.25"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "location": "TESTOWNER AD148C",
+   "owner": "TESTOWNER 71F086",
+   "parcel_number": "U99-4-0",
+   "title_number": "904",
+   "total_due": "1003.25"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "location": "TESTOWNER 67C8BD",
+   "owner": "TESTOWNER 92909A",
+   "parcel_number": "U99-5-0",
+   "title_number": "905",
+   "total_due": "1004.25"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "location": "TESTOWNER 735640",
+   "owner": "TESTOWNER 379273",
+   "parcel_number": "U99-6-0",
+   "title_number": "906",
+   "total_due": "1005.25"
+  }
+ ],
+ "url": "https://www.littletonma.org/DocumentCenter/View/11030/Tax-Title-1-31-26"
+}
