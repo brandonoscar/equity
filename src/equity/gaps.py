@@ -87,6 +87,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds
            "ok.oklahoma.recorder_index", "nm.rio_arriba.recorder_index",
            "tx.potter.recorder_index", "id.bonneville.recorder_index",
            "nv.nye.recorder_index", "tx.lavaca.recorder_index",
+           "tx.wichita.recorder_index",
            "ca.humboldt.recorder_index", "ca.inyo.recorder_index",
            "ca.calaveras.recorder_index",
            "al.shelby.recorder_index", "az.gila.recorder_index",
