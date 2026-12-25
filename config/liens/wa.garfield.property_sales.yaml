@@ -1,0 +1,33 @@
+source_id: wa.garfield.property_sales
+state: WA
+county_fips: "53023"   # Garfield County
+# Garfield County Assessor's sales by parcel, from the county's TaxSifter Sales Search, dated
+# 2016-12-11 on: parcel, date, document number, site address, state use code, acres, price. A
+# sale of several parcels is one instrument with every parcel and the one price. Price 0 is a
+# transfer with no price (gift, estate, correction). Whether the date is the deed's or the
+# recording's is not stated.
+# wa.garfield.recorder_index has the auditor's index (type, parties), with no price or parcel; the
+# document number is the same.
+# The site lists no sale before 2025-10-22 (64 sales on 2026-12-23): a search of 1990 to
+# 2025-10-31 finds 2 rows.
+# No names: the site shows the parcel's owner today, not the buyer or seller, and Washington limits
+# lists of individuals (RCW 42.56.070(8)).
+api: taxsifter
+url: https://garfieldwa-taxsifter.publicaccessnow.com
+first_day: 2016-12-11
+date_field: date
+uid: [document_type, document_number, date, price, unnumbered_parcel]
+doc_type: DEED   # the site says 'sale' and no document type
+doc_type_raw: "assessor's sale record (document type not shown)"
+number: document_number
+consideration: price
+parties: []
+property_address: {line1: street, city: city, state_const: WA, zip: zip}
+parcel: {kind: pin, field: parcel_number, county_fips: "53023"}
+terms:
+  url: https://garfieldwa-taxsifter.publicaccessnow.com/Disclaimer.aspx
+  summary: "Garfield County WA TaxSifter (assessor and treasurer lookup), free, no login or CAPTCHA. A disclaimer page with 'I Agree', read in full 2026-12-23: accuracy, liability and 'for reference only'; nothing on automated access, copying or commercial use. robots.txt answers 404 (no rules). Washington's Public Records Act (RCW 42.56.070(8)) bars agencies from giving lists of individuals for commercial purposes: no names are read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts and disclaimer click-throughs (no login, no CAPTCHA)"

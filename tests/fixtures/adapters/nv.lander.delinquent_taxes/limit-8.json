@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "account_id": "001-000-01",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "4464.29",
+   "delinquent_since": "2023",
+   "owner": "TESTOWNER 8E4866",
+   "site_address": "500 TEST ST"
+  },
+  {
+   "account_id": "001-000-02",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "1682.19",
+   "delinquent_since": "2023",
+   "owner": "TESTOWNER 8E4866",
+   "site_address": "6936 TEST ST"
+  },
+  {
+   "account_id": "001-071-04",
+   "account_type": "Real Estate",
+   "bill_year": "2026",
+   "delinquent_balance": "309.68",
+   "delinquent_since": "",
+   "owner": "TESTOWNER BA6664",
+   "site_address": "1861 TEST ST"
+  },
+  {
+   "account_id": "001-072-05",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "186.43",
+   "delinquent_since": "",
+   "owner": "TESTOWNER BA6664",
+   "site_address": "8316 TEST ST"
+  },
+  {
+   "account_id": "001-089-11",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "276.13",
+   "delinquent_since": "",
+   "owner": "TESTOWNER F01AA3",
+   "site_address": "4045 TEST ST"
+  },
+  {
+   "account_id": "001-111-02",
+   "account_type": "Real Estate",
+   "bill_year": "2026",
+   "delinquent_balance": "625.62",
+   "delinquent_since": "",
+   "owner": "TESTOWNER C93C71",
+   "site_address": "5283 TEST ST"
+  },
+  {
+   "account_id": "001-145-02",
+   "account_type": "Real Estate",
+   "bill_year": "2026",
+   "delinquent_balance": "65.07",
+   "delinquent_since": "",
+   "owner": "TESTOWNER 1927EB",
+   "site_address": "5873 TEST ST"
+  },
+  {
+   "account_id": "001-146-05",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "76.00",
+   "delinquent_since": "",
+   "owner": "TESTOWNER C90DEE",
+   "site_address": "7220 TEST ST"
+  }
+ ],
+ "search": {
+  "query[acct][delq_min]": "1"
+ },
+ "url": "https://lander-search.gsacorp.io"
+}

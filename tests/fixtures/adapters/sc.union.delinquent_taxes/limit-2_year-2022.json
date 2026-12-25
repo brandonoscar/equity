@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "136.21",
+   "bill": "2022-002495223",
+   "cost": "80.00",
+   "description": "TESTOWNER A31EC3",
+   "issue_date": "2022-10-04",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "073-08-14-016 001",
+   "market_value": "2700",
+   "notice": "002495223",
+   "owner": "TESTOWNER 5826F1",
+   "penalty": "7.33",
+   "property_address": "5322 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "51.12",
+   "bill": "2022-017453223",
+   "cost": "0.00",
+   "description": "TESTOWNER 6171EF",
+   "issue_date": "2022-10-04",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "044-00-00-046 001",
+   "market_value": "2400",
+   "notice": "017453223",
+   "owner": "TESTOWNER C1468D",
+   "penalty": "6.67",
+   "property_address": "2606 TEST ST",
+   "status": "Sold at Tax Sale",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://uniontreasurer.qpaybill.com"
+}

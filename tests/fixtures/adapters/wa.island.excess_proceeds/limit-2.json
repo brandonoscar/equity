@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "ParcelNo": "R23004-476-2760",
+   "auction_date": "2024-12-03",
+   "item_no": "4",
+   "pid": "59242",
+   "record_owner": "TESTOWNER A374AF",
+   "surplus": "3,441.00"
+  },
+  {
+   "ParcelNo": "S6490-00-00015-0",
+   "auction_date": "2024-12-03",
+   "item_no": "6",
+   "pid": "244667",
+   "record_owner": "TESTOWNER D5AF4B",
+   "surplus": "95,316.26"
+  }
+ ],
+ "url": "https://islandcountywa.gov/DocumentCenter/View/16542"
+}

@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER B97D23",
+   "Mail Street 2": "TESTOWNER 82EBCA",
+   "Owner": "TESTOWNER 45BBA0 LLC",
+   "Owner 2": "",
+   "Parcel": "0000215.00",
+   "Site Address": "5328 TEST ST",
+   "Site City": "HOLDREGE",
+   "Site Zip": "68949",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 9D3953",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER CCDEDE",
+   "Owner 2": "",
+   "Parcel": "0000227.00",
+   "Site Address": "3324 TEST ST",
+   "Site City": "HOLDREGE",
+   "Site Zip": "68949",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER B97D23",
+   "Mail Street 2": "TESTOWNER 82EBCA",
+   "Owner": "TESTOWNER 45BBA0 LLC",
+   "Owner 2": "",
+   "Parcel": "0000575.00",
+   "Site Address": "1724 TEST ST",
+   "Site City": "HOLDREGE",
+   "Site Zip": "68949",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 4D3C54",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4E8CA3",
+   "Owner 2": "",
+   "Parcel": "0000741.00",
+   "Site Address": "7133 TEST ST",
+   "Site City": "HOLDREGE",
+   "Site Zip": "68949",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER B97D23",
+   "Mail Street 2": "TESTOWNER 82EBCA",
+   "Owner": "TESTOWNER 45BBA0 LLC",
+   "Owner 2": "",
+   "Parcel": "0000828.00",
+   "Site Address": "3172 TEST ST",
+   "Site City": "HOLDREGE",
+   "Site Zip": "68949",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER B97D23",
+   "Mail Street 2": "TESTOWNER 82EBCA",
+   "Owner": "TESTOWNER 45BBA0 LLC",
+   "Owner 2": "",
+   "Parcel": "0001120.00",
+   "Site Address": "2032 TEST ST",
+   "Site City": "HOLDREGE",
+   "Site Zip": "68949",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

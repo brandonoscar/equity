@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "12-0000-02351-000",
+   "as_of": "2026-12-23",
+   "interest": "228.46",
+   "mail_city": "SHARON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 538BD3",
+   "mail_zip": "58277",
+   "oldest_due_date": "2025-03-03",
+   "owner": "TESTOWNER 37C5BF",
+   "past_due": "4364.70",
+   "penalty": "341.53",
+   "real_account": "12-0000-02351-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "3794.71",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "12-0000-02353-000",
+   "as_of": "2026-12-23",
+   "interest": "230.74",
+   "mail_city": "SHARON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 538BD3",
+   "mail_zip": "58277",
+   "oldest_due_date": "2025-03-03",
+   "owner": "TESTOWNER 37C5BF",
+   "past_due": "4341.06",
+   "penalty": "339.39",
+   "real_account": "12-0000-02353-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "3770.93",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/SteeleND"
+}

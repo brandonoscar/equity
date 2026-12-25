@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "as_of_date": "2026-10-02",
+   "buyer": "TESTOWNER B830FC",
+   "city": "GAINESVILLE",
+   "excess_funds": "220.17",
+   "map_parcel": "15025A000047",
+   "owner": "TESTOWNER B7927D",
+   "property_address": "1831 TEST ST",
+   "sale_date": "2016-11-01"
+  },
+  {
+   "as_of_date": "2026-10-02",
+   "buyer": "TESTOWNER 311439",
+   "city": "GAINESVILLE",
+   "excess_funds": "3,797.42",
+   "map_parcel": "15032D000050A",
+   "owner": "TESTOWNER C92DFD",
+   "property_address": "293 TEST ST",
+   "sale_date": "2016-11-01"
+  }
+ ],
+ "url": "https://hallcountytax.org/wp-content/uploads/2026/10/Website-Excess-Funds-List-10-02-2026.pdf"
+}

@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "39-138-79-01-01-035",
+   "as_of": "2026-12-23",
+   "interest": "",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "",
+   "owner": "",
+   "past_due": "",
+   "penalty": "",
+   "real_account": "39-138-79-01-01-035",
+   "site_address": "1430 TEST ST",
+   "site_city": "LINCOLN",
+   "site_zip": "58504",
+   "status": "Delinquent",
+   "tax": "",
+   "tax_years": "",
+   "type": "RE"
+  },
+  {
+   "account": "0105-012-050",
+   "as_of": "2026-12-23",
+   "interest": "2990.80",
+   "mail_city": "BISMARCK",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 724C37",
+   "mail_zip": "58502",
+   "oldest_due_date": "2025-03-03",
+   "owner": "TESTOWNER 34050E LLC",
+   "past_due": "56386.20",
+   "penalty": "4408.80",
+   "real_account": "0105-012-050",
+   "site_address": "2129 TEST ST",
+   "site_city": "BISMARCK",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "48986.60",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/BurleighND"
+}

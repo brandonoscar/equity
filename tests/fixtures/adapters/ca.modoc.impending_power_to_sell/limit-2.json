@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,742.76",
+   "apn": "003-234-001-000",
+   "assessee": "TESTOWNER F1473B",
+   "defaulted_on": "2018-07-01",
+   "heading": "Assessee Name",
+   "list_on": "2026-05-13"
+  },
+  {
+   "amount_due": "2,756.07",
+   "apn": "027-120-011-000",
+   "assessee": "TESTOWNER 9EE2F2",
+   "defaulted_on": "2018-07-01",
+   "heading": "Assessee Name",
+   "list_on": "2026-05-13"
+  }
+ ],
+ "url": "https://www.countyofmodoc.gov/DocumentCenter/View/1438/Notice-of-Impending-Power-to-Sell-Tax-Defaulted-Property---Published-May-21-28-and-June-4-2026"
+}

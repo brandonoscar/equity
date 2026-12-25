@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER E1C776",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 336AE2",
+   "Owner 2": "",
+   "Parcel": "000135900",
+   "Site Address": "8158 TEST ST",
+   "Site City": "OCONTO",
+   "Site Zip": "68860",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER B932D2",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3FF93B",
+   "Owner 2": "",
+   "Parcel": "000169800",
+   "Site Address": "754 TEST ST",
+   "Site City": "ANSELMO",
+   "Site Zip": "68813",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER F8FD19",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4559DF",
+   "Owner 2": "",
+   "Parcel": "000193000",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER F8FD19",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4559DF",
+   "Owner 2": "",
+   "Parcel": "000193100",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER F8FD19",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4559DF",
+   "Owner 2": "",
+   "Parcel": "000194900",
+   "Site Address": "4947 TEST ST",
+   "Site City": "ANSELMO",
+   "Site Zip": "68813",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER F8FD19",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4559DF",
+   "Owner 2": "",
+   "Parcel": "000195000",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

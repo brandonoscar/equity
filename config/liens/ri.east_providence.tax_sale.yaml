@@ -1,0 +1,47 @@
+source_id: ri.east_providence.tax_sale
+state: RI
+county_fips: "44007"   # Providence County
+# City of East Providence Tax Collector, "Collector's Sale of Estates" advertisement (R.I. Gen. Laws
+# 44-9-9) for the sale of April 15, 2026: estates to be sold for unpaid real estate taxes, water,
+# sewer or assessments: owner taxed, property address, parcel ID and title code. No amount is
+# printed. 167 estates (read 2026-12-24). One paid before the sale is not marked; the sold may be
+# redeemed for a year or more. Debt kind: tax_delinquency.
+api: pdf
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://eastprovidenceri.gov/node/1266
+link_from:
+  page: https://eastprovidenceri.gov/node/1266
+  pattern: '/20[0-9]{2}_tax_sale_advertisement[^"]*\.pdf'
+header: (every line)
+pdf_blocks:
+  columns: 'Estate Taxed To'
+  columns_down: true   # a page break splits a row of three estates
+  start: '^\s*Estate Taxed To'
+  fields:
+    owner: 'Estate Taxed To: ?(.+?) Property Location'
+    street: 'Property Location: ?(.+?) EAST PROVIDENCE RI\b'
+    city: ' (EAST PROVIDENCE) RI\b'
+    parcel_id: 'Parcel ID ?: ?([0-9]{3} ?- ?[0-9]{2} ?- ?[0-9]{3} ?- ?[0-9]{2})'
+    title_code: 'Title Code ?: ?([0-9]+)'
+  doc_fields: {sale_on: '([0-9]{1,2} ?of [A-Z][a-z]+, ?20[0-9]{2}) ?at'}
+  require: [owner, street, parcel_id, sale_on]
+text_dates: [sale_on]
+date_field: sale_on
+uid: [parcel_id, sale_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Collector's sale of estates for taxes and/or assessments due and unpaid (R.I. Gen. Laws 44-9)
+tax_sale_events:
+  - {stage: offered, date: sale_on}
+property_address: {line1: street, city: city, state_const: RI}
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: City of East Providence, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "44007"}
+append_polls: true   # one list a year: earlier ones are kept
+extra_pii: [owner, street]
+terms:
+  url: https://eastprovidenceri.gov/node/1266
+  summary: "City of East Providence RI's yearly tax sale advertisement, a free PDF on the Tax Collection page, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file. eastprovidenceri.gov/robots.txt disallows neither the page nor the file; Crawl-delay 10."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

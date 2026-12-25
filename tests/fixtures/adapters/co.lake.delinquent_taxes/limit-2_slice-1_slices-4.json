@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N000487",
+   "interest_due": "5696.40",
+   "legal": "TRACT OF LAND 27-09-80 ALSO 28 CALIF, 100.633 A MILL, DES BK 379/19 LESS 2.670 A LEASED TO DIEDRICH M1925, 482/77 460/925",
+   "lien_due": "0.00",
+   "lien_interest_due": "0.00",
+   "mail_city": "FRISCO",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER BBDDCD",
+   "mail_zip": "80443",
+   "misc_due": "375.83",
+   "not_yet_late": "",
+   "oldest_tax_year": "2017",
+   "owner": "TESTOWNER 27D5BD CORP",
+   "parcel_number": "263327000008",
+   "past_due": "18727.59",
+   "penalty_due": "0.00",
+   "site_address": "7807 TEST ST",
+   "tax_due": "12655.36",
+   "tax_years": "2017 2018 2019 2020 2021 2022 2023 2024 2025"
+  },
+  {
+   "account": "N000260",
+   "interest_due": "0.00",
+   "legal": "#09111 ROSE PLACER TRACTS A-2, A-3, B-1, B-2, D-1, E-1 & E-2 77.97 A 16/17-09-79",
+   "lien_due": "7371.27",
+   "lien_interest_due": "1824.40",
+   "mail_city": "DENVER",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER 1519D1",
+   "mail_zip": "80221",
+   "misc_due": "7.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2021",
+   "owner": "TESTOWNER 647B96",
+   "parcel_number": "263117000060",
+   "past_due": "9202.67",
+   "penalty_due": "0.00",
+   "site_address": "7650 TEST ST",
+   "tax_due": "0.00",
+   "tax_years": "2021 2022 2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://lakecountyco-treasurer.tylerhost.net/treasurer"
+}

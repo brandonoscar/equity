@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 172389",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 60EA82",
+   "Owner 2": "",
+   "Parcel": "480001855",
+   "Site Address": "5686 TEST ST",
+   "Site City": "FAIRBURY",
+   "Site Zip": "68352",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER AD4542",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 1F58D6",
+   "Owner 2": "",
+   "Parcel": "480006628",
+   "Site Address": "4703 TEST ST",
+   "Site City": "FAIRBURY",
+   "Site Zip": "68352",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 3A42DF",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A038BB",
+   "Owner 2": "",
+   "Parcel": "480016771",
+   "Site Address": "745 TEST ST",
+   "Site City": "FAIRBURY",
+   "Site Zip": "68352",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER C8C238",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 117783",
+   "Owner 2": "",
+   "Parcel": "480018502",
+   "Site Address": "984 TEST ST",
+   "Site City": "FAIRBURY",
+   "Site Zip": "68352",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER A35B7C",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4F05D4",
+   "Owner 2": "",
+   "Parcel": "480021880",
+   "Site Address": "7916 TEST ST",
+   "Site City": "FAIRBURY",
+   "Site Zip": "68352",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER AB8455",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3E4459",
+   "Owner 2": "TESTOWNER 45F3CC",
+   "Parcel": "480026440",
+   "Site Address": "8463 TEST ST",
+   "Site City": "FAIRBURY",
+   "Site Zip": "68352",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

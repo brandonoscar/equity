@@ -1,0 +1,105 @@
+{
+ "rows": [
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 21B2DF",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "256410",
+   "page": "",
+   "property_id": "001-022-16",
+   "sale_date": "2026-06-30",
+   "sale_price": "304000",
+   "seller_name": "TESTOWNER E7BBC1"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER EAF090",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "256407",
+   "page": "",
+   "property_id": "007-395-10",
+   "sale_date": "2026-06-30",
+   "sale_price": "270000",
+   "seller_name": "TESTOWNER 6BFBAD"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 3AD99C",
+   "instrument_code": "AFF",
+   "instrument_description": "AFFIDAVIT TERM JOINT TENANCY",
+   "instrument_number": "256404",
+   "page": "",
+   "property_id": "008-110-03",
+   "sale_date": "2026-06-30",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER 7C6737"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 520235",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "256397",
+   "page": "",
+   "property_id": "001-022-06",
+   "sale_date": "2026-06-29",
+   "sale_price": "76682",
+   "seller_name": "TESTOWNER E8C313"
+  },
+  {
+   "book": "",
+   "buyer_name": "",
+   "instrument_code": "QCD",
+   "instrument_description": "QUITCLAIM DEED",
+   "instrument_number": "256396",
+   "page": "",
+   "property_id": "001-033-03",
+   "sale_date": "2026-06-29",
+   "sale_price": "3931",
+   "seller_name": ""
+  },
+  {
+   "book": "",
+   "buyer_name": "",
+   "instrument_code": "QCD",
+   "instrument_description": "QUITCLAIM DEED",
+   "instrument_number": "256396",
+   "page": "",
+   "property_id": "001-033-10",
+   "sale_date": "2026-06-29",
+   "sale_price": "3931",
+   "seller_name": ""
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 81F042",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "256398",
+   "page": "",
+   "property_id": "002-038-11",
+   "sale_date": "2026-06-29",
+   "sale_price": "187200",
+   "seller_name": "TESTOWNER FE8937 LLC"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 4A89F1",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "256383",
+   "page": "",
+   "property_id": "001-012-11",
+   "sale_date": "2026-06-25",
+   "sale_price": "75000",
+   "seller_name": "TESTOWNER E42D77"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://eureka-search.gsacorp.io"
+}

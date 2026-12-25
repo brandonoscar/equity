@@ -1,0 +1,52 @@
+source_id: nv.humboldt.property_sales
+state: NV
+county_fips: "32013"   # Humboldt County
+# Humboldt County Assessor's document history by parcel, from the county's GSA records search (Advanced
+# Search for Sales, exported as CSV): 25,283 rows from 2016-12-11 to 2026-12-22 (the search goes back
+# to 1869). One row per parcel and document: recorder's instrument number, date, document code,
+# seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); the file also lists
+# maps, affidavits, court orders and other documents, mapped by code below. A code not listed is
+# OTHER, never a deed. Whether the date is the deed's or the recording's is not stated.
+# Treasurer's deeds: TTD puts a parcel in the county's hands for unpaid tax, TRT gives it back,
+# TAX sells it. Seller is blank on 10,079 rows. ERR (the county's 'erroneous document') and COR
+# (corrections) are OTHER, not deeds.
+# transaction_description is the county's own sale code ('VALID SALE', 'NON SALE'), kept as given.
+# Left out: sale_note (free text) and the current owner's mailing address (not part of the sale).
+api: gsa_export
+url: https://humboldt-search.gsacorp.io
+export: s
+date_fields: ["query[sale][dos_min]", "query[sale][dos_max]"]
+first_day: 2016-12-11
+select: [property_id, sale_date, sale_price, instrument_number, instrument_code,
+         instrument_description, transaction_code, transaction_description, seller_name,
+         buyer_name]
+date_field: sale_date
+uid: [instrument_number, property_id, sale_date, instrument_code]
+doc_type:
+  field: instrument_code
+  map: {"GBS": DEED, "TRU": DEED, "QCD": DEED, "WAR": DEED, "TTD": DEED, "XTC": DEED,
+        "FAM": DEED, "TRT": DEED, "GRA": DEED, "TAX": DEED, "DEE": DEED, "DLC": DEED,
+        "EXD": DEED, "TRS": DEED, "MNR": DEED, "WTR": DEED, "REC": DEED, "BAD": DEED,
+        "ROY": DEED, "TRD": DEED, "PRD": DEED, "MCD": DEED, "DIL": DEED, "JTD": DEED,
+        "GIF": DEED, "PAT": DEED, "CLR": DEED, "SHS": DEED, "AFF": AFFIDAVIT,
+        "DUD": TRANSFER_ON_DEATH_DEED, "EAS": EASEMENT, "ADT": AFFIDAVIT, "CTO": COURT_ORDER,
+        "LIS": LIS_PENDENS, "LEA": LEASE, "EST": COURT_ORDER, "ORD": COURT_ORDER,
+        "CON": AFFIDAVIT_OF_AFFIXATION, "DOG": AFFIDAVIT, "CTS": LAND_CONTRACT,
+        "DIV": COURT_ORDER, "QTD": COURT_ORDER, "JUD": COURT_ORDER, "ESA": COURT_ORDER,
+        "POA": POWER_OF_ATTORNEY, "QTA": LIS_PENDENS, "DVD": COURT_ORDER, "LOP": LEASE}
+  default: OTHER
+doc_type_raw: {field: instrument_description}
+consideration: sale_price
+facts: {sale_validity: transaction_description}
+parties:
+  - role: grantor
+    name: seller_name
+  - role: grantee
+    name: buyer_name
+parcel: {kind: pin, field: property_id, county_fips: "32013", strip: "-", match: "[0-9]{8}"}
+terms:
+  url: https://humboldt-search.gsacorp.io/
+  summary: "Humboldt County NV property records search, hosted by GSA Corp.; free, no login or CAPTCHA. robots.txt answers 404 (no rules). No terms of use or data licence on the search pages; the county's privacy page only gives a contact."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
