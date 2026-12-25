@@ -267,6 +267,7 @@ from equity.matching.resolve import (
     _table_exists,
     _view,
     debt_kinds,
+    drop_tables,
     kind_attributes,
     restricted_filter,
 )
@@ -2029,10 +2030,17 @@ def compute(
     _sales(con, lake, sources, mortgages, on)
     _view(con, "df_all_party", lake, sorted(set(sources)), "party")
     con.execute(NAME_FREQUENCY_SQL)
+    # The working tables are done with; the final sort needs their temp space (Florida's does
+    # not fit beside them).
+    used = [r[0] for r in con.execute(
+        "SELECT table_name FROM duckdb_tables() WHERE starts_with(table_name, 'df_') "
+        "AND table_name NOT IN ('df_rows', 'df_as_of')").fetchall()]  # fmt: skip
+    drop_tables(con, *used)
     con.execute(
         FINAL_SQL,
         {"run_id": run_id(as_of, sources), "version": RULE_VERSION, "as_of": as_of},
     )
+    drop_tables(con, "df_rows")
 
 
 def _extras(table: LandUseTable | None, pattern: str) -> tuple[str | None, str | None, str | None]:

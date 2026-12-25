@@ -231,6 +231,11 @@ def temp_limit() -> str:
     return f"{max(free - DISK_RESERVE_GB, 1)}GB"
 
 
+def drop_tables(con: duckdb.DuckDBPyConnection, *tables: str) -> None:
+    for table in tables:
+        con.execute(f"DROP TABLE IF EXISTS {table}")
+
+
 @contextmanager
 def step(con: duckdb.DuckDBPyConnection, name: str) -> Iterator[None]:
     """Print a step's name to stderr when it starts, and its seconds and the temporary disk
@@ -1685,6 +1690,9 @@ def match(
         timed("street_town", STREET_TOWN_SQL)
     timed("nameless", NAMELESS_SQL)
     timed("org_mailing", ORG_MAILING_SQL)
+    # Read only by the rules above: a big state's would sit in temp space to the end of the run.
+    drop_tables(con, "nameless_lots", "nameless_one", "org_mail", "addr_hist", "addr_history",
+                "linked_lot", "deed_grantee")  # fmt: skip
     ranks = " ".join(f"WHEN '{r}' THEN {n}" for r, _, n in RULES)
     tenancy = tenancy_sql("raw_name")
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
@@ -1820,6 +1828,7 @@ def match(
         JOIN props p ON p.debtor_party_id = r.debtor_party_id;
     """,  # noqa: S608 - rule names are constants
     )
+    drop_tables(con, "candidates")
     timed("people groups", PEOPLE_SQL)
     with step(con, "people merge"):
         for _ in range(PEOPLE_PASSES):
