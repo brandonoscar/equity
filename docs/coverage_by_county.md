@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (2214). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (2216). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -22,7 +22,7 @@ Cost model as the source rows state it: free (2214). Adapters never log in or pa
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 6 | 11 | parcels (3), recorder (1), court (2) | parcels (1), tax (2), other (8) |
 | FL | 67 | 25 | 47 | 11 | recorder (15), sales (1), court (7), tax (7), liens (6), other (11) | parcels (3), sales (1), tax (1), other (6) |
-| GA | 159 | 22 | 43 | 0 | parcels (18), sales (11), tax (6), other (8) | — |
+| GA | 159 | 22 | 44 | 0 | parcels (18), sales (11), court (1), tax (6), other (8) | — |
 | HI | 5 | 3 | 6 | 1 | parcels (5), other (1) | parcels (1) |
 | IA | 99 | 15 | 26 | 3 | parcels (12), recorder (2), sales (5), court (4), tax (2), other (1) | court (1), liens (1), business (1) |
 | ID | 44 | 12 | 16 | 1 | parcels (6), recorder (6), sales (3), court (1) | parcels (1) |
@@ -53,7 +53,7 @@ Cost model as the source rows state it: free (2214). Adapters never log in or pa
 | PA | 67 | 47 | 106 | 6 | parcels (20), recorder (9), sales (32), court (18), tax (16), liens (1), other (10) | tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 4 | 11 | parcels (1), sales (2), other (1) | parcels (9), business (1), other (1) |
-| SC | 46 | 25 | 47 | 0 | parcels (22), recorder (3), sales (18), tax (3), other (1) | — |
+| SC | 46 | 26 | 48 | 0 | parcels (22), recorder (4), sales (18), tax (3), other (1) | — |
 | SD | 66 | 6 | 9 | 1 | parcels (6), sales (3) | tax (1) |
 | TN | 95 | 9 | 22 | 2 | parcels (6), recorder (1), sales (8), tax (2), other (5) | parcels (2) |
 | TX | 254 | 54 | 102 | 23 | parcels (8), recorder (37), sales (7), court (10), tax (14), other (26) | parcels (2), court (1), tax (2), liens (1), other (17) |
@@ -490,6 +490,7 @@ Cost model as the source rows state it: free (2214). Adapters never log in or pa
 | Newton County | 13217 | Sales / transfers | `ga.newton.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Richmond County | 13245 | Parcels / owners | `ga.richmond.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Richmond County | 13245 | Sales / transfers | `ga.richmond.property_sales` | arcgis | free | by hand |  |  |  |  |  |
+| Richmond County | 13245 | Court cases | `ga.richmond.civil_judgments` | html | free | by hand |  |  |  |  |  |
 | Richmond County | 13245 | Tax | `ga.richmond.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Sumter County | 13261 | Sales / transfers | `ga.sumter.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 
@@ -1871,6 +1872,7 @@ Cost model as the source rows state it: free (2214). Adapters never log in or pa
 | Lancaster County | 45057 | Parcels / owners | `sc.lancaster.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lexington County | 45063 | Parcels / owners | `sc.lexington.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Lexington County | 45063 | Sales / transfers | `sc.lexington.last_sale` | arcgis | free | by hand |  |  |  |  |  |
+| Marlboro County | 45069 | Recorder index | `sc.marlboro.recorder_index` | html | free | by hand | not stated |  |  |  |  |
 | McCormick County | 45065 | Parcels / owners | `sc.mccormick.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | McCormick County | 45065 | Sales / transfers | `sc.mccormick.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Pickens County | 45077 | Parcels / owners | `sc.pickens.parcels` | arcgis | free | by hand |  |  |  |  |  |
