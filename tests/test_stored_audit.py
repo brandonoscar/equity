@@ -117,8 +117,32 @@ def test_damage_in_the_files_themselves(src: Path) -> None:
     write(src / "instrument" / "00003.parquet", docs([(date(202, 11, 5), 10)]))
     assert problems(Stored(src).scan()) == {
         ("missing_columns", "instrument"): 1, ("other_counts", "party"): 4,
-        ("not_parquet", "party"): 1, ("unread_files", "party"): 1,
+        ("not_parquet", "party"): 1, ("extra_rows", "party"): 1,
         ("impossible_dates", "instrument"): 1, ("wrong_dates", "instrument"): 10}  # fmt: skip
+
+
+def test_files_beside_the_marked_ones(src: Path) -> None:
+    """A marker of no rows hides a file with rows (one without rows is no loss); a file without a
+    marker is left over, unless the source is still loading."""
+    mark(src, 0, {"instrument": 10})
+    mark(src, 1, {"instrument": 10})
+    write(src / "party" / "00001.parquet", "SELECT i AS party_id FROM range(0) t(i)")
+    write(src / "party" / "00009.parquet", "SELECT 1 AS party_id")
+    assert problems(Stored(src).scan()) == {
+        ("hidden_rows", "party"): 10,
+        ("extra_rows", "party"): 1,
+    }
+    (src / "_counts.json").unlink()
+    assert problems(Stored(src).scan()) == {("hidden_rows", "party"): 10}
+
+
+def test_state_that_lists_no_parts(src: Path) -> None:
+    s = Stored(src)
+    s.bucket.objects[f"{SID}/_state.json"] = json.dumps({"_counts.json": '{"party": 50}'}).encode()
+    assert problems(s.scan())  # part 00000 exists: taken for a source exported whole
+    for t in ("party", "instrument"):
+        del s.bucket.objects[f"{SID}/{t}/00000.parquet"]
+    assert problems(s.scan()) == {("no_state", ""): 8}
 
 
 def test_unfinished_plans_and_missing_state(src: Path) -> None:
@@ -205,14 +229,21 @@ def test_todays_schema_is_read_from_the_migrations() -> None:
     assert "year_built" in columns["parcel"] and "recorded_on" in columns["instrument"]
 
 
-def test_a_running_load_is_not_a_finding_and_documents_stand_for_a_source() -> None:
+def test_documents_stand_for_a_source() -> None:
     found: dict[str, Any] = {
-        "at": "2026-12-24", "source_id": "zz.a", "finished": False, "unread_files": {"party": 1},
+        "at": "2026-12-24", "source_id": "zz.a", "finished": False,
         "tables": {t: {"parts": 9, "read": 9, "rows": 90, "missing_parts": 1, "missing_rows": n}
                    for t, n in (("party", 40), ("instrument", 20))},
     }  # fmt: skip
     assert problems(found) == {("missing_parts", "instrument"): 20, ("missing_parts", "party"): 40}
     assert stored.main_finding(stored.findings(found)).table == "instrument"
     assert "| zz.a | 20 | instrument: 1 of 9 parts" in stored.report([found])
-    assert ("unread_files", "party") in problems({**found, "finished": True})
-    assert ("unread_files", "party") in problems({**found, "unread_files": {"party": 2}})
+
+
+def test_a_source_dated_otherwise_by_design_is_named_and_not_counted() -> None:
+    found = {"at": "2026-12-24", "source_id": "ny.dtf.tax_warrants", "finished": True, "dates": {
+        "table": "instrument", "wrong_parts": 1, "parts_read": 1, "parts_of": 1,
+        "rows_in_wrong_parts": 9, "example": [["2020-01-01"] * 2, ["2021-01-01"] * 2]}}  # fmt: skip
+    assert problems(found) == {}
+    assert "- ny.dtf.tax_warrants: planned by the filing" in stored.report([found])
+    assert problems({**found, "source_id": "zz.a"}) == {("wrong_dates", "instrument"): 9}

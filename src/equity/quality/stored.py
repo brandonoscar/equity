@@ -14,8 +14,9 @@ was; `report` ranks them. What is compared, per source:
   other counts     the file is there but holds another number of rows than its marker says: the
                    file and the marker are from different builds
   not Parquet      the file is there but is cut short or is something else
-  unread files     files whose part has no marker, or a marker that counts no rows in that table:
-                   nothing reads them (left by an earlier build, or the marker is the old one)
+  extra rows       a finished source's files whose part has no marker: left by an older, larger
+                   build, and still read by the weekly match beside the current ones
+  hidden rows      files with rows whose marker counts none in that table: the match skips them
   missing columns  columns of today's schema that a stored file lacks (built before they existed)
   wrong dates      parts planned for a day (or month, or date range) whose documents or
                    judgments carry another date
@@ -158,6 +159,10 @@ def scan_source(
     marks = {Path(k).stem: json.loads(v) for k, v in bundle.items() if k.startswith("_parts/")}
     if not marks and "_counts.json" in bundle:  # one store, exported as part 00000
         marks = {"00000": {"counts": json.loads(bundle["_counts.json"])}}
+        stored_parts = {part_of(n) for f in names.values() for n in f if n.endswith(".parquet")}
+        if stored_parts and "00000" not in stored_parts:  # many parts, and no record of them
+            out["no_state"] = {t: len(f) for t, f in names.items()}
+            return out
     out |= {"finished": "_counts.json" in bundle, "planned": len(plan), "parts": len(marks)}
     if out["finished"]:
         out["unbuilt"] = max(0, len(plan) - len(marks)) if any(
@@ -180,10 +185,26 @@ def scan_source(
             t["missing_parts"] = len(gone)
             t["missing_rows"] = sum(rows[p] for p in gone)
             t["missing_examples"] = gone[:5]
-    # Files no reader opens: lake_sync.pull_parts skips a part whose marker counts no rows there.
-    out["unread_files"] = {t: n for t, f in names.items() if (n := sum(
-        1 for x in f if x.endswith(".parquet")
-        and not marks.get(part_of(x), {"counts": {}})["counts"].get(t)))}  # fmt: skip
+    # Files beside the marked ones. No marker in a finished source: left by an older, larger build,
+    # and lake_sync.pull_parts reads them. A marker of no rows: pull_parts skips the file. (No
+    # marker in an unfinished source is a load in progress, or days the next run loads again.)
+    beside: dict[str, dict[str, list[str]]] = {
+        "extra": defaultdict(list),
+        "hidden": defaultdict(list),
+    }
+    for name, listed in names.items():
+        for n in sorted(listed):
+            if n.endswith(".parquet") and name not in NOT_FACTS:
+                mark = marks.get(part_of(n))
+                if mark is None and out["finished"]:
+                    beside["extra"][name].append(n)
+                elif mark is not None and not mark["counts"].get(name):
+                    beside["hidden"][name].append(n)
+    for kind, of in beside.items():
+        for name, some in of.items():
+            good, _ = footers.stored([f"{source_id}/{name}/{n}" for n in some], tail, workers)
+            if held := [x.rows for x in good.values() if x.rows]:
+                out.setdefault(kind, {})[name] = {"files": len(held), "rows": sum(held)}
     out["tables"] = tables
 
     read: dict[str, dict[str, Footer]] = defaultdict(dict)  # table -> file name -> footer
@@ -303,7 +324,7 @@ def count_wrong_dates(found: dict[str, Any], store: Store) -> dict[str, Any]:
             if asked is None:
                 continue
             file.write_bytes(store.download(f"{sid}/{table}/{part}.parquet"))
-            for d, n in duckdb.execute(
+            for d, n in duckdb.connect().execute(
                 f"SELECT CAST({col} AS VARCHAR), count(*) FROM read_parquet(?) "  # noqa: S608
                 f"WHERE {col} IS NOT NULL GROUP BY 1", [file.as_posix()]).fetchall():  # fmt: skip
                 rows += n
@@ -369,23 +390,41 @@ PROBLEMS: dict[str, tuple[str, str, str]] = {
     "wrong_dates": ("Rows stored under a day they do not belong to", "rows",
                     "The part was loaded for one day (or month) and holds another's records."),
     "unbuilt": ("Marked finished with planned parts not built", "parts", "Never loaded."),
-    "empty_days": ("Working days stored with no records", "days",
-                   "The days around each hold several. A closed office looks the same."),
-    "unread_files": ("Files nothing reads", "files",
-                     "Their part has no marker, or one that counts no rows in the table: the "
-                     "weekly match and the search index skip them."),
+    "extra_rows": ("Rows left over from an older, larger build", "rows",
+                   "No marker lists their part, and the weekly match reads them beside the "
+                   "current ones: likely repeats, or records since withdrawn."),
+    "hidden_rows": ("Rows the weekly match skips", "rows",
+                    "The marker of their part counts no rows in the table. Either the file is an "
+                    "old one, left when its part was loaded again, or the marker is the old one."),
     "other_counts": ("Files that hold another number of rows than their marker says", "rows",
                      "File and marker are from different builds; the rows may be fine."),
     "impossible_dates": ("Dates before 1700 or after the file was read", "files",
                          "A typing error at the source, a due date, or a misread field."),
+    "empty_days": ("Working days stored with no records", "days",
+                   "The days around each hold several. A closed office looks the same."),
     "missing_columns": ("Files built before a column existed", "files",
                         "Read as blank until the source is rebuilt."),
     "no_state": ("Files with no build record", "files", "Not counted, resumed or refreshed."),
 }  # fmt: skip
 
 
-# A running load stores a part's files before its marker: that many unmarked parts are normal.
-IN_FLIGHT = 1
+# Sources whose rows carry another date than their partition by design (looked into 2026-12-25).
+OTHER_DATE = {
+    "fl.citrus.civil": "planned by the case's disposition month; its judgments have their own day",
+    "ga.magistrate.civil_judgments": "planned by the month a case is listed under; its judgments "
+    "have their own day",
+    "ia.linn.tax_sale_certificates": "planned by the sale; the release carries its redemption day",
+    "ny.dtf.child_support_warrants": "planned by the filing; the release carries its own day",
+    "ny.dtf.tax_warrants": "planned by the filing; the release carries its own day",
+    "ny.westchester.civil_judgments": "eight single judgments entered on another day than listed",
+    "ny.westchester.notices_of_pendency": "a part is a week named by its Monday; the release "
+    "carries its own day",
+    "tx.potter.recorder_index": "posted sale notices only, dated before the day they are listed",
+    "va.virginia_beach.building_permit_applications": "each year's window holds the next year, "
+    "whole (see its config)",
+}  # fmt: skip
+
+
 # The tables a source is about, first one found; the others (parties, provenance) hang off them.
 MAIN = ("instrument", "judgment", "court_case", "parcel", "business", "party")
 
@@ -415,7 +454,7 @@ def findings(found: Mapping[str, Any]) -> list[Finding]:
         read = "" if d["parts_read"] == d["parts_of"] else (
             f"; only {d['parts_read']:,} of {d['parts_of']:,} parts read")  # fmt: skip
         exact = found.get("wrong_dates")
-        if d["wrong_parts"]:
+        if d["wrong_parts"] and sid not in OTHER_DATE:
             ex = d["example"]
             off = f"; mostly {exact['days_off'][0][0]:+d} days off" if exact else ""
             add("wrong_dates", d["table"],
@@ -426,10 +465,12 @@ def findings(found: Mapping[str, Any]) -> list[Finding]:
     if found.get("empty_days"):
         some = ", ".join(found["empty_examples"][:3])
         add("empty_days", "", found["empty_days"], f"of {found['days']:,} days; e.g. {some}")
-    for table, n in sorted(found.get("unread_files", {}).items()):
-        if n > IN_FLIGHT or found.get("finished"):
-            late = table == "judgment_lien_filing" and "written later by judgment_filings backfill"
-            add("unread_files", table, n, late or "")
+    for kind in ("extra", "hidden"):
+        for table, t in sorted(found.get(kind, {}).items()):
+            late = (
+                "; written by judgment_filings backfill" if table == "judgment_lien_filing" else ""
+            )
+            add(f"{kind}_rows", table, t["rows"], f"{t['files']:,} files{late}")
     for table, t in sorted(found.get("tables", {}).items()):
         add("missing_parts", table, t.get("missing_rows", 0),
             f"{t.get('missing_parts', 0):,} of {t['parts']:,} parts; "
@@ -484,6 +525,11 @@ def report(scans: list[dict[str, Any]], top: int = 40) -> str:
             body.append(f"| {f.source_id} | {f.count:,} | {where} |")
         if len(worst) > top:
             body.append(f"\n{len(worst) - top:,} more are in the CSV.")
+    apart = [s["source_id"] for s in scans
+             if s["source_id"] in OTHER_DATE and s.get("dates", {}).get("wrong_parts")]  # fmt: skip
+    if apart:
+        body += ["", "## Looked into and not counted as wrong dates", ""]
+        body += [f"- {sid}: {OTHER_DATE[sid]}." for sid in apart]
     return "\n".join(lines + body) + "\n"
 
 
@@ -525,7 +571,7 @@ def main(argv: list[str] | None = None) -> int:
                   log=lambda m: print(m, file=sys.stderr))  # fmt: skip
     if args.cmd == "count-dates":
         todo = [s for s in load(args.out) if s.get("dates", {}).get("wrong_parts")
-                and "wrong_dates" not in s
+                and "wrong_dates" not in s and s["source_id"] not in OTHER_DATE
                 and (not args.only or s["source_id"] in args.only)]  # fmt: skip
         with ThreadPoolExecutor(CONNECTIONS) as pool:
             for s, n in zip(todo, pool.map(lambda s: count_wrong_dates(s, store), todo),
