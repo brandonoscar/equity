@@ -251,6 +251,26 @@ def spool(con: duckdb.DuckDBPyConnection, folder: Path, *tables: str) -> None:
         con.execute(f"CREATE TEMP VIEW {table} AS SELECT * FROM read_parquet('{path}')")  # noqa: S608
 
 
+def compact(con: duckdb.DuckDBPyConnection, folder: Path) -> None:
+    """Give the temp files' free space back to the disk: DuckDB cannot shorten a temp file past
+    the last block a live table holds, so a few small tables can pin gigabytes. Move them to a
+    file and back; does nothing when nothing has gone to disk."""
+    used = con.execute("SELECT coalesce(sum(size), 0) FROM duckdb_temporary_files()").fetchone()
+    if used is None or not used[0]:
+        return
+    sql = "SELECT table_name FROM duckdb_tables() WHERE temporary ORDER BY 1"
+    held = [r[0] for r in con.execute(sql).fetchall()]
+    path = folder / "compact.duckdb"
+    con.execute(f"ATTACH '{path.as_posix()}' AS compacting")
+    for table in held:
+        con.execute(f"CREATE TABLE compacting.main.{table} AS SELECT * FROM {table}")  # noqa: S608
+        con.execute(f"DROP TABLE {table}")
+    for table in held:
+        con.execute(f"CREATE TEMP TABLE {table} AS SELECT * FROM compacting.main.{table}")  # noqa: S608
+    con.execute("DETACH compacting")
+    path.unlink()
+
+
 def unspool(con: duckdb.DuckDBPyConnection, folder: Path, *tables: str) -> None:
     """Drop spooled tables no later step reads, and their files."""
     for table in tables:
@@ -2062,6 +2082,7 @@ def run(
     folder = Path(spooled.name)
     with step(con, "spool"):
         spool(con, folder, *MATCH_TABLES)
+        compact(con, folder)
     with step(con, "review"):
         review.build(con)
     with step(con, "decisions"):
@@ -2081,6 +2102,7 @@ def run(
         with step(con, "companies"):
             entities.compute(con, lake, registry_sources, state_fips)
             spool(con, folder, *entities.TABLES, "biz", "biz_key_id")
+            compact(con, folder)
         tables.extend(entities.TABLES)
     if bankruptcy_sources:
         with step(con, "bankruptcy"):
@@ -2093,6 +2115,7 @@ def run(
             drop_tables(con, "transfer_hits", "grantee_summary", "open_debt",
                         "deed_name_variant", "petition_after_deed")  # fmt: skip
             spool(con, folder, "deed_inst", "deed_lot", "deed_party", "transfer_flags")
+            compact(con, folder)
         tables.extend(transfers.TABLES)
         limit = transfers.nominal_max()
         con.execute(SALE_VALUE_SQL.format(above=0.0 if limit is None else limit))
@@ -2109,6 +2132,7 @@ def run(
     tables.extend(lien_status.TABLES)
     stated_share(con, lake, owner_sources, bool(mortgage_sources))
     spool(con, folder, "debtor_summary", "value_estimates", "lien_status")
+    compact(con, folder)
     # after every step whose tables it reads (transfers, entities, equity, lien_status)
     run_sources = sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
@@ -2120,6 +2144,7 @@ def run(
     tables.extend(derived_facts.TABLES)
     unspool(con, folder, "deed_lot", "deed_party", "m_names", "match_subject", "subject_of",
             "subjects", "parcel_value")  # fmt: skip
+    compact(con, folder)
     ucc_filings(con, lake, debtor_sources)
     tables.append("ucc_filings")
     coverage(con, lake, run_sources, court_sources or [])

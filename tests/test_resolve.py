@@ -2750,3 +2750,25 @@ def test_names_are_compared_only_at_a_shared_address(
     assert found == [("dx1", "ox1", "person_nickname_address"),
                      ("dx2", "ox2", "person_middle_name_address"),
                      ("dx3", "ox3", "person_name_typo_address")]  # fmt: skip
+
+
+def test_compact_gives_temp_space_back_and_keeps_the_tables(tmp_path: Path) -> None:
+    """A small table written after a big one holds the temp file open once the big one is
+    dropped; compact() frees the file and leaves the small table as it was."""
+    con = duckdb.connect()
+    con.execute("SET memory_limit = '200MB'; SET threads = 2")
+    con.execute(f"SET temp_directory = '{(tmp_path / 'tmp').as_posix()}'")
+    rows = "SELECT md5(CAST(i * {k} AS VARCHAR)) AS a, i::HUGEINT AS n FROM range({n}) t(i)"
+    con.execute("CREATE TEMP TABLE big AS " + rows.format(k=1, n=5_000_000))
+    con.execute("CREATE TEMP TABLE small AS " + rows.format(k=3, n=1_500_000))
+    digest = "SELECT sum(hash(a, n, rowid)), count(*), any_value(typeof(n)) FROM small"
+    want = con.execute(digest).fetchall()
+    con.execute("CREATE TEMP TABLE big2 AS " + rows.format(k=5, n=3_000_000))
+    con.execute("DROP TABLE big; DROP TABLE big2")
+    size = "SELECT coalesce(sum(size), 0) FROM duckdb_temporary_files()"
+    before = con.execute(size).fetchall()[0][0]
+    assert before > 0
+    resolve.compact(con, tmp_path)
+    assert con.execute(size).fetchall()[0][0] < before / 2
+    assert con.execute(digest).fetchall() == want
+    assert not list(tmp_path.glob("compact*"))
