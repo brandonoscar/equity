@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N000075",
+   "interest_due": "0.00",
+   "legal": "SD R-1 1/2 M.R. O-G IN 1240 AC: S2SW4 1-6-80 NW4SE4,S2SE4,E2SW4 2-6-80 NE4NE4 11-6-80 W2NE4,N2NW4,SE4NW4 12-6-80 SW4NE4,S2NW4,NW4SE4,SE4SE4, N2SW4,SE4SW4 10-6-80 SW4NW4,W2SW4 11-6-80 NE4NE4,S2NE4,E2W2 15-6-80 FROM KUSICK B-164 P-173",
+   "lien_due": "453.29",
+   "lien_interest_due": "132.83",
+   "mail_city": "WESTMINSTER",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER CB3E6B",
+   "mail_zip": "80031",
+   "misc_due": "10.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2021",
+   "owner": "TESTOWNER 09F2C5",
+   "parcel_number": "5000068051",
+   "past_due": "596.12",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2021 2022 2023 2024 2025"
+  },
+  {
+   "account": "N000566",
+   "interest_due": "0.00",
+   "legal": "SD R-1 .2083% M.R. IN 2160 AC: SE4NE4,SE4,SE4SW4 11-8-80 S2NW4,S2 12-8-80 ALL 13-8-80 N2,SE4,N2SW4 14-8-80 NE4SE4 15-8-80 N2N2,S2NE4,SE4NW4 24-8-80 B-87 P-320 FROM CASE B-168 P-816-819 FROM KOHLMAN B-175 P-345",
+   "lien_due": "275.69",
+   "lien_interest_due": "80.46",
+   "mail_city": "LOUISVILLE",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER 411F2B",
+   "mail_zip": "80027",
+   "misc_due": "17.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2022",
+   "owner": "TESTOWNER E0B974",
+   "parcel_number": "5000880612",
+   "past_due": "373.15",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2022 2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://jacksoncountyco-treasurer.tylerhost.net/treasurer"
+}

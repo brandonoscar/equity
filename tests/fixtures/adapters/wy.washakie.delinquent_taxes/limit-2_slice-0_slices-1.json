@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "000000000000027",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "335.67",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "545.78",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "210.11",
+   "tax_years": "2017",
+   "type": "OL"
+  },
+  {
+   "account": "0000000M0000046",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "73.15",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2022-11-10",
+   "owner": "",
+   "past_due": "178.08",
+   "penalty": "0.00",
+   "site_address": "6563 TEST ST",
+   "site_city": "WORLAND",
+   "site_zip": "82401",
+   "status": "Delinquent",
+   "tax": "104.93",
+   "tax_years": "2022",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/WashakieWY"
+}

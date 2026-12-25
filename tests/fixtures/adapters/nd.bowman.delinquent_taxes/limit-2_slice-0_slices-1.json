@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "35002006915000",
+   "as_of": "2026-12-23",
+   "interest": "191.34",
+   "mail_city": "BOWMAN",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER C775C3",
+   "mail_zip": "58623",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER 7264F2",
+   "past_due": "2566.31",
+   "penalty": "196.10",
+   "real_account": "35002006915000",
+   "site_address": "828 TEST ST",
+   "site_city": "BOWMAN",
+   "site_zip": "58623",
+   "status": "Delinquent",
+   "tax": "2178.87",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "35001206063000",
+   "as_of": "2026-12-23",
+   "interest": "40.58",
+   "mail_city": "BOWMAN",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER B6D412",
+   "mail_zip": "58623",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER D3E072",
+   "past_due": "793.61",
+   "penalty": "62.18",
+   "real_account": "35001206063000",
+   "site_address": "8063 TEST ST",
+   "site_city": "BOWMAN",
+   "site_zip": "58623",
+   "status": "Delinquent",
+   "tax": "690.85",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/BowmanND"
+}

@@ -1,0 +1,468 @@
+{
+ "capped": [],
+ "cases": [
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00801",
+   "CategoryName": "Municipal Lien Claim",
+   "EnteredDate": "2018-01-26T00:00:00",
+   "IsOpen": false,
+   "Judgments": [
+    {
+     "Amount": "479.29",
+     "CaseJudgmentId": "2018-01-26:479.29",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER B7F233"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 91A574"
+      }
+     ],
+     "DispositionCategoryName": "S - Satisfied",
+     "DispositionDate": "2019-05-10T00:00:00"
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER B7F233"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 91A574"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00802",
+   "CategoryName": "Municipal Lien Claim",
+   "EnteredDate": "2018-01-26T00:00:00",
+   "IsOpen": false,
+   "Judgments": [
+    {
+     "Amount": "400.00",
+     "CaseJudgmentId": "2018-01-26:400.00",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 164DB2"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER E5B881"
+      }
+     ],
+     "DispositionCategoryName": "S - Satisfied",
+     "DispositionDate": "2024-02-23T00:00:00"
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER 164DB2"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER E5B881"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00805",
+   "CategoryName": "Judgment: District Justice",
+   "EnteredDate": "2018-01-26T00:00:00",
+   "Entries": [
+    {
+     "amount": "1468.78",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 93D720",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-01-26T00:00:00",
+     "note": "JUDGMENT TRANSCRIPT INDEXED"
+    },
+    {
+     "amount": "1861.31",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 93D720",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-05-22T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "1861.31",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 727AB5",
+     "debtor_role": "Garnishee",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-05-22T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "1950.61",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 93D720",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2019-05-17T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "1950.61",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 727AB5",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2019-06-24T00:00:00",
+     "filed": "2019-05-17T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "348.15",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 727AB5",
+     "debtor_role": "Garnishee",
+     "disposition": "Satisfied",
+     "disposition_date": "2019-03-25T00:00:00",
+     "filed": "2018-10-24T00:00:00",
+     "note": "PRAECIPE FOR JUDGMENT INDEXED"
+    }
+   ],
+   "IsOpen": false,
+   "Judgments": [
+    {
+     "Amount": "1468.78",
+     "CaseJudgmentId": "2018-01-26:1468.78",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER C59A09 LLC"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 93D720"
+      }
+     ],
+     "DispositionCategoryName": "S - Satisfied",
+     "DispositionDate": "2019-09-11T00:00:00",
+     "Record": {
+      "FilingDate": "2018-01-26T00:00:00"
+     }
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER C59A09 LLC"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 93D720"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00806",
+   "CategoryName": "Judgment: District Justice",
+   "EnteredDate": "2018-01-26T00:00:00",
+   "Entries": [
+    {
+     "amount": "1589.57",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-01-26T00:00:00",
+     "note": "JUDGMENT TRANSCRIPT INDEXED"
+    },
+    {
+     "amount": "1982.99",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-05-22T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "1982.99",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8E918F",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2018-11-21T00:00:00",
+     "filed": "2018-05-22T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2335.40",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2019-04-23T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2335.40",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 7F9214",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2019-06-21T00:00:00",
+     "filed": "2019-04-23T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2423.45",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2021-03-01T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2423.45",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 2CEEB6",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2021-04-14T00:00:00",
+     "filed": "2021-03-01T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2617.17",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2021-08-23T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2617.17",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 727AB5",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2021-09-27T00:00:00",
+     "filed": "2021-08-23T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2988.04",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER A5A2F0",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2022-01-31T00:00:00",
+     "filed": "2021-12-17T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "2988.04",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2021-12-17T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "3285.78",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2023-02-06T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "3285.78",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 99CDD8",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2023-02-23T00:00:00",
+     "filed": "2023-02-06T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "3352.38",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 8D0292",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2022-03-21T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "3352.38",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 99CDD8",
+     "debtor_role": "Garnishee",
+     "disposition": "Attachment Dissolved",
+     "disposition_date": "2022-08-10T00:00:00",
+     "filed": "2022-03-21T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    }
+   ],
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": "1589.57",
+     "CaseJudgmentId": "2018-01-26:1589.57",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER C59A09 LLC"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 8D0292"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null,
+     "Record": {
+      "FilingDate": "2018-01-26T00:00:00"
+     }
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER C59A09 LLC"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 8D0292"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00807",
+   "CategoryName": "Judgment: District Justice",
+   "EnteredDate": "2018-01-26T00:00:00",
+   "Entries": [
+    {
+     "amount": "1486.03",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER D713A5",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-01-26T00:00:00",
+     "note": "JUDGMENT OF TRANSCRIPT INDEXED"
+    },
+    {
+     "amount": "1878.07",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER D713A5",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-05-22T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "1878.07",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 727AB5",
+     "debtor_role": "Garnishee",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-05-22T00:00:00",
+     "note": "WRIT OF EXECUTION INDEXED"
+    },
+    {
+     "amount": "1943.78",
+     "creditor": "TESTOWNER C59A09 LLC",
+     "debtor": "TESTOWNER 727AB5",
+     "debtor_role": "Garnishee",
+     "disposition": "Satisfied",
+     "disposition_date": "2018-10-11T00:00:00",
+     "filed": "2018-09-10T00:00:00",
+     "note": "PRAECIPE FOR JUDGMENT INDEXED"
+    }
+   ],
+   "IsOpen": false,
+   "Judgments": [
+    {
+     "Amount": "1486.03",
+     "CaseJudgmentId": "2018-01-26:1486.03",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER C59A09 LLC"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER D713A5"
+      }
+     ],
+     "DispositionCategoryName": "S - Satisfied",
+     "DispositionDate": "2018-10-19T00:00:00",
+     "Record": {
+      "FilingDate": "2018-01-26T00:00:00"
+     }
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER C59A09 LLC"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER D713A5"
+    }
+   ],
+   "SubCategoryName": null
+  }
+ ],
+ "day": "2018-0080",
+ "opened": 3,
+ "searches": 1
+}

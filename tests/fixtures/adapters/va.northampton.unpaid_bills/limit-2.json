@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-06-30",
+   "bill_no": "66191993",
+   "bill_type": "R",
+   "bill_year": "2007",
+   "category": "20",
+   "property_code": "10394",
+   "taxpayer": "TESTOWNER D502A6",
+   "unpaid": "35.00"
+  },
+  {
+   "as_of": "2026-06-30",
+   "bill_no": "66042738",
+   "bill_type": "R",
+   "bill_year": "2007",
+   "category": "20",
+   "property_code": "11776",
+   "taxpayer": "TESTOWNER 81CA56",
+   "unpaid": "3.50"
+  }
+ ],
+ "url": "https://www.co.northampton.va.us/UserFiles/Servers/Server_14877142/File/Government/Departments_Elected%20Offices/Treasurer/20260630_Balance_Due.pdf"
+}

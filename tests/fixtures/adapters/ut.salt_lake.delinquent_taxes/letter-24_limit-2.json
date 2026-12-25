@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "category": "General Tax",
+   "category_code": "102",
+   "district_fees": "$0.00",
+   "in_care_of": "",
+   "owner_name": "TESTOWNER B0A2E5 LLC",
+   "parcel_number": "16182050040000",
+   "penalty": "$23.60",
+   "prior_year_delinquent": "",
+   "property_tax": "$2,359.69",
+   "status": "",
+   "taxes_due": "$2,383.29"
+  },
+  {
+   "category": "General Tax",
+   "category_code": "102",
+   "district_fees": "$0.00",
+   "in_care_of": "",
+   "owner_name": "TESTOWNER B0A2E5 LLC",
+   "parcel_number": "22032280220000",
+   "penalty": "$48.17",
+   "prior_year_delinquent": "",
+   "property_tax": "$4,816.56",
+   "status": "",
+   "taxes_due": "$4,864.73"
+  }
+ ],
+ "search": {
+  "letter": "24",
+  "limit": "2"
+ },
+ "url": "https://apps.saltlakecounty.gov/treasurer/current-delinquent/"
+}

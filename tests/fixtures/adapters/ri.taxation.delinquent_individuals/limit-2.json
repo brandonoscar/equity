@@ -1,0 +1,27 @@
+{
+ "rows": [
+  {
+   "addr_city": "WARWICK",
+   "addr_line1": null,
+   "addr_state": "RI",
+   "addr_zip": "02886",
+   "address": "5866 TEST ST",
+   "amount_owed": "$4,017,453.23",
+   "city_state_and_zip_code": "WARWICK, RI 02886",
+   "interest_through": "2026-09-01",
+   "name": "TESTOWNER 229CCB"
+  },
+  {
+   "addr_city": "HOPE",
+   "addr_line1": null,
+   "addr_state": "RI",
+   "addr_zip": "02831",
+   "address": "6900 TEST ST",
+   "amount_owed": "$2,721,942.93",
+   "city_state_and_zip_code": "HOPE, RI 02831",
+   "interest_through": "2026-09-01",
+   "name": "TESTOWNER C9025B"
+  }
+ ],
+ "url": "https://tax.ri.gov/guidance/reports/top-100/top-100-income-tax-delinquents"
+}

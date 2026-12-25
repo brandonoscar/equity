@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER BCDC5F",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 8C586D",
+   "Owner 2": "",
+   "Parcel": "530006650",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER BCDC5F",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 8C586D",
+   "Owner 2": "",
+   "Parcel": "530006782",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER BCDC5F",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 8C586D",
+   "Owner 2": "",
+   "Parcel": "530006812",
+   "Site Address": "3511 TEST ST",
+   "Site City": "BUSHNELL",
+   "Site Zip": "69128",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 7CF632",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3B8C02",
+   "Owner 2": "",
+   "Parcel": "530012162",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER FA8DDB",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER F1181D",
+   "Owner 2": "",
+   "Parcel": "530017601",
+   "Site Address": "812 TEST ST",
+   "Site City": "KIMBALL",
+   "Site Zip": "69145",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 7D0150",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER AAA6CD",
+   "Owner 2": "TESTOWNER B6E4AE",
+   "Parcel": "530019574",
+   "Site Address": "7105 TEST ST",
+   "Site City": "KIMBALL",
+   "Site Zip": "69145",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

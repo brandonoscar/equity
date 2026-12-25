@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "account": "4811",
+   "balance": "331.34",
+   "city": "CHINA",
+   "legal": "TESTOWNER 0162FF",
+   "levy": "331.34",
+   "mail": "TESTOWNER 4805B3",
+   "owner": "TESTOWNER 0AE354 LLC",
+   "run_on": "2026-12-15",
+   "state": "TX",
+   "zip": "77613"
+  },
+  {
+   "account": "21187",
+   "balance": "11,261.64",
+   "city": "CORPUS CHRISTI",
+   "legal": "TESTOWNER B08F1B",
+   "levy": "11,261.64",
+   "mail": "TESTOWNER 5D1A23",
+   "owner": "TESTOWNER FFCFAB",
+   "run_on": "2026-12-15",
+   "state": "TX",
+   "zip": "78404"
+  }
+ ],
+ "url": "https://www.co.real.tx.us/upload/page/0107/12-15-26.pdf"
+}

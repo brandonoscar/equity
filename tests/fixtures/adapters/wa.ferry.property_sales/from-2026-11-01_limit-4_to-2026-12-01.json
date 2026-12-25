@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "acres": "0.46000",
+   "city": "REPUBLIC",
+   "date": "2026-11-30",
+   "document_number": "303811",
+   "document_type": "LPA",
+   "parcel_number": "33604510109000",
+   "price": "0",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER C58C21",
+   "unnumbered_parcel": "",
+   "zip": "99166"
+  },
+  {
+   "acres": "0.46000",
+   "city": "REPUBLIC",
+   "date": "2026-11-30",
+   "document_number": "303812",
+   "document_type": "SWD",
+   "parcel_number": "33604510109000",
+   "price": "200000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER C58C21",
+   "unnumbered_parcel": "",
+   "zip": "99166"
+  },
+  {
+   "acres": "0.23000",
+   "city": "ORIENT",
+   "date": "2026-11-30",
+   "document_number": "303810",
+   "document_type": "SWD",
+   "parcel_number": "63923501205000",
+   "price": "90000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 654773",
+   "unnumbered_parcel": "",
+   "zip": "99160"
+  },
+  {
+   "acres": "1.47000",
+   "city": "KETTLE FALLS",
+   "date": "2026-11-24",
+   "document_number": "303802",
+   "document_type": "SPD",
+   "parcel_number": "73602230002000",
+   "price": "0",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER EF9789",
+   "unnumbered_parcel": "",
+   "zip": "99141"
+  }
+ ],
+ "search": {
+  "from": "2026-11-01",
+  "to": "2026-12-01"
+ },
+ "url": "https://ferrywa-taxsifter.publicaccessnow.com"
+}

@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "amount_due": "1459.70",
+   "co_taxpayer": "",
+   "listed_as_of": "2026-11-04",
+   "name": "TESTOWNER 8C86EC LLC",
+   "second_name": "",
+   "total_due": "1,459.70"
+  },
+  {
+   "amount_due": "46.97",
+   "co_taxpayer": "",
+   "listed_as_of": "2026-11-04",
+   "name": "TESTOWNER 8C86EC LLC",
+   "second_name": "",
+   "total_due": "46.97"
+  }
+ ],
+ "url": "https://www.wytheco.org/DocumentCenter/View/1456/Delinquent-Personal-Property-Tax-Listing-2025-Updated-11-4-26"
+}

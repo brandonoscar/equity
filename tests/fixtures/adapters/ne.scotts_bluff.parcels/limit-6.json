@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 6D9488",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 6F0676",
+   "Owner 2": "",
+   "Parcel": "010001135",
+   "Site Address": "8595 TEST ST",
+   "Site City": "SCOTTSBLUFF",
+   "Site Zip": "69361",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 2D1BC3",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4D4B3F",
+   "Owner 2": "",
+   "Parcel": "010001163",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 2D1BC3",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 5C5618",
+   "Owner 2": "",
+   "Parcel": "010015922",
+   "Site Address": "8916 TEST ST",
+   "Site City": "GERING",
+   "Site Zip": "69341",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 2DB05A",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 9CA20A",
+   "Owner 2": "",
+   "Parcel": "010016325",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 741E9F",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A924AA",
+   "Owner 2": "",
+   "Parcel": "010017712",
+   "Site Address": "1684 TEST ST",
+   "Site City": "GERING",
+   "Site Zip": "69341",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 922D05",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER FCF664",
+   "Owner 2": "",
+   "Parcel": "010018417",
+   "Site Address": "5134 TEST ST",
+   "Site City": "GERING",
+   "Site Zip": "69341",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

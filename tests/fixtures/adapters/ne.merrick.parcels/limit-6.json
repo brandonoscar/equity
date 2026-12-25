@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 46A23D",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 51279E",
+   "Owner 2": "",
+   "Parcel": "0000007.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER D6760E",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER B20C73",
+   "Owner 2": "",
+   "Parcel": "0000449.00",
+   "Site Address": "6415 TEST ST",
+   "Site City": "SILVER CREEK",
+   "Site Zip": "68663",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER C76D94",
+   "Mail Street 2": "TESTOWNER 258E18",
+   "Owner": "TESTOWNER 2F1A5F INC",
+   "Owner 2": "",
+   "Parcel": "0001452.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER C76D94",
+   "Mail Street 2": "TESTOWNER 258E18",
+   "Owner": "TESTOWNER 2F1A5F INC",
+   "Owner 2": "",
+   "Parcel": "0001459.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER C76D94",
+   "Mail Street 2": "TESTOWNER 258E18",
+   "Owner": "TESTOWNER 2F1A5F INC",
+   "Owner 2": "",
+   "Parcel": "0001464.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER C76D94",
+   "Mail Street 2": "TESTOWNER 258E18",
+   "Owner": "TESTOWNER 2F1A5F INC",
+   "Owner 2": "",
+   "Parcel": "0001465.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

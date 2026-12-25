@@ -61,6 +61,7 @@ from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from typing import Any
 
+from equity.adapters.ky_dtax import ky_dtax
 from equity.adapters.pdf_lists import pdf_lines
 from equity.adapters.pdf_table import flow_text, page_texts, pdf_engine
 
@@ -1280,4 +1281,5 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "in_tax_sale": in_tax_sale,
     "ks_tax_notice": ks_tax_notice,
     "ks_tax_petition": ks_tax_petition,
+    "ky_dtax": ky_dtax,
 }

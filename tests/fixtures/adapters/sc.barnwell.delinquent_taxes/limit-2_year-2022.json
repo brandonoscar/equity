@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "371.43",
+   "bill": "2022-000221223",
+   "cost": "165.00",
+   "description": "TESTOWNER F05976",
+   "issue_date": "2022-10-25",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "122-03-04-015.06",
+   "market_value": "6700",
+   "notice": "000221223",
+   "owner": "TESTOWNER A25A80",
+   "penalty": "26.93",
+   "property_address": "7714 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "103.37",
+   "bill": "2022-000458225",
+   "cost": "0.00",
+   "description": "TESTOWNER 7013CD",
+   "issue_date": "2023-03-27",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "123-01-01-035.04",
+   "market_value": "3800",
+   "notice": "000458225",
+   "owner": "TESTOWNER 2DEACF",
+   "penalty": "0.00",
+   "property_address": "3730 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://barnwelltreasurer.qpaybill.com"
+}

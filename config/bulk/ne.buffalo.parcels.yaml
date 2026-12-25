@@ -1,0 +1,36 @@
+source_id: ne.buffalo.parcels
+state: NE
+# Buffalo County (NE) parcels by owner: owner, mailing street and site address from the county
+# assessor's pages on Nebraska Assessors Online, read by owner-name searches.
+# ne.statewide.parcels has this county's values (26,156 parcels on 2026-12-23) but no owners.
+# The site gives no mailing city, state or ZIP. An owner whose name has neither that separator
+# nor a common company word is missed (47 of Banner County's 2,220 parcels).
+layer_url: https://nebraskaassessorsonline.us
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "019"}      # FIPS 31019
+csv:
+  nebraska_assessors:
+    county: Buffalo
+    names: ", "      # 'LAST, FIRST'
+    cities: [KEARNEY, GIBBON, RAVENNA, ELM CREEK, SHELTON, PLEASANTON, AMHERST, RIVERDALE,
+             MILLER, ODESSA, HAZARD, SUMNER]
+  # '0001002600' here is '001002600' in ne.statewide.parcels.
+  rewrite: {Parcel: {pattern: "0([0-9]{9})", replace: "\\1"}}
+fields:
+  parcel_id: Parcel
+  owner1: Owner
+  owner2: Owner 2
+  mail_line1: Mail Street
+  mail_line2: Mail Street 2
+  situs_line1: Site Address
+  situs_city: Site City
+  situs_state: {const: NE}
+  situs_zip: Site Zip
+value_basis: "No values: the search answers have none. The county's values are in ne.statewide.parcels under the same parcel number."
+terms:
+  url: https://nebraskaassessorsonline.us/
+  summary: "Nebraska Assessors Online, run by MIPS Inc. for the county assessors; free, no login or CAPTCHA. A disclaimer of warranty and liability on every page; nothing on automated access, copying or commercial use. robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

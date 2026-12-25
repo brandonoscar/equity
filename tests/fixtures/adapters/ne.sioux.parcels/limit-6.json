@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER B1ABEE",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER C858EF",
+   "Owner 2": "",
+   "Parcel": "830002979",
+   "Site Address": "1861 TEST ST",
+   "Site City": "HARRISON",
+   "Site Zip": "69346",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER FB3DF2",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 5D4C3B",
+   "Owner 2": "",
+   "Parcel": "830003584",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER FB3DF2",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 5D4C3B",
+   "Owner 2": "",
+   "Parcel": "830003738",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 30F067",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 59CA75",
+   "Owner 2": "TESTOWNER DD5F90",
+   "Parcel": "830004130",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER FB3DF2",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 5D4C3B",
+   "Owner 2": "",
+   "Parcel": "830004165",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER FB3DF2",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 5D4C3B",
+   "Owner 2": "",
+   "Parcel": "830004181",
+   "Site Address": "3107 TEST ST",
+   "Site City": "MINITARE",
+   "Site Zip": "69356",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}
