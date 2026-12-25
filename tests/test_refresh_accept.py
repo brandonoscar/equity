@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import time
 from datetime import UTC, datetime, timedelta
+from functools import cache
 from pathlib import Path
 
+import duckdb
 import pytest
 
 from equity import health_history, refresh
@@ -29,6 +32,14 @@ def adapter(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("equity.ingest.partitions", lambda a: [{} for _ in range(PARTS)])
 
 
+@cache
+def parquet(tag: str, table: str, rows: int) -> bytes:
+    with tempfile.TemporaryDirectory() as tmp:
+        duckdb.sql(f"COPY (SELECT '{tag}' AS built, 1 AS n FROM range({rows or 1})) TO "
+                   f"'{tmp}/x.parquet' (FORMAT PARQUET, COMPRESSION UNCOMPRESSED)")  # fmt: skip
+        return Path(tmp, "x.parquet").read_bytes()
+
+
 def build(src: Path, parts: int, rows: int, tag: str, of: int = PARTS) -> None:
     """What lake.build leaves after `parts` of `of` partitions, `rows` instruments in each."""
     (src / "_parts").mkdir(parents=True, exist_ok=True)
@@ -37,7 +48,7 @@ def build(src: Path, parts: int, rows: int, tag: str, of: int = PARTS) -> None:
     for i in range(parts):
         for table in ("fetch_log", *(("instrument",) if rows else ())):
             (src / table).mkdir(exist_ok=True)
-            (src / table / f"{i:05d}.parquet").write_text(f"{tag} {table} {i}")
+            (src / table / f"{i:05d}.parquet").write_bytes(parquet(tag, table, rows))
         (src / "_parts" / f"{i:05d}.json").write_text(json.dumps({"counts": {}, "by": tag}))
     if parts == of:
         counts = {"fetch_log": of} | ({"instrument": rows * of} if rows else {})
@@ -128,7 +139,7 @@ def test_an_empty_reload_is_refused_and_a_good_one_then_replaces(
     assert done is not None and done["counts"]["instrument"] == 4000
     assert publish(bucket, later) == []
     stored = data(bucket)
-    assert len(stored) == 80 and all(v.startswith(b"new") for v in stored.values())
+    assert len(stored) == 80 and all(b"new" in v for v in stored.values())
     last = machine(bucket, tmp_path, "last")
     assert not (last / SID / "_refresh_failed.json").exists()
     assert not [k for k in bucket.objects if k.endswith(UNACCEPTED)]

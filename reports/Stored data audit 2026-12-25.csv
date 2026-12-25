@@ -1,0 +1,1375 @@
+problem,source_id,table,count,unit,detail
+missing_parts,wa.douglas.recorder_index,instrument_party,787635,rows,"12,629 of 13,568 parts; 845,552 rows counted"
+missing_parts,wa.douglas.recorder_index,party,787635,rows,"12,629 of 13,568 parts; 845,552 rows counted"
+missing_parts,wa.douglas.recorder_index,source_record,398411,rows,"12,657 of 13,596 parts; 427,450 rows counted"
+missing_parts,wa.douglas.recorder_index,instrument,398395,rows,"12,657 of 13,596 parts; 427,420 rows counted"
+missing_parts,wa.douglas.recorder_index,instrument_parcel,153069,rows,"7,025 of 7,879 parts; 173,475 rows counted"
+missing_parts,wa.douglas.recorder_index,source,18281,rows,"18,281 of 19,821 parts; 19,821 rows counted"
+missing_parts,ca.los_angeles.lahd_tenant_buyouts,source_record,6433,rows,"10 of 10 parts; 6,433 rows counted"
+missing_parts,ca.los_angeles.lahd_tenant_buyouts,instrument_parcel,2833,rows,"5 of 10 parts; 6,433 rows counted"
+missing_parts,tx.delta.recorder_index,party,1581,rows,"100 of 289 parts; 5,168 rows counted"
+missing_parts,co.rio_grande.recorder_index,instrument_party,759,rows,"22 of 819 parts; 33,382 rows counted"
+missing_parts,co.rio_grande.recorder_index,party,702,rows,"21 of 819 parts; 33,381 rows counted"
+missing_parts,us.mssb.rss,docket_entry,580,rows,"1 of 30 parts; 5,986 rows counted"
+missing_parts,us.mssb.rss,source_record,580,rows,"1 of 30 parts; 5,990 rows counted"
+missing_parts,tx.delta.recorder_index,source_record,558,rows,"99 of 290 parts; 1,795 rows counted"
+missing_parts,wa.chelan.recorder_index,source_record,528,rows,"38 of 36,918 parts; 1,261,206 rows counted"
+missing_parts,us.mied.rss,source_record,474,rows,"1 of 37 parts; 4,962 rows counted"
+missing_parts,us.mied.rss,docket_entry,473,rows,"1 of 37 parts; 4,952 rows counted"
+missing_parts,us.mssb.rss,case_party,456,rows,"1 of 28 parts; 5,823 rows counted"
+missing_parts,us.mssb.rss,party,456,rows,"1 of 28 parts; 5,824 rows counted"
+missing_parts,us.mied.rss,case_party,295,rows,"1 of 36 parts; 4,525 rows counted"
+missing_parts,us.mied.rss,party,295,rows,"1 of 36 parts; 4,530 rows counted"
+missing_parts,co.rio_grande.recorder_index,instrument,216,rows,"22 of 819 parts; 9,660 rows counted"
+missing_parts,us.mssb.rss,court_case,213,rows,"1 of 28 parts; 2,715 rows counted"
+missing_parts,co.rio_grande.recorder_index,source_record,199,rows,"20 of 819 parts; 9,660 rows counted"
+missing_parts,tx.delta.recorder_index,source,183,rows,183 of 591 parts; 591 rows counted
+missing_parts,us.mied.rss,court_case,147,rows,"1 of 36 parts; 2,286 rows counted"
+missing_parts,wa.douglas.recorder_index,fetch_log,140,rows,"140 of 19,821 parts; 19,821 rows counted"
+missing_parts,us.usaspending.recipients,source_record,70,rows,"1 of 8,494 parts; 29,250,353 rows counted"
+missing_parts,co.rio_grande.recorder_index,data_issue,60,rows,"18 of 707 parts; 2,560 rows counted"
+missing_parts,co.rio_grande.recorder_index,fetch_log,34,rows,"34 of 1,219 parts; 1,219 rows counted"
+missing_parts,co.rio_grande.recorder_index,source,32,rows,"32 of 1,219 parts; 1,219 rows counted"
+missing_parts,ca.los_angeles.lahd_tenant_buyouts,source,17,rows,17 of 17 parts; 17 rows counted
+missing_parts,tx.delta.recorder_index,judgment_lien_filing,9,rows,8 of 11 parts; 12 rows counted
+missing_parts,us.mied.rss,fetch_log,1,rows,1 of 45 parts; 45 rows counted
+missing_parts,us.mied.rss,source,1,rows,1 of 45 parts; 45 rows counted
+missing_parts,us.mssb.rss,fetch_log,1,rows,1 of 35 parts; 35 rows counted
+missing_parts,us.mssb.rss,source,1,rows,1 of 35 parts; 35 rows counted
+missing_parts,us.usaspending.recipients,source,1,rows,"1 of 8,520 parts; 8,520 rows counted"
+wrong_dates,pa.chester.recorder_index,instrument,327826,rows,"2,317 parts; mostly -14 days off; e.g. asked 2017-05-24, holds 2017-05-23 to 2017-05-24"
+wrong_dates,wv.marshall.recorder_index,instrument,1119,rows,"7 parts; mostly +4 days off; e.g. asked 2024-03-17, holds 2024-03-25 to 2024-03-29"
+wrong_dates,wv.cabell.recorder_index,instrument,515,rows,"1 parts; mostly +6 days off; e.g. asked 2025-09-28, holds 2025-10-06 to 2025-10-10"
+wrong_dates,tx.lampasas.recorder_index,instrument,3,rows,"2 parts; mostly +1 days off; e.g. asked 2024-10-02, holds 2024-10-02 to 2024-10-03"
+hidden_rows,in.statewide.parcels,address,929421,rows,73 files
+hidden_rows,ar.statewide.parcels,address,903357,rows,93 files
+hidden_rows,mn.statewide.parcels,parcel_assessment,730901,rows,41 files
+hidden_rows,dc.dlcp.business,business_role,658260,rows,29 files
+hidden_rows,dc.dlcp.business,party,658260,rows,29 files
+hidden_rows,mn.statewide.parcels,owner_snapshot,598201,rows,30 files
+hidden_rows,mn.statewide.parcels,party,598201,rows,30 files
+hidden_rows,dc.dlcp.business,address,574016,rows,29 files
+hidden_rows,nh.statewide.parcels,address,521455,rows,38 files
+hidden_rows,mi.oakland.parcels,parcel_assessment,490808,rows,10 files
+hidden_rows,mi.oakland.parcels,address,461643,rows,10 files
+hidden_rows,az.pima.parcels,address,389242,rows,9 files
+hidden_rows,tx.fort_bend.parcels,parcel_geometry,387808,rows,8 files
+hidden_rows,mi.macomb.parcels,address,323510,rows,7 files
+hidden_rows,al.jefferson.parcels,parcel_assessment,320266,rows,9 files
+hidden_rows,id.statewide.parcels,parcel,289470,rows,20 files
+hidden_rows,ga.cobb.parcels,parcel_assessment,275579,rows,6 files
+hidden_rows,fl.volusia.recorder_index,data_issue,253042,rows,54 files
+hidden_rows,az.pinal.parcels,address,223512,rows,6 files
+hidden_rows,dc.dlcp.business,business,207243,rows,9 files
+hidden_rows,la.eastbatonrouge.parcels,parcel_assessment,201098,rows,5 files
+hidden_rows,az.mohave.parcels,address,154363,rows,6 files
+hidden_rows,id.statewide.parcels,owner_snapshot,153480,rows,11 files
+hidden_rows,id.statewide.parcels,party,153480,rows,11 files
+hidden_rows,id.statewide.parcels,address,131448,rows,12 files
+hidden_rows,mn.statewide.parcels,parcel,120499,rows,7 files
+hidden_rows,nm.dona_ana.parcels,parcel_assessment,96711,rows,2 files
+hidden_rows,id.statewide.parcels,parcel_assessment,95018,rows,8 files
+hidden_rows,az.yuma.parcels,address,79428,rows,2 files
+hidden_rows,ia.blackhawk.parcels,parcel_assessment,75342,rows,2 files
+hidden_rows,ia.scott.parcels,parcel_assessment,75180,rows,2 files
+hidden_rows,ak.kenai_peninsula.parcels,parcel_assessment,65962,rows,2 files
+hidden_rows,va.montgomery.parcels,owner_snapshot,63781,rows,1 files
+hidden_rows,va.montgomery.parcels,party,63781,rows,1 files
+hidden_rows,az.cochise.parcels,address,50542,rows,3 files
+hidden_rows,oh.shelby.parcels,parcel_geometry,31502,rows,1 files
+hidden_rows,oh.carroll.parcels,parcel_geometry,28086,rows,1 files
+hidden_rows,or.benton.recorder_index,instrument_ref,25521,rows,"2,269 files"
+hidden_rows,ne.adams.parcels,parcel_geometry,17713,rows,1 files
+hidden_rows,wv.wood.recorder_index,judgment_lien_filing,16890,rows,513 files; written by judgment_filings backfill
+hidden_rows,va.montgomery.parcels,title_vesting,14001,rows,1 files
+hidden_rows,fl.walton.recorder_index,judgment_lien_filing,13701,rows,"2,347 files; written by judgment_filings backfill"
+hidden_rows,in.dlgf.sales_disclosures,instrument_party,12306,rows,8 files
+hidden_rows,in.dlgf.sales_disclosures,party,12306,rows,8 files
+hidden_rows,wv.greenbrier.recorder_index,judgment_lien_filing,10555,rows,509 files; written by judgment_filings backfill
+hidden_rows,wv.hancock.recorder_index,judgment_lien_filing,10042,rows,473 files; written by judgment_filings backfill
+hidden_rows,wv.jefferson.recorder_index,judgment_lien_filing,9591,rows,510 files; written by judgment_filings backfill
+hidden_rows,wv.marion.recorder_index,judgment_lien_filing,9040,rows,481 files; written by judgment_filings backfill
+hidden_rows,wv.ohio.recorder_index,judgment_lien_filing,7756,rows,490 files; written by judgment_filings backfill
+hidden_rows,wv.cabell.recorder_index,judgment_lien_filing,7692,rows,482 files; written by judgment_filings backfill
+hidden_rows,ok.canadian.recorder_index,judgment_lien_filing,7502,rows,"1,543 files; written by judgment_filings backfill"
+hidden_rows,wv.fayette.recorder_index,judgment_lien_filing,7489,rows,465 files; written by judgment_filings backfill
+hidden_rows,in.hamilton.judgment_dockets,party,7446,rows,2 files
+hidden_rows,in.hamilton.judgment_dockets,case_party,7436,rows,2 files
+hidden_rows,wv.mingo.recorder_index,judgment_lien_filing,7393,rows,405 files; written by judgment_filings backfill
+hidden_rows,wv.logan.recorder_index,judgment_lien_filing,7203,rows,376 files; written by judgment_filings backfill
+hidden_rows,fl.gadsden.recorder_index,judgment_lien_filing,7026,rows,521 files; written by judgment_filings backfill
+hidden_rows,wv.randolph.recorder_index,judgment_lien_filing,6980,rows,498 files; written by judgment_filings backfill
+hidden_rows,in.dlgf.sales_disclosures,address,6608,rows,8 files
+hidden_rows,wv.lewis.recorder_index,judgment_lien_filing,6491,rows,483 files; written by judgment_filings backfill
+hidden_rows,fl.okaloosa.recorder_index,judgment_lien_filing,6003,rows,448 files; written by judgment_filings backfill
+hidden_rows,wv.marshall.recorder_index,judgment_lien_filing,5665,rows,433 files; written by judgment_filings backfill
+hidden_rows,co.eagle.recorder_index,judgment_lien_filing,5352,rows,"2,461 files; written by judgment_filings backfill"
+hidden_rows,in.dlgf.sales_disclosures,instrument_parcel,5211,rows,8 files
+hidden_rows,wv.preston.recorder_index,judgment_lien_filing,5091,rows,461 files; written by judgment_filings backfill
+hidden_rows,in.dlgf.sales_disclosures,instrument,4645,rows,8 files
+hidden_rows,wv.boone.recorder_index,judgment_lien_filing,4229,rows,426 files; written by judgment_filings backfill
+hidden_rows,or.sos.ucc,instrument_party,4181,rows,1 files
+hidden_rows,or.sos.ucc,party,4181,rows,1 files
+hidden_rows,in.hamilton.judgment_dockets,judgment_obligor,4024,rows,2 files
+hidden_rows,in.hamilton.judgment_dockets,claim_holder,3755,rows,2 files
+hidden_rows,wv.grant.recorder_index,judgment_lien_filing,3694,rows,411 files; written by judgment_filings backfill
+hidden_rows,in.hamilton.judgment_dockets,judgment_lien_filing,3633,rows,2 files; written by judgment_filings backfill
+hidden_rows,in.hamilton.judgment_dockets,judgment,3613,rows,2 files
+hidden_rows,in.hamilton.judgment_dockets,judgment_detail,3609,rows,2 files
+hidden_rows,in.hamilton.judgment_dockets,court_case,3448,rows,2 files
+hidden_rows,wv.mineral.recorder_index,judgment_lien_filing,3139,rows,425 files; written by judgment_filings backfill
+hidden_rows,wv.taylor.recorder_index,judgment_lien_filing,3024,rows,339 files; written by judgment_filings backfill
+hidden_rows,wv.brooke.recorder_index,judgment_lien_filing,2900,rows,312 files; written by judgment_filings backfill
+hidden_rows,wv.mason.recorder_index,judgment_lien_filing,2519,rows,320 files; written by judgment_filings backfill
+hidden_rows,wv.pocahontas.recorder_index,judgment_lien_filing,2439,rows,285 files; written by judgment_filings backfill
+hidden_rows,wv.nicholas.recorder_index,judgment_lien_filing,2085,rows,459 files; written by judgment_filings backfill
+hidden_rows,wv.summers.recorder_index,judgment_lien_filing,2027,rows,332 files; written by judgment_filings backfill
+hidden_rows,wv.roane.recorder_index,judgment_lien_filing,2003,rows,397 files; written by judgment_filings backfill
+hidden_rows,wv.ritchie.recorder_index,judgment_lien_filing,1888,rows,341 files; written by judgment_filings backfill
+hidden_rows,ny.orleans.recorder_index,judgment_lien_filing,1878,rows,288 files; written by judgment_filings backfill
+hidden_rows,or.sos.ucc,instrument,1801,rows,1 files
+hidden_rows,wv.wayne.recorder_index,judgment_lien_filing,1527,rows,384 files; written by judgment_filings backfill
+hidden_rows,wv.doddridge.recorder_index,judgment_lien_filing,1406,rows,328 files; written by judgment_filings backfill
+hidden_rows,wv.wirt.recorder_index,judgment_lien_filing,1331,rows,241 files; written by judgment_filings backfill
+hidden_rows,tx.falls.recorder_index,instrument_party,1287,rows,35 files
+hidden_rows,tx.falls.recorder_index,party,1286,rows,35 files
+hidden_rows,wv.pleasants.recorder_index,judgment_lien_filing,1259,rows,299 files; written by judgment_filings backfill
+hidden_rows,wv.lincoln.recorder_index,judgment_lien_filing,1255,rows,368 files; written by judgment_filings backfill
+hidden_rows,us.lawb.rss,case_party,1225,rows,2 files
+hidden_rows,us.lawb.rss,party,1225,rows,2 files
+hidden_rows,wv.tyler.recorder_index,judgment_lien_filing,1211,rows,225 files; written by judgment_filings backfill
+hidden_rows,wv.pendleton.recorder_index,judgment_lien_filing,1178,rows,290 files; written by judgment_filings backfill
+hidden_rows,us.ganb.rss,case_party,1163,rows,1 files
+hidden_rows,us.ganb.rss,party,1163,rows,1 files
+hidden_rows,us.tnwb.rss,case_party,911,rows,1 files
+hidden_rows,us.tnwb.rss,party,911,rows,1 files
+hidden_rows,us.ganb.rss,docket_entry,863,rows,1 files
+hidden_rows,us.tnwb.rss,docket_entry,813,rows,1 files
+hidden_rows,wv.tucker.recorder_index,judgment_lien_filing,753,rows,255 files; written by judgment_filings backfill
+hidden_rows,us.cob.rss,case_party,688,rows,1 files
+hidden_rows,us.cob.rss,party,688,rows,1 files
+hidden_rows,nv.elko.recorder_index,judgment_lien_filing,678,rows,439 files; written by judgment_filings backfill
+hidden_rows,il.coles.parcels,instrument,673,rows,1 files
+hidden_rows,il.coles.parcels,instrument_parcel,673,rows,1 files
+hidden_rows,us.tneb.rss,case_party,618,rows,3 files
+hidden_rows,us.tneb.rss,party,618,rows,3 files
+hidden_rows,us.alsb.rss,case_party,602,rows,3 files
+hidden_rows,us.alsb.rss,party,602,rows,3 files
+hidden_rows,us.lawb.rss,docket_entry,600,rows,3 files
+hidden_rows,us.lawb.rss,court_case,562,rows,2 files
+hidden_rows,us.njb.rss,docket_entry,560,rows,2 files
+hidden_rows,us.ganb.rss,court_case,554,rows,1 files
+hidden_rows,us.wieb.rss,case_party,546,rows,2 files
+hidden_rows,us.wieb.rss,party,546,rows,2 files
+hidden_rows,us.insb.rss,case_party,525,rows,2 files
+hidden_rows,us.insb.rss,party,525,rows,2 files
+hidden_rows,us.ksb.rss,case_party,516,rows,1 files
+hidden_rows,us.ksb.rss,party,516,rows,1 files
+hidden_rows,nm.rio_arriba.recorder_index,judgment_lien_filing,447,rows,344 files; written by judgment_filings backfill
+hidden_rows,us.tnwb.rss,court_case,442,rows,1 files
+hidden_rows,wa.cowlitz.recorder_index,data_issue,401,rows,15 files
+hidden_rows,tx.falls.recorder_index,instrument,396,rows,35 files
+hidden_rows,us.almb.rss,docket_entry,392,rows,3 files
+hidden_rows,us.cob.rss,docket_entry,382,rows,1 files
+hidden_rows,us.insb.rss,docket_entry,371,rows,1 files
+hidden_rows,co.montrose.recorder_index,judgment_lien_filing,368,rows,151 files; written by judgment_filings backfill
+hidden_rows,us.tnmb.rss,case_party,367,rows,2 files
+hidden_rows,us.tnmb.rss,party,367,rows,2 files
+hidden_rows,ca.san_benito.recorder_index,judgment_lien_filing,355,rows,138 files; written by judgment_filings backfill
+hidden_rows,us.ksb.rss,docket_entry,341,rows,1 files
+hidden_rows,us.wieb.rss,docket_entry,334,rows,2 files
+hidden_rows,us.alnb.rss,docket_entry,327,rows,1 files
+hidden_rows,us.alsb.rss,docket_entry,320,rows,1 files
+hidden_rows,us.cob.rss,court_case,316,rows,1 files
+hidden_rows,us.vawb.rss,case_party,286,rows,3 files
+hidden_rows,us.vawb.rss,party,286,rows,3 files
+hidden_rows,us.alsb.rss,court_case,281,rows,3 files
+hidden_rows,us.tneb.rss,court_case,281,rows,3 files
+hidden_rows,ca.calaveras.recorder_index,judgment_lien_filing,277,rows,155 files; written by judgment_filings backfill
+hidden_rows,us.msnb.rss,case_party,277,rows,1 files
+hidden_rows,us.msnb.rss,party,277,rows,1 files
+hidden_rows,us.orb.rss,docket_entry,259,rows,2 files
+hidden_rows,nv.churchill.recorder_index,judgment_lien_filing,255,rows,195 files; written by judgment_filings backfill
+hidden_rows,us.ncmb.rss,case_party,251,rows,1 files
+hidden_rows,us.ncmb.rss,party,251,rows,1 files
+hidden_rows,us.tnmb.rss,docket_entry,248,rows,1 files
+hidden_rows,us.wieb.rss,court_case,247,rows,2 files
+hidden_rows,us.insb.rss,court_case,234,rows,1 files
+hidden_rows,us.ksb.rss,court_case,225,rows,1 files
+hidden_rows,ky.fayette.recorder_daily_notebook,instrument_party,222,rows,1 files
+hidden_rows,ky.fayette.recorder_daily_notebook,party,222,rows,1 files
+hidden_rows,us.iasb.rss,case_party,221,rows,4 files
+hidden_rows,us.iasb.rss,party,221,rows,4 files
+hidden_rows,us.txnb.rss,case_party,220,rows,1 files
+hidden_rows,us.txnb.rss,party,220,rows,1 files
+hidden_rows,us.nynb.rss,case_party,208,rows,1 files
+hidden_rows,us.nynb.rss,party,208,rows,1 files
+hidden_rows,tx.fayette.recorder_index,judgment_lien_filing,199,rows,157 files; written by judgment_filings backfill
+hidden_rows,us.tneb.rss,docket_entry,192,rows,2 files
+hidden_rows,us.lamb.rss,case_party,178,rows,6 files
+hidden_rows,us.lamb.rss,party,178,rows,6 files
+hidden_rows,us.scb.rss,docket_entry,176,rows,1 files
+hidden_rows,us.waeb.rss,case_party,172,rows,1 files
+hidden_rows,us.waeb.rss,party,172,rows,1 files
+hidden_rows,us.msnb.rss,docket_entry,171,rows,1 files
+hidden_rows,tx.falls.recorder_index,data_issue,170,rows,54 files
+hidden_rows,us.iasb.rss,docket_entry,170,rows,3 files
+hidden_rows,us.tnmb.rss,court_case,166,rows,2 files
+hidden_rows,us.vawb.rss,docket_entry,165,rows,3 files
+hidden_rows,us.moeb.rss,court_case,160,rows,1 files
+hidden_rows,us.okwb.rss,case_party,158,rows,5 files
+hidden_rows,us.okwb.rss,party,158,rows,5 files
+hidden_rows,co.rio_grande.recorder_index,judgment_lien_filing,150,rows,120 files; written by judgment_filings backfill
+hidden_rows,ca.lake.recorder_index,judgment_lien_filing,147,rows,81 files; written by judgment_filings backfill
+hidden_rows,us.nynb.rss,docket_entry,146,rows,1 files
+hidden_rows,us.pawb.rss,docket_entry,144,rows,1 files
+hidden_rows,oh.sandusky.judgment_liens,data_issue,142,rows,6 files
+hidden_rows,ca.del_norte.recorder_index,judgment_lien_filing,136,rows,84 files; written by judgment_filings backfill
+hidden_rows,us.msnb.rss,court_case,133,rows,1 files
+hidden_rows,us.vawb.rss,court_case,129,rows,3 files
+hidden_rows,us.wvsb.rss,case_party,128,rows,3 files
+hidden_rows,us.wvsb.rss,party,128,rows,3 files
+hidden_rows,us.idb.rss,case_party,119,rows,1 files
+hidden_rows,us.idb.rss,party,119,rows,1 files
+hidden_rows,us.paeb.rss,docket_entry,118,rows,1 files
+hidden_rows,us.mowb.rss,case_party,117,rows,4 files
+hidden_rows,us.mowb.rss,party,117,rows,4 files
+hidden_rows,us.nysb.rss,docket_entry,116,rows,3 files
+hidden_rows,us.ncmb.rss,court_case,109,rows,1 files
+hidden_rows,us.txnb.rss,court_case,102,rows,1 files
+hidden_rows,us.iasb.rss,court_case,97,rows,4 files
+hidden_rows,us.nynb.rss,court_case,97,rows,1 files
+hidden_rows,co.san_miguel.recorder_index,judgment_lien_filing,96,rows,59 files; written by judgment_filings backfill
+hidden_rows,us.okeb.rss,case_party,95,rows,4 files
+hidden_rows,us.okeb.rss,party,95,rows,4 files
+hidden_rows,us.waeb.rss,docket_entry,95,rows,2 files
+hidden_rows,us.sdb.rss,case_party,94,rows,4 files
+hidden_rows,us.sdb.rss,party,94,rows,4 files
+hidden_rows,ky.fayette.recorder_daily_notebook,instrument,91,rows,1 files
+hidden_rows,us.ctb.rss,case_party,89,rows,1 files
+hidden_rows,us.ctb.rss,party,89,rows,1 files
+hidden_rows,us.idb.rss,docket_entry,88,rows,2 files
+hidden_rows,us.okwb.rss,docket_entry,84,rows,5 files
+hidden_rows,us.sdb.rss,docket_entry,84,rows,5 files
+hidden_rows,us.lamb.rss,court_case,81,rows,6 files
+hidden_rows,us.lamb.rss,docket_entry,78,rows,2 files
+hidden_rows,us.ianb.rss,case_party,76,rows,4 files
+hidden_rows,us.ianb.rss,party,76,rows,4 files
+hidden_rows,us.waeb.rss,court_case,74,rows,1 files
+hidden_rows,us.okwb.rss,court_case,73,rows,5 files
+hidden_rows,us.wvnb.rss,docket_entry,72,rows,5 files
+hidden_rows,ca.orange.recorder_index,data_issue,70,rows,2 files
+hidden_rows,us.deb.rss,docket_entry,70,rows,2 files
+hidden_rows,us.wvnb.rss,case_party,69,rows,3 files
+hidden_rows,us.wvnb.rss,party,69,rows,3 files
+hidden_rows,us.okeb.rss,docket_entry,68,rows,4 files
+hidden_rows,co.ouray.recorder_index,judgment_lien_filing,64,rows,55 files; written by judgment_filings backfill
+hidden_rows,us.flnb.rss,case_party,62,rows,3 files
+hidden_rows,us.flnb.rss,party,62,rows,3 files
+hidden_rows,us.rib.rss,case_party,62,rows,2 files
+hidden_rows,us.rib.rss,party,62,rows,2 files
+hidden_rows,co.costilla.recorder_index,judgment_lien_filing,61,rows,37 files; written by judgment_filings backfill
+hidden_rows,us.ianb.rss,docket_entry,58,rows,4 files
+hidden_rows,us.flnb.rss,docket_entry,57,rows,2 files
+hidden_rows,us.oknb.rss,case_party,56,rows,3 files
+hidden_rows,us.oknb.rss,party,56,rows,3 files
+hidden_rows,us.laeb.rss,case_party,55,rows,1 files
+hidden_rows,us.laeb.rss,party,55,rows,1 files
+hidden_rows,us.mowb.rss,docket_entry,53,rows,4 files
+hidden_rows,us.wvsb.rss,court_case,53,rows,3 files
+hidden_rows,us.ctb.rss,docket_entry,52,rows,1 files
+hidden_rows,us.mowb.rss,court_case,52,rows,4 files
+hidden_rows,us.idb.rss,court_case,51,rows,1 files
+hidden_rows,us.innb.rss,case_party,50,rows,2 files
+hidden_rows,us.innb.rss,party,50,rows,2 files
+hidden_rows,us.mssb.rss,case_party,50,rows,2 files
+hidden_rows,us.mssb.rss,party,50,rows,2 files
+hidden_rows,us.rib.rss,docket_entry,45,rows,3 files
+hidden_rows,us.wyb.rss,case_party,45,rows,3 files
+hidden_rows,us.wyb.rss,party,45,rows,3 files
+hidden_rows,us.ctb.rss,court_case,42,rows,1 files
+hidden_rows,us.okeb.rss,court_case,40,rows,4 files
+hidden_rows,us.sdb.rss,court_case,40,rows,4 files
+hidden_rows,us.wvsb.rss,docket_entry,40,rows,2 files
+hidden_rows,us.gasb.rss,case_party,38,rows,2 files
+hidden_rows,us.gasb.rss,party,38,rows,2 files
+hidden_rows,us.laeb.rss,docket_entry,38,rows,1 files
+hidden_rows,us.ndb.rss,case_party,38,rows,2 files
+hidden_rows,us.ndb.rss,party,38,rows,2 files
+hidden_rows,us.wyb.rss,docket_entry,37,rows,3 files
+hidden_rows,us.akb.rss,docket_entry,35,rows,4 files
+hidden_rows,us.ianb.rss,court_case,35,rows,4 files
+hidden_rows,us.oknb.rss,docket_entry,33,rows,3 files
+hidden_rows,us.ncwb.rss,case_party,32,rows,3 files
+hidden_rows,us.ncwb.rss,party,32,rows,3 files
+hidden_rows,us.vtb.rss,case_party,30,rows,4 files
+hidden_rows,us.vtb.rss,party,30,rows,4 files
+hidden_rows,us.mtb.rss,case_party,29,rows,1 files
+hidden_rows,us.mtb.rss,party,29,rows,1 files
+hidden_rows,us.rib.rss,court_case,29,rows,2 files
+hidden_rows,us.wvnb.rss,court_case,29,rows,3 files
+hidden_rows,us.mssb.rss,docket_entry,28,rows,2 files
+hidden_rows,us.vtb.rss,docket_entry,27,rows,5 files
+hidden_rows,or.polk.recorder_index,instrument_ref,26,rows,12 files
+hidden_rows,us.ilsb.rss,case_party,26,rows,4 files
+hidden_rows,us.ilsb.rss,party,26,rows,4 files
+hidden_rows,tx.falls.recorder_index,judgment_lien_filing,24,rows,21 files; written by judgment_filings backfill
+hidden_rows,us.innb.rss,court_case,24,rows,2 files
+hidden_rows,us.laeb.rss,court_case,24,rows,1 files
+hidden_rows,us.mssb.rss,court_case,24,rows,2 files
+hidden_rows,us.ndb.rss,docket_entry,24,rows,2 files
+hidden_rows,us.oknb.rss,court_case,24,rows,3 files
+hidden_rows,us.txnb.rss,bankruptcy,22,rows,2 files
+hidden_rows,us.nvb.rss,bankruptcy,21,rows,2 files
+hidden_rows,us.gasb.rss,docket_entry,20,rows,2 files
+hidden_rows,us.innb.rss,docket_entry,20,rows,2 files
+hidden_rows,us.nhb.rss,case_party,20,rows,1 files
+hidden_rows,us.nhb.rss,party,20,rows,1 files
+hidden_rows,us.wyb.rss,court_case,20,rows,3 files
+hidden_rows,us.ilsb.rss,docket_entry,19,rows,3 files
+hidden_rows,us.dcb.rss,case_party,18,rows,3 files
+hidden_rows,us.dcb.rss,party,18,rows,3 files
+hidden_rows,us.gasb.rss,court_case,18,rows,2 files
+hidden_rows,us.ncwb.rss,docket_entry,17,rows,4 files
+hidden_rows,us.ndb.rss,court_case,17,rows,2 files
+hidden_rows,us.akb.rss,case_party,15,rows,3 files
+hidden_rows,us.akb.rss,party,15,rows,3 files
+hidden_rows,us.ncwb.rss,court_case,15,rows,3 files
+hidden_rows,us.tneb.rss,bankruptcy,15,rows,2 files
+hidden_rows,us.dcb.rss,docket_entry,14,rows,3 files
+hidden_rows,us.nhb.rss,docket_entry,14,rows,1 files
+hidden_rows,us.vtb.rss,court_case,14,rows,4 files
+hidden_rows,us.alsb.rss,bankruptcy,13,rows,3 files
+hidden_rows,us.mtb.rss,docket_entry,13,rows,1 files
+hidden_rows,us.ilsb.rss,court_case,12,rows,4 files
+hidden_rows,us.mtb.rss,court_case,12,rows,1 files
+hidden_rows,us.ctb.rss,bankruptcy,11,rows,1 files
+hidden_rows,us.njb.rss,bankruptcy,11,rows,2 files
+hidden_rows,us.waeb.rss,bankruptcy,11,rows,4 files
+hidden_rows,us.nhb.rss,court_case,10,rows,1 files
+hidden_rows,us.tnmb.rss,bankruptcy,10,rows,3 files
+hidden_rows,us.txwb.rss,bankruptcy,10,rows,1 files
+hidden_rows,us.cacb.rss,case_party,9,rows,1 files
+hidden_rows,us.cacb.rss,party,9,rows,1 files
+hidden_rows,us.casb.rss,bankruptcy,9,rows,4 files
+hidden_rows,us.dcb.rss,court_case,9,rows,3 files
+hidden_rows,us.cacb.rss,docket_entry,8,rows,1 files
+hidden_rows,us.hib.rss,bankruptcy,8,rows,3 files
+hidden_rows,us.lawb.rss,bankruptcy,8,rows,3 files
+hidden_rows,us.akb.rss,court_case,7,rows,3 files
+hidden_rows,us.alnb.rss,bankruptcy,7,rows,2 files
+hidden_rows,us.kywb.rss,bankruptcy,7,rows,2 files
+hidden_rows,wa.whatcom.recorder_index,judgment_lien_filing,7,rows,6 files; written by judgment_filings backfill
+hidden_rows,us.flnb.rss,court_case,6,rows,2 files
+hidden_rows,us.mab.rss,bankruptcy,6,rows,2 files
+hidden_rows,us.mab.rss,docket_entry,6,rows,2 files
+hidden_rows,us.neb.rss,bankruptcy,6,rows,2 files
+hidden_rows,us.tnwb.rss,bankruptcy,6,rows,1 files
+hidden_rows,us.akb.rss,bankruptcy,5,rows,3 files
+hidden_rows,us.deb.rss,case_party,5,rows,3 files
+hidden_rows,us.deb.rss,party,5,rows,3 files
+hidden_rows,us.hib.rss,case_party,5,rows,2 files
+hidden_rows,us.hib.rss,party,5,rows,2 files
+hidden_rows,us.ilcb.rss,bankruptcy,5,rows,1 files
+hidden_rows,us.ilsb.rss,bankruptcy,5,rows,1 files
+hidden_rows,us.mnb.rss,case_party,5,rows,1 files
+hidden_rows,us.mnb.rss,party,5,rows,1 files
+hidden_rows,us.cacb.rss,bankruptcy,4,rows,2 files
+hidden_rows,us.cacb.rss,court_case,4,rows,1 files
+hidden_rows,us.ganb.rss,bankruptcy,4,rows,2 files
+hidden_rows,us.hib.rss,docket_entry,4,rows,1 files
+hidden_rows,us.iasb.rss,bankruptcy,4,rows,3 files
+hidden_rows,us.meb.rss,case_party,4,rows,1 files
+hidden_rows,us.meb.rss,party,4,rows,1 files
+hidden_rows,us.nysb.rss,bankruptcy,4,rows,1 files
+hidden_rows,us.rib.rss,bankruptcy,4,rows,3 files
+hidden_rows,us.azb.rss,docket_entry,3,rows,1 files
+hidden_rows,us.caeb.rss,bankruptcy,3,rows,2 files
+hidden_rows,us.deb.rss,court_case,3,rows,3 files
+hidden_rows,us.flsb.rss,docket_entry,3,rows,1 files
+hidden_rows,us.mieb.rss,bankruptcy,3,rows,2 files
+hidden_rows,us.mnb.rss,docket_entry,3,rows,1 files
+hidden_rows,us.sdb.rss,bankruptcy,3,rows,2 files
+hidden_rows,us.vaeb.rss,bankruptcy,3,rows,2 files
+hidden_rows,us.flnb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.flsb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.gamb.rss,case_party,2,rows,1 files
+hidden_rows,us.gamb.rss,party,2,rows,1 files
+hidden_rows,us.hib.rss,court_case,2,rows,2 files
+hidden_rows,us.ksb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.lamb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.mab.rss,case_party,2,rows,1 files
+hidden_rows,us.mab.rss,party,2,rows,1 files
+hidden_rows,us.meb.rss,court_case,2,rows,1 files
+hidden_rows,us.meb.rss,docket_entry,2,rows,1 files
+hidden_rows,us.mnb.rss,court_case,2,rows,1 files
+hidden_rows,us.ncmb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.ndb.rss,bankruptcy,2,rows,2 files
+hidden_rows,us.nynb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.nysb.rss,case_party,2,rows,1 files
+hidden_rows,us.nysb.rss,party,2,rows,1 files
+hidden_rows,us.oknb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.paeb.rss,bankruptcy,2,rows,1 files
+hidden_rows,us.scb.rss,bankruptcy,2,rows,2 files
+hidden_rows,us.txwb.rss,case_party,2,rows,1 files
+hidden_rows,us.txwb.rss,party,2,rows,1 files
+hidden_rows,us.wieb.rss,bankruptcy,2,rows,2 files
+hidden_rows,us.wvnb.rss,bankruptcy,2,rows,2 files
+hidden_rows,us.wvsb.rss,bankruptcy,2,rows,1 files
+hidden_rows,or.umatilla.recorder_index,data_issue,1,rows,1 files
+hidden_rows,tx.coryell.recorder_index,data_issue,1,rows,1 files
+hidden_rows,tx.lubbock.recorder_index,data_issue,1,rows,1 files
+hidden_rows,us.azb.rss,bankruptcy,1,rows,1 files
+hidden_rows,us.cob.rss,bankruptcy,1,rows,1 files
+hidden_rows,us.dcb.rss,bankruptcy,1,rows,1 files
+hidden_rows,us.gamb.rss,court_case,1,rows,1 files
+hidden_rows,us.gamb.rss,docket_entry,1,rows,1 files
+hidden_rows,us.laeb.rss,bankruptcy,1,rows,1 files
+hidden_rows,us.mab.rss,court_case,1,rows,1 files
+hidden_rows,us.neb.rss,docket_entry,1,rows,1 files
+hidden_rows,us.nhb.rss,bankruptcy,1,rows,1 files
+hidden_rows,us.nysb.rss,court_case,1,rows,1 files
+hidden_rows,us.pawb.rss,bankruptcy,1,rows,1 files
+hidden_rows,us.txwb.rss,court_case,1,rows,1 files
+hidden_rows,us.txwb.rss,docket_entry,1,rows,1 files
+hidden_rows,us.wyb.rss,bankruptcy,1,rows,1 files
+extra_rows,in.dlgf.sales_disclosures,instrument_party,5090170,rows,"1,004 files"
+extra_rows,in.dlgf.sales_disclosures,party,5090170,rows,"1,004 files"
+extra_rows,in.dlgf.sales_disclosures,address,3097788,rows,"1,004 files"
+extra_rows,in.dlgf.sales_disclosures,instrument_parcel,2264253,rows,"1,004 files"
+extra_rows,in.statewide.parcels,parcel,2226632,rows,139 files
+extra_rows,in.dlgf.sales_disclosures,instrument,2030554,rows,"1,004 files"
+extra_rows,in.statewide.parcels,address,1712435,rows,129 files
+extra_rows,ar.statewide.parcels,parcel,527931,rows,34 files
+extra_rows,ar.statewide.parcels,parcel_assessment,527931,rows,34 files
+extra_rows,ar.statewide.parcels,owner_snapshot,527928,rows,34 files
+extra_rows,ar.statewide.parcels,party,527928,rows,34 files
+extra_rows,mi.detroit.blight_judgments,instrument_party,445956,rows,4 files
+extra_rows,mi.detroit.blight_judgments,party,445956,rows,4 files
+extra_rows,mn.statewide.parcels,parcel,350419,rows,23 files
+extra_rows,ar.statewide.parcels,address,345702,rows,34 files
+extra_rows,mn.statewide.parcels,parcel_assessment,285342,rows,16 files
+extra_rows,mn.statewide.parcels,owner_snapshot,277530,rows,19 files
+extra_rows,mn.statewide.parcels,party,277530,rows,19 files
+extra_rows,mi.detroit.blight_judgments,instrument,222978,rows,4 files
+extra_rows,mi.detroit.blight_judgments,instrument_parcel,220500,rows,4 files
+extra_rows,mi.detroit.blight_judgments,address,79327,rows,4 files
+extra_rows,il.coles.parcels,address,34176,rows,27 files
+extra_rows,il.coles.parcels,parcel,26280,rows,28 files
+extra_rows,il.coles.parcels,owner_snapshot,21575,rows,27 files
+extra_rows,il.coles.parcels,party,21575,rows,27 files
+extra_rows,il.coles.parcels,instrument,20442,rows,28 files
+extra_rows,il.coles.parcels,instrument_parcel,20442,rows,28 files
+extra_rows,il.coles.parcels,title_vesting,5267,rows,27 files
+other_counts,mo.st_louis_county.parcels,address,481101,rows,"0 fewer, 481,101 more"
+other_counts,ga.fulton.parcels,address,307548,rows,"0 fewer, 307,548 more"
+other_counts,mo.jackson.parcels,address,286824,rows,"0 fewer, 286,824 more"
+other_counts,ga.cobb.parcels,address,264289,rows,"0 fewer, 264,289 more"
+other_counts,ga.dekalb.parcels,address,245569,rows,"0 fewer, 245,569 more"
+other_counts,id.statewide.parcels,parcel,224998,rows,"200,607 fewer, 24,391 more"
+other_counts,al.jefferson.parcels,address,223604,rows,"0 fewer, 223,604 more"
+other_counts,oh.trumbull.transfers,instrument_party,215398,rows,"0 fewer, 215,398 more"
+other_counts,oh.trumbull.transfers,party,215398,rows,"0 fewer, 215,398 more"
+other_counts,md.baltimore_city.parcels,address,180998,rows,"180,998 fewer, 0 more"
+other_counts,al.madison.parcels,address,171709,rows,"0 fewer, 171,709 more"
+other_counts,in.statewide.parcels,parcel,166166,rows,"162,055 fewer, 4,111 more"
+other_counts,la.eastbatonrouge.parcels,address,158542,rows,"0 fewer, 158,542 more"
+other_counts,ga.gwinnett.parcels,address,108695,rows,"0 fewer, 108,695 more"
+other_counts,il.dupage.parcels,address,100934,rows,"0 fewer, 100,934 more"
+other_counts,ar.statewide.parcels,address,85254,rows,"19,828 fewer, 65,426 more"
+other_counts,ak.anchorage.parcels,address,82013,rows,"0 fewer, 82,013 more"
+other_counts,nm.dona_ana.parcels,address,80029,rows,"0 fewer, 80,029 more"
+other_counts,il.lake.parcels,address,74223,rows,"0 fewer, 74,223 more"
+other_counts,mn.statewide.parcels,parcel,73753,rows,"49,368 fewer, 24,385 more"
+other_counts,mn.statewide.parcels,owner_snapshot,72774,rows,"56,618 fewer, 16,156 more"
+other_counts,mn.statewide.parcels,party,72774,rows,"56,618 fewer, 16,156 more"
+other_counts,ia.scott.parcels,address,63513,rows,"0 fewer, 63,513 more"
+other_counts,ia.johnson.parcels,address,61589,rows,"0 fewer, 61,589 more"
+other_counts,ia.blackhawk.parcels,address,53634,rows,"0 fewer, 53,634 more"
+other_counts,az.coconino.parcels,address,51139,rows,"0 fewer, 51,139 more"
+other_counts,ak.kenai_peninsula.parcels,address,44832,rows,"0 fewer, 44,832 more"
+other_counts,ky.boone.parcels,address,44494,rows,"0 fewer, 44,494 more"
+other_counts,nd.statewide.parcels,address,37532,rows,"0 fewer, 37,532 more"
+other_counts,ia.linn.parcels,address,29846,rows,"0 fewer, 29,846 more"
+other_counts,mn.statewide.parcels,parcel_assessment,24023,rows,"23,086 fewer, 937 more"
+other_counts,ar.statewide.parcels,parcel,23511,rows,"20,804 fewer, 2,707 more"
+other_counts,ar.statewide.parcels,parcel_assessment,23511,rows,"20,804 fewer, 2,707 more"
+other_counts,ar.statewide.parcels,owner_snapshot,23510,rows,"20,802 fewer, 2,708 more"
+other_counts,ar.statewide.parcels,party,23510,rows,"20,802 fewer, 2,708 more"
+other_counts,dc.statewide.parcels,address,22724,rows,"0 fewer, 22,724 more"
+other_counts,md.sdat.transfers_1,instrument,17647,rows,"7,066 fewer, 10,581 more"
+other_counts,id.statewide.parcels,owner_snapshot,15370,rows,"4,651 fewer, 10,719 more"
+other_counts,id.statewide.parcels,party,15370,rows,"4,651 fewer, 10,719 more"
+other_counts,de.statewide.parcels,parcel,14822,rows,"6,979 fewer, 7,843 more"
+other_counts,md.sdat.transfers_1,instrument_parcel,11751,rows,"1,173 fewer, 10,578 more"
+other_counts,md.sdat.transfers_1,instrument_party,11681,rows,"1,146 fewer, 10,535 more"
+other_counts,md.sdat.transfers_1,party,11681,rows,"1,146 fewer, 10,535 more"
+other_counts,ak.fairbanks_north_star.parcels,owner_snapshot,7540,rows,"3,974 fewer, 3,566 more"
+other_counts,ak.fairbanks_north_star.parcels,party,7540,rows,"3,974 fewer, 3,566 more"
+other_counts,ak.fairbanks_north_star.parcels,parcel_assessment,5373,rows,"2,832 fewer, 2,541 more"
+other_counts,ak.fairbanks_north_star.parcels,parcel,5155,rows,"2,720 fewer, 2,435 more"
+other_counts,id.statewide.parcels,parcel_assessment,4651,rows,"4,651 fewer, 0 more"
+other_counts,ak.fairbanks_north_star.parcels,address,3671,rows,"1,861 fewer, 1,810 more"
+other_counts,ne.douglas.parcels,address,3256,rows,"907 fewer, 2,349 more"
+other_counts,md.baltimore_city.parcels,owner_snapshot,2342,rows,"1,053 fewer, 1,289 more"
+other_counts,md.baltimore_city.parcels,party,2342,rows,"1,053 fewer, 1,289 more"
+other_counts,id.statewide.parcels,address,2290,rows,"0 fewer, 2,290 more"
+other_counts,md.baltimore_city.parcels,parcel,1724,rows,"833 fewer, 891 more"
+other_counts,ne.douglas.parcels,owner_snapshot,848,rows,"15 fewer, 833 more"
+other_counts,ne.douglas.parcels,party,848,rows,"15 fewer, 833 more"
+other_counts,ne.douglas.parcels,parcel,832,rows,"0 fewer, 832 more"
+other_counts,az.maricopa.unsold_tax_liens,instrument,790,rows,"0 fewer, 790 more"
+other_counts,az.maricopa.unsold_tax_liens,instrument_parcel,790,rows,"0 fewer, 790 more"
+other_counts,az.maricopa.unsold_tax_liens,instrument_party,790,rows,"0 fewer, 790 more"
+other_counts,az.maricopa.unsold_tax_liens,party,790,rows,"0 fewer, 790 more"
+other_counts,ga.fulton.parcels,parcel,557,rows,"84 fewer, 473 more"
+other_counts,ga.fulton.parcels,owner_snapshot,556,rows,"84 fewer, 472 more"
+other_counts,ga.fulton.parcels,party,556,rows,"84 fewer, 472 more"
+other_counts,oh.columbus.code_enforcement,instrument_parcel,375,rows,"28 fewer, 347 more"
+other_counts,oh.columbus.code_enforcement,instrument,328,rows,"0 fewer, 328 more"
+other_counts,ga.cobb.parcels,owner_snapshot,96,rows,"52 fewer, 44 more"
+other_counts,ga.cobb.parcels,party,96,rows,"52 fewer, 44 more"
+other_counts,ga.cobb.parcels,parcel,75,rows,"40 fewer, 35 more"
+other_counts,ia.blackhawk.parcels,owner_snapshot,63,rows,"63 fewer, 0 more"
+other_counts,ia.blackhawk.parcels,party,63,rows,"63 fewer, 0 more"
+other_counts,ga.dekalb.parcels,owner_snapshot,50,rows,"46 fewer, 4 more"
+other_counts,ga.dekalb.parcels,party,50,rows,"46 fewer, 4 more"
+other_counts,fl.miami_dade.code_liens,instrument,44,rows,"26 fewer, 18 more"
+other_counts,al.jefferson.parcels,parcel,38,rows,"19 fewer, 19 more"
+other_counts,al.jefferson.parcels,owner_snapshot,35,rows,"22 fewer, 13 more"
+other_counts,al.jefferson.parcels,party,35,rows,"22 fewer, 13 more"
+other_counts,ia.johnson.parcels,parcel_assessment,32,rows,"32 fewer, 0 more"
+other_counts,il.lake.parcels,owner_snapshot,32,rows,"11 fewer, 21 more"
+other_counts,il.lake.parcels,party,32,rows,"11 fewer, 21 more"
+other_counts,fl.miami_dade.code_liens,instrument_parcel,29,rows,"11 fewer, 18 more"
+other_counts,fl.miami_dade.code_liens,instrument_party,29,rows,"11 fewer, 18 more"
+other_counts,fl.miami_dade.code_liens,party,29,rows,"11 fewer, 18 more"
+other_counts,az.coconino.parcels,parcel,28,rows,"14 fewer, 14 more"
+other_counts,ia.linn.parcels,owner_snapshot,27,rows,"6 fewer, 21 more"
+other_counts,ia.linn.parcels,party,27,rows,"6 fewer, 21 more"
+other_counts,az.coconino.parcels,owner_snapshot,25,rows,"20 fewer, 5 more"
+other_counts,az.coconino.parcels,party,25,rows,"20 fewer, 5 more"
+other_counts,ia.linn.parcels,parcel,21,rows,"0 fewer, 21 more"
+other_counts,ia.linn.parcels,parcel_assessment,21,rows,"0 fewer, 21 more"
+other_counts,ia.blackhawk.parcels,parcel,18,rows,"3 fewer, 15 more"
+other_counts,dc.statewide.parcels,owner_snapshot,14,rows,"14 fewer, 0 more"
+other_counts,dc.statewide.parcels,party,14,rows,"14 fewer, 0 more"
+other_counts,ga.dekalb.parcels,parcel_assessment,12,rows,"12 fewer, 0 more"
+other_counts,ga.dekalb.parcels,parcel,11,rows,"11 fewer, 0 more"
+other_counts,fl.miami_dade.building_liens,instrument_party,10,rows,"10 fewer, 0 more"
+other_counts,fl.miami_dade.building_liens,party,10,rows,"10 fewer, 0 more"
+other_counts,ia.johnson.parcels,owner_snapshot,8,rows,"6 fewer, 2 more"
+other_counts,ia.johnson.parcels,party,8,rows,"6 fewer, 2 more"
+other_counts,fl.miami_dade.building_liens,instrument,7,rows,"7 fewer, 0 more"
+other_counts,nd.statewide.parcels,owner_snapshot,6,rows,"3 fewer, 3 more"
+other_counts,nd.statewide.parcels,parcel,6,rows,"0 fewer, 6 more"
+other_counts,nd.statewide.parcels,party,6,rows,"3 fewer, 3 more"
+other_counts,fl.miami_dade.building_liens,instrument_parcel,5,rows,"5 fewer, 0 more"
+other_counts,il.lake.parcels,parcel,5,rows,"5 fewer, 0 more"
+other_counts,dc.statewide.parcels,parcel,4,rows,"0 fewer, 4 more"
+other_counts,dc.statewide.parcels,parcel_assessment,4,rows,"0 fewer, 4 more"
+other_counts,mi.oakland.parcels,parcel,4,rows,"0 fewer, 4 more"
+other_counts,nd.statewide.parcels,parcel_assessment,2,rows,"0 fewer, 2 more"
+other_counts,ak.anchorage.parcels,owner_snapshot,1,rows,"1 fewer, 0 more"
+other_counts,ak.anchorage.parcels,parcel,1,rows,"1 fewer, 0 more"
+other_counts,ak.anchorage.parcels,parcel_assessment,1,rows,"1 fewer, 0 more"
+other_counts,ak.anchorage.parcels,party,1,rows,"1 fewer, 0 more"
+other_counts,us.federalregister.realty_notices,instrument,1,rows,"0 fewer, 1 more"
+impossible_dates,ut.utah.recorder_index,instrument,17,files,executed_on from 2000-05-20 to 9202-05-18
+impossible_dates,tx.dallas.cad_roll,instrument,16,files,recorded_on from 0001-10-02 to 9999-01-01
+impossible_dates,ny.nyc.acris.real,instrument,15,files,executed_on from 0112-10-12 to 2018-08-13
+impossible_dates,ma.statewide.last_sale,instrument,12,files,recorded_on from 0001-01-01 to 2111-01-01
+impossible_dates,va.giles.delinquent_taxes,instrument,11,files,recorded_on from 0001-01-01 to 2026-12-07
+impossible_dates,ia.county_sites.sheriff_sales,instrument,8,files,recorded_on from 2018-01-16 to 2027-03-03
+impossible_dates,tx.county_sites.sale_notices,instrument,8,files,recorded_on from 2017-01-03 to 2027-02-02
+impossible_dates,ia.more_county_sites.sheriff_sales,instrument,7,files,recorded_on from 2020-01-21 to 2027-03-09
+impossible_dates,ok.okcounties.sheriff_sales,instrument,4,files,recorded_on from 2017-01-10 to 2027-01-28
+impossible_dates,oh.marion.sheriff_sales,instrument,2,files,recorded_on from 2027-01-13 to 2027-01-15
+impossible_dates,pa.carbon.last_sale,instrument,2,files,recorded_on from 1955-04-21 to 2029-01-25
+impossible_dates,sd.kingsbury.last_deed,instrument,2,files,recorded_on from 1907-03-01 to 2075-06-08
+impossible_dates,tx.denton.last_sale,instrument,2,files,recorded_on from 1951-04-07 to 2050-03-22
+impossible_dates,ak.lakepen.parcels,instrument,1,files,recorded_on from 0199-12-11 to 2025-12-17
+impossible_dates,az.cochise.tax_liens,instrument,1,files,recorded_on from 2009-01-01 to 2029-01-01
+impossible_dates,az.scottsdale.short_term_rentals,instrument,1,files,recorded_on from 2026-02-03 to 2026-12-31
+impossible_dates,ca.sacramento.short_term_rentals,instrument,1,files,recorded_on from 2024-01-04 to 2027-11-27
+impossible_dates,ca.san_bernardino.sheriff_sales,instrument,1,files,recorded_on from 2026-11-10 to 2027-01-19
+impossible_dates,ca.san_diego.short_term_rentals,instrument,1,files,recorded_on from 2026-11-24 to 2029-01-23
+impossible_dates,co.boulder.rental_licenses,instrument,1,files,recorded_on from 2026-01-01 to 2026-12-29
+impossible_dates,co.clear_creek.foreclosure_notices,instrument,1,files,recorded_on from 2026-02-12 to 2027-03-11
+impossible_dates,co.denver.property_sales,instrument,1,files,recorded_on from 2026-01-02 to 2026-12-30
+impossible_dates,co.larimer.sheriff_sales,instrument,1,files,recorded_on from 2027-01-14 to 2027-04-01
+impossible_dates,de.new_castle.sheriff_sales,instrument,1,files,recorded_on from 2027-01-12 to 2027-02-09
+impossible_dates,de.sussex.sheriff_sales,instrument,1,files,recorded_on from 2027-01-19 to 2027-02-16
+impossible_dates,ga.clayton.last_sale,instrument,1,files,recorded_on from 2026-01-01 to 2026-12-29
+impossible_dates,ga.columbia.last_sale,instrument,1,files,recorded_on from 1901-01-01 to 2027-01-02
+impossible_dates,ga.douglas.last_sale,instrument,1,files,recorded_on from 1919-02-01 to 6201-12-22
+impossible_dates,ga.newton.last_sale,instrument,1,files,recorded_on from 1971-04-30 to 2054-07-09
+impossible_dates,ga.sumter.last_sale,instrument,1,files,recorded_on from 1900-01-01 to 5022-05-27
+impossible_dates,ia.johnson.sheriff_sales,instrument,1,files,recorded_on from 2026-12-01 to 2027-02-16
+impossible_dates,ia.pottawattamie.sheriff_sales,instrument,1,files,recorded_on from 2027-01-08 to 2027-02-26
+impossible_dates,ia.story.sheriff_sales,instrument,1,files,recorded_on from 2026-12-29 to 2027-01-26
+impossible_dates,id.canyon.sheriff_sales,instrument,1,files,recorded_on from 2027-01-13 to 2027-01-13
+impossible_dates,il.adams.sheriff_sales,instrument,1,files,recorded_on from 2027-01-25 to 2027-05-24
+impossible_dates,il.chicago.doah_judgments,instrument,1,files,recorded_on from 2026-01-02 to 2026-12-28
+impossible_dates,il.cook.me_indigent_cremations,death_record,1,files,death_date from 1900-02-18 to 2027-10-27
+impossible_dates,il.kane.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2027-04-15
+impossible_dates,il.lake.sheriff_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-05-04
+impossible_dates,in.grant.sheriff_sales,instrument,1,files,recorded_on from 2027-01-26 to 2027-01-26
+impossible_dates,in.morgan.sheriff_sales,instrument,1,files,recorded_on from 2026-01-25 to 2027-01-25
+impossible_dates,ks.shawnee.sheriff_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-02-09
+impossible_dates,ky.jefferson.commissioner_sales,instrument,1,files,recorded_on from 2027-01-08 to 2027-02-05
+impossible_dates,la.ascension.sheriff_sales,instrument,1,files,recorded_on from 2027-01-13 to 2027-01-13
+impossible_dates,la.orleans.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2027-01-07
+impossible_dates,md.baltimore_city.tax_lien_certificate_sale,instrument,1,files,recorded_on from 2019-01-01 to 2070-12-11
+impossible_dates,mn.lake.foreclosure_sales,instrument,1,files,recorded_on from 2025-01-16 to 2027-01-28
+impossible_dates,mn.st_louis.sheriff_sales,instrument,1,files,recorded_on from 2026-12-23 to 2027-04-19
+impossible_dates,mn.stearns.sheriff_sales,instrument,1,files,recorded_on from 2026-12-29 to 2027-04-19
+impossible_dates,mn.winona.foreclosure_sales,instrument,1,files,recorded_on from 2026-01-08 to 2027-02-04
+impossible_dates,mo.lawrence.last_deed,instrument,1,files,recorded_on from 1902-02-01 to 2085-10-02
+impossible_dates,nc.craven.tax_foreclosures,instrument,1,files,recorded_on from 2000-09-03 to 2027-01-06
+impossible_dates,nj.atlantic.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2027-03-18
+impossible_dates,nj.bergen.sheriff_sales,instrument,1,files,recorded_on from 2027-01-08 to 2027-04-09
+impossible_dates,nj.burlington.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2027-03-04
+impossible_dates,nj.camden.sheriff_sales,instrument,1,files,recorded_on from 2027-01-06 to 2027-03-17
+impossible_dates,nj.cape_may.sheriff_sales,instrument,1,files,recorded_on from 2027-01-06 to 2027-03-31
+impossible_dates,nj.cumberland.sheriff_sales,instrument,1,files,recorded_on from 2026-12-30 to 2027-02-24
+impossible_dates,nj.essex.sheriff_sales,instrument,1,files,recorded_on from 2026-12-24 to 2027-03-16
+impossible_dates,nj.gloucester.sheriff_sales,instrument,1,files,recorded_on from 2027-01-06 to 2028-11-20
+impossible_dates,nj.hudson.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2027-03-04
+impossible_dates,nj.hunterdon.sheriff_sales,instrument,1,files,recorded_on from 2026-12-30 to 2027-02-24
+impossible_dates,nj.middlesex.sheriff_sales,instrument,1,files,recorded_on from 2024-09-11 to 2027-03-03
+impossible_dates,nj.monmouth.sheriff_sales,instrument,1,files,recorded_on from 2027-01-11 to 2027-02-22
+impossible_dates,nj.morris.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2028-10-26
+impossible_dates,nj.passaic.sheriff_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-04-20
+impossible_dates,nj.salem.sheriff_sales,instrument,1,files,recorded_on from 2027-01-11 to 2027-02-08
+impossible_dates,nj.sussex.sheriff_sales,instrument,1,files,recorded_on from 2027-01-06 to 2027-02-03
+impossible_dates,nj.union.sheriff_sales,instrument,1,files,recorded_on from 2027-01-06 to 2027-03-17
+impossible_dates,nj.warren.sheriff_sales,instrument,1,files,recorded_on from 2025-08-11 to 2027-01-11
+impossible_dates,nm.torrance.last_deed,instrument,1,files,recorded_on from 1964-04-23 to 2028-09-13
+impossible_dates,nm.torrance.last_deed_2024,instrument,1,files,recorded_on from 2023-09-07 to 2027-05-29
+impossible_dates,nv.clark.sheriff_sales,instrument,1,files,recorded_on from 2012-01-30 to 2027-01-27
+impossible_dates,ny.westchester.civil_judgments,judgment,1,files,entered_on from 2025-01-21 to 3036-01-21
+impossible_dates,oh.allen.sheriff_sales,instrument,1,files,recorded_on from 2026-12-23 to 2027-01-20
+impossible_dates,oh.butler_area1.county_civil_judgments,judgment,1,files,entered_on from 2018-08-17 to 2108-12-06
+impossible_dates,oh.fayette.auditor_transfers,instrument,1,files,recorded_on from 1943-01-01 to 2037-01-29
+impossible_dates,oh.franklin.auditor_permits,instrument,1,files,recorded_on from 2020-01-01 to 2026-12-31
+impossible_dates,oh.hancock.sheriff_sales,instrument,1,files,recorded_on from 2026-12-22 to 2027-01-26
+impossible_dates,oh.harrison.sheriff_sales,instrument,1,files,recorded_on from 2026-01-25 to 2027-01-25
+impossible_dates,oh.henry.sheriff_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-01-05
+impossible_dates,oh.lorain.sheriff_sales,instrument,1,files,recorded_on from 2027-01-06 to 2027-02-17
+impossible_dates,oh.medina.sheriff_sales,instrument,1,files,recorded_on from 2026-12-28 to 2027-02-17
+impossible_dates,oh.meigs.parcels,instrument,1,files,recorded_on from 0965-06-28 to 2026-10-23
+impossible_dates,oh.stark.delinquent_taxes,instrument,1,files,recorded_on from 1950-08-10 to 2049-08-10
+impossible_dates,oh.tuscarawas.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2027-01-21
+impossible_dates,ok.bryan.sheriff_sales,instrument,1,files,recorded_on from 2027-01-08 to 2027-02-12
+impossible_dates,ok.osage.sheriff_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-01-26
+impossible_dates,ok.payne.sheriff_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-01-26
+impossible_dates,or.deschutes.sheriff_sales,instrument,1,files,recorded_on from 2027-01-07 to 2027-01-07
+impossible_dates,or.josephine.sheriff_sales,instrument,1,files,recorded_on from 2027-02-11 to 2027-02-11
+impossible_dates,or.marion.last_sale,instrument,1,files,recorded_on from 2026-01-02 to 2026-12-26
+impossible_dates,pa.adams.sheriff_sales,instrument,1,files,recorded_on from 2017-01-20 to 2027-03-19
+impossible_dates,pa.bradford.last_sale,instrument,1,files,recorded_on from 1700-12-31 to 9999-01-01
+impossible_dates,pa.bradford.sheriff_sales,instrument,1,files,recorded_on from 2017-01-25 to 2027-02-24
+impossible_dates,pa.butler.civil_judgments,judgment,1,files,entered_on from 2017-04-26 to 2027-04-26
+impossible_dates,pa.butler.sheriff_sales,instrument,1,files,recorded_on from 2022-05-20 to 2027-03-19
+impossible_dates,pa.centre.sheriff_sales,instrument,1,files,recorded_on from 2017-01-12 to 2027-02-11
+impossible_dates,pa.cumberland.sheriff_sales,instrument,1,files,recorded_on from 2017-01-04 to 2027-03-03
+impossible_dates,pa.dauphin.sheriff_sales,instrument,1,files,recorded_on from 2019-01-10 to 2027-04-15
+impossible_dates,pa.fayette.last_sale,instrument,1,files,recorded_on from 1903-03-04 to 2064-01-01
+impossible_dates,pa.franklin.sheriff_sales,instrument,1,files,recorded_on from 2019-07-12 to 2027-03-12
+impossible_dates,pa.greene.sheriff_sales,instrument,1,files,recorded_on from 2017-01-27 to 2027-03-19
+impossible_dates,pa.lancaster.sheriff_sales,instrument,1,files,recorded_on from 2017-01-25 to 2027-05-26
+impossible_dates,pa.lawrence.sheriff_sales,instrument,1,files,recorded_on from 2027-01-13 to 2027-01-13
+impossible_dates,pa.lebanon.sheriff_sales,instrument,1,files,recorded_on from 2025-02-11 to 2027-04-13
+impossible_dates,pa.lehigh.sheriff_sales,instrument,1,files,recorded_on from 2027-01-22 to 2027-04-23
+impossible_dates,pa.luzerne.sheriff_sale_listings,instrument,1,files,recorded_on from 2017-02-03 to 2027-02-05
+impossible_dates,pa.lycoming.sheriff_sales,instrument,1,files,recorded_on from 2017-11-03 to 2027-05-07
+impossible_dates,pa.monroe.sheriff_sales,instrument,1,files,recorded_on from 2026-01-29 to 2027-05-27
+impossible_dates,pa.montgomery.sheriff_sales,instrument,1,files,recorded_on from 2027-01-27 to 2027-03-31
+impossible_dates,pa.perry.sheriff_sales,instrument,1,files,recorded_on from 2018-10-26 to 2027-01-27
+impossible_dates,pa.pittsburgh.pli_violation_citations,instrument,1,files,recorded_on from 2020-07-28 to 2027-06-27
+impossible_dates,pa.susquehanna.sheriff_sales,instrument,1,files,recorded_on from 2017-01-10 to 2027-03-09
+impossible_dates,pa.union.last_sale,instrument,1,files,recorded_on from 1753-01-01 to 2029-07-29
+impossible_dates,pa.york.sheriff_sales,instrument,1,files,recorded_on from 2016-12-12 to 2027-06-07
+impossible_dates,sc.dorchester.last_sale,instrument,1,files,recorded_on from 2026-01-02 to 2026-12-31
+impossible_dates,sc.georgetown.last_sale,instrument,1,files,recorded_on from 2026-01-02 to 2026-12-30
+impossible_dates,sc.hampton.last_sale,instrument,1,files,recorded_on from 1915-05-10 to 7202-02-04
+impossible_dates,sd.beadle.last_deed,instrument,1,files,recorded_on from 1970-05-27 to 2030-10-20
+impossible_dates,sd.deuel.last_deed,instrument,1,files,recorded_on from 1991-06-04 to 2080-02-14
+impossible_dates,sd.miner.last_sale,instrument,1,files,recorded_on from 1988-12-14 to 7202-10-14
+impossible_dates,tx.bell.tax_roll_delinquent,instrument,1,files,recorded_on from 1995-01-01 to 2027-01-01
+impossible_dates,tx.collin.cad_building_permits,instrument,1,files,recorded_on from 2026-01-01 to 2026-12-29
+impossible_dates,tx.ellis.parcels,instrument,1,files,recorded_on from 1202-08-12 to 2026-07-17
+impossible_dates,tx.galveston.cad_roll,instrument,1,files,recorded_on from 1897-11-24 to 2029-06-26
+impossible_dates,tx.grayson.last_sale,instrument,1,files,recorded_on from 1883-01-01 to 2066-11-24
+impossible_dates,tx.guadalupe.constable_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-01-05
+impossible_dates,tx.harris.constable_sales,instrument,1,files,recorded_on from 2027-01-05 to 2027-01-05
+impossible_dates,tx.harris.delinquent_taxes,instrument,1,files,recorded_on from 2026-02-01 to 2030-02-01
+impossible_dates,tx.nueces.cad_roll,instrument,1,files,recorded_on from 1957-05-07 to 2029-06-26
+impossible_dates,tx.plano.property_standards_violations,instrument,1,files,recorded_on from 2026-01-02 to 2026-12-29
+impossible_dates,tx.tarrant.constable3_writ_sales,judgment,1,files,entered_on from 2026-11-03 to 2027-01-05
+impossible_dates,us.txsd.rss,docket_entry,1,files,entry_date from 2026-11-25 to 3926-12-13
+impossible_dates,us.txwd.rss,docket_entry,1,files,entry_date from 2026-11-24 to 3926-12-20
+impossible_dates,va.halifax.last_sale,instrument,1,files,recorded_on from 1900-01-01 to 2065-03-30
+impossible_dates,wa.cowlitz.parcel_sales,instrument,1,files,recorded_on from 2021-01-04 to 2078-06-04
+impossible_dates,wa.seattle.short_term_rentals,instrument,1,files,recorded_on from 2026-01-02 to 2026-12-31
+impossible_dates,wa.snohomish.sheriff_sales,instrument,1,files,recorded_on from 2026-12-23 to 2027-02-12
+impossible_dates,wi.columbia.sheriff_sales,instrument,1,files,recorded_on from 2027-01-04 to 2027-02-22
+impossible_dates,wi.manitowoc.sheriff_sales,instrument,1,files,recorded_on from 2016-12-20 to 2027-01-26
+impossible_dates,wi.milwaukee.vacant_buildings,instrument,1,files,recorded_on from 2002-06-30 to 2027-01-09
+impossible_dates,wi.ozaukee.sheriff_sales,instrument,1,files,recorded_on from 2026-12-10 to 2027-01-21
+impossible_dates,wi.wood.sheriff_sales,instrument,1,files,recorded_on from 2026-12-23 to 2027-02-17
+impossible_dates,wy.natrona.parcel_deeds,instrument,1,files,recorded_on from 1914-06-08 to 2028-05-30
+empty_days,oh.warren.judgment_liens,,484,days,"of 3,664 days; e.g. 2016-12-21, 2016-12-28, 2017-01-04"
+empty_days,oh.washington.judgment_liens,,386,days,"of 3,600 days; e.g. 2016-12-13, 2017-01-04, 2017-01-27"
+empty_days,pa.indiana.civil_judgments,,316,days,"of 3,662 days; e.g. 2017-02-07, 2017-02-28, 2017-03-01"
+empty_days,wa.chelan.recorder_index,,312,days,"of 53,555 days; e.g. 1892-02-17, 1892-02-18, 1892-09-09"
+empty_days,oh.columbiana.judgment_liens,,296,days,"of 3,664 days; e.g. 2016-12-15, 2017-01-04, 2017-01-05"
+empty_days,nj.hudson.recorder_index,,265,days,"of 29,197 days; e.g. 1947-05-30, 1947-11-04, 1948-02-12"
+empty_days,oh.allen.judgment_liens,,265,days,"of 2,985 days; e.g. 2017-01-13, 2017-01-18, 2017-01-27"
+empty_days,oh.perrysburg.municipal_civil_judgments,,257,days,"of 3,664 days; e.g. 2016-12-13, 2016-12-16, 2017-01-10"
+empty_days,oh.sandusky.judgment_liens,,252,days,"of 3,013 days; e.g. 2018-10-05, 2018-10-10, 2018-10-11"
+empty_days,oh.portsmouth.municipal_civil_judgments,,242,days,"of 3,175 days; e.g. 2018-04-17, 2018-06-05, 2018-06-06"
+empty_days,oh.wayne.judgment_liens,,216,days,"of 2,135 days; e.g. 2021-02-23, 2021-03-05, 2021-03-25"
+empty_days,pa.lycoming.civil_judgments,,198,days,"of 3,662 days; e.g. 2016-12-15, 2017-01-03, 2017-01-06"
+empty_days,pa.lebanon.civil_judgments,,190,days,"of 3,662 days; e.g. 2016-12-20, 2017-01-10, 2017-02-28"
+empty_days,co.ouray.recorder_index,,186,days,"of 1,390 days; e.g. 2016-12-16, 2017-01-06, 2017-01-13"
+empty_days,co.costilla.recorder_index,,185,days,"of 1,276 days; e.g. 2016-12-16, 2017-01-06, 2017-01-13"
+empty_days,oh.butler_area2.county_civil_judgments,,180,days,"of 3,617 days; e.g. 2017-02-17, 2017-04-10, 2017-04-19"
+empty_days,pa.greene.civil_judgments,,155,days,"of 3,662 days; e.g. 2016-12-13, 2017-02-23, 2017-02-27"
+empty_days,pa.bradford.civil_judgments,,145,days,"of 3,662 days; e.g. 2017-01-19, 2017-03-14, 2017-03-21"
+empty_days,pa.centre.civil_judgments,,135,days,"of 3,662 days; e.g. 2017-01-10, 2017-01-18, 2017-03-30"
+empty_days,oh.crawford.judgment_liens,,134,days,"of 3,662 days; e.g. 2017-10-17, 2017-10-24, 2017-12-20"
+empty_days,co.eagle.recorder_index,,129,days,"of 20,980 days; e.g. 1969-07-07, 1969-07-11, 1969-07-21"
+empty_days,oh.hillsboro.municipal_civil_judgments,,116,days,"of 3,664 days; e.g. 2017-09-28, 2017-11-09, 2017-11-22"
+empty_days,tx.donley.recorder_index,,114,days,"of 19,238 days; e.g. 1974-11-21, 1974-12-20, 1976-01-30"
+empty_days,oh.hancock.judgment_liens,,113,days,"of 3,076 days; e.g. 2017-03-01, 2017-03-23, 2017-03-28"
+empty_days,nv.esmeralda.recorder_index,,111,days,"of 3,650 days; e.g. 2017-01-24, 2017-01-27, 2017-02-01"
+empty_days,oh.rocky_river.municipal_civil_judgments,,99,days,"of 2,710 days; e.g. 2019-08-02, 2019-09-17, 2019-09-18"
+empty_days,oh.warren.county_civil_judgments,,99,days,"of 2,020 days; e.g. 2021-09-30, 2022-06-16, 2022-08-09"
+empty_days,oh.auglaize.municipal_civil_judgments,,95,days,"of 3,664 days; e.g. 2017-01-10, 2017-01-12, 2017-01-13"
+empty_days,oh.hamilton.recorder_index,,94,days,"of 32,545 days; e.g. 1956-06-22, 1956-11-06, 1957-05-08"
+empty_days,oh.cambridge.municipal_civil_judgments,,89,days,"of 3,664 days; e.g. 2017-02-28, 2017-05-10, 2017-06-13"
+empty_days,fl.santa_rosa.recorder_index,,83,days,"of 21,010 days; e.g. 1969-06-23, 1970-08-12, 1970-09-02"
+empty_days,fl.duval.recorder_index,,63,days,"of 16,382 days; e.g. 1987-12-28, 1987-12-29, 1987-12-30"
+empty_days,sc.horry.recorder_index,,62,days,"of 20,188 days; e.g. 1980-03-03, 1980-05-30, 1981-01-05"
+empty_days,oh.coshocton.municipal_civil_judgments,,59,days,"of 3,664 days; e.g. 2017-02-24, 2017-03-09, 2017-06-07"
+empty_days,tx.wise.civil_judgments,,58,days,"of 3,515 days; e.g. 2017-01-04, 2017-01-09, 2017-04-11"
+empty_days,oh.south_euclid.municipal_civil_judgments,,56,days,"of 3,664 days; e.g. 2016-12-16, 2016-12-19, 2017-04-18"
+empty_days,nm.rio_arriba.recorder_index,,53,days,"of 3,651 days; e.g. 2016-12-27, 2016-12-28, 2016-12-29"
+empty_days,tx.somervell.recorder_index,,53,days,"of 4,739 days; e.g. 2013-12-19, 2014-04-04, 2014-06-16"
+empty_days,ky.fayette.recorder_index,,51,days,"of 3,655 days; e.g. 2017-12-29, 2018-05-22, 2018-11-06"
+empty_days,pa.lancaster.civil_judgments,,42,days,"of 3,656 days; e.g. 2018-03-07, 2018-03-21, 2020-03-25"
+empty_days,co.san_miguel.recorder_index,,41,days,"of 969 days; e.g. 2017-06-20, 2017-06-21, 2017-07-03"
+empty_days,nc.robeson.recorder_index,,40,days,"of 3,651 days; e.g. 2016-12-27, 2016-12-28, 2016-12-29"
+empty_days,fl.okeechobee.recorder_index,,38,days,"of 3,646 days; e.g. 2017-07-03, 2017-09-07, 2017-09-08"
+empty_days,pa.lackawanna.civil_judgments,,38,days,"of 1,864 days; e.g. 2021-12-08, 2021-12-29, 2022-05-13"
+empty_days,pa.chester.recorder_index,,37,days,"of 3,645 days; e.g. 2017-02-09, 2017-03-14, 2017-11-07"
+empty_days,oh.auglaize.judgment_liens,,35,days,"of 3,662 days; e.g. 2018-01-09, 2018-01-18, 2018-11-05"
+empty_days,nv.clark.justice_civil_judgments,,33,days,"of 490 days; e.g. 2025-08-22, 2025-08-29, 2025-09-05"
+empty_days,oh.lebanon.municipal_civil_judgments,,33,days,"of 2,794 days; e.g. 2019-05-01, 2019-05-08, 2023-12-21"
+empty_days,tx.camp.recorder_index,,33,days,"of 3,651 days; e.g. 2017-11-07, 2018-01-16, 2018-03-06"
+empty_days,fl.walton.recorder_index,,32,days,"of 3,651 days; e.g. 2017-09-11, 2018-01-17, 2018-09-10"
+empty_days,tx.delta.recorder_index,,32,days,"of 591 days; e.g. 2016-12-12, 2017-01-17, 2017-01-18"
+empty_days,or.harney.recorder_index,,30,days,"of 3,650 days; e.g. 2017-02-09, 2017-02-10, 2018-01-30"
+empty_days,oh.gallipolis.municipal_civil_judgments,,29,days,"of 3,664 days; e.g. 2017-02-03, 2017-07-06, 2017-10-26"
+empty_days,de.newcastle.recorder_index,,28,days,"of 3,651 days; e.g. 2017-02-06, 2017-03-14, 2018-01-04"
+empty_days,wa.douglas.recorder_index,,28,days,"of 19,821 days; e.g. 1973-02-12, 1973-10-22, 1973-11-06"
+empty_days,ca.nevada.recorder_index,,27,days,"of 14,587 days; e.g. 1987-02-12, 1987-09-09, 1988-02-12"
+empty_days,ms.copiah.recorder_index,,27,days,"of 3,650 days; e.g. 2017-04-24, 2017-05-19, 2017-07-03"
+empty_days,nc.yancey.recorder_index,,27,days,"of 3,650 days; e.g. 2017-08-04, 2017-12-27, 2018-01-17"
+empty_days,ok.canadian.recorder_index,,27,days,"of 3,651 days; e.g. 2016-12-27, 2017-01-13, 2018-02-22"
+empty_days,ny.westchester.clerk_index,,26,days,"of 3,644 days; e.g. 2016-12-27, 2017-02-09, 2017-03-14"
+empty_days,oh.butler_area1.county_civil_judgments,,26,days,"of 3,664 days; e.g. 2016-12-16, 2017-01-10, 2017-01-13"
+empty_days,ri.cumberland.recorder_index,,26,days,"of 3,644 days; e.g. 2016-12-27, 2017-03-14, 2017-08-14"
+empty_days,nm.grant.recorder_index,,25,days,"of 1,933 days; e.g. 2017-12-22, 2017-12-29, 2018-03-26"
+empty_days,tn.shelby.recorder_index,,24,days,"of 3,650 days; e.g. 2017-01-06, 2018-01-12, 2018-01-16"
+empty_days,tx.tom_green.recorder_index,,24,days,"of 3,651 days; e.g. 2019-07-05, 2020-02-05, 2020-10-27"
+empty_days,fl.indian_river.recorder_index,,23,days,"of 3,643 days; e.g. 2017-09-07, 2017-09-08, 2017-09-11"
+empty_days,nh.merrimack.recorder_index,,23,days,"of 3,647 days; e.g. 2017-02-13, 2018-11-06, 2019-05-30"
+empty_days,oh.meigs.judgment_liens,,23,days,"of 3,662 days; e.g. 2017-03-13, 2020-02-04, 2020-02-06"
+empty_days,tx.comanche.recorder_index,,23,days,"of 3,651 days; e.g. 2017-07-03, 2019-07-05, 2019-08-20"
+empty_days,tx.fayette.recorder_index,,23,days,"of 3,636 days; e.g. 2017-03-02, 2017-08-28, 2018-01-16"
+empty_days,fl.highlands.recorder_index,,22,days,"of 3,652 days; e.g. 2017-09-11, 2017-09-12, 2017-09-13"
+empty_days,nc.orange.recorder_index,,22,days,"of 3,651 days; e.g. 2016-12-27, 2017-01-09, 2017-01-10"
+empty_days,tx.dallam.recorder_index,,22,days,"of 1,365 days; e.g. 2016-12-22, 2017-04-25, 2017-11-02"
+empty_days,tx.hardeman.recorder_index,,22,days,"of 3,088 days; e.g. 2017-04-18, 2017-08-01, 2017-10-05"
+empty_days,de.sussex.recorder_index,,21,days,"of 3,643 days; e.g. 2018-01-04, 2018-01-05, 2018-11-06"
+empty_days,nc.columbus.recorder_index,,21,days,"of 3,651 days; e.g. 2016-12-27, 2017-12-27, 2018-01-04"
+empty_days,ca.modoc.recorder_index,,20,days,"of 1,006 days; e.g. 2016-12-22, 2017-03-09, 2017-05-10"
+empty_days,ms.desoto.recorder_index,,20,days,"of 3,650 days; e.g. 2017-01-06, 2017-07-03, 2018-01-12"
+empty_days,nc.surry.recorder_index,,20,days,"of 3,650 days; e.g. 2016-12-27, 2017-12-27, 2018-01-17"
+empty_days,nc.transylvania.recorder_index,,20,days,"of 3,650 days; e.g. 2016-12-27, 2017-12-27, 2018-01-17"
+empty_days,sc.greenwood.recorder_index,,20,days,"of 3,650 days; e.g. 2016-12-27, 2016-12-28, 2019-10-10"
+empty_days,tx.carson.recorder_index,,20,days,"of 1,484 days; e.g. 2016-12-20, 2017-05-31, 2017-08-28"
+empty_days,fl.wakulla.recorder_index,,18,days,"of 3,643 days; e.g. 2017-09-11, 2017-09-12, 2018-10-10"
+empty_days,tx.coryell.recorder_index,,16,days,"of 3,649 days; e.g. 2018-01-16, 2020-12-30, 2021-01-04"
+empty_days,nc.avery.recorder_index,,15,days,"of 3,650 days; e.g. 2016-12-27, 2017-12-27, 2018-01-17"
+empty_days,nc.mcdowell.recorder_index,,15,days,"of 3,424 days; e.g. 2016-12-27, 2017-12-27, 2018-01-17"
+empty_days,fl.brevard.recorder_index,,14,days,"of 3,653 days; e.g. 2017-09-08, 2017-09-11, 2017-09-12"
+empty_days,nv.churchill.recorder_index,,14,days,"of 3,647 days; e.g. 2017-07-17, 2017-07-18, 2017-10-27"
+empty_days,or.tillamook.recorder_index,,14,days,"of 3,650 days; e.g. 2019-11-12, 2020-01-22, 2020-01-23"
+empty_days,co.rio_grande.recorder_index,,13,days,"of 1,219 days; e.g. 2017-07-05, 2017-09-19, 2017-11-07"
+empty_days,ms.marion.recorder_index,,13,days,"of 3,652 days; e.g. 2017-07-03, 2017-12-08, 2018-01-17"
+empty_days,id.washington.recorder_index,,12,days,"of 3,650 days; e.g. 2017-01-19, 2017-08-21, 2018-08-30"
+empty_days,mt.missoula.recorder_index,,12,days,"of 3,650 days; e.g. 2018-11-06, 2020-11-03, 2021-04-12"
+empty_days,ky.henderson.recorder_index,,11,days,"of 1,722 days; e.g. 2017-12-29, 2018-01-12, 2018-05-22"
+empty_days,ms.lowndes.recorder_index,,11,days,"of 3,650 days; e.g. 2017-07-03, 2019-01-29, 2019-01-30"
+empty_days,nv.elko.recorder_index,,11,days,"of 3,650 days; e.g. 2017-10-27, 2018-10-26, 2019-10-25"
+empty_days,oh.columbiana.municipal_civil_judgments,,11,days,"of 492 days; e.g. 2025-12-15, 2026-01-05, 2026-01-07"
+empty_days,pa.butler.recorder_index,,11,days,"of 3,651 days; e.g. 2017-06-14, 2018-06-14, 2019-06-14"
+empty_days,sc.pickens.recorder_index,,11,days,"of 3,651 days; e.g. 2017-09-12, 2018-01-17, 2018-03-23"
+empty_days,ut.kane.recorder_index,,11,days,"of 2,090 days; e.g. 2021-07-23, 2021-12-06, 2022-07-25"
+empty_days,ut.sevier.recorder_index,,11,days,"of 1,947 days; e.g. 2022-07-25, 2023-07-24, 2024-06-17"
+empty_days,nm.hidalgo.recorder_index,,9,days,"of 3,651 days; e.g. 2018-09-06, 2018-09-07, 2022-08-10"
+empty_days,ut.washington.recorder_index,,9,days,"of 3,651 days; e.g. 2017-07-24, 2018-07-24, 2019-07-24"
+empty_days,ca.trinity.recorder_index,,8,days,"of 851 days; e.g. 2016-12-15, 2017-02-13, 2017-12-22"
+empty_days,fl.citrus.recorder_index,,8,days,"of 1,942 days; e.g. 2017-09-11, 2017-09-12, 2017-09-13"
+empty_days,wa.pend_oreille.recorder_index,,8,days,"of 3,657 days; e.g. 2017-01-18, 2017-12-22, 2021-12-27"
+empty_days,ca.siskiyou.recorder_index,,7,days,"of 2,322 days; e.g. 2017-03-31, 2017-12-22, 2019-04-01"
+empty_days,co.garfield.recorder_index,,7,days,"of 3,651 days; e.g. 2020-11-02, 2020-11-03, 2020-11-04"
+empty_days,oh.trumbull.recorder_index,,7,days,"of 3,431 days; e.g. 2020-03-27, 2020-03-30, 2020-03-31"
+empty_days,pa.beaver.recorder_index,,7,days,"of 1,087 days; e.g. 2016-12-27, 2017-06-14, 2017-11-07"
+empty_days,pa.butler.civil_judgments,,7,days,"of 362 days; e.g. 2016-12-29, 2017-01-11, 2017-03-07"
+empty_days,pa.york.civil_judgments,,7,days,"of 1,123 days; e.g. 2017-03-14, 2024-11-05, 2025-01-06"
+empty_days,fl.okaloosa.recorder_index,,6,days,"of 1,073 days; e.g. 2017-07-27, 2018-09-04, 2018-09-19"
+empty_days,mt.glacier.recorder_index,,6,days,"of 177 days; e.g. 2017-03-06, 2017-03-14, 2017-03-31"
+empty_days,ny.erie.clerk_index,,6,days,"of 1,660 days; e.g. 2017-11-07, 2018-11-06, 2019-01-30"
+empty_days,ny.westchester.civil_judgments,,6,days,"of 1,006 days; e.g. 2024-11-05, 2025-11-04, 2026-01-26"
+empty_days,tx.lampasas.recorder_index,,6,days,"of 3,651 days; e.g. 2023-06-02, 2023-06-12, 2024-04-08"
+empty_days,tx.montgomery.district_civil_judgments,,6,days,"of 3,515 days; e.g. 2017-05-18, 2021-03-12, 2021-03-18"
+empty_days,ut.box_elder.recorder_index,,6,days,"of 912 days; e.g. 2024-06-17, 2024-07-24, 2025-06-16"
+empty_days,fl.osceola.recorder_index,,5,days,"of 593 days; e.g. 2017-09-08, 2017-09-11, 2017-09-12"
+empty_days,ms.madison.recorder_index,,5,days,"of 678 days; e.g. 2017-05-11, 2017-07-03, 2017-10-12"
+empty_days,or.wasco.recorder_index,,5,days,"of 3,650 days; e.g. 2019-03-19, 2024-01-17, 2024-01-18"
+empty_days,tx.wood.recorder_index,,5,days,"of 1,403 days; e.g. 2016-12-22, 2017-12-22, 2018-01-16"
+empty_days,ca.del_norte.recorder_index,,4,days,"of 667 days; e.g. 2017-02-17, 2017-03-31, 2018-02-16"
+empty_days,nj.salem.recorder_index,,4,days,"of 887 days; e.g. 2017-11-07, 2018-01-04, 2018-11-06"
+empty_days,oh.union.recorder_index,,4,days,"of 3,652 days; e.g. 2021-07-02, 2022-02-04, 2026-01-02"
+empty_days,pa.cumberland.civil_judgments,,4,days,"of 1,390 days; e.g. 2017-10-11, 2018-02-07, 2020-05-06"
+empty_days,pa.dauphin.civil_judgments,,4,days,"of 2,138 days; e.g. 2017-03-14, 2020-04-21, 2021-05-12"
+empty_days,ut.utah.recorder_index,,4,days,"of 1,581 days; e.g. 2017-07-24, 2018-07-24, 2019-07-24"
+empty_days,ca.orange.recorder_index,,3,days,"of 571 days; e.g. 2025-09-26, 2026-02-12, 2026-09-25"
+empty_days,co.grand.recorder_index,,3,days,"of 3,654 days; e.g. 2020-10-23, 2022-01-06, 2024-07-05"
+empty_days,ny.orleans.recorder_index,,3,days,"of 535 days; e.g. 2017-03-15, 2017-11-07, 2018-01-05"
+empty_days,or.benton.recorder_index,,3,days,"of 3,651 days; e.g. 2017-08-21, 2024-01-16, 2025-02-13"
+empty_days,pa.dauphin.recorder_index,,3,days,"of 3,654 days; e.g. 2017-03-14, 2026-01-26, 2026-10-28"
+empty_days,tx.aransas.recorder_index,,3,days,"of 680 days; e.g. 2017-08-25, 2018-01-18, 2018-01-19"
+empty_days,tx.burnet.recorder_index,,3,days,"of 311 days; e.g. 2017-03-02, 2017-04-07, 2017-07-03"
+empty_days,tx.calhoun.recorder_index,,3,days,"of 1,022 days; e.g. 2017-06-16, 2017-09-01, 2017-12-29"
+empty_days,ca.calaveras.recorder_index,,2,days,"of 1,411 days; e.g. 2018-01-02, 2018-12-05"
+empty_days,ca.san_mateo.recorder_index,,2,days,"of 3,650 days; e.g. 2025-03-31, 2026-03-31"
+empty_days,ga.muscogee.recorder_index,,2,days,"of 3,651 days; e.g. 2025-11-25, 2025-11-26"
+empty_days,id.payette.recorder_index,,2,days,"of 1,681 days; e.g. 2026-08-10, 2026-08-11"
+empty_days,nc.forsyth.recorder_index,,2,days,"of 536 days; e.g. 2016-12-27, 2017-12-22"
+empty_days,ok.oklahoma.recorder_index,,2,days,"of 241 days; e.g. 2016-12-27, 2017-01-06"
+empty_days,or.klamath.recorder_index,,2,days,"of 3,650 days; e.g. 2017-01-04, 2025-02-03"
+empty_days,or.malheur.recorder_index,,2,days,"of 3,650 days; e.g. 2017-01-19, 2017-01-20"
+empty_days,or.umatilla.recorder_index,,2,days,"of 3,650 days; e.g. 2017-01-18, 2022-01-03"
+empty_days,pa.lackawanna.recorder_index,,2,days,"of 180 days; e.g. 2017-03-14, 2017-03-15"
+empty_days,tx.lubbock.recorder_index,,2,days,"of 3,651 days; e.g. 2021-07-23, 2026-01-26"
+empty_days,ca.lake.recorder_index,,1,days,of 246 days; e.g. 2016-12-27
+empty_days,co.broomfield.recorder_index,,1,days,of 625 days; e.g. 2017-12-22
+empty_days,ia.hamilton.recorder_index,,1,days,"of 1,087 days; e.g. 2019-01-30"
+empty_days,ks.reno.recorder_index,,1,days,of 849 days; e.g. 2018-09-05
+empty_days,nv.lyon.recorder_index,,1,days,of 563 days; e.g. 2017-10-27
+empty_days,ny.westchester.notices_of_pendency,,1,days,of 521 days; e.g. 2020-03-23
+empty_days,oh.lucas.recorder_index,,1,days,of 698 days; e.g. 2017-12-22
+empty_days,oh.wayne.municipal_civil_judgments,,1,days,of 111 days; e.g. 2026-10-01
+empty_days,or.clatsop.recorder_index,,1,days,"of 1,198 days; e.g. 2017-12-22"
+empty_days,or.lincoln.recorder_index,,1,days,"of 3,650 days; e.g. 2017-08-21"
+empty_days,or.yamhill.recorder_index,,1,days,"of 3,650 days; e.g. 2021-12-27"
+empty_days,tx.falls.recorder_index,,1,days,of 229 days; e.g. 2017-01-04
+empty_days,ut.iron.recorder_index,,1,days,of 373 days; e.g. 2017-07-24
+empty_days,wa.cowlitz.recorder_index,,1,days,"of 3,652 days; e.g. 2025-07-03"
+empty_days,wa.grant.recorder_index,,1,days,of 488 days; e.g. 2017-12-22
+missing_columns,ak.juneau.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ar.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.maricopa.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ca.losangeles.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,ca.losangeles.parcels,parcel_assessment,12,files,of 12 read: homestead
+missing_columns,ca.riverside.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,ca.riverside.parcels,parcel_assessment,12,files,of 12 read: homestead
+missing_columns,ca.sanbernardino.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ca.sandiego.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,co.statewide.parcels,owner_snapshot,12,files,of 12 read: owner_type
+missing_columns,co.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,co.statewide.parcels,parcel_assessment,12,files,of 12 read: homestead
+missing_columns,ct.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,de.newcastle.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,fl.dor.nal,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.fulton.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,hi.honolulu.owners,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,hi.maui.owners,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.polk.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,id.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,il.cook.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.dlgf.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.marion.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.butler.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,md.statewide.parcels,parcel_assessment,12,files,of 12 read: homestead
+missing_columns,me.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.kandiyohi.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.metro.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.st_louis_county.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mt.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nd.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ne.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,ne.statewide.parcels,parcel_assessment,12,files,of 12 read: homestead
+missing_columns,nh.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nj.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ny.local_rolls.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ny.nyc.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ny.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.allegheny.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.philadelphia.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ri.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,tn.owners.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tn.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.dallas.cad_roll,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.harris.cad_roll,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.statewide.parcels,owner_snapshot,12,files,of 12 read: owner_type
+missing_columns,tx.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,tx.statewide.parcels,parcel_assessment,12,files,of 12 read: homestead
+missing_columns,ut.lir.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,ut.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,vt.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,wi.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,wv.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wy.statewide.parcels,parcel,12,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ma.statewide.parcels,parcel,11,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,ms.statewide.parcels,parcel,11,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, year_built, zoning"
+missing_columns,nc.statewide.parcels,parcel,11,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,oh.cuyahoga.parcels,parcel,11,files,"of 11 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ca.alameda.parcels,parcel,10,files,"of 10 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,de.statewide.parcels,parcel,10,files,"of 10 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.oakland.parcels,parcel,10,files,"of 10 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.franklin.parcels,parcel,10,files,"of 10 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.travis.cad_roll,parcel,10,files,"of 10 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.jefferson.parcels,parcel,9,files,"of 9 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.pima.parcels,parcel,9,files,"of 9 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,fl.statewide.parcels,parcel,9,files,"of 12 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, year_built, zoning"
+missing_columns,id.statewide.parcels,owner_snapshot,9,files,of 11 read: owner_type
+missing_columns,nm.sandoval.parcels,parcel,9,files,"of 9 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.baltimore_county.parcels,parcel,8,files,"of 8 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.wayne.parcels,owner_snapshot,8,files,of 8 read: owner_type
+missing_columns,mi.wayne.parcels,parcel,8,files,"of 8 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,mi.wayne.parcels,parcel_assessment,8,files,of 8 read: homestead
+missing_columns,tx.travis.parcels,parcel,8,files,"of 8 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.salt_lake.parcels,parcel,8,files,"of 8 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.gwinnett.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.dupage.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.macomb.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.statewide.parcels,parcel_assessment,7,files,of 12 read: homestead
+missing_columns,mo.jackson.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nv.clark.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ok.oklahoma.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.montgomery.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.horry.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.montgomery.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.pierce.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.snohomish.parcels,parcel,7,files,"of 7 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.mohave.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.pinal.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.cobb.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,id.statewide.parcels,parcel_assessment,6,files,of 7 read: homestead
+missing_columns,il.lake.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.anne_arundel.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.montgomery.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nj.monmouth.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.bernalillo.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.summit.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ok.tulsa.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.multnomah.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tn.davidson.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.williamson.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.utah.parcels,parcel,6,files,"of 6 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.madison.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.mobile.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,dc.statewide.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,de.sussex.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.dekalb.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.lake.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.sedgwick.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.eastbatonrouge.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.baltimore_city.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ne.douglas.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.lorain.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.lucas.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.stark.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.bucks.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.greenville.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.collin.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.dallas_city.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,us.epa.echo.facilities,env_site,5,files,"of 5 read: echo_program_ids, echo_programs, fec_case_ids, naics_codes, sic_codes"
+missing_columns,wa.spokane.parcels,parcel,5,files,"of 5 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.baldwin.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ar.pulaski.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.yavapai.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ct.statewide.parcels,owner_snapshot,4,files,of 12 read: owner_type
+missing_columns,ct.statewide.parcels,parcel_assessment,4,files,of 12 read: homestead
+missing_columns,hi.statewide.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,il.kane.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.mchenry.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.allen.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.ascension.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.calcasieu.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.orleans.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.genesee.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.st_charles.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nc.statewide.parcels,owner_snapshot,4,files,of 12 read: owner_type
+missing_columns,nc.statewide.parcels,parcel_assessment,4,files,of 12 read: homestead
+missing_columns,nv.washoe.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.mahoning.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.lane.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.berks.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.chester.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.lancaster.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.luzerne.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.york.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.charleston.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.spartanburg.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tn.hamilton.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.chesterfield.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.loudoun.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.prince_william.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.virginia_beach_city.parcels,parcel,4,files,"of 4 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ak.matanuska_susitna.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.montgomery.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.tuscaloosa.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.cochise.parcels,owner_snapshot,3,files,of 3 read: owner_type
+missing_columns,az.cochise.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, land_use_code, land_use_desc, living_sqft, residential_units, situs_address_id, year_built, zoning"
+missing_columns,ca.san_jose.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ca.shasta.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.chatham.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.cherokee.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.forsyth.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.linn.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.madison.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.st_clair.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.winnebago.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.lafayette.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.ingham.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.kalamazoo.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.monroe.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.ottawa.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.scott.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.greene.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.jefferson.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.st_louis_city.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ne.lancaster.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ny.saratoga.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.clermont.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.delaware.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.lake.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.benton.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.deschutes.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.jackson.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.marion.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.cumberland.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.erie.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.northampton.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.washington.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.beaufort.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.berkeley.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.lexington.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.york.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tn.rutherford.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.weber.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.henrico.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.clallam.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.kitsap.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.thurston.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.whatcom.parcels,parcel,3,files,"of 3 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ak.anchorage.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ak.fairbanks_north_star.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ak.kenai_peninsula.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.calhoun.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.cullman.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.dekalb.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.elmore.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.etowah.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.houston.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.lauderdale.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.limestone.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.marshall.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.morgan.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.st_clair.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.talladega.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.apache.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.coconino.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.navajo.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.yuma.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ca.butte.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,de.kent.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.bartow.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.bibb.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.clayton.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.columbia.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.coweta.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.lowndes.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.richmond.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,hi.maui.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.blackhawk.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.dubuque.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.johnson.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.pottawattamie.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.scott.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.woodbury.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,id.bonneville.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.kankakee.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.peoria.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.rock_island.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.delaware.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.monroe.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.vanderburgh.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.shawnee.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.wyandotte.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.boone.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.kenton.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.warren.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.livingston.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.tangipahoa.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.cecil.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.charles.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.st_marys.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.washington.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.allegan.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.berrien.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.grand_traverse.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.lenawee.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.st_clair.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.stearns.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.clay.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ne.sarpy.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nh.nrpc.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.dona_ana.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.eddy.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.taos.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ny.niagara.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.fairfield.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.greene.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.licking.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.tuscarawas.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.wayne.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ok.canadian.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ok.wagoner.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.douglas.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.klamath.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.yamhill.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.franklin.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.lebanon.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.mercer.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.pike.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.dorchester.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.georgetown.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.oconee.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.orangeburg.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.pickens.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.sumter.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sd.minnehaha.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sd.pennington.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tn.washington.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tn.williamson.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.iron.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.lir.parcels,parcel_assessment,2,files,of 12 read: homestead
+missing_columns,va.albemarle.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.bedford.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.chesapeake_city.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.newport_news_city.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.norfolk_city.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.pittsylvania.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.richmond_city.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.spotsylvania.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.cowlitz.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.grant.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.island.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.skagit.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.yakima.parcels,parcel,2,files,"of 2 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ak.ketchikan_gateway.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ak.kodiak_island.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.blount.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,al.colbert.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.gila.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.graham.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.greenlee.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.la_paz.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,az.santa_cruz.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,co.chaffee.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.barrow.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.clarke.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.dougherty.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.effingham.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.glynn.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.jackson.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ga.sumter.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,hi.kauai.cpr_units,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,hi.kauai.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.cerro_gordo.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.muscatine.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ia.story.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,id.twin_falls.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.adams.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.bureau.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.clinton.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.cook.me_burials,death_record,1,files,of 1 read: alternate_names
+missing_columns,il.cook.me_heights_crematory,death_record,1,files,of 1 read: alternate_names
+missing_columns,il.cook.me_indigent_cremations,death_record,1,files,of 1 read: alternate_names
+missing_columns,il.cook.me_unclaimed_persons,death_record,1,files,of 1 read: alternate_names
+missing_columns,il.cumberland.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.de_witt.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.dekalb.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.ford.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.fulton.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.hamilton.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.hancock.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.iroquois.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.jackson.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.jasper.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.jefferson.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.lawrence.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.marshall.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.morgan.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.schuyler.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.shelby.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.warren.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.wayne.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.white.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.whiteside.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,il.woodford.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,in.adams.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.atchison.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.cloud.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.crawford.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.douglas.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.ford.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.geary.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.harvey.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.leavenworth.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.mcpherson.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ks.pottawatomie.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.campbell.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.mccracken.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.pendleton.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.shelby.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ky.simpson.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.acadia.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,la.st_bernard.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ma.statewide.parcels,owner_snapshot,1,files,of 12 read: owner_type
+missing_columns,ma.statewide.parcels,parcel_assessment,1,files,of 12 read: homestead
+missing_columns,md.prince_georges.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.queen_annes.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,md.wicomico.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.arenac.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.barry.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.cheboygan.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.eaton.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.ionia.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.midland.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mi.newaygo.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.beltrami.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.carver.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.goodhue.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.mahnomen.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.meeker.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.nicollet.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.rice.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.sibley.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mn.statewide.parcels,owner_snapshot,1,files,of 12 read: owner_type
+missing_columns,mn.todd.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.cole.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,mo.iron.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nc.swain.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ne.cass.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ne.hall.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.chaves.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.grant.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.rio_arriba.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nm.san_juan.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nv.carson_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nv.lander.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nv.lincoln.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nv.lyon.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,nv.white_pine.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.holmes.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.pickaway.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,oh.union.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.coos.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.crook.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.josephine.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,or.umatilla.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.cameron.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.forest.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.huntingdon.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,pa.perry.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ri.cranston.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ri.portsmouth.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ri.providence.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ri.warwick.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.barnwell.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.darlington.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.lancaster.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sc.laurens.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sd.beadle.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sd.codington.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sd.lincoln.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,sd.miner.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.navarro.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,tx.tarrant.mineral_interests,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,us.epa.cimc_brownfields,env_site,1,files,"of 1 read: echo_program_ids, echo_programs, fec_case_ids, naics_codes, sic_codes"
+missing_columns,us.epa.npl_sites,env_site,1,files,"of 1 read: echo_program_ids, echo_programs, fec_case_ids, naics_codes, sic_codes"
+missing_columns,ut.juab.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.morgan.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.summit.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,ut.tooele.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.alexandria_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.amherst.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.appomattox.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.augusta.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.botetourt.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.bristol.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.campbell.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.charlottesville.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.dinwiddie.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.fauquier.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.franklin.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.franklin_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.fredericksburg.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.gloucester.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.harrisonburg.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.isle_of_wight.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.james_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.king_george.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.louisa.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.lunenburg.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.lynchburg_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.manassas.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.manassas_park.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.martinsville.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.mathews.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.orange.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.portsmouth_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.pulaski.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.roanoke_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.roanoke_county.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.shenandoah.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.smyth.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.suffolk_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.waynesboro.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.williamsburg_city.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.winchester.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,va.york.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.asotin.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.columbia.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.douglas.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.jefferson.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+missing_columns,wa.statewide.parcels,parcel_assessment,1,files,of 12 read: homestead
+missing_columns,wi.statewide.parcels,owner_snapshot,1,files,of 12 read: owner_type
+missing_columns,wi.statewide.parcels,parcel_assessment,1,files,of 12 read: homestead
+missing_columns,wy.natrona.parcels,parcel,1,files,"of 1 read: building_count, census_block, effective_year_built, land_sqft, living_sqft, residential_units, year_built"
+no_state,us.census.geocoder,,2,files,

@@ -11,8 +11,9 @@ day on file. Alerts:
   fields_changed  fields were added or removed (a renamed column breaks a config silently)
   refresh_drop    a lake refresh in the last day stored more than the threshold fewer rows
                   in a table than the build it replaced (from _refreshed.json, equity.refresh)
-  refresh_refused a refresh came back empty or far smaller, or has failed REFUSED_TRIES times
-                  running, so the lake still holds the build before it (_refresh_failed.json)
+  refresh_refused a refresh came back empty, far smaller, damaged or with a column gone
+                  blank, or has failed REFUSED_TRIES times running, so the lake still holds
+                  the build before it (_refresh_failed.json)
 Small tables are not compared on counts (MIN_ROWS): a drop from 9 rows to 8 is noise.
 """
 
@@ -84,7 +85,10 @@ def refresh_alerts(lake: Path, now: datetime, drop: float = DROP) -> list[dict[s
             rec = json.loads(f.read_text())
         except ValueError:
             continue  # a record cut short: the next try writes it again
-        if rec["reason"] in ("empty", "shrank") or rec["tries"] >= REFUSED_TRIES:
+        if (
+            rec["reason"] in ("empty", "shrank", "blank", "damaged")
+            or rec["tries"] >= REFUSED_TRIES
+        ):
             alerts.append({"source_id": f.parent.name, "alert": "refresh_refused",
                            "detail": f"{rec['reason']}: {rec['detail']} "
                                      f"(try {rec['tries']}, {rec['at'][:10]})"})  # fmt: skip
