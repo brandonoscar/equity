@@ -1,0 +1,25 @@
+source_id: id.bonner.parcels
+state: ID
+# Bonner County, Idaho ArcGIS Online item 'TaxParcels2026' (service TaxParcels2020, layer 0;
+# 45,684 rows and 45,475 parcel numbers on 2026-12-24, last edited 2026-12-15, tax year 2026):
+# parcel number, owner of record, property address in one string, net market value.
+layer_url: https://services3.arcgis.com/nr9kxNhUQUSKQoEO/arcgis/rest/services/TaxParcels2020/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  parcel_id: Parcel_Number
+  owner1: Parcel_Owner       # 'LAST, FIRST M & FIRST'
+  situs_full: Property_Address__Not_mailing_   # '12 SOME ROAD, SANDPOINT, ID 83864'; blank on 10,848
+  total_value: Net_Market_Value
+  tax_year: TaxYear
+value_basis: "Net_Market_Value = the county's 2026 net market value, whole parcel; the layer has no land / improvement split and no mailing address. Tax_Amount (the tax charged) and Deed1-Deed5 (instrument numbers with no date or type) are not mapped."
+use_restrictions: [no_mailing_list]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=934671e15de248d9bf36faa21453215e
+  summary: "Bonner County, Idaho ArcGIS Online item 'TaxParcels2026' (owner BonnerCountyGIS), public, no login, token or fee. License (read 2026-12-24): no claims as to quality, accuracy, completeness or timeliness; illustrative, not a substitute for legal surveys or legal records; verify in the County official records; no use, resale or redistribution clause. Idaho Code 74-120 (lists of persons prepared by any Idaho public agency): no such list may be used as a mailing list or telephone list unless Idaho law expressly permits it; recorded as no_mailing_list, as for id.statewide.parcels. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

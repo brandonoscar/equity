@@ -234,6 +234,7 @@ sources:
   ne.webster.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.york.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   oh.crawford.recorder_index: recorded_judgment_or_lien   # Compiled IDX
+  oh.gallia.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   oh.meigs.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   oh.noble.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   wv.boone.recorder_index: recorded_judgment_or_lien   # Compiled IDX

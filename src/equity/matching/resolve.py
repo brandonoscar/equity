@@ -2281,7 +2281,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.erie.parcels", "pa.franklin.parcels", "pa.lancaster.parcels",
                       "pa.mercer.parcels", "pa.montgomery.parcels", "pa.philadelphia.parcels",
                       "pa.washington.parcels", "pa.york.parcels", "pa.cumberland.parcels",
-                      "pa.luzerne.parcels", "pa.crawford.parcels"],
+                      "pa.luzerne.parcels", "pa.mckean.parcels",
+                      "pa.crawford.parcels"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS, "street_town": True,
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
@@ -2370,6 +2371,7 @@ STATES: dict[str, dict[str, Any]] = {
     "MT": {"debtors": [], "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS},
     "ID": {"debtors": ["id.canyon.sheriff_sales"],
            "owners": ["id.statewide.parcels", "id.bonneville.parcels", "id.twin_falls.parcels",
+                      "id.bonner.parcels", "id.valley.parcels",
                       "id.madison.parcels", "id.clearwater.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["id.bear_lake.property_transfers"]},
     # Pulaski adds the owner mailing addresses the statewide layer lacks.
@@ -2574,9 +2576,9 @@ STATES: dict[str, dict[str, Any]] = {
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
-           "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
+           "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.cama",
                       "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels"],
-           "deeds": ["tn.rutherford.last_sale"]},
+           "deeds": ["tn.rutherford.cama_last_sale"]},
     # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
     # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
     # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
@@ -2760,7 +2762,7 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "GA": ["ga.bibb.last_sale", "ga.chatham.last_sale", "ga.clayton.last_sale"],
     "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale"],
     "IN": ["in.vanderburgh.last_sale"],
-    "KY": ["ky.boone.last_sale"],
+    "KY": ["ky.boone.sales_history"],
     "LA-COUNTIES": ["la.ascension.last_sale", "la.livingston.last_sale",
                     "la.tangipahoa.last_sale"],
     "MD-BALTIMORE": ["md.baltimore_city.last_sale"],
@@ -2783,14 +2785,20 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
     "RI": ["ri.portsmouth.last_sale"],
     "SC": ["sc.beaufort.last_sale", "sc.berkeley.last_sale", "sc.dorchester.last_sale",
            "sc.georgetown.last_sale", "sc.greenville.last_sale", "sc.lexington.last_sale"],
-    "TN": ["tn.davidson.last_sale", "tn.hamilton.last_sale", "tn.washington.last_sale"],
+    "TN": ["tn.davidson.last_sale", "tn.hamilton.sales_history", "tn.washington.last_sale"],
     "VA-COUNTIES": ["va.albemarle.last_sale", "va.chesapeake_city.last_sale",
                     "va.chesterfield.last_sale", "va.fauquier.last_sale",
-                    "va.henrico.last_sale", "va.roanoke_county.last_sale",
+                    "va.henrico.last_sale", "va.roanoke_county.sales_history",
                     "va.spotsylvania.last_sale"],
     "WA": ["wa.thurston.last_sale"],
 }  # fmt: skip
-for _run, _sales in COUNTY_LAST_SALES.items():
+# Parcel layers that carry several past sales each, read the same way.
+COUNTY_SALE_HISTORIES: dict[str, list[str]] = {
+    "VA-COUNTIES": ["va.halifax.sales_history"],  # keyed as va.halifax.parcels
+    "ID": ["id.valley.sales_history"],
+    "CO": ["co.riogrande.last_sale"],
+}
+for _run, _sales in [*COUNTY_LAST_SALES.items(), *COUNTY_SALE_HISTORIES.items()]:
     STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
 
 
