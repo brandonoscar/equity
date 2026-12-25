@@ -1,0 +1,27 @@
+{
+ "rows": [
+  {
+   "address": "7791 TEST ST",
+   "auction_date": "2025-11-20",
+   "previous_owners": "TESTOWNER 6DAEF5",
+   "serial_no": "12",
+   "surplus": "31,356.53",
+   "tax_lien": "33,871.47",
+   "tax_map_no": "143.60-1-6",
+   "town": "City of Binghamton",
+   "winning_bid": "66,000.00"
+  },
+  {
+   "address": "2770 TEST ST",
+   "auction_date": "2025-11-20",
+   "previous_owners": "TESTOWNER 8A9993",
+   "serial_no": "33",
+   "surplus": "21,684.93",
+   "tax_lien": "19,553.89",
+   "tax_map_no": "143.68-3-11",
+   "town": "City of Binghamton",
+   "winning_bid": "45,000.00"
+  }
+ ],
+ "url": "https://broomecountyny.gov/sites/default/files/dept/realprop/pdfs/Nov%2020%202025%20Auction%20Surplus%20Exhibit%20A.pdf"
+}

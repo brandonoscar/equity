@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N009910",
+   "interest_due": "0.00",
+   "legal": "1/3 MI (.33333) 18-26-52: LOTS 3-4; ( 72.49 GA) ( 24.16 MIN A) 19-26-52: LOTS 1 THRU 4; E2NW4; NE4SW4; S2NE4; N2SE4; SE4SE4; (464.86 GA) (154.96 MIN A) 20-26-52: SW4; SW4SE4; (200.00 GA) ( 66.67 MIN A) 28-26-52: 24 A IN NE4SW4; W2SE4SW4; ( 44.00 GA) ( 14.67 MIN A) 29-26-52: W2NE4; NW4; (240.00 GA) ( 80.00 MIN A) 30-26-52: LOTS 2-3-4; SE4;E2W2; NE4NE4; W2NE4; (548.44 GA) (182.81 MIN A) 31-26-52: SE4; (160.00 GA) ( 53.33 MIN A) 32-26-52: SW4; SE4; S2N2; (480.00 GA) (160.00 MIN A) 33-28-52E2: NW4SE4; W2NE4SE4; N2SW4; (120.00 GA) ( 40.00 MIN A) 1/6 MI (.166667) 19-26-52: SW4SE4; SE4SW4; ( 80.00 GA) ( 13.33 MIN A) 20-26-52: SE4NE4; E2SE4; (120.00 GA) ( 20.00 MIN A) 21-26-52: SW4; (160.00 GA) ( 26.67 MIN A) 28-26-52: NE4NW4; ( 40.00 GA) ( 6.67 MIN A) 28-26-52: SW4SW4; NW4SW4 (LESS N 10 A); ( 70.00 GA) ( 11.67 MIN A) 29-26-52: SE4; (160.00 GA) ( 26.67 MIN A) 32-26-52: N2NE4; ( 80.00 GA) ( 13.33 MIN A) 1/3 MI (.33333) 13-26-53: SW4SW4; ( 40.00 GA) ( 13.33 MIN A) 14-26-53: SE4; E2SW4; SW4SW4; (280.00 GA) ( 93.33 MIN A) 22-26-53: E2NE4; ( 80.00 GA) ( 26.67 MIN A) 23-26-53: N2N2; SW4NW4; W2SW4; SE4SW4; (320.00 GA) (106.67 MIN A) 24-26-53: NW4NW4; S2S2; (200.00 GA) ( 66.67 MIN A) 25-26-53: NE4; E2SE4; NW4NW4; S2NW4; (360.00 GA) (120.00 MIN A) 26-26-53: NE4NW4; N2NE4; SE4NE4; (160.00 GA) ( 53.33 MIN A) 33-26-53: NW4NW4; ( 40.00 GA) ( 13.33 MIN A) 35-26-53: SE4NE4; SE4; (200.00 GA) ( 66.67 MIN A) 02-27-53: LOTS 1-2-3; S2NE4; N2SW4; (249.32 GA) ( 83.11 MIN A) 03-27-53: SE4; (160.00 GA) ( 53.33 MIN A) 04-27-53: S2SE4; ( 80.00 GA) ( 26.67 MIN A) 09-27-53: NE4; (160.00 GA) ( 53.33 MIN A) 1/6 MI (.166667) 05-26-53: W2SW4; LOT 4; SW4NW4; (164.30 GA) ( 27.38 MIN A) 06-26-53: LOT 1; SE4NE4; E2SE4; (164.20 GA) ( 27.36 MIN A) 14-26-53: S2NW4; NW4SW4; (120.00 GA) ( 20.00 MIN A) 21-26-53: E2NE4; ( 80.00 GA) ( 13.33 MIN A) 22-26-53: W2NW4; ( 80.00 GA) ( 13.33 MIN A) 23-26-53: S2NE4; SE4NW4; NE4SW4; W2SE4; SE4SE4; (280.00 GA) ( 46.67 MIN A) 26-26-54: SE4; SW4NE4; SE4NW4; E2SW4' (320.00 GA) ( 53.33 MIN A) (6578.10 TOTAL GA) (1872.00 TOTAL MIN A)",
+   "lien_due": "2227.78",
+   "lien_interest_due": "1251.18",
+   "mail_city": "FRITCH",
+   "mail_state": "TX",
+   "mail_street": "TESTOWNER 2A0A0A",
+   "mail_zip": "79036",
+   "misc_due": "7.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2017",
+   "owner": "TESTOWNER 7ADD13",
+   "parcel_number": "M6001402961",
+   "past_due": "3485.96",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2017 2018 2019 2020 2021 2022 2023 2024 2025"
+  },
+  {
+   "account": "N008917",
+   "interest_due": "0.00",
+   "legal": "1/2 MI (.5) 29-24-51: S2; E2NE4; S2NW4;NW4NW4; (520.00 GA) (260.00 MIN A) 30-24-51: ALL; (646.80 GA) (323.40 MIN A) 31-24-51: ALL; (646.19 GA) (323.10 MIN A) 32-24-51: S2; (320.00 GA) (160.00 MIN A) 06-25-51: ALL; (649.09 GA) (324.55 MIN A) 25-24-52: NE4 E OF RR; ( 79.08 GA) ( 39.54 MIN A) 3/8 MI (.375) 32-24-51: N2; (320.00 GA) (120.00 MIN A) 1/4 MI (.25) 33-24-51: NW4; (160.00 GA) ( 40.00 MIN A) 1/8 MI (.125) 33-24-51: S2; (320.00 GA) ( 40.00 MIN A) 04-25-51: W2NW4; ( 80.00 GA) ( 10.00 MIN A) 05-25-51: ALL; (649.56 GA) ( 81.20 MIN A) 08-25-51: N2NE4; ( 80.00 GA) ( 10.00 MIN A) (4470.72 GA) (1731.79 TOTAL MIN A)",
+   "lien_due": "1095.34",
+   "lien_interest_due": "319.19",
+   "mail_city": "GULFPORT",
+   "mail_state": "FL",
+   "mail_street": "TESTOWNER 35BE39",
+   "mail_zip": "33711",
+   "misc_due": "7.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2021",
+   "owner": "TESTOWNER 9D479C",
+   "parcel_number": "M6001401480",
+   "past_due": "1421.53",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2021 2022 2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://bentcountyco-treasurer.tylerhost.net/treasurer"
+}

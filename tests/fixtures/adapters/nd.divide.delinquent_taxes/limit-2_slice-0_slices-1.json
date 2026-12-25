@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "34-0000-75140-000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "POTTSBORO",
+   "mail_state": "TX",
+   "mail_street": "TESTOWNER 6C44CF",
+   "mail_zip": "75076",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER A70F47",
+   "past_due": "92.09",
+   "penalty": "7.60",
+   "real_account": "34-0000-75140-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "84.49",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "36-0000-65590-000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "MORONGO VALLEY",
+   "mail_state": "CA",
+   "mail_street": "TESTOWNER 3A4B3D",
+   "mail_zip": "92256",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER 12FF90",
+   "past_due": "2766.68",
+   "penalty": "228.44",
+   "real_account": "36-0000-65590-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2538.24",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/DivideND"
+}

@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER EBA88B",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3D8D07",
+   "Owner 2": "",
+   "Parcel": "040000737",
+   "Site Address": "3924 TEST ST",
+   "Site City": "BRIDGEPORT",
+   "Site Zip": "69336",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER EBA88B",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3D8D07",
+   "Owner 2": "",
+   "Parcel": "040000789",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER EBA88B",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3D8D07",
+   "Owner 2": "",
+   "Parcel": "040000818",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER EBA88B",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3D8D07",
+   "Owner 2": "",
+   "Parcel": "040000842",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER EBA88B",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 3D8D07",
+   "Owner 2": "",
+   "Parcel": "040000885",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 3D32E3",
+   "Mail Street 2": "TESTOWNER 344F5F",
+   "Owner": "TESTOWNER 07B862",
+   "Owner 2": "",
+   "Parcel": "040003086",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

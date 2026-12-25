@@ -431,19 +431,19 @@ class DayIndexAdapter(Adapter):
                                    detail=counts)  # fmt: skip
         # A document once: by its key (the instrument uid's), which is its number unless the
         # site numbers per type or keys by book and page.
-        day = date.fromisoformat(data["day"])
-        last = date.fromisoformat(data.get("last") or data["day"])  # a part of several days
+        first_day, last_day = self.searched(data)
         done: dict[str, Mapping[str, Any]] = {}
         for n, d in enumerate(self.stored_docs(data)):
             ident = str(d.get("key") or d["number"])
             filed = us_date(str(d["filed"] or ""))
-            if self.config.drops(d) or (self.end_day_included and filed == day + timedelta(days=1)):
+            after = last_day + timedelta(days=1)
+            if self.config.drops(d) or (self.end_day_included and filed == after):
                 continue
             first = done.setdefault(ident, d)
             repeated = first is not d and adds_to(first, d)
             others = list(d.get("conflicts") or ()) if first is d else []
-            outside = filed is not None and not day <= filed <= last
-            wrong_day = first is d and outside and filed is not None and filed <= today
+            wrong_day = (first is d and filed is not None and filed <= today
+                         and not first_day <= filed <= last_day)  # fmt: skip
             if repeated or others or wrong_day:
                 ctx = RecordContext(fetched, county, f"odd-{data['day']}-{n}", "recorder_document",
                                     dict(d))  # fmt: skip
@@ -465,6 +465,11 @@ class DayIndexAdapter(Adapter):
         earlier one's number overrides this to give it a key of its own."""
         docs: list[dict[str, Any]] = data["docs"]
         return docs
+
+    def searched(self, data: Mapping[str, Any]) -> tuple[date, date]:
+        """The first and last recording day the fetched body covers: its `day`, to its `last`
+        where the vendor reads a span at a time."""
+        return date.fromisoformat(data["day"]), date.fromisoformat(data.get("last") or data["day"])
 
     @classmethod
     def record_id(cls, d: Mapping[str, Any]) -> str:

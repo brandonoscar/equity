@@ -1,0 +1,139 @@
+{
+ "rows": [
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 4B0450",
+   "instrument_code": "RV",
+   "instrument_description": "REVOCATION OF BD",
+   "instrument_number": "888302",
+   "page": "",
+   "property_id": "01028000253",
+   "sale_date": "2026-06-23",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER 6A2E60",
+   "transaction_description": ""
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 4B0450",
+   "instrument_code": "RV",
+   "instrument_description": "REVOCATION OF BD",
+   "instrument_number": "888302",
+   "page": "",
+   "property_id": "01028400160",
+   "sale_date": "2026-06-23",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER 6A2E60",
+   "transaction_description": ""
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 4B0450",
+   "instrument_code": "RV",
+   "instrument_description": "REVOCATION OF BD",
+   "instrument_number": "888302",
+   "page": "",
+   "property_id": "01029000254",
+   "sale_date": "2026-06-23",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER 6A2E60",
+   "transaction_description": ""
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 1BAFD9",
+   "instrument_code": "AG",
+   "instrument_description": "AGREEMENT",
+   "instrument_number": "888418",
+   "page": "",
+   "property_id": "01215000209",
+   "sale_date": "2026-06-05",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER F46B71",
+   "transaction_description": "AG SALE"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 920663",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "888259",
+   "page": "",
+   "property_id": "02201000177",
+   "sale_date": "2026-06-12",
+   "sale_price": "215000",
+   "seller_name": "TESTOWNER 55C151",
+   "transaction_description": ""
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER FEC67E",
+   "instrument_code": "QC",
+   "instrument_description": "Quit Claim Deed",
+   "instrument_number": "888266",
+   "page": "",
+   "property_id": "02401000288",
+   "sale_date": "2026-06-01",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER DE8FCC",
+   "transaction_description": "AG SALE"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 134A31",
+   "instrument_code": "BS",
+   "instrument_description": "BARGAIN & SALE DEED",
+   "instrument_number": "888327",
+   "page": "",
+   "property_id": "02402100287",
+   "sale_date": "2026-06-30",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER A79D27 LLC",
+   "transaction_description": "AG SALE"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER FEC67E",
+   "instrument_code": "QC",
+   "instrument_description": "Quit Claim Deed",
+   "instrument_number": "888265",
+   "page": "",
+   "property_id": "02402400284",
+   "sale_date": "2026-06-01",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER DE8FCC",
+   "transaction_description": "AG SALE"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 134A31",
+   "instrument_code": "BS",
+   "instrument_description": "BARGAIN & SALE DEED",
+   "instrument_number": "888327",
+   "page": "",
+   "property_id": "02402400285",
+   "sale_date": "2026-06-30",
+   "sale_price": "0",
+   "seller_name": "TESTOWNER A79D27 LLC",
+   "transaction_description": "AG SALE"
+  },
+  {
+   "book": "",
+   "buyer_name": "TESTOWNER 36055B",
+   "instrument_code": "WD",
+   "instrument_description": "Warranty Deed",
+   "instrument_number": "888201",
+   "page": "",
+   "property_id": "02513100037",
+   "sale_date": "2026-06-01",
+   "sale_price": "155000",
+   "seller_name": "TESTOWNER B10F94",
+   "transaction_description": "AG SALE"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://washingtonco-search.gsacorp.io"
+}

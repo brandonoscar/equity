@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "acres": "0.59000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "3239628",
+   "document_type": "",
+   "parcel_number": "71009013001",
+   "price": "253000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 4A1B80",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.22000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "3239657",
+   "document_type": "",
+   "parcel_number": "74090000001",
+   "price": "350000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER 2EC3EE",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.23000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "3239734",
+   "document_type": "",
+   "parcel_number": "73011016007",
+   "price": "0",
+   "statecode": "53 - Trade - General Merchandi",
+   "street": "",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.23000",
+   "city": "",
+   "date": "2026-11-30",
+   "document_number": "3239735",
+   "document_type": "",
+   "parcel_number": "73011016007",
+   "price": "0",
+   "statecode": "53 - Trade - General Merchandi",
+   "street": "",
+   "unnumbered_parcel": "",
+   "zip": ""
+  }
+ ],
+ "search": {
+  "from": "2026-11-20",
+  "to": "2026-12-01"
+ },
+ "url": "https://pacificwa-taxsifter.publicaccessnow.com"
+}

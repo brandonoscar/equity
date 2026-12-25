@@ -30,14 +30,16 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | CO | `co.saguache.property_sales` | Saguache County | every sale | 2022 on | 3,591 (2,206 priced) | seller, buyer | `CO` |
 | CO | `co.boulder.recorded_documents` | Boulder County | every document tied to an account (deed codes with a plain meaning read as DEED, the rest OTHER) | 1901 on | 756,379 rows (390,050 priced) | none | `CO` |
 | CO | `co.san_miguel.sales_documents` | San Miguel County | every deed | 1920 on | 38,052 documents, 22,831 priced | seller, buyer | `CO` |
+| CO | `co.washington.property_sales` | Washington County | every document in the assessor's history | 2016-12-11 on | 6,922 | seller, buyer | `CO` |
 | CO | `co.weld.property_sales` | Weld County | every sale | 2010 on | 244,141 | seller, buyer | `CO` |
 | CT | `ct.cama.sales` | statewide (169 towns) | latest sale | all years | 1,359,259 parcels | seller, buyer | `CT` |
 | DC | `dc.otr.property_sales` | District | every sale (CAMA history) | all years | 423,969 | none | `DC` |
 | FL | `fl.dor.sdf` | statewide (67 counties) | every sale in the roll year | current roll | not counted | none | `FL` |
+| FL | `fl.franklin.property_sales` | Franklin County | every sale | 2016-12-11 on | 18,669 | seller, buyer | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
 | FL | `fl.orange.property_sales` | Orange County (Orlando) | every sale, one row per parcel | 2022 on | 218,688 (136,709 above $100) | seller, buyer | `FL` |
 | ID | `id.bear_lake.property_transfers` | Bear Lake County | every transfer | most from 2000 on | 32,652 (718 priced) | seller, buyer | `ID` |
-| IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK` |
+| IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK`, `IL-COUNTIES` |
 | IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
 | IA | `ia.johnson.iowa_city_sales` | Iowa City | every listed sale | most from 1995 on | 37,283 (34,689 sales, one row per parcel) | sellers, buyers | `IA` |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
@@ -56,6 +58,9 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
 | NV | `nv.clark.property_sales` | Clark County | every sale | 1950 on | 1,971,674 | seller, buyer | `NV-COUNTIES` |
+| NV | `nv.douglas.property_sales` | Douglas County | every document in the assessor's history | 2016-12-11 on | 44,509 | seller, buyer | `NV-COUNTIES` |
+| NV | `nv.humboldt.property_sales` | Humboldt County | every document in the assessor's history | 2016-12-11 on | 25,185 | seller, buyer | `NV-COUNTIES` |
+| NV | `nv.lander.property_sales` | Lander County | every document in the assessor's history | 2016-12-11 on | 8,828 | seller, buyer | `NV-COUNTIES` |
 | NY | `ny.nyc.acris.real` | New York City | every recorded document | per adapter | not counted | grantor, grantee | `NY` |
 | OH | `oh.cuyahoga.last_transfer` | Cuyahoga County | latest transfer | all years | 560,993 | seller, buyer | `OH-COUNTIES` |
 | OH | `oh.cuyahoga.parcel_sales` | Cuyahoga County | every sale | 2021 on | 138,445 | none | `OH-COUNTIES` |
@@ -98,6 +103,13 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WI | `wi.revenue.retr` | statewide (72 counties) | every transfer return | 2021 on (the tool keeps five to six years) | about 15,000 a month | seller, buyer | not read yet |
 | WA | `wa.clark.taxlot_sales` | Clark County | latest sale (REET affidavit) | 1957 on | 178,779 | none | not read (keyed to `wa.statewide.parcels`, which no run reads) |
 | WA | `wa.grant.parcel_sales` | Grant County | every qualifying sale | 2014 and older to 2025 | about 78,000 | seller | `WA` |
+| WA | `wa.douglas.property_sales` | Douglas County | every sale in TaxSifter's Sales Search | 2016-12 on | 17,705 (10,284 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.ferry.property_sales` | Ferry County | every sale in TaxSifter's Sales Search | 2016-12 on | 5,417 (2,440 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.garfield.property_sales` | Garfield County | every sale in TaxSifter's Sales Search | 2025-10 on | 64 (41 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.grays_harbor.property_sales` | Grays Harbor County | every sale in TaxSifter's Sales Search | 2016-12 on | 43,532 (28,246 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.lincoln.property_sales` | Lincoln County | every sale in TaxSifter's Sales Search | 2016-12 on | 8,463 (4,516 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.pacific.property_sales` | Pacific County | every sale in TaxSifter's Sales Search | 2016-12 on | 18,303 (9,546 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WA | `wa.skamania.property_sales` | Skamania County | every sale in TaxSifter's Sales Search | 2016-12 on | 5,948 (2,736 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -436,6 +448,11 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | Source | Run | Key check |
 |---|---|---|
 | `nv.clark.property_sales` | `NV-COUNTIES` | PARCEL is the 11-digit APN padded with spaces; `nv.clark.parcels` PARCEL the same digits (whitespace is removed from both) |
+| `nv.douglas.property_sales` | `NV-COUNTIES` | Property ID = `nv.douglas.assessor_roll` Property ID (19,158 of 19,759 parcels) |
+| `co.washington.property_sales` | `CO` | Property ID = `co.statewide.parcels` parcel_id (73 of 80 sampled) |
+| `fl.franklin.property_sales` | `FL` | Property ID without dashes = `fl.statewide.parcels` PARCEL_ID (79 of 80 sampled) |
+| `nv.humboldt.property_sales` | `NV-COUNTIES` | Property ID without dashes = `nv.humboldt.parcels` Name (90 of 90 sampled) |
+| `nv.lander.property_sales` | `NV-COUNTIES` | Property ID = `nv.lander.parcels` dsp_strap (84 of 90 sampled) |
 | `co.weld.property_sales` | `CO` | PARCELNO = `co.statewide.parcels` parcel_id (12-digit Weld parcel number) |
 | `mn.minneapolis.property_sales` and its 2002-2016, 2014-2015 and 2017 layers | `MN` | PIN cut or padded to the 13-digit Hennepin PIN = `mn.metro.parcels` COUNTY_PIN |
 | `oh.cuyahoga.parcel_sales` | `OH-COUNTIES` | PARCEL_ID ('00101007') = `oh.cuyahoga.parcels` parcel_id |
@@ -454,15 +471,17 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `dc.otr.property_sales` | `DC` | SSL = `dc.statewide.parcels` SSL |
 | `pa.hampton_twp.property_sales` (Hampton Township, 25,287 deeds 1931 to 2026 with seller and buyer) | `PA-ALLEGHENY` | PARCELID '618-H-228' written as `pa.allegheny.parcels` PIN '0618H00228000000' (195 of 200 sampled parcels are in that layer) |
 | `pa.allegheny.property_sales` | `PA-ALLEGHENY` | PARID = `pa.allegheny.parcels` PIN (16 characters, '0102P00193000000') |
+| `il.ptax.transfers` | `IL-COUNTIES` (added; `IL-COOK` already read it) | primary PIN, no dashes = `il.coles.parcels`, `il.ogle.parcels` Parcel (8,731 of 9,778 Coles deeds, 10,273 of 11,043 Ogle deeds, 2017 on) |
 | `wa.grant.parcel_sales` | `WA` | PARCELNUMBER = `wa.grant.parcels` PARCEL (9 digits) |
 | `fl.dor.sdf` | `FL` | `<FIPS5>-<PARCEL_ID>`, the key of `fl.dor.nal` (the same DOR roll) |
 | `md.sdat.transfers_1`, `_2`, `_3` | `MD-COUNTIES` (added; `MD-BALTIMORE` already read them) | SDAT's acctid ('2201003739', '2305028280') = the Washington (CountyCode + TaxAccNo), Wicomico, Charles and St. Mary's layers' keys; Montgomery's DISTRICT + ACCT lacks SDAT's county code '16', so Montgomery gets `md.montgomery.last_sale` instead |
 
 Not wired: `va.fairfax.real_estate_sales` (no run has a Fairfax owner layer),
 `va.bedford.transfers_1`-`_3` and `va.roanoke_city.property_transfers` (no Bedford or Roanoke City
-owner layer; keyed as `va.bedford.parcels` MapLink and `va.roanoke_city.parcels` TAXID will be)
-and `wa.clark.taxlot_sales` (keyed to
-`wa.statewide.parcels`, which no run reads as owners). These configs did not change, so no
+owner layer; keyed as `va.bedford.parcels` MapLink and `va.roanoke_city.parcels` TAXID will be),
+`wa.benton.sales_history` (no Benton owner layer) and `wa.clark.taxlot_sales` (keyed to
+`wa.statewide.parcels`, which no run reads as owners). The seven `wa.<county>.property_sales`
+(TaxSifter) wait for a parcel layer of their counties. These configs did not change, so no
 live fetch was made for them.
 
 ## Batch 2: county layers checked and not mapped

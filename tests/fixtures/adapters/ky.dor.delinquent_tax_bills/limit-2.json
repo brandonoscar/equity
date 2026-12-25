@@ -1,0 +1,31 @@
+{
+ "rows": [
+  {
+   "account": "",
+   "address": "6357 TEST ST",
+   "banner": "Adair County 2025 Delinquent Tax Bills",
+   "bill": "53",
+   "county": "Adair",
+   "owner": "TESTOWNER 3AC2F1",
+   "owner_mark": "",
+   "parcel": "005-00-00-013.03",
+   "place": "",
+   "subdivision": "",
+   "tax_year": "2025"
+  },
+  {
+   "account": "",
+   "address": "6065 TEST ST",
+   "banner": "Adair County 2025 Delinquent Tax Bills",
+   "bill": "68",
+   "county": "Adair",
+   "owner": "TESTOWNER E5A091 LLC",
+   "owner_mark": "",
+   "parcel": "000-04-02-004.00",
+   "place": "",
+   "subdivision": "",
+   "tax_year": "2025"
+  }
+ ],
+ "url": "https://revenue.ky.gov/Property/Documents/2025%20DELINQUENT%20TAX%20BILL%20LISTS.xlsx"
+}

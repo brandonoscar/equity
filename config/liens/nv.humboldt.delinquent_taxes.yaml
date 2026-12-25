@@ -1,0 +1,38 @@
+source_id: nv.humboldt.delinquent_taxes
+state: NV
+county_fips: "32013"   # Humboldt County
+# Humboldt County tax accounts with a delinquent balance of $1 or more, from the county's GSA records
+# search (Advanced Search for Tax Records, exported as CSV): 521 on 2026-12-22, about $418,000
+# delinquent. Each row: account, owner, site address, delinquent balance and the first tax year
+# it has been delinquent since (a year is the roll year that ends in it: 2026 is 2025/2026; the
+# county leaves it blank on some rows). An account with several bills on its latest roll year has several
+# rows with the same balance: one lien. A current list with no date per row: dated the day read.
+# Unpaid Nevada property tax is a perpetual lien on the property (NRS 361.450).
+# Real Estate accounts carry the parcel number (= nv.humboldt.parcels parcel_id); Personal Property
+# accounts (manufactured homes, business equipment) name no parcel and link to none.
+# Debt kind: tax_delinquency.
+api: gsa_export
+url: https://humboldt-search.gsacorp.io
+export: t
+search: {"query[acct][delq_min]": 1}   # whole dollars: 0.01 is read as 0, every account
+select: [account_type, account_id, owner, site_address, delinquent_balance, delinquent_since,
+         bill_year]
+listed_on: listed_on
+date_field: listed_on
+uid: account_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Humboldt County delinquent property tax
+amount: delinquent_balance
+# printed as "street, TOWN", often with no house number: kept as text, no address row
+property_address: {line1: site_address, state_const: NV, address_row: false}
+parties:
+  - role: debtor
+    name: owner
+  - {role: creditor, const: Humboldt County Treasurer, person_names: false}
+parcel: {kind: pin, field: account_id, county_fips: "32013", strip: "-", match: "[0-9]{8}"}
+terms:
+  url: https://humboldt-search.gsacorp.io/
+  summary: "Humboldt County NV property records search, hosted by GSA Corp.; free, no login or CAPTCHA. robots.txt answers 404 (no rules). No terms of use or data licence on the search pages; the county's privacy page only gives a contact."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

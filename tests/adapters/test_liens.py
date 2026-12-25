@@ -8,6 +8,7 @@ import urllib.parse
 import zipfile
 from collections.abc import Mapping
 from datetime import UTC, datetime
+from decimal import InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -443,6 +444,159 @@ def test_xlsx_reads_sheets_in_tab_order_and_dates_as_iso() -> None:
     assert excel_date("2024-07-05") == "2024-07-05"
 
 
+@pytest.mark.parametrize(
+    ("text", "want"),
+    [
+        ("Testowner John F Testowner Mary E", ("Testowner John F", "Testowner Mary E")),
+        ("Testowner John F  Jr Testowner Mary", ("Testowner John F Jr", "Testowner Mary")),
+        ("Testowner John F", ("Testowner John F", None)),
+        ("Testowner Amy M Otherowner Kim A", ("Testowner Amy M Otherowner Kim A", None)),
+        ("Testowner John Testowner", ("Testowner John Testowner", None)),
+        ("Testowner John Testowner Jr", ("Testowner John Testowner Jr", None)),
+        ("Testowner John Testowner Family Trust", ("Testowner John Testowner Family Trust", None)),
+        ("Testowner John C/O Testowner Mary", ("Testowner John C/O Testowner Mary", None)),
+    ],
+)
+def test_split_couple(text: str, want: tuple[str, str | None]) -> None:
+    from equity.adapters.liens import split_couple
+
+    assert split_couple(text) == want
+
+
+def test_pdf_blocks_columns_down_joins_a_block_over_a_page_break(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from equity.adapters import liens
+    from equity.adapters.pdf_table import Text
+
+    texts = [Text(0, 90, "sale on the 15th", 0), Text(100, 90, "of April, 2026", 0),
+             Text(0, 20, "Taxed To:", 0), Text(100, 20, "Taxed To:", 0),
+             Text(0, 90, "TESTOWNER A", 1), Text(0, 80, "ID 1", 1),
+             Text(100, 90, "TESTOWNER B", 1), Text(100, 80, "ID 2", 1),
+             Text(0, 70, "Taxed To:", 1), Text(100, 70, "Taxed To:", 1),
+             Text(0, 60, "TESTOWNER C ID 3", 1), Text(100, 60, "TESTOWNER D ID 4", 1)]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: texts)
+    spec = {"columns": "Taxed To", "columns_down": True, "start": "^Taxed To", "run_sep": " ",
+            "fields": {"who": "To: (.+?) ID", "id": "ID ([0-9])"},
+            "doc_fields": {"sale_on": "on the (.+ [0-9]{4})"}}  # fmt: skip
+    rows = liens.pdf_block_rows(b"", spec)[1:]
+    assert [r[:2] for r in rows] == [["TESTOWNER A", "1"], ["TESTOWNER C", "3"],
+                                     ["TESTOWNER B", "2"], ["TESTOWNER D", "4"]]  # fmt: skip
+    assert liens.text_date(rows[0][2]) == "2026-04-15"
+
+
+def test_unwrap_lines_tells_a_wrapped_name_from_a_second_owner() -> None:
+    from equity.adapters.liens import unwrap_lines
+
+    assert unwrap_lines("TESTOWNER A // TESTOWNER B", " // ", 28) == "TESTOWNER A // TESTOWNER B"
+    assert unwrap_lines("TESTOWNER ANN LIVING // TRUSTEES // TESTOWNER B", " // ", 28) == (
+        "TESTOWNER ANN LIVING TRUSTEES // TESTOWNER B"
+    )
+    assert unwrap_lines("TESTOWNER", " // ", 28) == "TESTOWNER"
+
+
+def test_pdf_blocks_line_tolerance_keeps_a_raised_stamp_on_its_line(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from equity.adapters import liens
+    from equity.adapters.pdf_table import Text
+
+    texts = [Text(0, 90, "1 TESTOWNER A", 0),
+             Text(200, 65, "Redeemed", 0), Text(0, 60, "2 TESTOWNER B", 0)]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: texts)
+    spec = {"start": "^[0-9]", "run_sep": " ", "require": ["id"],
+            "fields": {"id": "^([0-9])", "mark": "(Redeemed)"}}  # fmt: skip
+    assert liens.pdf_block_rows(b"", spec)[1:] == [["1", "Redeemed"], ["2", ""]]  # the wrong one
+    rows = liens.pdf_block_rows(b"", {**spec, "line_tolerance": 6.5})[1:]
+    assert rows == [["1", ""], ["2", "Redeemed"]]
+
+
+def test_slash_separates_names_but_not_a_date() -> None:
+    import re
+
+    from equity.adapters.liens import SLASH
+
+    assert re.split(SLASH, "TESTOWNER A TR DTD 8/2/21/TESTOWNER B") == [
+        "TESTOWNER A TR DTD 8/2/21",
+        "TESTOWNER B",
+    ]
+
+
+def test_pdf_pages_follow_the_page_tree() -> None:
+    from equity.adapters.pdf_table import _page_order
+
+    page = b"<< /Type /Page /Parent 1 0 R >>"
+    objs = {1: b"<< /Type /Pages /Kids [ 9 0 R 5 0 R ] /Count 3 >>",
+            5: b"<< /Type /Pages /Parent 1 0 R /Kids [ 3 0 R 4 0 R ] /Count 2 >>",
+            2: b"<< /Type /Catalog /Pages 1 0 R >>", 3: page, 4: page, 9: page}  # fmt: skip
+    assert _page_order(objs) == [9, 3, 4]  # a linearized file: page 1 has the highest number
+    del objs[2]  # no catalog: object order
+    assert _page_order(objs) == [3, 4, 9]
+
+
+def test_pdf_blocks_end_reads_a_name_that_starts_above(monkeypatch: pytest.MonkeyPatch) -> None:
+    from equity.adapters import liens
+    from equity.adapters.pdf_table import Text
+
+    lines = [(50, "NOTICE 001-1 text above the heading"), (50, "Assessee Name"),
+             (50, "TESTOWNER, A. &"), (50, "TESTOWNER, B. 001-1 5.00"),
+             (50, "TESTOWNER C 001-2 6.00"), (50, "signed")]  # fmt: skip
+    texts = [Text(x, 100.0 - 10 * i, t, 0) for i, (x, t) in enumerate(lines)]
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: texts)
+    spec = {"end": "00[0-9]-[0-9] [0-9]", "carry": {"head": "(Assessee Name)"},
+            "fields": {"who": "^(.+?) 00", "due": r"([0-9]\.[0-9]{2})$"}}  # fmt: skip
+    assert liens.pdf_block_rows(b"", spec) == [
+        ["who", "due", "head"],
+        ["TESTOWNER, A. & TESTOWNER, B.", "5.00", "Assessee Name"],
+        ["TESTOWNER C", "6.00", "Assessee Name"],
+    ]
+    with pytest.raises(ValueError, match="either start or end"):
+        liens.pdf_block_rows(b"", {**spec, "end": None})
+
+
+def test_xlsx_tabs_reads_one_tab_per_county() -> None:
+    from equity.adapters.liens import xlsx_tabs
+
+    head = ["BILL #", "PROPERTY OWNER NAME", "PROPERTY ADDRESS", "MAP #"]
+    book = _xlsx([], sheets=[
+        ("Adair ", [["Adair County 2025 Bills"], head, ["7", "TESTOWNER A", "0", "1-2"]]),
+        ("Hopkins", [["Hopkins County 2025  Bills"], head,
+                     ["8", "MAIN ST", "TESTOWNER B (NA)", "M-1"]]),
+        ("Hardin", [["Hardin County 2025 Bills"], [*head[:2], "Property Adress and Map"],
+                    ["9", "TESTOWNER C", "MAP ID:3-4. Subd:X   5 ELM"],
+                    ["10", "TESTOWNER D", "Subd:X   6 ELM"]]),
+        ("Boone", [["Boone County 2025 Bills"], head, ["11", "TESTOWNER E", "", ""]]),
+        ("Bad", [["Bad 2025 Bills"], ["BILL #", "NAME"], ["1", "TESTOWNER F"]]),
+        ("Undated", [["Undated County"], head, ["1", "TESTOWNER G", "", ""]]),
+    ])  # fmt: skip
+    spec = {
+        "field": "county", "header_row": 1, "banner": r"(?P<year>20\d\d) +Bills",
+        "only": ["Adair", "Hopkins", "Hardin"],
+        "titles": {"bill": "^bill", "owner": "owner", "place": "adress and map",
+                   "address": "address$", "parcel": "^map ?#$"},
+        "require": ["bill", "owner"], "swap": {"Hopkins": ["owner", "address"]},
+        "split": {"Hopkins": {"field": "owner", "pattern": r"(?P<owner>.*?)(?: \(NA\))?"},
+                  "Hardin": {"field": "place", "pattern":
+                             r"(?:MAP ID:(?P<parcel>\S+?)\. )?Subd:\w+ {2,}(?P<address>.*)"}},
+        "blanks": {"address": "0"},
+    }  # fmt: skip
+    rows = [dict(zip(t[0], r, strict=True)) for t in [xlsx_tabs(book, spec)] for r in t[1:]]
+    got = [(r["county"], r["bill"], r["owner"], r["address"], r["parcel"]) for r in rows]
+    assert got == [
+        ("Adair", "7", "TESTOWNER A", "", "1-2"),
+        ("Hopkins", "8", "TESTOWNER B", "MAIN ST", "M-1"),
+        ("Hardin", "9", "TESTOWNER C", "5 ELM", "3-4"),
+        ("Hardin", "10", "TESTOWNER D", "6 ELM", ""),
+    ]
+    assert [r["year"] for r in rows] == ["2025"] * 4
+    with pytest.raises(LienConfigError, match="no tab 'Clay'"):
+        xlsx_tabs(book, {**spec, "only": ["Clay"]})
+    with pytest.raises(LienConfigError, match="no column for owner"):
+        xlsx_tabs(book, {**spec, "only": ["Bad"]})
+    with pytest.raises(LienConfigError, match="title does not match"):
+        xlsx_tabs(book, {**spec, "only": ["Undated"]})
+
+
 def test_xlsx_cell_text() -> None:
     import datetime as dt
 
@@ -521,6 +675,20 @@ def test_xlsx_source_reads_one_workbook(tmp_path: Path) -> None:
     assert str(bee["principal_amount"]) == "7.00" and "satisfied" not in bee["doc_type_raw"]
     addr = next(r for t, r in out if t == "address")
     assert (addr["state"], addr["zip5"]) == ("NJ", "07102")
+
+
+def test_header_names_name_a_column_the_sheet_leaves_blank(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, api="xlsx", url="https://x.test/list.xlsx", portal=None, dataset=None,
+               parcel=None, county_fips="28", released_on=None, header_row=1,
+               header_names=["name", "house_no", "street", "due"], date_field="listed",
+               as_of={"field": "listed", "after": "as of"}, uid=["name", "street"], amount="due",
+               parties=[{"role": "debtor", "name": "name"}])  # fmt: skip
+    a = lien_adapter_for(load_lien_config(cfg))(_client({"list.xlsx": _xlsx([
+        ["as of 12/31/2023", "", "", ""], ["Name", "Address", "", "DUE"],
+        ["Bee Inc", "12", "Oak Rd", "40"]])}))  # fmt: skip
+    (row,) = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert row == {"name": "Bee Inc", "house_no": "12", "street": "Oak Rd", "due": "40",
+                   "listed": "2023-12-31"}  # fmt: skip
 
 
 def test_arcgis_source_windows_by_date(tmp_path: Path) -> None:
@@ -932,6 +1100,7 @@ def test_text_dates() -> None:
     from equity.adapters.liens import split_address, text_date, us_date
 
     assert text_date("List is current as of Wednesday, October 7, 2026", "as of") == "2026-10-07"
+    assert text_date("22 December 2026 Page 1 of 10") == "2026-12-22"
     assert text_date("as of 05/05/2026 (was June 1, 2020)", "AS OF") == "2026-05-05"
     assert text_date("June 1, 2020 then 05/05/2026") == "2020-06-01"
     assert text_date("May 14,2021") == "2021-05-14" == text_date("May 14 2021")
@@ -966,6 +1135,61 @@ def test_link_from_finds_the_current_file(tmp_path: Path) -> None:
         cls(_client({"d.test/list/": b"<a href='a.pdf'>"})).file_url()
     with pytest.raises(LienConfigError, match="HTTP 404"):
         cls(_client({})).file_url()
+
+
+def test_month_period_reads_a_month_as_its_first_day() -> None:
+    from equity.adapters import liens
+
+    for text in ("December 2026", "Dec 2026", "Dec-26", " Dec. 2026 "):
+        assert str(liens.month_period(text)) == "2026-12-01"
+    for text in ("Dec-1926", "Dec 5, 2026", "26-Dec", ""):
+        assert liens.month_period(text) is None
+
+
+def test_one_per_adds_an_accounts_lines_and_keeps_its_latest() -> None:
+    from equity.adapters import liens
+
+    rows: list[dict[str, Any]] = [
+        {"id": "R1", "yr": "2009", "tax": "4.01", "paid": "0", "suit": "", "legal": "OLD"},
+        {
+            "id": "R1",
+            "yr": "2025",
+            "tax": "1,010.37",
+            "paid": "10.00",
+            "suit": "T1",
+            "legal": "NEW",
+        },
+        {"id": "P2", "yr": "2025", "tax": "7.90", "paid": "$0.40", "suit": "", "legal": "SHOP"},
+    ]
+    spec = {"by": ["id"], "latest": "yr", "sum": {"due": ["tax", "-paid"]},
+            "span": {"years": "yr"}, "join": {"suits": "suit"}}  # fmt: skip
+    one, two = liens.one_per(rows, spec)
+    assert (one["due"], one["years"], one["suits"], one["legal"]) == (
+        "1004.38", "2009-2025", "T1", "NEW")  # fmt: skip
+    assert (two["due"], two["years"], two["suits"]) == ("7.50", "2025", "")
+    with pytest.raises(InvalidOperation):
+        liens.one_per([{"id": "R1", "yr": "2025", "tax": "n/a"}], spec)
+
+
+def test_url_date_reads_the_date_in_a_files_address() -> None:
+    from equity.adapters import liens
+
+    pattern = "as-of-([0-9]{1,2})-([0-9]{1,2})-([0-9]{4})"
+    assert liens.url_date("https://x.test/roll-as-of-12-16-2026.xlsm", pattern) == "2026-12-16"
+    assert liens.url_date("https://x.test/roll.xlsm", pattern) is None
+
+
+def test_link_from_text_picks_a_link_by_its_words(tmp_path: Path) -> None:
+    link = {"page": "https://d.test/tax/", "pattern": "/View/[0-9]+", "text": "^Sale List for 20"}
+    cfg = _cfg(tmp_path, api="csv", url="https://d.test/old.csv", portal=None, dataset=None,
+               parcel=None, county_fips="10", released_on=None, date_field="d", uid="n",
+               link_from=link, parties=[{"role": "debtor", "name": "n"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    page = (b'<a href="/View/1">Bidder rules</a> <a href="/View/2" target="_blank">'
+            b"<b>Sale List</b>\n for&nbsp;2025 Taxes</a>")  # fmt: skip
+    assert cls(_client({"d.test/tax/": page})).file_url() == "https://d.test/View/2"
+    with pytest.raises(LienConfigError, match="no link"):
+        cls(_client({"d.test/tax/": b'<a href="/View/1">Bidder rules</a>'})).file_url()
 
 
 def test_link_from_all_makes_one_partition_per_file(tmp_path: Path) -> None:
@@ -1548,8 +1772,39 @@ def test_socrata_enrich_joins_every_match(tmp_path: Path, monkeypatch: pytest.Mo
             Fetched(cls.source_id, "x", AT, 200, json.dumps({"rows": rows}).encode(), "")
         ) if r.table == "party"}  # fmt: skip
         assert names == {"ANN LEE", "BO RAY"}
-    assert ("https://e.test", "buy-0001") in liens._SOCRATA_TABLES
+    assert ("https://e.test", "buy-0001", "") in liens._SOCRATA_TABLES
     liens._SOCRATA_TABLES.clear()
+
+
+def test_a_file_list_reads_its_parcel_key_from_a_filtered_state_dataset(tmp_path: Path) -> None:
+    from urllib.parse import parse_qs, urlparse
+
+    from equity.adapters.http import PoliteClient
+
+    asked: list[str] = []
+
+    def transport(url: str, headers: Any, timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("robots.txt"):
+            return 404, b"", ""
+        if "list.csv" in url:
+            return 200, b"account,sold,left\n00029350,2021-06-14,10.00\n00099999,2021-06-14,5\n", ""
+        asked.append(parse_qs(urlparse(url).query)["$where"][0])
+        return 200, json.dumps([{"acct": "00029350", "full": "160200029350"}]).encode(), ""
+
+    cfg = _cfg(tmp_path, api="csv", url="https://f.test/list.csv", portal=None, dataset=None,
+               released_on=None, date_field="sold", uid=["account"], amount="left",
+               enrich={"socrata": "https://e.test", "dataset": "roll-0001", "key": "acct",
+                       "field": "account", "columns": ["full"], "where": "county = '16'"},
+               parcel={"kind": "pin", "field": "full", "county_fips": "24031",
+                       "rewrite": {"pattern": "^16([0-9]{10})$", "replace": r"\1"}},
+               parties=[{"role": "other", "const": "County"}])  # fmt: skip
+    client = PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None)
+    a = lien_adapter_for(load_lien_config(cfg))(client)
+    got = a.fetch(FetchRequest({}))
+    assert [r["full"] for r in json.loads(got.content)["rows"]] == ["160200029350", None]
+    assert asked == ["acct IN ('00029350', '00099999') AND (county = '16')"]
+    lots = [r.row["parcel_uid"] for r in a.normalize(got) if r.table == "instrument_parcel"]
+    assert lots == ["24031-0200029350"]
 
 
 def test_amount_in_text_and_use_restrictions(tmp_path: Path) -> None:
@@ -1634,6 +1889,24 @@ def test_cut_at_names_and_split_lots_without_leading_zeros(tmp_path: Path) -> No
         "39151-224227", "39151-224228"]  # an all-zeros placeholder names no lot  # fmt: skip
 
 
+def test_a_statewide_list_writes_each_county_s_parcel_ids_its_own_way(tmp_path: Path) -> None:
+    dotted = {"zfill": 9, "rewrite": {"pattern": r"(\d{7})(\d{2})", "replace": r"\1.\2"}}
+    cfg = _cfg(tmp_path, state="NE", released_on=None, uid="case", date_field="filed",
+               amount="due", county_name_field="county",
+               parties=[{"role": "debtor", "name": "defendant"}],
+               parcel={"kind": "pin", "field": "lot", "strip": "-",
+                       "by_county": {"31181": {"zfill": 9}, "31037": dotted}})  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    rows = [{"case": str(i), "filed": "2026-02-01", "due": "9.00", "defendant": "TESTOWNER A",
+             "county": county, "lot": lot}
+            for i, (county, lot) in enumerate([("WEBSTER", "1002600"), ("COLFAX", "98000300"),
+                                               ("DOUGLAS", "01-23")])]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    out = cls().normalize(Fetched(cls.source_id, "x", AT, 200, body, ""))
+    assert sorted(str(r.row["parcel_uid"]) for r in out if r.table == "instrument_parcel") == [
+        "31037-0980003.00", "31055-0123", "31181-001002600"]  # fmt: skip
+
+
 def test_html_rowspan_repeats_down_and_text_dates_read_months(tmp_path: Path) -> None:
     from equity.adapters.liens import html_tables, text_date
 
@@ -1659,6 +1932,33 @@ def test_html_rowspan_repeats_down_and_text_dates_read_months(tmp_path: Path) ->
     inst = {r["instrument_number"]: str(r["recorded_on"]) for t, r in out if t == "instrument"}
     assert inst == {"W1": "2021-09-30", "W2": "2020-09-03", "W3": "2016-03-02"}
     assert {r["raw_name"] for t, r in out if t == "party"} >= {"ANN LEE", "BOB LEE", "ACME INC"}
+
+
+def test_html_row_left_open_ends_at_the_next_row() -> None:
+    from equity.adapters.liens import html_tables
+
+    page = (b"<table><thead><tr><th>Name</th><th>Amount</th><tbody>"
+            b"<tr><td>ACME INC</td><td>$2.00</td></tr><tr></tr>"
+            b"<tr><td>BETA LLC</td><td>$1.00</td></tr></table>")  # fmt: skip
+    (table,), _ = html_tables(page)
+    assert table == [["Name", "Amount"], ["ACME INC", "$2.00"], [], ["BETA LLC", "$1.00"]]
+    # a table inside an open row's cell: the outer row's cells never join the inner table
+    nested = b"<table><tr><td>OUTER</td><td><table><tr><td>INNER</td></tr></table></td></tr>"
+    assert html_tables(nested)[0] == [[], [["INNER"]]]
+
+
+def test_html_lines_reads_fixed_width_text_and_refuses_a_line_it_cannot_read() -> None:
+    from equity.adapters.liens import html_lines
+
+    line = r"^(?:[0-9]{3}-[0-9]{2}-[0-9]{4} )?(.*?) {2,}(.*?) *\$([0-9,.]+)"
+    page = (b"<p>Notice $1.00</p><pre><code>ACME &amp; SONS   P1-2, 3  $1,250.63\n\n"
+            b"000-00-0000 TRUST  4-A-12  $2.00\n</code></pre>"
+            b"<pre>BETA LLC  9  $3</pre>")  # fmt: skip
+    assert html_lines(page, ["owner", "map", "due"], line) == [
+        ["owner", "map", "due"], ["ACME & SONS", "P1-2, 3", "1,250.63"],
+        ["TRUST", "4-A-12", "2.00"], ["BETA LLC", "9", "3"]]  # fmt: skip
+    with pytest.raises(ValueError, match="line 1 does not match"):
+        html_lines(b"<pre>ACME INC owes nothing</pre>", ["owner", "map", "due"], line)
 
 
 def _trailed(pdf: bytes) -> bytes:

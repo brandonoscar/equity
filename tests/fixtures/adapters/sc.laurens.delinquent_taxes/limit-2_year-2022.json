@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "773.74",
+   "bill": "2022-002445223",
+   "cost": "30.00",
+   "description": "TESTOWNER C49BA3",
+   "issue_date": "2022-10-10",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "732-00-00-017.001",
+   "market_value": "27800",
+   "notice": "002445223",
+   "owner": "TESTOWNER EE9F54",
+   "penalty": "97.01",
+   "property_address": "3165 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "144.92",
+   "bill": "2022-007380223",
+   "cost": "30.00",
+   "description": "TESTOWNER 5961EB",
+   "issue_date": "2022-10-10",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "307-01-01-022.001",
+   "market_value": "5700",
+   "notice": "007380223",
+   "owner": "TESTOWNER 0FB1D3",
+   "penalty": "14.99",
+   "property_address": "5382 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://laurenstreasurer.qpaybill.com"
+}

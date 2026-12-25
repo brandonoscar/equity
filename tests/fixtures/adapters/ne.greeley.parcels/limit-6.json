@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER F0AB08",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER EA61AB",
+   "Owner 2": "",
+   "Parcel": "390005700",
+   "Site Address": "",
+   "Site City": "SPALDING",
+   "Site Zip": "68665",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER F0AB08",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER EA61AB",
+   "Owner 2": "",
+   "Parcel": "390005900",
+   "Site Address": "",
+   "Site City": "SPALDING",
+   "Site Zip": "68665",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 4E227C",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 1E840A",
+   "Owner 2": "",
+   "Parcel": "390065100",
+   "Site Address": "",
+   "Site City": "GREELEY",
+   "Site Zip": "68842",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER E403F0",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 41BF38",
+   "Owner 2": "",
+   "Parcel": "390065300",
+   "Site Address": "",
+   "Site City": "GREELEY",
+   "Site Zip": "68842",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER E403F0",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 41BF38",
+   "Owner 2": "",
+   "Parcel": "390065400",
+   "Site Address": "",
+   "Site City": "GREELEY",
+   "Site Zip": "68842",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 4E227C",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 99EFFB",
+   "Owner 2": "TESTOWNER DCC216",
+   "Parcel": "390075800",
+   "Site Address": "8246 TEST ST",
+   "Site City": "GREELEY",
+   "Site Zip": "68842",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "0000011438",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "73.77",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-11-10",
+   "owner": "",
+   "past_due": "115.27",
+   "penalty": "0.00",
+   "site_address": "6558 TEST ST",
+   "site_city": "SHERIDAN",
+   "site_zip": "82801",
+   "status": "Delinquent",
+   "tax": "41.50",
+   "tax_years": "2016",
+   "type": "MH"
+  },
+  {
+   "account": "0000011505",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "35.00",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-11-10",
+   "owner": "",
+   "past_due": "55.74",
+   "penalty": "0.00",
+   "site_address": "5166 TEST ST",
+   "site_city": "SHERIDAN",
+   "site_zip": "82801",
+   "status": "Delinquent",
+   "tax": "20.74",
+   "tax_years": "2016 2017",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/SheridanWY"
+}

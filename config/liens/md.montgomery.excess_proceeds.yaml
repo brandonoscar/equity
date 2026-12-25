@@ -1,0 +1,56 @@
+source_id: md.montgomery.excess_proceeds
+state: MD
+county_fips: "24031"   # Montgomery County (Rockville)
+# Montgomery County Department of Finance, 'Available Surplus List': money left over after a tax
+# sale was foreclosed, held by the county for whoever is entitled to it (Md. Tax-Property 14-818):
+# 78 rows, $5,176,926.33, sales of 2000 to 2024, file made October 27, 2026. Each row has the tax
+# account number, the property address, the tax sale date and the surplus. No owner is printed: the
+# person with a claim is the owner at the time of the sale, not today's. SURPLUS FUNDS: no doc type
+# holds money owed back to an owner, so each row is OTHER with the surplus as amount.
+# The list prints the 8-digit account without its election district, so the State's assessment
+# file (opendata.maryland.gov ed4q-f8tm) is read for the full account id; county code '16' is
+# cut from it, which gives the md.montgomery.parcels key. An account the State no longer lists
+# names no parcel.
+api: pdf
+url: https://assets.montgomerycountymd.gov/files/2026-11/AVAILABLE%20SURPLUS%20LIST.pdf
+link_from:
+  page: https://www.montgomerycountymd.gov/department-finance/tax-sale/tax-sale-information-procedures
+  pattern: '/files/[0-9-]+/[^"]*SURPLUS[^"]*\.pdf$'
+header: (every line)
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{8}'
+  drop: 'TS DATE'
+  run_sep: ' '
+  fields:
+    account_no: '^\s*([0-9]{8})\s'
+    property_address: '^\s*[0-9]{8}\s+(.*?)\s+[A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}\s'
+    tax_sale_date: '([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})\s+\$'
+    surplus: '\$\s*([0-9,]+\.[0-9]{2})\s*$'
+  require: [account_no, tax_sale_date, surplus]
+text_dates: [tax_sale_date]
+enrich:
+  socrata: https://opendata.maryland.gov
+  dataset: ed4q-f8tm
+  where: "record_key_county_code_sdat_field_1 = '16'"
+  key: record_key_account_number_sdat_field_3
+  field: account_no
+  columns: [account_id_mdp_field_acctid]
+date_field: tax_sale_date
+uid: [account_no, tax_sale_date, surplus]
+doc_type: OTHER
+doc_type_raw: Montgomery County tax sale surplus
+amount: surplus
+# Each row is also a forced_sale (tax lien certificate foreclosed, surplus held by the county).
+surplus: {sale_type: tax_lien_certificate, holder: county, held_on: tax_sale_date}
+parties:
+  - {role: other, const: Montgomery County Department of Finance, person_names: false}
+property_address: {line1: property_address, state_const: MD}
+parcel: {kind: pin, field: account_id_mdp_field_acctid, county_fips: "24031", rewrite: {pattern: '^16([0-9]{10})$', replace: '\1'}, match: '[0-9]{10}'}
+extra_pii: [property_address]
+terms:
+  url: https://www.montgomerycountymd.gov/department-finance/tax-sale/tax-sale-information-procedures
+  summary: "Montgomery County MD Finance's available surplus list, a free PDF linked from its tax sale page; no login, CAPTCHA or fee; no reuse restriction stated on the page or in the file. www.montgomerycountymd.gov/robots.txt allows the page (it bars *.pdf on that host); the file is on assets.montgomerycountymd.gov, whose robots.txt answers 403 (4xx = no rules). opendata.maryland.gov ed4q-f8tm is Public Domain."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

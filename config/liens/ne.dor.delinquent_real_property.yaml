@@ -10,7 +10,7 @@ county_fips: "31"   # statewide; the row's county is used
 # lien, not a judgment. No per-row date: the date is the day the list was read. Parcel ids are
 # the county treasurers' own: dashes are removed so Lancaster's '01-09-113-001-000' is
 # PARCELID '0109113001000' in ne.lancaster.parcels; Douglas and Cass ids are as in their
-# layers; Sarpy publishes ids without the leading zero of ne.sarpy.parcels and links by name.
+# layers. Sarpy ids get back the leading zero ne.sarpy.parcels has.
 # The file's address carries the year, so it is found on the list page. Debt kind:
 # tax_delinquency.
 api: xlsx
@@ -29,7 +29,35 @@ county_name_field: county
 parties:
   - role: debtor
     name: owner_name
-parcel: {kind: pin, field: parcel_id, strip: "-"}
+# The list drops leading zeros and dots; ne.statewide.parcels keeps nine digits ('001002600'),
+# in 15 counties with a dot ('0006571.00'). Written its way, 13,399 of 14,213 ids checked on
+# 2026-12-23 are in that layer; as listed, 7,719 were. Douglas (31055) stays as listed, and three
+# counties fit neither form.
+parcel:
+  kind: pin
+  field: parcel_id
+  strip: "-"
+  zfill: 9
+  by_county:
+    "31055": {zfill: 0}
+    "31051": {zfill: 0}
+    "31075": {zfill: 0}
+    "31183": {zfill: 0}
+    "31011": &dotted {zfill: 9, rewrite: {pattern: "^([0-9]{7})([0-9]{2})$", replace: "\\1.\\2"}}
+    "31027": *dotted
+    "31037": *dotted
+    "31039": *dotted
+    "31049": *dotted
+    "31061": *dotted
+    "31065": *dotted
+    "31099": *dotted
+    "31111": *dotted
+    "31121": *dotted
+    "31125": *dotted
+    "31129": *dotted
+    "31137": *dotted
+    "31167": *dotted
+    "31179": *dotted
 extra_pii: [situs_if_available]
 terms:
   url: https://revenue.nebraska.gov/PAD/real-property/nebraska-delinquent-real-property-list

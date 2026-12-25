@@ -1,0 +1,37 @@
+source_id: nd.grant.delinquent_taxes
+state: ND
+county_fips: "38037"   # Grant County
+# Grant County tax accounts the treasurer's Tyler iTax site marks delinquent, out of 9,760
+# accounts listed on 2026-12-23. past_due is what is owed on installments already due, with
+# interest and penalty, as of as_of; an installment not due yet is left out.
+# Payoffs are as of as_of. North Dakota taxes fall due on 1 March and 15 October of the next year.
+# type RE (real estate): the account number is the parcel number. The state layer
+# (nd.statewide.parcels) writes it without punctuation or leading zeros. Other types name no parcel.
+# A current list: dated the day read.
+# Debt kind: tax_delinquency.
+api: itax
+url: https://itax.tylertech.com/GrantND
+slices: 6
+select: [account, status, type, owner, mail_street, mail_city, mail_state, mail_zip,
+         site_address, site_city, site_zip, real_account, past_due, tax, interest, penalty,
+         oldest_due_date, tax_years, as_of]
+listed_on: listed_on
+date_field: listed_on
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Grant County delinquent property tax
+amount: past_due
+property_address: {line1: site_address, city: site_city, zip: site_zip, state_const: ND}
+parties:
+  - role: debtor
+    name: owner
+    split: " | "
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Grant County Treasurer, person_names: false}
+parcel: {kind: pin, field: real_account, strip: "-.", lstrip_zeros: true, county_fips: "38037"}
+terms:
+  url: https://itax.tylertech.com/GrantND/
+  summary: "Grant County ND property tax search (Tyler iTax); free, no login or CAPTCHA, robots.txt answers 404 (no rules). The only notice is that the accuracy of the data is not guaranteed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

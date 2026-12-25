@@ -1,0 +1,59 @@
+source_id: pa.carbon.excess_funds
+state: PA
+county_fips: "42025"   # Carbon County (Jim Thorpe)
+# Carbon County Tax Claim Bureau, 'Unclaimed/Excess Funds List from Bureau Tax Sales Only', updated
+# once a year on July 1: money left over from the bureau's tax sales, held for the former owner and
+# lienholders who claim it with a current title search. Each row has the map number, the owner, the
+# amount due, and on the next line the tax sale and the owner's last known address. SURPLUS FUNDS:
+# no doc type holds money owed back to an owner, so each row is OTHER with the amount due and the
+# owner in role 'other' (a possible claimant, not a debtor). One owner's four parcels print the
+# name on the first and the sale once under the last, so three of those rows have no owner and
+# three have no sale date: kept as printed. A trust's tax id printed after its name is not read.
+# The map number is the ParcelID of pa.carbon.parcels.
+api: pdf
+url: https://www.carboncountypa.gov/Document%20Center/Service/Tax%20Claim%20Bureau/2026/UNCLAIMED-EXCESS%20FUNDS%20LIST%20-%20Revised%207-1-2026.pdf
+link_from:
+  page: https://www.carboncountypa.gov/services/tax_claim_bureau/index.php
+  pattern: 'UNCLAIMED-EXCESS FUNDS LIST[^"]*\.pdf'
+header: (every line)
+min_interval_s: 5.0
+pdf_blocks:
+  start: '^\s*[0-9]+[A-Z]?[0-9]*-\s*[0-9A-Z]+-?[0-9A-Z.,]*.*[0-9]\.[0-9]{2}\s*$'
+  drop: '^\s*[0-9]+\s*$'
+  run_sep: ''
+  line_sep: ' | '
+  regions: {left: [50, 200], mid: [200, 460], amt: [460, 600]}
+  fields:
+    map_no: {region: left, pattern: '^\s*([0-9A-Z][0-9A-Z.,-]*)'}
+    sale: {region: left, pattern: '[0-9]{4} ([A-Za-z]+ Sale)'}
+    sale_date: {region: left, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4}) '}
+    owner: {region: mid, pattern: '^\s*([A-Z][^|]*?)(?:\s+[0-9]{2}-[0-9]{7})?\s*(?:\||$)'}
+    care_of: {region: mid, pattern: '(?:\||^)\s*c/o ([A-Z][^;|]*?)\s*;'}
+    street: {region: mid, pattern: '(?:^|\|)\s*(?:c/o (?:[A-Z][^;|]*;)?\s*)?((?:[0-9]|PO Box)[^|]*?)\s*;'}
+    city: {region: mid, pattern: ';\s*([^;|]*?) [A-Z]{2} [0-9]{5}'}
+    mail_state: {region: mid, pattern: ' ([A-Z]{2}) [0-9]{5}\s*(?:\||$)'}
+    zip: {region: mid, pattern: ' [A-Z]{2} ([0-9]{5})\s*(?:\||$)'}
+    amount_due: {region: amt, pattern: '([0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    revised_on: 'Revised\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [map_no, amount_due]
+us_dates: [revised_on, sale_date]
+date_field: revised_on
+uid: [map_no, owner, sale_date, amount_due]
+doc_type: OTHER
+doc_type_raw: Carbon County tax sale excess funds
+amount: amount_due
+positive_amount: true
+# Each row is also a forced_sale (tax claim bureau sale, surplus held for claimants).
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, name: owner, address: {line1: street, city: city, state: mail_state, zip: zip}}
+  - {role: other, const: Carbon County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: map_no, county_fips: "42025"}
+extra_pii: [owner, care_of, street]
+terms:
+  url: https://www.carboncountypa.gov/how_do_i/view/terms_of_use.php
+  summary: "Carbon County PA's unclaimed excess funds list, a free PDF on the Tax Claim Bureau's page; no login, CAPTCHA or fee. The county's Terms of Use are a warranty disclaimer and site copyright notice with no data-use restriction; www.carboncountypa.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
