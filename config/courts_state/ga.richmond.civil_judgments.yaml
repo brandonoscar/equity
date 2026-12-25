@@ -1,0 +1,66 @@
+# Augusta-Richmond County (GA) Superior and State Court: civil judgments from the clerk's public
+# docket search (src/equity/adapters/ga/richmond_civil.py).
+source_id: ga.richmond.civil_judgments
+base_url: https://cocaugustaga.com/
+county_fips: "13245"
+# The courts searched, by the letters of their case numbers (2024RCSC00001). box is the court's
+# tick box on the form. The Superior Court list also shows its domestic (RCD) and child support
+# (RCUS) cases: counted, never opened.
+# TODO(Brandon): judgment_detail.court_level of a Georgia State Court (a county trial court of
+# limited jurisdiction) has no value of its own; "other" is used.
+courts:
+  RCSC: {box: 2, name: State Court, court_id: ga.richmond.state, level: other}
+  RCCV: {box: 1, name: Superior Court, court_id: ga.richmond.superior, level: superior}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is read by filing date, this many days after it. In 51 dockets read on 2026-12-24 the
+# judgments came 3 to 12 months after filing, one consent judgment 3 years after.
+# TODO(Brandon): the lag. A judgment entered later than this is not seen.
+index_lag_days: 365
+# Case types opened (as the list prints them, in capitals). Not opened, only counted: domestic
+# relations, garnishments (their judgment is another case's), medical malpractice, appeals.
+case_types:
+  - CONTRACT
+  - CONTRACT ACCOUNT
+  - AUTOMOBILE TORT
+  - GENERAL TORT
+  - TORT
+  - PERSONAL PROPERTY
+  - REAL PROPERTY
+  - OTHER GENERAL CIVIL
+party_roles:
+  PLAINTIFF: plaintiff
+  DEFENDANT: defendant
+# A docket entry is a judgment when the whole of it matches. Read in capitals, without the
+# "EFILED DOCUMENT:" prefix. "default" and "consent" run against the defendants; an entry that
+# says only JUDGMENT does not say for whom, so it is "other" and names no obligor.
+judgment_entries:
+  default:
+    - "(FINAL )?(ORDER (AND|OF|FOR|GRANTING|ON) )?(FINAL )?DEFAULT (FINAL )?JUDGMENT( ORDER)?( AND (FINAL )?ORDER)?( (AGAINST|AS TO) (THE )?DEFENDANTS?\\b.*)?"
+  consent:
+    - "(FINAL )?(ORDER AND )?(FINAL )?CONSENT (FINAL )?(ORDER AND )?JUDGMENT( ORDER)?( AND ORDER)?( (AGAINST|AS TO) (THE )?DEFENDANTS?\\b.*)?"
+  other:
+    - "(FINAL )?(ORDER AND )?(FINAL )?JUDGMENT( AND (FINAL )?ORDER)?"
+event_entries:
+  execution_issued:
+    - "(ALIAS |AMENDED )?FI FA('?S)?( HAS BEEN)?( ISSUED)?"
+  satisfied:
+    - "(NOTICE OF )?SATISFACTION OF (THE )?(DEFAULT |CONSENT |FINAL )?JUDGMENT"
+    - "(DEFAULT |CONSENT |FINAL )?JUDGMENT SATISFIED"
+  vacated:
+    - "ORDER (GRANTING MOTION TO )?(VACAT|SET)(E|ING)? (ASIDE )?(THE )?(DEFAULT |CONSENT |FINAL )?JUDGMENT"
+# TODO(Brandon): a cancelled fi. fa. is reported (execution_cancelled issue), not loaded as a
+# satisfaction: the docket does not say why it was cancelled. O.C.G.A. 9-13-80 has a paid
+# creditor direct the clerk to cancel it, so it most often means paid.
+cancelled_execution: "(CANCELLATION OF (THE )?FI FA|FI FA CANCELL?ED|CANCELL?ED FI FA)"
+# Entries that mention a judgment and are not one. Any other unread mention is reported.
+not_a_judgment: "MOTION|REQUEST|BRIEF|CERTIFI|MEMORANDUM|COMPLAINT|PETITION|AFFIDAVIT|PROPOSED|NOTICE|RESPONSE|INTERROGATOR|DISCOVERY|DORMANT|LETTER|HEARING|RULE NISI|EXHIBIT"
+# judgment_detail.entry_method; a type not listed is unknown.
+entry_methods:
+  default: default
+  consent: consent
+terms:
+  url: https://cocaugustaga.com/Main.aspx
+  summary: "Richmond County Clerk of Superior Court 'Case Management Search' (read 2026-12-24): 'Welcome to the docket feature provided by the office of Richmond County Superior Court Clerk'. The civil search needs no login (a login box is for court officials and attorneys), no account, no fee and no CAPTCHA; document images are sold and are not opened. No terms of use, and no clause on automated access, scraping or bulk use, on the home, search, results or docket pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
