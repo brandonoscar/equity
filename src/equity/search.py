@@ -292,6 +292,22 @@ def _named(con: duckdb.DuckDBPyConnection, pairs: Iterable[tuple[str, str]],
     return rows
 
 
+def lots_of(con: duckdb.DuckDBPyConnection, docs: Iterable[tuple[str, str]]
+            ) -> dict[tuple[str, str], list[str]]:  # fmt: skip
+    """The parcel_uids each document (source_id, instrument_uid) is recorded against, in
+    stored order, a parcel twice when the source lists it twice (by_key)."""
+    want = {(str(s), str(u)) for s, u in docs}
+    out: dict[tuple[str, str], list[str]] = defaultdict(list)
+    if want:
+        at = by_key(con, "instrument_parcels", "instrument_uid", (u for _s, u in want))
+        sql = ("SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels "  # noqa: S608
+               f"WHERE {at} ORDER BY rowid")  # fmt: skip
+        for src, uid, parcel in con.execute(sql).fetchall():
+            if (src, uid) in want:
+                out[(src, uid)].append(parcel)
+    return out
+
+
 def _in(values: Iterable[str]) -> str:
     """A literal SQL list. Literal lists (not joins) let DuckDB prune row groups by their
     min/max on the sorted catalog tables, so a lookup reads a few blocks, not the table."""
@@ -748,14 +764,15 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
                               "situs_zip")}})  # fmt: skip
     e.documents = _rows(con, """
         SELECT i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount,
-               i.consideration, ip.role,
-               (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) FROM instrument_parcels x
-                 WHERE x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid)
-                 AS parcels
+               i.consideration, ip.role
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.source_id = ? AND ip.party_id = ?
         ORDER BY i.recorded_on DESC NULLS LAST, i.instrument_uid
     """, [source_id, party_id])  # fmt: skip
+    lots = lots_of(con, ((source_id, d["instrument_uid"]) for d in e.documents))
+    for d in e.documents:
+        found = {p for p in lots.get((source_id, d["instrument_uid"]), []) if p is not None}
+        d["parcels"] = sorted(found) or None
     e.cases = _rows(con, """
         SELECT c.case_uid, c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.filed_on,
                c.closed_on, c.status, cp.role, j.entered_on AS judgment_on,

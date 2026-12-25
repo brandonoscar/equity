@@ -720,6 +720,16 @@ def test_net_equity_pairs_mortgages_with_releases(rich: duckdb.DuckDBPyConnectio
                         ).fetchone() == (0,)  # fmt: skip
 
 
+def test_parcel_facts_by_state_are_the_views(rich: duckdb.DuckDBPyConnection) -> None:
+    """The per-state macro the stored table is built from answers as the view does."""
+    fips = [r[0] for r in rich.execute(
+        "SELECT DISTINCT left(parcel_uid, 2) FROM parcels ORDER BY 1").fetchall()]  # fmt: skip
+    view = rich.execute("SELECT * FROM v_parcel_facts ORDER BY ALL").fetchall()
+    by_state = [r for f in fips for r in rich.execute(
+        "SELECT * FROM parcel_facts_for(?) ORDER BY ALL", [f]).fetchall()]  # fmt: skip
+    assert view and by_state == view
+
+
 def test_parcel_facts_compare_owner_mailing_with_situs(rich: duckdb.DuckDBPyConnection) -> None:
     from equity.search import show_parcel
 

@@ -469,15 +469,18 @@ WITH dr AS (  -- debtor-side parties on debt documents: one row per party and do
 ), pval AS (  -- one value per parcel, however many sources list it
     SELECT parcel_uid, max(coalesce(appraised_total, assessed_value)) AS value
     FROM parcel_values WHERE parcel_uid IN (SELECT parcel_uid FROM op) GROUP BY parcel_uid
+), worth AS (  -- joined, not looked up per name: New York took over 10 minutes, now 1
+    SELECT x.name_key, x.state, sum(pv.value) AS parcel_value
+    FROM (SELECT DISTINCT name_key, state, parcel_uid FROM op) x JOIN pval pv USING (parcel_uid)
+    GROUP BY x.name_key, x.state
 ), own AS (
     SELECT op.name_key, op.state, count(DISTINCT op.parcel_uid) AS parcels,
-           (SELECT sum(pv.value) FROM pval pv WHERE pv.parcel_uid IN (
-               SELECT x.parcel_uid FROM op x
-               WHERE x.name_key = op.name_key AND x.state = op.state)) AS parcel_value,
+           any_value(w.parcel_value) AS parcel_value,
            list(DISTINCT op.parcel_uid ORDER BY op.parcel_uid)[1:20] AS parcel_uids,
            list(DISTINCT op.source_id || ':' || op.party_id
                 ORDER BY op.source_id || ':' || op.party_id)[1:20] AS owner_refs
-    FROM op GROUP BY op.name_key, op.state
+    FROM op LEFT JOIN worth w ON w.name_key = op.name_key AND w.state = op.state
+    GROUP BY op.name_key, op.state
 )
 SELECT d.state, n.debtor_name, d.name_key, d.debts, d.debt_amount, d.doc_types,
        d.first_debt_on, d.last_debt_on, o.parcels, o.parcel_value, n.debtor_refs,
@@ -1025,6 +1028,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         _load_nicknames(con)
         con.execute(VIEWS)
         con.execute(CANDIDATES_MACRO)
+        con.execute(PARCEL_FACTS_MACRO)
         con.execute(chain_of_title.MACROS)
     return con
 
@@ -2246,6 +2250,27 @@ def _candidates_macro() -> str:
 CANDIDATES_MACRO = _candidates_macro()
 
 
+def _parcel_facts_macro() -> str:
+    """v_parcel_facts for one two-digit state FIPS prefix, as a table macro, for the reason
+    _candidates_macro gives: every table it reads is cut to the state's parcels first."""
+    head = "CREATE OR REPLACE VIEW v_parcel_facts AS"
+    body = VIEWS[VIEWS.index(head) + len(head) :]
+    body = body[: body.index(";\n")]
+    for table, alias in (("parcels", "p"), ("owners", "o"), ("instrument_parcels", "x")):
+        read = f"FROM {table} {alias} JOIN"
+        if read not in body:
+            raise ValueError("v_parcel_facts changed: update _parcel_facts_macro")
+        # the range is what lets a table sorted by parcel skip blocks
+        cut = (f"FROM (SELECT * FROM {table} WHERE left(parcel_uid, 2) = pf_fips "  # noqa: S608
+               f"AND parcel_uid BETWEEN pf_fips AND pf_fips || chr(1114111)) {alias} "
+               "JOIN")  # fmt: skip
+        body = body.replace(read, cut)
+    return f"CREATE OR REPLACE MACRO parcel_facts_for(pf_fips) AS TABLE {body};"
+
+
+PARCEL_FACTS_MACRO = _parcel_facts_macro()
+
+
 # Stored views, built a chunk at a time (a state, or a two-digit state FIPS prefix): computed
 # for the whole country at once, their joins spill more than the disk has free.
 STORED_VIEWS = {
@@ -2253,7 +2278,7 @@ STORED_VIEWS = {
                                 "SELECT DISTINCT state FROM sources"),
     "parcel_equity": ("v_parcel_equity", "left(parcel_uid, 2)", "parcel_uid",
                       "SELECT DISTINCT left(parcel_uid, 2) FROM parcel_values"),
-    "parcel_facts": ("v_parcel_facts", "left(parcel_uid, 2)", "parcel_uid",
+    "parcel_facts": ("parcel_facts_for(?)", None, "parcel_uid",
                      "SELECT DISTINCT left(parcel_uid, 2) FROM parcels"),
     # Chain of title from the deed indexes (equity.chain_of_title): periods and facts.
     "ownership_periods": ("ownership_periods_for(?)", None,
@@ -2265,18 +2290,29 @@ STORED_VIEWS = {
 }  # fmt: skip
 
 
-def store_view(con: duckdb.DuckDBPyConnection, table: str, log: Any = lambda _m: None) -> int:
+def store_view(con: duckdb.DuckDBPyConnection, table: str, log: Any = lambda _m: None,
+               resume: bool = False) -> int:  # fmt: skip
     """(Re)build a stored view (STORED_VIEWS) one chunk at a time into a new table swapped in
-    at the end, sorted by its lookup key: a failed run leaves the old table in place."""
+    at the end, sorted by its lookup key: a failed run leaves the old table in place. With
+    resume (a pull: the tables it reads have not changed since), the chunks an interrupted
+    run finished are kept."""
     view, chunk, order, chunks_sql = STORED_VIEWS[table]
     chunks = sorted(str(r[0]) for r in con.execute(chunks_sql).fetchall() if r[0] is not None)
-    new = f"_{table}_new"
-    con.execute(f"DROP TABLE IF EXISTS {new}")
-    for i, c in enumerate(chunks):
+    new, marks = f"_{table}_new", f"_{table}_done"
+    if not (resume and {new, marks} <= _tables(con)):
+        con.execute(f"DROP TABLE IF EXISTS {new}")
+        con.execute(f"CREATE OR REPLACE TABLE {marks} (chunk VARCHAR)")
+    done = {str(r[0]) for r in con.execute(f"SELECT chunk FROM {marks}").fetchall()}  # noqa: S608
+    for c in chunks:
+        if c in done:
+            continue
         # a table macro takes the chunk as its argument; a view is filtered on chunk
         src, where = (view, "") if chunk is None else (view, f" WHERE {chunk} = ?")
-        head = f"CREATE TABLE {new} AS " if i == 0 else f"INSERT INTO {new} "
+        con.execute("BEGIN TRANSACTION")
+        head = f"INSERT INTO {new} " if new in _tables(con) else f"CREATE TABLE {new} AS "
         con.execute(f"{head}SELECT * FROM {src}{where} ORDER BY {order}", [c])  # noqa: S608
+        con.execute(f"INSERT INTO {marks} VALUES (?)", [c])  # noqa: S608
+        con.execute("COMMIT")
         con.execute("CHECKPOINT")
         log(f"{table} {c}")
     if not chunks:  # nothing to store: an empty table with the right columns
@@ -2284,6 +2320,7 @@ def store_view(con: duckdb.DuckDBPyConnection, table: str, log: Any = lambda _m:
         con.execute(f"CREATE TABLE {new} AS SELECT * FROM {src}")  # noqa: S608
     con.execute(f"DROP TABLE IF EXISTS {table}")
     con.execute(f"ALTER TABLE {new} RENAME TO {table}")
+    con.execute(f"DROP TABLE {marks}")
     con.execute("CHECKPOINT")
     row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
     return int(row[0]) if row else 0
@@ -2810,13 +2847,13 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     shutil.rmtree(work, ignore_errors=True)
     chain_of_title.sync_subtypes(con)
     steps: list[tuple[str, Any]] = [
-        *((t, partial(store_view, con, t)) for t in STORED_VIEWS),
+        *((t, partial(store_view, con, t, log, resume=True)) for t in STORED_VIEWS),
         ("bankruptcy_facts", partial(bankruptcy_facts.store, con, log)),
         ("docket_events", partial(docket_events.store, con, log)),
         ("listing_sites", partial(parcel_context.store, con, log)),
         ("recorder_coverage", partial(store_recorder_coverage, con)),
         ("leads", partial(store_leads, con, log)),
-        ("judgments_ranked", partial(store_judgments, con)),
+        ("judgments_ranked", partial(store_judgments, con, log)),
         ("court_judgments", partial(_store_court_judgments, con)),
         ("trust_facts", partial(build_trust_facts, con, log)),
         ("locators", partial(build_locators, con, log)),

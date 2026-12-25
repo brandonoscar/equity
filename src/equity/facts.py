@@ -44,6 +44,7 @@ from equity.search import (
     _named,
     _rows,
     grade_pair,
+    lots_of,
     pair_names,
     show,
     show_parcel,
@@ -186,15 +187,15 @@ def fact_sheet(
                EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                        AND r.to_uid = i.instrument_uid
                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
-               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released,
-               (SELECT list(x.parcel_uid) FROM instrument_parcels x
-                 WHERE x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid)
-                 AS recorded_against
+               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.party_id IN {_in(ids)} AND i.doc_type IN {_in(DEBT_TYPES)}
         ORDER BY i.recorded_on, i.instrument_uid
     """, []) if ids else []  # noqa: S608  # fmt: skip
     debts = [d for d in debts if d["debtor_ref"] in set(debtors)]
+    lots = lots_of(con, ((d["source_id"], d["instrument_uid"]) for d in debts))
+    for d in debts:
+        d["recorded_against"] = lots.get((d["source_id"], d["instrument_uid"])) or None
     open_debts = [d for d in debts if not d["released"]]
     if any(d["amount"] is None for d in open_debts):
         gaps.append(f"{sum(d['amount'] is None for d in open_debts)} open debts have no "
