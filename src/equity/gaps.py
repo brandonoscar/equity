@@ -36,6 +36,7 @@ from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
 from equity.adapters.cogov_index import PLATFORM as COGOV_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
+from equity.adapters.cott_esearch import PLATFORM as COTT_ESEARCH_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
@@ -124,7 +125,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
 # Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Westchester NY land records,
 # Volusia FL records, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink,
-# WA State Archives land records, Creative Data Solutions Public Inquiry FL).
+# WA State Archives land records, Creative Data Solutions Public Inquiry FL, Cott eSearch SC).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -133,6 +134,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
         VOLUSIA_PLATFORM,
+        COTT_ESEARCH_PLATFORM,
         HELION_PLATFORM,
         CLATSOP_PLATFORM,
         MISSOULA_PLATFORM,

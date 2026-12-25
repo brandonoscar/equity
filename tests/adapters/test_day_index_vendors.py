@@ -21,6 +21,7 @@ from equity.adapters import burlington_press as bp
 from equity.adapters import ccs_asp as ccs
 from equity.adapters import cogov_index as cg
 from equity.adapters import computer_arts as ca
+from equity.adapters import cott_esearch as cott
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
@@ -166,6 +167,7 @@ FACTORIES = (
     bis.bis_lookup_adapters,
     edt.edoctec_records_adapters,
     dup.duprocess_adapters,
+    cott.cott_esearch_adapters,
     hel.helion_drr_adapters,
     ca.computer_arts_adapters,
     bnp.bis_namepick_adapters,
