@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 123943,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER D74D01",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "2270 TEST ST",
+   "OwnerZip": "48642",
+   "ParcelNumber": "090-825-500-410-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "8025 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48642",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123944,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER A49247",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "543 TEST ST",
+   "OwnerZip": "48642",
+   "ParcelNumber": "090-028-300-026-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48642",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123945,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER 4E49EF",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "5097 TEST ST",
+   "OwnerZip": "48640",
+   "ParcelNumber": "100-001-400-130-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "4192 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48640",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123946,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER 602012",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "3053 TEST ST",
+   "OwnerZip": "48642",
+   "ParcelNumber": "130-029-200-045-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "6662 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48642",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123947,
+   "OwnerCity": "HOPE",
+   "OwnerName": "TESTOWNER E176E7",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "6275 TEST ST",
+   "OwnerZip": "48628",
+   "ParcelNumber": "050-065-500-435-00",
+   "PropAddressCity": "HOPE",
+   "PropAddressCombined": "1629 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48628",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123948,
+   "OwnerCity": "SANFORD",
+   "OwnerName": "TESTOWNER F0E2A6",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "3840 TEST ST",
+   "OwnerZip": "48657",
+   "ParcelNumber": "010-035-300-000-00",
+   "PropAddressCity": "SANFORD",
+   "PropAddressCombined": "5074 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48657",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123949,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER ACBD3E",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "8689 TEST ST",
+   "OwnerZip": "48642",
+   "ParcelNumber": "050-009-400-090-00",
+   "PropAddressCity": "HOPE",
+   "PropAddressCombined": "2564 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48628",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123950,
+   "OwnerCity": "SANFORD",
+   "OwnerName": "TESTOWNER 330A2A",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "2113 TEST ST",
+   "OwnerZip": "48657",
+   "ParcelNumber": "080-014-300-027-00",
+   "PropAddressCity": "SANFORD",
+   "PropAddressCombined": "6410 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48657",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123951,
+   "OwnerCity": "ST LOUIS",
+   "OwnerName": "TESTOWNER 0CC693",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "4567 TEST ST",
+   "OwnerZip": "48880",
+   "ParcelNumber": "070-010-400-132-00",
+   "PropAddressCity": "ST LOUIS",
+   "PropAddressCombined": "8498 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48880",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123952,
+   "OwnerCity": "ST LOUIS",
+   "OwnerName": "TESTOWNER 851568",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "5887 TEST ST",
+   "OwnerZip": "48880",
+   "ParcelNumber": "070-018-300-011-00",
+   "PropAddressCity": "ST LOUIS",
+   "PropAddressCombined": "3665 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48880",
+   "PropertyClass": "102",
+   "PropertyClassDesc": "AG-VACANT"
+  },
+  {
+   "OBJECTID": 123953,
+   "OwnerCity": "SANFORD",
+   "OwnerName": "TESTOWNER 32AA9F",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "1738 TEST ST",
+   "OwnerZip": "48657",
+   "ParcelNumber": "040-009-200-100-00",
+   "PropAddressCity": "SANFORD",
+   "PropAddressCombined": "2146 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48657",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123954,
+   "OwnerCity": "LANSING",
+   "OwnerName": "TESTOWNER 3325A2",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "291 TEST ST",
+   "OwnerZip": "48909-8325",
+   "ParcelNumber": "030-033-200-050-00",
+   "PropAddressCity": "SHEPHERD",
+   "PropAddressCombined": "5338 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48883",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123955,
+   "OwnerCity": "PINCONNING",
+   "OwnerName": "TESTOWNER 71931D",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "8214 TEST ST",
+   "OwnerZip": "48650",
+   "ParcelNumber": "130-014-400-001-00",
+   "PropAddressCity": "RHODES",
+   "PropAddressCombined": "2205 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48652",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123956,
+   "OwnerCity": "HOPE",
+   "OwnerName": "TESTOWNER 34DC7C",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "4971 TEST ST",
+   "OwnerZip": "48628",
+   "ParcelNumber": "050-011-100-010-00",
+   "PropAddressCity": "HOPE",
+   "PropAddressCombined": "3346 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48628",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123957,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER 223E6A",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "1677 TEST ST",
+   "OwnerZip": "48642",
+   "ParcelNumber": "090-830-500-220-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "2145 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48642",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123958,
+   "OwnerCity": "SANFORD",
+   "OwnerName": "TESTOWNER 17AFC0",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "2180 TEST ST",
+   "OwnerZip": "48657",
+   "ParcelNumber": "010-731-500-010-00",
+   "PropAddressCity": "SANFORD",
+   "PropAddressCombined": "4928 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48657",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123959,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER 748897",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "411 TEST ST",
+   "OwnerZip": "48640",
+   "ParcelNumber": "100-021-300-202-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "6426 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48640",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123960,
+   "OwnerCity": "SANFORD",
+   "OwnerName": "TESTOWNER B6AB5D",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "1693 TEST ST",
+   "OwnerZip": "48657",
+   "ParcelNumber": "080-021-400-984-00",
+   "PropAddressCity": "SANFORD",
+   "PropAddressCombined": "8717 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48657",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123961,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER E98040",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "6229 TEST ST",
+   "OwnerZip": "48642",
+   "ParcelNumber": "090-010-400-140-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "1632 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48642",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123962,
+   "OwnerCity": "COLEMAN",
+   "OwnerName": "TESTOWNER 102FA9",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "2620 TEST ST",
+   "OwnerZip": "48618",
+   "ParcelNumber": "160-015-100-081-00",
+   "PropAddressCity": "COLEMAN",
+   "PropAddressCombined": "2968 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48618",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123963,
+   "OwnerCity": "COLEMAN",
+   "OwnerName": "TESTOWNER 6D8095",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "6107 TEST ST",
+   "OwnerZip": "48618",
+   "ParcelNumber": "160-013-200-052-00",
+   "PropAddressCity": "COLEMAN",
+   "PropAddressCombined": "5801 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48618",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123964,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER A02EBA",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "2624 TEST ST",
+   "OwnerZip": "48642",
+   "ParcelNumber": "090-854-001-640-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "5491 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48642",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  },
+  {
+   "OBJECTID": 123965,
+   "OwnerCity": "BRECKENRIDGE",
+   "OwnerName": "TESTOWNER 566D4B",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "6883 TEST ST",
+   "OwnerZip": "48615",
+   "ParcelNumber": "150-008-400-650-00",
+   "PropAddressCity": "BRECKENRIDGE",
+   "PropAddressCombined": "279 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48615",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123966,
+   "OwnerCity": "SAGINAW",
+   "OwnerName": "TESTOWNER E4A161",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "1524 TEST ST",
+   "OwnerZip": "48603",
+   "ParcelNumber": "100-025-100-151-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "2625 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48640",
+   "PropertyClass": "402",
+   "PropertyClassDesc": "RESID-VACANT"
+  },
+  {
+   "OBJECTID": 123967,
+   "OwnerCity": "MIDLAND",
+   "OwnerName": "TESTOWNER 23E023",
+   "OwnerState": "MI",
+   "OwnerStreetAddress": "7932 TEST ST",
+   "OwnerZip": "48640",
+   "ParcelNumber": "040-850-500-120-00",
+   "PropAddressCity": "MIDLAND",
+   "PropAddressCombined": "4765 TEST ST",
+   "PropAddressState": "MI",
+   "PropAddressZip": "48640",
+   "PropertyClass": "401",
+   "PropertyClassDesc": "RESID-IMPROVED"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/Land_Information/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.2650235,
+    43.6859208
+   ]
+  },
+  {
+   "centroid": [
+    -84.2443895,
+    43.6755699
+   ]
+  },
+  {
+   "centroid": [
+    -84.3711222,
+    43.6260692
+   ]
+  },
+  {
+   "centroid": [
+    -84.2653076,
+    43.7676403
+   ]
+  },
+  {
+   "centroid": [
+    -84.332521,
+    43.8270036
+   ]
+  },
+  {
+   "centroid": [
+    -84.4037726,
+    43.7326008
+   ]
+  },
+  {
+   "centroid": [
+    -84.3502458,
+    43.8005646
+   ]
+  },
+  {
+   "centroid": [
+    -84.4012393,
+    43.689194
+   ]
+  },
+  {
+   "centroid": [
+    -84.5292593,
+    43.526052
+   ]
+  },
+  {
+   "centroid": [
+    -84.6030136,
+    43.5158908
+   ]
+  },
+  {
+   "centroid": [
+    -84.3669527,
+    43.6411226
+   ]
+  },
+  {
+   "centroid": [
+    -84.5659404,
+    43.5644547
+   ]
+  },
+  {
+   "centroid": [
+    -84.1892594,
+    43.787683
+   ]
+  },
+  {
+   "centroid": [
+    -84.3111759,
+    43.8126581
+   ]
+  },
+  {
+   "centroid": [
+    -84.2151156,
+    43.6939209
+   ]
+  },
+  {
+   "centroid": [
+    -84.4014409,
+    43.7414845
+   ]
+  },
+  {
+   "centroid": [
+    -84.4437911,
+    43.5877984
+   ]
+  },
+  {
+   "centroid": [
+    -84.4299424,
+    43.6707581
+   ]
+  },
+  {
+   "centroid": [
+    -84.215193,
+    43.7181632
+   ]
+  },
+  {
+   "centroid": [
+    -84.5308659,
+    43.7810555
+   ]
+  },
+  {
+   "centroid": [
+    -84.5060387,
+    43.7849372
+   ]
+  },
+  {
+   "centroid": [
+    -84.2040971,
+    43.6815439
+   ]
+  },
+  {
+   "centroid": [
+    -84.4506988,
+    43.5268112
+   ]
+  },
+  {
+   "centroid": [
+    -84.3723508,
+    43.5755429
+   ]
+  },
+  {
+   "centroid": [
+    -84.3440584,
+    43.6113065
+   ]
+  }
+ ],
+ "where": "1=1"
+}

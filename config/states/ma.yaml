@@ -394,6 +394,10 @@ fields:
   tax_year: FY
   deed_book: LS_BOOK
   deed_page: LS_PAGE
+  deed_date: {yyyymmdd: LS_DATE}   # last-sale date, YYYYMMDD text
+# 2026-12-22: 582 of 2,560,119 rows have LS_DATE before 1800-01-01 (the server timed out
+# listing them); an assessor's last sale that old is not plausible, so they write no deed.
+deed_date_min: "1800-01-01"
 value_basis: "LAND_VAL/BLDG_VAL/TOTAL_VAL = current assessed values from the municipal assessor (MassGIS L3 standard: 'Current total assessed value for land and structures'; TOTAL_VAL may include categories not in land+bldg, OTHER_VAL not mapped); FY = fiscal year of the assessed value (MA fiscal year starts July 1)"
 assessment_valid_from: prior_july1
 terms:

@@ -143,6 +143,7 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | GA | `ga.columbia.last_sale` | `ga.columbia.parcels` | 68,743 (69,013) | `Tax_Last_Sale_Date` (M/D/YYYY text) | `Tax_SaleAmount` | `Tax_Deed_Book`, `Tax_Deed_Page`, `Tax_SaleInstrument` | none | none yet |
 | GA | `ga.douglas.last_sale` | `ga.douglas.parcels` | 55,769 (55,769) | `DEED_DATE` (date field) | `SALEPRICE` | `DEED_REASO` | none | none yet |
 | GA | `ga.effingham.last_sale` | `ga.effingham.parcels` | 33,417 (34,373) | `SalesDate` (date field) | none | `DEEDPAGE` | none | none yet |
+| GA | `ga.floyd.sales` | `ga.floyd.parcels` | 309,941 sales, 1901 to 2025-02 (snapshot 2025-07-17; zero books and UNREC/WILL/DEATH CERT refs dropped) | `SALEDATE` (date field) | `SALEPRICE` | `DEEDPAGE` (book-page) | grantor, grantee | `GA` |
 | GA | `ga.newton.last_sale` | `ga.newton.parcels` | 47,858 (47,860) | `SaleDate` (MM-DD-YYYY text (id windows)) | `SalesPrice` | `DeedBook`, `DeedPage`, `Qualifying` | none | `GA` |
 | GA | `ga.sumter.last_sale` | `ga.sumter.parcels` | 16,367 (16,367) | `SALEDATE` (M/D/YYYY text) | `SALEPRICE` | none | `GRANTOR` | none yet |
 | IA | `ia.muscatine.last_sale` | `ia.muscatine.parcels` | 0 (24,930) | `SLSDATE` (date field) | `SLSAMT` | `BOOK_PAGE` | `SELLER` | none yet |
@@ -169,6 +170,7 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | MI | `mi.cass.last_sale` | `mi.cass.parcels` | 8,161 (36,105) | `SaleDate` (date field) | `SalePrice` | `SaleLP` | `Grantor` | `MI-COUNTIES` |
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
 | MI | `mi.lapeer.last_sale` | `mi.lapeer.parcels` | 28,102 (43,573) | `DateSold` (date field) | `SaleAmt` | `LiberPage` | none | not read yet |
+| MI | `mi.midland.parcel_sales` | `mi.midland.parcels` | 23,860 sales, 1950-2026 (one confidential row not read; loaded as OTHER, codes undefined) | `SaleDate` (date field) | `SalePrice` | `LiberPage` (instrument number from 2025) | grantor, grantee | `MI-COUNTIES` |
 | MI | `mi.st_clair.last_sale` | `mi.st_clair.parcels` | 88,410 (88,522) | `lastSaleDate` (date field) | `lastSalePrice` | `liberpage` | none | none yet |
 | MI | `mi.st_joseph.last_sale` | `mi.st_joseph.parcels` | 24,295 (28,346) | `SSALEDATE` (date field) | none | none | none | none yet |
 | MI | `mi.wayne.last_sale` | `mi.wayne.parcels` | 340,038 (377,940) | `sale_date` (date field) | `amt_sale_price` | none | none | `MI-DETROIT` |

@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "improvementsactual": null,
+   "landactual": null,
+   "ownername": "",
+   "parcelnumber": "",
+   "schoolactual": null,
+   "situs": "",
+   "taxyear": null
+  },
+  {
+   "OBJECTID": 2,
+   "improvementsactual": null,
+   "landactual": null,
+   "ownername": "",
+   "parcelnumber": "",
+   "schoolactual": null,
+   "situs": "",
+   "taxyear": null
+  },
+  {
+   "OBJECTID": 3,
+   "improvementsactual": 0,
+   "landactual": 0,
+   "ownername": "TESTOWNER EC03F2",
+   "parcelnumber": "538712100001",
+   "schoolactual": 0,
+   "situs": "TESTOWNER 077D70",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 4,
+   "improvementsactual": 257450,
+   "landactual": 124710,
+   "ownername": "TESTOWNER D53FC2",
+   "parcelnumber": "538712400002",
+   "schoolactual": 382160,
+   "situs": "TESTOWNER 049E14",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 5,
+   "improvementsactual": 0,
+   "landactual": 16590,
+   "ownername": "TESTOWNER 6C1018",
+   "parcelnumber": "538713200004",
+   "schoolactual": 16590,
+   "situs": "TESTOWNER 5992AA",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 6,
+   "improvementsactual": null,
+   "landactual": null,
+   "ownername": "",
+   "parcelnumber": "",
+   "schoolactual": null,
+   "situs": "",
+   "taxyear": null
+  },
+  {
+   "OBJECTID": 7,
+   "improvementsactual": 0,
+   "landactual": 10320,
+   "ownername": "TESTOWNER 88874D LLC",
+   "parcelnumber": "557706200001",
+   "schoolactual": 10320,
+   "situs": "TESTOWNER 9A9904",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 8,
+   "improvementsactual": 0,
+   "landactual": 70,
+   "ownername": "TESTOWNER D30872 LLC",
+   "parcelnumber": "557710017002",
+   "schoolactual": 70,
+   "situs": "TESTOWNER 9EAE68",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 9,
+   "improvementsactual": null,
+   "landactual": null,
+   "ownername": "",
+   "parcelnumber": "",
+   "schoolactual": null,
+   "situs": "",
+   "taxyear": null
+  },
+  {
+   "OBJECTID": 10,
+   "improvementsactual": 16230,
+   "landactual": 562500,
+   "ownername": "TESTOWNER 7DAE26",
+   "parcelnumber": "557731300002",
+   "schoolactual": 578730,
+   "situs": "TESTOWNER C7935D",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 11,
+   "improvementsactual": 1040450,
+   "landactual": 132940,
+   "ownername": "TESTOWNER 88874D LLC",
+   "parcelnumber": "557901200001",
+   "schoolactual": 1173390,
+   "situs": "TESTOWNER 989F74",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 12,
+   "improvementsactual": 1040450,
+   "landactual": 132940,
+   "ownername": "TESTOWNER 88874D LLC",
+   "parcelnumber": "557901200001",
+   "schoolactual": 1173390,
+   "situs": "TESTOWNER 989F74",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 13,
+   "improvementsactual": null,
+   "landactual": null,
+   "ownername": "",
+   "parcelnumber": "",
+   "schoolactual": null,
+   "situs": "",
+   "taxyear": null
+  },
+  {
+   "OBJECTID": 14,
+   "improvementsactual": 15500,
+   "landactual": 43570,
+   "ownername": "TESTOWNER E10BB9 INC",
+   "parcelnumber": "557908200002",
+   "schoolactual": 59070,
+   "situs": "TESTOWNER FC4779",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 15,
+   "improvementsactual": 15500,
+   "landactual": 43570,
+   "ownername": "TESTOWNER E10BB9 INC",
+   "parcelnumber": "557908200002",
+   "schoolactual": 59070,
+   "situs": "TESTOWNER FC4779",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 16,
+   "improvementsactual": 0,
+   "landactual": 950,
+   "ownername": "TESTOWNER C984B9",
+   "parcelnumber": "557909100004",
+   "schoolactual": 950,
+   "situs": "TESTOWNER 00B2EE",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 17,
+   "improvementsactual": 0,
+   "landactual": 0,
+   "ownername": "TESTOWNER EC03F2",
+   "parcelnumber": "557909200004",
+   "schoolactual": 0,
+   "situs": "TESTOWNER B13516",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 18,
+   "improvementsactual": 0,
+   "landactual": 580,
+   "ownername": "TESTOWNER E621FF",
+   "parcelnumber": "557910034001",
+   "schoolactual": 580,
+   "situs": "TESTOWNER 9EAE68",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 19,
+   "improvementsactual": 0,
+   "landactual": 10,
+   "ownername": "TESTOWNER 1579AE",
+   "parcelnumber": "557910048001",
+   "schoolactual": 10,
+   "situs": "TESTOWNER 9EAE68",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 20,
+   "improvementsactual": 0,
+   "landactual": 70,
+   "ownername": "TESTOWNER 7EDF7D LLC",
+   "parcelnumber": "557910048002",
+   "schoolactual": 70,
+   "situs": "TESTOWNER 9EAE68",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 21,
+   "improvementsactual": 0,
+   "landactual": 520,
+   "ownername": "TESTOWNER 631FC7",
+   "parcelnumber": "557910048003",
+   "schoolactual": 520,
+   "situs": "TESTOWNER 9EAE68",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 22,
+   "improvementsactual": 117640,
+   "landactual": 3390,
+   "ownername": "TESTOWNER 20B4FF",
+   "parcelnumber": "557910200044",
+   "schoolactual": 121030,
+   "situs": "TESTOWNER 4F1B54",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 23,
+   "improvementsactual": 333980,
+   "landactual": 368550,
+   "ownername": "TESTOWNER 784DBF",
+   "parcelnumber": "557910200045",
+   "schoolactual": 702530,
+   "situs": "TESTOWNER D8D67D",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 24,
+   "improvementsactual": 0,
+   "landactual": 0,
+   "ownername": "TESTOWNER 15332A",
+   "parcelnumber": "557912100011",
+   "schoolactual": 0,
+   "situs": "TESTOWNER DD1B3F",
+   "taxyear": 2026
+  },
+  {
+   "OBJECTID": 25,
+   "improvementsactual": 63340,
+   "landactual": 97540,
+   "ownername": "TESTOWNER 4D2BF4",
+   "parcelnumber": "557912100039",
+   "schoolactual": 160880,
+   "situs": "TESTOWNER 3F3BC3",
+   "taxyear": 2026
+  }
+ ],
+ "layer": "https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/Parcels_Current/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -107.4186906,
+    37.0326851
+   ]
+  },
+  {
+   "centroid": [
+    -107.1641612,
+    37.2174233
+   ]
+  },
+  {
+   "centroid": [
+    -107.1383754,
+    37.4087673
+   ]
+  },
+  {
+   "centroid": [
+    -107.1346042,
+    37.4069953
+   ]
+  },
+  {
+   "centroid": [
+    -107.1395851,
+    37.3999381
+   ]
+  },
+  {
+   "centroid": [
+    -106.7374978,
+    37.356415
+   ]
+  },
+  {
+   "centroid": [
+    -106.8903882,
+    37.390989
+   ]
+  },
+  null,
+  {
+   "centroid": [
+    -106.8382328,
+    37.3495864
+   ]
+  },
+  {
+   "centroid": [
+    -106.8908775,
+    37.3069828
+   ]
+  },
+  {
+   "centroid": [
+    -106.8939635,
+    37.3820949
+   ]
+  },
+  {
+   "centroid": [
+    -106.9034516,
+    37.3852664
+   ]
+  },
+  {
+   "centroid": [
+    -106.9276603,
+    37.342443
+   ]
+  },
+  {
+   "centroid": [
+    -106.9749798,
+    37.3806801
+   ]
+  },
+  {
+   "centroid": [
+    -106.9845802,
+    37.3716885
+   ]
+  },
+  {
+   "centroid": [
+    -106.9507785,
+    37.3765371
+   ]
+  },
+  {
+   "centroid": [
+    -106.9493411,
+    37.3529391
+   ]
+  },
+  null,
+  null,
+  null,
+  null,
+  {
+   "centroid": [
+    -106.9441282,
+    37.372561
+   ]
+  },
+  {
+   "centroid": [
+    -106.9470034,
+    37.3757753
+   ]
+  },
+  {
+   "centroid": [
+    -106.8988886,
+    37.3739536
+   ]
+  },
+  {
+   "centroid": [
+    -106.8990714,
+    37.3754071
+   ]
+  }
+ ],
+ "where": "1=1"
+}

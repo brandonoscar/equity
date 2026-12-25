@@ -1,0 +1,50 @@
+source_id: nc.durham.parcels
+state: NC
+# Durham County (NC) parcels as published by the City and County of Durham's ArcGIS Online
+# org (item 'Parcels', owner gisproc_sys, 'Durham County Parcels'; data 'maintained and updated
+# as needed by the Durham County Tax Administration Department'; 134,160 rows on 2026-12-22,
+# data last edited 2026-12-21; owner and PIN on every row): owner name, mailing address,
+# property address, land / building / total assessed values, last deed book/page and date.
+# What this adds over nc.statewide.parcels (which has Durham owners, mailing address, values
+# and a 'Deed Book/Page' reference in sourceref): the last deed's recording date, written as an
+# instrument linked to the parcel. NC OneMap carries saledatetx '18991230' (a placeholder) for
+# Durham, so the statewide layer has no deed or sale date for the county.
+layer_url: https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/arcgis/rest/services/Parcels_NEW/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "063"}
+fields:
+  parcel_id: [PIN, PIN_EXT]   # '0822537634-000'; condominium units share the ground PIN and differ in PIN_EXT
+  owner1: PROPERTY_OWNER
+  mail_line1: OWNER_MAIL_1
+  mail_line2: OWNER_MAIL_2    # OWNER_MAIL_3 (blank on sampled rows) is not mapped
+  mail_city: OWNER_MAIL_CITY
+  mail_state: OWNER_MAIL_STATE
+  mail_zip: OWNER_MAIL_ZIP
+  situs_line1: LOCATION_ADDR
+  situs_city: PHYADDR_CITY
+  situs_state: {const: NC}
+  situs_zip: PHYADDR_ZIP
+  deed_book: DEED_BOOK        # zero-padded as published ('001456')
+  deed_page: DEED_PAGE        # '00111'
+  deed_date: {date_of: DEED_DATE}
+  land_value: TOTAL_LAND_VALUE_ASSESSED
+  bldg_value: TOTAL_BLDG_VALUE_ASSESSED
+  total_value: TOTAL_PROP_VALUE
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  land_use_desc: LAND_CLASS   # 'RES/ 2-FAMILY'
+  zoning: ZONING
+  living_sqft: HEATED_AREA
+# 12,050 rows carry DEED_DATE 1997-01-01 00:01 (the date the county's deed history starts in
+# the tax system, not a recording date) and 340 an earlier date; those write no instrument
+# (their book and page still go on the owner rows).
+deed_date_min: "1997-01-02"
+value_basis: "TOTAL_LAND_VALUE_ASSESSED + TOTAL_BLDG_VALUE_ASSESSED + TOTAL_OBLDG_VALUE (outbuildings, not mapped) = TOTAL_PROP_VALUE, the Tax Administration's assessed value (North Carolina assesses at 100% of market value as of the county's last general reappraisal). No roll-year field (AUT_SNAPSHOT_DATE is a per-row audit date), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date, not assigned to a roll year. Deferred values, sale price/date (PKG_SALE_*, LAND_SALE_*), revenue stamps, exemptions and the legal description are not mapped. DEED_DATE is the last deed's date; dates before 1997-01-02 are the conversion placeholder and are dropped (deed_date_min)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=da3d194d1e2e4c37afa851b46e29a3f6
+  summary: "City and County of Durham, NC ArcGIS Online org (DurhamNC), item 'Parcels' (Durham County Parcels, initial upload 2023-08-04, layer Parcels_NEW), public, no login, token or fee. Item licenseInfo and accessInformation are empty (read 2026-12-22). Open Durham terms of use (Hub page and PDF items 398ec7e486f74832888d9f1584f88626 / 9030dd38e1604f868db7c50fbded83b8, read 2026-12-22): documents provided 'as is' without warranty, no liability for damages; the only use restriction concerns City/County email addresses ('may not be bought, sold, leased or used for any non-official government communication'), which this layer does not contain. No resale, redistribution, commercial-use or mailing-list clause on parcel data. A third-party open-data survey lists ODbL for Durham assessment data, but no Durham item or terms page states a licence. services2.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

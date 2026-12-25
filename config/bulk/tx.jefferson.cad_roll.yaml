@@ -1,0 +1,102 @@
+# Jefferson County, TX parcels: Jefferson Central Appraisal District's 2026 appraisal roll as
+# supplemented (supplement group 13, export of 2026-12-16), a zip of True Automation PACS 8.0
+# appraisal export files with the 8.0.34 layout on the district's Data Download page
+# (https://jcad.org/data-download/, '2026 TAX YEAR ... As supplemented 12/15/2026'; the
+# certified file of 2026-07-20 stays on the page). The district posts a new file with each
+# supplement group: point layer_url and csv.member at the newest. (jcad.org is Jefferson County,
+# Texas; tx.jefferson.parcels, config/counties/48245.yaml, is its ArcGIS layer without deeds.)
+#
+# Read by src/equity/adapters/csv_parcels.py like tx.guadalupe.parcels and tx.liberty.parcels
+# (same PACS 8.0 appraisal export, the same 9,714-character APPRAISAL_INFO.TXT record; positions
+# from the 'Appraisal Export Layout - 8.0.34' in the zip); the other members are not read. Owner
+# (the current appraisal owner block), mailing, situs, market value, homestead flag and state
+# category are mapped exactly as there. Confidential owners (Tax Code 25.025) have a blank
+# current-owner block, so they read as no owner (4 kept records have no name); parcel, value and
+# deed stay. prop_type_cd P, M and A rows and sup_action 'D' rows are dropped.
+#
+# Why a separate source: tx.jefferson.parcels and StratMap 2026 (tx.statewide.parcels) have no
+# deed. The parcel id is prop_id without its leading zeros, as StratMap writes PROP_ID, so
+# parcel_uid (48245-<id>) is the same: 120,249 of the 128,587 parcel ids here are StratMap
+# PROP_IDs (StratMap has 122,072; 2026-12-23). This source adds each parcel's deed of record.
+#
+# Checked 2026-12-23: 154,021 records, all prop_val_yr 2026, one per prop_id. Kept: R (real
+# property) 128,587; dropped: P 16,173, MN 6,237, MH 3,024 (no sup_action 'D' in this file).
+# Deeds: deed_dt 'MMDDYYYY' on 107,394 kept records, blank on 21,193; no type column, so the
+# label is 'last deed of record'; the volume and page columns are blank on all but about 150.
+# deed_num is read only as a clerk instrument number: 'YYYYNNNNNN' 75,438 (first four digits =
+# the deed year on 70,209) and 'YYYY-N' 17,407 (2025-2026 numbering; year = deed year on
+# 16,676). Not read: blank 21,192; TODO(Brandon): 9-digit numbers on 8,431 and 7-digit numbers
+# on 4,497 (almost all 1990s deeds, older film-code style references the district does not
+# explain), shorter numbers (about 1,060), court-style 'C-123456' and other text (about 300).
+# A 1-4 digit volume and a 1-4 digit page together are read as volume/page (deed_ref_pattern).
+# Dates before 1900-01-02 are left out. Written: 92,922 deeds (92,791 by number, 131 by
+# volume/page only), dated 1904-12-15 to 2026-12-09. TODO(Brandon): 296 written deeds carry a
+# January 1 date, as in Guadalupe; kept as written, since the district does not say they are
+# placeholders.
+#
+# Not mapped: the land and improvement value parts, appraised_val, assessed_val, the
+# productivity values, the legal description, acreage, agents and the py_*/jan1_* owner blocks.
+source_id: tx.jefferson.cad_roll
+state: TX
+layer_url: "https://jcad.org/wp-content/uploads/2026/12/SUPL_GRP_2026_13_PUBLIC.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "245"}      # FIPS 48245
+csv:
+  member: 2026-12-16_002278_APPRAISAL_INFO.TXT
+  encoding: cp1252           # one byte per character (the layout counts bytes); accented names
+  fixed_width:                 # [start, length], 1-based (Appraisal Export Layout 8.0.34)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_book_id: [1994, 20]
+    deed_book_page: [2014, 20]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: deed_num, pattern: "([0-9]{10}|[0-9]{4}-[0-9]{2,5})"}   # clerk instrument number, 'YYYYNNNNNN' or 'YYYY-N'
+  deed_ref: [deed_book_id, deed_book_page]   # volume and page, both or neither (pattern below)
+  deed_date: {mmddyyyy: deed_dt}
+deed_ref_pattern: "^(?P<book>[0-9]{1,4})-(?P<page>[0-9]{1,4})$"
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Jefferson Central Appraisal District 2026 market value (land, improvements, ag and timber market value; the layout's 'Property market value'), as of supplement group 13, stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every record); Texas appraises as of January 1."
+terms:
+  url: https://jcad.org/data-download/
+  summary: "Jefferson Central Appraisal District 'Data Download' page: 'Appraisal Roll Data', zips of the PACS appraisal export for the 2025 and 2026 tax years (certified, then 'As supplemented'), plus GIS data, free, no login, no form. No license, disclaimer, use, redistribution, commercial-use or automated-access clause on the page, the home page or the zip's README (a Harris Govern guide to joining the files), and no paid tier (read 2026-12-23); footer '© 2026 Copyright Jefferson Central Appraisal District - Official Site'. jcad.org/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

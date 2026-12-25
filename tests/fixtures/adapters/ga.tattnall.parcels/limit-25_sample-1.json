@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "CURR_VAL": "$151,300",
+   "Class": "A",
+   "FID": 1,
+   "Land_Val": "$151,300",
+   "Owner": "TESTOWNER 7A3E2A",
+   "Parcel_No": "001    001"
+  },
+  {
+   "CURR_VAL": "$348,500",
+   "Class": "V",
+   "FID": 2,
+   "Land_Val": "$348,500",
+   "Owner": "TESTOWNER D1F401 LLC",
+   "Parcel_No": "001    001A"
+  },
+  {
+   "CURR_VAL": "$373,560",
+   "Class": "V",
+   "FID": 3,
+   "Land_Val": "$259,900",
+   "Owner": "TESTOWNER 3DA2DE",
+   "Parcel_No": "002    002"
+  },
+  {
+   "CURR_VAL": "$366,300",
+   "Class": "V",
+   "FID": 4,
+   "Land_Val": "$48,000",
+   "Owner": "TESTOWNER EF8FC8 LLC",
+   "Parcel_No": "002    002A"
+  },
+  {
+   "CURR_VAL": "$165,500",
+   "Class": "R",
+   "FID": 5,
+   "Land_Val": "$25,400",
+   "Owner": "TESTOWNER 90E8AC",
+   "Parcel_No": "002    004"
+  },
+  {
+   "CURR_VAL": "$103,200",
+   "Class": "R",
+   "FID": 6,
+   "Land_Val": "$22,300",
+   "Owner": "TESTOWNER 0C9E93",
+   "Parcel_No": "002    005"
+  },
+  {
+   "CURR_VAL": "$24,900",
+   "Class": "R",
+   "FID": 7,
+   "Land_Val": "$24,900",
+   "Owner": "TESTOWNER 7B8905 INC",
+   "Parcel_No": "002    006"
+  },
+  {
+   "CURR_VAL": "$23,500",
+   "Class": "R",
+   "FID": 8,
+   "Land_Val": "$23,500",
+   "Owner": "TESTOWNER 7B8905 INC",
+   "Parcel_No": "002    007"
+  },
+  {
+   "CURR_VAL": "$22,300",
+   "Class": "R",
+   "FID": 9,
+   "Land_Val": "$22,300",
+   "Owner": "TESTOWNER 7B8905 INC",
+   "Parcel_No": "002    008"
+  },
+  {
+   "CURR_VAL": "$22,000",
+   "Class": "R",
+   "FID": 10,
+   "Land_Val": "$22,000",
+   "Owner": "TESTOWNER 7B8905 INC",
+   "Parcel_No": "002    009"
+  },
+  {
+   "CURR_VAL": "$22,300",
+   "Class": "R",
+   "FID": 11,
+   "Land_Val": "$22,300",
+   "Owner": "TESTOWNER 836772",
+   "Parcel_No": "002    010"
+  },
+  {
+   "CURR_VAL": "$22,700",
+   "Class": "R",
+   "FID": 12,
+   "Land_Val": "$22,700",
+   "Owner": "TESTOWNER 5928AF",
+   "Parcel_No": "002    011"
+  },
+  {
+   "CURR_VAL": "$23,300",
+   "Class": "R",
+   "FID": 13,
+   "Land_Val": "$23,300",
+   "Owner": "TESTOWNER 5928AF",
+   "Parcel_No": "002    012"
+  },
+  {
+   "CURR_VAL": "$25,200",
+   "Class": "R",
+   "FID": 14,
+   "Land_Val": "$25,200",
+   "Owner": "TESTOWNER 5928AF",
+   "Parcel_No": "002    013"
+  },
+  {
+   "CURR_VAL": "$28,600",
+   "Class": "R",
+   "FID": 15,
+   "Land_Val": "$28,600",
+   "Owner": "TESTOWNER 87F31C",
+   "Parcel_No": "002    014"
+  },
+  {
+   "CURR_VAL": "$67,000",
+   "Class": "R",
+   "FID": 16,
+   "Land_Val": "$32,800",
+   "Owner": "TESTOWNER E9DE61",
+   "Parcel_No": "002    015"
+  },
+  {
+   "CURR_VAL": "$27,400",
+   "Class": "R",
+   "FID": 17,
+   "Land_Val": "$27,400",
+   "Owner": "TESTOWNER C705BC",
+   "Parcel_No": "002    017"
+  },
+  {
+   "CURR_VAL": "$27,000",
+   "Class": "R",
+   "FID": 18,
+   "Land_Val": "$27,000",
+   "Owner": "TESTOWNER C705BC",
+   "Parcel_No": "002    018"
+  },
+  {
+   "CURR_VAL": "$185,900",
+   "Class": "R",
+   "FID": 19,
+   "Land_Val": "$42,300",
+   "Owner": "TESTOWNER BCE5C2",
+   "Parcel_No": "002    019"
+  },
+  {
+   "CURR_VAL": "$394,100",
+   "Class": "R",
+   "FID": 20,
+   "Land_Val": "$73,600",
+   "Owner": "TESTOWNER 932B36",
+   "Parcel_No": "002    025"
+  },
+  {
+   "CURR_VAL": "$24,300",
+   "Class": "R",
+   "FID": 21,
+   "Land_Val": "$11,300",
+   "Owner": "TESTOWNER 60AB79",
+   "Parcel_No": "002    031"
+  },
+  {
+   "CURR_VAL": "$407,200",
+   "Class": "A",
+   "FID": 22,
+   "Land_Val": "$407,200",
+   "Owner": "TESTOWNER EF8FC8 LLC",
+   "Parcel_No": "003    001"
+  },
+  {
+   "CURR_VAL": "$1,198,000",
+   "Class": "V",
+   "FID": 23,
+   "Land_Val": "$794,800",
+   "Owner": "TESTOWNER 350F4E LLC",
+   "Parcel_No": "003    002"
+  },
+  {
+   "CURR_VAL": "$24,480",
+   "Class": "A",
+   "FID": 24,
+   "Land_Val": "$18,900",
+   "Owner": "TESTOWNER D9E8E7",
+   "Parcel_No": "003    005"
+  },
+  {
+   "CURR_VAL": "$115,000",
+   "Class": "V",
+   "FID": 25,
+   "Land_Val": "$115,000",
+   "Owner": "TESTOWNER 1D7EF6",
+   "Parcel_No": "003    005A"
+  }
+ ],
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Tattnall_Web_Map_WFL1/FeatureServer/4",
+ "shapes": [
+  {
+   "centroid": [
+    -82.2258375,
+    32.3052105
+   ]
+  },
+  {
+   "centroid": [
+    -82.2264431,
+    32.3140227
+   ]
+  },
+  {
+   "centroid": [
+    -82.2243338,
+    32.2909603
+   ]
+  },
+  {
+   "centroid": [
+    -82.2210865,
+    32.2888412
+   ]
+  },
+  {
+   "centroid": [
+    -82.2271425,
+    32.2846223
+   ]
+  },
+  {
+   "centroid": [
+    -82.2267639,
+    32.2839649
+   ]
+  },
+  {
+   "centroid": [
+    -82.226682,
+    32.2834578
+   ]
+  },
+  {
+   "centroid": [
+    -82.2264481,
+    32.2829901
+   ]
+  },
+  {
+   "centroid": [
+    -82.2261293,
+    32.2825064
+   ]
+  },
+  {
+   "centroid": [
+    -82.2258625,
+    32.2819937
+   ]
+  },
+  {
+   "centroid": [
+    -82.2257118,
+    32.2814117
+   ]
+  },
+  {
+   "centroid": [
+    -82.2255428,
+    32.2808314
+   ]
+  },
+  {
+   "centroid": [
+    -82.225486,
+    32.2802127
+   ]
+  },
+  {
+   "centroid": [
+    -82.2255266,
+    32.2795308
+   ]
+  },
+  {
+   "centroid": [
+    -82.2256424,
+    32.2788779
+   ]
+  },
+  {
+   "centroid": [
+    -82.2244273,
+    32.2784903
+   ]
+  },
+  {
+   "centroid": [
+    -82.2242961,
+    32.2777354
+   ]
+  },
+  {
+   "centroid": [
+    -82.2238823,
+    32.2773299
+   ]
+  },
+  {
+   "centroid": [
+    -82.2225843,
+    32.2768569
+   ]
+  },
+  {
+   "centroid": [
+    -82.2205053,
+    32.2786194
+   ]
+  },
+  {
+   "centroid": [
+    -82.2225255,
+    32.2792074
+   ]
+  },
+  {
+   "centroid": [
+    -82.2151489,
+    32.2974481
+   ]
+  },
+  {
+   "centroid": [
+    -82.2093451,
+    32.3075299
+   ]
+  },
+  {
+   "centroid": [
+    -82.1973023,
+    32.3087666
+   ]
+  },
+  {
+   "centroid": [
+    -82.1930516,
+    32.3103397
+   ]
+  }
+ ],
+ "where": "1=1"
+}

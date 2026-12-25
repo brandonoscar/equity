@@ -1,0 +1,181 @@
+{
+ "dataset": "myfc-nh6n",
+ "rows": [
+  {
+   "assessment_no": "000-0001-9",
+   "conv_instrument_no": "787-1141",
+   "instrument_type": "C/S",
+   "tax_year": "2018",
+   "transfer_date": "2002-12-11T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0001-9",
+   "conv_instrument_no": "787-1141",
+   "instrument_type": "C/S",
+   "tax_year": "2019",
+   "transfer_date": "2002-12-11T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0001-9",
+   "conv_instrument_no": "787-1141",
+   "instrument_type": "C/S",
+   "tax_year": "2020",
+   "transfer_date": "2002-12-11T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0001-9",
+   "conv_instrument_no": "787-1141",
+   "instrument_type": "C/S",
+   "tax_year": "2021",
+   "transfer_date": "2002-12-11T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0001-9",
+   "conv_instrument_no": "787-1141",
+   "instrument_type": "C/S",
+   "tax_year": "2022",
+   "transfer_date": "2002-12-11T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0002-7",
+   "conv_instrument_no": "489-1144",
+   "instrument_type": "T/R",
+   "tax_year": "2017",
+   "transfer_date": "2003-02-24T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0002-7",
+   "conv_instrument_no": "880-1284",
+   "instrument_type": "ADJUDICATION",
+   "tax_year": "2018",
+   "transfer_date": "2017-10-25T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0002-7",
+   "conv_instrument_no": "880-1284",
+   "instrument_type": "ADJUDICATION",
+   "tax_year": "2019",
+   "transfer_date": "2017-10-25T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0002-7",
+   "conv_instrument_no": "880-1284",
+   "instrument_type": "ADJUDICATION",
+   "tax_year": "2020",
+   "transfer_date": "2017-10-25T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0002-7",
+   "conv_instrument_no": "880-1284",
+   "instrument_type": "ADJUDICATION",
+   "tax_year": "2021",
+   "transfer_date": "2017-10-25T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0002-7",
+   "conv_instrument_no": "880-1284",
+   "instrument_type": "ADJUDICATION",
+   "tax_year": "2022",
+   "transfer_date": "2017-10-25T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0002-7",
+   "conv_instrument_no": "880-1284",
+   "instrument_type": "ADJ.",
+   "tax_year": "2023",
+   "transfer_date": "2017-10-25T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2017",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2017",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2018",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2018",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2019",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2019",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2020",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2020",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2021",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2021",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2022",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0003-5",
+   "conv_instrument_no": "735-1159",
+   "instrument_type": "C/S",
+   "tax_year": "2022",
+   "transfer_date": "2004-04-14T00:00:00.000"
+  },
+  {
+   "assessment_no": "000-0004-3",
+   "conv_instrument_no": "611-1276",
+   "instrument_type": "C/S",
+   "tax_year": "2017",
+   "transfer_date": "2016-10-26T00:00:00.000"
+  }
+ ],
+ "where": "(tax_year >= '2015' AND tax_year <= '2023' AND conv_instrument_no LIKE '%_-_%' AND NOT conv_instrument_no LIKE '0-%' AND NOT conv_instrument_no LIKE '%-0' AND transfer_date < '2024-01-01')"
+}

@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Address": "",
+   "Address_2": "",
+   "City_State": ", ",
+   "OBJECTID": 1,
+   "Owner_Name_1": "TESTOWNER 110D82",
+   "PIN": "1735400005",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 0
+  },
+  {
+   "Address": "1169 TEST ST",
+   "Address_2": "",
+   "City_State": "DU BOIS, IL",
+   "OBJECTID": 2,
+   "Owner_Name_1": "TESTOWNER FC624B",
+   "PIN": "1935300004",
+   "Property_Class": 40,
+   "Site_Address_1": "8172 TEST ST",
+   "Zip_Code": 62831
+  },
+  {
+   "Address": "6896 TEST ST",
+   "Address_2": "",
+   "City_State": "TAMAROA, IL",
+   "OBJECTID": 3,
+   "Owner_Name_1": "TESTOWNER B739B5",
+   "PIN": "1836300010",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 628880000
+  },
+  {
+   "Address": "1533 TEST ST",
+   "Address_2": "",
+   "City_State": "TAMAROA, IL",
+   "OBJECTID": 4,
+   "Owner_Name_1": "TESTOWNER 0F4EA2",
+   "PIN": "1836300009",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 62888
+  },
+  {
+   "Address": "4207 TEST ST",
+   "Address_2": "",
+   "City_State": "NASHVILLE, IL",
+   "OBJECTID": 5,
+   "Owner_Name_1": "TESTOWNER E4B08B",
+   "PIN": "1736400011",
+   "Property_Class": 40,
+   "Site_Address_1": "2531 TEST ST",
+   "Zip_Code": 62263
+  },
+  {
+   "Address": "3034 TEST ST",
+   "Address_2": "",
+   "City_State": "NASHVILLE, IL",
+   "OBJECTID": 6,
+   "Owner_Name_1": "TESTOWNER 5C60C7",
+   "PIN": "1736400015",
+   "Property_Class": 11,
+   "Site_Address_1": "3574 TEST ST",
+   "Zip_Code": 622630000
+  },
+  {
+   "Address": "3567 TEST ST",
+   "Address_2": "",
+   "City_State": "NASHVILLE, IL",
+   "OBJECTID": 7,
+   "Owner_Name_1": "TESTOWNER 17C6C6",
+   "PIN": "1736400016",
+   "Property_Class": 40,
+   "Site_Address_1": "9047 TEST ST",
+   "Zip_Code": 62263
+  },
+  {
+   "Address": "8067 TEST ST",
+   "Address_2": "",
+   "City_State": "DU BOIS, IL",
+   "OBJECTID": 8,
+   "Owner_Name_1": "TESTOWNER 3C0FED",
+   "PIN": "1935400008",
+   "Property_Class": 11,
+   "Site_Address_1": "512 TEST ST",
+   "Zip_Code": 62831
+  },
+  {
+   "Address": "",
+   "Address_2": "",
+   "City_State": ", ",
+   "OBJECTID": 9,
+   "Owner_Name_1": "TESTOWNER 378AAE",
+   "PIN": "1935400011",
+   "Property_Class": 40,
+   "Site_Address_1": "1839 TEST ST",
+   "Zip_Code": 0
+  },
+  {
+   "Address": "6699 TEST ST",
+   "Address_2": "9084 TEST ST",
+   "City_State": "NASHVILLE, IL",
+   "OBJECTID": 10,
+   "Owner_Name_1": "TESTOWNER B1A798",
+   "PIN": "1736400014",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 62263
+  },
+  {
+   "Address": "7479 TEST ST",
+   "Address_2": "",
+   "City_State": "OAKDALE, IL",
+   "OBJECTID": 11,
+   "Owner_Name_1": "TESTOWNER 4B238F",
+   "PIN": "1733400006",
+   "Property_Class": 11,
+   "Site_Address_1": "1620 TEST ST",
+   "Zip_Code": 622680000
+  },
+  {
+   "Address": "4942 TEST ST",
+   "Address_2": "",
+   "City_State": "OAKDALE, IL",
+   "OBJECTID": 12,
+   "Owner_Name_1": "TESTOWNER C39DC1",
+   "PIN": "1734300003",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 622680000
+  },
+  {
+   "Address": "1479 TEST ST",
+   "Address_2": "",
+   "City_State": "DU BOIS, IL",
+   "OBJECTID": 13,
+   "Owner_Name_1": "TESTOWNER 1C1675 LLC",
+   "PIN": "1931300003",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 62831
+  },
+  {
+   "Address": "",
+   "Address_2": "",
+   "City_State": ", ",
+   "OBJECTID": 14,
+   "Owner_Name_1": "TESTOWNER 745FC8",
+   "PIN": "1931300007",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 0
+  },
+  {
+   "Address": "3187 TEST ST",
+   "Address_2": "",
+   "City_State": "OAKDALE, IL",
+   "OBJECTID": 15,
+   "Owner_Name_1": "TESTOWNER 579AB3",
+   "PIN": "1635400007",
+   "Property_Class": 30,
+   "Site_Address_1": "    ",
+   "Zip_Code": 62268
+  },
+  {
+   "Address": "3855 TEST ST",
+   "Address_2": "",
+   "City_State": "OAKDALE, IL",
+   "OBJECTID": 16,
+   "Owner_Name_1": "TESTOWNER 920559",
+   "PIN": "1731300007",
+   "Property_Class": 11,
+   "Site_Address_1": "1390 TEST ST",
+   "Zip_Code": 62268
+  },
+  {
+   "Address": "4136 TEST ST",
+   "Address_2": "",
+   "City_State": "OAKDALE, IL",
+   "OBJECTID": 17,
+   "Owner_Name_1": "TESTOWNER D58E5B",
+   "PIN": "1731300006",
+   "Property_Class": 11,
+   "Site_Address_1": "5355 TEST ST",
+   "Zip_Code": 622680000
+  },
+  {
+   "Address": "3065 TEST ST",
+   "Address_2": "",
+   "City_State": "ASHLEY, IL",
+   "OBJECTID": 18,
+   "Owner_Name_1": "TESTOWNER 17A4FA",
+   "PIN": "1912400003",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 628080000
+  },
+  {
+   "Address": "8813 TEST ST",
+   "Address_2": "",
+   "City_State": "COULTERVILLE, IL",
+   "OBJECTID": 19,
+   "Owner_Name_1": "TESTOWNER C719CA",
+   "PIN": "1634400013",
+   "Property_Class": 40,
+   "Site_Address_1": "8055 TEST ST",
+   "Zip_Code": 622370000
+  },
+  {
+   "Address": "4780 TEST ST",
+   "Address_2": "",
+   "City_State": "NEW PHILADELPHIA, OH",
+   "OBJECTID": 20,
+   "Owner_Name_1": "TESTOWNER 3A4D23",
+   "PIN": "1835400005",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 446630000
+  },
+  {
+   "Address": "3187 TEST ST",
+   "Address_2": "",
+   "City_State": "OAKDALE, IL",
+   "OBJECTID": 21,
+   "Owner_Name_1": "TESTOWNER 579AB3",
+   "PIN": "1635400011",
+   "Property_Class": 40,
+   "Site_Address_1": "3287 TEST ST",
+   "Zip_Code": 62268
+  },
+  {
+   "Address": "4188 TEST ST",
+   "Address_2": "",
+   "City_State": "NASHVILLE, IL",
+   "OBJECTID": 22,
+   "Owner_Name_1": "TESTOWNER C0D76C",
+   "PIN": "1833300003",
+   "Property_Class": 11,
+   "Site_Address_1": "977 TEST ST",
+   "Zip_Code": 622630000
+  },
+  {
+   "Address": "1142 TEST ST",
+   "Address_2": "",
+   "City_State": "NASHVILLE, IL",
+   "OBJECTID": 23,
+   "Owner_Name_1": "TESTOWNER 402E9F",
+   "PIN": "1833400004",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 622630000
+  },
+  {
+   "Address": "5872 TEST ST",
+   "Address_2": "",
+   "City_State": "EDWARDSVILLE, IL",
+   "OBJECTID": 24,
+   "Owner_Name_1": "TESTOWNER 3A5CC3",
+   "PIN": "1531378007",
+   "Property_Class": 90,
+   "Site_Address_1": "3763 TEST ST",
+   "Zip_Code": 62025
+  },
+  {
+   "Address": "1932 TEST ST",
+   "Address_2": "1488 TEST ST",
+   "City_State": "NASHVILLE, IL",
+   "OBJECTID": 25,
+   "Owner_Name_1": "TESTOWNER 1983EB",
+   "PIN": "1833300004",
+   "Property_Class": 21,
+   "Site_Address_1": "    ",
+   "Zip_Code": 622632606
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_WashingtonIL/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.3916748,
+    38.2145662
+   ]
+  },
+  {
+   "centroid": [
+    -89.1790268,
+    38.2133851
+   ]
+  },
+  {
+   "centroid": [
+    -89.2731966,
+    38.2141955
+   ]
+  },
+  {
+   "centroid": [
+    -89.2761834,
+    38.2143032
+   ]
+  },
+  {
+   "centroid": [
+    -89.3745029,
+    38.2149817
+   ]
+  },
+  {
+   "centroid": [
+    -89.3790146,
+    38.2151104
+   ]
+  },
+  {
+   "centroid": [
+    -89.3768944,
+    38.2151221
+   ]
+  },
+  {
+   "centroid": [
+    -89.1744099,
+    38.213797
+   ]
+  },
+  {
+   "centroid": [
+    -89.1708045,
+    38.213905
+   ]
+  },
+  {
+   "centroid": [
+    -89.3745075,
+    38.2158917
+   ]
+  },
+  {
+   "centroid": [
+    -89.4314426,
+    38.21605
+   ]
+  },
+  {
+   "centroid": [
+    -89.4239514,
+    38.2159697
+   ]
+  },
+  {
+   "centroid": [
+    -89.2566664,
+    38.2149113
+   ]
+  },
+  {
+   "centroid": [
+    -89.253087,
+    38.2149503
+   ]
+  },
+  {
+   "centroid": [
+    -89.4986424,
+    38.2175065
+   ]
+  },
+  {
+   "centroid": [
+    -89.4739502,
+    38.217047
+   ]
+  },
+  {
+   "centroid": [
+    -89.4756287,
+    38.2171548
+   ]
+  },
+  {
+   "centroid": [
+    -89.148797,
+    38.2777222
+   ]
+  },
+  {
+   "centroid": [
+    -89.5247428,
+    38.2180879
+   ]
+  },
+  {
+   "centroid": [
+    -89.2800358,
+    38.2154747
+   ]
+  },
+  {
+   "centroid": [
+    -89.4986199,
+    38.2181654
+   ]
+  },
+  {
+   "centroid": [
+    -89.3307518,
+    38.2155929
+   ]
+  },
+  {
+   "centroid": [
+    -89.3167329,
+    38.2155889
+   ]
+  },
+  {
+   "centroid": [
+    -89.6963002,
+    38.2194936
+   ]
+  },
+  {
+   "centroid": [
+    -89.3260797,
+    38.2156362
+   ]
+  }
+ ],
+ "where": "1=1"
+}

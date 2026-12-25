@@ -1,0 +1,34 @@
+source_id: la.ouachita.parcels
+state: LA
+# City of Monroe GIS hosted 'MGO_Parcels' (ArcGIS Online item b2c2e5a1757d499084e7a0853133921b,
+# layer 'e911 parcels', 'Parcel feature for use in MGO' (the city's permitting system); covers
+# all of Ouachita Parish: 91,887 polygons on 2026-12-18, 89,762 with an Owner, data last edited
+# 2025-08-27): assessor owner name, mailing lines and 'CITY ST ZIP', physical address.
+# One row per polygon; 1,630 PINs have more than one polygon. Address_1 holds a second name or
+# care-of line and is not mapped; the street is Address_2 (Address_3, a second street line, is
+# filled on 1,404 rows). Situs_Numb is 0 on 21,237 rows without a house number (kept as
+# published).
+layer_url: https://services7.arcgis.com/MwglueBMxIOHOjKe/arcgis/rest/services/MGO_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "073"}
+filter: "PIN IS NOT NULL AND PIN <> 0"   # 42 polygons carry no PIN
+fields:
+  parcel_id: PIN         # '30683' (= Parcel_ID); Account is not mapped
+  owner1: Owner
+  mail_line1: Address_2
+  mail_line2: Address_3
+  mail_city_state_zip: CityStZip   # 'WEST MONROE LA 71291'
+  situs_line1: [Situs_Numb, Situs_Stre]
+  situs_city: Situs_City
+  situs_state: {const: LA}
+  situs_zip: Situs_Zip
+value_basis: "The layer has no value fields. HS is an exemption code (N, S, DV100, DV50, DV70, FRS, B, ...) whose meanings the publisher does not document, so no homestead flag is mapped. Prop_Type, Ward and the section/township/range columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b2c2e5a1757d499084e7a0853133921b
+  summary: "Public hosted feature layer of the City of Monroe (LA) GIS (account of the city's GIS staff, ci.monroe.la.us), no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no use-constraint text found. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

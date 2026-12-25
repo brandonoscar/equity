@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 1,
+   "OWNER_N": "TESTOWNER 08129A",
+   "PARCEL_IDA": "6183",
+   "P_ADDRESS": "3793 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER E63536",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 2,
+   "OWNER_N": "TESTOWNER 7ACDAF LLC",
+   "PARCEL_IDA": "10323",
+   "P_ADDRESS": "1289 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER F51BF6",
+   "USE_CODE": "Res Land - LD",
+   "ZIP": "24401",
+   "ZONING": "I3c"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 4,
+   "OWNER_N": "TESTOWNER 548171 INC",
+   "PARCEL_IDA": "10681",
+   "P_ADDRESS": "556 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 11C05B",
+   "USE_CODE": "Condominium - Comm",
+   "ZIP": "24402-2833",
+   "ZONING": "P1c"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 5,
+   "OWNER_N": "TESTOWNER 20087C",
+   "PARCEL_IDA": "12251",
+   "P_ADDRESS": "5550 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 1E6DBD",
+   "USE_CODE": "Condominium",
+   "ZIP": "24401",
+   "ZONING": "B2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 6,
+   "OWNER_N": "TESTOWNER B1A4C5",
+   "PARCEL_IDA": "11816",
+   "P_ADDRESS": "6355 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER F74663",
+   "USE_CODE": "Condominium",
+   "ZIP": "24401-4294",
+   "ZONING": "B2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 7,
+   "OWNER_N": "TESTOWNER 092626",
+   "PARCEL_IDA": "12337",
+   "P_ADDRESS": "127 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 79DB1A",
+   "USE_CODE": "Condominium",
+   "ZIP": "24401",
+   "ZONING": "TNDIc"
+  },
+  {
+   "CITY": "VALLEY HEAD",
+   "OBJECTID": 8,
+   "OWNER_N": "TESTOWNER F87645",
+   "PARCEL_IDA": "12144",
+   "P_ADDRESS": "3733 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "WV",
+   "STREET": "TESTOWNER 119A8F",
+   "USE_CODE": "Condominium",
+   "ZIP": "26294",
+   "ZONING": "TNDIc"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 9,
+   "OWNER_N": "TESTOWNER A1A4D4 LLC",
+   "PARCEL_IDA": "1484",
+   "P_ADDRESS": "1037 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER A68012",
+   "USE_CODE": "Gen Bus District",
+   "ZIP": "24401",
+   "ZONING": "B2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 10,
+   "OWNER_N": "TESTOWNER 6EE2E2",
+   "PARCEL_IDA": "1270",
+   "P_ADDRESS": "2073 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 260453",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24402",
+   "ZONING": "R4"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 11,
+   "OWNER_N": "TESTOWNER A71FE8",
+   "PARCEL_IDA": "359",
+   "P_ADDRESS": "350 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 291B5C",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401-3559",
+   "ZONING": "R1"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 12,
+   "OWNER_N": "TESTOWNER C858A1",
+   "PARCEL_IDA": "4912",
+   "P_ADDRESS": "7022 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 693B16",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "VERONA",
+   "OBJECTID": 13,
+   "OWNER_N": "TESTOWNER A12D23 LLC",
+   "PARCEL_IDA": "101772",
+   "P_ADDRESS": "7340 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 80250A",
+   "USE_CODE": "General Office",
+   "ZIP": "24482",
+   "ZONING": "B2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 14,
+   "OWNER_N": "TESTOWNER 55F262",
+   "PARCEL_IDA": "39",
+   "P_ADDRESS": "1002 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER F642E8",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "RICHMOND",
+   "OBJECTID": 15,
+   "OWNER_N": "TESTOWNER 042EAE LLC",
+   "PARCEL_IDA": "570",
+   "P_ADDRESS": "2144 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 47A4DB",
+   "USE_CODE": "Apartment - Res",
+   "ZIP": "23229",
+   "ZONING": "R3"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 16,
+   "OWNER_N": "TESTOWNER 3C832F",
+   "PARCEL_IDA": "4315",
+   "P_ADDRESS": "6808 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 2D6B3E",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R4"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 17,
+   "OWNER_N": "TESTOWNER 85B761",
+   "PARCEL_IDA": "679",
+   "P_ADDRESS": "1262 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER C10EB6",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R4"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 18,
+   "OWNER_N": "TESTOWNER 9C53D2",
+   "PARCEL_IDA": "693",
+   "P_ADDRESS": "4027 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 4E1E1A",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 19,
+   "OWNER_N": "TESTOWNER CEF174",
+   "PARCEL_IDA": "971",
+   "P_ADDRESS": "5443 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 1767D2",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 20,
+   "OWNER_N": "TESTOWNER 028F91",
+   "PARCEL_IDA": "991",
+   "P_ADDRESS": "4633 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 55B4A5",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R4"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 21,
+   "OWNER_N": "TESTOWNER 52CDAE",
+   "PARCEL_IDA": "1108",
+   "P_ADDRESS": "192 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER E18943",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R3"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 22,
+   "OWNER_N": "TESTOWNER 6E185D",
+   "PARCEL_IDA": "1146",
+   "P_ADDRESS": "8458 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 30DA61",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 23,
+   "OWNER_N": "TESTOWNER 644F05",
+   "PARCEL_IDA": "1181",
+   "P_ADDRESS": "176 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 50D556",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "WOODSTOCK ",
+   "OBJECTID": 24,
+   "OWNER_N": "TESTOWNER AD8BF2 LLC",
+   "PARCEL_IDA": "1243",
+   "P_ADDRESS": "5524 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "GA",
+   "STREET": "TESTOWNER 34B022",
+   "USE_CODE": "Dwelling - 1 Fam",
+   "ZIP": "30188",
+   "ZONING": "R3"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 25,
+   "OWNER_N": "TESTOWNER 8EF772",
+   "PARCEL_IDA": "1302",
+   "P_ADDRESS": "9041 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER 0A2F43",
+   "USE_CODE": "Res Land - LD",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  },
+  {
+   "CITY": "STAUNTON",
+   "OBJECTID": 26,
+   "OWNER_N": "TESTOWNER 2608DD",
+   "PARCEL_IDA": "1367",
+   "P_ADDRESS": "8010 TEST ST",
+   "P_City": "STAUNTON",
+   "P_State": "VA",
+   "P_Zip": "24401",
+   "STATE": "VA",
+   "STREET": "TESTOWNER F92F81",
+   "USE_CODE": "Res Land - LD",
+   "ZIP": "24401",
+   "ZONING": "R2"
+  }
+ ],
+ "layer": "https://services.arcgis.com/bp3MWUdz4OBPF6xz/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.0752846,
+    38.136254
+   ]
+  },
+  {
+   "centroid": [
+    -79.0911426,
+    38.1315537
+   ]
+  },
+  {
+   "centroid": [
+    -79.0558367,
+    38.1685271
+   ]
+  },
+  {
+   "centroid": [
+    -79.0742017,
+    38.1505437
+   ]
+  },
+  {
+   "centroid": [
+    -79.0725641,
+    38.1504221
+   ]
+  },
+  {
+   "centroid": [
+    -79.0676044,
+    38.1440745
+   ]
+  },
+  {
+   "centroid": [
+    -79.0664963,
+    38.1455376
+   ]
+  },
+  {
+   "centroid": [
+    -79.062752,
+    38.1337339
+   ]
+  },
+  {
+   "centroid": [
+    -79.0772872,
+    38.1516184
+   ]
+  },
+  {
+   "centroid": [
+    -79.0471301,
+    38.1674303
+   ]
+  },
+  {
+   "centroid": [
+    -79.0570483,
+    38.1726557
+   ]
+  },
+  {
+   "centroid": [
+    -79.0253045,
+    38.1885429
+   ]
+  },
+  {
+   "centroid": [
+    -79.0807068,
+    38.167693
+   ]
+  },
+  {
+   "centroid": [
+    -79.0930347,
+    38.1643217
+   ]
+  },
+  {
+   "centroid": [
+    -79.077917,
+    38.1525168
+   ]
+  },
+  {
+   "centroid": [
+    -79.0801002,
+    38.1476187
+   ]
+  },
+  {
+   "centroid": [
+    -79.0899845,
+    38.1500648
+   ]
+  },
+  {
+   "centroid": [
+    -79.0949379,
+    38.1706871
+   ]
+  },
+  {
+   "centroid": [
+    -79.0775336,
+    38.1531258
+   ]
+  },
+  {
+   "centroid": [
+    -79.0944354,
+    38.1633894
+   ]
+  },
+  {
+   "centroid": [
+    -79.0786363,
+    38.1618824
+   ]
+  },
+  {
+   "centroid": [
+    -79.0753829,
+    38.1676342
+   ]
+  },
+  {
+   "centroid": [
+    -79.0827105,
+    38.1422974
+   ]
+  },
+  {
+   "centroid": [
+    -79.0713951,
+    38.1560503
+   ]
+  },
+  {
+   "centroid": [
+    -79.0886799,
+    38.14755
+   ]
+  }
+ ],
+ "where": "1=1"
+}

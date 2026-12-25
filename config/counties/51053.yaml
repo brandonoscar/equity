@@ -1,0 +1,45 @@
+source_id: va.dinwiddie.parcels
+state: VA
+# Dinwiddie County (VA) parcels (layer 13 of 'Dinwiddie County Operational Layers READ ONLY',
+# the service behind the County's Parcel Viewer) on the County's ArcGIS Online organization
+# (item owner SChristmas@dinwiddieva.us, accessInformation 'Dinwiddie County GIS'; 20,056 rows
+# on 2026-12-18, data last edited 2026-12-18; MLNAM on 19,952): parcel polygons joined to the
+# Commissioner of the Revenue's real estate (CAMA) record: owner, owner mailing address,
+# property address, land / improvement / total values, land use and zoning. A few parcel
+# numbers appear on two rows (split polygons); the lowest OBJECTID row is used.
+# MFNAM (2,537 rows) mixes second owners and care-of lines: not mapped as an owner.
+# FullParcelAddress ('7608 ... DR DEWITT, VA 23850') has no comma between street and city, so
+# its parts are mapped instead (ParcelAddress, MPRCIT, MPRSTA, MPRZIP1). The deed book column
+# is '0' on most rows (filled on 5,030) and the instrument number (MINTYR / MINNO_) is often 0,
+# so no deed reference is mapped; TRNSF_RECORD_DATE / DateSold are not mapped.
+layer_url: https://services.arcgis.com/pXJ1hE8HkwpsRwne/arcgis/rest/services/Dinwiddie_Operational_Layers_view/FeatureServer/13
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "053"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: MAP_PIN     # '15-2A'
+  owner1: MLNAM
+  mail_line1: MADD1
+  mail_city: MCITY
+  mail_state: MSTATE
+  mail_zip: MZIP5
+  situs_line1: ParcelAddress
+  situs_city: MPRCIT
+  situs_state: MPRSTA
+  situs_zip: MPRZIP1
+  land_value: MTOTLD
+  bldg_value: MIMPRV
+  total_value: MTOTPR
+  land_use_code: MLUSE
+  zoning: Zoning
+extra_pii: [MFNAM, MADD2, FullParcelAddress, MDESC1, MDESC2, MDESC3, MDESC4, MGRNTR, MSTRT, MHSE_, PIN_OWNER]
+value_basis: "MTOTLD / MIMPRV / MTOTPR = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); MTOTPR is above 0 on 19,899 rows (TOT_REASSESS_* and TotalAppraisedValue repeat the same figures on sampled rows and are not mapped). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (METXYR, filled 2019 on most rows, is not a roll year of the current values). LandUseAssessment (land-use value), MSELLP and the building fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=03ce6d7bdf48408d9cfe1664bf714355
+  summary: "Dinwiddie County, VA ArcGIS Online organization (item owner SChristmas@dinwiddieva.us, the only owner of the organization's 50 public items), item 'Dinwiddie County Operational Layers READ ONLY' ('supports the Dinwiddie County Parcel Viewer'), public hosted feature service view, no login, token or fee. licenseInfo (read 2026-12-18): 'for informational purposes only and is not intended for legal, engineering, or surveying purposes ... By accessing or using this GIS data, users acknowledge and agree to the following: No Guarantee of Accuracy ... No Liability ... Third-Party Data ... Use at Your Own Risk ... No Legal Authority ... Updates and Modifications'; no resale, redistribution, commercial-use or mailing-list clause, and none on the organization's other public items. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -427,6 +427,18 @@ rules:
   - match: [ia.dnr.ust_liens]
     every_hours: 720
     mode: rebuild
+  # Harris County District Clerk Civil_Historical zip (every party of every civil case): the
+  # page offers one dated file (2026-02-07 when read 2026-12-23, 315 MB), replaced about once a
+  # year; a monthly look picks up the next one.
+  - match: [tx.harris.district.civil_case_parties]
+    every_hours: 720
+    mode: rebuild
+  # Harris County District Clerk Civil Parties JWEB files (party addresses): the page keeps the
+  # last 12 daily snapshots, so the newest is polled daily in append mode (rows already stored
+  # dropped) and addresses of cases that leave the snapshot stay in the lake.
+  - match: [tx.harris.district.civil_party_addresses]
+    every_hours: 24
+    mode: append
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists. The Odyssey Public Access courts are
   # excluded: one partition per filing day and one page per case, so a rebuild would read ten

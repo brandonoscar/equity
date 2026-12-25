@@ -1,0 +1,32 @@
+source_id: mi.mason.parcels
+state: MI
+# Mason County (MI) 'Parcels 2026' published by the County Equalization Department (ArcGIS Online
+# item owner masoncounty_equalization; 24,760 rows on 2026-12-18, data last edited 2026-12-09;
+# pnum on 24,563, OwnerName on 24,559, Propaddr on 18,763, Sev above 0 on 23,523): owner(s),
+# owner mailing address, property address, class, SEV, taxable value, three years of tax
+# billed, last sale.
+# Owneraddre is the whole mailing address in one string ('LINE, CITY, ST 12345'), read as
+# mail_full. Propaddr is the street line; the layer has no situs city or ZIP.
+layer_url: https://services6.arcgis.com/eojfSqF7rM94Z7MZ/arcgis/rest/services/Parcels_2026/FeatureServer/3
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "105"}
+fields:
+  tax_year: {const: 2026}
+  parcel_id: pnum        # '001-001-013-00'
+  owner1: OwnerName
+  owner2: OwneName2
+  mail_full: Owneraddre
+  situs_line1: Propaddr
+  situs_state: {const: MI}
+  land_use_code: Propertycl
+  assessed_value: Sev
+value_basis: "Sev = state equalized value (Michigan: 50% of true cash value, MCL 211.27a); TX (taxable value, capped under Proposal A) is not mapped. tax_year is the const 2026: the item is 'Parcels 2026', last edited 2026-12-09, after the 2026 March Board of Review; point layer_url at the County's 2027 layer and bump the const when it is published. The summer/winter/village tax columns, the last sale (LatestSale is the sale date, not a recording date, so Liberpage writes no instrument), grantor/grantee and the legal description are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=181a7b95f05642f5b18d63169810aead
+  summary: "Mason County Equalization's ArcGIS Online org (item owner masoncounty_equalization; its public items are the county's Property, Owner and Parcels 2026 layers) item 'Parcels 2026', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

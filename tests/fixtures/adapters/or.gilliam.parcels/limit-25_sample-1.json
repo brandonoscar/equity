@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "ACCNUM": 1119,
+   "M_ADDRESS": "4145 TEST ST",
+   "M_CITY": "PORTLAND",
+   "M_STATE": "OR",
+   "M_ZIP": "97221",
+   "OBJECTID": 1,
+   "OWNERSHIP": "TESTOWNER BC5583 LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1122,
+   "M_ADDRESS": "4145 TEST ST",
+   "M_CITY": "PORTLAND",
+   "M_STATE": "OR",
+   "M_ZIP": "97221",
+   "OBJECTID": 2,
+   "OWNERSHIP": "TESTOWNER BC5583 LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1126,
+   "M_ADDRESS": "7361 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 3,
+   "OWNERSHIP": "TESTOWNER 25374B",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1105,
+   "M_ADDRESS": "5796 TEST ST",
+   "M_CITY": "HERMISTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97838",
+   "OBJECTID": 4,
+   "OWNERSHIP": "TESTOWNER 530A6F LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1115,
+   "M_ADDRESS": "7951 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 5,
+   "OWNERSHIP": "TESTOWNER F431AE",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1116,
+   "M_ADDRESS": "7951 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 6,
+   "OWNERSHIP": "TESTOWNER F431AE",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1659,
+   "M_ADDRESS": "6291 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 7,
+   "OWNERSHIP": "TESTOWNER 230D43",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1659,
+   "M_ADDRESS": "6291 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 8,
+   "OWNERSHIP": "TESTOWNER 230D43",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1139,
+   "M_ADDRESS": "7562 TEST ST",
+   "M_CITY": "BAKER CITY",
+   "M_STATE": "OR",
+   "M_ZIP": "97814",
+   "OBJECTID": 9,
+   "OWNERSHIP": "TESTOWNER AFED61 LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1139,
+   "M_ADDRESS": "7562 TEST ST",
+   "M_CITY": "BAKER CITY",
+   "M_STATE": "OR",
+   "M_ZIP": "97814",
+   "OBJECTID": 10,
+   "OWNERSHIP": "TESTOWNER AFED61 LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1142,
+   "M_ADDRESS": "7562 TEST ST",
+   "M_CITY": "BAKER CITY",
+   "M_STATE": "OR",
+   "M_ZIP": "97814",
+   "OBJECTID": 11,
+   "OWNERSHIP": "TESTOWNER AFED61 LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1143,
+   "M_ADDRESS": "7951 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 12,
+   "OWNERSHIP": "TESTOWNER F431AE",
+   "PROPERTY_CLASS": 559
+  },
+  {
+   "ACCNUM": 1147,
+   "M_ADDRESS": "7951 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 13,
+   "OWNERSHIP": "TESTOWNER F431AE",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1128,
+   "M_ADDRESS": "6161 TEST ST",
+   "M_CITY": "WILLOWS",
+   "M_STATE": "CA",
+   "M_ZIP": "95988",
+   "OBJECTID": 14,
+   "OWNERSHIP": "TESTOWNER 33E55D LP",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1662,
+   "M_ADDRESS": "6291 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 15,
+   "OWNERSHIP": "TESTOWNER 230D43",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1662,
+   "M_ADDRESS": "6291 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 16,
+   "OWNERSHIP": "TESTOWNER 230D43",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1150,
+   "M_ADDRESS": "5483 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 17,
+   "OWNERSHIP": "TESTOWNER 2FDC7D",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1156,
+   "M_ADDRESS": "7361 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 18,
+   "OWNERSHIP": "TESTOWNER 25374B",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 4488,
+   "M_ADDRESS": "7361 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 19,
+   "OWNERSHIP": "TESTOWNER 25374B",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 3313,
+   "M_ADDRESS": "7519 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812-6513",
+   "OBJECTID": 20,
+   "OWNERSHIP": "TESTOWNER 11088E",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1130,
+   "M_ADDRESS": "5796 TEST ST",
+   "M_CITY": "HERMISTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97838",
+   "OBJECTID": 21,
+   "OWNERSHIP": "TESTOWNER 530A6F LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1133,
+   "M_ADDRESS": "6559 TEST ST",
+   "M_CITY": "PORTLAND",
+   "M_STATE": "OR",
+   "M_ZIP": "97215",
+   "OBJECTID": 22,
+   "OWNERSHIP": "TESTOWNER 87B49E LLC",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 3288,
+   "M_ADDRESS": "6559 TEST ST",
+   "M_CITY": "PORTLAND",
+   "M_STATE": "OR",
+   "M_ZIP": "97215",
+   "OBJECTID": 23,
+   "OWNERSHIP": "TESTOWNER 2602A8",
+   "PROPERTY_CLASS": 981
+  },
+  {
+   "ACCNUM": 1136,
+   "M_ADDRESS": "7951 TEST ST",
+   "M_CITY": "ARLINGTON",
+   "M_STATE": "OR",
+   "M_ZIP": "97812",
+   "OBJECTID": 24,
+   "OWNERSHIP": "TESTOWNER F431AE",
+   "PROPERTY_CLASS": 551
+  },
+  {
+   "ACCNUM": 1657,
+   "M_ADDRESS": "7562 TEST ST",
+   "M_CITY": "BAKER CITY",
+   "M_STATE": "OR",
+   "M_ZIP": "97814",
+   "OBJECTID": 25,
+   "OWNERSHIP": "TESTOWNER AFED61 LLC",
+   "PROPERTY_CLASS": 551
+  }
+ ],
+ "layer": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Gilliam01_TL/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -120.3840814,
+    45.5510357
+   ]
+  },
+  {
+   "centroid": [
+    -120.4009078,
+    45.5584671
+   ]
+  },
+  {
+   "centroid": [
+    -120.3764487,
+    45.5218451
+   ]
+  },
+  {
+   "centroid": [
+    -120.3899898,
+    45.5880044
+   ]
+  },
+  {
+   "centroid": [
+    -120.3832903,
+    45.5733615
+   ]
+  },
+  {
+   "centroid": [
+    -120.3788443,
+    45.5760597
+   ]
+  },
+  {
+   "centroid": [
+    -120.2527956,
+    45.5624224
+   ]
+  },
+  {
+   "centroid": [
+    -120.2618361,
+    45.5543415
+   ]
+  },
+  {
+   "centroid": [
+    -120.2890861,
+    45.5717341
+   ]
+  },
+  {
+   "centroid": [
+    -120.3135821,
+    45.5684008
+   ]
+  },
+  {
+   "centroid": [
+    -120.3079744,
+    45.5566337
+   ]
+  },
+  {
+   "centroid": [
+    -120.3457249,
+    45.5570537
+   ]
+  },
+  {
+   "centroid": [
+    -120.3161593,
+    45.5457195
+   ]
+  },
+  {
+   "centroid": [
+    -120.2880233,
+    45.602708
+   ]
+  },
+  {
+   "centroid": [
+    -120.2501995,
+    45.5571101
+   ]
+  },
+  {
+   "centroid": [
+    -120.251809,
+    45.5537177
+   ]
+  },
+  {
+   "centroid": [
+    -120.2512787,
+    45.5427201
+   ]
+  },
+  {
+   "centroid": [
+    -120.320793,
+    45.5252142
+   ]
+  },
+  {
+   "centroid": [
+    -120.3163681,
+    45.5187496
+   ]
+  },
+  {
+   "centroid": [
+    -120.277278,
+    45.5196387
+   ]
+  },
+  {
+   "centroid": [
+    -120.3500766,
+    45.5975996
+   ]
+  },
+  {
+   "centroid": [
+    -120.3203263,
+    45.5838756
+   ]
+  },
+  {
+   "centroid": [
+    -120.2971734,
+    45.5723637
+   ]
+  },
+  {
+   "centroid": [
+    -120.3633012,
+    45.5696485
+   ]
+  },
+  {
+   "centroid": [
+    -120.270516,
+    45.5692083
+   ]
+  }
+ ],
+ "where": "1=1"
+}

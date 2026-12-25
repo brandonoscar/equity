@@ -1,0 +1,30 @@
+source_id: sc.orangeburg.parcels
+state: SC
+# Orangeburg County (SC) tax parcels joined to the assessor's owner records, published by the
+# County GIS on its ArcGIS Online organization: item 'Orangeburg County Public Tax Parcel
+# Map_WFL1' ('Orangeburg County main public tax parcel map. All Layers.'), layer 0 'Tax Parcels'
+# (62,632 rows on 2026-12-18, rebuilt nightly: every row's EditDate is 2026-12-17; parcel_id and
+# owner1 filled on 61,902): owner name, owner mailing address.
+# The county flags owners it redacts (FIRST_RedactInfo 'Yes', 1 row on 2026-12-18, owner still
+# filled): the filter leaves those rows out.
+layer_url: https://services2.arcgis.com/bUKn95BqgpYYTnx3/arcgis/rest/services/Main_Public_Tax_Parcel_Map_WFL1/FeatureServer/0
+filter: "FIRST_RedactInfo = 'No'"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "075"}
+fields:
+  parcel_id: MAPBLOLOT   # tax map number, '0142-16-13-004.000'; parcel_id ('0930277') is the account number
+  owner1: owner1
+  mail_line1: own_street
+  mail_city: own_city
+  mail_state: own_state
+  mail_zip: own_zip      # ZIP+4 '29146-9208'
+value_basis: "NO VALUES: the layer carries no appraised or assessed value, no tax year, no site address and no deed fields. parcel_id / CMPLNN are the assessor's account number and are not mapped (MAPBLOLOT, the tax map number, is the parcel id). FIRST_OMAPTXT (an older map number), PLATBK / PLATPG / PlatInstrument (the plat, not a deed), the property-card link fields and CalculatedAcres are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=10a8336bf0914517bf40bdc8724b7676
+  summary: "Orangeburg County (SC) GIS's ArcGIS Online organization (item owner wjeffcoat_oc), public hosted feature service 'Orangeburg County Public Tax Parcel Map_WFL1', item access 'public', no login, token or fee. Item snippet 'Orangeburg County main public tax parcel map. All Layers.'; description, licenseInfo and accessInformation empty, no copyrightText (read 2026-12-18); no resale, redistribution, mailing-list or automated-access clause found. None of the org's 198 public items (7 owners) carries a use-restriction or redistribution clause (read 2026-12-18). The county marks owners it redacts (FIRST_RedactInfo); those rows are filtered out. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

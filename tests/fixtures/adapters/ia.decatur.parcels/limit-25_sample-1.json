@@ -1,0 +1,658 @@
+{
+ "attributes": [
+  {
+   "DeededBook": "2003",
+   "DeededPage": "292",
+   "FullLandValue": 18775,
+   "FullTotalValue": 18775,
+   "MailCity": "DAVIS CITY",
+   "MailLine1": "TESTOWNER D9BF6E",
+   "MailLine2": null,
+   "MailPostalCode": "50065",
+   "MailState": "IA",
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER 83E623",
+   "PIN": "1520300001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2025",
+   "DeededPage": "646",
+   "FullLandValue": 9779,
+   "FullTotalValue": 9779,
+   "MailCity": "GRANGER",
+   "MailLine1": "TESTOWNER 5DB869",
+   "MailLine2": null,
+   "MailPostalCode": "50109",
+   "MailState": "IA",
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER 90FEA3 LLC",
+   "PIN": "1624400001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2024",
+   "DeededPage": "686",
+   "FullLandValue": 18342,
+   "FullTotalValue": 18342,
+   "MailCity": "ERIE",
+   "MailLine1": "TESTOWNER 7A7FB2",
+   "MailLine2": null,
+   "MailPostalCode": "16508",
+   "MailState": "PA",
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER AF6677",
+   "PIN": "1422400002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2021",
+   "DeededPage": "1204",
+   "FullLandValue": 15887,
+   "FullTotalValue": 15887,
+   "MailCity": "LINEVILLE",
+   "MailLine1": "TESTOWNER 39ED97",
+   "MailLine2": null,
+   "MailPostalCode": "50147",
+   "MailState": "IA",
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 79BE17",
+   "PIN": "1623300002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2024",
+   "DeededPage": "1520",
+   "FullLandValue": 17980,
+   "FullTotalValue": 17980,
+   "MailCity": "WAUCOMA",
+   "MailLine1": "TESTOWNER 6CECCE",
+   "MailLine2": null,
+   "MailPostalCode": "52171",
+   "MailState": "IA",
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER 957FC9 INC",
+   "PIN": "1624300002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2024",
+   "DeededPage": "1520",
+   "FullLandValue": 16437,
+   "FullTotalValue": 16437,
+   "MailCity": "WAUCOMA",
+   "MailLine1": "TESTOWNER 6CECCE",
+   "MailLine2": null,
+   "MailPostalCode": "52171",
+   "MailState": "IA",
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 957FC9 INC",
+   "PIN": "1623400001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2024",
+   "DeededPage": "1520",
+   "FullLandValue": 21332,
+   "FullTotalValue": 21332,
+   "MailCity": "WAUCOMA",
+   "MailLine1": "TESTOWNER 6CECCE",
+   "MailLine2": null,
+   "MailPostalCode": "52171",
+   "MailState": "IA",
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 957FC9 INC",
+   "PIN": "1623400002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2024",
+   "DeededPage": "1520",
+   "FullLandValue": 17441,
+   "FullTotalValue": 17441,
+   "MailCity": "WAUCOMA",
+   "MailLine1": "TESTOWNER 6CECCE",
+   "MailLine2": null,
+   "MailPostalCode": "52171",
+   "MailState": "IA",
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 957FC9 INC",
+   "PIN": "1624300001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2014",
+   "DeededPage": "674",
+   "FullLandValue": 25166,
+   "FullTotalValue": 25166,
+   "MailCity": "HOLLAND",
+   "MailLine1": "TESTOWNER C42270",
+   "MailLine2": null,
+   "MailPostalCode": "49423",
+   "MailState": "MI",
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER AB66F5",
+   "PIN": "1422400001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2004",
+   "DeededPage": "67",
+   "FullLandValue": 21229,
+   "FullTotalValue": 21229,
+   "MailCity": "BLYTHEDALE",
+   "MailLine1": "TESTOWNER 4FBD6D",
+   "MailLine2": null,
+   "MailPostalCode": "64426",
+   "MailState": "MO",
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER FD16F7 LLC",
+   "PIN": "1422300002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2010",
+   "DeededPage": "77",
+   "FullLandValue": 40928,
+   "FullTotalValue": 343188,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER BDC199",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER A32E6D",
+   "PIN": "1419300001",
+   "PropertyClass": "A, AD",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": "TESTOWNER DDE004",
+   "SitusStreetNumber": "TESTOWNER 00AF80",
+   "SitusStreetType": "TESTOWNER 73003A"
+  },
+  {
+   "DeededBook": "2010",
+   "DeededPage": "77",
+   "FullLandValue": 2614,
+   "FullTotalValue": 2614,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER BDC199",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER A32E6D",
+   "PIN": "1419300002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2004",
+   "DeededPage": "67",
+   "FullLandValue": 25034,
+   "FullTotalValue": 25034,
+   "MailCity": "BLYTHEDALE",
+   "MailLine1": "TESTOWNER 4FBD6D",
+   "MailLine2": null,
+   "MailPostalCode": "64426",
+   "MailState": "MO",
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER FD16F7 LLC",
+   "PIN": "1422300001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2025",
+   "DeededPage": "1606",
+   "FullLandValue": 4912,
+   "FullTotalValue": 32432,
+   "MailCity": "FAIRMONT",
+   "MailLine1": "TESTOWNER 79E7FC",
+   "MailLine2": null,
+   "MailPostalCode": "56031",
+   "MailState": "MN",
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER 823743 LLC",
+   "PIN": "1421400005",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2010",
+   "DeededPage": "77",
+   "FullLandValue": 40928,
+   "FullTotalValue": 343188,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER BDC199",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER A32E6D",
+   "PIN": "1419300001",
+   "PropertyClass": "A, AD",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": "TESTOWNER DDE004",
+   "SitusStreetNumber": "TESTOWNER 00AF80",
+   "SitusStreetType": "TESTOWNER 73003A"
+  },
+  {
+   "DeededBook": "2004",
+   "DeededPage": "67",
+   "FullLandValue": 25415,
+   "FullTotalValue": 25415,
+   "MailCity": "BLYTHEDALE",
+   "MailLine1": "TESTOWNER 4FBD6D",
+   "MailLine2": null,
+   "MailPostalCode": "64426",
+   "MailState": "MO",
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER FD16F7 LLC",
+   "PIN": "1421400002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2010",
+   "DeededPage": "77",
+   "FullLandValue": 44735,
+   "FullTotalValue": 44735,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER BDC199",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER A32E6D",
+   "PIN": "1419300003",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2004",
+   "DeededPage": "67",
+   "FullLandValue": 40113,
+   "FullTotalValue": 40113,
+   "MailCity": "BLYTHEDALE",
+   "MailLine1": "TESTOWNER 4FBD6D",
+   "MailLine2": null,
+   "MailPostalCode": "64426",
+   "MailState": "MO",
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER FD16F7 LLC",
+   "PIN": "1421400001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2022",
+   "DeededPage": "1683",
+   "FullLandValue": 31882,
+   "FullTotalValue": 31882,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER 39F8C4",
+   "MailLine2": null,
+   "MailPostalCode": "50266",
+   "MailState": "IA",
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER 1C498B",
+   "PIN": "1420300001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2022",
+   "DeededPage": "1683",
+   "FullLandValue": 16205,
+   "FullTotalValue": 16205,
+   "MailCity": "WEST DES MOINES",
+   "MailLine1": "TESTOWNER 39F8C4",
+   "MailLine2": null,
+   "MailPostalCode": "50266",
+   "MailState": "IA",
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER 1C498B",
+   "PIN": "1420300002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2010",
+   "DeededPage": "77",
+   "FullLandValue": 15273,
+   "FullTotalValue": 15273,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER BDC199",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER A32E6D",
+   "PIN": "1420300003",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2010",
+   "DeededPage": "77",
+   "FullLandValue": 46212,
+   "FullTotalValue": 46212,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER BDC199",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER A32E6D",
+   "PIN": "1420400001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2020",
+   "DeededPage": "1319",
+   "FullLandValue": 34710,
+   "FullTotalValue": 34710,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER B6E358",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 88B997",
+   "PIN": "1419400001",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2022",
+   "DeededPage": "1497",
+   "FullLandValue": 32272,
+   "FullTotalValue": 32272,
+   "MailCity": "Lamoni",
+   "MailLine1": "TESTOWNER 0339B7",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER 0270B9",
+   "PIN": "1419400002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  },
+  {
+   "DeededBook": "2010",
+   "DeededPage": "77",
+   "FullLandValue": 7783,
+   "FullTotalValue": 7783,
+   "MailCity": "LAMONI",
+   "MailLine1": "TESTOWNER BDC199",
+   "MailLine2": null,
+   "MailPostalCode": "50140",
+   "MailState": "IA",
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER A32E6D",
+   "PIN": "1420400002",
+   "PropertyClass": "A",
+   "SitusPostDirection": null,
+   "SitusPreDirection": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null,
+   "SitusStreetType": null
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Decatur/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -93.7639917,
+    40.5857087
+   ]
+  },
+  {
+   "centroid": [
+    -93.5640447,
+    40.587005
+   ]
+  },
+  {
+   "centroid": [
+    -93.8276658,
+    40.5855565
+   ]
+  },
+  {
+   "centroid": [
+    -93.5876697,
+    40.5864489
+   ]
+  },
+  {
+   "centroid": [
+    -93.5687678,
+    40.5859871
+   ]
+  },
+  {
+   "centroid": [
+    -93.5829462,
+    40.5859879
+   ]
+  },
+  {
+   "centroid": [
+    -93.5782005,
+    40.5860135
+   ]
+  },
+  {
+   "centroid": [
+    -93.5734725,
+    40.5860085
+   ]
+  },
+  {
+   "centroid": [
+    -93.8323509,
+    40.5855951
+   ]
+  },
+  {
+   "centroid": [
+    -93.8371156,
+    40.5856365
+   ]
+  },
+  {
+   "centroid": [
+    -93.898968,
+    40.5852575
+   ]
+  },
+  {
+   "centroid": [
+    -93.8974834,
+    40.5861095
+   ]
+  },
+  {
+   "centroid": [
+    -93.8418853,
+    40.5856709
+   ]
+  },
+  {
+   "centroid": [
+    -93.8451687,
+    40.5867894
+   ]
+  },
+  {
+   "centroid": [
+    -93.897086,
+    40.5865954
+   ]
+  },
+  {
+   "centroid": [
+    -93.8469223,
+    40.5854746
+   ]
+  },
+  {
+   "centroid": [
+    -93.8941464,
+    40.5854892
+   ]
+  },
+  {
+   "centroid": [
+    -93.8513497,
+    40.5856718
+   ]
+  },
+  {
+   "centroid": [
+    -93.879857,
+    40.5855805
+   ]
+  },
+  {
+   "centroid": [
+    -93.8760309,
+    40.5856114
+   ]
+  },
+  {
+   "centroid": [
+    -93.8736628,
+    40.585637
+   ]
+  },
+  {
+   "centroid": [
+    -93.8704586,
+    40.5856847
+   ]
+  },
+  {
+   "centroid": [
+    -93.8893425,
+    40.5855289
+   ]
+  },
+  {
+   "centroid": [
+    -93.8845775,
+    40.585558
+   ]
+  },
+  {
+   "centroid": [
+    -93.8675429,
+    40.5857195
+   ]
+  }
+ ],
+ "where": "1=1"
+}

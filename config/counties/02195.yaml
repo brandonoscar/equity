@@ -1,0 +1,36 @@
+source_id: ak.petersburg.parcels
+state: AK
+# Petersburg Borough 'Lots' (ArcGIS Online item owner psg_mapping, the Borough's GIS account:
+# 'Parcel data within the Petersburg Borough. Ownership, address, legal descriptions, and
+# property tax information. Updated yearly.'; layer 0, 4,790 rows on 2026-12-18, data edited
+# 2026-12-15): owner, property address, zoning, parcel use, Borough Assessor gross land,
+# improvement and total value.
+# 19 rows with a blank PIDN are left out by the filter; four ids repeat (a lot drawn as two
+# polygons) and are read as one parcel. OWNER is filled on 4,632 rows, ADDRESS (the property's
+# street address) on 4,781. No mailing address is published. DEED (2,577 rows) has no recording
+# date, so no deed is mapped.
+layer_url: https://services7.arcgis.com/RqATEQTpM1W1xU9c/arcgis/rest/services/Lots/FeatureServer/0
+filter: "PIDN IS NOT NULL AND PIDN <> '' AND PIDN <> ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "195"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIDN        # '01-011-324'
+  owner1: OWNER
+  situs_line1: ADDRESS
+  situs_state: {const: AK}
+  land_value: Gross_Land
+  bldg_value: Gross_Impr
+  total_value: Total_Gros
+  zoning: ZONING
+  land_use_desc: Parcel_Use
+value_basis: "Gross_Land / Gross_Impr / Total_Gros = Petersburg Borough Assessor gross (before exemptions) land, improvement and total value (land + improvement = total on sampled rows); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). Total_Gros is above 0 on 4,297 rows. Exemption (type: municipal, state, senior citizen, disabled veteran ...), Total___Ex and the Taxable_* columns are not mapped; no exemption type is documented as homestead. No roll-year field (the item says 'Updated yearly'): tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date, not a guessed roll year."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=220969267ed748ab9c287169e59a2b61
+  summary: "Petersburg Borough GIS (account psg_mapping, whose items include the Borough's roads, boundaries and townships) public hosted feature service on ArcGIS Online, no login, token or fee. The item has no licenseInfo or use-constraint text (read 2026-12-18), so no use restriction was found. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

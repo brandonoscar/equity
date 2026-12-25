@@ -1,0 +1,34 @@
+source_id: la.de_soto.parcels
+state: LA
+# DeSoto Parish Assessor's hosted 'Parcels_AGOL view' (ArcGIS Online account dpaogis, 'DeSoto
+# Parish Assessor'; item ec69178b025d4f1f8462e2b1ad75ca34; 42,023 rows on 2026-12-18, 40,088 with
+# an Owner_Name, data last edited 2026-12-05): owner name, mailing street and 'CITY ST ZIP',
+# physical address, assessed value, last deed (instrument number, book/page, sale date).
+# Physical_Address_City / _Zip_Code are blank on sampled rows (not mapped).
+layer_url: https://services6.arcgis.com/pbafaqRkYgys7ElS/arcgis/rest/services/Parcels_AGOL_view/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "031"}
+fields:
+  parcel_id: ParcelNumber   # assessment number, '0200211912B'; TAX_PIN is the map number
+  owner1: Owner_Name
+  mail_line1: Owner_Address
+  mail_city_state_zip: Owner_CityStateZipCode   # 'MANSFIELD LA 71052-0000'
+  situs_line1: [Address_Number, Street_Direction, Street_Name]
+  situs_state: {const: LA}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: Assessed_Value
+  deed_number: DeedNumber
+  deed_book: Book
+  deed_page: Page
+  deed_date: {date_of: SaleDate}
+deed_label: "last sale of record (DeedNumber / SaleDate)"
+value_basis: "Assessed_Value = the Assessor's total assessed value (Louisiana: 10% of fair market value for land and residences, 15% for commercial improvements). No tax-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (the layer was last edited 2026-12-05), not a guessed roll year. SalesPrice / Qualified, Legal_Description and Ward are not mapped. DeedNumber / Book / Page / SaleDate = the parcel's last sale, written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ec69178b025d4f1f8462e2b1ad75ca34
+  summary: "Public hosted feature layer view of the DeSoto Parish Assessor (account dpaogis, profile 'DeSoto Parish Assessor'), no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no use-constraint text found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

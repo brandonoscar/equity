@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CurrentAssessedValue": 140776100,
+   "FullAddress": "3912 TEST ST",
+   "OBJECTID": 1,
+   "OwnerAddress": "6074 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 71759D",
+   "OwnerZipCode": "22904",
+   "ParcelNumber": "010001600",
+   "UseCode": "374",
+   "ZipCode": "22903",
+   "Zone": "CM"
+  },
+  {
+   "CurrentAssessedValue": 1994800,
+   "FullAddress": "8553 TEST ST",
+   "OBJECTID": 2,
+   "OwnerAddress": "3303 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER C53EC0 LP",
+   "OwnerZipCode": "22901",
+   "ParcelNumber": "010001200",
+   "UseCode": "419",
+   "ZipCode": "22903",
+   "Zone": "NX-10"
+  },
+  {
+   "CurrentAssessedValue": 2551000,
+   "FullAddress": "2468 TEST ST",
+   "OBJECTID": 3,
+   "OwnerAddress": "3303 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER C53EC0 LP",
+   "OwnerZipCode": "22901",
+   "ParcelNumber": "010001500",
+   "UseCode": "353",
+   "ZipCode": "22903",
+   "Zone": "NX-10"
+  },
+  {
+   "CurrentAssessedValue": 166743800,
+   "FullAddress": "5601 TEST ST",
+   "OBJECTID": 4,
+   "OwnerAddress": "1163 TEST ST",
+   "OwnerCityState": "NORTH BETHESDA MD",
+   "OwnerName": "TESTOWNER 210B6D",
+   "OwnerZipCode": "20852",
+   "ParcelNumber": "010001000",
+   "UseCode": "413",
+   "ZipCode": "22903",
+   "Zone": "NX-10"
+  },
+  {
+   "CurrentAssessedValue": 1436500,
+   "FullAddress": "4297 TEST ST",
+   "OBJECTID": 5,
+   "OwnerAddress": "3303 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER C53EC0 LP",
+   "OwnerZipCode": "22901",
+   "ParcelNumber": "010001300",
+   "UseCode": "412",
+   "ZipCode": "22903",
+   "Zone": "NX-10"
+  },
+  {
+   "CurrentAssessedValue": 11287000,
+   "FullAddress": "3143 TEST ST",
+   "OBJECTID": 6,
+   "OwnerAddress": "4310 TEST ST",
+   "OwnerCityState": "NEW YORK NY",
+   "OwnerName": "TESTOWNER AA0CE2 LLC",
+   "OwnerZipCode": "10022",
+   "ParcelNumber": "010001400",
+   "UseCode": "343",
+   "ZipCode": "22903",
+   "Zone": "NX-10"
+  },
+  {
+   "CurrentAssessedValue": 5549400,
+   "FullAddress": "1133 TEST ST",
+   "OBJECTID": 7,
+   "OwnerAddress": "1478 TEST ST",
+   "OwnerCityState": "COCKEYSVILLE MD",
+   "OwnerName": "TESTOWNER 380924 LLC",
+   "OwnerZipCode": "21030",
+   "ParcelNumber": "010004100",
+   "UseCode": "221",
+   "ZipCode": "22903",
+   "Zone": "NX-5"
+  },
+  {
+   "CurrentAssessedValue": 11359000,
+   "FullAddress": "5446 TEST ST",
+   "OBJECTID": 8,
+   "OwnerAddress": "6159 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 71759D",
+   "OwnerZipCode": "22904",
+   "ParcelNumber": "010001700",
+   "UseCode": "387",
+   "ZipCode": "22903",
+   "Zone": "CM"
+  },
+  {
+   "CurrentAssessedValue": 5243900,
+   "FullAddress": "9036 TEST ST",
+   "OBJECTID": 9,
+   "OwnerAddress": "7491 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 77BDF9 LLC",
+   "OwnerZipCode": "22911",
+   "ParcelNumber": "010004000",
+   "UseCode": "412",
+   "ZipCode": "22903",
+   "Zone": "NX-5"
+  },
+  {
+   "CurrentAssessedValue": 1036700,
+   "FullAddress": "4668 TEST ST",
+   "OBJECTID": 10,
+   "OwnerAddress": "5857 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER E2652F LLC",
+   "OwnerZipCode": "22902",
+   "ParcelNumber": "010004300",
+   "UseCode": "528",
+   "ZipCode": "22903",
+   "Zone": "NX-10"
+  },
+  {
+   "CurrentAssessedValue": 434100,
+   "FullAddress": "2728 TEST ST",
+   "OBJECTID": 11,
+   "OwnerAddress": "8797 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 78F5DF LLC",
+   "OwnerZipCode": "22901",
+   "ParcelNumber": "010005000",
+   "UseCode": "200",
+   "ZipCode": "22903",
+   "Zone": "R-B"
+  },
+  {
+   "CurrentAssessedValue": 17409300,
+   "FullAddress": "482 TEST ST",
+   "OBJECTID": 12,
+   "OwnerAddress": "6159 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 71759D",
+   "OwnerZipCode": "22904",
+   "ParcelNumber": "010018000",
+   "UseCode": "344",
+   "ZipCode": "22903",
+   "Zone": "CM"
+  },
+  {
+   "CurrentAssessedValue": 1769300,
+   "FullAddress": "6068 TEST ST",
+   "OBJECTID": 13,
+   "OwnerAddress": "7579 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER CDCF94",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010006000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-B"
+  },
+  {
+   "CurrentAssessedValue": 1928000,
+   "FullAddress": "3436 TEST ST",
+   "OBJECTID": 14,
+   "OwnerAddress": "6041 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER EE62B8",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010017100",
+   "UseCode": "213",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  },
+  {
+   "CurrentAssessedValue": 2648300,
+   "FullAddress": "6387 TEST ST",
+   "OBJECTID": 15,
+   "OwnerAddress": "2896 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER EF58A1",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010007000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-B"
+  },
+  {
+   "CurrentAssessedValue": 1047700,
+   "FullAddress": "1511 TEST ST",
+   "OBJECTID": 16,
+   "OwnerAddress": "2184 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER CE2EAE",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010016000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  },
+  {
+   "CurrentAssessedValue": 498000,
+   "FullAddress": "2446 TEST ST",
+   "OBJECTID": 17,
+   "OwnerAddress": "4983 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 541739",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010008000",
+   "UseCode": "200",
+   "ZipCode": "22903",
+   "Zone": "R-B"
+  },
+  {
+   "CurrentAssessedValue": 1497000,
+   "FullAddress": "108 TEST ST",
+   "OBJECTID": 18,
+   "OwnerAddress": "5501 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 34E474",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010017000",
+   "UseCode": "212",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  },
+  {
+   "CurrentAssessedValue": 1478300,
+   "FullAddress": "3206 TEST ST",
+   "OBJECTID": 19,
+   "OwnerAddress": "7419 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 9B31AE",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010015000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  },
+  {
+   "CurrentAssessedValue": 1518100,
+   "FullAddress": "3757 TEST ST",
+   "OBJECTID": 20,
+   "OwnerAddress": "4983 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 541739",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010009000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-B"
+  },
+  {
+   "CurrentAssessedValue": 1870400,
+   "FullAddress": "874 TEST ST",
+   "OBJECTID": 21,
+   "OwnerAddress": "9060 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 3D9673",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010014000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  },
+  {
+   "CurrentAssessedValue": 945000,
+   "FullAddress": "2190 TEST ST",
+   "OBJECTID": 22,
+   "OwnerAddress": "3194 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 0C08D7",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010019000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  },
+  {
+   "CurrentAssessedValue": 1784900,
+   "FullAddress": "5665 TEST ST",
+   "OBJECTID": 23,
+   "OwnerAddress": "1784 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER ADEE25",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "010020000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  },
+  {
+   "CurrentAssessedValue": 436100,
+   "FullAddress": "3944 TEST ST",
+   "OBJECTID": 24,
+   "OwnerAddress": "4983 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER 541739",
+   "OwnerZipCode": "22903",
+   "ParcelNumber": "020001000",
+   "UseCode": "200",
+   "ZipCode": "22903",
+   "Zone": "R-B"
+  },
+  {
+   "CurrentAssessedValue": 969300,
+   "FullAddress": "560 TEST ST",
+   "OBJECTID": 25,
+   "OwnerAddress": "8794 TEST ST",
+   "OwnerCityState": "CHARLOTTESVILLE VA",
+   "OwnerName": "TESTOWNER C1CCD5 LLC",
+   "OwnerZipCode": "22901",
+   "ParcelNumber": "010012000",
+   "UseCode": "210",
+   "ZipCode": "22903",
+   "Zone": "R-A"
+  }
+ ],
+ "layer": "https://gisweb.charlottesville.org/arcgis/rest/services/OpenData_1/MapServer/74",
+ "shapes": [
+  {
+   "point": [
+    -78.5052941,
+    38.0546045
+   ]
+  },
+  {
+   "point": [
+    -78.5009343,
+    38.054364
+   ]
+  },
+  {
+   "point": [
+    -78.5015571,
+    38.0539483
+   ]
+  },
+  {
+   "point": [
+    -78.5028456,
+    38.0508227
+   ]
+  },
+  {
+   "point": [
+    -78.5020831,
+    38.0535435
+   ]
+  },
+  {
+   "point": [
+    -78.5030242,
+    38.0528106
+   ]
+  },
+  {
+   "point": [
+    -78.4990573,
+    38.052048
+   ]
+  },
+  {
+   "point": [
+    -78.5042975,
+    38.0516401
+   ]
+  },
+  {
+   "point": [
+    -78.4989353,
+    38.0513814
+   ]
+  },
+  {
+   "point": [
+    -78.4998973,
+    38.0514682
+   ]
+  },
+  {
+   "point": [
+    -78.4983341,
+    38.0512325
+   ]
+  },
+  {
+   "point": [
+    -78.5005338,
+    38.0505349
+   ]
+  },
+  {
+   "point": [
+    -78.4980959,
+    38.0507452
+   ]
+  },
+  {
+   "point": [
+    -78.4992686,
+    38.050557
+   ]
+  },
+  {
+   "point": [
+    -78.4978157,
+    38.0503244
+   ]
+  },
+  {
+   "point": [
+    -78.4993709,
+    38.0500698
+   ]
+  },
+  {
+   "point": [
+    -78.4975916,
+    38.0499479
+   ]
+  },
+  {
+   "point": [
+    -78.4997912,
+    38.0501916
+   ]
+  },
+  {
+   "point": [
+    -78.4991888,
+    38.049815
+   ]
+  },
+  {
+   "point": [
+    -78.4972693,
+    38.0495382
+   ]
+  },
+  {
+   "point": [
+    -78.4989646,
+    38.0496489
+   ]
+  },
+  {
+   "point": [
+    -78.5004357,
+    38.0498926
+   ]
+  },
+  {
+   "point": [
+    -78.5003657,
+    38.0496711
+   ]
+  },
+  {
+   "point": [
+    -78.4967127,
+    38.0493956
+   ]
+  },
+  {
+   "point": [
+    -78.4986844,
+    38.049361
+   ]
+  }
+ ],
+ "where": "1=1"
+}

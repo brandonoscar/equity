@@ -1,0 +1,29 @@
+source_id: mo.jasper.parcels
+state: MO
+# Jasper County (MO) GIS hosted 'Parcels' feature service (AGOL org JascoGIS, item
+# ee8439f9194f421db8faa5d0b00396c7), layer 1 'Parcels' (60,742 rows on 2026-12-18). WARNING:
+# the layer's data were last edited 2022-06-20, so owner names are a mid-2022 snapshot, not
+# current. Mapped: parcel number, owner name, property address. Own_Addres (owner mailing) is
+# one 'STREET ;CITY;ST;ZIP' string with semicolons, which the adapter does not split, so it is
+# not mapped. Book/Page and SaleBook/SalePage/SaleDt/Price (last sale) are not mapped. A
+# fresher copy ('Jasper County Parcels - May 2026') is published by the City of Joplin
+# (joplingis.org), but that org marks sibling data 'may not be downloaded, exported, altered,
+# or republished', so it is not used.
+layer_url: https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Parcels/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "097"}
+fields:
+  parcel_id: FullPin     # '19-6.0-14-30-042-004.000'
+  owner1: Own_Name
+  situs_line1: Address
+  situs_state: {const: MO}
+value_basis: "No assessed or appraised values on this layer (Price is a sale price, not mapped)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ee8439f9194f421db8faa5d0b00396c7
+  summary: "Jasper County (MO) GIS (item owner JascoGIS; accessInformation 'Jasper County Assessors Office, Jasper County GIS, Jasper County 911, City of Joplin 911'), public hosted FeatureServer, no login, token or fee. licenseInfo is a no-warranty / no-liability notice ('The information provided in this data set is for convenience only ... provided \"as is\" with no warranties of any kind'); none of the 71 services in the org (or their items) carries a no-reproduction, no-redistribution, commercial-use or consent clause (read 2026-12-18). services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

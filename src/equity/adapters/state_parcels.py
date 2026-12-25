@@ -22,6 +22,9 @@ Config keys (see config/states/README.md):
            being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
            mail_form / situs_form: line_city_state_zip splits a one-string address without
            commas ('748 GEORGE ST BELPRE OH 45714') after its street suffix;
+           or {match: field, pattern: regex} (the regex's one group when the whole value
+           matches, else nothing: e.g. pattern 'R0*([1-9][0-9]*)' reads account 'R000012345'
+           as the id '12345' another source uses);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -53,12 +56,52 @@ The last recorded document (deed) of a parcel:
                          never chosen per row: YY < P is 20YY, YY >= P is 19YY (P = 40 reads
                          '122019' as 2019-12-20 and '081766' as 1966-08-17). A date that does
                          not exist, or is later than the day the row was fetched, is no date.
+    {yyyymmdd: field}    eight-digit text or number YYYYMMDD ('20220929')
+    {mmddyyyy: field}    eight-digit text MMDDYYYY ('09292022', True Automation PACS exports)
+    {yyyy_mmdd: field}   text 'YYYY-MMDD' ('2021-0817', Fayette PA's nine-character SALEDATE);
+                         anything else, or a date that does not exist, is no date
+    {yymmdd: field, century_pivot: P}
+                         six-digit text YYMMDD ('220929'), same fixed pivot rule as mmddyy.
+                         For both, all zeros, placeholders and dates that do not exist are no
+                         date.
+    {mdyyyy: field}      text 'M/D/YYYY' or 'MM/DD/YYYY' ('9/29/2022', '09/29/2022'; or with '-'
+                         for both separators, '09-29-2022'), with an
+                         optional time part that is ignored ('9/29/2022 12:00:00 AM'). A
+                         two-digit year, a date that does not exist or anything else is no date.
+    {mon_d_yyyy: field}  text 'Mon D YYYY' with an English three-letter month, as SQL Server
+                         prints a datetime ('Sep 11 2026 12:00AM', 'Nov  3 2008 12:00AM': Fort
+                         Bend CAD's DEEDDATE); runs of spaces count as one and a trailing time
+                         is ignored. Any other month word, a date that does not exist or a year
+                         before 1000 is no date.
+    {ymd_parts: [year, month, day]}
+                         three fields holding the year (four digits), month and day as whole
+                         numbers or digit text (Chatham GA's Sale_YY / Sale_MM / Sale_DD). A
+                         missing part, a year before 1000 or a date that does not exist is no date.
+                         The year may instead be [century, year_in_century], two fields read
+                         as century * 100 + year (Pennsylvania county CAMA layers' SaleCn 20 +
+                         SaleYr 16 = 2016); a year_in_century outside 0-99 is no date.
   deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
     (documented by the publisher) with the canonical doc_type and a label for doc_type_raw;
     a code that is not listed (unrecorded, blank) writes no instrument.
   deed_label: doc_type_raw for a config without deed_type (default 'last deed of record').
   deed_date_min: ISO date; earlier dates are the source's placeholder (Henrico's 1800-01-01)
     and write nothing. A number, book or page of only zeros ('0', '0000') is no reference.
+  deed_date_exclude: ISO dates the source writes for a year-only or unknown date (Winchester
+    VA's 2000-01-01 on sales known only by year); a deed on one of them writes nothing.
+  deed_number_pattern: regex the whole deed_number must match (e.g. the deed-type prefixes of a
+    number that carries the document type, 'WD 12345'); a row whose number does not match, or
+    that has none, writes no instrument (no number, no date).
+  One field holding both forms (book/page on older deeds, an instrument number on newer ones:
+    Tioga PA's SLH_BOOK_PG '1234/0567' or '202100228') maps to both: deed_ref with an anchored
+    deed_ref_pattern for the book/page form and deed_number as {match: field, pattern} for the
+    number form (or deed_book / deed_page as two match specs on the field). A value matching
+    neither writes nothing; leave deed_number_pattern out, since it drops every book/page row.
+  deed_number_from: ISO date the recorder moved from books to instrument numbers, read off the
+    source's own rows: a deed dated earlier reads only its book/page, one dated on or after it
+    only its number. For a field whose number-like values were another form before the switch
+    (Lancaster PA's DEED_BK_PG: book and page run together, '5626216', before 2001), and for a
+    book/page that cannot be the dated deed's (Clearfield PA's deed field still holds the
+    previous deed's book-page on rows sold after the switch, '0758-121' on a 2003 sale).
 
 Parcel location (one parcel_geometry row per parcel; methods in adapters/parcel_location.py,
 coverage in docs/sources/parcel-geometry.md). Either
@@ -346,6 +389,8 @@ class StateConfig:
     skip_situs: frozenset[str] = frozenset()
     # Regex with named groups `book` and `page` for a combined deed reference ("282 - 520").
     deed_ref_pattern: str | None = None
+    # Regex the whole deed_number must match for a row to write its last deed (see docstring).
+    deed_number_pattern: str | None = None
     # Split the layer into object-id windows of this many ids instead of one request per
     # county, for layers whose counties are too big to fetch in one go (Florida). The county
     # still comes from each row's county field.
@@ -361,6 +406,8 @@ class StateConfig:
     deed_types: Mapping[str, tuple[str, str]] = field(default_factory=dict)
     deed_label: str = "last deed of record"
     deed_date_min: date | None = None
+    deed_date_exclude: frozenset[date] = frozenset()
+    deed_number_from: date | None = None
     # Parcel location from the layer's geometry: server_centroid | rings | point (module
     # docstring); None = none requested (or lat/lon/point columns, which need no request).
     location: str | None = None
@@ -410,10 +457,14 @@ class StateConfig:
                   if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
         names |= {str(v["positive"]) for v in self.fields.values()
                   if isinstance(v, dict) and "positive" in v}  # fmt: skip
+        names |= {str(x) for v in self.fields.values() if isinstance(v, dict) and "match" in v
+                  for x in _match_columns(v["match"])}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("undouble", "undashed") if k in v}  # fmt: skip
+                  for k in ("undouble", "undashed", "part_of") if k in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "ymd", "mmddyy", "part_of") if k in v}  # fmt: skip
+                  for k in _DATE_FORMS if k in v}  # fmt: skip
+        names |= {str(y) for v in self.fields.values() if isinstance(v, dict) and "ymd_parts" in v
+                  for x in v["ymd_parts"] for y in (x if isinstance(x, list) else [x])}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -430,6 +481,7 @@ class StateConfig:
             elif isinstance(spec, dict):
                 mapped |= {str(x) for k in ("join", "first_of", "lines") for x in spec.get(k) or ()}
                 mapped |= {str(spec[k]) for k in ("undouble", "part_of") if k in spec}
+                mapped |= {str(x) for x in _match_columns(spec.get("match", []))}
         # a named "lender" is sometimes the owner or another person
         if self.lender_listing is not None and self.lender_listing.values == "names":
             mapped.add(self.lender_listing.field)
@@ -482,9 +534,23 @@ def load_config(path: Path) -> StateConfig:
             raise StateConfigError(f"{path.name}: fields.deed_ref needs deed_ref_pattern")
         if not {"book", "page"} <= set(re.compile(pattern).groupindex):
             raise StateConfigError(f"{path.name}: deed_ref_pattern needs named groups book, page")
+    number_pattern = data.get("deed_number_pattern")
+    if number_pattern is not None:
+        if "deed_number" not in data["fields"] or not isinstance(number_pattern, str):
+            raise StateConfigError(
+                f"{path.name}: deed_number_pattern is a regex for fields.deed_number"
+            )
+        try:
+            re.compile(number_pattern)
+        except re.error as exc:
+            raise StateConfigError(f"{path.name}: deed_number_pattern: {exc}") from exc
+    if "deed_number_from" in data and "deed_number" not in data["fields"]:
+        raise StateConfigError(f"{path.name}: deed_number_from needs fields.deed_number")
     for canonical, spec in data["fields"].items():
         if isinstance(spec, dict) and "lookup" in spec:
             _check_lookup(path.name, canonical, spec)
+        if isinstance(spec, dict) and "match" in spec:
+            _check_match(path.name, canonical, spec)
     deed_types = _deed_types(path.name, data)
     _check_location(path.name, data)
     _check_deed_date(path.name, data["fields"].get("deed_date"))
@@ -519,12 +585,15 @@ def load_config(path: Path) -> StateConfig:
         mail_form=data.get("mail_form"),
         skip_situs=frozenset(str(s).upper() for s in data.get("skip_situs", [])),
         deed_ref_pattern=data.get("deed_ref_pattern"),
+        deed_number_pattern=number_pattern,
         partition_window=int(data["partition_window"]) if "partition_window" in data else None,
         county_window=int(data["county_window"]) if "county_window" in data else None,
         parcel_id_prefix=str(data.get("parcel_id_prefix", "")),
         deed_types=deed_types,
         deed_label=str(data.get("deed_label", "last deed of record")),
         deed_date_min=_iso_date(path.name, data.get("deed_date_min")),
+        deed_date_exclude=_iso_dates(path.name, data.get("deed_date_exclude")),
+        deed_number_from=_iso_date(path.name, data.get("deed_number_from"), "deed_number_from"),
         location=data.get("location"),
         keep_polygon=bool(data.get("keep_polygon", False)),
         lender_listing=_lender_listing(path.name, data.get("lender_listing")),
@@ -571,28 +640,86 @@ def _deed_types(name: str, data: Mapping[str, Any]) -> dict[str, tuple[str, str]
     return out
 
 
-def _iso_date(name: str, value: Any) -> date | None:
+def _iso_date(name: str, value: Any, key: str = "deed_date_min") -> date | None:
     if value is None or isinstance(value, date):
         return value
     try:
         return date.fromisoformat(str(value))
     except ValueError as exc:
-        raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
+        raise StateConfigError(f"{name}: {key} must be an ISO date") from exc
+
+
+def _iso_dates(name: str, value: Any) -> frozenset[date]:
+    if value is None:
+        return frozenset()
+    if not isinstance(value, list):
+        raise StateConfigError(f"{name}: deed_date_exclude must be a list of ISO dates")
+    out: set[date] = set()
+    for x in value:
+        try:
+            out.add(x if isinstance(x, date) else date.fromisoformat(str(x)))
+        except ValueError as exc:
+            raise StateConfigError(f"{name}: deed_date_exclude must be ISO dates") from exc
+    return frozenset(out)
+
+
+_DATE_FORMS = (
+    "date_of", "ymd", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy", "yyyy_mmdd",
+    "mon_d_yyyy",
+)  # fmt: skip
 
 
 def _check_deed_date(name: str, spec: Any) -> None:
     if spec is None or isinstance(spec, str):
         return
-    if isinstance(spec, dict) and ("date_of" in spec or "ymd" in spec):
+    if isinstance(spec, dict) and "ymd_parts" in spec:
+        parts = spec["ymd_parts"]
+        year_ok = isinstance(parts, list) and parts and (
+            isinstance(parts[0], str)
+            or (isinstance(parts[0], list) and len(parts[0]) == 2
+                and all(isinstance(x, str) for x in parts[0]))
+        )  # fmt: skip
+        if set(spec) != {"ymd_parts"} or not (
+            year_ok and len(parts) == 3 and all(isinstance(x, str) for x in parts[1:])
+        ):
+            raise StateConfigError(
+                f"{name}: deed_date ymd_parts is [year, month, day] fields (year may be "
+                "[century, year_in_century])"
+            )
         return
-    if isinstance(spec, dict) and "mmddyy" in spec:
+    forms = [k for k in _DATE_FORMS if isinstance(spec, dict) and k in spec]
+    if len(forms) != 1 or not isinstance(spec[forms[0]], str):
+        raise StateConfigError(
+            f"{name}: deed_date is a field, {{date_of}}, {{ymd}}, {{yyyymmdd}}, {{mmddyyyy}}, "
+            "{mdyyyy}, {yyyy_mmdd}, {mon_d_yyyy}, {ymd_parts}, {mmddyy, century_pivot} or "
+            "{yymmdd, century_pivot}"
+        )
+    form = forms[0]
+    pivoted = form in ("mmddyy", "yymmdd")
+    allowed = {form, "century_pivot"} if pivoted else {form}
+    if set(spec) - allowed:
+        raise StateConfigError(
+            f"{name}: deed_date {form} has unknown keys {sorted(set(spec) - allowed)}"
+        )
+    if pivoted:
         pivot = spec.get("century_pivot")
-        if isinstance(pivot, int) and not isinstance(pivot, bool) and 0 <= pivot <= 100:
-            return
-        raise StateConfigError(f"{name}: deed_date mmddyy needs century_pivot (0-100)")
-    raise StateConfigError(
-        f"{name}: deed_date is a field, {{date_of}}, {{ymd}} or {{mmddyy, century_pivot}}"
-    )
+        if not (isinstance(pivot, int) and not isinstance(pivot, bool) and 0 <= pivot <= 100):
+            raise StateConfigError(f"{name}: deed_date {form} needs century_pivot (0-100)")
+
+
+def _digits(value: Any, n: int) -> str | None:
+    """Exactly n digits from text or a whole number (20220929 or 20220929.0); else None."""
+    if isinstance(value, float) and not isinstance(value, bool) and value.is_integer():
+        value = int(value)
+    raw = _text(value)
+    return raw if raw is not None and re.fullmatch(rf"\d{{{n}}}", raw) else None
+
+
+def _ymd(year: int, month: int, day: int) -> date | None:
+    try:
+        return date(year, month, day)
+    except ValueError:
+        return None
 
 
 def parse_ymd(value: Any) -> date | None:
@@ -610,15 +737,159 @@ def parse_ymd(value: Any) -> date | None:
 def parse_mmddyy(text: Any, century_pivot: int) -> date | None:
     """'122019' -> 2019-12-20 with century_pivot 40 (YY < pivot is 20YY, else 19YY). Anything
     but six digits naming a real date is None."""
-    raw = _text(text)
-    if raw is None or not re.fullmatch(r"\d{6}", raw):
+    raw = _digits(text, 6)
+    if raw is None:
         return None
     yy = int(raw[4:])
-    year = (2000 if yy < century_pivot else 1900) + yy
-    try:
-        return date(year, int(raw[:2]), int(raw[2:4]))
-    except ValueError:
+    return _ymd((2000 if yy < century_pivot else 1900) + yy, int(raw[:2]), int(raw[2:4]))
+
+
+def parse_yymmdd(text: Any, century_pivot: int) -> date | None:
+    """'220929' -> 2022-09-29 with century_pivot 40 (the mmddyy pivot rule). Anything but six
+    digits naming a real date is None."""
+    raw = _digits(text, 6)
+    if raw is None:
         return None
+    yy = int(raw[:2])
+    return _ymd((2000 if yy < century_pivot else 1900) + yy, int(raw[2:4]), int(raw[4:]))
+
+
+def parse_yyyymmdd(text: Any) -> date | None:
+    """'20220929' (or the number 20220929) -> 2022-09-29. Anything but eight digits naming a
+    real date (year 1000 or later) is None."""
+    raw = _digits(text, 8)
+    if raw is None or int(raw[:4]) < 1000:
+        return None
+    return _ymd(int(raw[:4]), int(raw[4:6]), int(raw[6:]))
+
+
+def parse_mmddyyyy(text: Any) -> date | None:
+    """'09292022' -> 2022-09-29. Anything but eight digits naming a real date (year 1000 or
+    later) is None."""
+    raw = _digits(text, 8)
+    if raw is None or int(raw[4:]) < 1000:
+        return None
+    return _ymd(int(raw[4:]), int(raw[:2]), int(raw[2:4]))
+
+
+def parse_yyyy_mmdd(text: Any) -> date | None:
+    """'2021-0817' -> 2021-08-17. Anything but four digits, '-', four digits naming a real date
+    (year 1000 or later) is None."""
+    raw = _text(text)
+    m = re.fullmatch(r"(\d{4})-(\d{4})", raw) if raw is not None else None
+    return parse_yyyymmdd(m.group(1) + m.group(2)) if m else None
+
+
+# '/' or '-' between the parts, the same both times (PACS exports write '04-20-1997')
+_MDYYYY = re.compile(
+    r"(\d{1,2})([/-])(\d{1,2})\2(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
+)
+
+
+def parse_mdyyyy(text: Any) -> date | None:
+    """'9/29/2022', '09/29/2022' or '09-29-2022' (optionally followed by a time such as
+    ' 12:00:00 AM', ignored) -> 2022-09-29. Anything else (mixed separators, a two-digit year, a
+    year before 1000, a date that does not exist) is None."""
+    raw = _text(text)
+    m = _MDYYYY.fullmatch(raw) if raw is not None else None
+    if m is None or int(m.group(4)) < 1000:
+        return None
+    return _ymd(int(m.group(4)), int(m.group(1)), int(m.group(3)))
+
+
+_MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+_MON_D_YYYY = re.compile(
+    r"([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
+)
+
+
+def parse_mon_d_yyyy(text: Any) -> date | None:
+    """'Sep 11 2026 12:00AM' or 'Nov  3 2008' -> 2026-09-11 / 2008-11-03 (SQL Server's default
+    datetime text; the time is ignored). Any other month word, a year before 1000 or a date
+    that does not exist is None."""
+    raw = _text(text)
+    m = _MON_D_YYYY.fullmatch(raw) if raw is not None else None
+    if m is None or m.group(1).upper() not in _MONTHS or int(m.group(3)) < 1000:
+        return None
+    return _ymd(int(m.group(3)), _MONTHS.index(m.group(1).upper()) + 1, int(m.group(2)))
+
+
+def _whole(value: Any) -> int | None:
+    """A whole number from an int, an integral float or digit text; else None."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, int):
+        return value
+    raw = _text(value)
+    return int(raw) if raw is not None and raw.isdigit() else None
+
+
+def parse_ymd_parts(year: Any, month: Any, day: Any) -> date | None:
+    """(2022, 4, 11) or ('2022', '04', '11') -> 2022-04-11. A missing or non-numeric part, a
+    year before 1000 or a date that does not exist is None."""
+    y, m, d = _whole(year), _whole(month), _whole(day)
+    if y is None or m is None or d is None or y < 1000:
+        return None
+    return _ymd(y, m, d)
+
+
+def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
+    """The date a deed_date spec (a field name or one of the date forms above) reads from the
+    attributes `a`; None when it reads none."""
+    if isinstance(spec, str):
+        m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(a.get(spec) or ""))
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+        except ValueError:
+            return None
+    if isinstance(spec, dict) and "date_of" in spec:
+        ms = a.get(str(spec["date_of"]))
+        if not isinstance(ms, int | float) or isinstance(ms, bool):
+            return None
+        return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
+    if isinstance(spec, dict) and "ymd" in spec:
+        return parse_ymd(a.get(str(spec["ymd"])))
+    if isinstance(spec, dict) and "mmddyy" in spec:
+        return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
+    if isinstance(spec, dict) and "yymmdd" in spec:
+        return parse_yymmdd(a.get(str(spec["yymmdd"])), int(spec["century_pivot"]))
+    if isinstance(spec, dict) and "yyyymmdd" in spec:
+        return parse_yyyymmdd(a.get(str(spec["yyyymmdd"])))
+    if isinstance(spec, dict) and "mmddyyyy" in spec:
+        return parse_mmddyyyy(a.get(str(spec["mmddyyyy"])))
+    if isinstance(spec, dict) and "mdyyyy" in spec:
+        return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
+    if isinstance(spec, dict) and "yyyy_mmdd" in spec:
+        return parse_yyyy_mmdd(a.get(str(spec["yyyy_mmdd"])))
+    if isinstance(spec, dict) and "mon_d_yyyy" in spec:
+        return parse_mon_d_yyyy(a.get(str(spec["mon_d_yyyy"])))
+    if isinstance(spec, dict) and "ymd_parts" in spec:
+        year_spec, month, day = spec["ymd_parts"]
+        if isinstance(year_spec, list):
+            year = century_year(a.get(str(year_spec[0])), a.get(str(year_spec[1])))
+        else:
+            year = a.get(str(year_spec))
+        return parse_ymd_parts(year, a.get(str(month)), a.get(str(day)))
+    return None
+
+
+def century_year(century: Any, year_in_century: Any) -> int | None:
+    """(20, 16) -> 2016; (19, 89) -> 1989. A missing or non-numeric part, or a year in the
+    century outside 0-99, is None (the four-digit check is parse_ymd_parts')."""
+    c, y = _whole(century), _whole(year_in_century)
+    if c is None or y is None or not 0 <= y <= 99:
+        return None
+    return c * 100 + y
+
+
+def with_date_column(spec: Any, column: str) -> Any:
+    """The same date form as `spec`, read from `column` instead."""
+    if isinstance(spec, dict):
+        form = next(k for k in _DATE_FORMS if k in spec)
+        return {**spec, form: column}
+    return column
 
 
 def _text(value: Any) -> str | None:
@@ -649,6 +920,24 @@ def _check_lookup(name: str, canonical: str, spec: Mapping[str, Any]) -> None:
     keys = [_code(k) for k in codes]
     if None in keys or len(set(keys)) != len(keys):
         raise StateConfigError(f"{name}: fields.{canonical}.codes has a blank or repeated code")
+
+
+def _match_columns(spec: Any) -> list[Any]:
+    """A match form's columns: one name, or a list tried in order."""
+    return spec if isinstance(spec, list) else [spec]
+
+
+def _check_match(name: str, canonical: str, spec: Mapping[str, Any]) -> None:
+    pattern = spec.get("pattern")
+    cols = _match_columns(spec["match"])
+    if not (cols and all(isinstance(c, str) and c for c in cols) and isinstance(pattern, str)):
+        raise StateConfigError(f"{name}: fields.{canonical}.match needs a field and a pattern")
+    try:
+        groups = re.compile(pattern).groups
+    except re.error as exc:
+        raise StateConfigError(f"{name}: fields.{canonical}.pattern: {exc}") from exc
+    if groups != 1:
+        raise StateConfigError(f"{name}: fields.{canonical}.pattern needs exactly one group")
 
 
 def _money(value: Any) -> str | None:
@@ -928,6 +1217,17 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return next((v for f, b in zip(spec["first_of"], beside, strict=True)
                          if _text(v := attrs.get(str(f))) and _text(attrs.get(str(b)))),
                         None)  # fmt: skip
+        if isinstance(spec, dict) and "match" in spec:
+            # One source's id in another's form (Johnson CAD account 'R000012345' is StratMap
+            # PROP_ID '12345'): the pattern's group when the whole value matches, else None.
+            # A list of columns: the first whose whole value matches (Liberty CAD writes the
+            # instrument number in the deed number column or, on most rows, the volume column).
+            for col in _match_columns(spec["match"]):
+                raw = _text(attrs.get(str(col)))
+                m = re.fullmatch(str(spec["pattern"]), raw) if raw is not None else None
+                if m:
+                    return m.group(1)
+            return None
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
         if isinstance(spec, dict) and "present" in spec:
@@ -1132,23 +1432,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         return book, page
 
     def _deed_date(self, a: Mapping[str, Any]) -> date | None:
-        spec = self.config.fields.get("deed_date")
-        if isinstance(spec, str):
-            m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(a.get(spec) or ""))
-            try:
-                return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
-            except ValueError:
-                return None
-        if isinstance(spec, dict) and "date_of" in spec:
-            ms = a.get(str(spec["date_of"]))
-            if not isinstance(ms, int | float) or isinstance(ms, bool):
-                return None
-            return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
-        if isinstance(spec, dict) and "ymd" in spec:
-            return parse_ymd(a.get(str(spec["ymd"])))
-        if isinstance(spec, dict) and "mmddyy" in spec:
-            return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
-        return None
+        return parse_deed_date(self.config.fields.get("deed_date"), a)
 
     def _last_deed(
         self, ctx: RecordContext, a: Mapping[str, Any], uid: str, local_id: str, observed: date
@@ -1163,10 +1447,21 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return  # no date, or one the source cannot have recorded yet: not guessed
         if cfg.deed_date_min is not None and recorded < cfg.deed_date_min:
             return  # the source's placeholder date
-        raw = (_text(self._get(a, "deed_number")), *self._deed(a))
+        if recorded in cfg.deed_date_exclude:
+            return  # the source's stand-in for a year-only or unknown date
+        number_raw, (book_raw, page_raw) = _text(self._get(a, "deed_number")), self._deed(a)
+        if cfg.deed_number_from is not None:  # one form per era: books before, numbers after
+            if recorded < cfg.deed_number_from:
+                number_raw = None
+            else:
+                book_raw = page_raw = None
+        raw = (number_raw, book_raw, page_raw)
         number, book, page = (None if x is None or not x.strip("0") else x for x in raw)
         if not (number or (book and page)):
             return
+        pattern = cfg.deed_number_pattern
+        if pattern is not None and (number is None or not re.fullmatch(pattern, number)):
+            return  # not a document type the config counts as a deed
         doc_type, raw_type = "DEED", cfg.deed_label
         if "deed_type" in cfg.fields:
             code = _text(self._get(a, "deed_type"))

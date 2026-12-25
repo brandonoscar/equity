@@ -1,456 +1,633 @@
 {
  "attributes": [
   {
-   "ADDRGL1": "TESTOWNER 896FE6",
+   "ADDRGL1": null,
    "ADDRGL2": null,
-   "CITYGL": "CASTLETON",
-   "E911ADDR": "TESTOWNER 22FEDC",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER EFE14B",
    "GLYEAR": 2025,
-   "IMPRV_LV": 168900,
-   "LAND_LV": 122100,
+   "HSDECL": "N",
+   "IMPRV_LV": 0,
+   "LAND_LV": 72200,
    "OBJECTID": 1,
-   "OWNER1": "TESTOWNER DF2454",
-   "OWNER2": "TESTOWNER 6845B5",
+   "OWNER1": "TESTOWNER 3B3F94",
+   "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 291000,
-   "SPAN": "300-095-10437",
+   "REAL_FLV": 72200,
+   "SPAN": "090-028-10181",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05735"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER 617281",
+   "ADDRGL1": "TESTOWNER 97EC0B",
    "ADDRGL2": null,
-   "CITYGL": "HUNTINGTON",
-   "E911ADDR": "TESTOWNER 360B9C",
+   "CITYGL": "LYNDONVILLE",
+   "E911ADDR": "TESTOWNER 510CE8",
    "GLYEAR": 2025,
-   "IMPRV_LV": 275900,
-   "LAND_LV": 125400,
+   "HSDECL": "N",
+   "IMPRV_LV": 0,
+   "LAND_LV": 24100,
    "OBJECTID": 2,
-   "OWNER1": "TESTOWNER 5EEAED",
-   "OWNER2": "TESTOWNER 0AF0EF",
+   "OWNER1": "TESTOWNER A84356",
+   "OWNER2": "TESTOWNER CF2B3F",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 401300,
-   "SPAN": "303-096-10504",
+   "REAL_FLV": 24100,
+   "SPAN": "090-028-10183",
    "STGL": "VT",
-   "TOWN": "HUNTINGTON",
-   "ZIPGL": "05462"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05851"
   },
   {
-   "ADDRGL1": "TESTOWNER 5D38A6",
+   "ADDRGL1": "TESTOWNER 409A7C",
    "ADDRGL2": null,
-   "CITYGL": "FAIR HAVEN",
-   "E911ADDR": "TESTOWNER 28651F",
+   "CITYGL": "NEWFANE",
+   "E911ADDR": "TESTOWNER 51391C",
    "GLYEAR": 2025,
-   "IMPRV_LV": 195000,
-   "LAND_LV": 64600,
+   "HSDECL": "N",
+   "IMPRV_LV": 123000,
+   "LAND_LV": 25500,
    "OBJECTID": 3,
-   "OWNER1": "TESTOWNER 503A4F",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER 609614",
+   "OWNER2": "TESTOWNER BF580C",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 259600,
-   "SPAN": "300-095-10438",
+   "REAL_FLV": 148500,
+   "SPAN": "090-028-10184",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05743"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05345"
   },
   {
-   "ADDRGL1": "TESTOWNER 3EA793",
+   "ADDRGL1": "TESTOWNER EB2E23",
    "ADDRGL2": null,
-   "CITYGL": "RICHMOND",
-   "E911ADDR": "TESTOWNER 41E89D",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER ED3560",
    "GLYEAR": 2025,
-   "IMPRV_LV": 523000,
-   "LAND_LV": 294400,
+   "HSDECL": "N",
+   "IMPRV_LV": 418000,
+   "LAND_LV": 31500,
    "OBJECTID": 4,
-   "OWNER1": "TESTOWNER 86C5AD",
+   "OWNER1": "TESTOWNER DA86E8 LLC",
    "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 817400,
-   "SPAN": "303-096-10505",
+   "REAL_FLV": 449500,
+   "SPAN": "090-028-10185",
    "STGL": "VT",
-   "TOWN": "HUNTINGTON",
-   "ZIPGL": "05477"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER E7E195",
+   "ADDRGL1": "TESTOWNER 038EDD",
    "ADDRGL2": null,
-   "CITYGL": "NAUGATUCK",
-   "E911ADDR": "TESTOWNER DCF3D7",
+   "CITYGL": "CAMBRIDGE",
+   "E911ADDR": "TESTOWNER 934762",
    "GLYEAR": 2025,
-   "IMPRV_LV": 56100,
-   "LAND_LV": 37200,
+   "HSDECL": "N",
+   "IMPRV_LV": 222300,
+   "LAND_LV": 206200,
    "OBJECTID": 5,
-   "OWNER1": "TESTOWNER 20667A",
+   "OWNER1": "TESTOWNER C79B9C",
    "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 93300,
-   "SPAN": "300-095-10439",
-   "STGL": "CT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "06770"
+   "REAL_FLV": 428500,
+   "SPAN": "090-028-10186",
+   "STGL": "VT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05444"
   },
   {
-   "ADDRGL1": "TESTOWNER 2CE075",
+   "ADDRGL1": "TESTOWNER 012F55",
    "ADDRGL2": null,
-   "CITYGL": "HUNTINGTON",
-   "E911ADDR": "TESTOWNER 511A24",
+   "CITYGL": "ELLINGTON",
+   "E911ADDR": "TESTOWNER 9FE55D",
    "GLYEAR": 2025,
-   "IMPRV_LV": 250100,
-   "LAND_LV": 100000,
+   "HSDECL": "N",
+   "IMPRV_LV": 103100,
+   "LAND_LV": 76300,
    "OBJECTID": 6,
-   "OWNER1": "TESTOWNER 9ADF9B",
-   "OWNER2": "TESTOWNER 7A6473",
+   "OWNER1": "TESTOWNER 98EF9A",
+   "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 350100,
-   "SPAN": "303-096-10506",
-   "STGL": "VT",
-   "TOWN": "HUNTINGTON",
-   "ZIPGL": "05462"
+   "REAL_FLV": 179400,
+   "SPAN": "090-028-10187",
+   "STGL": "CT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "06029"
   },
   {
-   "ADDRGL1": "TESTOWNER B1A5FC",
+   "ADDRGL1": "TESTOWNER AAA90A",
    "ADDRGL2": null,
-   "CITYGL": "CASTLETON",
-   "E911ADDR": "TESTOWNER CA7101",
+   "CITYGL": "ESSEX JUNCTION",
+   "E911ADDR": "TESTOWNER 9FE55D",
    "GLYEAR": 2025,
-   "IMPRV_LV": 192100,
-   "LAND_LV": 66600,
+   "HSDECL": "N",
+   "IMPRV_LV": 230100,
+   "LAND_LV": 171000,
    "OBJECTID": 7,
-   "OWNER1": "TESTOWNER BAB0F3",
+   "OWNER1": "TESTOWNER F670F0",
    "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 258700,
-   "SPAN": "300-095-10440",
+   "REAL_FLV": 401100,
+   "SPAN": "090-028-10189",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05735"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05452"
   },
   {
-   "ADDRGL1": "TESTOWNER 0F7DDC",
+   "ADDRGL1": "TESTOWNER 8E2363",
    "ADDRGL2": null,
-   "CITYGL": "HUNTINGTON",
-   "E911ADDR": "TESTOWNER 6F8EA1",
+   "CITYGL": "EASTON",
+   "E911ADDR": "TESTOWNER 023159",
    "GLYEAR": 2025,
-   "IMPRV_LV": 349700,
-   "LAND_LV": 138600,
+   "HSDECL": "N",
+   "IMPRV_LV": 0,
+   "LAND_LV": 85500,
    "OBJECTID": 8,
-   "OWNER1": "TESTOWNER A6F96C",
-   "OWNER2": "TESTOWNER 078B41",
+   "OWNER1": "TESTOWNER 5E0088",
+   "OWNER2": "TESTOWNER 305749",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 488300,
-   "SPAN": "303-096-10507",
-   "STGL": "VT",
-   "TOWN": "HUNTINGTON",
-   "ZIPGL": "05462"
+   "REAL_FLV": 85500,
+   "SPAN": "090-028-10190",
+   "STGL": "PA",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "18042"
   },
   {
-   "ADDRGL1": "TESTOWNER 6364B3",
+   "ADDRGL1": "TESTOWNER 2D2906",
    "ADDRGL2": null,
-   "CITYGL": "SO BURLINGTON",
-   "E911ADDR": "TESTOWNER 87BA69",
+   "CITYGL": "BRISTOL",
+   "E911ADDR": "TESTOWNER 0556B5",
    "GLYEAR": 2025,
-   "IMPRV_LV": 192700,
-   "LAND_LV": 89100,
+   "HSDECL": "N",
+   "IMPRV_LV": 132700,
+   "LAND_LV": 55300,
    "OBJECTID": 9,
-   "OWNER1": "TESTOWNER 7A41F5",
-   "OWNER2": "TESTOWNER 5A9459",
+   "OWNER1": "TESTOWNER 033863 LLC",
+   "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 281800,
-   "SPAN": "300-095-10441",
-   "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05403"
+   "REAL_FLV": 188000,
+   "SPAN": "090-028-10191",
+   "STGL": "CT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "06010"
   },
   {
-   "ADDRGL1": "TESTOWNER C19610",
+   "ADDRGL1": "TESTOWNER 7D76D7",
    "ADDRGL2": null,
-   "CITYGL": "AURORA",
-   "E911ADDR": null,
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER CD8337",
    "GLYEAR": 2025,
-   "IMPRV_LV": 0,
-   "LAND_LV": 8900,
+   "HSDECL": "N",
+   "IMPRV_LV": 19900,
+   "LAND_LV": 70800,
    "OBJECTID": 10,
-   "OWNER1": "TESTOWNER 55F0DF",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER B3758A",
+   "OWNER2": "TESTOWNER 822D68",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 8900,
-   "SPAN": "300-095-10442",
-   "STGL": "CO",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "80014"
+   "REAL_FLV": 90700,
+   "SPAN": "090-028-10193",
+   "STGL": "VT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER 6DD46E",
+   "ADDRGL1": "TESTOWNER 72CB52",
    "ADDRGL2": null,
-   "CITYGL": "FLORENCE",
-   "E911ADDR": "TESTOWNER EBD960",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER 8558AD",
    "GLYEAR": 2025,
-   "IMPRV_LV": 900,
-   "LAND_LV": 73000,
+   "HSDECL": "N",
+   "IMPRV_LV": 12600,
+   "LAND_LV": 202500,
    "OBJECTID": 11,
-   "OWNER1": "TESTOWNER 0BD2BA",
-   "OWNER2": "TESTOWNER 985C83",
+   "OWNER1": "TESTOWNER 336754",
+   "OWNER2": "TESTOWNER E4817C",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 73900,
-   "SPAN": "300-095-10443",
+   "REAL_FLV": 215100,
+   "SPAN": "090-028-10696",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05744"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER 283A37",
+   "ADDRGL1": "TESTOWNER 2D4C94",
    "ADDRGL2": null,
-   "CITYGL": "FAIR HAVEN",
-   "E911ADDR": "TESTOWNER 91812A",
+   "CITYGL": "LAKE FOREST",
+   "E911ADDR": "TESTOWNER CB0699",
    "GLYEAR": 2025,
-   "IMPRV_LV": 180400,
-   "LAND_LV": 71800,
+   "HSDECL": "N",
+   "IMPRV_LV": 259100,
+   "LAND_LV": 90800,
    "OBJECTID": 12,
-   "OWNER1": "TESTOWNER 151468",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER B7C3CF",
+   "OWNER2": "TESTOWNER 6FD5DD",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 252200,
-   "SPAN": "300-095-10445",
-   "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05743"
+   "REAL_FLV": 349900,
+   "SPAN": "090-028-10194",
+   "STGL": "CA",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "92630"
   },
   {
-   "ADDRGL1": "TESTOWNER FF7AB9",
+   "ADDRGL1": "TESTOWNER 3BA62E",
    "ADDRGL2": null,
-   "CITYGL": "FAIR HAVEN",
-   "E911ADDR": null,
+   "CITYGL": "HOLLYWOOD",
+   "E911ADDR": "TESTOWNER 895E37",
    "GLYEAR": 2025,
-   "IMPRV_LV": 300,
-   "LAND_LV": 2200,
+   "HSDECL": "Y",
+   "IMPRV_LV": 136400,
+   "LAND_LV": 153200,
    "OBJECTID": 13,
-   "OWNER1": "TESTOWNER 01A0AF",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER 763140",
+   "OWNER2": "TESTOWNER 3CEDA7",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 2500,
-   "SPAN": "300-095-10446",
-   "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05743"
+   "REAL_FLV": 289600,
+   "SPAN": "090-028-10195",
+   "STGL": "FL",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "33020"
   },
   {
-   "ADDRGL1": "TESTOWNER FF7AB9",
+   "ADDRGL1": "TESTOWNER F2C0B2",
    "ADDRGL2": null,
-   "CITYGL": "FAIR HAVEN",
-   "E911ADDR": null,
+   "CITYGL": "JOHNSON",
+   "E911ADDR": "TESTOWNER B0C1C3",
    "GLYEAR": 2025,
-   "IMPRV_LV": 0,
-   "LAND_LV": 44800,
+   "HSDECL": "N",
+   "IMPRV_LV": 7400,
+   "LAND_LV": 47200,
    "OBJECTID": 14,
-   "OWNER1": "TESTOWNER 710C1F",
+   "OWNER1": "TESTOWNER C589DD INC",
    "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 44800,
-   "SPAN": "300-095-10447",
+   "REAL_FLV": 54600,
+   "SPAN": "090-028-10197",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05743"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05656"
   },
   {
-   "ADDRGL1": "TESTOWNER 73096B",
+   "ADDRGL1": "TESTOWNER F63C0C",
    "ADDRGL2": null,
-   "CITYGL": "BRANDON",
-   "E911ADDR": "TESTOWNER F9ECD1",
+   "CITYGL": "DUMMERSTON",
+   "E911ADDR": "TESTOWNER 50502B",
    "GLYEAR": 2025,
-   "IMPRV_LV": 99000,
-   "LAND_LV": 67600,
+   "HSDECL": "N",
+   "IMPRV_LV": 125300,
+   "LAND_LV": 82200,
    "OBJECTID": 15,
-   "OWNER1": "TESTOWNER 4FEA92",
+   "OWNER1": "TESTOWNER B9B25E",
    "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 166600,
-   "SPAN": "300-095-10448",
+   "REAL_FLV": 207500,
+   "SPAN": "090-028-10199",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05733"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05301"
   },
   {
-   "ADDRGL1": "TESTOWNER 78DDAF",
+   "ADDRGL1": "TESTOWNER E0298F",
    "ADDRGL2": null,
-   "CITYGL": "FAIR HAVEN",
-   "E911ADDR": "TESTOWNER 46C7A7",
+   "CITYGL": "BEDFORD",
+   "E911ADDR": "TESTOWNER 7B47C7",
    "GLYEAR": 2025,
-   "IMPRV_LV": 0,
-   "LAND_LV": 25200,
+   "HSDECL": "N",
+   "IMPRV_LV": 20100,
+   "LAND_LV": 137300,
    "OBJECTID": 16,
-   "OWNER1": "TESTOWNER 44A5A2",
+   "OWNER1": "TESTOWNER D06E2A",
    "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 25200,
-   "SPAN": "300-095-10450",
-   "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05743"
-  },
-  {
-   "ADDRGL1": "TESTOWNER 838AE0",
-   "ADDRGL2": null,
-   "CITYGL": "SOUTH DEERFIELD",
-   "E911ADDR": "TESTOWNER 4A1980",
-   "GLYEAR": 2025,
-   "IMPRV_LV": 69300,
-   "LAND_LV": 160300,
-   "OBJECTID": 17,
-   "OWNER1": "TESTOWNER 111A48",
-   "OWNER2": "TESTOWNER F95B16",
-   "PROPTYPE": "PARCEL",
-   "REAL_FLV": 229600,
-   "SPAN": "300-095-10449",
+   "REAL_FLV": 157400,
+   "SPAN": "090-028-10200",
    "STGL": "MA",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "01373"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "01730"
   },
   {
-   "ADDRGL1": "TESTOWNER 6B9AB2",
+   "ADDRGL1": "TESTOWNER DFAEAF",
    "ADDRGL2": null,
-   "CITYGL": "BRANDON",
-   "E911ADDR": "TESTOWNER B1F02F",
+   "CITYGL": "COVENTRY",
+   "E911ADDR": "TESTOWNER F962B7",
    "GLYEAR": 2025,
-   "IMPRV_LV": 106900,
-   "LAND_LV": 40700,
+   "HSDECL": "N",
+   "IMPRV_LV": 185200,
+   "LAND_LV": 52600,
+   "OBJECTID": 17,
+   "OWNER1": "TESTOWNER 0D59BF",
+   "OWNER2": null,
+   "PROPTYPE": "PARCEL",
+   "REAL_FLV": 237800,
+   "SPAN": "090-028-10201",
+   "STGL": "CT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "06238"
+  },
+  {
+   "ADDRGL1": "TESTOWNER 1B138B",
+   "ADDRGL2": null,
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER 0D1D11",
+   "GLYEAR": 2025,
+   "HSDECL": "Y",
+   "IMPRV_LV": 157600,
+   "LAND_LV": 31500,
    "OBJECTID": 18,
-   "OWNER1": "TESTOWNER CBC417",
+   "OWNER1": "TESTOWNER 07BF28",
    "OWNER2": null,
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 147600,
-   "SPAN": "300-095-10451",
+   "REAL_FLV": 189100,
+   "SPAN": "090-028-10202",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05733"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER D4C3B8",
+   "ADDRGL1": "TESTOWNER 769161",
    "ADDRGL2": null,
-   "CITYGL": "FREEHOLD",
-   "E911ADDR": "TESTOWNER B207DB",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER D5A976",
    "GLYEAR": 2025,
-   "IMPRV_LV": 55400,
-   "LAND_LV": 96800,
+   "HSDECL": "N",
+   "IMPRV_LV": 32500,
+   "LAND_LV": 72000,
    "OBJECTID": 19,
-   "OWNER1": "TESTOWNER 43C82F",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER B2A384",
+   "OWNER2": "TESTOWNER A9232D",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 152200,
-   "SPAN": "300-095-10452",
-   "STGL": "NY",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "12431"
+   "REAL_FLV": 104500,
+   "SPAN": "090-028-10203",
+   "STGL": "VT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER 92A9AD",
+   "ADDRGL1": "TESTOWNER 769161",
    "ADDRGL2": null,
-   "CITYGL": "FAIR HAVEN",
-   "E911ADDR": "TESTOWNER 629546",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER 67A83B",
    "GLYEAR": 2025,
-   "IMPRV_LV": 6800,
-   "LAND_LV": 34300,
+   "HSDECL": "N",
+   "IMPRV_LV": 117900,
+   "LAND_LV": 29800,
    "OBJECTID": 20,
-   "OWNER1": "TESTOWNER D68E7C",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER B2A384",
+   "OWNER2": "TESTOWNER A9232D",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 41100,
-   "SPAN": "300-095-10454",
+   "REAL_FLV": 147700,
+   "SPAN": "090-028-10204",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05743"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER 6D6DEB",
-   "ADDRGL2": "TESTOWNER 534DDB",
-   "CITYGL": "CASTLETON",
-   "E911ADDR": "TESTOWNER 50017D",
+   "ADDRGL1": "TESTOWNER 769161",
+   "ADDRGL2": null,
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER D114A9",
    "GLYEAR": 2025,
-   "IMPRV_LV": 109700,
-   "LAND_LV": 45000,
+   "HSDECL": "N",
+   "IMPRV_LV": 251000,
+   "LAND_LV": 33000,
    "OBJECTID": 21,
-   "OWNER1": "TESTOWNER 676EC5",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER B2A384",
+   "OWNER2": "TESTOWNER A9232D",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 154700,
-   "SPAN": "300-095-10455",
+   "REAL_FLV": 284000,
+   "SPAN": "090-028-10205",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05735"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER F27CE3",
+   "ADDRGL1": "TESTOWNER 769161",
    "ADDRGL2": null,
-   "CITYGL": "CHESTER",
-   "E911ADDR": "TESTOWNER 0FEBC2",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER F26D0D",
    "GLYEAR": 2025,
-   "IMPRV_LV": 15100,
-   "LAND_LV": 100800,
+   "HSDECL": "N",
+   "IMPRV_LV": 142600,
+   "LAND_LV": 40700,
    "OBJECTID": 22,
-   "OWNER1": "TESTOWNER 5551A1",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER B2A384",
+   "OWNER2": "TESTOWNER A9232D",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 115900,
-   "SPAN": "300-095-10456",
+   "REAL_FLV": 183300,
+   "SPAN": "090-028-10206",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05143"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER 64528E",
+   "ADDRGL1": "TESTOWNER B9EC82",
    "ADDRGL2": null,
-   "CITYGL": "FLORENCE",
-   "E911ADDR": "TESTOWNER 0FF187",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER 40D57D",
    "GLYEAR": 2025,
-   "IMPRV_LV": 100,
-   "LAND_LV": 39700,
+   "HSDECL": "Y",
+   "IMPRV_LV": 152900,
+   "LAND_LV": 42400,
    "OBJECTID": 23,
-   "OWNER1": "TESTOWNER 518558",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER AEEC7A",
+   "OWNER2": "TESTOWNER 965791",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 39800,
-   "SPAN": "300-095-10457",
+   "REAL_FLV": 195300,
+   "SPAN": "090-028-10207",
    "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05732"
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   },
   {
-   "ADDRGL1": "TESTOWNER E729B5",
+   "ADDRGL1": "TESTOWNER C92ECB",
    "ADDRGL2": null,
-   "CITYGL": "BENSON",
-   "E911ADDR": "TESTOWNER 1D22A5",
+   "CITYGL": "MIDDLETOWN",
+   "E911ADDR": "TESTOWNER 5DEB67",
    "GLYEAR": 2025,
-   "IMPRV_LV": 27000,
-   "LAND_LV": 28700,
+   "HSDECL": "N",
+   "IMPRV_LV": 87700,
+   "LAND_LV": 74100,
    "OBJECTID": 24,
-   "OWNER1": "TESTOWNER C090C3",
-   "OWNER2": null,
+   "OWNER1": "TESTOWNER 92033A",
+   "OWNER2": "TESTOWNER 13DA5E",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 55700,
-   "SPAN": "300-095-10458",
-   "STGL": "VT",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "05731"
+   "REAL_FLV": 161800,
+   "SPAN": "090-028-10208",
+   "STGL": "CT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "06457"
   },
   {
-   "ADDRGL1": "TESTOWNER 5F1676",
+   "ADDRGL1": "TESTOWNER DE59FA",
    "ADDRGL2": null,
-   "CITYGL": "NEW YORK",
-   "E911ADDR": "TESTOWNER 9E7E28",
+   "CITYGL": "ISLAND POND",
+   "E911ADDR": "TESTOWNER CDA420",
    "GLYEAR": 2025,
-   "IMPRV_LV": 211600,
-   "LAND_LV": 105700,
+   "HSDECL": "N",
+   "IMPRV_LV": 77900,
+   "LAND_LV": 61200,
    "OBJECTID": 25,
-   "OWNER1": "TESTOWNER AA7935",
-   "OWNER2": "TESTOWNER AD7319",
+   "OWNER1": "TESTOWNER 25628D",
+   "OWNER2": "TESTOWNER D37F5B",
    "PROPTYPE": "PARCEL",
-   "REAL_FLV": 317300,
-   "SPAN": "300-095-10459",
-   "STGL": "NY",
-   "TOWN": "HUBBARDTON",
-   "ZIPGL": "10027"
+   "REAL_FLV": 139100,
+   "SPAN": "090-028-10211",
+   "STGL": "VT",
+   "TOWN": "BRIGHTON",
+   "ZIPGL": "05846"
   }
  ],
  "layer": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/ArcGIS/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.8770598,
+    44.8038563
+   ]
+  },
+  {
+   "centroid": [
+    -71.8951123,
+    44.8012422
+   ]
+  },
+  {
+   "centroid": [
+    -71.8880119,
+    44.8169707
+   ]
+  },
+  {
+   "centroid": [
+    -71.8806373,
+    44.816537
+   ]
+  },
+  {
+   "centroid": [
+    -71.8646869,
+    44.7921235
+   ]
+  },
+  {
+   "centroid": [
+    -71.895633,
+    44.7641364
+   ]
+  },
+  {
+   "centroid": [
+    -71.897149,
+    44.7691511
+   ]
+  },
+  {
+   "centroid": [
+    -71.8958211,
+    44.8103475
+   ]
+  },
+  {
+   "centroid": [
+    -71.8755715,
+    44.8001891
+   ]
+  },
+  {
+   "centroid": [
+    -71.955638,
+    44.8030421
+   ]
+  },
+  {
+   "centroid": [
+    -71.8669643,
+    44.794072
+   ]
+  },
+  {
+   "centroid": [
+    -71.8995852,
+    44.7569852
+   ]
+  },
+  {
+   "centroid": [
+    -71.8776054,
+    44.8060547
+   ]
+  },
+  {
+   "centroid": [
+    -71.8479774,
+    44.8050019
+   ]
+  },
+  {
+   "centroid": [
+    -71.9039645,
+    44.8259775
+   ]
+  },
+  {
+   "centroid": [
+    -71.8694486,
+    44.7826948
+   ]
+  },
+  {
+   "centroid": [
+    -71.8784998,
+    44.8047058
+   ]
+  },
+  {
+   "centroid": [
+    -71.8854986,
+    44.8188421
+   ]
+  },
+  {
+   "centroid": [
+    -71.8464456,
+    44.8320806
+   ]
+  },
+  {
+   "centroid": [
+    -71.8862031,
+    44.8091904
+   ]
+  },
+  {
+   "centroid": [
+    -71.8827748,
+    44.8168667
+   ]
+  },
+  {
+   "centroid": [
+    -71.8815719,
+    44.8149352
+   ]
+  },
+  {
+   "centroid": [
+    -71.8851623,
+    44.8193272
+   ]
+  },
+  {
+   "centroid": [
+    -71.9214883,
+    44.819484
+   ]
+  },
+  {
+   "centroid": [
+    -71.8342924,
+    44.7766739
+   ]
+  }
+ ],
  "where": "1=1"
 }

@@ -1,0 +1,32 @@
+source_id: mi.ionia.parcels
+state: MI
+# Ionia County (MI) public tax parcels (ArcGIS Online item 'Ionia_County_Tax_Parcels_Public',
+# owner jmbush97, in the county org that publishes the Ionia County Tax Parcel Viewer, zoning and
+# mailing-label apps; 31,651 rows on 2026-12-18, data last edited 2026-12-18; PIN on 31,558,
+# owner on 31,393): owner, owner mailing address, property address. No value fields.
+# PROPERTYFULLADDR is street, city and ZIP in one string without commas ('5973 N ... RD SARANAC
+# 48881'), read with the line/city/ZIP rule (situs_form line_city_zip); the separate
+# PROPERTYCITY / PROPERTYZIP fields are not mapped, because the adapter reads situs_full only when
+# no situs city or ZIP is mapped. 7,560 rows start with a '0' house number (no assigned number).
+layer_url: https://services9.arcgis.com/i2awudUyJK8gxxEe/arcgis/rest/services/Ionia_County_Tax_Parcels_Public/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "067"}
+situs_form: line_city_zip   # PROPERTYFULLADDR has no commas or state: split after the street suffix
+fields:
+  parcel_id: CountyParcels_PIN   # '34-011-006-000-100-20'
+  owner1: Parcel_Data_OWNERNAME
+  mail_line1: Parcel_Data_OWNERADDRESS
+  mail_city: Parcel_Data_OWNERCITY
+  mail_state: Parcel_Data_OWNERSTATE
+  mail_zip: Parcel_Data_OWNERZIPCODE
+  situs_full: PROPERTYFULLADDR   # '5973 N ... RD SARANAC 48881': see situs_form
+value_basis: "The layer has no value or tax-year fields; no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5acd383aa7f240399fc0e432b63c806a
+  summary: "Ionia County ArcGIS Online org (items by jmbush97: Ionia County Tax Parcel Viewer, Parcel Web App, Zoning Lookup, County Data Request form) item 'Ionia_County_Tax_Parcels_Public', snippet 'Tax parcels for Ionia County', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

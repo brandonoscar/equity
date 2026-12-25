@@ -1,0 +1,23 @@
+source_id: ia.grundy.parcels
+state: IA
+# Grundy County (IA) public cadastral parcel layer (ArcGIS Online item 'Parcels', 10,574 rows on
+# 2026-12-18, data last edited 2026-09-24; PARCELID on 10,573, unique): parcel number,
+# property address and property class. NO owner names, mailing addresses or values.
+layer_url: https://services9.arcgis.com/OByJ3xhDbxAXgMbp/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "075"}
+fields:
+  parcel_id: PARCELID    # 12-digit parcel number
+  situs_line1: ADDRESS   # street line only ('207 N MAIN'), blank on 4,234 rows; no site city or ZIP
+  situs_state: {const: IA}
+  land_use_code: CLASS   # Iowa property class code (A, R, C, ...)
+value_basis: "No owner, mailing-address, value or roll-year fields in this layer: parcel number, property street line and property class only. CMSGROSSAC / CMSNETAC (acres), LEGALDESC, TifDist and SchoolDist are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=12521359fe744e6eb63cf9db767835b4
+  summary: "Grundy County (Iowa) ArcGIS Online item 'Parcels' (owner agolgrundy3; service description 'Public cadastral parcel layer for Grundy County, Iowa.'), public, no login, token or fee. No licenseInfo, accessInformation or copyright text on the item, service or layer, and none on the org's other 5 public items (read 2026-12-18). services*.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules, allowed; PoliteClient allows it, docs/ops/robots_policy.md)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

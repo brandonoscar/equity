@@ -1,0 +1,32 @@
+source_id: or.columbia.parcels
+state: OR
+# Columbia County (OR) 'Taxlots' in the county GIS map service BaseData/Tax_Map (the server the
+# county's website links as 'Columbia County Web Maps'; 28,836 rows on 2026-12-22, OWNER filled
+# on 28,835): taxlot polygons joined to the Assessor's accounts: owner, owner mailing address,
+# primary situs address, property class. Found through the ArcGIS Online pointer item
+# 'Parcels - OR - Columbia County' (owner GDITAdmin), which links this layer. The joined OBJECTID
+# column is empty; OBJECTID_1 is the layer's object id and the paging key.
+layer_url: https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0
+order_by: OBJECTID_1
+location: rings             # MapServer: parcel point from the rings (docs/sources/parcel-geometry.md)
+page_size: 2000          # maxRecordCount 999999; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: ACCOUNT_ID  # 27838 tax account (MAP_TAX '7N4W1000 1001' is the map + taxlot); 1,345
+                         # accounts span several polygons: the lowest OBJECTID_1 is kept
+  owner1: OWNER          # all owners in one line, joined with '&'
+  mail_line1: M_ADDRESS  # AGENT (an in-care-of name, blank on most rows) is not mapped
+  mail_city: M_CITY
+  mail_state: M_STATE
+  mail_zip: ZIP
+  situs_full: PRIMARY_SI # '909 <street> <city> OR 97048' in one string; blank on 7,644 rows
+  situs_state: {const: OR}
+  land_use_code: PROPERTY_C   # Oregon property class ('101' residential improved)
+value_basis: "The layer has no value or roll-year fields, so no assessment facts are emitted. CODE / DESCRIPTIO (special assessment program, e.g. 'Forest Potential Additional Tax Liability'), MA / SA (maintenance and sub areas), NUMHOUSES / NUMBUILDIN and the tax map image links are not mapped."
+terms:
+  url: https://gis.columbiacountymaps.com/server/rest/services/BaseData/Tax_Map/MapServer/0
+  summary: "Columbia County (OR) GIS ArcGIS Server (gis.columbiacountymaps.com, linked from www.columbiacountyor.gov as 'Columbia County Web Maps'), public map service BaseData/Tax_Map, free, no login, token or fee. No copyright, description or licence text on the service or layer (read 2026-12-22); the county's maps page says only that its imagery services are 'provided free of charge for public use'. No resale, redistribution, commercial-use or mailing-list clause found. gis.columbiacountymaps.com/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,39 @@
+source_id: or.hood_river.parcels
+state: OR
+# Hood River County (OR) ArcGIS Online item 'Hood River County Tax Lots'
+# (eeee40325d3c4c7fab86f7daabac2c7b, org 'Hood River County GIS', service
+# Tax_Lot_Parcels_Public), layer 54 'TAXLOTS' (11,890 rows on 2026-12-18, 11,879 tax accounts;
+# layer last edited 2026-12-04): taxlot polygons with the Assessor's account: owner, mailing
+# address, property class, real market and assessed values. A taxlot row per account; an account
+# on several rows keeps its lowest OBJECTID row.
+# SITUS is not mapped: 1,283 rows hold the placeholder 'Data Not Available' and the rest mix the
+# street line and city in one string ('1530 WASCO ST  300, HOOD RIVER'). AGENT (agent / care-of)
+# is not mapped. Building fields (YEAR_BUILT, SQ_FT, BEDS, BATH) are '0' on unimproved and many
+# improved rows and are not mapped.
+layer_url: https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Tax_Lot_Parcels_Public/FeatureServer/54
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+extra_pii: [AGENT, SITUS]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ACCOUNT     # tax account '13324'; MAPTAXLOT '03N10E26DA00403' is the map/taxlot
+  owner1: OWNER
+  mail_line1: MAILING_AD
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  land_use_desc: PROP_CLASS   # 'RESIDENTIAL ZONED - IMPROVED'
+  land_value: LAND_VALUE
+  bldg_value: IMPROVE_VALUE
+  total_value: TOTAL_RMV
+  assessed_value: ASSESS_VALUE
+value_basis: "LAND_VALUE / IMPROVE_VALUE / TOTAL_RMV = Assessor's real market value of land, improvements and total (LAND_VALUE + IMPROVE_VALUE = TOTAL_RMV on sampled rows); ASSESS_VALUE = Oregon Measure 50 assessed value (the taxable basis, below RMV on sampled rows). The item says the layer carries 'assessed and real market values' and documents no roll year; no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No deed fields."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=eeee40325d3c4c7fab86f7daabac2c7b
+  summary: "Hood River County GIS's ArcGIS Online organization (item owner jake.edwards_HRC), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-18): 'This map product was prepared by Hood River County and is for informational purposes only. It may not have been prepared for, nor be suitable for legal, engineering, or surveying purposes...'; the description's 'Credits and Disclaimer' says the same. No resale, redistribution, commercial-use or automated-access clause. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

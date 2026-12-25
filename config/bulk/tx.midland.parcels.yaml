@@ -1,0 +1,87 @@
+# Midland County, TX parcels: Midland Central Appraisal District's 2026 certified appraisal
+# roll, the district's 'web file' (a True Prodigy export: a zip of 8 comma-delimited files with
+# a layout '_matrix' file each) on its Open Records page (https://midcad.org/open-records/,
+# 'Miscellaneous Files: 2026 MCAD Web File', files dated 2026-08-06). Read by
+# src/equity/adapters/csv_parcels.py from export_webprop.txt (one row per account: owner,
+# mailing, values), with two columns of export_websale.txt (the district's sale history)
+# joined on the account. The other members (buildings, entities, value history, taxes) are not
+# read. Point layer_url at next year's file.
+#
+# Why a separate source: StratMap 2026 (tx.statewide.parcels) already has Midland's parcels
+# with owners and values, keyed on PROP_ID = this file's webprop_id without its letter and
+# leading zeros ('R000012345' -> '12345', the {match} form; websale_id is read the same way by
+# key_pattern). parcel_uid (48329-<id>) is then the same in both: 75,011 of the 78,003 real
+# property ids here are StratMap PROP_IDs (StratMap has 75,150; 2026-12-23). This source adds
+# what StratMap lacks: each parcel's last recorded deed, linked to it. (mi.midland.* is
+# Midland County, Michigan.)
+#
+# Checked 2026-12-23: export_webprop.txt has 544,321 rows, one per webprop_id. Kept: R (real
+# property) 78,003; dropped by exclude_prefix: N 442,390 (minerals), I 9,023 (industrial and
+# utility personal property, Comptroller categories L2 and J), P 8,926 (business personal
+# property), M 5,977 (mobile homes), and 2 continuation fragments of a legal description cut by
+# a stray line break (' MH LOCATED AT ...'). webprop_name is never
+# blank; webprop_confidential is 'N' or blank. Mail: line3 is the street (line1 is a care-of
+# or second name when line3 is filled, the street on 618 rows without line3; line2 a unit).
+#
+# Deeds: export_websale.txt has 190,636 rows for 83,932 accounts (41,244 with two or more),
+# in no date order (newest first on 28,615 of them, oldest first on 4,731, mixed on 7,898), so
+# keep: {latest: websale_deeddate} takes the row with the greatest deed date. There is no
+# document type column: websale_instrument is the county clerk's number ('YYYY-NNNNN', plain
+# numbers on 2005-2009 deeds), now and then a court cause number ('FM-12345' family, 'P-12345'
+# probate, 'CV'). Only a clerk number is kept (deed_number_pattern): of the 59,130 real
+# accounts' dated newest rows, 'YYYY-N' about 52,800 (its year is the deed date's on all but
+# 109) and plain numbers about 5,300 are kept; blank 617 and cause numbers about 250 are
+# dropped (websale_deedvol/page, on 5,390 newest rows, 47 of them without a number, are not
+# mapped). The label says the type is not known. websale_dt (the sale date) equals
+# websale_deeddate on 91% of rows and is not mapped. 1/1/1900 is the placeholder
+# (deed_date_min; 490 newest rows); dates after the read (typos such as 5201, about 80 rows)
+# and dates that do not parse never win the latest row.
+#
+# Not mapped: webprop_situs ('STREET ~ NUMBER ~ DIRECTION', which no field form reorders;
+# StratMap has the situs), webprop_incareof, webprop_desc (legal), webprop_hscode (homestead
+# and other exemption codes, no published code table), the productivity values and the PTD
+# category codes.
+source_id: tx.midland.parcels
+state: TX
+layer_url: "https://midcad.org/wp-content/uploads/2026/08/2026-MIDLAND-CERTIFIED-WEB-3.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "329"}      # FIPS 48329
+csv:
+  member: export_webprop.txt
+  delimiter: ","
+  quoting: none                # 'Text Qualifier = False' in the matrix files
+  encoding: cp1252
+  exclude_prefix:
+    webprop_id: [N, I, P, M, Z]   # minerals, industrial/utility/business personal, mobile homes
+  join:
+    member: export_websale.txt
+    key: websale_id            # 'R000012345'
+    key_pattern: "R0*([1-9][0-9]*)"   # read like parcel_id below
+    columns: [websale_instrument, websale_deeddate]
+    keep: {latest: websale_deeddate}  # the history is in no date order
+fields:
+  parcel_id: {match: webprop_id, pattern: "R0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: webprop_name
+  mail_line1: {first_of: [webprop_line3, webprop_line1]}
+  mail_line2: webprop_line2
+  mail_city: webprop_city
+  mail_state: webprop_state
+  mail_zip: webprop_zip
+  land_value: webprop_lndmkt
+  bldg_value: webprop_impmkt
+  total_value: webprop_mkt
+  tax_year: {const: 2026}      # the 2026 certified roll (no year column)
+  deed_number: websale_instrument
+  deed_date: {mdyyyy: websale_deeddate}   # '9/29/2022 12:00:00 AM'
+extra_pii: [webprop_line1, webprop_line3]   # pii_fields does not read {first_of} columns
+deed_label: "last recorded transfer in the district's sale history (document type not given)"
+deed_number_pattern: "[0-9]{4}-[0-9]+|[0-9]+"   # a clerk number, not a court cause number
+deed_date_min: "1900-01-02"
+value_basis: "webprop_mkt = Midland CAD 2026 certified market value, stored as appraised total; webprop_lndmkt (land market) and webprop_impmkt (improvements) are its parts with the productivity land market value (webprop_prdmkt, not mapped): land + improvements = market on 76,296 of the 78,003 kept rows, and with productivity market on all. Appraised and taxable values after caps are not in this member. tax_year = 2026 from the file (the 2026 certified roll); Texas appraises as of January 1."
+terms:
+  url: https://midcad.org/open-records/
+  summary: "Midland Central Appraisal District Open Records page: 'Miscellaneous Files: 2026 MCAD Web File' (zip), with the certified, preliminary and mineral rolls, free, no login, no form (the page's request form is for other records). Neither the page nor the home page has a license, disclaimer, reuse, redistribution, commercial-use or automated-access clause, and no paid tier (read 2026-12-23). midcad.org/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the two members are read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

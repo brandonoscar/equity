@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "1468 TEST ST",
+   "ADDRESS2": "CUERO, TX 77954-0959",
+   "ASSESSMENT": "00240575",
+   "NAME": "TESTOWNER AD1B76",
+   "OBJECTID_12": 1,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "1468 TEST ST",
+   "ADDRESS2": "CUERO, TX 77954-0959",
+   "ASSESSMENT": "00240575",
+   "NAME": "TESTOWNER AD1B76",
+   "OBJECTID_12": 2,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "3778 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-0000",
+   "ASSESSMENT": "00241199",
+   "NAME": "TESTOWNER 69C6F1 LLC",
+   "OBJECTID_12": 3,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "1326 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70602-0000",
+   "ASSESSMENT": "00246611",
+   "NAME": "TESTOWNER BEE840",
+   "OBJECTID_12": 4,
+   "PHYSICALAD": "TESTOWNER 25FB87",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "192 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-0000",
+   "ASSESSMENT": "01263021",
+   "NAME": "TESTOWNER 426003 LTD",
+   "OBJECTID_12": 5,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "3979 TEST ST",
+   "ADDRESS2": "NEW ORLEANS, LA 70124-5323",
+   "ASSESSMENT": "00925969",
+   "NAME": "TESTOWNER CD02CF",
+   "OBJECTID_12": 6,
+   "PHYSICALAD": "TESTOWNER 7745F3",
+   "ZONE": "I1"
+  },
+  {
+   "ADDRESS1": "5940 TEST ST",
+   "ADDRESS2": "VINTON, LA 70668-0000",
+   "ASSESSMENT": "00245763",
+   "NAME": "TESTOWNER 0AC34A",
+   "OBJECTID_12": 7,
+   "PHYSICALAD": "TESTOWNER 0049CF",
+   "ZONE": "R1"
+  },
+  {
+   "ADDRESS1": "1333 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70605-0000",
+   "ASSESSMENT": "00243051",
+   "NAME": "TESTOWNER 178758",
+   "OBJECTID_12": 8,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "5539 TEST ST",
+   "ADDRESS2": "VINTON, LA 70668-0000",
+   "ASSESSMENT": "00247065",
+   "NAME": "TESTOWNER 0C50C6",
+   "OBJECTID_12": 9,
+   "PHYSICALAD": " ",
+   "ZONE": "I2"
+  },
+  {
+   "ADDRESS1": "5485 TEST ST",
+   "ADDRESS2": "VINTON, LA 70668-0000",
+   "ASSESSMENT": "00244287",
+   "NAME": "TESTOWNER C83B4F LLC",
+   "OBJECTID_12": 10,
+   "PHYSICALAD": "TESTOWNER BF4D10",
+   "ZONE": "C3"
+  },
+  {
+   "ADDRESS1": "6704 TEST ST",
+   "ADDRESS2": "VINTON, LA 70668-0000",
+   "ASSESSMENT": "01356044A",
+   "NAME": "TESTOWNER 7ED917 LLC",
+   "OBJECTID_12": 11,
+   "PHYSICALAD": " ",
+   "ZONE": "C3"
+  },
+  {
+   "ADDRESS1": "3778 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-0000",
+   "ASSESSMENT": "01263013",
+   "NAME": "TESTOWNER 69C6F1 LLC",
+   "OBJECTID_12": 12,
+   "PHYSICALAD": " ",
+   "ZONE": "I2"
+  },
+  {
+   "ADDRESS1": "3778 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-0000",
+   "ASSESSMENT": "01263013",
+   "NAME": "TESTOWNER 69C6F1 LLC",
+   "OBJECTID_12": 13,
+   "PHYSICALAD": " ",
+   "ZONE": "I2"
+  },
+  {
+   "ADDRESS1": "4399 TEST ST",
+   "ADDRESS2": "CORSICANA, TX 75110-0000",
+   "ASSESSMENT": "00254959",
+   "NAME": "TESTOWNER 8D4E9A",
+   "OBJECTID_12": 14,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "3501 TEST ST",
+   "ADDRESS2": "KINDER, LA 70648-0000",
+   "ASSESSMENT": "00254959B",
+   "NAME": "TESTOWNER 00ACD3",
+   "OBJECTID_12": 15,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "4399 TEST ST",
+   "ADDRESS2": "CORSICANA, TX 75110-0000",
+   "ASSESSMENT": "00254959",
+   "NAME": "TESTOWNER 8D4E9A",
+   "OBJECTID_12": 16,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "1015 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70606-4467",
+   "ASSESSMENT": "00246328",
+   "NAME": "TESTOWNER C879BD LLC",
+   "OBJECTID_12": 17,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "8760 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-5941",
+   "ASSESSMENT": "00245739",
+   "NAME": "TESTOWNER 9152E2",
+   "OBJECTID_12": 18,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "3086 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-0000",
+   "ASSESSMENT": "01187120",
+   "NAME": "TESTOWNER 0AA007",
+   "OBJECTID_12": 19,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "8577 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-5255",
+   "ASSESSMENT": "00241792",
+   "NAME": "TESTOWNER CC5880 LLC",
+   "OBJECTID_12": 20,
+   "PHYSICALAD": " ",
+   "ZONE": "A1"
+  },
+  {
+   "ADDRESS1": "1791 TEST ST",
+   "ADDRESS2": "ORANGE, TX 77632-8494",
+   "ASSESSMENT": "01353403",
+   "NAME": "TESTOWNER 0E11C9",
+   "OBJECTID_12": 21,
+   "PHYSICALAD": "TESTOWNER 63F1E4",
+   "ZONE": "CITY"
+  },
+  {
+   "ADDRESS1": "1474 TEST ST",
+   "ADDRESS2": "VINTON, LA 70668-0000",
+   "ASSESSMENT": "01009850",
+   "NAME": "TESTOWNER C56D3C LLC",
+   "OBJECTID_12": 22,
+   "PHYSICALAD": " ",
+   "ZONE": "C2"
+  },
+  {
+   "ADDRESS1": "4693 TEST ST",
+   "ADDRESS2": "AUSTIN, TX 78759-0000",
+   "ASSESSMENT": "00721018",
+   "NAME": "TESTOWNER 0090D1 LLC",
+   "OBJECTID_12": 23,
+   "PHYSICALAD": " ",
+   "ZONE": "CITY"
+  },
+  {
+   "ADDRESS1": "5984 TEST ST",
+   "ADDRESS2": "VINTON, LA 70668-0000",
+   "ASSESSMENT": "00709921",
+   "NAME": "TESTOWNER BDF966",
+   "OBJECTID_12": 24,
+   "PHYSICALAD": "TESTOWNER 867561",
+   "ZONE": "CITY"
+  },
+  {
+   "ADDRESS1": "2563 TEST ST",
+   "ADDRESS2": "LAKE CHARLES, LA 70601-0000",
+   "ASSESSMENT": "00714321",
+   "NAME": "TESTOWNER C7C1AE",
+   "OBJECTID_12": 25,
+   "PHYSICALAD": "TESTOWNER 5E122F",
+   "ZONE": "CITY"
+  }
+ ],
+ "layer": "https://lak-dc-arcgis2.cppj.net/arcgis/rest/services/HubLayers/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -93.7191215,
+    30.0939286
+   ]
+  },
+  {
+   "centroid": [
+    -93.685402,
+    30.0758004
+   ]
+  },
+  {
+   "centroid": [
+    -93.6448066,
+    30.1302762
+   ]
+  },
+  {
+   "centroid": [
+    -93.6479282,
+    30.1640237
+   ]
+  },
+  {
+   "centroid": [
+    -93.6089604,
+    30.0569255
+   ]
+  },
+  {
+   "centroid": [
+    -93.6369027,
+    30.1436448
+   ]
+  },
+  {
+   "centroid": [
+    -93.6282769,
+    30.1609967
+   ]
+  },
+  {
+   "centroid": [
+    -93.6227405,
+    30.162868
+   ]
+  },
+  {
+   "centroid": [
+    -93.5556322,
+    30.1597426
+   ]
+  },
+  {
+   "centroid": [
+    -93.6368908,
+    30.1597052
+   ]
+  },
+  {
+   "centroid": [
+    -93.6373938,
+    30.1508649
+   ]
+  },
+  {
+   "centroid": [
+    -93.6148662,
+    30.1342517
+   ]
+  },
+  {
+   "centroid": [
+    -93.597968,
+    30.1269704
+   ]
+  },
+  {
+   "centroid": [
+    -93.5794837,
+    30.1409515
+   ]
+  },
+  {
+   "centroid": [
+    -93.5859853,
+    30.1467773
+   ]
+  },
+  {
+   "centroid": [
+    -93.582015,
+    30.1456251
+   ]
+  },
+  {
+   "centroid": [
+    -93.5851619,
+    30.1358708
+   ]
+  },
+  {
+   "centroid": [
+    -93.5629789,
+    30.1281636
+   ]
+  },
+  {
+   "centroid": [
+    -93.5674392,
+    30.0829792
+   ]
+  },
+  {
+   "centroid": [
+    -93.5197068,
+    30.053605
+   ]
+  },
+  {
+   "centroid": [
+    -93.5656493,
+    30.1830886
+   ]
+  },
+  {
+   "centroid": [
+    -93.5842204,
+    30.1769452
+   ]
+  },
+  {
+   "centroid": [
+    -93.5733336,
+    30.1857714
+   ]
+  },
+  {
+   "centroid": [
+    -93.5875913,
+    30.1870137
+   ]
+  },
+  {
+   "centroid": [
+    -93.5777699,
+    30.1947287
+   ]
+  }
+ ],
+ "where": "(ASSESSMENT IS NOT NULL AND ASSESSMENT <> ' ') AND (1=1)"
+}

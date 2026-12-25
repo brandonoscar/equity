@@ -1,0 +1,41 @@
+source_id: pa.monroe.parcels
+state: PA
+# Monroe County (PA) tax parcels joined to the county's Tyler iasWorld assessment record
+# (Tylers_IAS/Parcels_PublicView, 98,200 rows on 2026-12-18; owner and PARID on 98,073): owner,
+# mailing address, property location, deed book/page, land and building values (not mapped), homestead flag,
+# with the iasWorld tax year on every row (2026).
+layer_url: https://www.monroegis.org/webadaptor/rest/services/Tylers_IAS/Parcels_PublicView/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "089"}
+fields:
+  parcel_id: PARID         # iasWorld parcel id, e.g. '01.32.1.17' (MAPNUMBER is the map key)
+  owner1: OWNER
+  mail_line1: ADD1
+  mail_line2: ADD2         # blank on most rows; ADD3 empty on every sampled row
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: LOCATION    # street only; STCITY / STZIP empty on sampled rows
+  situs_state: {const: PA}
+  homestead: HOMESTEADFLAG
+  land_use_code: LANDUSE
+  deed_book: DEEDBOOK      # 0 on rows without a deed reference (written as no reference)
+  deed_page: DEEDPAGE
+  # The last deed's book and page, dated by the sale date SALEDATE (MM/DD/YYYY text), not
+  # documented as the recording date. Written as an instrument (DEED, no parties, no price)
+  # linked to the parcel. 1800-01-01 (396 rows) and 1950-01-01 (842 rows) are stand-ins for no
+  # date: deed_date_min and deed_date_exclude leave them out.
+  deed_date: {mdyyyy: SALEDATE}
+deed_date_min: "1800-01-02"
+deed_date_exclude: ["1950-01-01"]
+deed_label: "last deed of record (DEEDBOOK / DEEDPAGE; dated by the sale date SALEDATE)"
+value_basis: "LANDVALUE / BLDGVALUE = the iasWorld land and building values for IAS_TAXYEAR (Monroe County's assessed values on its base-year system); no total-value field is published, so no total is mapped or computed. PREFVALUE (preferential/Clean and Green value) is not mapped. HOMESTEADFLAG = the iasWorld homestead flag (blank when none). DEEDBOOK/DEEDPAGE = recorder of deeds book and page of the last deed, also written as the last deed dated by SALEDATE, the sale date (not documented as the recording date; 1800-01-01 and 1950-01-01 = none); SALEAMT is not mapped. These are not mapped: the adapter's land_value / bldg_value columns are appraised (market) values and there is no total assessment to map as assessed_value, so no values or tax_year are mapped."
+terms:
+  url: https://www.monroegis.org/webadaptor/rest/services/Tylers_IAS/Parcels_PublicView/MapServer/0
+  summary: "Monroe County (PA) GIS ArcGIS Server, folder Tylers_IAS, service Parcels_PublicView ('Tax Parcels'). Public REST, no login, token or fee; 98,200 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). www.monroegis.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,36 @@
+source_id: sd.roberts.parcels
+state: SD
+# Roberts County (Sisseton) parcels on the First District Association of Local Governments GIS
+# server (robertsmapnetpro MapServer layer 2 'Roberts Parcels'; 14,616 rows on 2026-12-18, OWNER
+# filled on 12,879, parcels edited through 2026-12): owner, additional owner, mailing address,
+# property address, assessed values and owner-occupied status.
+# The property-address field holds 'STR <sec-twp-rge>' (a legal location, no street address)
+# on 6,486 rows; it is kept as published, as for Codington and Miner.
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Roberts/robertsmapnetpro/MapServer/2
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "109"}
+fields:
+  parcel_id: PARCEL_ID   # '3772' (county record number)
+  owner1: OWNER
+  owner2: ADD_L_OWNE
+  mail_line1: OWNER_STRE
+  mail_city: OWNER_CITY
+  mail_state: OWNER_ST
+  mail_zip: OWNER_ZIP
+  situs_line1: PROPERTY_A
+  situs_state: {const: SD}
+  land_value: ASSESSED_L
+  bldg_value: ASSESSED_B
+  assessed_value: ASSESSED_T
+  tax_year: {as_retrieved: true}   # no assessment-year field: values as observed on retrieval
+  homestead: {lookup: [OWNER_OCCU], codes: {"OWNER OCCUPIED": "Y"}}   # blank = unknown
+value_basis: "ASSESSED_L / ASSESSED_B / ASSESSED_T = county assessed land, building and total value (ASSESSED_T = ASSESSED_L + ASSESSED_B + ASSESSED_M, the mobile-home value, on sampled rows; ASSESSED_M is not mapped, so bldg_value excludes mobile homes). ASSESS_TEQ (total equalized assessment) is not mapped. The layer has no assessment-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). OWNER_OCCU 'OWNER OCCUPIED' (South Dakota owner-occupied classification, SDCL 10-13-39; 2,816 rows) is mapped as homestead; a blank is unknown, never 'not homestead'. No deed fields in this layer."
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Roberts/robertsmapnetpro/MapServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server MapServer behind the Roberts County MapNet viewer; no login, token or fee. No copyrightText, licenseInfo or use-constraint text on the service (read 2026-12-18). The MapNet viewer's disclaimer (the www.1stdistrict.org county viewer's app bundle, read 2026-12-18): the data is 'provided \"as is\" without warranty', 'not a legal document and should not be substituted for a title search, appraisal, survey, or for zoning verification'; no resale, redistribution, commercial-use or automated-access clause. www.1stdistrict.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
