@@ -1,6 +1,6 @@
 # State rule tables: drafts for the buyer's approval
 
-**Status: draft. Nothing on this page is applied.** These are proposed rules, researched on 2026-12-02 (15 states) and 2026-12-05 (35 states, DC, and the three new rule keys in every state), for the buyer (the legal decision-maker) to check, correct and approve. No code reads them. A rule is used only after the buyer approves it and it is copied into a confirmed table; until then every rule keeps `approved_by: null` in `config/state_rules_proposed.yaml`, and a test fails if any is set there.
+**Status: draft. Nothing on this page is applied.** These are proposed rules, researched on 2026-12-02 (15 states), 2026-12-05 (35 states, DC, and the three new rule keys in every state) and 2026-12-25 (garnishment and charging-order keys, buy states first), for the buyer (the legal decision-maker) to check, correct and approve. No code reads them. A rule is used only after the buyer approves it and it is copied into a confirmed table; until then every rule keeps `approved_by: null` in `config/state_rules_proposed.yaml`, and a test fails if any is set there.
 
 How to review: mark each row in the last column (OK, or the corrected value and citation). Rows marked **unknown** were not found; rows marked *Sources disagree* need a decision.
 
@@ -16,11 +16,28 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal tax collection period (years) | 10 (from assessment) | [26 U.S.C. 6502(a)(1)](https://www.law.cornell.edu/uscode/text/26/6502) | high | |
 | Bankruptcy stay extension (11 U.S.C. 108(c)) | A deadline for commencing or continuing a civil action on a claim against the debtor that had not expired at the petition date runs until the later of its end or 30 days after notice that the stay ended | [11 U.S.C. 108(c)](https://www.law.cornell.edu/uscode/text/11/108) | high | |
 | Federal judgment lien (28 U.S.C. 1962) | A U.S. district court judgment is a lien on property in the state where rendered in the same manner, extent and conditions as a judgment of the state's court of general jurisdiction, and ends as such a lien does; state registration/recording/docketing requirements apply only if state law lets federal judgments be so registered. Does not apply to judgments in favor of the United States | [28 U.S.C. 1962](https://www.law.cornell.edu/uscode/text/28/1962) | high | |
+| Federal wage garnishment limit (15 U.S.C. 1673) | Garnishment may not take more than 25% of weekly disposable earnings or the amount by which they exceed 30x the federal minimum hourly wage, whichever is less (state law may protect more) | [15 U.S.C. 1673(a)](https://www.law.cornell.edu/uscode/text/15/1673) | high | |
+| Federal benefits in a bank account (31 C.F.R. 212) | A bank served with a garnishment order must protect federal benefit payments (SSA, VA, OPM, RRB) directly deposited in the two months before its account review: the lesser of those deposits or the account balance | [31 C.F.R. 212.3 (definitions; duties in 212.5-212.6)](https://www.ecfr.gov/current/title-31/subtitle-B/chapter-II/part-212) | high | |
 
 - **Federal tax lien refiling.** Text: “the one-year period ending 30 days after the expiration of 10 years after the date of the assessment of the tax”
 - **Federal tax collection period (years).** Text: “within 10 years after the assessment of the tax” Note: Extended by installment agreements and other suspensions listed in 6502 and 6503 (not tabulated here).
 - **Bankruptcy stay extension (11 U.S.C. 108(c)).** Text: “such period does not expire until the later of— (1) the end of such period, including any suspension of such period occurring on or after the commencement of the case; or (2) 30 days after notice of the termination or expiration of the stay” Note: Whether 108(c) also extends a judgment-lien duration or renewal deadline (as opposed to an action) is decided case by case; state rows below record what each state statute says.
 - **Federal judgment lien (28 U.S.C. 1962).** Text: “Every judgment rendered by a district court within a State shall be a lien on the property located in such State in the same manner, to the same extent and under the same conditions as a judgment of a court of general jurisdiction in such State, and shall cease to be a lien in the same manner and time. This section does not apply to judgments entered in favor of the United States. Whenever the law of any State requires a judgment of a State court to be registered, recorded, docketed or indexed, or any other act to be done, in a particular manner, or in a certain office or county or parish before such lien attaches, such requirements shall apply only if the law of such State authorizes the judgment of a court of the United States to be registered, recorded, docketed, indexed or otherwise conformed to rules and requirements relating to judgments of the courts of the State.” Note: Read on law.cornell.edu (LII), Accessed 2026-12-05. Registration condition: where a state has no statute letting federal judgments be docketed/recorded in its offices, the state's filing steps do not apply and the federal judgment is a lien from entry on the federal docket (example in this pass: NJ). Of our 15 states, FL (55.502-.503), OH (2329.02), LA (13:4204), NY (CPLR 5018(b)), IN (34-55-9-2), MI (600.2801), GA (9-12-86), AL (6-9-210), TX (Prop. 52.007), CA (CCP 697.060), NC (1-237), SC (15-35-540), PA (42 Pa.C.S. 4305) and WV (38-3-5) have such a statute; NJ none found. Judgments in favor of the United States: 28 U.S.C. 3201(a) instead creates a lien 'on all real property of a judgment debtor on filing a certified copy of the abstract of the judgment in the manner in which a notice of tax lien would be filed under paragraphs (1) and (2) of section 6323(f) of the Internal Revenue Code of 1986' (i.e. the state-designated office, often under the state's Uniform Federal Lien Registration Act), lasting 20 years and renewable once for 20 more with court approval (3201(c)); read on law.cornell.edu, Accessed 2026-12-05. 28 U.S.C. 1963 registration lets a judgment of another district be registered and enforced in the district where the land is.
+- **Federal wage garnishment limit (15 U.S.C. 1673).** Text: “the maximum part of the aggregate disposable earnings of an individual for any workweek which is subjected to garnishment may not exceed (1) 25 per centum of his disposable earnings for that week, or (2) the amount by which his disposable earnings for that week exceed thirty times the Federal minimum hourly wage prescribed by section 206(a)(1) of title 29 in effect at the time the earnings are payable, whichever is less.” Note: Read on law.cornell.edu (LII), Accessed 2026-12-25. Exceptions in 1673(b) (support, bankruptcy, state or federal tax) not tabulated.
+- **Federal benefits in a bank account (31 C.F.R. 212).** Text: “Protected amount means the lesser of the sum of all benefit payments posted to an account between the close of business on the beginning date of the lookback period and the open of business on the ending date of the lookback period, or the balance in an account when the account review is performed.” Note: Definitions read on ecfr.gov, Accessed 2026-12-25. Lookback period: 'the two month period that begins on the date preceding the date of account review'. 212.5-212.6 (the bank's duties) were not read in full.
+
+## Garnishment and charging orders: which states have a draft value
+
+Draft keys added 2026-12-25, the buy states first. A state not listed is **unknown** (null with a note in its section below), not a rule that does not exist.
+
+| Rule | States with a draft value | Unknown |
+|---|---|---|
+| Garnishee fails to answer (default) | FL, OH | 49 |
+| Days to contest the garnishee's answer | FL | 50 |
+| Wage garnishment exemption | CA, FL, NC, NY, OH, PA, TX | 44 |
+| Bank account exemption | CA, FL, NY, OH | 47 |
+| Charging order is the exclusive remedy (LLC interest) | CA, FL, MI, NC, OH, PA, SC, TX, WV | 42 |
+| LLC interest can be foreclosed or sold (single-member) | CA, FL, MI, NC, OH, PA, SC, TX, WV | 42 |
 
 ## Florida (FL)
 
@@ -52,6 +69,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A U.S. court judgment is a 'foreign judgment' under the Florida Enforcement of Foreign Judgments Act; a certified copy may be recorded with the clerk of the circuit court of any county and is indexed and has the same effect as a Florida circuit-court judgment (real-property lien then by recording under 55.10) | [Fla. Stat. 55.502(1), 55.503(1); 55.10(1)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.503.html) | high | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | No statute found authorizing assignment or sale of a code-enforcement fine lien; a recorded fine order is a lien that runs in favor of the local governing body, enforceable like a judgment on petition to circuit court, and may be foreclosed (not on homestead) or sued on by the local government | [Fla. Stat. 162.09(3)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0162/Sections/0162.09.html) | medium | |
+| Garnishee fails to answer (default) | A default is entered against a garnishee that fails to answer; final judgment against the garnishee for the plaintiff's claim with interest and costs, not before or above the judgment against the defendant | [Fla. Stat. 77.081](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0077/Sections/0077.081.html) | high | |
+| Days to contest the garnishee's answer | 20 (from garnishee's answer) | [Fla. Stat. 77.061](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0077/Sections/0077.061.html) | high | |
+| Wage garnishment exemption | Head of family: all disposable earnings up to $750 a week exempt; above $750 a week exempt unless waived in a signed writing (then capped by 15 U.S.C. 1673). Anyone else: the 15 U.S.C. 1673 cap | [Fla. Stat. 222.11(2)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0222/Sections/0222.11.html) | high | |
+| Bank account exemption | No general dollar exemption for a deposit account found; exempt head-of-family earnings stay exempt for 6 months after deposit if traceable | [Fla. Stat. 222.11(3)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0222/Sections/0222.11.html) | medium | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [Fla. Stat. 605.0503(3)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0605/Sections/0605.0503.html) | high | |
+| LLC interest can be foreclosed or sold (single-member) | Yes: for an LLC with one member, on a showing that charging-order distributions will not satisfy the judgment within a reasonable time, the court may order a foreclosure sale of the interest; the purchaser gets the member's entire interest | [Fla. Stat. 605.0503(4)-(5)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0605/Sections/0605.0503.html) | high | |
 
 - **Lien method (D/R/C/E/X).** Text: “becomes a lien on real property in any county when a certified copy of it is recorded in the official records or judgment lien record of the county”
 - **How the lien is created.** Text: “A judgment, order, or decree does not become a lien on real property unless the address of the person who has a lien as a result of such judgment, order, or decree is contained in the judgment, order, or decree or an affidavit with such address is simultaneously recorded”
@@ -79,6 +102,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “the term “foreign judgment” means a judgment, decree, or order of a court of any other state, territory or commonwealth of the United States, or of the United States if such judgment, decree, or order is entitled to full faith and credit in this state ... A copy of any foreign judgment certified in accordance with the laws of the United States or of this state may be recorded in the office of the clerk of the circuit court of any county. The clerk shall file, record, and index the foreign judgment in the same manner as a judgment of a circuit or county court of this state.” Note: Official site, Accessed 2026-12-05. 55.10(1) (lien on real property when a certified copy is recorded in the county official records) does not name federal courts; whether a judgment of a Florida federal district court must go through 55.503 (and the 55.504 notice) or may simply be recorded under 55.10 is not stated (for the buyer). Judgments in favor of the United States (28 U.S.C. 3201) are filed under the Florida Uniform Federal Lien Registration Act, Fla. Stat. 713.901(2)-(3): it 'applies only to federal tax liens and to other federal liens, notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens'; real-property notices go to the clerk of the circuit court of the county.
 - **Enforcing against religious-corporation property.** Note: Searched the web for Florida statutes on execution against church/religious-corporation property and church or cemetery exemptions; did not read Fla. Stat. ch. 617 (not-for-profit corporations) or ch. 497 (cemeteries) in full. Not found in this pass (for the buyer).
 - **Administrative judgments: assignable or saleable.** Text: “A certified copy of an order imposing a fine, or a fine plus repair costs, may be recorded in the public records and thereafter shall constitute a lien against the land on which the violation exists ... such order shall not be deemed to be a court judgment except for enforcement purposes ... A lien arising from a fine imposed pursuant to this section runs in favor of the local governing body ... No lien created pursuant to the provisions of this part may be foreclosed on real property which is a homestead” Note: Statute text read on the official site, Accessed 2026-12-05. Confidence medium because the value rests partly on absence: ch. 162 Part I was not read in full and Jacksonville/Miami-Dade ordinances were not read. Largest city (Jacksonville) code not checked.
+- **Garnishee fails to answer (default).** Text: “If the garnishee fails to answer as required, a default shall be entered against him or her. (2) On the entry of judgment for plaintiff, a final judgment shall be entered against the garnishee for the amount of plaintiff’s claim with interest and costs. No final judgment against a garnishee shall be entered before the entry of, or in excess of, the final judgment against the original defendant with interest and costs.” Note: Official site, Accessed 2026-12-25.
+- **Days to contest the garnishee's answer.** Text: “When any garnishee answers and plaintiff is not satisfied with the answer, he or she shall serve a reply within 20 days thereafter denying the allegations of the answer as he or she desires. On failure of plaintiff to file a reply, the answer shall be taken as true” Note: Official site, Accessed 2026-12-25. The defendant (and any other owner named in the answer) has 20 days after the certificate of service of the 77.055 notice to move to dissolve (Fla. Stat. 77.07(2), read).
+- **Wage garnishment exemption.** Text: “All of the disposable earnings of a head of family whose disposable earnings are less than or equal to $750 a week are exempt from attachment or garnishment. (b) Disposable earnings of a head of a family, which are greater than $750 a week, may not be attached or garnished unless such person has agreed otherwise in writing. ... (c) Disposable earnings of a person other than a head of family may not be attached or garnished in excess of the amount allowed under the Consumer Credit Protection Act, 15 U.S.C. s. 1673.” Note: Official site, Accessed 2026-12-25.
+- **Bank account exemption.** Text: “Earnings that are exempt under subsection (2) and are credited or deposited in any financial institution are exempt from attachment or garnishment for 6 months after the earnings are received by the financial institution if the funds can be traced and properly identified as earnings.” Note: Official site, Accessed 2026-12-25. Medium because 'no general exemption' rests on absence: the personal-property exemption (Fla. Const. art. X, s. 4; Fla. Stat. 222.25) was not read in this pass. Federal benefit deposits: see federal_benefit_bank_protection.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “Except as provided in subsections (4) and (5), a charging order is the sole and exclusive remedy by which a judgment creditor of a member or member’s transferee may satisfy a judgment from the judgment debtor’s interest in a limited liability company or rights to distributions from the limited liability company.” Note: Official site, Accessed 2026-12-25. Exception for single-member LLCs: see single_member_llc_exception.
+- **LLC interest can be foreclosed or sold (single-member).** Text: “In the case of a limited liability company that has only one member, if a judgment creditor of a member or member’s transferee establishes to the satisfaction of a court of competent jurisdiction that distributions under a charging order will not satisfy the judgment within a reasonable time, a charging order is not the sole and exclusive remedy ... and upon such showing, the court may order the sale of that interest in the limited liability company pursuant to a foreclosure sale.” Note: Official site, Accessed 2026-12-25. (5)(a): 'The purchaser at the court-ordered foreclosure sale obtains the member’s entire limited liability company interest, not merely the rights of a transferee'.
 
 ## Ohio (OH)
 
@@ -110,6 +139,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Same as a state judgment: a judgment of a U.S. district court in Ohio becomes a lien on land in a county when a certificate of judgment is filed with the clerk of the court of common pleas of that county (one filing per county) | [Ohio Rev. Code 2329.02](https://codes.ohio.gov/ohio-revised-code/section-2329.02) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against religious-corporation property; burial lots sold by a cemetery company or association and used exclusively for burial without view to profit are exempt from execution, attachment, lien or process, and a debtor's interest in a burial lot is exempt | [Ohio Rev. Code 1721.07; 2329.66(A)(8)](https://codes.ohio.gov/ohio-revised-code/section-1721.07) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | No automatic default judgment: a garnishee that fails to answer may be held in contempt or specially examined, and the judgment creditor may sue it in a civil action for the amount it owed the debtor | [R.C. 2716.21(E)-(F)](https://codes.ohio.gov/ohio-revised-code/section-2716.21) | high | |
+| Days to contest the garnishee's answer | **unknown** | [R.C. 2716.21(F)](https://codes.ohio.gov/ohio-revised-code/section-2716.21) | medium | |
+| Wage garnishment exemption | Exempt: the greater of 30x the federal minimum hourly wage (weekly; 60x biweekly, 65x semimonthly, 130x monthly) or 75% of disposable earnings | [R.C. 2329.66(A)(13)](https://codes.ohio.gov/ohio-revised-code/section-2329.66) | high | |
+| Bank account exemption | $400 in the statute text (cash on hand, money on deposit and money due, other than personal earnings), adjusted every 3 years for CPI; the current adjusted figure was not read | [R.C. 2329.66(A)(3)](https://codes.ohio.gov/ohio-revised-code/section-2329.66) | medium | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [R.C. 1706.342(F)](https://codes.ohio.gov/ohio-revised-code/section-1706.342) | high | |
+| LLC interest can be foreclosed or sold (single-member) | No: the statute bars foreclosure on the charging order, its lien or the membership interest under any law, with no single-member carve-out in the text | [R.C. 1706.342(F)](https://codes.ohio.gov/ohio-revised-code/section-1706.342) | medium | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be a lien upon lands and tenements of each judgment debtor within any county of this state from the time there is filed in the office of the clerk of the court of common pleas of such county a certificate of such judgment” **Sources disagree:** sol_proposed.yaml codes OH as R/D; the statute makes the common pleas clerk (not the recorder) the filing office, code C as docs/sol_schema_proposal.md proposes.
 - **How the lien is created.** Text: “may be made liens upon lands and tenements of a judgment debtor within any county of this state only in the manner provided in section 2329.02”
@@ -137,6 +172,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Any judgment or decree rendered by any court of general jurisdiction, including district courts of the United States, within this state shall be a lien upon lands and tenements of each judgment debtor within any county of this state from the time there is filed in the office of the clerk of the court of common pleas of such county a certificate of such judgment” Note: Official site, Accessed 2026-12-05. Same section lets certificates of federal judgments be filed with the county recorder for land registered under the Torrens chapters (5309/5310).
 - **Enforcing against religious-corporation property.** Text: “Burial lots sold by a cemetery company or association shall be used for the sole purpose of interments, shall be subject to the rules prescribed by the company or association, and shall be exempt from taxation, execution, attachment, or any other claim, lien, or process if used exclusively for burial purposes and with no view to profit.” Note: 1721.07 and 2329.66 read on the official site, Accessed 2026-12-05. 2329.66(A)(8): 'The person's interest in a burial lot, including, but not limited to, exemptions under section 517.09 or 1721.07'. Medium because the religious-corporation part rests on absence (ORC ch. 1715 religious societies not read).
 - **Administrative judgments: assignable or saleable.** Note: No Ohio statute or Columbus/Cleveland ordinance on assigning administrative-hearing judgments or code-enforcement liens was read. Searched: web search only; ORC 715.261 (abatement costs certified to auditor) and city codes not read. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Text: “If a garnishee fails to answer as required by this section, answers and the garnishee's answer is not satisfactory to the judgment creditor, or fails to comply with the order of the court to pay the money owed or deliver the property into court ... the judgment creditor may proceed against the garnishee by civil action. Thereupon, proceedings may be had as in other civil actions. Judgment may be rendered in favor of the judgment creditor for the amount of money owed the judgment debtor in the garnishe” Note: Official site, Accessed 2026-12-25. (E): 'the court may proceed against the garnishee for contempt'. The quote ends where the page text was cut in our read.
+- **Days to contest the garnishee's answer.** Text: “the judgment creditor may proceed against the garnishee by civil action” Note: Official site, Accessed 2026-12-25. No deadline in 2716.21 for contesting the garnishee's answer: a dissatisfied creditor proceeds by civil action. The judgment debtor's hearing request on a wage garnishment is due 'no later than the end of the fifth business day after you receive this notice' (R.C. 2716.06, read).
+- **Wage garnishment exemption.** Text: “personal earnings of the person owed to the person for services in an amount equal to the greater of the following amounts: (a) If paid weekly, thirty times the current federal minimum hourly wage; if paid biweekly, sixty times the current federal minimum hourly wage; if paid semimonthly, sixty-five times the current federal minimum hourly wage; or if paid monthly, one hundred thirty times the current federal minimum hourly wage ... (b) Seventy-five per cent of the disposable earnings owed to the person.” Note: Official site, Accessed 2026-12-25.
+- **Bank account exemption.** Text: “The person's interest, not to exceed four hundred dollars, in cash on hand, money due and payable, money to become due within ninety days, tax refunds, and money on deposit with a bank, savings and loan association, credit union, public utility, landlord, or other person, other than personal earnings.” Note: Official site, Accessed 2026-12-25. 2329.66(B): the Ohio judicial conference shall 'adjust each dollar amount set forth in this section to reflect any increase in the consumer price index' every three years, rounded to the nearest $25; the conference's latest memorandum was not read, so the amount in force is above $400 and unknown here (the household-goods figures on the same page are already adjusted, the (A)(3) figure is not).
+- **Charging order is the exclusive remedy (LLC interest).** Text: “This section provides the sole and exclusive remedy by which a judgment creditor of a member or assignee may satisfy a judgment out of the judgment debtor's membership interest, and the judgment creditor shall have no right to foreclose, under this chapter or any other law, upon the charging order, the charging order lien, or the judgment debtor's membership interest.” Note: Official site, Accessed 2026-12-25.
+- **LLC interest can be foreclosed or sold (single-member).** Text: “the judgment creditor shall have no right to foreclose, under this chapter or any other law, upon the charging order, the charging order lien, or the judgment debtor's membership interest” Note: Official site, Accessed 2026-12-25. Medium: the statute is read; Ohio case law on single-member LLCs was not researched.
 
 ## Louisiana (LA)
 
@@ -168,6 +209,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Judgments of U.S. courts of original jurisdiction in Louisiana (and judgments registered under 28 U.S.C. 1963) become judicial mortgages when recorded in the mortgage records of each parish, with the same effect as recorded Louisiana judgments | [La. R.S. 13:4204](https://legis.la.gov/legis/Law.aspx?d=77704) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property; property dedicated for cemetery purposes is exempt from seizure and sale for debt and cannot be mortgaged, and recorders may not record a mortgage or encumbrance against it | [La. R.S. 8:313](https://legis.la.gov/legis/Law.aspx?d=106372) | medium | |
 | Administrative judgments: assignable or saleable | No statute text found on assigning or selling administrative-adjudication liens; a recorded final order creates a lien and privilege for the municipality or parish, which is added to the next ad valorem tax bill, and nonpayment subjects the property to tax-sale law and to enforcement under R.S. 13:2576 | [La. R.S. 13:2575(C)](https://legis.la.gov/legis/Law.aspx?d=77362) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “A judicial mortgage is created by filing a judgment with the recorder of mortgages.”
 - **How the lien is created.** Text: “A judicial mortgage is created by filing a judgment with the recorder of mortgages.”
@@ -195,6 +242,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “All judgments rendered by United States courts of original jurisdiction in Louisiana, or those registered in accordance with 28 U.S.C. §1963, when recorded in the mortgage records of any parish shall rank as judicial mortgages against all of the immovable property of the judgment debtor situated in the parish to the same extent and effect given by Louisiana law to the recorded judgments of the courts of this state.” Note: Official site, Accessed 2026-12-05. Recording is per parish.
 - **Enforcing against religious-corporation property.** Text: “Property dedicated for cemetery purposes, including cemetery spaces and the land on which they stand, shall be exempt from seizure and sale for debt and shall not be susceptible for mortgage or other hypothecation, whether legal or conventional, and it shall be unlawful for any clerk of court or recorder of mortgages to record or certify any mortgage or encumbrance as bearing against any such property.” Note: 8:313 read on the official site, Accessed 2026-12-05. Medium because the church-property part rests on absence (no search of La. R.S. title 12 religious corporations or the Code of Civil Procedure exemptions beyond a web search). A judicial mortgage recorded against a parcel later dedicated to cemetery use may be affected (for the buyer).
 - **Administrative judgments: assignable or saleable.** Text: “The municipality or parish shall have a lien and privilege against the immovable property in or on which the violation occurred ... Any liens placed against such immovable property shall be included in the next annual ad valorem tax bill and shall be paid along with such taxes ... Failure to pay the liens shall cause the immovable property in or on which the violation occurred to be subject to the same provisions of law as govern tax sales of immovable property” Note: Official site, Accessed 2026-12-05. Used by New Orleans (code enforcement / blight hearings). The lien itself is not said to be assignable; the route to a private party is indirect, through a tax sale (for the buyer). R.S. 13:2576 (enforcement, waiver) also read; no assignment language found.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
 
 ## New York (NY)
 
@@ -226,6 +279,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A transcript of a U.S. court judgment rendered or filed in New York may be filed with any county clerk, who dockets it with the same effect as a supreme-court judgment docketed in that county (lien then per CPLR 5203, county by county) | [N.Y. CPLR 5018(b)](https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5018) | high | |
 | Enforcing against religious-corporation property | A religious corporation may not sell, mortgage or lease (over 5 years) its real property without leave of the court or the attorney general under N-PCL 511/511-a (purchase-money mortgages excepted); a family or private burying ground (up to 1/4 acre, in use, no buildings but vaults/monuments) is exempt from money-judgment enforcement | [N.Y. Religious Corporations Law 12(1); N-PCL 511(a); CPLR 5206(f)](https://newyork.public.law/laws/n.y._religious_corporations_law_section_12) | high | |
 | Administrative judgments: assignable or saleable | No Charter text found on assigning or selling ECB/OATH judgments; a final ECB civil-penalty order is a judgment that may be entered in Civil Court (or elsewhere civil judgments are entered), is enforceable without court proceedings like a civil money judgment, is capped at $25,000 per respondent, and stays in force for eight years | [NYC Charter 1049-a(d)(1)(g), (i)](https://www.nyc.gov/assets/oath/downloads/pdf/charter_1049a.pdf) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | Income execution of up to 10% of income, but nothing withheld in a week unless disposable earnings exceed the greater of 30x the federal or 30x the state minimum hourly wage, and never more than 25% of disposable earnings or the excess over that floor, whichever is less | [N.Y. CPLR 5231(b)](https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5231) | high | |
+| Bank account exemption | A restraining notice does not reach the greater of 240x the federal or 240x the state minimum hourly wage in the debtor's bank account (statute text: $1,716 at enactment, $1,740 from July 24, 2009, rising with the minimum wage) | [N.Y. CPLR 5222(i)](https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5222) | high | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | [N.Y. LLC Law 607](https://newyork.public.law/laws/n.y._limited_liability_company_law_section_607) | medium | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “from the time of the docketing of the judgment with the clerk of the county in which the property is located until ten years after filing of the judgment-roll” Note: Official text: https://www.nysenate.gov/legislation/laws/CVP/5203 (blocked to automated reads; mirror cites it).
 - **How the lien is created.** Text: “No transfer of an interest of the judgment debtor in real property ... is effective against the judgment creditor either from the time of the docketing of the judgment with the clerk of the county in which the property is located”
@@ -253,6 +312,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A transcript of the judgment of a court of the United States rendered or filed within the state may be filed in the office of the clerk of any county and upon such filing the clerk shall docket the judgment in the same manner and with the same effect as a judgment entered in the supreme court within the county.” Note: Verbatim mirror newyork.public.law, Accessed 2026-12-05. Official text: https://www.nysenate.gov/legislation/laws/CVP/5018 (blocked to automated reads).
 - **Enforcing against religious-corporation property.** Text: “A religious corporation shall not sell, mortgage or lease for a term exceeding five years any of its real property without applying for and obtaining leave of the court or the attorney general therefor pursuant to section five hundred eleven of the not-for-profit corporation law ... or section five hundred eleven-a of the not-for-profit corporation law, except that a religious corporation may execute a purchase money mortgage” Note: Verbatim mirror newyork.public.law (cites https://www.nysenate.gov/legislation/laws/RCO/12, updated Oct. 3, 2025), Accessed 2026-12-05. RCL 12(2)-(3) add consent of the Episcopal bishop/standing committee and of the Roman Catholic archbishop/bishop before applying to court. N-PCL 511(a): 'To obtain court approval to sell, lease, exchange or otherwise dispose of all or substantially all its assets, a corporation shall present a verified petition to the supreme court'. CPLR 5206(f): 'Land, set apart as a family or private burying ground, is exempt from application to the satisfaction of a money judgment' (conditions: used, max one-fourth acre, no structures but vaults/monuments). The text regulates the corporation's own sale or mortgage; it does not say whether an execution sale, or foreclosure of a judgment lien, against religious-corporation land needs RCL 12 leave (for the buyer; case law not read).
 - **Administrative judgments: assignable or saleable.** Text: “Any final order of the board imposing a civil penalty, whether the adjudication was had by hearing or upon default or otherwise, shall constitute a judgment rendered by the board which may be entered in the civil court of the city of New York or any other place provided for the entry of civil judgments within the state, and may be enforced without court proceedings in the same manner as the enforcement of money judgments entered in civil actions; provided, however, that no such judgment shall be entered which exceeds the sum of twenty-five thousand dollars for each respondent. ... A judgment entered pursuant to this paragraph shall remain in full force and effect for eight years.” Note: Charter text read in the OATH-hosted PDF (undated reprint), Accessed 2026-12-05. Nothing in 1049-a addresses assignment or sale. Web search found the Department of Finance refers unpaid ECB judgments to contracted collection agencies (DOF ECB annual reports) and sells property-tax liens to a single authorized buyer (nyc.gov/liensale), but no sale of ECB judgments; DOF reports not read in full. If a judgment were assigned, CPLR 5019(c) (assignee files the instrument with the clerk) would be the filing step (for the buyer). Medium because the 'no assignment' part rests on absence; NYC Admin. Code 11-319 et seq. (tax lien sale) not checked for ECB charges.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Text: “an income execution for installments therefrom of not more than ten percent thereof may be issued ... provided, however, that (i) no amount shall be withheld from the judgment debtor’s earnings pursuant to an income execution for any week unless the disposable earnings of the judgment debtor for that week exceed the greater of thirty times the federal minimum hourly wage ... or thirty times the state minimum hourly wage ... (ii) the amount withheld ... shall not exceed twenty-five percent of the disposable earnings of the judgment debtor for that week, or, the amount by which the disposable earnings ... exceed the greater of thirty times the federal minimum hourly wage ... or thirty times the state minimum hourly wage ..., whichever is less” Note: Read on newyork.public.law, a verbatim mirror naming nysenate.gov as source (nysenate.gov answered 403), Accessed 2026-12-25. Mirror shows the text as updated Dec. 2, 2022; later clauses of 5231(b) were not tabulated.
+- **Bank account exemption.** Text: “A restraining notice issued pursuant to this section shall not apply to an amount equal to or less than the greater of two hundred forty times the federal minimum hourly wage prescribed in the Fair Labor Standards Act of 1938 or two hundred forty times the state minimum hourly wage prescribed in section six hundred fifty-two of the labor law as in effect at the time the earnings are payable” Note: Read on newyork.public.law, a verbatim mirror naming nysenate.gov as source (nysenate.gov answered 403), Accessed 2026-12-25. Mirror shows the text as updated May 6, 2022. The dollar figure in force today depends on the state minimum wage for the debtor's region (not tabulated).
+- **Charging order is the exclusive remedy (LLC interest).** Text: “To the extent so charged, the judgment creditor has only the rights of an assignee of the membership interest. ... (b) No creditor of a member shall have any right to obtain possession of, or otherwise exercise legal or equitable remedies with respect to, the property of the limited liability company.” Note: Read on newyork.public.law, a verbatim mirror naming nysenate.gov as source (nysenate.gov answered 403), Accessed 2026-12-25. 607 provides the charging order and bars remedies against company property, but its text does not say the charging order is the exclusive remedy against the member's interest; whether a creditor may levy on or sell the interest itself is case law, not researched. Left null for the buyer.
+- **LLC interest can be foreclosed or sold (single-member).** Note: No statute text found on this point; case law not researched in this pass; left null, not guessed.
 
 ## New Jersey (NJ)
 
@@ -284,6 +349,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No New Jersey statute found providing for docketing federal judgments in Superior Court; the U.S. District Court for New Jersey treats its judgments as liens on New Jersey property like Superior Court judgments under 28 U.S.C. 1962 (state-court judgments are liens statewide from docketing, N.J.S.A. 2A:16-1) | [28 U.S.C. 1962; Consolidated Rail Corp. v. Alliance Shippers, No. 2:93-cv-01327 (D.N.J. 2015)](https://law.justia.com/cases/federal/district-courts/new-jersey/njdce/2:1993cv01327/86609/72/) | medium | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement; Title 16 governs voluntary sales and mortgages by church trustees (e.g. 16:1-6) and requires congregational authorization in some acts (e.g. 16:3-4, 16:10A-11) | [N.J.S.A. 16:1-6; 16:3-4; 16:10A-11](https://law.justia.com/codes/new-jersey/title-16/section-16-10a-11/) | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Note: Statute text not reachable (official and mirror hosts blocked); title-insurer summary and Appellate Division opinions describe a docketed Superior Court judgment as a statewide lien.
 - **Lien duration (years).** **Sources disagree:** Sources agree on 20 years for execution (2A:17-3) and action (2A:14-5) but do not squarely say whether the lien itself continues after a revival; flagged by the search summaries.
@@ -309,6 +380,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A judgment in this Court is accorded the same status as a judgment in the New Jersey state courts.” Note: Opinion read (justia PDF), Accessed 2026-12-05. Secondary sources (Stewart Title NJ presentation 2023, In re Fornabai, 227 F. Supp. 928 (D.N.J. 1964); Trend Mills v. Socher, 4 B.R. 465 (D.N.J. 1980)) say D.N.J. judgments are liens on NJ property without state docketing; not read in full. N.J.S.A. title 2A ch. 16 not searched section by section for a federal-docketing provision (for the buyer). Searches for judgments against federal-court records need the PACER/D.N.J. docket, not only the Superior Court judgment index.
 - **Enforcing against religious-corporation property.** Note: From web-search snippets only; statute text not read (justia blocks automated reads). No NJ equivalent of N.Y. RCL 12 'leave of court' language was found. Burial/cemetery exemptions (N.J.S.A. 45:27) not checked.
 - **Administrative judgments: assignable or saleable.** Note: Newark has no administrative hearing office whose code was located; NJ abatement costs are generally made liens collected like taxes (and so may pass to tax-sale certificate holders), but that was not verified. Searched: web search; N.J.S.A. 40:48-2.5 and 54:5 (tax sale law) not read. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
 
 ## Indiana (IN)
 
@@ -340,6 +417,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Federal judgments of courts of general original jurisdiction in Indiana are liens on real estate in the county where entered and indexed in the judgment docket, the same as state judgments | [Ind. Code 34-55-9-2](https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2) | medium | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “constitute a lien upon real estate and chattels real liable to execution in the county where the judgment has been duly entered and indexed in the judgment docket” Note: Statute text read on a mirror current as of 2024 (iga.in.gov needs JavaScript).
 - **How the lien is created.** Text: “after the time the judgment was entered and indexed”
@@ -367,6 +450,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “All final judgments for the recovery of money or costs in the circuit court and other courts of record of general original jurisdiction in Indiana, whether state or federal, constitute a lien upon real estate and chattels real liable to execution in the county where the judgment has been duly entered and indexed in the judgment docket as provided by law” Note: Statute text read on a mirror current as of 2024 (iga.in.gov needs JavaScript), Accessed 2026-12-05. How a federal judgment is entered and indexed in a county judgment docket outside the federal courthouse county (transcript to circuit court clerk) not read (for the buyer).
 - **Enforcing against religious-corporation property.** Note: Web search only for Indiana church-property execution limits and cemetery exemptions; Ind. Code 23-14 (cemeteries) and 34-55-10-2 (exemptions) not read.
 - **Administrative judgments: assignable or saleable.** Note: No Indiana statute or Indianapolis ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; Ind. Code 36-7-9 (unsafe buildings) not read. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
 
 ## Michigan (MI)
 
@@ -398,6 +487,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A final judgment of a U.S. district or bankruptcy court is a 'judgment' for Michigan's judgment-lien chapter, so it becomes a lien the same way: by recording a notice of judgment lien with the county register of deeds | [MCL 600.2801(a); 600.2803](https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2801) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against religious-corporation property; a debtor's pew or seat in a house of worship and family cemeteries, tombs and burial rights in use are exempt from execution | [MCL 600.6023(1)(c)](https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-6023) | medium | |
 | Administrative judgments: assignable or saleable | No statute text found authorizing assignment or sale of Detroit blight judgments; a hearing officer's final blight decision may be enforced like a court judgment, the city may record it as a lien (priority over most later liens; 10 years unless enforcement is begun) and enforce it by charter, as a delinquent-tax lien, or by ordinance, or sue on it | [MCL 117.4q(16); 117.4r(1), (3), (5), (6)](https://legislature.mi.gov/documents/mcl/pdf/mcl-117-4r.pdf) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [MCL 450.4507(6)](https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4507) | high | |
+| LLC interest can be foreclosed or sold (single-member) | No: no one may foreclose on the charging-order lien or the membership interest under the act or any other law; no single-member carve-out in the text | [MCL 450.4507(5)](https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-4507) | medium | |
 
 - **Lien method (D/R/C/E/X).** Text: “A judgment lien attaches to a judgment debtor's interest in real property if a notice of judgment lien is recorded in accordance with this chapter in the land title records of the register of deeds for the county where the property is located.”
 - **How the lien is created.** Text: “The judgment lien attaches at the time the notice of judgment lien is recorded or, for after acquired property, at the time the judgment debtor acquires the interest in the property.”
@@ -425,6 +520,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “"Judgment" means a final judgment of 1 of the following: (i) A court of record of this state. (ii) A United States district court or bankruptcy court.” Note: Official site, Accessed 2026-12-05. Recording per county; see MCL 600.2803 (judgment_lien_method in the main draft).
 - **Enforcing against religious-corporation property.** Text: “A seat, pew, or slip occupied by the judgment debtor or the judgment debtor's family in a house or place of public worship, and all cemeteries, tombs, and rights of burial while in use as repositories of the dead of the judgment debtor's family or kept for burial of the judgment debtor.” Note: 600.6023 read on the official site, Accessed 2026-12-05. Medium because the religious-corporation part rests on absence (MCL ch. 458 religious societies not read).
 - **Administrative judgments: assignable or saleable.** Text: “the city may obtain a lien against the land, building, or structure involved in the violation by recording a copy of the final decision and order requiring payment of the fines or costs with the register of deeds ... A lien under this section may be enforced and discharged by the city in the manner prescribed by its charter, in the same manner as are liens for delinquent taxes under the general property tax act ... or by an ordinance duly passed by the governing body of the city ... A lien under this section expires 10 years after a copy of the order imposing a fine or costs, or both, is recorded, unless within that time an action to enforce the lien is commenced.” Note: MCL 117.4q and 117.4r read in official PDFs (rendered Dec. 3, 2026), Accessed 2026-12-05. 117.4q(16): 'Any final decision by a hearing officer that a blight violation does or does not exist constitutes a final decision and order for purposes of judicial review and may be enforced in the same manner as a judgment entered by a court of competent jurisdiction.' Principal residences are not subject to tax forfeiture for these fines unless also tax-delinquent (117.4r(3)). Detroit City Code (Department of Appeals and Hearings) not read; web search says unpaid judgments go to outside collection agencies (not a sale). Medium because 'no assignment' rests on absence.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “(6) This section provides the exclusive remedy by which a judgment creditor of a member may satisfy a judgment out of the member's membership interest in a limited liability company.” Note: Official site, Accessed 2026-12-25.
+- **LLC interest can be foreclosed or sold (single-member).** Text: “(5) A charging order is a lien on the membership interest of the member that is the subject of the charging order. However, a person may not foreclose on that lien or on the membership interest under this act or any other law” Note: Official site, Accessed 2026-12-25. Medium: statute read; Michigan case law on single-member LLCs not researched.
 
 ## Georgia (GA)
 
@@ -456,6 +557,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No judgment of any court, including a federal court, affects title to real property until it (or its writ of fieri facias) is recorded with the clerk of superior court of the county where the land lies and indexed in the general execution docket and other applicable records | [O.C.G.A. 9-12-86(b); 9-12-84(a)](https://rulesofcivilprocedure.com/ga/9-12-86/) | medium | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall in any way affect or become a lien upon the title to real property until the judgment, decree, order, or writ of fieri facias is recorded in the office of the clerk of the superior court of the county in which the real property is located and is entered in the indexes to the applicable records” Note: Text from a mirror last modified 2016 (official Georgia code needs JavaScript; Justia blocked). The superior court clerk keeps GA land records and the general execution docket. **Sources disagree:** sol_proposed.yaml codes GA as D/R; 9-12-86(b) requires recording in the county where the land lies before any lien on real property.
 - **How the lien is created.** Text: “Such entries and recordings must be requested and paid for by the plaintiff or the defendant, or his attorney at law.”
@@ -483,6 +590,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “No judgment, decree, or order or any writ of fieri facias issued pursuant to any judgment, decree, or order of any superior court, city court, magistrate court, municipal court, or any federal court shall in any way affect or become a lien upon the title to real property until the judgment, decree, order, or writ of fieri facias is recorded in the office of the clerk of the superior court of the county in which the real property is located and is entered in the indexes to the applicable records in the office of the clerk.” Note: Text read on rulesofcivilprocedure.com (unofficial mirror, currency not stated), Accessed 2026-12-05. Official code (LexisNexis) and justia blocked automated reads. 9-12-84(a), same mirror: against good-faith third parties, 'no money judgment obtained in any court of this state or federal court in this state against the nonresident shall create a lien upon the real estate of the nonresident unless the execution issuing thereon is entered upon the general execution docket of the county in which the real estate is situated.'
 - **Enforcing against religious-corporation property.** Note: Web search only for Georgia church-property execution limits; O.C.G.A. 14-5 (religious societies) and 44-13-100 (exemptions) not read.
 - **Administrative judgments: assignable or saleable.** Note: No Georgia statute or Atlanta ordinance on assigning administrative or code-enforcement judgments was read. O.C.G.A. 41-2-9 makes repair/demolition costs a lien; whether such liens can pass to third parties via transfer of tax executions (O.C.G.A. 48-3-19) is unverified. Searched: web search; 41-2-9 and 48-3-19 text not read (mirrors blocked). Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
 
 ## Alabama (AL)
 
@@ -514,6 +627,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | The owner of a judgment of a U.S. court held in Alabama may file the clerk's certificate with the probate judge of any county, who registers and indexes it (lien in that county under 6-9-211) | [Ala. Code 6-9-210](https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-210) | medium | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “Every judgment, a certificate of which has been filed as provided in Section 6-9-210, shall be a lien in the county where filed on all property of the defendant which is subject to levy and sale under execution” Note: Text read on a mirror current as of 2024.
 - **How the lien is created.** Text: “The filing of said certificate of judgment, as provided in Section 6-9-210, shall be notice to all persons of the existence of the lien thereby created.”
@@ -541,6 +660,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “The owner of any judgment entered in any court of this state or of the United States held in this state may file in the office of the judge of probate of any county of this state a certificate of the clerk or register of the court by which the judgment was entered” Note: Statute text read on a mirror current as of 2024 (alison.legislature.state.al.us needs JavaScript), Accessed 2026-12-05. Lien effect from filing is in 6-9-211 (main draft).
 - **Enforcing against religious-corporation property.** Note: Web search only for Alabama church-property execution limits and burial exemptions; Ala. Code title 10A ch. 20 (religious corporations) and 6-10 (exemptions) not read.
 - **Administrative judgments: assignable or saleable.** Note: No Alabama statute or Birmingham ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Official text not read in this pass: the official host (or the usual mirrors law.justia.com and codes.findlaw.com) refused automated reads (403) or loads the text by script; left null, not guessed.
 
 ## Texas (TX)
 
@@ -572,6 +697,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | An abstract of a judgment of a federal court in Texas may be recorded and indexed in each county under Property Code ch. 52 on the clerk's certificate, creating a lien like a state abstract of judgment | [Tex. Prop. Code 52.007](https://texas.public.law/statutes/tex._prop._code_section_52.007) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against religious-organization property; one or more lots used for a place of burial of the dead are exempt from seizure for creditors' claims | [Tex. Prop. Code 41.001(a)](https://texas.public.law/statutes/tex._prop._code_section_41.001) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | Current wages for personal services are exempt from seizure, except to enforce court-ordered child support | [Tex. Prop. Code 42.001(b)(1)](https://texas.public.law/statutes/tex._prop._code_section_42.001) | high | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [Tex. Bus. Orgs. Code 101.112](https://texas.public.law/statutes/tex._bus._orgs._code_section_101.112) | high | |
+| LLC interest can be foreclosed or sold (single-member) | No: the charging-order lien may not be foreclosed under the code or any other law, and the section applies to single-member and multiple-member LLCs alike | [Tex. Bus. Orgs. Code 101.112(c), (g)](https://texas.public.law/statutes/tex._bus._orgs._code_section_101.112) | high | |
 
 - **Lien method (D/R/C/E/X).** Text: “a first or subsequent abstract of judgment, when it is recorded and indexed in accordance with this chapter, if the judgment is not then dormant, constitutes a lien on and attaches to any real property of the defendant, other than real property exempt from seizure or forced sale”
 - **How the lien is created.** Text: “other than real property exempt from seizure or forced sale under Chapter 41, the Texas Constitution, or any other law”
@@ -599,6 +730,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “An abstract of a judgment rendered in this state by a federal court may be recorded and indexed under this chapter on the certificate of the clerk of the court.” Note: Verbatim mirror texas.public.law (cites statutes.capitol.texas.gov, accessed by the mirror May 26, 2025), Accessed 2026-12-05. Official site serves the chapter through JavaScript.
 - **Enforcing against religious-corporation property.** Text: “A homestead and one or more lots used for a place of burial of the dead are exempt from seizure for the claims of creditors except for encumbrances properly fixed on homestead property.” Note: Verbatim mirror texas.public.law, Accessed 2026-12-05. Medium because the religious-organization part rests on absence (Health & Safety Code ch. 711 cemetery provisions and Tex. Bus. Orgs. Code not read).
 - **Administrative judgments: assignable or saleable.** Note: Tex. Loc. Gov't Code 214.001 (substandard building liens, read on texas.public.law) has no assignment or transfer language. Houston's administrative adjudication ordinances not read. Searched: 214.001 text; web search for Texas municipal lien assignment. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Text: “The following personal property is exempt from seizure and is not included in the aggregate limitations prescribed by Subsection (a): (1) current wages for personal services, except for the enforcement of court-ordered child support payments” Note: Read on texas.public.law, a verbatim mirror naming statutes.capitol.texas.gov as source (mirror access date May 2025), Accessed 2026-12-25.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “(d) The entry of a charging order is the exclusive remedy by which a judgment creditor of a member or of any other owner of a membership interest may satisfy a judgment out of the judgment debtor’s membership interest.” Note: Read on texas.public.law, a verbatim mirror naming statutes.capitol.texas.gov as source (mirror access date May 2025; text shows the 2023 amendment, S.B. 2314), Accessed 2026-12-25.
+- **LLC interest can be foreclosed or sold (single-member).** Text: “(c) A charging order constitutes a lien on the judgment debtor’s membership interest. The charging order lien may not be foreclosed on under this code or any other law. ... (g) This section applies to both single-member limited liability companies and multiple-member limited liability companies.” Note: Read on texas.public.law, a verbatim mirror naming statutes.capitol.texas.gov as source (mirror access date May 2025; text shows the 2023 amendment, S.B. 2314), Accessed 2026-12-25.
 
 ## California (CA)
 
@@ -630,6 +767,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | An abstract or certified copy of a U.S. court money judgment enforceable in California may be recorded (county recorder) to create a real-property judgment lien under the same article as state judgments | [Cal. Code Civ. Proc. 697.060(a)](https://california.public.law/codes/code_of_civil_procedure_section_697.060) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against religious-corporation property; a family plot is exempt without a claim and a cemetery plot for the debtor and spouse is exempt (land held for sale as plots is not) | [Cal. Code Civ. Proc. 704.200](https://california.public.law/codes/code_of_civil_procedure_section_704.200) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | Levy limited to the lesser of 20% of weekly disposable earnings or 40% of the amount by which they exceed 48x the state (or higher local) minimum hourly wage | [Cal. Code Civ. Proc. 706.050](https://california.public.law/codes/code_of_civil_procedure_section_706.050) | high | |
+| Bank account exemption | Exempt without a claim: an amount equal to the minimum basic standard of adequate care for a family of four for Region 1 (Welf. & Inst. Code 11452, adjusted annually); the current dollar figure was not read | [Cal. Code Civ. Proc. 704.220(a)](https://california.public.law/codes/code_of_civil_procedure_section_704.220) | high | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [Cal. Corp. Code 17705.03](https://california.public.law/codes/corporations_code_section_17705.03) | high | |
+| LLC interest can be foreclosed or sold (single-member) | Not needed: for any LLC, on a showing that distributions will not pay the judgment within a reasonable time, the court may foreclose the charging-order lien and sell the transferable interest (purchaser gets only the transferable interest) | [Cal. Corp. Code 17705.03(b)(3)](https://california.public.law/codes/corporations_code_section_17705.03) | high | |
 
 - **Lien method (D/R/C/E/X).** Text: “a judgment lien on real property is created under this section by recording an abstract of a money judgment with the county recorder”
 - **How the lien is created.** Text: “by recording an abstract of a money judgment with the county recorder”
@@ -657,6 +800,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “An abstract or certified copy of a money judgment of a court of the United States that is enforceable in this state may be recorded to create a judgment lien on real property pursuant to Article 2 (commencing with Section 697.310).” Note: Verbatim mirror california.public.law (cites leginfo.legislature.ca.gov; verified by the mirror Nov. 23, 2026), Accessed 2026-12-05. 697.060(b) covers personal-property liens via the Secretary of State.
 - **Enforcing against religious-corporation property.** Text: “(b) A family plot is exempt without making a claim. (c) Except as provided in subdivision (d), a cemetery plot for the judgment debtor and the spouse of the judgment debtor is exempt. (d) Land held for the purpose of sale or disposition as cemetery plots or otherwise is not exempt.” Note: Verbatim mirror california.public.law, Accessed 2026-12-05. Medium because the religious-corporation part rests on absence (Corp. Code 9000 ff. and Health & Safety Code cemetery provisions not read).
 - **Administrative judgments: assignable or saleable.** Note: No California statute or Los Angeles ordinance on assigning administrative-citation judgments or nuisance-abatement liens was read. Searched: web search only; Gov. Code 53069.4, 38773.1 and LAMC administrative citation chapter not read. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Text: “the maximum amount of disposable earnings of an individual judgment debtor for any workweek that is subject to levy under an earnings withholding order shall not exceed the lesser of the following: (1) Twenty percent of the individual’s disposable earnings for that week. (2) Forty percent of the amount by which the individual’s disposable earnings for that week exceed 48 times the state minimum hourly wage in effect at the time the earnings are payable.” Note: Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25. Operative September 1, 2023 (706.050(c)); biweekly, semimonthly and monthly multipliers are 96, 104 and 208 hours.
+- **Bank account exemption.** Text: “Money in the judgment debtor’s deposit account in an amount equal to or less than the minimum basic standard of adequate care for a family of four for Region 1, established by Section 11452 of the Welfare and Institutions Code and as annually adjusted by the State Department of Social Services pursuant to Section 11453 of the Welfare and Institutions Code, is exempt without making a claim.” Note: Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “(f) This section provides the exclusive remedy by which a person seeking to enforce a judgment against a member or transferee may, in the capacity of judgment creditor, satisfy the judgment from the judgment debtor’s transferable interest.” Note: Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25. The exclusive remedy itself includes foreclosure of the charging-order lien (17705.03(b)(3)); see single_member_llc_exception.
+- **LLC interest can be foreclosed or sold (single-member).** Text: “Upon a showing that distributions under a charging order will not pay the judgment debt within a reasonable time, foreclose the lien and order the sale of the transferable interest. The purchaser at the foreclosure sale obtains only the transferable interest, does not thereby become a member” Note: Read on california.public.law, a verbatim mirror naming leginfo.legislature.ca.gov as source, Accessed 2026-12-25.
 
 ## North Carolina (NC)
 
@@ -688,6 +837,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Judgments of U.S. district courts in North Carolina may be docketed on the superior court judgment docket of any county; once docketed and indexed like a state judgment they are liens with the force of a superior-court judgment in that county | [N.C. Gen. Stat. 1-237](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-237.html) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against religious-corporation property; the debtor's exemption covers an interest in a burial plot for the debtor or a dependent (within the homestead cap) | [N.C. Gen. Stat. 1C-1601(a)(1)](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1C/GS_1C-1601.html) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | Earnings for personal services in the 60 days before the order cannot be applied to the judgment when shown (by affidavit or otherwise) to be needed for a family supported by the debtor's labor | [N.C.G.S. 1-362](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-362.html) | medium | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [N.C.G.S. 57D-5-03(d)](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_57D/GS_57D-5-03.html) | high | |
+| LLC interest can be foreclosed or sold (single-member) | No carve-out in the text: 57D-5-03(d) makes the charging order the exclusive remedy with no single-member exception | [N.C.G.S. 57D-5-03](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_57D/GS_57D-5-03.html) | medium | |
 
 - **Lien method (D/R/C/E/X).** Text: “the clerk of superior court shall index and record the judgment on the judgment docket of the court of the county where the judgment was entered”
 - **How the lien is created.** Text: “The judgment lien is effective as against third parties from and after the indexing of the judgment as provided in G.S. 1-233.”
@@ -715,6 +870,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Judgments and decrees rendered in the district courts of the United States within this State may be docketed on the judgment dockets of the superior courts in the several counties of this State for the purpose of creating liens upon property in the county where docketed; and when a judgment or decree is registered, recorded, docketed and indexed in a county in like manner as is required of judgments and decrees of the courts of this State, it shall become a lien” Note: Official site, Accessed 2026-12-05.
 - **Enforcing against religious-corporation property.** Text: “or in a burial plot for the debtor or a dependent of the debtor” Note: Official site, Accessed 2026-12-05. Medium because the religious-corporation part rests on absence (G.S. ch. 61 religious societies not read).
 - **Administrative judgments: assignable or saleable.** Note: No North Carolina statute or Charlotte ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; G.S. 160A-175 / 160D-1129 not read. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Text: “except that the earnings of the debtor for his personal services, at any time within 60 days next preceding the order, cannot be so applied when it appears, by the debtor's affidavit or otherwise, that these earnings are necessary for the use of a family supported wholly or partly by his labor.” Note: Official site, Accessed 2026-12-25. Medium: only 1-362 (supplemental proceedings) was read; whether North Carolina allows wage garnishment at all on an ordinary civil money judgment was not researched.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “(d) The entry of a charging order is the exclusive remedy by which a judgment creditor of an interest owner may satisfy the judgment from or with the judgment debtor's ownership interest.” Note: Official site, Accessed 2026-12-25.
+- **LLC interest can be foreclosed or sold (single-member).** Text: “(d) The entry of a charging order is the exclusive remedy by which a judgment creditor of an interest owner may satisfy the judgment from or with the judgment debtor's ownership interest.” Note: Official site, Accessed 2026-12-25. Medium: statute read; North Carolina case law on single-member LLCs not researched.
 
 ## South Carolina (SC)
 
@@ -746,6 +907,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A transcript of a final money judgment of a U.S. district or circuit court in South Carolina may be docketed with the clerk of the court of common pleas of any county, entered in the book of abstracts and indexed, with the same effect as a judgment of that court | [S.C. Code 15-35-540](https://www.scstatehouse.gov/code/t15c035.php) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against religious-corporation property; the debtor's homestead exemption extends to an interest in a burial plot for the debtor or a dependent | [S.C. Code 15-41-30(A)(1)](https://www.scstatehouse.gov/code/t15c041.php) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [S.C. Code 33-44-504(e)](https://www.scstatehouse.gov/code/t33c044.php) | high | |
+| LLC interest can be foreclosed or sold (single-member) | Not needed: the court may order foreclosure of the charging-order lien at any time, for any LLC; the purchaser has the rights of a transferee | [S.C. Code 33-44-504(b)](https://www.scstatehouse.gov/code/t33c044.php) | high | |
 
 - **Lien method (D/R/C/E/X).** Text: “in which the judgment or transcript thereof is entered upon the book of abstracts of judgments and duly indexed”
 - **How the lien is created.** Text: “the lien to begin from the time of such entry on the book of abstracts and indices”
@@ -773,6 +940,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A transcript of a final judgment of any court of record of this State or of any district or circuit court of the United States within this State directing in whole or in part the payment of money, may be docketed with the clerk of the court of common pleas in any county and when so docketed shall be entered upon the book of abstracts and duly indexed and shall have the same force and effect as a judgment of that court.” Note: Official site, Accessed 2026-12-05.
 - **Enforcing against religious-corporation property.** Text: “or in a burial plot for the debtor or a dependent of the debtor” Note: Official site, Accessed 2026-12-05. Medium because the religious-corporation part rests on absence (S.C. Code 33-31 nonprofit / religious corporations not read).
 - **Administrative judgments: assignable or saleable.** Note: No South Carolina statute or Columbia/Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “This section provides the exclusive remedy by which a judgment creditor of a member or a transferee may satisfy a judgment out of the judgment debtor's distributional interest in a limited liability company.” Note: Official site, Accessed 2026-12-25. The exclusive remedy includes foreclosure of the charging-order lien (33-44-504(b)).
+- **LLC interest can be foreclosed or sold (single-member).** Text: “The court may order a foreclosure of a lien on a distributional interest subject to the charging order at any time. A purchaser at the foreclosure sale has the rights of a transferee.” Note: Official site, Accessed 2026-12-25.
 
 ## Pennsylvania (PA)
 
@@ -804,6 +977,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A U.S. court judgment in Pennsylvania is a lien like a common pleas judgment; a certified transcript must be filed with the clerk of the court of common pleas (prothonotary) of the county where the property is, unless the federal court sat in that county | [42 Pa.C.S. 4305(a)-(c)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=PDF&ttl=42&div=0&chapter=43&section=5&subsctn=0) | high | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | Municipal claims and tax claims filed under the Municipal Claims and Tax Liens Act, and judgments on them, may be assigned to a third party, who gets the municipality's enforcement rights; municipal claims include claims for removal of nuisances and carry fines and penalties | [53 P.S. 7147 (Municipal Claims and Tax Liens Act sec. 33); 53 P.S. 7101](https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1923/0/0153..PDF) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | Wages, salaries and commissions in the employer's hands are exempt from attachment except in listed proceedings (support, divorce, board for four weeks or less, residential-landlord judgments up to 10% of net wages, and the others listed in 8127(a)) | [42 Pa.C.S. 8127(a)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.081.027.000..HTM) | high | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [15 Pa.C.S. 8853(h)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.088.053.000..HTM) | high | |
+| LLC interest can be foreclosed or sold (single-member) | Not needed: for any LLC the court may foreclose the charging-order lien on a showing that distributions will not pay the judgment within a reasonable time; against a sole member the purchaser obtains the member's entire interest | [15 Pa.C.S. 8853(c), (f)](https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.088.053.000..HTM) | high | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be a lien upon real property ... when it is entered of record in the office of the clerk of the court of common pleas of the county where the real property is situated”
 - **How the lien is created.** Text: “when it is entered of record in the office of the clerk of the court of common pleas of the county where the real property is situated”
@@ -831,6 +1010,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “every judgment of a United States court within this Commonwealth shall, as provided by 28 United States Code § 1962 (relating to lien) or otherwise, be a lien on property located within this Commonwealth in the same manner, to the same extent and under the same conditions as a judgment of a court of common pleas of this Commonwealth and shall cease to be a lien in the same manner and time. (b) Filing requirement.--The certified transcript of the judgment of the United States court shall be filed in the office of the clerk of the court of common pleas of the county where the property is located unless the judgment was rendered by such United States court within the county where the property is located.” Note: Official PDF from palegis.us, Accessed 2026-12-05. So a judgment of E.D. Pa. entered in Philadelphia binds Philadelphia land without a prothonotary filing; searches there must include the federal docket (for the buyer).
 - **Enforcing against religious-corporation property.** Note: Read 42 Pa.C.S. 8124 (exempt goods: apparel, Bibles and school books, sewing machines, uniforms; no church or burial item) on palegis.us, Accessed 2026-12-05. Web search for Pennsylvania cemetery/church execution exemptions found nothing; 15 Pa.C.S. 5547 (nonprofit property committed to charitable purposes) and 10 P.S. 81 (religious societies) not read.
 - **Administrative judgments: assignable or saleable.** Text: “Any tax or municipal claim filed or to be filed, under the provisions of this act, and any judgment recovered thereon, may be assigned or transferred to a third party, either absolutely or as collateral security for an amount to be determined by the municipality or other assignor. The lien of such tax or municipal claim assigned shall continue as a tax or municipal claim in favor of the assignee.” Note: Official PDF of the Act of May 16, 1923, P.L. 207, No. 153, Accessed 2026-12-05. Definition (sec. 1): municipal claim includes claims 'for the removal of nuisances' and 'shall be together with and shall include all penalties, interest, costs, fines, charges, expenses and fees'. Medium because the text does not say whether a code-violation fine adjudicated by a city hearing body (Philadelphia Office of Administrative Review / L&I) is itself a 'municipal claim' filable under the Act (for the buyer). Philadelphia Code not read.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Text: “The wages, salaries and commissions of individuals shall while in the hands of the employer be exempt from any attachment, execution or other process except upon an action or proceeding: (1) Under 23 Pa.C.S. Pt. IV (relating to divorce). (2) For support. (3) For board for four weeks or less.” Note: Official site (legis.state.pa.us static copy; palegis.us loads the text by script), Accessed 2026-12-25. The full list of exceptions in 8127(a) was not tabulated.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “(h) Exclusive remedy.-- This section provides the exclusive remedy by which a person seeking to enforce a judgment against a member or transferee may, in the capacity of judgment creditor, satisfy the judgment from the judgment debtor's transferable interest.” Note: Official site (legis.state.pa.us static copy), Accessed 2026-12-25. The exclusive remedy itself includes foreclosure (8853(c)).
+- **LLC interest can be foreclosed or sold (single-member).** Text: “(c) Foreclosure.-- Upon a showing that distributions under a charging order will not pay the judgment debt within a reasonable time, the court may foreclose the lien and order the sale of the transferable interest. ... (f) Foreclosure against sole member.-- If a court orders foreclosure of a charging order lien against the sole member of a limited liability company: (1) the court shall confirm the sale; (2) the purchaser at the sale obtains the member's entire interest, not only the member's transferable interest” Note: Official site (legis.state.pa.us static copy), Accessed 2026-12-25.
 
 ## West Virginia (WV)
 
@@ -862,6 +1047,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | The county clerk dockets a judgment of any U.S. court within West Virginia in the county judgment lien docket on delivery of an authenticated abstract and the fee, as for state judgments | [W. Va. Code 38-3-5](https://code.wvlegislature.gov/38-3-5/) | high | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement; church trustees may sell or encumber church property when directed under church polity or by a majority of adult members, and one-fourth of members may petition the circuit court to stop a proposed conveyance or lien | [W. Va. Code 35-1-9; 35-1-11](https://code.wvlegislature.gov/35-1-11/) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | yes | [W. Va. Code 31B-5-504(e)](https://code.wvlegislature.gov/31B-5-504/) | high | |
+| LLC interest can be foreclosed or sold (single-member) | Not needed: the court may order foreclosure of the charging-order lien at any time, for any LLC; the purchaser has the rights of a transferee | [W. Va. Code 31B-5-504(b)](https://code.wvlegislature.gov/31B-5-504/) | high | |
 
 - **Lien method (D/R/C/E/X).** Text: “No judgment shall be a lien as against a purchaser of real estate for valuable consideration without notice, unless it be docketed according to the fifth section of this article, in the county wherein such real estate is” Note: Lien exists from the judgment date (38-3-6) but binds good-faith buyers only once an abstract is docketed by the county clerk (the land-records office).
 - **How the lien is created.** Text: “Every judgment for money rendered in this state, other than by confession in vacation, shall be a lien on all the real estate of or to which the defendant in such judgment is or becomes possessed or entitled, at or after the date of such judgment”
@@ -889,6 +1080,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “in which he shall docket without delay any judgment rendered by any justice of the peace or court of this state or by any court of the United States within this state, upon the delivery to him of an authenticated abstract thereof for that purpose, and the payment or tender of his fee therefor” Note: Official site, Accessed 2026-12-05. 38-3-7 (unrecorded judgment not a lien against a purchaser for value without notice) applies; docket per county.
 - **Enforcing against religious-corporation property.** Text: “When any conveyance of, or any lien upon, the real estate of any church, religious sect, society, or denomination ... is proposed to be made or created by the trustee or trustees thereof ... one fourth or more of the total number of members who are over eighteen years of age of any individual church, parish, congregation or branch ... may ... file their petition in the circuit court of the county where such real estate is situated” Note: Official site, Accessed 2026-12-05. These sections govern voluntary conveyances and liens made by trustees, not liens or sales imposed by a judgment creditor. 35-1-9 shows a 2026 bill history (HB5416); text read is the current site text. Burial exemptions (38-10-4) not read. Medium because the creditor part rests on absence.
 - **Administrative judgments: assignable or saleable.** Note: No West Virginia statute or Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; W. Va. Code 8-12-16 not read. Not found in this pass; needs a dedicated search (for the buyer).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Text: “This section provides the exclusive remedy by which a judgment creditor of a member or a transferee may satisfy a judgment out of the judgment debtor's distributional interest in a limited liability company.” Note: Official site, Accessed 2026-12-25. The exclusive remedy includes foreclosure of the charging-order lien (31B-5-504(b)).
+- **LLC interest can be foreclosed or sold (single-member).** Text: “The court may order a foreclosure of a lien on a distributional interest subject to the charging order at any time. A purchaser at the foreclosure sale has the rights of a transferee.” Note: Official site, Accessed 2026-12-25.
 
 ## Alaska (AK)
 
@@ -920,6 +1117,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Same as a state judgment: a certified copy of a judgment of a court of record of the United States is recorded with the recorder of each recording district (AS 09.30.010) | [Alaska Stat. 09.30.010; 40.19.010](https://www.akleg.gov/basis/statutes.asp#09.30.010) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property; burial plots and cemetery-association land up to 80 acres are exempt from execution | [Alaska Stat. 09.38.015(a)(1), (d)](https://www.akleg.gov/basis/statutes.asp#09.38.015) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “may be recorded with the recorder of a recording district. From the recording, the judgment or decree becomes a lien upon the real property of the defendant that is in the recording district”
 - **How the lien is created.** Text: “A certified copy of the judgment or decree of a court of this state or a court of record of the United States upon which execution may issue, the enforcement of which has not been stayed, may be recorded with the recorder of a recording district.”
@@ -947,6 +1150,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A certified copy of the judgment or decree of a court of this state or a court of record of the United States upon which execution may issue, the enforcement of which has not been stayed, may be recorded with the recorder of a recording district.” Note: Alaska's Uniform Federal Lien Registration Act (AS 40.19) 'appl[ies] to federal tax liens and to other federal liens notice of which ... is required or permitted to be filed or recorded in the same manner as a notice of federal tax lien'; it does not name district-court judgments generally. Whether a U.S.-as-creditor judgment lien (28 U.S.C. 3201) goes through AS 40.19 is for the buyer.
 - **Enforcing against religious-corporation property.** Text: “Real property held by a cemetery association established under AS 10.30 for the purpose of a cemetery and not exceeding 80 acres is exempt.” Note: Searched AS 09.38 (exemptions) and web search for AS 10.40 (religious corporations). 09.38.015(a)(1) exempts 'a burial plot for the individual and the individual's family'. AS 10.30.060 and 10.40 not read on the official site.
 - **Administrative judgments: assignable or saleable.** Note: No state statute found. Anchorage Municipal Code Title 14 (administrative hearing office) reportedly lets a hearing officer's civil penalty be recorded as a lien and enforced by court judgment (search snippets of ecode360 only, not read); nothing found on assigning or selling those orders.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Arkansas (AR)
 
@@ -978,6 +1187,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Judgments of U.S. district and bankruptcy courts within Arkansas are liens on the same terms as state Supreme/circuit court judgments: in the county of rendition if the clerk keeps a permanent office there and the judgment is filed with the circuit clerk; other counties by filing a certified copy with the circuit clerk | [A.C.A. 16-65-117(a)(1)(A), (b); 28 U.S.C. 1962](https://getpocketlaw.com/law/state_arkansas/section-16-65-117-judgment-as-lien-on-land_3ca7cd894882) | medium | |
 | Enforcing against religious-corporation property | **unknown** | [A.C.A. 16-66-207](https://getpocketlaw.com/law/state_arkansas/section-16-66-207-exemption-family-or-public-graveyards_ce48baddb278) | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be a lien on the real estate owned by the defendant in the county in which the judgment was rendered from the date of its rendition only if the clerk of the court which rendered the judgment maintains a permanent office within the county” Note: Lien arises from rendition and filing/indexing with the circuit clerk (a court-record docket, not a land-records recording). Source: getpocketlaw.com mirror of the Arkansas Code (undated; read by curl 2026-12-05). Same text cross-checked on FindLaw (codes.findlaw.com), 'Current as of March 28, 2024'.
 - **How the lien is created.** Text: “No such judgment shall be a lien on the land of the defendant in any other county until a certified copy of the judgment is filed in the office of the clerk of the circuit court of the county in which the land lies.” Note: (a)(1)(A) also: 'A judgment in the district courts of this state shall not be a lien on the real estate owned by the defendant in the county in which the judgment was rendered until the judgment has been filed and indexed in the judgment records of the circuit clerk'. (c)(2): 'judgments' includes child-support orders paid through the court registry. Homestead of a married person or head of family is not subject to the lien (16-66-210(b)). Source: getpocketlaw.com mirror of the Arkansas Code (undated; read by curl 2026-12-05). Same text cross-checked on FindLaw (codes.findlaw.com), 'Current as of March 28, 2024'.
@@ -1005,6 +1220,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A judgment in the Supreme Court or circuit courts of this state, and in the United States district courts or United States bankruptcy courts within this state, shall be a lien on the real estate owned by the defendant” Note: The Arkansas Uniform Federal Lien Registration Act (18-47-201) covers only federal tax liens and federal lien notices filed like them, not judgments. Source: getpocketlaw.com mirror of the Arkansas Code (undated; read by curl 2026-12-05). Same text cross-checked on FindLaw (codes.findlaw.com), 'Current as of March 28, 2024'.
 - **Enforcing against religious-corporation property.** Text: “which shall be sufficient to exempt the land or burial place, not only from taxation, but also from execution.” Note: Only rule found: a family graveyard or public burial place whose metes-and-bounds description is recorded is exempt from execution, up to 5 acres (16-66-207(b)). No statute found requiring court approval before a church's land is sold or encumbered; the trustees-of-religious-societies statutes (A.C.A. 18-11-201 et seq.) were not read. Source: getpocketlaw.com mirror of the Arkansas Code (undated; read by curl 2026-12-05).
 - **Administrative judgments: assignable or saleable.** Note: Not researched: no Arkansas statute found on assigning administrative-agency judgments or awards.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Arizona (AZ)
 
@@ -1036,6 +1257,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A U.S. district court judgment becomes a lien only when an abstract is recorded with the county recorder as for state judgments (33-961), with the 33-967 information statement if applicable | [Ariz. Rev. Stat. 33-963](https://www.azleg.gov/ars/33/00963.htm) | high | |
 | Enforcing against religious-corporation property | No statute found | [Ariz. Rev. Stat. 33-1129](https://www.azleg.gov/ars/33/01129.htm) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “A certified copy of the judgment of any court in this state may be filed and recorded in the office of the county recorder in each county where the judgment creditor desires the judgment to become a lien on the real property of the judgment debtor.”
 - **How the lien is created.** Text: “On recording in substantial compliance with both the requirements of this section and the requirements of section 33-967 regarding an information statement, the judgment becomes a lien on the real property of the judgment debtor ... Failure to substantially comply with this section and section 33-967, results in the judgment not becoming a lien.” Note: 33-967(C) (https://www.azleg.gov/ars/33/00967.htm): a judgment 'not accompanied by the separate statement ... does not become a lien on real property until the judgment creditor records a document entitled "amendment to recorded judgment"'. Justice and municipal court judgments: 33-962.
@@ -1063,6 +1290,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “An abstract of a judgment given by any court of record of the United States within this state shall be recorded in the manner provided in section 33-961 and in compliance with section 33-967, if applicable, before the judgment becomes a lien upon, or in any manner affects or encumbers, the real property of the judgment debtor, or any part thereof.” Note: Renewal by affidavit also covers judgments docketed in the U.S. district court (12-1612(A)). Arizona's federal lien registration article (33-1031 to 33-1032) applies 'only to federal tax liens and to other federal liens' filed like tax liens, with real property notices filed with the county recorder.
 - **Enforcing against religious-corporation property.** Text: “all cemeteries, public squares, parks and places ... owned or held by any town or city ... shall be exempt from execution, attachment or sale on any process issued from any court” Note: Searched: A.R.S. title 33 ch. 11 exemptions (33-1101 to 33-1103, 33-1129) and web search for Arizona church property execution. 33-1129 exempts public property and town or city cemeteries only. 42-11109 (religious property) is a property tax exemption, seen only in search results, not read. Title 10 religious corporation provisions not read.
 - **Administrative judgments: assignable or saleable.** Note: Not researched: no Arizona statute or Phoenix City Code provision on assigning administrative judgments or code-enforcement liens was read.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Colorado (CO)
 
@@ -1094,6 +1327,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A certified transcript of the docket entry of a U.S. district court judgment may be recorded in any county like a state-court transcript; it is a lien from recording in that county, on the same conditions as a state judgment | [C.R.S. 13-52-104](https://olls.info/crs/crs2026-title-13.pdf) | high | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement against religious-corporation property; burial sites (one per debtor and dependent) are exempt from execution | [C.R.S. 13-54-102(1)(d)](https://olls.info/crs/crs2026-title-13.pdf) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “A transcript of the judgment record of such judgment, certified by the clerk of such court, may be recorded in any county; and from the time of recording such transcript, and not before, the judgment shall become a lien upon all the real estate, not exempt from execution in the county where such transcript of judgment is recorded” Note: Official C.R.S. 2026 title PDF (linked from content.leg.colorado.gov '2026 CRS titles download'), read 2026-12-05.
 - **How the lien is created.** Text: “from the time of recording such transcript, and not before, the judgment shall become a lien upon all the real estate, not exempt from execution in the county where such transcript of judgment is recorded, owned by such judgment debtor or which such judgment debtor may afterwards acquire in such county, until such lien expires” Note: Foreign judgments filed under the Uniform Enforcement of Foreign Judgments Act (art. 53) are covered by the same subsection. Child-support notices of lien follow 14-10-122; restitution transcripts follow art. 18.5 of title 16.
@@ -1121,6 +1360,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “From the time of the recording of such transcript, and not before, such judgment or decree shall be a lien upon all the real estate, not exempt from execution in the county where ... such transcript of judgment is recorded” Note: Filed with the county clerk and recorder in each county. Colorado's UFLRA-type federal lien filing statute (title 38) was not checked for judgments.
 - **Enforcing against religious-corporation property.** Text: “Burial sites, including spaces in mausoleums, to the extent of one site or space for the debtor and each dependent” Note: Searched C.R.S. title 7 (art. 50 religious societies; nonprofit act) and title 13 for 'religious' and 'church': only 7-50-106 (vesting and mission-property sales by the general church corporation) and an eminent-domain bar on taking religious-organization property for toll roads (title 7, art. 45) found. Neither restricts creditors.
 - **Administrative judgments: assignable or saleable.** Note: Not found. Search of Denver material found code-enforcement and Energize Denver liens recorded for unpaid civil penalties, but no provision on assigning or selling them; DRMC not read directly.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Connecticut (CT)
 
@@ -1152,6 +1397,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No Connecticut statute names federal court judgments; an Appellate Court annotation says 52-380a's recording procedure applies to federal judgment liens under 28 U.S.C. 1962, i.e. a judgment lien certificate recorded in each town's land records | [Conn. Gen. Stat. 52-380a (annotation citing 78 Conn. App. 305); 49-32a(a)(1)](https://www.cga.ct.gov/current/pub/chap_906.htm#sec_52-380a) | medium | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement against religious corporations or requiring court approval to sell or encumber their land; a natural person's burial plot for self and family is exempt | [Conn. Gen. Stat. 33-264c(a); 52-352b(3)](https://www.cga.ct.gov/current/pub/chap_598.htm#sec_33-264c) | medium | |
 | Administrative judgments: assignable or saleable | No statute found on assigning municipal citation judgments; unpaid hearing-officer assessments are entered as Superior Court judgments for the municipality with the effect of a civil money judgment. Separately, municipalities may assign real-property tax liens for consideration | [Conn. Gen. Stat. 7-152c(f); 12-195h(a)](https://www.cga.ct.gov/current/pub/chap_098.htm#sec_7-152c) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “may be placed on any real property by recording, in the town clerk's office in the town where the real property lies, a judgment lien certificate” Note: Coded R, not C: the judgment lien certificate is recorded in the town clerk's land records, not filed with the court clerk (C is Ohio's court-clerk certificate). Scope is per town. The Secretary of the State filing under 52-355a reaches personal property only. Official text read on cga.ct.gov (current edition) on 2026-12-05.
 - **How the lien is created.** Text: “From the time of the recording of the judgment lien certificate, the money judgment shall be a lien on the judgment debtor's interest in the real property described. If, within four months of judgment, the lien is placed on real property which was previously attached in the action, the lien on that property shall hold from the date of attachment” Note: Annotation to 52-380a (289 Conn. 692): a certificate missing the original amount is not invalid if the amount can be found with ordinary diligence. Case law not read.
@@ -1179,6 +1430,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Legislative intent of section is to achieve the conformity necessary to make procedures for recording of state judgment liens applicable to in-state federal judgment liens under 28 USC 1962. 78 CA 305.” Note: Quote is the official annotation, not statute text; the case was not read. 49-32a (Connecticut's federal lien filing statute) covers liens 'for taxes payable to the United States' and 'for costs and damages payable to the United States', filed with the town clerk; whether a private party's federal judgment is within it is for the buyer (text suggests not).
 - **Enforcing against religious-corporation property.** Text: “may hold, manage, acquire, purchase, sell, convey and have and exercise any rights of ownership in real and personal property for the use and support of public worship” Note: Searched ch. 598 (Religious Corporations and Societies) for attach, execution, creditor, mortgage, convey, sell; ch. 906 exemptions (52-352b(3): 'Burial plot for the exemptioner and his or her immediate family'). Cemetery chapter 368j not read (a web search found no attachment exemption there). Special acts and ecclesiastical-society charters not checked.
 - **Administrative judgments: assignable or saleable.** Text: “the hearing officer's assessment, when so entered as a judgment, shall have the effect of a civil money judgment and a levy of execution on such judgment may issue without further notice to such person” Note: 12-195h(a): 'Any municipality, by resolution of its legislative body ... may assign, for consideration, any and all liens filed by the tax collector to secure unpaid taxes on real property' (tax liens, not citation judgments). Bridgeport/Hartford ordinances not checked. Whether a 7-152c judgment is assignable like other money judgments is for the buyer.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## District of Columbia (DC)
 
@@ -1210,6 +1467,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | U.S. District Court for D.C. money judgments are treated the same as Superior Court judgments: lien from filing and recording with the D.C. Recorder of Deeds, enforceable 12 years | [D.C. Code 15-102(a)(1); 15-101(a)(1)](https://code.dccouncil.gov/us/dc/council/code/sections/15-102) | high | |
 | Enforcing against religious-corporation property | No statute found limiting execution against church property or requiring court approval to sell it; cemetery-corporation property is not liable to sale on execution; a debtor's burial plot is within the 15-501(a)(14) exemption | [D.C. Code 43-111; 15-501(a)(14); 29A-709 (repealed)](https://code.dccouncil.gov/us/dc/council/code/sections/43-111) | medium | |
 | Administrative judgments: assignable or saleable | No statute found allowing sale or assignment of D.C. administrative fines to a private buyer; the Mayor may enter a final civil-infraction order (OAH) as a Superior Court judgment, the order is a lien in favor of the District, and the Mayor may hire a collector paid by fee or percentage | [D.C. Code 2-1802.03(h), (i)(1), (i)(5)](https://code.dccouncil.gov/us/dc/council/code/sections/2-1802.03) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “from the date such judgment or decree is filed and recorded in the office of the Recorder of Deeds of the District of Columbia” Note: Single filing office for the whole District (Recorder of Deeds); no county-by-county step.
 - **How the lien is created.** Text: “shall constitute a lien on all the freehold and leasehold estates, legal and equitable, of the defendants bound by such judgment, decree, or recognizance, in any land, tenements, or hereditaments in the District of Columbia” Note: 15-102(a) also says: 'Such liens on equitable interest may be enforced only by an action to foreclose.' 15-104 gives a purchase-money mortgage or deed of trust priority over an earlier judgment against the purchaser.
@@ -1237,6 +1500,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “final judgment or decree for the payment of money rendered in the United States District Court for the District of Columbia, or the Superior Court of the District of Columbia, from the date such judgment or decree is filed and recorded in the office of the Recorder of Deeds” Note: Judgments of other federal districts: registration under 28 U.S.C. 1963 then recording (not researched).
 - **Enforcing against religious-corporation property.** Text: “The property of any such corporation, its grounds, lots, and appliances, shall be exempt from taxation and shall not be liable to sale on execution.” Note: Searched: D.C. Code title 29A chapter 7 (religious societies; trustees' power to convey, 29A-709, repealed by D.C. Law 18-378 in 2011), title 43 (cemeteries), 15-501. Current nonprofit-corporation provisions (title 29 chapter 4) not read for religious-property rules. 'Such corporation' in 43-111 refers to cemetery corporations in that chapter.
 - **Administrative judgments: assignable or saleable.** Text: “The Mayor may contract with any person to collect the amount of the lien and remunerate the person by fee, by a percentage of the amount collected, or both.” Note: (h): 'The Mayor may cause to be entered any final order requiring a respondent to pay fines, penalties, or costs as a judgment against the respondent in the Civil Actions Branch'. (i)(1): the amount is 'a continuing and perpetual lien in favor of the District'; (i)(3) priority over all liens except District taxes and water charges, but not valid against bona fide purchasers etc. until filed with the Recorder of Deeds; the lien can be converted to a real property tax lien and sold at tax sale (47-1340). The text speaks of collection contracts, not assignment; whether the District could assign is not stated. For the buyer.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Delaware (DE)
 
@@ -1268,6 +1537,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Judgments of federal courts in Delaware are liens in another county only once a transcript is filed and docketed with that county's prothonotary ($1 fee), then on the same terms as Superior Court judgments | [10 Del. C. 4736(a), (b)](https://delcode.delaware.gov/title10/c047/sc02/index.html) | high | |
 | Enforcing against religious-corporation property | No statute found limiting execution against church property or requiring court approval; religious corporations may mortgage or dispose of real estate at pleasure; a church pew and a burial-ground lot are exempt from execution | [27 Del. C. 110; 10 Del. C. 4902(a)](https://delcode.delaware.gov/title27/c001/index.html) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “A judgment shall bind lands only from the time of actually entering or signing it, and not by relation from the first day of the term in or of which it is entered.” Note: Lien arises from entry on the Superior Court (prothonotary) docket of the county.
 - **How the lien is created.** Text: “Sections 4702-4706 of this title do not extend to judgments before a justice of the peace or to judgments of the Court of Common Pleas.” Note: 4711(a) covers judgments 'transferred thereto from the Supreme Court, or from the dockets of a justice of the peace or the Court of Common Pleas'. The transfer statutes for CCP/JP judgments were not read; how a Superior Court judgment reaches another county (transcript / testatum fi. fa., see 4757) not fully read.
@@ -1295,6 +1570,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “shall be filed and docketed in the office of the prothonotary of each county of this State other than the county in which such judgment was rendered and when so filed and docketed, and only when so filed and docketed, such judgments, shall have the same force and effect as a lien as judgments rendered and docketed in the Superior Court” Note: The section does not say how a federal judgment binds land in the county where the federal court sits (Wilmington, New Castle County). For the buyer.
 - **Enforcing against religious-corporation property.** Text: “may alien, mortgage or otherwise encumber and dispose of the same at pleasure, unless restricted by the provisions of such gift, devise, will, deed or lease” Note: Searched 27 Del. C. ch. 1 (Religious Societies and Corporations) and 10 Del. C. ch. 49 subch. I (exemptions). 4902(a) exempts 'a seat or pew in any church or place of public worship, a lot in any burial ground'.
 - **Administrative judgments: assignable or saleable.** Note: Not found. 10 Del. C. 4733 lets a state judge direct recording of a judgment or order in any city, county or state office; no statute on assignment of administrative or code-enforcement judgments was searched beyond that. Wilmington city code not searched.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Hawaii (HI)
 
@@ -1326,6 +1607,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Same as a state judgment: a certified copy of a U.S. District Court for the District of Hawaii judgment recorded in the Bureau of Conveyances is a lien statewide | [Haw. Rev. Stat. 636-3](https://data.capitol.hawaii.gov/hrscurrent/Vol13_Ch0601-0676/HRS0636/HRS_0636-0003.htm) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property; land dedicated to cemetery purposes and plot titles are not affected by sale under execution, except as provided by law | [Haw. Rev. Stat. 441-11](https://data.capitol.hawaii.gov/hrscurrent/Vol10_Ch0436-0474/HRS0441/HRS_0441-0011.htm) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be a lien upon real property when a copy thereof, certified as correct by a clerk of the court where it is entered, is recorded in the bureau of conveyances” Note: One statewide office (Bureau of Conveyances). Registered (Land Court) land follows HRS 501-241 to 501-248 and part II of ch. 501 (not read). Read on data.capitol.hawaii.gov (the official HRS host; www.capitol.hawaii.gov returned 403).
 - **How the lien is created.** Text: “Failure to disclose or disclosure of an incorrect social security number, Hawaii tax identification number, or federal employer identification number shall not in any way adversely affect or impair the lien created upon recordation of the judgment, order, or decree.”
@@ -1353,6 +1640,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Any money judgment, order, or decree of a state court or the United States District Court for the District of Hawaii shall be a lien upon real property when a copy thereof, certified as correct by a clerk of the court where it is entered, is recorded in the bureau of conveyances.” Note: Hawaii has no Uniform Federal Lien Registration Act; HRS 505-1 covers only 'Notices of liens for internal revenue taxes payable to the United States'. Judgments of other federal districts are not named in 636-3 (registration under 28 U.S.C. 1963 first; for the buyer).
 - **Enforcing against religious-corporation property.** Text: “neither the dedication nor the title of any plot, crypt, or niche owner shall be affected by the dissolution of the cemetery authority, by nonuser on its part, by alienation of the property, by any liens or encumbrances, by sale under execution, power of sale, or foreclosure, or otherwise except as expressly provided by law” Note: Searched: HRS ch. 419 (corporation sole for churches; 419-1, -3, -5 read, nothing on execution), ch. 651 exemptions, web search. Encumbrances attached before dedication are not affected (441-11).
 - **Administrative judgments: assignable or saleable.** Note: Not researched beyond a web search that found nothing for Honolulu administrative orders.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Iowa (IA)
 
@@ -1384,6 +1677,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Federal district court judgments are liens on the same terms as state district court judgments: from entry in the clerk's judgment docket and lien index in the county of entry; elsewhere when a transcript is filed and docketed by that county's district court clerk (no recorder filing) | [Iowa Code 624.23(1), 624.24, 624.26](https://www.legis.iowa.gov/docs/code/624.pdf) | high | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | No statute found allowing sale or assignment; municipal-infraction penalties are court judgments, and a city may contract a private collection designee (fee up to 25%) for delinquent judgment debt | [Iowa Code 364.22(10), 364.22B(3)](https://www.legis.iowa.gov/docs/code/364.pdf) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “When the real estate lies in the county wherein the judgment of the district court of this state or of the circuit or district courts of the United States was entered in the judgment docket and lien index kept by the clerk of the court having jurisdiction, the lien shall attach from the date of such entry of judgment” Note: Iowa Code 2026 chapter PDF on legis.iowa.gov (official), read 2026-12-05.
 - **How the lien is created.** Text: “but if in another it will not attach until an attested copy of the judgment is filed in the office of the clerk of the district court of the county in which the real estate lies” Note: Foreign (626A), foreign-country (626B) and tribal (626D) judgments attach only after recognition proceedings end (624.24). Judgments in sealed cases do not become liens until the creditor's identity or an agent is public (624.23(7)).
@@ -1411,6 +1710,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Such clerk shall, on the filing of such transcript of the judgment of the appellate or district court of this state or of the circuit or district court of the United States in the clerk’s office, immediately proceed to docket and index the same, in the same manner as though rendered in the court of the clerk’s own county.” Note: Iowa Code 331.609 (federal liens) requires notices of liens on real property 'for obligations payable to the United States' to be recorded with the county recorder; whether that also reaches a federal money judgment in favor of the United States is not stated. For the buyer.
 - **Enforcing against religious-corporation property.** Note: Searched Iowa Code chs. 504 (nonprofit/religious corporations), 523I (cemeteries), 561, 626 and 627 (exemptions) for church, religious, burial and cemetery limits on execution. Only 523I.316(7) found: cemeteries exempt from adverse-possession claims (not execution).
 - **Administrative judgments: assignable or saleable.** Text: “A city may contract with a private collection designee for the collection of a judgment debt sixty days after the judgment debt in a case is deemed delinquent” Note: 364.22B defines judgment debt as penalties and abatement judgments owing to a city in municipal-infraction, ch. 657 nuisance or ordinance-misdemeanor cases. Des Moines municipal code not checked.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Idaho (ID)
 
@@ -1442,6 +1747,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Same statute as state judgments: a certified transcript or abstract of a U.S. court judgment rendered in Idaho may be recorded with any county recorder and is a lien from recording in that county | [Idaho Code 10-1110](https://legislature.idaho.gov/statutesrules/idstat/Title10/T10CH11/SECT10-1110/) | high | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement against religious-corporation property; a burial plot for the individual and family is exempt without limitation | [Idaho Code 11-603(1)](https://legislature.idaho.gov/statutesrules/idstat/Title11/T11CH6/SECT11-603/) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “may be recorded with the recorder of any county of this state, who shall immediately record and docket the same as by law provided, and from the time of such recording, and not before, the judgment so recorded becomes a lien upon all real property of the judgment debtor in the county”
 - **How the lien is created.** Text: “The transcript or abstract above mentioned shall contain the title of the court and cause and number of action, names of judgment creditors and debtors, time of entry and amount of judgment.” Note: Covers judgments of 'any court of this state or any court of the United States ... if rendered within this state'. Support and restitution judgments have their own lien terms.
@@ -1469,6 +1780,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A transcript or abstract of any judgment or decree of any court of this state or any court of the United States the enforcement of which has not been stayed as provided by law, if rendered within this state, certified by the clerk having custody thereof, may be recorded with the recorder of any county of this state” Note: Idaho's UFLRA (45-201) 'applies only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens' - not to judgments.
 - **Enforcing against religious-corporation property.** Text: “A burial plot for the individual and his family” Note: Searched (web) Idaho Nonprofit Corporation Act ch. 30, title 30 (30-30-107 religious doctrine clause; asset-sale provisions) and corporation-sole provisions; found no court/AG approval or execution limit. Religious property tax exemption (63-602B) is not a creditor rule.
 - **Administrative judgments: assignable or saleable.** Note: Not researched beyond a general search; no Idaho or Boise provision on assigning administrative judgments or liens found.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Illinois (IL)
 
@@ -1500,6 +1817,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A U.S. court judgment entered in Illinois is a lien on real estate in a county from recording a transcript, certified copy or memorandum with that county recorder, like a state judgment | [735 ILCS 5/12-502; 5/12-501](https://ftp.ilga.gov/ILCS/Ch%200735/Act%200005/073500050K12-502.html) | high | |
 | Enforcing against religious-corporation property | No statute found | [805 ILCS 110/41, 110/43](https://ftp.ilga.gov/ILCS/Ch%200805/Act%200110/080501100K43.html) | medium | |
 | Administrative judgments: assignable or saleable | Chicago DOAH orders are enforceable like court judgments and, once recorded, are liens enforceable like judgment liens; no code section read says whether they may be sold, but the City is reported to be selling administrative and ticket debt to a private collector in 2026 | [Chicago Municipal Code 2-14-103; 65 ILCS 5/1-2.1-8; 5/1-2.2-55](https://www.chicago.gov/city/en/depts/ah/supp_info/rules_and_ordinances/ordinance_/article_i_generalprovisions-sections2-14-101thru2-14-109.html) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “a judgment is a lien on the real estate of the person against whom it is entered in any county in this State, including the county in which it is entered, only from the time a transcript, certified copy or memorandum of the judgment is filed in the office of the recorder in the county in which the real estate is located” Note: Read on ftp.ilga.gov, the ILGA public file repository (ilga.gov itself blocks automated reads and points clients to it). Applies to land not registered under the Torrens Act (class two).
 - **How the lien is created.** Text: “The lien may be foreclosed by an action brought in the name of the judgment creditor or its assignee of record under Article XV in the same manner as a mortgage of real property, except that the redemption period shall be 6 months from the date of sale and the real estate homestead exemption under Section 12-901 shall apply.” Note: The version of 12-101 after P.A. 104-490 (eff. 1-1-27) adds: 'No judgment relating to unpaid medical debt may create a lien on real property owned by the patient against whom the judgment is entered that is the primary residence of the patient.'
@@ -1527,6 +1850,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Upon filing in the office of the recorder in any county of this State of a transcript, certified copy or memorandum of a judgment entered in this State by a court of the United States, such judgment shall be a lien upon the real estate ... in the county where filed, in like manner as judgments of courts of this State” Note: The Uniform Federal Lien Registration Act (770 ILCS 110/2) covers 'federal tax liens or other federal liens' for 'obligations payable to the United States', filed with the county Recorder for real property; it does not mention judgments.
 - **Enforcing against religious-corporation property.** Note: Searched: Religious Corporation Act 805 ILCS 110/35-51 (all read): trustees may mortgage, sell and convey when directed by the congregation (43); no court approval and no creditor limit. 735 ILCS 5/12-1001 and 12-1006 read: no church or burial-ground exemption from execution found (12-1006 covers a 'church retirement plan'). Cemetery statutes not searched.
 - **Administrative judgments: assignable or saleable.** Text: “shall be a debt due and owing the city and, as such, may be collected in accordance with applicable law. After the expiration of the period in which judicial review may be sought, unless stayed by a court of competent jurisdiction, the findings, decision and order of an administrative law officer may be enforced in the same manner as a judgment entered by a court of competent jurisdiction” Note: Code text read on chicago.gov (official, but a department page, not the codified municipal code). State law (65 ILCS 5/1-2.1-8) has the same wording. The sale: City Bureau (secondary, July 2026, https://www.citybureau.org/newswire/debt-guide and /notebook/tracking-chicagos-debt-sale) reports City Council approved selling at least $1 billion of individual debt, mostly parking and red-light camera debt, to private collectors, and that relief programs will not apply to sold debt. No ordinance or contract authorizing the sale was read, and whether recorded DOAH judgments or liens are included is for the buyer.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Kansas (KS)
 
@@ -1558,6 +1887,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A judgment of a U.S. court rendered in Kansas is a lien on the same terms as a chapter 60 district court judgment: in the county of rendition (relating back up to 4 months), and in other counties when an attested copy is filed with that county's district court clerk | [K.S.A. 60-2202(a)](https://www.ksrevisor.gov/statutes/chapters/ch60/060_022_0002.html) | high | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be a lien on the real estate of the judgment debtor within the county in which judgment is rendered” Note: Kansas Revisor of Statutes site (official), read 2026-12-05. The district court clerk's appearance docket is the lien record; no register-of-deeds filing.
 - **How the lien is created.** Text: “the lien shall be effective from the time at which the petition stating the claim against the judgment debtor was filed but not to exceed four months prior to the entry of the judgment” Note: No relation-back for suits against state or municipal employees for acts in the scope of employment (60-2202(c)).
@@ -1585,6 +1920,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Any judgment rendered in this state by a court of the United States or by a district court of this state in an action commenced under chapter 60 of the Kansas Statutes Annotated shall be a lien on the real estate of the judgment debtor within the county in which judgment is rendered.” Note: How 'county in which judgment is rendered' applies to a federal court sitting in Kansas City, Topeka or Wichita is not stated. For the buyer. Kansas UFLRA-type statute for federal liens not checked.
 - **Enforcing against religious-corporation property.** Note: Searched K.S.A. ch. 60 art. 23 (exemptions; 60-2304 did not load), 60-2202 and web search for Kansas church/religious corporation property execution limits; nothing found. Ch. 17 art. 17 (religious corporations) not read.
 - **Administrative judgments: assignable or saleable.** Note: Not researched in this pass (no Kansas statute or Wichita ordinance on selling administrative or code-enforcement judgments was located). K.S.A. 60-2405 (assignment of judgments) applies to court judgments.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Kentucky (KY)
 
@@ -1616,6 +1957,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Federal court money judgments are liens on the same terms as state ones: by filing a notice of judgment lien with the county clerk in each county | [KRS 426.720(1)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54153) | high | |
 | Enforcing against religious-corporation property | No statute limiting creditor enforcement found; a circuit court may on petition direct a sale of land held for a religious society to reinvest the proceeds; burial plots share the $5,000 homestead exemption | [KRS 273.140; 427.060](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13600) | medium | |
 | Administrative judgments: assignable or saleable | Local code enforcement liens (final orders) are recorded with the county clerk, outrank all liens except taxes, last 10 years and may be foreclosed; no statute read on selling or assigning them | [KRS 65.8835(1)](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=45195) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall act as a lien upon all real estate in which the judgment debtor has any ownership interest, in any county in which the following first shall be done: (a) The judgment creditor, or the judgment creditor's counsel, shall file with the county clerk of any county a notice of judgment lien” Note: Read on apps.legislature.ky.gov (official PDF). The county clerk enters the notice in the lis pendens records (426.720(4)).
 - **How the lien is created.** Text: “shall send to the last known address of the judgment debtor or the judgment debtor's attorney of record, by regular first class mail, postage prepaid, or shall deliver to the judgment debtor personally, a copy of the notice of judgment lien, which notice shall include: 1. The text of KRS 427.060”
@@ -1643,6 +1990,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A final judgment for the recovery of money or costs in the courts of record in this Commonwealth, whether state or federal, shall act as a lien” Note: KRS 382.480 (federal lien filing) covers notices of tax liens and 'all other liens payable to the United States', filed with the county clerk; it does not mention judgments.
 - **Enforcing against religious-corporation property.** Text: “the Circuit Court of the county in which real property is held for a religious society or other charity may direct a sale of the property to reinvest the proceeds in the same county and for the same general purposes” Note: 273.140 is permissive and says nothing about creditors. Searched KRS ch. 273 (273.100-.140 read) and 427. Cemetery chapter (KRS 381.690 ff.) not read.
 - **Administrative judgments: assignable or saleable.** Text: “Subject to KRS 65.8836, shall take precedence over all other liens, except state, county, school board, and city taxes; (d) Shall continue for ten (10) years following the date of the nonappealable final order, or final judgment of the court” Note: Priority depends on the lienholder notification system in 65.8836. 65.8834 lets the lien be added to the tax bill and collected like taxes. Louisville Metro ordinance not read; a Louisville Community Progress memo (louccp, Nov 2025) on code liens says nothing about sale. Whether these liens may be assigned is for the buyer.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Massachusetts (MA)
 
@@ -1674,6 +2027,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No Massachusetts statute found for federal court money judgments; as with state judgments, land is reached by recorded attachment or execution. Notices of federal tax liens and 'any other federal lien' on real property are filed with the county register of deeds | [M.G.L. c. 36, s. 24; 28 U.S.C. 1962](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVI/Chapter36/Section24) | medium | |
 | Enforcing against religious-corporation property | Supreme Judicial Court may, on petition, order the sale or transfer of property held for churches or cemeteries (permissive); one pew in a house of public worship and rights of burial and tombs in use are exempt from seizure on execution | [M.G.L. c. 204, s. 12; c. 235, s. 34 (Eighth, Eleventh)](https://malegislature.gov/Laws/GeneralLaws/PartII/TitleII/Chapter204/Section12) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | [M.G.L. c. 40U, s. 12; c. 60, s. 52](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40U/Section12) | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “If land, which was not attached on mesne process in the action in which the execution issued, is taken on execution, the officer shall forthwith deposit in the registry of deeds for the county or district where the land lies a copy of the execution” Note: No statute read makes a judgment itself a lien on land. Land is reached by attachment on mesne process recorded in the registry of deeds (c. 223, s. 63) or by taking on execution with a copy deposited in the registry (c. 236, s. 4). Coded X (as in sol_proposed.yaml), not E: the deposited execution starts a levy (sale or set-off), not a standing lien of fixed term like Maine's. E is arguable; for the buyer. Scope is the registry district.
 - **How the lien is created.** Text: “No attachment of land or of any leasehold estate shall be valid against a subsequent attaching creditor, or against a subsequent purchaser in good faith and for value, unless the officer deposits a certified copy of the writ of attachment and so much of his return thereon as relates to the attachment of the estate, in the registry of deeds for the county or district where the land lies.” Note: c. 236, s. 4: 'the attachment shall become void forty days after said date unless the copy is so deposited'.
@@ -1701,6 +2060,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Notice of a federal tax lien which may be filed in the commonwealth or any other federal lien on any real property or fixtures shall be filed with the register of deeds of the county in which such real property or fixtures are situated.” Note: Whether a private creditor's federal judgment is an 'other federal lien' under s. 24 is not stated (the section speaks of liens certified by U.S. officials). For the buyer.
 - **Enforcing against religious-corporation property.** Text: “The supreme judicial court, upon petition of a party interested and after notice, may order the sale or transfer of any real or personal property held for churches, cemeteries or other like trusts” Note: c. 235, s. 34: 'Eighth, 1 pew occupied by the debtor or the debtor's family in a house of public worship' and 'Eleventh, The rights of burial and tombs in use as repositories for the dead'. Neither restricts a creditor's levy on a church's own land; c. 67 s. 54 (conveyance from society to church by 3/4 vote) read. No court-approval requirement like N.Y. RCL 12 found.
 - **Administrative judgments: assignable or saleable.** Text: “any fine and additional penalties and interest that may be attached and which remain unpaid shall become an additional assessment on the property owner's tax bill” Note: No statute found on assigning municipal administrative fines or hearing-officer judgments. Under c. 40U unpaid code-violation fines become a tax-bill assessment, and c. 60, s. 52 lets a treasurer 'assign and transfer such tax title or titles, individually or bundled, to the highest bidder after a public auction'; whether that reaches the fine component is for the buyer. Boston ordinances not checked.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Maryland (MD)
 
@@ -1732,6 +2097,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Judgments of a court of the United States are recorded and indexed by the circuit court clerk like other courts' judgments, and are liens in each county where recorded | [Md. Rule 2-623(a); Cts. & Jud. Proc. 11-402(d)](https://rulesofcivilprocedure.com/md/rule-2-623/) | medium | |
 | Enforcing against religious-corporation property | No statute found limiting execution against church property or requiring court approval; trustees of a religious corporation may lease, mortgage, sell or convey its assets, unless the instrument under which an asset is held prohibits it | [Corps. & Ass'ns 5-306(a)(3), (b)](https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-306&enactments=false) | medium | |
 | Administrative judgments: assignable or saleable | No state statute found on assigning or selling administrative-agency judgments to private buyers. Baltimore City: an Environmental Control Board civil penalty is a personal debt to the City and, if the offense involves the debtor's real property, a lien on it with priority over all liens except taxes; collected as other City debts; no assignment provision in that section | [Baltimore City Code art. 1, 40-11](https://codes.baltimorecity.gov/us/md/cities/baltimore/code/1/40-11) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “If indexed and recorded as prescribed by the Maryland Rules, a money judgment of a court constitutes a lien to the amount and from the date of the judgment on the judgment debtor’s interest in land located in the county in which the judgment was rendered” Note: Indexed and recorded by the circuit court clerk of the county (court judgment index, not the land records office).
 - **How the lien is created.** Text: “a money judgment of the District Court constitutes a lien from the date of recording of a Notice of Lien” Note: Maryland Rules text read on rulesofcivilprocedure.com (mirror; 'Last verified July 13, 2026'); the official Westlaw-hosted Maryland Rules blocked automated reads (403). 11-402(b) (statute): a complaint must state whether the judgment sought is for medical debt; Real Prop. 14-203.1(b): 'A lien on owner–occupied residential property may not be created by contract or as a result of a breach of contract for the payment of medical debt.'
@@ -1759,6 +2130,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “the clerk shall record and index the judgment if it was entered by (A) the Supreme Court, (B) the Appellate Court, (C) another circuit court of this State, (D) a court of the United States” Note: Maryland Rules text read on rulesofcivilprocedure.com (mirror; 'Last verified July 13, 2026'); the official Westlaw-hosted Maryland Rules blocked automated reads (403). Real Prop. 3-401 (federal lien notices filed with the circuit court clerk) covers 'Notices of liens on real property for obligations payable to the United States', i.e. notices of federal liens, not court judgments.
 - **Enforcing against religious-corporation property.** Text: “Use, lease, mortgage, sell, or convey the assets in the manner that the trustees consider most conducive to the interest of the religious corporation” Note: Searched Corps. & Ass'ns 5-301 to 5-336 (religious corporations) and Cts. & Jud. Proc. 11-504. Burial-lot or cemetery execution exemptions not searched.
 - **Administrative judgments: assignable or saleable.** Text: “if the offense involves real property owned by that person, creates a lien on that property in favor of the City” Note: Section also says penalties 'may be collected and enforced in the same way that the City collects and enforces other debts due to it or liens in its favor'. Whether City liens can be sold through tax sale (Baltimore City Charter limits for environmental citations under $1,000, secondary source only) not verified. For the buyer.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Maine (ME)
 
@@ -1790,6 +2167,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No Maine statute found for federal court judgments; 4651-A speaks of an execution 'issued by a court of this State'. Maine's Uniform Federal Lien Registration Act covers only federal tax liens and other liens filed like them (registry of deeds for land) | [14 M.R.S. 4651-A(1); 33 M.R.S. 1902, 1903(2)](https://legislature.maine.gov/statutes/33/title33sec1902.html) | medium | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property or requiring court approval to sell it; burying grounds up to 1/2 acre, one cemetery lot per person, and cemetery corporation property are exempt from attachment | [13 M.R.S. 1141, 1143, 1301](https://legislature.maine.gov/statutes/13/title13sec1143.html) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “The filing of an execution duly issued by a court of this State or an attested copy thereof with a registry of deeds within 3 years after issuance of the execution creates a lien in favor of each judgment creditor” Note: The judgment itself is not a lien; the lien arises only when the execution (or attested copy) is filed in the registry of deeds. Scope is the registry district. Official text read 2026-12-05 (page data extracted 2026-10-05).
 - **How the lien is created.** Text: “A lien created by this section becomes void and loses its status as a perfected security interest with respect to the right, title and interest of any particular judgment debtor and with respect to any other creditors of the judgment debtor unless the judgment creditor notifies the judgment debtor by certified or registered mail sent to the judgment debtor's last known address on or before the 20th day after filing or recording of the existence of the lien.” Note: First execution must issue within 1 year after the judgment becomes final (14 M.R.S. 4652); later executions not researched. Lien does not reach property exempt from attachment and execution (4651-A(1)).
@@ -1817,6 +2200,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “This chapter applies only to federal tax liens and to other federal lien notices that under any Act of Congress or any federal regulation adopted pursuant to any Act of Congress are required or permitted to be filed in the same manner as notices of federal tax liens.” Note: Whether a federal execution filed in the registry gets a 4651-A lien through 28 U.S.C. 1962 ('in the same manner ... as a judgment of a court of general jurisdiction') is for the buyer.
 - **Enforcing against religious-corporation property.** Text: “Lots in public or private cemeteries are exempt from attachment and levy on execution” Note: 1141: a burying ground of not more than 1/2 acre 'shall be exempt from attachment and execution'; 1301: cemetery corporation property is 'exempt from attachment and taxation'. 4422(1)(A) also counts a burial plot within the residence exemption. Title 13 religious-society chapters were not read section by section (web search found nothing on church property).
 - **Administrative judgments: assignable or saleable.** Note: Not found. Portland ordinances and 30-A M.R.S. 4452 (land use penalties) not read.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Minnesota (MN)
 
@@ -1848,6 +2237,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A U.S. district court money judgment is a lien from its docketing in that court on real property in the county where docketed, like a state judgment; other counties by filing a transcript with that county's court administrator | [Minn. Stat. 548.11](https://www.revisor.mn.gov/statutes/cite/548.11) | high | |
 | Enforcing against religious-corporation property | No statute limiting enforcement against church property found; a pew or seat in a place of public worship and a burial-ground lot are exempt from execution | [Minn. Stat. 550.37, subd. 3](https://www.revisor.mn.gov/statutes/cite/550.37) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “From the time of docketing the judgment is a lien, in the amount unpaid, upon all real property in the county then or thereafter owned by the judgment debtor, but it is not a lien upon registered land unless it is also recorded pursuant to sections 508.63 and 508A.63.” Note: Revisor of Statutes site (official), read 2026-12-05. Registered (Torrens) land also needs recording with the registrar of titles.
 - **How the lien is created.** Text: “Upon a transcript of the docket being filed with the court administrator in any other county, the court administrator shall also docket it.” Note: Subd. 2: 'No judgment, except for taxes, shall be docketed until the judgment creditor ... has filed with the court administrator an affidavit'.
@@ -1875,6 +2270,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Every judgment requiring the payment of money rendered in a circuit or district court of the United States within this state shall be, from the docketing thereof in said court, a lien upon the real property of the judgment debtor situated in the county in which it is so docketed, the same as a judgment of the state court.” Note: Minnesota's Uniform Federal Lien Registration Act (272.479-272.488) applies 'only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens' (272.479), with real-property notices filed with the county recorder (272.481(b)). Which county a federal judgment is 'docketed' in is not stated. For the buyer.
 - **Enforcing against religious-corporation property.** Text: “A seat or pew in any house or place of public worship and a lot in any burial ground.” Note: Searched ch. 315 (religious corporations; 315.42 tax exemption only), ch. 550. Court-approval rules for religious corporations selling property were not found but ch. 315 was not read in full.
 - **Administrative judgments: assignable or saleable.** Note: Not researched: no Minnesota statute or Minneapolis ordinance on selling administrative citation debts was located in this pass. Minneapolis Code of Ordinances not checked.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Missouri (MO)
 
@@ -1906,6 +2307,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Federal district court judgments are liens on real estate in the county where the court is held, like circuit court judgments; in other counties, by filing a transcript with the circuit clerk | [RSMo 511.350.1; 511.440.1](https://revisor.mo.gov/main/OneSection.aspx?section=511.350) | high | |
 | Enforcing against religious-corporation property | No statute limiting enforcement against church property found; recorded burial grounds (or ones used 10 years) are not subject to sale on execution | [RSMo 214.190](https://revisor.mo.gov/main/OneSection.aspx?section=214.190) | high | |
 | Administrative judgments: assignable or saleable | **unknown** | [RSMo 511.350.3](https://revisor.mo.gov/main/OneSection.aspx?section=511.350) | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be liens on the real estate of the person against whom they are entered, situate in the county for which or in which the court is held” Note: Read on revisor.mo.gov (official). Lien arises on entry for circuit, appellate and federal district court judgments; associate-division judgments only once filed with the circuit clerk (511.350.2); small claims and municipal division judgments are not liens (511.350.3).
 - **How the lien is created.** Text: “shall, upon the filing of a transcript thereof in the office of the clerk of the circuit court of any other county and indexing of such transcript as provided in subsection 2 of this section, be a lien upon the real estate of the person against whom such judgment or decree is rendered, situate in the county in which such transcript is filed”
@@ -1933,6 +2340,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Judgments and decrees entered by the supreme court, by any United States district or circuit court held within this state” Note: No Missouri UFLRA text was read.
 - **Enforcing against religious-corporation property.** Text: “Lands or property, set apart as burial grounds, either for public or private use, and so recorded in the recorder's office of the county where such lands are situated, or any burial ground that may have been used as such for ten years shall not be subject to sale on execution” Note: Private burial ground limited to one acre or $100 in value. Searched chapter 352 (benevolent and religious corporations) and chapter 214 by keyword: no court-approval or creditor limit found.
 - **Administrative judgments: assignable or saleable.** Note: No statute or Kansas City / St. Louis ordinance on selling administrative judgments was found. Municipal division judgments do not constitute liens (511.350.3); nuisance and weed abatement costs are special tax bills (71.285; 82.1025). City codes were not read.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Mississippi (MS)
 
@@ -1964,6 +2377,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Judgments of federal courts held in Mississippi are liens, even in the county of rendition, only once a certified abstract is filed with that county's circuit clerk and enrolled on the judgment roll, from the date of enrollment | [Miss. Code 11-7-197, 11-7-195; 28 U.S.C. 1962](https://getpocketlaw.com/law/state_mississippi/section-11-7-197-judgment-not-a-lien-in-county-until-enrolled_c5e4d77e4627) | medium | |
 | Enforcing against religious-corporation property | **unknown** | [Miss. Code 79-11-31](https://getpocketlaw.com/law/state_mississippi/section-79-11-31-religious-societies_fa05abab5771) | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “A judgment shall not be a lien on any property of the defendant thereto unless the same be enrolled.” Note: Lien by enrollment on the circuit clerk's judgment roll (a court-clerk index, not land-records recording). Source: getpocketlaw.com mirror of the Mississippi Code (undated; read by curl 2026-12-05). Same text cross-checked on FindLaw (codes.findlaw.com), 'Current as of January 01, 2025'.
 - **How the lien is created.** Text: “A judgment so enrolled shall be a lien upon and bind all the property of the defendant within the county where so enrolled, from the rendition thereof, and shall have priority according to the order of such enrollment” Note: In two-district counties the lien runs only in the district(s) where enrolled (11-7-191). Judgments of other states for income tax on pension/retirement benefits are never a lien on a Mississippi resident's property (11-7-191, 85-3-52). Source: getpocketlaw.com mirror of the Mississippi Code (undated; read by curl 2026-12-05). Same text cross-checked on FindLaw (codes.findlaw.com), 'Current as of January 01, 2025'.
@@ -1991,6 +2410,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “rendered in any court of the United States held within this state, or in the Supreme Court or the court of chancery of this state, shall not be a lien upon or bind the property of the defendant within the county in which such judgments or decrees may be rendered, until an abstract thereof shall be filed” Note: The Mississippi Uniform Federal Lien Registration Act (85-8-3) covers only federal tax liens and federal lien notices filed like them, not judgments. Source: getpocketlaw.com mirror of the Mississippi Code (undated; read by curl 2026-12-05).
 - **Enforcing against religious-corporation property.** Text: “shall not be divested out of the same, or encumbered, except by a deed, deed of trust, or mortgage duly executed under the authority of a resolution adopted by a majority vote of the members present at a meeting duly called for that purpose” Note: This governs voluntary conveyances and encumbrances by an organized religious society (majority vote at a meeting with at least 20% of members present); no court approval is required, and it says nothing about creditor execution. No statute found exempting church property from judgment execution. Source: getpocketlaw.com mirror of the Mississippi Code (undated; read by curl 2026-12-05).
 - **Administrative judgments: assignable or saleable.** Note: Not researched: no Mississippi statute found on assigning administrative-agency judgments or awards.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Montana (MT)
 
@@ -2022,6 +2447,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A clerk-certified transcript of the docket of a U.S. district court (District of Montana) judgment may be filed with the district court clerk of any county; lien from filing for 10 years | [Mont. Code Ann. 25-9-303(1)](https://mca.legmt.gov/bills/mca/title_0250/chapter_0090/part_0030/section_0030/0250-0090-0030-0030.html) | high | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement against religious-corporation property; a burial plot for the debtor and family is exempt from execution | [Mont. Code Ann. 25-13-608(1)(h)](https://mca.legmt.gov/bills/mca/title_0250/chapter_0130/part_0060/section_0080/0250-0130-0060-0080.html) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “From the time the judgment is docketed, it becomes a lien upon all real property of the judgment debtor that is not exempt from execution in the county” Note: MCA 2025 on the official site.
 - **How the lien is created.** Text: “A transcript of the original docket, certified by the clerk, may be filed with the district court clerk of any other county. From the time of the filing, the judgment becomes a lien upon all real property of the judgment debtor that is not exempt from execution in that county” Note: Filing office is the district court clerk, not the county clerk and recorder.
@@ -2049,6 +2480,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A transcript of the original docket of a judgment that is rendered in the circuit or district court of the United States, ninth circuit, district of Montana, and that is certified by the clerk of court may be filed with the district court clerk of any county. From the time of the filing, the judgment becomes a lien” Note: Filed in each county with the state district court clerk (not the recorder). Montana's federal lien registration statute not checked.
 - **Enforcing against religious-corporation property.** Text: “a burial plot for the judgment debtor and the debtor's family” Note: Searched (web) the Religious Corporation Sole Act, ch. 3, title 35 (35-3-205 powers incl. mortgage; property held in trust for the church): no court or AG approval and no execution limit found. Current 35-3-205 text not read.
 - **Administrative judgments: assignable or saleable.** Note: Not researched beyond a general search; no Montana or Billings provision found.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## North Dakota (ND)
 
@@ -2080,6 +2517,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | **unknown** | [N.D.C.C. 28-20-18 (repealed 1969); 35-29-01](https://ndlegis.gov/cencode/t28c20.pdf) | low | |
 | Enforcing against religious-corporation property | No statute limiting enforcement against church property found; a pew or seat in a house of worship and burial-ground lots are absolutely exempt from process, levy or sale | [N.D.C.C. 28-22-02(2), (3)](https://ndlegis.gov/cencode/t28c22.pdf) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “the clerk of the district court in which the judgment was rendered shall docket the judgment in a separate record to be known as the "judgment docket"” Note: Century Code chapter PDF on ndlegis.gov (official), read 2026-12-05.
 - **How the lien is created.** Text: “The judgment may be docketed in any other county upon filing with the clerk of the district court of that county a transcript of the original judgment docket.” Note: An affidavit of identification is required before filing judgments (28-20-15, not read).
@@ -2107,6 +2550,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Note: The former section on docketing U.S. court judgments (28-20-18) was repealed by S.L. 1969, ch. 294. ND's Uniform Federal Lien Registration Act (ch. 35-29) 'applies only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens', with real-property notices filed in the central indexing system for the county (35-29-02(2)). No current statute found on docketing federal money judgments; for the buyer.
 - **Enforcing against religious-corporation property.** Text: “The property mentioned in this section is absolutely exempt from all process, levy, or sale: ... 2. A pew or other sitting in any house of worship. 3. A lot or lots in any burial ground.” Note: Searched ch. 28-22 (exemptions) and ch. 10-33 (nonprofit corporations; only an ordinary judgment-creditor dissolution clause mentions execution). No religious-corporation sale-approval rule found; other religious-corporation chapters not read.
 - **Administrative judgments: assignable or saleable.** Note: Not researched in this pass; no ND statute or Fargo ordinance on selling administrative judgments located.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Nebraska (NE)
 
@@ -2138,6 +2587,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | U.S. district court judgments rendered in Nebraska bind land in the county where entered from rendition without a transcript; other counties by filing a transcript with that county's district court clerk and entry on its judgment index | [Neb. Rev. Stat. 25-1305](https://rulesofcivilprocedure.com/ne/chapter-25/section-1305/) | high | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “The lands and tenements of the debtor within the county where the judgment is entered shall be bound for the satisfaction thereof only from the day on which such judgments are rendered. ... A judgment shall be considered as rendered when such judgment has been entered on the judgment index.” Note: Official site nebraskalegislature.gov resets automated TLS connections; text read on the verbatim mirror rulesofcivilprocedure.com (last amended 2018, 'Last verified July 22, 2026'), and the two quoted sentences were also confirmed on the official page through WebFetch on 2026-12-05.
 - **How the lien is created.** Text: “Such transcript, when so filed and entered on the judgment index, shall be a lien on the property of the debtor in any county in which such transcript is so filed, in the same manner and under the same conditions only as in the county where such judgment was rendered” Note: Mirror rulesofcivilprocedure.com (verbatim, with history lines). 25-2721(2): county court judgment 'shall be a lien on real estate in the county where the transcript is filed' once entered on the district court judgment index.
@@ -2165,6 +2620,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A transcript of any judgment or decree rendered in a circuit or district court of the United States within the State of Nebraska, may be filed in the office of the clerk of the district court in any county in this state. Such transcript, when so filed and entered on the judgment index, shall be a lien on the property of the debtor in any county in which such transcript is so filed” Note: Mirror rulesofcivilprocedure.com (last amended 2018 LB193). The section also says 'The lands and tenements of the debtor within the county where the judgment is entered shall be bound ... without the filing of a transcript'; which county a federal judgment is 'entered' in is not stated. Nebraska federal-lien registration act not checked.
 - **Enforcing against religious-corporation property.** Note: Searched ch. 25 art. 15 (execution and exemptions, mirror) and web search for Nebraska church/religious property execution limits; nothing found. Ch. 21 religious-society sections not read.
 - **Administrative judgments: assignable or saleable.** Note: Not researched in this pass; no Nebraska statute or Omaha ordinance on selling administrative judgments located.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## New Hampshire (NH)
 
@@ -2196,6 +2657,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No New Hampshire statute found for federal court judgments; they reach land as state judgments do (attachment/levy recorded with the register of deeds). RSA 454-B (Uniform Federal Lien Registration Act) covers federal tax liens and other federal liens filed in the county registry of deeds | [RSA 454-B:1, 454-B:2 II; 28 U.S.C. 1962](https://gc.nh.gov/rsa/html/XLI/454-B/454-B-mrg.htm) | medium | |
 | Enforcing against religious-corporation property | No court-approval statute found; a conveyance of church lands needs the church's consent; one pew and one burial lot are exempt from attachment | [RSA 306:7; 511:2 XIV, XV](https://gc.nh.gov/rsa/html/XXIX/306/306-mrg.htm) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “Real estate may be attached on a writ of mesne process by the officer” Note: No statute read makes a judgment a lien on land. Land is reached by attachment on mesne process (copy of the writ and return left with the county register of deeds, 511:3), held for 6 years after judgment (511:55 I), and by levy of execution recorded in the registry (529:12, 529:29). Coded X as in sol_proposed.yaml. All NH quotes in this file are short extracts returned by a fetch tool from the official gc.nh.gov pages (the host refuses direct downloads); wording should be re-checked, hence medium.
 - **How the lien is created.** Text: “at the office or the dwelling house of the register of deeds of the county in which the real estate is situated.” Note: Pre-judgment attachments also need RSA 511-A procedure (not read).
@@ -2223,6 +2690,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “This chapter applies only to federal tax liens and to other federal liens” Note: The rest of 454-B:1 (which 'other federal liens') was not returned; in the uniform act it is liens filed like tax-lien notices. Whether it reaches a private creditor's federal judgment is for the buyer.
 - **Enforcing against religious-corporation property.** Text: “No conveyance of the lands of a church shall be effectual to pass the same without the consent of the church” Note: 511:2 XIV: 'The debtor's interest in one pew in any meetinghouse'; XV: 'The debtor's interest in one lot or right of burial in any cemetery.' Whether 306:7 limits an involuntary execution sale is for the buyer. Searched RSA 306 (Religious Societies) and 511:2; cemetery title XXVI not read.
 - **Administrative judgments: assignable or saleable.** Note: Not found. Manchester ordinances and NH municipal code-enforcement statutes not read.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## New Mexico (NM)
 
@@ -2254,6 +2727,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A transcript of a U.S. District Court (D.N.M.) money judgment may be filed with the county clerk of any county; it is a lien on real estate there from filing and entry in the county's judgment lien record | [NMSA 1978, 14-9-9](https://www.lawserver.com/law/state/new-mexico/nm-statutes/new_mexico_statutes_14-9-9) | high | |
 | Enforcing against religious-corporation property | **unknown** | — | low | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “The judgment shall be a lien on the real estate of the judgment debtor from the date of the filing of the transcript of the judgment in the office of the county clerk of the county in which the real estate is situate.” Note: Official NMSA host (nmonesource.com) and Justia/FindLaw returned 403 to automated reads; text read on lawserver.com ('Current as of: 2024'). Same wording appears in 2007 S.B. 892 on nmlegis.gov.
 - **How the lien is created.** Text: “Any money judgment rendered in the supreme court, court of appeals, district court or metropolitan court shall be docketed by the clerk of the court and a transcript or abstract of judgment may be issued by the clerk upon request of the parties.” Note: 39-1-7: 'Transcripts of judgments shall be recorded in the county clerk's records.' Magistrate-court judgments not checked. lawserver mirror (2024).
@@ -2281,6 +2760,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A transcript of any money judgment obtained in the United States district court for the district of New Mexico, may be filed in the office of the county clerk of any county, wherein the judgment debtor or debtors have property, and when so filed and entered in the judgment lien record of said county shall be a lien against the real estate of such judgment debtor or debtors within said county from the date of such filing and entry in such judgment lien record.” Note: Filed per county. NM's federal lien registration act (48-1-1) covers 'liens upon real property for taxes and other obligations payable to the United States', not judgments by name. lawserver mirror (2024).
 - **Enforcing against religious-corporation property.** Note: No statute found. Searched (web) NMSA ch. 53 (53-8-46 nonprofit asset sales; 53-10-3 unincorporated associations' mortgage/sale, text not read) for church/religious sale or mortgage limits and cemetery execution exemptions; nothing found, and official text could not be read (nmonesource 403).
 - **Administrative judgments: assignable or saleable.** Note: Not found. Search results show Albuquerque's Office of Administrative Hearings civil fines may become liens on the owner's property, foreclosed 'in the manner prescribed by state law'; nothing on assignment or sale. ABQ code not read directly.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Nevada (NV)
 
@@ -2312,6 +2797,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Same as a state judgment: a certified transcript, abstract or copy of a judgment of the U.S. District Court for the District of Nevada is recorded with the county recorder of each county | [Nev. Rev. Stat. 17.150(2); 108.826](https://www.leg.state.nv.us/NRS/NRS-017.html#NRS017Sec150) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property; cemetery land of a ch. 82 nonprofit cemetery corporation, and dedicated lots, are not liable to be sold on execution | [Nev. Rev. Stat. 361.132](https://www.leg.state.nv.us/NRS/NRS-361.html#NRS361Sec132) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “may be recorded in the office of the county recorder in any county, and when so recorded it becomes a lien upon all the real property of the judgment debtor not exempt from execution in that county”
 - **How the lien is created.** Text: “a judgment creditor who records a judgment or decree for the purpose of creating a lien upon the real property of the judgment debtor pursuant to subsection 2 shall record at that time an affidavit of judgment stating” Note: The statute does not say what happens to the lien if the affidavit is missing. For the buyer.
@@ -2339,6 +2830,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A transcript of the original docket or an abstract or copy of any judgment or decree of a district court of the State of Nevada or the District Court or other court of the United States in and for the District of Nevada, the enforcement of which has not been stayed on appeal, certified by the clerk of the court where the judgment or decree was rendered, may be recorded in the office of the county recorder in any county” Note: Nevada's Uniform Federal Lien Registration Act (NRS 108.825-108.837) 'applies only to federal tax liens and other federal liens, notices of which are required or permitted to be filed in the same manner as notices of federal tax liens' (108.826); it does not name district-court judgments generally.
 - **Enforcing against religious-corporation property.** Text: “are not liable to be sold on execution or be applied in payment of debts due from any individual proprietors” Note: Searched NRS ch. 21 (execution exemptions; no church entry found), ch. 115 and web search. NRS ch. 82/84 (nonprofit and corporation sole) not read.
 - **Administrative judgments: assignable or saleable.** Note: Not researched (no Las Vegas or Clark County code text read).
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Oklahoma (OK)
 
@@ -2370,6 +2867,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Federal court money judgments not covered by the UFLRA are liens like state judgments, by filing a Statement of Judgment with each county clerk; liens under the UFLRA are filed under Title 68 | [12 O.S. 706(A); 68 O.S. 3402](https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os12.pdf) | high | |
 | Enforcing against religious-corporation property | No statute limiting creditor enforcement against church property found; cemetery lots held for burial are exempt from forced sale | [31 O.S. 1(A)(4); 18 O.S. 562](https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os31.pdf) | high | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be a lien on the real estate of the judgment debtor within a county only from and after a Statement of Judgment made by the judgment creditor or the judgment creditor's attorney, substantially in the form prescribed by the Administrative Director of the Courts, has been filed in the office of the county clerk in that county” Note: Read in the official Title 12 PDF on oklegislature.gov (PDF dated 2026-11-05). oscn.net (the usual statute site) shows a Cloudflare Turnstile challenge and was not used.
 - **How the lien is created.** Text: “shall affect and attach to all real property, including the homestead, of judgment debtors whose names appear in the Statement of Judgment; however, judgment liens on a homestead are exempt from forced sale pursuant ... to Section 1 of Title 31 of the Oklahoma Statutes” Note: Agrees with sol_proposed.yaml (homestead_blocks_lien: false). Filing the judgment itself does not create a lien (706(F), not quoted).
@@ -2397,6 +2900,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “judgments of courts of record of the United States not subject to the registration procedures of the Uniform Federal Lien Registration Act” Note: 68 O.S. 3402: the UFLRA 'applies only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens'; real property notices go to the county clerk (3403). Which federal judgments fall under the UFLRA is for the buyer.
 - **Enforcing against religious-corporation property.** Text: “Any lot or lots in a cemetery held for the purpose of sepulcher” Note: Searched Title 18 sections 562-564.3 (religious associations hold property 'with power to mortgage, sell or convey'; no court approval or creditor limit) and Title 31.
 - **Administrative judgments: assignable or saleable.** Note: No statute or Oklahoma City / Tulsa ordinance on selling administrative judgments or liens was found. Municipal abatement liens (11 O.S. 22-111, 22-112) exist but were not read for assignment terms.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Oregon (OR)
 
@@ -2428,6 +2937,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | A U.S. court judgment is a 'foreign judgment' under ORS 24.105; filed with a circuit court clerk it is treated as that court's judgment, and a certified copy must be recorded in the County Clerk Lien Record of each other county to become a lien there | [Or. Rev. Stat. 24.105; 24.115(1)-(2)](https://www.oregonlegislature.gov/bills_laws/ors/ors024.html) | medium | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property; burial lots sold by a nonprofit cemetery or crematory corporation are exempt from execution, attachment or other lien while used for burial | [Or. Rev. Stat. 97.675](https://www.oregonlegislature.gov/bills_laws/ors/ors097.html) | medium | |
 | Administrative judgments: assignable or saleable | State agencies must offer liquidated, delinquent accounts for assignment to the Department of Revenue and, if uncollected after 6 months, to a private collection agency; no statute found allowing sale of agency orders to private buyers | [Or. Rev. Stat. 293.231(1), (3)(a)](https://www.oregonlegislature.gov/bills_laws/ors/ors293.html) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “the court administrator shall note in the register of a circuit court that the judgment creates a judgment lien” Note: D in the county of entry (court register). In any other county the lien arises only by recording a certified copy or lien record abstract in the County Clerk Lien Record (18.152), i.e. R there. **Sources disagree:** sol_proposed.yaml codes OR as D/R; the schema allows one code, D is given with the other-county rule in note.
 - **How the lien is created.** Text: “a judgment creditor may create a judgment lien for the judgment in any other county of this state by recording the judgment in the County Clerk Lien Record for that county. The judgment may be recorded by recording a certified copy of the judgment document or a lien record abstract for the judgment.” Note: No lien for small-claims judgments under $3,000 unless created under ORS 46.488, among other exceptions (18.150(1)). No lien on property acquired after a bankruptcy discharge of the debt (18.150(5)).
@@ -2455,6 +2970,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “A certified copy of any foreign judgment authenticated in accordance with the Act of Congress or the statutes of this state shall be recorded in the County Clerk Lien Record of any county other than the county in which the judgment is originally filed, in order to become a lien upon the real property of the judgment debtor in that county as provided in ORS 18.152.” Note: 24.105 defines 'foreign judgment' to include 'Any judgment, decree or order of a court of the United States'. Whether a federal judgment can also be recorded directly under 18.152 without filing under 24.115 is not stated. Oregon's Uniform Federal Tax Lien Registration Act (ORS 87.806-87.855) covers 'federal tax liens or other federal liens' noticed by federal officials, not judgments generally. For the buyer.
 - **Enforcing against religious-corporation property.** Text: “Such lots or space shall be exempt from execution, attachment or other lien or process, if used as intended by the purchaser thereof from such corporation” Note: Searched ORS ch. 18 exemptions and ch. 97 and web search. ORS 97.660 (cemetery land of cemetery corporations, amended 2021 c.296) was seen only in search snippets ('Such lands shall be exempt from execution'); current text not read. ORS ch. 65 religious corporations not read.
 - **Administrative judgments: assignable or saleable.** Text: “the department shall immediately offer for assignment the debt to a private collection agency and notify the state agency of the assignment” Note: Assignment for collection, not sale. Local (Portland) code enforcement liens and orders not researched.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Rhode Island (RI)
 
@@ -2486,6 +3007,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No Rhode Island statute found for federal court judgments specifically; the land-records custodian must file federal tax liens and other federal liens whose filing an act of Congress requires or permits, with the same effect as recorded liens | [R.I. Gen. Laws 34-34-1; 28 U.S.C. 1962](https://webserver.rilegislature.gov/Statutes/TITLE34/34-34/34-34-1.htm) | medium | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property or requiring court approval to sell it; one burial lot or right of burial is exempt from attachment | [R.I. Gen. Laws 9-26-4(5)](https://webserver.rilegislature.gov/Statutes/TITLE9/9-26/9-26-4.htm) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | [R.I. Gen. Laws 44-9-18](https://webserver.rilegislature.gov/Statutes/TITLE44/44-9/44-9-18.htm) | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “The filing of the copy of the execution with the recorder of deeds, if any, or with the town clerk or city clerk, as provided in § 9-26-14, shall constitute and be deemed a good and sufficient levy upon the real estate or any interest therein so described upon the copy of the execution.” Note: The judgment is not a lien by itself; filing a copy of the execution in the city/town land evidence records is the levy, and 9-26-33 calls a recorded levy a 'lien' that lasts until 20 years from judgment. That matches E (recorded execution). Pre-judgment attachment of land is also possible and gives priority from the attachment (9-26-30, -31). Scope is the city or town. **Sources disagree:** sol_proposed.yaml codes RI as X ('Execution levied/recorded in land evidence records'). The statute text supports E. For the buyer.
 - **How the lien is created.** Text: “the officer charged with the service of the execution shall file with the recorder of deeds, if any, or with the town clerk or the city clerk of the town or city in which the real estate shall lie, a copy of the execution, with his or her doings thereon, together with a description of the real estate or interest therein to be so levied upon” Note: From 2026-01-01 no execution may be filed against a defendant's principal residence on a medical-debt judgment (9-25-3, P.L. 2025, ch. 300 and 301).
@@ -2513,6 +3040,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “to receive, file and index any and all notices of liens in favor of the United States for taxes due the United States, and of other liens notices of which under any act of congress or any regulation adopted pursuant thereto are required or permitted to be filed” Note: Under 1962 a federal judgment would reach RI land as a state one does, by recorded execution levy (9-26-14). Whether 34-34-1 covers a private creditor's federal judgment is for the buyer.
 - **Enforcing against religious-corporation property.** Text: “(5) The debtor’s interest in one lot or right of burial, as the case may be, in any cemetery.” Note: Searched the 9-26-4 exemption list and a web search for RI religious-society property statutes (found only the general nonprofit asset-sale rule, 7-6-49, not read). Title 7 religious corporation chapters not read.
 - **Administrative judgments: assignable or saleable.** Note: No statute found on assigning municipal administrative judgments or fines. Tax titles held by a city or town may be assigned by the treasurer for not less than the redemption amount (44-9-18, read but not quoted here). Providence ordinances not checked.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## South Dakota (SD)
 
@@ -2544,6 +3077,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Clerks of courts must docket U.S. district court judgments (or authenticated copies or transcripts) like circuit court judgments; once docketed they are liens to the same extent; county-by-county docketing with the clerk of courts | [SDCL 15-16-28, 15-16-29](https://sdlegislature.gov/api/Statutes/15-16-29.html) | high | |
 | Enforcing against religious-corporation property | No statute limiting enforcement against church property found; a pew or seat in a house of worship and burial-ground lots are absolutely exempt from process, levy or sale | [SDCL 43-45-2(2), (3)](https://sdlegislature.gov/api/Statutes/43-45-2.html) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “When a judgment has been docketed with a clerk of the circuit court, it shall be a lien on all the real property, except the homestead, in the county where the same is so docketed” Note: sdlegislature.gov statute API (official), read 2026-12-05.
 - **How the lien is created.** Text: “A judgment of a circuit court directing in whole or in part the payment of money shall be docketed with the clerk of the court in which it was rendered and in any other county upon filing with the clerk of courts for that county a transcript of the original docket.” Note: 15-16-7: 'no judgment shall become a lien on real property as herein provided unless it be docketed in the county where the land is situated.'
@@ -2571,6 +3110,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “When judgments and decrees of the district court of the United States, or duly authenticated copies thereof, or transcripts therefrom containing the facts needed for a docket entry of a judgment or decree of the circuit courts of this state, are filed and docketed as provided in § 15-16-28, such judgments and decrees are liens to the same extent as judgments and decrees of the circuit courts of this state.” Note: 15-16-28: 'The clerks of courts of this state are authorized and required to file and docket in their offices judgments and decrees of the district court of the United States within this state'. South Dakota UFLRA-type statute for federal liens not checked.
 - **Enforcing against religious-corporation property.** Text: “(2) A pew or other sitting in any house of worship; (3) A lot or lots in any burial ground” Note: Searched ch. 43-45 and ch. 15-16; religious-corporation statutes (title 47) not read.
 - **Administrative judgments: assignable or saleable.** Note: Not researched in this pass; no SD statute or Sioux Falls ordinance on selling administrative judgments located.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Tennessee (TN)
 
@@ -2602,6 +3147,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No Tennessee statute naming federal judgments was found; 25-5-101(b) covers judgments 'in any court of record', registered in the county register's lien book | [Tenn. Code Ann. 25-5-101(b); 66-21-201](https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_66-21-201) | low | |
 | Enforcing against religious-corporation property | No statute limiting enforcement against church property found; a family cemetery up to one acre, burial lots and mausoleum spaces are exempt from execution and attachment | [Tenn. Code Ann. 26-2-305](https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_26-2-305) | medium | |
 | Administrative judgments: assignable or saleable | No statute found on selling municipal administrative judgments; municipal administrative hearing fines may be collected by any legal means available to collect a fine, judgment or debt | [Tenn. Code Ann. 6-54-1016](https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_6-54-1016) | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “shall be liens upon the debtor's land from the time a certified copy of the judgment or decree shall be registered in the lien book in the register's office of the county where the land is located” Note: Text read on the lawserver.com mirror marked 'Current as of: 2024'. The official code is on LexisNexis, which needs JavaScript. Medium, as in the IN block. General sessions judgments must exceed $500.
 - **How the lien is created.** Text: “judgments and decrees obtained from and after July 1, 1967, in any court of record and judgments in excess of five hundred dollars ($500) obtained from and after July 1, 1969, in any court of general sessions of this state shall be liens upon the debtor's land from the time a certified copy of the judgment or decree shall be registered in the lien book” Note: 25-5-102: the debtor's equitable interest is bound only once a clerk-certified memorandum or abstract is registered. 2024 mirror.
@@ -2629,6 +3180,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Notices of liens for taxes or other obligations payable to the United States , and certificates discharging and notices affecting such liens, including certificates of redemption relating to the liens, shall be recorded in the office of the register of deeds” Note: 66-21-201 (federal lien recording) covers notices of liens for obligations payable to the United States; it does not mention judgments. Whether a federal court is a 'court of record' under 25-5-101 is for the buyer. 2024 mirror.
 - **Enforcing against religious-corporation property.** Text: “Any interest or estate in a family cemetery, not in excess of one (1) acre, or in a burial lot in a cemetery, or a space in a mausoleum, or a certificate of ownership thereof, is exempt from levy of execution or attachment except as in case of homestead.” Note: Tennessee religious corporation and church property statutes were not searched (Lexis needs JavaScript; mirror search not done). 2024 mirror.
 - **Administrative judgments: assignable or saleable.** Text: “A municipality may collect a fine levied pursuant to this section by any legal means available to a municipality to collect any other fine, judgment or debt.” Note: Municipal Administrative Hearing Officer Act (6-54-1001 ff.; 1004, 1009, 1013 and 1016 read). Whether 'any legal means' includes sale is for the buyer. Memphis and Nashville codes not read. 2024 mirror.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Utah (UT)
 
@@ -2660,6 +3217,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Transcript of a U.S. district court (Utah) judgment may be filed with a state district court clerk; it becomes a lien under 78B-5-202 when the judgment or abstract is recorded with the county recorder (state agencies exempt) | [Utah Code 38-5-1(1), (2)](https://le.utah.gov/xcode/Title38/Chapter5/38-5-S1.html) | high | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement against religious-corporation property; a burial plot for the individual and family is exempt from execution | [Utah Code 78B-5-505(1)(a)](https://le.utah.gov/xcode/Title78B/Chapter5/78B-5-S505.html) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “After July 1, 2002, a judgment entered by a district court, a justice court, the Business and Chancery Court, or the Constitutional Court, becomes a lien upon real property if: (i) the judgment or an abstract of the judgment containing the information identifying the judgment debtor as described in Subsection 78B-5-201(4)(b) is recorded in the office of the county recorder” Note: Version amended by ch. 38, 2026 General Session (le.utah.gov current version). Before 1997-07-01 entry of a district court judgment created a county lien (202(2)); state-agency judgments are exempt from recording and reach property statewide (202(7)(d), (e)).
 - **How the lien is created.** Text: “the judgment or an abstract of the judgment and a separate information statement of the judgment creditor as described in Subsection 78B-5-201(5) is recorded in the office of the county recorder” Note: Small claims judgments are not liens unless abstracted to district court and recorded (202(4)). 78B-5-201 itself not read.
@@ -2687,6 +3250,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “if a person records a judgment or an abstract of judgment or decree under Subsection (1) in the office of the county recorder, that judgment or decree becomes a lien in accordance with Section 78B-5-202 .” Note: Recorded in each county. Utah's federal lien notice statute (38-6-1) covers 'taxes payable to the United States' and 'other federal liens created under acts of Congress'; it does not mention judgments.
 - **Enforcing against religious-corporation property.** Text: “a burial plot for the individual and the individual's family” Note: Corporation-sole (title 16, ch. 7) and religious nonprofit provisions not read in full; no approval requirement surfaced in searches.
 - **Administrative judgments: assignable or saleable.** Note: Not found. Search of Salt Lake City code results showed abatement costs entered by the county treasurer as a property-tax lien 'with the force and effect of a valid judgment of the district court', but nothing on assignment or sale; SLC code not read directly.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Virginia (VA)
 
@@ -2718,6 +3287,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Federal-court money judgments are liens on the same terms as state judgments: from recording on the judgment lien docket of the circuit clerk of each county or city where land lies, by authenticated abstract | [Va. Code 8.01-458; 8.01-446](https://law.lis.virginia.gov/vacode/8.01-458/) | high | |
 | Enforcing against religious-corporation property | Trustees holding land for a church or religious body must petition the circuit court for leave to sell, encumber or give it away; incorporated churches may take title without court permission; a lot in a burial ground is exempt from creditor process | [Va. Code 57-15(A), (B); 34-26(3)](https://law.lis.virginia.gov/vacode/57-15/) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “from the time such judgment is recorded on the judgment lien docket of the clerk's office of the county or city where such land is situated” Note: The circuit court clerk keeps the judgment lien docket (8.01-446); county or independent city where the land lies.
 - **How the lien is created.** Text: “shall likewise docket without delay any judgment for a specific amount of money rendered in this Commonwealth by any other court of this Commonwealth or federal court, when he shall be required so to do by any person interested, on such person delivering to him an authenticated legible abstract of it” Note: 8.01-446: the docketed judgment must state the debtor's address if known and the time from which it bears interest.
@@ -2745,6 +3320,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Every judgment for money rendered in this Commonwealth by any state or federal court or by confession of judgment, as provided by law, shall be a lien on all the real estate” Note: 'rendered in this Commonwealth' covers the E.D. and W.D. Va.; out-of-state federal judgments would first be registered under 28 U.S.C. 1963 (not researched). UFLRA in Virginia not checked.
 - **Enforcing against religious-corporation property.** Text: “may file their petition in the circuit court of the county or the city wherein the land, or the greater part thereof held by them as trustees, lies, or before the judge of such court in vacation, asking leave to sell, encumber, extend encumbrances, improve, make a gift of, or exchange the land” Note: 57-15 governs voluntary sales and encumbrances by trustees; it says nothing about a creditor's execution sale. Whether a judgment creditor of a trustee-held church needs the 57-15 order is for the buyer. 34-26(3) exempts '(i) A lot in a burial ground' for a householder debtor.
 - **Administrative judgments: assignable or saleable.** Note: Not found in this pass. Searched Va. Code title 8.01 judgment chapters and 16.1 for administrative-order docketing; Virginia Beach city code not searched.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Vermont (VT)
 
@@ -2776,6 +3357,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | No Vermont statute names federal court judgments; 12 V.S.A. 2901 covers 'a final judgment issued in a civil action' without limiting it to state courts, recorded in town land records. Notices of liens for obligations payable to the United States are filed with the town clerk | [12 V.S.A. 2901; 9 V.S.A. 2051; 28 U.S.C. 1962](https://legislature.vermont.gov/statutes/fullchapter/09/051) | medium | |
 | Enforcing against religious-corporation property | No statute found | — | low | |
 | Administrative judgments: assignable or saleable | No statute found allowing sale or assignment of Judicial Bureau judgments (municipal civil ordinance violations are heard there); unpaid amounts may be referred to a designated collection agency | [4 V.S.A. 1109(d)](https://legislature.vermont.gov/statutes/fullchapter/04/029) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “A final judgment issued in a civil action or a restitution order entered under 13 V.S.A. § 7043 shall constitute a lien on any real property of a judgment debtor if recorded as provided in this chapter.” Note: Recorded in the town clerk's land records of each town where the debtor has land (2904); scope is the town. Vermont Statutes Online (official site, 'an unofficial copy of the Vermont Statutes Annotated', includes the 2026 session) read 2026-12-05.
 - **How the lien is created.** Text: “Recording shall consist of filing a copy of the judgment with date when it became final, certified by the clerk of the court issuing the judgment.” Note: 2902: 'Any judgment lien filed on real property which has been attached in the suit in which the judgment is rendered shall relate back to the date of attachment if the judgment is recorded within 60 days after it becomes final.'
@@ -2803,6 +3390,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Notices of liens upon real or personal property for taxes or other obligations payable to the United States of America, certificates and notices affecting the liens, and certificates discharging the liens shall be filed in the office of the town clerk of the town in this State within which the property subject to the lien is situated.” Note: 9 V.S.A. 2051 is about obligations payable to the U.S., not private judgments. Whether 2901 reaches a federal judgment directly is for the buyer.
 - **Enforcing against religious-corporation property.** Note: Searched 12 V.S.A. ch. 111 (executions; 2740 exemptions) for pew, burial, church, worship: nothing. Web search of 18 V.S.A. ch. 121 (cemeteries) found 5316 (a cemetery agency may not mortgage or encumber lots) but no attachment exemption. Vermont religious-society statutes not read.
 - **Administrative judgments: assignable or saleable.** Text: “If an amount due remains unpaid after the issuance of a notice of judgment, the Court Administrator may authorize the clerk of the Judicial Bureau to refer the matter to a designated collection agency.” Note: Judicial Bureau jurisdiction (4 V.S.A. 1102) over municipal ordinance violations was not quoted. Burlington ordinances not checked.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Washington (WA)
 
@@ -2834,6 +3427,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | Same statute as state judgments: a U.S. district court judgment rendered in Washington is a lien in the county where rendered or filed from entry or filing; in other counties from filing a certified abstract with the county clerk | [Rev. Code Wash. 4.56.190; 4.56.200(1), (3)](https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%20%204%20%20TITLE/RCW%20%20%204%20.%2056%20%20CHAPTER/RCW%20%20%204%20.%2056%20.200.htm) | high | |
 | Enforcing against religious-corporation property | No statute found limiting enforcement against church property; a designated family or personal burying place cannot be taken by execution, and nonprofit cemetery-association land (up to 80 acres) is held exempt from execution | [Rev. Code Wash. 68.24.220; 68.20.110](https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2068%20%20TITLE/RCW%20%2068%20.%2024%20%20CHAPTER/RCW%20%2068%20.%2024%20.220.htm) | medium | |
 | Administrative judgments: assignable or saleable | State agencies, counties and cities may assign public debts, including fines, to licensed collection agencies after notice and 30 days; the agency has only the remedies of an assignee of a private creditor; no statute found allowing sale to private buyers | [Rev. Code Wash. 19.16.500(1)-(4)](https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2019%20%20TITLE/RCW%20%2019%20.%2016%20%20CHAPTER/RCW%20%2019%20.%2016%20.500.htm) | medium | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “Judgments of the superior court for the county in which the real estate of the judgment debtor is situated, from the time of the filing by the county clerk upon the execution docket in accordance with RCW 4.64.030” Note: Other counties: from filing a certified abstract with that county's clerk (4.56.200(3)). Exception: against a homestead the lien reaches only value above the exemption and only from recording with the county recording officer (6.13.090), i.e. R for homesteads. Text read on lawfilesext.leg.wa.gov (official RCW files); app.leg.wa.gov's robots.txt disallows all automated access, so it was not used. **Sources disagree:** sol_proposed.yaml codes WA as D/R; the schema allows one code. D is given (court clerk docket and abstracts filed with the county clerk); the homestead recording rule of 6.13.090 is in note.
 - **How the lien is created.** Text: “A judgment against the owner of a homestead shall become a lien on the value of the homestead property in excess of the homestead exemption from the time the judgment creditor records the judgment with the recording officer of the county where the property is located.” Note: 4.56.190: the lien is on the debtor's interest only where property is held jointly or in common, and excludes a vendor's interest under a real estate contract (judgments after 1983-08-23).
@@ -2861,6 +3460,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Judgments of the district court of the United States rendered or filed in the county in which the real estate of the judgment debtor is situated, from the time of the entry or filing thereof” Note: Washington's federal lien act (ch. 60.68 RCW) requires notices of 'federal tax liens or other federal liens' on real property to be recorded with the county recorder (60.68.015); it does not name district-court judgments.
 - **Enforcing against religious-corporation property.** Text: “the same shall not be liable to be taken or disposed of by any warrant, execution, tax, or debt whatever; nor shall the same be liable to be sold to satisfy the demands of creditors whenever the estate of the owner shall be insolvent” Note: Searched RCW title 68 (cemeteries) and web search; RCW 24.12 (corporations sole) and title 6 exemptions for religious property not read in full.
 - **Administrative judgments: assignable or saleable.** Text: “Collection agencies assigned debts under this section shall have only those remedies and powers which would be available to them as assignees of private creditors.” Note: Assignment for collection under contract, not sale. Seattle: secondary sources (Hearing Examiner citation orders) say unpaid penalties are 'referred to a collection agency'; Seattle Municipal Code not read.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Wisconsin (WI)
 
@@ -2892,6 +3497,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | U.S. district court money judgments rendered in Wisconsin are liens in the county where entered, like state judgments; other counties by filing a transcript with the clerk of circuit court | [Wis. Stat. 806.17](https://www.lawserver.com/law/state/wisconsin/wi-laws/wisconsin_laws_806-17) | medium | |
 | Enforcing against religious-corporation property | No statute limiting enforcement against church property found; the debtor's cemetery lots and burial articles are exempt from execution | [Wis. Stat. 815.18(3)(a)](https://www.lawserver.com/law/state/wisconsin/wi-laws/wisconsin_laws_815-18) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | [Wis. Stat. 806.12](https://www.lawserver.com/law/state/wisconsin/wi-laws/wisconsin_laws_806-12) | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “Every judgment properly entered in the judgment and lien docket showing the judgment debtor's place of residence shall, for 10 years from the date of entry, be a lien on all real property of every person against whom the judgment is entered which is in the county where the judgment is rendered, except homestead property that is exempt from execution under s. 815.20” Note: Text read on the lawserver.com mirror marked 'Current as of: 2024'; docs.legis.wisconsin.gov reset the connection (curl) and returned 503 (WebFetch) on 2026-12-05. Medium, as in the IN block.
 - **How the lien is created.** Text: “upon filing with the clerk of circuit court of that county a transcript” Note: 806.15(4): no lien on property held by the debtor's spouse unless it is determined available under 766.55 or acquired later. 2024 mirror.
@@ -2919,6 +3530,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Every judgment and decree requiring the payment of money rendered in a district court of the United States within this state shall be a lien upon the real property of the judgment debtor situated in the county in which it is entered, the same as a judgment of the state court.” Note: Wisconsin's UFLRA (779.97) applies only to federal tax liens and other federal liens filed like them; it does not mention judgments. 2024 mirror.
 - **Enforcing against religious-corporation property.** Text: “Provisions for burial. Cemetery lots, aboveground burial facilities, burial monuments, tombstones, coffins, cremation urns, urn vaults, outer burial containers, or other articles for the burial of the dead owned by the debtor and intended for the burial of the debtor or the debtor's family.” Note: Searched ch. 187 (religious societies): only its index and 187.01 were read; no court-approval or creditor provision found there. 157.11 (cemetery) downloaded but not reviewed for an execution exemption. 2024 mirror.
 - **Administrative judgments: assignable or saleable.** Note: No statute or Milwaukee ordinance on selling administrative or municipal judgments was found. Municipal court judgments over $10 may be docketed in circuit court by transcript and are then 'considered the judgment of the circuit court' (806.12(2)), so 806.18 assignment may then apply (for the buyer). Milwaukee code not read.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
 
 ## Wyoming (WY)
 
@@ -2950,6 +3567,12 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 | Federal judgment as a lien on land | U.S. district court judgments are a lien in the county where entered from filing with the county clerk; in other counties, from filing a transcript with the state district court clerk and the county clerk | [Wyo. Stat. 1-17-305](https://wyoleg.gov/statutes/compress/title01.pdf) | high | |
 | Enforcing against religious-corporation property | No statute found limiting creditor enforcement; a cemetery or burial lot is exempt from execution; abandoned or non-denominational religious-use real estate may be sold only by district court order on petition | [Wyo. Stat. 1-20-106(a)(ii); 1-32-310](https://wyoleg.gov/statutes/compress/title01.pdf) | medium | |
 | Administrative judgments: assignable or saleable | **unknown** | — | low | |
+| Garnishee fails to answer (default) | **unknown** | — | low | |
+| Days to contest the garnishee's answer | **unknown** | — | low | |
+| Wage garnishment exemption | **unknown** | — | low | |
+| Bank account exemption | **unknown** | — | low | |
+| Charging order is the exclusive remedy (LLC interest) | **unknown** | — | low | |
+| LLC interest can be foreclosed or sold (single-member) | **unknown** | — | low | |
 
 - **Lien method (D/R/C/E/X).** Text: “The lands and tenements within the county in which judgment is entered are bound for the satisfaction thereof from the day the judgment is filed with the county clerk. Whenever a judgment is required to be filed with the county clerk, it shall be recorded in the real estate records.” Note: Official Wyoming Statutes title PDF (wyoleg.gov, file dated 2026-10-14), read 2026-12-05. The county clerk is Wyoming's land-records office.
 - **How the lien is created.** Text: “The judgment is a lien upon all real estate of the judgment debtor in any county in which the transcript is filed with the clerk of district court and the county clerk from the date of filing with the county clerk.” Note: Circuit-court judgments: transcript filed with the district court clerk and county clerk of the county where rendered (1-17-306).
@@ -2977,3 +3600,9 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it;
 - **Federal judgment as a lien on land.** Text: “Judgments and decrees entered in any United States district court or circuit court held within this state are a lien against the lands and tenements of the person against whom the judgment or decree is rendered, situated within the county where the judgment or decree is entered, from the day the judgment is filed with the county clerk.” Note: 1-17-305(d): lien 'from the date of filing with the county clerk' in each county where the transcript is filed. Wyoming federal tax lien filing statute not checked.
 - **Enforcing against religious-corporation property.** Text: “A lot in any cemetery or burial ground” Note: 1-32-310 lets a citizen petition for court-ordered sale of real estate given for public religious use or abandoned by a denomination (not a creditor remedy). Church corporations (17-8-101 et seq.) may 'secure the payment thereof by mortgage or other lien' with no approval step. Searched titles 1, 17, 34 for church/religious/cemetery.
 - **Administrative judgments: assignable or saleable.** Note: Not researched beyond a general search; no Wyoming or Cheyenne provision found.
+- **Garnishee fails to answer (default).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Days to contest the garnishee's answer.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Wage garnishment exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Bank account exemption.** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **Charging order is the exclusive remedy (LLC interest).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
+- **LLC interest can be foreclosed or sold (single-member).** Note: Not researched in the 2026-12-25 pass (the 15 buy states came first); left null, not guessed.
