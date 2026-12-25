@@ -1,0 +1,38 @@
+source_id: ca.solano.parcels
+state: CA
+# Solano County (CA) 'Parcels' (ArcGIS Online org 'Solano County GIS', item owner sage_solano,
+# service solano_parcels; 154,095 rows on 2026-12-18): the County parcel fabric (edition adopted
+# 2026-11-27) joined to the Assessor roll as of 2026-11-25, tax year 2026: APN, site address and
+# city, use code, land and improvement values, homeowners' exemption, year built. NO owner names
+# or mailing addresses ('Owner names and mailing addresses are not included', item description).
+# 153,475 rows carry roll attributes; 505 parcel numbers not on the roll extract and 45 on more
+# than one roll account have empty roll fields (item description). p_address (number and street)
+# is blank on 14,189 rows (no site address); sitecity reads 'UNINCORPORATED' on 2,324 rows and
+# is kept as published. The County's older layer 'Parcel Boundaries — legacy (REGIS/Aumentum)'
+# carries the same fields and is not used.
+layer_url: https://services8.arcgis.com/yZMpWjUY470LlO5I/arcgis/rest/services/solano_parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "095"}
+fields:
+  parcel_id: parcelid    # '0166070050' (10-digit APN, = asmtnum)
+  situs_line1: p_address
+  situs_city: sitecity
+  situs_state: {const: CA}
+  land_value: valland
+  bldg_value: valimp
+  tax_year: rollyear
+  homestead: {lookup: [hotype], codes: {YS: "Y", NO: "N"}}
+  land_use_code: usecode
+  land_use_desc: use_desc
+  land_sqft: lotsize
+  lat: ycentroid
+  lon: xcentroid
+value_basis: "valland / valimp = the Assessor's enrolled land and improvement values on the 2026 roll (rollyear 2026 on every row with roll data; item: 'assessed values ... tax year 2026'). These are Proposition 13 assessed values (base-year value plus at most 2% a year, or a lower Prop 8 value), not market value; the layer has no total, and none is computed. Trees and vines, fixed machinery, personal property and penalty values are not mapped. valid_from follows the project default (Jan 1 of the roll year, California's lien date). hotype 'Home Owner Exemption Type' YS / NO = homeowners' exemption (owner-occupied principal residence) yes / no, mapped as homestead (53,664 YS on 2026-12-18). yrbuilt is 0 on unbuilt parcels and is not mapped; building areas, rooms, Williamson Act and district columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4edbdc0200684ec7b851bebb26ae40cb
+  summary: "Solano County GIS's ArcGIS Online organization ('Solano County GIS', urlKey solano-county), public hosted feature service, no login, token or fee. Item licence (read 2026-12-18): 'All parcels are based on the Solano County Tax Maps. If there are discrepancies, the Tax Map is considered the authority; however, the Tax Map is not a legal document. Not suitable for engineering, property transfer or other uses that require survey accuracy.' The County's GIS disclaimer on its legacy parcel item (same org) is as-is / no warranty / errors and omissions, with no resale, redistribution, commercial-use or automated-access clause. No owner names are in this layer. services8.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

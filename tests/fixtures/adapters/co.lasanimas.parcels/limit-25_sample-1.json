@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "2020 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "WESTON",
+   "DESIGNATION": "TESTOWNER F5B4BD",
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 301FC3",
+   "OBJECTID": 1,
+   "PARCELNB": 14018800,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER A076DA",
+   "STREETNO": "TESTOWNER AF30AA",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "81091",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "1776 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "PEYTON",
+   "DESIGNATION": "TESTOWNER F5B4BD",
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 233599",
+   "OBJECTID": 2,
+   "PARCELNB": 12882300,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER A076DA",
+   "STREETNO": "TESTOWNER 9C2CC8",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "80831",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "4003 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "DENVER",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 355078",
+   "OBJECTID": 3,
+   "PARCELNB": 13748800,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER 7D116A",
+   "STREETNO": "TESTOWNER 59FFA7",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "80205-0000",
+   "ZIPCODES": "81091"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "7627 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "RIO RANCHO",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 6EA5DD",
+   "OBJECTID": 4,
+   "PARCELNB": 13609800,
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODEM": "87124-0000",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "8423 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "WESTON",
+   "DESIGNATION": "TESTOWNER F5B4BD",
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER FB78DC",
+   "OBJECTID": 5,
+   "PARCELNB": 10754400,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER AF8C74",
+   "STREETNO": "TESTOWNER D48E26",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "81091-0000",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "6813 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "FT LUPTON",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 53CED2",
+   "OBJECTID": 6,
+   "PARCELNB": 12496900,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER 3D8696",
+   "STREETNO": "TESTOWNER F28A85",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "80621-0000",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "7350 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "STATE COLLEGE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 8C3EA1",
+   "OBJECTID": 7,
+   "PARCELNB": 13480800,
+   "STATE": "PA",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER E4C74D",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "16801",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "4451 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "PALM HARBOR",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 3CB22D",
+   "OBJECTID": 8,
+   "PARCELNB": 10841000,
+   "STATE": "FL",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER EE8C1B",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "34685",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "3443 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "HICKORY CREEK",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 8E2FC4",
+   "OBJECTID": 9,
+   "PARCELNB": 14005300,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER 0C3E19",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "75065",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "3408 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "BULLARD",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 281453",
+   "OBJECTID": 10,
+   "PARCELNB": 11073300,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER 66F04E",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "75757",
+   "ZIPCODES": null
+  },
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "3408 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "BULLARD",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 281453",
+   "OBJECTID": 11,
+   "PARCELNB": 12630300,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER 48BE1E",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "75757",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "1682 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "MONTGOMERY",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 3249DA",
+   "OBJECTID": 12,
+   "PARCELNB": 14554800,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER 674F09",
+   "STREETNO": "TESTOWNER 8A9D0A",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "77356",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "7417 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "RICHARDSON ",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER E0BBBD",
+   "OBJECTID": 13,
+   "PARCELNB": 10550000,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER BA8FAD",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "75082-0000",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "2588 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "TRINIDAD",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER F9CE49",
+   "OBJECTID": 14,
+   "PARCELNB": 12631700,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER 052020",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "81082",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "8363 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "SANTA FE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 83232F",
+   "OBJECTID": 15,
+   "PARCELNB": 14200700,
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER A8365B",
+   "STREETNO": "TESTOWNER AE6C26",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "87507",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "5685 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "MADISONVILLE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 33C0F5",
+   "OBJECTID": 16,
+   "PARCELNB": 12278800,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER 5A5614",
+   "STREETNO": "TESTOWNER 676A32",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "77864",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "1107 TEST ST",
+   "ADDRESS2": "7580 TEST ST",
+   "CITY": "VENICE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 89E68F",
+   "OBJECTID": 17,
+   "PARCELNB": 10216500,
+   "STATE": "FL",
+   "STREETNAME": "TESTOWNER 99739A",
+   "STREETNO": "TESTOWNER 041667",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "34293",
+   "ZIPCODES": "81082-0000"
+  },
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "5914 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "TRINIDAD",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 1173F6",
+   "OBJECTID": 18,
+   "PARCELNB": 10662000,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER 5A5614",
+   "STREETNO": "TESTOWNER 21EB39",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "81082-0000",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "7567 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "AURORA",
+   "DESIGNATION": "TESTOWNER B7C95B",
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 8753B4",
+   "OBJECTID": 19,
+   "PARCELNB": 12278801,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER 90D8DF",
+   "STREETNO": "TESTOWNER 3C22B2",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "80018",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "1377 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "FRITCH",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 164733",
+   "OBJECTID": 20,
+   "PARCELNB": 13722900,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER BBD345",
+   "STREETNO": "TESTOWNER 827FD5",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "79036",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "RESIDENTIAL",
+   "ADDRESS1": "3458 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "WESTON",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 60CE60",
+   "OBJECTID": 21,
+   "PARCELNB": 14527800,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER 5A5614",
+   "STREETNO": "TESTOWNER E98000",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "81091",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "3283 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "FT MORGAN",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 75A55C",
+   "OBJECTID": 22,
+   "PARCELNB": 13011700,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER 8243CA",
+   "STREETNO": "TESTOWNER D03046",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "80701-0000",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "7349 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CENTENNIAL",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 0B375E",
+   "OBJECTID": 23,
+   "PARCELNB": 13722800,
+   "STATE": "CO",
+   "STREETNAME": "TESTOWNER 5A5614",
+   "STREETNO": "TESTOWNER 49EBAA",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "80121",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "8123 TEST ST",
+   "ADDRESS2": "1790 TEST ST",
+   "CITY": "CEDAR PARK",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER 2C09FC",
+   "OBJECTID": 24,
+   "PARCELNB": 13537800,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER F08BC7",
+   "STREETNO": "TESTOWNER E90369",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "78613",
+   "ZIPCODES": "81091-0000"
+  },
+  {
+   "ACCTTYPE": "VACANT_LAND",
+   "ADDRESS1": "2347 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "PAMPA",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "NAME": "TESTOWNER A26F77",
+   "OBJECTID": 25,
+   "PARCELNB": 13947501,
+   "STATE": "TX",
+   "STREETNAME": "TESTOWNER 76955D",
+   "STREETNO": "TESTOWNER 4D8F78",
+   "UNITNUMBER": null,
+   "ZIPCODEM": "79065",
+   "ZIPCODES": "81091-0000"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/NWWOCaXnjdetEWUz/arcgis/rest/services/LasAnimasParcels/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -105.0085503,
+    37.1975214
+   ]
+  },
+  {
+   "centroid": [
+    -105.010605,
+    37.1961573
+   ]
+  },
+  {
+   "centroid": [
+    -104.9528413,
+    37.1847215
+   ]
+  },
+  {
+   "centroid": [
+    -104.9535481,
+    37.1881219
+   ]
+  },
+  {
+   "centroid": [
+    -104.9549673,
+    37.1921748
+   ]
+  },
+  {
+   "centroid": [
+    -104.9622815,
+    37.1741644
+   ]
+  },
+  {
+   "centroid": [
+    -104.9966649,
+    37.1571701
+   ]
+  },
+  {
+   "centroid": [
+    -105.0030406,
+    37.1581584
+   ]
+  },
+  {
+   "centroid": [
+    -105.0008614,
+    37.1677197
+   ]
+  },
+  {
+   "centroid": [
+    -104.9995683,
+    37.169655
+   ]
+  },
+  {
+   "centroid": [
+    -104.9998415,
+    37.1717086
+   ]
+  },
+  {
+   "centroid": [
+    -104.9927936,
+    37.1722286
+   ]
+  },
+  {
+   "centroid": [
+    -105.0071095,
+    37.1813073
+   ]
+  },
+  {
+   "centroid": [
+    -105.0033837,
+    37.1746613
+   ]
+  },
+  {
+   "centroid": [
+    -104.9982746,
+    37.1741953
+   ]
+  },
+  {
+   "centroid": [
+    -104.9995307,
+    37.1800986
+   ]
+  },
+  {
+   "centroid": [
+    -104.9915285,
+    37.1765493
+   ]
+  },
+  {
+   "centroid": [
+    -105.0028622,
+    37.1777101
+   ]
+  },
+  {
+   "centroid": [
+    -104.9964528,
+    37.1782036
+   ]
+  },
+  {
+   "centroid": [
+    -105.005115,
+    37.1849902
+   ]
+  },
+  {
+   "centroid": [
+    -105.0032965,
+    37.1811563
+   ]
+  },
+  {
+   "centroid": [
+    -104.9944939,
+    37.1808474
+   ]
+  },
+  {
+   "centroid": [
+    -105.0001081,
+    37.1832893
+   ]
+  },
+  {
+   "centroid": [
+    -104.9987418,
+    37.1901579
+   ]
+  },
+  {
+   "centroid": [
+    -104.9974507,
+    37.184899
+   ]
+  }
+ ],
+ "where": "1=1"
+}

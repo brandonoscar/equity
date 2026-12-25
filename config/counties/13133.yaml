@@ -1,0 +1,28 @@
+source_id: ga.greene.parcels
+state: GA
+# Greene County (GA) parcels joined to the Tax Assessors' WinGAP roll, on the county's ArcGIS
+# Online organization ('County of Greene', greenega), item 'Parcel_Regions_w_WinGAP view'
+# (owner GreeneBOC, 'Greene County Georgia Parcels'; 17,735 rows on 2026-12-18, data edited
+# 2025-09-04; lastname empty on 18): owner name and owner mailing address.
+layer_url: https://services7.arcgis.com/QbbsWI5nIfBp4cMB/arcgis/rest/services/Parcel_Regions_w_WinGAP_view/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "133"}
+fields:
+  parcel_id: Parcel_No   # '034C000970'
+  owner1: lastname       # the full owner string despite the name
+  mail_line1: address1   # the street line on most rows (a care-of line on some, street then in address2)
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip_code     # mailing ZIP (zip is the property ZIP, filled on 329 of 4,000 rows)
+  land_use_code: digclass  # digest class: R, V, A, E...
+value_basis: "curr_val (WinGAP current value) is present but the layer has no roll-year field and its data were last edited 2025-09-04 (histyr1 is 2023 on every sampled row), so it is not a current value: no values or tax_year are mapped and no assessment facts are emitted. homeexempt (exemption codes, no code table published) is not mapped. The site address (house_no, street_nam) is not mapped: house_no is 0 on 846 of the first 4,000 rows, which would put a false house number on the line. address1 holds a 10-digit phone number on 61 sampled rows (one owner's parcels); kept as published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5af3fc8c43d0419ea4bf63e1e6a63fa0
+  summary: "Greene County (GA) ArcGIS Online organization ('County of Greene'), item 'Parcel_Regions_w_WinGAP view' (owner GreeneBOC, snippet 'Greene County Georgia Parcels'), public hosted feature layer view, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,34 @@
+source_id: ia.buchanan.parcels
+state: IA
+# Buchanan County (IA) parcel polygons joined to the Auditor's owner records, published by the
+# county ArcGIS Online org (item 'Buchanan_Parcels', 21,611 rows on 2026-12-18, data last edited
+# 2026-11-12). One row per parcel and owner record; OwnerType is 'Deed' on most rows, with
+# extra 'Contract', 'Life Estate' and 'Mail To' rows. Only Deed rows are read (filter), so
+# owner1 is the deed holder: owner name, owner mailing address, property address.
+layer_url: https://services2.arcgis.com/tYzMC5F5v21mpREX/arcgis/rest/services/Buchanan_Parcels/FeatureServer/0
+order_by: OBJECTID
+filter: "OwnerType = 'Deed'"
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "019"}
+fields:
+  parcel_id: PIN         # 10-digit parcel number
+  owner1: OwnerName
+  owner_type: OwnerType  # always 'Deed' under the filter
+  mail_line1: OwnerAddr1
+  mail_line2: OwnerAddr2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: SitusAddress   # blank on most rural parcels
+  situs_city: Situs_City
+  situs_state: {const: IA}
+  land_use_code: PropertyClass
+value_basis: "No value or roll-year fields in this layer: owner, mailing address, property address and property class only. Contract-buyer, life-estate and mail-to rows (OwnerType other than 'Deed') are left out by the filter. Long/Lat (swapped in the source: 'Long' holds the latitude) are not used; the parcel point is the server centroid. Acreage, ParcelType and SecTwpRange are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2d4afceeed754a95ab13c5d14ea710a3
+  summary: "Buchanan County (Iowa) ArcGIS Online item 'Buchanan_Parcels' (owner esinnott1, the county assessor office's parcel-fabric editor; service description 'Parcel Boundaries Buchanan County, IA'), public, no login, token or fee. No licenseInfo, accessInformation or copyright text on the item, service or layer, and none on the org's other 123 public items (read 2026-12-18). services*.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules, allowed; PoliteClient allows it, docs/ops/robots_policy.md)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

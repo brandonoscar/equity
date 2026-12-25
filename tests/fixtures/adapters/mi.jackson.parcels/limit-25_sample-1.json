@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 1,
+   "OWNERNME1": "TESTOWNER 5F8B49",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-101-001-00",
+   "PSTLADDRES": "TESTOWNER 81C585",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 94150,
+   "SITEADDRES": "TESTOWNER 4C56B6",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "402",
+   "CLASSDSCRP": "RESIDENTIAL VACANT",
+   "OBJECTID": 2,
+   "OWNERNME1": "TESTOWNER 5F8B49",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-101-002-01",
+   "PSTLADDRES": "TESTOWNER 81C585",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 45950,
+   "SITEADDRES": "TESTOWNER 158D26",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "101",
+   "CLASSDSCRP": "AGRICULTURAL",
+   "OBJECTID": 3,
+   "OWNERNME1": "TESTOWNER E86BBF",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-101-002-02",
+   "PSTLADDRES": "TESTOWNER 5FC478",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 86,
+   "Parcels_mborass": 431550,
+   "SITEADDRES": "TESTOWNER 67CB67",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 4,
+   "OWNERNME1": "TESTOWNER 59DB8C",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-02",
+   "PSTLADDRES": "TESTOWNER ADEF9E",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 125400,
+   "SITEADDRES": "TESTOWNER BA0DBB",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 5,
+   "OWNERNME1": "TESTOWNER 403889",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-03",
+   "PSTLADDRES": "TESTOWNER 10958D",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 109900,
+   "SITEADDRES": "TESTOWNER D41836",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 6,
+   "OWNERNME1": "TESTOWNER 8CD239",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-04",
+   "PSTLADDRES": "TESTOWNER 206BAA",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49202",
+   "ParcelReadonly_AdjPRE_0_3": 0,
+   "Parcels_mborass": 31250,
+   "SITEADDRES": "TESTOWNER 2FB1A3",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 7,
+   "OWNERNME1": "TESTOWNER 6B9349",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-07",
+   "PSTLADDRES": "TESTOWNER B38F87",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 149600,
+   "SITEADDRES": "TESTOWNER 482EF1",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 8,
+   "OWNERNME1": "TESTOWNER 15B7F3",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-08",
+   "PSTLADDRES": "TESTOWNER 24D0DA",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 127800,
+   "SITEADDRES": "TESTOWNER 5AD091",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 9,
+   "OWNERNME1": "TESTOWNER 9A374A",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-09",
+   "PSTLADDRES": "TESTOWNER DD11A4",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 141750,
+   "SITEADDRES": "TESTOWNER 25AB98",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 10,
+   "OWNERNME1": "TESTOWNER 855D63",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-11",
+   "PSTLADDRES": "TESTOWNER 628D35",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 149100,
+   "SITEADDRES": "TESTOWNER B7BECA",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 11,
+   "OWNERNME1": "TESTOWNER 1B655A LLC",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-14",
+   "PSTLADDRES": "TESTOWNER 6C8214",
+   "PSTLCITY": "KALAMAZOO",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49009",
+   "ParcelReadonly_AdjPRE_0_3": 0,
+   "Parcels_mborass": 172600,
+   "SITEADDRES": "TESTOWNER 66CCA9",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 12,
+   "OWNERNME1": "TESTOWNER 70D8C3",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-126-001-16",
+   "PSTLADDRES": "TESTOWNER 05A59D",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 162000,
+   "SITEADDRES": "TESTOWNER 176ACF",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "101",
+   "CLASSDSCRP": "AGRICULTURAL",
+   "OBJECTID": 13,
+   "OWNERNME1": "TESTOWNER 93244F",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-201-001-01",
+   "PSTLADDRES": "TESTOWNER 60C614",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 375300,
+   "SITEADDRES": "TESTOWNER ED334F",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 14,
+   "OWNERNME1": "TESTOWNER F4F1AD",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-21-202-012-00",
+   "PSTLADDRES": "TESTOWNER BD7760",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 72450,
+   "SITEADDRES": "TESTOWNER 0EC304",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 15,
+   "OWNERNME1": "TESTOWNER CE0D0E",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-251-001-00",
+   "PSTLADDRES": "TESTOWNER 2A83C7",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 93600,
+   "SITEADDRES": "TESTOWNER 0D6DBE",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "402",
+   "CLASSDSCRP": "RESIDENTIAL VACANT",
+   "OBJECTID": 16,
+   "OWNERNME1": "TESTOWNER CE0D0E",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-251-002-00",
+   "PSTLADDRES": "TESTOWNER 2A83C7",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 13500,
+   "SITEADDRES": "TESTOWNER 850E88",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 17,
+   "OWNERNME1": "TESTOWNER 696080",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-251-003-00",
+   "PSTLADDRES": "TESTOWNER 5EECC9",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 119800,
+   "SITEADDRES": "TESTOWNER 107AC7",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 18,
+   "OWNERNME1": "TESTOWNER F49A46",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-251-004-00",
+   "PSTLADDRES": "TESTOWNER AB89A5",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 79300,
+   "SITEADDRES": "TESTOWNER 75F973",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 19,
+   "OWNERNME1": "TESTOWNER 80F290",
+   "OWNERNME2": "TESTOWNER 61E11E",
+   "PARCELID": "000-08-01-251-005-00",
+   "PSTLADDRES": "TESTOWNER 268074",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 92100,
+   "SITEADDRES": "TESTOWNER 6F15D8",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 20,
+   "OWNERNME1": "TESTOWNER 7DB944",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-251-006-00",
+   "PSTLADDRES": "TESTOWNER 6DC5E7",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 143350,
+   "SITEADDRES": "TESTOWNER D4FC66",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49202"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 21,
+   "OWNERNME1": "TESTOWNER A25623",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-251-007-00",
+   "PSTLADDRES": "TESTOWNER 8DECCF",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 114350,
+   "SITEADDRES": "TESTOWNER 4A59F8",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "102",
+   "CLASSDSCRP": "AGRICULTURAL VACANT",
+   "OBJECTID": 22,
+   "OWNERNME1": "TESTOWNER 93244F",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-276-001-00",
+   "PSTLADDRES": "TESTOWNER 60C614",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 129100,
+   "SITEADDRES": "TESTOWNER 850E88",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 23,
+   "OWNERNME1": "TESTOWNER 4849DB",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-301-001-02",
+   "PSTLADDRES": "TESTOWNER 50C53B",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 101000,
+   "SITEADDRES": "TESTOWNER B4DC99",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "401",
+   "CLASSDSCRP": "RESIDENTIAL",
+   "OBJECTID": 24,
+   "OWNERNME1": "TESTOWNER 5CF9F8",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-301-001-03",
+   "PSTLADDRES": "TESTOWNER 7494C7",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 137000,
+   "SITEADDRES": "TESTOWNER D7F34F",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  },
+  {
+   "CLASSCD": "402",
+   "CLASSDSCRP": "RESIDENTIAL VACANT",
+   "OBJECTID": 25,
+   "OWNERNME1": "TESTOWNER 0F791D",
+   "OWNERNME2": " ",
+   "PARCELID": "000-08-01-326-001-01",
+   "PSTLADDRES": "TESTOWNER E9A698",
+   "PSTLCITY": "JACKSON",
+   "PSTLSTATE": "MI",
+   "PSTLZIP5": "49201",
+   "ParcelReadonly_AdjPRE_0_3": 100,
+   "Parcels_mborass": 34550,
+   "SITEADDRES": "TESTOWNER 850E88",
+   "SITECITY": "JACKSON",
+   "SITESTATE": "MI",
+   "SITEZIP": "49201"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/aL7oFTnnlZAfBpP1/arcgis/rest/services/TaxParcel_11302026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.3839824,
+    42.3323442
+   ]
+  },
+  {
+   "centroid": [
+    -84.3829824,
+    42.333266
+   ]
+  },
+  {
+   "centroid": [
+    -84.3805971,
+    42.330764
+   ]
+  },
+  {
+   "centroid": [
+    -84.3756804,
+    42.3284427
+   ]
+  },
+  {
+   "centroid": [
+    -84.375681,
+    42.3290126
+   ]
+  },
+  {
+   "centroid": [
+    -84.375346,
+    42.3313884
+   ]
+  },
+  {
+   "centroid": [
+    -84.3755095,
+    42.3305882
+   ]
+  },
+  {
+   "centroid": [
+    -84.3755152,
+    42.3334936
+   ]
+  },
+  {
+   "centroid": [
+    -84.3765217,
+    42.3285119
+   ]
+  },
+  {
+   "centroid": [
+    -84.3755117,
+    42.334188
+   ]
+  },
+  {
+   "centroid": [
+    -84.3766043,
+    42.3345663
+   ]
+  },
+  {
+   "centroid": [
+    -84.376559,
+    42.3307947
+   ]
+  },
+  {
+   "centroid": [
+    -84.3705284,
+    42.3329627
+   ]
+  },
+  {
+   "centroid": [
+    -84.425647,
+    42.2907412
+   ]
+  },
+  {
+   "centroid": [
+    -84.3733599,
+    42.3309985
+   ]
+  },
+  {
+   "centroid": [
+    -84.3733591,
+    42.3306352
+   ]
+  },
+  {
+   "centroid": [
+    -84.3733584,
+    42.329909
+   ]
+  },
+  {
+   "centroid": [
+    -84.3733582,
+    42.3291377
+   ]
+  },
+  {
+   "centroid": [
+    -84.3733597,
+    42.3286838
+   ]
+  },
+  {
+   "centroid": [
+    -84.3733618,
+    42.32823
+   ]
+  },
+  {
+   "centroid": [
+    -84.3733647,
+    42.3277628
+   ]
+  },
+  {
+   "centroid": [
+    -84.3685442,
+    42.329324
+   ]
+  },
+  {
+   "centroid": [
+    -84.37716,
+    42.3270913
+   ]
+  },
+  {
+   "centroid": [
+    -84.3835709,
+    42.3219579
+   ]
+  },
+  {
+   "centroid": [
+    -84.3771702,
+    42.3252807
+   ]
+  }
+ ],
+ "where": "1=1"
+}

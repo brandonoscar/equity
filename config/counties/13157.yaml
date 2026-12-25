@@ -1,0 +1,28 @@
+source_id: ga.jackson.parcels
+state: GA
+# Jackson County (GA) GIS Department base layers on ArcGIS Online (item jackson_baselayers,
+# layer 9 'Tax Parcels'; 45,113 rows on 2026-12-18, data edited 2026-12-11; LASTNAME filled on
+# all but 22 of the first 4,000 rows): parcels joined to the Tax Assessors' WinGAP roll, with
+# owner name and owner mailing address.
+layer_url: https://services8.arcgis.com/bcbi4lYRFOsss0F5/arcgis/rest/services/jackson_baselayers/FeatureServer/9
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "157"}
+fields:
+  parcel_id: PARCEL_NO   # '001    002A' (whitespace removed in the key)
+  owner1: LASTNAME       # the full owner string despite the name
+  mail_line1: ADDRESS2   # the street or PO box line (ADDRESS1 holds a care-of line on ~6% of rows)
+  mail_line2: ADDRESS3   # rarely filled
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  land_use_code: DIGCLASS  # digest class: R, V, A, E, C...
+value_basis: "No total, land or assessed value is published: FMVRES, FMVCOM and FMVACC are the residential, commercial and accessory improvement values only, so no values or tax_year are mapped and no assessment facts are emitted. HOMEEXEMPT (exemption codes such as S1, L5, L6) is not mapped: the layer publishes no code table. The site address (HOUSE_NO, STREET_NAM) is not mapped: HOUSE_NO is 0 on 562 of the first 4,000 rows, which would put a false house number on the line. ADDRESS1 (care-of line) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0baccce799104b5ab2a1684a93981ed5
+  summary: "Jackson County (GA) GIS Department item 'jackson_baselayers' ('Jackson County Georgia GIS Base Layers', owner joellogan, accessInformation 'Jackson County Georgia GIS Department'), public hosted feature service, no login, token or fee. licenseInfo is empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

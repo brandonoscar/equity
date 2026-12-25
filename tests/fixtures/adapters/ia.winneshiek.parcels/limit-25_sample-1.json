@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "191040301000",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER 6E66C3"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "191040300500",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER E93AEF"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "191040300600",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER E9C3A4"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "191040300700",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER 0B204E"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "191040300800",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER 77E4A1"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "191040300900",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER 982430"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "191040100600",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER 47AEF5"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "191040100500",
+   "city": "OSSIAN",
+   "class": "R",
+   "location": "TESTOWNER 5B6F3B"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "200910000500",
+   "city": "CASTALIA",
+   "class": "A",
+   "location": "TESTOWNER EAD445"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "200910000400",
+   "city": "CASTALIA",
+   "class": "A",
+   "location": "TESTOWNER 757F5D"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "200920000100",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "200920000200",
+   "city": "CASTALIA",
+   "class": "R",
+   "location": "TESTOWNER 212C7A"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "200920000300",
+   "city": "CASTALIA",
+   "class": "A",
+   "location": "TESTOWNER 6B7963"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "200920000500",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "200920000600",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "200920000900",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "200930000100",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "200930000200",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "200930000300",
+   "city": "CASTALIA",
+   "class": "A",
+   "location": "TESTOWNER EF3327"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "200930000400",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "200940000100",
+   "city": "CASTALIA",
+   "class": "A",
+   "location": "TESTOWNER A51FBD"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "200940000200",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "200940000500",
+   "city": "",
+   "class": "A",
+   "location": ""
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "200510000500",
+   "city": "OSSIAN",
+   "class": "A",
+   "location": "TESTOWNER A2DD24"
+  },
+  {
+   "OBJECTID": 26,
+   "PIN": "200510000300",
+   "city": "",
+   "class": "A",
+   "location": ""
+  }
+ ],
+ "layer": "https://services2.arcgis.com/IwgfhtT0PgoXVtxM/arcgis/rest/services/WinneshiekParcels/FeatureServer/3",
+ "shapes": [
+  {
+   "centroid": [
+    -91.7704474,
+    43.1434976
+   ]
+  },
+  {
+   "centroid": [
+    -91.769783,
+    43.1442759
+   ]
+  },
+  {
+   "centroid": [
+    -91.7699265,
+    43.1441278
+   ]
+  },
+  {
+   "centroid": [
+    -91.7700498,
+    43.143974
+   ]
+  },
+  {
+   "centroid": [
+    -91.770183,
+    43.1438088
+   ]
+  },
+  {
+   "centroid": [
+    -91.7703,
+    43.1436681
+   ]
+  },
+  {
+   "centroid": [
+    -91.7707058,
+    43.1463018
+   ]
+  },
+  {
+   "centroid": [
+    -91.7711645,
+    43.1466488
+   ]
+  },
+  {
+   "centroid": [
+    -91.6766276,
+    43.1486429
+   ]
+  },
+  {
+   "centroid": [
+    -91.6813492,
+    43.148732
+   ]
+  },
+  {
+   "centroid": [
+    -91.6714619,
+    43.1523472
+   ]
+  },
+  {
+   "centroid": [
+    -91.6685,
+    43.1532833
+   ]
+  },
+  {
+   "centroid": [
+    -91.6663608,
+    43.1522772
+   ]
+  },
+  {
+   "centroid": [
+    -91.6666863,
+    43.1487506
+   ]
+  },
+  {
+   "centroid": [
+    -91.6716609,
+    43.1497918
+   ]
+  },
+  {
+   "centroid": [
+    -91.6718917,
+    43.1483802
+   ]
+  },
+  {
+   "centroid": [
+    -91.6814455,
+    43.1451097
+   ]
+  },
+  {
+   "centroid": [
+    -91.6765382,
+    43.1451021
+   ]
+  },
+  {
+   "centroid": [
+    -91.6815441,
+    43.1414634
+   ]
+  },
+  {
+   "centroid": [
+    -91.6766577,
+    43.141441
+   ]
+  },
+  {
+   "centroid": [
+    -91.6716776,
+    43.1451134
+   ]
+  },
+  {
+   "centroid": [
+    -91.666805,
+    43.1451397
+   ]
+  },
+  {
+   "centroid": [
+    -91.666898,
+    43.1415239
+   ]
+  },
+  {
+   "centroid": [
+    -91.6983031,
+    43.1670072
+   ]
+  },
+  {
+   "centroid": [
+    -91.7008352,
+    43.1632197
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN NOT IN ('RR','UNK')) AND (1=1)"
+}

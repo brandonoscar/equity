@@ -1,0 +1,39 @@
+source_id: ga.floyd.sales
+state: GA
+county_fips: "13115"
+# Floyd County GA Tax Assessors' sales list (Rome-Floyd County GIS ArcGIS Online item 'Sales
+# QueryJune25', table 1, owner tedwards0, the account that publishes ga.floyd.parcels;
+# 333,789 rows, a 2025-07-17 snapshot): one row per parcel and sale, with the deed book and
+# page in DEEDPAGE (book and page zero-padded together, '0283700530', or spaced, '2875 1073'),
+# the sale date, price, grantor, grantee and the assessors' sale-qualification code (REASON:
+# DQ, FM, 32, 24 ... not a document type, not loaded). Rows whose book is all zeros
+# ('0000000000', '0000 0000', '0000000164'; about 22,600) or whose DEEDPAGE holds text instead
+# of a book and page ('000UN00REC', 'DEATH0CERT', '0WILL00000', 'COURTORDER'; about 800) carry
+# no deed reference and are not read (310,028 rows pass the filter); neither are rows dated
+# before 1901 (1900-01-01 placeholders) or after this year (typed years such as 2202, 4024). Loaded as one untyped DEED per book/page, parcel and
+# sale date (grantor = seller, grantee = buyer, the price as consideration; 0 = none), linked
+# to 13115-<PARCEL_NO> with its spaces removed: the ga.floyd.parcels key ('A12 001').
+api: arcgis
+layer_url: https://services2.arcgis.com/nV67H1IJR8GS6SAA/arcgis/rest/services/Sales_QueryJune25/FeatureServer/1
+order_by: [ObjectID]
+where: "DEEDPAGE IS NOT NULL AND DEEDPAGE NOT LIKE '%[^0-9 ]%' AND DEEDPAGE NOT LIKE '00000%' AND DEEDPAGE NOT LIKE '0000 %'"
+select: [ObjectID, PARCEL_NO, SALEDATE, DEEDPAGE, SALEPRICE, GRANTOR, GRANTEE]
+date_field: SALEDATE
+partition: year
+first_year: 1901     # 1900-01-01 placeholders are not read
+uid: [DEEDPAGE, PARCEL_NO, SALEDATE]
+doc_type: DEED
+doc_type_raw: Floyd County GA assessor sales list
+consideration: SALEPRICE
+parties:
+  - role: grantor
+    name: GRANTOR
+  - role: grantee
+    name: GRANTEE
+parcel: {kind: pin, field: PARCEL_NO, county_fips: "13115"}   # = ga.floyd.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=41c26fcd36d441708e6858ff3f400a1e
+  summary: "Rome-Floyd County (GA) GIS ArcGIS Online item 'Sales QueryJune25' (owner tedwards0, the account that also publishes the ga.floyd.parcels 'CurrentParcels' layer and Rome's water, sewer and flood layers; created 2025-07-17), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-23): no copyright, resale, redistribution or mailing-list clause. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

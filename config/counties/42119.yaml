@@ -1,0 +1,47 @@
+source_id: pa.union.parcels
+state: PA
+# Union County (PA) parcels joined to the county's assessment file, ArcGIS Online item
+# 'UnionParcels02102026' (owner lsmith_unioncounty; layer copyright 'Union County Geospatial
+# Information & Technology Department (2025)'). 20,403 polygons on 2026-12-22, item modified
+# 2026-02-10; 157 polygons have no assessment record (ParcelNumber, owner and values null) and
+# are skipped: owner name, owner mailing address, property address, assessed values, deed book
+# and page. A combined parcel (Combined 'C'/'L') is drawn as several polygons that share the
+# lead parcel's ParcelNumber; the adapter keeps one row per ParcelNumber.
+layer_url: https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/UnionParcels02102026/FeatureServer/269
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "119"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelNumber  # '001-079-007.A0000'
+  owner1: OwnName
+  owner2: OwnAttentionLine # a second owner line on 579 rows
+  mail_line1: OwnCareOfline   # care-of line on 1,498 rows, blank otherwise
+  mail_line2: OwnMailingLine1
+  mail_city: OwnCity
+  mail_state: OwnState
+  mail_zip: OwnZip
+  situs_line1: LocationAddress   # street line only ('123 MAIN ST')
+  situs_state: {const: PA}
+  bldg_value: Total_Assessed_Improvements
+  assessed_value: Total_Assessed_Parcel_Value
+  deed_book: BOOK
+  deed_page: PAGE
+  land_use_code: LandUseCode   # '504', ...
+  # The last deed's book and page, dated by ECORD_DATE (M/D/YYYY text; the layer gives no
+  # alias or description, so it is labelled by its own name; it falls on or within 90 days
+  # after SALE_DATE on 98% of rows from October 2005). Written as an instrument (DEED, no
+  # parties, no price) linked to the parcel. Before October 2005 the date is the 1st of the
+  # month on most rows (a month-only date): deed_date_min 2005-10-01 leaves those out.
+  deed_date: {mdyyyy: ECORD_DATE}
+deed_date_min: "2005-10-01"
+deed_label: "last deed of record (BOOK / PAGE; dated by ECORD_DATE)"
+value_basis: "Total_Assessed_Improvements / Total_Assessed_Parcel_Value = the county's assessed improvement and total parcel values (Pennsylvania county assessed values, not market value). Total_Land (full land assessment) is not mapped as land_value: for Clean and Green (Act 319) parcels the total uses the preferential C & G Assessed land value instead (e.g. 8,790 + 132,000 = 140,790 with Total_Land 61,400), so neither land column is the land part of the total on every row; C___G_Approved / C___G_Assessed are not mapped. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (item modified 2026-02-10), not a guessed roll year. BOOK / PAGE are the latest deed reference as published, also written as the last deed dated by ECORD_DATE (M/D/YYYY text, undocumented field, on or shortly after SALE_DATE) from October 2005 (earlier dates are month-only); SALE_DATE and PRICE are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ff7d02716163418fb2e7e2d45c218b38
+  summary: "ArcGIS Online item 'UnionParcels02102026' (owner lsmith_unioncounty, Union County PA's organization), public hosted feature service, no login, token or fee. Layer copyright: 'Union County Geospatial Information & Technology Department (2025). Data is for informational purposes and should not be considered a legal document. For more information, contact ucgis@unionco.org.' The item's description and licenseInfo are empty (read 2026-12-22): no resale, redistribution, commercial-use or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

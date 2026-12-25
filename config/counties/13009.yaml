@@ -1,0 +1,32 @@
+source_id: ga.baldwin.parcels
+state: GA
+# Baldwin County (GA) Board of Commissioners ArcGIS Online organization (BaldwinBOC), item
+# Parcels_Feb2026 (owner bhegler_baldwinboc; 'The parcel layer was up to date as of Feb 2026';
+# 21,876 rows on 2026-12-18, data edited 2026-08-13; Owner_Name empty on 12): parcels joined to
+# the Tax Assessors' roll, with owner name, owner mailing address and property address.
+layer_url: https://services7.arcgis.com/Da8HZMsU25Hzzob3/arcgis/rest/services/Parcels_Feb2026/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: Parcel_No   # '025A 036' (whitespace removed in the key)
+  owner1: Owner_Name
+  mail_line1: Mailing_Ad
+  mail_line2: Mailing__1   # suite or direction line, 47 rows in 4,000
+  mail_city: City
+  mail_state: State
+  mail_zip: Zipcode
+  situs_line1: Address_Li  # street line ('W 49 HWY' style lines have no house number; 14 start with 0)
+  situs_state: {const: GA}
+  land_use_code: Land_Use_C
+  land_use_desc: Class
+  zoning: Zoning
+value_basis: "The layer has no value fields, so no assessment facts are emitted. Owner_2_Na (a second owner, filled on 525 of 4,000 rows, sometimes only 'ET AL') is not mapped. Address__1 and Address__2 (other renderings of the property address) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=662593052a674852890112e62b8d0b41
+  summary: "Baldwin County (GA) Board of Commissioners ArcGIS Online organization (BaldwinBOC), item 'Parcels_Feb2026' (owner bhegler_baldwinboc; 'This data came from GIS1'), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

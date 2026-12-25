@@ -1,0 +1,30 @@
+source_id: mi.kent.parcels
+state: MI
+# Kent County (MI) parcels with condos on the County's own ArcGIS Server (gis.kentcountymi.gov,
+# ParcelsPublicView FeatureServer, service description 'Parcels needed for the Damage Assessment
+# application'; 232,317 rows on 2026-12-18; PNUM and PROPERTYADDRESS on every row, SEVTRIBUNAL1
+# above 0 on 224,791): property address, class, governmental unit, SEV and taxable value.
+# NO OWNER NAMES: the public view carries no owner or mailing fields (the county's
+# Open_Data_Kent_Co_Parcels and ParcelsWithCondos services answer 'Token Required').
+# PROPADDRESSSTATE_ZIPCODE is state and ZIP run together ('MI49327'), so no situs ZIP is mapped.
+layer_url: https://gis.kentcountymi.gov/agisprod/rest/services/ParcelsPublicView/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "081"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PNUM        # '41-01-06-100-019' (PPN_TEXT is the same number undashed)
+  situs_line1: PROPERTYADDRESS
+  situs_city: PROPADDRESSCITY
+  situs_state: {const: MI}
+  land_use_code: PROPERTYCLASS
+  assessed_value: SEVTRIBUNAL1
+value_basis: "SEVTRIBUNAL1 = state equalized value as last set (Board of Review or Tax Tribunal; Michigan SEV = 50% of true cash value, MCL 211.27a); TAXABLETRIBUNAL1 (taxable value, capped under Proposal A) is not mapped. The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No owner names: parcels here tie recorded documents to a parcel id, situs and value only."
+terms:
+  url: https://gis.kentcountymi.gov/agisprod/rest/services/ParcelsPublicView/FeatureServer
+  summary: "Kent County's own ArcGIS Server (gis.kentcountymi.gov/agisprod), ParcelsPublicView FeatureServer, public, no login, token or fee; no service description beyond 'Parcels needed for the Damage Assessment application' and no copyright text (read 2026-12-18). The State of Michigan's metadata record for the Kent County parcel layer lists Access_Constraints: None and Use_Constraints: None; the County announced its GIS data as free to the public. The County's website (kentcountymi.gov/Departments/GIS) answered HTTP 403 on 2026-12-18, so any terms posted there are unread. gis.kentcountymi.gov/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

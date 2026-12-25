@@ -23,8 +23,42 @@ fields:
   land_use_code: LUC         # 110
   land_use_desc: Landuse     # '110: CAUV - Vacant Land'
   homestead: Homestead       # 'Yes' / 'No'
+  # The last transfer on the Auditor's roll (T1 of T1-T3): T1Instrument = the Recorder's
+  # instrument number (YYYYMMDD + 7-digit sequence, '202203310007981'), T1Date = the Auditor's
+  # transfer date (midnight Eastern; equals the number's date on 44,067 of 48,259 dated rows,
+  # the rest a few days earlier), T1InstrumentType = the conveyance type as the layer spells it
+  # ('WD - WARRANTY'). Written as an instrument linked to the parcel (no parties, no price).
+  # Only the 15-digit Recorder form is read (deed_number_pattern): 468 short numbers ('4335')
+  # are another numbering and write nothing.
+  deed_number: T1Instrument
+  deed_date: {date_of: T1Date}
+  deed_type: T1InstrumentType
+deed_number_pattern: '\d{15}'
+# The layer's own code-and-name values. Plats, annexations, memoranda of trust, 'TD - TRUSTEES/
+# DEED OF TRUST' (a trustee's deed or a deed of trust: ambiguous), judgment entries and
+# 'UN - UNKNOWN' are not listed and write nothing.
+deed_types:
+  "WD - WARRANTY": [DEED, "Warranty deed"]
+  "LD - LIMITED": [DEED, "Limited warranty deed"]
+  "QC - QUIT CLAIM": [DEED, "Quitclaim deed"]
+  "JS - JOINT SURVIVORSHIP": [DEED, "Survivorship deed"]
+  "FD - FIDUCIARY": [DEED, "Fiduciary deed"]
+  "ED - EXECUTOR": [DEED, "Executor's deed"]
+  "GU - GUARDIAN": [DEED, "Guardian's deed"]
+  "SH - SHERIFF": [DEED, "Sheriff's deed"]
+  "MD - MARSHALLS": [DEED, "Marshal's deed"]
+  "RD - RECEIVER DEED": [DEED, "Receiver's deed"]
+  "CD - COMMISSIONER/CORPORATE": [DEED, "Commissioner's or corporate deed"]
+  "AD - AUDITOR": [DEED, "Auditor's deed"]
+  "GD - GOVERNOR": [DEED, "Governor's deed"]
+  "DE - DEED": [DEED, "Deed"]
+  "EX - EXEMPT CONVEYANCE": [DEED, "Exempt conveyance (deed exempt from the conveyance fee)"]
+  "DT - TRANSFER ON DEATH": [TRANSFER_ON_DEATH_DEED, "Transfer on death designation"]
+  "AF - AFFIDAVIT": [AFFIDAVIT, "Affidavit"]
+  "CT - CERTIFICATE OF TRANSFER": [OTHER, "Certificate of transfer (probate)"]
+  "CO - COURT ORDER": [COURT_ORDER, "Court order"]
 extra_pii: [OwnerCareOf, OwnerAttention]
-value_basis: "MarketLandValue / MarketImpValue / MarketTotalValue (market), CAUVLandValue and NetTotalValue are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. T1-T3 transfer history (grantor, grantee, date, amount) is not mapped."
+value_basis: "MarketLandValue / MarketImpValue / MarketTotalValue (market), CAUVLandValue and NetTotalValue are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. T1 (the last transfer) is written as the parcel's last recorded document: T1Instrument (15-digit Recorder number), T1Date (Auditor transfer date), T1InstrumentType through deed_types; grantor, grantee and amount, and T2-T3, are not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=4c2dddc6c8de4274bfc4422e2a702354
   summary: "Licking County (OH) Auditor parcel MapServer (folder 'Auditor', keywords 'LickingCountyOhio,Auditor,Parcels') on the county's own gis.lickingcounty.gov ArcGIS Server, public, no login, token or fee. The ArcGIS Online item that registers it ('Licking County Parcels', 'Licking County parcels from the Auditor's web service') has no licenseInfo or accessInformation, and the service has no copyright text or use constraint (read 2026-11-24); no resale, redistribution or mailing-list clause found. gis.lickingcounty.gov/robots.txt answers 404 (no rules)."

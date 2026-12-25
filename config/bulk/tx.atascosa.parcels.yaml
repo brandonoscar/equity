@@ -1,0 +1,92 @@
+# Atascosa County, TX parcels: Atascosa Central Appraisal District's 2026 certified export, a zip
+# of True Automation PACS 8.0 appraisal export files on the district's Data Export page
+# (https://atascosacad.com/data-export/, 'Certified Exports', '2026 Certified Export', export of
+# 2026-07-20). Point layer_url and csv.member at next year's file.
+#
+# Read by src/equity/adapters/csv_parcels.py like tx.guadalupe.parcels (same True Automation PACS
+# 8.0 appraisal export, the same 9,714-character APPRAISAL_INFO.TXT record; positions from the
+# 'Appraisal Export Layout - 8.0.34'): the other members of the zip are not read. Owner, mailing,
+# situs, market value, homestead flag and state category are mapped exactly as there, and so are
+# the deed rules: deed_dt 'MMDDYYYY', the instrument number only when it is one number or 'N-N',
+# volume and page only as 1-4 digits each and together, dates before 1900-01-02 left out, no type
+# column (the label is 'last deed of record'). prop_type_cd P (business personal), M (mobile
+# home, mineral) and A rows are dropped, and sup_action 'D' rows. Confidential owners (Tax Code
+# 25.025) have a blank current-owner block, so they read as no owner; parcel, value and deed stay.
+# The file is cp1252 (accented letters in a few names; one byte per character, as the layout
+# counts). The parcel id is prop_id without its leading zeros, as StratMap 2026 PROP_ID
+# (tx.statewide.parcels) writes it, so parcel_uid is the same in both; this source adds what
+# StratMap lacks: each parcel's deed of record, linked to the parcel.
+#
+# Checked 2026-12-23: 89,576 records, all 2026; 35,895 real property records kept (one per
+# prop_id), 53,681 others (minerals, business personal property, mobile homes) dropped. Owner
+# name blank on 162 kept records (confidential or unnamed: no owner). deed_dt is set on 26,381,
+# blank on 9,514. deed_num is a 6-digit instrument number on 14,394, blank on 15,952 and
+# '0'-style on 5,114; on 6,103 records the volume column holds the 6-digit instrument number
+# with a blank page. deed_number reads the first of the two that is one 6-9 digit number (a list
+# {match}; this leaves out ~140 shorter deed_num values, whose deeds stay only if they have a
+# volume and page). Written: 23,987 deeds (20,536 by number, 3,451 by volume/page only), dated
+# 1920s to 2026. 32,459 of the 35,895 parcel ids are StratMap PROP_IDs (StratMap has 34,812).
+source_id: tx.atascosa.parcels
+state: TX
+layer_url: "https://atascosacad.com/wp-content/uploads/2026/07/2026-ATASCOSA-CERTIFIED-EXPORT.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "013"}      # FIPS 48013
+csv:
+  member: 2026-07-20_003275_APPRAISAL_INFO.TXT
+  encoding: cp1252           # one byte per character (the layout counts bytes); accented names
+  fixed_width:                 # [start, length], 1-based (Appraisal Export Layout 8.0.34)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_book_id: [1994, 20]
+    deed_book_page: [2014, 20]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: [deed_num, deed_book_id], pattern: "([1-9][0-9]{5,8})"}   # 6-9 digits, in deed_num or the volume column
+  deed_ref: [deed_book_id, deed_book_page]   # volume and page, both or neither (pattern below)
+  deed_date: {mmddyyyy: deed_dt}
+deed_ref_pattern: "^(?P<book>[0-9]{1,4})-(?P<page>[0-9]{1,4})$"
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Atascosa Central Appraisal District 2026 market value (land, improvements, ag and timber market value; the layout's 'Property market value'), stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every kept record); Texas appraises as of January 1."
+terms:
+  url: https://atascosacad.com/data-export/
+  summary: "Atascosa Central Appraisal District Data Export page: 'Certified Exports', '2026 Certified Export' (zip of the PACS appraisal export), free, no login. No license, use, redistribution, commercial-use or automated-access clause on the page or the home page, and no paid tier (read 2026-12-23); footer '© Copyright 2026 Atascosa Central Appraisal District - Official Site'. atascosacad.com/robots.txt: 'User-agent: *' with no Disallow (everything allowed). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

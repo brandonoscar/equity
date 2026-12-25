@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "NEW_Address1": "8964 TEST ST",
+   "NEW_Address2": "",
+   "NEW_City": "WHITEWOOD",
+   "NEW_State": "SD",
+   "NEW_TAXPAYER": "TESTOWNER 882948",
+   "NEW_Zip": 57793,
+   "OBJECTID_1": 1,
+   "PID": "02230000"
+  },
+  {
+   "NEW_Address1": "362 TEST ST",
+   "NEW_Address2": "",
+   "NEW_City": "BEACH",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3C615",
+   "NEW_Zip": 58621,
+   "OBJECTID_1": 2,
+   "PID": "02231000"
+  },
+  {
+   "NEW_Address1": "1416 TEST ST",
+   "NEW_Address2": "5672 TEST ST",
+   "NEW_City": "BELTON",
+   "NEW_State": "TX",
+   "NEW_TAXPAYER": "TESTOWNER B1C93A",
+   "NEW_Zip": 76513,
+   "OBJECTID_1": 3,
+   "PID": "02232000"
+  },
+  {
+   "NEW_Address1": "2189 TEST ST",
+   "NEW_Address2": "",
+   "NEW_City": "BEACH",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D73BF8",
+   "NEW_Zip": 58621,
+   "OBJECTID_1": 4,
+   "PID": "02233000"
+  },
+  {
+   "NEW_Address1": "5613 TEST ST",
+   "NEW_Address2": "",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER 5DE911",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 5,
+   "PID": "00750500"
+  },
+  {
+   "NEW_Address1": "2189 TEST ST",
+   "NEW_Address2": "",
+   "NEW_City": "BEACH",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D73BF8",
+   "NEW_Zip": 58621,
+   "OBJECTID_1": 6,
+   "PID": "02234000"
+  },
+  {
+   "NEW_Address1": "2698 TEST ST",
+   "NEW_Address2": "",
+   "NEW_City": "BEACH",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER 70A1C4",
+   "NEW_Zip": 58621,
+   "OBJECTID_1": 7,
+   "PID": "02894500"
+  },
+  {
+   "NEW_Address1": "",
+   "NEW_Address2": "",
+   "NEW_City": "",
+   "NEW_State": "",
+   "NEW_TAXPAYER": "TESTOWNER B1F8FC",
+   "NEW_Zip": 0,
+   "OBJECTID_1": 8,
+   "PID": "00004500"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 9,
+   "PID": "00752500"
+  },
+  {
+   "NEW_Address1": "2189 TEST ST",
+   "NEW_Address2": "",
+   "NEW_City": "BEACH",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D73BF8",
+   "NEW_Zip": 58621,
+   "OBJECTID_1": 10,
+   "PID": "02235500"
+  },
+  {
+   "NEW_Address1": "352 TEST ST",
+   "NEW_Address2": "8077 TEST ST",
+   "NEW_City": "WINNSBORO",
+   "NEW_State": "TX",
+   "NEW_TAXPAYER": "TESTOWNER 58A850",
+   "NEW_Zip": 75494,
+   "OBJECTID_1": 11,
+   "PID": "02897000"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 12,
+   "PID": "00010000"
+  },
+  {
+   "NEW_Address1": "5087 TEST ST",
+   "NEW_Address2": "7475 TEST ST",
+   "NEW_City": "BEACH",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER 05966E",
+   "NEW_Zip": 58621,
+   "OBJECTID_1": 13,
+   "PID": "05244000"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 14,
+   "PID": "00020000"
+  },
+  {
+   "NEW_Address1": "",
+   "NEW_Address2": "",
+   "NEW_City": "",
+   "NEW_State": "",
+   "NEW_TAXPAYER": "TESTOWNER B1F8FC",
+   "NEW_Zip": 0,
+   "OBJECTID_1": 15,
+   "PID": "00037500"
+  },
+  {
+   "NEW_Address1": "",
+   "NEW_Address2": "",
+   "NEW_City": "",
+   "NEW_State": "",
+   "NEW_TAXPAYER": "TESTOWNER B1F8FC",
+   "NEW_Zip": 0,
+   "OBJECTID_1": 16,
+   "PID": "00041500"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 17,
+   "PID": "00045500"
+  },
+  {
+   "NEW_Address1": "",
+   "NEW_Address2": "",
+   "NEW_City": "",
+   "NEW_State": "",
+   "NEW_TAXPAYER": "TESTOWNER B1F8FC",
+   "NEW_Zip": 0,
+   "OBJECTID_1": 18,
+   "PID": "00046500"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 19,
+   "PID": "00048500"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 20,
+   "PID": "00051500"
+  },
+  {
+   "NEW_Address1": "",
+   "NEW_Address2": "",
+   "NEW_City": "",
+   "NEW_State": "",
+   "NEW_TAXPAYER": "TESTOWNER B1F8FC",
+   "NEW_Zip": 0,
+   "OBJECTID_1": 21,
+   "PID": "00053500"
+  },
+  {
+   "NEW_Address1": "",
+   "NEW_Address2": "",
+   "NEW_City": "",
+   "NEW_State": "",
+   "NEW_TAXPAYER": "TESTOWNER B1F8FC",
+   "NEW_Zip": 0,
+   "OBJECTID_1": 22,
+   "PID": "00055500"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 23,
+   "PID": "00056000"
+  },
+  {
+   "NEW_Address1": "6027 TEST ST",
+   "NEW_Address2": "8497 TEST ST",
+   "NEW_City": "GOLVA",
+   "NEW_State": "ND",
+   "NEW_TAXPAYER": "TESTOWNER D3DBF8",
+   "NEW_Zip": 58632,
+   "OBJECTID_1": 24,
+   "PID": "00064000"
+  },
+  {
+   "NEW_Address1": "",
+   "NEW_Address2": "",
+   "NEW_City": "",
+   "NEW_State": "",
+   "NEW_TAXPAYER": "TESTOWNER B1F8FC",
+   "NEW_Zip": 0,
+   "OBJECTID_1": 25,
+   "PID": "00067500"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/76nlXFTSlGlXbeVU/arcgis/rest/services/Parcel_GoldenValley/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -104.0235421,
+    46.836041
+   ]
+  },
+  {
+   "centroid": [
+    -104.0235494,
+    46.8432632
+   ]
+  },
+  {
+   "centroid": [
+    -104.0130102,
+    46.843286
+   ]
+  },
+  {
+   "centroid": [
+    -104.0130271,
+    46.8360581
+   ]
+  },
+  {
+   "centroid": [
+    -103.9393488,
+    46.6369276
+   ]
+  },
+  {
+   "centroid": [
+    -104.0024418,
+    46.8432924
+   ]
+  },
+  {
+   "centroid": [
+    -104.013399,
+    47.0581873
+   ]
+  },
+  {
+   "centroid": [
+    -103.8113469,
+    46.6166855
+   ]
+  },
+  {
+   "centroid": [
+    -103.9130656,
+    46.6369301
+   ]
+  },
+  {
+   "centroid": [
+    -103.9971763,
+    46.8360172
+   ]
+  },
+  {
+   "centroid": [
+    -104.0310237,
+    47.0557494
+   ]
+  },
+  {
+   "centroid": [
+    -103.8376608,
+    46.6166683
+   ]
+  },
+  {
+   "centroid": [
+    -104.0124886,
+    46.9211404
+   ]
+  },
+  {
+   "centroid": [
+    -103.8796185,
+    46.6167868
+   ]
+  },
+  {
+   "centroid": [
+    -103.8952611,
+    46.6058843
+   ]
+  },
+  {
+   "centroid": [
+    -103.8742856,
+    46.6058888
+   ]
+  },
+  {
+   "centroid": [
+    -103.8528604,
+    46.6104915
+   ]
+  },
+  {
+   "centroid": [
+    -103.8505473,
+    46.602286
+   ]
+  },
+  {
+   "centroid": [
+    -103.8569416,
+    46.6053518
+   ]
+  },
+  {
+   "centroid": [
+    -103.8323346,
+    46.609426
+   ]
+  },
+  {
+   "centroid": [
+    -103.8323219,
+    46.6022554
+   ]
+  },
+  {
+   "centroid": [
+    -103.8096214,
+    46.6045998
+   ]
+  },
+  {
+   "centroid": [
+    -103.8165442,
+    46.6094276
+   ]
+  },
+  {
+   "centroid": [
+    -103.837545,
+    46.5950792
+   ]
+  },
+  {
+   "centroid": [
+    -103.8532841,
+    46.591488
+   ]
+  }
+ ],
+ "where": "1=1"
+}

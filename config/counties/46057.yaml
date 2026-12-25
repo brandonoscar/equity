@@ -1,0 +1,39 @@
+source_id: sd.hamlin.parcels
+state: SD
+# Hamlin County (Hayti) parcels on the First District Association of Local Governments GIS
+# server (hamlinmapnetpro MapServer layer 9 'Hamlin Parcels'; 8,059 rows on 2026-12-18, OWNER1
+# filled on 7,112, sales recorded through 2026): owner, additional owner, mailing address,
+# property address, assessed values, owner-occupied status and the last deed's book/page.
+# The property-address field holds 'STR <sec-twp-rge>' (a legal location, no street address)
+# on 2,453 rows; it is kept as published, as for Codington and Miner.
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Hamlin/hamlinmapnetpro/MapServer/9
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "057"}
+fields:
+  parcel_id: RECORD      # '2181' (county record number)
+  owner1: OWNER1
+  owner2: ADD_L_OWNE
+  mail_line1: OWNER_STRE
+  mail_city: OWNER_CITY
+  mail_state: OWNER_ST
+  mail_zip: OWNER_ZIP
+  situs_line1: PROPERTY_A
+  situs_state: {const: SD}
+  land_use_code: LAND_CODE
+  land_value: LAND_TV
+  bldg_value: BUILD_TV
+  assessed_value: TOTAL_TV
+  tax_year: {as_retrieved: true}   # no assessment-year field: values as observed on retrieval
+  homestead: {lookup: [OWNER_OCCU], codes: {"OWNER OCCUPIED": "Y"}}   # blank = unknown
+  deed_book: BOOK
+  deed_page: PAGE
+value_basis: "LAND_TV / BUILD_TV / TOTAL_TV = county assessed land, building and total value (TOTAL_TV = LAND_TV + BUILD_TV + MH_TV, the mobile-home value, on sampled rows; MH_TV is not mapped, so bldg_value excludes mobile homes). The layer has no assessment-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). OWNER_OCCU 'OWNER OCCUPIED' (South Dakota owner-occupied classification, SDCL 10-13-39; 2,209 rows) is mapped as homestead; a blank is unknown, never 'not homestead'. BOOK / PAGE = the last deed's book and page; its dates (INSTRUMENT, FILED_DATE) are MM/DD/YYYY text, which the adapter does not read, so no instrument row is written. OWNER_NAME duplicates OWNER1. Sale price, sale year and deed type are not mapped."
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Hamlin/hamlinmapnetpro/MapServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server MapServer behind the Hamlin County MapNet viewer; no login, token or fee. Service copyrightText: 'Website & Data Maintained by First District GIS - Watertown, SD'; no licenseInfo or use-constraint text on the service (read 2026-12-18). The MapNet viewer's disclaimer (the www.1stdistrict.org county viewer's app bundle, read 2026-12-18): the data is 'provided \"as is\" without warranty', 'not a legal document and should not be substituted for a title search, appraisal, survey, or for zoning verification'; no resale, redistribution, commercial-use or automated-access clause. www.1stdistrict.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

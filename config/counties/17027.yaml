@@ -1,0 +1,25 @@
+source_id: il.clinton.parcels
+state: IL
+# Clinton County (IL) parcels with the tax-system owner name joined (ArcGIS Online item
+# 'ClintonILFeatures' layer 1 'Parcel', owner SidwellGIS_ClintonIL, the county's Sidwell-managed
+# org; 27,147 rows on 2026-12-18, data last edited 2025-09-05; TSC_Owner1 on 26,104): owner name
+# only.
+# TSC_Site_Address holds street, city, state and ZIP in one string without the comma layout the
+# adapter splits ('STREET  CITY, IL  ZIP'), so it is not mapped. The county's Sidwell parcel site
+# reads a non-public layer (Parcel_Poly_ClintonIL); this public layer is a year older.
+layer_url: https://services3.arcgis.com/gnvxvf9aoRBjW15Q/ArcGIS/rest/services/ClintonILFeatures/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+fields:
+  parcel_id: GIS_Parcel_Number   # 12-digit PIN '050534400005'
+  owner1: TSC_Owner1
+value_basis: "No value fields in the layer: no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d2650bb35d714601a3a5cded6c5d9763
+  summary: "ArcGIS Online item 'ClintonILFeatures' (owner SidwellGIS_ClintonIL, the account Sidwell runs for Clinton County), public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 795fbf04c1734901b4880bda2e6e5965) shows only 'Disclaimer (Clinton County, IL)'; no licence, redistribution, commercial-use or consent clause found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

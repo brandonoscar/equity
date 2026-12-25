@@ -1,0 +1,36 @@
+source_id: ky.simpson.parcels
+state: KY
+# Simpson County PVA's own ArcGIS Online item 'Public Access Parcels', 'Simpson County PVA Parcels
+# - View Only' (owner AlisonPVA; layer 'Parcels2026'; 11,980 rows on 2026-12-18, Name filled on
+# 10,769, PIDN on 11,585): owner, mailing address, property location and deed book-page. No
+# values. Rows with a blank PIDN (395 of 11,980, mostly with no owner either) have no parcel id
+# and are left out by filter.
+# Address_Li is a first mailing line (filled on a few rows, 'APT E'), Address__1 the street.
+# Year (2026 on 10,735 rows, 0 or empty on the rest), Account_Nu, Property_D (legal
+# description) and the building columns are not mapped.
+layer_url: https://services6.arcgis.com/P3u2F80lQaN3sLkC/arcgis/rest/services/Public_Access_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+filter: "PIDN IS NOT NULL AND PIDN <> ' '"
+county: {constant: "213"}
+fields:
+  parcel_id: PIDN        # '003-00-00-001.00'
+  owner1: Name
+  mail_line1: Address_Li
+  mail_line2: Address__1
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip_Code
+  situs_line1: Property_L
+  situs_state: {const: KY}
+  deed_ref: Deed         # 'book-page', '387-773'; 'CD 12-345' / 'WB12-34' / 'MC..' refs write nothing
+deed_ref_pattern: '^(?P<book>\d+)-(?P<page>\d+)$'
+value_basis: "No value fields in this layer (owner, mailing address, location, deed reference, district and building description only)."
+terms:
+  url: https://services6.arcgis.com/P3u2F80lQaN3sLkC/arcgis/rest/services/Public_Access_Parcels/FeatureServer
+  summary: "Simpson County PVA ArcGIS Online account (AlisonPVA), public hosted feature view, no login, token or fee. Item licenseInfo (read 2026-12-18): 'Data is not to be used for legal purposes. Property lines are not accurate and do not reflect true boundaries. This is a working layer used for general reference only.' The account's only other public item (the PVA view map) carries the same kind of disclaimer; no resale, redistribution, consent or mailing-list clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

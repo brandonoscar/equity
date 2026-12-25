@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "1735383006",
+   "PrimaryName": "TESTOWNER D64FD1",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "2112482009",
+   "PrimaryName": "TESTOWNER CBB3DA",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "1735383007",
+   "PrimaryName": "TESTOWNER D64FD1",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "2207353002",
+   "PrimaryName": "TESTOWNER 4AAECE",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "1835479009",
+   "PrimaryName": "TESTOWNER 915FC5",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "2207353005",
+   "PrimaryName": "TESTOWNER C6D31F",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "1636300029",
+   "PrimaryName": "TESTOWNER 123948",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "2207356010",
+   "PrimaryName": "TESTOWNER 44BDBA",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "1834457003",
+   "PrimaryName": "TESTOWNER 996BE2",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "1834457004",
+   "PrimaryName": "TESTOWNER C07143",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "1735381012",
+   "PrimaryName": "TESTOWNER 1D0554",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "1834458001",
+   "PrimaryName": "TESTOWNER F2BA9A",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "1834458002",
+   "PrimaryName": "TESTOWNER BD9084",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "1834458003",
+   "PrimaryName": "TESTOWNER 74B2D1",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "1534400005",
+   "PrimaryName": "TESTOWNER 47C3BC",
+   "UseCode": 11
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "1834458004",
+   "PrimaryName": "TESTOWNER AB83FA",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "1834459001",
+   "PrimaryName": "TESTOWNER 7DEC2B",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "1834459002",
+   "PrimaryName": "TESTOWNER 9D8F3F",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "1834459003",
+   "PrimaryName": "TESTOWNER 50C657",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "1834459004",
+   "PrimaryName": "TESTOWNER A56357",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "1834459005",
+   "PrimaryName": "TESTOWNER 410921",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "1434356002",
+   "PrimaryName": "TESTOWNER 0145BD",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "1434383001",
+   "PrimaryName": "TESTOWNER 58BA3F",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "1735356005",
+   "PrimaryName": "TESTOWNER FA5F26",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "1834482001",
+   "PrimaryName": "TESTOWNER 9F9E45",
+   "UseCode": 40
+  }
+ ],
+ "layer": "https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/Parcel_BureauIL/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.3065889,
+    41.3222503
+   ]
+  },
+  {
+   "centroid": [
+    -89.5125113,
+    41.2940234
+   ]
+  },
+  {
+   "centroid": [
+    -89.3063577,
+    41.3222505
+   ]
+  },
+  {
+   "centroid": [
+    -89.5095889,
+    41.2940838
+   ]
+  },
+  {
+   "centroid": [
+    -89.1801925,
+    41.3211712
+   ]
+  },
+  {
+   "centroid": [
+    -89.5090742,
+    41.2941668
+   ]
+  },
+  {
+   "centroid": [
+    -89.4054822,
+    41.3213769
+   ]
+  },
+  {
+   "centroid": [
+    -89.5065788,
+    41.2938308
+   ]
+  },
+  {
+   "centroid": [
+    -89.2072395,
+    41.3213578
+   ]
+  },
+  {
+   "centroid": [
+    -89.2068755,
+    41.3213605
+   ]
+  },
+  {
+   "centroid": [
+    -89.3084912,
+    41.3222645
+   ]
+  },
+  {
+   "centroid": [
+    -89.2062712,
+    41.321365
+   ]
+  },
+  {
+   "centroid": [
+    -89.2059071,
+    41.3213677
+   ]
+  },
+  {
+   "centroid": [
+    -89.2055431,
+    41.3213704
+   ]
+  },
+  {
+   "centroid": [
+    -89.5496588,
+    41.3225772
+   ]
+  },
+  {
+   "centroid": [
+    -89.2051791,
+    41.3213731
+   ]
+  },
+  {
+   "centroid": [
+    -89.2046658,
+    41.3213769
+   ]
+  },
+  {
+   "centroid": [
+    -89.2043928,
+    41.321379
+   ]
+  },
+  {
+   "centroid": [
+    -89.2041198,
+    41.321381
+   ]
+  },
+  {
+   "centroid": [
+    -89.2038467,
+    41.321383
+   ]
+  },
+  {
+   "centroid": [
+    -89.2034827,
+    41.3213857
+   ]
+  },
+  {
+   "centroid": [
+    -89.6830304,
+    41.3245189
+   ]
+  },
+  {
+   "centroid": [
+    -89.6749529,
+    41.3235222
+   ]
+  },
+  {
+   "centroid": [
+    -89.3125598,
+    41.32236
+   ]
+  },
+  {
+   "centroid": [
+    -89.2029694,
+    41.3213896
+   ]
+  }
+ ],
+ "where": "1=1"
+}

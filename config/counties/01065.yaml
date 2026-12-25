@@ -1,0 +1,38 @@
+source_id: al.hale.parcels
+state: AL
+# Hale County (AL) tax parcels joined to the Revenue roll, published by the County on its own
+# ArcGIS Online organization (item 'Hale_Web_Service', owner HaleCounty, description 'Hale_
+# Service_New (use this one)'), layer 10 'PARCELS' (16,418 rows on 2026-12-18, data last edited
+# 2026-07-29; PARCEL_ID on every row, OWNERNAME on 16,328): owner, owner mailing address,
+# appraised land and improvement values, deed book/page.
+# The roll is a snapshot: deed dates thin out after September 2025 (122 after 2025-08-01, 21
+# after 2025-10-01), so ownership is as of about autumn 2025.
+# CONAME (4,423 rows) is a care-of line and is not mapped. SITUS_ADDR / PROPADDR1 are filled on
+# 9 rows only and are not mapped.
+layer_url: https://services9.arcgis.com/AhiZvN2uMZkZVfSu/arcgis/rest/services/Hale_Web_Service/FeatureServer/10
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "065"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_ID   # '0101020000002000'; PPIN / ACCOUNT are the account keys
+  owner1: OWNERNAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  land_value: LAND_VAL
+  bldg_value: IMP_VAL
+  deed_book: DEED_BOOK   # zero-padded as published ('00A118'); '0' (581 rows) is no reference
+  deed_page: DEED_PAGE
+extra_pii: [CONAME, SITUS_ADDR, PROPADDR1]
+value_basis: "LAND_VAL / IMP_VAL = appraised (market) land and improvement value from the Revenue roll. TOTALVALUE equals LAND_VAL + IMP_VAL on 11,475 rows but is lower on 4,843 (most likely current-use valuation of timber and farm land; the layer does not document it), so it is not mapped; NEW_VAL is empty. No assessed-value field. The layer has no year field, so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. DEED_BOOK / DEED_PAGE are mapped as published; DEED_DATE is not mapped and no instrument is written: the same book and page carry different dates on different rows (book 00A118 page 141 on three dates in 2026) and old book numbers carry 2025 dates, so it is not the recording date of that book and page. EXCODE (codes 1, 3, 4, 5 with no published meaning) is not mapped, so homestead is unknown. TAX_DIST, TAXES, building fields (YEAR_BLT, SQFT) and the legal description are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f13060bc7f444414bb283202e40ab6f2
+  summary: "Hale County (AL) ArcGIS Online organization (item owner HaleCounty, the County's account since 2019), public hosted feature service 'Hale_Web_Service', item access 'public', no login, token or fee. Item description 'Hale_Service_New (use this one)'; licenseInfo and accessInformation empty, no copyrightText or layer description (read 2026-12-18); no resale, redistribution, mailing-list or automated-access clause found. None of the org's 7 public items carries a use-restriction or redistribution clause (read 2026-12-18). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

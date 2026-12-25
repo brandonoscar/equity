@@ -1,0 +1,25 @@
+source_id: nd.rolette.parcels
+state: ND
+# Rolette County (ND) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcel_RoletteND; 8,014
+# rows on 2026-12-18, last edited 2026-12-08).
+# Owner name, the mailing street line (no city, state or ZIP field) and roll values.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_RoletteND/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "079"}
+fields:
+  parcel_id: TSC_Parcel_Number   # '15000015059000' style
+  owner1: TSC_Owner
+  mail_line1: TSC_Address
+  total_value: TSC_True_and_Full_Value
+  tax_year: TSC_Year
+value_basis: "TSC_True_and_Full_Value = the roll's true and full value (North Dakota's market-value basis); TSC_Year = roll year (2026 on rows checked 2026-12-18). TSC_Taxable_Value is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=63bcd6510d5949c28ff278d729c9198a
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_RoletteND', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item f9d3613bef6e43c6a452c4451b1c7037) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

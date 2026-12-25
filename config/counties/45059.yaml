@@ -1,0 +1,36 @@
+source_id: sc.laurens.parcels
+state: SC
+# Laurens County (SC) tax parcels joined to the Assessor's owner records, on the County's own
+# public ArcGIS Server (laurenscountygis.org, service Baselayers, layer 84 'Parcel'; 45,129 rows
+# on 2026-12-18, rebuilt nightly: Test_Date 2026-12-17 on sampled rows; TMS on every row, Name1
+# on 44,970; 4,118 sale dates in 2026): owner names, owner mailing address, property address,
+# deed book/page.
+# Owner is Name1 and Name2 joined with a line break, so Name1 / Name2 are mapped instead. Name2
+# (13,834 rows) is a co-owner; 136 rows carry a care-of line ('C/O ...', '% ...') there instead,
+# kept as published.
+# Mailing_City_State_ZIP reads 'CITY SC 29644'; 4,847 rows spell the state 'S C', which does not
+# parse, so those rows keep the mailing street with no city, state or ZIP (not guessed).
+layer_url: https://www.laurenscountygis.org/arcgis/rest/services/Baselayers/MapServer/84
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "059"}
+fields:
+  parcel_id: TMS         # tax map number, '148-00-00-006'
+  owner1: Name1
+  owner2: Name2
+  mail_line1: Mailing_Address
+  mail_city_state_zip: Mailing_City_State_ZIP
+  situs_line1: Property_Address   # filled on 25,210 rows (2 read '0 <street>', kept as published)
+  situs_state: {const: SC}
+  deed_book: Deed_Book   # '1976' (filled on 43,280 rows)
+  deed_page: Deed_Page
+extra_pii: [Owner]
+value_basis: "NO VALUES: the layer carries no appraised or assessed value and no tax year. Deed_Book / Deed_Page are the book and page of the last deed; Sale_Date is 'YYYYMMDD' text, a form the adapter's deed_date does not read, so no instrument is written (the book and page stay on the parcel record). Sale_Price, Plat_Book / Plat_Page, Neighborhood, District, Fire_Code, Town_Code, Lots and Acres are not mapped."
+terms:
+  url: https://www.laurenscountygis.org/arcgis/rest/services/Baselayers/MapServer
+  summary: "Laurens County (SC) GIS public ArcGIS Server (laurenscountygis.org, behind the County's parcel viewer laurenscountygis.org/parcel, listed by SC DNR as the county's parcel viewer, no login), service Baselayers ('Information includes property tax parcels, roads, gas, electricity, water, and so on in Laurens County, SC.'); public, no token or fee (the DataExport folder needs a token and is not used). No license, use-constraint or disclaimer text in any public service or layer metadata on the server (read 2026-12-18); no resale, redistribution, mailing-list or automated-access clause found. www.laurenscountygis.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

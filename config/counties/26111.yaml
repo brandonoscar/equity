@@ -1,0 +1,33 @@
+source_id: mi.midland.parcels
+state: MI
+# Midland County (MI) 'Tax Parcels maintained by Midland County Equalization Department'
+# (ArcGIS Online item 'Land Information', owner opendata_midlandcounty; 24,702 rows on
+# 2026-12-18, data last edited 2026-01-20; ParcelNumber on 24,635, OwnerName on 24,636): owner,
+# owner mailing address, property address, class. 'Midland city parcels not included' (item
+# description): the City of Midland keeps its own assessing roll. No value fields.
+layer_url: https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/Land_Information/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "111"}
+fields:
+  parcel_id: ParcelNumber   # '090-825-500-410-00'
+  owner1: OwnerName
+  mail_line1: OwnerStreetAddress
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropAddressCombined
+  situs_city: PropAddressCity
+  situs_state: PropAddressState
+  situs_zip: PropAddressZip
+  land_use_code: PropertyClass
+  land_use_desc: PropertyClassDesc
+value_basis: "The layer has no value or tax-year fields; no assessment facts are emitted. Covers the county outside the City of Midland."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ef74c19067fa4c7c9776ebe86195bba6
+  summary: "Midland County ArcGIS Online org (open-data account opendata_midlandcounty; the org also holds the county's tax map, delinquent-parcel and Equalization field layers) item 'Land Information', public hosted feature service, no login, token or fee. Description: 'Parcel boundaries exported from the Midland County Parcel Fabric. Midland city parcels not included.' No licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

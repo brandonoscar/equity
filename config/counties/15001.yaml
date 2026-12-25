@@ -1,0 +1,33 @@
+source_id: hi.hawaii.parcels
+state: HI
+# Hawaii County (HI) 'Hawaii County Parcels' on the Hawaii Statewide GIS Program server (layer
+# copyright 'County of Hawaii; Hawaii Statewide GIS Program'; 'TMK Parcel Boundaries for the
+# County of Hawaii as of April, 2026. Source: County of Hawaii, April 27, 2026'; 135,718 rows on
+# 2026-12-22, majorowner and landvalue filled on all): one polygon per TMK with the major owner
+# of record, land and building values and exemptions, the property class (pittcode) and the
+# homeowner exemption flag. tmk_txt is the 9-digit TMK (county digit 3 + zone, section, plat,
+# parcel) that hi.statewide.parcels calls tmk_txt, so both give 15001-<TMK> (a few TMKs, e.g.
+# the '...999' road and water lots, have several polygons: the lowest objectid is kept). No
+# mailing address or situs in the layer. Found through the ArcGIS Online pointer item
+# 'Parcels - HI - Hawaii County' (owner GDITAdmin), which links this layer.
+layer_url: https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/5
+order_by: objectid
+location: rings             # MapServer: parcel point from the rings (docs/sources/parcel-geometry.md)
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: tmk_txt     # '389014053'
+  owner1: majorowner     # one line, the major owner only; people as 'LAST,FIRST' or 'LAST, F'
+  land_value: landvalue
+  bldg_value: bldgvalue
+  homestead: homeowner   # 'Y' 42,486 / 'N' 93,208 / 'U' 24 (unknown, not read as either)
+  land_use_code: pittcode   # real property tax class code
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "landvalue / bldgvalue = County of Hawaii Real Property Tax Office land and building assessed values as carried in the county's April 2026 parcel extract (the layer says 'Attributes are for assessment purposes only'; it does not name the roll year). No tax-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. landexempt / bldgexempt (exemption amounts), taxacres, nhoodcode and the qPublic link are not mapped. homeowner Y/N is the home (owner-occupant) exemption flag, mapped as homestead."
+terms:
+  url: https://geodata.hawaii.gov/arcgis/rest/services/ParcelsZoning/MapServer/5
+  summary: "Hawaii Statewide GIS Program (Office of Planning and Sustainable Development) public map service ParcelsZoning, layer 5 'Hawaii County Parcels' (source County of Hawaii, 2026-04-27), the same server and service family hi.statewide.parcels reads; free, no login, token or fee. Service copyright text (read 2026-12-22) is a disclaimer only: derived from public records, 'not warranted for content or accuracy', not a legal representation, users should verify suitability. Layer description: 'intended to provide a visual reference only ... Attributes are for assessment purposes only and are subject to change at any time.' No resale, redistribution, commercial-use or mailing-list clause. geodata.hawaii.gov/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

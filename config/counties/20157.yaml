@@ -1,0 +1,36 @@
+source_id: ks.republic.parcels
+state: KS
+# Republic County (KS) Appraiser parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Republic_County_KS, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), map service 'Appraiser Data' layer 'Parcel' (7,279 rows on 2026-12-18; 7,272
+# distinct PIDs, 7 parcels published twice). Read through Geocortex's public REST pass-through of
+# the site's ArcGIS map service, which the public viewer itself uses; no login. Mapped: parcel
+# id, owner name, owner mailing address, property address, property type, last deed book/page.
+# No values in the layer.
+# PartyAddress is 'STREET<newline>CITY, ST ZIP' (one comma; some rows add an 'ATTN:' line), so
+# the adapter keeps it whole as the street line. City / State / ZIP mix the situs city
+# (sometimes cut to five letters) with the mailing ZIP and are not mapped. SitusAddress is
+# 'STREET, CITY, KS ZIP'; 3,545 of 7,279 rows (rural land) read '00000 <street>' and are kept
+# as published.
+layer_url: https://sites7.integritygis.com/Geocortex/Essentials/REST/sites/Republic_County_KS/map/mapservices/14/rest/services/x/MapServer/7
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # shared IntegrityGIS servers (53 MO counties and other KS/IA sites)
+county: {constant: "157"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: CAMANUM     # '079-107-35-0-00-00-005.00-0' (dashed Kansas PIN; PID is the undashed form)
+  owner1: PartyName
+  mail_full: PartyAddress
+  situs_full: SitusAddress
+  land_use_desc: PropertyTypeDesc   # 'Agricultural Use', 'Residential', 'Farm Homesite' ...
+  deed_book: Book        # '2021' (filled on 5,176 rows)
+  deed_page: Page        # '000121-122' (a page range on some rows, kept as published)
+value_basis: "No value fields in this layer. SaleDate / Price / TransferValidityDesc describe the last sale (Price is empty on sampled rows); SaleDate is a sale date, not the recording date of Book / Page, so no instrument is written. Taxing units, neighborhood, agricultural acres and the legal description are not mapped."
+terms:
+  url: https://sites7.integritygis.com/Geocortex/Essentials/REST/sites/Republic_County_KS
+  summary: "Republic County (KS) public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Republic_County_KS (viewer Republic_H5); public, no login, token or fee. Map service copyrightText, description and document info empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, disclaimer, redistribution or commercial-use text. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. sites7.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

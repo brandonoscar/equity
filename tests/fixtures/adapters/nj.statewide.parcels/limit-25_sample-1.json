@@ -1,6 +1,9 @@
 {
  "attributes": [
   {
+   "DEED_BOOK": "06363",
+   "DEED_DATE": "200306",
+   "DEED_PAGE": "00955",
    "OBJECTID": 1,
    "PAMS_PIN": "2001_1205_6",
    "PCL_MUN": "2001",
@@ -8,6 +11,9 @@
    "PROP_LOC": "TESTOWNER D36F72"
   },
   {
+   "DEED_BOOK": "05779",
+   "DEED_DATE": "090825",
+   "DEED_PAGE": "00664",
    "OBJECTID": 2,
    "PAMS_PIN": "2001_1303_4",
    "PCL_MUN": "2001",
@@ -15,6 +21,9 @@
    "PROP_LOC": "TESTOWNER BBB4D7"
   },
   {
+   "DEED_BOOK": "04174",
+   "DEED_DATE": "941008",
+   "DEED_PAGE": "00054",
    "OBJECTID": 3,
    "PAMS_PIN": "2001_4602_35",
    "PCL_MUN": "2001",
@@ -22,6 +31,9 @@
    "PROP_LOC": "TESTOWNER D31E1E"
   },
   {
+   "DEED_BOOK": "05518",
+   "DEED_DATE": "050522",
+   "DEED_PAGE": "00415",
    "OBJECTID": 4,
    "PAMS_PIN": "2001_3201_47.03",
    "PCL_MUN": "2001",
@@ -29,6 +41,9 @@
    "PROP_LOC": "TESTOWNER E18F4F"
   },
   {
+   "DEED_BOOK": "04813",
+   "DEED_DATE": "990507",
+   "DEED_PAGE": "00114",
    "OBJECTID": 5,
    "PAMS_PIN": "2001_3205_5",
    "PCL_MUN": "2001",
@@ -36,6 +51,9 @@
    "PROP_LOC": "TESTOWNER 6F6DB6"
   },
   {
+   "DEED_BOOK": "05307",
+   "DEED_DATE": "020723",
+   "DEED_PAGE": "00137",
    "OBJECTID": 6,
    "PAMS_PIN": "2001_4503_9",
    "PCL_MUN": "2001",
@@ -43,6 +61,9 @@
    "PROP_LOC": "TESTOWNER 597840"
   },
   {
+   "DEED_BOOK": "04136",
+   "DEED_DATE": "940720",
+   "DEED_PAGE": "00252",
    "OBJECTID": 7,
    "PAMS_PIN": "2001_504_68",
    "PCL_MUN": "2001",
@@ -50,6 +71,9 @@
    "PROP_LOC": "TESTOWNER E83AAA"
   },
   {
+   "DEED_BOOK": "04079",
+   "DEED_DATE": "940301",
+   "DEED_PAGE": "00137",
    "OBJECTID": 8,
    "PAMS_PIN": "2001_2105_9",
    "PCL_MUN": "2001",
@@ -57,6 +81,9 @@
    "PROP_LOC": "TESTOWNER 7B469D"
   },
   {
+   "DEED_BOOK": null,
+   "DEED_DATE": null,
+   "DEED_PAGE": null,
    "OBJECTID": 9,
    "PAMS_PIN": "2001_211_4",
    "PCL_MUN": "2001",
@@ -64,6 +91,9 @@
    "PROP_LOC": "TESTOWNER 9380D9"
   },
   {
+   "DEED_BOOK": "03637",
+   "DEED_DATE": "900502",
+   "DEED_PAGE": "00763",
    "OBJECTID": 10,
    "PAMS_PIN": "2001_3806_5",
    "PCL_MUN": "2001",
@@ -71,6 +101,9 @@
    "PROP_LOC": "TESTOWNER BCBA22"
   },
   {
+   "DEED_BOOK": "03328",
+   "DEED_DATE": "830718",
+   "DEED_PAGE": "00362",
    "OBJECTID": 11,
    "PAMS_PIN": "2001_504_8",
    "PCL_MUN": "2001",
@@ -78,6 +111,9 @@
    "PROP_LOC": "TESTOWNER BC4973"
   },
   {
+   "DEED_BOOK": "04317",
+   "DEED_DATE": "951108",
+   "DEED_PAGE": "00047",
    "OBJECTID": 12,
    "PAMS_PIN": "2001_2302_21",
    "PCL_MUN": "2001",
@@ -85,6 +121,9 @@
    "PROP_LOC": "TESTOWNER 93D78E"
   },
   {
+   "DEED_BOOK": "06533",
+   "DEED_DATE": "231117",
+   "DEED_PAGE": "02322",
    "OBJECTID": 13,
    "PAMS_PIN": "2001_504_43",
    "PCL_MUN": "2001",
@@ -92,6 +131,9 @@
    "PROP_LOC": "TESTOWNER B0BAE2"
   },
   {
+   "DEED_BOOK": "06525",
+   "DEED_DATE": "230925",
+   "DEED_PAGE": "02839",
    "OBJECTID": 14,
    "PAMS_PIN": "2001_3101_17",
    "PCL_MUN": "2001",
@@ -99,6 +141,9 @@
    "PROP_LOC": "TESTOWNER A25119"
   },
   {
+   "DEED_BOOK": "04152",
+   "DEED_DATE": "940608",
+   "DEED_PAGE": "00205",
    "OBJECTID": 15,
    "PAMS_PIN": "2001_3601_8",
    "PCL_MUN": "2001",
@@ -106,6 +151,9 @@
    "PROP_LOC": "TESTOWNER 53E5B8"
   },
   {
+   "DEED_BOOK": "06010",
+   "DEED_DATE": "140624",
+   "DEED_PAGE": "00067",
    "OBJECTID": 16,
    "PAMS_PIN": "2001_2303_59",
    "PCL_MUN": "2001",
@@ -113,6 +161,9 @@
    "PROP_LOC": "TESTOWNER D3DF13"
   },
   {
+   "DEED_BOOK": null,
+   "DEED_DATE": null,
+   "DEED_PAGE": null,
    "OBJECTID": 17,
    "PAMS_PIN": "2001_3802_8",
    "PCL_MUN": "2001",
@@ -120,6 +171,9 @@
    "PROP_LOC": "TESTOWNER AB0B6F"
   },
   {
+   "DEED_BOOK": "06286",
+   "DEED_DATE": "180823",
+   "DEED_PAGE": "00251",
    "OBJECTID": 18,
    "PAMS_PIN": "2001_1001_2",
    "PCL_MUN": "2001",
@@ -127,6 +181,9 @@
    "PROP_LOC": "TESTOWNER 333289"
   },
   {
+   "DEED_BOOK": "05954",
+   "DEED_DATE": "130516",
+   "DEED_PAGE": "00502",
    "OBJECTID": 19,
    "PAMS_PIN": "2001_2801_45",
    "PCL_MUN": "2001",
@@ -134,6 +191,9 @@
    "PROP_LOC": "TESTOWNER A2CFD5"
   },
   {
+   "DEED_BOOK": "05246",
+   "DEED_DATE": "020227",
+   "DEED_PAGE": "00156",
    "OBJECTID": 20,
    "PAMS_PIN": "2001_2402_5",
    "PCL_MUN": "2001",
@@ -141,6 +201,9 @@
    "PROP_LOC": "TESTOWNER 7E61FF"
   },
   {
+   "DEED_BOOK": "06537",
+   "DEED_DATE": "240206",
+   "DEED_PAGE": "02945",
    "OBJECTID": 21,
    "PAMS_PIN": "2001_1713_2",
    "PCL_MUN": "2001",
@@ -148,6 +211,9 @@
    "PROP_LOC": "TESTOWNER 408D14"
   },
   {
+   "DEED_BOOK": "05212",
+   "DEED_DATE": "011212",
+   "DEED_PAGE": "00304",
    "OBJECTID": 22,
    "PAMS_PIN": "2001_3001_21",
    "PCL_MUN": "2001",
@@ -155,6 +221,9 @@
    "PROP_LOC": "TESTOWNER 3BFDFA"
   },
   {
+   "DEED_BOOK": "06378",
+   "DEED_DATE": "200710",
+   "DEED_PAGE": "02215",
    "OBJECTID": 23,
    "PAMS_PIN": "2001_1401_19",
    "PCL_MUN": "2001",
@@ -162,6 +231,9 @@
    "PROP_LOC": "TESTOWNER C45D96"
   },
   {
+   "DEED_BOOK": "06464",
+   "DEED_DATE": "220427",
+   "DEED_PAGE": "02363",
    "OBJECTID": 24,
    "PAMS_PIN": "2001_401_23",
    "PCL_MUN": "2001",
@@ -169,6 +241,9 @@
    "PROP_LOC": "TESTOWNER 285DF5"
   },
   {
+   "DEED_BOOK": "05789",
+   "DEED_DATE": "091016",
+   "DEED_PAGE": "00717",
    "OBJECTID": 25,
    "PAMS_PIN": "2001_3604_1.04",
    "PCL_MUN": "2001",
@@ -177,5 +252,157 @@
   }
  ],
  "layer": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -74.4404886,
+    40.6732033
+   ]
+  },
+  {
+   "centroid": [
+    -74.4369424,
+    40.6775175
+   ]
+  },
+  {
+   "centroid": [
+    -74.4047445,
+    40.6774956
+   ]
+  },
+  {
+   "centroid": [
+    -74.4351429,
+    40.6667823
+   ]
+  },
+  {
+   "centroid": [
+    -74.4314686,
+    40.6650064
+   ]
+  },
+  {
+   "centroid": [
+    -74.4039638,
+    40.6693858
+   ]
+  },
+  {
+   "centroid": [
+    -74.4521792,
+    40.6774697
+   ]
+  },
+  {
+   "centroid": [
+    -74.4310904,
+    40.6696745
+   ]
+  },
+  {
+   "centroid": [
+    -74.4405658,
+    40.6859218
+   ]
+  },
+  {
+   "centroid": [
+    -74.3894582,
+    40.6905528
+   ]
+  },
+  {
+   "centroid": [
+    -74.4465414,
+    40.6795999
+   ]
+  },
+  {
+   "centroid": [
+    -74.4274039,
+    40.6732323
+   ]
+  },
+  {
+   "centroid": [
+    -74.447479,
+    40.6774652
+   ]
+  },
+  {
+   "centroid": [
+    -74.4406321,
+    40.6623829
+   ]
+  },
+  {
+   "centroid": [
+    -74.4094068,
+    40.676667
+   ]
+  },
+  {
+   "centroid": [
+    -74.4223388,
+    40.6774291
+   ]
+  },
+  {
+   "centroid": [
+    -74.3939129,
+    40.69041
+   ]
+  },
+  {
+   "centroid": [
+    -74.4595077,
+    40.672682
+   ]
+  },
+  {
+   "centroid": [
+    -74.4470629,
+    40.6664393
+   ]
+  },
+  {
+   "centroid": [
+    -74.4166639,
+    40.6775004
+   ]
+  },
+  {
+   "centroid": [
+    -74.4445379,
+    40.6722054
+   ]
+  },
+  {
+   "centroid": [
+    -74.4436503,
+    40.6674195
+   ]
+  },
+  {
+   "centroid": [
+    -74.4278925,
+    40.6855232
+   ]
+  },
+  {
+   "centroid": [
+    -74.4284584,
+    40.6944294
+   ]
+  },
+  {
+   "centroid": [
+    -74.414832,
+    40.6778572
+   ]
+  }
+ ],
  "where": "1=1"
 }

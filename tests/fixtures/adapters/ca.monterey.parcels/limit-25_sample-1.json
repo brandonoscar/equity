@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "APN_FORMAT": "239-041-020-000",
+   "Current_Document_Date": 1691020800000,
+   "Current_Document_Number": "2023023950  ",
+   "Improved_Value": 8843400,
+   "Land_Use_Code": "1CX ",
+   "Land_Value": 4161600,
+   "OBJECTID": 1,
+   "Zoning": "RC/40-D-S(see note)"
+  },
+  {
+   "APN_FORMAT": "418-301-048-000",
+   "Current_Document_Date": 1585612800000,
+   "Current_Document_Number": "2020015958  ",
+   "Improved_Value": 0,
+   "Land_Use_Code": "3B  ",
+   "Land_Value": 32912,
+   "OBJECTID": 2,
+   "Zoning": "RC/40-D"
+  },
+  {
+   "APN_FORMAT": "418-301-031-000",
+   "Current_Document_Date": 1790726400000,
+   "Current_Document_Number": "2026033501  ",
+   "Improved_Value": 0,
+   "Land_Use_Code": "4H  ",
+   "Land_Value": 3715,
+   "OBJECTID": 3,
+   "Zoning": "PG/160"
+  },
+  {
+   "APN_FORMAT": "418-281-033-000",
+   "Current_Document_Date": 1782259200000,
+   "Current_Document_Number": "2026021366  ",
+   "Improved_Value": 123500,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 517048,
+   "OBJECTID": 4,
+   "Zoning": "RC/20"
+  },
+  {
+   "APN_FORMAT": "127-061-043-000",
+   "Current_Document_Date": 1600387200000,
+   "Current_Document_Number": "2020049315  ",
+   "Improved_Value": 0,
+   "Land_Use_Code": "3B  ",
+   "Land_Value": 233550,
+   "OBJECTID": 5,
+   "Zoning": "LDR/2.5"
+  },
+  {
+   "APN_FORMAT": "419-241-015-000",
+   "Current_Document_Date": 1602720000000,
+   "Current_Document_Number": "2020057696  ",
+   "Improved_Value": 772855,
+   "Land_Use_Code": "3EX ",
+   "Land_Value": 662447,
+   "OBJECTID": 6,
+   "Zoning": "RDR/40-D(CZ)"
+  },
+  {
+   "APN_FORMAT": "133-072-024-000",
+   "Current_Document_Date": 995036779000,
+   "Current_Document_Number": "197711100987",
+   "Improved_Value": 0,
+   "Land_Use_Code": "7A  ",
+   "Land_Value": 0,
+   "OBJECTID": 7,
+   "Zoning": "RC(CZ)"
+  },
+  {
+   "APN_FORMAT": "424-011-031-000",
+   "Current_Document_Date": 1602720000000,
+   "Current_Document_Number": "2020057303  ",
+   "Improved_Value": 27601,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 662447,
+   "OBJECTID": 8,
+   "Zoning": "WSC/40-D(CZ)"
+  },
+  {
+   "APN_FORMAT": "424-406-001-000",
+   "Current_Document_Date": 1466121600000,
+   "Current_Document_Number": "2016033425  ",
+   "Improved_Value": 467286,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 301865,
+   "OBJECTID": 9,
+   "Zoning": "PG/160"
+  },
+  {
+   "APN_FORMAT": "424-281-015-000",
+   "Current_Document_Date": 1667433600000,
+   "Current_Document_Number": "2022047311  ",
+   "Improved_Value": 196323,
+   "Land_Use_Code": "3G  ",
+   "Land_Value": 212241,
+   "OBJECTID": 10,
+   "Zoning": "RG/40"
+  },
+  {
+   "APN_FORMAT": "424-406-016-000",
+   "Current_Document_Date": 1664236800000,
+   "Current_Document_Number": "2022039678  ",
+   "Improved_Value": 0,
+   "Land_Use_Code": "4B  ",
+   "Land_Value": 7313,
+   "OBJECTID": 11,
+   "Zoning": "PG/160"
+  },
+  {
+   "APN_FORMAT": "137-121-006-000",
+   "Current_Document_Date": 1769731200000,
+   "Current_Document_Number": "2026002900  ",
+   "Improved_Value": 870101,
+   "Land_Use_Code": "3H  ",
+   "Land_Value": 5265247,
+   "OBJECTID": 12,
+   "Zoning": "F/40"
+  },
+  {
+   "APN_FORMAT": "424-405-024-000",
+   "Current_Document_Date": 1127260800000,
+   "Current_Document_Number": "2005098572  ",
+   "Improved_Value": 500000,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 350000,
+   "OBJECTID": 13,
+   "Zoning": "PG/160"
+  },
+  {
+   "APN_FORMAT": "181-181-002-000",
+   "Current_Document_Date": 1536883200000,
+   "Current_Document_Number": "2018040624  ",
+   "Improved_Value": 284453,
+   "Land_Use_Code": "3F  ",
+   "Land_Value": 568911,
+   "OBJECTID": 14,
+   "Zoning": "RDR/B-6(CZ)"
+  },
+  {
+   "APN_FORMAT": "135-092-001-000",
+   "Current_Document_Date": 658972800000,
+   "Current_Document_Number": "2008035684  ",
+   "Improved_Value": 0,
+   "Land_Use_Code": "4C  ",
+   "Land_Value": 38872,
+   "OBJECTID": 15,
+   "Zoning": "F/40"
+  },
+  {
+   "APN_FORMAT": "416-221-008-000",
+   "Current_Document_Date": 1673568000000,
+   "Current_Document_Number": "2023001195  ",
+   "Improved_Value": 465429,
+   "Land_Use_Code": "3EX ",
+   "Land_Value": 408661,
+   "OBJECTID": 16,
+   "Zoning": "LDR/1-D(see note)"
+  },
+  {
+   "APN_FORMAT": "141-092-003-000",
+   "Current_Document_Date": 1412035200000,
+   "Current_Document_Number": "2014046517  ",
+   "Improved_Value": 256599,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 169255,
+   "OBJECTID": 17,
+   "Zoning": "RDR/B-6"
+  },
+  {
+   "APN_FORMAT": "125-501-001-000",
+   "Current_Document_Date": 1388966400000,
+   "Current_Document_Number": "2014000714  ",
+   "Improved_Value": 1062818,
+   "Land_Use_Code": "8M  ",
+   "Land_Value": 1656748,
+   "OBJECTID": 18,
+   "Zoning": "LDR/2.5"
+  },
+  {
+   "APN_FORMAT": "416-621-003-000",
+   "Current_Document_Date": 900633600000,
+   "Current_Document_Number": "1999IX071798",
+   "Improved_Value": 0,
+   "Land_Use_Code": "1A  ",
+   "Land_Value": 17322,
+   "OBJECTID": 19,
+   "Zoning": "RDR/5.1-D"
+  },
+  {
+   "APN_FORMAT": "003-012-017-000",
+   "Current_Document_Date": 940809600000,
+   "Current_Document_Number": "20009979559 ",
+   "Improved_Value": 0,
+   "Land_Use_Code": "7A  ",
+   "Land_Value": 0,
+   "OBJECTID": 20,
+   "Zoning": "None"
+  },
+  {
+   "APN_FORMAT": "129-161-005-000",
+   "Current_Document_Date": 1594080000000,
+   "Current_Document_Number": "2020032775  ",
+   "Improved_Value": 228681,
+   "Land_Use_Code": "1E  ",
+   "Land_Value": 294024,
+   "OBJECTID": 21,
+   "Zoning": "RDR/5(CZ)"
+  },
+  {
+   "APN_FORMAT": "024-271-070-000",
+   "Current_Document_Date": 1387497600000,
+   "Current_Document_Number": "2013076475  ",
+   "Improved_Value": 6501974,
+   "Land_Use_Code": "2F  ",
+   "Land_Value": 3125947,
+   "OBJECTID": 22,
+   "Zoning": "None"
+  },
+  {
+   "APN_FORMAT": "125-581-013-000",
+   "Current_Document_Date": 1528156800000,
+   "Current_Document_Number": "2018024788  ",
+   "Improved_Value": 388792,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 464232,
+   "OBJECTID": 23,
+   "Zoning": "RDR/B-6"
+  },
+  {
+   "APN_FORMAT": "420-263-055-000",
+   "Current_Document_Date": 1782432000000,
+   "Current_Document_Number": "2026021754  ",
+   "Improved_Value": 637523,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 198303,
+   "OBJECTID": 24,
+   "Zoning": "LDR/5"
+  },
+  {
+   "APN_FORMAT": "267-141-020-000",
+   "Current_Document_Date": 1495756800000,
+   "Current_Document_Number": "2017028114  ",
+   "Improved_Value": 827625,
+   "Land_Use_Code": "3E  ",
+   "Land_Value": 443921,
+   "OBJECTID": 25,
+   "Zoning": "LDR/2.5-D"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.8160177,
+    36.473489
+   ]
+  },
+  {
+   "centroid": [
+    -121.5041282,
+    36.3483129
+   ]
+  },
+  {
+   "centroid": [
+    -121.5090184,
+    36.3137102
+   ]
+  },
+  {
+   "centroid": [
+    -121.6004134,
+    36.3726193
+   ]
+  },
+  {
+   "centroid": [
+    -121.6594825,
+    36.8133146
+   ]
+  },
+  {
+   "centroid": [
+    -121.7971963,
+    36.2508185
+   ]
+  },
+  {
+   "centroid": [
+    -121.7334648,
+    36.774626
+   ]
+  },
+  {
+   "centroid": [
+    -121.397466,
+    35.8358387
+   ]
+  },
+  {
+   "centroid": [
+    -120.5649517,
+    35.8032734
+   ]
+  },
+  {
+   "centroid": [
+    -121.0516429,
+    35.8103114
+   ]
+  },
+  {
+   "centroid": [
+    -120.5670182,
+    35.8063562
+   ]
+  },
+  {
+   "centroid": [
+    -121.5473958,
+    36.6282005
+   ]
+  },
+  {
+   "centroid": [
+    -120.5770861,
+    35.7943912
+   ]
+  },
+  {
+   "centroid": [
+    -121.6692882,
+    36.8698157
+   ]
+  },
+  {
+   "centroid": [
+    -121.7369118,
+    36.7379295
+   ]
+  },
+  {
+   "centroid": [
+    -121.7118706,
+    36.5712163
+   ]
+  },
+  {
+   "centroid": [
+    -121.6377877,
+    36.8634236
+   ]
+  },
+  {
+   "centroid": [
+    -121.6624139,
+    36.7963032
+   ]
+  },
+  {
+   "centroid": [
+    -121.708192,
+    36.5765826
+   ]
+  },
+  {
+   "centroid": [
+    -121.6363964,
+    36.6658635
+   ]
+  },
+  {
+   "centroid": [
+    -121.7052619,
+    36.837869
+   ]
+  },
+  {
+   "centroid": [
+    -121.2455447,
+    36.314059
+   ]
+  },
+  {
+   "centroid": [
+    -121.629266,
+    36.795525
+   ]
+  },
+  {
+   "centroid": [
+    -121.1706574,
+    36.1599336
+   ]
+  },
+  {
+   "centroid": [
+    -121.6548365,
+    36.905786
+   ]
+  }
+ ],
+ "where": "(Data_Status = 'A') AND (1=1)"
+}

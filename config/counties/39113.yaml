@@ -1,0 +1,42 @@
+source_id: oh.montgomery.parcels
+state: OH
+# Montgomery County (OH) Auditor's own ArcGIS Online organization (Montgomery County Auditors
+# Office, urlKey Mont-Co, item owner Mont_Co_Auditor), hosted feature service
+# 'TaxParcel2025_public' layer 0 'TaxParcels' (item e5df29da53f347d9b7bddb66a6ad12fd; 272,991
+# rows on 2026-12-22, data last edited 2026-12-18): tax parcels in the Esri local government
+# schema joined to the Auditor's roll. Owner name, owner mailing address, class and use, current
+# and prior market value. The same organization publishes the qualified-sales views read by
+# oh.montgomery.qualified_sales, keyed by the same parcelid. oh.statewide.parcels carries
+# Montgomery with owner names withheld.
+# parcelid ('R72 15711 0021') is filled on every row; 269 right-of-way polygons carry parcelid
+# 'ROW' (no owner, no value) and are filtered out so they do not collapse into one fake parcel.
+# ownernme1 is blank on 26,103 rows (no class code either); ownernme2, building, unit, lndvalue,
+# the assessed-value, ZIP and date columns are empty on every row and not mapped.
+# pstlcity holds city, state and ZIP in one string ('DAYTON OH 45402'); on about 63,600 rows the
+# ZIP+4 follows after a space ('DAYTON OH 45402 1234'), which the city/state/ZIP parser does not
+# read, so those owners keep the street line without city or ZIP. siteaddress is published as
+# 'street, city, ZIP' with no state, a form the adapter's situs parsers split wrongly (the city
+# stays on the street line), so situs is not mapped. cnvyname (conveyance name) is not mapped.
+layer_url: https://services8.arcgis.com/O6MENQVX63Jn4008/arcgis/rest/services/TaxParcel2025_public/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "113"}
+filter: "parcelid IS NOT NULL AND parcelid <> 'ROW'"
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: parcelid     # 'R72 15711 0021' (whitespace removed in the key, as on the sales)
+  owner1: ownernme1
+  mail_line1: pstladdress
+  mail_city_state_zip: pstlcity   # 'DAYTON OH 45402'
+  land_use_code: usecd    # '510'
+  land_use_desc: usedscrp
+  total_value: cntmktval
+value_basis: "cntmktval = the Auditor's current (appraised) market value; Ohio taxes 35% of it (assessed value), which this layer does not publish (cntassdval and prvassdval are empty on every row). prvmktval (prior market value) and the tax amounts are not mapped. 29,138 rows have cntmktval 0. No land / building split (lndvalue is empty). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No homestead flag in the layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e5df29da53f347d9b7bddb66a6ad12fd
+  summary: "Montgomery County Auditors Office ArcGIS Online organization (Mont-Co), public hosted feature service, no login, token or fee; 272,991 rows on 2026-12-22. Item licenseInfo, accessInformation and description empty. Of the owner's 60 public items, the older ones carry only Esri's Apache 2.0 licence text for the Esri solution template they were built from (not a term on the data); none states a use, resale, redistribution or commercial-use restriction. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

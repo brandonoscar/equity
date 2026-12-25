@@ -1,0 +1,27 @@
+source_id: sd.clark.parcels
+state: SD
+# Clark County parcels on the First District Association of Local Governments GIS server
+# (clarkmapnetpro MapServer layer 1 'Clark Parcels'; 7,630 rows on 2026-12-18, OWNER1 filled on
+# 7,185, last edit 2026-12): owner, additional owners and mailing address. No property address
+# or values in this layer. ATTENTION (the mail recipient) is not mapped.
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Clark/clarkmapnetpro/MapServer/1
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "025"}
+fields:
+  parcel_id: PARCEL_ID   # '3829' (county record number)
+  owner1: OWNER1
+  owner2: OWNER2         # 'additional owners'
+  mail_line1: MAILING_AD
+  mail_city: MAILING_CI
+  mail_state: MAILING_ST
+  mail_zip: MAILING_ZI
+value_basis: "No value, tax-year or deed fields in this layer (owner, mailing address, legal description, acres, school district only)."
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Clark/clarkmapnetpro/MapServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server MapServer behind the Clark County MapNet viewer; no login, token or fee. No copyrightText, licenseInfo or use-constraint text on the service (read 2026-12-18). The MapNet viewer's disclaimer (the www.1stdistrict.org county viewer's app bundle, read 2026-12-18): the data is 'provided \"as is\" without warranty', 'not a legal document and should not be substituted for a title search, appraisal, survey, or for zoning verification'; no resale, redistribution, commercial-use or automated-access clause. www.1stdistrict.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

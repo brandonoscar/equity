@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "MAILING_AD": "TESTOWNER 1CE3D5",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 0F744A",
+   "PARCELID": "06010100010030010",
+   "PROPERTY_A": "TESTOWNER CFB3DD"
+  },
+  {
+   "FID": 2,
+   "MAILING_AD": "TESTOWNER 9FEA66",
+   "MAILING_CI": "AUTAUGAVILLLE",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36003",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 92814A",
+   "PARCELID": "06010100010100000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 3,
+   "MAILING_AD": "TESTOWNER 2AEABB",
+   "MAILING_CI": "BIRMINGHAM",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "35226",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 6798A6",
+   "PARCELID": "06010100010100010",
+   "PROPERTY_A": "TESTOWNER 132E21"
+  },
+  {
+   "FID": 4,
+   "MAILING_AD": "TESTOWNER 30509C",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 707BDA",
+   "PARCELID": "06010100010120000",
+   "PROPERTY_A": "TESTOWNER F7A2FA"
+  },
+  {
+   "FID": 5,
+   "MAILING_AD": "TESTOWNER 4F9292",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER E753F1",
+   "PARCELID": "06010100020010000",
+   "PROPERTY_A": "TESTOWNER C6E988"
+  },
+  {
+   "FID": 6,
+   "MAILING_AD": "TESTOWNER 2CDE15",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 9B1CAF",
+   "PARCELID": "06010100020030000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 7,
+   "MAILING_AD": "TESTOWNER DE26AA",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER D82327",
+   "PARCELID": "06010100020050000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 8,
+   "MAILING_AD": "TESTOWNER 723305",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 62DDDA",
+   "PARCELID": "06010100020020000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 9,
+   "MAILING_AD": "TESTOWNER AD9CCB",
+   "MAILING_CI": "BIRMINGHAM",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "35226",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 1C2FCA",
+   "PARCELID": "06010100010110000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 10,
+   "MAILING_AD": "TESTOWNER 33ADC9",
+   "MAILING_CI": "PRATTVILLE",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36067",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER B84AC1",
+   "PARCELID": "06010100010040000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 11,
+   "MAILING_AD": "TESTOWNER 11D04E",
+   "MAILING_CI": "BIRMINGHAM",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "35226",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 6798A6",
+   "PARCELID": "06010100010090000",
+   "PROPERTY_A": "TESTOWNER 7CA761"
+  },
+  {
+   "FID": 12,
+   "MAILING_AD": "TESTOWNER A20AC5",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 87DE2D",
+   "PARCELID": "06010100030010000",
+   "PROPERTY_A": "TESTOWNER 285870"
+  },
+  {
+   "FID": 13,
+   "MAILING_AD": "TESTOWNER 62A432",
+   "MAILING_CI": "SARDIS",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36775",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 5E1B6D",
+   "PARCELID": "06010100010050000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 14,
+   "MAILING_AD": "TESTOWNER 43A336",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER D60242",
+   "PARCELID": "06010100070020000",
+   "PROPERTY_A": "TESTOWNER BE4514"
+  },
+  {
+   "FID": 15,
+   "MAILING_AD": "TESTOWNER 19E4A6",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER AC8576",
+   "PARCELID": "06010100010080000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 16,
+   "MAILING_AD": "TESTOWNER A61611",
+   "MAILING_CI": "PRATTVILLE",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36067",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER ADB486",
+   "PARCELID": "06010100040010000",
+   "PROPERTY_A": "TESTOWNER 132E21"
+  },
+  {
+   "FID": 17,
+   "MAILING_AD": "TESTOWNER FD031C",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 365DD7",
+   "PARCELID": "06010100030020000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 18,
+   "MAILING_AD": "TESTOWNER 62403E",
+   "MAILING_CI": "JEMISON",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "35085",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER DAB265 LLC",
+   "PARCELID": "06010100010060000",
+   "PROPERTY_A": "TESTOWNER CDB6C5"
+  },
+  {
+   "FID": 19,
+   "MAILING_AD": "TESTOWNER 19E4A6",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER AC8576",
+   "PARCELID": "06010100010070000",
+   "PROPERTY_A": "TESTOWNER 917161"
+  },
+  {
+   "FID": 20,
+   "MAILING_AD": "TESTOWNER 7F92F8",
+   "MAILING_CI": "MAPLESVILLE",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36750",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER AC8AF7",
+   "PARCELID": "06010100080010000",
+   "PROPERTY_A": "TESTOWNER 965200"
+  },
+  {
+   "FID": 21,
+   "MAILING_AD": "TESTOWNER AD9CCB",
+   "MAILING_CI": "BIRMINGHAM",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "35226",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 6798A6",
+   "PARCELID": "06010100050010000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 22,
+   "MAILING_AD": "TESTOWNER 18F85E",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "36006",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 365DD7",
+   "PARCELID": "06010100040020000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 23,
+   "MAILING_AD": "TESTOWNER 96203E",
+   "MAILING_CI": "SHELBY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "35143",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER ADE484",
+   "PARCELID": "06010100050020000",
+   "PROPERTY_A": "TESTOWNER 132E21"
+  },
+  {
+   "FID": 24,
+   "MAILING_AD": "TESTOWNER 374D75",
+   "MAILING_CI": "BIRMINGHAM",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "35226",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 6798A6",
+   "PARCELID": "06010100060010000",
+   "PROPERTY_A": " "
+  },
+  {
+   "FID": 25,
+   "MAILING_AD": "TESTOWNER BEF601",
+   "MAILING_CI": "BILLINGSLEY",
+   "MAILING_ST": "AL",
+   "MAILING_ZI": "360063308",
+   "MAILING__1": " ",
+   "OWNER_NAME": "TESTOWNER 157297",
+   "PARCELID": "06010100080020000",
+   "PROPERTY_A": " "
+  }
+ ],
+ "layer": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/2025_Parcels_With_Data_shp/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -86.7166172,
+    32.6613624
+   ]
+  },
+  {
+   "centroid": [
+    -86.7175037,
+    32.6614335
+   ]
+  },
+  {
+   "centroid": [
+    -86.7181856,
+    32.6615436
+   ]
+  },
+  {
+   "centroid": [
+    -86.7189765,
+    32.6613337
+   ]
+  },
+  {
+   "centroid": [
+    -86.7196105,
+    32.6615046
+   ]
+  },
+  {
+   "centroid": [
+    -86.7209321,
+    32.6614557
+   ]
+  },
+  {
+   "centroid": [
+    -86.7207244,
+    32.66104
+   ]
+  },
+  {
+   "centroid": [
+    -86.7201556,
+    32.6611544
+   ]
+  },
+  {
+   "centroid": [
+    -86.718539,
+    32.6611092
+   ]
+  },
+  {
+   "centroid": [
+    -86.7171795,
+    32.6611056
+   ]
+  },
+  {
+   "centroid": [
+    -86.7180345,
+    32.660808
+   ]
+  },
+  {
+   "centroid": [
+    -86.7194396,
+    32.6607414
+   ]
+  },
+  {
+   "centroid": [
+    -86.717428,
+    32.660782
+   ]
+  },
+  {
+   "centroid": [
+    -86.7156895,
+    32.6605597
+   ]
+  },
+  {
+   "centroid": [
+    -86.717704,
+    32.6606088
+   ]
+  },
+  {
+   "centroid": [
+    -86.7190455,
+    32.6604984
+   ]
+  },
+  {
+   "centroid": [
+    -86.7197395,
+    32.6603649
+   ]
+  },
+  {
+   "centroid": [
+    -86.7176093,
+    32.6603832
+   ]
+  },
+  {
+   "centroid": [
+    -86.717885,
+    32.6603813
+   ]
+  },
+  {
+   "centroid": [
+    -86.7143215,
+    32.6602425
+   ]
+  },
+  {
+   "centroid": [
+    -86.7184274,
+    32.6602907
+   ]
+  },
+  {
+   "centroid": [
+    -86.719345,
+    32.6601224
+   ]
+  },
+  {
+   "centroid": [
+    -86.7185182,
+    32.6601766
+   ]
+  },
+  {
+   "centroid": [
+    -86.7180326,
+    32.6600485
+   ]
+  },
+  {
+   "centroid": [
+    -86.714313,
+    32.6599292
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,26 @@
+source_id: nd.mchenry.parcels
+state: ND
+# McHenry County (ND) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcel_McHenry2; 15,863
+# rows on 2026-12-18, last edited 2026-12-18).
+# Owner name and roll values. TSC_Owner1_Address is 'LINE, CITY, ST, ZIP' (a comma before the
+# ZIP) that the adapter does not split, so it is not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_McHenry2/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "049"}
+fields:
+  parcel_id: TSC_Parcel_Number   # '05000000944000' style
+  owner1: TSC_Owner1
+  total_value: TSC_TL
+  tax_year: TSC_Year
+  land_use_desc: PrimaryParcelUse
+value_basis: "TSC_TL = the roll's total value (TSC_FM is the farm part); the layer does not label the basis (North Dakota assessors list true and full value); TSC_Year = roll year. TSC_Taxable is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a61c7716b5404cd2b8deb3ff8d3fe350
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_McHenry2', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 324a29fe5b5440639188dfc46c31796d) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

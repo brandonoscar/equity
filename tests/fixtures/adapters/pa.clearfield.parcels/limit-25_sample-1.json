@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "PIN": "00720040001119A",
+   "address": "6825 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "202005089",
+   "full_name": "TESTOWNER EB533F",
+   "prop_val": 5225,
+   "sale_date": "2020-05-18",
+   "situs": "TESTOWNER 2E9BA1",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 2,
+   "PIN": "00720040001044B",
+   "address": "6392 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "1495-578",
+   "doc_number": "200905647",
+   "full_name": "TESTOWNER 1F41B0",
+   "prop_val": 7375,
+   "sale_date": "2009-04-20",
+   "situs": "TESTOWNER 49C62C",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 3,
+   "PIN": "00720040001045A",
+   "address": "7011 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "0001-7133",
+   "doc_number": "200017133",
+   "full_name": "TESTOWNER 5D182D",
+   "prop_val": 6550,
+   "sale_date": "2000-11-14",
+   "situs": "TESTOWNER EF81B8",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 4,
+   "PIN": "00720040001000B",
+   "address": "4315 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "1383-21",
+   "doc_number": "201202345",
+   "full_name": "TESTOWNER ABEB06 LLC",
+   "prop_val": 3250,
+   "sale_date": "2012-02-14",
+   "situs": "TESTOWNER 7B12BA",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 5,
+   "PIN": "1260H1200000001",
+   "address": "7526 TEST ST",
+   "address2": " ",
+   "city": "BEAUFORT",
+   "deed": " ",
+   "doc_number": "201912736",
+   "full_name": "TESTOWNER 40AFD7",
+   "prop_val": 400,
+   "sale_date": "2019-09-10",
+   "situs": "TESTOWNER 609A80",
+   "state": "NC",
+   "zip": "28516-"
+  },
+  {
+   "FID": 6,
+   "PIN": "00720040001000A",
+   "address": "7003 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "0816-43",
+   "doc_number": "0816-43",
+   "full_name": "TESTOWNER B15389",
+   "prop_val": 5675,
+   "sale_date": "1981-07-13",
+   "situs": "TESTOWNER 44C15F",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 7,
+   "PIN": "0043K08210010.1",
+   "address": "670 TEST ST",
+   "address2": " ",
+   "city": "CLEARFIELD",
+   "deed": "1853-488",
+   "doc_number": "1853-488",
+   "full_name": "TESTOWNER 6DA61D",
+   "prop_val": 13700,
+   "sale_date": "1997-06-30",
+   "situs": "TESTOWNER 05E514",
+   "state": "PA",
+   "zip": "16830-"
+  },
+  {
+   "FID": 8,
+   "PIN": "00720040001005A",
+   "address": "4536 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "201513654",
+   "full_name": "TESTOWNER 4B8905",
+   "prop_val": 4700,
+   "sale_date": "2015-10-08",
+   "situs": "TESTOWNER 104EC3",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 9,
+   "PIN": "0044K0824500069",
+   "address": "4828 TEST ST",
+   "address2": " ",
+   "city": "CLEARFIELD",
+   "deed": " ",
+   "doc_number": "201604969",
+   "full_name": "TESTOWNER CFCD3F",
+   "prop_val": 8475,
+   "sale_date": "2016-04-28",
+   "situs": "TESTOWNER 55E77E",
+   "state": "PA",
+   "zip": "16830-"
+  },
+  {
+   "FID": 10,
+   "PIN": "00720040001006A",
+   "address": "6384 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "201903571",
+   "full_name": "TESTOWNER FF6832 LLC",
+   "prop_val": 13000,
+   "sale_date": "2019-03-22",
+   "situs": "TESTOWNER C1D435",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 11,
+   "PIN": "0043K0820600125",
+   "address": "7180 TEST ST",
+   "address2": " ",
+   "city": "CORSICA",
+   "deed": "0515-3",
+   "doc_number": "201114615",
+   "full_name": "TESTOWNER 3FB5FC",
+   "prop_val": 9325,
+   "sale_date": "2011-10-03",
+   "situs": "TESTOWNER 143892",
+   "state": "PA",
+   "zip": "15829-"
+  },
+  {
+   "FID": 12,
+   "PIN": "00720040001007A",
+   "address": "1360 TEST ST",
+   "address2": " ",
+   "city": "SYKESVILLE",
+   "deed": " ",
+   "doc_number": "201814843",
+   "full_name": "TESTOWNER 0BA6AE LP",
+   "prop_val": 7925,
+   "sale_date": "2018-11-19",
+   "situs": "TESTOWNER ADD030",
+   "state": "PA",
+   "zip": "15865-"
+  },
+  {
+   "FID": 13,
+   "PIN": "0043K0820600127",
+   "address": "717 TEST ST",
+   "address2": " ",
+   "city": "CLEARFIELD",
+   "deed": "1418-396",
+   "doc_number": "1418-396",
+   "full_name": "TESTOWNER 844455",
+   "prop_val": 10050,
+   "sale_date": "1991-09-12",
+   "situs": "TESTOWNER 9CF7ED",
+   "state": "PA",
+   "zip": "16830-"
+  },
+  {
+   "FID": 14,
+   "PIN": "00720040000958A",
+   "address": "5509 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "201704748",
+   "full_name": "TESTOWNER ADC599",
+   "prop_val": 5425,
+   "sale_date": "2017-04-14",
+   "situs": "TESTOWNER E23523",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 15,
+   "PIN": "00720040000959A",
+   "address": "6920 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "1549-290",
+   "doc_number": "200113645",
+   "full_name": "TESTOWNER A253E0",
+   "prop_val": 7750,
+   "sale_date": "2001-07-20",
+   "situs": "TESTOWNER CF54AF",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 16,
+   "PIN": "00720040000960A",
+   "address": "2102 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "201414096",
+   "full_name": "TESTOWNER 469CE1",
+   "prop_val": 7025,
+   "sale_date": "2014-11-03",
+   "situs": "TESTOWNER D69476",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 17,
+   "PIN": "00720040000946A",
+   "address": "4019 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "201406514",
+   "full_name": "TESTOWNER 1B5B03 LLC",
+   "prop_val": 1950,
+   "sale_date": "2014-05-30",
+   "situs": "TESTOWNER 22C303",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 18,
+   "PIN": "00720040000964A",
+   "address": "7280 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "201508519",
+   "full_name": "TESTOWNER 5BD602",
+   "prop_val": 16600,
+   "sale_date": "2015-07-01",
+   "situs": "TESTOWNER FA5F8E",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 19,
+   "PIN": "00720040000964B",
+   "address": "3464 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "1962-266",
+   "doc_number": "200506662",
+   "full_name": "TESTOWNER 501C95",
+   "prop_val": 250,
+   "sale_date": "2005-04-27",
+   "situs": " ",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 20,
+   "PIN": "00720040000936A",
+   "address": "4263 TEST ST",
+   "address2": " ",
+   "city": "DU BOIS",
+   "deed": " ",
+   "doc_number": "201606576",
+   "full_name": "TESTOWNER D4DD0F",
+   "prop_val": 11450,
+   "sale_date": "2016-04-19",
+   "situs": "TESTOWNER 4B9109",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 21,
+   "PIN": "00720040000934A",
+   "address": "7273 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "1712-551",
+   "doc_number": "200106006",
+   "full_name": "TESTOWNER CCD1FD",
+   "prop_val": 1725,
+   "sale_date": "2001-04-24",
+   "situs": "TESTOWNER D9A8B0",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 22,
+   "PIN": "00720040000849A",
+   "address": "4004 TEST ST",
+   "address2": " ",
+   "city": "DUBOIS",
+   "deed": "1754-564",
+   "doc_number": "201112657-1",
+   "full_name": "TESTOWNER A01DA2 LLC",
+   "prop_val": 9125,
+   "sale_date": "2011-08-31",
+   "situs": "TESTOWNER 4513CE",
+   "state": "PA",
+   "zip": "15801-"
+  },
+  {
+   "FID": 23,
+   "PIN": "1130G1300000012",
+   "address": "8418 TEST ST",
+   "address2": " ",
+   "city": "CLEARFIELD",
+   "deed": " ",
+   "doc_number": " ",
+   "full_name": "TESTOWNER 97E168",
+   "prop_val": 475,
+   "sale_date": "1900-01-01",
+   "situs": " ",
+   "state": "PA",
+   "zip": "16830-"
+  },
+  {
+   "FID": 24,
+   "PIN": "00720040001053B",
+   "address": "2492 TEST ST",
+   "address2": " ",
+   "city": "HERMITAGE",
+   "deed": "99 1-4776",
+   "doc_number": "200505402",
+   "full_name": "TESTOWNER 216ADA",
+   "prop_val": 3275,
+   "sale_date": "2005-04-13",
+   "situs": "TESTOWNER CEB7CA",
+   "state": "PA",
+   "zip": "16148-"
+  },
+  {
+   "FID": 25,
+   "PIN": "00720040001053A",
+   "address": "8576 TEST ST",
+   "address2": " ",
+   "city": "ROCKTON",
+   "deed": "1537-171",
+   "doc_number": "200516136",
+   "full_name": "TESTOWNER 440EBE",
+   "prop_val": 8475,
+   "sale_date": "2005-09-16",
+   "situs": "TESTOWNER F814A0",
+   "state": "PA",
+   "zip": "15856-0400"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/clearfieldparcel/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -78.7562989,
+    41.1177356
+   ]
+  },
+  {
+   "centroid": [
+    -78.7568277,
+    41.1175954
+   ]
+  },
+  {
+   "centroid": [
+    -78.7568794,
+    41.1173475
+   ]
+  },
+  {
+   "centroid": [
+    -78.7579151,
+    41.1172952
+   ]
+  },
+  {
+   "centroid": [
+    -78.5350485,
+    40.9206671
+   ]
+  },
+  {
+   "centroid": [
+    -78.7580418,
+    41.1172184
+   ]
+  },
+  {
+   "centroid": [
+    -78.4483833,
+    41.0293234
+   ]
+  },
+  {
+   "centroid": [
+    -78.75864,
+    41.117733
+   ]
+  },
+  {
+   "centroid": [
+    -78.4324279,
+    41.0294143
+   ]
+  },
+  {
+   "centroid": [
+    -78.7587533,
+    41.1179034
+   ]
+  },
+  {
+   "centroid": [
+    -78.452538,
+    41.0292869
+   ]
+  },
+  {
+   "centroid": [
+    -78.7586564,
+    41.1181371
+   ]
+  },
+  {
+   "centroid": [
+    -78.4522413,
+    41.0292405
+   ]
+  },
+  {
+   "centroid": [
+    -78.7590731,
+    41.1175197
+   ]
+  },
+  {
+   "centroid": [
+    -78.7588244,
+    41.1174004
+   ]
+  },
+  {
+   "centroid": [
+    -78.7586367,
+    41.1173841
+   ]
+  },
+  {
+   "centroid": [
+    -78.759852,
+    41.1172376
+   ]
+  },
+  {
+   "centroid": [
+    -78.7580488,
+    41.1168297
+   ]
+  },
+  {
+   "centroid": [
+    -78.7581302,
+    41.1166991
+   ]
+  },
+  {
+   "centroid": [
+    -78.7584285,
+    41.1163881
+   ]
+  },
+  {
+   "centroid": [
+    -78.7587191,
+    41.1162229
+   ]
+  },
+  {
+   "centroid": [
+    -78.7590912,
+    41.1162456
+   ]
+  },
+  {
+   "centroid": [
+    -78.5883947,
+    40.8807938
+   ]
+  },
+  {
+   "centroid": [
+    -78.7558396,
+    41.117128
+   ]
+  },
+  {
+   "centroid": [
+    -78.7560345,
+    41.1170109
+   ]
+  }
+ ],
+ "where": "1=1"
+}

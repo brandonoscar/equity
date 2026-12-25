@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "BUILDVAL": 11600,
+   "FID": 1,
+   "LANDVAL": 6800,
+   "OWNERADD": "TESTOWNER E6B08E",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9540",
+   "OWNERNAME": "TESTOWNER 9AE9C9",
+   "PID": "0850273501003004000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER E61866",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 18400
+  },
+  {
+   "BUILDVAL": 0,
+   "FID": 2,
+   "LANDVAL": 6440,
+   "OWNERADD": "TESTOWNER 096C65",
+   "OWNERCITYS": "SALINA KS 67401-3364",
+   "OWNERNAME": "TESTOWNER 3B8154",
+   "PID": "0850283300000005000",
+   "PROPCL": "A",
+   "SITUSADDRE": "TESTOWNER 28C151",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 6440
+  },
+  {
+   "BUILDVAL": 214020,
+   "FID": 3,
+   "LANDVAL": 11780,
+   "OWNERADD": "TESTOWNER 062AE7",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-0034",
+   "OWNERNAME": "TESTOWNER BAB91D",
+   "PID": "0850273501003005000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 0F6032",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 225800
+  },
+  {
+   "BUILDVAL": 86530,
+   "FID": 4,
+   "LANDVAL": 6070,
+   "OWNERADD": "TESTOWNER 062AE7",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-0034",
+   "OWNERNAME": "TESTOWNER 08C673",
+   "PID": "0850273501003006000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 3E1D7C",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 92600
+  },
+  {
+   "BUILDVAL": 0,
+   "FID": 5,
+   "LANDVAL": 15410,
+   "OWNERADD": "TESTOWNER A98B36",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-8592",
+   "OWNERNAME": "TESTOWNER 0B6BFB",
+   "PID": "0850273501004004000",
+   "PROPCL": "V",
+   "SITUSADDRE": "TESTOWNER CFEE6A",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 15410
+  },
+  {
+   "BUILDVAL": 192140,
+   "FID": 6,
+   "LANDVAL": 10760,
+   "OWNERADD": "TESTOWNER 79C79A",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9501",
+   "OWNERNAME": "TESTOWNER 587E7A",
+   "PID": "0850273501004003000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 665B23",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 202900
+  },
+  {
+   "BUILDVAL": 7280,
+   "FID": 7,
+   "LANDVAL": 6610,
+   "OWNERADD": "TESTOWNER ABDA8B",
+   "OWNERCITYS": "SALINA KS 67401-7960",
+   "OWNERNAME": "TESTOWNER A438D2",
+   "PID": "0850273501003008000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER B15812",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 13890
+  },
+  {
+   "BUILDVAL": 0,
+   "FID": 8,
+   "LANDVAL": 4750,
+   "OWNERADD": "TESTOWNER ABDA8B",
+   "OWNERCITYS": "SALINA KS 67401-7960",
+   "OWNERNAME": "TESTOWNER 499BFF",
+   "PID": "0850273501003009010",
+   "PROPCL": "V",
+   "SITUSADDRE": "TESTOWNER 6A6A76",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 4750
+  },
+  {
+   "BUILDVAL": 10820,
+   "FID": 9,
+   "LANDVAL": 10270,
+   "OWNERADD": "TESTOWNER DB0C5F",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9502",
+   "OWNERNAME": "TESTOWNER 48A5F7",
+   "PID": "0850273501003009000",
+   "PROPCL": "C",
+   "SITUSADDRE": "TESTOWNER C90169",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 21090
+  },
+  {
+   "BUILDVAL": 155990,
+   "FID": 10,
+   "LANDVAL": 47670,
+   "OWNERADD": "TESTOWNER 69FA90",
+   "OWNERCITYS": "SOLOMON KS 67480-9612",
+   "OWNERNAME": "TESTOWNER B24AA4",
+   "PID": "0850110200000003000",
+   "PROPCL": "F",
+   "SITUSADDRE": "TESTOWNER 6A4B60",
+   "SITUSCITY": "Solomon",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67480,
+   "TOTALVAL": 203660
+  },
+  {
+   "BUILDVAL": 103070,
+   "FID": 11,
+   "LANDVAL": 21130,
+   "OWNERADD": "TESTOWNER 542A4A",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9500",
+   "OWNERNAME": "TESTOWNER FF8361",
+   "PID": "0850273501006001000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER B7E69B",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 124200
+  },
+  {
+   "BUILDVAL": 71430,
+   "FID": 12,
+   "LANDVAL": 6370,
+   "OWNERADD": "TESTOWNER 534FB4",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9500",
+   "OWNERNAME": "TESTOWNER FCD488",
+   "PID": "0850273501006002000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER D28E71",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 77800
+  },
+  {
+   "BUILDVAL": 153950,
+   "FID": 13,
+   "LANDVAL": 11490,
+   "OWNERADD": "TESTOWNER 05C621",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9501",
+   "OWNERNAME": "TESTOWNER 1C4DBA",
+   "PID": "0850273501007001000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 417CC9",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 165440
+  },
+  {
+   "BUILDVAL": 32620,
+   "FID": 14,
+   "LANDVAL": 12380,
+   "OWNERADD": "TESTOWNER 79C79A",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9501",
+   "OWNERNAME": "TESTOWNER 742FC4",
+   "PID": "0850273501007003000",
+   "PROPCL": "O",
+   "SITUSADDRE": "TESTOWNER 5FCC5D",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 45000
+  },
+  {
+   "BUILDVAL": 97080,
+   "FID": 15,
+   "LANDVAL": 9020,
+   "OWNERADD": "TESTOWNER 19A432",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-8546",
+   "OWNERNAME": "TESTOWNER 9CD7B9",
+   "PID": "0850273501008001000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 9F76CD",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 106100
+  },
+  {
+   "BUILDVAL": 153880,
+   "FID": 16,
+   "LANDVAL": 9020,
+   "OWNERADD": "TESTOWNER DCB0CF",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9540",
+   "OWNERNAME": "TESTOWNER 906EF5",
+   "PID": "0850273501008002000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER F8CFAB",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 162900
+  },
+  {
+   "BUILDVAL": 124360,
+   "FID": 17,
+   "LANDVAL": 11540,
+   "OWNERADD": "TESTOWNER 047811",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9540",
+   "OWNERNAME": "TESTOWNER 6C6038",
+   "PID": "0850273501008003000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER A36A24",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 135900
+  },
+  {
+   "BUILDVAL": 112480,
+   "FID": 18,
+   "LANDVAL": 6820,
+   "OWNERADD": "TESTOWNER 5A19F5",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9502",
+   "OWNERNAME": "TESTOWNER DFD4A1",
+   "PID": "0850273501009001000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 61428E",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 119300
+  },
+  {
+   "BUILDVAL": 67890,
+   "FID": 19,
+   "LANDVAL": 4310,
+   "OWNERADD": "TESTOWNER 1BFDDF",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9502",
+   "OWNERNAME": "TESTOWNER C88FB1",
+   "PID": "0850273501009002000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER A32598",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 72200
+  },
+  {
+   "BUILDVAL": 30630,
+   "FID": 20,
+   "LANDVAL": 6820,
+   "OWNERADD": "TESTOWNER 28654D",
+   "OWNERCITYS": "LEONARDTOWN MD 20650-4751",
+   "OWNERNAME": "TESTOWNER 6E400A",
+   "PID": "0850273501009003000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 49EC55",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 37450
+  },
+  {
+   "BUILDVAL": 314690,
+   "FID": 21,
+   "LANDVAL": 19680,
+   "OWNERADD": "TESTOWNER EA0B8E",
+   "OWNERCITYS": "SALINA KS 67401-7789",
+   "OWNERNAME": "TESTOWNER 91B2E2",
+   "PID": "0850273501009004000",
+   "PROPCL": "C",
+   "SITUSADDRE": "TESTOWNER 31C3C4",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 334370
+  },
+  {
+   "BUILDVAL": 102190,
+   "FID": 22,
+   "LANDVAL": 8610,
+   "OWNERADD": "TESTOWNER 677DE6",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-9502",
+   "OWNERNAME": "TESTOWNER A44EC3",
+   "PID": "0850273501009005000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 989985",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 110800
+  },
+  {
+   "BUILDVAL": 5650,
+   "FID": 23,
+   "LANDVAL": 5030,
+   "OWNERADD": "TESTOWNER 4D5F96",
+   "OWNERCITYS": "SALINA KS 67401-3586",
+   "OWNERNAME": "TESTOWNER 289855",
+   "PID": "0850273501009006000",
+   "PROPCL": "O",
+   "SITUSADDRE": "TESTOWNER 03716A",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 10680
+  },
+  {
+   "BUILDVAL": 35750,
+   "FID": 24,
+   "LANDVAL": 5750,
+   "OWNERADD": "TESTOWNER 4D5F96",
+   "OWNERCITYS": "SALINA KS 67401-3586",
+   "OWNERNAME": "TESTOWNER 289855",
+   "PID": "0850273501009007000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 27919D",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 41500
+  },
+  {
+   "BUILDVAL": 126180,
+   "FID": 25,
+   "LANDVAL": 7890,
+   "OWNERADD": "TESTOWNER D621D0",
+   "OWNERCITYS": "NEW CAMBRIA KS 67470-8579",
+   "OWNERNAME": "TESTOWNER 1E0AA1",
+   "PID": "0850273501009008000",
+   "PROPCL": "R",
+   "SITUSADDRE": "TESTOWNER 7DF776",
+   "SITUSCITY": "New Cambria",
+   "SITUSSTATE": "KS",
+   "SITUSZIP": 67470,
+   "TOTALVAL": 134070
+  }
+ ],
+ "layer": "https://services2.arcgis.com/cuBVqVP04yYSBGZ9/arcgis/rest/services/Parcels_1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.506212,
+    38.8795242
+   ]
+  },
+  {
+   "centroid": [
+    -97.5536039,
+    38.8787862
+   ]
+  },
+  {
+   "centroid": [
+    -97.5064864,
+    38.8794827
+   ]
+  },
+  {
+   "centroid": [
+    -97.5067818,
+    38.8794373
+   ]
+  },
+  {
+   "centroid": [
+    -97.5037218,
+    38.8793831
+   ]
+  },
+  {
+   "centroid": [
+    -97.504381,
+    38.8793831
+   ]
+  },
+  {
+   "centroid": [
+    -97.5074742,
+    38.8793327
+   ]
+  },
+  {
+   "centroid": [
+    -97.5077905,
+    38.8792968
+   ]
+  },
+  {
+   "centroid": [
+    -97.5081607,
+    38.8792555
+   ]
+  },
+  {
+   "centroid": [
+    -97.4064476,
+    38.9543044
+   ]
+  },
+  {
+   "centroid": [
+    -97.5023156,
+    38.8787802
+   ]
+  },
+  {
+   "centroid": [
+    -97.5029743,
+    38.8787776
+   ]
+  },
+  {
+   "centroid": [
+    -97.5035862,
+    38.8787774
+   ]
+  },
+  {
+   "centroid": [
+    -97.504258,
+    38.8787757
+   ]
+  },
+  {
+   "centroid": [
+    -97.5050713,
+    38.8787665
+   ]
+  },
+  {
+   "centroid": [
+    -97.5054765,
+    38.8787655
+   ]
+  },
+  {
+   "centroid": [
+    -97.5059493,
+    38.8787642
+   ]
+  },
+  {
+   "centroid": [
+    -97.5064565,
+    38.8787431
+   ]
+  },
+  {
+   "centroid": [
+    -97.5066585,
+    38.8787426
+   ]
+  },
+  {
+   "centroid": [
+    -97.5068605,
+    38.8787421
+   ]
+  },
+  {
+   "centroid": [
+    -97.5071853,
+    38.8787413
+   ]
+  },
+  {
+   "centroid": [
+    -97.507554,
+    38.8787403
+   ]
+  },
+  {
+   "centroid": [
+    -97.5078175,
+    38.8787396
+   ]
+  },
+  {
+   "centroid": [
+    -97.5080107,
+    38.8787391
+   ]
+  },
+  {
+   "centroid": [
+    -97.5082741,
+    38.8787385
+   ]
+  }
+ ],
+ "where": "1=1"
+}

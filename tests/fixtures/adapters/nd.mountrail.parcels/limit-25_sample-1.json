@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 1DE9EB",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C5C9E",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470013600"
+  },
+  {
+   "OBJECTID": 2,
+   "owcity": "MINOT",
+   "ownadr1": "TESTOWNER 927CB2",
+   "ownadr2": "",
+   "owname": "TESTOWNER F61F10",
+   "owstat": "ND",
+   "owzip1": 58701,
+   "pin": "430006500"
+  },
+  {
+   "OBJECTID": 3,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER AF5027",
+   "ownadr2": "TESTOWNER A0C7E6",
+   "owname": "TESTOWNER C766C6",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "540003001"
+  },
+  {
+   "OBJECTID": 4,
+   "owcity": "CHANDLER",
+   "ownadr1": "TESTOWNER A1C91F",
+   "ownadr2": "",
+   "owname": "TESTOWNER 03777D",
+   "owstat": "AZ",
+   "owzip1": 85224,
+   "pin": "470017900"
+  },
+  {
+   "OBJECTID": 5,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER D926B1",
+   "ownadr2": "",
+   "owname": "TESTOWNER 984C8B",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470014110"
+  },
+  {
+   "OBJECTID": 6,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER AF5027",
+   "ownadr2": "TESTOWNER A0C7E6",
+   "owname": "TESTOWNER C766C6",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "540003001"
+  },
+  {
+   "OBJECTID": 7,
+   "owcity": "",
+   "ownadr1": "",
+   "ownadr2": "",
+   "owname": "TESTOWNER CFEC9C",
+   "owstat": "",
+   "owzip1": null,
+   "pin": "540003002"
+  },
+  {
+   "OBJECTID": 8,
+   "owcity": "CARTWRIGHT",
+   "ownadr1": "TESTOWNER 7B5C10",
+   "ownadr2": "",
+   "owname": "TESTOWNER 767954",
+   "owstat": "ND",
+   "owzip1": 58838,
+   "pin": "470014200"
+  },
+  {
+   "OBJECTID": 9,
+   "owcity": "",
+   "ownadr1": "",
+   "ownadr2": "",
+   "owname": "TESTOWNER CFEC9C",
+   "owstat": "",
+   "owzip1": null,
+   "pin": "540003003"
+  },
+  {
+   "OBJECTID": 10,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 1DE9EB",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C5C9E",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470013100"
+  },
+  {
+   "OBJECTID": 11,
+   "owcity": "LEXINGTON",
+   "ownadr1": "TESTOWNER 2D7883",
+   "ownadr2": "TESTOWNER 536A7E",
+   "owname": "TESTOWNER E1F547",
+   "owstat": "NC",
+   "owzip1": 27295,
+   "pin": "540003000"
+  },
+  {
+   "OBJECTID": 12,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 92DD78",
+   "ownadr2": "",
+   "owname": "TESTOWNER 67B07D INC",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "460018011"
+  },
+  {
+   "OBJECTID": 13,
+   "owcity": "",
+   "ownadr1": "",
+   "ownadr2": "",
+   "owname": "TESTOWNER B9E906",
+   "owstat": "",
+   "owzip1": null,
+   "pin": "540002606"
+  },
+  {
+   "OBJECTID": 14,
+   "owcity": "GILBERT",
+   "ownadr1": "TESTOWNER 785A32",
+   "ownadr2": "",
+   "owname": "TESTOWNER E92CF8",
+   "owstat": "AZ",
+   "owzip1": 85233,
+   "pin": "470018000"
+  },
+  {
+   "OBJECTID": 15,
+   "owcity": "",
+   "ownadr1": "",
+   "ownadr2": "",
+   "owname": "TESTOWNER B9E906",
+   "owstat": "",
+   "owzip1": null,
+   "pin": "540002904"
+  },
+  {
+   "OBJECTID": 16,
+   "owcity": "GARRISON",
+   "ownadr1": "TESTOWNER 2369EF",
+   "ownadr2": "TESTOWNER 9EEB65",
+   "owname": "TESTOWNER 1B99DC",
+   "owstat": "ND",
+   "owzip1": 58540,
+   "pin": "430007100"
+  },
+  {
+   "OBJECTID": 17,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 6E904E",
+   "ownadr2": "",
+   "owname": "TESTOWNER 8B9183",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470013000"
+  },
+  {
+   "OBJECTID": 18,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 1DE9EB",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C5C9E",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470014000"
+  },
+  {
+   "OBJECTID": 19,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 1DE9EB",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C5C9E",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470013900"
+  },
+  {
+   "OBJECTID": 20,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 1DE9EB",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C5C9E",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470013800"
+  },
+  {
+   "OBJECTID": 21,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 1DE9EB",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C5C9E",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470013700"
+  },
+  {
+   "OBJECTID": 22,
+   "owcity": "MINOT",
+   "ownadr1": "TESTOWNER 8ECF02",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C9018",
+   "owstat": "ND",
+   "owzip1": 58701,
+   "pin": "450010213"
+  },
+  {
+   "OBJECTID": 23,
+   "owcity": "NEW TOWN",
+   "ownadr1": "TESTOWNER 1DE9EB",
+   "ownadr2": "",
+   "owname": "TESTOWNER 5C5C9E",
+   "owstat": "ND",
+   "owzip1": 58763,
+   "pin": "470014100"
+  },
+  {
+   "OBJECTID": 24,
+   "owcity": "PARSHALL",
+   "ownadr1": "TESTOWNER 8FEE88",
+   "ownadr2": "",
+   "owname": "TESTOWNER 0AE1D5",
+   "owstat": "ND",
+   "owzip1": 58770,
+   "pin": "440006800"
+  },
+  {
+   "OBJECTID": 25,
+   "owcity": "BISMARCK",
+   "ownadr1": "TESTOWNER C61646",
+   "ownadr2": "",
+   "owname": "TESTOWNER B89163 LLC",
+   "owstat": "ND",
+   "owzip1": 58501,
+   "pin": "460018005"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Mountrail_NEW_20260527_1521/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.5452779,
+    47.9730428
+   ]
+  },
+  {
+   "centroid": [
+    -102.0125918,
+    47.9798353
+   ]
+  },
+  {
+   "centroid": [
+    -102.4340216,
+    47.7698776
+   ]
+  },
+  {
+   "centroid": [
+    -102.5476116,
+    47.9730559
+   ]
+  },
+  {
+   "centroid": [
+    -102.5467782,
+    47.9729537
+   ]
+  },
+  {
+   "centroid": [
+    -102.4474582,
+    47.7698753
+   ]
+  },
+  {
+   "centroid": [
+    -102.4125184,
+    47.7716716
+   ]
+  },
+  {
+   "centroid": [
+    -102.5467782,
+    47.973365
+   ]
+  },
+  {
+   "centroid": [
+    -102.4232674,
+    47.7716824
+   ]
+  },
+  {
+   "centroid": [
+    -102.5446144,
+    47.9733306
+   ]
+  },
+  {
+   "centroid": [
+    -102.4312726,
+    47.7735289
+   ]
+  },
+  {
+   "centroid": [
+    -102.4563792,
+    47.97468
+   ]
+  },
+  {
+   "centroid": [
+    -102.4098216,
+    47.7770974
+   ]
+  },
+  {
+   "centroid": [
+    -102.5476131,
+    47.9734451
+   ]
+  },
+  {
+   "centroid": [
+    -102.4555137,
+    47.7771052
+   ]
+  },
+  {
+   "centroid": [
+    -102.0325379,
+    47.9797839
+   ]
+  },
+  {
+   "centroid": [
+    -102.5446144,
+    47.9736047
+   ]
+  },
+  {
+   "centroid": [
+    -102.5451247,
+    47.9734814
+   ]
+  },
+  {
+   "centroid": [
+    -102.5452778,
+    47.9734814
+   ]
+  },
+  {
+   "centroid": [
+    -102.5453799,
+    47.9734814
+   ]
+  },
+  {
+   "centroid": [
+    -102.5454819,
+    47.9734814
+   ]
+  },
+  {
+   "centroid": [
+    -102.3686739,
+    47.9761981
+   ]
+  },
+  {
+   "centroid": [
+    -102.546125,
+    47.9732621
+   ]
+  },
+  {
+   "centroid": [
+    -102.1486402,
+    47.979857
+   ]
+  },
+  {
+   "centroid": [
+    -102.4540922,
+    47.9747641
+   ]
+  }
+ ],
+ "where": "1=1"
+}

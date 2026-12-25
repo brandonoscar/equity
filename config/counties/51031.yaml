@@ -1,0 +1,42 @@
+source_id: va.campbell.parcels
+state: VA
+# Campbell County (VA) 'Parcel Ownership' on the County's ArcGIS Online organization ('Campbell
+# County, Virginia', item owner GIS_Office_CampbellVA, accessInformation 'Campbell County, VA GIS
+# Office'; 37,742 rows on 2026-12-18, data last edited 2026-11-30; NAME1 on 37,717): parcel
+# polygons joined to the Commissioner of the Revenue's real estate record: owners, owner mailing
+# address, property city and ZIP, land and improvement values, property class. 18 rows without
+# a map number are skipped; a few numbers appear on two rows and the lowest OBJECTID row is used.
+# The owner is printed over two columns: NAME1 ends where the column ends ('SMITH JOHN A &')
+# and NAME2 (3,878 rows; never a care-of line on 2026-12-18) carries the rest, so both are
+# joined into one owner string, as published.
+# The property street number (STRTNUM) is a numeric column that the adapter would print as
+# '254.0', so the street line is not mapped; property city and ZIP (STRTCITY, STRTZIP) are.
+# DOCUMENTNU ('0542 0522', book and page) and INSTRUMENT ('X210002262') are not mapped.
+layer_url: https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/6
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "031"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: MAP_NUMBER  # '47C-3-1'
+  owner1: {join: [NAME1, NAME2]}
+  mail_line1: MAILINGADD
+  mail_city: MAILINGCIT
+  mail_state: MAILINGSTA
+  mail_zip: MAILINGZIP
+  situs_city: STRTCITY
+  situs_state: {const: VA}
+  situs_zip: STRTZIP
+  land_value: LANDMARKET
+  bldg_value: IMPROVEMEN
+  land_use_code: PROPERTYCL   # '2'
+extra_pii: [NAME1, NAME2, STRTNAME, LEGALDESC1, GRANTOR1, ASSOC_NAME, INSTRUMENT]
+value_basis: "LANDMARKET / IMPROVEMEN = the Commissioner of the Revenue's current real estate assessment of land (at market) and improvements (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); no total field (land + improvements is the assessment). LANDMARKET is blank on 97 rows. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. SALE1D / SALE1AMT (last sale) and the building fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ea8855ab6b3941d5be18b16918cc28aa
+  summary: "ArcGIS Online organization 'Campbell County, Virginia' (urlKey CampbellVA, item owner GIS_Office_CampbellVA), item 'Parcel Ownership' ('Parcel data with Real Estate Records'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-18): 'Campbell County assumes no liability from use of these maps or data ... provided without warranty of any kind ... anyone using the data does so at their own risk'; no resale, redistribution, commercial-use or mailing-list clause, and none on the organization's other 79 public items. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

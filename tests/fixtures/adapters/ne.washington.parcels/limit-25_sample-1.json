@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "CurrentOwn": "TESTOWNER 750185",
+   "Mail1": "TESTOWNER 4BFA4D",
+   "Mail2": " ",
+   "OBJECTID": 1546065,
+   "ParcelID": "890022239",
+   "Zipcode": "68008-1424"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 9ABCF1",
+   "Mail1": "TESTOWNER A6BD54",
+   "Mail2": " ",
+   "OBJECTID": 1546066,
+   "ParcelID": "890022246",
+   "Zipcode": "68102"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 6E1808",
+   "Mail1": "TESTOWNER C3FCD6",
+   "Mail2": " ",
+   "OBJECTID": 1546067,
+   "ParcelID": "890006258",
+   "Zipcode": "68023"
+  },
+  {
+   "CurrentOwn": "TESTOWNER C937A7",
+   "Mail1": "TESTOWNER 6019C4",
+   "Mail2": " ",
+   "OBJECTID": 1546068,
+   "ParcelID": "890086710",
+   "Zipcode": "51503"
+  },
+  {
+   "CurrentOwn": "TESTOWNER E875C4 CO",
+   "Mail1": "TESTOWNER B20821",
+   "Mail2": " ",
+   "OBJECTID": 1546069,
+   "ParcelID": "890022260",
+   "Zipcode": "68179"
+  },
+  {
+   "CurrentOwn": "TESTOWNER F4A4EE",
+   "Mail1": "TESTOWNER 2707FD",
+   "Mail2": " ",
+   "OBJECTID": 1546070,
+   "ParcelID": "890022295",
+   "Zipcode": "68007"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 5D7BA4",
+   "Mail1": "TESTOWNER 30D25C",
+   "Mail2": " ",
+   "OBJECTID": 1546071,
+   "ParcelID": "890022309",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER E2A2C5",
+   "Mail1": "TESTOWNER 067E28",
+   "Mail2": " ",
+   "OBJECTID": 1546072,
+   "ParcelID": "890041426",
+   "Zipcode": " "
+  },
+  {
+   "CurrentOwn": "TESTOWNER 26A307",
+   "Mail1": "TESTOWNER 992268",
+   "Mail2": " ",
+   "OBJECTID": 1546073,
+   "ParcelID": "890022316",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER FCB44E",
+   "Mail1": "TESTOWNER 7CF0A6",
+   "Mail2": " ",
+   "OBJECTID": 1546074,
+   "ParcelID": "890041398",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER FCB44E",
+   "Mail1": "TESTOWNER 7CF0A6",
+   "Mail2": " ",
+   "OBJECTID": 1546075,
+   "ParcelID": "890041398",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER DAEBE0",
+   "Mail1": "TESTOWNER 4EE18B",
+   "Mail2": " ",
+   "OBJECTID": 1546076,
+   "ParcelID": "890041510",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 12B395",
+   "Mail1": "TESTOWNER 6491DF",
+   "Mail2": " ",
+   "OBJECTID": 1546077,
+   "ParcelID": "890041503",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 6F5BC5",
+   "Mail1": "TESTOWNER 14BF18",
+   "Mail2": " ",
+   "OBJECTID": 1546078,
+   "ParcelID": "890041517",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 1E32ED",
+   "Mail1": "TESTOWNER 52DF30",
+   "Mail2": " ",
+   "OBJECTID": 1546079,
+   "ParcelID": "890041370",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 1E32ED",
+   "Mail1": "TESTOWNER 52DF30",
+   "Mail2": " ",
+   "OBJECTID": 1546080,
+   "ParcelID": "890041370",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 1E32ED",
+   "Mail1": "TESTOWNER 52DF30",
+   "Mail2": " ",
+   "OBJECTID": 1546081,
+   "ParcelID": "890041370",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER F63F8C",
+   "Mail1": "TESTOWNER 05457F",
+   "Mail2": " ",
+   "OBJECTID": 1546082,
+   "ParcelID": "890041384",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER F63F8C",
+   "Mail1": "TESTOWNER 05457F",
+   "Mail2": " ",
+   "OBJECTID": 1546083,
+   "ParcelID": "890041384",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER E81D8C",
+   "Mail1": "TESTOWNER F813F1",
+   "Mail2": " ",
+   "OBJECTID": 1546084,
+   "ParcelID": "890041475",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER 77FF72",
+   "Mail1": "TESTOWNER F813F1",
+   "Mail2": " ",
+   "OBJECTID": 1546085,
+   "ParcelID": "890041482",
+   "Zipcode": "68008"
+  },
+  {
+   "CurrentOwn": "TESTOWNER C75336 LLC",
+   "Mail1": "TESTOWNER DD5188",
+   "Mail2": " ",
+   "OBJECTID": 1546086,
+   "ParcelID": "890041685",
+   "Zipcode": "68164"
+  },
+  {
+   "CurrentOwn": "TESTOWNER C75336 LLC",
+   "Mail1": "TESTOWNER DD5188",
+   "Mail2": " ",
+   "OBJECTID": 1546087,
+   "ParcelID": "890041685",
+   "Zipcode": "68164"
+  },
+  {
+   "CurrentOwn": "TESTOWNER C75336 LLC",
+   "Mail1": "TESTOWNER DD5188",
+   "Mail2": " ",
+   "OBJECTID": 1546088,
+   "ParcelID": "890041685",
+   "Zipcode": "68164"
+  },
+  {
+   "CurrentOwn": "TESTOWNER C75336 LLC",
+   "Mail1": "TESTOWNER DD5188",
+   "Mail2": " ",
+   "OBJECTID": 1546089,
+   "ParcelID": "890041685",
+   "Zipcode": "68164"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/ksv1wRvySwOGRs8x/arcgis/rest/services/Parcel_and_Address_(public)/FeatureServer/3",
+ "shapes": [
+  {
+   "centroid": [
+    -96.0997317,
+    41.5251743
+   ]
+  },
+  {
+   "centroid": [
+    -96.1041945,
+    41.5247872
+   ]
+  },
+  {
+   "centroid": [
+    -96.0388161,
+    41.466326
+   ]
+  },
+  {
+   "centroid": [
+    -96.1108344,
+    41.5494329
+   ]
+  },
+  {
+   "centroid": [
+    -96.1078194,
+    41.5270877
+   ]
+  },
+  {
+   "centroid": [
+    -96.0998492,
+    41.5185491
+   ]
+  },
+  {
+   "centroid": [
+    -96.1017752,
+    41.5194422
+   ]
+  },
+  {
+   "centroid": [
+    -96.1152736,
+    41.5444962
+   ]
+  },
+  {
+   "centroid": [
+    -96.1006712,
+    41.5192726
+   ]
+  },
+  {
+   "centroid": [
+    -96.1002268,
+    41.548772
+   ]
+  },
+  {
+   "centroid": [
+    -96.1002268,
+    41.548772
+   ]
+  },
+  {
+   "centroid": [
+    -96.1165696,
+    41.5447406
+   ]
+  },
+  {
+   "centroid": [
+    -96.115966,
+    41.5450163
+   ]
+  },
+  {
+   "centroid": [
+    -96.115544,
+    41.5452194
+   ]
+  },
+  {
+   "centroid": [
+    -96.1151082,
+    41.5454454
+   ]
+  },
+  {
+   "centroid": [
+    -96.1151082,
+    41.5454454
+   ]
+  },
+  {
+   "centroid": [
+    -96.1151082,
+    41.5454454
+   ]
+  },
+  {
+   "centroid": [
+    -96.1143716,
+    41.5458395
+   ]
+  },
+  {
+   "centroid": [
+    -96.1143716,
+    41.5458395
+   ]
+  },
+  {
+   "centroid": [
+    -96.1136684,
+    41.5462069
+   ]
+  },
+  {
+   "centroid": [
+    -96.1117851,
+    41.5472335
+   ]
+  },
+  {
+   "centroid": [
+    -96.1113259,
+    41.5469467
+   ]
+  },
+  {
+   "centroid": [
+    -96.1113259,
+    41.5469467
+   ]
+  },
+  {
+   "centroid": [
+    -96.1113259,
+    41.5469467
+   ]
+  },
+  {
+   "centroid": [
+    -96.1113259,
+    41.5469467
+   ]
+  }
+ ],
+ "where": "(ParcelID IS NOT NULL AND ParcelID <> '0' AND ParcelID <> '' AND ParcelID <> ' ') AND (1=1)"
+}

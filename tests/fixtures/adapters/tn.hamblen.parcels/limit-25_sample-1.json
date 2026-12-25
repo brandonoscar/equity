@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "8486 TEST ST",
+   "APPRAISAL": 4117900,
+   "GISLINK": "032003    00100",
+   "IMPVAL": 0,
+   "LANDUSE": "74 - RECREATIONAL FACILITIES",
+   "LANDVAL": 4117900,
+   "MAILADDR": "TESTOWNER E0A51B",
+   "MAILCITY": "JOHNSON CITY",
+   "OBJECTID": 10394221,
+   "OWNER": "TESTOWNER 4E396D INC",
+   "OWNER2": "TESTOWNER 2B46F6",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37601"
+  },
+  {
+   "ADDRESS": "1701 TEST ST",
+   "APPRAISAL": 1552600,
+   "GISLINK": "032003    00200",
+   "IMPVAL": 0,
+   "LANDUSE": "74 - RECREATIONAL FACILITIES",
+   "LANDVAL": 1552600,
+   "MAILADDR": "TESTOWNER EEDA81",
+   "MAILCITY": "JOHNSON CITY",
+   "OBJECTID": 10394222,
+   "OWNER": "TESTOWNER 4E396D INC",
+   "OWNER2": "TESTOWNER 2B46F6",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37601"
+  },
+  {
+   "ADDRESS": "5501 TEST ST",
+   "APPRAISAL": 269700,
+   "GISLINK": "032005    00900",
+   "IMPVAL": 241700,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 28000,
+   "MAILADDR": "TESTOWNER 68FD73",
+   "MAILCITY": "RUSSELLVILLE",
+   "OBJECTID": 10394223,
+   "OWNER": "TESTOWNER 5A38E7",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 1984,
+   "ZIP": "37860"
+  },
+  {
+   "ADDRESS": "6164 TEST ST",
+   "APPRAISAL": 8700,
+   "GISLINK": "032005    00300",
+   "IMPVAL": 0,
+   "LANDUSE": "11:91 - MULTI",
+   "LANDVAL": 8700,
+   "MAILADDR": "TESTOWNER E9A263",
+   "MAILCITY": "WHITESBURG",
+   "OBJECTID": 10394224,
+   "OWNER": "TESTOWNER 77BE3B",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37891"
+  },
+  {
+   "ADDRESS": "8701 TEST ST",
+   "APPRAISAL": 306000,
+   "GISLINK": "032005    00100",
+   "IMPVAL": 0,
+   "LANDUSE": "91 - UNDEVELOPED AND UNUSED LAND AREA",
+   "LANDVAL": 306000,
+   "MAILADDR": "TESTOWNER F8357C",
+   "MAILCITY": "KNOXVILLE",
+   "OBJECTID": 10394225,
+   "OWNER": "TESTOWNER 557A3F",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37901"
+  },
+  {
+   "ADDRESS": "2367 TEST ST",
+   "APPRAISAL": 586400,
+   "GISLINK": "032011D A 02600",
+   "IMPVAL": 514300,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 72100,
+   "MAILADDR": "TESTOWNER AA4121",
+   "MAILCITY": "RUSSELLVILLE",
+   "OBJECTID": 10394226,
+   "OWNER": "TESTOWNER 9956BF",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 2010,
+   "ZIP": "37860"
+  },
+  {
+   "ADDRESS": "5163 TEST ST",
+   "APPRAISAL": 67800,
+   "GISLINK": "032011D A 02700",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 67800,
+   "MAILADDR": "TESTOWNER AE4138",
+   "MAILCITY": "FORT MYERS",
+   "OBJECTID": 10394227,
+   "OWNER": "TESTOWNER A92825",
+   "OWNER2": " ",
+   "STATE": "FL",
+   "YRBLT": 0,
+   "ZIP": "33903"
+  },
+  {
+   "ADDRESS": "514 TEST ST",
+   "APPRAISAL": 56700,
+   "GISLINK": "032011D A 02800",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 56700,
+   "MAILADDR": "TESTOWNER 2DF2B2",
+   "MAILCITY": "UNION MILLS",
+   "OBJECTID": 10394228,
+   "OWNER": "TESTOWNER DCD3EE",
+   "OWNER2": " ",
+   "STATE": "NC",
+   "YRBLT": 0,
+   "ZIP": "28167"
+  },
+  {
+   "ADDRESS": "9093 TEST ST",
+   "APPRAISAL": 43900,
+   "GISLINK": "032011D A 02900",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 43900,
+   "MAILADDR": "TESTOWNER 2D902A",
+   "MAILCITY": "LINCOLN",
+   "OBJECTID": 10394229,
+   "OWNER": "TESTOWNER C536E0",
+   "OWNER2": " ",
+   "STATE": "CA",
+   "YRBLT": 0,
+   "ZIP": "95648"
+  },
+  {
+   "ADDRESS": "6841 TEST ST",
+   "APPRAISAL": 52200,
+   "GISLINK": "032011D A 03000",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 52200,
+   "MAILADDR": "TESTOWNER 12F002",
+   "MAILCITY": "BATAVIA",
+   "OBJECTID": 10394230,
+   "OWNER": "TESTOWNER 44E36E",
+   "OWNER2": " ",
+   "STATE": "NY",
+   "YRBLT": 0,
+   "ZIP": "14020"
+  },
+  {
+   "ADDRESS": "2766 TEST ST",
+   "APPRAISAL": 52200,
+   "GISLINK": "032011D A 03100",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 52200,
+   "MAILADDR": "TESTOWNER 9AAE87",
+   "MAILCITY": "ELYSIAN",
+   "OBJECTID": 10394231,
+   "OWNER": "TESTOWNER 510BE0",
+   "OWNER2": " ",
+   "STATE": "MN",
+   "YRBLT": 0,
+   "ZIP": "56028"
+  },
+  {
+   "ADDRESS": "618 TEST ST",
+   "APPRAISAL": 44000,
+   "GISLINK": "032011D A 03500",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 44000,
+   "MAILADDR": "TESTOWNER 210D26",
+   "MAILCITY": "RUSSELLVILLE",
+   "OBJECTID": 10394232,
+   "OWNER": "TESTOWNER B4402A",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37860"
+  },
+  {
+   "ADDRESS": "6550 TEST ST",
+   "APPRAISAL": 54300,
+   "GISLINK": "032011D A 03700",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 54300,
+   "MAILADDR": "TESTOWNER 88C9FD",
+   "MAILCITY": "NEW HYDE PARK",
+   "OBJECTID": 10394233,
+   "OWNER": "TESTOWNER 7ACEA5",
+   "OWNER2": " ",
+   "STATE": "NY",
+   "YRBLT": 0,
+   "ZIP": "11040"
+  },
+  {
+   "ADDRESS": "2999 TEST ST",
+   "APPRAISAL": 44900,
+   "GISLINK": "032011D A 05000",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 44900,
+   "MAILADDR": "TESTOWNER 8717C9",
+   "MAILCITY": "LAKEWORTH",
+   "OBJECTID": 10394234,
+   "OWNER": "TESTOWNER 43AFD7",
+   "OWNER2": " ",
+   "STATE": "FL",
+   "YRBLT": 0,
+   "ZIP": "33467"
+  },
+  {
+   "ADDRESS": "4744 TEST ST",
+   "APPRAISAL": 41200,
+   "GISLINK": "032011D A 05100",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 41200,
+   "MAILADDR": "TESTOWNER 8455F7",
+   "MAILCITY": "HOLLYWOOD",
+   "OBJECTID": 10394235,
+   "OWNER": "TESTOWNER E5815D LLC",
+   "OWNER2": " ",
+   "STATE": "FL",
+   "YRBLT": 0,
+   "ZIP": "33019"
+  },
+  {
+   "ADDRESS": "6702 TEST ST",
+   "APPRAISAL": 51900,
+   "GISLINK": "032011D A 05200",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 51900,
+   "MAILADDR": "TESTOWNER E1357F",
+   "MAILCITY": "TALBOTT",
+   "OBJECTID": 10394236,
+   "OWNER": "TESTOWNER 3629DC",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37877"
+  },
+  {
+   "ADDRESS": "7452 TEST ST",
+   "APPRAISAL": 128400,
+   "GISLINK": "032011D A 05400",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 128400,
+   "MAILADDR": "TESTOWNER B920A0",
+   "MAILCITY": "WAPAKONETA",
+   "OBJECTID": 10394237,
+   "OWNER": "TESTOWNER 631E8C",
+   "OWNER2": " ",
+   "STATE": "OH",
+   "YRBLT": 0,
+   "ZIP": "45895"
+  },
+  {
+   "ADDRESS": "1723 TEST ST",
+   "APPRAISAL": 118800,
+   "GISLINK": "032011D A 05500",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 118800,
+   "MAILADDR": "TESTOWNER 9E31E1",
+   "MAILCITY": "KATY",
+   "OBJECTID": 10394238,
+   "OWNER": "TESTOWNER 3EBDDE",
+   "OWNER2": " ",
+   "STATE": "TX",
+   "YRBLT": 0,
+   "ZIP": "77493"
+  },
+  {
+   "ADDRESS": "3818 TEST ST",
+   "APPRAISAL": 653600,
+   "GISLINK": "032011D A 05600",
+   "IMPVAL": 536400,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 117200,
+   "MAILADDR": "TESTOWNER 974ECA",
+   "MAILCITY": "RUSSELLVILLE",
+   "OBJECTID": 10394239,
+   "OWNER": "TESTOWNER F0CAAC",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 2023,
+   "ZIP": "37860"
+  },
+  {
+   "ADDRESS": "386 TEST ST",
+   "APPRAISAL": 111800,
+   "GISLINK": "032011D A 05700",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 111800,
+   "MAILADDR": "TESTOWNER 27CDF4",
+   "MAILCITY": "MONROE TOWNSHIP",
+   "OBJECTID": 10394240,
+   "OWNER": "TESTOWNER D28918",
+   "OWNER2": " ",
+   "STATE": "NJ",
+   "YRBLT": 0,
+   "ZIP": "08831"
+  },
+  {
+   "ADDRESS": "935 TEST ST",
+   "APPRAISAL": 148800,
+   "GISLINK": "032011D A 05800",
+   "IMPVAL": 8400,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 140400,
+   "MAILADDR": "TESTOWNER 527D3A",
+   "MAILCITY": "MORRISTOWN",
+   "OBJECTID": 10394241,
+   "OWNER": "TESTOWNER 401009",
+   "OWNER2": " ",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37814"
+  },
+  {
+   "ADDRESS": "8768 TEST ST",
+   "APPRAISAL": 53200,
+   "GISLINK": "032011D A 07400",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 53200,
+   "MAILADDR": "TESTOWNER CD4776",
+   "MAILCITY": "MORRISTOWN",
+   "OBJECTID": 10394242,
+   "OWNER": "TESTOWNER D70AC9",
+   "OWNER2": "TESTOWNER 18FF42",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37814"
+  },
+  {
+   "ADDRESS": "848 TEST ST",
+   "APPRAISAL": 72200,
+   "GISLINK": "032011D A 07600",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 72200,
+   "MAILADDR": "TESTOWNER 70444E",
+   "MAILCITY": "SWANNANOA",
+   "OBJECTID": 10394243,
+   "OWNER": "TESTOWNER 5B2A57",
+   "OWNER2": " ",
+   "STATE": "NC",
+   "YRBLT": 0,
+   "ZIP": "28778"
+  },
+  {
+   "ADDRESS": "6356 TEST ST",
+   "APPRAISAL": 97500,
+   "GISLINK": "032011D A 07700",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 97500,
+   "MAILADDR": "TESTOWNER 067B87",
+   "MAILCITY": "FARMINGTON",
+   "OBJECTID": 10394244,
+   "OWNER": "TESTOWNER A08EA4",
+   "OWNER2": " ",
+   "STATE": "MI",
+   "YRBLT": 0,
+   "ZIP": "48331"
+  },
+  {
+   "ADDRESS": "2036 TEST ST",
+   "APPRAISAL": 86100,
+   "GISLINK": "032011D A 07900",
+   "IMPVAL": 0,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "LANDVAL": 86100,
+   "MAILADDR": "TESTOWNER E121AD",
+   "MAILCITY": "WESLEY CHAPEL",
+   "OBJECTID": 10394245,
+   "OWNER": "TESTOWNER 710BD3",
+   "OWNER2": " ",
+   "STATE": "FL",
+   "YRBLT": 0,
+   "ZIP": "33545"
+  }
+ ],
+ "layer": "https://services.mh-gis.com/server/rest/services/ParcelPublishing/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.1676461,
+    36.3351836
+   ]
+  },
+  {
+   "centroid": [
+    -83.1557964,
+    36.3224258
+   ]
+  },
+  {
+   "centroid": [
+    -83.1977168,
+    36.3013956
+   ]
+  },
+  {
+   "centroid": [
+    -83.1984463,
+    36.2999632
+   ]
+  },
+  {
+   "centroid": [
+    -83.1968063,
+    36.3050347
+   ]
+  },
+  {
+   "centroid": [
+    -83.2015534,
+    36.2946524
+   ]
+  },
+  {
+   "centroid": [
+    -83.2017585,
+    36.2950206
+   ]
+  },
+  {
+   "centroid": [
+    -83.2020484,
+    36.2953127
+   ]
+  },
+  {
+   "centroid": [
+    -83.2022765,
+    36.2955701
+   ]
+  },
+  {
+   "centroid": [
+    -83.2023832,
+    36.2958362
+   ]
+  },
+  {
+   "centroid": [
+    -83.2026015,
+    36.2960974
+   ]
+  },
+  {
+   "centroid": [
+    -83.2043959,
+    36.2966389
+   ]
+  },
+  {
+   "centroid": [
+    -83.2051003,
+    36.2964387
+   ]
+  },
+  {
+   "centroid": [
+    -83.2032754,
+    36.2958536
+   ]
+  },
+  {
+   "centroid": [
+    -83.2036886,
+    36.295788
+   ]
+  },
+  {
+   "centroid": [
+    -83.2041349,
+    36.2958386
+   ]
+  },
+  {
+   "centroid": [
+    -83.2047733,
+    36.2954177
+   ]
+  },
+  {
+   "centroid": [
+    -83.2046342,
+    36.2951525
+   ]
+  },
+  {
+   "centroid": [
+    -83.2045298,
+    36.2948812
+   ]
+  },
+  {
+   "centroid": [
+    -83.2043957,
+    36.2946251
+   ]
+  },
+  {
+   "centroid": [
+    -83.2044303,
+    36.2942091
+   ]
+  },
+  {
+   "centroid": [
+    -83.2038471,
+    36.2949698
+   ]
+  },
+  {
+   "centroid": [
+    -83.2036231,
+    36.295327
+   ]
+  },
+  {
+   "centroid": [
+    -83.203167,
+    36.2953854
+   ]
+  },
+  {
+   "centroid": [
+    -83.2030883,
+    36.2947531
+   ]
+  }
+ ],
+ "where": "1=1"
+}

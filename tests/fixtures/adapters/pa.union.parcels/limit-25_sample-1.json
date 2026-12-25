@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "BOOK": "3604",
+   "ECORD_DATE": "4/21/2025",
+   "LandUseCode": "504",
+   "LocationAddress": "4554 TEST ST",
+   "OBJECTID": 1,
+   "OwnAttentionLine": "TESTOWNER 014CDD",
+   "OwnCareOfline": "",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 300878",
+   "OwnName": "TESTOWNER 743005",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0331",
+   "ParcelNumber": "001-079-007.A0000",
+   "Total_Assessed_Improvements": 132000,
+   "Total_Assessed_Parcel_Value": 140790
+  },
+  {
+   "BOOK": "3604",
+   "ECORD_DATE": "4/21/2025",
+   "LandUseCode": "504",
+   "LocationAddress": "4554 TEST ST",
+   "OBJECTID": 2,
+   "OwnAttentionLine": "TESTOWNER 014CDD",
+   "OwnCareOfline": "",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 300878",
+   "OwnName": "TESTOWNER 743005",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0331",
+   "ParcelNumber": "001-079-007.A0000",
+   "Total_Assessed_Improvements": 132000,
+   "Total_Assessed_Parcel_Value": 140790
+  },
+  {
+   "BOOK": null,
+   "ECORD_DATE": null,
+   "LandUseCode": null,
+   "LocationAddress": null,
+   "OBJECTID": 3,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": null,
+   "OwnCity": null,
+   "OwnMailingLine1": null,
+   "OwnName": null,
+   "OwnState": null,
+   "OwnZip": null,
+   "PAGE": null,
+   "ParcelNumber": null,
+   "Total_Assessed_Improvements": null,
+   "Total_Assessed_Parcel_Value": null
+  },
+  {
+   "BOOK": null,
+   "ECORD_DATE": null,
+   "LandUseCode": null,
+   "LocationAddress": null,
+   "OBJECTID": 4,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": null,
+   "OwnCity": null,
+   "OwnMailingLine1": null,
+   "OwnName": null,
+   "OwnState": null,
+   "OwnZip": null,
+   "PAGE": null,
+   "ParcelNumber": null,
+   "Total_Assessed_Improvements": null,
+   "Total_Assessed_Parcel_Value": null
+  },
+  {
+   "BOOK": "2586",
+   "ECORD_DATE": "6/19/2015",
+   "LandUseCode": "409",
+   "LocationAddress": "4853 TEST ST",
+   "OBJECTID": 5,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": "TESTOWNER DBEAB6",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER B05EC4",
+   "OwnName": "TESTOWNER FC96E9",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0034",
+   "ParcelNumber": "001-079-003.00000",
+   "Total_Assessed_Improvements": 838600,
+   "Total_Assessed_Parcel_Value": 902600
+  },
+  {
+   "BOOK": "2586",
+   "ECORD_DATE": "6/19/2015",
+   "LandUseCode": "409",
+   "LocationAddress": "4853 TEST ST",
+   "OBJECTID": 6,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": "TESTOWNER DBEAB6",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER B05EC4",
+   "OwnName": "TESTOWNER FC96E9",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0034",
+   "ParcelNumber": "001-079-003.00000",
+   "Total_Assessed_Improvements": 838600,
+   "Total_Assessed_Parcel_Value": 902600
+  },
+  {
+   "BOOK": "2586",
+   "ECORD_DATE": "6/19/2015",
+   "LandUseCode": "409",
+   "LocationAddress": "4853 TEST ST",
+   "OBJECTID": 7,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": "TESTOWNER DBEAB6",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER B05EC4",
+   "OwnName": "TESTOWNER FC96E9",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0034",
+   "ParcelNumber": "001-079-003.00000",
+   "Total_Assessed_Improvements": 838600,
+   "Total_Assessed_Parcel_Value": 902600
+  },
+  {
+   "BOOK": null,
+   "ECORD_DATE": null,
+   "LandUseCode": null,
+   "LocationAddress": null,
+   "OBJECTID": 8,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": null,
+   "OwnCity": null,
+   "OwnMailingLine1": null,
+   "OwnName": null,
+   "OwnState": null,
+   "OwnZip": null,
+   "PAGE": null,
+   "ParcelNumber": null,
+   "Total_Assessed_Improvements": null,
+   "Total_Assessed_Parcel_Value": null
+  },
+  {
+   "BOOK": null,
+   "ECORD_DATE": null,
+   "LandUseCode": null,
+   "LocationAddress": null,
+   "OBJECTID": 9,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": null,
+   "OwnCity": null,
+   "OwnMailingLine1": null,
+   "OwnName": null,
+   "OwnState": null,
+   "OwnZip": null,
+   "PAGE": null,
+   "ParcelNumber": null,
+   "Total_Assessed_Improvements": null,
+   "Total_Assessed_Parcel_Value": null
+  },
+  {
+   "BOOK": "3474",
+   "ECORD_DATE": "9/29/2023",
+   "LandUseCode": "102",
+   "LocationAddress": "5239 TEST ST",
+   "OBJECTID": 10,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": "",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 406364",
+   "OwnName": "TESTOWNER 1B31D1",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0227",
+   "ParcelNumber": "001-079-005.10000",
+   "Total_Assessed_Improvements": 359800,
+   "Total_Assessed_Parcel_Value": 400300
+  },
+  {
+   "BOOK": "0846",
+   "ECORD_DATE": "2/23/2001",
+   "LandUseCode": "100",
+   "LocationAddress": "5531 TEST ST",
+   "OBJECTID": 11,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": null,
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 9CBE85",
+   "OwnName": "TESTOWNER 8D7F22",
+   "OwnState": "PA",
+   "OwnZip": "17837-6723",
+   "PAGE": "0275",
+   "ParcelNumber": "001-079-009.29000",
+   "Total_Assessed_Improvements": 165100,
+   "Total_Assessed_Parcel_Value": 199600
+  },
+  {
+   "BOOK": "1559",
+   "ECORD_DATE": "6/5/2006",
+   "LandUseCode": "100",
+   "LocationAddress": "7642 TEST ST",
+   "OBJECTID": 12,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": null,
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 7FFB28",
+   "OwnName": "TESTOWNER 5E7C02",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0265",
+   "ParcelNumber": "001-079-009.52000",
+   "Total_Assessed_Improvements": 290300,
+   "Total_Assessed_Parcel_Value": 330500
+  },
+  {
+   "BOOK": "3508",
+   "ECORD_DATE": "3/11/2024",
+   "LandUseCode": "201",
+   "LocationAddress": "4290 TEST ST",
+   "OBJECTID": 13,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": "",
+   "OwnCity": "MILTON",
+   "OwnMailingLine1": "TESTOWNER EB2B32",
+   "OwnName": "TESTOWNER 126FFE",
+   "OwnState": "PA",
+   "OwnZip": "17847",
+   "PAGE": "0130",
+   "ParcelNumber": "001-079-013.70000",
+   "Total_Assessed_Improvements": 0,
+   "Total_Assessed_Parcel_Value": 2700
+  },
+  {
+   "BOOK": "3020",
+   "ECORD_DATE": "10/1/2019",
+   "LandUseCode": "504",
+   "LocationAddress": "5511 TEST ST",
+   "OBJECTID": 14,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": null,
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER DEFFA7",
+   "OwnName": "TESTOWNER 8C59B0",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0243",
+   "ParcelNumber": "001-079-028.00000",
+   "Total_Assessed_Improvements": 54700,
+   "Total_Assessed_Parcel_Value": 88000
+  },
+  {
+   "BOOK": "1766",
+   "ECORD_DATE": "2/8/2008",
+   "LandUseCode": "201",
+   "LocationAddress": "3336 TEST ST",
+   "OBJECTID": 15,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": null,
+   "OwnCity": "ZEPHYR HILLS",
+   "OwnMailingLine1": "TESTOWNER F23E33",
+   "OwnName": "TESTOWNER 2AC633",
+   "OwnState": "FL",
+   "OwnZip": "33542",
+   "PAGE": "0245",
+   "ParcelNumber": "001-079-006.00000",
+   "Total_Assessed_Improvements": 0,
+   "Total_Assessed_Parcel_Value": 500
+  },
+  {
+   "BOOK": "1671",
+   "ECORD_DATE": "4/20/2007",
+   "LandUseCode": "202",
+   "LocationAddress": "2848 TEST ST",
+   "OBJECTID": 16,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": null,
+   "OwnCity": "ZEPHYR HILLS",
+   "OwnMailingLine1": "TESTOWNER F23E33",
+   "OwnName": "TESTOWNER 2AC633",
+   "OwnState": "FL",
+   "OwnZip": "33542",
+   "PAGE": "0094",
+   "ParcelNumber": "001-079-006.10000",
+   "Total_Assessed_Improvements": 0,
+   "Total_Assessed_Parcel_Value": 10000
+  },
+  {
+   "BOOK": "2854",
+   "ECORD_DATE": "1/11/2018",
+   "LandUseCode": "501",
+   "LocationAddress": "7159 TEST ST",
+   "OBJECTID": 17,
+   "OwnAttentionLine": "TESTOWNER 007C3A",
+   "OwnCareOfline": null,
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 471242",
+   "OwnName": "TESTOWNER 1713B2",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0118",
+   "ParcelNumber": "001-079-001.00000",
+   "Total_Assessed_Improvements": 0,
+   "Total_Assessed_Parcel_Value": 2790
+  },
+  {
+   "BOOK": "2921",
+   "ECORD_DATE": "9/11/2018",
+   "LandUseCode": "300",
+   "LocationAddress": "5524 TEST ST",
+   "OBJECTID": 18,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": "TESTOWNER 997AA0",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 9AE26D",
+   "OwnName": "TESTOWNER F4EBF8 LLC",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0025",
+   "ParcelNumber": "001-079-007.60000",
+   "Total_Assessed_Improvements": 5904800,
+   "Total_Assessed_Parcel_Value": 6860000
+  },
+  {
+   "BOOK": "2552",
+   "ECORD_DATE": "2/13/2015",
+   "LandUseCode": "504",
+   "LocationAddress": "2639 TEST ST",
+   "OBJECTID": 19,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": null,
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 14DA23",
+   "OwnName": "TESTOWNER ECC208",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0140",
+   "ParcelNumber": "001-079-032.00000",
+   "Total_Assessed_Improvements": 114400,
+   "Total_Assessed_Parcel_Value": 213860
+  },
+  {
+   "BOOK": "3590",
+   "ECORD_DATE": "2/7/2025",
+   "LandUseCode": "504",
+   "LocationAddress": "6725 TEST ST",
+   "OBJECTID": 20,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": "",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 4BC763",
+   "OwnName": "TESTOWNER D7EA43",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0033",
+   "ParcelNumber": "001-079-042.20000",
+   "Total_Assessed_Improvements": 231800,
+   "Total_Assessed_Parcel_Value": 324300
+  },
+  {
+   "BOOK": "3474",
+   "ECORD_DATE": "9/29/2023",
+   "LandUseCode": "400",
+   "LocationAddress": "3278 TEST ST",
+   "OBJECTID": 21,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": "",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 3E91ED",
+   "OwnName": "TESTOWNER 1B31D1",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0227",
+   "ParcelNumber": "001-079-005.00000",
+   "Total_Assessed_Improvements": 63100,
+   "Total_Assessed_Parcel_Value": 84500
+  },
+  {
+   "BOOK": "3604",
+   "ECORD_DATE": "4/21/2025",
+   "LandUseCode": "502",
+   "LocationAddress": "3336 TEST ST",
+   "OBJECTID": 22,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": "TESTOWNER 49EE43",
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 300878",
+   "OwnName": "TESTOWNER 7E29D3",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0326",
+   "ParcelNumber": "001-079-007.40000",
+   "Total_Assessed_Improvements": 0,
+   "Total_Assessed_Parcel_Value": 6110
+  },
+  {
+   "BOOK": "3559",
+   "ECORD_DATE": "10/11/2024",
+   "LandUseCode": "100",
+   "LocationAddress": "4233 TEST ST",
+   "OBJECTID": 23,
+   "OwnAttentionLine": "TESTOWNER 79F6F4",
+   "OwnCareOfline": "",
+   "OwnCity": "CLEARWATER",
+   "OwnMailingLine1": "TESTOWNER 1D67A5",
+   "OwnName": "TESTOWNER A5E36E",
+   "OwnState": "FL",
+   "OwnZip": "33763",
+   "PAGE": "0310",
+   "ParcelNumber": "001-079-009.00070",
+   "Total_Assessed_Improvements": 258200,
+   "Total_Assessed_Parcel_Value": 297600
+  },
+  {
+   "BOOK": "3587",
+   "ECORD_DATE": "1/24/2025",
+   "LandUseCode": "400",
+   "LocationAddress": "1895 TEST ST",
+   "OBJECTID": 24,
+   "OwnAttentionLine": null,
+   "OwnCareOfline": null,
+   "OwnCity": "TOPTON",
+   "OwnMailingLine1": "TESTOWNER 440F9C",
+   "OwnName": "TESTOWNER 591323",
+   "OwnState": "PA",
+   "OwnZip": "19562",
+   "PAGE": "0001",
+   "ParcelNumber": "001-079-009.20000",
+   "Total_Assessed_Improvements": 245600,
+   "Total_Assessed_Parcel_Value": 288500
+  },
+  {
+   "BOOK": "1348",
+   "ECORD_DATE": "10/1/2004",
+   "LandUseCode": "409",
+   "LocationAddress": "7848 TEST ST",
+   "OBJECTID": 25,
+   "OwnAttentionLine": "",
+   "OwnCareOfline": null,
+   "OwnCity": "LEWISBURG",
+   "OwnMailingLine1": "TESTOWNER 89DE68",
+   "OwnName": "TESTOWNER DE65DD",
+   "OwnState": "PA",
+   "OwnZip": "17837",
+   "PAGE": "0005",
+   "ParcelNumber": "001-079-011.10000",
+   "Total_Assessed_Improvements": 299100,
+   "Total_Assessed_Parcel_Value": 483500
+  }
+ ],
+ "layer": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/UnionParcels02102026/FeatureServer/269",
+ "shapes": [
+  {
+   "centroid": [
+    -76.9113007,
+    40.9719683
+   ]
+  },
+  {
+   "centroid": [
+    -76.9115135,
+    40.9701803
+   ]
+  },
+  {
+   "centroid": [
+    -76.9275687,
+    40.8891709
+   ]
+  },
+  {
+   "centroid": [
+    -76.9286799,
+    40.8875616
+   ]
+  },
+  {
+   "centroid": [
+    -76.9026693,
+    40.9707603
+   ]
+  },
+  {
+   "centroid": [
+    -76.9028236,
+    40.9704583
+   ]
+  },
+  {
+   "centroid": [
+    -76.9032414,
+    40.971372
+   ]
+  },
+  {
+   "centroid": [
+    -76.8943757,
+    40.9629423
+   ]
+  },
+  {
+   "centroid": [
+    -76.8964258,
+    40.9625337
+   ]
+  },
+  {
+   "centroid": [
+    -76.9052527,
+    40.971194
+   ]
+  },
+  {
+   "centroid": [
+    -76.915692,
+    40.9619836
+   ]
+  },
+  {
+   "centroid": [
+    -76.9115714,
+    40.9632687
+   ]
+  },
+  {
+   "centroid": [
+    -76.917152,
+    40.965269
+   ]
+  },
+  {
+   "centroid": [
+    -76.950088,
+    40.9812317
+   ]
+  },
+  {
+   "centroid": [
+    -76.9073838,
+    40.9712837
+   ]
+  },
+  {
+   "centroid": [
+    -76.9093337,
+    40.9729097
+   ]
+  },
+  {
+   "centroid": [
+    -76.899707,
+    40.9715146
+   ]
+  },
+  {
+   "centroid": [
+    -76.9108862,
+    40.9683435
+   ]
+  },
+  {
+   "centroid": [
+    -76.9310459,
+    40.976668
+   ]
+  },
+  {
+   "centroid": [
+    -76.9380135,
+    40.9649063
+   ]
+  },
+  {
+   "centroid": [
+    -76.9042189,
+    40.9712666
+   ]
+  },
+  {
+   "centroid": [
+    -76.9091144,
+    40.9703999
+   ]
+  },
+  {
+   "centroid": [
+    -76.9139117,
+    40.9633865
+   ]
+  },
+  {
+   "centroid": [
+    -76.9105258,
+    40.9666263
+   ]
+  },
+  {
+   "centroid": [
+    -76.9173571,
+    40.9628159
+   ]
+  }
+ ],
+ "where": "1=1"
+}

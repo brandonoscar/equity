@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "MailingAddress1": "1736 TEST ST",
+   "MailingCity": "ROSEVILLE",
+   "MailingPostalCode": "61473",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER B2C8A9",
+   "Name2": "TESTOWNER E51CD5",
+   "OBJECTID_1": 1,
+   "ParcelNumber": "11-028-002-00",
+   "StateCodeClass": "0021",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 62160
+  },
+  {
+   "MailingAddress1": "8638 TEST ST",
+   "MailingCity": "MACOMB",
+   "MailingPostalCode": "61455",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER A438E8",
+   "Name2": "",
+   "OBJECTID_1": 2,
+   "ParcelNumber": "06-124-552-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 2990
+  },
+  {
+   "MailingAddress1": "4278 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER F8A5D1",
+   "Name2": "",
+   "OBJECTID_1": 3,
+   "ParcelNumber": "01-100-272-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 4940
+  },
+  {
+   "MailingAddress1": "8638 TEST ST",
+   "MailingCity": "MACOMB",
+   "MailingPostalCode": "61455",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER A438E8",
+   "Name2": "",
+   "OBJECTID_1": 4,
+   "ParcelNumber": "06-124-551-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 2700
+  },
+  {
+   "MailingAddress1": "852 TEST ST",
+   "MailingCity": "DIXON",
+   "MailingPostalCode": "61021",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER BF2DA5",
+   "Name2": "",
+   "OBJECTID_1": 5,
+   "ParcelNumber": "06-026-002-00",
+   "StateCodeClass": "0011",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 48350
+  },
+  {
+   "MailingAddress1": "8150 TEST ST",
+   "MailingCity": "ROSEVILLE",
+   "MailingPostalCode": "61473",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 29EAC5",
+   "Name2": "TESTOWNER 6B0C33",
+   "OBJECTID_1": 6,
+   "ParcelNumber": "06-452-003-00",
+   "StateCodeClass": "0040",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 7950
+  },
+  {
+   "MailingAddress1": "6034 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 5BFBF4",
+   "Name2": "",
+   "OBJECTID_1": 7,
+   "ParcelNumber": "01-100-270-00",
+   "StateCodeClass": "0040",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 65960
+  },
+  {
+   "MailingAddress1": "2710 TEST ST",
+   "MailingCity": "PRAIRIE CITY",
+   "MailingPostalCode": "61470",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 314A0E",
+   "Name2": " ",
+   "OBJECTID_1": 8,
+   "ParcelNumber": "06-124-550-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 920
+  },
+  {
+   "MailingAddress1": "8370 TEST ST",
+   "MailingCity": "ROSEVILLE",
+   "MailingPostalCode": "61473",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER D57697",
+   "Name2": " ",
+   "OBJECTID_1": 9,
+   "ParcelNumber": "06-124-531-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 920
+  },
+  {
+   "MailingAddress1": "1412 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 020B42",
+   "Name2": "",
+   "OBJECTID_1": 10,
+   "ParcelNumber": "01-100-268-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 7260
+  },
+  {
+   "MailingAddress1": "1412 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 020B42",
+   "Name2": "",
+   "OBJECTID_1": 11,
+   "ParcelNumber": "01-100-269-00",
+   "StateCodeClass": "0040",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 75890
+  },
+  {
+   "MailingAddress1": "7465 TEST ST",
+   "MailingCity": "ROSEVILLE",
+   "MailingPostalCode": "61473",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER DAE46B",
+   "Name2": "TESTOWNER C39BBF",
+   "OBJECTID_1": 12,
+   "ParcelNumber": "06-404-003-00",
+   "StateCodeClass": "0040",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 9380
+  },
+  {
+   "MailingAddress1": "4751 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER C4B046",
+   "Name2": " ",
+   "OBJECTID_1": 13,
+   "ParcelNumber": "06-124-549-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 920
+  },
+  {
+   "MailingAddress1": "7465 TEST ST",
+   "MailingCity": "ROSEVILLE",
+   "MailingPostalCode": "61473",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER FF9CEF",
+   "Name2": "TESTOWNER 60EF3D",
+   "OBJECTID_1": 14,
+   "ParcelNumber": "06-404-001-10",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 1080
+  },
+  {
+   "MailingAddress1": "4278 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER F8A5D1",
+   "Name2": "",
+   "OBJECTID_1": 15,
+   "ParcelNumber": "01-100-273-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 4940
+  },
+  {
+   "MailingAddress1": "7694 TEST ST",
+   "MailingCity": "DOWNERS GROVE",
+   "MailingPostalCode": "60515",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 06A949",
+   "Name2": "TESTOWNER 6C206F",
+   "OBJECTID_1": 16,
+   "ParcelNumber": "06-124-548-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 920
+  },
+  {
+   "MailingAddress1": "4751 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER C4B046",
+   "Name2": " ",
+   "OBJECTID_1": 17,
+   "ParcelNumber": "06-124-547-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 920
+  },
+  {
+   "MailingAddress1": "307 TEST ST",
+   "MailingCity": "CANTON",
+   "MailingPostalCode": "61520",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER BACB8F",
+   "Name2": "",
+   "OBJECTID_1": 18,
+   "ParcelNumber": "01-024-004-10",
+   "StateCodeClass": "0021",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 17400
+  },
+  {
+   "MailingAddress1": "7668 TEST ST",
+   "MailingCity": "MACOMB",
+   "MailingPostalCode": "61455",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 72BF84",
+   "Name2": "TESTOWNER 00BC7B",
+   "OBJECTID_1": 19,
+   "ParcelNumber": "01-100-244-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 10720
+  },
+  {
+   "MailingAddress1": "8123 TEST ST",
+   "MailingCity": "ROSEVILLE",
+   "MailingPostalCode": "61473",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER D8D823",
+   "Name2": "",
+   "OBJECTID_1": 20,
+   "ParcelNumber": "06-026-003-00",
+   "StateCodeClass": "0011",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 93470
+  },
+  {
+   "MailingAddress1": "4314 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 8FC583",
+   "Name2": " ",
+   "OBJECTID_1": 21,
+   "ParcelNumber": "01-100-267-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 10720
+  },
+  {
+   "MailingAddress1": "7465 TEST ST",
+   "MailingCity": "ROSEVILLE",
+   "MailingPostalCode": "61473",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 511751",
+   "Name2": "",
+   "OBJECTID_1": 22,
+   "ParcelNumber": "06-452-002-00",
+   "StateCodeClass": "0040",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 19500
+  },
+  {
+   "MailingAddress1": "8316 TEST ST",
+   "MailingCity": "KNOXVILLE",
+   "MailingPostalCode": "61448",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4808B0",
+   "Name2": "TESTOWNER 163636",
+   "OBJECTID_1": 23,
+   "ParcelNumber": "06-452-001-00",
+   "StateCodeClass": "0040",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 6230
+  },
+  {
+   "MailingAddress1": "4314 TEST ST",
+   "MailingCity": "AVON",
+   "MailingPostalCode": "61415",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 8FC583",
+   "Name2": " ",
+   "OBJECTID_1": 24,
+   "ParcelNumber": "01-100-264-00",
+   "StateCodeClass": "0040",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 113370
+  },
+  {
+   "MailingAddress1": "6972 TEST ST",
+   "MailingCity": "GALESBURG",
+   "MailingPostalCode": "61401",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 97E881",
+   "Name2": "TESTOWNER BC12DD",
+   "OBJECTID_1": 25,
+   "ParcelNumber": "06-124-528-00",
+   "StateCodeClass": "0030",
+   "TaxYear": 2023,
+   "TotalAssessedValue": 920
+  }
+ ],
+ "layer": "https://services9.arcgis.com/RIfeUk3WiZQO2Wv1/arcgis/rest/services/parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.7455576,
+    40.6577094
+   ]
+  },
+  {
+   "centroid": [
+    -90.5645096,
+    40.6602396
+   ]
+  },
+  {
+   "centroid": [
+    -90.555682,
+    40.6602637
+   ]
+  },
+  {
+   "centroid": [
+    -90.5649058,
+    40.6602516
+   ]
+  },
+  {
+   "centroid": [
+    -90.5861231,
+    40.6566557
+   ]
+  },
+  {
+   "centroid": [
+    -90.6166938,
+    40.6601328
+   ]
+  },
+  {
+   "centroid": [
+    -90.5546695,
+    40.6601918
+   ]
+  },
+  {
+   "centroid": [
+    -90.565302,
+    40.6602635
+   ]
+  },
+  {
+   "centroid": [
+    -90.5689925,
+    40.6602963
+   ]
+  },
+  {
+   "centroid": [
+    -90.5539494,
+    40.6602975
+   ]
+  },
+  {
+   "centroid": [
+    -90.5542963,
+    40.6602581
+   ]
+  },
+  {
+   "centroid": [
+    -90.6175406,
+    40.6602008
+   ]
+  },
+  {
+   "centroid": [
+    -90.5656982,
+    40.6602754
+   ]
+  },
+  {
+   "centroid": [
+    -90.6180093,
+    40.6602136
+   ]
+  },
+  {
+   "centroid": [
+    -90.5561758,
+    40.6603349
+   ]
+  },
+  {
+   "centroid": [
+    -90.5660943,
+    40.6602874
+   ]
+  },
+  {
+   "centroid": [
+    -90.5665252,
+    40.6603041
+   ]
+  },
+  {
+   "centroid": [
+    -90.4616783,
+    40.6590122
+   ]
+  },
+  {
+   "centroid": [
+    -90.5518642,
+    40.6605098
+   ]
+  },
+  {
+   "centroid": [
+    -90.5932861,
+    40.656755
+   ]
+  },
+  {
+   "centroid": [
+    -90.5536031,
+    40.6603892
+   ]
+  },
+  {
+   "centroid": [
+    -90.6160383,
+    40.6602826
+   ]
+  },
+  {
+   "centroid": [
+    -90.6166584,
+    40.6603888
+   ]
+  },
+  {
+   "centroid": [
+    -90.5529494,
+    40.6603216
+   ]
+  },
+  {
+   "centroid": [
+    -90.5704684,
+    40.6603691
+   ]
+  }
+ ],
+ "where": "1=1"
+}

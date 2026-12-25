@@ -1,0 +1,39 @@
+source_id: la.west_baton_rouge.parcels
+state: LA
+# West Baton Rouge Parish Assessor's parcels with the Assessor's AIS roll joined, as published
+# on the Assessor's mapping vendor's ArcGIS Server (TotaLand, gis3.totaland.com, folder
+# WestBatonRougeTaxAssessor, service WestBatonRouge layer 1 'Parcels'; copyright 'W.B.R.
+# Assessor', source link wbrassessor.org; 13,181 rows on 2026-12-18, AISName on every row, latest
+# sale date 2026-11-30): owner name, mailing street and 'CITY ST ZIP', physical address,
+# assessed value, homestead flag, last sale (book/page, date).
+# AISDeedNum is a short sequence ('000041') shared by parcels of the same book/page and is not
+# mapped; the book and page identify the deed.
+layer_url: https://gis3.totaland.com/arcgis/rest/services/WestBatonRougeTaxAssessor/WestBatonRouge/MapServer/1
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "121"}
+filter: "ParcelNumb IS NOT NULL AND ParcelNumb <> ' '"   # 1 row has no parcel number
+fields:
+  parcel_id: ParcelNumb  # assessment number, '053500003400' (= ASSESSORID)
+  owner1: AISName
+  mail_line1: AISOwnerAd
+  mail_city_state_zip: AISOwnerCi   # 'PORT ALLEN LA 70767-0000'
+  situs_line1: [AISAddress, AISStreetD, AISStreetN]
+  situs_city: AISPhysCit
+  situs_state: {const: LA}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: AISAssesse
+  homestead: AISHomeste  # Y / N (7,730 Y on 2026-12-18)
+  deed_book: AISBook
+  deed_page: AISPage
+  deed_date: {date_of: AISSaleDat}
+deed_label: "last sale of record (AISBook / AISPage / AISSaleDat)"
+value_basis: "AISAssesse = the Assessor's total assessed value (Louisiana: 10% of fair market value for land and residences, 15% for commercial improvements); AISHomeste Y/N = homestead exemption, mapped as homestead (flag only, never subtracted). No tax-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date, not a guessed roll year. AISParishT / AISCityTax (taxes), AISSalesPr / AISQualifi (sale price) and AISLegalDe are not mapped."
+terms:
+  url: https://gis3.totaland.com/arcgis/rest/services/WestBatonRougeTaxAssessor/WestBatonRouge/MapServer
+  summary: "West Baton Rouge Parish Assessor map service on its mapping vendor's public ArcGIS Server (TotaLand Technologies, gis3.totaland.com); no login, token or fee. Service copyright 'W.B.R. Parish, Fenstermaker', layer copyright 'W.B.R. Assessor', layer source link to wbrassessor.org; no licence or use-constraint text (read 2026-12-18). gis3.totaland.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

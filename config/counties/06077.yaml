@@ -1,0 +1,35 @@
+source_id: ca.sanjoaquin.parcels
+state: CA
+# San Joaquin County 'Parcels' (Department of Public Works ArcGIS Online org, copyright 'San
+# Joaquin County Assessor's Office'; 253,738 rows on 2026-12-18, item 'Updated: 12/2026'): APN,
+# situs, the owner's MAILING address, Assessor land and structure values with VALUE_ROLL_YEAR
+# 2026 (252,977 rows; 761 rows carry no roll data at all), use code. NO OWNER NAMES (the public
+# layer has no owner field; CAREOF and DBANAME are care-of and doing-business-as lines, not
+# mapped). SITUSCITY is a two-to-four letter area code ('ST', 'UNTR'), not a city name, and
+# SITUSZIP is blank on many rows; neither is mapped. EXEMPCODE ('E01' on 83,343 rows) has no
+# published code table, so no homestead flag is mapped.
+layer_url: https://services2.arcgis.com/GQhSReJEO6f7tsvy/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "077"}
+fields:
+  parcel_id: APN
+  situs_line1: [SITUSNUMBER, SITUSDIRECTION, SITUSTREET, SITUSTYPE, SITUSUNIT]
+  situs_state: {const: CA}
+  mail_line1: MAILSTREET
+  mail_city: MAILCITY
+  mail_state: MAILSTATE
+  mail_zip: MAILZIPPREFIX
+  land_value: LAND_VALUE
+  bldg_value: STRUCTURE_VALUE
+  tax_year: VALUE_ROLL_YEAR
+  land_use_code: USECODE
+value_basis: "NO OWNER NAMES. LAND_VALUE / STRUCTURE_VALUE = Assessor's enrolled land and structure values (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value) for VALUE_ROLL_YEAR 2026 (the 2026-27 roll, lien date 2026-01-01). FIXED_EQUIP_VALUE, TREE_VINE_VALUE, PERS_PROP_VALUE and IMPROVEMENT_VALUE (structure + fixed equipment + trees and vines on 244,443 of 252,977 rows) are not mapped. No total or net value field. EXEMPCODE is not mapped (no published code table). MAILING_ADDRESS and FULL_ADDRESS are pre-joined copies of the situs and mailing parts and are not used."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=03f97b03d2614a6b8505dd16962a0922
+  summary: "Public hosted feature service in the San Joaquin County Public Works ArcGIS Online organization (item owner SanJoaquinCountyPW, 'Parcels within San Joaquin County limits. Updated: 12/2026'; accessInformation 'San Joaquin County Department of Public Works'; layer copyright 'San Joaquin County Assessor's Office'), free, no login, token or fee. The item has no licenseInfo (read 2026-12-18); no use, redistribution or commercial-use restriction found. Owner names are not published. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

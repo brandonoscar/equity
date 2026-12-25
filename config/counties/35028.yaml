@@ -1,0 +1,41 @@
+source_id: nm.los_alamos.parcels
+state: NM
+# Los Alamos County GIS public FeatureServer 'parcelviewer/ParcelViewer_parcels_only_features'
+# (the county Parcel Viewer's service), table 1 'PARCEL_CURRENT_YEAR_SUM' (8,724 rows on
+# 2026-12-22, TAXYEAR 2026 on every row, OWNERNAME and PARCELNUMBER filled on every row): the
+# Assessor's current-year roll by account: owner name, mailing address, situs, land / building /
+# total actual (full) value and taxable value with their tax year. A table, no geometry, so no
+# parcel point (layer 0 'Parcels' holds the polygons, keyed by PIN = PARCELNUMBER, and its OWNER
+# field is only an ownership class such as PVT / CO / LANL, so it is not used).
+# CAREOFNAME, account type, square footage, levy and the head-of-household / veteran exemption
+# amounts are not mapped (the head-of-household exemption is not an owner-occupancy flag).
+# A parcel with several accounts uses the lowest OBJECTID row.
+layer_url: https://gis.losalamosnm.us/securegis/rest/services/parcelviewer/ParcelViewer_parcels_only_features/FeatureServer/1
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "028"}
+fields:
+  parcel_id: PARCELNUMBER   # the 13-digit uniform parcel code (= PIN on the polygon layer)
+  owner1: OWNERNAME
+  mail_line1: OWNERADDRESS_ADDRESS1
+  mail_line2: OWNERADDRESS_ADDRESS2
+  mail_city: OWNERADDRESS_CITY
+  mail_state: OWNERADDRESS_STATE
+  mail_zip: OWNERADDRESS_ZIP
+  situs_line1: {join: [SITUS_ADDRESS_HOUSENUMBER, SITUS_ADDRESS_STREETNAME, SITUS_ADDRESS_UNITNUMBER]}
+  situs_city: {const: LOS ALAMOS}
+  situs_state: {const: NM}
+  land_use_desc: ACCOUNTTYPE   # 'SGL FAMILY', 'TOWNHOUSE', 'CONDO', 'EXEMPT COUNTY' ...
+  land_value: LAND_ACTUAL
+  bldg_value: BUILDING_ACTUAL
+  total_value: TOTAL_ACTUAL
+  assessed_value: TOTAL_TAXABLE
+  tax_year: TAXYEAR      # 2026 on all rows (2026-12-22)
+value_basis: "LAND_ACTUAL / BUILDING_ACTUAL / TOTAL_ACTUAL = Assessor land, building and total actual (New Mexico full) value; TOTAL_TAXABLE = taxable value (one third of full value, NMSA 7-37-3; 154,540 full gives 51,510 taxable on a sampled row). Exemptions are not subtracted here and not mapped. TAXYEAR = the tax year of the values, read per row. No deed or sale fields."
+terms:
+  url: https://gis.losalamosnm.us/securegis/rest/services/parcelviewer/ParcelViewer_parcels_only_features/FeatureServer
+  summary: "Los Alamos County GIS ArcGIS Server (gis.losalamosnm.us/securegis, despite the folder name answering without login, token or fee), the service behind the county's public Parcel Viewer (ArcGIS Online org lac-gis, item 9d1ac1c26fa74c7dbb4b33dd18350533). Service iteminfo: accessInformation 'LA County GIS', licenseInfo empty; layer copyrightText 'Los Alamos County GIS'. No licence, use restriction or disclaimer on the service, the viewer app or any of the org's 136 public ArcGIS Online items (read 2026-12-22). gis.losalamosnm.us/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

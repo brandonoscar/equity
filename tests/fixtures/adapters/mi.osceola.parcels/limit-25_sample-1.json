@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER 2BEBF4",
+   "OWNER_ADD": "TESTOWNER 0DA331",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8380",
+   "PIN": "08 035 009 00",
+   "PRE": 100,
+   "PROPADD": null,
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677",
+   "SEV": 5800
+  },
+  {
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER 877680",
+   "OWNER_ADD": "TESTOWNER D45E71",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-7314",
+   "PIN": "08 035 008 20",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 394A07",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-7314",
+   "SEV": 164700
+  },
+  {
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER 8AFB09",
+   "OWNER_ADD": "TESTOWNER 029804",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8382",
+   "PIN": "08 034 022 02",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 858CED",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8382",
+   "SEV": 111500
+  },
+  {
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER 4DCE66",
+   "OWNER_ADD": "TESTOWNER 367456",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-7314",
+   "PIN": "08 034 023 30",
+   "PRE": 100,
+   "PROPADD": null,
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677",
+   "SEV": 10400
+  },
+  {
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER 6E8D37",
+   "OWNER_ADD": "TESTOWNER 744CE6",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8215",
+   "PIN": "08 032 017 40",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 1C8BE1",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8215",
+   "SEV": 90500
+  },
+  {
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER 0351E3",
+   "OWNER_ADD": "TESTOWNER 4A94DB",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8078",
+   "PIN": "08 031 006 35",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER E748DE",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8078",
+   "SEV": 40000
+  },
+  {
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER 8EBB52",
+   "OWNER_ADD": "TESTOWNER 712493",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-7501",
+   "PIN": "08 031 006 00",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER AF02F8",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-7501",
+   "SEV": 26200
+  },
+  {
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER B06EB0",
+   "OWNER_ADD": "TESTOWNER 221CE4",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-7501",
+   "PIN": "08 031 006 30",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER C68988",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-7501",
+   "SEV": 42200
+  },
+  {
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER A68363",
+   "OWNER_ADD": "TESTOWNER 84EB56",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8454",
+   "PIN": "08 033 018 30",
+   "PRE": 0,
+   "PROPADD": "TESTOWNER 8D644A",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8659",
+   "SEV": 14100
+  },
+  {
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER B621E8 LLC",
+   "OWNER_ADD": "TESTOWNER 47F411",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8530",
+   "PIN": "08 033 018 10",
+   "PRE": 0,
+   "PROPADD": "TESTOWNER BFC623",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8659",
+   "SEV": 40800
+  },
+  {
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER 5744B8 CO",
+   "OWNER_ADD": "TESTOWNER AAC3F2",
+   "OWNER_CITY": "HOUSTON",
+   "OWNER_ST": "TX",
+   "OWNER_ZIP": "77252-2168",
+   "PIN": "08 031 013 00",
+   "PRE": 0,
+   "PROPADD": null,
+   "PROPCITY": null,
+   "PROPCLASS": "INDUSTRIAL",
+   "PROPSTATE": null,
+   "PROPZIP": null,
+   "SEV": 6900
+  },
+  {
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER CB5E5F",
+   "OWNER_ADD": "TESTOWNER B6BB0F",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-9300",
+   "PIN": "08 033 018 20",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER D0F4C1",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8659",
+   "SEV": 4000
+  },
+  {
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER DC7AC5",
+   "OWNER_ADD": "TESTOWNER C542A9",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8589",
+   "PIN": "08 031 014 00",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER EF0461",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8589",
+   "SEV": 43300
+  },
+  {
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER 08AF6B",
+   "OWNER_ADD": "TESTOWNER 72F4AD",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8589",
+   "PIN": "08 031 015 00",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 7799B1",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8589",
+   "SEV": 76400
+  },
+  {
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER 44772E",
+   "OWNER_ADD": "TESTOWNER 93515D",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8590",
+   "PIN": "08 031 012 00",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 2B8C50",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8590",
+   "SEV": 46000
+  },
+  {
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER 9234BE",
+   "OWNER_ADD": "TESTOWNER 3D2E81",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8632",
+   "PIN": "08 034 411 50",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 00A5ED",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8632",
+   "SEV": 132800
+  },
+  {
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER 9CE4C0",
+   "OWNER_ADD": "TESTOWNER A7C00B",
+   "OWNER_CITY": "HOLLAND",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49424-1117",
+   "PIN": "08 031 006 40",
+   "PRE": 0,
+   "PROPADD": null,
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677",
+   "SEV": 1700
+  },
+  {
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER AE6425",
+   "OWNER_ADD": "TESTOWNER 53BC42",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8214",
+   "PIN": "08 032 017 30",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER B6B614",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8214",
+   "SEV": 100600
+  },
+  {
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER F4AB1F",
+   "OWNER_ADD": "TESTOWNER E58C34",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-7314",
+   "PIN": "08 035 008 10",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 9AA6A5",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-7314",
+   "SEV": 172300
+  },
+  {
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER CCFF77",
+   "OWNER_ADD": "TESTOWNER BC38D1",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8078",
+   "PIN": "08 031 007 00",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 163B2E",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8078",
+   "SEV": 111900
+  },
+  {
+   "OBJECTID": 21,
+   "OWNER": "TESTOWNER 4DCE66",
+   "OWNER_ADD": "TESTOWNER 367456",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-7314",
+   "PIN": "08 034 023 20",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER AA6749",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-7314",
+   "SEV": 221600
+  },
+  {
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 137C60",
+   "OWNER_ADD": "TESTOWNER A24606",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8633",
+   "PIN": "08 034 019 00",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER A6D0DF",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8633",
+   "SEV": 102000
+  },
+  {
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER 6C7754",
+   "OWNER_ADD": "TESTOWNER AD452F",
+   "OWNER_CITY": "REED CITY",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49677-8214",
+   "PIN": "08 032 017 20",
+   "PRE": 100,
+   "PROPADD": "TESTOWNER 40C970",
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677-8214",
+   "SEV": 121200
+  },
+  {
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER 9B156B LLC",
+   "OWNER_ADD": "TESTOWNER D02C3F",
+   "OWNER_CITY": "CADILLAC",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49601-8410",
+   "PIN": "08 036 006 15",
+   "PRE": 100,
+   "PROPADD": null,
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677",
+   "SEV": 32400
+  },
+  {
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER 9B156B LLC",
+   "OWNER_ADD": "TESTOWNER D02C3F",
+   "OWNER_CITY": "CADILLAC",
+   "OWNER_ST": "MI",
+   "OWNER_ZIP": "49601-8410",
+   "PIN": "08 035 007 05",
+   "PRE": 100,
+   "PROPADD": null,
+   "PROPCITY": "REED CITY",
+   "PROPCLASS": "RESIDENTIAL",
+   "PROPSTATE": "MI",
+   "PROPZIP": "49677",
+   "SEV": 58900
+  }
+ ],
+ "layer": "https://services8.arcgis.com/FmKMwUEmDSC75SQm/arcgis/rest/services/OsceolaCountyParcels_view20240111/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.4817636,
+    43.9020918
+   ]
+  },
+  {
+   "centroid": [
+    -85.4798073,
+    43.9022782
+   ]
+  },
+  {
+   "centroid": [
+    -85.4916,
+    43.9022624
+   ]
+  },
+  {
+   "centroid": [
+    -85.4840898,
+    43.9023055
+   ]
+  },
+  {
+   "centroid": [
+    -85.524211,
+    43.9022974
+   ]
+  },
+  {
+   "centroid": [
+    -85.5617047,
+    43.9022133
+   ]
+  },
+  {
+   "centroid": [
+    -85.5533968,
+    43.9022791
+   ]
+  },
+  {
+   "centroid": [
+    -85.5539659,
+    43.9022793
+   ]
+  },
+  {
+   "centroid": [
+    -85.5111966,
+    43.9025178
+   ]
+  },
+  {
+   "centroid": [
+    -85.5117656,
+    43.9025184
+   ]
+  },
+  {
+   "centroid": [
+    -85.5432774,
+    43.9023708
+   ]
+  },
+  {
+   "centroid": [
+    -85.5125188,
+    43.9025202
+   ]
+  },
+  {
+   "centroid": [
+    -85.5441271,
+    43.9023713
+   ]
+  },
+  {
+   "centroid": [
+    -85.5448596,
+    43.9023714
+   ]
+  },
+  {
+   "centroid": [
+    -85.546438,
+    43.9023722
+   ]
+  },
+  {
+   "centroid": [
+    -85.5004292,
+    43.9025534
+   ]
+  },
+  {
+   "centroid": [
+    -85.56199,
+    43.9028083
+   ]
+  },
+  {
+   "centroid": [
+    -85.5241325,
+    43.9031939
+   ]
+  },
+  {
+   "centroid": [
+    -85.4803097,
+    43.9033683
+   ]
+  },
+  {
+   "centroid": [
+    -85.5619909,
+    43.9032413
+   ]
+  },
+  {
+   "centroid": [
+    -85.4836785,
+    43.9036115
+   ]
+  },
+  {
+   "centroid": [
+    -85.5019656,
+    43.9039867
+   ]
+  },
+  {
+   "centroid": [
+    -85.5240459,
+    43.9041017
+   ]
+  },
+  {
+   "centroid": [
+    -85.4616315,
+    43.9035261
+   ]
+  },
+  {
+   "centroid": [
+    -85.465061,
+    43.9035392
+   ]
+  }
+ ],
+ "where": "1=1"
+}

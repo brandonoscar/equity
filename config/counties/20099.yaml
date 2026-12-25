@@ -1,0 +1,33 @@
+source_id: ks.labette.parcels
+state: KS
+# Labette County (KS) parcels as published for the county's public map by its appraisal and GIS
+# contractor Allied Technical Consultants, Inc. (ATCi, ArcGIS Online item owner ATCiMaps; same org
+# and host as ks.barber.parcels), hosted feature service 'LabetteCountyGIS' layer 2 'Parcels'
+# (15,408 rows on 2026-12-18; every row last edited 2022-02-08, so owners and addresses are as of
+# that load, not current; CAMANUM unique and PartyName filled on sampled rows): parcel polygons
+# joined to the Appraiser's roll: owner name, owner mailing address, property address.
+# No values. OwnerName / OwnerAddr / SitusAddr are empty on every sampled row and are not mapped.
+# PropAdd is 'STREET, City, KS ZIP'; rural land reads '0 <road>' and is kept as published.
+layer_url: https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/LabetteCountyGIS/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "099"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: CAMANUM     # '245-16-0-00-00-003.01-0' (dashed Kansas PIN without the county prefix; Full_Pin adds '050-')
+  owner1: PartyName
+  mail_line1: Address1
+  mail_line2: Address2   # filled on about 4% of rows
+  mail_city: City
+  mail_state: State
+  mail_zip: ZIP
+  situs_full: PropAdd
+value_basis: "No value fields in this layer (owner, mailing address, property address, section-township-range and an appraiser search link (CIC, not fetched) only)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8f49256b9b87439bb5ee1671ed5876f5
+  summary: "ATCi (Allied Technical Consultants, Inc.) ArcGIS Online organization (item owner ATCiMaps), the hosting behind Labette County's public GIS map; public hosted feature service, no login, token or fee. Item snippet 'Labette County GIS' only; item licenseInfo, accessInformation and description empty, and no layer copyright or description text (read 2026-12-18). None of the org's public items states a no-reproduction, redistribution or consent-required licence (checked for ks.barber.parcels on 2026-12-18). Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

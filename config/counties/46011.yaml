@@ -1,0 +1,38 @@
+source_id: sd.brookings.parcels
+state: SD
+# City of Brookings (SD, Brookings County) parcels with deed holder and values, as published on
+# the Brookings city/county government ArcGIS Online org (urlKey BrookingsCOSD; service Parcels
+# layer 121; 9,174 rows on 2026-12-22, last edited 2026-12-21: 'Parcel Data within
+# Brookings,SD,57006'). City parcels only; the rest of Brookings County has no layer. Deed
+# holder, mailing address (address / Deedholder = city / Deedhold_1 = state / Deedhold_2 = ZIP,
+# column names as published), property address (location, on 8,012 rows) and land, building and
+# total values.
+layer_url: https://services5.arcgis.com/ghMlwLxET54qDmAf/arcgis/rest/services/Parcels/FeatureServer/121
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "011"}
+fields:
+  parcel_id: parcelid        # '404730160014700' style
+  owner1: Deedhold
+  mail_line1: address
+  mail_city: Deedholder
+  mail_state: Deedhold_1
+  mail_zip: Deedhold_2
+  situs_line1: location
+  situs_city: LocationCity
+  situs_state: LocationState
+  situs_zip: LocationZip
+  zoning: Zone
+  land_value: Landvalue
+  bldg_value: buildingva
+  total_value: cumulative
+  tax_year: {as_retrieved: true}   # no assessment-year field: values as observed on retrieval
+value_basis: "Landvalue / buildingva = land and building value, cumulative = their total (Landvalue + buildingva = cumulative on sampled rows). The layer has no assessment-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). Totalassesedvalue is 0 on 4,430 of 9,174 rows and is not mapped; Grosstax / Totaltax not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0a5c705174f6446aa5d3a2116d0023e1
+  summary: "Public hosted feature service on the Brookings government ArcGIS Online org (org name 'BrookingsCOSD County Government', urlKey BrookingsCOSD; item owner a City of Brookings account), item 'Parcels', no login, token or fee. Item licenseInfo and accessInformation empty; no copyright or use-constraint text on the service or layer (read 2026-12-22). services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

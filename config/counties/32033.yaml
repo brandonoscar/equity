@@ -1,0 +1,38 @@
+source_id: nv.whitepine.parcels
+state: NV
+# White Pine County (NV) Assessor 'TaxParcelJoined_WhitePineNV' (ArcGIS Online item owner
+# WPASSESSOR, synced by the county's mapping vendor Sidwell, 'Last Updated: 2026-12-11'; 7,774
+# polygon rows for 7,724 parcel numbers on 2026-12-18): parcel polygons joined to the Assessor
+# roll (TSC_ columns): assessed owner, owner mailing address, situs, use code, Nevada taxable and
+# assessed values, roll year. 35 rows have no roll match (last_year_assessed 0, no owner): no
+# assessment is written for them. Parcels on several polygons keep the lowest OBJECTID.
+# TSC_legal_name equals TSC_assess_name on every row (0 differ on 2026-12-18): assess_name is
+# mapped. TSC_mcity is 'CITY, ST' with the ZIP in TSC_mzip; they are joined and parsed together.
+# TSC_Site_Address is filled on 5,145 rows (no situs city or ZIP field).
+layer_url: https://services9.arcgis.com/ihyPHe2KRRmOsTPa/arcgis/rest/services/TaxParcelJoined_WhitePineNV/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  parcel_id: GIS_Parcel_Number   # '00150106' (8-digit APN)
+  owner1: TSC_assess_name
+  mail_line1: TSC_address1
+  mail_line2: TSC_address2
+  mail_city_state_zip: {join: [TSC_mcity, TSC_mzip]}
+  situs_line1: TSC_Site_Address
+  situs_state: {const: NV}
+  land_use_code: TSC_Land_Use_Code
+  land_value: TV_land
+  bldg_value: TV_improvement
+  total_value: TV_net
+  assessed_value: TSC_net_assessed_value
+  tax_year: last_year_assessed
+value_basis: "TV_land / TV_improvement / TV_net = Assessor taxable values (Nevada: land at market, improvements at replacement cost less depreciation; TV_land + TV_improvement = TV_net on all 7,774 rows). TSC_net_assessed_value = net assessed value, 35% of taxable (NRS 361.225). TSC_land_value / improv_value (assessed land and improvement) are not mapped separately. 6,681 rows carry values above 0; the rest (exempt and public land) are published as 0 and recorded as 0, as for Washoe. last_year_assessed = the roll year, 2027 on 7,739 rows (the 2027-28 fiscal year roll, read like Lyon's YYEAR and Churchill's last_year_assessed); valid_from follows the project default (Jan 1 of that year). deed_number (last deed document number) has no recording date in the layer, so no instrument is written; reappraisal_year, building and exemption columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8a9f1fced6664b548bddaabfd3b32843
+  summary: "Public hosted feature service owned by the White Pine County Assessor's ArcGIS Online account (WPASSESSOR; the same layer feeds the county's public 'White Pine County - Parcel Viewer'), free, no login, token or fee. The item has no licenseInfo or accessInformation; its description is only the vendor's sync log (read 2026-12-18). No use, redistribution or commercial-use restriction found. (The Nevada Division of Water Resources' statewide copy of county parcels says it 'cannot be shared outside the department as directed by NRS 250' and is not used.) services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,40 @@
+source_id: va.lexington_city.parcels
+state: VA
+# City of Lexington (VA) WebLogistics parcel layer ('Lexington_WL_P', layer 22 'Parcels Vision')
+# on the City's ArcGIS Online organization (item owner Timmons_lexva, the City's account managed
+# by its GIS contractor Timmons Group; 3,130 rows on 2026-12-18, data last edited 2026-09-17;
+# OwnerName1 on every row): parcel polygons joined to the City's Vision appraisal record: owners,
+# owner mailing address, property address, appraised land / building / outbuilding / total
+# values, last sale book and page. A handful of parcel numbers appear on two rows (split
+# polygons); the lowest OBJECTID row is used.
+# ParcelAddress2 ('LEXINGTON VA 24450') has no situs field that takes city, state and ZIP in one
+# string: not mapped. SLH_SALE_DATE is 'M/D/YYYY' text the adapter does not read, so no deed
+# instrument is written; the book and page go on owner rows.
+layer_url: https://services1.arcgis.com/yfkLAAFHvfaQckH1/arcgis/rest/services/Lexington_WL_P/FeatureServer/22
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "678"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: MPGISPIN    # '14 2 10'
+  owner1: OwnerName1
+  owner2: OwnerName2     # a second owner (661 rows)
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'LEXINGTON, VA 24450'
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_value: PRC_TTL_APPRAIS_LND
+  bldg_value: PRC_TTL_APPRAIS_BLDG
+  total_value: PRC_TTL_APPRAIS
+  deed_book: SLH_BOOK
+  deed_page: SLH_PAGE
+extra_pii: [ParcelAddress2]
+value_basis: "PRC_TTL_APPRAIS_LND / PRC_TTL_APPRAIS_BLDG / PRC_TTL_APPRAIS = the City's current appraisal of land, buildings and the parcel total (the total also includes PRC_TTL_APPRAIS_OB, outbuildings, not mapped separately); in Virginia the appraisal is the assessment at 100% of fair market value (Va. Code 58.1-3201). PRC_TTL_APPRAIS is above 0 on 3,125 rows. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (the hosted data was last edited 2026-09-17). SLH_PRICE (last sale price) and the building fields are not mapped. SLH_BOOK / SLH_PAGE = the deed book and page of the last sale (2,972 rows), carried on owner rows."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=47684ca9982042ef8954b8f724781870
+  summary: "City of Lexington, VA ArcGIS Online organization (items owned by Timmons_lexva and City staff accounts; 80 public items), item 'Lexington_WL_P' ('GIS Mapping for Lexington'; the data service of the City's Timmons Group WebLogistics viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18); the organization's other public items carry only Esri's Apache 2.0 template notices and no resale, redistribution or mailing-list restriction. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

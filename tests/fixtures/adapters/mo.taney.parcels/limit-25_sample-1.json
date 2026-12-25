@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "AssessedTotal": 100,
+   "MAddress1": "8407 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "BATTLEFIELD                   ",
+   "MState": "MO",
+   "MZip5": "65619-    ",
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER 3AF5D4",
+   "PropertyNumber": "23-5.0-16-000-000-007.006     ",
+   "SitusAddress": "                                                                                                    "
+  },
+  {
+   "AssessedTotal": 9250,
+   "MAddress1": "8240 TEST ST",
+   "MAddress2": null,
+   "MCity": "ST LOUIS                      ",
+   "MState": "MO",
+   "MZip5": "63128     ",
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER 26427A",
+   "PropertyNumber": "24-6.0-14-000-000-009.004     ",
+   "SitusAddress": "6838 TEST ST"
+  },
+  {
+   "AssessedTotal": 720,
+   "MAddress1": "6670 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "MIDWAY                        ",
+   "MState": "AR",
+   "MZip5": "72651     ",
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 85835D",
+   "PropertyNumber": "24-5.0-15-000-000-004.000     ",
+   "SitusAddress": "395 TEST ST"
+  },
+  {
+   "AssessedTotal": 14030,
+   "MAddress1": "6141 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "WILDWOOD                      ",
+   "MState": "MO",
+   "MZip5": "63005-4110",
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 6BBDB1",
+   "PropertyNumber": "24-6.0-14-000-000-013.000     ",
+   "SitusAddress": "7801 TEST ST"
+  },
+  {
+   "AssessedTotal": 6080,
+   "MAddress1": "2183 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "LEE'S SUMMIT                  ",
+   "MState": "MO",
+   "MZip5": "64064     ",
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER 4D3548 LLC",
+   "PropertyNumber": "24-6.0-14-000-000-012.001     ",
+   "SitusAddress": "2775 TEST ST"
+  },
+  {
+   "AssessedTotal": 140,
+   "MAddress1": "1813 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "SPRINGFIELD                   ",
+   "MState": "MO",
+   "MZip5": "65808-    ",
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 458F86 INC",
+   "PropertyNumber": "22-6.0-13-000-000-025.005     ",
+   "SitusAddress": "                                                                                                    "
+  },
+  {
+   "AssessedTotal": 0,
+   "MAddress1": "                                                  ",
+   "MAddress2": "                                                  ",
+   "MCity": "                              ",
+   "MState": "  ",
+   "MZip5": "-         ",
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 63A656",
+   "PropertyNumber": "23-6.0-13-000-000-005.000     ",
+   "SitusAddress": "                                                                                                    "
+  },
+  {
+   "AssessedTotal": 210,
+   "MAddress1": "1813 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "SPRINGFIELD                   ",
+   "MState": "MO",
+   "MZip5": "65808-    ",
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 458F86 INC",
+   "PropertyNumber": "22-6.0-14-000-000-038.003     ",
+   "SitusAddress": "                                                                                                    "
+  },
+  {
+   "AssessedTotal": 270,
+   "MAddress1": "2159 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "FAIRWAY                       ",
+   "MState": "KS",
+   "MZip5": "66205-    ",
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER D5563C",
+   "PropertyNumber": "24-6.0-14-000-000-009.002     ",
+   "SitusAddress": "3575 TEST ST"
+  },
+  {
+   "AssessedTotal": 120,
+   "MAddress1": "954 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "NIXA                          ",
+   "MState": "MO",
+   "MZip5": "65714-    ",
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER F77FBD",
+   "PropertyNumber": "24-6.0-14-000-000-009.006     ",
+   "SitusAddress": "3575 TEST ST"
+  },
+  {
+   "AssessedTotal": 15510,
+   "MAddress1": "2184 TEST ST",
+   "MAddress2": null,
+   "MCity": "ELKAND                        ",
+   "MState": "MO",
+   "MZip5": "65644     ",
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER DD08A5",
+   "PropertyNumber": "24-6.0-14-000-000-009.005     ",
+   "SitusAddress": "2696 TEST ST"
+  },
+  {
+   "AssessedTotal": 30,
+   "MAddress1": "9007 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "NIXA                          ",
+   "MState": "MO",
+   "MZip5": "65714-8136",
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER 0C5BE6",
+   "PropertyNumber": "24-6.0-14-000-000-009.000     ",
+   "SitusAddress": "3575 TEST ST"
+  },
+  {
+   "AssessedTotal": 340,
+   "MAddress1": "7635 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "OZARK                         ",
+   "MState": "MO",
+   "MZip5": "65721-7192",
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER E3DE38",
+   "PropertyNumber": "23-5.0-16-000-000-007.005     ",
+   "SitusAddress": "                                                                                                    "
+  },
+  {
+   "AssessedTotal": 2150,
+   "MAddress1": "1813 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "SPRINGFIELD                   ",
+   "MState": "MO",
+   "MZip5": "65808     ",
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER 458F86 INC",
+   "PropertyNumber": "22-6.0-14-000-000-040.001     ",
+   "SitusAddress": "659 TEST ST"
+  },
+  {
+   "AssessedTotal": 90,
+   "MAddress1": "730 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "PROTEM                        ",
+   "MState": "MO",
+   "MZip5": "65733-6353",
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER 8C2701",
+   "PropertyNumber": "24-4.0-17-000-000-007.000     ",
+   "SitusAddress": "5775 TEST ST"
+  },
+  {
+   "AssessedTotal": 190,
+   "MAddress1": "3677 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "BATTLEFIELD                   ",
+   "MState": "MO",
+   "MZip5": "65619-7502",
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 3AF5D4",
+   "PropertyNumber": "23-5.0-16-000-000-007.001     ",
+   "SitusAddress": "                                                                                                    "
+  },
+  {
+   "AssessedTotal": 90,
+   "MAddress1": "3495 TEST ST",
+   "MAddress2": null,
+   "MCity": "LITTLE ROCK                   ",
+   "MState": "AR",
+   "MZip5": "72207     ",
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER C4E574",
+   "PropertyNumber": "23-6.0-13-000-000-011.000     ",
+   "SitusAddress": "                                                                                                    "
+  },
+  {
+   "AssessedTotal": 30990,
+   "MAddress1": "1141 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "LEAD HILL                     ",
+   "MState": "AR",
+   "MZip5": "72644-0084",
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 6FA541",
+   "PropertyNumber": "23-4.0-18-000-000-039.001     ",
+   "SitusAddress": "1700 TEST ST"
+  },
+  {
+   "AssessedTotal": 1490,
+   "MAddress1": "7662 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "OZARK                         ",
+   "MState": "MO",
+   "MZip5": "65721     ",
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER 72E550",
+   "PropertyNumber": "23-6.0-14-000-000-017.000     ",
+   "SitusAddress": "1611 TEST ST"
+  },
+  {
+   "AssessedTotal": 750,
+   "MAddress1": "7662 TEST ST",
+   "MAddress2": null,
+   "MCity": "OZARK                         ",
+   "MState": "MO",
+   "MZip5": "65721     ",
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER 72E550",
+   "PropertyNumber": "23-6.0-14-000-000-013.000     ",
+   "SitusAddress": "3190 TEST ST"
+  },
+  {
+   "AssessedTotal": 24190,
+   "MAddress1": "7738 TEST ST",
+   "MAddress2": null,
+   "MCity": "FAIR GROVE                    ",
+   "MState": "MO",
+   "MZip5": "65648     ",
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER 35F644 LLC",
+   "PropertyNumber": "24-4.0-17-000-000-011.000     ",
+   "SitusAddress": "8440 TEST ST"
+  },
+  {
+   "AssessedTotal": 70830,
+   "MAddress1": "4280 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "KIRBYVILLE                    ",
+   "MState": "MO",
+   "MZip5": "65679-8287",
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER AD0E6E",
+   "PropertyNumber": "21-2.0-03-000-000-001.001     ",
+   "SitusAddress": "2154 TEST ST"
+  },
+  {
+   "AssessedTotal": 740,
+   "MAddress1": "6141 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "WILDWOOD                      ",
+   "MState": "MO",
+   "MZip5": "63040-    ",
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 2A0ED4",
+   "PropertyNumber": "24-6.0-14-000-000-014.000     ",
+   "SitusAddress": "8918 TEST ST"
+  },
+  {
+   "AssessedTotal": 35850,
+   "MAddress1": "2565 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "PROTEM                        ",
+   "MState": "MO",
+   "MZip5": "65733     ",
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER 49E8A1",
+   "PropertyNumber": "24-6.0-14-000-000-012.000     ",
+   "SitusAddress": "6687 TEST ST"
+  },
+  {
+   "AssessedTotal": 8960,
+   "MAddress1": "1813 TEST ST",
+   "MAddress2": "                                                  ",
+   "MCity": "SPRINGFIELD                   ",
+   "MState": "MO",
+   "MZip5": "65808-    ",
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER 458F86 INC",
+   "PropertyNumber": "22-6.0-13-000-000-025.004     ",
+   "SitusAddress": "                                                                                                    "
+  }
+ ],
+ "layer": "https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.9503427,
+    36.4980656
+   ]
+  },
+  {
+   "centroid": [
+    -92.8023683,
+    36.4981739
+   ]
+  },
+  {
+   "centroid": [
+    -92.8262273,
+    36.4981145
+   ]
+  },
+  {
+   "centroid": [
+    -92.793193,
+    36.4987082
+   ]
+  },
+  {
+   "centroid": [
+    -92.7944198,
+    36.4986868
+   ]
+  },
+  {
+   "centroid": [
+    -93.0050576,
+    36.4983168
+   ]
+  },
+  {
+   "centroid": [
+    -92.8812901,
+    36.498329
+   ]
+  },
+  {
+   "centroid": [
+    -93.0076963,
+    36.4983534
+   ]
+  },
+  {
+   "centroid": [
+    -92.8000323,
+    36.4986123
+   ]
+  },
+  {
+   "centroid": [
+    -92.8013908,
+    36.4985754
+   ]
+  },
+  {
+   "centroid": [
+    -92.8028853,
+    36.4990412
+   ]
+  },
+  {
+   "centroid": [
+    -92.80081,
+    36.499469
+   ]
+  },
+  {
+   "centroid": [
+    -92.9487641,
+    36.4984498
+   ]
+  },
+  {
+   "centroid": [
+    -93.0089458,
+    36.4984342
+   ]
+  },
+  {
+   "centroid": [
+    -92.8594058,
+    36.4990558
+   ]
+  },
+  {
+   "centroid": [
+    -92.9502304,
+    36.4986382
+   ]
+  },
+  {
+   "centroid": [
+    -92.8978402,
+    36.4986185
+   ]
+  },
+  {
+   "centroid": [
+    -92.9815647,
+    36.4985911
+   ]
+  },
+  {
+   "centroid": [
+    -92.9108708,
+    36.498476
+   ]
+  },
+  {
+   "centroid": [
+    -92.9119355,
+    36.4988328
+   ]
+  },
+  {
+   "centroid": [
+    -92.8466242,
+    36.4986504
+   ]
+  },
+  {
+   "centroid": [
+    -93.0850459,
+    36.4985089
+   ]
+  },
+  {
+   "centroid": [
+    -92.7928922,
+    36.4996183
+   ]
+  },
+  {
+   "centroid": [
+    -92.794399,
+    36.4997107
+   ]
+  },
+  {
+   "centroid": [
+    -93.005027,
+    36.498998
+   ]
+  }
+ ],
+ "where": "1=1"
+}
