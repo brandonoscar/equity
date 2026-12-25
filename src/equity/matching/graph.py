@@ -307,15 +307,18 @@ def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col:
     `decisions` and that touch no hub and no parcel. A parcel ends a chain: two co-owners of
     one house are not one owner, so the house joins nothing."""
     allowed = ", ".join(f"'{d}'" for d in decisions)
+    # Numbers stand in for the node ids, and only nodes with such an edge take part: New York
+    # has tens of millions of nodes, whose text did not fit in the recursion's memory.
     con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE g_num AS
+        SELECT node, CAST(row_number() OVER () AS INTEGER) AS id
+        FROM graph_nodes WHERE NOT hub AND kind <> 'parcel';
         CREATE OR REPLACE TEMP TABLE g_adj AS
         WITH e AS (
-            SELECT src, dst FROM graph_edges
-            WHERE decision IN ({allowed})
-              AND src NOT IN (SELECT node FROM graph_nodes WHERE hub OR kind = 'parcel')
-              AND dst NOT IN (SELECT node FROM graph_nodes WHERE hub OR kind = 'parcel'))
-        SELECT src AS a, dst AS b FROM e UNION SELECT dst, src FROM e;
-        CREATE OR REPLACE TEMP TABLE g_lab AS SELECT node, node AS comp FROM graph_nodes;
+            SELECT s.id AS a, d.id AS b
+            FROM graph_edges g JOIN g_num s ON s.node = g.src JOIN g_num d ON d.node = g.dst
+            WHERE g.decision IN ({allowed}))
+        SELECT a, b FROM e UNION SELECT b, a FROM e;
     """)  # noqa: S608 - decisions are constants
     # Minimum-label propagation as one recursive query: USING KEY keeps one row per node,
     # and each round revisits only the nodes whose label just fell (recurring.g_cc is the
@@ -323,20 +326,28 @@ def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col:
     # pass-by-pass loop (tests/test_graph.py checks both on random graphs), with no cap.
     con.execute("""
         CREATE OR REPLACE TEMP TABLE g_lab AS
-        WITH RECURSIVE g_cc(node, comp) USING KEY (node) AS (
-            SELECT node, node FROM graph_nodes
+        WITH RECURSIVE g_cc(id, comp) USING KEY (id) AS (
+            SELECT DISTINCT a, a FROM g_adj
             UNION
-            (SELECT e.b AS node, min(c.comp) AS comp
-             FROM g_cc c JOIN g_adj e ON e.a = c.node
-             JOIN recurring.g_cc r ON r.node = e.b
+            (SELECT e.b AS id, min(c.comp) AS comp
+             FROM g_cc c JOIN g_adj e ON e.a = c.id
+             JOIN recurring.g_cc r ON r.id = e.b
              WHERE c.comp < r.comp
              GROUP BY e.b)
         )
-        SELECT node, comp FROM g_cc;
+        SELECT id, comp FROM g_cc;
+        DROP TABLE g_adj;
     """)
-    con.execute(f"ALTER TABLE graph_nodes ADD COLUMN {col} VARCHAR")
-    con.execute(f"UPDATE graph_nodes SET {col} = l.comp FROM g_lab l "  # noqa: S608
-                "WHERE l.node = graph_nodes.node")  # fmt: skip
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE graph_nodes AS
+        WITH l AS (SELECT n.node, g_lab.comp FROM g_lab JOIN g_num n USING (id)),
+        first AS (SELECT comp, min(node) AS node FROM l GROUP BY comp),
+        named AS (SELECT l.node, first.node AS comp FROM l JOIN first USING (comp))
+        SELECT g.*, coalesce(named.comp, g.node) AS {col}
+        FROM graph_nodes g LEFT JOIN named USING (node);
+        DROP TABLE g_lab;
+        DROP TABLE g_num;
+    """)  # noqa: S608 - col is a constant
 
 
 # A person reaches every parcel linked to a node of their set: 'auto' when the person's
