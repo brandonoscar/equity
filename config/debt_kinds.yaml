@@ -65,6 +65,7 @@ sources:
   wa.courts.superior_judgments: court_judgment     # WA statewide superior court Judgment Search
   ut.courts.weekly_judgments: court_judgment       # UT district court weekly Judgments Report
   tx.williamson.jp_civil_judgments: court_judgment # Williamson County TX justice courts
+  ga.richmond.civil_judgments: court_judgment      # Augusta-Richmond County GA (no amounts)
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
   tx.tceq.civil_judgments: court_judgment
   fl.hillsborough.civil.cases: court_judgment
@@ -148,6 +149,7 @@ sources:
   id.bonneville.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   nv.nye.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.lavaca.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.wichita.recorder_index: recorded_judgment_or_lien  # Tyler EagleWeb, guest
   ca.humboldt.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.inyo.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ca.calaveras.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service (county host)
@@ -234,6 +236,7 @@ sources:
   ne.webster.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   ne.york.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   oh.crawford.recorder_index: recorded_judgment_or_lien   # Compiled IDX
+  oh.gallia.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   oh.meigs.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   oh.noble.recorder_index: recorded_judgment_or_lien   # Compiled IDX
   wv.boone.recorder_index: recorded_judgment_or_lien   # Compiled IDX
@@ -332,6 +335,7 @@ sources:
   fl.highlands.recorder_index: recorded_judgment_or_lien
   nj.hudson.recorder_index: recorded_judgment_or_lien
   sc.pickens.recorder_index: recorded_judgment_or_lien
+  sc.marlboro.recorder_index: recorded_judgment_or_lien   # Cott eSearch
   pa.dauphin.recorder_index: recorded_judgment_or_lien
   ca.nevada.recorder_index: recorded_judgment_or_lien
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien

@@ -1,0 +1,89 @@
+{
+ "cap": null,
+ "day": "2025-06-03",
+ "docs": [
+  {
+   "book": "267",
+   "code": "PLAT",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER ECCA62"
+   ],
+   "grantors": [
+    "TESTOWNER B02C05 LLC",
+    "TESTOWNER DEAE0A"
+   ],
+   "legal": [],
+   "number": "PLATS 267-7",
+   "page": "7"
+  },
+  {
+   "book": "834",
+   "code": "DEED",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 40260D",
+    "TESTOWNER 32EDF8",
+    "TESTOWNER A4B9B8"
+   ],
+   "grantors": [
+    "TESTOWNER 40260D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "DEED BOOK 834-253",
+   "page": "253"
+  },
+  {
+   "book": "834",
+   "code": "POWER OF ATTORNEY",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 32EDF8",
+    "TESTOWNER A4B9B8"
+   ],
+   "grantors": [
+    "TESTOWNER 40260D"
+   ],
+   "legal": [],
+   "number": "DEED BOOK 834-258",
+   "page": "258"
+  },
+  {
+   "book": "834",
+   "code": "DEED",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 8D4FAF"
+   ],
+   "grantors": [
+    "TESTOWNER 46D839"
+   ],
+   "legal": [],
+   "number": "DEED BOOK 834-270",
+   "page": "270"
+  },
+  {
+   "book": "777",
+   "code": "AMENDMENT OF MORTGAGE",
+   "filed": "06/03/2025",
+   "grantees": [
+    "TESTOWNER 732DA2 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 8552F3"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "MORTGAGE BOOK 777-60",
+   "page": "60"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 6,
+ "total": 6,
+ "unit": "documents"
+}

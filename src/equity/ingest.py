@@ -21,7 +21,7 @@ from typing import Any
 
 import duckdb
 
-from equity import judgment_filings
+from equity import judgment_filings, privacy
 from equity.adapters.base import Adapter, Fetched, FetchRequest
 from equity.adapters.rows import fetch_id, fetch_log_row
 from equity.schema.bulk import load_bulk
@@ -55,6 +55,7 @@ def load_fetched(
     by_table: dict[str, list[dict[str, Any]]] = {}
     for item in adapter.normalize(fetched):
         by_table.setdefault(item.table, []).append(dict(item.row))
+    by_table = privacy.scrub(by_table)  # before anything is derived from the names or stored
     vesting = list(title_vesting(by_table))
     if vesting:
         by_table.setdefault("title_vesting", []).extend(vesting)

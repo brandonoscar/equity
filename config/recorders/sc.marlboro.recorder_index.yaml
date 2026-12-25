@@ -1,0 +1,114 @@
+# Marlboro County, SC: Clerk of Court land records index on Cott eSearch
+# (https://cotthosting.com/scmarlboro/). Read by the generic adapter
+# src/equity/adapters/cott_esearch.py (platform: cott_esearch).
+#
+# BUILT, NOT LOADED (2026-12-24): whether to load South Carolina sources that name people is the
+# owner's open question. Do not add this source to config/hosted_recorders.yaml or build it
+# until the owner decides.
+#
+# Drafted on 2026-12-24 from the site's own document type list (67 types) and live rows of
+# March 2017 and June 2025. Types were mapped with equity.adapters.tyler_scaffold.map_type,
+# then set from the live rows where these showed the direction. Party One and Party Two:
+#  - MORTGAGES, AMENDMENT OF MORTGAGE, MORTGAGE SATISFACTION and PARTIAL RELEASE OF MORTGAGE
+#    list the borrower, then the lender (the satisfactions repeat the mortgage's parties);
+#  - ASSIGNMENT OF MORTGAGE runs between organizations, read as assignor, assignee.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - MORTGAGE MODIFICATION and RELEASE OF MORTGAGE were not seen with a clear direction; they
+#    are read like the other mortgage types.
+#  - SUBORDINATION and SUBORDINATE MORTGAGE: not seen in the live rows read.
+#  - SATISFIED TAX LIEN stays OTHER: the list has no tax lien type it would satisfy.
+#  - Some older rows show no type at all (2 of 129 on 2017-03-06..17); they are not loaded, and
+#    each is a missing_doc_type_or_recorded_date data_issue.
+#  - Judgments and lis pendens are not in this index's type list.
+#  - exclude_codes: death certificates and conservator filings are dropped before anything is
+#    stored (data minimization).
+platform: cott_esearch
+source_id: sc.marlboro.recorder_index
+name: "Marlboro County SC Clerk of Court land records index (Cott eSearch)"
+state: SC
+county_name: Marlboro
+county_fips: "45069"
+base_url: https://cotthosting.com/scmarlboro/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A day is loaded once it is this many days old (names are indexed after recording;
+# a built day is not re-read).
+index_lag_days: 14
+skip_names: []
+terms:
+  url: https://cotthosting.com/scmarlboro/
+  summary: "No terms or disclaimer are shown: the site opens on the name search as 'Guest User' (read 2026-12-24; the only notices are a browser warning and a 'Not Warranted' label on the description column). No login is needed (a login link is for named users), and neither the search page nor the results page loads a CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  quote: "Description <Not Warranted>"
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form posts (no login, no CAPTCHA); loading of South Carolina sources that name people: open, not loaded"
+codes:
+  "AFFIDAVIT": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGREEMENT (DEED)": {name: "AGREEMENT (DEED)", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEMENT (MTG)": {name: "AGREEMENT (MTG)", doc_type: OTHER, grantors: other, grantees: other}
+  "AMENDMENT OF MORTGAGE": {name: "AMENDMENT OF MORTGAGE", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "ARTICLE OF INCORPORATION": {name: "ARTICLE OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT (DEED)": {name: "ASSIGNMENT (DEED)", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGNMENT OF MORTGAGE": {name: "ASSIGNMENT OF MORTGAGE", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASSIGNMENT OF RENTS": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
+  "ASSIGNMENT OF TIMBER DEED": {name: "ASSIGNMENT OF TIMBER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BANKRUPTCY": {name: "BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND FOR TITLE": {name: "BOND FOR TITLE", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND FOR TITLE ASSIGNMENT": {name: "BOND FOR TITLE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND FOR TITLE CANCELLATION": {name: "BOND FOR TITLE CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND LICENSE": {name: "BOND LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "CAN LEASE/MTG": {name: "CAN LEASE/MTG", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL AGREEMENT (MTG)": {name: "CANCEL AGREEMENT (MTG)", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL ASSIGNMENT OF LEASE": {name: "CANCEL ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL LEASE/DEED": {name: "CANCEL LEASE/DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL POWER OF ATTORNEY": {name: "CANCEL POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTIFICATION OF TRUST": {name: "CERTIFICATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRACT OF SALE": {name: "CONTRACT OF SALE", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CORPORATE NAME CHANGE": {name: "CORPORATE NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEED OF DISTRIBUTION": {name: "DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "EASEMENT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "LAND OPTION": {name: "LAND OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "LAND RESTRICTIONS": {name: "LAND RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "LEASE AGREEMENT": {name: "LEASE AGREEMENT", doc_type: LEASE, grantors: other, grantees: other}
+  "LEASE ASSIGNMENT": {name: "LEASE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MANUFACTURED HOME LIEN AFFIDAVIT": {name: "MANUFACTURED HOME LIEN AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "MANUFACTURED HOME TITLE RETIREMENT": {name: "MANUFACTURED HOME TITLE RETIREMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORADUM": {name: "MEMORADUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMORADUM OF LEASE": {name: "MEMORADUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MERGER": {name: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCELLANEOUS": {name: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "MORTGAGE MODIFICATION": {name: "MORTGAGE MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "MORTGAGE SATISFACTION": {name: "MORTGAGE SATISFACTION", doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "MORTGAGES": {name: "MORTGAGES", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NOTICE OF PROJECT COMMENCEMENT": {name: "NOTICE OF PROJECT COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTIAL RELEASE OF MORTGAGE": {name: "PARTIAL RELEASE OF MORTGAGE", doc_type: PARTIAL_RELEASE, grantors: borrower, grantees: lender}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POWER OF ATTORNEY": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PUBLIC FINANCE STATEMENT": {name: "PUBLIC FINANCE STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE ASSIGNMENT OF RENTS": {name: "RELEASE ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "RELEASE OF MORTGAGE": {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: borrower, grantees: lender, ref: releases}
+  "RESTRICTIONS ON LAND": {name: "RESTRICTIONS ON LAND", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "SATISFACTION OF SUBORDINATION": {name: "SATISFACTION OF SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "SATISFIED TAX LIEN": {name: "SATISFIED TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBORDINATE MORTGAGE": {name: "SUBORDINATE MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "SUBORDINATION": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: other, grantees: other, ref: subordinates}
+  "TERMINATION LEASE": {name: "TERMINATION LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMINATION OF MEMORANDUM": {name: "TERMINATION OF MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "TIMBER DEED": {name: "TIMBER DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "TRUSTEE OF AGREEMENT": {name: "TRUSTEE OF AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {name: "UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC AGREEMENT": {name: "UCC AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC AMENDMENT": {name: "UCC AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC ASSIGNMENT": {name: "UCC ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC CONTINUATION": {name: "UCC CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC MANUFACTURED HOME": {name: "UCC MANUFACTURED HOME", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC PARTIAL RELEASE": {name: "UCC PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC RELEASE": {name: "UCC RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC TERMINATION": {name: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "CANCELLATION OF CONSERVATORSHIP": "CANCELLATION OF CONSERVATORSHIP"
+  "CONSERVATOR": "CONSERVATOR"
+  "DEATH CERTIFICATES": "DEATH CERTIFICATES"
+  "TERMINATION CONSERVATOR": "TERMINATION CONSERVATOR"

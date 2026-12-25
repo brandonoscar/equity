@@ -394,10 +394,11 @@ rules:
             "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
+    # Augusta GA is read docket by docket (about 35 hours): never rebuilt on a schedule.
     # Nassau NY is paused: the county site's robots.txt disallows every path for all bots (read
     # 2026-12-23). The stored lists stay; drop the entry if the site opens again.
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
-              "ny.nassau.delinquent_*"]
+              "ny.nassau.delinquent_*", "ga.richmond.civil_judgments"]
     every_hours: 168
     mode: rebuild
 
@@ -455,6 +456,7 @@ publisher_updates:
   fl.walton.recorder_index: null
   nj.hudson.recorder_index: null
   sc.pickens.recorder_index: null
+  sc.marlboro.recorder_index: null
   pa.dauphin.recorder_index: null
   ca.nevada.recorder_index: null
   wa.pend_oreille.recorder_index: null
@@ -557,6 +559,7 @@ publisher_updates:
   ne.york.recorder_index: null
   # Compiled Technologies IDX counties (OH, WV): searched by date window, no stated cadence.
   oh.crawford.recorder_index: null
+  oh.gallia.recorder_index: null
   oh.meigs.recorder_index: null
   oh.noble.recorder_index: null
   wv.boone.recorder_index: null
@@ -615,6 +618,7 @@ publisher_updates:
   id.bonneville.recorder_index: null
   nv.nye.recorder_index: null
   tx.lavaca.recorder_index: null
+  tx.wichita.recorder_index: null
   ca.humboldt.recorder_index: null
   ca.inyo.recorder_index: null
   ca.calaveras.recorder_index: null
