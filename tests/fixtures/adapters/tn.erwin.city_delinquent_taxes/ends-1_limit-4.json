@@ -1,0 +1,73 @@
+{
+ "rows": [
+  {
+   "amount_due": "453.00",
+   "as_of": "2026-12-22",
+   "assessed_value": "29200.00",
+   "bill": "2025-2012",
+   "county_no": "86",
+   "lien_date": "2025-01-01",
+   "mail_city": "Erwin",
+   "mail_state": "TN",
+   "mail_street": "TESTOWNER CB9054",
+   "mail_zip": "37650",
+   "owner": "TESTOWNER 8933F6",
+   "parcel_id": "08603101205",
+   "property_address": "276 TEST ST",
+   "property_class": "Commercial",
+   "property_id": "031 01205 000",
+   "receipt": "2012",
+   "status": "Unpaid",
+   "tax_amount": "453.00",
+   "tax_year": "2025"
+  },
+  {
+   "amount_due": "1179.00",
+   "as_of": "2026-12-22",
+   "assessed_value": "76000.00",
+   "bill": "2025-2014",
+   "county_no": "86",
+   "lien_date": "2025-01-01",
+   "mail_city": "Weaverville",
+   "mail_state": "NC",
+   "mail_street": "TESTOWNER 23B304",
+   "mail_zip": "28787",
+   "owner": "TESTOWNER 8933F6",
+   "parcel_id": "08603101203",
+   "property_address": "276 TEST ST",
+   "property_class": "Commercial",
+   "property_id": "031 01203 000",
+   "receipt": "2014",
+   "status": "Unpaid",
+   "tax_amount": "1179.00",
+   "tax_year": "2025"
+  },
+  {
+   "amount_due": "967.00",
+   "as_of": "2026-12-22",
+   "assessed_value": "62320.00",
+   "bill": "2025-2015",
+   "county_no": "86",
+   "lien_date": "2025-01-01",
+   "mail_city": "Weaverville",
+   "mail_state": "NC",
+   "mail_street": "TESTOWNER 23B304",
+   "mail_zip": "28787",
+   "owner": "TESTOWNER 8933F6",
+   "parcel_id": "08603101206",
+   "property_address": "1923 TEST ST",
+   "property_class": "Commercial",
+   "property_id": "031 01206 000",
+   "receipt": "2015",
+   "status": "Unpaid",
+   "tax_amount": "967.00",
+   "tax_year": "2025"
+  }
+ ],
+ "search": {
+  "ends": "1",
+  "entity": "townofERWIN",
+  "limit": "4"
+ },
+ "url": "https://tennesseetrustee.org"
+}

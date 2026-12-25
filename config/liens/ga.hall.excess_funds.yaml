@@ -1,0 +1,57 @@
+source_id: ga.hall.excess_funds
+state: GA
+county_fips: "13139"   # Hall County (Gainesville)
+# Hall County Tax Commissioner, 'Tax Sale Excess Funds' list: money left over from each tax sale and
+# still held, with the sale date, the buyer, the map number, the owner, the property's address and
+# city, and the amount. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is
+# OTHER with the excess as amount and the owner in role 'other' (a possible claimant, not a debtor;
+# lien holders and the tax deed's buyer may claim too, O.C.G.A. 48-4-5). Under the same section funds
+# unclaimed five years after the sale go to the state as unclaimed property, so the oldest rows may
+# be claimable only there.
+api: pdf
+url: https://hallcountytax.org/wp-content/uploads/2026/10/Website-Excess-Funds-List-10-02-2026.pdf
+link_from:
+  page: https://hallcountytax.org/property/excess-funds/
+  pattern: '/wp-content/uploads/[^"]*Excess-Funds-List[^"]*\.pdf'
+header: (every line)
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*(?:January|February|March|April|May|June|July|August|September|October|November|December)\s*[0-9]{1,2},\s*20[0-9]{2}'
+  drop: '^\s*(?:HALL COUNTY|EXCESS|FUNDS|TAX SALE DATE|\$|List|Information)'
+  run_sep: ' '
+  line_sep: ' '
+  regions: {day: [0, 118], buy: [118, 245], pin: [245, 316], who: [316, 470], addr: [470, 612], town: [612, 700], sur: [700, 900]}
+  fields:
+    sale_date: {region: day, pattern: '([A-Z][a-z]+\s*[0-9]{1,2},\s*20[0-9]{2})'}
+    buyer: {region: buy, pattern: '^\s*(.+?)\s*$'}
+    map_parcel: {region: pin, pattern: '^\s*([0-9A-Z][0-9A-Z ]+?)\s*$'}
+    owner: {region: who, pattern: '^\s*(.+?)\s*$'}
+    property_address: {region: addr, pattern: '^\s*(.+?)\s*$'}
+    city: {region: town, pattern: '^\s*([^$]+?)\s*(?:\$|$)'}
+    excess_funds: {region: sur, pattern: '([0-9][0-9,]*\.[0-9]{2})'}
+  doc_fields:
+    as_of_date: 'current as of\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [sale_date, map_parcel, excess_funds]
+text_dates: [sale_date]
+us_dates: [as_of_date]
+date_field: sale_date
+uid: [map_parcel, sale_date]
+doc_type: OTHER
+doc_type_raw: Hall County tax sale excess funds
+amount: excess_funds
+positive_amount: true
+# Each row is also a forced_sale (tax deed sale, surplus held for claimants).
+surplus: {sale_type: tax_deed, holder: county, held_on: sale_date}
+parties:
+  - {role: other, name: owner}
+  - {role: other, const: Hall County Tax Commissioner, person_names: false}
+property_address: {line1: property_address, city: city, state_const: GA}
+parcel: {kind: pin, field: map_parcel, county_fips: "13139"}
+extra_pii: [owner, buyer, property_address]
+terms:
+  url: https://hallcountytax.org/property/excess-funds/
+  summary: "Hall County GA Tax Commissioner's excess funds list, a free PDF on its Excess Funds page; no login, CAPTCHA or fee; no reuse restriction stated. hallcountytax.org/robots.txt disallows nothing and asks 10 seconds between requests, which is kept."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

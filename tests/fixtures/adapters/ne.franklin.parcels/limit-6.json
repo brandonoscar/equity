@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 4A2743",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 876687",
+   "Owner 2": "",
+   "Parcel": "2047003.00",
+   "Site Address": "8125 TEST ST",
+   "Site City": "UPLAND",
+   "Site Zip": "68981",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 4A2743",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 876687",
+   "Owner 2": "",
+   "Parcel": "2059002.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 4A2743",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 46231B",
+   "Owner 2": "",
+   "Parcel": "2059006.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 4A2743",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 876687",
+   "Owner 2": "",
+   "Parcel": "2059007.00",
+   "Site Address": "8003 TEST ST",
+   "Site City": "FRANKLIN",
+   "Site Zip": "68939",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER C411D0",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 436332",
+   "Owner 2": "",
+   "Parcel": "2092006.01",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER C411D0",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 436332",
+   "Owner 2": "",
+   "Parcel": "2093003.01",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

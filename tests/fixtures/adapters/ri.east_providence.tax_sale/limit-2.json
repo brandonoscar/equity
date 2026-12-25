@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "city": "EAST PROVIDENCE",
+   "owner": "TESTOWNER 03C0AE LLC",
+   "parcel_id": "017-16-008-00",
+   "sale_on": "2026-04-15",
+   "street": "TESTOWNER 8B6960",
+   "title_code": "11"
+  },
+  {
+   "city": "EAST PROVIDENCE",
+   "owner": "TESTOWNER A7C8F9",
+   "parcel_id": "105-07-002-00",
+   "sale_on": "2026-04-15",
+   "street": "TESTOWNER 820B68",
+   "title_code": "19"
+  }
+ ],
+ "url": "https://eastprovidenceri.gov/sites/default/files/field/files-docs/2026_tax_sale_advertisement_1.pdf"
+}

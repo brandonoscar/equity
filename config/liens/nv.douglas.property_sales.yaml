@@ -1,0 +1,46 @@
+source_id: nv.douglas.property_sales
+state: NV
+county_fips: "32005"   # Douglas County
+# Douglas County Assessor's sales by parcel, from the county's GSA records search
+# (Advanced Search for Sales), exported as CSV:
+# 44,539 rows from 2016-12-11 to 2026-12-22. One row per parcel and recorded document: number, date,
+# document code, seller, buyer, price. Deeds are DEED (grantor = seller, grantee = buyer); other
+# documents are mapped below, and a kind not listed is OTHER, never a deed. Whether the
+# date is the deed's or the recording's is not stated.
+# Price is adj_sale_price, the figure the county's own results page shows: since 2022 the
+# sale_price column holds 0 or the transfer tax ($620 on a $159,000 sale).
+# Left out: sale_note (free text) and the current owner's mailing address (not part of the sale).
+api: gsa_export
+url: https://douglasnv-search.gsacorp.io
+export: s
+date_fields: ["query[sale][dos_min]", "query[sale][dos_max]"]
+first_day: 2016-12-11
+select: [property_id, sale_date, adj_sale_price, instrument_number, book, page,
+         instrument_code, instrument_description, transaction_description, seller_name,
+         buyer_name]
+date_field: sale_date
+uid: [instrument_number, book, page, property_id, sale_date, instrument_code]
+book_page: [book, page]
+doc_type:
+  field: instrument_code
+  map: {"GBS": DEED, "QCD": DEED, "GRA": DEED, "BAD": DEED, "DEE": DEED, "TRU": DEED,
+        "WAR": DEED, "TRD": DEED, "EXD": DEED, "GIF": DEED, "TTD": DEED, "DIL": DEED,
+        "SHS": DEED, "PAT": DEED, "JTD": DEED, "UPD": TRANSFER_ON_DEATH_DEED, "AFF": AFFIDAVIT,
+        "CTO": COURT_ORDER, "ORD": COURT_ORDER, "JUD": COURT_ORDER, "EAS": EASEMENT,
+        "QTA": LIS_PENDENS, "DOT": DEED_OF_TRUST, "SLS": LEASE, "CTS": LAND_CONTRACT}
+  default: OTHER
+doc_type_raw: {field: instrument_description}
+consideration: adj_sale_price
+facts: {sale_validity: transaction_description}
+parties:
+  - role: grantor
+    name: seller_name
+  - role: grantee
+    name: buyer_name
+parcel: {kind: pin, field: property_id, county_fips: "32005", match: "[0-9]{4}-[0-9]{2}-[0-9]{3}-[0-9]{3}"}
+terms:
+  url: https://douglasnv-search.gsacorp.io/
+  summary: "Douglas County NV property records search, hosted by GSA Corp.; free, no login or CAPTCHA. robots.txt answers 404 (no rules). No terms of use or data licence on the search pages."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

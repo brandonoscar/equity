@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER CAF3F5",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER F1462C",
+   "Owner 2": "TESTOWNER A2C8E5",
+   "Parcel": "0021320.00",
+   "Site Address": "8350 TEST ST",
+   "Site City": "RICHLAND",
+   "Site Zip": "68601",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER F8078F",
+   "Mail Street 2": "TESTOWNER C3943C",
+   "Owner": "TESTOWNER FB8BCE LLC",
+   "Owner 2": "",
+   "Parcel": "0340010.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER F8078F",
+   "Mail Street 2": "TESTOWNER C3943C",
+   "Owner": "TESTOWNER FB8BCE LLC",
+   "Owner 2": "",
+   "Parcel": "0340015.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 27C3D9",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER C94218",
+   "Owner 2": "TESTOWNER C0B0EB",
+   "Parcel": "0620006.00",
+   "Site Address": "4233 TEST ST",
+   "Site City": "SCHUYLER",
+   "Site Zip": "68661",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 2DBA87",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 1A1B1D",
+   "Owner 2": "",
+   "Parcel": "1200465.00",
+   "Site Address": "600 TEST ST",
+   "Site City": "SCHUYLER",
+   "Site Zip": "68661",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 597184",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 9439A1",
+   "Owner 2": "",
+   "Parcel": "1200990.00",
+   "Site Address": "5443 TEST ST",
+   "Site City": "SCHUYLER",
+   "Site Zip": "68661",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

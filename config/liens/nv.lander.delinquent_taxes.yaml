@@ -1,0 +1,38 @@
+source_id: nv.lander.delinquent_taxes
+state: NV
+county_fips: "32015"   # Lander County
+# Lander County tax accounts with a delinquent balance of $1 or more, from the county's GSA records
+# search (Advanced Search for Tax Records, exported as CSV): 396 on 2026-12-22, about $322,000
+# delinquent. Each row: account, owner, site address, delinquent balance and the first tax year
+# it has been delinquent since (a year is the roll year that ends in it: 2026 is 2025/2026; the
+# county leaves it blank on some rows). An account with several bills on its latest roll year has several
+# rows with the same balance: one lien. A current list with no date per row: dated the day read.
+# Unpaid Nevada property tax is a perpetual lien on the property (NRS 361.450).
+# Real Estate accounts carry the parcel number (= nv.lander.parcels parcel_id); Personal Property
+# accounts (manufactured homes, business equipment) name no parcel and link to none.
+# Debt kind: tax_delinquency.
+api: gsa_export
+url: https://lander-search.gsacorp.io
+export: t
+search: {"query[acct][delq_min]": 1}   # whole dollars: 0.01 is read as 0, every account
+select: [account_type, account_id, owner, site_address, delinquent_balance, delinquent_since,
+         bill_year]
+listed_on: listed_on
+date_field: listed_on
+uid: account_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Lander County delinquent property tax
+amount: delinquent_balance
+# printed as "street, TOWN", often with no house number: kept as text, no address row
+property_address: {line1: site_address, state_const: NV, address_row: false}
+parties:
+  - role: debtor
+    name: owner
+  - {role: creditor, const: Lander County Treasurer, person_names: false}
+parcel: {kind: pin, field: account_id, county_fips: "32015", match: "[0-9]{3}-[0-9]{3}-[0-9]{2}"}
+terms:
+  url: https://lander-search.gsacorp.io/
+  summary: "Lander County NV property records search, hosted by GSA Corp.; free, no login or CAPTCHA. robots.txt answers 404 (no rules). No terms of use or data licence on the search pages (footer: 'Copyright © 2015 Lander County Online Government. All Rights Reserved.')."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

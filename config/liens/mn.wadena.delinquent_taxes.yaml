@@ -1,0 +1,54 @@
+source_id: mn.wadena.delinquent_taxes
+state: MN
+county_fips: "27159"   # Wadena County
+# Wadena County Auditor-Treasurer, "Delinquent Interest Listing" (run 11/02/2026, interest and
+# costs worked out to 11/30/2026): every parcel with delinquent real estate tax, for all years, by
+# city and township: parcel number, owner, tax, penalty, interest and cost per year, and the
+# parcel's total. The amount is that printed total. A fixed-width report; the parcels' totals
+# add up to its own grand total, $504,708.08 (186 parcels, read 2026-12-23).
+# CONFESS marks a confession of judgment (Minn. Stat. 279.37): the owner agreed to pay in yearly
+# installments, printed as years up to 2035. The total then includes installments not yet due.
+# BNK/CONF adds a bankruptcy.
+# Delinquent real property tax is a perpetual lien from January 2 of the year before it is payable
+# (Minn. Stat. 272.31); the date here is the report's. Debt kind: tax_delinquency.
+# The county replaces the file and its address; the page keeps the link.
+api: pdf
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.wadenacounty.gov/DocumentCenter/View/4483/Delinquent-Taxes-8-1-25
+link_from:
+  page: https://www.wadenacounty.gov/310/Delinquent-Taxes
+  pattern: "/DocumentCenter/View/[0-9]+/Delinquent-Taxes[^\"]*"
+header: YEAR
+pdf_blocks:
+  start: '^ ?[0-9]{2}-[0-9]{3}-[0-9]{4} '
+  # the page headings, repeated inside a parcel that runs over the page, and the rules
+  drop: '\*\*-|[0-9]{2}/[0-9]{2}/[0-9]{4}|YEAR +TAX|^-{20}'
+  keep_spaces: true
+  line_sep: " // "
+  fields:
+    parcel_number: '^ ?([0-9]{2}-[0-9]{3}-[0-9]{4}) '
+    # the parcel's first line is printed twice, the second time with its figures. The report cuts
+    # a name at 28 characters: one that long may miss its end, so it is left out, not loaded short.
+    owner: '^ ?[0-9]{2}-[0-9]{3}-[0-9]{4} +(.{1,27}?) +[0-9]{2}-[0-9]{3}-[0-9]{4} '
+    first_year: ' (20[0-9]{2}) +[0-9,]+\.[0-9]{2} '
+    total_due: '// {10,}TOTAL .*?// +(?:[0-9,.]+ +)*([0-9,]+\.[0-9]{2})(?: |$)'
+    plan: ' (CONFESS|BNK/CONF|BNK)(?: |$)'
+  doc_fields: {run_on: '([0-9]{2}/[0-9]{2}/[0-9]{4}) +DELINQUENT INTEREST'}
+  require: [parcel_number, total_due, run_on]
+text_dates: [run_on]
+date_field: run_on
+uid: [parcel_number, run_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Wadena County delinquent real estate tax listing
+amount: total_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: County of Wadena, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27159"}
+extra_pii: [owner]
+terms:
+  url: https://www.wadenacounty.gov/310/Delinquent-Taxes
+  summary: "Wadena County MN's delinquent tax listing, a free PDF on the county's Delinquent Taxes page, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file. www.wadenacounty.gov/robots.txt: neither the wildcard group nor the one naming Claude crawlers disallows the page or the file; Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

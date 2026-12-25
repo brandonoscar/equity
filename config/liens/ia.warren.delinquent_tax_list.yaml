@@ -1,0 +1,51 @@
+source_id: ia.warren.delinquent_tax_list
+state: IA
+county_fips: "19181"   # Warren County (Indianola)
+# Warren County Treasurer, '2026 Tax Sale Publication List': the delinquent tax list for the
+# June 15, 2026 tax sale (file made June 2, 2026), 529 items, $697,800.62 when added. Each item
+# has the owner, the parcel number, the legal description and the amount due; 89 are mobile
+# homes, listed by
+# title and serial number, which name no parcel. The numbers run to 533; 163, 348, 378 and 471 are
+# not in the file. Items paid after June 2 or held back for bankruptcy left the sale, so a row
+# says what was owed on that date, not now. An owner's second name ('DOE, JOHN/JANE', 'OR', or a
+# contract buyer in brackets) stays in owner; the party is the first name printed. No Warren
+# parcel layer is loaded, so rows match by name.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://www.warrencountyia.gov/wp-content/uploads/2026/06/2026-Tax-Sale-Publication-List.pdf
+link_from:
+  page: https://warrencountyia.gov/government/county-government/treasurer/tax-sale/
+  pattern: '/20[0-9]{2}-Tax-Sale-Publication-List[^"]*\.pdf$'
+header: (every line)
+pdf_blocks:
+  end: '\$\s*[0-9,]+\.[0-9]{2}\s*$'
+  columns: '^\s*[0-9]+\)\s'
+  run_sep: ''
+  line_sep: ' '
+  drop: 'DELINQUENT TAX LIST|^\s*Warren County\s*$'
+  fields:
+    district: '^(?:.*?DELINQUENT TAX LIST )?([0-9]{5} *-.*?(?:/ *|FIRE)[0-9]+[A-Z]?) +(?=\S.*? [0-9]+\) )'
+    owner: '^(?:.*?[0-9]{5} *-.*?(?:/ *|FIRE)[0-9]+[A-Z]? +)?\**(.*?) +[0-9A-Z/-]*[0-9][0-9A-Z/-]* +[0-9]+\) '
+    parcel: ' ([0-9A-Z/-]*[0-9][0-9A-Z/-]*) +[0-9]+\) '
+    item: ' ([0-9]+)\) '
+    legal: ' [0-9]+\) (.*?)[. ]*\$'
+    amount_due: '\$\s*([0-9,]+\.[0-9]{2})\s*$'
+  require: [owner, item, amount_due]
+uid: [parcel, item]
+listed_on: listed_on
+list_date: "2026-06-02"
+date_field: listed_on
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Warren County IA delinquent tax list
+amount: amount_due
+parties:
+  - {role: debtor, name: owner, cut_at: ["/", " OR ", " ("]}
+  - {role: creditor, const: Warren County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "19181", match: '[0-9]{11}'}
+extra_pii: [owner, legal]
+terms:
+  url: https://warrencountyia.gov/government/county-government/treasurer/tax-sale/
+  summary: "Warren County IA Treasurer's yearly tax sale publication list, a free PDF on the county's site; no login, CAPTCHA or fee; no reuse restriction stated on the tax sale page or in the sale terms. www.warrencountyia.gov/robots.txt bars nothing."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

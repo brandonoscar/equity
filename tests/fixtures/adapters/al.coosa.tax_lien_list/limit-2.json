@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "legal": "TESTOWNER 3B123C",
+   "owner": "TESTOWNER FF9743",
+   "parcel": "01 04 20 4 001 008.025",
+   "physical_address": "",
+   "prior_lien_redemption": "0.00",
+   "prior_lien_years": "",
+   "record_year": "2025",
+   "taxes_and_fees": "66.01"
+  },
+  {
+   "legal": "TESTOWNER 4801FA",
+   "owner": "TESTOWNER 4590EB",
+   "parcel": "01 05 15 1 002 001.000",
+   "physical_address": "",
+   "prior_lien_redemption": "385.50",
+   "prior_lien_years": "2024 2023 2022 2021",
+   "record_year": "2025",
+   "taxes_and_fees": "69.11"
+  }
+ ],
+ "url": "https://www.coosacountyal.com/wp-content/uploads/2026/11/2025_tax_lien_list.pdf"
+}

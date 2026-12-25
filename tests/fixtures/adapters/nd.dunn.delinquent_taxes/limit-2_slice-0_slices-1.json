@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "036197001",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "RICHARDTON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER C70CD2",
+   "mail_zip": "58652",
+   "oldest_due_date": "2026-03-02",
+   "owner": "TESTOWNER 7A497C",
+   "past_due": "67.60",
+   "penalty": "5.58",
+   "real_account": "036197001",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "62.02",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "139183000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "DODGE",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER B30E60",
+   "mail_zip": "58625",
+   "oldest_due_date": "2026-03-02",
+   "owner": "TESTOWNER 1B2370",
+   "past_due": "44.21",
+   "penalty": "3.65",
+   "real_account": "139183000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "40.56",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/DunnND"
+}

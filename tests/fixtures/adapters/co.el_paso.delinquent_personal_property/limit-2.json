@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "account": "P0000000417",
+   "account_type": "Personal",
+   "item": "1",
+   "location": "TESTOWNER D40043",
+   "mail_city": "CHARLOTTE",
+   "mail_state": "NC",
+   "mail_street": "TESTOWNER 21CE37",
+   "mail_zip": "28205",
+   "other_name": "",
+   "owner": "TESTOWNER 082A45 INC",
+   "pay_by": "2026-09-30",
+   "tax_year": "2025",
+   "taxes_due": "1,571.90"
+  },
+  {
+   "account": "P0000010128",
+   "account_type": "Personal",
+   "item": "2",
+   "location": "TESTOWNER 0CE68C",
+   "mail_city": "COLORADO SPRINGS",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER B07D61",
+   "mail_zip": "80919",
+   "other_name": "TESTOWNER F9DA6F",
+   "owner": "TESTOWNER C1A641 LLC",
+   "pay_by": "2026-09-30",
+   "tax_year": "2025",
+   "taxes_due": "3,782.91"
+  }
+ ],
+ "url": "https://epc-assets.elpasoco.com/wp-content/uploads/sites/16/PersonalProperty.pdf"
+}

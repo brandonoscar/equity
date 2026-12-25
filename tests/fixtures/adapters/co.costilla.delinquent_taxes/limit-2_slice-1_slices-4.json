@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N001224",
+   "interest_due": "2750.13",
+   "legal": "MINERAL RIGHTS UND 1/2 INT ON M.R. IN THE FOLLOWING ALL OF SEC 2-1-73. ALL OF SEC 3 EX THAT PART WITHIN THE HIGH WATER LINE O EAST DALE RES. NO. 2 OF SEC3-1-73. ALL OF SEC 8-1-73. ALL OF SEC 9 EX THAT PART WITHIN THE HIGH WTR LINE OF EAST DALE RES. NO. 2 IN SEC 9-1-73. ALL OF SEC 10 EX THAT PART WITHIN THE HIGH WTR LINE OF EASTDALE RES. NO. 2 OF SEC 10-1-73. ALL OF SEC 11-1-73. E2NE4; SW4NE4; SE4 & SE4SW4OF SEC 26-2-73. W2NE4; W2E2NE4 & E2SW4 EX 18.66 AC THAT PART OF NW4SE4 LYING WEST OF A LINT300 FT. N & 800 FT SO OF SEC 27-2-73 & THAT PART OF SW4SE4 LYING WEST OF A LINE 1840 FT ON THE N & 2340 FT ON THE SO OF SEC 27-2-73. ALL OF SECS 34 & 35-2-73. (155-211) (195-314)",
+   "lien_due": "0.00",
+   "lien_interest_due": "0.00",
+   "mail_city": "ST LOUIS",
+   "mail_state": "MI",
+   "mail_street": "TESTOWNER A3ACFB",
+   "mail_zip": "63128",
+   "misc_due": "0.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2013",
+   "owner": "TESTOWNER D9F116",
+   "parcel_number": "91002000",
+   "past_due": "6222.49",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "3472.36",
+   "tax_years": "2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025"
+  },
+  {
+   "account": "N001051",
+   "interest_due": "2339.86",
+   "legal": "MINERAL RIGHTS FULL INT ON M.R. ON W.H.M. AS PER DEEDED LOTS",
+   "lien_due": "0.00",
+   "lien_interest_due": "0.00",
+   "mail_city": "FORT WORTH",
+   "mail_state": "TX",
+   "mail_street": "TESTOWNER B8206C",
+   "mail_zip": "76185",
+   "misc_due": "0.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2013",
+   "owner": "TESTOWNER DF17D9",
+   "parcel_number": "91000500",
+   "past_due": "5316.10",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "2976.24",
+   "tax_years": "2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://costillacountyco-treasurer.tylerhost.net/treasurer"
+}

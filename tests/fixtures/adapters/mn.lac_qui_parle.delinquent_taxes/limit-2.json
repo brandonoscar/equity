@@ -1,0 +1,27 @@
+{
+ "rows": [
+  {
+   "city": "TESTOWNER 37CD03",
+   "delinquent_on": "2026-01-02",
+   "owner": "TESTOWNER 150CAF",
+   "parcel_number": "10-0085-000",
+   "state": "MN",
+   "street": "TESTOWNER 1EBCAE",
+   "tax_year": "2025",
+   "total_due": "$263.61",
+   "zip": "TESTOWNER DFEE09"
+  },
+  {
+   "city": "TESTOWNER DA1CAB",
+   "delinquent_on": "2026-01-02",
+   "owner": "TESTOWNER 9C5082",
+   "parcel_number": "16-0081-000",
+   "state": "MN",
+   "street": "TESTOWNER 1196B0",
+   "tax_year": "2025",
+   "total_due": "$445.92",
+   "zip": "TESTOWNER F4FA51"
+  }
+ ],
+ "url": "https://www.lqpcomn.gov/DocumentCenter/View/1029/Dec-2026-DLQ-Listpdf"
+}

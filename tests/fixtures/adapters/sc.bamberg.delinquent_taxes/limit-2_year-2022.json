@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "993.33",
+   "bill": "2022-000119223",
+   "cost": "110.00",
+   "description": "TESTOWNER 403484",
+   "issue_date": "2022-10-03",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "0038-14-03-003.",
+   "market_value": "18500",
+   "notice": "000119223",
+   "owner": "TESTOWNER 7C7142",
+   "penalty": "115.22",
+   "property_address": "2842 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "190.50",
+   "bill": "2022-000157223",
+   "cost": "110.00",
+   "description": "TESTOWNER F7311C",
+   "issue_date": "2022-10-03",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "0038-08-02-006.",
+   "market_value": "24700",
+   "notice": "000157223",
+   "owner": "TESTOWNER FA597D",
+   "penalty": "10.50",
+   "property_address": "7462 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://bambergcountytreasurer.qpaybill.com"
+}

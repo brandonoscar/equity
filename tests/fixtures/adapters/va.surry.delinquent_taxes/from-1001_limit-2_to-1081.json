@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "account": "1004",
+   "balance": "288.88",
+   "current_owner": "TESTOWNER 926658",
+   "department": "RE",
+   "description": "TESTOWNER B7A112",
+   "due_date": "2024-02-05",
+   "map_number": "15 8K",
+   "owner": "TESTOWNER 9F9B4F",
+   "parcel": "15-8K",
+   "sequence": "1",
+   "tax_year": "2023",
+   "ticket": "RE2023-6027-1",
+   "ticket_number": "6027"
+  },
+  {
+   "account": "1004",
+   "balance": "270.24",
+   "current_owner": "TESTOWNER 926658",
+   "department": "RE",
+   "description": "TESTOWNER B7A112",
+   "due_date": "2024-12-05",
+   "map_number": "15 8K",
+   "owner": "TESTOWNER 9F9B4F",
+   "parcel": "15-8K",
+   "sequence": "1",
+   "tax_year": "2024",
+   "ticket": "RE2024-6050-1",
+   "ticket_number": "6050"
+  }
+ ],
+ "search": {
+  "from": "1001",
+  "limit": "2",
+  "to": "1081"
+ },
+ "url": "https://eservices.surrycountyva.gov/applications"
+}

@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "07-9000300",
+   "as_of": "2026-12-23",
+   "interest": "10.74",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2020-03-01",
+   "owner": "",
+   "past_due": "60.10",
+   "penalty": "3.66",
+   "real_account": "",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "45.70",
+   "tax_years": "2020 2021 2022",
+   "type": "MH"
+  },
+  {
+   "account": "10-9102600",
+   "as_of": "2026-12-23",
+   "interest": "9.02",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2020-03-01",
+   "owner": "",
+   "past_due": "67.28",
+   "penalty": "4.32",
+   "real_account": "",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "53.94",
+   "tax_years": "2020 2021 2022 2023",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/MountrailND"
+}

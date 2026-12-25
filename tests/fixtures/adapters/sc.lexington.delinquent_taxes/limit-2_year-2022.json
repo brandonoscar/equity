@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "165.03",
+   "bill": "2022-209439223",
+   "cost": "150.00",
+   "description": "TESTOWNER B2D96A",
+   "issue_date": "2022-09-28",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "005900-02-008",
+   "market_value": "500",
+   "notice": "209439223",
+   "owner": "TESTOWNER D656ED",
+   "penalty": "1.96",
+   "property_address": "3471 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "25771",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "237.93",
+   "bill": "2022-209447223",
+   "cost": "150.00",
+   "description": "TESTOWNER 008420",
+   "issue_date": "2022-09-28",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "005597-05-006",
+   "market_value": "2600",
+   "notice": "209447223",
+   "owner": "TESTOWNER 8820EB",
+   "penalty": "11.47",
+   "property_address": "4151 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "26459",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://lexingtoncountytreasurer.qpaybill.com"
+}
