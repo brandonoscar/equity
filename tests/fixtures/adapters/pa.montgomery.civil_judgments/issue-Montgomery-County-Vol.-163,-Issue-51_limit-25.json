@@ -1,0 +1,338 @@
+{
+ "issues": [
+  {
+   "entries": [
+    {
+     "amount": "12853.09",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 86B698"
+     ],
+     "debtors": [
+      "TESTOWNER FB209A"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627588",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "1111.75",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER C4BD50"
+     ],
+     "debtors": [
+      "TESTOWNER 3B7809",
+      "TESTOWNER 632335"
+     ],
+     "kind": "JUDGMENT FR. DISTRICT JUSTICE",
+     "number": "202627402",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "1604761.29",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER CDBE05 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER 94D87C LLC"
+     ],
+     "kind": "COMPLAINT IN CONFESSION OF JUDGMENT",
+     "number": "202627214",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "1631.56",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER B4F6C3 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER E0ECBF"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627640",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "11420.84",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER E01F9A LLC"
+     ],
+     "debtors": [
+      "TESTOWNER CD593C"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627570",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "3205.02",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER E01F9A LLC"
+     ],
+     "debtors": [
+      "TESTOWNER B89118"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627645",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "1604761.29",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER CDBE05 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER E44039"
+     ],
+     "kind": "COMPLAINT IN CONFESSION OF JUDGMENT",
+     "number": "202627213",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "2330.67",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 86B698"
+     ],
+     "debtors": [
+      "TESTOWNER 95714F"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627585",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "5469.44",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 5941DB"
+     ],
+     "debtors": [
+      "TESTOWNER AD3F02 LLC"
+     ],
+     "kind": "JUDGMENT FR. DISTRICT JUSTICE",
+     "number": "202627652",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "1290.61",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER B4F6C3 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER 382F3C"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627576",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "12136.25",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 046C0A INC"
+     ],
+     "debtors": [
+      "TESTOWNER 33DC0C"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627574",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "1284.50",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER B4F6C3 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER 359AE1"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627643",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "933.25",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 4F31ED"
+     ],
+     "debtors": [
+      "TESTOWNER 8CAB5B"
+     ],
+     "kind": "JUDGMENT FR. DISTRICT JUSTICE",
+     "number": "202627373",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "7003.34",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER FFB4CE"
+     ],
+     "debtors": [
+      "TESTOWNER 1E5D40"
+     ],
+     "kind": "JUDGMENT FR. DISTRICT JUSTICE",
+     "number": "202627627",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "1511.27",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER B4F6C3 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER 5A06DC"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627577",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "187748.75",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 258B01 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER 4F30EC LLC",
+      "TESTOWNER A6654A"
+     ],
+     "kind": "COMPLAINT IN CONFESSION OF JUDGMENT",
+     "number": "202627579",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "25855.00",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 66F781"
+     ],
+     "debtors": [
+      "TESTOWNER 2998FB"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627390",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "2416.23",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 212AFD LLC"
+     ],
+     "debtors": [
+      "TESTOWNER E01E51"
+     ],
+     "kind": "JUDGMENT FR. DISTRICT JUSTICE",
+     "number": "202627815",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "5592.03",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER E01F9A LLC"
+     ],
+     "debtors": [
+      "TESTOWNER 467594"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627649",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "4871.36",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 290ABE"
+     ],
+     "debtors": [
+      "TESTOWNER DBB7C4"
+     ],
+     "kind": "CERTIFICATION OF JUDGMENT",
+     "number": "202627621",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "2117.34",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 317816 LLC"
+     ],
+     "debtors": [
+      "TESTOWNER 876430"
+     ],
+     "kind": "JUDGMENT FR. DISTRICT JUSTICE",
+     "number": "202627817",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "12240.35",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 7493A0"
+     ],
+     "debtors": [
+      "TESTOWNER 8ADCCA"
+     ],
+     "kind": "JUDGMENT FR. DISTRICT JUSTICE",
+     "number": "202627318",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "87965.97",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 9B62C1"
+     ],
+     "debtors": [
+      "TESTOWNER AE6356 CORP"
+     ],
+     "kind": "FEDERAL TAX LIEN",
+     "number": "202670817",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "40504.31",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 9B62C1"
+     ],
+     "debtors": [
+      "TESTOWNER C68629"
+     ],
+     "kind": "FEDERAL TAX LIEN",
+     "number": "202670811",
+     "week_ending": "2026-12-08"
+    },
+    {
+     "amount": "405570.00",
+     "amount_word": null,
+     "creditors": [
+      "TESTOWNER 9B62C1"
+     ],
+     "debtors": [
+      "TESTOWNER 7485F1"
+     ],
+     "kind": "FEDERAL TAX LIEN",
+     "number": "202670812",
+     "week_ending": "2026-12-08"
+    }
+   ],
+   "issue": "Montgomery-County-Vol.-163,-Issue-51",
+   "left_out": 0,
+   "unread": 0
+  }
+ ]
+}

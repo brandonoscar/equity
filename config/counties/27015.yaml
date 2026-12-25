@@ -1,0 +1,33 @@
+source_id: mn.brown.parcels
+state: MN
+# Brown County (MN) tax parcels, the county's ArcGIS Online account (item 'BrownCountyTaxParcel'; 18,417 rows
+# with an owner on 2026-12-23, data last edited 2026-09): owner names and address, property address and
+# land use. Not in mn.statewide.parcels on 2026-12-23.
+layer_url: https://services.arcgis.com/xwhZolRETyWmgB03/arcgis/rest/services/BrownCountyTaxParcel/FeatureServer/0
+filter: "PARCEL_NUM IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  parcel_id: PARCEL_NUM      # '001.002.148.08.080'
+  owner1: OWN_NAME
+  owner2: OWN_NAME2
+  mail_line1: {join: [Own_Hse_Num, Own_St_Pre, Own_St, OWN_ST_TYPE, OW_ST_SUF, OWN_UNIT_DESC, OWN_UNIT_NUM]}
+  mail_city: OWN_CITY
+  mail_state: OWN_STA
+  mail_zip: OWN_ZIP
+  situs_line1: {join: [LOC_HSE_NUM, LOC_STR, LOC_SUF, LOC_SUF2]}
+  situs_city: LOC_CITY
+  situs_state: {const: MN}
+  situs_zip: ZIP
+  land_use_code: LAND_USE_CODE
+  land_use_desc: LAND_USE_DESC
+value_basis: "No values are mapped: the layer has none. LST_SAL_PRI / LST_SALE_DTE (last sale) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4575ad5cd9a946fa9fe4b213ff6f3144
+  summary: "Brown County (MN) GIS account on ArcGIS Online, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

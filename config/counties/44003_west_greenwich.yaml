@@ -1,0 +1,31 @@
+source_id: ri.west_greenwich.parcels
+state: RI
+# Town of West Greenwich (RI, Kent County) parcels with the assessor's records (2,720 rows with
+# an owner on 2026-12-23, edited 2026-12-20): owner, mailing address, property address.
+# ri.statewide.parcels has no owner names.
+layer_url: https://services2.arcgis.com/nyuz69VCoGyxGrxR/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+filter: "CamaFullNumber IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "003"}
+# CamaFullNumber is unique only within the town: 'WG ' is its code in RIDEM's ids.
+parcel_id_prefix: "WG "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_state: {const: RI}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7e1e8950e398468883ba005d434f9e33
+  summary: "Town of West Greenwich, RI ArcGIS Online account, item 'AxisGISDataSync', credit 'CAI Technologies', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

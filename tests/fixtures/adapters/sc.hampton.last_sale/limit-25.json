@@ -1,0 +1,206 @@
+{
+ "layer": "https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/AGOL_gdb/FeatureServer/1",
+ "rows": [
+  {
+   "Deed_Book": "445",
+   "Deed_Page": "248",
+   "Instrmnt_Dt": "20170913",
+   "OBJECTID": 1,
+   "TMS": "130-00-00-027.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "350",
+   "Deed_Page": "168",
+   "Instrmnt_Dt": "20090416",
+   "OBJECTID": 2,
+   "TMS": "095-00-00-011.",
+   "True_Sale": "Y"
+  },
+  {
+   "Deed_Book": "203",
+   "Deed_Page": "256",
+   "Instrmnt_Dt": "19970627",
+   "OBJECTID": 3,
+   "TMS": "113-00-00-020.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "218",
+   "Deed_Page": "64",
+   "Instrmnt_Dt": "19980813",
+   "OBJECTID": 4,
+   "TMS": "113-00-00-021.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "58",
+   "Deed_Page": "648",
+   "Instrmnt_Dt": "19700630",
+   "OBJECTID": 5,
+   "TMS": "068-04-05-003.",
+   "True_Sale": ""
+  },
+  {
+   "Deed_Book": "142",
+   "Deed_Page": "165",
+   "Instrmnt_Dt": "19900803",
+   "OBJECTID": 6,
+   "TMS": "113-00-00-026.",
+   "True_Sale": "Y"
+  },
+  {
+   "Deed_Book": "183",
+   "Deed_Page": "82",
+   "Instrmnt_Dt": "19950531",
+   "OBJECTID": 7,
+   "TMS": "114-00-00-002.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "320",
+   "Deed_Page": "239",
+   "Instrmnt_Dt": "20061110",
+   "OBJECTID": 9,
+   "TMS": "096-00-00-071.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "397",
+   "Deed_Page": "320",
+   "Instrmnt_Dt": "20130711",
+   "OBJECTID": 10,
+   "TMS": "131-00-00-013.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "380",
+   "Deed_Page": "167",
+   "Instrmnt_Dt": "20120111",
+   "OBJECTID": 11,
+   "TMS": "078-00-00-002.",
+   "True_Sale": "Y"
+  },
+  {
+   "Deed_Book": "57",
+   "Deed_Page": "92",
+   "Instrmnt_Dt": "19670811",
+   "OBJECTID": 12,
+   "TMS": "114-00-00-010.",
+   "True_Sale": ""
+  },
+  {
+   "Deed_Book": "268",
+   "Deed_Page": "53",
+   "Instrmnt_Dt": "20020716",
+   "OBJECTID": 13,
+   "TMS": "096-00-00-070.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "331",
+   "Deed_Page": "351",
+   "Instrmnt_Dt": "20070925",
+   "OBJECTID": 14,
+   "TMS": "136-00-00-297.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "343",
+   "Deed_Page": "208",
+   "Instrmnt_Dt": "20080724",
+   "OBJECTID": 15,
+   "TMS": "136-00-00-298.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "333",
+   "Deed_Page": "230",
+   "Instrmnt_Dt": "20071109",
+   "OBJECTID": 17,
+   "TMS": "078-00-00-020.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "413",
+   "Deed_Page": "184",
+   "Instrmnt_Dt": "20141208",
+   "OBJECTID": 18,
+   "TMS": "103-00-00-098.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "336",
+   "Deed_Page": "199",
+   "Instrmnt_Dt": "20080108",
+   "OBJECTID": 19,
+   "TMS": "134-00-00-046.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "398",
+   "Deed_Page": "336",
+   "Instrmnt_Dt": "20130819",
+   "OBJECTID": 20,
+   "TMS": "134-00-00-083.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "398",
+   "Deed_Page": "336",
+   "Instrmnt_Dt": "20130819",
+   "OBJECTID": 21,
+   "TMS": "134-00-00-082.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "463",
+   "Deed_Page": "24",
+   "Instrmnt_Dt": "20190218",
+   "OBJECTID": 22,
+   "TMS": "103-00-00-037.",
+   "True_Sale": "W"
+  },
+  {
+   "Deed_Book": "415",
+   "Deed_Page": "247",
+   "Instrmnt_Dt": "20150212",
+   "OBJECTID": 23,
+   "TMS": "096-00-00-015.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "442",
+   "Deed_Page": "134",
+   "Instrmnt_Dt": "20170519",
+   "OBJECTID": 24,
+   "TMS": "131-00-00-010.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "511",
+   "Deed_Page": "226",
+   "Instrmnt_Dt": "20221024",
+   "OBJECTID": 26,
+   "TMS": "096-00-00-039.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "236",
+   "Deed_Page": "63",
+   "Instrmnt_Dt": "19991130",
+   "OBJECTID": 27,
+   "TMS": "096-00-00-009.",
+   "True_Sale": "N"
+  },
+  {
+   "Deed_Book": "226",
+   "Deed_Page": "155",
+   "Instrmnt_Dt": "19990311",
+   "OBJECTID": 28,
+   "TMS": "077-00-00-005.",
+   "True_Sale": "N"
+  }
+ ],
+ "where": "(Curr_Next = 'C' AND Instrmnt_Dt >= '19010101')"
+}

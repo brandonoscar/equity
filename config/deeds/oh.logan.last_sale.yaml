@@ -1,0 +1,29 @@
+source_id: oh.logan.last_sale
+state: OH
+county_fips: "39091"
+# Logan County OH GIS parcel layer (37,296 rows, 37,162 with Date_Conve on 2026-12-23): each
+# parcel's latest sale as the layer carries it. Date_Conve is M/D/YYYY text. Valid_Sale
+# (True/False) is kept as doc_type_raw. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 39091-<PIN>: the oh.logan.parcels key.
+api: arcgis
+layer_url: https://services7.arcgis.com/GDh5B8c0QIrErtao/arcgis/rest/services/Logan_County_Parcels/FeatureServer/60
+order_by: [FID]
+select: [FID, PIN, Date_Conve, Considerat, Deed_Volum, Deed_Page, Valid_Sale]
+date_field: Date_Conve
+date_format: {Date_Conve: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PIN, Date_Conve]
+doc_type: DEED
+doc_type_raw: {field: Valid_Sale}
+consideration: Considerat
+facts: {sale_validity: Valid_Sale}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "39091"}   # = oh.logan.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=95f91cbb87014b45b6651efb9507f972
+  summary: "Logan County (OH) water and sewer district ArcGIS Online account, item 'Logan County Parcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "PPAddress": "5009 TEST ST",
+   "PPClassNumber": 512,
+   "PPImprValue": 145390,
+   "PPLandValue": 41880,
+   "PPOwner": "TESTOWNER 0BB0A7",
+   "PPOwnerAddress1": "3200 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "MEDWAY OH 45341",
+   "PPTotalValue": 187270,
+   "Parcel": "A010040000402"
+  },
+  {
+   "OBJECTID_1": 2,
+   "PPAddress": "7557 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 92380,
+   "PPLandValue": 19870,
+   "PPOwner": "TESTOWNER F4CA37",
+   "PPOwnerAddress1": "706 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "JACKSON OH 45640",
+   "PPTotalValue": 112250,
+   "Parcel": "A010040006807"
+  },
+  {
+   "OBJECTID_1": 3,
+   "PPAddress": "5346 TEST ST",
+   "PPClassNumber": 599,
+   "PPImprValue": 184300,
+   "PPLandValue": 2668100,
+   "PPOwner": "TESTOWNER B8C70A LLC",
+   "PPOwnerAddress1": "2109 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "STAMFORD CT 06901",
+   "PPTotalValue": 2852400,
+   "Parcel": "A010010009701"
+  },
+  {
+   "OBJECTID_1": 4,
+   "PPAddress": "5346 TEST ST",
+   "PPClassNumber": 503,
+   "PPImprValue": 0,
+   "PPLandValue": 58960,
+   "PPOwner": "TESTOWNER B31525",
+   "PPOwnerAddress1": "5580 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "THURMAN OH 45685",
+   "PPTotalValue": 58960,
+   "Parcel": "A010030016002"
+  },
+  {
+   "OBJECTID_1": 5,
+   "PPAddress": "220 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 13130,
+   "PPLandValue": 42030,
+   "PPOwner": "TESTOWNER 837EBD",
+   "PPOwnerAddress1": "3080 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "ASHLEY OH 43003",
+   "PPTotalValue": 55160,
+   "Parcel": "A010040000403"
+  },
+  {
+   "OBJECTID_1": 6,
+   "PPAddress": "1848 TEST ST",
+   "PPClassNumber": 501,
+   "PPImprValue": 0,
+   "PPLandValue": 15150,
+   "PPOwner": "TESTOWNER 04F594",
+   "PPOwnerAddress1": "5402 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CEDARVILLE OH 45314",
+   "PPTotalValue": 15150,
+   "Parcel": "A010040000401"
+  },
+  {
+   "OBJECTID_1": 7,
+   "PPAddress": "8494 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 89600,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 89600,
+   "Parcel": "A010040017300"
+  },
+  {
+   "OBJECTID_1": 8,
+   "PPAddress": "4034 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 89600,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 89600,
+   "Parcel": "A010010009800"
+  },
+  {
+   "OBJECTID_1": 9,
+   "PPAddress": "6496 TEST ST",
+   "PPClassNumber": 599,
+   "PPImprValue": 34080,
+   "PPLandValue": 26690,
+   "PPOwner": "TESTOWNER 7AEB92",
+   "PPOwnerAddress1": "5030 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "THURMAN OH 45685",
+   "PPTotalValue": 60770,
+   "Parcel": "A010040007905"
+  },
+  {
+   "OBJECTID_1": 10,
+   "PPAddress": "8343 TEST ST",
+   "PPClassNumber": 501,
+   "PPImprValue": 0,
+   "PPLandValue": 5810,
+   "PPOwner": "TESTOWNER 21C459",
+   "PPOwnerAddress1": "4920 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "JACKSON OH 45640",
+   "PPTotalValue": 5810,
+   "Parcel": "A010030005308"
+  },
+  {
+   "OBJECTID_1": 11,
+   "PPAddress": "8074 TEST ST",
+   "PPClassNumber": 568,
+   "PPImprValue": 0,
+   "PPLandValue": 25170,
+   "PPOwner": "TESTOWNER 9DDCA9",
+   "PPOwnerAddress1": "4686 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "JACKSON OH 45640",
+   "PPTotalValue": 25170,
+   "Parcel": "A010020015301"
+  },
+  {
+   "OBJECTID_1": 12,
+   "PPAddress": "869 TEST ST",
+   "PPClassNumber": 599,
+   "PPImprValue": 1570,
+   "PPLandValue": 179110,
+   "PPOwner": "TESTOWNER E6B7B2",
+   "PPOwnerAddress1": "2993 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "MARYSVILLE OH 43040",
+   "PPTotalValue": 180680,
+   "Parcel": "A010030019800"
+  },
+  {
+   "OBJECTID_1": 13,
+   "PPAddress": "5346 TEST ST",
+   "PPClassNumber": 501,
+   "PPImprValue": 0,
+   "PPLandValue": 45060,
+   "PPOwner": "TESTOWNER 3C0D91 LLC",
+   "PPOwnerAddress1": null,
+   "PPOwnerAddress2": "2386 TEST ST",
+   "PPOwnerAddress3": "BIDWELL OH 45614",
+   "PPTotalValue": 45060,
+   "Parcel": "A010030000306"
+  },
+  {
+   "OBJECTID_1": 14,
+   "PPAddress": "7496 TEST ST",
+   "PPClassNumber": 502,
+   "PPImprValue": 0,
+   "PPLandValue": 37200,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 37200,
+   "Parcel": "A010040016400"
+  },
+  {
+   "OBJECTID_1": 15,
+   "PPAddress": "4817 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 179200,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 179200,
+   "Parcel": "A010040010200"
+  },
+  {
+   "OBJECTID_1": 16,
+   "PPAddress": "7496 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 23860,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 23860,
+   "Parcel": "A010040016300"
+  },
+  {
+   "OBJECTID_1": 17,
+   "PPAddress": "8531 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 87950,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 87950,
+   "Parcel": "A010010009700"
+  },
+  {
+   "OBJECTID_1": 18,
+   "PPAddress": "5346 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 103690,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 103690,
+   "Parcel": "A010010009400"
+  },
+  {
+   "OBJECTID_1": 19,
+   "PPAddress": "5346 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 15810,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 15810,
+   "Parcel": "A010010009300"
+  },
+  {
+   "OBJECTID_1": 20,
+   "PPAddress": "4817 TEST ST",
+   "PPClassNumber": 110,
+   "PPImprValue": 0,
+   "PPLandValue": 179200,
+   "PPOwner": "TESTOWNER 0DA0D1 LLC",
+   "PPOwnerAddress1": "2926 TEST ST",
+   "PPOwnerAddress2": "2753 TEST ST",
+   "PPOwnerAddress3": "CHARLOTTE NC 28262",
+   "PPTotalValue": 179200,
+   "Parcel": "A010040010300"
+  },
+  {
+   "OBJECTID_1": 21,
+   "PPAddress": "943 TEST ST",
+   "PPClassNumber": 561,
+   "PPImprValue": 30580,
+   "PPLandValue": 23360,
+   "PPOwner": "TESTOWNER C9317F",
+   "PPOwnerAddress1": "2220 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "THURMAN OH 45685",
+   "PPTotalValue": 53940,
+   "Parcel": "A010040004300"
+  },
+  {
+   "OBJECTID_1": 22,
+   "PPAddress": "3675 TEST ST",
+   "PPClassNumber": 561,
+   "PPImprValue": 119250,
+   "PPLandValue": 27660,
+   "PPOwner": "TESTOWNER 39EE3C",
+   "PPOwnerAddress1": "6238 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "JACKSON OH 45640",
+   "PPTotalValue": 146910,
+   "Parcel": "A010020018402"
+  },
+  {
+   "OBJECTID_1": 23,
+   "PPAddress": "1117 TEST ST",
+   "PPClassNumber": 515,
+   "PPImprValue": 23440,
+   "PPLandValue": 1542090,
+   "PPOwner": "TESTOWNER B8C70A LLC",
+   "PPOwnerAddress1": "2109 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "STAMFORD CT 06901",
+   "PPTotalValue": 1565530,
+   "Parcel": "A010030008801"
+  },
+  {
+   "OBJECTID_1": 24,
+   "PPAddress": "6455 TEST ST",
+   "PPClassNumber": 513,
+   "PPImprValue": 391120,
+   "PPLandValue": 81020,
+   "PPOwner": "TESTOWNER 11D321",
+   "PPOwnerAddress1": "5018 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "JACKSON OH 45640",
+   "PPTotalValue": 472140,
+   "Parcel": "A010040016401"
+  },
+  {
+   "OBJECTID_1": 25,
+   "PPAddress": "6090 TEST ST",
+   "PPClassNumber": 514,
+   "PPImprValue": 287870,
+   "PPLandValue": 85200,
+   "PPOwner": "TESTOWNER 7E9F18",
+   "PPOwnerAddress1": "4983 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "COLUMBUS OH 43209",
+   "PPTotalValue": 373070,
+   "Parcel": "A010040002905"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/F0O3nTvCeKfO7Yd6/arcgis/rest/services/parcel_joinedJAC/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.4571458,
+    38.9868275
+   ]
+  },
+  {
+   "centroid": [
+    -82.4801049,
+    38.9515337
+   ]
+  },
+  {
+   "centroid": [
+    -82.5064724,
+    38.997145
+   ]
+  },
+  {
+   "centroid": [
+    -82.5209535,
+    38.9809432
+   ]
+  },
+  {
+   "centroid": [
+    -82.4565711,
+    38.9855812
+   ]
+  },
+  {
+   "centroid": [
+    -82.4577257,
+    38.9881445
+   ]
+  },
+  {
+   "centroid": [
+    -82.4778308,
+    38.9931317
+   ]
+  },
+  {
+   "centroid": [
+    -82.4778046,
+    38.9941129
+   ]
+  },
+  {
+   "centroid": [
+    -82.4694932,
+    38.9558764
+   ]
+  },
+  {
+   "centroid": [
+    -82.5375517,
+    38.9835746
+   ]
+  },
+  {
+   "centroid": [
+    -82.5006689,
+    39.0244601
+   ]
+  },
+  {
+   "centroid": [
+    -82.5043799,
+    38.9660747
+   ]
+  },
+  {
+   "centroid": [
+    -82.5511196,
+    38.9961164
+   ]
+  },
+  {
+   "centroid": [
+    -82.4948772,
+    38.9956702
+   ]
+  },
+  {
+   "centroid": [
+    -82.4869883,
+    38.9924791
+   ]
+  },
+  {
+   "centroid": [
+    -82.492414,
+    38.9929251
+   ]
+  },
+  {
+   "centroid": [
+    -82.484333,
+    38.9961054
+   ]
+  },
+  {
+   "centroid": [
+    -82.4887374,
+    38.9966355
+   ]
+  },
+  {
+   "centroid": [
+    -82.4921173,
+    38.995726
+   ]
+  },
+  {
+   "centroid": [
+    -82.4780123,
+    38.9897914
+   ]
+  },
+  {
+   "centroid": [
+    -82.4652912,
+    38.9567818
+   ]
+  },
+  {
+   "centroid": [
+    -82.5229162,
+    39.0112277
+   ]
+  },
+  {
+   "centroid": [
+    -82.5260385,
+    38.9944185
+   ]
+  },
+  {
+   "centroid": [
+    -82.4963921,
+    38.9912912
+   ]
+  },
+  {
+   "centroid": [
+    -82.4567559,
+    38.9689711
+   ]
+  }
+ ],
+ "where": "(Parcel > ' ' AND PPOwner > ' ') AND (1=1)"
+}

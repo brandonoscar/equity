@@ -1,0 +1,28 @@
+source_id: oh.van_wert.parcels
+state: OH
+# Van Wert County (OH) parcels joined to the Auditor's property records (19,953 rows with an owner on 2026-12-23,
+# sales up to December 2026): owner, site address, class, appraised values. No owner mailing address.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services8.arcgis.com/G5sGKRBVtJMunpVA/arcgis/rest/services/parcel_joinedVWOH/FeatureServer/0
+filter: "PPOwner IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "161"}
+fields:
+  parcel_id: PIN             # '200429880000'
+  owner1: PPOwner
+  situs_line1: PPAddress
+  land_use_code: PPClassNumber
+  land_value: PPLandValue
+  bldg_value: PPImprValue
+  total_value: PPTotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "PPLandValue / PPImprValue / PPTotalValue = Auditor appraised (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date (sales on the layer run to December 2026). "
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2485e0177d9e423f98162eacb18daddf
+  summary: "Van Wert County (OH) ArcGIS Online organization, item 'parcel_joinedVWOH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,28 @@
+source_id: oh.delaware.last_sale
+state: OH
+county_fips: "39041"
+# Delaware County OH parcel layer (the layer oh.delaware.parcels reads; 853,323 rows, 719,163
+# with SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. The layer is a
+# seven-county one; only the rows of this county are read. No seller or buyer is published. One
+# DEED instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 39041-<PARCELID>: the oh.delaware.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://maps.columbus.gov/arcgis/rest/services/CityServices/KeyLayers/MapServer/3
+where: "COUNTY = 'Delaware' AND SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, SALEDATE, SALEPRICE]
+date_field: SALEDATE
+single_partition: true
+uid: [PARCELID, SALEDATE]
+doc_type: DEED
+doc_type_raw: Delaware County OH assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "39041"}   # = oh.delaware.parcels parcel_id
+terms:
+  url: https://maps.columbus.gov/arcgis/rest/services/CityServices/KeyLayers/MapServer
+  summary: "City of Columbus (OH) GIS ArcGIS Server, CityServices/KeyLayers layer 3 'Parcels' (Central Ohio Parcels: Delaware, Fairfield, Franklin, Licking, Madison, Pickaway, Union county auditor data); public MapServer, no login, token or fee; no licence text on the service (read 2026-11-25). The source data's own licence (Delaware County Auditor's 'Parcel' item cd8f9ac644ec4dc1979b254193b895a2, read 2026-11-25): reference use only, 'The user affirms that no data or services on this website will be sold or distributed' and agrees to acknowledge the Delaware County, Ohio Auditor's GIS Office as the source: recorded as no_resale, no_redistribution and attribution_required (the project keeps the data internal). maps.columbus.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free
+use_restrictions: [attribution_required, no_redistribution, no_resale]

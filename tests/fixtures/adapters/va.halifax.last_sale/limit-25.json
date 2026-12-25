@@ -1,0 +1,206 @@
+{
+ "layer": "https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/TaxParcel_HAL_ALL/FeatureServer/0",
+ "rows": [
+  {
+   "BOOK_PAGE_1": "725/801",
+   "OBJECTID": 4,
+   "PRNText": "13360",
+   "SALE_DATE_1": "06151999",
+   "SALE_PRICE_1": "62000",
+   "VALIDITY_CODE_1": "Q"
+  },
+  {
+   "BOOK_PAGE_1": "1006/425",
+   "OBJECTID": 5,
+   "PRNText": "22544",
+   "SALE_DATE_1": "11062007",
+   "SALE_PRICE_1": "4200",
+   "VALIDITY_CODE_1": "U"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 6,
+   "PRNText": "27209",
+   "SALE_DATE_1": "06122017",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": "U"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 7,
+   "PRNText": "20838",
+   "SALE_DATE_1": "11282023",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": "G"
+  },
+  {
+   "BOOK_PAGE_1": "657/196",
+   "OBJECTID": 8,
+   "PRNText": "15051",
+   "SALE_DATE_1": "09301996",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": ""
+  },
+  {
+   "BOOK_PAGE_1": "0/0",
+   "OBJECTID": 9,
+   "PRNText": "25057",
+   "SALE_DATE_1": "01011900",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": ""
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 10,
+   "PRNText": "15050",
+   "SALE_DATE_1": "07082025",
+   "SALE_PRICE_1": "125000",
+   "VALIDITY_CODE_1": "Q"
+  },
+  {
+   "BOOK_PAGE_1": "737/695",
+   "OBJECTID": 11,
+   "PRNText": "23148",
+   "SALE_DATE_1": "11301999",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": ""
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 12,
+   "PRNText": "19421",
+   "SALE_DATE_1": "09032021",
+   "SALE_PRICE_1": "69000",
+   "VALIDITY_CODE_1": "M"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 13,
+   "PRNText": "17882",
+   "SALE_DATE_1": "03252024",
+   "SALE_PRICE_1": "8200",
+   "VALIDITY_CODE_1": "Q"
+  },
+  {
+   "BOOK_PAGE_1": "725/801",
+   "OBJECTID": 14,
+   "PRNText": "13360",
+   "SALE_DATE_1": "06151999",
+   "SALE_PRICE_1": "62000",
+   "VALIDITY_CODE_1": "Q"
+  },
+  {
+   "BOOK_PAGE_1": "0/",
+   "OBJECTID": 15,
+   "PRNText": "15714",
+   "SALE_DATE_1": "01112017",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": "U"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 16,
+   "PRNText": "19425",
+   "SALE_DATE_1": "02092023",
+   "SALE_PRICE_1": "196000",
+   "VALIDITY_CODE_1": "Q"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 17,
+   "PRNText": "12133",
+   "SALE_DATE_1": "11062025",
+   "SALE_PRICE_1": "4000",
+   "VALIDITY_CODE_1": "M"
+  },
+  {
+   "BOOK_PAGE_1": "0/0",
+   "OBJECTID": 18,
+   "PRNText": "8654",
+   "SALE_DATE_1": "01012000",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": ""
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 19,
+   "PRNText": "12132",
+   "SALE_DATE_1": "12202023",
+   "SALE_PRICE_1": "5632",
+   "VALIDITY_CODE_1": "Q"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 20,
+   "PRNText": "19423",
+   "SALE_DATE_1": "09032021",
+   "SALE_PRICE_1": "69000",
+   "VALIDITY_CODE_1": "M"
+  },
+  {
+   "BOOK_PAGE_1": "0/",
+   "OBJECTID": 21,
+   "PRNText": "15715",
+   "SALE_DATE_1": "01112017",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": "U"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 22,
+   "PRNText": "35473",
+   "SALE_DATE_1": "09032021",
+   "SALE_PRICE_1": "69000",
+   "VALIDITY_CODE_1": "M"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 23,
+   "PRNText": "13448",
+   "SALE_DATE_1": "05032023",
+   "SALE_PRICE_1": "54000",
+   "VALIDITY_CODE_1": "Q"
+  },
+  {
+   "BOOK_PAGE_1": "1158/48",
+   "OBJECTID": 24,
+   "PRNText": "19422",
+   "SALE_DATE_1": "07072014",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": ""
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 25,
+   "PRNText": "30218",
+   "SALE_DATE_1": "07292024",
+   "SALE_PRICE_1": "300000",
+   "VALIDITY_CODE_1": "M"
+  },
+  {
+   "BOOK_PAGE_1": "0/",
+   "OBJECTID": 27,
+   "PRNText": "15715",
+   "SALE_DATE_1": "01112017",
+   "SALE_PRICE_1": "0",
+   "VALIDITY_CODE_1": "U"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 28,
+   "PRNText": "22865",
+   "SALE_DATE_1": "06032026",
+   "SALE_PRICE_1": "230000",
+   "VALIDITY_CODE_1": "M"
+  },
+  {
+   "BOOK_PAGE_1": "",
+   "OBJECTID": 29,
+   "PRNText": "24955",
+   "SALE_DATE_1": "04222025",
+   "SALE_PRICE_1": "10000",
+   "VALIDITY_CODE_1": "Q"
+  }
+ ],
+ "where": "(ACCOUNT_NUMBER IS NOT NULL AND SALE_DATE_1 > ' ')"
+}

@@ -1,0 +1,26 @@
+source_id: al.cullman.last_sale
+state: AL
+county_fips: "01043"
+# Cullman County AL parcel layer (the layer al.cullman.parcels reads; 63,048 rows, 55,986 with
+# DeedRecorded on 2026-12-23): each parcel's latest sale as the layer carries it. DeedBook /
+# DeedPage are the deed book and page. No price is published. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, linked to 01043-<PARCELID>: the
+# al.cullman.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://al25portal.kcsgis.com/al25server/rest/services/Mapping/Cullman_Parcels/MapServer/0
+where: "DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, DeedRecorded, DeedBook, DeedPage]
+date_field: DeedRecorded
+single_partition: true
+uid: [PARCELID, DeedRecorded]
+doc_type: DEED
+doc_type_raw: Cullman County AL assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "01043"}   # = al.cullman.parcels parcel_id
+terms:
+  url: https://al25portal.kcsgis.com/al25server/rest/services/Mapping/Cullman_Parcels/MapServer
+  summary: "Cullman County (AL) Revenue Commission tax-parcel map service on the county's public ArcGIS Server, hosted by its mapping contractor KCS (al25portal.kcsgis.com; copyrightText 'KCS'; keywords 'Cullman,Alabama,Revenue,GIS,Parcels'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service metadata (read 2026-11-24); no resale, redistribution or mailing-list clause found. al25portal.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

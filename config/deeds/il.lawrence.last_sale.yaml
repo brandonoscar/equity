@@ -1,0 +1,27 @@
+source_id: il.lawrence.last_sale
+state: IL
+county_fips: "17101"
+# Lawrence County IL parcel layer (the layer il.lawrence.parcels reads;
+# 14,914 rows, 9,847 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price, book and page and deed type.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 17101-<GISPin>: the il.lawrence.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services2.arcgis.com/AtoBX9sHdZu4i3gx/arcgis/rest/services/Parcels/FeatureServer/0
+where: "(Owner IS NOT NULL AND Owner <> '') AND LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, GISPin, LastSaleDate, LastSalePrice, Book, Page, Document, DocumentType]
+date_field: LastSaleDate
+single_partition: true
+uid: [GISPin, LastSaleDate]
+doc_type: DEED
+doc_type_raw: Lawrence County IL assessor last sale
+consideration: LastSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GISPin, county_fips: "17101"}   # = il.lawrence.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=322ffae3efc847c4974de97a5d146e36
+  summary: 'The il.lawrence.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

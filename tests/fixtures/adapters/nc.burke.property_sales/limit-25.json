@@ -1,0 +1,256 @@
+{
+ "layer": "https://services3.arcgis.com/axQ4OCSpcxALIQsV/arcgis/rest/services/Tax_Sales_FS/FeatureServer/158",
+ "rows": [
+  {
+   "BK_PG": "2693 / 760",
+   "DATE": "7/5/2023",
+   "GRANTEE": "TESTOWNER 65258F",
+   "GRANTOR": "TESTOWNER 379747",
+   "OBJECTID": 1,
+   "PIN": "2703846485",
+   "Sale_Price": 130000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 438",
+   "DATE": "7/3/2023",
+   "GRANTEE": "TESTOWNER CED824 LLC",
+   "GRANTOR": "TESTOWNER A316D0",
+   "OBJECTID": 2,
+   "PIN": "2703021527",
+   "Sale_Price": 100000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 597",
+   "DATE": "7/5/2023",
+   "GRANTEE": "TESTOWNER 2B12EB",
+   "GRANTOR": "TESTOWNER FB932B",
+   "OBJECTID": 3,
+   "PIN": "1782875374",
+   "Sale_Price": 285000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 981",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER 929BC5",
+   "GRANTOR": "TESTOWNER BC05DF",
+   "OBJECTID": 4,
+   "PIN": "2704527890",
+   "Sale_Price": 14000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 880",
+   "DATE": "7/6/2023",
+   "GRANTEE": "TESTOWNER C750A5 LLC",
+   "GRANTOR": "TESTOWNER FD48E4 LLC",
+   "OBJECTID": 5,
+   "PIN": "2722396358",
+   "Sale_Price": 225000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 625",
+   "DATE": "7/5/2023",
+   "GRANTEE": "TESTOWNER A5417B",
+   "GRANTOR": "TESTOWNER 358DC4",
+   "OBJECTID": 6,
+   "PIN": "2733773900",
+   "Sale_Price": 1500,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2694 / 102",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER 43A95F",
+   "GRANTOR": "TESTOWNER F0ED76",
+   "OBJECTID": 7,
+   "PIN": "2733767579",
+   "Sale_Price": 135000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2694 / 98",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER 348F57",
+   "GRANTOR": "TESTOWNER 043B8E",
+   "OBJECTID": 8,
+   "PIN": "2761145737",
+   "Sale_Price": 2500,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2694 / 127",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER 30D514",
+   "GRANTOR": "TESTOWNER 5F1EAC",
+   "OBJECTID": 9,
+   "PIN": "2783903622",
+   "Sale_Price": 41500,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 985",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER DEBD89",
+   "GRANTOR": "TESTOWNER 61729C",
+   "OBJECTID": 10,
+   "PIN": "1785620746",
+   "Sale_Price": 180000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 673",
+   "DATE": "7/5/2023",
+   "GRANTEE": "TESTOWNER 6D3412 LLC",
+   "GRANTOR": "TESTOWNER EF7BBA",
+   "OBJECTID": 11,
+   "PIN": "1743979374",
+   "Sale_Price": 37500,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 522",
+   "DATE": "7/3/2023",
+   "GRANTEE": "TESTOWNER 7FC98D LLC",
+   "GRANTOR": "TESTOWNER B3D169",
+   "OBJECTID": 12,
+   "PIN": "2774827394",
+   "Sale_Price": 80000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 797",
+   "DATE": "7/6/2023",
+   "GRANTEE": "TESTOWNER 48CAD1",
+   "GRANTOR": "TESTOWNER 1DDD2C",
+   "OBJECTID": 13,
+   "PIN": "2743515587",
+   "Sale_Price": 60000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 587",
+   "DATE": "7/5/2023",
+   "GRANTEE": "TESTOWNER BB8A4B INC",
+   "GRANTOR": "TESTOWNER 4A3AB3 LLC",
+   "OBJECTID": 14,
+   "PIN": "2711214431",
+   "Sale_Price": 29500,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 865",
+   "DATE": "7/6/2023",
+   "GRANTEE": "TESTOWNER 0E0C2B",
+   "GRANTOR": "TESTOWNER A21CD6",
+   "OBJECTID": 15,
+   "PIN": "1786135579",
+   "Sale_Price": 237000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2694 / 185",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER 4DAD0B",
+   "GRANTOR": "TESTOWNER F8FC09 LLC",
+   "OBJECTID": 16,
+   "PIN": "1795858144",
+   "Sale_Price": 449000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 406",
+   "DATE": "7/3/2023",
+   "GRANTEE": "TESTOWNER EBE8C1",
+   "GRANTOR": "TESTOWNER BCC351",
+   "OBJECTID": 17,
+   "PIN": "1669418563",
+   "Sale_Price": 175000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 384",
+   "DATE": "7/3/2023",
+   "GRANTEE": "TESTOWNER FF02BF",
+   "GRANTOR": "TESTOWNER E48FF4",
+   "OBJECTID": 18,
+   "PIN": "2764172662",
+   "Sale_Price": 130000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2694 / 60",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER B9D69F",
+   "GRANTOR": "TESTOWNER 70254F",
+   "OBJECTID": 19,
+   "PIN": "2734867609",
+   "Sale_Price": 28000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 734",
+   "DATE": "7/5/2023",
+   "GRANTEE": "TESTOWNER 663A99",
+   "GRANTOR": "TESTOWNER 6D9422",
+   "OBJECTID": 20,
+   "PIN": "1772007478",
+   "Sale_Price": 690000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2693 / 905",
+   "DATE": "7/6/2023",
+   "GRANTEE": "TESTOWNER 151C40",
+   "GRANTOR": "TESTOWNER 97B144 INC",
+   "OBJECTID": 21,
+   "PIN": "1773765316",
+   "Sale_Price": 345000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2694 / 63",
+   "DATE": "7/7/2023",
+   "GRANTEE": "TESTOWNER 56CAE2",
+   "GRANTOR": "TESTOWNER 243C27 LLC",
+   "OBJECTID": 22,
+   "PIN": "2774187235",
+   "Sale_Price": 217500,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2691 / 850",
+   "DATE": "6/26/2023",
+   "GRANTEE": "TESTOWNER 56A2EC",
+   "GRANTOR": "TESTOWNER 24B365",
+   "OBJECTID": 23,
+   "PIN": "2704400448",
+   "Sale_Price": 390000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2691 / 811",
+   "DATE": "6/26/2023",
+   "GRANTEE": "TESTOWNER 63E179 LLC",
+   "GRANTOR": "TESTOWNER F2A6BE",
+   "OBJECTID": 24,
+   "PIN": "2713184045",
+   "Sale_Price": 1800000,
+   "TYPE": "DEED"
+  },
+  {
+   "BK_PG": "2692 / 155",
+   "DATE": "6/27/2023",
+   "GRANTEE": "TESTOWNER 289D67",
+   "GRANTOR": "TESTOWNER C4FA5A",
+   "OBJECTID": 25,
+   "PIN": "2704316351",
+   "Sale_Price": 180000,
+   "TYPE": "DEED"
+  }
+ ],
+ "where": "(DATE IS NOT NULL)"
+}

@@ -1,0 +1,30 @@
+source_id: sc.dillon.last_sale
+state: SC
+county_fips: "45033"
+# Dillon County SC parcel layer (the layer sc.dillon.parcels reads; 20,921 rows, 20,921 with
+# taxSaleDat on 2026-12-23): each parcel's latest sale as the layer carries it. taxSaleDat is
+# M/D/YYYY text. taxDeedBoo / taxDeedPag are the deed book and page, taxPrevOwn the owner before
+# the sale, read as the seller. One DEED instrument per parcel and sale date, the seller as
+# grantor, the price as consideration (0 or blank = none), linked to 45033-<CAMA_PIN>: the
+# sc.dillon.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services3.arcgis.com/kIUSrhB16MDdazrs/arcgis/rest/services/Dillon_County_Parcels2026/FeatureServer/0
+where: "CAMA_PIN IS NOT NULL AND CAMA_PIN <> '' AND taxName > ' ' AND taxSaleDat > ' ' AND taxSaleDat NOT LIKE '1/1/1900%'"
+order_by: [FID]
+select: [FID, CAMA_PIN, taxSaleDat, taxSalesPr, taxDeedBoo, taxDeedPag, taxPrevOwn]
+date_field: taxSaleDat
+date_format: {taxSaleDat: mdy}
+single_partition: true
+uid: [CAMA_PIN, taxSaleDat]
+doc_type: DEED
+doc_type_raw: Dillon County SC assessor last sale
+consideration: taxSalesPr
+parties:
+  - {role: grantor, name: taxPrevOwn}
+parcel: {kind: pin, field: CAMA_PIN, county_fips: "45033"}   # = sc.dillon.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=529352db700e4a65a5e472caf1cd7e39
+  summary: "Pee Dee Regional Council of Governments (SC) ArcGIS Online organization (owner dshaw_PDCOG), item 'Dillon County Parcels2026', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.arcgis.com/S5A11uZvQ48OH97O/arcgis/rest/services/Parcels_County/FeatureServer/0",
+ "rows": [
+  {
+   "DEED_DATE": "May 16 2001",
+   "DEED_REASO": "FM",
+   "FID": 1,
+   "PIN": "01330150144",
+   "SALEPRICE": 134900
+  },
+  {
+   "DEED_DATE": "Dec 30 2021",
+   "DEED_REASO": "QC",
+   "FID": 2,
+   "PIN": "01100150042",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Sep  4 2015",
+   "DEED_REASO": "GI",
+   "FID": 3,
+   "PIN": "01330150013",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Jul  7 2003",
+   "DEED_REASO": "QC",
+   "FID": 4,
+   "PIN": "01100150104",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "May 24 2007",
+   "DEED_REASO": "FM",
+   "FID": 6,
+   "PIN": "01040150118",
+   "SALEPRICE": 121000
+  },
+  {
+   "DEED_DATE": "Nov 29 1995",
+   "DEED_REASO": "FM",
+   "FID": 7,
+   "PIN": "01100150204",
+   "SALEPRICE": 85000
+  },
+  {
+   "DEED_DATE": "Oct 25 2019",
+   "DEED_REASO": "FM",
+   "FID": 8,
+   "PIN": "01040150053",
+   "SALEPRICE": 149900
+  },
+  {
+   "DEED_DATE": "Jun 29 2007",
+   "DEED_REASO": "QC",
+   "FID": 9,
+   "PIN": "01100150202",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Nov 22 2021",
+   "DEED_REASO": "FM",
+   "FID": 10,
+   "PIN": "00850150020",
+   "SALEPRICE": 285000
+  },
+  {
+   "DEED_DATE": "Apr 27 2020",
+   "DEED_REASO": "FM",
+   "FID": 11,
+   "PIN": "01040150129",
+   "SALEPRICE": 177500
+  },
+  {
+   "DEED_DATE": "Aug 27 2015",
+   "DEED_REASO": "K",
+   "FID": 12,
+   "PIN": "01330150063",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Oct 12 2018",
+   "DEED_REASO": "X",
+   "FID": 13,
+   "PIN": "01150250033",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Dec  1 2021",
+   "DEED_REASO": "X",
+   "FID": 14,
+   "PIN": "01150250093",
+   "SALEPRICE": 285000
+  },
+  {
+   "DEED_DATE": "Oct  9 2021",
+   "DEED_REASO": "IV",
+   "FID": 15,
+   "PIN": "01150250180",
+   "SALEPRICE": 268000
+  },
+  {
+   "DEED_DATE": "Mar 28 2017",
+   "DEED_REASO": "FM",
+   "FID": 16,
+   "PIN": "01150250182",
+   "SALEPRICE": 139000
+  },
+  {
+   "DEED_DATE": "Dec  9 2021",
+   "DEED_REASO": "IV",
+   "FID": 17,
+   "PIN": "01150250154",
+   "SALEPRICE": 284000
+  },
+  {
+   "DEED_DATE": "Jun 13 2003",
+   "DEED_REASO": "FM",
+   "FID": 18,
+   "PIN": "01150250152",
+   "SALEPRICE": 99000
+  },
+  {
+   "DEED_DATE": "Nov 28 2007",
+   "DEED_REASO": "RS",
+   "FID": 19,
+   "PIN": "01150250223",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Feb 28 2003",
+   "DEED_REASO": "FM",
+   "FID": 20,
+   "PIN": "01350250014",
+   "SALEPRICE": 178000
+  },
+  {
+   "DEED_DATE": "Jul 29 1998",
+   "DEED_REASO": "FM",
+   "FID": 22,
+   "PIN": "01350250019",
+   "SALEPRICE": 116200
+  },
+  {
+   "DEED_DATE": "Feb 13 2004",
+   "DEED_REASO": "RS",
+   "FID": 24,
+   "PIN": "01310250029",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Oct 14 2020",
+   "DEED_REASO": "K",
+   "FID": 25,
+   "PIN": "01320250023",
+   "SALEPRICE": 1719100
+  },
+  {
+   "DEED_DATE": "Apr 11 2016",
+   "DEED_REASO": "RS",
+   "FID": 26,
+   "PIN": "01040150106",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Oct 29 2010",
+   "DEED_REASO": "GI",
+   "FID": 27,
+   "PIN": "01320250079",
+   "SALEPRICE": 0
+  },
+  {
+   "DEED_DATE": "Apr 30 2007",
+   "DEED_REASO": "FM",
+   "FID": 28,
+   "PIN": "01310250031",
+   "SALEPRICE": 119000
+  }
+ ],
+ "where": "(DEED_DATE > ' ')"
+}

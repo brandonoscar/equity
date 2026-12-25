@@ -1,0 +1,31 @@
+source_id: ca.nevada.parcels
+state: CA
+# Nevada County CA 'Parcel Information' (the county GIS office's open data layer; 64,406 rows for
+# 64,353 APNs on 2026-12-23): the Assessor's 2026 roll values, use code and homeowners' exemption,
+# with the owner's mailing address. NO OWNER NAMES ('Owner name is not included') and no situs
+# (published in a separate layer). Rows sharing an APN keep the lowest OBJECTID.
+layer_url: https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County_1/FeatureServer/200
+order_by: OBJECTID
+location: server_centroid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "057"}
+fields:
+  parcel_id: APN           # twelve digits, '038190011000' (the county prints 038-190-011-000)
+  mail_line1: MailingAddress
+  mail_city_state_zip: {join: [MailingCityState, MailingZip]}   # 'GRASS VALLEY, CA' + '95945'
+  land_value: TotalLandValue
+  bldg_value: TotalImproveValue
+  assessed_value: GrossRollValue
+  tax_year: RollYear       # 'na' on 4,139 rows, which carry no values
+  land_use_code: UseCode
+  # E01 = the homeowners' exemption ($7,000 off the roll value of an owner-occupied home, 23,167
+  # rows); other codes are institutional or veterans' exemptions and say nothing here.
+  homestead: {lookup: [ExemptionCode], codes: {E01: "Y"}}
+value_basis: "TotalLandValue / TotalImproveValue / GrossRollValue = the Assessor's enrolled land, improvement and gross roll values for RollYear (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value). GrossRollValue also counts business fixtures and personal property and is before exemptions."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8f06e50a475c417bb4b39a47c4811cae
+  summary: "Nevada County CA GIS open data layer, public, no login, token or fee. License: 'This work is licensed under a Creative Commons Attribution 4.0 International License' (credit Nevada County GIS; read 2026-12-23). maps.nevadacountyca.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,181 @@
+{
+ "layer": "https://www.horrycounty.org/parcelapp/rest/services/HorryCountyGISApp/MapServer/24",
+ "rows": [
+  {
+   "DeedBook": "CG2302",
+   "DeedPage": "270858",
+   "OBJECTID": 1,
+   "PINtext": "39308040324",
+   "SaleDate": 1677196800000
+  },
+  {
+   "DeedBook": "CG2404",
+   "DeedPage": "015448",
+   "OBJECTID": 2,
+   "PINtext": "39308040330",
+   "SaleDate": 1713139200000
+  },
+  {
+   "DeedBook": "CG2512",
+   "DeedPage": "161135",
+   "OBJECTID": 5,
+   "PINtext": "39405020110",
+   "SaleDate": 1762473600000
+  },
+  {
+   "DeedBook": "CG2411",
+   "DeedPage": "210134",
+   "OBJECTID": 11,
+   "PINtext": "39405020096",
+   "SaleDate": 1728864000000
+  },
+  {
+   "DeedBook": "CG2308",
+   "DeedPage": "181249",
+   "OBJECTID": 14,
+   "PINtext": "39405020054",
+   "SaleDate": 1691712000000
+  },
+  {
+   "DeedBook": "MH2605",
+   "DeedPage": "181133",
+   "OBJECTID": 18,
+   "PINtext": "39405020013",
+   "SaleDate": 1650844800000
+  },
+  {
+   "DeedBook": "CG2510",
+   "DeedPage": "210311",
+   "OBJECTID": 19,
+   "PINtext": "39405020023",
+   "SaleDate": 1759276800000
+  },
+  {
+   "DeedBook": "CG1510",
+   "DeedPage": "141134",
+   "OBJECTID": 24,
+   "PINtext": "39405030123",
+   "SaleDate": 1412294400000
+  },
+  {
+   "DeedBook": "CG2612",
+   "DeedPage": "021950",
+   "OBJECTID": 25,
+   "PINtext": "39308040316",
+   "SaleDate": 1796601600000
+  },
+  {
+   "DeedBook": "CG1407",
+   "DeedPage": "301635",
+   "OBJECTID": 26,
+   "PINtext": "39405030059",
+   "SaleDate": 1374192000000
+  },
+  {
+   "DeedBook": "CG1504",
+   "DeedPage": "220415",
+   "OBJECTID": 28,
+   "PINtext": "39308040312",
+   "SaleDate": 1419984000000
+  },
+  {
+   "DeedBook": "CG2503",
+   "DeedPage": "111131",
+   "OBJECTID": 35,
+   "PINtext": "39405020060",
+   "SaleDate": 1741132800000
+  },
+  {
+   "DeedBook": "CG2610",
+   "DeedPage": "090205",
+   "OBJECTID": 37,
+   "PINtext": "39405020059",
+   "SaleDate": 1787788800000
+  },
+  {
+   "DeedBook": "CG2407",
+   "DeedPage": "050436",
+   "OBJECTID": 41,
+   "PINtext": "39405020047",
+   "SaleDate": 1709251200000
+  },
+  {
+   "DeedBook": "CG1510",
+   "DeedPage": "010232",
+   "OBJECTID": 44,
+   "PINtext": "39405020022",
+   "SaleDate": 1411689600000
+  },
+  {
+   "DeedBook": "MH2409",
+   "DeedPage": "240410",
+   "OBJECTID": 46,
+   "PINtext": "39405020066",
+   "SaleDate": 1727136000000
+  },
+  {
+   "DeedBook": "CG2302",
+   "DeedPage": "270341",
+   "OBJECTID": 50,
+   "PINtext": "39405020241",
+   "SaleDate": 1662768000000
+  },
+  {
+   "DeedBook": "CG2301",
+   "DeedPage": "030851",
+   "OBJECTID": 52,
+   "PINtext": "39405020225",
+   "SaleDate": 1665100800000
+  },
+  {
+   "DeedBook": "CG2401",
+   "DeedPage": "241038",
+   "OBJECTID": 53,
+   "PINtext": "39405020235",
+   "SaleDate": 1683590400000
+  },
+  {
+   "DeedBook": "CG2311",
+   "DeedPage": "070446",
+   "OBJECTID": 55,
+   "PINtext": "39405020199",
+   "SaleDate": 1696204800000
+  },
+  {
+   "DeedBook": "CG2111",
+   "DeedPage": "022311",
+   "OBJECTID": 56,
+   "PINtext": "39405020221",
+   "SaleDate": 1622419200000
+  },
+  {
+   "DeedBook": "MH1105",
+   "DeedPage": "040243",
+   "OBJECTID": 57,
+   "PINtext": "39405020200",
+   "SaleDate": 1293753600000
+  },
+  {
+   "DeedBook": "CG2305",
+   "DeedPage": "041247",
+   "OBJECTID": 59,
+   "PINtext": "39405020206",
+   "SaleDate": 1682294400000
+  },
+  {
+   "DeedBook": "CG2607",
+   "DeedPage": "221114",
+   "OBJECTID": 60,
+   "PINtext": "39405020215",
+   "SaleDate": 1611964800000
+  },
+  {
+   "DeedBook": "CG2101",
+   "DeedPage": "150847",
+   "OBJECTID": 62,
+   "PINtext": "39405020216",
+   "SaleDate": 1602979200000
+  }
+ ],
+ "where": "(SaleDate > DATE '1900-01-02' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

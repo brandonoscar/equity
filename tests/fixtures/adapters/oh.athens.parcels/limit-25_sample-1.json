@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "address": "6450 TEST ST",
+   "aprvalue": 220410,
+   "luc": "101",
+   "own1": "TESTOWNER 3EF0AE",
+   "parid": "B010010092602",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 2,
+   "address": "7500 TEST ST",
+   "aprvalue": 64220,
+   "luc": "685",
+   "own1": "TESTOWNER A43AC6",
+   "parid": "G010010065000",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 3,
+   "address": "1580 TEST ST",
+   "aprvalue": 83610,
+   "luc": "511",
+   "own1": "TESTOWNER 2A3E72",
+   "parid": "G010010065103",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 4,
+   "address": "8375 TEST ST",
+   "aprvalue": 63910,
+   "luc": "101",
+   "own1": "TESTOWNER C799F5",
+   "parid": "G010010065104",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 5,
+   "address": "4266 TEST ST",
+   "aprvalue": 1220,
+   "luc": "500",
+   "own1": "TESTOWNER BC69A6",
+   "parid": "P030330003200",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 6,
+   "address": "4266 TEST ST",
+   "aprvalue": 1130,
+   "luc": "500",
+   "own1": "TESTOWNER BC69A6",
+   "parid": "P030330003000",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 7,
+   "address": "5654 TEST ST",
+   "aprvalue": 2000,
+   "luc": "650",
+   "own1": "TESTOWNER 32E188",
+   "parid": "A028010001301",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 8,
+   "address": "4266 TEST ST",
+   "aprvalue": 3400,
+   "luc": "500",
+   "own1": "TESTOWNER BC69A6",
+   "parid": "P030330003100",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 9,
+   "address": "8824 TEST ST",
+   "aprvalue": 76390,
+   "luc": "510",
+   "own1": "TESTOWNER BC69A6",
+   "parid": "P030330003300",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 10,
+   "address": "4266 TEST ST",
+   "aprvalue": 3470,
+   "luc": "500",
+   "own1": "TESTOWNER BC69A6",
+   "parid": "P030330002900",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 11,
+   "address": "497 TEST ST",
+   "aprvalue": 60730,
+   "luc": "100",
+   "own1": "TESTOWNER 5D4CBE",
+   "parid": "B010010060000",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 12,
+   "address": "324 TEST ST",
+   "aprvalue": 38490,
+   "luc": "101",
+   "own1": "TESTOWNER AC14A9",
+   "parid": "J010010063500",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 13,
+   "address": "4746 TEST ST",
+   "aprvalue": 50000,
+   "luc": "600",
+   "own1": "TESTOWNER 5120D6",
+   "parid": "E010010006601",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 14,
+   "address": "6339 TEST ST",
+   "aprvalue": 14460,
+   "luc": "501",
+   "own1": "TESTOWNER C96392",
+   "parid": "G010010042400",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 15,
+   "address": "501 TEST ST",
+   "aprvalue": 66360,
+   "luc": "100",
+   "own1": "TESTOWNER 982284",
+   "parid": "D010010004504",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 16,
+   "address": "8677 TEST ST",
+   "aprvalue": 540,
+   "luc": "500",
+   "own1": "TESTOWNER 71395C",
+   "parid": "P010080103500",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 17,
+   "address": "1991 TEST ST",
+   "aprvalue": 201410,
+   "luc": "510",
+   "own1": "TESTOWNER B3D2E6",
+   "parid": "G010250400600",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 18,
+   "address": " ",
+   "aprvalue": 0,
+   "luc": " ",
+   "own1": "TESTOWNER 5428E5",
+   "parid": "A0400200",
+   "taxyr": 0
+  },
+  {
+   "OBJECTID": 19,
+   "address": " ",
+   "aprvalue": 0,
+   "luc": " ",
+   "own1": "TESTOWNER 5428E5",
+   "parid": "A0400200",
+   "taxyr": 0
+  },
+  {
+   "OBJECTID": 20,
+   "address": " ",
+   "aprvalue": 0,
+   "luc": " ",
+   "own1": "TESTOWNER 5428E5",
+   "parid": "A0400200",
+   "taxyr": 0
+  },
+  {
+   "OBJECTID": 21,
+   "address": " ",
+   "aprvalue": 0,
+   "luc": " ",
+   "own1": "TESTOWNER 5428E5",
+   "parid": "A0400200",
+   "taxyr": 0
+  },
+  {
+   "OBJECTID": 22,
+   "address": " ",
+   "aprvalue": 0,
+   "luc": " ",
+   "own1": "TESTOWNER 5428E5",
+   "parid": "A0400200",
+   "taxyr": 0
+  },
+  {
+   "OBJECTID": 23,
+   "address": "696 TEST ST",
+   "aprvalue": 231610,
+   "luc": "512",
+   "own1": "TESTOWNER 268BB2",
+   "parid": "J010010000700",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 24,
+   "address": "7450 TEST ST",
+   "aprvalue": 23980,
+   "luc": "502",
+   "own1": "TESTOWNER 147344",
+   "parid": "J010010000600",
+   "taxyr": 2022
+  },
+  {
+   "OBJECTID": 25,
+   "address": "4145 TEST ST",
+   "aprvalue": 89470,
+   "luc": "101",
+   "own1": "TESTOWNER ECBB90",
+   "parid": "J010010000500",
+   "taxyr": 2022
+  }
+ ],
+ "layer": "https://services2.arcgis.com/2zE4x6y8cTIstSBE/arcgis/rest/services/Parcels_/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.1866853,
+    39.2257116
+   ]
+  },
+  {
+   "centroid": [
+    -82.1224916,
+    39.417117
+   ]
+  },
+  {
+   "centroid": [
+    -82.1228085,
+    39.4153793
+   ]
+  },
+  {
+   "centroid": [
+    -82.12381,
+    39.414773
+   ]
+  },
+  {
+   "centroid": [
+    -82.2012019,
+    39.4636972
+   ]
+  },
+  {
+   "centroid": [
+    -82.2009923,
+    39.4636943
+   ]
+  },
+  {
+   "centroid": [
+    -82.1127166,
+    39.3343917
+   ]
+  },
+  {
+   "centroid": [
+    -82.2012468,
+    39.4639339
+   ]
+  },
+  {
+   "centroid": [
+    -82.2009968,
+    39.4632095
+   ]
+  },
+  {
+   "centroid": [
+    -82.201043,
+    39.4639619
+   ]
+  },
+  {
+   "centroid": [
+    -82.1661739,
+    39.2553814
+   ]
+  },
+  {
+   "centroid": [
+    -81.9960486,
+    39.2514919
+   ]
+  },
+  {
+   "centroid": [
+    -81.9848195,
+    39.3508904
+   ]
+  },
+  {
+   "centroid": [
+    -82.1056713,
+    39.3754788
+   ]
+  },
+  {
+   "centroid": [
+    -81.8986089,
+    39.3888859
+   ]
+  },
+  {
+   "centroid": [
+    -82.1889325,
+    39.4330822
+   ]
+  },
+  {
+   "centroid": [
+    -82.1420481,
+    39.3784253
+   ]
+  },
+  {
+   "centroid": [
+    -82.1309942,
+    39.3565961
+   ]
+  },
+  {
+   "centroid": [
+    -82.1313248,
+    39.3561692
+   ]
+  },
+  {
+   "centroid": [
+    -82.1316042,
+    39.3555661
+   ]
+  },
+  {
+   "centroid": [
+    -82.1319761,
+    39.3549543
+   ]
+  },
+  {
+   "centroid": [
+    -82.1311538,
+    39.356427
+   ]
+  },
+  {
+   "centroid": [
+    -81.9764115,
+    39.1897918
+   ]
+  },
+  {
+   "centroid": [
+    -81.9795678,
+    39.190289
+   ]
+  },
+  {
+   "centroid": [
+    -81.9830228,
+    39.1915174
+   ]
+  }
+ ],
+ "where": "(own1 IS NOT NULL) AND (1=1)"
+}

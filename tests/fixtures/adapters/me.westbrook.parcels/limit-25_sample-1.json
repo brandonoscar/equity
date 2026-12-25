@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-012",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "6792 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 1,
+   "OWNER_NAME": "TESTOWNER D533AC",
+   "PropertyAddress": "2347 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-011",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "7058 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 2,
+   "OWNER_NAME": "TESTOWNER FB7DD2",
+   "PropertyAddress": "926 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "PORTLAND",
+   "CamaFullNumber": "024-000-014",
+   "CoOwner_Full_Name": "TESTOWNER 309BCC",
+   "MAILING_ADDRESS": "7481 TEST ST",
+   "MAILING_ADDRESS_2": "8148 TEST ST",
+   "OBJECTID": 3,
+   "OWNER_NAME": "TESTOWNER 436970 CO",
+   "PropertyAddress": "2447 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04101"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-031",
+   "CoOwner_Full_Name": "TESTOWNER EDB8EF",
+   "MAILING_ADDRESS": "8580 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 4,
+   "OWNER_NAME": "TESTOWNER F6226A",
+   "PropertyAddress": "2106 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "AUGUSTA ",
+   "CamaFullNumber": "023-000-010",
+   "CoOwner_Full_Name": "TESTOWNER 06E0ED",
+   "MAILING_ADDRESS": "2286 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 5,
+   "OWNER_NAME": "TESTOWNER EFCF2A",
+   "PropertyAddress": "4376 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04333 -16"
+  },
+  {
+   "CITY": "AUGUSTA ",
+   "CamaFullNumber": "023-000-013",
+   "CoOwner_Full_Name": "TESTOWNER 06E0ED",
+   "MAILING_ADDRESS": "2286 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 6,
+   "OWNER_NAME": "TESTOWNER EFCF2A",
+   "PropertyAddress": "4376 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04333 -16"
+  },
+  {
+   "CITY": "FALMOUTH",
+   "CamaFullNumber": "024-000-001",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "2606 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 7,
+   "OWNER_NAME": "TESTOWNER 918292 INC",
+   "PropertyAddress": "8762 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04105"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-020F",
+   "CoOwner_Full_Name": "",
+   "MAILING_ADDRESS": "256 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 8,
+   "OWNER_NAME": "TESTOWNER A06019 LLC",
+   "PropertyAddress": "7832 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "NEW GLOUCESTER ",
+   "CamaFullNumber": "023-000-041",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "6037 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 9,
+   "OWNER_NAME": "TESTOWNER 6A2FBB",
+   "PropertyAddress": "6965 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04260"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-042",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "8740 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 10,
+   "OWNER_NAME": "TESTOWNER 7FB559",
+   "PropertyAddress": "7876 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-043",
+   "CoOwner_Full_Name": "TESTOWNER C2C901",
+   "MAILING_ADDRESS": "681 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 11,
+   "OWNER_NAME": "TESTOWNER C5B7EE",
+   "PropertyAddress": "2233 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "FALMOUTH",
+   "CamaFullNumber": "024-000-002",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "1620 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 12,
+   "OWNER_NAME": "TESTOWNER 51BF20 LLC",
+   "PropertyAddress": "1618 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04105"
+  },
+  {
+   "CITY": "WESTBROOK ",
+   "CamaFullNumber": "023-000-039",
+   "CoOwner_Full_Name": "TESTOWNER D175E5",
+   "MAILING_ADDRESS": "3792 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 13,
+   "OWNER_NAME": "TESTOWNER 49B14C",
+   "PropertyAddress": "8403 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092 "
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-044",
+   "CoOwner_Full_Name": "TESTOWNER EAC4B3",
+   "MAILING_ADDRESS": "8116 TEST ST",
+   "MAILING_ADDRESS_2": "",
+   "OBJECTID": 14,
+   "OWNER_NAME": "TESTOWNER 1D6E38",
+   "PropertyAddress": "8769 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-038",
+   "CoOwner_Full_Name": "TESTOWNER BC0618",
+   "MAILING_ADDRESS": "3495 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 15,
+   "OWNER_NAME": "TESTOWNER 1412A7",
+   "PropertyAddress": "7814 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK ",
+   "CamaFullNumber": "023-000-037",
+   "CoOwner_Full_Name": "",
+   "MAILING_ADDRESS": "6043 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 16,
+   "OWNER_NAME": "TESTOWNER AD2E0B",
+   "PropertyAddress": "6394 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092 "
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-014",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "5093 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 17,
+   "OWNER_NAME": "TESTOWNER 099631",
+   "PropertyAddress": "6074 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04098"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-036",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "9005 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 18,
+   "OWNER_NAME": "TESTOWNER 667590",
+   "PropertyAddress": "8324 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WINDHAM",
+   "CamaFullNumber": "023-000-035",
+   "CoOwner_Full_Name": "TESTOWNER 4212DE",
+   "MAILING_ADDRESS": "4262 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 19,
+   "OWNER_NAME": "TESTOWNER DF2D44",
+   "PropertyAddress": "2694 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04062"
+  },
+  {
+   "CITY": "WESTBROOK ",
+   "CamaFullNumber": "023-000-212",
+   "CoOwner_Full_Name": "TESTOWNER 3964A5",
+   "MAILING_ADDRESS": "2744 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 20,
+   "OWNER_NAME": "TESTOWNER 7CF1F1",
+   "PropertyAddress": "225 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04098 "
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-020E",
+   "CoOwner_Full_Name": "TESTOWNER 0BCED8",
+   "MAILING_ADDRESS": "256 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 21,
+   "OWNER_NAME": "TESTOWNER EBAFF3",
+   "PropertyAddress": "8225 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-020",
+   "CoOwner_Full_Name": null,
+   "MAILING_ADDRESS": "2464 TEST ST",
+   "MAILING_ADDRESS_2": "",
+   "OBJECTID": 22,
+   "OWNER_NAME": "TESTOWNER 929D60",
+   "PropertyAddress": "1430 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "023-000-020H",
+   "CoOwner_Full_Name": "",
+   "MAILING_ADDRESS": "2269 TEST ST",
+   "MAILING_ADDRESS_2": "2821 TEST ST",
+   "OBJECTID": 23,
+   "OWNER_NAME": "TESTOWNER A06019 LLC",
+   "PropertyAddress": "4376 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "021-000-222",
+   "CoOwner_Full_Name": "TESTOWNER CA6230",
+   "MAILING_ADDRESS": "6516 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 24,
+   "OWNER_NAME": "TESTOWNER 74BCD7",
+   "PropertyAddress": "6942 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  },
+  {
+   "CITY": "WESTBROOK",
+   "CamaFullNumber": "024-000-003",
+   "CoOwner_Full_Name": "TESTOWNER B8DDB4",
+   "MAILING_ADDRESS": "1947 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OBJECTID": 25,
+   "OWNER_NAME": "TESTOWNER E3E383",
+   "PropertyAddress": "6744 TEST ST",
+   "STATE": "ME",
+   "ZIP": "04092"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/Cxl8RQ4PEBjdRbtW/arcgis/rest/services/Parcels_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.3600179,
+    43.7525851
+   ]
+  },
+  {
+   "centroid": [
+    -70.3612055,
+    43.75244
+   ]
+  },
+  {
+   "centroid": [
+    -70.3393783,
+    43.7463347
+   ]
+  },
+  {
+   "centroid": [
+    -70.3503649,
+    43.7474082
+   ]
+  },
+  {
+   "centroid": [
+    -70.3611256,
+    43.748416
+   ]
+  },
+  {
+   "centroid": [
+    -70.3579112,
+    43.7506557
+   ]
+  },
+  {
+   "centroid": [
+    -70.3378534,
+    43.7505963
+   ]
+  },
+  {
+   "centroid": [
+    -70.3563254,
+    43.7484236
+   ]
+  },
+  {
+   "centroid": [
+    -70.347346,
+    43.7495189
+   ]
+  },
+  {
+   "centroid": [
+    -70.3469836,
+    43.7492312
+   ]
+  },
+  {
+   "centroid": [
+    -70.3466919,
+    43.7489708
+   ]
+  },
+  {
+   "centroid": [
+    -70.3370109,
+    43.7482919
+   ]
+  },
+  {
+   "centroid": [
+    -70.3476262,
+    43.7487555
+   ]
+  },
+  {
+   "centroid": [
+    -70.3464131,
+    43.7487089
+   ]
+  },
+  {
+   "centroid": [
+    -70.3483043,
+    43.7476227
+   ]
+  },
+  {
+   "centroid": [
+    -70.3472568,
+    43.7484252
+   ]
+  },
+  {
+   "centroid": [
+    -70.3571183,
+    43.7479227
+   ]
+  },
+  {
+   "centroid": [
+    -70.3470434,
+    43.7480417
+   ]
+  },
+  {
+   "centroid": [
+    -70.3465892,
+    43.7476185
+   ]
+  },
+  {
+   "centroid": [
+    -70.357797,
+    43.7474399
+   ]
+  },
+  {
+   "centroid": [
+    -70.3551181,
+    43.747177
+   ]
+  },
+  {
+   "centroid": [
+    -70.3545933,
+    43.7459291
+   ]
+  },
+  {
+   "centroid": [
+    -70.3545933,
+    43.7459291
+   ]
+  },
+  {
+   "centroid": [
+    -70.3377901,
+    43.7300867
+   ]
+  },
+  {
+   "centroid": [
+    -70.337985,
+    43.7467325
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OWNER_NAME > ' ') AND (1=1)"
+}

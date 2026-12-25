@@ -1,0 +1,29 @@
+source_id: nh.londonderry.last_sale
+state: NH
+county_fips: "33015"
+# Londonderry NH parcel layer (the layer nh.londonderry.parcels reads; 10,870 rows, 10,582 with
+# SaleDate on 2026-12-23): each parcel's latest sale as the assessor carries it; no price is
+# published. No seller is published. One DEED instrument per parcel and sale date, linked to
+# 33015-LONDONDERRY <GIS_ID>: the nh.londonderry.parcels key. Placeholder dates (1776 or 1900)
+# are not read.
+api: arcgis
+layer_url: https://services2.arcgis.com/r6DCOO5nDt5tIToY/arcgis/rest/services/OpenGov_MAT/FeatureServer/0
+where: "SaleDate > DATE '1901-01-01'"
+order_by: [OID]
+select: [OID, GIS_ID, SaleDate, BookPage]
+date_field: SaleDate
+partition: year
+first_year: 1901
+rewrite:   # nh.londonderry.parcels parcel_id_prefix
+  GIS_ID: {pattern: "^", replace: "LONDONDERRY "}
+uid: [GIS_ID, SaleDate]
+doc_type: DEED
+doc_type_raw: Londonderry NH assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GIS_ID, county_fips: "33015"}   # = nh.londonderry.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=21ede377b9e04bcb95041325abeeaf80
+  summary: "Town of Londonderry, NH ArcGIS Online account, item 'OpenGov MAT', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

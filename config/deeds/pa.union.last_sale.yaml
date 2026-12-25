@@ -1,0 +1,28 @@
+source_id: pa.union.last_sale
+state: PA
+county_fips: "42119"
+# Union County PA parcel layer (the layer pa.union.parcels reads; 20,403 rows, 20,246 with
+# SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALE_DATE is
+# M/D/YYYY text. BOOK / PAGE are the deed reference. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 42119-<ParcelNumber>: the pa.union.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/UnionParcels02102026/FeatureServer/269
+where: "SALE_DATE > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, SALE_DATE, PRICE, BOOK, PAGE]
+date_field: SALE_DATE
+date_format: {SALE_DATE: mdy}
+single_partition: true
+uid: [ParcelNumber, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Union County PA assessor last sale
+consideration: PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "42119"}   # = pa.union.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ff7d02716163418fb2e7e2d45c218b38
+  summary: "ArcGIS Online item 'UnionParcels02102026' (owner lsmith_unioncounty, Union County PA's organization), public hosted feature service, no login, token or fee. Layer copyright: 'Union County Geospatial Information & Technology Department (2025). Data is for informational purposes and should not be considered a legal document. For more information, contact ucgis@unionco.org.' The item's description and licenseInfo are empty (read 2026-12-22): no resale, redistribution, commercial-use or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

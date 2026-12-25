@@ -1,0 +1,181 @@
+{
+ "layer": "https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_WL_P/FeatureServer/29",
+ "rows": [
+  {
+   "MDBOOK": 70,
+   "MDPAGE": 0,
+   "OBJECTID": 90,
+   "PIN": "2-((A))-7",
+   "SaleDate": 1578268800000
+  },
+  {
+   "MDBOOK": 946,
+   "MDPAGE": 0,
+   "OBJECTID": 91,
+   "PIN": "2-((A))-8A",
+   "SaleDate": 1644451200000
+  },
+  {
+   "MDBOOK": 656,
+   "MDPAGE": 236,
+   "OBJECTID": 92,
+   "PIN": "2-((A))-9",
+   "SaleDate": 725846400000
+  },
+  {
+   "MDBOOK": 893,
+   "MDPAGE": 588,
+   "OBJECTID": 93,
+   "PIN": "3-((A))-7A",
+   "SaleDate": 962150400000
+  },
+  {
+   "MDBOOK": 1317,
+   "MDPAGE": 959,
+   "OBJECTID": 94,
+   "PIN": "3-((A))-7B",
+   "SaleDate": 1159747200000
+  },
+  {
+   "MDBOOK": 816,
+   "MDPAGE": 564,
+   "OBJECTID": 95,
+   "PIN": "3-((A))-10",
+   "SaleDate": 893980800000
+  },
+  {
+   "MDBOOK": 1254,
+   "MDPAGE": 0,
+   "OBJECTID": 96,
+   "PIN": "3-((A))-13",
+   "SaleDate": 1613692800000
+  },
+  {
+   "MDBOOK": 0,
+   "MDPAGE": 0,
+   "OBJECTID": 97,
+   "PIN": "3-((A))-20",
+   "SaleDate": 1704067200000
+  },
+  {
+   "MDBOOK": 1281,
+   "MDPAGE": 360,
+   "OBJECTID": 98,
+   "PIN": "3-((A))-21",
+   "SaleDate": 1144195200000
+  },
+  {
+   "MDBOOK": 413,
+   "MDPAGE": 451,
+   "OBJECTID": 99,
+   "PIN": "3-((A))-21B",
+   "SaleDate": 1688428800000
+  },
+  {
+   "MDBOOK": 869,
+   "MDPAGE": 741,
+   "OBJECTID": 100,
+   "PIN": "3-((A))-29",
+   "SaleDate": 938390400000
+  },
+  {
+   "MDBOOK": 948,
+   "MDPAGE": 777,
+   "OBJECTID": 101,
+   "PIN": "3-((A))-31A",
+   "SaleDate": 1004054400000
+  },
+  {
+   "MDBOOK": 948,
+   "MDPAGE": 773,
+   "OBJECTID": 102,
+   "PIN": "3-((A))-32",
+   "SaleDate": 1004054400000
+  },
+  {
+   "MDBOOK": 582,
+   "MDPAGE": 437,
+   "OBJECTID": 103,
+   "PIN": "3-((A))-34",
+   "SaleDate": 1688428800000
+  },
+  {
+   "MDBOOK": 637,
+   "MDPAGE": 669,
+   "OBJECTID": 104,
+   "PIN": "3-((A))-36A",
+   "SaleDate": 1688428800000
+  },
+  {
+   "MDBOOK": 637,
+   "MDPAGE": 669,
+   "OBJECTID": 105,
+   "PIN": "3-((A))-36A",
+   "SaleDate": 1688428800000
+  },
+  {
+   "MDBOOK": 906,
+   "MDPAGE": 23,
+   "OBJECTID": 106,
+   "PIN": "3-((A))-42",
+   "SaleDate": 973641600000
+  },
+  {
+   "MDBOOK": 58,
+   "MDPAGE": 11,
+   "OBJECTID": 107,
+   "PIN": "3-((A))-47",
+   "SaleDate": 1688428800000
+  },
+  {
+   "MDBOOK": 4981,
+   "MDPAGE": 0,
+   "OBJECTID": 108,
+   "PIN": "3-((A))-49K",
+   "SaleDate": 1597622400000
+  },
+  {
+   "MDBOOK": 2332,
+   "MDPAGE": 0,
+   "OBJECTID": 109,
+   "PIN": "3-((A))-49N",
+   "SaleDate": 1616716800000
+  },
+  {
+   "MDBOOK": 0,
+   "MDPAGE": 0,
+   "OBJECTID": 110,
+   "PIN": "3-((A))-51",
+   "SaleDate": 1688428800000
+  },
+  {
+   "MDBOOK": 1657,
+   "MDPAGE": 812,
+   "OBJECTID": 111,
+   "PIN": "3-((A))-53",
+   "SaleDate": 1412553600000
+  },
+  {
+   "MDBOOK": 1274,
+   "MDPAGE": 790,
+   "OBJECTID": 112,
+   "PIN": "3-((A))-53A",
+   "SaleDate": 1141344000000
+  },
+  {
+   "MDBOOK": 2080,
+   "MDPAGE": 0,
+   "OBJECTID": 113,
+   "PIN": "3-((A))-58",
+   "SaleDate": 1555632000000
+  },
+  {
+   "MDBOOK": 1733,
+   "MDPAGE": 389,
+   "OBJECTID": 114,
+   "PIN": "3-((A))-59",
+   "SaleDate": 1477440000000
+  }
+ ],
+ "where": "(SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

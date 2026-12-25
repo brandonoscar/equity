@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "058-0014-00",
+   "OBJECTID1": 1,
+   "OwnerAddress": "",
+   "OwnerAddress2": "",
+   "OwnerCity": "",
+   "OwnerName": "TESTOWNER 7F03CE",
+   "OwnerState": "",
+   "OwnerZip": "00000",
+   "PropertyAddress": "5833 TEST ST"
+  },
+  {
+   "CamaFullNumber": "018-0024-00",
+   "OBJECTID1": 2,
+   "OwnerAddress": "3711 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER F355E8",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "519 TEST ST"
+  },
+  {
+   "CamaFullNumber": "019-0001-01",
+   "OBJECTID1": 3,
+   "OwnerAddress": "7469 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 8C9ABE",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "7226 TEST ST"
+  },
+  {
+   "CamaFullNumber": "054-0001-00",
+   "OBJECTID1": 4,
+   "OwnerAddress": "7115 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WARWICK",
+   "OwnerName": "TESTOWNER 38D98F",
+   "OwnerState": "RI",
+   "OwnerZip": "02886",
+   "PropertyAddress": "7527 TEST ST"
+  },
+  {
+   "CamaFullNumber": "030-0013-00",
+   "OBJECTID1": 5,
+   "OwnerAddress": "2659 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER FB0076",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "7474 TEST ST"
+  },
+  {
+   "CamaFullNumber": "030-0003-18",
+   "OBJECTID1": 6,
+   "OwnerAddress": "4895 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 3DEC7C",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "2499 TEST ST"
+  },
+  {
+   "CamaFullNumber": "018-0026-05",
+   "OBJECTID1": 7,
+   "OwnerAddress": "3251 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER E2E18D",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "4998 TEST ST"
+  },
+  {
+   "CamaFullNumber": "058-0001-25",
+   "OBJECTID1": 8,
+   "OwnerAddress": "4181 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 0A7E41",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "5478 TEST ST"
+  },
+  {
+   "CamaFullNumber": "001-0023-00",
+   "OBJECTID1": 9,
+   "OwnerAddress": "134 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 25AB27",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "2594 TEST ST"
+  },
+  {
+   "CamaFullNumber": "018-0026-06",
+   "OBJECTID1": 10,
+   "OwnerAddress": "8439 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 530505",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "7824 TEST ST"
+  },
+  {
+   "CamaFullNumber": "006-0096-00",
+   "OBJECTID1": 11,
+   "OwnerAddress": "3580 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER FE48C7",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "5279 TEST ST"
+  },
+  {
+   "CamaFullNumber": "058-0001-26",
+   "OBJECTID1": 12,
+   "OwnerAddress": "2282 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 7C62E2",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "6671 TEST ST"
+  },
+  {
+   "CamaFullNumber": "005-0077-00",
+   "OBJECTID1": 13,
+   "OwnerAddress": "988 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 1D9E7D",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "273 TEST ST"
+  },
+  {
+   "CamaFullNumber": "001-0010-03-105",
+   "OBJECTID1": 14,
+   "OwnerAddress": "5199 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 7A55CF",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "4496 TEST ST"
+  },
+  {
+   "CamaFullNumber": "031-0003-00",
+   "OBJECTID1": 15,
+   "OwnerAddress": "7954 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PLAN",
+   "OwnerName": "TESTOWNER 51ADB5",
+   "OwnerState": "TA",
+   "OwnerZip": "TIONS",
+   "PropertyAddress": "3825 TEST ST"
+  },
+  {
+   "CamaFullNumber": "025-0001-17",
+   "OBJECTID1": 16,
+   "OwnerAddress": "2324 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 42C664",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "634 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-0038-00",
+   "OBJECTID1": 17,
+   "OwnerAddress": "5626 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 81D01C",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "3472 TEST ST"
+  },
+  {
+   "CamaFullNumber": "025-0001-10",
+   "OBJECTID1": 18,
+   "OwnerAddress": "8969 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 42208F",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "1953 TEST ST"
+  },
+  {
+   "CamaFullNumber": "001-0024-00",
+   "OBJECTID1": 19,
+   "OwnerAddress": "4125 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 4E497A",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "3857 TEST ST"
+  },
+  {
+   "CamaFullNumber": "001-0010-03-104",
+   "OBJECTID1": 20,
+   "OwnerAddress": "7612 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 8B38B7",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "8410 TEST ST"
+  },
+  {
+   "CamaFullNumber": "042-0001-05",
+   "OBJECTID1": 21,
+   "OwnerAddress": "8898 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 987F54",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "2020 TEST ST"
+  },
+  {
+   "CamaFullNumber": "058-0001-27",
+   "OBJECTID1": 22,
+   "OwnerAddress": "5574 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 5CB374",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "8778 TEST ST"
+  },
+  {
+   "CamaFullNumber": "050-0005-00",
+   "OBJECTID1": 23,
+   "OwnerAddress": "3177 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER E690B0",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "3939 TEST ST"
+  },
+  {
+   "CamaFullNumber": "058-0001-03",
+   "OBJECTID1": 24,
+   "OwnerAddress": "589 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER F5765F",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "2176 TEST ST"
+  },
+  {
+   "CamaFullNumber": "014-0015-04",
+   "OBJECTID1": 25,
+   "OwnerAddress": "4598 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WEST GREENWICH",
+   "OwnerName": "TESTOWNER 2E3095",
+   "OwnerState": "RI",
+   "OwnerZip": "02817",
+   "PropertyAddress": "3611 TEST ST"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/nyuz69VCoGyxGrxR/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.5494752,
+    41.6165098
+   ]
+  },
+  {
+   "centroid": [
+    -71.6597326,
+    41.6540137
+   ]
+  },
+  {
+   "centroid": [
+    -71.6629906,
+    41.6566009
+   ]
+  },
+  {
+   "centroid": [
+    -71.5957391,
+    41.6121115
+   ]
+  },
+  {
+   "centroid": [
+    -71.7038153,
+    41.656582
+   ]
+  },
+  {
+   "centroid": [
+    -71.7066541,
+    41.6536854
+   ]
+  },
+  {
+   "centroid": [
+    -71.6584505,
+    41.6567693
+   ]
+  },
+  {
+   "centroid": [
+    -71.5601294,
+    41.6166682
+   ]
+  },
+  {
+   "centroid": [
+    -71.5495416,
+    41.6533885
+   ]
+  },
+  {
+   "centroid": [
+    -71.657714,
+    41.6562644
+   ]
+  },
+  {
+   "centroid": [
+    -71.5973298,
+    41.6541083
+   ]
+  },
+  {
+   "centroid": [
+    -71.5608484,
+    41.6167368
+   ]
+  },
+  {
+   "centroid": [
+    -71.5856491,
+    41.6541806
+   ]
+  },
+  {
+   "centroid": [
+    -71.5486581,
+    41.6571144
+   ]
+  },
+  {
+   "centroid": [
+    -71.7162807,
+    41.6523577
+   ]
+  },
+  {
+   "centroid": [
+    -71.6938087,
+    41.6167101
+   ]
+  },
+  {
+   "centroid": [
+    -71.5854225,
+    41.6569313
+   ]
+  },
+  {
+   "centroid": [
+    -71.6919197,
+    41.6164515
+   ]
+  },
+  {
+   "centroid": [
+    -71.5491671,
+    41.6534947
+   ]
+  },
+  {
+   "centroid": [
+    -71.5484449,
+    41.6571465
+   ]
+  },
+  {
+   "centroid": [
+    -71.780176,
+    41.6166158
+   ]
+  },
+  {
+   "centroid": [
+    -71.5615005,
+    41.6168075
+   ]
+  },
+  {
+   "centroid": [
+    -71.6333141,
+    41.6161564
+   ]
+  },
+  {
+   "centroid": [
+    -71.5632698,
+    41.6173106
+   ]
+  },
+  {
+   "centroid": [
+    -71.6697692,
+    41.61706
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

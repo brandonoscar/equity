@@ -1,0 +1,27 @@
+source_id: oh.meigs.parcels
+state: OH
+# Meigs County (OH) Map Office parcels: owners and the last transfer with its deed volume and
+# page (30,267 rows, 29,610 with a transfer date, edited 2026-12-14, on 2026-12-23). The layer
+# has no mailing address, property address or value.
+layer_url: https://services.arcgis.com/izF1Oz3upCFoiHfD/arcgis/rest/services/Parcel_Boundaries/FeatureServer/0
+filter: "ParcelID > ' ' AND OWNER_1 > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "105"}
+fields:
+  parcel_id: ParcelID      # '010080001'
+  owner1: OWNER_1
+  owner2: OWNER_2
+  deed_book: VolumeNo
+  deed_page: Page
+  deed_date: {date_of: TransferDa}
+deed_label: Meigs County OH Map Office last transfer
+value_basis: "No value fields on this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c2170a7283e84ff285d4f4708db5a4d5
+  summary: "Meigs County, OH Map Office ArcGIS Online account, item 'Parcel Boundaries', the parcel layer of the county's Interactive GIS Portal, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

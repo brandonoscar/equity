@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "Book": "6030",
+   "BuildingValue": 593600,
+   "GIS_ID": "001 002 1",
+   "LandValue": 225200,
+   "Location": "TESTOWNER B70949",
+   "MailingAddress": "5352 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 1,
+   "Owner": "TESTOWNER 457533",
+   "Page": "887",
+   "TotalValue": 820900,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6296",
+   "BuildingValue": 200800,
+   "GIS_ID": "001 002 2",
+   "LandValue": 225200,
+   "Location": "TESTOWNER 0BB354",
+   "MailingAddress": "492 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 2,
+   "Owner": "TESTOWNER CD8582",
+   "Page": "2064",
+   "TotalValue": 428600,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "4828",
+   "BuildingValue": 130700,
+   "GIS_ID": "001 002 0",
+   "LandValue": 225200,
+   "Location": "TESTOWNER 688180",
+   "MailingAddress": "3163 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 3,
+   "Owner": "TESTOWNER 511391",
+   "Page": "1456",
+   "TotalValue": 359800,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "4198",
+   "BuildingValue": 0,
+   "GIS_ID": "001 003 2",
+   "LandValue": 835,
+   "Location": "TESTOWNER 887860",
+   "MailingAddress": "3475 TEST ST",
+   "MailingCity": "CONCORD",
+   "MailingState": "NH",
+   "MailingZip": "03301",
+   "OID": 4,
+   "Owner": "TESTOWNER C95F5E",
+   "Page": "0419",
+   "TotalValue": 835,
+   "landuse1": "OPEN"
+  },
+  {
+   "Book": "5571",
+   "BuildingValue": 611000,
+   "GIS_ID": "001 003 0",
+   "LandValue": 247700,
+   "Location": "TESTOWNER 1E18E5",
+   "MailingAddress": "3360 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 5,
+   "Owner": "TESTOWNER 12E9E3",
+   "Page": "1932",
+   "TotalValue": 873286,
+   "landuse1": "OPEN"
+  },
+  {
+   "Book": "4330",
+   "BuildingValue": 392600,
+   "GIS_ID": "001 004 2",
+   "LandValue": 240300,
+   "Location": "TESTOWNER 4F415A",
+   "MailingAddress": "8204 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 6,
+   "Owner": "TESTOWNER 8D1D30",
+   "Page": "0107",
+   "TotalValue": 642100,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6534",
+   "BuildingValue": 361200,
+   "GIS_ID": "001 004 0",
+   "LandValue": 225200,
+   "Location": "TESTOWNER 93BAA7",
+   "MailingAddress": "187 TEST ST",
+   "MailingCity": "CHICAGO",
+   "MailingState": "IL",
+   "MailingZip": "60611",
+   "OID": 7,
+   "Owner": "TESTOWNER CD276A",
+   "Page": "2963",
+   "TotalValue": 586600,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6021",
+   "BuildingValue": 273200,
+   "GIS_ID": "001 003 1",
+   "LandValue": 225200,
+   "Location": "TESTOWNER 8E0D4F",
+   "MailingAddress": "1619 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 8,
+   "Owner": "TESTOWNER BE8E8F",
+   "Page": "2006",
+   "TotalValue": 509000,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6637",
+   "BuildingValue": 483200,
+   "GIS_ID": "001 004 3",
+   "LandValue": 247700,
+   "Location": "TESTOWNER 11D0B3",
+   "MailingAddress": "8977 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 9,
+   "Owner": "TESTOWNER 3BD4BD",
+   "Page": "1462",
+   "TotalValue": 734900,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6521",
+   "BuildingValue": 370700,
+   "GIS_ID": "001 005 7",
+   "LandValue": 225200,
+   "Location": "TESTOWNER 6E6CB9",
+   "MailingAddress": "7292 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 10,
+   "Owner": "TESTOWNER A4F7A8",
+   "Page": "2238",
+   "TotalValue": 611700,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "2961",
+   "BuildingValue": 404000,
+   "GIS_ID": "001 004 4",
+   "LandValue": 247700,
+   "Location": "TESTOWNER 05E59B",
+   "MailingAddress": "588 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 11,
+   "Owner": "TESTOWNER CA3FB1",
+   "Page": "2272",
+   "TotalValue": 654300,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6694",
+   "BuildingValue": 504000,
+   "GIS_ID": "001 004 11",
+   "LandValue": 247700,
+   "Location": "TESTOWNER D5A308",
+   "MailingAddress": "8346 TEST ST",
+   "MailingCity": "DERRY",
+   "MailingState": "NH",
+   "MailingZip": "03038",
+   "OID": 12,
+   "Owner": "TESTOWNER 036DBE LLC",
+   "Page": "1343",
+   "TotalValue": 762500,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6378",
+   "BuildingValue": 244400,
+   "GIS_ID": "001 005 6",
+   "LandValue": 225200,
+   "Location": "TESTOWNER 05449C",
+   "MailingAddress": "7718 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 13,
+   "Owner": "TESTOWNER 370FBE",
+   "Page": "561",
+   "TotalValue": 492400,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "4777",
+   "BuildingValue": 248200,
+   "GIS_ID": "001 004 1",
+   "LandValue": 225200,
+   "Location": "TESTOWNER AF7527",
+   "MailingAddress": "7267 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053-3928",
+   "OID": 14,
+   "Owner": "TESTOWNER FE1F71",
+   "Page": "2905",
+   "TotalValue": 489000,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6021",
+   "BuildingValue": 549900,
+   "GIS_ID": "001 005 5",
+   "LandValue": 225200,
+   "Location": "TESTOWNER EAA0A3",
+   "MailingAddress": "5419 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 15,
+   "Owner": "TESTOWNER 2BD779",
+   "Page": "1986",
+   "TotalValue": 811100,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "5787",
+   "BuildingValue": 447200,
+   "GIS_ID": "001 004 5",
+   "LandValue": 247700,
+   "Location": "TESTOWNER 8F27B3",
+   "MailingAddress": "422 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 16,
+   "Owner": "TESTOWNER FA3B53",
+   "Page": "2957",
+   "TotalValue": 698700,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "5882",
+   "BuildingValue": 711100,
+   "GIS_ID": "001 004 10",
+   "LandValue": 235300,
+   "Location": "TESTOWNER 972441",
+   "MailingAddress": "2567 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 17,
+   "Owner": "TESTOWNER F88812",
+   "Page": "0192",
+   "TotalValue": 958000,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6735",
+   "BuildingValue": 288100,
+   "GIS_ID": "001 005 4",
+   "LandValue": 225200,
+   "Location": "TESTOWNER C6D4BF",
+   "MailingAddress": "8289 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 18,
+   "Owner": "TESTOWNER 47D28D",
+   "Page": "232",
+   "TotalValue": 519200,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6742",
+   "BuildingValue": 420400,
+   "GIS_ID": "001 004 9",
+   "LandValue": 247700,
+   "Location": "TESTOWNER C3562D",
+   "MailingAddress": "4335 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 19,
+   "Owner": "TESTOWNER 2DDEEC",
+   "Page": "1809",
+   "TotalValue": 669300,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "4838",
+   "BuildingValue": 490100,
+   "GIS_ID": "001 004 6",
+   "LandValue": 247700,
+   "Location": "TESTOWNER 7E43FE",
+   "MailingAddress": "7522 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 20,
+   "Owner": "TESTOWNER 1882C8",
+   "Page": "0787",
+   "TotalValue": 747900,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "6642",
+   "BuildingValue": 306200,
+   "GIS_ID": "001 005 3",
+   "LandValue": 225200,
+   "Location": "TESTOWNER FA4F20",
+   "MailingAddress": "7959 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 21,
+   "Owner": "TESTOWNER 8B3413",
+   "Page": "615",
+   "TotalValue": 531800,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "4394",
+   "BuildingValue": 363700,
+   "GIS_ID": "001 004 8",
+   "LandValue": 247700,
+   "Location": "TESTOWNER 01CE85",
+   "MailingAddress": "8780 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 22,
+   "Owner": "TESTOWNER 63BDF6",
+   "Page": "0950",
+   "TotalValue": 613100,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "5150",
+   "BuildingValue": 265800,
+   "GIS_ID": "001 005 2",
+   "LandValue": 225200,
+   "Location": "TESTOWNER 6D12D3",
+   "MailingAddress": "2025 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 23,
+   "Owner": "TESTOWNER 4D5E16",
+   "Page": "0347",
+   "TotalValue": 491400,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "5798",
+   "BuildingValue": 552600,
+   "GIS_ID": "001 004 7",
+   "LandValue": 247700,
+   "Location": "TESTOWNER 00D645",
+   "MailingAddress": "7261 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053",
+   "OID": 24,
+   "Owner": "TESTOWNER E9E833",
+   "Page": "1703",
+   "TotalValue": 810900,
+   "landuse1": "SF RES"
+  },
+  {
+   "Book": "5931",
+   "BuildingValue": 289600,
+   "GIS_ID": "001 005 1",
+   "LandValue": 225200,
+   "Location": "TESTOWNER FA2FCF",
+   "MailingAddress": "4002 TEST ST",
+   "MailingCity": "LONDONDERRY",
+   "MailingState": "NH",
+   "MailingZip": "03053-3929",
+   "OID": 25,
+   "Owner": "TESTOWNER 6303CD",
+   "Page": "715",
+   "TotalValue": 515600,
+   "landuse1": "SF RES"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/r6DCOO5nDt5tIToY/arcgis/rest/services/OpenGov_MAT/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.3610396,
+    42.7994906
+   ]
+  },
+  {
+   "centroid": [
+    -71.3605122,
+    42.7998017
+   ]
+  },
+  {
+   "centroid": [
+    -71.3602284,
+    42.8000745
+   ]
+  },
+  {
+   "centroid": [
+    -71.3589919,
+    42.8000898
+   ]
+  },
+  {
+   "centroid": [
+    -71.3586185,
+    42.8011318
+   ]
+  },
+  {
+   "centroid": [
+    -71.3599875,
+    42.8019148
+   ]
+  },
+  {
+   "centroid": [
+    -71.3589317,
+    42.8022384
+   ]
+  },
+  {
+   "centroid": [
+    -71.3575314,
+    42.8022435
+   ]
+  },
+  {
+   "centroid": [
+    -71.3608666,
+    42.8023976
+   ]
+  },
+  {
+   "centroid": [
+    -71.3562238,
+    42.802406
+   ]
+  },
+  {
+   "centroid": [
+    -71.361797,
+    42.8028179
+   ]
+  },
+  {
+   "centroid": [
+    -71.3599135,
+    42.8028074
+   ]
+  },
+  {
+   "centroid": [
+    -71.355734,
+    42.8026174
+   ]
+  },
+  {
+   "centroid": [
+    -71.3589968,
+    42.8029458
+   ]
+  },
+  {
+   "centroid": [
+    -71.3553665,
+    42.8029113
+   ]
+  },
+  {
+   "centroid": [
+    -71.3628722,
+    42.8033775
+   ]
+  },
+  {
+   "centroid": [
+    -71.3611383,
+    42.8033707
+   ]
+  },
+  {
+   "centroid": [
+    -71.3554711,
+    42.8034678
+   ]
+  },
+  {
+   "centroid": [
+    -71.3619241,
+    42.8037799
+   ]
+  },
+  {
+   "centroid": [
+    -71.3638439,
+    42.8038318
+   ]
+  },
+  {
+   "centroid": [
+    -71.3554496,
+    42.8040133
+   ]
+  },
+  {
+   "centroid": [
+    -71.3624903,
+    42.8041559
+   ]
+  },
+  {
+   "centroid": [
+    -71.3552235,
+    42.804413
+   ]
+  },
+  {
+   "centroid": [
+    -71.3633689,
+    42.8046287
+   ]
+  },
+  {
+   "centroid": [
+    -71.3548889,
+    42.8049079
+   ]
+  }
+ ],
+ "where": "(GIS_ID IS NOT NULL AND Owner > ' ') AND (1=1)"
+}

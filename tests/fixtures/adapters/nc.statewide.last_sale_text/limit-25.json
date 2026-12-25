@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+ "rows": [
+  {
+   "objectid": 13233286,
+   "parno": "3788804284",
+   "saledatetx": "20221014",
+   "sourceref": "Deed Book/Page 0657/0200",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233287,
+   "parno": "3788807479",
+   "saledatetx": "20220725",
+   "sourceref": "Deed Book/Page 0654/2099",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233290,
+   "parno": "3797351143",
+   "saledatetx": "20211230",
+   "sourceref": "Deed Book/Page 0648/0147",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233291,
+   "parno": "3788805164",
+   "saledatetx": "20140122",
+   "sourceref": "Deed Book/Page 0571/2237",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233292,
+   "parno": "3797438898",
+   "saledatetx": "20231231",
+   "sourceref": "Deed Book/Page 0671/2221",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233293,
+   "parno": "3797342540",
+   "saledatetx": "20141205",
+   "sourceref": "Deed Book/Page 0578/1914",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233294,
+   "parno": "3797434504",
+   "saledatetx": "20180119",
+   "sourceref": "Deed Book/Page 0605/0647",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233295,
+   "parno": "3797362767",
+   "saledatetx": "20081002",
+   "sourceref": "Deed Book/Page 0524/2400",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233299,
+   "parno": "3797350308",
+   "saledatetx": "20230823",
+   "sourceref": "Deed Book/Page 0665/0588",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233300,
+   "parno": "3788711484",
+   "saledatetx": "20121230",
+   "sourceref": "Deed Book/Page 0467/0548",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233301,
+   "parno": "3797366723",
+   "saledatetx": "20210312",
+   "sourceref": "Deed Book/Page 0637/0082",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233302,
+   "parno": "3797277355",
+   "saledatetx": "20090715",
+   "sourceref": "Deed Book/Page 0533/0252",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233303,
+   "parno": "3797351400",
+   "saledatetx": "20171115",
+   "sourceref": "Deed Book/Page 0603/2471",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233304,
+   "parno": "3797345548",
+   "saledatetx": "20160913",
+   "sourceref": "Deed Book/Page 0593/1088",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233306,
+   "parno": "3797476675",
+   "saledatetx": "20210914",
+   "sourceref": "Deed Book/Page 0644/0899",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233307,
+   "parno": "3797194392",
+   "saledatetx": "20200611",
+   "sourceref": "Deed Book/Page 0627/1300",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233308,
+   "parno": "3797258387",
+   "saledatetx": "19890501",
+   "sourceref": "Deed Book/Page 0299/0174",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233309,
+   "parno": "3797259069",
+   "saledatetx": "20240110",
+   "sourceref": "Deed Book/Page 0668/0831",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233310,
+   "parno": "3797350141",
+   "saledatetx": "20141231",
+   "sourceref": "Deed Book/Page 0580/1571",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233311,
+   "parno": "3797267107",
+   "saledatetx": "20181024",
+   "sourceref": "Deed Book/Page 0612/0256",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233312,
+   "parno": "3798155028",
+   "saledatetx": "20110104",
+   "sourceref": "Deed Book/Page 0545/1465",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233313,
+   "parno": "3797351470",
+   "saledatetx": "20220429",
+   "sourceref": "Deed Book/Page 0652/0731",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233314,
+   "parno": "3788917188",
+   "saledatetx": "20130402",
+   "sourceref": "Deed Book/Page 0564/0646",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233315,
+   "parno": "3797259591",
+   "saledatetx": "20090508",
+   "sourceref": "Deed Book/Page 0530/2436",
+   "stcntyfips": "37003"
+  },
+  {
+   "objectid": 13233316,
+   "parno": "3797151295",
+   "saledatetx": "20041231",
+   "sourceref": "Deed Book/Page /",
+   "stcntyfips": "37003"
+  }
+ ],
+ "where": "(saledate IS NULL AND cntyname IN ('Alexander', 'Alleghany', 'Beaufort', 'Durham', 'Franklin', 'Hertford', 'Lenoir', 'Lincoln', 'Martin', 'McDowell', 'Montgomery', 'Onslow', 'Person', 'Richmond', 'Robeson', 'Rowan', 'Rutherford', 'Union', 'Washington', 'Wilson', 'Yadkin') AND saledatetx NOT IN ('', '0', '18991230') AND saledatetx NOT LIKE '%0101' AND saledatetx NOT LIKE '1/1/%' AND saledatetx NOT LIKE '01/01/%' AND saledatetx NOT LIKE '%-01-01%' AND saledatetx NOT LIKE '%-1-1' AND saledatetx NOT LIKE '01-01-%' AND saledatetx NOT LIKE '01-JAN-%')"
+}

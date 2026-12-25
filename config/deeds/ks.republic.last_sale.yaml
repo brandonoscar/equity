@@ -1,0 +1,29 @@
+source_id: ks.republic.last_sale
+state: KS
+county_fips: "20157"
+# Republic County KS parcel layer (the layer ks.republic.parcels reads; 7,279 rows, 6,277 with
+# SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Book / Page are the
+# deed reference; TransferValidityDesc (the appraiser's sale test) is kept as doc_type_raw. No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 20157-<CAMANUM>: the ks.republic.parcels
+# key. Read whole in one pass.
+api: arcgis
+layer_url: https://sites7.integritygis.com/Geocortex/Essentials/REST/sites/Republic_County_KS/map/mapservices/14/rest/services/x/MapServer/7
+where: "SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, CAMANUM, SaleDate, Price, Book, Page, TransferValidityDesc]
+date_field: SaleDate
+single_partition: true
+uid: [CAMANUM, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: TransferValidityDesc}
+consideration: Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CAMANUM, county_fips: "20157"}   # = ks.republic.parcels parcel_id
+terms:
+  url: https://sites7.integritygis.com/Geocortex/Essentials/REST/sites/Republic_County_KS
+  summary: "Republic County (KS) public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Republic_County_KS (viewer Republic_H5); public, no login, token or fee. Map service copyrightText, description and document info empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, disclaimer, redistribution or commercial-use text. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. sites7.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+use_restrictions: [no_mailing_list, no_resale]

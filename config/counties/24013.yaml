@@ -1,0 +1,39 @@
+source_id: md.carroll.parcels
+state: MD
+# Carroll County (MD) parcel layer behind the county's permit system, with the SDAT account
+# fields (69,279 rows with an account and an owner on 2026-12-23, edited 2026-12-21): owners,
+# owner mailing address, premises address, deed book and page. md.statewide.parcels has no owner
+# names. An account with several polygons keeps the lowest OBJECTID.
+layer_url: https://services.arcgis.com/Uf0DiYpD9NOFO5YH/arcgis/rest/services/PermitsProAccela/FeatureServer/2
+filter: "ACCTID > '0' AND OWNNAME1 > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "013"}
+fields:
+  parcel_id: ACCTID      # '0708008051': SDAT county 07 + district 08 + account
+  owner1: OWNNAME1
+  owner2: OWNNAME2
+  mail_line1: OWNADD1
+  mail_line2: OWNADD2
+  mail_city: OWNCITY
+  mail_state: OWNSTATE
+  mail_zip: OWNNERZIP
+  situs_line1: [PREMSNUM, PREMSDIR, PREMNAM, PREMSTYPE]
+  situs_city: PREMCITY
+  situs_state: {const: MD}
+  situs_zip: PREMZIP
+  deed_book: LIBERD2
+  deed_page: FOLIOD1
+  land_use_code: LU
+  homestead:   # SDAT principal-residence code: see config/states/md.yaml
+    lookup: [OOI]
+    codes: {H: "Y", D: "Y", N: "N"}
+value_basis: "NFMLNDVL / NFMTTLVL (SDAT values, as text) are not mapped: the layer has no tax-year field, and md.statewide.parcels carries SDAT's current values for the same account."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=da04db22291d4a4ba01023fdca055637
+  summary: "Carroll County, Maryland ArcGIS Online organization (user CarrollCo_MD), item 'PermitsProAccela' ('AccelaGIS Carroll County, Maryland'), public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

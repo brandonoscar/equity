@@ -1,0 +1,29 @@
+source_id: wa.pend_oreille.last_sale
+state: WA
+county_fips: "53051"
+# Pend Oreille County WA parcel layer (the layer wa.pend_oreille.parcels reads; 16,840 rows on
+# 2026-12-23): each parcel's latest sale as the assessor carries it, with its price (0 = none)
+# and deed_number, which is the Auditor File Number wa.pend_oreille.recorder_index prints. No
+# seller or buyer is published. One DEED instrument per parcel and date.
+api: arcgis
+layer_url: https://services1.arcgis.com/o3wuEYcU5N00WpI1/arcgis/rest/services/PendOreilleCountyParcels/FeatureServer/0
+where: "geo_id > 0 AND sl_dt IS NOT NULL"
+order_by: [objectid]
+select: [objectid, geo_id, sl_dt, sl_price, deed_number]
+date_field: sl_dt
+date_format: {sl_dt: mdy}
+partition: year
+first_year: 1901
+uid: [geo_id, sl_dt]
+doc_type: DEED
+doc_type_raw: Pend Oreille County WA assessor last sale
+consideration: sl_price
+use_restrictions: [no_commercial_name_address_lists]
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: geo_id, county_fips: "53051"}   # = wa.pend_oreille.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=52eb893c82c849e1bad26d36f8a87220
+  summary: "Pend Oreille County, Washington ArcGIS Online account, item 'PendOreilleCountyParcels' (credit 'Pend Oreille County GIS, Pend Oreille County Assessor'), public hosted feature service, no login, token or fee. No licence text; the description says the data is for informational, general reference purposes and disclaims accuracy and liability (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties). No names are read here."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

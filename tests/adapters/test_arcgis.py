@@ -143,3 +143,17 @@ def test_get_json_retries_busy_answers() -> None:
     assert get_json(Seq([busy, b"", b'{"count": 3}']), "u", {}) == {"count": 3}  # type: ignore[arg-type]
     assert "error" in get_json(Seq([real]), "u", {})  # type: ignore[arg-type]
     assert "error" in get_json(Seq([busy, busy, busy]), "u", {})  # type: ignore[arg-type]
+
+
+def test_over_the_minute_quota_waits_out_the_minute() -> None:
+    over = (
+        b'{"error": {"code": 429, "message": "Unable to perform query. Too many requests.",'
+        b' "details": ["API calls quota exceeded! Retry after 60 sec."]}}'
+    )
+    c = RawClient([over, over, json.dumps(_page([5], False)).encode()])
+    feats, _ = fetch_all(c, Q)  # type: ignore[arg-type]
+    assert [f["attributes"]["ID"] for f in feats] == [5] and c.slept == [65.0, 65.0]
+    stuck = RawClient([over])
+    with pytest.raises(ArcGISError, match="Too many requests"):
+        fetch_all(stuck, Q)  # type: ignore[arg-type]
+    assert stuck.calls == 4

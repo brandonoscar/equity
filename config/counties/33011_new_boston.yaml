@@ -1,0 +1,32 @@
+source_id: nh.new_boston.parcels
+state: NH
+# Town of New Boston (NH, Hillsborough County) parcels with the assessor's records (2,899 rows
+# with an owner on 2026-12-23, edited 2026-12-20): owner, co-owner, mailing address, property
+# address. nh.statewide.parcels has no owner names.
+layer_url: https://services7.arcgis.com/b7rv76T70sQ4OL8F/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+filter: "CamaFullNumber IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "011"}
+# CamaFullNumber is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "NEW BOSTON "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName
+  owner2: CoOwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_state: {const: NH}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=34bf4a732d6742518f78270fb4f0231f
+  summary: "Town of New Boston, NH ArcGIS Online account, item 'AxisGISDataSync', credit 'CAI Technologies', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
