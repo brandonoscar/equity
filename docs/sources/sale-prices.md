@@ -67,8 +67,8 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | PR | `pr.bayamon.property_sales` | Bayamon, Puerto Rico | latest sale | 1928 on | 52,635 (37,703 above $1) | seller, buyer | `PR` |
 | NC | `nc.haywood.property_sales` | Haywood County | qualified sales | 2018 to 2020 | 4,839 (4,828 priced) | none | `NC` |
 | SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
+| TN | `tn.rutherford.cama_last_sale` | Rutherford County | latest sale | as the roll | 137,287 | seller, buyer | `TN` (in place of `tn.rutherford.last_sale`, the city copy) |
 | SD | `sd.lincoln.property_sales` | Lincoln County | every sale | most from 1995 on | 100,659 (83,797 sales, one row per parcel) | seller, buyer | `SD` |
-| TN | `tn.rutherford.last_sale` | Rutherford County | latest sale | as the roll | 123,418 | seller, buyer | `TN` |
 | NY | `ny.sullivan.conveyances` | Sullivan County | deeds as the tax map office logs them | most from 2006 on | 70,157 (no prices) | buyer | `NY` |
 | OH | `oh.union.sales` | Union County | every sale | 1970 on | 68,544 rows, all priced | buyer | `OH-COUNTIES` |
 | VA | `va.fairfax.real_estate_sales` | Fairfax County | every sale | 1867 on | 1,448,305 | none | not read (no run has a Fairfax owner layer) |
@@ -79,6 +79,12 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | VA | `va.bedford.transfers_1`, `_2`, `_3` | Bedford County | latest three sales, one source each | most from 1991 on | 43,484; 34,251; 24,719 (26,502; 19,392; 13,260 priced) | seller | not read yet (its owner layer is on another branch) |
 | VA | `va.roanoke_city.property_transfers` | Roanoke City | every transfer | 1901 on | 214,866 (129,667 priced) | seller, buyer | not read yet (its owner layer is on another branch) |
 | VA | `va.lynchburg.last_sale` | Lynchburg | latest sale | as the roll | 32,620 | seller, owner | `VA-COUNTIES` |
+| VA | `va.halifax.sales_history` | Halifax County | up to six sales per parcel | as the roll | 73,901 | buyer | `VA-COUNTIES` (joins once `va.halifax.parcels` is on main) |
+| VA | `va.roanoke_county.sales_history` | Roanoke County | last six sales per parcel | 1901 on | 164,019 | none | `VA-COUNTIES` (in place of `va.roanoke_county.last_sale`) |
+| TN | `tn.hamilton.sales_history` | Hamilton County | last four sales per parcel | 1901 on | 568,983 | none | `TN` (in place of `tn.hamilton.last_sale`) |
+| KY | `ky.boone.sales_history` | Boone County | last three sales per parcel | 1901 on | 112,325 | none | `KY` (in place of `ky.boone.last_sale`) |
+| ID | `id.valley.sales_history` | Valley County | last three transfers per parcel, no price | 1962 on | 44,288 | seller | `ID` |
+| CO | `co.riogrande.last_sale` | Rio Grande County | latest sale, where the seller is named | 2006 to March 2025 | 3,769 | seller, buyer | `CO` |
 | VT | `vt.tax.property_transfers`, `vt.tax.property_transfers_archive` | statewide | every transfer-tax return | 2019 on (+ archive) | 238,242 | seller, buyer | `VT` |
 | WI | `wi.racine.sales_history` | Racine County | every priced sale | Dec 2024 on (about two years) | 8,679 | seller, buyer | not read yet (no Racine owner layer) |
 | WI | `wi.revenue.retr` | statewide (72 counties) | every transfer return | 2021 on (the tool keeps five to six years) | about 15,000 a month | seller, buyer | not read yet |
