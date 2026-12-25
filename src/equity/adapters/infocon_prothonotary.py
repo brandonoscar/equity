@@ -72,7 +72,7 @@ from equity.matching.orgs import clean
 
 PLATFORM = "infocon_prothonotary"
 START = "LPAXX01D.aspx"
-MAX_PAGES = 400  # of one day's index
+MAX_PAGES = 1200  # of one day's index (a bulk filing of 3,600 municipal liens took 401)
 
 _FORM = re.compile(r'(?s)<form[^>]*action="([^"]+)"')
 _INPUT = re.compile(r"(?s)<input\b.*?>")
