@@ -189,6 +189,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import time
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -229,6 +230,16 @@ def temp_limit() -> str:
         return limit
     free = shutil.disk_usage(".").free // 10**9
     return f"{max(free - DISK_RESERVE_GB, 1)}GB"
+
+
+def spool(con: duckdb.DuckDBPyConnection, folder: Path, *tables: str) -> None:
+    """Move finished tables to Parquet in folder, each read from there on through a view of the
+    same name: compressed it takes a fraction of the temp space (Florida: 9 GB of tables)."""
+    for table in tables:
+        path = (folder / f"{table}.parquet").as_posix()
+        con.execute(f"COPY {table} TO '{path}' (FORMAT PARQUET, COMPRESSION ZSTD)")
+        con.execute(f"DROP TABLE {table}")
+        con.execute(f"CREATE TEMP VIEW {table} AS SELECT * FROM read_parquet('{path}')")  # noqa: S608
 
 
 def drop_tables(con: duckdb.DuckDBPyConnection, *tables: str) -> None:
@@ -704,7 +715,6 @@ def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: st
     temporary CSV. A business alias keeps its org name (orgs.classify); other names are
     people. Used for owners, debtors, bankruptcy filers, deed parties and company officers."""
     import csv
-    import tempfile
 
     from equity.matching.names import debtor_name_variants
     from equity.matching.orgs import classify
@@ -1986,6 +1996,8 @@ def run(
                   writ_sources, debtor_doc_types, record_owner_sources,
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
+    out.mkdir(parents=True, exist_ok=True)
+    spooled = tempfile.TemporaryDirectory(dir=out, prefix=".spool-")
     with step(con, "review"):
         review.build(con)
     with step(con, "decisions"):
@@ -2003,6 +2015,7 @@ def run(
     if registry_sources:
         with step(con, "companies"):
             entities.compute(con, lake, registry_sources, state_fips)
+            spool(con, Path(spooled.name), "owner_companies")
         tables.extend(entities.TABLES)
     if bankruptcy_sources:
         with step(con, "bankruptcy"):
@@ -2030,6 +2043,7 @@ def run(
     with step(con, "derived facts"):
         derived_facts.compute(con, lake, run_sources, owner_sources, deed_sources, court_sources,
                               registry_sources, mortgage_sources)  # fmt: skip
+        spool(con, Path(spooled.name), "derived_fact")
     tables.extend(derived_facts.TABLES)
     ucc_filings(con, lake, debtor_sources)
     tables.append("ucc_filings")
@@ -2039,11 +2053,11 @@ def run(
         holders.compute(con, lake, run_sources)  # reads claims
     tables.extend(holders.TABLES)
     # last: it reads every step's links (and identifiers from every source the run reads)
-    drop_tables(con, "addr")  # 3 GB in a big state, and nothing below reads it
+    # Gigabytes in a big state, and nothing below reads them.
+    drop_tables(con, "addr", "roll_lot", "owner_name_variant", "debtor_name_variant")
     with step(con, "graph"):
         graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
-    out.mkdir(parents=True, exist_ok=True)
     with step(con, "write"):
         for table in tables:
             con.execute(f"COPY {table} TO '{(out / (table + '.parquet')).as_posix()}' "
@@ -2063,6 +2077,8 @@ def run(
     result["derived_facts"] = derived_facts.summary(con)
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
+    con.close()
+    spooled.cleanup()
     return result
 
 
