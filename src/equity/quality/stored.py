@@ -16,7 +16,8 @@ was; `report` ranks them. What is compared, per source:
   not Parquet      the file is there but is cut short or is something else
   extra rows       a finished source's files whose part has no marker: left by an older, larger
                    build, or the markers are of another build. The weekly match reads them
-  hidden rows      files with rows whose marker counts none in that table: the match skips them
+  hidden rows      files with rows whose marker counts none in that table: readers that go by
+                   the marker skip them
   missing columns  columns of today's schema that a stored file lacks (built before they existed)
   wrong dates      parts planned for a day (or month, or date range) whose documents or
                    judgments carry another date
@@ -188,7 +189,7 @@ def scan_source(
             t["missing_rows"] = sum(rows[p] for p in gone)
             t["missing_examples"] = gone[:5]
     # Files beside the marked ones. No marker in a finished source: another build's, and
-    # lake_sync.pull_parts reads them. A marker of no rows: pull_parts skips the file. (No marker
+    # lake_sync.pull_parts reads them. A marker of no rows: the search index skips it. (No marker
     # in an unfinished source is a load in progress, or days the next run loads again.)
     beside: dict[str, dict[str, list[str]]] = {
         "extra": defaultdict(list),
@@ -399,10 +400,10 @@ PROBLEMS: dict[str, tuple[str, str, str]] = {
     "wrong_dates": ("Rows stored under a day they do not belong to", "rows",
                     "The part was loaded for one day (or month) and holds another's records."),
     "unbuilt": ("Marked finished with planned parts not built", "parts", "Never loaded."),
-    "hidden_rows": ("Rows the weekly match skips", "rows",
-                    "Their marker counts no rows in the table: the file is an old one, left when "
-                    "its part was loaded again, or the marker is the old one. (A source built "
-                    "whole is skipped by the search index only.)"),
+    "hidden_rows": ("Rows whose marker counts none in the table", "rows",
+                    "The file is an old one, left when its part was loaded again, or the marker "
+                    "is the old one. The search index goes by the marker; so did the weekly "
+                    "match from #303 until #319."),
     "extra_rows": ("Rows in parts the build record does not list", "rows",
                    "The weekly match reads them; counts and later loads do not know them. They "
                    "repeat current rows, or are found nowhere else because the record is of "
@@ -432,7 +433,7 @@ OTHER_DATE = {
     "carries its own day",
     "tx.potter.recorder_index": "posted sale notices only, dated before the day they are listed",
     "va.virginia_beach.building_permit_applications": "each year's window holds the next year, "
-    "whole (see its config)",
+    "complete from 2023",
 }  # fmt: skip
 
 
