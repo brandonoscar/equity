@@ -90,18 +90,10 @@ CREATE OR REPLACE TEMP TABLE ls_release AS
 SELECT mortgage_uid, release_uid, problem FROM (
     SELECT m.instrument_uid AS mortgage_uid, x.release_uid, r.recorded_on AS release_on,
         (CASE WHEN x.status = 'released_ref' THEN coalesce(r.recorded_on < m.recorded_on, false)
-             ELSE NOT EXISTS (
-                SELECT 1 FROM m_names sn
-                JOIN m_names mn ON mn.instrument_uid = m.instrument_uid
-                               AND mn.role = 'borrower' AND mn.k = sn.k
-                WHERE sn.instrument_uid = x.release_uid AND sn.role = 'borrower')
+             ELSE NOT coalesce(list_has_any(mb.ks, sb.ks), false)
         END)
         -- The release's releasing (lender) party is one of the mortgage's own borrowers.
-        OR EXISTS (
-            SELECT 1 FROM m_names sl
-            JOIN m_names mb ON mb.instrument_uid = m.instrument_uid
-                           AND mb.role = 'borrower' AND mb.k = sl.k
-            WHERE sl.instrument_uid = x.release_uid AND sl.role = 'lender') AS problem
+        OR coalesce(list_has_any(mb.ks, sl.ks), false) AS problem
     FROM (SELECT DISTINCT instrument_uid, recorded_on, status FROM ls_mortgage
           WHERE status <> 'open') m
     JOIN (SELECT mortgage_uid, release_uid, 'released_ref' AS status FROM cited
@@ -109,7 +101,10 @@ SELECT mortgage_uid, release_uid, problem FROM (
           SELECT mortgage_uid, release_uid, 'released_parties' FROM party_release) x
       ON x.mortgage_uid = m.instrument_uid AND x.status = m.status
     LEFT JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM m_inst
-               GROUP BY 1) r ON r.instrument_uid = x.release_uid)
+               GROUP BY 1) r ON r.instrument_uid = x.release_uid
+    LEFT JOIN m_ks mb ON mb.instrument_uid = m.instrument_uid AND mb.role = 'borrower'
+    LEFT JOIN m_ks sb ON sb.instrument_uid = x.release_uid AND sb.role = 'borrower'
+    LEFT JOIN m_ks sl ON sl.instrument_uid = x.release_uid AND sl.role = 'lender')
 QUALIFY row_number() OVER (PARTITION BY mortgage_uid
                            ORDER BY problem, release_on NULLS LAST, release_uid) = 1;
 """

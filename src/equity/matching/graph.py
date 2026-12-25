@@ -196,10 +196,11 @@ JOIN biz b ON b.sos_id = i.sos_id
 WHERE (c.party_kind = 'org' OR org_key(c.name) <> upper(trim(c.name)))
   AND org_key(c.name) <> '' AND b.sos_id <> c.sos_id;
 INSERT INTO graph_edges
-SELECT DISTINCT 'company:' || x.id, 'company:' || k.ids[1], 'same_company_name',
+SELECT DISTINCT 'company:' || k.sos_id, 'company:' || f.sos_id, 'same_company_name',
        'org_name_registry', 'review'
-FROM biz_by_key k, unnest(k.ids) AS x(id)
-WHERE len(k.ids) > 1 AND x.id <> k.ids[1];
+FROM biz_key_id k JOIN (SELECT org_key, min(sos_id) AS sos_id FROM biz_key_id
+                        WHERE ambiguous GROUP BY org_key) f ON f.org_key = k.org_key
+WHERE k.sos_id <> f.sos_id;
 """
 
 # Households: a debtor and an owner record at one address (or its building) whose names share
@@ -383,7 +384,7 @@ def compute(
         con.execute(CLUSTER_SQL)
     if _has(con, "company_people") and _has(con, "addr_alias"):
         con.execute(OFFICER_SQL)
-    if _has(con, "company_people") and _has(con, "biz_by_key"):
+    if _has(con, "company_people") and _has(con, "biz_key_id"):
         con.execute(COMPANY_SQL)
     if _has(con, "addr_names") and _has(con, "first_names"):
         con.execute(HOUSEHOLD_SQL)

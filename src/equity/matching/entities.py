@@ -104,25 +104,26 @@ SELECT sos_id,
 FROM r_business WHERE sos_id IS NOT NULL AND name IS NOT NULL GROUP BY sos_id;
 -- Every name an entity has carried (current, former, assumed) keys it, so a deed or a debt in
 -- an old name reaches the entity under its new one.
-CREATE TEMP TABLE biz_by_key AS
-SELECT org_key, list(DISTINCT sos_id ORDER BY sos_id) AS ids FROM (
-    SELECT sos_id, org_key(name) AS org_key FROM r_business
-    WHERE sos_id IS NOT NULL AND name IS NOT NULL)
-WHERE org_key <> '' GROUP BY org_key;
--- The same, one row per id, to join on: list_contains(ids, sos_id) in a join compares every
--- name with every entity. ambiguous: the name has other entities too (kept instead of the list:
--- a chain with 1,000 entities would carry 1,000 ids on each of its 1,000 rows).
+-- One row per name and id, to join on. ambiguous: the name has other entities too (kept instead
+-- of the list of them: a chain with 1,000 entities would carry 1,000 ids on each of its 1,000
+-- rows, and building a list for each of New York's names takes gigabytes).
 CREATE TEMP TABLE biz_key_id AS
-SELECT org_key, unnest(ids) AS sos_id, len(ids) > 1 AS ambiguous FROM biz_by_key;
+WITH k AS MATERIALIZED (
+    SELECT DISTINCT org_key(name) AS org_key, sos_id FROM r_business
+    WHERE sos_id IS NOT NULL AND name IS NOT NULL
+)
+SELECT org_key, k.sos_id, m.org_key IS NOT NULL AS ambiguous
+FROM k LEFT JOIN (SELECT org_key FROM k GROUP BY org_key HAVING count(*) > 1) m USING (org_key)
+WHERE org_key <> '';
 -- The same with AND / & / THE, spaces and punctuation dropped (resolve.org_loose): "SMITH AND
 -- SONS LLC" on the roll reaches the registry's "SMITH & SONS, LLC".
-CREATE TEMP TABLE biz_by_loose AS
-SELECT org_loose(org_key) AS loose, list(DISTINCT sos_id ORDER BY sos_id) AS ids FROM (
-    SELECT sos_id, org_key(name) AS org_key FROM r_business
-    WHERE sos_id IS NOT NULL AND name IS NOT NULL)
-WHERE org_loose(org_key) <> '' GROUP BY 1;
 CREATE TEMP TABLE biz_loose_id AS
-SELECT loose, unnest(ids) AS sos_id, len(ids) > 1 AS ambiguous FROM biz_by_loose;
+WITH k AS MATERIALIZED (
+    SELECT DISTINCT org_loose(org_key) AS loose, sos_id FROM biz_key_id
+)
+SELECT loose, k.sos_id, m.loose IS NOT NULL AS ambiguous
+FROM k LEFT JOIN (SELECT loose FROM k GROUP BY loose HAVING count(*) > 1) m USING (loose)
+WHERE loose <> '';
 CREATE TEMP TABLE company_people AS
 SELECT DISTINCT r.sos_id, b.business_name, r.role, r.title, p.party_id, p.raw_name AS name,
        p.party_kind, name_key(p.raw_name) AS name_key, suffix_key(p.raw_name) AS suffix_key,
@@ -176,7 +177,7 @@ SELECT DISTINCT d.party_id, d.raw_name, b.sos_id, b.business_name, 'org_name_reg
 FROM debtors d JOIN biz_loose_id i ON i.loose = org_loose(d.org_name_norm)
 JOIN biz b ON b.sos_id = i.sos_id
 WHERE d.party_kind = 'org' AND coalesce(d.org_name_norm, '') <> ''
-  AND d.org_name_norm NOT IN (SELECT org_key FROM biz_by_key)
+  AND d.org_name_norm NOT IN (SELECT org_key FROM biz_key_id)
 UNION
 SELECT DISTINCT party_id, raw_name, sos_id, business_name,
        CASE WHEN same_place THEN 'person_officer_address' ELSE 'person_officer_zip' END,
@@ -256,7 +257,7 @@ WHERE v.party_kind <> 'org' AND v.kind NOT IN ('trust', 'estate')
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], state_fips: str | None = None
 ) -> None:
-    from equity.matching.resolve import name_variant_table
+    from equity.matching.resolve import drop_tables, name_variant_table
 
     org_key_macro(con)
     attach(con, lake, sources, state_fips)
@@ -265,6 +266,7 @@ def compute(
     name_variant_table(con, "officer_name_variant", "SELECT name FROM company_people")
     con.execute(OFFICER_VARIANT_SQL)
     con.execute("CREATE TEMP TABLE owner_companies AS" + rest)
+    drop_tables(con, "biz_loose_id", "officer_name_variant")
 
 
 TABLES = ("owner_companies", "company_people", "debtor_companies", "debtor_company_parcels")

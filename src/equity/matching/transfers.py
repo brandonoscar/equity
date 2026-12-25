@@ -2,7 +2,7 @@
 and the company that received it when the debtor runs it (a nominee LLC).
 
 Runs after equity.matching.resolve has built `debtors` and `matches` (and, when the run has
-registries, after equity.matching.entities has built `company_people` and `biz_by_key`).
+registries, after equity.matching.entities has built `company_people` and `biz_key_id`).
 Deed sources are the state's recorder or sales files with DEED instruments and their
 grantor/grantee parties (ACRIS, Philadelphia RTT, Florida official records, Illinois PTAX-203,
 the Cook Assessor sales, Maryland SDAT transfers).
@@ -205,7 +205,7 @@ def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> N
     name_variant_table(con, "deed_name_variant", "SELECT raw_name FROM deed_party")
     con.execute(DEED_VARIANT_SQL)
     con.execute("CREATE TEMP TABLE deed_lot" + rest)
-    if _has(con, "company_people") and _has(con, "biz_by_key"):
+    if _has(con, "company_people") and _has(con, "biz_key_id"):
         con.execute(NOMINEE_SQL)
     if _has(con, "bankruptcy_flags"):
         lookback = petition_lookback_days()
