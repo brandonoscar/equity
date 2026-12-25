@@ -12,7 +12,7 @@ again. The rest got one plain HTTP check each, robots.txt first, and nothing pas
 |---|---|
 | Built here (2) | Marlboro SC deeds and mortgages (not loaded); Augusta-Richmond GA civil judgments (loads with the hosted loader after merge) |
 | Page label is stale (25 counties) | MD (all 23), Philadelphia PA, Fremont WY: a source is already in the repo |
-| Owner's decision (4) | Palm Beach FL, Leon FL, Pasco FL, Broward FL daily file |
+| Owner's decision (3) | Leon FL, Pasco FL, Broward FL daily file |
 | Did not answer: recheck | Darlington SC; Lake, St. Johns (courts) and Taylor FL; Berks, Clearfield, Elk and Westmoreland PA |
 | No usable search found | Pueblo CO, Monroe WV, Yolo CA deeds |
 | Out | Everything else, with the reason below |
@@ -44,7 +44,6 @@ priced judgments.
 
 | Site | Question |
 |---|---|
-| Palm Beach FL Official Records (`erec.mypalmbeachclerk.com`, LandmarkWeb, a platform already built) | Opens freely: robots.txt 404, the disclaimer bans nothing, and the page's reCAPTCHA is switched off (empty site key). But the disclaimer links the clerk's "Privacy Policy & Terms of Use", which answers us 403, so nobody has read whether it bans automation. The owner can read it in a browser: `www.mypalmbeachclerk.com/about-us/privacy-policy-terms-of-use`. |
 | Pasco FL Official Records (`app.pascoclerk.com`) | Opens freely, but the terms bar reproducing the data and a search needs a name. |
 | Leon FL Official Records (`lforms.leonclerk.com/official_records/`) | Opens freely, robots.txt 404, searches by type and date. The page carries switched-off CAPTCHA code: does that count as a bar? |
 | Broward FL daily index (SFTP) | The county publishes the user name and password. Published credentials have counted as a login so far. |
@@ -86,6 +85,7 @@ priced judgments.
 | Deeds: Alachua, Charlotte, Clay, Collier, Escambia, Levy, Monroe, St. Lucie, Union | robots.txt: disallows the search or names Claude crawlers. |
 | Deeds: Flagler, Manatee, Pinellas; Broward's index page | Cloudflare challenge. |
 | Deeds: Bay, St. Johns, Marion, Polk, Sarasota, Orange | reCAPTCHA. Orange's disclaimer also bans automated access. |
+| Deeds: Palm Beach | reCAPTCHA. Rechecked 2026-12-25: each of the 13 search forms, record date included, carries a real reCAPTCHA v2 site key, as St. Johns' do. (An earlier version of this page called it switched off; only the v3 key is empty.) |
 | Deeds: Miami-Dade, Seminole | Turnstile. |
 | Deeds: Lee; Leon's second search host | 403. |
 | Deeds: Lake, Taylor | robots.txt answers 500 and 502, read as disallow. Recheck. |
