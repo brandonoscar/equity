@@ -22,6 +22,7 @@ import sys
 import time
 from collections.abc import Callable
 from datetime import date
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -127,7 +128,7 @@ def _spread(times: list[float]) -> dict[str, float]:
 
 def run(db: Path, queries: dict[str, list[Any]], kinds: tuple[str, ...] = KINDS,
         drop: Callable[[], bool] = drop_file_cache,
-        log: Any = lambda _m: None) -> dict[str, Any]:  # fmt: skip
+        log: Any = lambda _m: None, save: Any = lambda _o: None) -> dict[str, Any]:  # fmt: skip
     out: dict[str, Any] = {"queries": queries, "cold_cache": True, "kinds": {}, "answers": {}}
     for kind in (k for k in kinds if queries.get(k)):
         cold, warm, prints = [], [], []
@@ -147,6 +148,7 @@ def run(db: Path, queries: dict[str, list[Any]], kinds: tuple[str, ...] = KINDS,
             prints.append(fingerprint(first) if same else "unstable")
         out["kinds"][kind] = {"n": len(cold), "cold": _spread(cold), "warm": _spread(warm)}
         out["answers"][kind] = prints
+        save(out)  # a long run cut off keeps the kinds it finished
         log(f"{kind}: {out['kinds'][kind]}")
     return out
 
@@ -177,9 +179,9 @@ def main(argv: list[str] | None = None) -> int:
         con.close()
     else:
         queries = before["queries"]
-    got = run(args.db, queries, tuple(args.kinds), log=print)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(got, indent=1, default=str))
+    got = run(args.db, queries, tuple(args.kinds), log=partial(print, flush=True),
+              save=lambda o: args.out.write_text(json.dumps(o, indent=1, default=str)))  # fmt: skip
     if not got["cold_cache"]:
         print("the file cache could not be dropped: cold times are of a new connection only")
     if before is None:

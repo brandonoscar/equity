@@ -52,10 +52,12 @@ from equity.matching.names import trust_facts
 from equity.search_index import (
     DEFAULT_DB,
     INITIAL_SOUNDS,
+    UNSPLIT,
     VALUE_HISTORY_PARTS,
     by_key,
     connect,
     not_restricted,
+    positions,
     restricted_ref,
     restricted_sources,
     value_history_sql,
@@ -1599,22 +1601,46 @@ def address_search(
     if city:
         cond += " AND (a.city IS NULL OR street_norm(a.city) = street_norm(?))"
         params.append(city)
-    parcels = _rows(con, f"""
+    # Each big table is cut to the few rows that matter by its own key (by_key), then joined.
+    words = skey.split(" ")
+    split = positions(con, "addresses", "street_key", [skey])
+    line = positions(con, *UNSPLIT, [" ".join(words[:2])]) if len(words) > 1 else None
+    if split is not None and line is not None:
+        rows = ", ".join(map(str, sorted({*split, *line}))) or "NULL"
+        cond = f"a.rowid IN ({rows}) AND {cond}"
+    con.execute(f"CREATE OR REPLACE TEMP TABLE _at_addr AS SELECT * FROM addresses a WHERE {cond}",  # noqa: S608
+                params)  # fmt: skip
+    ids = [r[0] for r in con.execute("SELECT DISTINCT address_id FROM _at_addr").fetchall()]
+
+    def cut(name: str, table: str, col: str, values: Iterable[str]) -> None:
+        con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT * FROM {table} "  # noqa: S608
+                    f"WHERE {by_key(con, table, col, values)}")  # fmt: skip
+
+    cut("_at_parcel", "parcels", "situs_address_id", ids)
+    uids = [r[0] for r in con.execute("SELECT DISTINCT parcel_uid FROM _at_parcel").fetchall()]
+    cut("_at_value", "parcel_values", "parcel_uid", uids)
+    cut("_at_owner", "owners", "parcel_uid", uids)
+    held = [r[0] for r in con.execute("SELECT DISTINCT party_id FROM _at_owner").fetchall()]
+    cut("_at_owner_name", "names", "party_id", held)
+    cut("_at_name", "names", "address_id", ids)
+    parcels = _rows(con, """
         SELECT p.source_id, p.parcel_uid, a.line1, a.city, a.zip5, v.tax_year,
                v.appraised_total, v.assessed_value,
-               (SELECT list(DISTINCT n.raw_name) FROM owners o JOIN names n
+               (SELECT list(DISTINCT n.raw_name) FROM _at_owner o JOIN _at_owner_name n
                   ON n.source_id = o.source_id AND n.party_id = o.party_id
                 WHERE o.source_id = p.source_id AND o.parcel_uid = p.parcel_uid) AS owners
-        FROM addresses a JOIN parcels p ON p.situs_address_id = a.address_id
-        LEFT JOIN parcel_values v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
-        WHERE {cond} ORDER BY p.source_id, p.parcel_uid LIMIT ?
-    """, [*params, limit])  # noqa: S608  # fmt: skip
+        FROM _at_addr a JOIN _at_parcel p ON p.situs_address_id = a.address_id
+        LEFT JOIN _at_value v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
+        ORDER BY p.source_id, p.parcel_uid LIMIT ?
+    """, [limit])  # fmt: skip
     parties = _rows(con, f"""
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, n.party_kind,
                a.line1, a.city, a.zip5
-        FROM addresses a JOIN names n ON n.address_id = a.address_id
-        WHERE {cond} {not_restricted("n.source_id")} ORDER BY n.raw_name, ref LIMIT ?
-    """, [*params, limit])  # noqa: S608  # fmt: skip
+        FROM _at_addr a JOIN _at_name n ON n.address_id = a.address_id
+        WHERE true {not_restricted("n.source_id")} ORDER BY n.raw_name, ref LIMIT ?
+    """, [limit])  # noqa: S608  # fmt: skip
+    for t in ("addr", "parcel", "value", "owner", "owner_name", "name"):
+        con.execute(f"DROP TABLE _at_{t}")
     return {"parcels": parcels, "parties": parties}
 
 

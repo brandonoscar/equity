@@ -181,6 +181,10 @@ def fact_sheet(
                     f"{len(debtors)} debtor and {len(owners)} owner records")  # fmt: skip
 
     ids = {_ref(r)[1] for r in debtors}
+    # the documents by literal ids: joined on the parties alone, all of instruments is read
+    docs = {str(u) for (u,) in con.execute(
+        f"SELECT DISTINCT instrument_uid FROM instrument_parties WHERE party_id IN {_in(ids)}"  # noqa: S608
+    ).fetchall()} if ids else set()  # fmt: skip
     debts = _rows(con, f"""
         SELECT ip.source_id || ':' || ip.party_id AS debtor_ref, ip.role, i.source_id,
                i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount,
@@ -190,8 +194,9 @@ def fact_sheet(
                OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.party_id IN {_in(ids)} AND i.doc_type IN {_in(DEBT_TYPES)}
+          AND i.instrument_uid IN {_in(docs)}
         ORDER BY i.recorded_on, i.instrument_uid
-    """, []) if ids else []  # noqa: S608  # fmt: skip
+    """, []) if docs else []  # noqa: S608  # fmt: skip
     debts = [d for d in debts if d["debtor_ref"] in set(debtors)]
     lots = lots_of(con, ((d["source_id"], d["instrument_uid"]) for d in debts))
     for d in debts:

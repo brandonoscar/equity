@@ -189,8 +189,42 @@ names:
 Read-only connections cap DuckDB's memory at 4 GB (`EQUITY_DUCKDB_MEMORY`), because agents run
 several searches at once and each DuckDB otherwise caches up to 80% of RAM. Point lookups read
 the big tables (names, addresses, instruments) by literal keys and never join them, which would
-make DuckDB build a hash table over all of one. `--parcel` takes about 8 s at this size: `owners` is sorted by party (for name search), so a
-parcel's owners are a scan; a fact sheet takes about 30 s.
+make DuckDB build a hash table over all of one.
+
+**Every kind of lookup** (`uv run python -m equity.search_timing --out
+data/derived/search_timing/x.json`): the shared index of 2026-11-28 (864 sources, 272.7M names)
+on a 4-CPU, 16 GB machine, on 2026-12-24. Cold is a new connection with the system's file cache
+dropped, warm the same question again; medians of 6, the slowest in brackets.
+
+| Lookup | Cold, before | Cold, now | Warm, before | Warm, now |
+|---|---|---|---|---|
+| name as written | 2.6 s (3.5) | 2.5 s (3.1) | 1.6 s | 1.5 s |
+| name, one typo | 3.0 s (3.1) | 2.8 s (3.2) | 1.7 s | 1.9 s |
+| address | 17.0 s (23.5) | 0.2 s (0.3) | 14.6 s | 0.1 s |
+| one party (`--show`) | 256 and 285 s | 1.3 s (1.5) | not run | 0.9 s |
+| one parcel (`--parcel`) | 290 and 291 s | 1.2 s (1.5) | not run | 0.9 s |
+| fact sheet | 525 s | 3.8 s (8.7) | not run | 3.2 s |
+| a state's 50 best leads | under 0.1 s | under 0.1 s | under 0.1 s | under 0.1 s |
+
+The old party, parcel and fact-sheet lookups were timed on two, two and one of the six
+questions, with 12 GB of memory: with the usual 4 GB they spilled to disk until it was full. A
+fact sheet costs about 1.3 s per parcel on it. Every answer both versions gave is the same
+(SHA-256 of the whole answer; `--against` compares two runs). The leads table held eight states
+(69,021 leads); every other table read was whole, except `bankruptcy_facts`, which was not built
+(see "Build the catalog"). What made the difference:
+
+- **Row locators.** A table is sorted by one key, so a lookup by another was a scan: a parcel's
+  owners (`owners` is sorted by party), a document's parties, an address's parcels.
+  `compact` and `pull` now store `at_<table>_<column>` for each of `LOCATED`: a 32-bit hash of
+  the value and the row's position, sorted by hash, about 5.4 bytes a row (6.5 GB and 64 s for
+  this index). `by_key(con, table, col, values)` writes the condition: the positions, and the
+  column's own test, so a hash collision cannot add a row. It scans as before when the index has
+  no locator, the table changed since, or more than 20,000 rows match. `build` drops them; the
+  next `compact` stores them again (`compact --only locators` stores just them). Without them a
+  parcel takes about 22 s.
+- **Category tags on the party's own rows.** `--show`, `--parcel` and the fact sheet tag a party
+  or parcel with the 28 category queries. Each used to read the whole country's tables; they
+  now read temp tables of the rows tied to that party or parcel (`opportunities._scope`).
 
 Before the uncapped all-words candidates and `word_edits`, one-typo name recall at this size was
 0.68 (a typo in a surname held by 100,000 names fell outside the capped lists), and fetching

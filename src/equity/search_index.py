@@ -1756,6 +1756,11 @@ LOCATED: tuple[tuple[str, str], ...] = (
     ("businesses", "sos_id"),
     ("addresses", "street_key"),
 )
+# An address kept as one unsplit line is found by the start of the line: a locator by its first
+# two words, over those rows only (equity.search.address_search).
+UNSPLIT = ("addresses", "unsplit")
+_UNSPLIT_KEY = "array_to_string(string_split(street_key, ' ')[1:2], ' ')"
+_LOCATE_SQL = {UNSPLIT: (_UNSPLIT_KEY, "zip5 IS NULL AND city IS NULL AND street_key IS NOT NULL")}
 LOCATOR_MAX = 20_000  # more positions than this and a scan is as fast
 _PROBE = "hash('equity')::VARCHAR"  # DuckDB may change its hash: then the locators are not used
 
@@ -1768,16 +1773,17 @@ def build_locators(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -
     """(Re)build the row locators (LOCATED). Returns how many."""
     drop_locators(con)
     con.execute("CREATE TABLE locators (tbl VARCHAR, col VARCHAR, rows BIGINT, probe VARCHAR)")
-    for table, col in LOCATED:
+    for table, col in (*LOCATED, *_LOCATE_SQL):
+        key, where = _LOCATE_SQL.get((table, col), (col, f"{col} IS NOT NULL"))
         con.execute(f"""
             CREATE TABLE at_{table}_{col} AS
-            SELECT (hash({col}) >> 32)::UINTEGER AS h, rowid::UINTEGER AS pos
-            FROM {table} WHERE {col} IS NOT NULL ORDER BY h, pos""")  # noqa: S608  # fmt: skip
+            SELECT (hash({key}) >> 32)::UINTEGER AS h, rowid::UINTEGER AS pos
+            FROM {table} WHERE {where} ORDER BY h, pos""")  # noqa: S608  # fmt: skip
         con.execute(f"INSERT INTO locators SELECT ?, ?, count(*), {_PROBE} FROM {table}",  # noqa: S608
                     [table, col])  # fmt: skip
         con.execute("CHECKPOINT")
         log(f"located {table} by {col}")
-    return len(LOCATED)
+    return len(LOCATED) + len(_LOCATE_SQL)
 
 
 def drop_locators(con: duckdb.DuckDBPyConnection) -> None:
@@ -1786,32 +1792,41 @@ def drop_locators(con: duckdb.DuckDBPyConnection) -> None:
         for table, col in con.execute("SELECT tbl, col FROM locators").fetchall():
             con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
         con.execute("DROP TABLE locators")
-    for table, col in LOCATED:  # a build of them that was cut off
+    for table, col in (*LOCATED, *_LOCATE_SQL):  # a build of them that was cut off
         con.execute(f"DROP TABLE IF EXISTS at_{table}_{col}")
 
 
-def by_key(con: duckdb.DuckDBPyConnection, table: str, col: str, values: Iterable[str | None],
-           alias: str = "") -> str:  # fmt: skip
-    """The SQL condition "col is one of values" on table (named alias in the query), with the
-    rows' positions when the index has a locator for them that fits the table as it is."""
-    dot = f"{alias}." if alias else ""
-    keys = sorted({v for v in values if v is not None})
-    plain = f"{dot}{col} IN {_in_list(keys) if keys else '(NULL)'}"
+def positions(con: duckdb.DuckDBPyConnection, table: str, col: str,
+              keys: list[str]) -> list[int] | None:  # fmt: skip
+    """The rows of table whose col may be one of keys (a 32-bit hash finds them: check the
+    value too), or None when the index has no locator that fits the table as it is, or it
+    finds more than LOCATOR_MAX."""
     if not keys or "locators" not in _tables(con):
-        return plain
+        return None
     fits = con.execute(f"""
         SELECT probe = {_PROBE} AND rows = (SELECT count(*) FROM {table})
         FROM locators WHERE tbl = ? AND col = ?""", [table, col]).fetchone()  # noqa: S608  # fmt: skip
     if fits is None or not fits[0]:
-        return plain
+        return None
     hashes = con.execute("SELECT DISTINCT (hash(v) >> 32)::UINTEGER FROM unnest(?::VARCHAR[]) t(v)",
                          [keys]).fetchall()  # fmt: skip
     at = con.execute(f"SELECT pos FROM at_{table}_{col} "  # noqa: S608
                      f"WHERE h IN ({', '.join(str(h[0]) for h in hashes)}) ORDER BY pos "
                      f"LIMIT {LOCATOR_MAX + 1}").fetchall()  # fmt: skip
-    if len(at) > LOCATOR_MAX:
+    return None if len(at) > LOCATOR_MAX else [int(r[0]) for r in at]
+
+
+def by_key(con: duckdb.DuckDBPyConnection, table: str, col: str, values: Iterable[str | None],
+           alias: str = "") -> str:  # fmt: skip
+    """The SQL condition "col is one of values" on table (named alias in the query), with the
+    rows' positions when the index has a locator for them (positions)."""
+    dot = f"{alias}." if alias else ""
+    keys = sorted({v for v in values if v is not None})
+    plain = f"{dot}{col} IN {_in_list(keys) if keys else '(NULL)'}"
+    at = positions(con, table, col, keys)
+    if at is None:
         return plain
-    return f"({dot}rowid IN ({', '.join(str(r[0]) for r in at) or 'NULL'}) AND {plain})"
+    return f"({dot}rowid IN ({', '.join(map(str, at)) or 'NULL'}) AND {plain})"
 
 
 # Debt document types (equity.search.DEBT_TYPES; kept here so the index does not import search).

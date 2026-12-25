@@ -1562,7 +1562,7 @@ def test_locators_find_the_same_rows_as_a_scan(
     drop_locators(cat)
     scan = ask()
     assert not any("rowid" in cond for cond, _r in scan.values())
-    assert build_locators(cat) == len(LOCATED)
+    assert build_locators(cat) == len(LOCATED) + 1
     found = ask()
     assert all("rowid" in cond for (_t, _c), (cond, r) in found.items() if r)
     assert {k: r for k, (_c, r) in found.items()} == {k: r for k, (_c, r) in scan.items()}
@@ -1580,6 +1580,29 @@ def test_locators_find_the_same_rows_as_a_scan(
     assert "rowid" not in cond and len(got) == 2
 
 
+def test_address_search_answers_the_same_from_locators(cat: duckdb.DuckDBPyConnection) -> None:
+    """A split address, one kept as a single unsplit line (found by its start), a street of one
+    word and a miss: the same answer from locators as from scans."""
+    from equity.search_index import build_locators, drop_locators
+
+    cat.execute("INSERT INTO addresses (address_id, line1, street_key) VALUES "
+                "('u1', '123 MAIN ST COLUMBUS OH 43215', '123 MAIN ST COLUMBUS OH 43215'), "
+                "('u2', '123 MAIN STREAM RD', '123 MAIN STREAM RD')")  # fmt: skip
+    cat.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, address_id) VALUES "
+                "('x.test', 'p1', 'TESTOWNER UNSPLIT', 'person', 'u1'), "
+                "('x.test', 'p2', 'TESTOWNER OTHER', 'person', 'u2')")  # fmt: skip
+    asks: list[tuple[Any, ...]] = [
+        ("123 Main St", "43215"), ("123 Main St",), ("123 Main St", None, "Columbus"),
+        ("123",), ("123 Main St", "99999"), ("999 Elm St", "43215")]  # fmt: skip
+    drop_locators(cat)
+    scan = [address_search(cat, *a) for a in asks]
+    build_locators(cat)
+    assert [address_search(cat, *a) for a in asks] == scan
+    assert "TESTOWNER UNSPLIT" in {p["raw_name"] for p in scan[0]["parties"]}
+    assert "TESTOWNER OTHER" not in {p["raw_name"] for p in scan[1]["parties"]}
+    assert scan[0]["parcels"] and not scan[5]["parties"]
+
+
 def test_a_build_drops_locators_and_compact_stores_them(cat: duckdb.DuckDBPyConnection,
                                                         lake: Path) -> None:  # fmt: skip
     def located() -> int:
@@ -1591,10 +1614,10 @@ def test_a_build_drops_locators_and_compact_stores_them(cat: duckdb.DuckDBPyConn
     from equity.search_index import LOCATED
 
     compact(cat, only=["locators"])
-    assert located() == len(LOCATED) + 1
+    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
     compact(cat, only=["parcel_values"])  # not a located table: kept
-    assert located() == len(LOCATED) + 1
+    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
     build(cat, FileSource(lake), only=["oh.franklin.parcels"], force=True, log=lambda _m: None)
     assert located() == 0
     compact(cat, only=["owners"])
-    assert located() == len(LOCATED) + 1
+    assert located() == len(LOCATED) + 2  # and the unsplit addresses, and their list
