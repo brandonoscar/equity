@@ -1,0 +1,28 @@
+source_id: oh.erie.last_sale
+state: OH
+county_fips: "39043"
+# Erie County OH GIS parcel layer (46,813 rows, 46,044 with SaleDate on 2026-12-23): each
+# parcel's latest sale as the layer carries it. Instrument (the deed's kind) is kept as
+# doc_type_raw; Deed_Volume / Deed_Page and the auditor's Conveyance_Number where filled. No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 39043-<Parcel_Number_No_Dash>: the
+# oh.erie.parcels key.
+api: arcgis
+layer_url: https://arcgis.eriecounty.oh.gov/arcgisdev/rest/services/WMAS/Parcels/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_Number_No_Dash, SaleDate, SaleAmount, Deed_Volume, Deed_Page, Conveyance_Number, Instrument]
+date_field: SaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [Parcel_Number_No_Dash, SaleDate]
+doc_type: {field: Instrument, map: {DC-DEATH CERT: OTHER, JE-JUDGEMENT ENTRY: OTHER, CT-CERTIFICATE OF TRANSFER: OTHER, AFFADAVIT: AFFIDAVIT, AFFADAVIT OF CONFIRMATION: AFFIDAVIT, TRANSFER ON DEATH DESIGNATION: TRANSFER_ON_DEATH_DEED}, default: DEED}   # court and death transfers are not deeds
+doc_type_raw: {field: Instrument}
+consideration: SaleAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_Number_No_Dash, county_fips: "39043"}   # = oh.erie.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5ebd6fe69c4b487c8e2263f89780225a
+  summary: "Erie County (OH) Auditor GIS public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). arcgis.eriecounty.oh.gov/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

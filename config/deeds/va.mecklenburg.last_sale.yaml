@@ -1,0 +1,28 @@
+source_id: va.mecklenburg.last_sale
+state: VA
+county_fips: "51117"
+# Mecklenburg County VA parcel layer (the layer va.mecklenburg.parcels reads; 34,461 rows, 32,742
+# with TransferDate on 2026-12-23): each parcel's latest sale as the layer carries it.
+# InstrumentNumber is the deed reference. One DEED instrument per parcel and sale date, the
+# seller as grantor, the price as consideration (0 or blank = none), linked to 51117-<PRN>: the
+# va.mecklenburg.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/MeckParcels_TammyTest20221101/FeatureServer/0
+where: "TransferDate >= DATE '1901-01-01' AND TransferDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PRN, TransferDate, Consideration, InstrumentNumber, Grantor]
+date_field: TransferDate
+single_partition: true
+uid: [PRN, TransferDate]
+doc_type: DEED
+doc_type_raw: Mecklenburg County VA assessor last sale
+consideration: Consideration
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: PRN, county_fips: "51117"}   # = va.mecklenburg.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d8d0c2e203f340158fa46da13be5d5c1
+  summary: "Southside Planning District Commission ArcGIS Online organization (spdc), public hosted feature service, no login, token or fee; item licenseInfo, description and accessInformation empty (read 2026-12-22); none of the organization's parcel items states a licence. The County viewer's splash (meck.southsidegis.org) carries only an accuracy and liability disclaimer: 'THE INFORMATION CONTAINED ON THIS SITE IS NOT TO BE CONSTRUED OR USED AS A \"LEGAL DESCRIPTION\". MAP INFORMATION IS BELIEVED TO BE ACCURATE BUT ACCURACY IS NOT GUARANTEED.' and 'MECKLENBURG COUNTY SHALL NOT BE LIABLE FOR ANY SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ... RESULTING FROM THE USE OR MISUSE OF THE INFORMATION'; no ban on reproduction, redistribution, commercial or automated use. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

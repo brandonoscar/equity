@@ -1,0 +1,44 @@
+source_id: md.harford.tax_sale_2026
+state: MD
+county_fips: "24025"   # Harford County
+# Harford County (MD) Treasury '2026 Tax Sale Results' (PDF, 6 pages, made 2026-08-06): the tax
+# liens sold on June 3, 2026 (the date is in the county's Terms of Sale; the results print none):
+# owner, tax ID, property address, bid and certificate holder. The list prints the BID, not the
+# taxes owed, so no amount is loaded. Unpaid Maryland property taxes are a lien on the property,
+# sold at the county's tax sale (MD Tax-Property 14-804, 14-808). A lien redeemed since then
+# still reads as sold. The sale date is fixed here: reload by hand each June.
+api: pdf
+url: https://www.harfordcountymd.gov/DocumentCenter/View/39099
+header: AdNo
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{1,4} \S'
+  drop: 'AdNo'
+  run_sep: ' '
+  regions: {left: [40, 212], property: [212, 352], bid: [352, 405], holder: [405, 700]}
+  fields:
+    ad_no: {region: left, pattern: '^\s*([0-9]{1,4}) '}
+    owner: {region: left, pattern: '^\s*[0-9]{1,4} (\S.*?)\s*$'}
+    account: {region: property, pattern: '^\s*([0-9]{8})'}
+    situs: {region: property, pattern: '^\s*[0-9]{8}\s+(\S.*?)\s*$'}
+    bid_amount: {region: bid, pattern: '([0-9,]+\.[0-9]{2})'}
+    certificate_holder: {region: holder, pattern: '^\s*(\S.*?)\s*$'}
+  require: [ad_no, owner, account]
+listed_on: sale_date
+list_date: 2026-06-03
+date_field: sale_date
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Harford County 2026 tax sale lien
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: "Department of the Treasury, Harford County, Maryland", person_names: false}
+# '03005275' -> the SDAT account id md.statewide.parcels keys (county 13, district, account).
+parcel: {kind: pin, field: account, county_fips: "24025", rewrite: {pattern: '^([0-9]{8})$', replace: '13\1'}}
+extra_pii: [situs, certificate_holder]
+terms:
+  url: https://www.harfordcountymd.gov/3350/Tax-sale
+  summary: "Harford County MD 2026 tax sale results, a free PDF linked from the county's tax sale page, no login, CAPTCHA or fee; no licence or reuse restriction on the page, in the file or on the site's copyright page (read 2026-12-23). harfordcountymd.gov/robots.txt allows the page and the file with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

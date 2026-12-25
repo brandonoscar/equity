@@ -1,0 +1,34 @@
+source_id: nh.north_hampton.parcels
+state: NH
+# Town of North Hampton (NH, Rockingham County) parcels with the assessor's records (2,130 rows
+# with an owner on 2026-12-23, edited 2026-09-25): owner, co-owner, mailing address, property
+# address. Published by the Rockingham Planning Commission ('Last Updated 9/25/2026').
+# nh.statewide.parcels has no owner names.
+layer_url: https://services3.arcgis.com/gsGDFl1P9pL76TRG/arcgis/rest/services/NHamptonParcels/FeatureServer/0
+filter: "rem_pid IS NOT NULL AND own_name > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "015"}
+# rem_pid is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "NORTH HAMPTON "
+fields:
+  parcel_id: rem_pid
+  owner1: own_name
+  owner2: co_own_name
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  situs_line1: rem_prcl_locn
+  situs_state: {const: NH}
+  land_use_code: rem_use_code
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=95f57d82021d42978bc5b81cbb6eabaa
+  summary: "Rockingham Planning Commission ArcGIS Online account, item 'NHamptonParcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

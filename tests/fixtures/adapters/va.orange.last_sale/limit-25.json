@@ -1,0 +1,181 @@
+{
+ "layer": "https://gis.orangecountyva.gov/arcgis/rest/services/WebLogistics/Orange_WL_Concise/MapServer/41",
+ "rows": [
+  {
+   "Deed": "DB-03-0008626",
+   "LatestSaleDate": 1061251200000,
+   "LatestSalePrice": 2000000.0,
+   "OBJECTID": 4906750,
+   "PIN": "00400000000020"
+  },
+  {
+   "Deed": "DB-03-0008626",
+   "LatestSaleDate": 1061251200000,
+   "LatestSalePrice": 2000000.0,
+   "OBJECTID": 4906751,
+   "PIN": "0040000000004A"
+  },
+  {
+   "Deed": "DB-2012-2412",
+   "LatestSaleDate": 1333929600000,
+   "LatestSalePrice": 505400.0,
+   "OBJECTID": 4906752,
+   "PIN": "0040001000025D"
+  },
+  {
+   "Deed": "DB-2012-2412",
+   "LatestSaleDate": 1333929600000,
+   "LatestSalePrice": 505400.0,
+   "OBJECTID": 4906753,
+   "PIN": "0040001000025A"
+  },
+  {
+   "Deed": "DB-21-0006595",
+   "LatestSaleDate": 1631615936000,
+   "LatestSalePrice": 7000000.0,
+   "OBJECTID": 4906754,
+   "PIN": "00100000000030"
+  },
+  {
+   "Deed": "DB-20-0001738",
+   "LatestSaleDate": 1586875027000,
+   "LatestSalePrice": 657250.0,
+   "OBJECTID": 4906755,
+   "PIN": "0040001000025C"
+  },
+  {
+   "Deed": "DB-2012-2412",
+   "LatestSaleDate": 1333929600000,
+   "LatestSalePrice": 505400.0,
+   "OBJECTID": 4906756,
+   "PIN": "0040001000025B"
+  },
+  {
+   "Deed": "DB-2004-8128",
+   "LatestSaleDate": 1092096000000,
+   "LatestSalePrice": 125000.0,
+   "OBJECTID": 4906758,
+   "PIN": "00400010000230"
+  },
+  {
+   "Deed": "DB-2011-6684",
+   "LatestSaleDate": 1317340800000,
+   "LatestSalePrice": 301829.0,
+   "OBJECTID": 4906759,
+   "PIN": "004A0000600130"
+  },
+  {
+   "Deed": "DB-20-0001043",
+   "LatestSaleDate": 1582895242000,
+   "LatestSalePrice": 390000.0,
+   "OBJECTID": 4906760,
+   "PIN": "00400010000290"
+  },
+  {
+   "Deed": "DB-21-0006595",
+   "LatestSaleDate": 1631612367000,
+   "LatestSalePrice": 7000000.0,
+   "OBJECTID": 4906761,
+   "PIN": "00100000000020"
+  },
+  {
+   "Deed": "DB-23-0004988",
+   "LatestSaleDate": 1701441936000,
+   "LatestSalePrice": 548900.0,
+   "OBJECTID": 4906762,
+   "PIN": "004A0000600120"
+  },
+  {
+   "Deed": "DB-20-0007300",
+   "LatestSaleDate": 1608292688000,
+   "LatestSalePrice": 499900.0,
+   "OBJECTID": 4906763,
+   "PIN": "004000100000G0"
+  },
+  {
+   "Deed": "NONE",
+   "LatestSaleDate": 1064793600000,
+   "LatestSalePrice": 65000.0,
+   "OBJECTID": 4906764,
+   "PIN": "00400010000210"
+  },
+  {
+   "Deed": "DD-25-0005992",
+   "LatestSaleDate": 1772203543000,
+   "LatestSalePrice": 0.0,
+   "OBJECTID": 4906765,
+   "PIN": "00400010000300"
+  },
+  {
+   "Deed": "DB-2012-6663",
+   "LatestSaleDate": 1347926400000,
+   "LatestSalePrice": 239560.0,
+   "OBJECTID": 4906766,
+   "PIN": "004A0000600110"
+  },
+  {
+   "Deed": "DB-2016-5442",
+   "LatestSaleDate": 1470355200000,
+   "LatestSalePrice": 0.0,
+   "OBJECTID": 4906767,
+   "PIN": "004A000050078S"
+  },
+  {
+   "Deed": "DB-26-0003627",
+   "LatestSaleDate": 1784630031000,
+   "LatestSalePrice": 0.0,
+   "OBJECTID": 4906768,
+   "PIN": "004A0000600140"
+  },
+  {
+   "Deed": "DB-20-0003643",
+   "LatestSaleDate": 1595594642000,
+   "LatestSalePrice": 135000.0,
+   "OBJECTID": 4906769,
+   "PIN": "004000100000H0"
+  },
+  {
+   "Deed": "DB-20-0000071",
+   "LatestSaleDate": 1578058965000,
+   "LatestSalePrice": 325000.0,
+   "OBJECTID": 4906770,
+   "PIN": "004A0000500790"
+  },
+  {
+   "Deed": "DB-2017-2717",
+   "LatestSaleDate": 1492473600000,
+   "LatestSalePrice": 269900.0,
+   "OBJECTID": 4906771,
+   "PIN": "004A0000600150"
+  },
+  {
+   "Deed": "DB-2004-4889",
+   "LatestSaleDate": 1084838400000,
+   "LatestSalePrice": 62500.0,
+   "OBJECTID": 4906772,
+   "PIN": "00400010000310"
+  },
+  {
+   "Deed": "DB-2012-8615",
+   "LatestSaleDate": 1354233600000,
+   "LatestSalePrice": 45000.0,
+   "OBJECTID": 4906773,
+   "PIN": "004A0000600160"
+  },
+  {
+   "Deed": "DB-2016-5271",
+   "LatestSaleDate": 1470009600000,
+   "LatestSalePrice": 320000.0,
+   "OBJECTID": 4906774,
+   "PIN": "004A0000500810"
+  },
+  {
+   "Deed": "DB-20-0002617",
+   "LatestSaleDate": 1591368065000,
+   "LatestSalePrice": 462259.6,
+   "OBJECTID": 4906775,
+   "PIN": "004A00000000A0"
+  }
+ ],
+ "where": "(LatestSaleDate >= DATE '1901-01-01' AND LatestSaleDate <= CURRENT_TIMESTAMP)"
+}

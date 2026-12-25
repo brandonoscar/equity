@@ -1,0 +1,27 @@
+source_id: mo.jefferson.last_sale
+state: MO
+county_fips: "29099"
+# Jefferson County MO parcel layer (the layer mo.jefferson.parcels reads; 106,701 rows, 104,476
+# with deed_date on 2026-12-23): each parcel's latest sale as the layer carries it. deed_document
+# is the recorder's document number (2021R-047674), deed_book / deed_page the older reference. No
+# price is published. No seller or buyer is published. One DEED instrument per parcel and sale
+# date, no parties, linked to 29099-<ParcelID>: the mo.jefferson.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Tax_Parcels/FeatureServer/2
+where: "deed_date >= DATE '1901-01-01' AND deed_date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, deed_date, deed_book, deed_page, deed_document]
+date_field: deed_date
+single_partition: true
+uid: [ParcelID, deed_date]
+doc_type: DEED
+doc_type_raw: Jefferson County MO assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelID, county_fips: "29099"}   # = mo.jefferson.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2f1e026d57844865bab8f968529f4247
+  summary: "Jefferson County, Missouri ArcGIS org (urlKey jeffersoncomo, item owner SKjeffcomo) item 'Tax Parcels' (snippet: 'Assessor's Property Information'; layer copyright 'Department of County Assessor; GIS Division / Mapping Dept'), public hosted feature service, no login, token or fee; data last edited 2026-11-18. The item has no licenseInfo or description (read 2026-11-24); no use restriction found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

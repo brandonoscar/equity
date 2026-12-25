@@ -1,0 +1,29 @@
+source_id: sc.kershaw.last_sale
+state: SC
+county_fips: "45055"
+# Kershaw County SC parcel layer (the layer sc.kershaw.parcels reads; 42,968 rows, 40,294 with
+# taxSaleDat on 2026-12-23): each parcel's latest sale as the layer carries it. taxDeedBoo is the
+# deed book-page and taxSaleTyp the assessor's sale code (kept as doc_type_raw). The previous
+# sale is not read. One DEED instrument per parcel and sale date, the seller as grantor, the
+# price as consideration (0 or blank = none), linked to 45055-<taxParcelI>: the
+# sc.kershaw.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Fairfield_Kershaw_Richland_Map_WFL1/FeatureServer/7
+where: "taxParcelI IS NOT NULL AND taxParcelI <> '' AND taxOwnerNa > ' ' AND taxSaleDat >= DATE '1901-01-01' AND taxSaleDat <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, taxParcelI, taxSaleDat, taxSalePri, taxDeedBoo, taxSaleTyp, taxGrantor]
+date_field: taxSaleDat
+single_partition: true
+uid: [taxParcelI, taxSaleDat]
+doc_type: DEED
+doc_type_raw: {field: taxSaleTyp}
+consideration: taxSalePri
+parties:
+  - {role: grantor, name: taxGrantor}
+parcel: {kind: pin, field: taxParcelI, county_fips: "45055"}   # = sc.kershaw.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0c38fe6d35fc4960afb4d21057d4de16
+  summary: "South Carolina Revenue and Fiscal Affairs Office ArcGIS Online organization (urlKey RFA), item 'Fairfield Kershaw Richland Feature Layer' (its Kershaw_Parcels layer is the whole county), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,26 @@
+source_id: oh.athens.parcels
+state: OH
+# Athens County (OH) 'Parcels Public Viewer' layer (41,264 rows with an owner on 2026-12-23, transfers up to
+# 2026-12-18): owner, site address, land use, appraised value. No owner mailing address.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services2.arcgis.com/2zE4x6y8cTIstSBE/arcgis/rest/services/Parcels_/FeatureServer/0
+filter: "own1 IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: parid           # 'A028070000400'
+  owner1: own1
+  situs_line1: address
+  land_use_code: luc
+  total_value: aprvalue
+  tax_year: taxyr            # 2022 on 41,121 rows: the values are four years old
+value_basis: "aprvalue = Auditor appraised (100%) value for taxyr, which is 2022 on almost every row; owners are current, the values are not."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c3931f4ec8f74713bd6c2154038a6653
+  summary: "Athens County GIS ArcGIS Online organization, item 'Parcels Public Viewer', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

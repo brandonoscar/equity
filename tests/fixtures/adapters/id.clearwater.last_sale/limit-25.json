@@ -1,0 +1,131 @@
+{
+ "layer": "https://services2.arcgis.com/bkAz0G7Qq4dmkYCg/arcgis/rest/services/Parcels_for_Cloud_Permit/FeatureServer/0",
+ "rows": [
+  {
+   "Deed_Date": 1765756800000,
+   "OBJECTID": 1,
+   "PARCEL_ID": "RP006300010060"
+  },
+  {
+   "Deed_Date": 1730246400000,
+   "OBJECTID": 3,
+   "PARCEL_ID": "RP34N05E239000"
+  },
+  {
+   "Deed_Date": 1754352000000,
+   "OBJECTID": 5,
+   "PARCEL_ID": "RP34N05E244802"
+  },
+  {
+   "Deed_Date": 1449705600000,
+   "OBJECTID": 7,
+   "PARCEL_ID": "RP34N05E245400"
+  },
+  {
+   "Deed_Date": 1449705600000,
+   "OBJECTID": 8,
+   "PARCEL_ID": "RP34N05E237200"
+  },
+  {
+   "Deed_Date": 1194220800000,
+   "OBJECTID": 12,
+   "PARCEL_ID": "RP34N05E234201"
+  },
+  {
+   "Deed_Date": 1724025600000,
+   "OBJECTID": 13,
+   "PARCEL_ID": "RP34N05E240600"
+  },
+  {
+   "Deed_Date": -1104364800000,
+   "OBJECTID": 14,
+   "PARCEL_ID": "RP34N05E222401"
+  },
+  {
+   "Deed_Date": 1724025600000,
+   "OBJECTID": 16,
+   "PARCEL_ID": "RP34N05E220001"
+  },
+  {
+   "Deed_Date": 1724025600000,
+   "OBJECTID": 17,
+   "PARCEL_ID": "RP34N05E230600"
+  },
+  {
+   "Deed_Date": 1707177600000,
+   "OBJECTID": 21,
+   "PARCEL_ID": "RP34N05E178400"
+  },
+  {
+   "Deed_Date": 1520812800000,
+   "OBJECTID": 22,
+   "PARCEL_ID": "RP34N05E184820"
+  },
+  {
+   "Deed_Date": 1724025600000,
+   "OBJECTID": 23,
+   "PARCEL_ID": "RP34N05E174800"
+  },
+  {
+   "Deed_Date": -1104364800000,
+   "OBJECTID": 24,
+   "PARCEL_ID": "RP34N05E187201"
+  },
+  {
+   "Deed_Date": 795139200000,
+   "OBJECTID": 26,
+   "PARCEL_ID": "RP34N04E133600"
+  },
+  {
+   "Deed_Date": 328492800000,
+   "OBJECTID": 28,
+   "PARCEL_ID": "RP34N05E130001"
+  },
+  {
+   "Deed_Date": 1728518400000,
+   "OBJECTID": 31,
+   "PARCEL_ID": "RP35N05E086200"
+  },
+  {
+   "Deed_Date": 92880000000,
+   "OBJECTID": 32,
+   "PARCEL_ID": "RP34N05E150001"
+  },
+  {
+   "Deed_Date": 328492800000,
+   "OBJECTID": 33,
+   "PARCEL_ID": "RP34N05E140001"
+  },
+  {
+   "Deed_Date": 160358400000,
+   "OBJECTID": 35,
+   "PARCEL_ID": "RP34N05E160001"
+  },
+  {
+   "Deed_Date": 1724025600000,
+   "OBJECTID": 36,
+   "PARCEL_ID": "RP34N04E130001"
+  },
+  {
+   "Deed_Date": 706406400000,
+   "OBJECTID": 37,
+   "PARCEL_ID": "RP34N04E140001"
+  },
+  {
+   "Deed_Date": 729302400000,
+   "OBJECTID": 38,
+   "PARCEL_ID": "RP34N04E133001"
+  },
+  {
+   "Deed_Date": 1724025600000,
+   "OBJECTID": 39,
+   "PARCEL_ID": "RP34N05E180001"
+  },
+  {
+   "Deed_Date": -1432339200000,
+   "OBJECTID": 40,
+   "PARCEL_ID": "RP34N05E170001"
+  }
+ ],
+ "where": "(Deed_Date > DATE '1900-01-02' AND Deed_Date <= CURRENT_TIMESTAMP)"
+}

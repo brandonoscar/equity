@@ -1,0 +1,31 @@
+source_id: ga.cobb.parcel_sales
+state: GA
+county_fips: "13067"
+# Cobb County GA assessor's sales table ('ParcelSales' of the county's daily tax assessor
+# service; 946,493 rows on 2026-12-23): every recorded sale of each parcel, with date, price and
+# instrument type (WD, QC, ...). INSTRTYP is kept as doc_type_raw and SALEVAL, the assessor's
+# sale validity code, as a fact. No seller, buyer or deed reference is published. One DEED
+# instrument per parcel, date, type and price, no parties, the price as consideration (0 = none),
+# linked to 13067-<PIN>: the ga.cobb.parcels key.
+api: arcgis
+layer_url: https://gis.cobbcounty.org/gisserver/rest/services/tax/taxassessorsdaily/MapServer/9
+where: "SALEDT >= DATE '1901-01-01' AND SALEDT <= CURRENT_TIMESTAMP"
+partition: oid
+oid_window: 100000
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SALEDT, PRICE, SALEVAL, INSTRTYP]
+date_field: SALEDT
+uid: [PIN, SALEDT, INSTRTYP, PRICE]
+doc_type: DEED
+doc_type_raw: {field: INSTRTYP}
+consideration: PRICE
+facts: {sale_validity: SALEVAL}
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: PIN, county_fips: "13067"}   # = ga.cobb.parcels parcel_id
+terms:
+  url: https://gis.cobbcounty.org/gisserver/rest/services/tax/taxassessorsdaily/MapServer
+  summary: "Cobb County GA Tax Assessors' daily parcel layer (tax/taxassessorsdaily, 'CobbParcels'), public MapServer, no token. Free, no login, 280,021 rows on 2026-11-16. Service copyrightText: 'Copyright Cobb County. All rights reserved.' Item licenseInfo is empty. The county also sells the countywide parcel dataset (GIS data sales price list), so no_resale is recorded conservatively."
+  checked_on: 2026-11-16
+  robots_checked_on: 2026-11-16
+  cost_model: free
+use_restrictions: [no_resale]

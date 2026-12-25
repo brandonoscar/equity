@@ -1,0 +1,206 @@
+{
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Greenwood_McCormick_Web_Map_WFL1/FeatureServer/8",
+ "rows": [
+  {
+   "FID": 114,
+   "PIN": "182-00-00-019.",
+   "taxConside": "1256000",
+   "taxDeedBoo": "397",
+   "taxDeedPag": "62",
+   "taxInstrmn": "12/17/2024 12:00:00 AM"
+  },
+  {
+   "FID": 121,
+   "PIN": "107-00-00-032.",
+   "taxConside": "10",
+   "taxDeedBoo": "384",
+   "taxDeedPag": "14",
+   "taxInstrmn": "1/22/2024 12:00:00 AM"
+  },
+  {
+   "FID": 134,
+   "PIN": "107-00-00-007.",
+   "taxConside": "94322",
+   "taxDeedBoo": "386",
+   "taxDeedPag": "48",
+   "taxInstrmn": "3/13/2024 12:00:00 AM"
+  },
+  {
+   "FID": 149,
+   "PIN": "107-00-00-042.",
+   "taxConside": "5",
+   "taxDeedBoo": "393",
+   "taxDeedPag": "60",
+   "taxInstrmn": "8/22/2024 12:00:00 AM"
+  },
+  {
+   "FID": 282,
+   "PIN": "034-00-00-002.",
+   "taxConside": "10",
+   "taxDeedBoo": "386",
+   "taxDeedPag": "44",
+   "taxInstrmn": "3/12/2024 12:00:00 AM"
+  },
+  {
+   "FID": 283,
+   "PIN": "025-02-01-029.",
+   "taxConside": "0",
+   "taxDeedBoo": "386",
+   "taxDeedPag": "107B",
+   "taxInstrmn": "4/1/2024 12:00:00 AM"
+  },
+  {
+   "FID": 299,
+   "PIN": "024-05-02-010.",
+   "taxConside": "10",
+   "taxDeedBoo": "384",
+   "taxDeedPag": "53",
+   "taxInstrmn": "2/5/2024 12:00:00 AM"
+  },
+  {
+   "FID": 341,
+   "PIN": "024-05-02-018.",
+   "taxConside": "10",
+   "taxDeedBoo": "389",
+   "taxDeedPag": "22",
+   "taxInstrmn": "5/24/2024 12:00:00 AM"
+  },
+  {
+   "FID": 344,
+   "PIN": "025-00-00-029.",
+   "taxConside": "10",
+   "taxDeedBoo": "394",
+   "taxDeedPag": "7",
+   "taxInstrmn": "9/3/2024 12:00:00 AM"
+  },
+  {
+   "FID": 474,
+   "PIN": "126-02-03-050.",
+   "taxConside": "45500",
+   "taxDeedBoo": "395",
+   "taxDeedPag": "1",
+   "taxInstrmn": "9/25/2024 12:00:00 AM"
+  },
+  {
+   "FID": 479,
+   "PIN": "126-05-11-010.",
+   "taxConside": "106000",
+   "taxDeedBoo": "395",
+   "taxDeedPag": "17",
+   "taxInstrmn": "10/8/2024 12:00:00 AM"
+  },
+  {
+   "FID": 488,
+   "PIN": "126-05-12-028.",
+   "taxConside": "60000",
+   "taxDeedBoo": "384",
+   "taxDeedPag": "69",
+   "taxInstrmn": "2/6/2024 12:00:00 AM"
+  },
+  {
+   "FID": 535,
+   "PIN": "126-05-11-009.",
+   "taxConside": "106000",
+   "taxDeedBoo": "395",
+   "taxDeedPag": "17",
+   "taxInstrmn": "10/8/2024 12:00:00 AM"
+  },
+  {
+   "FID": 541,
+   "PIN": "126-02-03-004.",
+   "taxConside": "124500",
+   "taxDeedBoo": "397",
+   "taxDeedPag": "10",
+   "taxInstrmn": "12/2/2024 12:00:00 AM"
+  },
+  {
+   "FID": 546,
+   "PIN": "126-05-10-006.",
+   "taxConside": "150000",
+   "taxDeedBoo": "384",
+   "taxDeedPag": "58",
+   "taxInstrmn": "2/6/2024 12:00:00 AM"
+  },
+  {
+   "FID": 567,
+   "PIN": "126-02-03-001.",
+   "taxConside": "5",
+   "taxDeedBoo": "388",
+   "taxDeedPag": "97",
+   "taxInstrmn": "5/16/2024 12:00:00 AM"
+  },
+  {
+   "FID": 578,
+   "PIN": "126-02-02-036.",
+   "taxConside": "10",
+   "taxDeedBoo": "388",
+   "taxDeedPag": "111",
+   "taxInstrmn": "5/20/2024 12:00:00 AM"
+  },
+  {
+   "FID": 588,
+   "PIN": "126-05-02-019.",
+   "taxConside": "22500",
+   "taxDeedBoo": "397",
+   "taxDeedPag": "88",
+   "taxInstrmn": "12/23/2024 12:00:00 AM"
+  },
+  {
+   "FID": 595,
+   "PIN": "126-05-02-018.",
+   "taxConside": "4000",
+   "taxDeedBoo": "397",
+   "taxDeedPag": "89",
+   "taxInstrmn": "12/23/2024 12:00:00 AM"
+  },
+  {
+   "FID": 612,
+   "PIN": "126-05-02-010.",
+   "taxConside": "102500",
+   "taxDeedBoo": "386",
+   "taxDeedPag": "3",
+   "taxInstrmn": "3/8/2024 12:00:00 AM"
+  },
+  {
+   "FID": 704,
+   "PIN": "126-02-03-002.",
+   "taxConside": "5",
+   "taxDeedBoo": "388",
+   "taxDeedPag": "97",
+   "taxInstrmn": "5/16/2024 12:00:00 AM"
+  },
+  {
+   "FID": 707,
+   "PIN": "126-05-10-007.",
+   "taxConside": "5",
+   "taxDeedBoo": "387",
+   "taxDeedPag": "31",
+   "taxInstrmn": "4/3/2024 12:00:00 AM"
+  },
+  {
+   "FID": 708,
+   "PIN": "126-05-01-033.",
+   "taxConside": "157000",
+   "taxDeedBoo": "384",
+   "taxDeedPag": "33",
+   "taxInstrmn": "2/1/2024 12:00:00 AM"
+  },
+  {
+   "FID": 717,
+   "PIN": "112-05-01-012.",
+   "taxConside": "2100",
+   "taxDeedBoo": "384",
+   "taxDeedPag": "49",
+   "taxInstrmn": "2/2/2024 12:00:00 AM"
+  },
+  {
+   "FID": 740,
+   "PIN": "112-08-02-017.",
+   "taxConside": "10000",
+   "taxDeedBoo": "383",
+   "taxDeedPag": "32",
+   "taxInstrmn": "1/4/2024 12:00:00 AM"
+  }
+ ],
+ "where": "(taxInstrmn LIKE '%/2024 %' OR taxInstrmn LIKE '%/2024')"
+}

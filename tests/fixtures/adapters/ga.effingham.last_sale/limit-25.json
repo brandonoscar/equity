@@ -1,0 +1,156 @@
+{
+ "layer": "https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Parcels2024/FeatureServer/0",
+ "rows": [
+  {
+   "DEEDPAGE": "  264  515",
+   "FID": 1,
+   "PARCEL_NO": "0302B001",
+   "SalesDate": 604022400000
+  },
+  {
+   "DEEDPAGE": "  409  669",
+   "FID": 2,
+   "PARCEL_NO": "03320008",
+   "SalesDate": 832723200000
+  },
+  {
+   "DEEDPAGE": " 3058  579",
+   "FID": 3,
+   "PARCEL_NO": "0378B121",
+   "SalesDate": 1784505600000
+  },
+  {
+   "DEEDPAGE": "  423  251",
+   "FID": 4,
+   "PARCEL_NO": "0418D042",
+   "SalesDate": 848620800000
+  },
+  {
+   "DEEDPAGE": "  998  314",
+   "FID": 6,
+   "PARCEL_NO": "03300007",
+   "SalesDate": 1057622400000
+  },
+  {
+   "DEEDPAGE": " 1807  147",
+   "FID": 7,
+   "PARCEL_NO": "03530010",
+   "SalesDate": 1227225600000
+  },
+  {
+   "DEEDPAGE": " 2586   52",
+   "FID": 8,
+   "PARCEL_NO": "0304A051A00",
+   "SalesDate": 1585699200000
+  },
+  {
+   "DEEDPAGE": " 1389  285",
+   "FID": 9,
+   "PARCEL_NO": "0375D031",
+   "SalesDate": 1136505600000
+  },
+  {
+   "DEEDPAGE": " 2274  622",
+   "FID": 10,
+   "PARCEL_NO": "03320007",
+   "SalesDate": 1420588800000
+  },
+  {
+   "DEEDPAGE": "  981   86",
+   "FID": 11,
+   "PARCEL_NO": "04360030",
+   "SalesDate": 1055721600000
+  },
+  {
+   "DEEDPAGE": "  256  454",
+   "FID": 12,
+   "PARCEL_NO": "0302B002",
+   "SalesDate": 583718400000
+  },
+  {
+   "DEEDPAGE": " 2155  202",
+   "FID": 13,
+   "PARCEL_NO": "0304A065",
+   "SalesDate": 1355961600000
+  },
+  {
+   "DEEDPAGE": " 2482  816",
+   "FID": 14,
+   "PARCEL_NO": "03050005",
+   "SalesDate": 1534204800000
+  },
+  {
+   "DEEDPAGE": " 1886  203",
+   "FID": 15,
+   "PARCEL_NO": "0375A021",
+   "SalesDate": 1254268800000
+  },
+  {
+   "DEEDPAGE": " 2896  493",
+   "FID": 16,
+   "PARCEL_NO": "0378B074",
+   "SalesDate": 1708646400000
+  },
+  {
+   "DEEDPAGE": " 3040  866",
+   "FID": 17,
+   "PARCEL_NO": "0304A034",
+   "SalesDate": 1776124800000
+  },
+  {
+   "DEEDPAGE": "  329  348",
+   "FID": 18,
+   "PARCEL_NO": "0398A047",
+   "SalesDate": 364608000000
+  },
+  {
+   "DEEDPAGE": "  594  381",
+   "FID": 19,
+   "PARCEL_NO": "0378B087",
+   "SalesDate": 938736000000
+  },
+  {
+   "DEEDPAGE": " 2470  855",
+   "FID": 20,
+   "PARCEL_NO": "0378B057",
+   "SalesDate": 1528243200000
+  },
+  {
+   "DEEDPAGE": " 2450  766",
+   "FID": 21,
+   "PARCEL_NO": "0355A003A00",
+   "SalesDate": 1518480000000
+  },
+  {
+   "DEEDPAGE": " 2981  689",
+   "FID": 22,
+   "PARCEL_NO": "0378A019",
+   "SalesDate": 1774569600000
+  },
+  {
+   "DEEDPAGE": "  348  660",
+   "FID": 23,
+   "PARCEL_NO": "03780003",
+   "SalesDate": 757209600000
+  },
+  {
+   "DEEDPAGE": "  927  070",
+   "FID": 24,
+   "PARCEL_NO": "0378B052",
+   "SalesDate": 1045180800000
+  },
+  {
+   "DEEDPAGE": " 2420  836",
+   "FID": 25,
+   "PARCEL_NO": "0304A039",
+   "SalesDate": 1501632000000
+  },
+  {
+   "DEEDPAGE": "  659  093",
+   "FID": 26,
+   "PARCEL_NO": "0304A038",
+   "SalesDate": 964569600000
+  }
+ ],
+ "where": "(SalesDate >= DATE '1901-01-01' AND SalesDate <= CURRENT_TIMESTAMP)"
+}

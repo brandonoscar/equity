@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/cntyparcelsRealPropData_gdb/FeatureServer/0",
+ "rows": [
+  {
+   "Consideration": 285000,
+   "Date_Conveyed": "4/26/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00001548",
+   "OBJECTID": 67,
+   "Parcel_Number": "010-02-05-16-0001-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 285000,
+   "Date_Conveyed": "4/26/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00001548",
+   "OBJECTID": 68,
+   "Parcel_Number": "010-02-05-16-0002-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 145000,
+   "Date_Conveyed": "12/26/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00005161",
+   "OBJECTID": 79,
+   "Parcel_Number": "010-02-05-20-0003-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 145000,
+   "Date_Conveyed": "12/26/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00005161",
+   "OBJECTID": 80,
+   "Parcel_Number": "010-02-05-20-0004-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 2040600,
+   "Date_Conveyed": "5/28/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00002051",
+   "OBJECTID": 122,
+   "Parcel_Number": "010-02-07-06-0000-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "11/25/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00004690",
+   "OBJECTID": 139,
+   "Parcel_Number": "010-02-07-17-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "11/25/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00004690",
+   "OBJECTID": 140,
+   "Parcel_Number": "010-02-07-18-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "4/23/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00001539",
+   "OBJECTID": 232,
+   "Parcel_Number": "010-02-12-22-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 524900,
+   "Date_Conveyed": "12/12/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00004927",
+   "OBJECTID": 247,
+   "Parcel_Number": "010-02-12-37-0000-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 420000,
+   "Date_Conveyed": "8/16/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00003180",
+   "OBJECTID": 250,
+   "Parcel_Number": "010-03-01-01-0003-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 585000,
+   "Date_Conveyed": "12/9/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00004865",
+   "OBJECTID": 290,
+   "Parcel_Number": "010-03-01-02-0029-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 450000,
+   "Date_Conveyed": "9/13/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00003587",
+   "OBJECTID": 297,
+   "Parcel_Number": "010-03-01-02-0036-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 410000,
+   "Date_Conveyed": "9/12/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00003555",
+   "OBJECTID": 312,
+   "Parcel_Number": "010-03-01-02-A037-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "3/14/2024 12:00:00 AM",
+   "Deed_Page": "215",
+   "Deed_Volume": "27",
+   "OBJECTID": 391,
+   "Parcel_Number": "010-03-05-08-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "3/14/2024 12:00:00 AM",
+   "Deed_Page": "155",
+   "Deed_Volume": "41",
+   "OBJECTID": 395,
+   "Parcel_Number": "010-03-05-12-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "9/6/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00003482",
+   "OBJECTID": 405,
+   "Parcel_Number": "010-03-05-22-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "2/5/2024 12:00:00 AM",
+   "Deed_Page": "66",
+   "Deed_Volume": "45",
+   "OBJECTID": 414,
+   "Parcel_Number": "010-03-06-06-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 225000,
+   "Date_Conveyed": "9/17/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00003673",
+   "OBJECTID": 436,
+   "Parcel_Number": "010-03-08-01-0000-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 805000,
+   "Date_Conveyed": "3/7/2024 12:00:00 AM",
+   "Deed_Page": "65",
+   "Deed_Volume": "31",
+   "OBJECTID": 441,
+   "Parcel_Number": "010-03-08-06-0000-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "5/13/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00001782",
+   "OBJECTID": 447,
+   "Parcel_Number": "010-03-08-13-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "7/16/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00002665",
+   "OBJECTID": 456,
+   "Parcel_Number": "010-03-08-23-0003-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "7/16/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00002665",
+   "OBJECTID": 457,
+   "Parcel_Number": "010-03-08-23-0004-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 0,
+   "Date_Conveyed": "9/9/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00003502",
+   "OBJECTID": 493,
+   "Parcel_Number": "010-03-09-06-0000-00",
+   "Valid_Sale": "False"
+  },
+  {
+   "Consideration": 329900,
+   "Date_Conveyed": "6/11/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00002204",
+   "OBJECTID": 520,
+   "Parcel_Number": "010-03-10-05-0036-00",
+   "Valid_Sale": "True"
+  },
+  {
+   "Consideration": 329900,
+   "Date_Conveyed": "6/11/2024 12:00:00 AM",
+   "Deed_Page": "",
+   "Deed_Volume": "2024-00002204",
+   "OBJECTID": 521,
+   "Parcel_Number": "010-03-10-05-0037-00",
+   "Valid_Sale": "True"
+  }
+ ],
+ "where": "(Date_Conveyed LIKE '%/2024 %' OR Date_Conveyed LIKE '%/2024')"
+}

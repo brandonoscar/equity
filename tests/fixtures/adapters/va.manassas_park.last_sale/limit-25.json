@@ -1,0 +1,231 @@
+{
+ "layer": "https://services7.arcgis.com/ma9pWVMuT9vmGH9G/arcgis/rest/services/Parcel_PublicView/FeatureServer/0",
+ "rows": [
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "MAP_BLOCK_LOT__": "15-2-4",
+   "OBJECTID": 1,
+   "SALE_DATE_1": 20080429,
+   "SALE_PRICE_1": 129900,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 20191004,
+   "DEED_PAGE": 73238,
+   "MAP_BLOCK_LOT__": "30-2-228",
+   "OBJECTID": 2,
+   "SALE_DATE_1": 20191004,
+   "SALE_PRICE_1": 315000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 20210208,
+   "DEED_PAGE": 15722,
+   "MAP_BLOCK_LOT__": "30-4-777",
+   "OBJECTID": 3,
+   "SALE_DATE_1": 20210208,
+   "SALE_PRICE_1": 530000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 0,
+   "DEED_PAGE": 0,
+   "MAP_BLOCK_LOT__": "15-2-4",
+   "OBJECTID": 4,
+   "SALE_DATE_1": 20080429,
+   "SALE_PRICE_1": 129900,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 20200925,
+   "DEED_PAGE": 87875,
+   "MAP_BLOCK_LOT__": "30-3-80",
+   "OBJECTID": 5,
+   "SALE_DATE_1": 20200925,
+   "SALE_PRICE_1": 403000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 20160801,
+   "DEED_PAGE": 59810,
+   "MAP_BLOCK_LOT__": "37-2-61",
+   "OBJECTID": 6,
+   "SALE_DATE_1": 20160801,
+   "SALE_PRICE_1": 410000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 2874,
+   "DEED_PAGE": 711,
+   "MAP_BLOCK_LOT__": "31-6-528",
+   "OBJECTID": 7,
+   "SALE_DATE_1": 20060503,
+   "SALE_PRICE_1": 0,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "MAP_BLOCK_LOT__": "31-3-P",
+   "OBJECTID": 8,
+   "SALE_DATE_1": 20100908,
+   "SALE_PRICE_1": 137500,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 20200810,
+   "DEED_PAGE": 68536,
+   "MAP_BLOCK_LOT__": "37-2-62",
+   "OBJECTID": 9,
+   "SALE_DATE_1": 20200810,
+   "SALE_PRICE_1": 499000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 20191122,
+   "DEED_PAGE": 86955,
+   "MAP_BLOCK_LOT__": "30-3-93",
+   "OBJECTID": 10,
+   "SALE_DATE_1": 20191122,
+   "SALE_PRICE_1": 415000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 2920,
+   "DEED_PAGE": 1011,
+   "MAP_BLOCK_LOT__": "37-2-63",
+   "OBJECTID": 11,
+   "SALE_DATE_1": 20000714,
+   "SALE_PRICE_1": 239900,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "MAP_BLOCK_LOT__": "37-2-59",
+   "OBJECTID": 13,
+   "SALE_DATE_1": 20090609,
+   "SALE_PRICE_1": 0,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "MAP_BLOCK_LOT__": "37-2-B",
+   "OBJECTID": 14,
+   "SALE_DATE_1": 20111109,
+   "SALE_PRICE_1": 165000,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": null,
+   "DEED_PAGE": null,
+   "MAP_BLOCK_LOT__": "37-2-51",
+   "OBJECTID": 15,
+   "SALE_DATE_1": 20031024,
+   "SALE_PRICE_1": 377000,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 2092,
+   "DEED_PAGE": 1586,
+   "MAP_BLOCK_LOT__": "37-2-50",
+   "OBJECTID": 16,
+   "SALE_DATE_1": 19931200,
+   "SALE_PRICE_1": 185650,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 20170628,
+   "DEED_PAGE": 49246,
+   "MAP_BLOCK_LOT__": "37-2-49",
+   "OBJECTID": 17,
+   "SALE_DATE_1": 20170628,
+   "SALE_PRICE_1": 435000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 2176,
+   "DEED_PAGE": 199,
+   "MAP_BLOCK_LOT__": "37-2-52",
+   "OBJECTID": 18,
+   "SALE_DATE_1": 19940800,
+   "SALE_PRICE_1": 203685,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 20150430,
+   "DEED_PAGE": 33214,
+   "MAP_BLOCK_LOT__": "37-2-53",
+   "OBJECTID": 19,
+   "SALE_DATE_1": 20150430,
+   "SALE_PRICE_1": 325000,
+   "VALIDITY_1": "H"
+  },
+  {
+   "DEED_BOOK": 20220701,
+   "DEED_PAGE": 49949,
+   "MAP_BLOCK_LOT__": "37-2-48",
+   "OBJECTID": 20,
+   "SALE_DATE_1": 20220701,
+   "SALE_PRICE_1": 576000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 2143,
+   "DEED_PAGE": 813,
+   "MAP_BLOCK_LOT__": "37-2-54",
+   "OBJECTID": 21,
+   "SALE_DATE_1": 19940500,
+   "SALE_PRICE_1": 181625,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 2106,
+   "DEED_PAGE": 1436,
+   "MAP_BLOCK_LOT__": "37-2-47",
+   "OBJECTID": 22,
+   "SALE_DATE_1": 19940100,
+   "SALE_PRICE_1": 178725,
+   "VALIDITY_1": null
+  },
+  {
+   "DEED_BOOK": 20190501,
+   "DEED_PAGE": 28940,
+   "MAP_BLOCK_LOT__": "37-2-55",
+   "OBJECTID": 23,
+   "SALE_DATE_1": 20190501,
+   "SALE_PRICE_1": 0,
+   "VALIDITY_1": "G"
+  },
+  {
+   "DEED_BOOK": 20221011,
+   "DEED_PAGE": 72535,
+   "MAP_BLOCK_LOT__": "37-2-58A",
+   "OBJECTID": 24,
+   "SALE_DATE_1": 20221011,
+   "SALE_PRICE_1": 775000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 20201202,
+   "DEED_PAGE": 115847,
+   "MAP_BLOCK_LOT__": "37-2-57A",
+   "OBJECTID": 25,
+   "SALE_DATE_1": 20201202,
+   "SALE_PRICE_1": 505000,
+   "VALIDITY_1": "A"
+  },
+  {
+   "DEED_BOOK": 20230620,
+   "DEED_PAGE": 30953,
+   "MAP_BLOCK_LOT__": "37-2-46",
+   "OBJECTID": 26,
+   "SALE_DATE_1": 20230620,
+   "SALE_PRICE_1": 600000,
+   "VALIDITY_1": "A"
+  }
+ ],
+ "where": "(SALE_DATE_1 >= 19010101)"
+}

@@ -1,0 +1,181 @@
+{
+ "layer": "https://services1.arcgis.com/o3wuEYcU5N00WpI1/arcgis/rest/services/PendOreilleCountyParcels/FeatureServer/0",
+ "rows": [
+  {
+   "deed_number": "0",
+   "geo_id": 433125539033,
+   "objectid": 1961763,
+   "sl_dt": "8/11/1989",
+   "sl_price": 65000
+  },
+  {
+   "deed_number": "20250358029",
+   "geo_id": 433125539034,
+   "objectid": 1961764,
+   "sl_dt": "2/18/2025",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20220349540",
+   "geo_id": 453002410002,
+   "objectid": 1961765,
+   "sl_dt": "7/7/2022",
+   "sl_price": 290000
+  },
+  {
+   "deed_number": "20180332635",
+   "geo_id": 443209450077,
+   "objectid": 1961766,
+   "sl_dt": "8/20/2018",
+   "sl_price": 34500
+  },
+  {
+   "deed_number": "0",
+   "geo_id": 443220339006,
+   "objectid": 1961767,
+   "sl_dt": "6/27/1996",
+   "sl_price": 71000
+  },
+  {
+   "deed_number": "20170329787",
+   "geo_id": 433311510001,
+   "objectid": 1961768,
+   "sl_dt": "10/13/2017",
+   "sl_price": 45000
+  },
+  {
+   "deed_number": "20230353765",
+   "geo_id": 443236549024,
+   "objectid": 1961769,
+   "sl_dt": "9/19/2023",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20200339716",
+   "geo_id": 433928510162,
+   "objectid": 1961770,
+   "sl_dt": "7/23/2020",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20210347052",
+   "geo_id": 453118410001,
+   "objectid": 1961771,
+   "sl_dt": "12/3/2021",
+   "sl_price": 120000
+  },
+  {
+   "deed_number": "20210346592",
+   "geo_id": 443213200001,
+   "objectid": 1961772,
+   "sl_dt": "10/27/2021",
+   "sl_price": 250000
+  },
+  {
+   "deed_number": "20110307662",
+   "geo_id": 443225510003,
+   "objectid": 1961773,
+   "sl_dt": "1/26/2011",
+   "sl_price": 510000
+  },
+  {
+   "deed_number": "20220349100",
+   "geo_id": 443227520008,
+   "objectid": 1961774,
+   "sl_dt": "5/27/2022",
+   "sl_price": 310000
+  },
+  {
+   "deed_number": "",
+   "geo_id": 443001639017,
+   "objectid": 1961775,
+   "sl_dt": "12:00:00 AM",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20250360384",
+   "geo_id": 433720239001,
+   "objectid": 1961776,
+   "sl_dt": "11/24/2025",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20140317806",
+   "geo_id": 433706540049,
+   "objectid": 1961777,
+   "sl_dt": "2/12/2014",
+   "sl_price": 55000
+  },
+  {
+   "deed_number": "20060289078",
+   "geo_id": 453108320002,
+   "objectid": 1961778,
+   "sl_dt": "9/25/2006",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20220348320",
+   "geo_id": 443630510035,
+   "objectid": 1961779,
+   "sl_dt": "3/17/2022",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20240356810",
+   "geo_id": 443529540002,
+   "objectid": 1961780,
+   "sl_dt": "9/20/2024",
+   "sl_price": 535000
+  },
+  {
+   "deed_number": "20140320123",
+   "geo_id": 443130529036,
+   "objectid": 1961781,
+   "sl_dt": "11/21/2014",
+   "sl_price": 180000
+  },
+  {
+   "deed_number": "20200339604",
+   "geo_id": 443330580004,
+   "objectid": 1961782,
+   "sl_dt": "7/17/2020",
+   "sl_price": 1043000
+  },
+  {
+   "deed_number": "0",
+   "geo_id": 433030510017,
+   "objectid": 1961783,
+   "sl_dt": "3/14/2001",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20160325527",
+   "geo_id": 453314000001,
+   "objectid": 1961784,
+   "sl_dt": "6/2/2016",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20210345180",
+   "geo_id": 443222550014,
+   "objectid": 1961785,
+   "sl_dt": "7/19/2021",
+   "sl_price": 167900
+  },
+  {
+   "deed_number": "20080300015",
+   "geo_id": 433707240001,
+   "objectid": 1961786,
+   "sl_dt": "12/22/2008",
+   "sl_price": 0
+  },
+  {
+   "deed_number": "20070290906",
+   "geo_id": 443107500009,
+   "objectid": 1961787,
+   "sl_dt": "1/17/2007",
+   "sl_price": 45000
+  }
+ ],
+ "where": "(geo_id > 0 AND sl_dt IS NOT NULL)"
+}

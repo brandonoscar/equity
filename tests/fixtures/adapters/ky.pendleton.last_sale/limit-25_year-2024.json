@@ -1,0 +1,156 @@
+{
+ "layer": "https://maps.linkgis.org/server/rest/services/Parcel_QueryOnly/MapServer/2",
+ "rows": [
+  {
+   "Deed": "391-747",
+   "DeedDate": 1764547200000,
+   "OBJECTID": 1,
+   "PARCEL_ID": "074-00-00-004.18"
+  },
+  {
+   "Deed": "275-739",
+   "DeedDate": 1202342400000,
+   "OBJECTID": 2,
+   "PARCEL_ID": "074-00-00-004.06"
+  },
+  {
+   "Deed": "297-054",
+   "DeedDate": 1239667200000,
+   "OBJECTID": 3,
+   "PARCEL_ID": "074-00-00-004.16"
+  },
+  {
+   "Deed": "322-457",
+   "DeedDate": 1382918400000,
+   "OBJECTID": 4,
+   "PARCEL_ID": "074-00-00-004.00"
+  },
+  {
+   "Deed": "307-477",
+   "DeedDate": 1303171200000,
+   "OBJECTID": 5,
+   "PARCEL_ID": "074-00-00-004.09"
+  },
+  {
+   "Deed": "234-714",
+   "DeedDate": 980812800000,
+   "OBJECTID": 6,
+   "PARCEL_ID": "074-00-00-004.07"
+  },
+  {
+   "Deed": "354-383",
+   "DeedDate": 1567123200000,
+   "OBJECTID": 7,
+   "PARCEL_ID": "074-00-00-004.08"
+  },
+  {
+   "Deed": "299-433",
+   "DeedDate": 1248912000000,
+   "OBJECTID": 8,
+   "PARCEL_ID": "074-00-00-004.17"
+  },
+  {
+   "Deed": "346-328",
+   "DeedDate": 1517184000000,
+   "OBJECTID": 9,
+   "PARCEL_ID": "074-00-00-006.00"
+  },
+  {
+   "Deed": "346-328",
+   "DeedDate": 1517184000000,
+   "OBJECTID": 10,
+   "PARCEL_ID": "074-00-00-006.00"
+  },
+  {
+   "Deed": "386-717",
+   "DeedDate": 1737936000000,
+   "OBJECTID": 11,
+   "PARCEL_ID": "074-00-00-009.02"
+  },
+  {
+   "Deed": "283-677",
+   "DeedDate": 1172880000000,
+   "OBJECTID": 12,
+   "PARCEL_ID": "074-00-00-009.00"
+  },
+  {
+   "Deed": "370-564",
+   "DeedDate": 1648598400000,
+   "OBJECTID": 13,
+   "PARCEL_ID": "074-00-00-010.00"
+  },
+  {
+   "Deed": "370-564",
+   "DeedDate": 1648598400000,
+   "OBJECTID": 14,
+   "PARCEL_ID": "074-00-00-011.00"
+  },
+  {
+   "Deed": "184-169",
+   "DeedDate": 744163200000,
+   "OBJECTID": 15,
+   "PARCEL_ID": "074-00-00-012.00"
+  },
+  {
+   "Deed": "364-475",
+   "DeedDate": 1622073600000,
+   "OBJECTID": 16,
+   "PARCEL_ID": "074-00-00-013.00"
+  },
+  {
+   "Deed": "395-013",
+   "DeedDate": 1780531200000,
+   "OBJECTID": 17,
+   "PARCEL_ID": "074-00-00-016.00"
+  },
+  {
+   "Deed": "397-257",
+   "DeedDate": 1791158400000,
+   "OBJECTID": 18,
+   "PARCEL_ID": "074-00-00-016.01"
+  },
+  {
+   "Deed": "142-325",
+   "DeedDate": 338256000000,
+   "OBJECTID": 19,
+   "PARCEL_ID": "074-00-00-017.00"
+  },
+  {
+   "Deed": "384-633",
+   "DeedDate": 1726272000000,
+   "OBJECTID": 20,
+   "PARCEL_ID": "078-00-00-014.00"
+  },
+  {
+   "Deed": "219-515",
+   "DeedDate": 924566400000,
+   "OBJECTID": 21,
+   "PARCEL_ID": "079-00-00-001.01"
+  },
+  {
+   "Deed": "268-526",
+   "DeedDate": 1107475200000,
+   "OBJECTID": 22,
+   "PARCEL_ID": "079-00-00-003.01"
+  },
+  {
+   "Deed": "319-619",
+   "DeedDate": 1373932800000,
+   "OBJECTID": 23,
+   "PARCEL_ID": "079-00-00-003.02"
+  },
+  {
+   "Deed": "251-696",
+   "DeedDate": 1044835200000,
+   "OBJECTID": 24,
+   "PARCEL_ID": "079-00-00-005.00"
+  },
+  {
+   "Deed": "319-624",
+   "DeedDate": 1373932800000,
+   "OBJECTID": 25,
+   "PARCEL_ID": "079-00-00-003.00"
+  }
+ ],
+ "where": "(DeedDate > DATE '1900-01-02' AND DeedDate <= CURRENT_TIMESTAMP)"
+}

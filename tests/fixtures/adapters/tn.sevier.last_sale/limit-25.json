@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/Parcel_Sevier_County/FeatureServer/0",
+ "rows": [
+  {
+   "DEED_BOOK": "   00130",
+   "DEED_PAGE": "   00434",
+   "GISLINK": "078001    00300",
+   "OBJECTID": 1,
+   "PRICE": 0,
+   "SALEDATE": -335059200000,
+   "TYPEINSTR": " "
+  },
+  {
+   "DEED_BOOK": "    6915",
+   "DEED_PAGE": "     685",
+   "GISLINK": "078005    07402",
+   "OBJECTID": 2,
+   "PRICE": 369225,
+   "SALEDATE": 1775001600000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "     492",
+   "DEED_PAGE": "     147",
+   "GISLINK": "078001    00200",
+   "OBJECTID": 3,
+   "PRICE": 1,
+   "SALEDATE": 728956800000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    6915",
+   "DEED_PAGE": "     685",
+   "GISLINK": "078005    07412",
+   "OBJECTID": 4,
+   "PRICE": 369225,
+   "SALEDATE": 1775001600000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    5128",
+   "DEED_PAGE": "      81",
+   "GISLINK": "078002    12904",
+   "OBJECTID": 5,
+   "PRICE": 34000,
+   "SALEDATE": 1525305600000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    4971",
+   "DEED_PAGE": "     181",
+   "GISLINK": "078001O A 00100",
+   "OBJECTID": 6,
+   "PRICE": 90000,
+   "SALEDATE": 1501459200000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    5972",
+   "DEED_PAGE": "     393",
+   "GISLINK": "078005M B 00100",
+   "OBJECTID": 7,
+   "PRICE": 370000,
+   "SALEDATE": 1639612800000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    3217",
+   "DEED_PAGE": "     685",
+   "GISLINK": "078002    12903",
+   "OBJECTID": 8,
+   "PRICE": 0,
+   "SALEDATE": 1226275200000,
+   "TYPEINSTR": " "
+  },
+  {
+   "DEED_BOOK": "     512",
+   "DEED_PAGE": "     401",
+   "GISLINK": "078004    02002",
+   "OBJECTID": 9,
+   "PRICE": 9600,
+   "SALEDATE": 756000000000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    6167",
+   "DEED_PAGE": "     158",
+   "GISLINK": "078002    12900",
+   "OBJECTID": 10,
+   "PRICE": 0,
+   "SALEDATE": 1175472000000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    5875",
+   "DEED_PAGE": "     684",
+   "GISLINK": "078002    12902",
+   "OBJECTID": 11,
+   "PRICE": 265000,
+   "SALEDATE": 1630281600000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    3127",
+   "DEED_PAGE": "     527",
+   "GISLINK": "078002    12901",
+   "OBJECTID": 12,
+   "PRICE": 0,
+   "SALEDATE": 1214784000000,
+   "TYPEINSTR": " "
+  },
+  {
+   "DEED_BOOK": "    6551",
+   "DEED_PAGE": "     436",
+   "GISLINK": "078002    07618",
+   "OBJECTID": 13,
+   "PRICE": 0,
+   "SALEDATE": 1721174400000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    6905",
+   "DEED_PAGE": "      57",
+   "GISLINK": "078002    07615",
+   "OBJECTID": 14,
+   "PRICE": 0,
+   "SALEDATE": 1773100800000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    7038",
+   "DEED_PAGE": "     653",
+   "GISLINK": "078002    03901",
+   "OBJECTID": 15,
+   "PRICE": 0,
+   "SALEDATE": 1790035200000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    6551",
+   "DEED_PAGE": "     436",
+   "GISLINK": "078002    07600",
+   "OBJECTID": 16,
+   "PRICE": 0,
+   "SALEDATE": 1721174400000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    6108",
+   "DEED_PAGE": "     197",
+   "GISLINK": "078002    07501",
+   "OBJECTID": 17,
+   "PRICE": 0,
+   "SALEDATE": 1645574400000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    6108",
+   "DEED_PAGE": "     199",
+   "GISLINK": "078002    07500",
+   "OBJECTID": 18,
+   "PRICE": 0,
+   "SALEDATE": 1645574400000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    2201",
+   "DEED_PAGE": "     184",
+   "GISLINK": "078002    08002",
+   "OBJECTID": 19,
+   "PRICE": 0,
+   "SALEDATE": 1111104000000,
+   "TYPEINSTR": " "
+  },
+  {
+   "DEED_BOOK": "    3185",
+   "DEED_PAGE": "      61",
+   "GISLINK": "078003    00200",
+   "OBJECTID": 20,
+   "PRICE": 107327,
+   "SALEDATE": 1220572800000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    6817",
+   "DEED_PAGE": "      34",
+   "GISLINK": "078002L B 00300",
+   "OBJECTID": 21,
+   "PRICE": 0,
+   "SALEDATE": 1762473600000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "     442",
+   "DEED_PAGE": "     585",
+   "GISLINK": "078003    00703",
+   "OBJECTID": 22,
+   "PRICE": 1000,
+   "SALEDATE": 652665600000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    5024",
+   "DEED_PAGE": "     523",
+   "GISLINK": "078003    00701",
+   "OBJECTID": 23,
+   "PRICE": 10900,
+   "SALEDATE": 1507680000000,
+   "TYPEINSTR": "WD"
+  },
+  {
+   "DEED_BOOK": "    6662",
+   "DEED_PAGE": "     562",
+   "GISLINK": "078003    00700",
+   "OBJECTID": 24,
+   "PRICE": 0,
+   "SALEDATE": 1739836800000,
+   "TYPEINSTR": "QC"
+  },
+  {
+   "DEED_BOOK": "    6484",
+   "DEED_PAGE": "     594",
+   "GISLINK": "078003    00500",
+   "OBJECTID": 25,
+   "PRICE": 185000,
+   "SALEDATE": 1711584000000,
+   "TYPEINSTR": "WD"
+  }
+ ],
+ "where": "(SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,38 @@
+source_id: ga.dekalb.sales_history
+state: GA
+county_fips: "13089"   # DeKalb County
+# DeKalb County GA "TYLER_SALES" (ArcGIS Online table, owner DeKalbGISAdmin; 264,103 rows on
+# 2026-12-24, edited 2026-12-16, sale dates 1901 to 2026-11-19): the assessor's sales with the
+# parcel, deed book and page, sale date, price, sellers (OLDOWN, OLDOWN2), buyers (OWN1,
+# OWN2), instrument code (INSTRTYP), the assessor's validity code (SALEVAL) and the number of
+# parcels in the sale (NOPAR). SALEDT is the date loaded; RECORDDT is filled only on newer rows.
+# The price is PRICE as published (ADJPRICE is the county's adjustment and is not loaded).
+# Rows marked CUR = 'D' (1,401) are deleted at the source and not read.
+# INSTRTYP: LW 110k, WD 86k, QC 40k, AF, EX, TR, AD, CW, MC and others. TODO(Brandon): confirm
+# the codes (the table does not define them); all are loaded as DEED with the code kept.
+api: arcgis
+layer_url: https://services2.arcgis.com/IxVN2oUE9EYLSnPE/arcgis/rest/services/TYLER_SALES/FeatureServer/3
+order_by: [ESRI_OID]
+select: [ESRI_OID, PARID, SALEKEY, SALEDT, PRICE, BOOK, PAGE, INSTRTYP, SALEVAL, NOPAR, OLDOWN, OLDOWN2, OWN1, OWN2]
+where: "CUR = 'Y'"
+date_field: SALEDT
+partition: oid
+oid_window: 20000
+uid: [PARID, SALEKEY]
+doc_type: DEED
+doc_type_raw: {field: INSTRTYP}
+consideration: PRICE
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: SALEVAL, parcels_in_sale: NOPAR}
+parties:
+  - {role: grantor, name: OLDOWN}
+  - {role: grantor, name: OLDOWN2}
+  - {role: grantee, name: OWN1}
+  - {role: grantee, name: OWN2}
+parcel: {kind: pin, field: PARID, county_fips: "13089"}   # '06 309 01 014' = ga.dekalb.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c456709fc0d840c8b50a45764862b555
+  summary: "DeKalb County GA public ArcGIS Online table 'TYLER_SALES' (owner DeKalbGISAdmin, DeKalb County GIS), free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-24): no license grant, no use, resale or redistribution clause. services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

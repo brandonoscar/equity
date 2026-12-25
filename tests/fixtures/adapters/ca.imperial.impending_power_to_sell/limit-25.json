@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "address": "2461 TEST ST",
+   "amount": "767.12",
+   "apn": "008-584-007-000",
+   "assessee": "TESTOWNER DD3E53",
+   "defaulted_on": "JUNE 30, 2018"
+  },
+  {
+   "address": "8754 TEST ST",
+   "amount": "3,152.37",
+   "apn": "023-443-003-000",
+   "assessee": "TESTOWNER EE8815",
+   "defaulted_on": "JUNE 30, 2018"
+  },
+  {
+   "address": "",
+   "amount": "497.80",
+   "apn": "033-403-027-000",
+   "assessee": "TESTOWNER 097B6B",
+   "defaulted_on": "JUNE 30, 2018"
+  },
+  {
+   "address": "239 TEST ST",
+   "amount": "12,488.98",
+   "apn": "045-371-018-000",
+   "assessee": "TESTOWNER C1F1B6",
+   "defaulted_on": "JUNE 30, 2019"
+  },
+  {
+   "address": "",
+   "amount": "6,481.36",
+   "apn": "045-470-023-000",
+   "assessee": "TESTOWNER 336826",
+   "defaulted_on": "JUNE 30, 2019"
+  },
+  {
+   "address": "1701 TEST ST",
+   "amount": "14,482.82",
+   "apn": "054-280-048-000",
+   "assessee": "TESTOWNER A02126 LLC",
+   "defaulted_on": "JUNE 30, 2019"
+  },
+  {
+   "address": "5146 TEST ST",
+   "amount": "3,234.99",
+   "apn": "001-871-016-000",
+   "assessee": "TESTOWNER 304896",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "6157 TEST ST",
+   "amount": "502.29",
+   "apn": "001-893-009-000",
+   "assessee": "TESTOWNER 767FD2",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "326 TEST ST",
+   "amount": "2,601.42",
+   "apn": "002-206-006-000",
+   "assessee": "TESTOWNER 79A8DD",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "5395 TEST ST",
+   "amount": "944.41",
+   "apn": "008-111-006-000",
+   "assessee": "TESTOWNER 76093C",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "6549 TEST ST",
+   "amount": "1,154.75",
+   "apn": "009-423-010-000",
+   "assessee": "TESTOWNER A0C8E6",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "592 TEST ST",
+   "amount": "1,630.25",
+   "apn": "010-223-006-000",
+   "assessee": "TESTOWNER F46DFF",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "8909 TEST ST",
+   "amount": "435.02",
+   "apn": "011-402-007-000",
+   "assessee": "TESTOWNER 086F15",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "7713 TEST ST",
+   "amount": "1,900.94",
+   "apn": "012-292-015-000",
+   "assessee": "TESTOWNER F1AD81",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "7663 TEST ST",
+   "amount": "6,916.71",
+   "apn": "023-351-014-000",
+   "assessee": "TESTOWNER F46C68",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "2757 TEST ST",
+   "amount": "6,146.15",
+   "apn": "044-470-010-000",
+   "assessee": "TESTOWNER 57FD78",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "4874 TEST ST",
+   "amount": "2,752.06",
+   "apn": "046-142-019-000",
+   "assessee": "TESTOWNER 44E126",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "2787 TEST ST",
+   "amount": "569.67",
+   "apn": "047-461-073-000",
+   "assessee": "TESTOWNER 0A7FB2",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "8927 TEST ST",
+   "amount": "1,520.14",
+   "apn": "049-102-003-000",
+   "assessee": "TESTOWNER D73C13",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "5646 TEST ST",
+   "amount": "3,569.75",
+   "apn": "049-163-032-000",
+   "assessee": "TESTOWNER 2A3FE3",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "3005 TEST ST",
+   "amount": "51,543.42",
+   "apn": "052-690-011-000",
+   "assessee": "TESTOWNER 2ED465",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "7896 TEST ST",
+   "amount": "19,274.77",
+   "apn": "054-280-028-000",
+   "assessee": "TESTOWNER A02126 LLC",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "8172 TEST ST",
+   "amount": "7,507.68",
+   "apn": "056-490-005-000",
+   "assessee": "TESTOWNER 3DE779",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "5078 TEST ST",
+   "amount": "3,326.34",
+   "apn": "058-713-003-000",
+   "assessee": "TESTOWNER 2C3182",
+   "defaulted_on": "JUNE 30, 2020"
+  },
+  {
+   "address": "1405 TEST ST",
+   "amount": "9,264.24",
+   "apn": "058-823-005-000",
+   "assessee": "TESTOWNER 0C420A",
+   "defaulted_on": "JUNE 30, 2020"
+  }
+ ],
+ "url": "https://treasurer-taxcollector.imperialcounty.org/wp-content/uploads/2026/05/Impending-Publication-TTC-May-2026.pdf"
+}

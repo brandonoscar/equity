@@ -1,0 +1,206 @@
+{
+ "layer": "https://services9.arcgis.com/Vhoecg08noPQ7wRF/arcgis/rest/services/Parcels_2026_MAR_Att/FeatureServer/0",
+ "rows": [
+  {
+   "DEED_BK": "516",
+   "DEED_PG": "819    ",
+   "OBJECTID": 1,
+   "Parcel_No": "262-1-4-9",
+   "SALE_DATE": "07/11/2007",
+   "SALE_PRICE": "80000     "
+  },
+  {
+   "DEED_BK": "309",
+   "DEED_PG": "151    ",
+   "OBJECTID": 2,
+   "Parcel_No": "268-3-4",
+   "SALE_DATE": "04/28/2025",
+   "SALE_PRICE": "206000    "
+  },
+  {
+   "DEED_BK": "634",
+   "DEED_PG": "351    ",
+   "OBJECTID": 3,
+   "Parcel_No": "268-3-12",
+   "SALE_DATE": "12/14/2017",
+   "SALE_PRICE": "130000    "
+  },
+  {
+   "DEED_BK": "645",
+   "DEED_PG": "649    ",
+   "OBJECTID": 4,
+   "Parcel_No": "262-1-2-4",
+   "SALE_DATE": "12/14/2018",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "706",
+   "DEED_PG": "992    ",
+   "OBJECTID": 5,
+   "Parcel_No": "268-2-29",
+   "SALE_DATE": "04/25/2023",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "640",
+   "DEED_PG": "579    ",
+   "OBJECTID": 6,
+   "Parcel_No": "386-A-10",
+   "SALE_DATE": "07/06/2018",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "593",
+   "DEED_PG": "732    ",
+   "OBJECTID": 7,
+   "Parcel_No": "268-2-30",
+   "SALE_DATE": "04/18/2014",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "587",
+   "DEED_PG": "1    ",
+   "OBJECTID": 9,
+   "Parcel_No": "268-2-32",
+   "SALE_DATE": "09/05/2013",
+   "SALE_PRICE": "98000     "
+  },
+  {
+   "DEED_BK": "356",
+   "DEED_PG": "607    ",
+   "OBJECTID": 10,
+   "Parcel_No": "268-2-33",
+   "SALE_DATE": "06/12/1998",
+   "SALE_PRICE": "85000     "
+  },
+  {
+   "DEED_BK": "89",
+   "DEED_PG": "811   ",
+   "OBJECTID": 12,
+   "Parcel_No": "268-4-34",
+   "SALE_DATE": "06/29/2015",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "683",
+   "DEED_PG": "681    ",
+   "OBJECTID": 13,
+   "Parcel_No": "268-5-73",
+   "SALE_DATE": "09/27/2021",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "553",
+   "DEED_PG": "852    ",
+   "OBJECTID": 14,
+   "Parcel_No": "268-5-80",
+   "SALE_DATE": "08/10/2010",
+   "SALE_PRICE": "79500     "
+  },
+  {
+   "DEED_BK": "526",
+   "DEED_PG": "557    ",
+   "OBJECTID": 16,
+   "Parcel_No": "268-5-45",
+   "SALE_DATE": "03/06/2008",
+   "SALE_PRICE": "64000     "
+  },
+  {
+   "DEED_BK": "710",
+   "DEED_PG": "575    ",
+   "OBJECTID": 17,
+   "Parcel_No": "268-5-47",
+   "SALE_DATE": "08/04/2023",
+   "SALE_PRICE": "257000    "
+  },
+  {
+   "DEED_BK": "710",
+   "DEED_PG": "575    ",
+   "OBJECTID": 18,
+   "Parcel_No": "268-5-48",
+   "SALE_DATE": "08/04/2023",
+   "SALE_PRICE": "257000    "
+  },
+  {
+   "DEED_BK": "710",
+   "DEED_PG": "575    ",
+   "OBJECTID": 19,
+   "Parcel_No": "268-5-50",
+   "SALE_DATE": "08/04/2023",
+   "SALE_PRICE": "257000    "
+  },
+  {
+   "DEED_BK": "428",
+   "DEED_PG": "114    ",
+   "OBJECTID": 20,
+   "Parcel_No": "268-5-3",
+   "SALE_DATE": "11/07/2002",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "498",
+   "DEED_PG": "469    ",
+   "OBJECTID": 26,
+   "Parcel_No": "269-2-175A",
+   "SALE_DATE": "06/01/2006",
+   "SALE_PRICE": "89900     "
+  },
+  {
+   "DEED_BK": "701",
+   "DEED_PG": "952    ",
+   "OBJECTID": 27,
+   "Parcel_No": "269-2-174",
+   "SALE_DATE": "11/18/2022",
+   "SALE_PRICE": "148000    "
+  },
+  {
+   "DEED_BK": "684",
+   "DEED_PG": "91    ",
+   "OBJECTID": 28,
+   "Parcel_No": "269-4-216",
+   "SALE_DATE": "10/05/2021",
+   "SALE_PRICE": "155000    "
+  },
+  {
+   "DEED_BK": "492",
+   "DEED_PG": "717    ",
+   "OBJECTID": 29,
+   "Parcel_No": "269-4-327",
+   "SALE_DATE": "01/26/2006",
+   "SALE_PRICE": "82000     "
+  },
+  {
+   "DEED_BK": "529",
+   "DEED_PG": "514    ",
+   "OBJECTID": 30,
+   "Parcel_No": "269-4-332",
+   "SALE_DATE": "05/14/2025",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "529",
+   "DEED_PG": "514    ",
+   "OBJECTID": 31,
+   "Parcel_No": "269-4-333",
+   "SALE_DATE": "05/14/2025",
+   "SALE_PRICE": "0         "
+  },
+  {
+   "DEED_BK": "542",
+   "DEED_PG": "228    ",
+   "OBJECTID": 34,
+   "Parcel_No": "269-6-321",
+   "SALE_DATE": "06/09/2009",
+   "SALE_PRICE": "59850     "
+  },
+  {
+   "DEED_BK": "681",
+   "DEED_PG": "809    ",
+   "OBJECTID": 35,
+   "Parcel_No": "269-6-21",
+   "SALE_DATE": "08/24/2021",
+   "SALE_PRICE": "200000    "
+  }
+ ],
+ "where": "(SALE_DATE > ' ')"
+}

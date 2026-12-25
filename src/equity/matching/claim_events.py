@@ -15,12 +15,14 @@ sold or renewed, so the action gate (equity.matching.gate) and the derived facts
                        list's '(satisfied)' mark)
     event_on the date of the statement (NULL when the record gives none)
     origin   the table it came from (judgment_event, judgment_lien_filing, clock_event,
-             instrument_ref, citation, doc_type_raw)
+             instrument_ref, citation, doc_type_raw, docket_entry)
     from_uid the recorded document that says so (instrument_ref and citations), else NULL
 
 From each table:
     judgment_event        satisfied, vacated -> released; assigned -> assigned;
                           renewed, revived -> renewed (partial_satisfaction is not a release)
+    docket_entry          a court that posts each paper alone (PAPER_EVENTS): its satisfaction
+                          -> released, its renewal -> renewed, joined by case number
     judgment_lien_filing  satisfaction, release, vacated -> released; assignment -> assigned;
                           renewal, revival -> renewed (basis by venue: court -> docket)
     clock_event           renewal_granted, revived -> renewed
@@ -65,6 +67,13 @@ FILING_KINDS = {"satisfaction": "released", "release": "released", "vacated": "r
                 "assignment": "assigned", "renewal": "renewed", "revival": "renewed"}  # fmt: skip
 CLOCK_EVENTS = {"renewal_granted": "renewed", "revived": "renewed"}
 REF_TYPES = {"releases": "released", "assigns": "assigned"}
+# Courts that post each paper of a case on its own, on its day: the paper that satisfies or renews
+# a judgment is a docket line of the case, stored apart from the judgment. {source: {text: event}}
+PAPER_EVENTS = {
+    "ut.courts.judgment_documents": {
+        "Satisfaction of judgment": "satisfied", "Renewal of judgment": "renewed",
+    },
+}  # fmt: skip
 CITE_REF_TYPES = frozenset({"releases", "partial_release", "assigns"})
 CITE_FIELDS = frozenset({"legal_desc_raw"})
 
@@ -77,6 +86,48 @@ class Citation:
     book_page: str | None
     instrument: str | None
     ref_types: dict[str, str]
+
+
+def paper_events(con: duckdb.DuckDBPyConnection, name: str, lake: Path,
+                 sources: list[str]) -> None:  # fmt: skip
+    """Create temp table `name` (judgment_uid, event, event_date): the papers of PAPER_EVENTS
+    joined to the judgment of the same source, court and case number, entered no later than the
+    paper. A case with two judgments in the source is left alone: the paper does not say which."""
+    from equity.matching.resolve import _view
+
+    srcs = sorted(set(sources) & set(PAPER_EVENTS))
+    con.execute(
+        f"CREATE OR REPLACE TEMP TABLE {name}"
+        " (judgment_uid VARCHAR, event VARCHAR, event_date DATE)"
+    )
+    if not srcs:
+        return
+    v = "VARCHAR"
+    _view(con, name + "_line", lake, srcs, "docket_entry",
+          {"case_uid": v, "source_id": v, "entry_date": "DATE", "text": v})  # fmt: skip
+    _view(con, name + "_case", lake, srcs, "court_case",
+          {"case_uid": v, "source_id": v, "court_id": v, "case_number_norm": v})  # fmt: skip
+    _view(con, name + "_judg", lake, srcs, "judgment",
+          {"judgment_uid": v, "case_uid": v, "source_id": v, "entered_on": "DATE"})  # fmt: skip
+    con.execute(f"CREATE OR REPLACE TEMP TABLE {name}_text (source_id {v}, text {v}, event {v})")
+    con.executemany(f"INSERT INTO {name}_text VALUES (?, ?, ?)",  # noqa: S608
+                    [(s, t, e) for s in srcs for t, e in PAPER_EVENTS[s].items()])  # fmt: skip
+    con.execute(f"""
+        INSERT INTO {name}
+        WITH j AS (
+            SELECT c.source_id, c.court_id, c.case_number_norm,
+                   min(j.judgment_uid) AS judgment_uid, min(j.entered_on) AS entered_on
+            FROM {name}_judg j JOIN {name}_case c USING (case_uid, source_id)
+            WHERE c.case_number_norm IS NOT NULL
+            GROUP BY 1, 2, 3 HAVING count(DISTINCT j.judgment_uid) = 1
+        )
+        SELECT DISTINCT j.judgment_uid, k.event, l.entry_date
+        FROM {name}_line l
+        JOIN {name}_text k ON k.source_id = l.source_id AND k.text = l.text
+        JOIN {name}_case c ON c.case_uid = l.case_uid AND c.source_id = l.source_id
+        JOIN j ON j.source_id = c.source_id AND j.court_id IS NOT DISTINCT FROM c.court_id
+             AND j.case_number_norm = c.case_number_norm AND l.entry_date >= j.entered_on
+    """)  # noqa: S608 - names are this module's own
 
 
 def citations(config_dir: Path | None = None) -> dict[str, Citation]:
@@ -165,6 +216,7 @@ def build(
     srcs = sorted(set(sources))
     p = out + "_"
     _view(con, p + "event", lake, srcs, "judgment_event", EVENT_COLS)
+    paper_events(con, p + "paper", lake, srcs)
     _view(con, p + "filing", lake, srcs, "judgment_lien_filing", FILING_COLS)
     _view(con, p + "clock", lake, srcs, "clock_event", CLOCK_COLS)
     _view(con, p + "ref", lake, srcs, "instrument_ref", REF_COLS)
@@ -177,6 +229,10 @@ def build(
             SELECT e.judgment_uid AS uid, k.kind, 'docket' AS basis, e.event_date AS event_on,
                    'judgment_event' AS origin, NULL::VARCHAR AS from_uid
             FROM {p}event e JOIN (VALUES {_values(JUDGMENT_EVENTS)}) k(v, kind)
+              ON k.v = e.event
+            UNION ALL
+            SELECT e.judgment_uid, k.kind, 'docket', e.event_date, 'docket_entry', NULL
+            FROM {p}paper e JOIN (VALUES {_values(JUDGMENT_EVENTS)}) k(v, kind)
               ON k.v = e.event
             UNION ALL
             SELECT f.judgment_uid, k.kind,

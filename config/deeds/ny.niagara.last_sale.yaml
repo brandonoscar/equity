@@ -1,0 +1,30 @@
+source_id: ny.niagara.last_sale
+state: NY
+county_fips: "36063"
+# Niagara County NY parcel layer (the layer ny.niagara.parcels reads;
+# 94,318 rows, 8,921 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price, book and page.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 36063-<SwisCode SBL>: the ny.niagara.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4
+where: "SaleDate IS NOT NULL AND SaleDate <> ' '"
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, SwisCode, SBL, SaleDate, SalePrice, Book, Page]
+date_field: SaleDate
+single_partition: true
+date_format: {SaleDate: us text}
+join_fields:
+  parcel_key: {fields: [SwisCode, SBL], sep: "-"}
+uid: [parcel_key, SaleDate]
+doc_type: DEED
+doc_type_raw: Niagara County NY assessor last sale
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_key, county_fips: "36063"}   # = ny.niagara.parcels parcel_id
+terms:
+  url: https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4
+  summary: 'The ny.niagara.parcels layer: public ArcGIS REST, no login, token or fee; layer copyright says the map is for tax purposes and not to be reproduced for surveying or conveyancing (read 2026-12-23). gis.niagaracounty.gov/robots.txt answers 404 (no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

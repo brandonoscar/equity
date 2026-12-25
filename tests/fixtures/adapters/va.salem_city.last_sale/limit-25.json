@@ -1,0 +1,206 @@
+{
+ "layer": "https://services7.arcgis.com/RL8aZgZHmJOdyNXk/arcgis/rest/services/TaxParcels/FeatureServer/5",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "date_of_transfer": "10/02/2023",
+   "deed_book_ref": "230001799",
+   "prev_owner": "TESTOWNER FC8790",
+   "sale_price": "279950",
+   "tax_map_number": "100-1-1"
+  },
+  {
+   "OBJECTID": 2,
+   "date_of_transfer": "06/28/2018",
+   "deed_book_ref": "180001458",
+   "prev_owner": "TESTOWNER 84FC3E",
+   "sale_price": "235000",
+   "tax_map_number": "100-1-2"
+  },
+  {
+   "OBJECTID": 3,
+   "date_of_transfer": "05/18/2012",
+   "deed_book_ref": "120001230",
+   "prev_owner": "TESTOWNER 4D99DE",
+   "sale_price": "0",
+   "tax_map_number": "100-1-3"
+  },
+  {
+   "OBJECTID": 4,
+   "date_of_transfer": "01/30/1998",
+   "deed_book_ref": "278-14(F)*",
+   "prev_owner": "TESTOWNER 16AB5B",
+   "sale_price": "0",
+   "tax_map_number": "100-1-4"
+  },
+  {
+   "OBJECTID": 5,
+   "date_of_transfer": "10/24/2014",
+   "deed_book_ref": "140002212",
+   "prev_owner": "TESTOWNER FD1E3C",
+   "sale_price": "179950",
+   "tax_map_number": "100-1-4.1"
+  },
+  {
+   "OBJECTID": 6,
+   "date_of_transfer": "09/25/2026",
+   "deed_book_ref": "260002186",
+   "prev_owner": "TESTOWNER 2C6D69",
+   "sale_price": "334950",
+   "tax_map_number": "100-1-5"
+  },
+  {
+   "OBJECTID": 7,
+   "date_of_transfer": "08/01/2016",
+   "deed_book_ref": "160001820",
+   "prev_owner": "TESTOWNER 3E0A49",
+   "sale_price": "149000",
+   "tax_map_number": "100-2-10"
+  },
+  {
+   "OBJECTID": 8,
+   "date_of_transfer": "08/26/2015",
+   "deed_book_ref": "150001933",
+   "prev_owner": "TESTOWNER 7AECA8 INC",
+   "sale_price": "",
+   "tax_map_number": "100-2-11"
+  },
+  {
+   "OBJECTID": 9,
+   "date_of_transfer": "06/29/2020",
+   "deed_book_ref": "200001662",
+   "prev_owner": "TESTOWNER CD6710",
+   "sale_price": "",
+   "tax_map_number": "100-2-12"
+  },
+  {
+   "OBJECTID": 10,
+   "date_of_transfer": "07/08/2016",
+   "deed_book_ref": "160001557",
+   "prev_owner": "TESTOWNER 40012C LLC",
+   "sale_price": "236000",
+   "tax_map_number": "100-2-13"
+  },
+  {
+   "OBJECTID": 11,
+   "date_of_transfer": "07/01/2024",
+   "deed_book_ref": "240001250",
+   "prev_owner": "TESTOWNER E228E7",
+   "sale_price": "347000",
+   "tax_map_number": "100-2-14"
+  },
+  {
+   "OBJECTID": 12,
+   "date_of_transfer": "07/31/2026",
+   "deed_book_ref": "260001683",
+   "prev_owner": "TESTOWNER 19E74E",
+   "sale_price": "479950",
+   "tax_map_number": "100-2-15"
+  },
+  {
+   "OBJECTID": 13,
+   "date_of_transfer": "06/01/2015",
+   "deed_book_ref": "150001159",
+   "prev_owner": "TESTOWNER 408D54",
+   "sale_price": "196250",
+   "tax_map_number": "100-2-16"
+  },
+  {
+   "OBJECTID": 14,
+   "date_of_transfer": "02/08/2022",
+   "deed_book_ref": "W220000027",
+   "prev_owner": "TESTOWNER 34904E",
+   "sale_price": "",
+   "tax_map_number": "100-2-17"
+  },
+  {
+   "OBJECTID": 15,
+   "date_of_transfer": "10/13/2009",
+   "deed_book_ref": "W090000172",
+   "prev_owner": "TESTOWNER 19EF60",
+   "sale_price": "0",
+   "tax_map_number": "100-2-18"
+  },
+  {
+   "OBJECTID": 16,
+   "date_of_transfer": "07/29/2014",
+   "deed_book_ref": "140001618",
+   "prev_owner": "TESTOWNER 20B51B",
+   "sale_price": "",
+   "tax_map_number": "100-2-19"
+  },
+  {
+   "OBJECTID": 17,
+   "date_of_transfer": "04/19/2005",
+   "deed_book_ref": "PB10-79",
+   "prev_owner": "TESTOWNER DEC068",
+   "sale_price": "0",
+   "tax_map_number": "100-2-2"
+  },
+  {
+   "OBJECTID": 18,
+   "date_of_transfer": "05/30/2006",
+   "deed_book_ref": "060001917(S)",
+   "prev_owner": "TESTOWNER 9C72BC",
+   "sale_price": "154600",
+   "tax_map_number": "100-2-20"
+  },
+  {
+   "OBJECTID": 19,
+   "date_of_transfer": "06/15/1974",
+   "deed_book_ref": "33-370",
+   "prev_owner": "",
+   "sale_price": "23500",
+   "tax_map_number": "100-2-20.1"
+  },
+  {
+   "OBJECTID": 20,
+   "date_of_transfer": "09/27/2018",
+   "deed_book_ref": "180002217",
+   "prev_owner": "TESTOWNER 9E1E67",
+   "sale_price": "123500",
+   "tax_map_number": "100-2-21"
+  },
+  {
+   "OBJECTID": 21,
+   "date_of_transfer": "03/16/2018",
+   "deed_book_ref": "180000633",
+   "prev_owner": "TESTOWNER B394F5 LLC",
+   "sale_price": "101000",
+   "tax_map_number": "100-2-22"
+  },
+  {
+   "OBJECTID": 22,
+   "date_of_transfer": "09/08/2026",
+   "deed_book_ref": "260002036",
+   "prev_owner": "TESTOWNER DA1C10",
+   "sale_price": "",
+   "tax_map_number": "100-2-22.1"
+  },
+  {
+   "OBJECTID": 23,
+   "date_of_transfer": "08/26/2015",
+   "deed_book_ref": "150001933",
+   "prev_owner": "TESTOWNER 7AECA8 INC",
+   "sale_price": "",
+   "tax_map_number": "100-2-23"
+  },
+  {
+   "OBJECTID": 24,
+   "date_of_transfer": "08/26/2015",
+   "deed_book_ref": "150001933",
+   "prev_owner": "TESTOWNER 7AECA8 INC",
+   "sale_price": "",
+   "tax_map_number": "100-2-25"
+  },
+  {
+   "OBJECTID": 25,
+   "date_of_transfer": "07/17/2018",
+   "deed_book_ref": "180001625",
+   "prev_owner": "TESTOWNER 67E6BE",
+   "sale_price": "230000",
+   "tax_map_number": "100-2-26"
+  }
+ ],
+ "where": "(tax_map_number IS NOT NULL AND tax_map_number <> '' AND date_of_transfer > ' ')"
+}

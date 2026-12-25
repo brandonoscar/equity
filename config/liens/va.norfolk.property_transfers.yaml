@@ -7,8 +7,8 @@ county_fips: "51710"
 # consideration and the Clerk's document number. Only those columns are read (the current
 # owner and site address are not taken). One DEED instrument per parcel and transfer
 # (grantor = seller, grantee = buyer) on 51710-<GPIN>, the va.norfolk_city.parcels PARCELID.
-# The FY19 .. FY26 datasets keep each earlier year's last transfer; not loaded (they would
-# duplicate the instruments of this one).
+# The FY19 .. FY26 datasets keep each earlier year's last transfer: the ones not listed here are
+# va.norfolk.property_transfers_2019_2026.
 portal: https://data.norfolk.gov
 dataset: qva7-tzrf
 order_by: [gpin, extension, ":id"]

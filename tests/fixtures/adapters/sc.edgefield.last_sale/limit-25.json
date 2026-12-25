@@ -1,0 +1,231 @@
+{
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Edgefield_McCormick_Greenwood_Web_Map_WFL1/FeatureServer/9",
+ "rows": [
+  {
+   "Considerat": "175000",
+   "Deed_Book": "2152",
+   "Deed_Page": "330",
+   "Instrmnt_D": 20240923,
+   "OBJECTID_1": 1,
+   "PIN": "004-00-00-001-000",
+   "Prev_Owner": "TESTOWNER 8A60CE"
+  },
+  {
+   "Considerat": "1",
+   "Deed_Book": "1960",
+   "Deed_Page": "209",
+   "Instrmnt_D": 20220308,
+   "OBJECTID_1": 2,
+   "PIN": "004-00-00-062-000",
+   "Prev_Owner": "TESTOWNER D3E5F2"
+  },
+  {
+   "Considerat": "5000",
+   "Deed_Book": "1460",
+   "Deed_Page": "258",
+   "Instrmnt_D": 20131219,
+   "OBJECTID_1": 3,
+   "PIN": "004-00-00-006-000",
+   "Prev_Owner": "TESTOWNER 21F28E"
+  },
+  {
+   "Considerat": "10",
+   "Deed_Book": "807",
+   "Deed_Page": "40",
+   "Instrmnt_D": 20020905,
+   "OBJECTID_1": 4,
+   "PIN": "004-00-00-007-000",
+   "Prev_Owner": "TESTOWNER ACF3AA LLC"
+  },
+  {
+   "Considerat": "5",
+   "Deed_Book": "1458",
+   "Deed_Page": "128",
+   "Instrmnt_D": 20131202,
+   "OBJECTID_1": 5,
+   "PIN": "004-00-00-008-000",
+   "Prev_Owner": "TESTOWNER D18974"
+  },
+  {
+   "Considerat": "5",
+   "Deed_Book": "102",
+   "Deed_Page": "148",
+   "Instrmnt_D": 19851202,
+   "OBJECTID_1": 6,
+   "PIN": "004-00-00-010-000",
+   "Prev_Owner": "TESTOWNER 176666"
+  },
+  {
+   "Considerat": "1",
+   "Deed_Book": "1986",
+   "Deed_Page": "270",
+   "Instrmnt_D": 20220714,
+   "OBJECTID_1": 7,
+   "PIN": "004-00-00-011-000",
+   "Prev_Owner": "TESTOWNER 6FB28D"
+  },
+  {
+   "Considerat": "5",
+   "Deed_Book": "1630",
+   "Deed_Page": "295",
+   "Instrmnt_D": 20170602,
+   "OBJECTID_1": 8,
+   "PIN": "004-00-00-068-000",
+   "Prev_Owner": "TESTOWNER CF9796"
+  },
+  {
+   "Considerat": "3128",
+   "Deed_Book": "1507",
+   "Deed_Page": "310",
+   "Instrmnt_D": 20150102,
+   "OBJECTID_1": 9,
+   "PIN": "004-00-00-014-000",
+   "Prev_Owner": "TESTOWNER 52DE21"
+  },
+  {
+   "Considerat": "1",
+   "Deed_Book": "1368",
+   "Deed_Page": "272",
+   "Instrmnt_D": 20120222,
+   "OBJECTID_1": 10,
+   "PIN": "004-00-00-015-000",
+   "Prev_Owner": "TESTOWNER 9B8158"
+  },
+  {
+   "Considerat": "5",
+   "Deed_Book": "757",
+   "Deed_Page": "26",
+   "Instrmnt_D": 20011112,
+   "OBJECTID_1": 11,
+   "PIN": "004-00-00-016-000",
+   "Prev_Owner": "TESTOWNER 2A3280"
+  },
+  {
+   "Considerat": "32150",
+   "Deed_Book": "1708",
+   "Deed_Page": "236",
+   "Instrmnt_D": 20181105,
+   "OBJECTID_1": 12,
+   "PIN": "004-00-00-017-000",
+   "Prev_Owner": "TESTOWNER 636044"
+  },
+  {
+   "Considerat": "0",
+   "Deed_Book": "1901",
+   "Deed_Page": "334",
+   "Instrmnt_D": 20210722,
+   "OBJECTID_1": 13,
+   "PIN": "004-00-00-020-000",
+   "Prev_Owner": "TESTOWNER 985E2C"
+  },
+  {
+   "Considerat": "0",
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Instrmnt_D": 20141231,
+   "OBJECTID_1": 14,
+   "PIN": "004-00-00-064-000",
+   "Prev_Owner": "TESTOWNER 9CA631"
+  },
+  {
+   "Considerat": "0",
+   "Deed_Book": "757",
+   "Deed_Page": "32",
+   "Instrmnt_D": 20011204,
+   "OBJECTID_1": 15,
+   "PIN": "004-00-00-022-000",
+   "Prev_Owner": "TESTOWNER A89ADF"
+  },
+  {
+   "Considerat": "230257",
+   "Deed_Book": "2133",
+   "Deed_Page": "262",
+   "Instrmnt_D": 20231214,
+   "OBJECTID_1": 16,
+   "PIN": "004-00-00-023-000",
+   "Prev_Owner": "TESTOWNER 1B4E17 INC"
+  },
+  {
+   "Considerat": "230257",
+   "Deed_Book": "2133",
+   "Deed_Page": "262",
+   "Instrmnt_D": 20231214,
+   "OBJECTID_1": 17,
+   "PIN": "004-00-00-024-000",
+   "Prev_Owner": "TESTOWNER 1B4E17 INC"
+  },
+  {
+   "Considerat": "2091",
+   "Deed_Book": "1373",
+   "Deed_Page": "2",
+   "Instrmnt_D": 20120405,
+   "OBJECTID_1": 18,
+   "PIN": "004-00-00-025-000",
+   "Prev_Owner": "TESTOWNER 9C3AE3"
+  },
+  {
+   "Considerat": "5",
+   "Deed_Book": "105",
+   "Deed_Page": "57",
+   "Instrmnt_D": 19860530,
+   "OBJECTID_1": 19,
+   "PIN": "004-00-00-026-000",
+   "Prev_Owner": "TESTOWNER E0EC5A"
+  },
+  {
+   "Considerat": "5",
+   "Deed_Book": "1935",
+   "Deed_Page": "259",
+   "Instrmnt_D": 20201006,
+   "OBJECTID_1": 20,
+   "PIN": "004-00-00-027-000",
+   "Prev_Owner": "TESTOWNER 7BFD4B"
+  },
+  {
+   "Considerat": "5",
+   "Deed_Book": "57",
+   "Deed_Page": "304",
+   "Instrmnt_D": 19710106,
+   "OBJECTID_1": 21,
+   "PIN": "004-00-00-028-000",
+   "Prev_Owner": "TESTOWNER 56DD2D"
+  },
+  {
+   "Considerat": "1",
+   "Deed_Book": "675",
+   "Deed_Page": "0.5",
+   "Instrmnt_D": 20000426,
+   "OBJECTID_1": 22,
+   "PIN": "004-00-00-029-000",
+   "Prev_Owner": "TESTOWNER FEF40E"
+  },
+  {
+   "Considerat": "0",
+   "Deed_Book": "75",
+   "Deed_Page": "139",
+   "Instrmnt_D": 19780228,
+   "OBJECTID_1": 23,
+   "PIN": "004-00-00-030-000",
+   "Prev_Owner": "TESTOWNER 646516"
+  },
+  {
+   "Considerat": "70000",
+   "Deed_Book": "135",
+   "Deed_Page": "149",
+   "Instrmnt_D": 19911118,
+   "OBJECTID_1": 24,
+   "PIN": "004-00-00-031-000",
+   "Prev_Owner": "TESTOWNER 420FB6"
+  },
+  {
+   "Considerat": "135000",
+   "Deed_Book": "1377",
+   "Deed_Page": "278",
+   "Instrmnt_D": 20120430,
+   "OBJECTID_1": 25,
+   "PIN": "004-00-00-033-000",
+   "Prev_Owner": "TESTOWNER 2DC706"
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '' AND Name > ' ' AND Instrmnt_D > 19010000)"
+}

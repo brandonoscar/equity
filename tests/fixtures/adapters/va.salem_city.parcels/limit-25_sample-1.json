@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "FullAddress": "567 TEST ST",
+   "OBJECTID": 1,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 246100,
+   "land_assessment": 51900,
+   "owner": "TESTOWNER 3B99AC",
+   "owner_address1": "",
+   "owner_address2": "5388 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-1-1",
+   "total_assessment": 298000,
+   "year_built": "1954",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "6393 TEST ST",
+   "OBJECTID": 2,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 264100,
+   "land_assessment": 58800,
+   "owner": "TESTOWNER 6FFBF2",
+   "owner_address1": "",
+   "owner_address2": "3576 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-1-2",
+   "total_assessment": 322900,
+   "year_built": "1942",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "342 TEST ST",
+   "OBJECTID": 3,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 268200,
+   "land_assessment": 75600,
+   "owner": "TESTOWNER 117187",
+   "owner_address1": "",
+   "owner_address2": "6172 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-1-3",
+   "total_assessment": 343800,
+   "year_built": "1971",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "7182 TEST ST",
+   "OBJECTID": 4,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 129700,
+   "land_assessment": 51700,
+   "owner": "TESTOWNER 1DC780",
+   "owner_address1": "",
+   "owner_address2": "6634 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-1-4",
+   "total_assessment": 181400,
+   "year_built": "1945",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "8842 TEST ST",
+   "OBJECTID": 5,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 226500,
+   "land_assessment": 51600,
+   "owner": "TESTOWNER E0125C",
+   "owner_address1": "",
+   "owner_address2": "1143 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-1-4.1",
+   "total_assessment": 278100,
+   "year_built": "1948",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "6834 TEST ST",
+   "OBJECTID": 6,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 227100,
+   "land_assessment": 68400,
+   "owner": "TESTOWNER 08043D",
+   "owner_address1": "",
+   "owner_address2": "571 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-1-5",
+   "total_assessment": 295500,
+   "year_built": "1941",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "7973 TEST ST",
+   "OBJECTID": 7,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 253400,
+   "land_assessment": 51300,
+   "owner": "TESTOWNER F7DC9E",
+   "owner_address1": "",
+   "owner_address2": "6906 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-10",
+   "total_assessment": 304700,
+   "year_built": "1950",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "3089 TEST ST",
+   "OBJECTID": 8,
+   "class_code": "Exempt",
+   "improvement_assessment": 0,
+   "land_assessment": 52200,
+   "owner": "TESTOWNER 7AACD8 INC",
+   "owner_address1": "",
+   "owner_address2": "4702 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-11",
+   "total_assessment": 52200,
+   "year_built": "",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "2786 TEST ST",
+   "OBJECTID": 9,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 345800,
+   "land_assessment": 52000,
+   "owner": "TESTOWNER 69AE50",
+   "owner_address1": "",
+   "owner_address2": "2734 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-12",
+   "total_assessment": 397800,
+   "year_built": "1985",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "210 TEST ST",
+   "OBJECTID": 10,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 250300,
+   "land_assessment": 52000,
+   "owner": "TESTOWNER 79B963",
+   "owner_address1": "",
+   "owner_address2": "2234 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-13",
+   "total_assessment": 302300,
+   "year_built": "1979",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "2969 TEST ST",
+   "OBJECTID": 11,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 290800,
+   "land_assessment": 52000,
+   "owner": "TESTOWNER 61DDE8",
+   "owner_address1": "",
+   "owner_address2": "7203 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-14",
+   "total_assessment": 342800,
+   "year_built": "1978",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "2292 TEST ST",
+   "OBJECTID": 12,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 357100,
+   "land_assessment": 52000,
+   "owner": "TESTOWNER 94BBA9",
+   "owner_address1": "",
+   "owner_address2": "3541 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-15",
+   "total_assessment": 409100,
+   "year_built": "1986",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "7213 TEST ST",
+   "OBJECTID": 13,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 212900,
+   "land_assessment": 51600,
+   "owner": "TESTOWNER 564A62",
+   "owner_address1": "",
+   "owner_address2": "3887 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-16",
+   "total_assessment": 264500,
+   "year_built": "1977",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "7004 TEST ST",
+   "OBJECTID": 14,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 202200,
+   "land_assessment": 50300,
+   "owner": "TESTOWNER 0C8560",
+   "owner_address1": "",
+   "owner_address2": "2838 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-17",
+   "total_assessment": 252500,
+   "year_built": "1971",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "5921 TEST ST",
+   "OBJECTID": 15,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 185700,
+   "land_assessment": 59900,
+   "owner": "TESTOWNER B884EE",
+   "owner_address1": "",
+   "owner_address2": "1048 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-18",
+   "total_assessment": 245600,
+   "year_built": "1950",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "4627 TEST ST",
+   "OBJECTID": 16,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 175800,
+   "land_assessment": 61400,
+   "owner": "TESTOWNER A54351",
+   "owner_address1": "",
+   "owner_address2": "2753 TEST ST",
+   "owner_city_state": "RADFORD, VA",
+   "owner_zip": "24141",
+   "tax_map_number": "100-2-19",
+   "total_assessment": 237200,
+   "year_built": "1956",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "937 TEST ST",
+   "OBJECTID": 17,
+   "class_code": "Exempt",
+   "improvement_assessment": 141400,
+   "land_assessment": 51700,
+   "owner": "TESTOWNER 7CBB0E",
+   "owner_address1": "",
+   "owner_address2": "7358 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-2",
+   "total_assessment": 193100,
+   "year_built": "1955",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "3675 TEST ST",
+   "OBJECTID": 18,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 187300,
+   "land_assessment": 49100,
+   "owner": "TESTOWNER 929FBA",
+   "owner_address1": "",
+   "owner_address2": "4638 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-20",
+   "total_assessment": 236400,
+   "year_built": "1979",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "7650 TEST ST",
+   "OBJECTID": 19,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 255900,
+   "land_assessment": 52300,
+   "owner": "TESTOWNER BE32CB",
+   "owner_address1": "",
+   "owner_address2": "2320 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-20.1",
+   "total_assessment": 308200,
+   "year_built": "1947",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "7066 TEST ST",
+   "OBJECTID": 20,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 218400,
+   "land_assessment": 52500,
+   "owner": "TESTOWNER 34BA9D LLC",
+   "owner_address1": "",
+   "owner_address2": "4718 TEST ST",
+   "owner_city_state": "ROANOKE, VA",
+   "owner_zip": "24018",
+   "tax_map_number": "100-2-21",
+   "total_assessment": 270900,
+   "year_built": "1963",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "6496 TEST ST",
+   "OBJECTID": 21,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 123600,
+   "land_assessment": 49200,
+   "owner": "TESTOWNER D6F4F1",
+   "owner_address1": "",
+   "owner_address2": "989 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-22",
+   "total_assessment": 172800,
+   "year_built": "1962",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "7501 TEST ST",
+   "OBJECTID": 22,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 0,
+   "land_assessment": 49000,
+   "owner": "TESTOWNER 467095",
+   "owner_address1": "",
+   "owner_address2": "868 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-22.1",
+   "total_assessment": 49000,
+   "year_built": "",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "6016 TEST ST",
+   "OBJECTID": 23,
+   "class_code": "Exempt",
+   "improvement_assessment": 4947200,
+   "land_assessment": 397700,
+   "owner": "TESTOWNER 7AACD8 INC",
+   "owner_address1": "",
+   "owner_address2": "4702 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-23",
+   "total_assessment": 5344900,
+   "year_built": "1966",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "6969 TEST ST",
+   "OBJECTID": 24,
+   "class_code": "Exempt",
+   "improvement_assessment": 154700,
+   "land_assessment": 63900,
+   "owner": "TESTOWNER 7AACD8 INC",
+   "owner_address1": "",
+   "owner_address2": "4702 TEST ST",
+   "owner_city_state": "SALEM, VA",
+   "owner_zip": "24153",
+   "tax_map_number": "100-2-25",
+   "total_assessment": 218600,
+   "year_built": "",
+   "zip_code": "24153"
+  },
+  {
+   "FullAddress": "3488 TEST ST",
+   "OBJECTID": 25,
+   "class_code": "Urban Residential",
+   "improvement_assessment": 203400,
+   "land_assessment": 71400,
+   "owner": "TESTOWNER 594C08",
+   "owner_address1": "",
+   "owner_address2": "3073 TEST ST",
+   "owner_city_state": "HENDERSONVILLE, NC",
+   "owner_zip": "28739-8713",
+   "tax_map_number": "100-2-26",
+   "total_assessment": 274800,
+   "year_built": "1952",
+   "zip_code": "24153"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/RL8aZgZHmJOdyNXk/arcgis/rest/services/TaxParcels/FeatureServer/5",
+ "shapes": [
+  {
+   "centroid": [
+    -80.0888386,
+    37.2948501
+   ]
+  },
+  {
+   "centroid": [
+    -80.0889545,
+    37.2945896
+   ]
+  },
+  {
+   "centroid": [
+    -80.0888835,
+    37.2942643
+   ]
+  },
+  {
+   "centroid": [
+    -80.0885805,
+    37.293983
+   ]
+  },
+  {
+   "centroid": [
+    -80.0890621,
+    37.2939175
+   ]
+  },
+  {
+   "centroid": [
+    -80.0895694,
+    37.2941844
+   ]
+  },
+  {
+   "centroid": [
+    -80.08653,
+    37.293946
+   ]
+  },
+  {
+   "centroid": [
+    -80.0864203,
+    37.2934297
+   ]
+  },
+  {
+   "centroid": [
+    -80.0860906,
+    37.2934707
+   ]
+  },
+  {
+   "centroid": [
+    -80.0857866,
+    37.2935123
+   ]
+  },
+  {
+   "centroid": [
+    -80.0854826,
+    37.2935542
+   ]
+  },
+  {
+   "centroid": [
+    -80.0851767,
+    37.2935922
+   ]
+  },
+  {
+   "centroid": [
+    -80.0848234,
+    37.2937476
+   ]
+  },
+  {
+   "centroid": [
+    -80.08478,
+    37.2935122
+   ]
+  },
+  {
+   "centroid": [
+    -80.0851055,
+    37.2932388
+   ]
+  },
+  {
+   "centroid": [
+    -80.0850601,
+    37.292992
+   ]
+  },
+  {
+   "centroid": [
+    -80.0849874,
+    37.2948639
+   ]
+  },
+  {
+   "centroid": [
+    -80.0845635,
+    37.2923619
+   ]
+  },
+  {
+   "centroid": [
+    -80.0846363,
+    37.2926989
+   ]
+  },
+  {
+   "centroid": [
+    -80.0849951,
+    37.2925898
+   ]
+  },
+  {
+   "centroid": [
+    -80.0853694,
+    37.292625
+   ]
+  },
+  {
+   "centroid": [
+    -80.0853025,
+    37.2923224
+   ]
+  },
+  {
+   "centroid": [
+    -80.0873283,
+    37.2936442
+   ]
+  },
+  {
+   "centroid": [
+    -80.087383,
+    37.294357
+   ]
+  },
+  {
+   "centroid": [
+    -80.0874461,
+    37.2946401
+   ]
+  }
+ ],
+ "where": "(tax_map_number IS NOT NULL AND tax_map_number <> '') AND (1=1)"
+}

@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "262-006-000000000",
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER 1C5D5E",
+   "PropertyAddress": "7771 TEST ST"
+  },
+  {
+   "CamaFullNumber": "263-003-000000000",
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER BEE3C5",
+   "PropertyAddress": "8348 TEST ST"
+  },
+  {
+   "CamaFullNumber": "263-004-000000000",
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 75759A",
+   "PropertyAddress": "7816 TEST ST"
+  },
+  {
+   "CamaFullNumber": "262-005-000000000",
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 21D039",
+   "PropertyAddress": "8530 TEST ST"
+  },
+  {
+   "CamaFullNumber": "262-004-000000000",
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER 468C83 LLC",
+   "PropertyAddress": "6612 TEST ST"
+  },
+  {
+   "CamaFullNumber": "262-003-000000000",
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 468C83 LLC",
+   "PropertyAddress": "2958 TEST ST"
+  },
+  {
+   "CamaFullNumber": "262-002-000000000",
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 577BBC",
+   "PropertyAddress": "1733 TEST ST"
+  },
+  {
+   "CamaFullNumber": "259-011-000000000",
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER C10646",
+   "PropertyAddress": "7771 TEST ST"
+  },
+  {
+   "CamaFullNumber": "263-002-000000000",
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER C5C4FF",
+   "PropertyAddress": "5211 TEST ST"
+  },
+  {
+   "CamaFullNumber": "259-011-000000000",
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER C10646",
+   "PropertyAddress": "7771 TEST ST"
+  },
+  {
+   "CamaFullNumber": "262-001-000000000",
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER C10646",
+   "PropertyAddress": "1510 TEST ST"
+  },
+  {
+   "CamaFullNumber": "260-027-000000000",
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER 70A926 LLC",
+   "PropertyAddress": "2354 TEST ST"
+  },
+  {
+   "CamaFullNumber": "259-011-000000000",
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER C10646",
+   "PropertyAddress": "7771 TEST ST"
+  },
+  {
+   "CamaFullNumber": "260-028-000000000",
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER 70A926 LLC",
+   "PropertyAddress": "4047 TEST ST"
+  },
+  {
+   "CamaFullNumber": "263-001-000000000",
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER D6ECC6",
+   "PropertyAddress": "5622 TEST ST"
+  },
+  {
+   "CamaFullNumber": "262-007-000000000",
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 9CB708 LLC",
+   "PropertyAddress": "3086 TEST ST"
+  },
+  {
+   "CamaFullNumber": "259-010-000000000",
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER EC8638",
+   "PropertyAddress": "2031 TEST ST"
+  },
+  {
+   "CamaFullNumber": "260-029-000000000",
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 51D5DB",
+   "PropertyAddress": "682 TEST ST"
+  },
+  {
+   "CamaFullNumber": "259-012-000000000",
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER 38E4BF",
+   "PropertyAddress": "8538 TEST ST"
+  },
+  {
+   "CamaFullNumber": "260-018-001000000",
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER 15B83C LLC",
+   "PropertyAddress": "279 TEST ST"
+  },
+  {
+   "CamaFullNumber": "260-019-000000000",
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER 6ECBF9 LLC",
+   "PropertyAddress": "3457 TEST ST"
+  },
+  {
+   "CamaFullNumber": "258-011-000000000",
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER 06A99B",
+   "PropertyAddress": "7154 TEST ST"
+  },
+  {
+   "CamaFullNumber": "259-012-001000000",
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 6A086B",
+   "PropertyAddress": "2549 TEST ST"
+  },
+  {
+   "CamaFullNumber": "258-014-000000000",
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER 1899C7",
+   "PropertyAddress": "5494 TEST ST"
+  },
+  {
+   "CamaFullNumber": "258-012-000000000",
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER B8AB31",
+   "PropertyAddress": "8700 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/cRyTgPp3pGnV8vMZ/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -72.1690202,
+    43.3097128
+   ]
+  },
+  {
+   "centroid": [
+    -72.1616545,
+    43.31092
+   ]
+  },
+  {
+   "centroid": [
+    -72.16205,
+    43.3105674
+   ]
+  },
+  {
+   "centroid": [
+    -72.1691328,
+    43.3113672
+   ]
+  },
+  {
+   "centroid": [
+    -72.1653291,
+    43.3099645
+   ]
+  },
+  {
+   "centroid": [
+    -72.1687261,
+    43.3123092
+   ]
+  },
+  {
+   "centroid": [
+    -72.1696488,
+    43.3128327
+   ]
+  },
+  {
+   "centroid": [
+    -72.1670682,
+    43.3138705
+   ]
+  },
+  {
+   "centroid": [
+    -72.1604387,
+    43.312856
+   ]
+  },
+  {
+   "centroid": [
+    -72.1678739,
+    43.3147658
+   ]
+  },
+  {
+   "centroid": [
+    -72.1666155,
+    43.3128257
+   ]
+  },
+  {
+   "centroid": [
+    -72.1936935,
+    43.3152186
+   ]
+  },
+  {
+   "centroid": [
+    -72.1662811,
+    43.3140336
+   ]
+  },
+  {
+   "centroid": [
+    -72.1946568,
+    43.3154188
+   ]
+  },
+  {
+   "centroid": [
+    -72.1633954,
+    43.3141993
+   ]
+  },
+  {
+   "centroid": [
+    -72.1747925,
+    43.3129976
+   ]
+  },
+  {
+   "centroid": [
+    -72.1669721,
+    43.3160256
+   ]
+  },
+  {
+   "centroid": [
+    -72.193806,
+    43.3159152
+   ]
+  },
+  {
+   "centroid": [
+    -72.1700388,
+    43.3157123
+   ]
+  },
+  {
+   "centroid": [
+    -72.1857313,
+    43.3143291
+   ]
+  },
+  {
+   "centroid": [
+    -72.1915901,
+    43.3168884
+   ]
+  },
+  {
+   "centroid": [
+    -72.1531608,
+    43.3149781
+   ]
+  },
+  {
+   "centroid": [
+    -72.170884,
+    43.3168112
+   ]
+  },
+  {
+   "centroid": [
+    -72.1600497,
+    43.3164071
+   ]
+  },
+  {
+   "centroid": [
+    -72.1572349,
+    43.3160165
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

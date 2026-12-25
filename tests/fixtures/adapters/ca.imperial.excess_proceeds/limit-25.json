@@ -1,0 +1,230 @@
+{
+ "rows": [
+  {
+   "apn": "001-101-008-000",
+   "assessee": "TESTOWNER A4BDDE",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "13,484.09",
+   "sale_price": "16,423.15",
+   "taxes_paid_out": "2,939.06"
+  },
+  {
+   "apn": "001-210-021-000",
+   "assessee": "TESTOWNER D639A0",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "389.06",
+   "sale_price": "1,302.65",
+   "taxes_paid_out": "913.59"
+  },
+  {
+   "apn": "001-313-025-000",
+   "assessee": "TESTOWNER BB9C1D",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "48,483.53",
+   "sale_price": "52,157.75",
+   "taxes_paid_out": "3,674.22"
+  },
+  {
+   "apn": "001-721-008-000",
+   "assessee": "TESTOWNER 93BA40",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "4,865.23",
+   "sale_price": "6,107.15",
+   "taxes_paid_out": "1,241.92"
+  },
+  {
+   "apn": "001-991-005-000",
+   "assessee": "TESTOWNER 9BF8A3",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "18,662.14",
+   "sale_price": "28,231.35",
+   "taxes_paid_out": "9,569.21"
+  },
+  {
+   "apn": "002-030-018-000",
+   "assessee": "TESTOWNER 21928E",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "14,579.19",
+   "sale_price": "20,122.55",
+   "taxes_paid_out": "5,543.36"
+  },
+  {
+   "apn": "002-060-039-000",
+   "assessee": "TESTOWNER 82CCB4",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "5,416.30",
+   "sale_price": "6,607.70",
+   "taxes_paid_out": "1,191.40"
+  },
+  {
+   "apn": "002-110-006-000",
+   "assessee": "TESTOWNER E107CF",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "2,570.00",
+   "sale_price": "3,804.40",
+   "taxes_paid_out": "1,234.40"
+  },
+  {
+   "apn": "002-130-010-000",
+   "assessee": "TESTOWNER FEB71E",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "3,304.93",
+   "sale_price": "4,805.50",
+   "taxes_paid_out": "1,500.57"
+  },
+  {
+   "apn": "002-180-036-000",
+   "assessee": "TESTOWNER 9634BE",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "3,174.77",
+   "sale_price": "4,404.95",
+   "taxes_paid_out": "1,230.18"
+  },
+  {
+   "apn": "002-191-036-000",
+   "assessee": "TESTOWNER FEB71E",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "3,211.01",
+   "sale_price": "5,406.05",
+   "taxes_paid_out": "2,195.04"
+  },
+  {
+   "apn": "002-241-036-000",
+   "assessee": "TESTOWNER 116AA7",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "27,826.61",
+   "sale_price": "40,344.55",
+   "taxes_paid_out": "12,517.94"
+  },
+  {
+   "apn": "002-288-026-000",
+   "assessee": "TESTOWNER 7536D8",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "4,469.79",
+   "sale_price": "5,506.05",
+   "taxes_paid_out": "1,036.26"
+  },
+  {
+   "apn": "002-450-031-000",
+   "assessee": "TESTOWNER 7BE9A6",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "2,247.22",
+   "sale_price": "3,535.40",
+   "taxes_paid_out": "1,288.18"
+  },
+  {
+   "apn": "003-350-036-000",
+   "assessee": "TESTOWNER 13EA52",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "3,754.33",
+   "sale_price": "6,307.15",
+   "taxes_paid_out": "2,552.82"
+  },
+  {
+   "apn": "007-311-001-000",
+   "assessee": "TESTOWNER EAE242",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "10,723.73",
+   "sale_price": "13,014.30",
+   "taxes_paid_out": "2,290.57"
+  },
+  {
+   "apn": "007-380-008-000",
+   "assessee": "TESTOWNER 0F20DA",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "9,158.44",
+   "sale_price": "12,113.75",
+   "taxes_paid_out": "2,955.31"
+  },
+  {
+   "apn": "007-432-014-000",
+   "assessee": "TESTOWNER C07B5F",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "5,831.87",
+   "sale_price": "7,308.25",
+   "taxes_paid_out": "1,476.38"
+  },
+  {
+   "apn": "007-501-024-000",
+   "assessee": "TESTOWNER 528CCA",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "8,186.78",
+   "sale_price": "9,611.00",
+   "taxes_paid_out": "1,424.22"
+  },
+  {
+   "apn": "007-602-004-000",
+   "assessee": "TESTOWNER 209F74",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "6,348.31",
+   "sale_price": "7,708.80",
+   "taxes_paid_out": "1,360.49"
+  },
+  {
+   "apn": "007-651-002-000",
+   "assessee": "TESTOWNER A2EC45",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "5,868.98",
+   "sale_price": "7,308.25",
+   "taxes_paid_out": "1,439.27"
+  },
+  {
+   "apn": "007-723-009-000",
+   "assessee": "TESTOWNER F1B9DF",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "10,642.08",
+   "sale_price": "12,413.75",
+   "taxes_paid_out": "1,771.67"
+  },
+  {
+   "apn": "007-771-001-000",
+   "assessee": "TESTOWNER 4DB306",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "4,414.47",
+   "sale_price": "6,307.15",
+   "taxes_paid_out": "1,892.68"
+  },
+  {
+   "apn": "007-791-005-000",
+   "assessee": "TESTOWNER EABB3A",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "5,033.57",
+   "sale_price": "6,107.15",
+   "taxes_paid_out": "1,073.58"
+  },
+  {
+   "apn": "007-794-033-000",
+   "assessee": "TESTOWNER B06302",
+   "auction_on": "2026-02-20",
+   "claim_by": "March 19, 2027",
+   "excess_proceeds": "4,659.20",
+   "sale_price": "6,107.15",
+   "taxes_paid_out": "1,447.95"
+  }
+ ],
+ "url": "https://treasurer-taxcollector.imperialcounty.org/wp-content/uploads/2026/06/Excess-Proceeds-Public-6-1-26.pdf"
+}

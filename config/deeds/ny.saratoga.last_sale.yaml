@@ -1,0 +1,27 @@
+source_id: ny.saratoga.last_sale
+state: NY
+county_fips: "36091"
+# Saratoga County NY parcel layer (the layer ny.saratoga.parcels reads; 102,623 rows, 53,270 with
+# SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. DEED_BOOK /
+# DEED_PAGE are the deed reference. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 36091-<SWIS_SBL>: the ny.saratoga.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services8.arcgis.com/L31p4Kvi5t2HjDqc/arcgis/rest/services/parcels2026/FeatureServer/790
+where: "SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, SWIS_SBL, SALE_DATE, SALE_PRICE, DEED_BOOK, DEED_PAGE]
+date_field: SALE_DATE
+single_partition: true
+uid: [SWIS_SBL, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Saratoga County NY assessor last sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: SWIS_SBL, county_fips: "36091"}   # = ny.saratoga.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=31605974f53d45bdbd32e07208f84976
+  summary: "Saratoga County Planning's ArcGIS Online organization (services8, org L31p4Kvi5t2HjDqc; the org's public viewer is spatial.vhb.com/SaratogaMapViewer), public hosted feature service 'parcels2026', free, no login, token or fee. The item (created 2026-12-08) and the twin 'Parcels' item have no description, licenseInfo, accessInformation or use-constraint text, and the layers have no copyright text (read 2026-12-14). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

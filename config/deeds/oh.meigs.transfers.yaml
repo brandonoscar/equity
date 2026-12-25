@@ -1,0 +1,30 @@
+source_id: oh.meigs.transfers
+state: OH
+county_fips: "39105"   # Meigs County
+# Meigs County OH "HistoricalDeedReferences" (ArcGIS Online, the account that publishes the
+# county map office's parcel layer; 118,748 rows on 2026-12-24, edited 2026-03-13): the deeds
+# behind each parcel, with the transfer date, volume and page and up to two buyers. No seller
+# and no price is published. Loaded as DEED instruments with the buyers as grantees; the
+# parcel '01-034-0015' without dashes is the oh.meigs.parcels key '010340015'. 2,077 rows
+# without a date are not read. The link to the recorder's vendor image is not read.
+api: arcgis
+layer_url: https://services.arcgis.com/izF1Oz3upCFoiHfD/arcgis/rest/services/HistoricalDeedReferences_Time_as_String/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, Parcel, Primary_, Secondary, TransferDate, VolumeNo, Page]
+date_field: TransferDate
+date_format: {TransferDate: mdy}
+partition: oid
+oid_window: 10000
+uid: [Parcel, TransferDate, VolumeNo, Page]
+doc_type: DEED
+doc_type_raw: Meigs County OH deed reference
+parties:
+  - {role: grantee, name: Primary_}
+  - {role: grantee, name: Secondary}
+parcel: {kind: pin, field: Parcel, county_fips: "39105", strip: "-"}   # = oh.meigs.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8703d16e7f1c487382fe52f0e2e7837b
+  summary: "Meigs County, OH public ArcGIS Online table 'HistoricalDeedReferences_Time_as_String' (same account as the county's Parcel Boundaries layer), free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-24): no license grant, no use, resale or redistribution clause. services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

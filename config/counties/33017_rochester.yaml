@@ -1,0 +1,40 @@
+source_id: nh.rochester.parcels
+state: NH
+# City of Rochester (NH, Strafford County) tax parcels with the assessor's records, updated
+# nightly (13,681 rows with an owner on 2026-12-23): owners, billing address, property address,
+# land use, values, deed reference. nh.statewide.parcels has no owner names.
+layer_url: https://services.arcgis.com/tslDSeWNuCpGNCV9/arcgis/rest/services/TaxParcels_Vision/FeatureServer/0
+filter: "ParcelID > ' ' AND Owner1 > ' '"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "017"}
+# ParcelID ('0268-0005-0000') is unique only within Rochester: the prefix keeps it apart from
+# other Strafford County towns. nh.statewide.parcels ids are built differently and do not join.
+parcel_id_prefix: "ROCHESTER "
+fields:
+  parcel_id: ParcelID
+  owner1: Owner1
+  owner2: Owner2
+  mail_line1: BillingAddress
+  mail_line2: BillingAddress2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: StreetAddress
+  situs_city: {const: ROCHESTER}
+  situs_state: {const: NH}
+  land_use_code: LanduseCode
+  land_value: TotalLandValue
+  bldg_value: TotalBuildingValue
+  total_value: TotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+extra_pii: [Owner3, Grantor, PrevGrantor]
+value_basis: "TotalLandValue / TotalBuildingValue / TotalValue = the assessor's appraised values (the total also includes yard items). The layer has no tax-year field and is updated nightly, so values are recorded as observed on the retrieval date. OwnerOccupied (Y/N) is not mapped: how the city sets it is not published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=23455610804d4af4ac2849e15ed63a83
+  summary: "City of Rochester, NH ArcGIS Online organization, item 'TaxParcels_Vision' ('CAMA-related attributes are updated nightly'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): 'provided for informational and planning purposes only. It is not a legal survey'; no resale, redistribution or mailing-list clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,28 @@
+source_id: or.baker.last_sale
+state: OR
+county_fips: "41001"
+# Baker County OR parcel layer (the layer or.baker.parcels reads; 16,682 rows, 16,682 with
+# SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. SALEDATE is a
+# YYYYMMDD number (0 = none). No seller or buyer is published. One DEED instrument per parcel and
+# sale date, no parties, the price as consideration (0 or blank = none), linked to 41001-<REFNO>:
+# the or.baker.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services3.arcgis.com/QNL6ESLaMOiSE2DQ/arcgis/rest/services/OWNERSHIP_BAKER_COUNTY_OREGON_Source_view/FeatureServer/0
+where: "SALEDATE >= 19010101"
+order_by: [FID]
+select: [FID, REFNO, SALEDATE, SALEPRICE]
+date_field: SALEDATE
+date_format: {SALEDATE: ymd}
+single_partition: true
+uid: [REFNO, SALEDATE]
+doc_type: DEED
+doc_type_raw: Baker County OR assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: REFNO, county_fips: "41001"}   # = or.baker.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=adcb89521dd44191b76d7d30469b8332
+  summary: "Baker County Assessor's ArcGIS Online account (Assessor_BakerCo), public hosted feature layer view, no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no use-constraint, resale, redistribution or automated-access text found on the item or the service. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

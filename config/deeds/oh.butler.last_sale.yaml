@@ -1,0 +1,32 @@
+source_id: oh.butler.last_sale
+state: OH
+county_fips: "39017"
+# Butler County OH parcel layer (the layer oh.butler.parcels reads; 167,909 rows, 155,609 with
+# SALEDT on 2026-12-23): each parcel's latest sale as the layer carries it. SALEDT is DD-MON-YY
+# text, so the layer is read in object id windows. No row had a year 27 to 49 on 2026-12-23, so
+# the pivot of 27 places every date; raise it each January. No seller or buyer is published. One
+# DEED instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 39017-<PIN>: the oh.butler.parcels key.
+api: arcgis
+layer_url: https://gismaps.bceo.org/server/rest/services/ReadOnly/AccelaMobile/MapServer/3
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SALEDT, PRICE, SALETYPE, SALEVAL]
+date_field: SALEDT
+date_format: {SALEDT: dd-mon-yy}
+century_pivot: 27
+where: "SALEDT > ' '"
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [PIN, SALEDT]
+doc_type: DEED
+doc_type_raw: Butler County OH assessor last sale
+consideration: PRICE
+facts: {sale_validity: SALEVAL}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "39017"}   # = oh.butler.parcels parcel_id
+terms:
+  url: https://gismaps.bceo.org/server/rest/services/ReadOnly/AccelaMobile/MapServer
+  summary: "Butler County (OH) Engineer public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). gismaps.bceo.org/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

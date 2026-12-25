@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 2,
+   "OwnerAddr1": "TESTOWNER E2E1B1 CO",
+   "OwnerAddr2": "TESTOWNER FF7014",
+   "OwnerCSZ": "ROWLETT, TX 75088",
+   "OwnerName": "TESTOWNER 6B81B0",
+   "PIN": "0120400000001000",
+   "Situs": "TESTOWNER DDCCBA",
+   "SitusCity": "Latham",
+   "Value": 20330,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 3,
+   "OwnerAddr1": "TESTOWNER A40679",
+   "OwnerAddr2": "TESTOWNER 1C7770",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 146273",
+   "PIN": "0120400000003000",
+   "Situs": "TESTOWNER E33EDD",
+   "SitusCity": "Latham",
+   "Value": 29800,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 4,
+   "OwnerAddr1": "TESTOWNER A40679",
+   "OwnerAddr2": "TESTOWNER 1C7770",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 146273",
+   "PIN": "0120900000001000",
+   "Situs": "TESTOWNER 97AED6",
+   "SitusCity": "Latham",
+   "Value": 58910,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 5,
+   "OwnerAddr1": "TESTOWNER E2E1B1 CO",
+   "OwnerAddr2": "TESTOWNER 8A99ED",
+   "OwnerCSZ": "ROWLETT, TX 70588",
+   "OwnerName": "TESTOWNER BABF0C LP",
+   "PIN": "0130510000001000",
+   "Situs": "TESTOWNER DDCCBA",
+   "SitusCity": "Latham",
+   "Value": 18960,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 6,
+   "OwnerAddr1": "TESTOWNER 587D91",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "LATHAM, KS 67072",
+   "OwnerName": "TESTOWNER EEC594",
+   "PIN": "0130510000002000",
+   "Situs": "TESTOWNER 426B95",
+   "SitusCity": "Latham",
+   "Value": 119980,
+   "YearBuilt": "1996"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 7,
+   "OwnerAddr1": "TESTOWNER 031ACC",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "HAYSVILLE, KS 67060",
+   "OwnerName": "TESTOWNER E05197",
+   "PIN": "0130510000003000",
+   "Situs": "TESTOWNER F091C1",
+   "SitusCity": "Latham",
+   "Value": 7760,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 8,
+   "OwnerAddr1": "TESTOWNER A40679",
+   "OwnerAddr2": "TESTOWNER 1C7770",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 146273",
+   "PIN": "0130510000004000",
+   "Situs": "TESTOWNER 250CF6",
+   "SitusCity": "Latham",
+   "Value": 9060,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 9,
+   "OwnerAddr1": "TESTOWNER 031ACC",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "HAYSVILLE, KS 67060",
+   "OwnerName": "TESTOWNER E05197",
+   "PIN": "0130610000002000",
+   "Situs": "TESTOWNER F091C1",
+   "SitusCity": "Latham",
+   "Value": 19950,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 10,
+   "OwnerAddr1": "TESTOWNER A383CB",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "WICHITA, KS 57205",
+   "OwnerName": "TESTOWNER 4FA897",
+   "PIN": "0130610000002010",
+   "Situs": "TESTOWNER DDCCBA",
+   "SitusCity": "Latham",
+   "Value": 24150,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 11,
+   "OwnerAddr1": "TESTOWNER E255A1",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "BURDEN, KS 67019",
+   "OwnerName": "TESTOWNER E000EE",
+   "PIN": "0130610000003000",
+   "Situs": "TESTOWNER 458D73",
+   "SitusCity": "Latham",
+   "Value": 91150,
+   "YearBuilt": "1906"
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 12,
+   "OwnerAddr1": "TESTOWNER 2B4EC4",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "HAYSVILLE, KS 67060",
+   "OwnerName": "TESTOWNER B0AF36",
+   "PIN": "0130620000001000",
+   "Situs": "TESTOWNER 7629C4",
+   "SitusCity": "Latham",
+   "Value": 28030,
+   "YearBuilt": "1920"
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 13,
+   "OwnerAddr1": "TESTOWNER C7DB72",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 79B492 LP",
+   "PIN": "0130620000002000",
+   "Situs": "TESTOWNER 6E0250",
+   "SitusCity": "Latham",
+   "Value": 298130,
+   "YearBuilt": "1980"
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 14,
+   "OwnerAddr1": "TESTOWNER A383CB",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "WICHITA, KS 57205",
+   "OwnerName": "TESTOWNER 4FA897",
+   "PIN": "0130620000003000",
+   "Situs": "TESTOWNER 4F3CAF",
+   "SitusCity": "Latham",
+   "Value": 36610,
+   "YearBuilt": "1872"
+  },
+  {
+   "Class": "E - Exempt",
+   "OBJECTID": 15,
+   "OwnerAddr1": "TESTOWNER 57F496",
+   "OwnerAddr2": "TESTOWNER 8A96C5",
+   "OwnerCSZ": "BURDEN, KS 67019",
+   "OwnerName": "TESTOWNER 19C32D",
+   "PIN": "0130620000004000",
+   "Situs": "TESTOWNER 31E728",
+   "SitusCity": "Latham",
+   "Value": 9860,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 16,
+   "OwnerAddr1": "TESTOWNER 031ACC",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "HAYSVILLE, KS 67060",
+   "OwnerName": "TESTOWNER E05197",
+   "PIN": "0130710000001000",
+   "Situs": "TESTOWNER E1B33E",
+   "SitusCity": "Latham",
+   "Value": 34600,
+   "YearBuilt": "1948"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 17,
+   "OwnerAddr1": "TESTOWNER C7DB72",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 79B492 LP",
+   "PIN": "0130710000002000",
+   "Situs": "TESTOWNER 97AED6",
+   "SitusCity": "Latham",
+   "Value": 41300,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 18,
+   "OwnerAddr1": "TESTOWNER A40679",
+   "OwnerAddr2": "TESTOWNER 1C7770",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 146273",
+   "PIN": "0130710000003000",
+   "Situs": "TESTOWNER 97AED6",
+   "SitusCity": "Latham",
+   "Value": 21200,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 19,
+   "OwnerAddr1": "TESTOWNER A383CB",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "WICHITA, KS 57205",
+   "OwnerName": "TESTOWNER 4FA897",
+   "PIN": "0130720000001000",
+   "Situs": "TESTOWNER DD9236",
+   "SitusCity": "Latham",
+   "Value": 36160,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 20,
+   "OwnerAddr1": "TESTOWNER 1332B8",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "GRENOLA, KS 67346",
+   "OwnerName": "TESTOWNER D94C83",
+   "PIN": "0130720000002000",
+   "Situs": "TESTOWNER 31E728",
+   "SitusCity": "Latham",
+   "Value": 45080,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 21,
+   "OwnerAddr1": "TESTOWNER C7DB72",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 79B492 LP",
+   "PIN": "0130720000003000",
+   "Situs": "TESTOWNER 31E728",
+   "SitusCity": "Latham",
+   "Value": 16820,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 22,
+   "OwnerAddr1": "TESTOWNER 4DBBE4",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "WICHITA, KS 67278",
+   "OwnerName": "TESTOWNER 20FC41 INC",
+   "PIN": "0130720000004000",
+   "Situs": "TESTOWNER 97AED6",
+   "SitusCity": "Latham",
+   "Value": 6200,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 23,
+   "OwnerAddr1": "TESTOWNER A40679",
+   "OwnerAddr2": "TESTOWNER 1C7770",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 146273",
+   "PIN": "0130810000001000",
+   "Situs": "TESTOWNER 97AED6",
+   "SitusCity": "Latham",
+   "Value": 49650,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 24,
+   "OwnerAddr1": "TESTOWNER A40679",
+   "OwnerAddr2": "TESTOWNER 1C7770",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 146273",
+   "PIN": "0141710000001000",
+   "Situs": "TESTOWNER 97AED6",
+   "SitusCity": "Latham",
+   "Value": 41990,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 25,
+   "OwnerAddr1": "TESTOWNER EB99FC",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "WELLINGTON, KS 67152",
+   "OwnerName": "TESTOWNER 727BB0 INC",
+   "PIN": "0141710000003000",
+   "Situs": "TESTOWNER BACFD4",
+   "SitusCity": "Latham",
+   "Value": 8250,
+   "YearBuilt": "0"
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 26,
+   "OwnerAddr1": "TESTOWNER A40679",
+   "OwnerAddr2": "TESTOWNER 1C7770",
+   "OwnerCSZ": "DALLAS, TX 75220",
+   "OwnerName": "TESTOWNER 146273",
+   "PIN": "0141810000001000",
+   "Situs": "TESTOWNER 97AED6",
+   "SitusCity": "Latham",
+   "Value": 13320,
+   "YearBuilt": "0"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/duYcbdxVVOdnGdbq/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.5337047,
+    37.4729383
+   ]
+  },
+  {
+   "centroid": [
+    -96.5356411,
+    37.4660965
+   ]
+  },
+  {
+   "centroid": [
+    -96.5346466,
+    37.4544085
+   ]
+  },
+  {
+   "centroid": [
+    -96.548329,
+    37.4709708
+   ]
+  },
+  {
+   "centroid": [
+    -96.5573944,
+    37.4707516
+   ]
+  },
+  {
+   "centroid": [
+    -96.5572055,
+    37.4631251
+   ]
+  },
+  {
+   "centroid": [
+    -96.5481973,
+    37.4636241
+   ]
+  },
+  {
+   "centroid": [
+    -96.5685356,
+    37.4628921
+   ]
+  },
+  {
+   "centroid": [
+    -96.5753135,
+    37.4713968
+   ]
+  },
+  {
+   "centroid": [
+    -96.5664195,
+    37.4688244
+   ]
+  },
+  {
+   "centroid": [
+    -96.5825663,
+    37.472468
+   ]
+  },
+  {
+   "centroid": [
+    -96.5954904,
+    37.4688923
+   ]
+  },
+  {
+   "centroid": [
+    -96.5801293,
+    37.4647829
+   ]
+  },
+  {
+   "centroid": [
+    -96.585437,
+    37.461491
+   ]
+  },
+  {
+   "centroid": [
+    -96.5683854,
+    37.4592716
+   ]
+  },
+  {
+   "centroid": [
+    -96.5786452,
+    37.4507663
+   ]
+  },
+  {
+   "centroid": [
+    -96.5656649,
+    37.4519174
+   ]
+  },
+  {
+   "centroid": [
+    -96.5798123,
+    37.457452
+   ]
+  },
+  {
+   "centroid": [
+    -96.5921617,
+    37.4545108
+   ]
+  },
+  {
+   "centroid": [
+    -96.6020382,
+    37.4556278
+   ]
+  },
+  {
+   "centroid": [
+    -96.6018081,
+    37.4483842
+   ]
+  },
+  {
+   "centroid": [
+    -96.5523132,
+    37.4541399
+   ]
+  },
+  {
+   "centroid": [
+    -96.5510797,
+    37.4398911
+   ]
+  },
+  {
+   "centroid": [
+    -96.5583599,
+    37.4357049
+   ]
+  },
+  {
+   "centroid": [
+    -96.565428,
+    37.4428287
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '') AND (1=1)"
+}

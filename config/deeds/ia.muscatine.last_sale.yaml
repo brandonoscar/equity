@@ -1,0 +1,28 @@
+source_id: ia.muscatine.last_sale
+state: IA
+county_fips: "19139"
+# Muscatine County IA parcel layer (the layer ia.muscatine.parcels reads; 24,930 rows, 0 with
+# SLSDATE on 2026-12-23): each parcel's latest sale as the layer carries it. BOOK_PAGE is the
+# recorder's document reference; it is the current deed's, which can be later than the sale. One
+# DEED instrument per parcel and sale date, the seller as grantor, the price as consideration (0
+# or blank = none), linked to 19139-<PIN>: the ia.muscatine.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://magic-gis.com/arcgis/rest/services/MAGIC_Landbase/Countywide_ParcelLayers/MapServer/44
+where: "SLSDATE >= DATE '1901-01-01' AND SLSDATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SLSDATE, SLSAMT, BOOK_PAGE, SELLER]
+date_field: SLSDATE
+single_partition: true
+uid: [PIN, SLSDATE]
+doc_type: DEED
+doc_type_raw: Muscatine County IA assessor last sale
+consideration: SLSAMT
+parties:
+  - {role: grantor, name: SELLER}
+parcel: {kind: pin, field: PIN, county_fips: "19139"}   # = ia.muscatine.parcels parcel_id
+terms:
+  url: https://magic-gis.com/arcgis/rest/services/MAGIC_Landbase/Countywide_ParcelLayers/MapServer
+  summary: "Public ArcGIS Server MapServer of MAGIC, the GIS partnership of the City of Muscatine, Muscatine County and Muscatine Power & Water, publishing the Muscatine County parcel layer (copyrightText 'Muscatine County Auditor; Muscatine County Assessor; MAGIC'); free, no login, token or fee. No description beyond 'Map service created from group layer of parcel-related feature classes', and no license or use-constraint text on the service or layer (read 2026-12-14); no offer to sell the data was found. magic-gis.com has no /llms.txt or /ai.txt (404). magic-gis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

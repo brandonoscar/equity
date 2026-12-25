@@ -1,0 +1,28 @@
+source_id: ok.mcclain.last_sale
+state: OK
+county_fips: "40087"
+# McClain County OK parcel layer (the layer ok.mcclain.parcels reads; 28,158 rows, 20,750 with
+# saledate on 2026-12-23): each parcel's latest sale as the layer carries it. saledate is
+# M/D/YYYY text. bookpage is the deed's book and page; grantor is the seller where filled. No
+# price is published. One DEED instrument per parcel and sale date, the seller as grantor, linked
+# to 40087-<account>: the ok.mcclain.parcels key.
+api: arcgis
+layer_url: https://services8.arcgis.com/Tkj64juGWKKHPp01/arcgis/rest/services/County_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, account, saledate, bookpage, grantor]
+date_field: saledate
+date_format: {saledate: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [account, saledate]
+doc_type: DEED
+doc_type_raw: McClain County OK assessor last sale
+parties:
+  - {role: grantor, name: grantor}
+parcel: {kind: pin, field: account, county_fips: "40087"}   # = ok.mcclain.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1158300946b0408f8f249bdaf8a6e377
+  summary: "City of Newcastle (OK) ArcGIS Online organization; credits: McClain County, Oklahoma, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

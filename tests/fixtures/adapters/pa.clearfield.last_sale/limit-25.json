@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/clearfieldparcel/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "PIN": "00720040001119A",
+   "deed": " ",
+   "doc_number": "202005089",
+   "grantor": "TESTOWNER 9BDCD1",
+   "sale_amoun": 21000,
+   "sale_date": "2020-05-18"
+  },
+  {
+   "FID": 2,
+   "PIN": "00720040001044B",
+   "deed": "1495-578",
+   "doc_number": "200905647",
+   "grantor": "TESTOWNER 3938C6",
+   "sale_amoun": 49000,
+   "sale_date": "2009-04-20"
+  },
+  {
+   "FID": 3,
+   "PIN": "00720040001045A",
+   "deed": "0001-7133",
+   "doc_number": "200017133",
+   "grantor": "TESTOWNER 4EEBA2",
+   "sale_amoun": 32000,
+   "sale_date": "2000-11-14"
+  },
+  {
+   "FID": 4,
+   "PIN": "00720040001000B",
+   "deed": "1383-21",
+   "doc_number": "201202345",
+   "grantor": "TESTOWNER 0E3BA3",
+   "sale_amoun": 16500,
+   "sale_date": "2012-02-14"
+  },
+  {
+   "FID": 5,
+   "PIN": "1260H1200000001",
+   "deed": " ",
+   "doc_number": "201912736",
+   "grantor": "TESTOWNER 79BC96",
+   "sale_amoun": 16000,
+   "sale_date": "2019-09-10"
+  },
+  {
+   "FID": 6,
+   "PIN": "00720040001000A",
+   "deed": "0816-43",
+   "doc_number": "0816-43",
+   "grantor": "TESTOWNER 59B050",
+   "sale_amoun": 1,
+   "sale_date": "1981-07-13"
+  },
+  {
+   "FID": 7,
+   "PIN": "0043K08210010.1",
+   "deed": "1853-488",
+   "doc_number": "1853-488",
+   "grantor": "TESTOWNER 103221",
+   "sale_amoun": 1,
+   "sale_date": "1997-06-30"
+  },
+  {
+   "FID": 8,
+   "PIN": "00720040001005A",
+   "deed": " ",
+   "doc_number": "201513654",
+   "grantor": "TESTOWNER CA6A2D",
+   "sale_amoun": 37500,
+   "sale_date": "2015-10-08"
+  },
+  {
+   "FID": 9,
+   "PIN": "0044K0824500069",
+   "deed": " ",
+   "doc_number": "201604969",
+   "grantor": "TESTOWNER 5C1915",
+   "sale_amoun": 43500,
+   "sale_date": "2016-04-28"
+  },
+  {
+   "FID": 10,
+   "PIN": "00720040001006A",
+   "deed": " ",
+   "doc_number": "201903571",
+   "grantor": "TESTOWNER 697CA8",
+   "sale_amoun": 3500,
+   "sale_date": "2019-03-22"
+  },
+  {
+   "FID": 11,
+   "PIN": "0043K0820600125",
+   "deed": "0515-3",
+   "doc_number": "201114615",
+   "grantor": "TESTOWNER 485E69",
+   "sale_amoun": 68000,
+   "sale_date": "2011-10-03"
+  },
+  {
+   "FID": 12,
+   "PIN": "00720040001007A",
+   "deed": " ",
+   "doc_number": "201814843",
+   "grantor": "TESTOWNER DE3BE0",
+   "sale_amoun": 2900,
+   "sale_date": "2018-11-19"
+  },
+  {
+   "FID": 13,
+   "PIN": "0043K0820600127",
+   "deed": "1418-396",
+   "doc_number": "1418-396",
+   "grantor": "TESTOWNER 7204AD",
+   "sale_amoun": 43000,
+   "sale_date": "1991-09-12"
+  },
+  {
+   "FID": 14,
+   "PIN": "00720040000958A",
+   "deed": " ",
+   "doc_number": "201704748",
+   "grantor": "TESTOWNER 6EAF08 LLC",
+   "sale_amoun": 37500,
+   "sale_date": "2017-04-14"
+  },
+  {
+   "FID": 15,
+   "PIN": "00720040000959A",
+   "deed": "1549-290",
+   "doc_number": "200113645",
+   "grantor": "TESTOWNER 910448",
+   "sale_amoun": 38000,
+   "sale_date": "2001-07-20"
+  },
+  {
+   "FID": 16,
+   "PIN": "00720040000960A",
+   "deed": " ",
+   "doc_number": "201414096",
+   "grantor": "TESTOWNER 4406FB",
+   "sale_amoun": 75000,
+   "sale_date": "2014-11-03"
+  },
+  {
+   "FID": 17,
+   "PIN": "00720040000946A",
+   "deed": " ",
+   "doc_number": "201406514",
+   "grantor": "TESTOWNER 53C2CB",
+   "sale_amoun": 356000,
+   "sale_date": "2014-05-30"
+  },
+  {
+   "FID": 18,
+   "PIN": "00720040000964A",
+   "deed": " ",
+   "doc_number": "201508519",
+   "grantor": "TESTOWNER E42543",
+   "sale_amoun": 35000,
+   "sale_date": "2015-07-01"
+  },
+  {
+   "FID": 19,
+   "PIN": "00720040000964B",
+   "deed": "1962-266",
+   "doc_number": "200506662",
+   "grantor": "TESTOWNER EDD4BA",
+   "sale_amoun": 65000,
+   "sale_date": "2005-04-27"
+  },
+  {
+   "FID": 20,
+   "PIN": "00720040000936A",
+   "deed": " ",
+   "doc_number": "201606576",
+   "grantor": "TESTOWNER A59018",
+   "sale_amoun": 92000,
+   "sale_date": "2016-04-19"
+  },
+  {
+   "FID": 21,
+   "PIN": "00720040000934A",
+   "deed": "1712-551",
+   "doc_number": "200106006",
+   "grantor": "TESTOWNER CD5492",
+   "sale_amoun": 86000,
+   "sale_date": "2001-04-24"
+  },
+  {
+   "FID": 22,
+   "PIN": "00720040000849A",
+   "deed": "1754-564",
+   "doc_number": "201112657-1",
+   "grantor": "TESTOWNER DFAD4F",
+   "sale_amoun": 75000,
+   "sale_date": "2011-08-31"
+  },
+  {
+   "FID": 24,
+   "PIN": "00720040001053B",
+   "deed": "99 1-4776",
+   "doc_number": "200505402",
+   "grantor": "TESTOWNER A98A65",
+   "sale_amoun": 30000,
+   "sale_date": "2005-04-13"
+  },
+  {
+   "FID": 25,
+   "PIN": "00720040001053A",
+   "deed": "1537-171",
+   "doc_number": "200516136",
+   "grantor": "TESTOWNER 747E78",
+   "sale_amoun": 22900,
+   "sale_date": "2005-09-16"
+  },
+  {
+   "FID": 26,
+   "PIN": "00720040000817A",
+   "deed": "1459-51",
+   "doc_number": "201307920",
+   "grantor": "TESTOWNER FB66F2",
+   "sale_amoun": 85000,
+   "sale_date": "2013-06-10"
+  }
+ ],
+ "where": "(sale_date >= '1901-01-01' AND sale_date < '2067-01-01')"
+}

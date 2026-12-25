@@ -1,0 +1,27 @@
+source_id: ks.atchison.last_sale
+state: KS
+county_fips: "20005"
+# Atchison County KS parcel sales layer (9,879 rows on 2026-12-23): each parcel's latest sale,
+# with date and price. No seller, buyer or deed reference is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 = none), linked to 20005-<PIN>:
+# the ks.atchison.parcels key.
+api: arcgis
+layer_url: https://services3.arcgis.com/gP4crPvPyCTHFhOo/arcgis/rest/services/PCL_261207/FeatureServer/0
+where: "SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SaleDate, Price]
+date_field: SaleDate
+uid: [PIN, SaleDate]
+doc_type: DEED
+doc_type_raw: Atchison County KS assessor last sale
+consideration: Price
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: PIN, county_fips: "20005"}   # = ks.atchison.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b9a6cee6cdcd447c8c67021c428a43d3
+  summary: "Atchison County, Kansas hosted feature service on ArcGIS Online (PCL_261207, the county's own organization; web map 'Parcel Ownership' linked from www.atchisoncountyks.org/241/Maps), public, free, no login, token or fee. The item has no licenseInfo or accessInformation text, and no data-sale, mailing-list, K.S.A. 45-230 or redistribution wording was found on the county Appraiser or Maps pages (research notes county_check14.md, entry 20005; read 2026-12-14). Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed); www.atchisoncountyks.org/robots.txt allows us with Crawl-delay 10."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
+use_restrictions: [no_mailing_list, no_resale]

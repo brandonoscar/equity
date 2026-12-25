@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "ADDNUM": "TESTOWNER C04373",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER A0DD0B",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER BCCC70 LLC",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 1,
+   "OWNER1": "TESTOWNER 834B0B",
+   "PARCEL": "1711600050050001",
+   "STDIR": "TESTOWNER 93CA2D",
+   "STNAME": "TESTOWNER 55C97A"
+  },
+  {
+   "ADDNUM": "TESTOWNER 953B1D",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER D907AF",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER 56262A",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65211",
+   "OBJECTID": 2,
+   "OWNER1": "TESTOWNER AEBEA7",
+   "PARCEL": "1711600050020001",
+   "STDIR": "TESTOWNER 93CA2D",
+   "STNAME": "TESTOWNER 846F19"
+  },
+  {
+   "ADDNUM": "TESTOWNER C04373",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER 9644BC",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 3,
+   "OWNER1": "TESTOWNER 217676 LLC",
+   "PARCEL": "1711600050030001",
+   "STDIR": "TESTOWNER 93CA2D",
+   "STNAME": "TESTOWNER DBF329"
+  },
+  {
+   "ADDNUM": "TESTOWNER C04373",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER A0DD0B",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER BCCC70 LLC",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 4,
+   "OWNER1": "TESTOWNER 834B0B",
+   "PARCEL": "1711600050040001",
+   "STDIR": "TESTOWNER 93CA2D",
+   "STNAME": "TESTOWNER 700A14"
+  },
+  {
+   "ADDNUM": "TESTOWNER CFACAC",
+   "AS_CITY": "GREENWOOD       ",
+   "AS_MAILING_DATA": "TESTOWNER F543E1",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "64034",
+   "OBJECTID": 5,
+   "OWNER1": "TESTOWNER 947494 LLC",
+   "PARCEL": "1741400030020001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER FEDB37"
+  },
+  {
+   "ADDNUM": "TESTOWNER 92313C",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER 14B68B",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 6,
+   "OWNER1": "TESTOWNER A60EA5",
+   "PARCEL": "1741400030030001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER FEDB37"
+  },
+  {
+   "ADDNUM": "TESTOWNER D07F0D",
+   "AS_CITY": "ST JOSEPH       ",
+   "AS_MAILING_DATA": "TESTOWNER BC469F",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "64507",
+   "OBJECTID": 7,
+   "OWNER1": "TESTOWNER 84F33A",
+   "PARCEL": "1741400030040001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER FEDB37"
+  },
+  {
+   "ADDNUM": "TESTOWNER 464E81",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER 86B029",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65203",
+   "OBJECTID": 8,
+   "OWNER1": "TESTOWNER A8D2F9",
+   "PARCEL": "1741400030050001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER FEDB37"
+  },
+  {
+   "ADDNUM": "TESTOWNER 6063E6",
+   "AS_CITY": "MONROE CITY     ",
+   "AS_MAILING_DATA": "TESTOWNER 02111B",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER 4A5B8D",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "63456",
+   "OBJECTID": 9,
+   "OWNER1": "TESTOWNER 418A6B",
+   "PARCEL": "1741400030060001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER FEDB37"
+  },
+  {
+   "ADDNUM": "TESTOWNER B222CD",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER C0EA9F",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 10,
+   "OWNER1": "TESTOWNER 7CCD4D",
+   "PARCEL": "1741400030070001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER FEDB37"
+  },
+  {
+   "ADDNUM": "TESTOWNER 65A15F",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER DCB7CF",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 11,
+   "OWNER1": "TESTOWNER 2DAD90 LLC",
+   "PARCEL": "1741400030350001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER ABA888"
+  },
+  {
+   "ADDNUM": "TESTOWNER 65A15F",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER DCB7CF",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 12,
+   "OWNER1": "TESTOWNER 2DAD90 LLC",
+   "PARCEL": "1741400030340001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER ABA888"
+  },
+  {
+   "ADDNUM": "TESTOWNER 65A15F",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER DCB7CF",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 13,
+   "OWNER1": "TESTOWNER 2DAD90 LLC",
+   "PARCEL": "1741400030330001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER ABA888"
+  },
+  {
+   "ADDNUM": "TESTOWNER 65A15F",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER DCB7CF",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 14,
+   "OWNER1": "TESTOWNER 2DAD90 LLC",
+   "PARCEL": "1741400030320001",
+   "STDIR": "TESTOWNER 327686",
+   "STNAME": "TESTOWNER ABA888"
+  },
+  {
+   "ADDNUM": "TESTOWNER AE3165",
+   "AS_CITY": "ASHLAND         ",
+   "AS_MAILING_DATA": "TESTOWNER 283532",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER 81800D",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65010",
+   "OBJECTID": 15,
+   "OWNER1": "TESTOWNER 37E67A",
+   "PARCEL": "2450800190050001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 83C844"
+  },
+  {
+   "ADDNUM": "TESTOWNER CE0750",
+   "AS_CITY": "ASHLAND         ",
+   "AS_MAILING_DATA": "TESTOWNER A3D1AB",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65010",
+   "OBJECTID": 16,
+   "OWNER1": "TESTOWNER E7D16F LLC",
+   "PARCEL": "2450800190040001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 83C844"
+  },
+  {
+   "ADDNUM": "TESTOWNER 6332E0",
+   "AS_CITY": "ASHLAND         ",
+   "AS_MAILING_DATA": "TESTOWNER A3D1AB",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65010",
+   "OBJECTID": 17,
+   "OWNER1": "TESTOWNER E7D16F LLC",
+   "PARCEL": "2450800190030001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 83C844"
+  },
+  {
+   "ADDNUM": "TESTOWNER 716282",
+   "AS_CITY": "EASLEY          ",
+   "AS_MAILING_DATA": "TESTOWNER FA7141",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "SC",
+   "AS_ZIP_PREFIX": "29640",
+   "OBJECTID": 18,
+   "OWNER1": "TESTOWNER 4E539B",
+   "PARCEL": "2450800190020001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 83C844"
+  },
+  {
+   "ADDNUM": "TESTOWNER DCD755",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER 34932D",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER E9A75D LLC",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 19,
+   "OWNER1": "TESTOWNER 7C27C7",
+   "PARCEL": "1710400120030001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 266F3F"
+  },
+  {
+   "ADDNUM": "TESTOWNER DCD755",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER 0C0B14",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER 9428BC",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 20,
+   "OWNER1": "TESTOWNER 7C27C7",
+   "PARCEL": "1710400120040001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 266F3F"
+  },
+  {
+   "ADDNUM": "TESTOWNER FF69C0",
+   "AS_CITY": "KAHOKA          ",
+   "AS_MAILING_DATA": "TESTOWNER 50B042",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "63445",
+   "OBJECTID": 21,
+   "OWNER1": "TESTOWNER 1133E7 INC",
+   "PARCEL": "1660400110180001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 22301A"
+  },
+  {
+   "ADDNUM": "TESTOWNER 7F086E",
+   "AS_CITY": "JOPLIN          ",
+   "AS_MAILING_DATA": "TESTOWNER E5C868",
+   "AS_OWNER_NAME_2_DA": "TESTOWNER 4A5B8D",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "64804",
+   "OBJECTID": 22,
+   "OWNER1": "TESTOWNER D6BF96",
+   "PARCEL": "1660400110190001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 22301A"
+  },
+  {
+   "ADDNUM": "TESTOWNER 59A72F",
+   "AS_CITY": "EDWARDSVILLE    ",
+   "AS_MAILING_DATA": "TESTOWNER 9BB30C",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "IL",
+   "AS_ZIP_PREFIX": "62025",
+   "OBJECTID": 23,
+   "OWNER1": "TESTOWNER 5CC59D LLC",
+   "PARCEL": "1660400110200001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 22301A"
+  },
+  {
+   "ADDNUM": "TESTOWNER 9C455C",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER 1229A2",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65205",
+   "OBJECTID": 24,
+   "OWNER1": "TESTOWNER 446B0D",
+   "PARCEL": "1660400110210001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 257ADB"
+  },
+  {
+   "ADDNUM": "TESTOWNER 8BD70C",
+   "AS_CITY": "COLUMBIA        ",
+   "AS_MAILING_DATA": "TESTOWNER 643DE7",
+   "AS_OWNER_NAME_2_DA": "                          ",
+   "AS_STATE": "MO",
+   "AS_ZIP_PREFIX": "65201",
+   "OBJECTID": 25,
+   "OWNER1": "TESTOWNER 7E5DB9",
+   "PARCEL": "1660400110220001",
+   "STDIR": "  ",
+   "STNAME": "TESTOWNER 257ADB"
+  }
+ ],
+ "layer": "https://services.arcgis.com/GHhNHT1xiCkCAXvo/arcgis/rest/services/Parcels_view_/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -92.2883225,
+    38.9582909
+   ]
+  },
+  {
+   "centroid": [
+    -92.2881176,
+    38.9582453
+   ]
+  },
+  {
+   "centroid": [
+    -92.2879177,
+    38.9581791
+   ]
+  },
+  {
+   "centroid": [
+    -92.2883118,
+    38.9581596
+   ]
+  },
+  {
+   "centroid": [
+    -92.3094717,
+    38.934763
+   ]
+  },
+  {
+   "centroid": [
+    -92.3095142,
+    38.9347151
+   ]
+  },
+  {
+   "centroid": [
+    -92.30957,
+    38.9346735
+   ]
+  },
+  {
+   "centroid": [
+    -92.3096116,
+    38.9346248
+   ]
+  },
+  {
+   "centroid": [
+    -92.3096525,
+    38.9345762
+   ]
+  },
+  {
+   "centroid": [
+    -92.3096947,
+    38.9345264
+   ]
+  },
+  {
+   "centroid": [
+    -92.3100457,
+    38.9343712
+   ]
+  },
+  {
+   "centroid": [
+    -92.310089,
+    38.9343214
+   ]
+  },
+  {
+   "centroid": [
+    -92.3101308,
+    38.9342724
+   ]
+  },
+  {
+   "centroid": [
+    -92.3101714,
+    38.9342248
+   ]
+  },
+  {
+   "centroid": [
+    -92.2545203,
+    38.7702048
+   ]
+  },
+  {
+   "centroid": [
+    -92.2546257,
+    38.7702069
+   ]
+  },
+  {
+   "centroid": [
+    -92.2547311,
+    38.770209
+   ]
+  },
+  {
+   "centroid": [
+    -92.2548365,
+    38.7702111
+   ]
+  },
+  {
+   "centroid": [
+    -92.2858542,
+    38.9539661
+   ]
+  },
+  {
+   "centroid": [
+    -92.2858586,
+    38.9541732
+   ]
+  },
+  {
+   "centroid": [
+    -92.3342193,
+    38.9234649
+   ]
+  },
+  {
+   "centroid": [
+    -92.3340788,
+    38.9234609
+   ]
+  },
+  {
+   "centroid": [
+    -92.3339383,
+    38.9234568
+   ]
+  },
+  {
+   "centroid": [
+    -92.3341325,
+    38.9240777
+   ]
+  },
+  {
+   "centroid": [
+    -92.3339994,
+    38.9241131
+   ]
+  }
+ ],
+ "where": "1=1"
+}

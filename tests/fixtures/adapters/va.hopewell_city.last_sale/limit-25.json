@@ -1,0 +1,206 @@
+{
+ "layer": "https://services6.arcgis.com/qoizQNHtOUcG4soU/arcgis/rest/services/Hopewell_Landmarks_and_Historic_Places_Register_WFL1/FeatureServer/4",
+ "rows": [
+  {
+   "Doc1Num": "100002283                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861385,
+   "SUBPAR": "0010130",
+   "Sale1Amt": "925000    ",
+   "Sale1D": "12/01/2010"
+  },
+  {
+   "Doc1Num": "                                ",
+   "Doc1Ref": "241 818          ",
+   "OBJECTID": 861386,
+   "SUBPAR": "0010135",
+   "Sale1Amt": "1         ",
+   "Sale1D": "07/01/1992"
+  },
+  {
+   "Doc1Num": "180001732                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861387,
+   "SUBPAR": "0010320",
+   "Sale1Amt": "40000     ",
+   "Sale1D": "08/02/2018"
+  },
+  {
+   "Doc1Num": "CWF230000109                    ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861388,
+   "SUBPAR": "0010085",
+   "Sale1Amt": "0         ",
+   "Sale1D": "11/13/2023"
+  },
+  {
+   "Doc1Num": "040002829                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861389,
+   "SUBPAR": "0010370",
+   "Sale1Amt": "85000     ",
+   "Sale1D": "08/27/2004"
+  },
+  {
+   "Doc1Num": "200001305                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861390,
+   "SUBPAR": "0010330",
+   "Sale1Amt": "90000     ",
+   "Sale1D": "06/29/2020"
+  },
+  {
+   "Doc1Num": "030004256                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861391,
+   "SUBPAR": "0010360",
+   "Sale1Amt": "67500     ",
+   "Sale1D": "12/03/2003"
+  },
+  {
+   "Doc1Num": "210002782                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861392,
+   "SUBPAR": "0010195",
+   "Sale1Amt": "73000     ",
+   "Sale1D": "09/22/2021"
+  },
+  {
+   "Doc1Num": "250002602                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861393,
+   "SUBPAR": "0010290",
+   "Sale1Amt": "5000      ",
+   "Sale1D": "10/21/2025"
+  },
+  {
+   "Doc1Num": "170000187                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861394,
+   "SUBPAR": "0010390",
+   "Sale1Amt": "79900     ",
+   "Sale1D": "01/30/2017"
+  },
+  {
+   "Doc1Num": "250000626                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861395,
+   "SUBPAR": "0010155",
+   "Sale1Amt": "82000     ",
+   "Sale1D": "03/21/2025"
+  },
+  {
+   "Doc1Num": "CWF250000129                    ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861396,
+   "SUBPAR": "0010295",
+   "Sale1Amt": "0         ",
+   "Sale1D": "11/21/2025"
+  },
+  {
+   "Doc1Num": "210001767                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861397,
+   "SUBPAR": "0010325",
+   "Sale1Amt": "597275    ",
+   "Sale1D": "06/22/2021"
+  },
+  {
+   "Doc1Num": "250001735                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861398,
+   "SUBPAR": "0010245",
+   "Sale1Amt": "286000    ",
+   "Sale1D": "08/04/2025"
+  },
+  {
+   "Doc1Num": "130000381                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861399,
+   "SUBPAR": "0010235",
+   "Sale1Amt": "0         ",
+   "Sale1D": "02/19/2013"
+  },
+  {
+   "Doc1Num": "010003470                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861400,
+   "SUBPAR": "0010165",
+   "Sale1Amt": "0         ",
+   "Sale1D": "12/03/2001"
+  },
+  {
+   "Doc1Num": "                                ",
+   "Doc1Ref": "146 231          ",
+   "OBJECTID": 861401,
+   "SUBPAR": "0010340",
+   "Sale1Amt": "1         ",
+   "Sale1D": "09/29/1975"
+  },
+  {
+   "Doc1Num": "210002451                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861402,
+   "SUBPAR": "0010355",
+   "Sale1Amt": "145000    ",
+   "Sale1D": "08/23/2021"
+  },
+  {
+   "Doc1Num": "070000639                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861403,
+   "SUBPAR": "0010025",
+   "Sale1Amt": "0         ",
+   "Sale1D": "02/22/2007"
+  },
+  {
+   "Doc1Num": "170001412                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861404,
+   "SUBPAR": "0010240",
+   "Sale1Amt": "0         ",
+   "Sale1D": "06/21/2017"
+  },
+  {
+   "Doc1Num": "                                ",
+   "Doc1Ref": "217 421          ",
+   "OBJECTID": 861405,
+   "SUBPAR": "0010120",
+   "Sale1Amt": "18000     ",
+   "Sale1D": "02/06/1989"
+  },
+  {
+   "Doc1Num": "                                ",
+   "Doc1Ref": "167 621          ",
+   "OBJECTID": 861406,
+   "SUBPAR": "0010230",
+   "Sale1Amt": "31135     ",
+   "Sale1D": "04/15/1980"
+  },
+  {
+   "Doc1Num": "220001163                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861407,
+   "SUBPAR": "0010225",
+   "Sale1Amt": "85000     ",
+   "Sale1D": "04/25/2022"
+  },
+  {
+   "Doc1Num": "190001021                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861408,
+   "SUBPAR": "0010265",
+   "Sale1Amt": "47000     ",
+   "Sale1D": "05/13/2019"
+  },
+  {
+   "Doc1Num": "240000587                       ",
+   "Doc1Ref": "                 ",
+   "OBJECTID": 861409,
+   "SUBPAR": "0010185",
+   "Sale1Amt": "259000    ",
+   "Sale1D": "03/29/2024"
+  }
+ ],
+ "where": "(OwnerName IS NOT NULL AND SUBPAR IS NOT NULL AND Sale1D > ' ')"
+}

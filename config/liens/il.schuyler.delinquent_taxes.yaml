@@ -1,0 +1,38 @@
+source_id: il.schuyler.delinquent_taxes
+state: IL
+county_fips: "17169"
+# Schuyler County IL unpaid property tax bills: the county parcel layer (the layer
+# il.schuyler.parcels reads, with the county tax system's bill and payment columns; data of
+# 2026-12-16) filtered to parcels whose tax-year-2025 bill (payable in 2026) shows a tax and no
+# payment on either installment (96 parcels on 2026-12-23; the newest payment in the layer is
+# dated 2026-11-12, after the second installment was due). Parcels with only the second
+# installment open are left out: the layer has no installment amounts, so what they owe cannot be
+# read. One TAX_LIEN_STATE per parcel and year; the amount is tax_billed, the year's full bill
+# without interest or costs. The lien attaches on January 1 of the tax year (35 ILCS 200/21-75),
+# which is the date. A senior lien on the parcel, not a judgment; whether the parcel was offered
+# or sold at the county's tax sale is not published. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0
+single_partition: true
+where: "tax_billed NOT IN ('', '0', '0.00', '0.000') AND install_1_paid_date LIKE '1/1/1900%' AND install_2_paid_date = ''"
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_number, owner1_name, mailto_address1, mailto_address2, mailto_csz, tax_billed, taxbill_year]
+date_field: taxbill_year
+year_dates: [taxbill_year]
+uid: [parcel_number, taxbill_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Schuyler County unpaid property tax bill
+amount: tax_billed
+parties:
+  - role: debtor
+    name: owner1_name
+    address: {line1: mailto_address1, line2: mailto_address2, csz: mailto_csz}
+  - {role: creditor, const: Schuyler County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "17169"}   # = il.schuyler.parcels parcel_id
+extra_pii: [mailto_address2]   # a second line is sometimes the street
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fc990ea9d8e549feb814234dcb29d5a2
+  summary: "Public hosted feature service in Schuyler County's ArcGIS Online org (item owner SuzetteR, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); the org's other items carry only Esri template licences. The county's Sidwell Portico parcel site (Experience 84b4ea1f84604c8fa506ade5c0c95959) disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and Schuyler County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

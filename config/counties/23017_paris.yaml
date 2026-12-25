@@ -1,0 +1,37 @@
+source_id: me.paris.parcels
+state: ME
+# Town of Paris (ME, Oxford County) parcels with the assessor's records (2,848 rows with an owner
+# on 2026-12-23, data edited 2026-08-28): owner, mailing address, property address, values.
+# me.statewide.parcels also names owners, but as each town last sent them in, years ago for most
+# towns; this is the town's own current list.
+layer_url: https://services1.arcgis.com/h8T4EAVpjO8at2AQ/arcgis/rest/services/TaxParcels2026/FeatureServer/2
+filter: "Map_Bk_Lot IS NOT NULL AND Owner > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "017"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "17230_"
+fields:
+  parcel_id: Map_Bk_Lot
+  owner1: Owner
+  mail_line1: Address_1
+  mail_line2: Address_2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: Location
+  situs_state: {const: ME}
+  land_value: Land_Value
+  bldg_value: Building_Value
+  total_value: Total_Value
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=20aec5420ef54211a9778d06971e4a5b
+  summary: "Town of Paris, ME ArcGIS Online item 'TaxParcels2026', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

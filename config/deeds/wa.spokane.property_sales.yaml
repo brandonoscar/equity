@@ -1,0 +1,38 @@
+source_id: wa.spokane.property_sales
+state: WA
+county_fips: "53063"   # Spokane County
+# Spokane County WA property sales, one layer per year 2015-2026 (OpenData/Property; about
+# 153,000 rows on 2026-12-23): parcel, document date, gross price and the real estate excise tax
+# affidavit number. Rows without a sale (affidavit 'PLACEHOLDER', no date) are not read. No seller or buyer is published. One DEED instrument per parcel and
+# affidavit. The recorded document itself is in wa.spokane.archive_land_records. Parcel is the
+# wa.spokane.parcels key (97% match; the rest are retired parcels).
+api: arcgis
+layer_urls:
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/7
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/6
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/11
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/10
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/14
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/15
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/16
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/5
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/17
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/18
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/19
+  - https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer/20
+where: "document_date IS NOT NULL AND document_date <= CURRENT_TIMESTAMP AND excise_nbr <> 'PLACEHOLDER'"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel, excise_nbr, gross_sale_price, document_date]
+date_field: document_date
+uid: [Parcel, excise_nbr]
+doc_type: DEED
+doc_type_raw: Spokane County sale (excise tax affidavit)
+consideration: gross_sale_price
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: Parcel, county_fips: "53063"}   # = wa.spokane.parcels parcel_id
+terms:
+  url: https://gismo.spokanecounty.org/arcgis/rest/services/OpenData/Property/MapServer
+  summary: "Spokane County's public OpenData ArcGIS MapServer, no login, token or fee; no copyright or license text on the layers. No names are published. gismo.spokanecounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

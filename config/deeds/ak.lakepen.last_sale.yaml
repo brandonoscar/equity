@@ -1,0 +1,26 @@
+source_id: ak.lakepen.last_sale
+state: AK
+county_fips: "02164"
+# Lake and Peninsula Borough AK parcel layer (the layer ak.lakepen.parcels reads;
+# 4,186 rows, 2,939 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with the recording number, deed type and recording district (Alaska does not disclose prices).
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 02164-<ParcelID>: the ak.lakepen.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services5.arcgis.com/WksF4eh55tBXkYCI/arcgis/rest/services/LakeandPenCadastralOnline/FeatureServer/5
+where: "(ParcelID IS NOT NULL AND ParcelID <> '' AND ParcelID NOT LIKE '%-00') AND DeedRecordDate > DATE '1900-01-02' AND DeedRecordDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, DeedRecordDate, DeedType, DeedRecordNumber, RecordDistrict]
+date_field: DeedRecordDate
+single_partition: true
+uid: [ParcelID, DeedRecordDate]
+doc_type: DEED
+doc_type_raw: Lake and Peninsula Borough AK assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelID, county_fips: "02164"}   # = ak.lakepen.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9ddfc1810ebe41bc9567973e1dd902d2
+  summary: 'The ak.lakepen.parcels layer: public ArcGIS REST, no login, token or fee; item licence: ''Public Domain'' (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,47 @@
+source_id: mn.anoka.delinquent_taxes
+state: MN
+county_fips: "27003"   # Anoka County
+# Anoka County, MN notice of delinquent taxes (Minn. Stat. 279.09), March 9, 2026: every parcel
+# whose 2025 taxes and penalties were unpaid on January 2, 2026, filed with the district court:
+# names of owners, taxpayers and interested parties, parcel number, legal description, tax year
+# and total tax and penalty. Unpaid tax is a perpetual lien on the parcel. A parcel paid since is
+# not marked. Eleven pages carry a hidden second copy of their rows; the same uid drops it. The
+# first list page's drawing is not readable to the project's PDF reader: 18 of some 850 parcels are
+# missing. The county keeps the file at one address; each year's notice replaces it.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://www.anokacountymn.gov/DocumentCenter/View/40068
+header: (every line)
+pdf_blocks:
+  stream: true
+  end: '^\$[0-9,]+\.[0-9]{2} *$'
+  line_sep: '~'
+  drop: '^ *(?:NAME OF OWNERS TAXPAYERS|PARTIES *$|Name of Owners, Tax|& Interested Part|Page [0-9]+ *$|Anoka County Notice)'
+  regions: {names: [0, 200], legal: [200, 640], tail: [630, 900]}
+  fields:
+    parcel_id: {region: legal, pattern: '([0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{4})(?!.*[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{4})'}
+    owner: {region: names, pattern: '^([^~]+)'}
+    others: {region: names, pattern: '^[^~]+~(.+)$'}
+    tax_year: {region: tail, pattern: '(20[0-9]{2})~\$[0-9,.]+$'}
+    total: {region: tail, pattern: '\$([0-9,]+\.[0-9]{2})$'}
+  require: [parcel_id, tax_year, total]
+listed_on: list_on
+list_date: 2026-03-09   # the PDF's own date
+date_field: list_on
+uid: [parcel_id, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Anoka County notice of delinquent taxes (Minn. Stat. 279.09)
+amount: total
+# Names are printed one to a line, owners first; a later line can be a taxpayer, an interested
+# party or the rest of a long name, so only the first is the debtor.
+parties:
+  - {role: debtor, name: owner}
+  - {role: other, name: others, split: "~"}
+  - {role: creditor, const: Anoka County Property Records and Taxation, person_names: false}
+parcel: {kind: pin, field: parcel_id, strip: "-", county_fips: "27003"}
+terms:
+  url: https://www.anokacountymn.gov/125
+  summary: "Anoka County MN statutory public notice, a free PDF, no login, CAPTCHA or fee. The site's Privacy Policy & Disclaimer page has no clause on reuse or automated access (read 2026-12-23). www.anokacountymn.gov/robots.txt allows /DocumentCenter/View with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

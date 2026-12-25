@@ -1,0 +1,206 @@
+{
+ "layer": "https://services8.arcgis.com/qB4jROUe2zYBi3yY/arcgis/rest/services/Parcel_Join_View_Layer/FeatureServer/0",
+ "rows": [
+  {
+   "Grantor": "TESTOWNER C4F843",
+   "Liber_Page": "2020-16989-17009",
+   "ObjectId": 1,
+   "Parcel_Number": "002-450-028-00",
+   "SaleDate": 1597968000000,
+   "SalePrice": 0
+  },
+  {
+   "Grantor": "TESTOWNER 1F1BA1",
+   "Liber_Page": "2004:002345",
+   "ObjectId": 2,
+   "Parcel_Number": "002-450-029-00",
+   "SaleDate": 1072396800000,
+   "SalePrice": 42797
+  },
+  {
+   "Grantor": "TESTOWNER A71D08",
+   "Liber_Page": "2503:000689",
+   "ObjectId": 4,
+   "Parcel_Number": "002-450-022-00",
+   "SaleDate": 1072396800000,
+   "SalePrice": 39850
+  },
+  {
+   "Grantor": "TESTOWNER 629C47",
+   "Liber_Page": "L2010P15139",
+   "ObjectId": 5,
+   "Parcel_Number": "002-450-023-00",
+   "SaleDate": 1282176000000,
+   "SalePrice": 23000
+  },
+  {
+   "Grantor": "TESTOWNER FA02C6",
+   "Liber_Page": "2017/15640",
+   "ObjectId": 6,
+   "Parcel_Number": "002-450-018-00",
+   "SaleDate": 1502409600000,
+   "SalePrice": 44500
+  },
+  {
+   "Grantor": "TESTOWNER F0B81F",
+   "Liber_Page": "2023/10405",
+   "ObjectId": 7,
+   "Parcel_Number": "002-450-017-00",
+   "SaleDate": 1686700800000,
+   "SalePrice": 20300
+  },
+  {
+   "Grantor": "TESTOWNER DE2D64",
+   "Liber_Page": "2005:001007",
+   "ObjectId": 8,
+   "Parcel_Number": "002-450-016-00",
+   "SaleDate": 1102118400000,
+   "SalePrice": 42669
+  },
+  {
+   "Grantor": "TESTOWNER DB82C0",
+   "Liber_Page": "2019/6884",
+   "ObjectId": 9,
+   "Parcel_Number": "002-450-015-00",
+   "SaleDate": 1555977600000,
+   "SalePrice": 62500
+  },
+  {
+   "Grantor": "TESTOWNER F6EAE3",
+   "Liber_Page": "2016/17474",
+   "ObjectId": 10,
+   "Parcel_Number": "002-450-008-00",
+   "SaleDate": 1475193600000,
+   "SalePrice": 50000
+  },
+  {
+   "Grantor": "TESTOWNER 8D9BD4",
+   "Liber_Page": "2003:000740",
+   "ObjectId": 11,
+   "Parcel_Number": "002-450-007-00",
+   "SaleDate": 1035158400000,
+   "SalePrice": 28940
+  },
+  {
+   "Grantor": "TESTOWNER 93D241 LLC",
+   "Liber_Page": "2003/741",
+   "ObjectId": 12,
+   "Parcel_Number": "002-450-006-00",
+   "SaleDate": 1035244800000,
+   "SalePrice": 32000
+  },
+  {
+   "Grantor": "TESTOWNER 93D241 LLC",
+   "Liber_Page": "2001/1685",
+   "ObjectId": 13,
+   "Parcel_Number": "002-450-005-00",
+   "SaleDate": 980208000000,
+   "SalePrice": 29000
+  },
+  {
+   "Grantor": "TESTOWNER 1944ED",
+   "Liber_Page": "2022/22225",
+   "ObjectId": 14,
+   "Parcel_Number": "002-450-003-00",
+   "SaleDate": 1666137600000,
+   "SalePrice": 62500
+  },
+  {
+   "Grantor": "TESTOWNER FEC367",
+   "Liber_Page": "L2016/P3923",
+   "ObjectId": 15,
+   "Parcel_Number": "002-450-002-00",
+   "SaleDate": 1458000000000,
+   "SalePrice": 54000
+  },
+  {
+   "Grantor": "TESTOWNER 247AC6",
+   "Liber_Page": "L2015P17026",
+   "ObjectId": 16,
+   "Parcel_Number": "002-450-001-00",
+   "SaleDate": 1444003200000,
+   "SalePrice": 48000
+  },
+  {
+   "Grantor": "TESTOWNER 86B65E",
+   "Liber_Page": "2024/8978",
+   "ObjectId": 17,
+   "Parcel_Number": "002-027-100-16",
+   "SaleDate": 1717372800000,
+   "SalePrice": 0
+  },
+  {
+   "Grantor": "TESTOWNER A4720F",
+   "Liber_Page": "2018/10631",
+   "ObjectId": 18,
+   "Parcel_Number": "002-027-100-13",
+   "SaleDate": 1529280000000,
+   "SalePrice": 19000
+  },
+  {
+   "Grantor": "TESTOWNER CF3717",
+   "Liber_Page": "2101:008145",
+   "ObjectId": 19,
+   "Parcel_Number": "002-005-300-08",
+   "SaleDate": 994982400000,
+   "SalePrice": 49000
+  },
+  {
+   "Grantor": "TESTOWNER 433A07",
+   "Liber_Page": "96/5327",
+   "ObjectId": 21,
+   "Parcel_Number": "002-002-200-01",
+   "SaleDate": 813888000000,
+   "SalePrice": 0
+  },
+  {
+   "Grantor": "TESTOWNER 4423EC",
+   "Liber_Page": "2025/13385",
+   "ObjectId": 22,
+   "Parcel_Number": "002-019-100-02",
+   "SaleDate": 1752451200000,
+   "SalePrice": 300000
+  },
+  {
+   "Grantor": "TESTOWNER A9CA62",
+   "Liber_Page": "2006:000080",
+   "ObjectId": 25,
+   "Parcel_Number": "002-019-300-11",
+   "SaleDate": 1134950400000,
+   "SalePrice": 250000
+  },
+  {
+   "Grantor": "TESTOWNER B4D3B5",
+   "Liber_Page": "2022/4660",
+   "ObjectId": 27,
+   "Parcel_Number": "002-019-300-05",
+   "SaleDate": 1645660800000,
+   "SalePrice": 0
+  },
+  {
+   "Grantor": "TESTOWNER C60545",
+   "Liber_Page": "2204:001898",
+   "ObjectId": 29,
+   "Parcel_Number": "002-019-400-05",
+   "SaleDate": 1089331200000,
+   "SalePrice": 79000
+  },
+  {
+   "Grantor": "TESTOWNER 27DE34",
+   "Liber_Page": "2023/10126",
+   "ObjectId": 33,
+   "Parcel_Number": "002-019-300-06",
+   "SaleDate": 1685404800000,
+   "SalePrice": 350000
+  },
+  {
+   "Grantor": "TESTOWNER FBA7C0 LLC",
+   "Liber_Page": "2017/16182",
+   "ObjectId": 35,
+   "Parcel_Number": "002-020-300-03",
+   "SaleDate": 1502668800000,
+   "SalePrice": 195582
+  }
+ ],
+ "where": "(SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

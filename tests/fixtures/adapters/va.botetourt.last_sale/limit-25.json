@@ -1,0 +1,206 @@
+{
+ "layer": "https://services6.arcgis.com/6h5xc2eGkGuRiFia/arcgis/rest/services/Parcels/FeatureServer/3",
+ "rows": [
+  {
+   "Doc1Ref": "590 2075",
+   "Grantor1": "TESTOWNER 2C09E3",
+   "OBJECTID": 3,
+   "RPC": "10381",
+   "Sale1Amt": null,
+   "Sale1D": 975456000000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 89EF52",
+   "OBJECTID": 4,
+   "RPC": "31753",
+   "Sale1Amt": null,
+   "Sale1D": 1540857600000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 551B05",
+   "OBJECTID": 5,
+   "RPC": "10382",
+   "Sale1Amt": null,
+   "Sale1D": 1019606400000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER E07406 LLC",
+   "OBJECTID": 6,
+   "RPC": "29369",
+   "Sale1Amt": 1450000,
+   "Sale1D": 1461888000000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER BECDA8",
+   "OBJECTID": 7,
+   "RPC": "10383",
+   "Sale1Amt": 192000,
+   "Sale1D": 1193702400000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 1F9965",
+   "OBJECTID": 9,
+   "RPC": "10385",
+   "Sale1Amt": 300000,
+   "Sale1D": 1741910400000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "",
+   "OBJECTID": 10,
+   "RPC": "31675",
+   "Sale1Amt": null,
+   "Sale1D": 1461888000000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 16DD3B",
+   "OBJECTID": 11,
+   "RPC": "10386",
+   "Sale1Amt": null,
+   "Sale1D": 1624579200000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER EA0CB2 INC",
+   "OBJECTID": 12,
+   "RPC": "10387",
+   "Sale1Amt": 189950,
+   "Sale1D": 1366329600000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 33BF75 LLC",
+   "OBJECTID": 13,
+   "RPC": "10388",
+   "Sale1Amt": null,
+   "Sale1D": 1366329600000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER AE9AD1",
+   "OBJECTID": 14,
+   "RPC": "10389",
+   "Sale1Amt": 209000,
+   "Sale1D": 1569542400000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 4D5ADB",
+   "OBJECTID": 15,
+   "RPC": "10390",
+   "Sale1Amt": null,
+   "Sale1D": 1264550400000
+  },
+  {
+   "Doc1Ref": "570 1407",
+   "Grantor1": "TESTOWNER 0522E9",
+   "OBJECTID": 17,
+   "RPC": "10392",
+   "Sale1Amt": 144000,
+   "Sale1D": 929491200000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 31B3B7",
+   "OBJECTID": 18,
+   "RPC": "10393",
+   "Sale1Amt": 343000,
+   "Sale1D": 1760659200000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER CA960D",
+   "OBJECTID": 21,
+   "RPC": "10396",
+   "Sale1Amt": 108000,
+   "Sale1D": 1382659200000
+  },
+  {
+   "Doc1Ref": "050007",
+   "Grantor1": "TESTOWNER 914185",
+   "OBJECTID": 22,
+   "RPC": "10397",
+   "Sale1Amt": null,
+   "Sale1D": 1292544000000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER F8219E",
+   "OBJECTID": 23,
+   "RPC": "10398",
+   "Sale1Amt": 236000,
+   "Sale1D": 1524614400000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 41343E",
+   "OBJECTID": 24,
+   "RPC": "10399",
+   "Sale1Amt": 299950,
+   "Sale1D": 1647820800000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER A99327",
+   "OBJECTID": 26,
+   "RPC": "10401",
+   "Sale1Amt": null,
+   "Sale1D": 1154044800000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER E2F929",
+   "OBJECTID": 27,
+   "RPC": "10402",
+   "Sale1Amt": null,
+   "Sale1D": 1680566400000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER C40882",
+   "OBJECTID": 28,
+   "RPC": "10403",
+   "Sale1Amt": null,
+   "Sale1D": 1685577600000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER EA9D91",
+   "OBJECTID": 29,
+   "RPC": "10404",
+   "Sale1Amt": 300000,
+   "Sale1D": 1684368000000
+  },
+  {
+   "Doc1Ref": "",
+   "Grantor1": "TESTOWNER 0F7EFC",
+   "OBJECTID": 30,
+   "RPC": "10405",
+   "Sale1Amt": 330000,
+   "Sale1D": 1677801600000
+  },
+  {
+   "Doc1Ref": "294 682",
+   "Grantor1": "TESTOWNER D82AB8",
+   "OBJECTID": 32,
+   "RPC": "10407",
+   "Sale1Amt": null,
+   "Sale1D": 1130889600000
+  },
+  {
+   "Doc1Ref": "565 1568",
+   "Grantor1": "TESTOWNER DA744C",
+   "OBJECTID": 33,
+   "RPC": "10408",
+   "Sale1Amt": 119750,
+   "Sale1D": 920246400000
+  }
+ ],
+ "where": "(Sale1D >= DATE '1901-01-01' AND Sale1D <= CURRENT_TIMESTAMP)"
+}

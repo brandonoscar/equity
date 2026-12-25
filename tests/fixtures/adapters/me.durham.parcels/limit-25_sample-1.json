@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Address2": "",
+   "Building_Value": 81700,
+   "City": "DURHAM",
+   "Land_Value": 115900,
+   "Location": "TESTOWNER 75F115",
+   "Mailing_Address": "6563 TEST ST",
+   "MapLot": "012-035",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 3217C8",
+   "St": "ME",
+   "Total_Value": 197600,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 188100,
+   "City": "DURHAM",
+   "Land_Value": 80600,
+   "Location": "TESTOWNER FD8EAE",
+   "Mailing_Address": "5334 TEST ST",
+   "MapLot": "010-040-D",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 6472CB",
+   "St": "ME",
+   "Total_Value": 268700,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 197300,
+   "City": "DURHAM",
+   "Land_Value": 85600,
+   "Location": "TESTOWNER E1CB6C",
+   "Mailing_Address": "8704 TEST ST",
+   "MapLot": "005-041-00G",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 9075CC",
+   "St": "ME",
+   "Total_Value": 282900,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "WEST KINGSTON",
+   "Land_Value": 22100,
+   "Location": "TESTOWNER 0E065A",
+   "Mailing_Address": "738 TEST ST",
+   "MapLot": "013-001",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 22C9EE",
+   "St": "RI",
+   "Total_Value": 22100,
+   "Zip": "02892"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "DURHAM",
+   "Land_Value": 53400,
+   "Location": "TESTOWNER C01D0F",
+   "Mailing_Address": "7755 TEST ST",
+   "MapLot": "004-157-00B",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 484670",
+   "St": "ME",
+   "Total_Value": 53400,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "DURHAM",
+   "Land_Value": 35000,
+   "Location": "TESTOWNER C59C52",
+   "Mailing_Address": "8345 TEST ST",
+   "MapLot": "005-074",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 505EDB",
+   "St": "ME",
+   "Total_Value": 35000,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "DURHAM",
+   "Land_Value": 79000,
+   "Location": "TESTOWNER 899C56",
+   "Mailing_Address": "652 TEST ST",
+   "MapLot": "006-085",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 1382A1",
+   "St": "ME",
+   "Total_Value": 79000,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 179900,
+   "City": "DURHAM",
+   "Land_Value": 84200,
+   "Location": "TESTOWNER 408E05",
+   "Mailing_Address": "4760 TEST ST",
+   "MapLot": "007-028",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER E91C38",
+   "St": "ME",
+   "Total_Value": 264100,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "FALMOUTH",
+   "Land_Value": 63400,
+   "Location": "TESTOWNER E0CBCF",
+   "Mailing_Address": "1309 TEST ST",
+   "MapLot": "004-071-A",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 039079",
+   "St": "ME",
+   "Total_Value": 63400,
+   "Zip": "04105-1899"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 179200,
+   "City": "Durham",
+   "Land_Value": 125000,
+   "Location": "TESTOWNER 06A960",
+   "Mailing_Address": "5437 TEST ST",
+   "MapLot": "009-017",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER C35AB0",
+   "St": "Maine",
+   "Total_Value": 304200,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "NEW GLOUCESTER",
+   "Land_Value": 67800,
+   "Location": "TESTOWNER EF99D1",
+   "Mailing_Address": "5714 TEST ST",
+   "MapLot": "014-006",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 70BA6C",
+   "St": "ME",
+   "Total_Value": 67800,
+   "Zip": ""
+  },
+  {
+   "Address2": "",
+   "Building_Value": 153200,
+   "City": "DURHAM",
+   "Land_Value": 68500,
+   "Location": "TESTOWNER EAF9DE",
+   "Mailing_Address": "7152 TEST ST",
+   "MapLot": "004-028-F",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 6F1612",
+   "St": "ME",
+   "Total_Value": 221700,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 137400,
+   "City": "DURHAM",
+   "Land_Value": 83500,
+   "Location": "TESTOWNER 45C69D",
+   "Mailing_Address": "1191 TEST ST",
+   "MapLot": "007-054",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER C97DA6",
+   "St": "ME",
+   "Total_Value": 220900,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 160200,
+   "City": "DURHAM",
+   "Land_Value": 62600,
+   "Location": "TESTOWNER 9EFF8A",
+   "Mailing_Address": "2743 TEST ST",
+   "MapLot": "004-095",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER F228A9",
+   "St": "ME",
+   "Total_Value": 222800,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 133400,
+   "City": "DURHAM",
+   "Land_Value": 70000,
+   "Location": "TESTOWNER C4EFB0",
+   "Mailing_Address": "280 TEST ST",
+   "MapLot": "004-043-A",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 141827",
+   "St": "ME",
+   "Total_Value": 203400,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 75200,
+   "City": "DURHAM",
+   "Land_Value": 125200,
+   "Location": "TESTOWNER F9E30D",
+   "Mailing_Address": "3918 TEST ST",
+   "MapLot": "003-034",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER CF2414",
+   "St": "ME",
+   "Total_Value": 200400,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 72000,
+   "City": "DURHAM",
+   "Land_Value": 96600,
+   "Location": "TESTOWNER 18E842",
+   "Mailing_Address": "6237 TEST ST",
+   "MapLot": "009-010",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER C52E99",
+   "St": "ME",
+   "Total_Value": 168600,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 150800,
+   "City": "DURHAM",
+   "Land_Value": 76700,
+   "Location": "TESTOWNER A79DDE",
+   "Mailing_Address": "6419 TEST ST",
+   "MapLot": "003-068",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 89A36E",
+   "St": "ME",
+   "Total_Value": 227500,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "1332 TEST ST",
+   "Building_Value": 0,
+   "City": "Durham",
+   "Land_Value": 61300,
+   "Location": "TESTOWNER E1B047",
+   "Mailing_Address": "7039 TEST ST",
+   "MapLot": "002-005-00B",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 774CF2",
+   "St": "ME",
+   "Total_Value": 61300,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 147900,
+   "City": "DURHAM",
+   "Land_Value": 73500,
+   "Location": "TESTOWNER 7D3FCF",
+   "Mailing_Address": "5538 TEST ST",
+   "MapLot": "008-056-0A1",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 94EF40",
+   "St": "ME",
+   "Total_Value": 221400,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "DURHAM",
+   "Land_Value": 30200,
+   "Location": "TESTOWNER E1B047",
+   "Mailing_Address": "4567 TEST ST",
+   "MapLot": "002-009",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 1D6BE2",
+   "St": "ME",
+   "Total_Value": 30200,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "5039 TEST ST",
+   "Building_Value": 0,
+   "City": "POWNAL",
+   "Land_Value": 11300,
+   "Location": "TESTOWNER 215586",
+   "Mailing_Address": "7172 TEST ST",
+   "MapLot": "009-030",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 561DE2",
+   "St": "ME",
+   "Total_Value": 11300,
+   "Zip": "04069"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "DURHAM",
+   "Land_Value": 23400,
+   "Location": "TESTOWNER 9B37FF",
+   "Mailing_Address": "6504 TEST ST",
+   "MapLot": "002-042",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 6E8553 LLC",
+   "St": "ME",
+   "Total_Value": 23400,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 51000,
+   "City": "DURHAM",
+   "Land_Value": 92200,
+   "Location": "TESTOWNER CF2F7B",
+   "Mailing_Address": "1547 TEST ST",
+   "MapLot": "001-033-A",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 3D5ABC",
+   "St": "ME",
+   "Total_Value": 143200,
+   "Zip": "04222"
+  },
+  {
+   "Address2": "",
+   "Building_Value": 0,
+   "City": "LEWISTON",
+   "Land_Value": 192100,
+   "Location": "TESTOWNER AAC3DF",
+   "Mailing_Address": "7363 TEST ST",
+   "MapLot": "001-001",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 824A02",
+   "St": "ME",
+   "Total_Value": 192100,
+   "Zip": "04240"
+  }
+ ],
+ "layer": "https://services.arcgis.com/wo5fW92fw29t7IR3/arcgis/rest/services/TaxParcels2026/FeatureServer/47",
+ "shapes": [
+  {
+   "centroid": [
+    -70.175729,
+    44.0100284
+   ]
+  },
+  {
+   "centroid": [
+    -70.1645854,
+    43.9781356
+   ]
+  },
+  {
+   "centroid": [
+    -70.0907105,
+    43.9947541
+   ]
+  },
+  {
+   "centroid": [
+    -70.2006769,
+    43.9792085
+   ]
+  },
+  {
+   "centroid": [
+    -70.0648376,
+    43.9893689
+   ]
+  },
+  {
+   "centroid": [
+    -70.0807404,
+    43.9809523
+   ]
+  },
+  {
+   "centroid": [
+    -70.1071412,
+    43.9817041
+   ]
+  },
+  {
+   "centroid": [
+    -70.1391828,
+    43.9661175
+   ]
+  },
+  {
+   "centroid": [
+    -70.0545552,
+    43.9740982
+   ]
+  },
+  {
+   "centroid": [
+    -70.1903621,
+    43.9619882
+   ]
+  },
+  {
+   "centroid": [
+    -70.2183522,
+    43.9707711
+   ]
+  },
+  {
+   "centroid": [
+    -70.0398909,
+    43.9736745
+   ]
+  },
+  {
+   "centroid": [
+    -70.1360452,
+    43.9539368
+   ]
+  },
+  {
+   "centroid": [
+    -70.063362,
+    43.967767
+   ]
+  },
+  {
+   "centroid": [
+    -70.0522484,
+    43.9630595
+   ]
+  },
+  {
+   "centroid": [
+    -70.0736489,
+    43.9547993
+   ]
+  },
+  {
+   "centroid": [
+    -70.2052234,
+    43.9585009
+   ]
+  },
+  {
+   "centroid": [
+    -70.0567039,
+    43.957453
+   ]
+  },
+  {
+   "centroid": [
+    -70.0943466,
+    43.9510579
+   ]
+  },
+  {
+   "centroid": [
+    -70.1515994,
+    43.9457573
+   ]
+  },
+  {
+   "centroid": [
+    -70.1005204,
+    43.9419903
+   ]
+  },
+  {
+   "centroid": [
+    -70.2025054,
+    43.9481923
+   ]
+  },
+  {
+   "centroid": [
+    -70.0779173,
+    43.93131
+   ]
+  },
+  {
+   "centroid": [
+    -70.1253022,
+    43.9269519
+   ]
+  },
+  {
+   "centroid": [
+    -70.1327524,
+    43.9296488
+   ]
+  }
+ ],
+ "where": "(MapLot IS NOT NULL AND Owner > ' ') AND (1=1)"
+}

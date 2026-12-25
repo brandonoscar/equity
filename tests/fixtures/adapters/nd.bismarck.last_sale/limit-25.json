@@ -1,0 +1,156 @@
+{
+ "layer": "https://services1.arcgis.com/XxHmL09eFqJWI0gE/arcgis/rest/services/ParcelsPublic/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID1": 3437543,
+   "PARCEL_ID": "1136-001-016",
+   "SALE_DATE": "2022/11/28",
+   "SALE_PRICE": 197664
+  },
+  {
+   "OBJECTID1": 3437544,
+   "PARCEL_ID": "1163-001-105",
+   "SALE_DATE": "2022/06/28",
+   "SALE_PRICE": 0
+  },
+  {
+   "OBJECTID1": 3437545,
+   "PARCEL_ID": "1172-002-020",
+   "SALE_DATE": "2011/05/13",
+   "SALE_PRICE": 257000
+  },
+  {
+   "OBJECTID1": 3437546,
+   "PARCEL_ID": "1051-011-030",
+   "SALE_DATE": "2003/08/13",
+   "SALE_PRICE": 0
+  },
+  {
+   "OBJECTID1": 3437547,
+   "PARCEL_ID": "1172-005-001",
+   "SALE_DATE": "2021/02/01",
+   "SALE_PRICE": 521000
+  },
+  {
+   "OBJECTID1": 3437548,
+   "PARCEL_ID": "0985-005-010",
+   "SALE_DATE": "2021/05/28",
+   "SALE_PRICE": 239900
+  },
+  {
+   "OBJECTID1": 3437549,
+   "PARCEL_ID": "1225-007-090",
+   "SALE_DATE": "1997/09/12",
+   "SALE_PRICE": 142400
+  },
+  {
+   "OBJECTID1": 3437550,
+   "PARCEL_ID": "1580-021-007",
+   "SALE_DATE": "2021/12/01",
+   "SALE_PRICE": 225000
+  },
+  {
+   "OBJECTID1": 3437551,
+   "PARCEL_ID": "1513-001-040",
+   "SALE_DATE": "2014/09/26",
+   "SALE_PRICE": 373581
+  },
+  {
+   "OBJECTID1": 3437552,
+   "PARCEL_ID": "0050-008-035",
+   "SALE_DATE": "2025/07/25",
+   "SALE_PRICE": 249000
+  },
+  {
+   "OBJECTID1": 3437554,
+   "PARCEL_ID": "1433-004-110",
+   "SALE_DATE": "2020/04/01",
+   "SALE_PRICE": 400000
+  },
+  {
+   "OBJECTID1": 3437555,
+   "PARCEL_ID": "1367-010-030",
+   "SALE_DATE": "2026/05/22",
+   "SALE_PRICE": 460000
+  },
+  {
+   "OBJECTID1": 3437556,
+   "PARCEL_ID": "1060-002-033",
+   "SALE_DATE": "2021/04/06",
+   "SALE_PRICE": 0
+  },
+  {
+   "OBJECTID1": 3437558,
+   "PARCEL_ID": "1463-001-028",
+   "SALE_DATE": "2019/04/01",
+   "SALE_PRICE": 145000
+  },
+  {
+   "OBJECTID1": 3437559,
+   "PARCEL_ID": "2010-003-130",
+   "SALE_DATE": "2023/07/17",
+   "SALE_PRICE": 334000
+  },
+  {
+   "OBJECTID1": 3437560,
+   "PARCEL_ID": "0995-001-070",
+   "SALE_DATE": "2008/11/24",
+   "SALE_PRICE": 86843
+  },
+  {
+   "OBJECTID1": 3437561,
+   "PARCEL_ID": "1395-001-016",
+   "SALE_DATE": "2014/06/25",
+   "SALE_PRICE": 300756
+  },
+  {
+   "OBJECTID1": 3437562,
+   "PARCEL_ID": "0795-004-070",
+   "SALE_DATE": "2007/09/14",
+   "SALE_PRICE": 180550
+  },
+  {
+   "OBJECTID1": 3437563,
+   "PARCEL_ID": "0050-020-035",
+   "SALE_DATE": "2015/05/15",
+   "SALE_PRICE": 189500
+  },
+  {
+   "OBJECTID1": 3437565,
+   "PARCEL_ID": "1581-001-040",
+   "SALE_DATE": "2022/05/18",
+   "SALE_PRICE": 0
+  },
+  {
+   "OBJECTID1": 3437566,
+   "PARCEL_ID": "0953-001-010",
+   "SALE_DATE": "2003/09/19",
+   "SALE_PRICE": 231786
+  },
+  {
+   "OBJECTID1": 3437567,
+   "PARCEL_ID": "1135-005-015",
+   "SALE_DATE": "2009/12/04",
+   "SALE_PRICE": 0
+  },
+  {
+   "OBJECTID1": 3437568,
+   "PARCEL_ID": "0015-012-021",
+   "SALE_DATE": "2021/11/01",
+   "SALE_PRICE": 0
+  },
+  {
+   "OBJECTID1": 3437569,
+   "PARCEL_ID": "0200-002-025",
+   "SALE_DATE": "2024/05/30",
+   "SALE_PRICE": 375000
+  },
+  {
+   "OBJECTID1": 3437570,
+   "PARCEL_ID": "1053-002-055",
+   "SALE_DATE": "2025/09/19",
+   "SALE_PRICE": 0
+  }
+ ],
+ "where": "(SALE_DATE >= '1901')"
+}

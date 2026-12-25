@@ -1,0 +1,206 @@
+{
+ "layer": "https://services1.arcgis.com/CcJI8wbz22fo71LO/arcgis/rest/services/CivQuest_Core/FeatureServer/1",
+ "rows": [
+  {
+   "CAMA_PIN": "1101-001",
+   "OBJECTID": 437,
+   "SLH_BOOK": "537",
+   "SLH_PAGE": "632",
+   "SLH_PRICE": 92500,
+   "SLH_SALE_DATE": 1000166400000
+  },
+  {
+   "CAMA_PIN": "1101-001-1",
+   "OBJECTID": 438,
+   "SLH_BOOK": "202503900",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1744243200000
+  },
+  {
+   "CAMA_PIN": "1101-002",
+   "OBJECTID": 439,
+   "SLH_BOOK": "455",
+   "SLH_PAGE": "506",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 44755200000
+  },
+  {
+   "CAMA_PIN": "1101-003",
+   "OBJECTID": 440,
+   "SLH_BOOK": "202009521",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1600819200000
+  },
+  {
+   "CAMA_PIN": "1101-004",
+   "OBJECTID": 441,
+   "SLH_BOOK": "571",
+   "SLH_PAGE": "943",
+   "SLH_PRICE": 20000,
+   "SLH_SALE_DATE": 534124800000
+  },
+  {
+   "CAMA_PIN": "1105-025-1",
+   "OBJECTID": 442,
+   "SLH_BOOK": "1217",
+   "SLH_PAGE": "9",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1440547200000
+  },
+  {
+   "CAMA_PIN": "1105-026",
+   "OBJECTID": 443,
+   "SLH_BOOK": "668",
+   "SLH_PAGE": "150",
+   "SLH_PRICE": 30000,
+   "SLH_SALE_DATE": 1061856000000
+  },
+  {
+   "CAMA_PIN": "1105-027",
+   "OBJECTID": 444,
+   "SLH_BOOK": "202302720",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 100000,
+   "SLH_SALE_DATE": 1677715200000
+  },
+  {
+   "CAMA_PIN": "1105-028",
+   "OBJECTID": 445,
+   "SLH_BOOK": "399",
+   "SLH_PAGE": "504",
+   "SLH_PRICE": 3588,
+   "SLH_SALE_DATE": -267926400000
+  },
+  {
+   "CAMA_PIN": "1105-029",
+   "OBJECTID": 446,
+   "SLH_BOOK": "449",
+   "SLH_PAGE": "116",
+   "SLH_PRICE": 3603,
+   "SLH_SALE_DATE": 24883200000
+  },
+  {
+   "CAMA_PIN": "1105-030",
+   "OBJECTID": 447,
+   "SLH_BOOK": "618",
+   "SLH_PAGE": "921",
+   "SLH_PRICE": 110000,
+   "SLH_SALE_DATE": 1038787200000
+  },
+  {
+   "CAMA_PIN": "1105-031",
+   "OBJECTID": 448,
+   "SLH_BOOK": "202003837",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1585612800000
+  },
+  {
+   "CAMA_PIN": "1105-031-1",
+   "OBJECTID": 449,
+   "SLH_BOOK": "202209190",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 140000,
+   "SLH_SALE_DATE": 1655424000000
+  },
+  {
+   "CAMA_PIN": "1105-031-2",
+   "OBJECTID": 450,
+   "SLH_BOOK": "202003837",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1585612800000
+  },
+  {
+   "CAMA_PIN": "1105-032",
+   "OBJECTID": 451,
+   "SLH_BOOK": "202003189",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 10,
+   "SLH_SALE_DATE": 1582934400000
+  },
+  {
+   "CAMA_PIN": "1105-032-1",
+   "OBJECTID": 452,
+   "SLH_BOOK": "459",
+   "SLH_PAGE": "1129",
+   "SLH_PRICE": 50750,
+   "SLH_SALE_DATE": 941068800000
+  },
+  {
+   "CAMA_PIN": "1105-032-2",
+   "OBJECTID": 453,
+   "SLH_BOOK": "202003189",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 10,
+   "SLH_SALE_DATE": 1582934400000
+  },
+  {
+   "CAMA_PIN": "1105-032-3",
+   "OBJECTID": 454,
+   "SLH_BOOK": "202003189",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 10,
+   "SLH_SALE_DATE": 1587340800000
+  },
+  {
+   "CAMA_PIN": "1105-033",
+   "OBJECTID": 455,
+   "SLH_BOOK": "721",
+   "SLH_PAGE": "672",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1090368000000
+  },
+  {
+   "CAMA_PIN": "1105-034",
+   "OBJECTID": 456,
+   "SLH_BOOK": "1161",
+   "SLH_PAGE": "144",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1392249600000
+  },
+  {
+   "CAMA_PIN": "1105-035",
+   "OBJECTID": 457,
+   "SLH_BOOK": "202613075",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1793404800000
+  },
+  {
+   "CAMA_PIN": "1105-036",
+   "OBJECTID": 458,
+   "SLH_BOOK": "1161",
+   "SLH_PAGE": "141",
+   "SLH_PRICE": 1,
+   "SLH_SALE_DATE": 1392249600000
+  },
+  {
+   "CAMA_PIN": "1105-037",
+   "OBJECTID": 459,
+   "SLH_BOOK": "618",
+   "SLH_PAGE": "921",
+   "SLH_PRICE": 110000,
+   "SLH_SALE_DATE": 1038787200000
+  },
+  {
+   "CAMA_PIN": "1105-037-1",
+   "OBJECTID": 460,
+   "SLH_BOOK": "202308412",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 22500,
+   "SLH_SALE_DATE": 1689033600000
+  },
+  {
+   "CAMA_PIN": "1105-038",
+   "OBJECTID": 461,
+   "SLH_BOOK": "202113195",
+   "SLH_PAGE": "0",
+   "SLH_PRICE": 8500,
+   "SLH_SALE_DATE": 1631318400000
+  }
+ ],
+ "where": "((PID IS NOT NULL) AND SLH_SALE_DATE > DATE '1900-01-02' AND SLH_SALE_DATE <= CURRENT_TIMESTAMP)"
+}
