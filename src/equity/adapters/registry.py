@@ -30,6 +30,7 @@ from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.cogov_index import cogov_index_adapters
 from equity.adapters.compiled_idx import compiled_idx_adapters
 from equity.adapters.computer_arts import computer_arts_adapters
+from equity.adapters.cott_esearch import cott_esearch_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
 from equity.adapters.courtview_eservices import all_courtview_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
@@ -113,6 +114,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.ga.richmond_civil import RichmondCivilJudgments
 from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
@@ -305,6 +307,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cds_public_inquiry_adapters(),  # Creative Data Solutions Public Inquiry clerks (FL)
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *cott_esearch_adapters(),  # Cott eSearch clerks (SC)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *eagleweb_adapters(),  # Tyler EagleWeb recorders, guest sessions (WA, CO, MT, NM, UT, WY, CA)
     *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)
@@ -403,6 +406,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
     UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
+    RichmondCivilJudgments,  # Augusta-Richmond County GA Superior and State Court dockets
     WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
