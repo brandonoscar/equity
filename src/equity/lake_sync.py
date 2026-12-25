@@ -67,6 +67,9 @@ FAILED = "_refresh_failed.json"
 LOCAL_ONLY = (PULLED, START_FAILED, UNACCEPTED)
 # Requests in flight at once. Storage answers 429 now and then; each call retries with backoff.
 WORKERS = 12
+# A match run's thousands of small parts: GitHub's runners took about 10 seconds a file, so New
+# York's 14,264 files took 3.5 hours at 12 at a time. Files are up to 34 MB, held in memory.
+PULL_WORKERS = 48
 OFFLOADED_NOTE = "parquet parts are in object storage under this source id\n"
 
 # A request body is bytes, or a Path whose file is streamed from disk (opened afresh on each
@@ -210,7 +213,7 @@ def _upload_order(src: Path) -> Iterator[tuple[Path, list[Path]]]:
                              key=lambda p: (last.get(p.name, 0), p.name))  # fmt: skip
 
 
-def download_all(store: Store, jobs: Iterable[tuple[str, Path]]) -> int:
+def download_all(store: Store, jobs: Iterable[tuple[str, Path]], workers: int | None = None) -> int:
     """Download (key, destination) pairs, several at a time. Each file appears under its name
     only when complete. Returns files written; the first failure is raised."""
 
@@ -221,7 +224,7 @@ def download_all(store: Store, jobs: Iterable[tuple[str, Path]]) -> int:
         tmp.write_bytes(store.download(key))
         tmp.replace(dest)
 
-    with ThreadPoolExecutor(WORKERS) as pool:
+    with ThreadPoolExecutor(workers or WORKERS) as pool:
         return sum(1 for _ in pool.map(one, list(jobs)))
 
 
@@ -414,7 +417,7 @@ def pull_parts(
                 if not name.endswith(".parquet") or (dest.exists() and dest.stat().st_size == size):
                     continue
                 jobs.append((f"{src}/{table}/{name}", dest))
-    return download_all(store, jobs)
+    return download_all(store, jobs, PULL_WORKERS)
 
 
 def pull_dir(store: Store, prefix: str, local: Path) -> int:
