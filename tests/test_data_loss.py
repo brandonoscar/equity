@@ -565,23 +565,23 @@ def test_party_rows_that_disagree_on_a_numbers_type_are_reported() -> None:
     assert "number_repeated" in loaded(cls, {**body, "docs": [doc]})[1]
 
 
-def test_a_part_remade_without_a_table_is_not_read_from_storage(
+def test_a_stored_file_is_read_even_when_its_marker_counts_no_rows(
     machine: Callable[..., Path],
 ) -> None:
-    """A push adds and replaces files but deletes none, so the old one stays in storage."""
+    """Stored markers can be of an older build than the files: skipping by them hid 4.7 million
+    current addresses. The price: a part made again with no rows still brings its old file."""
     where = machine("a", Planned)
     build(where)
-    bucket = FakeBucket()
-    push(make_store(bucket), where)
     marker = where / SID / "_parts" / "00001.json"
     made = json.loads(marker.read_text())
     del made["counts"]["parcel"]
     marker.write_text(json.dumps(made))
-    (where / SID / "parcel" / "00001.parquet").unlink()
+    bucket = FakeBucket()
     push(make_store(bucket), where)
-    reader = where.parent / "reader"
-    pull_parts(make_store(bucket), reader, [SID])
-    assert parcels(reader) == ["1"]
+    for tables in (None, ["parcel"]):
+        reader = where.parent / f"reader-{tables}"
+        pull_parts(make_store(bucket), reader, [SID], tables)
+        assert parcels(reader) == parcels(where) != ["1"]
 
 
 def test_keys_of_old_polls_without_a_time_still_drop_what_is_known(
