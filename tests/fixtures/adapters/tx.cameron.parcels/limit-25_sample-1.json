@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER C32B50",
+   "CAD_Situ02": "TESTOWNER 5E1B98",
+   "CAD_Situ03": "PORT OF BROWNSVILLE",
+   "CAD_Situs_": "TESTOWNER D3304C",
+   "OBJECTID": 2,
+   "PROP_ID": 173810,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Port Isabel",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78578-4631",
+   "Tax_Addres": "TESTOWNER 1DC939",
+   "Tax_Owner": "TESTOWNER 90D0E1 INC"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 2C6E3F",
+   "CAD_Situ02": "TESTOWNER D87E21",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER 38F04C",
+   "OBJECTID": 3,
+   "PROP_ID": 73914,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-7432",
+   "Tax_Addres": "TESTOWNER 6926AB",
+   "Tax_Owner": "TESTOWNER ACFF8C"
+  },
+  {
+   "CAD_Situ00": "TESTOWNER 918625",
+   "CAD_Situ01": "TESTOWNER 2C6E3F",
+   "CAD_Situ02": "TESTOWNER D87E21",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER A43F26",
+   "OBJECTID": 4,
+   "PROP_ID": 73829,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "HARLINGEN",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-7432",
+   "Tax_Addres": "TESTOWNER F99191",
+   "Tax_Owner": "TESTOWNER B8206A"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 8A049E",
+   "CAD_Situ02": "TESTOWNER D15F7A",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER 780B52",
+   "OBJECTID": 5,
+   "PROP_ID": 79272,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-3332",
+   "Tax_Addres": "TESTOWNER 4E0D5B",
+   "Tax_Owner": "TESTOWNER 653709"
+  },
+  {
+   "CAD_Situ00": "TESTOWNER 44036D",
+   "CAD_Situ01": "TESTOWNER 0E89B1",
+   "CAD_Situ02": "TESTOWNER D87E21",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER AB3F40",
+   "OBJECTID": 6,
+   "PROP_ID": 71857,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-7456",
+   "Tax_Addres": "TESTOWNER 212D53",
+   "Tax_Owner": "TESTOWNER 1A9890"
+  },
+  {
+   "CAD_Situ00": "TESTOWNER 44036D",
+   "CAD_Situ01": "TESTOWNER A0B4A9",
+   "CAD_Situ02": "TESTOWNER D15F7A",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER 28509B",
+   "OBJECTID": 7,
+   "PROP_ID": 185789,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-2422",
+   "Tax_Addres": "TESTOWNER 87992D",
+   "Tax_Owner": "TESTOWNER 9B53A6"
+  },
+  {
+   "CAD_Situ00": "TESTOWNER 44036D",
+   "CAD_Situ01": "TESTOWNER 93D93F",
+   "CAD_Situ02": "TESTOWNER D15F7A",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER F1B5C9",
+   "OBJECTID": 8,
+   "PROP_ID": 185796,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-2613",
+   "Tax_Addres": "TESTOWNER A9225B",
+   "Tax_Owner": "TESTOWNER 553654"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": " ",
+   "CAD_Situ02": " ",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 9,
+   "PROP_ID": 157957,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Lakewood",
+   "Tax_Addr02": "CO",
+   "Tax_Addr03": "80228-2822",
+   "Tax_Addres": "TESTOWNER C04111",
+   "Tax_Owner": "TESTOWNER A4F531"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": " ",
+   "CAD_Situ02": " ",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 10,
+   "PROP_ID": 157840,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Lakewood",
+   "Tax_Addr02": "CO",
+   "Tax_Addr03": "80228-2822",
+   "Tax_Addres": "TESTOWNER C04111",
+   "Tax_Owner": "TESTOWNER BC6378"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER F50F0E",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 11,
+   "PROP_ID": 157850,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Vernon Hills",
+   "Tax_Addr02": "IL",
+   "Tax_Addr03": "60061-3210",
+   "Tax_Addres": "TESTOWNER 9B6C0C",
+   "Tax_Owner": "TESTOWNER D6B989"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 852444",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 12,
+   "PROP_ID": 122240,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Whiting",
+   "Tax_Addr02": "IN",
+   "Tax_Addr03": "46394-2038",
+   "Tax_Addres": "TESTOWNER ABA8C1",
+   "Tax_Owner": "TESTOWNER 080EA7"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER F50F0E",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 13,
+   "PROP_ID": 157857,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Spring",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "77388-6077",
+   "Tax_Addres": "TESTOWNER D5CB1D",
+   "Tax_Owner": "TESTOWNER BFC0F1"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 852444",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 14,
+   "PROP_ID": 122338,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Brownsville",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78521-1409",
+   "Tax_Addres": "TESTOWNER 8A9EB2",
+   "Tax_Owner": "TESTOWNER 027561 INC"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 852444",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 15,
+   "PROP_ID": 124956,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Pharr",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78577-5809",
+   "Tax_Addres": "TESTOWNER 576E00",
+   "Tax_Owner": "TESTOWNER 085F07"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 852444",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 16,
+   "PROP_ID": 139984,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "GRAPEVINE",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "76051-4759",
+   "Tax_Addres": "TESTOWNER F150CB",
+   "Tax_Owner": "TESTOWNER 4030DC LTD"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER F50F0E",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 17,
+   "PROP_ID": 158035,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Brownsville",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78521-8068",
+   "Tax_Addres": "TESTOWNER 2B0469",
+   "Tax_Owner": "TESTOWNER 23AB34"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": " ",
+   "CAD_Situ02": " ",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 18,
+   "PROP_ID": 74284,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": " ",
+   "Tax_Addr02": " ",
+   "Tax_Addr03": " ",
+   "Tax_Addres": "TESTOWNER 242455",
+   "Tax_Owner": "TESTOWNER C9A438"
+  },
+  {
+   "CAD_Situ00": "TESTOWNER 918625",
+   "CAD_Situ01": "TESTOWNER AE75ED",
+   "CAD_Situ02": "TESTOWNER D87E21",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER 8D7E2A",
+   "OBJECTID": 19,
+   "PROP_ID": 75860,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "HARLINGEN",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78550-7040",
+   "Tax_Addres": "TESTOWNER CF9287",
+   "Tax_Owner": "TESTOWNER 08ED54"
+  },
+  {
+   "CAD_Situ00": "TESTOWNER 918625",
+   "CAD_Situ01": "TESTOWNER 8D5399",
+   "CAD_Situ02": "TESTOWNER D87E21",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER F7C454",
+   "OBJECTID": 20,
+   "PROP_ID": 75878,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78550-7017",
+   "Tax_Addres": "TESTOWNER 55CB0E",
+   "Tax_Owner": "TESTOWNER 52231C"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 9467AB",
+   "CAD_Situ02": " ",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER E4D8C1",
+   "OBJECTID": 21,
+   "PROP_ID": 68462,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Brownsville",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78520-3879",
+   "Tax_Addres": "TESTOWNER 2913BF",
+   "Tax_Owner": "TESTOWNER C67D69"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 6464B1",
+   "CAD_Situ02": " ",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER 63913A",
+   "OBJECTID": 22,
+   "PROP_ID": 66652,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Brownsville",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78526-3818",
+   "Tax_Addres": "TESTOWNER 86B5A4",
+   "Tax_Owner": "TESTOWNER 27E64F"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 852444",
+   "CAD_Situ02": "TESTOWNER 9C50F7",
+   "CAD_Situ03": " ",
+   "CAD_Situs_": " ",
+   "OBJECTID": 23,
+   "PROP_ID": 122264,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Bowie",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "76230-0878",
+   "Tax_Addres": "TESTOWNER D89F27",
+   "Tax_Owner": "TESTOWNER 0C77FF"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 705AEC",
+   "CAD_Situ02": "TESTOWNER CB86B6",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER AD7032",
+   "OBJECTID": 24,
+   "PROP_ID": 66713,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-3227",
+   "Tax_Addres": "TESTOWNER 38CD46",
+   "Tax_Owner": "TESTOWNER DA3360"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 705AEC",
+   "CAD_Situ02": "TESTOWNER CB86B6",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER E49FDE",
+   "OBJECTID": 25,
+   "PROP_ID": 66715,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "Harlingen",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-3206",
+   "Tax_Addres": "TESTOWNER 62C4F1",
+   "Tax_Owner": "TESTOWNER 3DEDEE"
+  },
+  {
+   "CAD_Situ00": " ",
+   "CAD_Situ01": "TESTOWNER 906591",
+   "CAD_Situ02": "TESTOWNER CB86B6",
+   "CAD_Situ03": "HARLINGEN",
+   "CAD_Situs_": "TESTOWNER 682CD2",
+   "OBJECTID": 26,
+   "PROP_ID": 66705,
+   "Tax_Addr00": " ",
+   "Tax_Addr01": "HARLINGEN",
+   "Tax_Addr02": "TX",
+   "Tax_Addr03": "78552-3208",
+   "Tax_Addres": "TESTOWNER E57CA6",
+   "Tax_Owner": "TESTOWNER D8911D"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/p65BQlkv8na0Y5l9/arcgis/rest/services/PARCELS/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.3402489,
+    25.9793013
+   ]
+  },
+  {
+   "centroid": [
+    -97.720663,
+    26.1723623
+   ]
+  },
+  {
+   "centroid": [
+    -97.7206643,
+    26.1726924
+   ]
+  },
+  {
+   "centroid": [
+    -97.7220899,
+    26.1724129
+   ]
+  },
+  {
+   "centroid": [
+    -97.7155325,
+    26.1699428
+   ]
+  },
+  {
+   "centroid": [
+    -97.6945482,
+    26.1509841
+   ]
+  },
+  {
+   "centroid": [
+    -97.6938491,
+    26.1521972
+   ]
+  },
+  {
+   "centroid": [
+    -97.4495823,
+    26.0083194
+   ]
+  },
+  {
+   "centroid": [
+    -97.4465221,
+    26.0273636
+   ]
+  },
+  {
+   "centroid": [
+    -97.4371894,
+    26.0267829
+   ]
+  },
+  {
+   "centroid": [
+    -97.4322689,
+    26.0293006
+   ]
+  },
+  {
+   "centroid": [
+    -97.4377199,
+    26.018043
+   ]
+  },
+  {
+   "centroid": [
+    -97.4334459,
+    26.0152538
+   ]
+  },
+  {
+   "centroid": [
+    -97.4309184,
+    26.0027901
+   ]
+  },
+  {
+   "centroid": [
+    -97.4302214,
+    25.9983644
+   ]
+  },
+  {
+   "centroid": [
+    -97.4466775,
+    26.0034543
+   ]
+  },
+  {
+   "centroid": [
+    -97.6828859,
+    26.1595002
+   ]
+  },
+  {
+   "centroid": [
+    -97.6941848,
+    26.1829341
+   ]
+  },
+  {
+   "centroid": [
+    -97.693698,
+    26.1827334
+   ]
+  },
+  {
+   "centroid": [
+    -97.6934961,
+    26.1628692
+   ]
+  },
+  {
+   "centroid": [
+    -97.7071992,
+    26.1791627
+   ]
+  },
+  {
+   "centroid": [
+    -97.4320073,
+    26.0395182
+   ]
+  },
+  {
+   "centroid": [
+    -97.7167078,
+    26.175207
+   ]
+  },
+  {
+   "centroid": [
+    -97.7162932,
+    26.1752062
+   ]
+  },
+  {
+   "centroid": [
+    -97.7174226,
+    26.1761602
+   ]
+  }
+ ],
+ "where": "(PROP_ID > 0 AND (Tax_Owner IS NULL OR Tax_Owner NOT LIKE 'Undefined%')) AND (1=1)"
+}

@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "LASTNAME": "TESTOWNER DA3409",
+   "OBJECTID_12": 1,
+   "PARCEL_NO": "MS90000010 000",
+   "ZONINGCODE": "R15         "
+  },
+  {
+   "LASTNAME": "TESTOWNER 6BFA1F",
+   "OBJECTID_12": 2,
+   "PARCEL_NO": "045 000021 002",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 79EA6C",
+   "OBJECTID_12": 3,
+   "PARCEL_NO": "039 000024 003",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 8E3B6E",
+   "OBJECTID_12": 4,
+   "PARCEL_NO": "061 000013 002",
+   "ZONINGCODE": "R25         "
+  },
+  {
+   "LASTNAME": "TESTOWNER DE6F6D LLC",
+   "OBJECTID_12": 5,
+   "PARCEL_NO": "MS74000198A10L",
+   "ZONINGCODE": "PUD/CR      "
+  },
+  {
+   "LASTNAME": "TESTOWNER DB4C23 LLC",
+   "OBJECTID_12": 6,
+   "PARCEL_NO": "MS74000198L201",
+   "ZONINGCODE": "PUD/CR      "
+  },
+  {
+   "LASTNAME": "TESTOWNER 65CCCE LLC",
+   "OBJECTID_12": 7,
+   "PARCEL_NO": "MS74000198L301",
+   "ZONINGCODE": "PUD/CR      "
+  },
+  {
+   "LASTNAME": "TESTOWNER 72402A",
+   "OBJECTID_12": 8,
+   "PARCEL_NO": "124 000027 012      ",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 26086D",
+   "OBJECTID_12": 9,
+   "PARCEL_NO": "124 000027 010",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 36FF4C",
+   "OBJECTID_12": 10,
+   "PARCEL_NO": "170 000001 005",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 4EBA9A",
+   "OBJECTID_12": 11,
+   "PARCEL_NO": "170 000001 006",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 1043A4",
+   "OBJECTID_12": 12,
+   "PARCEL_NO": "108 000017 007",
+   "ZONINGCODE": "R-2         "
+  },
+  {
+   "LASTNAME": "TESTOWNER CFEACD",
+   "OBJECTID_12": 13,
+   "PARCEL_NO": "108 000017 07B",
+   "ZONINGCODE": "R-2         "
+  },
+  {
+   "LASTNAME": "TESTOWNER 59DF42",
+   "OBJECTID_12": 14,
+   "PARCEL_NO": "086 000035 000",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 14CA67",
+   "OBJECTID_12": 15,
+   "PARCEL_NO": "033 000025A001",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 1CED83",
+   "OBJECTID_12": 16,
+   "PARCEL_NO": "S59 000086 000",
+   "ZONINGCODE": "R15         "
+  },
+  {
+   "LASTNAME": "TESTOWNER 1F76B7",
+   "OBJECTID_12": 17,
+   "PARCEL_NO": "033 000009 000",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 5C7026",
+   "OBJECTID_12": 18,
+   "PARCEL_NO": "033 000009 006",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER A4BA45",
+   "OBJECTID_12": 19,
+   "PARCEL_NO": "039 000001 002",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER ABB949 LLC",
+   "OBJECTID_12": 20,
+   "PARCEL_NO": "108 000017 21B",
+   "ZONINGCODE": "R-2         "
+  },
+  {
+   "LASTNAME": "TESTOWNER 971B54 LLC",
+   "OBJECTID_12": 21,
+   "PARCEL_NO": "108 000017 021",
+   "ZONINGCODE": "R-2         "
+  },
+  {
+   "LASTNAME": "TESTOWNER D8961B",
+   "OBJECTID_12": 22,
+   "PARCEL_NO": "027 000030 005",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 191896",
+   "OBJECTID_12": 23,
+   "PARCEL_NO": "027 000030 006",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 8BF88F",
+   "OBJECTID_12": 24,
+   "PARCEL_NO": "112 000034A001",
+   "ZONINGCODE": "AG-5        "
+  },
+  {
+   "LASTNAME": "TESTOWNER 8A23E2",
+   "OBJECTID_12": 25,
+   "PARCEL_NO": "112 000034A003",
+   "ZONINGCODE": "AG-5        "
+  }
+ ],
+ "layer": "https://services6.arcgis.com/XxfLDid4CNOqpdhy/arcgis/rest/services/Bullochparcels_CAMA/FeatureServer/1325",
+ "shapes": [
+  {
+   "centroid": [
+    -81.7465029,
+    32.4536461
+   ]
+  },
+  {
+   "centroid": [
+    -81.8750291,
+    32.4472694
+   ]
+  },
+  {
+   "centroid": [
+    -81.8697932,
+    32.6133287
+   ]
+  },
+  {
+   "centroid": [
+    -81.8291552,
+    32.4036268
+   ]
+  },
+  {
+   "centroid": [
+    -81.7691347,
+    32.4096884
+   ]
+  },
+  {
+   "centroid": [
+    -81.7690432,
+    32.4097342
+   ]
+  },
+  {
+   "centroid": [
+    -81.7689518,
+    32.40978
+   ]
+  },
+  {
+   "centroid": [
+    -81.7020531,
+    32.3739872
+   ]
+  },
+  {
+   "centroid": [
+    -81.7009048,
+    32.3728195
+   ]
+  },
+  {
+   "centroid": [
+    -81.5813622,
+    32.467528
+   ]
+  },
+  {
+   "centroid": [
+    -81.5805571,
+    32.4656056
+   ]
+  },
+  {
+   "centroid": [
+    -81.7477449,
+    32.3892991
+   ]
+  },
+  {
+   "centroid": [
+    -81.7479795,
+    32.3891424
+   ]
+  },
+  {
+   "centroid": [
+    -81.7677045,
+    32.5756996
+   ]
+  },
+  {
+   "centroid": [
+    -81.9158419,
+    32.3802399
+   ]
+  },
+  {
+   "centroid": [
+    -81.7660563,
+    32.4429026
+   ]
+  },
+  {
+   "centroid": [
+    -81.9079029,
+    32.3966152
+   ]
+  },
+  {
+   "centroid": [
+    -81.912697,
+    32.3958149
+   ]
+  },
+  {
+   "centroid": [
+    -81.8961372,
+    32.615544
+   ]
+  },
+  {
+   "centroid": [
+    -81.7456358,
+    32.390416
+   ]
+  },
+  {
+   "centroid": [
+    -81.7454862,
+    32.3902923
+   ]
+  },
+  {
+   "centroid": [
+    -81.9026048,
+    32.5834526
+   ]
+  },
+  {
+   "centroid": [
+    -81.8993142,
+    32.5838971
+   ]
+  },
+  {
+   "centroid": [
+    -81.7419779,
+    32.258933
+   ]
+  },
+  {
+   "centroid": [
+    -81.7396968,
+    32.2603116
+   ]
+  }
+ ],
+ "where": "1=1"
+}

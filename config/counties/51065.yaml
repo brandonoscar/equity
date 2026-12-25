@@ -1,0 +1,44 @@
+source_id: va.fluvanna.parcels
+state: VA
+# Fluvanna County (VA) 'FluvannaCo_Tyler_View' on the County's ArcGIS Online organization (item
+# owner FluvannaGIS, accessInformation 'Fluvanna County, VA GIS'; snippet 'Authoritative - Most
+# up to date layer'; 16,827 rows on 2026-12-18, data last edited 2026-12-17; PIN on every row,
+# MLNAM on 16,705): parcel polygons joined to the Commissioner of the Revenue's real estate
+# (CAMA) record: owner, owner mailing address, site address, land / improvement / total
+# values, land use, zoning, deed book and page.
+# MFNAM (2,241 rows) mixes a second owner, a continuation of the first and care-of lines
+# ('C/O ...'), so it is not mapped as a second owner. MADD2 is filled on 27 rows only and is
+# not mapped. The legal description (MDESC1-4) is not mapped.
+layer_url: https://services6.arcgis.com/r1gSVrLMgENXcPiq/arcgis/rest/services/FluvannaCo_Tyler_View/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "065"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN         # '1 A 6' (PINFormat '1-A-6')
+  owner1: MLNAM
+  mail_line1: MADD1
+  mail_city: MCITY
+  mail_state: MSTATE
+  mail_zip: MZIP5
+  situs_line1: FULLADDR
+  situs_city: MPRCIT
+  situs_state: MPRSTA
+  situs_zip: MPRZP1
+  land_value: MTOTLD
+  bldg_value: MIMPRV
+  total_value: MTOTPR
+  land_use_code: MLUSE   # '20'
+  zoning: MZONE
+  deed_book: MDBOOK
+  deed_page: MDPAGE
+extra_pii: [MFNAM, MADD2, MDESC1, MDESC2, MDESC3, MDESC4, MSTRT, MHSE_]
+value_basis: "MTOTLD / MIMPRV / MTOTPR = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); MTOTPR is above 0 on 16,661 rows. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. MSELLP / MYRSLD (last sale price and year) and the building fields are not mapped. MDBOOK / MDPAGE = the Circuit Court deed book and page (filled on 15,645 rows), carried on owner rows; no recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cb18fa222633402dacbb34d6c19ae1f4
+  summary: "Fluvanna County, VA ArcGIS Online organization (item owner FluvannaGIS, the only owner of the organization's 154 public items), item 'FluvannaCo_Tyler_View' ('Read-only view of the authoritative layer - most up to date'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-18): information 'furnished by government and private industry sources and is believed to be accurate but accuracy is not guaranteed ... not a substitute for ... an accurate land survey ... In no event shall Fluvanna County, VA or the consultants of Fluvanna County, VA be liable for any damages'; no resale, redistribution, commercial-use or mailing-list clause, and none on the organization's other public items. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

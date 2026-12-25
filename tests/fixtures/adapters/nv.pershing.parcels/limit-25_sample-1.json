@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "APN_TOTAL": "013-050-15",
+   "OBJECTID": 842443,
+   "Z1": "AMR",
+   "address1": "5350 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 2C584C LLC",
+   "mzip": "89446-0000",
+   "phys_addr": "TESTOWNER 10E699",
+   "py_use_code": 698
+  },
+  {
+   "APN_TOTAL": "013-050-16",
+   "OBJECTID": 842444,
+   "Z1": "AMR",
+   "address1": "1497 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER F416B0 LLC",
+   "mzip": "89820-0000",
+   "phys_addr": "TESTOWNER 467A48",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-050-06",
+   "OBJECTID": 842445,
+   "Z1": "AMR",
+   "address1": "1497 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER F416B0 LLC",
+   "mzip": "89820-0000",
+   "phys_addr": "TESTOWNER F9BFBF",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-050-03",
+   "OBJECTID": 842446,
+   "Z1": "AMR",
+   "address1": "2213 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER FE1BA3",
+   "mzip": "89519-",
+   "phys_addr": "TESTOWNER E2E263",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-050-02",
+   "OBJECTID": 842447,
+   "Z1": "AMR",
+   "address1": "1852 TEST ST",
+   "address2": "7324 TEST ST",
+   "assess_name": "TESTOWNER BADE04 LLC",
+   "mzip": "89801-",
+   "phys_addr": "TESTOWNER 2BE6F5",
+   "py_use_code": 610
+  },
+  {
+   "APN_TOTAL": "013-060-07",
+   "OBJECTID": 842448,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 259C12",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-060-08",
+   "OBJECTID": 842449,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 259C12",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-060-09",
+   "OBJECTID": 842450,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 19BE1D",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-060-13",
+   "OBJECTID": 842451,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 9869B2",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-060-14",
+   "OBJECTID": 842452,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 7A8124",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-060-15",
+   "OBJECTID": 842453,
+   "Z1": "AMR",
+   "address1": "3607 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 8522DD",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 4BA361",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-060-16",
+   "OBJECTID": 842454,
+   "Z1": "AMR",
+   "address1": "6607 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 418DA9 CORP",
+   "mzip": "89820-",
+   "phys_addr": "TESTOWNER C7347F",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-04",
+   "OBJECTID": 842455,
+   "Z1": "AMR",
+   "address1": "6550 TEST ST",
+   "address2": "8115 TEST ST",
+   "assess_name": "TESTOWNER 41720F",
+   "mzip": "89408-",
+   "phys_addr": "TESTOWNER D3D5BE",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-03",
+   "OBJECTID": 842456,
+   "Z1": "AMR",
+   "address1": "673 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 9FA8BF",
+   "mzip": "89445-",
+   "phys_addr": "TESTOWNER ECE27A",
+   "py_use_code": 100
+  },
+  {
+   "APN_TOTAL": "013-010-02",
+   "OBJECTID": 842457,
+   "Z1": "AMR",
+   "address1": "2668 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 0D8B7B LLC",
+   "mzip": "32540-",
+   "phys_addr": "TESTOWNER 9CDDFC",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-01",
+   "OBJECTID": 842458,
+   "Z1": "AMR",
+   "address1": "673 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 9FA8BF",
+   "mzip": "89445-",
+   "phys_addr": "TESTOWNER 42AC74",
+   "py_use_code": 100
+  },
+  {
+   "APN_TOTAL": "013-010-35",
+   "OBJECTID": 842459,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 179B37",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-34",
+   "OBJECTID": 842460,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER 179B37",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-33",
+   "OBJECTID": 842461,
+   "Z1": "AMR",
+   "address1": "8211 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 232A4F INC",
+   "mzip": "80120-",
+   "phys_addr": "TESTOWNER 5F1927",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-32",
+   "OBJECTID": 842462,
+   "Z1": "AMR",
+   "address1": "8211 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 232A4F INC",
+   "mzip": "80120-",
+   "phys_addr": "TESTOWNER 5F1927",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-31",
+   "OBJECTID": 842463,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER F1184D",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-23",
+   "OBJECTID": 842464,
+   "Z1": "AMR",
+   "address1": "8211 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 232A4F INC",
+   "mzip": "80120-",
+   "phys_addr": "TESTOWNER A46831",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-22",
+   "OBJECTID": 842465,
+   "Z1": "AMR",
+   "address1": "4629 TEST ST",
+   "address2": "7955 TEST ST",
+   "assess_name": "TESTOWNER 929762 LLC",
+   "mzip": "89445-0000",
+   "phys_addr": "TESTOWNER C4C22D",
+   "py_use_code": 600
+  },
+  {
+   "APN_TOTAL": "013-010-21",
+   "OBJECTID": 842466,
+   "Z1": "AMR",
+   "address1": "5576 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 63E56B",
+   "mzip": "91504-0000",
+   "phys_addr": "TESTOWNER C4C22D",
+   "py_use_code": 100
+  },
+  {
+   "APN_TOTAL": "013-010-20",
+   "OBJECTID": 842467,
+   "Z1": "AMR",
+   "address1": "8211 TEST ST",
+   "address2": null,
+   "assess_name": "TESTOWNER 232A4F INC",
+   "mzip": "80120-",
+   "phys_addr": "TESTOWNER C4C22D",
+   "py_use_code": 600
+  }
+ ],
+ "layer": "https://services9.arcgis.com/qOD0sKAJC4zVpWPR/arcgis/rest/services/Parcel_Boundaries/FeatureServer/5",
+ "shapes": [
+  {
+   "centroid": [
+    -117.6148935,
+    40.3414666
+   ]
+  },
+  {
+   "centroid": [
+    -117.4567055,
+    40.3376529
+   ]
+  },
+  {
+   "centroid": [
+    -117.4971412,
+    40.4209589
+   ]
+  },
+  {
+   "centroid": [
+    -117.5333216,
+    40.4209405
+   ]
+  },
+  {
+   "centroid": [
+    -117.529483,
+    40.4209497
+   ]
+  },
+  {
+   "centroid": [
+    -117.6842435,
+    40.4171561
+   ]
+  },
+  {
+   "centroid": [
+    -117.6839659,
+    40.4101913
+   ]
+  },
+  {
+   "centroid": [
+    -117.6981602,
+    40.4011455
+   ]
+  },
+  {
+   "centroid": [
+    -117.7382585,
+    40.3876911
+   ]
+  },
+  {
+   "centroid": [
+    -117.7380194,
+    40.3730664
+   ]
+  },
+  {
+   "centroid": [
+    -117.7355552,
+    40.3694476
+   ]
+  },
+  {
+   "centroid": [
+    -117.7495028,
+    40.3400013
+   ]
+  },
+  {
+   "centroid": [
+    -117.8055773,
+    40.5014884
+   ]
+  },
+  {
+   "centroid": [
+    -117.824337,
+    40.5013624
+   ]
+  },
+  {
+   "centroid": [
+    -117.8425176,
+    40.5014889
+   ]
+  },
+  {
+   "centroid": [
+    -117.8610129,
+    40.5014605
+   ]
+  },
+  {
+   "centroid": [
+    -117.7833098,
+    40.4348549
+   ]
+  },
+  {
+   "centroid": [
+    -117.7785871,
+    40.4312042
+   ]
+  },
+  {
+   "centroid": [
+    -117.7715011,
+    40.4312171
+   ]
+  },
+  {
+   "centroid": [
+    -117.7597342,
+    40.4349061
+   ]
+  },
+  {
+   "centroid": [
+    -117.7656188,
+    40.4376317
+   ]
+  },
+  {
+   "centroid": [
+    -117.7598907,
+    40.4623821
+   ]
+  },
+  {
+   "centroid": [
+    -117.7622676,
+    40.4678667
+   ]
+  },
+  {
+   "centroid": [
+    -117.7692942,
+    40.4678376
+   ]
+  },
+  {
+   "centroid": [
+    -117.7739769,
+    40.4678183
+   ]
+  }
+ ],
+ "where": "1=1"
+}

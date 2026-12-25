@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER D332C4",
+   "PID": "0271393000000001000",
+   "SitusAddr": "TESTOWNER 939921"
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER 72A827",
+   "PID": "0271392900000001000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 414871",
+   "PID": "0271393000000002000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 9BF203",
+   "PID": "0271392900000002000",
+   "SitusAddr": "TESTOWNER 8EDDF5"
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER 87F3BD LLC",
+   "PID": "0271392900000004000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 87F3BD LLC",
+   "PID": "0271392900000003000",
+   "SitusAddr": "TESTOWNER 8EDDF5"
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 5509D8",
+   "PID": "0271393100000001000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 87F3BD LLC",
+   "PID": "0271393200000001000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER 87F3BD LLC",
+   "PID": "0271393200000002000",
+   "SitusAddr": "TESTOWNER 6F26F4"
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER 5509D8",
+   "PID": "0271393100000002000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER B8838D",
+   "PID": "0271393200000003000",
+   "SitusAddr": "TESTOWNER 8EDDF5"
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER 5509D8",
+   "PID": "0271393200000005000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER 149A0C",
+   "PID": "0271393200000004000",
+   "SitusAddr": "TESTOWNER E2D209"
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER 5509D8",
+   "PID": "0271393200000005000",
+   "SitusAddr": "TESTOWNER 5A147F"
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER 12007E",
+   "PID": "0271382700000001000",
+   "SitusAddr": "TESTOWNER 5BE2DB"
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 9E79AE",
+   "PID": "0271382800000001010",
+   "SitusAddr": "TESTOWNER 9CC2D5"
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER EFBBB2",
+   "PID": "0271382800000001000",
+   "SitusAddr": "TESTOWNER 9CC2D5"
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 4BFAC3",
+   "PID": "0271382800000001020",
+   "SitusAddr": "TESTOWNER 90F2CF"
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER B9E835",
+   "PID": "0271382700000002000",
+   "SitusAddr": "TESTOWNER 849CB9"
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER 9E79AE",
+   "PID": "0271382800000001010",
+   "SitusAddr": "TESTOWNER 9CC2D5"
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER B05215",
+   "PID": "0271383400000001000",
+   "SitusAddr": "TESTOWNER EF3231"
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER 87F3BD LLC",
+   "PID": "0271383300000001000",
+   "SitusAddr": "TESTOWNER 708F32"
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 87F3BD LLC",
+   "PID": "0271383300000002000",
+   "SitusAddr": "TESTOWNER F62309"
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER 12007E",
+   "PID": "0271383400000003000",
+   "SitusAddr": "TESTOWNER E2D209"
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER A2393E",
+   "PID": "0271383400000002000",
+   "SitusAddr": "TESTOWNER 849CB9"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/EllsworthCountyGIS/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -98.2447605,
+    38.6355
+   ]
+  },
+  {
+   "centroid": [
+    -98.2311233,
+    38.6335217
+   ]
+  },
+  {
+   "centroid": [
+    -98.2493117,
+    38.6295788
+   ]
+  },
+  {
+   "centroid": [
+    -98.2252081,
+    38.6299594
+   ]
+  },
+  {
+   "centroid": [
+    -98.2342411,
+    38.6254141
+   ]
+  },
+  {
+   "centroid": [
+    -98.2250701,
+    38.625415
+   ]
+  },
+  {
+   "centroid": [
+    -98.249693,
+    38.6176961
+   ]
+  },
+  {
+   "centroid": [
+    -98.2298373,
+    38.6190305
+   ]
+  },
+  {
+   "centroid": [
+    -98.236476,
+    38.6182077
+   ]
+  },
+  {
+   "centroid": [
+    -98.2434558,
+    38.6128756
+   ]
+  },
+  {
+   "centroid": [
+    -98.2249424,
+    38.6128329
+   ]
+  },
+  {
+   "centroid": [
+    -98.2361242,
+    38.6111745
+   ]
+  },
+  {
+   "centroid": [
+    -98.2318944,
+    38.6110351
+   ]
+  },
+  {
+   "centroid": [
+    -98.2383393,
+    38.6102519
+   ]
+  },
+  {
+   "centroid": [
+    -98.1925573,
+    38.6346737
+   ]
+  },
+  {
+   "centroid": [
+    -98.2092344,
+    38.6291202
+   ]
+  },
+  {
+   "centroid": [
+    -98.2170796,
+    38.632355
+   ]
+  },
+  {
+   "centroid": [
+    -98.2178297,
+    38.6365967
+   ]
+  },
+  {
+   "centroid": [
+    -98.1985786,
+    38.6273497
+   ]
+  },
+  {
+   "centroid": [
+    -98.2201653,
+    38.6240475
+   ]
+  },
+  {
+   "centroid": [
+    -98.1924709,
+    38.6201524
+   ]
+  },
+  {
+   "centroid": [
+    -98.2042608,
+    38.6200771
+   ]
+  },
+  {
+   "centroid": [
+    -98.2121988,
+    38.6159672
+   ]
+  },
+  {
+   "centroid": [
+    -98.1879323,
+    38.6130052
+   ]
+  },
+  {
+   "centroid": [
+    -98.197074,
+    38.6129184
+   ]
+  }
+ ],
+ "where": "1=1"
+}

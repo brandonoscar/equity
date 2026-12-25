@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PrimaryParcelUse": "",
+   "TSC_Owner1": "",
+   "TSC_Parcel_Number": "",
+   "TSC_TL": "",
+   "TSC_Year": ""
+  },
+  {
+   "OBJECTID": 2,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER BBAD8C LLLP",
+   "TSC_Parcel_Number": "04000000741000",
+   "TSC_TL": "63400",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 3,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER F679A8 LLP",
+   "TSC_Parcel_Number": "02000000345000",
+   "TSC_TL": "83300",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 4,
+   "PrimaryParcelUse": "",
+   "TSC_Owner1": "",
+   "TSC_Parcel_Number": "04900000755000",
+   "TSC_TL": "",
+   "TSC_Year": ""
+  },
+  {
+   "OBJECTID": 5,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 4AC93D LLLP",
+   "TSC_Parcel_Number": "02000000334001",
+   "TSC_TL": "62485",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 6,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 3766C2",
+   "TSC_Parcel_Number": "06000001130002",
+   "TSC_TL": "79900",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 7,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER 2973B7",
+   "TSC_Parcel_Number": "02400100372000",
+   "TSC_TL": "600",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 8,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER 2973B7",
+   "TSC_Parcel_Number": "02400100369000",
+   "TSC_TL": "600",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 9,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER AC5853",
+   "TSC_Parcel_Number": "02000000340000",
+   "TSC_TL": "44800",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 10,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER 2236E4",
+   "TSC_Parcel_Number": "06000001150001",
+   "TSC_TL": "183000",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 11,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER EC9E58",
+   "TSC_Parcel_Number": "03000000405000",
+   "TSC_TL": "42200",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 12,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER EAFBF9",
+   "TSC_Parcel_Number": "06000001150002",
+   "TSC_TL": "141200",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 13,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER FB8460",
+   "TSC_Parcel_Number": "02400100371000",
+   "TSC_TL": "600",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 14,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER 51A181",
+   "TSC_Parcel_Number": "02400100370000",
+   "TSC_TL": "600",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 15,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER 51A181",
+   "TSC_Parcel_Number": "02400100356000",
+   "TSC_TL": "27745",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 16,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER 51A181",
+   "TSC_Parcel_Number": "02400100356000",
+   "TSC_TL": "27745",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 17,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 4E07E3",
+   "TSC_Parcel_Number": "05000000946000",
+   "TSC_TL": "41000",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 18,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 4E07E3",
+   "TSC_Parcel_Number": "05000000946000",
+   "TSC_TL": "41000",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 19,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER ECEE2A",
+   "TSC_Parcel_Number": "05000000930000",
+   "TSC_TL": "61000",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 20,
+   "PrimaryParcelUse": "",
+   "TSC_Owner1": "TESTOWNER 3458BD",
+   "TSC_Parcel_Number": "03000000538000",
+   "TSC_TL": "0",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 21,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 010D06",
+   "TSC_Parcel_Number": "04000000746000",
+   "TSC_TL": "52000",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 22,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 806716",
+   "TSC_Parcel_Number": "06000001139000",
+   "TSC_TL": "49600",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 23,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 3D8E3E",
+   "TSC_Parcel_Number": "06000001145000",
+   "TSC_TL": "43800",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 24,
+   "PrimaryParcelUse": "Agricultural",
+   "TSC_Owner1": "TESTOWNER 7FF24C",
+   "TSC_Parcel_Number": "04000000742000",
+   "TSC_TL": "31300",
+   "TSC_Year": "2026"
+  },
+  {
+   "OBJECTID": 25,
+   "PrimaryParcelUse": "Residential",
+   "TSC_Owner1": "TESTOWNER D81F45",
+   "TSC_Parcel_Number": "02400100368000",
+   "TSC_TL": "100",
+   "TSC_Year": "2026"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_McHenry2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -100.6271304,
+    47.8480533
+   ]
+  },
+  {
+   "centroid": [
+    -100.532217,
+    47.8480933
+   ]
+  },
+  {
+   "centroid": [
+    -100.777175,
+    47.8483153
+   ]
+  },
+  {
+   "centroid": [
+    -100.5327305,
+    47.8484024
+   ]
+  },
+  {
+   "centroid": [
+    -100.8003455,
+    47.8489385
+   ]
+  },
+  {
+   "centroid": [
+    -100.3091415,
+    47.8487872
+   ]
+  },
+  {
+   "centroid": [
+    -100.8014047,
+    47.8499891
+   ]
+  },
+  {
+   "centroid": [
+    -100.800753,
+    47.8499909
+   ]
+  },
+  {
+   "centroid": [
+    -100.7851338,
+    47.8488986
+   ]
+  },
+  {
+   "centroid": [
+    -100.2401627,
+    47.8489819
+   ]
+  },
+  {
+   "centroid": [
+    -100.6981353,
+    47.9094731
+   ]
+  },
+  {
+   "centroid": [
+    -100.2382482,
+    47.8489882
+   ]
+  },
+  {
+   "centroid": [
+    -100.8014071,
+    47.8504003
+   ]
+  },
+  {
+   "centroid": [
+    -100.8007555,
+    47.8504021
+   ]
+  },
+  {
+   "centroid": [
+    -100.7998175,
+    47.8501991
+   ]
+  },
+  {
+   "centroid": [
+    -100.7991658,
+    47.8502008
+   ]
+  },
+  {
+   "centroid": [
+    -100.3739123,
+    47.8492756
+   ]
+  },
+  {
+   "centroid": [
+    -100.3778723,
+    47.8491011
+   ]
+  },
+  {
+   "centroid": [
+    -100.4433637,
+    47.8493151
+   ]
+  },
+  {
+   "centroid": [
+    -100.6587207,
+    47.8506297
+   ]
+  },
+  {
+   "centroid": [
+    -100.5046821,
+    47.8494281
+   ]
+  },
+  {
+   "centroid": [
+    -100.2680352,
+    47.8492091
+   ]
+  },
+  {
+   "centroid": [
+    -100.2572486,
+    47.8492106
+   ]
+  },
+  {
+   "centroid": [
+    -100.5395612,
+    47.849494
+   ]
+  },
+  {
+   "centroid": [
+    -100.8012574,
+    47.8508942
+   ]
+  }
+ ],
+ "where": "1=1"
+}

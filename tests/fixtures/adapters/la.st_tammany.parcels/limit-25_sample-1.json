@@ -1,0 +1,1095 @@
+{
+ "attributes": [
+  {
+   "Assessment_Num": 108293,
+   "OBJECTID": 1,
+   "Owner_Name": "TESTOWNER 78AFB5",
+   "Physical_Address1": "3868 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER F41128",
+   "Taxpayer_Addr2": "TESTOWNER 4D51CF",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 115481,
+   "OBJECTID": 2,
+   "Owner_Name": "TESTOWNER CD5CCB",
+   "Physical_Address1": "7711 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 677672",
+   "Taxpayer_Addr2": "TESTOWNER 8ACF7A",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 34179,
+   "OBJECTID": 3,
+   "Owner_Name": "TESTOWNER C7780E",
+   "Physical_Address1": "8699 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 872256",
+   "Taxpayer_Addr2": "TESTOWNER 48D42D",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 37174,
+   "OBJECTID": 4,
+   "Owner_Name": "TESTOWNER E4B0EB",
+   "Physical_Address1": "2959 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 6C4E2F",
+   "Taxpayer_Addr2": "TESTOWNER 1DB84A",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 110239,
+   "OBJECTID": 5,
+   "Owner_Name": "TESTOWNER 4F872E",
+   "Physical_Address1": "4630 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER D575BD",
+   "Taxpayer_Addr2": "TESTOWNER B6D918",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 6199,
+   "OBJECTID": 6,
+   "Owner_Name": "TESTOWNER 7743FE",
+   "Physical_Address1": "4661 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 80754D",
+   "Taxpayer_Addr2": "TESTOWNER 23486E",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 105659,
+   "OBJECTID": 7,
+   "Owner_Name": "TESTOWNER EEAD4B",
+   "Physical_Address1": "3182 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 43E1E3",
+   "Taxpayer_Addr2": "TESTOWNER B6D918",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 92305,
+   "OBJECTID": 8,
+   "Owner_Name": "TESTOWNER 3BA488",
+   "Physical_Address1": "8917 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER C06EF5",
+   "Taxpayer_Addr2": "TESTOWNER B6D918",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 58230,
+   "OBJECTID": 9,
+   "Owner_Name": "TESTOWNER 7C0054",
+   "Physical_Address1": "2284 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER A6625A",
+   "Taxpayer_Addr2": "TESTOWNER C75165",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 76022,
+   "OBJECTID": 10,
+   "Owner_Name": "TESTOWNER C110AD",
+   "Physical_Address1": "5300 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 973D0D",
+   "Taxpayer_Addr2": "TESTOWNER 420B52",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 8364,
+   "OBJECTID": 11,
+   "Owner_Name": "TESTOWNER 09CC57",
+   "Physical_Address1": "754 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 55FAB5",
+   "Taxpayer_Addr2": "TESTOWNER 23486E",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 62830,
+   "OBJECTID": 12,
+   "Owner_Name": "TESTOWNER 5C50A2",
+   "Physical_Address1": "5974 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 0D9BC7",
+   "Taxpayer_Addr2": "TESTOWNER A9B992",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 124856,
+   "OBJECTID": 13,
+   "Owner_Name": "TESTOWNER D6AEFC",
+   "Physical_Address1": "8666 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER D42CA2",
+   "Taxpayer_Addr2": "TESTOWNER 1DB84A",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 20778,
+   "OBJECTID": 14,
+   "Owner_Name": "TESTOWNER 836968",
+   "Physical_Address1": "2526 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 54DB75",
+   "Taxpayer_Addr2": "TESTOWNER 420B52",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 4047,
+   "OBJECTID": 15,
+   "Owner_Name": "TESTOWNER FCC1F5",
+   "Physical_Address1": "3627 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER C6AFEA",
+   "Taxpayer_Addr2": "TESTOWNER 420B52",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 86080,
+   "OBJECTID": 16,
+   "Owner_Name": "TESTOWNER 200455 LLC",
+   "Physical_Address1": "1980 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 1045E7",
+   "Taxpayer_Addr2": "TESTOWNER 617B45",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 86138,
+   "OBJECTID": 17,
+   "Owner_Name": "TESTOWNER 687D75 LLC",
+   "Physical_Address1": "3951 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 00A152",
+   "Taxpayer_Addr2": "TESTOWNER 8B5292",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 36176,
+   "OBJECTID": 18,
+   "Owner_Name": "TESTOWNER 5173C8",
+   "Physical_Address1": "7663 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 64F823",
+   "Taxpayer_Addr2": "TESTOWNER 1DB84A",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 128831,
+   "OBJECTID": 19,
+   "Owner_Name": "TESTOWNER 251762",
+   "Physical_Address1": "1317 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER C9C10E",
+   "Taxpayer_Addr2": "TESTOWNER 48D42D",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 25157,
+   "OBJECTID": 20,
+   "Owner_Name": "TESTOWNER 3C10C4",
+   "Physical_Address1": "8290 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 1A284D",
+   "Taxpayer_Addr2": "TESTOWNER 4065DC",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 122706,
+   "OBJECTID": 21,
+   "Owner_Name": "TESTOWNER B998C6",
+   "Physical_Address1": "4092 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 33603E",
+   "Taxpayer_Addr2": "TESTOWNER 8ACF7A",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 46881,
+   "OBJECTID": 22,
+   "Owner_Name": "TESTOWNER ABFD4E",
+   "Physical_Address1": "5487 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER 18CDB5",
+   "Taxpayer_Addr2": "TESTOWNER C75165",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 120434,
+   "OBJECTID": 23,
+   "Owner_Name": "TESTOWNER F1A7CA",
+   "Physical_Address1": "1871 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER CDC31A",
+   "Taxpayer_Addr2": "TESTOWNER 48D42D",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 99903,
+   "OBJECTID": 24,
+   "Owner_Name": "TESTOWNER 14BA74",
+   "Physical_Address1": "8880 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER FA13C7",
+   "Taxpayer_Addr2": "TESTOWNER 0316FA",
+   "Taxpayer_Addr3": null
+  },
+  {
+   "Assessment_Num": 122465,
+   "OBJECTID": 25,
+   "Owner_Name": "TESTOWNER 5A8D22",
+   "Physical_Address1": "2989 TEST ST",
+   "Taxpayer_Addr1": "TESTOWNER FE88B0",
+   "Taxpayer_Addr2": "TESTOWNER 1DB84A",
+   "Taxpayer_Addr3": null
+  }
+ ],
+ "layer": "https://maps.stpgov.org/server/rest/services/Referenced_Layers/2025_Parcels/MapServer/0",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -89.8231951,
+      30.2667576
+     ],
+     [
+      -89.8235096,
+      30.2665489
+     ],
+     [
+      -89.8236058,
+      30.2666581
+     ],
+     [
+      -89.8232912,
+      30.2668668
+     ],
+     [
+      -89.8231951,
+      30.2667576
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.7134992,
+      30.2886939
+     ],
+     [
+      -89.713738,
+      30.2885131
+     ],
+     [
+      -89.7140504,
+      30.288824
+     ],
+     [
+      -89.7138116,
+      30.2890047
+     ],
+     [
+      -89.7134992,
+      30.2886939
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.0684895,
+      30.5165436
+     ],
+     [
+      -90.0685911,
+      30.5165435
+     ],
+     [
+      -90.0685915,
+      30.5168734
+     ],
+     [
+      -90.0684919,
+      30.5168735
+     ],
+     [
+      -90.068401,
+      30.5168736
+     ],
+     [
+      -90.0684005,
+      30.5165437
+     ],
+     [
+      -90.0684895,
+      30.5165436
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.7409674,
+      30.2986949
+     ],
+     [
+      -89.7411892,
+      30.2986942
+     ],
+     [
+      -89.7411777,
+      30.2990236
+     ],
+     [
+      -89.7410624,
+      30.2990495
+     ],
+     [
+      -89.7409696,
+      30.2990717
+     ],
+     [
+      -89.7409674,
+      30.2986949
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.8353929,
+      30.3054349
+     ],
+     [
+      -89.8357868,
+      30.3051012
+     ],
+     [
+      -89.836339,
+      30.3055787
+     ],
+     [
+      -89.8362398,
+      30.3056572
+     ],
+     [
+      -89.8361947,
+      30.3056861
+     ],
+     [
+      -89.8361226,
+      30.3057225
+     ],
+     [
+      -89.8360401,
+      30.3057417
+     ],
+     [
+      -89.8357836,
+      30.3057949
+     ],
+     [
+      -89.8353929,
+      30.3054349
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.1861782,
+      30.4456515
+     ],
+     [
+      -90.1863314,
+      30.4456518
+     ],
+     [
+      -90.1863354,
+      30.4460075
+     ],
+     [
+      -90.1861803,
+      30.4459997
+     ],
+     [
+      -90.1861782,
+      30.4456624
+     ],
+     [
+      -90.1861782,
+      30.4456515
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.8140169,
+      30.2938767
+     ],
+     [
+      -89.8140345,
+      30.2936303
+     ],
+     [
+      -89.8140905,
+      30.2936318
+     ],
+     [
+      -89.8141464,
+      30.2936295
+     ],
+     [
+      -89.814202,
+      30.2936232
+     ],
+     [
+      -89.814283,
+      30.294115
+     ],
+     [
+      -89.8140099,
+      30.2939077
+     ],
+     [
+      -89.8140169,
+      30.2938767
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.794442,
+      30.2901715
+     ],
+     [
+      -89.7947147,
+      30.2900961
+     ],
+     [
+      -89.7947586,
+      30.2902327
+     ],
+     [
+      -89.7947674,
+      30.2903189
+     ],
+     [
+      -89.7944969,
+      30.2903911
+     ],
+     [
+      -89.794442,
+      30.2901715
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.085377,
+      30.369036
+     ],
+     [
+      -90.0856789,
+      30.368584
+     ],
+     [
+      -90.0858067,
+      30.3686481
+     ],
+     [
+      -90.0859352,
+      30.3687127
+     ],
+     [
+      -90.0856333,
+      30.3691648
+     ],
+     [
+      -90.0855048,
+      30.3691002
+     ],
+     [
+      -90.085377,
+      30.369036
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.8943208,
+      30.3004749
+     ],
+     [
+      -89.8943385,
+      30.3004749
+     ],
+     [
+      -89.8943379,
+      30.3008868
+     ],
+     [
+      -89.8941795,
+      30.3008868
+     ],
+     [
+      -89.894021,
+      30.3008868
+     ],
+     [
+      -89.8940216,
+      30.3004745
+     ],
+     [
+      -89.89418,
+      30.3004747
+     ],
+     [
+      -89.8943208,
+      30.3004749
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.1855628,
+      30.4255806
+     ],
+     [
+      -90.1856843,
+      30.4255548
+     ],
+     [
+      -90.1860825,
+      30.4254186
+     ],
+     [
+      -90.1867941,
+      30.4260624
+     ],
+     [
+      -90.1867502,
+      30.4261074
+     ],
+     [
+      -90.186414,
+      30.4263281
+     ],
+     [
+      -90.1855628,
+      30.4255806
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.045628,
+      30.4654258
+     ],
+     [
+      -90.0456253,
+      30.4656645
+     ],
+     [
+      -90.0451175,
+      30.4656603
+     ],
+     [
+      -90.0451212,
+      30.4653217
+     ],
+     [
+      -90.045628,
+      30.4654258
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.7870334,
+      30.2317681
+     ],
+     [
+      -89.7872865,
+      30.2317575
+     ],
+     [
+      -89.787305,
+      30.2321274
+     ],
+     [
+      -89.7873172,
+      30.2323708
+     ],
+     [
+      -89.7870641,
+      30.23238
+     ],
+     [
+      -89.7870517,
+      30.232132
+     ],
+     [
+      -89.7870334,
+      30.2317681
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.1092827,
+      30.4755473
+     ],
+     [
+      -90.1094144,
+      30.4753739
+     ],
+     [
+      -90.109555,
+      30.4754561
+     ],
+     [
+      -90.1094237,
+      30.4756281
+     ],
+     [
+      -90.1092827,
+      30.4755473
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.1453751,
+      30.4618508
+     ],
+     [
+      -90.1455877,
+      30.4618203
+     ],
+     [
+      -90.1456501,
+      30.4621504
+     ],
+     [
+      -90.1454477,
+      30.4621798
+     ],
+     [
+      -90.1453751,
+      30.4618508
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.757309,
+      30.2720711
+     ],
+     [
+      -89.7573882,
+      30.2720984
+     ],
+     [
+      -89.7580656,
+      30.2723229
+     ],
+     [
+      -89.7580638,
+      30.2730817
+     ],
+     [
+      -89.7573079,
+      30.2730816
+     ],
+     [
+      -89.757309,
+      30.2720711
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.7580656,
+      30.2723229
+     ],
+     [
+      -89.7584325,
+      30.2724445
+     ],
+     [
+      -89.7584967,
+      30.2726361
+     ],
+     [
+      -89.7585974,
+      30.2726347
+     ],
+     [
+      -89.7586067,
+      30.2730818
+     ],
+     [
+      -89.7580638,
+      30.2730817
+     ],
+     [
+      -89.7580656,
+      30.2723229
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.7544425,
+      30.2750583
+     ],
+     [
+      -89.7544428,
+      30.2749825
+     ],
+     [
+      -89.7556489,
+      30.2748807
+     ],
+     [
+      -89.755649,
+      30.2750026
+     ],
+     [
+      -89.7560694,
+      30.2748286
+     ],
+     [
+      -89.7560583,
+      30.2753215
+     ],
+     [
+      -89.7560583,
+      30.2753226
+     ],
+     [
+      -89.7557572,
+      30.2753233
+     ],
+     [
+      -89.75477,
+      30.2753255
+     ],
+     [
+      -89.7544415,
+      30.2753262
+     ],
+     [
+      -89.7544425,
+      30.2750583
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.0514515,
+      30.4922311
+     ],
+     [
+      -90.0522272,
+      30.4922185
+     ],
+     [
+      -90.0522419,
+      30.4926103
+     ],
+     [
+      -90.0522469,
+      30.4927003
+     ],
+     [
+      -90.0522448,
+      30.4927003
+     ],
+     [
+      -90.0514575,
+      30.4927134
+     ],
+     [
+      -90.0514545,
+      30.4927135
+     ],
+     [
+      -90.0514515,
+      30.4922311
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.0596375,
+      30.4551734
+     ],
+     [
+      -90.0599859,
+      30.455172
+     ],
+     [
+      -90.0599868,
+      30.455269
+     ],
+     [
+      -90.0599863,
+      30.4553297
+     ],
+     [
+      -90.0596379,
+      30.455332
+     ],
+     [
+      -90.0596375,
+      30.4551734
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.750364,
+      30.2099636
+     ],
+     [
+      -89.7503894,
+      30.2098279
+     ],
+     [
+      -89.7507019,
+      30.2098718
+     ],
+     [
+      -89.7506767,
+      30.2100065
+     ],
+     [
+      -89.750364,
+      30.2099636
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.0634021,
+      30.3897723
+     ],
+     [
+      -90.0631573,
+      30.3895583
+     ],
+     [
+      -90.0636149,
+      30.3891784
+     ],
+     [
+      -90.0638515,
+      30.3893898
+     ],
+     [
+      -90.0638602,
+      30.3894009
+     ],
+     [
+      -90.0634021,
+      30.3897723
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -90.0927387,
+      30.6340763
+     ],
+     [
+      -90.0933898,
+      30.6340794
+     ],
+     [
+      -90.0933818,
+      30.6354475
+     ],
+     [
+      -90.0933817,
+      30.6354505
+     ],
+     [
+      -90.0927236,
+      30.6354524
+     ],
+     [
+      -90.0927387,
+      30.6340763
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.7390719,
+      30.3260229
+     ],
+     [
+      -89.7390858,
+      30.3260233
+     ],
+     [
+      -89.7390993,
+      30.3260256
+     ],
+     [
+      -89.7391123,
+      30.3260298
+     ],
+     [
+      -89.7391244,
+      30.3260356
+     ],
+     [
+      -89.7391353,
+      30.326043
+     ],
+     [
+      -89.7391448,
+      30.3260518
+     ],
+     [
+      -89.7396549,
+      30.3266729
+     ],
+     [
+      -89.7396549,
+      30.3267124
+     ],
+     [
+      -89.7390198,
+      30.3267122
+     ],
+     [
+      -89.7390201,
+      30.3260669
+     ],
+     [
+      -89.7390196,
+      30.3260603
+     ],
+     [
+      -89.7390204,
+      30.3260536
+     ],
+     [
+      -89.7390225,
+      30.3260472
+     ],
+     [
+      -89.7390259,
+      30.3260412
+     ],
+     [
+      -89.7390304,
+      30.3260358
+     ],
+     [
+      -89.7390359,
+      30.3260311
+     ],
+     [
+      -89.7390422,
+      30.3260274
+     ],
+     [
+      -89.7390492,
+      30.3260246
+     ],
+     [
+      -89.7390566,
+      30.3260229
+     ],
+     [
+      -89.7390643,
+      30.3260223
+     ],
+     [
+      -89.7390719,
+      30.3260229
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -89.8353293,
+      30.2260968
+     ],
+     [
+      -89.8355474,
+      30.2260152
+     ],
+     [
+      -89.8356278,
+      30.2261797
+     ],
+     [
+      -89.8354097,
+      30.2262613
+     ],
+     [
+      -89.8353293,
+      30.2260968
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "MAPBLOLOT": null,
+   "OBJECTID": 4494205,
+   "own_city": null,
+   "own_state": null,
+   "own_street": null,
+   "own_zip": null,
+   "owner1": null
+  },
+  {
+   "MAPBLOLOT": " ",
+   "OBJECTID": 4494206,
+   "own_city": null,
+   "own_state": null,
+   "own_street": null,
+   "own_zip": null,
+   "owner1": null
+  },
+  {
+   "MAPBLOLOT": ".000",
+   "OBJECTID": 4494207,
+   "own_city": null,
+   "own_state": null,
+   "own_street": null,
+   "own_zip": null,
+   "owner1": null
+  },
+  {
+   "MAPBLOLOT": "0001-00-00-001.000",
+   "OBJECTID": 4494208,
+   "own_city": "CAMPOBELLO                                                      ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 180799",
+   "own_zip": "29322-9466      ",
+   "owner1": "TESTOWNER 98E1E3"
+  },
+  {
+   "MAPBLOLOT": "0002-00-01-001.000",
+   "OBJECTID": 4494209,
+   "own_city": "SPRINGFIELD                                                     ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER A93CC0",
+   "own_zip": "29146-9208      ",
+   "owner1": "TESTOWNER 02D2ED"
+  },
+  {
+   "MAPBLOLOT": "0002-00-01-002.000",
+   "OBJECTID": 4494210,
+   "own_city": "SPRINGFIELD                                                     ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 89007E",
+   "own_zip": "29146-9402      ",
+   "owner1": "TESTOWNER C4C1E3"
+  },
+  {
+   "MAPBLOLOT": "0002-00-01-003.000",
+   "OBJECTID": 4494211,
+   "own_city": "SALLEY                                                          ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER A62466",
+   "own_zip": "29137-0433      ",
+   "owner1": "TESTOWNER 1A2C49"
+  },
+  {
+   "MAPBLOLOT": "0002-00-01-004.000",
+   "OBJECTID": 4494212,
+   "own_city": "SPRINGFIELD                                                     ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 3154AA",
+   "own_zip": "29146-9203      ",
+   "owner1": "TESTOWNER 033DD4"
+  },
+  {
+   "MAPBLOLOT": "0002-00-02-001.000",
+   "OBJECTID": 4494213,
+   "own_city": "SPRINGFIELD                                                     ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER A650F6",
+   "own_zip": "29146           ",
+   "owner1": "TESTOWNER B1E6A3"
+  },
+  {
+   "MAPBLOLOT": "0002-00-02-002.000",
+   "OBJECTID": 4494214,
+   "own_city": "SPRINGFIELD                                                     ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER A650F6",
+   "own_zip": "29146           ",
+   "owner1": "TESTOWNER B1E6A3"
+  },
+  {
+   "MAPBLOLOT": "0002-00-02-003.000",
+   "OBJECTID": 4494215,
+   "own_city": "SPRINGFIELD                                                     ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 07A9AA",
+   "own_zip": "29146-9401      ",
+   "owner1": "TESTOWNER 8D7515"
+  },
+  {
+   "MAPBLOLOT": "0002-00-02-004.000",
+   "OBJECTID": 4494216,
+   "own_city": "BEECH ISLAND                                                    ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER A62819",
+   "own_zip": "29842-8574      ",
+   "owner1": "TESTOWNER 80F613"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-001.000",
+   "OBJECTID": 4494217,
+   "own_city": "SEVIERVILLE                                                     ",
+   "own_state": "TN  ",
+   "own_street": "TESTOWNER 18969A",
+   "own_zip": "37876-1913      ",
+   "owner1": "TESTOWNER C91795"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-002.000",
+   "OBJECTID": 4494218,
+   "own_city": "SPRINGFIELD                                                     ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER DC2A2A",
+   "own_zip": "29146           ",
+   "owner1": "TESTOWNER 78A570"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-003.000",
+   "OBJECTID": 4494219,
+   "own_city": "EL DORADO                                                       ",
+   "own_state": "AR  ",
+   "own_street": "TESTOWNER 0409FF",
+   "own_zip": "71731-1718      ",
+   "owner1": "TESTOWNER A0A68B LLC"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-006.000",
+   "OBJECTID": 4494220,
+   "own_city": "HOLLYWOOD                                                       ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER F1332D",
+   "own_zip": "29449-6188      ",
+   "owner1": "TESTOWNER 1EB0C3"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-007.000",
+   "OBJECTID": 4494221,
+   "own_city": "DUBLIN                                                          ",
+   "own_state": "GA  ",
+   "own_street": "TESTOWNER 872229",
+   "own_zip": "31021-6701      ",
+   "owner1": "TESTOWNER BC993B CO"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-008.000",
+   "OBJECTID": 4494222,
+   "own_city": "WAGENER                                                         ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 8DA8D6",
+   "own_zip": "29164-0267      ",
+   "owner1": "TESTOWNER 85AF52 INC"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-009.000",
+   "OBJECTID": 4494223,
+   "own_city": "LEXINGTON                                                       ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER D61EFA",
+   "own_zip": "29072-7635      ",
+   "owner1": "TESTOWNER 99D5CB"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-010.000",
+   "OBJECTID": 4494224,
+   "own_city": "PAULINE                                                         ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 80BBDD",
+   "own_zip": "29374-1802      ",
+   "owner1": "TESTOWNER E6C65A"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-011.000",
+   "OBJECTID": 4494225,
+   "own_city": "NORTH                                                           ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 55AD42",
+   "own_zip": "29112-9006      ",
+   "owner1": "TESTOWNER 1BE3B1"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-012.000",
+   "OBJECTID": 4494226,
+   "own_city": "WILLISTON                                                       ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER BFFBCE",
+   "own_zip": "29853-3026      ",
+   "owner1": "TESTOWNER 708D56"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-013.000",
+   "OBJECTID": 4494227,
+   "own_city": "BROOKLYN                                                        ",
+   "own_state": "NY  ",
+   "own_street": "TESTOWNER 426084",
+   "own_zip": "11212-5745      ",
+   "owner1": "TESTOWNER 20451D"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-014.000",
+   "OBJECTID": 4494228,
+   "own_city": "WILLISTON                                                       ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 891901",
+   "own_zip": "29853-3026      ",
+   "owner1": "TESTOWNER 6BF707"
+  },
+  {
+   "MAPBLOLOT": "0003-00-01-015.000",
+   "OBJECTID": 4494229,
+   "own_city": "WILLISTON                                                       ",
+   "own_state": "SC  ",
+   "own_street": "TESTOWNER 891901",
+   "own_zip": "29853-3026      ",
+   "owner1": "TESTOWNER 6BF707"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/bUKn95BqgpYYTnx3/arcgis/rest/services/Main_Public_Tax_Parcel_Map_WFL1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.8210766,
+    33.4425516
+   ]
+  },
+  {
+   "centroid": [
+    -80.6988057,
+    33.448782
+   ]
+  },
+  {
+   "centroid": [
+    -80.7936458,
+    33.4393128
+   ]
+  },
+  {
+   "centroid": [
+    -81.3656,
+    33.4923275
+   ]
+  },
+  {
+   "centroid": [
+    -81.3363697,
+    33.5215008
+   ]
+  },
+  {
+   "centroid": [
+    -81.3320863,
+    33.5201977
+   ]
+  },
+  {
+   "centroid": [
+    -81.3381593,
+    33.5186817
+   ]
+  },
+  {
+   "centroid": [
+    -81.3438122,
+    33.5142143
+   ]
+  },
+  {
+   "centroid": [
+    -81.331069,
+    33.5252649
+   ]
+  },
+  {
+   "centroid": [
+    -81.329805,
+    33.5235552
+   ]
+  },
+  {
+   "centroid": [
+    -81.330796,
+    33.5217661
+   ]
+  },
+  {
+   "centroid": [
+    -81.3279274,
+    33.5217766
+   ]
+  },
+  {
+   "centroid": [
+    -81.3513325,
+    33.5058431
+   ]
+  },
+  {
+   "centroid": [
+    -81.3509836,
+    33.5062628
+   ]
+  },
+  {
+   "centroid": [
+    -81.3459202,
+    33.4977104
+   ]
+  },
+  {
+   "centroid": [
+    -81.3288894,
+    33.4874109
+   ]
+  },
+  {
+   "centroid": [
+    -81.3352557,
+    33.4878328
+   ]
+  },
+  {
+   "centroid": [
+    -81.3477876,
+    33.4855823
+   ]
+  },
+  {
+   "centroid": [
+    -81.3589272,
+    33.4919604
+   ]
+  },
+  {
+   "centroid": [
+    -81.3591188,
+    33.4996028
+   ]
+  },
+  {
+   "centroid": [
+    -81.3582305,
+    33.5028534
+   ]
+  },
+  {
+   "centroid": [
+    -81.3339935,
+    33.497433
+   ]
+  },
+  {
+   "centroid": [
+    -81.3334661,
+    33.4939158
+   ]
+  },
+  {
+   "centroid": [
+    -81.3334252,
+    33.4928048
+   ]
+  },
+  {
+   "centroid": [
+    -81.3314176,
+    33.4927551
+   ]
+  }
+ ],
+ "where": "(FIRST_RedactInfo = 'No') AND (1=1)"
+}

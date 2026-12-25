@@ -1,0 +1,28 @@
+source_id: ia.monona.parcels
+state: IA
+# Monona County (IA) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcels_Monona; 20,963
+# rows on 2026-12-18, last edited 2026-03-16).
+# Owner name and the last deed (book, page and date). TSC_Owner1_Address has no commas and
+# TSC_Site_Address is mostly a single word on rural rows; neither is mapped. No county site of this
+# org links the layer.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Monona/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "133"}
+fields:
+  parcel_id: GIS_Parcel_Number   # '824220100001' style
+  owner1: TSC_Owner1
+  deed_book: TSC_Deeded_Book
+  deed_page: TSC_Deeded_Page
+  deed_date: {date_of: TSC_Deeded_Date}
+  land_use_code: TSC_Property_Class
+value_basis: "No values mapped: TSC_Full_Total_Value is below TSC_Full_Land_Value on rows checked, so the full-value columns do not add up and are not used; no roll-year field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6bc8a7c0ad9d47d7b1b4cc378f1573ca
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcels_Monona', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). No county parcel site of the org links this item. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

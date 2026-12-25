@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Address1": "3341 TEST ST",
+   "Address2": "4739 TEST ST",
+   "City": "MINNEAPOLIS",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 1,
+   "PARCEL": "24122000",
+   "State": "MN",
+   "TAXPAYER": "TESTOWNER C98BBD",
+   "Zip": 55415
+  },
+  {
+   "Address1": "6915 TEST ST",
+   "Address2": "",
+   "City": "CENTER",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 2,
+   "PARCEL": "23054000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER F33DF8",
+   "Zip": 58530
+  },
+  {
+   "Address1": "998 TEST ST",
+   "Address2": "",
+   "City": "WASHBURN",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 3,
+   "PARCEL": "23054001",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 5F6C3A",
+   "Zip": 58577
+  },
+  {
+   "Address1": "1104 TEST ST",
+   "Address2": "",
+   "City": "BISMARCK",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 4,
+   "PARCEL": "23055000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 5BB282",
+   "Zip": 58501
+  },
+  {
+   "Address1": "5078 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 5,
+   "PARCEL": "23063000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER D98ED8",
+   "Zip": 58530
+  },
+  {
+   "Address1": "2262 TEST ST",
+   "Address2": "",
+   "City": "CENTER",
+   "Class_Description": "Non-Agricultural",
+   "OBJECTID": 6,
+   "PARCEL": "23064001",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER CE09BD",
+   "Zip": 58530
+  },
+  {
+   "Address1": "556 TEST ST",
+   "Address2": "",
+   "City": "CENTER",
+   "Class_Description": "Non-Agricultural",
+   "OBJECTID": 7,
+   "PARCEL": "23064002",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 6BF0F4",
+   "Zip": 58530
+  },
+  {
+   "Address1": "4645 TEST ST",
+   "Address2": "1059 TEST ST",
+   "City": "FARGO",
+   "Class_Description": "Non-Agricultural",
+   "OBJECTID": 8,
+   "PARCEL": "23064003",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER D351DA",
+   "Zip": 58103
+  },
+  {
+   "Address1": "3937 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 9,
+   "PARCEL": "23064004",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 57351D",
+   "Zip": 58530
+  },
+  {
+   "Address1": "3937 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Non-Agricultural",
+   "OBJECTID": 10,
+   "PARCEL": "23064005",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 57351D",
+   "Zip": 58530
+  },
+  {
+   "Address1": "5078 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 11,
+   "PARCEL": "23064006",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER D98ED8",
+   "Zip": 58530
+  },
+  {
+   "Address1": "7847 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Non-Agricultural",
+   "OBJECTID": 12,
+   "PARCEL": "23064007",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 0A0DBA",
+   "Zip": 58530
+  },
+  {
+   "Address1": "5078 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 13,
+   "PARCEL": "23068000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER D98ED8",
+   "Zip": 58530
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 14,
+   "PARCEL": "23072000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 15,
+   "PARCEL": "23073000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 16,
+   "PARCEL": "23074000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 17,
+   "PARCEL": "23075001",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  },
+  {
+   "Address1": "6283 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 18,
+   "PARCEL": "23075002",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER BAE8C9",
+   "Zip": 58530
+  },
+  {
+   "Address1": "6283 TEST ST",
+   "Address2": "",
+   "City": "HENSLER",
+   "Class_Description": "Non-Agricultural",
+   "OBJECTID": 19,
+   "PARCEL": "23075003",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER BAE8C9",
+   "Zip": 58530
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 20,
+   "PARCEL": "23076000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  },
+  {
+   "Address1": "6468 TEST ST",
+   "Address2": "",
+   "City": "BISMARCK",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 21,
+   "PARCEL": "23077000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER EB55CA",
+   "Zip": 58501
+  },
+  {
+   "Address1": "8391 TEST ST",
+   "Address2": "",
+   "City": "CENTER",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 22,
+   "PARCEL": "23078001",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 32221C",
+   "Zip": 58530
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 23,
+   "PARCEL": "23078002",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 24,
+   "PARCEL": "23079000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  },
+  {
+   "Address1": "1245 TEST ST",
+   "Address2": "",
+   "City": "FARGO",
+   "Class_Description": "Agricultural",
+   "OBJECTID": 25,
+   "PARCEL": "23080000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 77474D",
+   "Zip": 58102
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_OliverND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -100.9993954,
+    47.2480497
+   ]
+  },
+  {
+   "centroid": [
+    -101.0421747,
+    47.2860534
+   ]
+  },
+  {
+   "centroid": [
+    -101.0423214,
+    47.2863719
+   ]
+  },
+  {
+   "centroid": [
+    -101.0560286,
+    47.2872422
+   ]
+  },
+  {
+   "centroid": [
+    -101.0820303,
+    47.2877595
+   ]
+  },
+  {
+   "centroid": [
+    -101.0666723,
+    47.2881779
+   ]
+  },
+  {
+   "centroid": [
+    -101.0664824,
+    47.287033
+   ]
+  },
+  {
+   "centroid": [
+    -101.0664816,
+    47.2860537
+   ]
+  },
+  {
+   "centroid": [
+    -101.0692701,
+    47.2871888
+   ]
+  },
+  {
+   "centroid": [
+    -101.0709681,
+    47.2861327
+   ]
+  },
+  {
+   "centroid": [
+    -101.0743932,
+    47.2875234
+   ]
+  },
+  {
+   "centroid": [
+    -101.0721616,
+    47.2884155
+   ]
+  },
+  {
+   "centroid": [
+    -101.0975245,
+    47.2879786
+   ]
+  },
+  {
+   "centroid": [
+    -101.118925,
+    47.2874878
+   ]
+  },
+  {
+   "centroid": [
+    -101.1139348,
+    47.2821182
+   ]
+  },
+  {
+   "centroid": [
+    -101.1247288,
+    47.2820919
+   ]
+  },
+  {
+   "centroid": [
+    -101.1247344,
+    47.2766393
+   ]
+  },
+  {
+   "centroid": [
+    -101.1246253,
+    47.2730375
+   ]
+  },
+  {
+   "centroid": [
+    -101.129335,
+    47.2717589
+   ]
+  },
+  {
+   "centroid": [
+    -101.113946,
+    47.2748549
+   ]
+  },
+  {
+   "centroid": [
+    -101.0900234,
+    47.2785272
+   ]
+  },
+  {
+   "centroid": [
+    -101.1033074,
+    47.2839516
+   ]
+  },
+  {
+   "centroid": [
+    -101.1033139,
+    47.2785091
+   ]
+  },
+  {
+   "centroid": [
+    -101.1033203,
+    47.2730668
+   ]
+  },
+  {
+   "centroid": [
+    -101.0953393,
+    47.2785197
+   ]
+  }
+ ],
+ "where": "1=1"
+}

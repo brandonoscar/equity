@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "PARCEL_ID": "03-023-0042-019",
+   "PROPERTY_L": "TESTOWNER D9D295"
+  },
+  {
+   "FID": 2,
+   "PARCEL_ID": "01-082-0023",
+   "PROPERTY_L": "TESTOWNER 7BDFA5"
+  },
+  {
+   "FID": 3,
+   "PARCEL_ID": "11-001-0021",
+   "PROPERTY_L": "TESTOWNER 151365"
+  },
+  {
+   "FID": 4,
+   "PARCEL_ID": "05-048-0002",
+   "PROPERTY_L": "TESTOWNER EA4A21"
+  },
+  {
+   "FID": 5,
+   "PARCEL_ID": "02-082-0045",
+   "PROPERTY_L": "TESTOWNER 44A288"
+  },
+  {
+   "FID": 6,
+   "PARCEL_ID": "05-004-0052",
+   "PROPERTY_L": "TESTOWNER 84D106"
+  },
+  {
+   "FID": 7,
+   "PARCEL_ID": "01-085-0094",
+   "PROPERTY_L": "TESTOWNER B77FE8"
+  },
+  {
+   "FID": 8,
+   "PARCEL_ID": "06-104-0065",
+   "PROPERTY_L": "TESTOWNER 658B45"
+  },
+  {
+   "FID": 9,
+   "PARCEL_ID": "12-045-0012-012",
+   "PROPERTY_L": "TESTOWNER F51A49"
+  },
+  {
+   "FID": 10,
+   "PARCEL_ID": "04-004-0049",
+   "PROPERTY_L": "TESTOWNER C44BA0"
+  },
+  {
+   "FID": 11,
+   "PARCEL_ID": "03-016-0011",
+   "PROPERTY_L": "TESTOWNER 2E75F3"
+  },
+  {
+   "FID": 12,
+   "PARCEL_ID": "05-006-0023",
+   "PROPERTY_L": "TESTOWNER BF5902"
+  },
+  {
+   "FID": 13,
+   "PARCEL_ID": "01-071-0039",
+   "PROPERTY_L": "TESTOWNER 59FF04"
+  },
+  {
+   "FID": 14,
+   "PARCEL_ID": "04-084-0018-001",
+   "PROPERTY_L": "TESTOWNER 98CA30"
+  },
+  {
+   "FID": 15,
+   "PARCEL_ID": "07-086-0038-007",
+   "PROPERTY_L": "TESTOWNER EA4A58"
+  },
+  {
+   "FID": 16,
+   "PARCEL_ID": "06-104-0067",
+   "PROPERTY_L": "TESTOWNER 283AEA"
+  },
+  {
+   "FID": 17,
+   "PARCEL_ID": "12-045-0017",
+   "PROPERTY_L": "TESTOWNER 78C3B1"
+  },
+  {
+   "FID": 18,
+   "PARCEL_ID": "01-071-0033-001",
+   "PROPERTY_L": "TESTOWNER EA3B1C"
+  },
+  {
+   "FID": 19,
+   "PARCEL_ID": "12-046-0053",
+   "PROPERTY_L": "TESTOWNER 0A9FDB"
+  },
+  {
+   "FID": 20,
+   "PARCEL_ID": "01-084-0055",
+   "PROPERTY_L": "TESTOWNER F4AE37"
+  },
+  {
+   "FID": 21,
+   "PARCEL_ID": "07-072-0039-007",
+   "PROPERTY_L": "TESTOWNER A4500A"
+  },
+  {
+   "FID": 22,
+   "PARCEL_ID": "04-001-0018",
+   "PROPERTY_L": "TESTOWNER E3454F"
+  },
+  {
+   "FID": 23,
+   "PARCEL_ID": "10-039-0007",
+   "PROPERTY_L": "TESTOWNER 3E813B"
+  },
+  {
+   "FID": 24,
+   "PARCEL_ID": "01-069-0079",
+   "PROPERTY_L": "TESTOWNER 3BF6C9"
+  },
+  {
+   "FID": 25,
+   "PARCEL_ID": "05-001-0005",
+   "PROPERTY_L": "TESTOWNER C52043"
+  }
+ ],
+ "layer": "https://services.arcgis.com/v23hD9oBVGlp45Zy/ArcGIS/rest/services/March21_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -76.4859162,
+    41.3594747
+   ]
+  },
+  {
+   "centroid": [
+    -76.3247606,
+    41.5240263
+   ]
+  },
+  {
+   "centroid": [
+    -76.4994224,
+    41.4242988
+   ]
+  },
+  {
+   "centroid": [
+    -76.5806281,
+    41.4265424
+   ]
+  },
+  {
+   "centroid": [
+    -76.3071049,
+    41.5113469
+   ]
+  },
+  {
+   "centroid": [
+    -76.5804216,
+    41.4099986
+   ]
+  },
+  {
+   "centroid": [
+    -76.4463716,
+    41.5134197
+   ]
+  },
+  {
+   "centroid": [
+    -76.6527738,
+    41.5475009
+   ]
+  },
+  {
+   "centroid": [
+    -76.4639465,
+    41.4327606
+   ]
+  },
+  {
+   "centroid": [
+    -76.4043374,
+    41.5193855
+   ]
+  },
+  {
+   "centroid": [
+    -76.5865256,
+    41.344908
+   ]
+  },
+  {
+   "centroid": [
+    -76.5862376,
+    41.4042117
+   ]
+  },
+  {
+   "centroid": [
+    -76.4568072,
+    41.4981584
+   ]
+  },
+  {
+   "centroid": [
+    -76.3883752,
+    41.5296155
+   ]
+  },
+  {
+   "centroid": [
+    -76.4946187,
+    41.5202061
+   ]
+  },
+  {
+   "centroid": [
+    -76.6522016,
+    41.5470512
+   ]
+  },
+  {
+   "centroid": [
+    -76.4681725,
+    41.4377909
+   ]
+  },
+  {
+   "centroid": [
+    -76.4314585,
+    41.5017475
+   ]
+  },
+  {
+   "centroid": [
+    -76.4870236,
+    41.4238664
+   ]
+  },
+  {
+   "centroid": [
+    -76.408678,
+    41.5162039
+   ]
+  },
+  {
+   "centroid": [
+    -76.5109445,
+    41.4901644
+   ]
+  },
+  {
+   "centroid": [
+    -76.4012322,
+    41.5282081
+   ]
+  },
+  {
+   "centroid": [
+    -76.7346423,
+    41.403415
+   ]
+  },
+  {
+   "centroid": [
+    -76.3808818,
+    41.4912819
+   ]
+  },
+  {
+   "centroid": [
+    -76.5799685,
+    41.4260454
+   ]
+  }
+ ],
+ "where": "1=1"
+}

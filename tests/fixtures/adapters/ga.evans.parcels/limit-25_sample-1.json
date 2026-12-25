@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "1424 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "GLENNVILLE",
+   "CURR_VAL": 79300,
+   "DIGCLASS": "V",
+   "FID": 1,
+   "LASTNAME": "TESTOWNER F4EA55",
+   "PARCEL_NO": "028    018",
+   "STATE": "GA",
+   "ZIP_1": "30427"
+  },
+  {
+   "ADDRESS1": "8697 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 34800,
+   "DIGCLASS": "R",
+   "FID": 2,
+   "LASTNAME": "TESTOWNER FFD9A8",
+   "PARCEL_NO": "028    006",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "7444 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 65600,
+   "DIGCLASS": "C",
+   "FID": 3,
+   "LASTNAME": "TESTOWNER F103E1",
+   "PARCEL_NO": "028    007",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "2419 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 58393,
+   "DIGCLASS": "R",
+   "FID": 4,
+   "LASTNAME": "TESTOWNER 13CAEC",
+   "PARCEL_NO": "036    002 004",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "2483 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "HAGAN",
+   "CURR_VAL": 138100,
+   "DIGCLASS": "A",
+   "FID": 5,
+   "LASTNAME": "TESTOWNER 01CB55",
+   "PARCEL_NO": "036    009",
+   "STATE": "GA",
+   "ZIP_1": "30429"
+  },
+  {
+   "ADDRESS1": "8523 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 106510,
+   "DIGCLASS": "R",
+   "FID": 6,
+   "LASTNAME": "TESTOWNER 08E31D",
+   "PARCEL_NO": "028    018 002",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "3678 TEST ST",
+   "ADDRESS2": "4783 TEST ST",
+   "CITY": "ANGIER",
+   "CURR_VAL": 3400,
+   "DIGCLASS": "R",
+   "FID": 7,
+   "LASTNAME": "TESTOWNER D816C6",
+   "PARCEL_NO": "028    013",
+   "STATE": "NC",
+   "ZIP_1": "27501"
+  },
+  {
+   "ADDRESS1": "331 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "GLENNVILLE",
+   "CURR_VAL": 81750,
+   "DIGCLASS": "R",
+   "FID": 8,
+   "LASTNAME": "TESTOWNER B4CBE0",
+   "PARCEL_NO": "028    001 002",
+   "STATE": "GA",
+   "ZIP_1": "30427"
+  },
+  {
+   "ADDRESS1": "5829 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 351080,
+   "DIGCLASS": "A",
+   "FID": 9,
+   "LASTNAME": "TESTOWNER 114BE7",
+   "PARCEL_NO": "028    020",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "3561 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 9500,
+   "DIGCLASS": "E",
+   "FID": 10,
+   "LASTNAME": "TESTOWNER C2B862",
+   "PARCEL_NO": "036    013",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "4239 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 325500,
+   "DIGCLASS": "V",
+   "FID": 11,
+   "LASTNAME": "TESTOWNER E2808B",
+   "PARCEL_NO": "036    010",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "2615 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "RICEBORO",
+   "CURR_VAL": 52500,
+   "DIGCLASS": "J",
+   "FID": 12,
+   "LASTNAME": "TESTOWNER 4FAAC1 INC",
+   "PARCEL_NO": "028    004",
+   "STATE": "GA",
+   "ZIP_1": "31323"
+  },
+  {
+   "ADDRESS1": "7407 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 123300,
+   "DIGCLASS": "R",
+   "FID": 13,
+   "LASTNAME": "TESTOWNER 7F66D5",
+   "PARCEL_NO": "036    002 003",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "8297 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "MC DONOUGH",
+   "CURR_VAL": 39300,
+   "DIGCLASS": "V",
+   "FID": 14,
+   "LASTNAME": "TESTOWNER E273CC",
+   "PARCEL_NO": "028    008",
+   "STATE": "GA",
+   "ZIP_1": "30253"
+  },
+  {
+   "ADDRESS1": "3009 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "REGISTER",
+   "CURR_VAL": 518600,
+   "DIGCLASS": "P",
+   "FID": 15,
+   "LASTNAME": "TESTOWNER AF0981",
+   "PARCEL_NO": "036    012",
+   "STATE": "GA",
+   "ZIP_1": "30452"
+  },
+  {
+   "ADDRESS1": "3466 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "GLENNVILLE",
+   "CURR_VAL": 648600,
+   "DIGCLASS": "A",
+   "FID": 16,
+   "LASTNAME": "TESTOWNER 94F829 LLC",
+   "PARCEL_NO": "036    008",
+   "STATE": "GA",
+   "ZIP_1": "30427"
+  },
+  {
+   "ADDRESS1": "6832 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 134800,
+   "DIGCLASS": "R",
+   "FID": 17,
+   "LASTNAME": "TESTOWNER 37A775",
+   "PARCEL_NO": "036    007 001",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "3295 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "GLENNVILLE",
+   "CURR_VAL": 363340,
+   "DIGCLASS": "V",
+   "FID": 18,
+   "LASTNAME": "TESTOWNER 333801 LLC",
+   "PARCEL_NO": "036    005",
+   "STATE": "GA",
+   "ZIP_1": "30427"
+  },
+  {
+   "ADDRESS1": "1905 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "SAINT MARYS",
+   "CURR_VAL": 39500,
+   "DIGCLASS": "V",
+   "FID": 19,
+   "LASTNAME": "TESTOWNER 823926",
+   "PARCEL_NO": "036    007",
+   "STATE": "GA",
+   "ZIP_1": "31558"
+  },
+  {
+   "ADDRESS1": "7317 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "GLENNVILLE",
+   "CURR_VAL": 116600,
+   "DIGCLASS": "A",
+   "FID": 20,
+   "LASTNAME": "TESTOWNER 1E4A70",
+   "PARCEL_NO": "028    019 001",
+   "STATE": "GA",
+   "ZIP_1": "30427"
+  },
+  {
+   "ADDRESS1": "2795 TEST ST",
+   "ADDRESS2": "4644 TEST ST",
+   "CITY": "GLENNVILLE",
+   "CURR_VAL": 165000,
+   "DIGCLASS": "A",
+   "FID": 21,
+   "LASTNAME": "TESTOWNER 99B560",
+   "PARCEL_NO": "036    004",
+   "STATE": "GA",
+   "ZIP_1": "30427"
+  },
+  {
+   "ADDRESS1": "8603 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "BLUFFTON",
+   "CURR_VAL": 49700,
+   "DIGCLASS": "V",
+   "FID": 22,
+   "LASTNAME": "TESTOWNER B325B2",
+   "PARCEL_NO": "028    018 001",
+   "STATE": "SC",
+   "ZIP_1": "29910"
+  },
+  {
+   "ADDRESS1": "8613 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 132400,
+   "DIGCLASS": "R",
+   "FID": 23,
+   "LASTNAME": "TESTOWNER 8B15A4",
+   "PARCEL_NO": "036    002 001",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "8613 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "CLAXTON",
+   "CURR_VAL": 35200,
+   "DIGCLASS": "R",
+   "FID": 24,
+   "LASTNAME": "TESTOWNER BBFF45",
+   "PARCEL_NO": "036    002",
+   "STATE": "GA",
+   "ZIP_1": "30417"
+  },
+  {
+   "ADDRESS1": "2795 TEST ST",
+   "ADDRESS2": "4644 TEST ST",
+   "CITY": "GLENNVILLE",
+   "CURR_VAL": 28600,
+   "DIGCLASS": "R",
+   "FID": 25,
+   "LASTNAME": "TESTOWNER 76078D",
+   "PARCEL_NO": "036    003",
+   "STATE": "GA",
+   "ZIP_1": "30427"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/vgwS5Le2XfU2EPjI/arcgis/rest/services/Cloud_permitting_parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.8988767,
+    32.0569126
+   ]
+  },
+  {
+   "centroid": [
+    -81.9075184,
+    32.0592727
+   ]
+  },
+  {
+   "centroid": [
+    -81.9087543,
+    32.0604301
+   ]
+  },
+  {
+   "centroid": [
+    -81.8844999,
+    32.0591981
+   ]
+  },
+  {
+   "centroid": [
+    -81.8683877,
+    32.0591544
+   ]
+  },
+  {
+   "centroid": [
+    -81.8992459,
+    32.060086
+   ]
+  },
+  {
+   "centroid": [
+    -81.9014714,
+    32.0645454
+   ]
+  },
+  {
+   "centroid": [
+    -81.9206228,
+    32.0645738
+   ]
+  },
+  {
+   "centroid": [
+    -81.8943831,
+    32.0619959
+   ]
+  },
+  {
+   "centroid": [
+    -81.8809545,
+    32.0656871
+   ]
+  },
+  {
+   "centroid": [
+    -81.8628595,
+    32.0617807
+   ]
+  },
+  {
+   "centroid": [
+    -81.9141306,
+    32.059586
+   ]
+  },
+  {
+   "centroid": [
+    -81.8872821,
+    32.0589255
+   ]
+  },
+  {
+   "centroid": [
+    -81.906413,
+    32.0610393
+   ]
+  },
+  {
+   "centroid": [
+    -81.8603078,
+    32.0550918
+   ]
+  },
+  {
+   "centroid": [
+    -81.875054,
+    32.0572962
+   ]
+  },
+  {
+   "centroid": [
+    -81.8708195,
+    32.0509888
+   ]
+  },
+  {
+   "centroid": [
+    -81.8822479,
+    32.0511299
+   ]
+  },
+  {
+   "centroid": [
+    -81.8716998,
+    32.051617
+   ]
+  },
+  {
+   "centroid": [
+    -81.8868619,
+    32.0528315
+   ]
+  },
+  {
+   "centroid": [
+    -81.8840783,
+    32.0532442
+   ]
+  },
+  {
+   "centroid": [
+    -81.8947219,
+    32.0540474
+   ]
+  },
+  {
+   "centroid": [
+    -81.8895603,
+    32.0560859
+   ]
+  },
+  {
+   "centroid": [
+    -81.889324,
+    32.056686
+   ]
+  },
+  {
+   "centroid": [
+    -81.8845446,
+    32.0554132
+   ]
+  }
+ ],
+ "where": "1=1"
+}

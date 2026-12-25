@@ -1,0 +1,46 @@
+source_id: al.calhoun.parcels
+state: AL
+# Calhoun County (AL) Revenue Commission owner parcels on the County's own public ArcGIS Server
+# (gis.calhouncounty.org, service ParcelViewer, layer 67 'Owner Parcels'; 75,194 rows on
+# 2026-12-18, PARCEL_NUMBER on 75,172, NAME on 74,353; 3,681 sales dated 2026): owner, owner
+# mailing address, appraised and assessed values, homestead exemption, last deed book/page with
+# its sale date. Same schema as al.st_clair.parcels.
+# Mailing address: ADDRESS_1 (care-of or second name line, 8,543 rows), ADDRESS_2 (street),
+# CITY, STATE, ZIPCODE (out-of-state owners carry out-of-state cities and ZIPs: mailing fields).
+# ADDRESS_3 (1,436 rows) is not mapped.
+layer_url: https://gis.calhouncounty.org/arcgis/rest/services/ParcelViewer/MapServer/67
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_NUMBER   # '0708280000011000'; PPIN is the account key
+  owner1: NAME
+  mail_line1: ADDRESS_1
+  mail_line2: ADDRESS_2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  land_value: TOTAL_LAND_VALUE
+  bldg_value: TOTAL_IMPROVEMENT_VALUE
+  total_value: TOTAL_VALUE
+  assessed_value: TOTAL_ASSD_VALUE
+  land_use_desc: LAND_USE    # 'SINGLE FAMILY (111)'
+  # Alabama homestead exemption types (Department of Revenue, revenue.alabama.gov/property-tax/
+  # homestead-exemptions): H1 regular, H2 / H3 age 65 or disabled with income limits, H4 age 65
+  # over the income limit. H3D (4,302 rows) and DVH3 (1,030) have no published meaning here and
+  # give nothing; blank is unknown, never 'not homestead'.
+  homestead: {lookup: [EXEMPTION_CODE1], codes: {H1: "Y", H2: "Y", H3: "Y", H4: "Y"}}
+  deed_book: LAST_DEED_BOOK   # filled on 57,385 rows
+  deed_page: LAST_DEED_PAGE
+  deed_date: {date_of: SALE_DATE}   # local midnight (05:00 or 06:00 UTC): the date is exact
+extra_pii: [ADDRESS_3, PREVIOUS_OWNER, STREET_ADDRESS]
+value_basis: "TOTAL_LAND_VALUE / TOTAL_IMPROVEMENT_VALUE / TOTAL_VALUE = Revenue Commission appraised (market) land, improvement and total value (land + improvement = total on sampled rows); TOTAL_ASSD_VALUE = assessed value (Alabama classes: 10% residential, 20% other). The layer has no year field, so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. homestead = EXEMPTION_CODE1 (H1 15,272, H3 4,909, H3D 4,302, H4 2,366, H2 1,157, DVH3 1,030 rows): H1-H4 are the Department of Revenue's homestead exemption types and set homestead Y. LAST_DEED_BOOK / LAST_DEED_PAGE are written as the last deed of record, an instrument linked to the parcel (no parties, no price), dated by SALE_DATE (the sale date the Revenue Commission lists with that deed, as in Henrico's LAST_SALE_DATE and al.st_clair.parcels; books rise with the dates on sampled rows; it may precede the recording day). The site address (STREET_ADDRESS) is not mapped: it reads '0 <street>' on 16,960 rows, which would put a false house number on the line (as in md.washington.parcels). SALE_PRICE, the sales-ratio fields, PREVIOUS_OWNER, EXEMPTION_CODE2, CURRENT_USE and building fields are not mapped."
+terms:
+  url: https://gis.calhouncounty.org/arcgis/rest/services/ParcelViewer/MapServer
+  summary: "Calhoun County (AL) public ArcGIS Server (gis.calhouncounty.org), service ParcelViewer (copyrightText 'Calhoun County Revenue Commission'; description 'This map meets all requirements of the Alabama state mapping and appraisal manual and is intended for use in Ad Valorem tax purposes.'), public, no login, token or fee. No license, use-constraint, redistribution or disclaimer text in any public service or layer metadata on the server (read 2026-12-18). gis.calhouncounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

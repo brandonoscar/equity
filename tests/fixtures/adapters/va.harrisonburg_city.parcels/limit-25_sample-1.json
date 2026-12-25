@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "DEEDBOOK": "3127/106",
+   "OBJECTID": 1,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER E3E4DA LLC",
+   "REISTaxNum": "001 A 13",
+   "SiteAddress": "1855 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1448/378",
+   "OBJECTID": 2,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 251B4A LLC",
+   "REISTaxNum": "001 A 14",
+   "SiteAddress": "3419 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1448/378",
+   "OBJECTID": 3,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 0E43B9 LLC",
+   "REISTaxNum": "001 A 15",
+   "SiteAddress": "8356 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1278/126",
+   "OBJECTID": 4,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 0E43B9 LLC",
+   "REISTaxNum": "001 A 16",
+   "SiteAddress": "926 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 5,
+   "OwnAddress": "144 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISTaxNum": "001 B  1 2",
+   "SiteAddress": "5145 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 6,
+   "OwnAddress": "144 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISTaxNum": "001 B  3 4",
+   "SiteAddress": "5145 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 7,
+   "OwnAddress": "144 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISTaxNum": "001 B  5 6",
+   "SiteAddress": "5145 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "4584/177",
+   "OBJECTID": 8,
+   "OwnAddress": "7338 TEST ST",
+   "OwnCityState": "BRIDGEWATER VA",
+   "OwnZIPCODE": "22812",
+   "Owner": "TESTOWNER CF348D LLC",
+   "REISTaxNum": "001 B  7",
+   "SiteAddress": "2290 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 9,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B  9 10",
+   "SiteAddress": "3190 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 10,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 0E43B9 LLC",
+   "REISTaxNum": "001 B 11",
+   "SiteAddress": "5218 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "/",
+   "OBJECTID": 11,
+   "OwnAddress": null,
+   "OwnCityState": null,
+   "OwnZIPCODE": null,
+   "Owner": null,
+   "REISTaxNum": "001 B 15",
+   "SiteAddress": " ",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "938/184",
+   "OBJECTID": 12,
+   "OwnAddress": "2637 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISTaxNum": "001 B 16",
+   "SiteAddress": "5888 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "938/184",
+   "OBJECTID": 13,
+   "OwnAddress": "2637 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISTaxNum": "001 B 17",
+   "SiteAddress": "8745 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 14,
+   "OwnAddress": "2637 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISTaxNum": "001 B 18",
+   "SiteAddress": "1117 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1491/317",
+   "OBJECTID": 15,
+   "OwnAddress": "7396 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER E22167",
+   "REISTaxNum": "001 B 19",
+   "SiteAddress": "7330 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1720/329",
+   "OBJECTID": 16,
+   "OwnAddress": "4538 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 6EF0EA",
+   "REISTaxNum": "001 B 20",
+   "SiteAddress": "7211 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1547/128",
+   "OBJECTID": 17,
+   "OwnAddress": "3457 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22807",
+   "Owner": "TESTOWNER 483757",
+   "REISTaxNum": "001 B 21",
+   "SiteAddress": "6169 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 18,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 31-101",
+   "SiteAddress": "7409 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 19,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 31-102",
+   "SiteAddress": "3373 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 20,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 31-201",
+   "SiteAddress": "3801 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 21,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 31-202",
+   "SiteAddress": "7076 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 22,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 32-101",
+   "SiteAddress": "2956 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 23,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 32-102",
+   "SiteAddress": "994 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 24,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 32-201",
+   "SiteAddress": "3382 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 25,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISTaxNum": "001 B 32-202",
+   "SiteAddress": "5554 TEST ST",
+   "SiteZIPCODE": "22801"
+  }
+ ],
+ "layer": "https://gis.harrisonburgva.gov/arcgis/rest/services/CityServices/Real_Estate_and_Ownership/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -78.8987919,
+    38.4140554
+   ]
+  },
+  {
+   "centroid": [
+    -78.8983553,
+    38.4144287
+   ]
+  },
+  {
+   "centroid": [
+    -78.8977275,
+    38.413128
+   ]
+  },
+  {
+   "centroid": [
+    -78.8992805,
+    38.4135103
+   ]
+  },
+  {
+   "centroid": [
+    -78.9005199,
+    38.4131174
+   ]
+  },
+  {
+   "centroid": [
+    -78.9002428,
+    38.4129503
+   ]
+  },
+  {
+   "centroid": [
+    -78.8999661,
+    38.4127829
+   ]
+  },
+  {
+   "centroid": [
+    -78.8996894,
+    38.4126157
+   ]
+  },
+  {
+   "centroid": [
+    -78.8994125,
+    38.4124485
+   ]
+  },
+  {
+   "centroid": [
+    -78.8999869,
+    38.4134335
+   ]
+  },
+  {
+   "centroid": [
+    -78.8985602,
+    38.41222
+   ]
+  },
+  {
+   "centroid": [
+    -78.9004514,
+    38.4126162
+   ]
+  },
+  {
+   "centroid": [
+    -78.9010628,
+    38.4124936
+   ]
+  },
+  {
+   "centroid": [
+    -78.9001316,
+    38.4116797
+   ]
+  },
+  {
+   "centroid": [
+    -78.9016599,
+    38.4116263
+   ]
+  },
+  {
+   "centroid": [
+    -78.9018659,
+    38.4114243
+   ]
+  },
+  {
+   "centroid": [
+    -78.9012532,
+    38.4106589
+   ]
+  },
+  {
+   "centroid": [
+    -78.8990591,
+    38.4123917
+   ]
+  },
+  {
+   "centroid": [
+    -78.8990623,
+    38.4123241
+   ]
+  },
+  {
+   "centroid": [
+    -78.8991387,
+    38.4123967
+   ]
+  },
+  {
+   "centroid": [
+    -78.8991423,
+    38.4123241
+   ]
+  },
+  {
+   "centroid": [
+    -78.8984974,
+    38.4125447
+   ]
+  },
+  {
+   "centroid": [
+    -78.8984241,
+    38.4124996
+   ]
+  },
+  {
+   "centroid": [
+    -78.8985435,
+    38.4124939
+   ]
+  },
+  {
+   "centroid": [
+    -78.8984758,
+    38.4124519
+   ]
+  }
+ ],
+ "where": "1=1"
+}

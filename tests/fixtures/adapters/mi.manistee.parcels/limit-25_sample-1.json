@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "BSA_PIN": "01-400-026-00",
+   "FID": 2,
+   "homestead": 100,
+   "mborsev": 327500,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER BD9369",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER FC4811",
+   "ownerzip": "49613-0038",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER F14492"
+  },
+  {
+   "BSA_PIN": "14-120-034-01",
+   "FID": 3,
+   "homestead": 0,
+   "mborsev": 175400,
+   "ownercity": "MIDLAND",
+   "ownername1": "TESTOWNER 42BAFE",
+   "ownername2": "TESTOWNER F534B6",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER E43C3D",
+   "ownerzip": "48640",
+   "propcity": "MANISTEE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 1B58AF"
+  },
+  {
+   "BSA_PIN": "01-400-051-00",
+   "FID": 4,
+   "homestead": 0,
+   "mborsev": 123500,
+   "ownercity": "OAKLAND",
+   "ownername1": "TESTOWNER 18AB3F",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER B391D7",
+   "ownerzip": "48363",
+   "propcity": "ARCADIA",
+   "propclass": "402",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER B96033"
+  },
+  {
+   "BSA_PIN": "14-120-030-00",
+   "FID": 5,
+   "homestead": 100,
+   "mborsev": 127400,
+   "ownercity": "MANISTEE",
+   "ownername1": "TESTOWNER 26170B",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 7C2D0B",
+   "ownerzip": "49660",
+   "propcity": "MANISTEE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 4F0752"
+  },
+  {
+   "BSA_PIN": "14-600-063-00",
+   "FID": 7,
+   "homestead": 0,
+   "mborsev": 0,
+   "ownercity": "LANSING",
+   "ownername1": "TESTOWNER A4DC7B",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER D186B5",
+   "ownerzip": "48909",
+   "propcity": "MANISTEE",
+   "propclass": "202",
+   "propstate": "MI",
+   "propstreet": " "
+  },
+  {
+   "BSA_PIN": "01-300-011-00",
+   "FID": 8,
+   "homestead": 0,
+   "mborsev": 294300,
+   "ownercity": "DURHAM",
+   "ownername1": "TESTOWNER F9976A",
+   "ownername2": " ",
+   "ownerstate": "PA",
+   "ownerstree": "TESTOWNER C156D2",
+   "ownerzip": "18039-0009",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 0E6974"
+  },
+  {
+   "BSA_PIN": "01-003-038-50",
+   "FID": 9,
+   "homestead": 0,
+   "mborsev": 421200,
+   "ownercity": "UTICA",
+   "ownername1": "TESTOWNER BAF1EF",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 99C6EC",
+   "ownerzip": "48316",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER D0FBE2"
+  },
+  {
+   "BSA_PIN": "01-400-060-00",
+   "FID": 10,
+   "homestead": 0,
+   "mborsev": 181000,
+   "ownercity": "VALENCIA",
+   "ownername1": "TESTOWNER FDB83C",
+   "ownername2": " ",
+   "ownerstate": "CA",
+   "ownerstree": "TESTOWNER 70CC26",
+   "ownerzip": "91354",
+   "propcity": "ARCADIA",
+   "propclass": "402",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 43BAAC"
+  },
+  {
+   "BSA_PIN": "01-301-036-00",
+   "FID": 11,
+   "homestead": 100,
+   "mborsev": 346800,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER 6292D7",
+   "ownername2": "TESTOWNER F534B6",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 80C58D",
+   "ownerzip": "49613",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER CBA5D5"
+  },
+  {
+   "BSA_PIN": "01-700-051-00",
+   "FID": 12,
+   "homestead": 100,
+   "mborsev": 80500,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER 6D7736",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 5F82B7",
+   "ownerzip": "49613",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER B8926B"
+  },
+  {
+   "BSA_PIN": "01-300-012-00",
+   "FID": 13,
+   "homestead": 0,
+   "mborsev": 388200,
+   "ownercity": "GLENDALE",
+   "ownername1": "TESTOWNER B52BD7 LLC",
+   "ownername2": " ",
+   "ownerstate": "MO",
+   "ownerstree": "TESTOWNER 56AC34",
+   "ownerzip": "63122",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 3CDACB"
+  },
+  {
+   "BSA_PIN": "01-200-014-01",
+   "FID": 14,
+   "homestead": 0,
+   "mborsev": 33300,
+   "ownercity": "WILLIAMSTOWN",
+   "ownername1": "TESTOWNER E09D2B",
+   "ownername2": " ",
+   "ownerstate": "MA",
+   "ownerstree": "TESTOWNER 74C05B",
+   "ownerzip": "01267",
+   "propcity": " ",
+   "propclass": "402",
+   "propstate": " ",
+   "propstreet": " "
+  },
+  {
+   "BSA_PIN": "01-600-001-00",
+   "FID": 15,
+   "homestead": 0,
+   "mborsev": 0,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER 3B9903",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 0CC586",
+   "ownerzip": "49613",
+   "propcity": "ARCADIA",
+   "propclass": "202",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 59D105"
+  },
+  {
+   "BSA_PIN": "01-015-007-10",
+   "FID": 16,
+   "homestead": 0,
+   "mborsev": 115400,
+   "ownercity": "CHIEFLAND",
+   "ownername1": "TESTOWNER D283E0",
+   "ownername2": " ",
+   "ownerstate": "FL",
+   "ownerstree": "TESTOWNER 0F9502",
+   "ownerzip": "32626",
+   "propcity": " ",
+   "propclass": "401",
+   "propstate": " ",
+   "propstreet": " "
+  },
+  {
+   "BSA_PIN": "01-200-023-00",
+   "FID": 17,
+   "homestead": 0,
+   "mborsev": 267200,
+   "ownercity": "NEW HUDSON",
+   "ownername1": "TESTOWNER F8C9A5",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 125616",
+   "ownerzip": "48165",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER F2DF24"
+  },
+  {
+   "BSA_PIN": "01-500-011-00",
+   "FID": 18,
+   "homestead": 0,
+   "mborsev": 877200,
+   "ownercity": "KIRKWOOD",
+   "ownername1": "TESTOWNER 7C8C99",
+   "ownername2": " ",
+   "ownerstate": "MO",
+   "ownerstree": "TESTOWNER 451069",
+   "ownerzip": "63122",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER D43DC4"
+  },
+  {
+   "BSA_PIN": "01-700-026-10",
+   "FID": 19,
+   "homestead": 0,
+   "mborsev": 56000,
+   "ownercity": "GRAND RAPIDS",
+   "ownername1": "TESTOWNER ED5AC7",
+   "ownername2": "TESTOWNER 932BC3",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 6518DA",
+   "ownerzip": "49506",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 2B60D4"
+  },
+  {
+   "BSA_PIN": "01-033-007-00",
+   "FID": 20,
+   "homestead": 100,
+   "mborsev": 230000,
+   "ownercity": "BEAR LAKE",
+   "ownername1": "TESTOWNER 31524E",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER E19E85",
+   "ownerzip": "49614",
+   "propcity": "BEAR LAKE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER CC63CE"
+  },
+  {
+   "BSA_PIN": "01-400-057-00",
+   "FID": 21,
+   "homestead": 100,
+   "mborsev": 379700,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER A15F63",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 5F855D",
+   "ownerzip": "49613-0287",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER F0F65F"
+  },
+  {
+   "BSA_PIN": "01-200-006-00",
+   "FID": 22,
+   "homestead": 100,
+   "mborsev": 356400,
+   "ownercity": "DEXTER",
+   "ownername1": "TESTOWNER 103F73",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 44DC19",
+   "ownerzip": "48130",
+   "propcity": "ARCADIA",
+   "propclass": "402",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER C163BE"
+  },
+  {
+   "BSA_PIN": "01-400-046-00",
+   "FID": 23,
+   "homestead": 100,
+   "mborsev": 209300,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER E3A9E1",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 45D71D",
+   "ownerzip": "49613",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER AAD531"
+  },
+  {
+   "BSA_PIN": "01-003-044-00",
+   "FID": 24,
+   "homestead": 100,
+   "mborsev": 171400,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER 5A96E2",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 23977C",
+   "ownerzip": "49613",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 47BC10"
+  },
+  {
+   "BSA_PIN": "01-010-021-05",
+   "FID": 25,
+   "homestead": 100,
+   "mborsev": 170700,
+   "ownercity": "ELK RAPIDS",
+   "ownername1": "TESTOWNER 64D0CA",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 01E7EF",
+   "ownerzip": "49629",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 5DB6CC"
+  },
+  {
+   "BSA_PIN": "01-500-001-00",
+   "FID": 26,
+   "homestead": 100,
+   "mborsev": 433600,
+   "ownercity": "ARCADIA",
+   "ownername1": "TESTOWNER 2D4A93",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 19F964",
+   "ownerzip": "49613-0021",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 27A8A0"
+  },
+  {
+   "BSA_PIN": "01-500-016-00",
+   "FID": 27,
+   "homestead": 100,
+   "mborsev": 347300,
+   "ownercity": "NORTHVILLE",
+   "ownername1": "TESTOWNER 913884",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 79EF14",
+   "ownerzip": "48168",
+   "propcity": "ARCADIA",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstreet": "TESTOWNER 5194A6"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/QwUGi3frbpIwhPdx/arcgis/rest/services/6_16_26_BSA_Parcels_legals/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -86.2367349,
+    44.4892687
+   ]
+  },
+  {
+   "centroid": [
+    -86.2665461,
+    44.2056836
+   ]
+  },
+  {
+   "centroid": [
+    -86.2395779,
+    44.4883258
+   ]
+  },
+  {
+   "centroid": [
+    -86.2711342,
+    44.2059587
+   ]
+  },
+  {
+   "centroid": [
+    -86.2734425,
+    44.2140294
+   ]
+  },
+  {
+   "centroid": [
+    -86.2391653,
+    44.4999593
+   ]
+  },
+  {
+   "centroid": [
+    -86.2375189,
+    44.5043734
+   ]
+  },
+  {
+   "centroid": [
+    -86.2417032,
+    44.4864066
+   ]
+  },
+  {
+   "centroid": [
+    -86.2370101,
+    44.4984968
+   ]
+  },
+  {
+   "centroid": [
+    -86.2336028,
+    44.4961839
+   ]
+  },
+  {
+   "centroid": [
+    -86.2393527,
+    44.4997721
+   ]
+  },
+  {
+   "centroid": [
+    -86.2351535,
+    44.5079694
+   ]
+  },
+  {
+   "centroid": [
+    -86.2385907,
+    44.4960195
+   ]
+  },
+  {
+   "centroid": [
+    -86.2342504,
+    44.4882214
+   ]
+  },
+  {
+   "centroid": [
+    -86.2319672,
+    44.5106136
+   ]
+  },
+  {
+   "centroid": [
+    -86.2454829,
+    44.4854826
+   ]
+  },
+  {
+   "centroid": [
+    -86.2354496,
+    44.4959443
+   ]
+  },
+  {
+   "centroid": [
+    -86.2487995,
+    44.4425382
+   ]
+  },
+  {
+   "centroid": [
+    -86.240856,
+    44.4870043
+   ]
+  },
+  {
+   "centroid": [
+    -86.2359554,
+    44.5103073
+   ]
+  },
+  {
+   "centroid": [
+    -86.2376455,
+    44.4894101
+   ]
+  },
+  {
+   "centroid": [
+    -86.2307509,
+    44.5080284
+   ]
+  },
+  {
+   "centroid": [
+    -86.2313263,
+    44.4938462
+   ]
+  },
+  {
+   "centroid": [
+    -86.2440146,
+    44.4880376
+   ]
+  },
+  {
+   "centroid": [
+    -86.2465328,
+    44.4841441
+   ]
+  }
+ ],
+ "where": "1=1"
+}

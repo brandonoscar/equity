@@ -1,0 +1,46 @@
+source_id: ok.osage.parcels
+state: OK
+# INCOG (Indian Nations Council of Governments) regional GIS server, 'Parcels_OsageCo'
+# FeatureServer layer 0 (42,084 rows on 2026-12-18; layer copyrightText 'Osage County
+# Assessor'; DataProv 'DataScout OneMap', CAMAProv 'ACT': the Assessor's CAMA extract, CAMADate
+# 2026-11-12, PubDate 2026-11-16 on every dated row, although the description still reads 'Last
+# updated July 2023'): parcel polygons with the Assessor's owner name, owner mailing address,
+# situs, property type and market and assessed values. (Osage County 911's own 'OsageCo_Parcels'
+# layer on ArcGIS Online holds only 11,571 rows and is not used.)
+# ParcelId ('31-21-10-24200') is blank on 104 rows; 151 rows carry no owner, and they include
+# every non-parcel ParcelId text ('REMOVE-SUB', 'CURVE', road and lake names, book/page and
+# instrument numbers), so the filter keeps only rows with an owner name. A few ids repeat (a
+# parcel drawn as several polygons; the lowest OBJECTID row is used). MailingAdd is the whole
+# mailing address in one string without commas and is not mapped; MailingAd1 / MailingAd2 are
+# its street lines. AdrLabel (situs) is filled on 20,344 rows; AdrCity is 'RURAL' and AdrZip5 0
+# on most rows (placeholders), so no situs city or ZIP is mapped.
+layer_url: https://map11.incog.org/arcgis11wa/rest/services/Parcels_OsageCo/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "113"}
+filter: "OwnerName IS NOT NULL AND OwnerName <> ' '"
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelId
+  owner1: OwnerName
+  mail_line1: MailingAd1
+  mail_line2: MailingAd2
+  mail_city: MailingCty
+  mail_state: MailingSt
+  mail_zip: MailingZip
+  situs_line1: AdrLabel
+  situs_state: {const: OK}
+  land_use_code: ParcelType   # 'RI', 'AV', 'RV', 'RM', 'AI', 'CM' ...
+  land_value: LandValue
+  bldg_value: ImpValue
+  total_value: TotalValue
+  assessed_value: AssesValue
+value_basis: "LandValue + ImpValue = TotalValue (the Assessor's fair cash / market value) on sampled rows; AssesValue = assessed value, 12% of TotalValue on the sampled rows (Osage County's assessment ratio). 40,502 of 42,084 rows have TotalValue above 0. CAMADate is the CAMA extract date (2026-11-12), not a roll year, so tax_year is {as_retrieved: true}: values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. TaxArea, TaxCode, NBHD and the legal fields are not mapped."
+terms:
+  url: https://map11.incog.org/arcgis11wa/rest/services/Parcels_OsageCo/FeatureServer
+  summary: "INCOG regional GIS (Tulsa-area council of governments), 'Parcels_OsageCo' FeatureServer (Query only), public, no login, token or fee; 42,084 rows on 2026-12-18. Layer copyrightText 'Osage County Assessor'; service item info licenseInfo and accessInformation empty. INCOG's general map disclaimer on the same server ('This map is provided as a public resource for general information only ... not intended to replace any official source ... Copyright 2021 INCOG') limits warranty only; no ban on reproduction, redistribution, commercial or automated use found. The Assessor's own map is a vendor web app (actDataScout), not used. map11.incog.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

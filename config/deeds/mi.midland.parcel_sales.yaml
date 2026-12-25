@@ -1,0 +1,41 @@
+source_id: mi.midland.parcel_sales
+state: MI
+county_fips: "26111"
+# Midland County MI Equalization sales list (ArcGIS Online item 'ParcelSalesFinalPublic' on the
+# county's org; 23,861 rows on 2026-12-23, data edited 2026-12-23, sales dated 1950-2026,
+# about 400-750 a year): one row per parcel sale with the recorded liber/page (or, from 2025,
+# the Register of Deeds instrument number '2025R-05513') in LiberPage, the sale date, price,
+# grantor and grantee, the Equalization instrument code (WD 21,656, LC 1,844, MLC 162, QC 87,
+# OTH 68, CD 36, SD 7, AFF 1) and terms-of-sale code. One row is flagged Confidential and is
+# not read. Loaded as one instrument per liber/page, parcel and sale date (grantor =
+# seller, grantee = buyer, the price as consideration), linked to 26111-<ParcelNumber>: the
+# mi.midland.parcels key ('090-825-500-410-00'). Midland city parcels are not in that layer,
+# so their sales load unlinked.
+# The layer does not define the Instrument codes, and some (LC, MLC) read like land contracts,
+# which are not deeds, so every row loads as OTHER with the code kept in doc_type_raw.
+# TODO(Brandon): a published legend for the codes would let them be typed.
+api: arcgis
+layer_url: https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/ParcelSalesFinalPublic/FeatureServer/0
+order_by: [OBJECTID]
+where: "Confidential = 0"
+select: [OBJECTID, ParcelNumber, SaleDate, SalePrice, Instrument, LiberPage, Grantor, Grantee,
+         Confidential]
+date_field: SaleDate
+partition: year
+first_year: 1950
+uid: [LiberPage, ParcelNumber, SaleDate]
+doc_type: OTHER
+doc_type_raw: {field: Instrument}
+consideration: SalePrice
+parties:
+  - role: grantor
+    name: Grantor
+  - role: grantee
+    name: Grantee
+parcel: {kind: pin, field: ParcelNumber, county_fips: "26111"}   # = mi.midland.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ddb94662f39a4d8297ff45a4aa440cf0
+  summary: "COUNTY OF MIDLAND, MI ArcGIS Online org (urlKey midlandcounty, the org that publishes the mi.midland.parcels 'Land Information' layer), item 'ParcelSalesFinalPublic' (owner ahart_midlandcounty, created 2023-05-26), public hosted feature service, no login, token or fee. The item's description, licenseInfo and accessInformation are empty (read 2026-12-23): no copyright, resale, redistribution or mailing-list clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

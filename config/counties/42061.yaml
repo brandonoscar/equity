@@ -1,0 +1,41 @@
+source_id: pa.huntingdon.parcels
+state: PA
+# Huntingdon County (PA) parcels with CAMA ('ParcelswithCAMA', ArcGIS Online item of the county
+# org HuntingdonCo; 30,140 rows on 2026-12-18, data last edited 2026-12-07; owner on 29,888):
+# owner, property address, total assessed value (mapped), homestead year.
+layer_url: https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "061"}
+fields:
+  parcel_id: TAXIDNUM      # '17-02-01.2'
+  owner1: Owner_Name
+  situs_line1: Property_A  # street only (Property_C / Property_Z empty on sampled rows)
+  situs_state: {const: PA}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: Total_Valu
+  homestead: {positive: Homestead}   # the approval year (2018...) when approved, 0 otherwise
+  # The last deed's book and page ('69' / '645'; from about 2010 the book is the recording
+  # year and the page the instrument number, '2022' / '1569'), dated by the sale date SaleDate2
+  # (a date field; Sale_Date the same as M/D/YYYY text), not documented as the recording date.
+  # Written as an instrument (DEED, no parties, no price) linked to the parcel; book '0' /
+  # page '0' is no reference. 1900-01-01 is the stand-in for no date. 6-16 April 1998 holds
+  # about 450 rows whose books are old (lettered or two-digit books, e.g. 'H2', '69'): a
+  # data-entry date, not the deed's, so those eleven days are left out.
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+  deed_date: {date_of: SaleDate2}
+deed_date_min: "1900-01-02"
+deed_date_exclude: ["1998-04-06", "1998-04-07", "1998-04-08", "1998-04-09", "1998-04-10",
+                    "1998-04-11", "1998-04-12", "1998-04-13", "1998-04-14", "1998-04-15",
+                    "1998-04-16"]
+deed_label: "last deed of record (Deed_Book / Deed_Page; dated by the sale date SaleDate2)"
+value_basis: "Land_Value / Improvemen / Total_Valu = the county's land, improvement and total assessed values (not market value). No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. Homestead holds the year a homestead approval took effect (0 when none): mapped with {positive}. The mailing address is free text over Owner_Addr / Owner_Ad_1..4 with the city-state-ZIP line in varying positions, which the adapter cannot split, so no mailing address is mapped. Deed_Book / Deed_Page (the last deed; '0' on rows without one; from about 2010 recording year and instrument number) are written as the last deed dated by SaleDate2, the sale date (not documented as the recording date), except on the 1900-01-01 stand-in and the 6-16 April 1998 data-entry days. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a
+  summary: "Huntingdon County (PA) ArcGIS Online org (urlKey HuntingdonCo, item owner DirectorHCMD), item 'ParcelsWithCAMA' ('Huntingdon County Parcels With Cama'), public hosted feature service, no login, token or fee; data last edited 2026-12-07. No licenseInfo or use restriction on the item or service (read 2026-12-18). The county's own server (mapping.huntingdoncounty.net) resets connections from this environment. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

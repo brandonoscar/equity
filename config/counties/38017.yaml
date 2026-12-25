@@ -1,0 +1,33 @@
+source_id: nd.cass.parcels
+state: ND
+# Cass County (ND) tax parcels with attributes, from the county's own ArcGIS Server open-data
+# service (gisweb.casscountynd.gov, OpenData/OpenData FeatureServer layer 7 'Tax Parcels'; 75,936
+# rows on 2026-12-22, every city and township incl. Fargo and West Fargo): owner name, mailing
+# address and property address. 'Geometry may be duplicated where one-to-many relationships exist,
+# such as condominium units. Mobile homes are represented by 6-digit parcel identification
+# numbers' (layer description). MailName (the mail-to name, different from Name on 33,338 rows)
+# and MailAddr2 (993 rows) are not mapped.
+layer_url: https://gisweb.casscountynd.gov/arcgis/rest/services/OpenData/OpenData/FeatureServer/7
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  parcel_id: PIN             # '01001000025000' style (DASHPIN is the dashed form)
+  owner1: Name
+  mail_line1: MailAddr
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip
+  situs_line1: PropertyAddress
+  situs_city: LandCity
+  situs_state: LandSt
+  situs_zip: LandZip
+value_basis: "No value fields in the layer (values are in the county's tax equalization records, not this service): no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ef3abbb09d9a41c8a0650639f211aa8d
+  summary: "Cass County GIS (ND) public ArcGIS Server open-data service, ArcGIS Online item 'Tax Parcels' on the county's org (urlKey casscountynd), no login, token or fee. Item licenseInfo (read 2026-12-22): 'The material on this site is made available as a public service. Maps and data are to be used for reference purposes only and Cass County, ND, is not responsible for any inaccuracies herein contained ... Information on this site is in the public domain and may be copied without permission; citation of the source is appreciated.' gisweb.casscountynd.gov/robots.txt redirects to a URL that answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

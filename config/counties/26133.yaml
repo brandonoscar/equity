@@ -1,0 +1,35 @@
+source_id: mi.osceola.parcels
+state: MI
+# Osceola County (MI) parcels behind the County's 'Parcel Viewer Application - Public' (ArcGIS
+# Online item OsceolaCountyParcels_view20240111, owner osceolacounty_admin; 21,619 rows on
+# 2026-12-18, attributes last edited 2026-12-14 despite the 2024 date in the name; owner on
+# 21,586, property address on 14,973, SEV above 0 on 20,905): owner, owner mailing address,
+# property address, class (as text), SEV, taxable value, principal residence exemption percent.
+layer_url: https://services8.arcgis.com/FmKMwUEmDSC75SQm/arcgis/rest/services/OsceolaCountyParcels_view20240111/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "133"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN         # '08 035 009 00'
+  owner1: OWNER
+  mail_line1: OWNER_ADD
+  mail_city: OWNER_CITY
+  mail_state: OWNER_ST
+  mail_zip: OWNER_ZIP
+  situs_line1: PROPADD
+  situs_city: PROPCITY
+  situs_state: PROPSTATE
+  situs_zip: PROPZIP
+  land_use_desc: PROPCLASS
+  assessed_value: SEV
+  homestead: PRE
+value_basis: "SEV = state equalized value (Michigan: 50% of true cash value, MCL 211.27a); TAXABLE (taxable value, capped under Proposal A) is not mapped. PRE = principal residence exemption percent, mapped as homestead (> 0). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. LEGAL is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3ef8c6ec0b924fb8bef31aebfb2e3567
+  summary: "Osceola County ArcGIS Online org (items by osceolacounty_admin: Osceola County Parcel Viewer, Parcel Viewer Application - Public, address points, basemap) item 'OsceolaCountyParcels_view20240111', snippet 'Osceola County Parcels', public hosted feature view, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

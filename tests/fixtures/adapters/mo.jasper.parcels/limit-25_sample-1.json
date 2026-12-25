@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "Address": "5305 TEST ST",
+   "FullPin": "11-9.0-31-00-000-005.000",
+   "OBJECTID": 1,
+   "Own_Name": "TESTOWNER 4A8E72"
+  },
+  {
+   "Address": "3346 TEST ST",
+   "FullPin": "05-7.0-26-00-000-002.001",
+   "OBJECTID": 2,
+   "Own_Name": "TESTOWNER 72EEB0"
+  },
+  {
+   "Address": "628 TEST ST",
+   "FullPin": "08-1.2-12-00-000-004.002",
+   "OBJECTID": 3,
+   "Own_Name": "TESTOWNER E57803"
+  },
+  {
+   "Address": "7823 TEST ST",
+   "FullPin": "19-2.0-10-30-033-008.000",
+   "OBJECTID": 4,
+   "Own_Name": "TESTOWNER B247A9"
+  },
+  {
+   "Address": "4664 TEST ST",
+   "FullPin": "19-2.0-10-30-033-009.000",
+   "OBJECTID": 5,
+   "Own_Name": "TESTOWNER 22AE18"
+  },
+  {
+   "Address": "3077 TEST ST",
+   "FullPin": "20-1.0-11-00-000-017.000",
+   "OBJECTID": 6,
+   "Own_Name": "TESTOWNER D842E1"
+  },
+  {
+   "Address": "2392 TEST ST",
+   "FullPin": "04-6.0-23-00-000-003.002",
+   "OBJECTID": 7,
+   "Own_Name": "TESTOWNER 4B67A9"
+  },
+  {
+   "Address": "1843 TEST ST",
+   "FullPin": "15-4.0-18-40-011-002.002",
+   "OBJECTID": 8,
+   "Own_Name": "TESTOWNER 954E50"
+  },
+  {
+   "Address": "1120 TEST ST",
+   "FullPin": "15-5.0-16-00-000-005.000",
+   "OBJECTID": 9,
+   "Own_Name": "TESTOWNER 59D46F CO"
+  },
+  {
+   "Address": "1120 TEST ST",
+   "FullPin": "15-5.0-16-00-000-005.002",
+   "OBJECTID": 10,
+   "Own_Name": "TESTOWNER 59D46F CO"
+  },
+  {
+   "Address": "3930 TEST ST",
+   "FullPin": "09-8.0-27-00-000-013.000",
+   "OBJECTID": 11,
+   "Own_Name": "TESTOWNER 36DDA6"
+  },
+  {
+   "Address": "8150 TEST ST",
+   "FullPin": "09-8.0-27-00-000-013.001",
+   "OBJECTID": 12,
+   "Own_Name": "TESTOWNER 8FEC86"
+  },
+  {
+   "Address": "5081 TEST ST",
+   "FullPin": "18-1.0-11-00-000-018.001",
+   "OBJECTID": 13,
+   "Own_Name": "TESTOWNER 5A3035"
+  },
+  {
+   "Address": "4658 TEST ST",
+   "FullPin": "07-6.0-13-00-000-011.001",
+   "OBJECTID": 14,
+   "Own_Name": "TESTOWNER 5B04D3"
+  },
+  {
+   "Address": "1686 TEST ST",
+   "FullPin": "07-6.0-24-00-000-001.001",
+   "OBJECTID": 15,
+   "Own_Name": "TESTOWNER 5B04D3"
+  },
+  {
+   "Address": "4292 TEST ST",
+   "FullPin": "07-2.1-04-00-000-008.004",
+   "OBJECTID": 16,
+   "Own_Name": "TESTOWNER 76B2FB"
+  },
+  {
+   "Address": "1299 TEST ST",
+   "FullPin": "20-1.0-12-00-000-028.000",
+   "OBJECTID": 17,
+   "Own_Name": "TESTOWNER 00483A"
+  },
+  {
+   "Address": "967 TEST ST",
+   "FullPin": "19-3.0-05-00-000-009.001",
+   "OBJECTID": 18,
+   "Own_Name": "TESTOWNER CB1AD6"
+  },
+  {
+   "Address": "5139 TEST ST",
+   "FullPin": "19-5.0-15-30-003-001.001",
+   "OBJECTID": 19,
+   "Own_Name": "TESTOWNER 3E7949"
+  },
+  {
+   "Address": "1448 TEST ST",
+   "FullPin": "21-4.0-17-00-000-005.003",
+   "OBJECTID": 20,
+   "Own_Name": "TESTOWNER 2AF439"
+  },
+  {
+   "Address": "1448 TEST ST",
+   "FullPin": "21-4.0-17-00-000-005.004",
+   "OBJECTID": 21,
+   "Own_Name": "TESTOWNER 2AF439"
+  },
+  {
+   "Address": "5865 TEST ST",
+   "FullPin": "07-2.1-03-00-000-023.001",
+   "OBJECTID": 22,
+   "Own_Name": "TESTOWNER 65BC97"
+  },
+  {
+   "Address": "6759 TEST ST",
+   "FullPin": "19-3.0-06-00-000-009.004",
+   "OBJECTID": 23,
+   "Own_Name": "TESTOWNER 9A2CE4"
+  },
+  {
+   "Address": "4000 TEST ST",
+   "FullPin": "15-3.0-08-00-000-150.000",
+   "OBJECTID": 24,
+   "Own_Name": "TESTOWNER 4D1A1C"
+  },
+  {
+   "Address": "1706 TEST ST",
+   "FullPin": "19-5.0-15-10-027-009.003",
+   "OBJECTID": 25,
+   "Own_Name": "TESTOWNER FE14B5"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Parcels/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -94.1438024,
+    37.1924416
+   ]
+  },
+  {
+   "centroid": [
+    -94.5298426,
+    37.3321124
+   ]
+  },
+  {
+   "centroid": [
+    -94.3809495,
+    37.2431885
+   ]
+  },
+  {
+   "centroid": [
+    -94.5239999,
+    37.0700996
+   ]
+  },
+  {
+   "centroid": [
+    -94.5240062,
+    37.0699828
+   ]
+  },
+  {
+   "centroid": [
+    -94.4034847,
+    37.0713777
+   ]
+  },
+  {
+   "centroid": [
+    -94.428263,
+    37.33844
+   ]
+  },
+  {
+   "centroid": [
+    -94.4649803,
+    37.1477255
+   ]
+  },
+  {
+   "centroid": [
+    -94.4258232,
+    37.1468476
+   ]
+  },
+  {
+   "centroid": [
+    -94.4275118,
+    37.1464553
+   ]
+  },
+  {
+   "centroid": [
+    -94.3065589,
+    37.1990491
+   ]
+  },
+  {
+   "centroid": [
+    -94.3063087,
+    37.1999548
+   ]
+  },
+  {
+   "centroid": [
+    -94.6122534,
+    37.0725945
+   ]
+  },
+  {
+   "centroid": [
+    -94.473906,
+    37.2297454
+   ]
+  },
+  {
+   "centroid": [
+    -94.4730409,
+    37.2280918
+   ]
+  },
+  {
+   "centroid": [
+    -94.5424309,
+    37.2828666
+   ]
+  },
+  {
+   "centroid": [
+    -94.3749059,
+    37.0700918
+   ]
+  },
+  {
+   "centroid": [
+    -94.5615573,
+    37.0967895
+   ]
+  },
+  {
+   "centroid": [
+    -94.5248975,
+    37.0620874
+   ]
+  },
+  {
+   "centroid": [
+    -94.3469229,
+    37.0548684
+   ]
+  },
+  {
+   "centroid": [
+    -94.3450431,
+    37.0547898
+   ]
+  },
+  {
+   "centroid": [
+    -94.5087928,
+    37.2775636
+   ]
+  },
+  {
+   "centroid": [
+    -94.581354,
+    37.094138
+   ]
+  },
+  {
+   "centroid": [
+    -94.4395799,
+    37.1634428
+   ]
+  },
+  {
+   "centroid": [
+    -94.5218257,
+    37.0659396
+   ]
+  }
+ ],
+ "where": "1=1"
+}

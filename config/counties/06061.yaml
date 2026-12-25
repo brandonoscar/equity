@@ -1,0 +1,35 @@
+source_id: ca.placer.parcels
+state: CA
+# Placer County 'Public_Parcels' (ArcGIS Online item owner PCGISAdmin in the Placer County org;
+# 203,096 rows for 199,345 APNs on 2026-12-18, data last edited 2026-12-18): APN, situs,
+# Assessor land and structure values, use code, tax code. NO OWNER NAMES and NO MAILING
+# ADDRESS: this is the PII-sanitized public layer. Its layer description is copied from the
+# county's standard 'County Parcels' layer ('includes parcel owner information sourced from the
+# Megabyte property tax system ... restricted to ... Placer County employees ... use the
+# County Parcels - Public View layer which has been sanitized of PII'); this layer carries none
+# of those owner or mailing columns. Rows sharing an APN keep the lowest OBJECTID.
+# FormattedSitus2 is 'ROSEVILLE CA 95678' (city, state, ZIP in one string) and Community is a
+# three-letter code, so only FormattedSitus1 and SitusZip are mapped.
+layer_url: https://services6.arcgis.com/PArfeTGcwA9RGNzN/arcgis/rest/services/Public_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "061"}
+fields:
+  parcel_id: Apn         # '013-221-030-000'; Asmt is the same 12 digits without dashes
+  situs_line1: FormattedSitus1
+  situs_state: {const: CA}
+  situs_zip: SitusZip
+  land_value: LandValue
+  bldg_value: Structure
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  land_use_code: UseCode
+  land_use_desc: UseCodeName
+value_basis: "NO OWNER NAMES. LandValue / Structure = Assessor's enrolled land and structure values from the Megabyte property tax system (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value); 186,023 rows carry a land value above 0. The layer has no roll-year field, so tax_year is {as_retrieved: true}: values recorded as observed on the retrieval date, not a guessed roll year. No exemption field. Tra, TaxCode, Book/BookPage and the map-link columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8845a010dea64e70b2705a543c221e71
+  summary: "Public hosted feature service in the Placer County ArcGIS Online organization (item owner PCGISAdmin, which also publishes the county's zoning and district open data), free, no login, token or fee. The item has no licenseInfo or accessInformation (read 2026-12-18). The layer description restricts the county's standard owner-bearing parcel layer to employee-only maps and points public use to the PII-sanitized view; this layer is a sanitized one (no owner or mailing columns), and no use, redistribution or commercial-use restriction is stated for it. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

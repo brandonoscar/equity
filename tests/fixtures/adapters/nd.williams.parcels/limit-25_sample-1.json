@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "6139 TEST ST",
+   "p_OwnerName": "TESTOWNER 2653D2 LLLP",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-00-05-090",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 30950
+  },
+  {
+   "OBJECTID": 2,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "4666 TEST ST",
+   "p_OwnerName": "TESTOWNER 0D695F",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-21-00-070",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "8680 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 409980
+  },
+  {
+   "OBJECTID": 3,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "7717 TEST ST",
+   "p_OwnerName": "TESTOWNER D6033B",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-21-00-050",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "2134 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 325380
+  },
+  {
+   "OBJECTID": 4,
+   "p_Owner2Name": "TESTOWNER FA942F",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "4273 TEST ST",
+   "p_OwnerName": "TESTOWNER 85F86F",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-21-00-060",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "6665 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 298450
+  },
+  {
+   "OBJECTID": 5,
+   "p_Owner2Name": "TESTOWNER 99D361",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "5451 TEST ST",
+   "p_OwnerName": "TESTOWNER 2C4DEB",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-21-00-040",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "2126 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 322420
+  },
+  {
+   "OBJECTID": 6,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "7472 TEST ST",
+   "p_OwnerName": "TESTOWNER 7A42A6",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-00-05-110",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 146540
+  },
+  {
+   "OBJECTID": 7,
+   "p_Owner2Name": "TESTOWNER 1C1C48",
+   "p_OwnerCity": "TIOGA",
+   "p_OwnerMailingAddress": "1681 TEST ST",
+   "p_OwnerName": "TESTOWNER 8DB4CC",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58852",
+   "p_ParcelID": "13-156-95-00-31-065",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 35310
+  },
+  {
+   "OBJECTID": 8,
+   "p_Owner2Name": "TESTOWNER 1C1C48",
+   "p_OwnerCity": "TIOGA",
+   "p_OwnerMailingAddress": "1681 TEST ST",
+   "p_OwnerName": "TESTOWNER 8DB4CC",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58852",
+   "p_ParcelID": "13-156-95-00-31-054",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 26880
+  },
+  {
+   "OBJECTID": 9,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "LEAGUE CITY",
+   "p_OwnerMailingAddress": "4928 TEST ST",
+   "p_OwnerName": "TESTOWNER CA0912",
+   "p_OwnerState": "TX",
+   "p_OwnerZip": "77573",
+   "p_ParcelID": "13-156-95-00-31-040",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 89440
+  },
+  {
+   "OBJECTID": 10,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "4336 TEST ST",
+   "p_OwnerName": "TESTOWNER 2102FB",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "59-154-03-00-24-032",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": "6544 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 117700
+  },
+  {
+   "OBJECTID": 11,
+   "p_Owner2Name": "TESTOWNER 65AF09",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "6782 TEST ST",
+   "p_OwnerName": "TESTOWNER 20900D",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "59-154-03-00-24-040",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": "2399 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 31770
+  },
+  {
+   "OBJECTID": 12,
+   "p_Owner2Name": "TESTOWNER 5A13C4",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "5715 TEST ST",
+   "p_OwnerName": "TESTOWNER CC7AE0",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "59-154-03-00-24-045",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": "6113 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 327430
+  },
+  {
+   "OBJECTID": 13,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "589 TEST ST",
+   "p_OwnerName": "TESTOWNER E3774A",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-00-05-038",
+   "p_PrimaryParcelUse": "Agricultural",
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 9240
+  },
+  {
+   "OBJECTID": 14,
+   "p_Owner2Name": "TESTOWNER DED8CA",
+   "p_OwnerCity": "NAMPA",
+   "p_OwnerMailingAddress": "8376 TEST ST",
+   "p_OwnerName": "TESTOWNER AD764D",
+   "p_OwnerState": "ID",
+   "p_OwnerZip": "83651",
+   "p_ParcelID": "39-154-00-18-00-073",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "5355 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 105220
+  },
+  {
+   "OBJECTID": 15,
+   "p_Owner2Name": "TESTOWNER 23FA1A",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "5240 TEST ST",
+   "p_OwnerName": "TESTOWNER A2398B",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58803",
+   "p_ParcelID": "39-154-00-18-00-065",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "2695 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 868800
+  },
+  {
+   "OBJECTID": 16,
+   "p_Owner2Name": "TESTOWNER 63D39D",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "388 TEST ST",
+   "p_OwnerName": "TESTOWNER 263ABE",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-18-00-060",
+   "p_PrimaryParcelUse": "Commercial",
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 30000
+  },
+  {
+   "OBJECTID": 17,
+   "p_Owner2Name": "TESTOWNER 23FA1A",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "5240 TEST ST",
+   "p_OwnerName": "TESTOWNER EFEBC6",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58803",
+   "p_ParcelID": "39-154-00-18-00-055",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "7545 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 126780
+  },
+  {
+   "OBJECTID": 18,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "5471 TEST ST",
+   "p_OwnerName": "TESTOWNER 835F66",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-18-00-050",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "6766 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 552970
+  },
+  {
+   "OBJECTID": 19,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "1838 TEST ST",
+   "p_OwnerName": "TESTOWNER 4373AF",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-18-00-045",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "8706 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 370080
+  },
+  {
+   "OBJECTID": 20,
+   "p_Owner2Name": "TESTOWNER B8BBE2",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "824 TEST ST",
+   "p_OwnerName": "TESTOWNER 098074",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-18-00-021",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "5811 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 227440
+  },
+  {
+   "OBJECTID": 21,
+   "p_Owner2Name": "TESTOWNER 067D30",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "7495 TEST ST",
+   "p_OwnerName": "TESTOWNER AED65E",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-18-00-010",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "2047 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 382310
+  },
+  {
+   "OBJECTID": 22,
+   "p_Owner2Name": null,
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": null,
+   "p_OwnerName": "TESTOWNER 621DF5",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": null,
+   "p_ParcelID": "39-154-00-18-00-067",
+   "p_PrimaryParcelUse": null,
+   "p_PropertyAddress": null,
+   "p_PropertyCity": null,
+   "p_PropertyZip": null,
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 0
+  },
+  {
+   "OBJECTID": 23,
+   "p_Owner2Name": "TESTOWNER F81437",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "998 TEST ST",
+   "p_OwnerName": "TESTOWNER 2E8BCE",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58802",
+   "p_ParcelID": "39-154-00-45-01-005",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "8122 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 445800
+  },
+  {
+   "OBJECTID": 24,
+   "p_Owner2Name": "TESTOWNER 91AC18",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "7459 TEST ST",
+   "p_OwnerName": "TESTOWNER BFF027",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-45-01-010",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "6912 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 609410
+  },
+  {
+   "OBJECTID": 25,
+   "p_Owner2Name": "TESTOWNER DBB5B0",
+   "p_OwnerCity": "WILLISTON",
+   "p_OwnerMailingAddress": "6589 TEST ST",
+   "p_OwnerName": "TESTOWNER 5D6CE2",
+   "p_OwnerState": "ND",
+   "p_OwnerZip": "58801",
+   "p_ParcelID": "39-154-00-45-01-015",
+   "p_PrimaryParcelUse": "Residential",
+   "p_PropertyAddress": "931 TEST ST",
+   "p_PropertyCity": "WILLISTON",
+   "p_PropertyZip": "58801",
+   "p_TaxRollYear": 2026,
+   "p_TotalValue": 358470
+  }
+ ],
+ "layer": "https://services1.arcgis.com/D85sDZoJyameepNh/arcgis/rest/services/ParcelsWeb/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -103.5719917,
+    48.1850804
+   ]
+  },
+  {
+   "centroid": [
+    -103.5790401,
+    48.1878672
+   ]
+  },
+  {
+   "centroid": [
+    -103.5801615,
+    48.1878649
+   ]
+  },
+  {
+   "centroid": [
+    -103.5796008,
+    48.187866
+   ]
+  },
+  {
+   "centroid": [
+    -103.5807223,
+    48.1878637
+   ]
+  },
+  {
+   "centroid": [
+    -103.5791861,
+    48.185713
+   ]
+  },
+  {
+   "centroid": [
+    -102.9390604,
+    48.2880998
+   ]
+  },
+  {
+   "centroid": [
+    -102.9392689,
+    48.2931485
+   ]
+  },
+  {
+   "centroid": [
+    -102.9433388,
+    48.2940346
+   ]
+  },
+  {
+   "centroid": [
+    -103.8819417,
+    48.147021
+   ]
+  },
+  {
+   "centroid": [
+    -103.8837084,
+    48.141871
+   ]
+  },
+  {
+   "centroid": [
+    -103.8809635,
+    48.1435628
+   ]
+  },
+  {
+   "centroid": [
+    -103.57528,
+    48.1889848
+   ]
+  },
+  {
+   "centroid": [
+    -103.5805278,
+    48.1973902
+   ]
+  },
+  {
+   "centroid": [
+    -103.580841,
+    48.1967676
+   ]
+  },
+  {
+   "centroid": [
+    -103.5817067,
+    48.196143
+   ]
+  },
+  {
+   "centroid": [
+    -103.5799638,
+    48.19611
+   ]
+  },
+  {
+   "centroid": [
+    -103.5799638,
+    48.1954279
+   ]
+  },
+  {
+   "centroid": [
+    -103.5817067,
+    48.1953872
+   ]
+  },
+  {
+   "centroid": [
+    -103.579985,
+    48.1935173
+   ]
+  },
+  {
+   "centroid": [
+    -103.5808397,
+    48.1920994
+   ]
+  },
+  {
+   "centroid": [
+    -103.581481,
+    48.1957656
+   ]
+  },
+  {
+   "centroid": [
+    -103.5782618,
+    48.1972221
+   ]
+  },
+  {
+   "centroid": [
+    -103.5782609,
+    48.1963485
+   ]
+  },
+  {
+   "centroid": [
+    -103.5782599,
+    48.1954748
+   ]
+  }
+ ],
+ "where": "1=1"
+}

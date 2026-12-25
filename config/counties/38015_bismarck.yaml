@@ -1,0 +1,36 @@
+source_id: nd.bismarck.parcels
+state: ND
+# City of Bismarck (ND, Burleigh County) parcels joined to the city assessor's roll (City of
+# Bismarck ArcGIS Online org, urlKey Bismarck; service ParcelsPublic, layer 'ParcelsJoin';
+# 27,636 rows on 2026-12-22, last edited 2026-12-21): owner, mailing address, property address,
+# land use, zoning, year built and market land, building and total values for ASSESS_YEAR. The
+# rest of Burleigh County is nd.burleigh.parcels (38015.yaml). Sale price/date, CERTIFIED_MARKET_*,
+# BOR_* (board of review) and the building detail columns are not mapped.
+layer_url: https://services1.arcgis.com/XxHmL09eFqJWI0gE/arcgis/rest/services/ParcelsPublic/FeatureServer/0
+order_by: OBJECTID1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  parcel_id: PARCEL_ID       # '0450-022-092' style
+  owner1: PROPERTY_OWNER
+  mail_line1: MAILING_ADDRESS1
+  mail_line2: MAILING_ADDRESS2
+  mail_city_state_zip: {join: [CITY_STATE, ZIP]}   # 'BISMARCK ND' + '58503-1165'
+  situs_line1: PROPERTY_ADDRESS
+  situs_state: {const: ND}
+  land_use_desc: LANDUSE
+  zoning: ZONE_CODE
+  year_built: YEAR_BUILT
+  land_value: MARKET_LAND
+  bldg_value: MARKET_BUILDING
+  total_value: MARKET_TOTAL
+  tax_year: ASSESS_YEAR
+value_basis: "MARKET_LAND / MARKET_BUILDING / MARKET_TOTAL = the city assessor's market (true and full) land, building and total value (MARKET_LAND + MARKET_BUILDING = MARKET_TOTAL on sampled rows), for ASSESS_YEAR (2026 on all 27,636 rows, 2026-12-22). CERTIFIED_MARKET_* (prior certified values) and BOR_* are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b4bad6a66ee54d6b8e24a2b009aefcf0
+  summary: "Public hosted feature service on the City of Bismarck GIS Division's ArcGIS Online org (urlKey Bismarck), item 'Public Parcels' ('detailed parcel information ... ownership, zoning, land use, market valuations'), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-22); the org description ('provide users with an additional option to use or view various City data') has no licence, redistribution, commercial-use or consent clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

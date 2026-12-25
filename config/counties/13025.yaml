@@ -1,0 +1,28 @@
+source_id: ga.brantley.parcels
+state: GA
+# Brantley County (GA) parcels joined to the Tax Assessors' WinGAP roll, on the county planning
+# office's ArcGIS Online account (item 'Brantley_Parcels view', owner planning3_bcgis100,
+# 'Brantley County Georgia Parcels'; 13,301 rows on 2026-12-18, data edited 2025-10-23; lastname
+# on every one of the first 4,000 rows): owner name and owner mailing address.
+layer_url: https://services3.arcgis.com/86pyA5PND5NdokIc/arcgis/rest/services/Brantley_Parcels_view/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "025"}
+fields:
+  parcel_id: Parcel_No   # '0096E  001' (whitespace removed in the key)
+  owner1: lastname       # the full owner string despite the name
+  mail_line1: address2   # the street or PO box line (address1 holds a care-of or second-owner line)
+  mail_line2: address3   # suite line
+  mail_city: city
+  mail_state: state
+  mail_zip: zip_code     # mailing ZIP (zip is the property ZIP, filled on 909 of 4,000 rows)
+  land_use_code: digclass  # digest class: R, E, V, A...
+value_basis: "curr_val and prev_val (WinGAP current and previous value) are present but the layer has no roll-year field and its data were last edited 2025-10-23 (histyr1, the latest history year, is 2023 on every row), so they are not current values: no values or tax_year are mapped and no assessment facts are emitted. homeexempt (exemption codes S0, S1, I4, S4...) is not mapped: the layer publishes no code table. The site address (house_no, street_nam) is not mapped: house_no is 0 on 2,202 of the first 4,000 rows, which would put a false house number on the line. address1 is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9775245ccbbc4785bae9a57eb8c91d7d
+  summary: "Brantley County (GA) ArcGIS Online item 'Brantley_Parcels view' (owner planning3_bcgis100, snippet 'Brantley County Georgia Parcels'), public hosted feature layer view, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

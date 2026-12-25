@@ -1,0 +1,43 @@
+source_id: la.eastbatonrouge.last_transfer
+state: LA
+# East Baton Rouge Parish Assessor's tax roll on the City-Parish open data portal ("EBRP Tax
+# Roll", data.brla.gov myfc-nh6n, Public Domain, updated annually; 4,019,268 rows for tax years
+# 2015-2025 on 2026-12-23): one row per assessment and roll line, with the conveyance the
+# assessor last recorded on it: instrument_type (free text), transfer_date and
+# conv_instrument_no (the conveyance reference as the roll prints it, e.g. '643-1325').
+# Each roll year repeats the parcel's last conveyance, so reading the 2015-2023 rolls and
+# keeping one instrument per assessment and reference gives the last conveyance on each of
+# those rolls (about 307,000 assessment-reference pairs on 2026-12-23). The 2024 and 2025
+# rolls carry no conveyance (3 rows each) and the 2023 roll has '0' for 257,996 of 370,144
+# rows, so the newest conveyances here are October 2023. Only the parcel, type, date and
+# reference are read (the taxpayer name and address are not). No seller, buyer or price is published.
+# Left out: references '0', '1', '"', 'WAITING', '********' and other text without a dash
+# (the roll's placeholders); transfer dates before 1901 (199 rows, 1900-01-01 among them) and
+# after 2023, which no 2015-2023 roll can hold (14 rows dated 2024-2025, and 8200-09-30 on some
+# 2017-2022 rows).
+# TODO(Brandon): instrument_type is the assessor's free text ('C/S', 'Cash Sale', 'DONATION',
+# 'J/P', 'ADJUDICATION', 'TAX SALE', 'CORRECTION', ...); no published code list was found, so
+# every row loads as OTHER with the text as doc_type_raw, except the two values that spell out
+# an affidavit ('AFFIDAVIT', 'AFF SMALL SUCC'), loaded as AFFIDAVIT. A map of the other texts
+# to DEED and the rest waits on a published meaning.
+portal: https://data.brla.gov
+dataset: myfc-nh6n
+where: "tax_year >= '2015' AND tax_year <= '2023' AND conv_instrument_no LIKE '%_-_%' AND NOT conv_instrument_no LIKE '0-%' AND NOT conv_instrument_no LIKE '%-0' AND transfer_date < '2024-01-01'"
+order_by: [assessment_no, ":id"]
+select: [assessment_no, tax_year, instrument_type, transfer_date, conv_instrument_no]
+date_field: transfer_date
+partition: year
+first_year: 1901
+uid: [conv_instrument_no, assessment_no]
+doc_type: {field: instrument_type, map: {"AFFIDAVIT": AFFIDAVIT, "AFF SMALL SUCC": AFFIDAVIT},
+           default: OTHER}
+doc_type_raw: {field: instrument_type}
+parties: []   # the roll names the taxpayer, not the parties to the conveyance
+parcel: {kind: pin, field: assessment_no, county_fips: "22033"}   # = la.eastbatonrouge.parcels ASSESSMENT_NUM
+county_fips: "22033"
+terms:
+  url: https://data.brla.gov/Government/EBRP-Tax-Roll/myfc-nh6n
+  summary: "East Baton Rouge Parish Assessor's Office dataset on the City-Parish's Socrata open data portal (data.brla.gov), free, no login or app token. Dataset metadata (read 2026-12-23): license 'Public Domain', attribution 'East Baton Rouge Parish Assessor's Office', 'provides this information for public use'; no resale, redistribution, commercial-use or automated-access restriction found. data.brla.gov/robots.txt (read 2026-12-23): 'User-agent: *', Crawl-delay: 1, disallows only /browse search variants; /resource/ is allowed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

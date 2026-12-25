@@ -1,0 +1,27 @@
+source_id: va.stafford.parcels
+state: VA
+# Stafford County (VA) 'Parcels' ('Tax map parcels', layer 'StaffordParcels') on the County's
+# ArcGIS Online organization (Stafford County, Virginia; item owner gis_stafford_va; 63,021 rows
+# on 2026-12-22, data last edited 2026-12-04; PRCLID on 62,799, FULLADD on 55,648): tax map
+# parcel polygons with the parcel id and the E911 site address. The County publishes no owner
+# names or values in this layer: no owners and no values are mapped; the layer ties recorded
+# documents to a parcel id, address and location.
+layer_url: https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "179"}
+fields:
+  parcel_id: PRCLID      # ' 29D  8    61' as published (page, insert, section, block, lot)
+  situs_line1: FULLADD
+  situs_city: CITY
+  situs_state: {const: VA}
+  situs_zip: ZIP
+value_basis: "The layer has no owner or value fields (parcel id, site address, election district, dwelling-unit counts); no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=89e4709d651d48d58632a37a658bf701
+  summary: "Stafford County, Virginia ArcGIS Online organization (urlKey staffordva-gis, item owner gis_stafford_va) item 'Parcels' (snippet 'Tax map parcels'), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-22); no use restriction found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,36 @@
+source_id: nd.williams.parcels
+state: ND
+# Williams County (ND) parcels with the county's tax roll joined (county ArcGIS Online org
+# 'Williams County', urlKey williamscty; hosted service ParcelsWeb, layer 'Parcels_WC'; 34,108 rows
+# on 2026-12-22, last edited 2026-12-21): owner and second owner with their mailing addresses,
+# property address, primary use and the roll's class values with their total for roll year
+# p_TaxRollYear. Owner 2's mailing address, the p_name_addr* / p_MailTo print lines (a care-of
+# line on some rows) and the class columns are not mapped.
+layer_url: https://services1.arcgis.com/D85sDZoJyameepNh/arcgis/rest/services/ParcelsWeb/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "105"}
+fields:
+  parcel_id: p_ParcelID      # '39-154-00-00-05-090' style
+  owner1: p_OwnerName
+  owner2: p_Owner2Name
+  mail_line1: p_OwnerMailingAddress
+  mail_city: p_OwnerCity
+  mail_state: p_OwnerState
+  mail_zip: p_OwnerZip
+  situs_line1: p_PropertyAddress
+  situs_city: p_PropertyCity
+  situs_state: {const: ND}
+  situs_zip: p_PropertyZip
+  land_use_desc: p_PrimaryParcelUse
+  total_value: p_TotalValue
+  tax_year: p_TaxRollYear
+value_basis: "p_TotalValue = the roll's total value, for roll year p_TaxRollYear (2026 on all 34,108 rows, 2026-12-22); on sampled rows it is the sum of the agricultural land, residential land and structure, and commercial land and structure values the layer also carries. The layer does not say whether these are true-and-full or assessed values; they are recorded as published. Exempt land and structure values are not subtracted or mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=78517b3d4baa41e789dc096ad618076a
+  summary: "Public hosted feature service on Williams County's own ArcGIS Online org (urlKey williamscty), item 'ParcelsWeb', no login, token or fee. Item licenseInfo: 'CC BY' (attribution: Williams County, ND); accessInformation empty (read 2026-12-22). The org's description is a disclaimer only ('should not be considered authoritative for engineering, surveying, or legal uses ... Williams County makes no warranty ... use of the web map is at the sole risk of the user'), with no clause against reuse. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

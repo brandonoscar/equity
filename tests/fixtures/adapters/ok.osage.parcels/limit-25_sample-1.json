@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 35,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24200",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 36,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24250",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 37,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24300",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 38,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24350",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 39,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24400",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 40,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24450",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 41,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-26700",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 42,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24500",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 43,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-26750",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 44,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24550",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 45,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-26800",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 46,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-26850",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 47,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24600",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 48,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-26900",
+   "ParcelType": "RM",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 49,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24650",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 50,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-26650",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 315.0,
+   "ImpValue": 0.0,
+   "LandValue": 2625.0,
+   "MailingAd1": "TESTOWNER 723D3A",
+   "MailingAd2": "TESTOWNER A5B735",
+   "MailingCty": "SKIATOOK",
+   "MailingSt": "OK",
+   "MailingZip": "74070",
+   "OBJECTID": 51,
+   "OwnerName": "TESTOWNER 6C8509",
+   "ParcelId": "05-20-10-01000",
+   "ParcelType": "RV",
+   "TotalValue": 2625.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 52,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24700",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 6B587C",
+   "MailingAd2": " ",
+   "MailingCty": "OAKHURST",
+   "MailingSt": "OK",
+   "MailingZip": "74050",
+   "OBJECTID": 53,
+   "OwnerName": "TESTOWNER 8AE133",
+   "ParcelId": "31-21-10-00050",
+   "ParcelType": "RM",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": "TESTOWNER B02F45",
+   "AssesValue": 4238.0,
+   "ImpValue": 34472.0,
+   "LandValue": 840.0,
+   "MailingAd1": "TESTOWNER 11C7C6",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 54,
+   "OwnerName": "TESTOWNER 478D02",
+   "ParcelId": "31-21-10-26600",
+   "ParcelType": "RM",
+   "TotalValue": 35312.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 55,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24750",
+   "ParcelType": "RM",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 56,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24800",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 57,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24850",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 315.0,
+   "ImpValue": 0.0,
+   "LandValue": 2625.0,
+   "MailingAd1": "TESTOWNER 723D3A",
+   "MailingAd2": "TESTOWNER A5B735",
+   "MailingCty": "SKIATOOK",
+   "MailingSt": "OK",
+   "MailingZip": "74070",
+   "OBJECTID": 58,
+   "OwnerName": "TESTOWNER 6C8509",
+   "ParcelId": "05-20-10-01050",
+   "ParcelType": "RV",
+   "TotalValue": 2625.0
+  },
+  {
+   "AdrLabel": " ",
+   "AssesValue": 0.0,
+   "ImpValue": 0.0,
+   "LandValue": 0.0,
+   "MailingAd1": "TESTOWNER 26A703",
+   "MailingAd2": " ",
+   "MailingCty": "PRUE",
+   "MailingSt": "OK",
+   "MailingZip": "74060",
+   "OBJECTID": 59,
+   "OwnerName": "TESTOWNER 7C626D",
+   "ParcelId": "31-21-10-24900",
+   "ParcelType": "RV",
+   "TotalValue": 0.0
+  }
+ ],
+ "layer": "https://map11.incog.org/arcgis11wa/rest/services/Parcels_OsageCo/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.2675469,
+    36.2540727
+   ]
+  },
+  {
+   "centroid": [
+    -96.2684143,
+    36.2557345
+   ]
+  },
+  {
+   "centroid": [
+    -96.2684143,
+    36.2554323
+   ]
+  },
+  {
+   "centroid": [
+    -96.2684143,
+    36.2551577
+   ]
+  },
+  {
+   "centroid": [
+    -96.2679107,
+    36.2551577
+   ]
+  },
+  {
+   "centroid": [
+    -96.2679107,
+    36.2554323
+   ]
+  },
+  {
+   "centroid": [
+    -96.2651575,
+    36.256479
+   ]
+  },
+  {
+   "centroid": [
+    -96.2679107,
+    36.2557345
+   ]
+  },
+  {
+   "centroid": [
+    -96.2651575,
+    36.2562043
+   ]
+  },
+  {
+   "centroid": [
+    -96.2684134,
+    36.2566307
+   ]
+  },
+  {
+   "centroid": [
+    -96.2647073,
+    36.2562043
+   ]
+  },
+  {
+   "centroid": [
+    -96.2647071,
+    36.256479
+   ]
+  },
+  {
+   "centroid": [
+    -96.2684146,
+    36.2564725
+   ]
+  },
+  {
+   "centroid": [
+    -96.2647074,
+    36.2566355
+   ]
+  },
+  {
+   "centroid": [
+    -96.2684143,
+    36.2562041
+   ]
+  },
+  {
+   "centroid": [
+    -96.2651579,
+    36.2566357
+   ]
+  },
+  {
+   "centroid": [
+    -96.2517926,
+    36.2456402
+   ]
+  },
+  {
+   "centroid": [
+    -96.2679107,
+    36.2562042
+   ]
+  },
+  {
+   "centroid": [
+    -96.2727433,
+    36.2565237
+   ]
+  },
+  {
+   "centroid": [
+    -96.2647074,
+    36.2557346
+   ]
+  },
+  {
+   "centroid": [
+    -96.2679103,
+    36.2564727
+   ]
+  },
+  {
+   "centroid": [
+    -96.2679133,
+    36.2566307
+   ]
+  },
+  {
+   "centroid": [
+    -96.2672256,
+    36.2566347
+   ]
+  },
+  {
+   "centroid": [
+    -96.2517392,
+    36.2452876
+   ]
+  },
+  {
+   "centroid": [
+    -96.267217,
+    36.2564771
+   ]
+  }
+ ],
+ "where": "(OwnerName IS NOT NULL AND OwnerName <> ' ') AND (1=1)"
+}

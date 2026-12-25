@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "cntmktval": 50360,
+   "ownernme1": "TESTOWNER D1FADA",
+   "parcelid": "R72 12307 0032",
+   "pstladdress": "1119 TEST ST",
+   "pstlcity": "DAYTON OH 45402",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 2,
+   "cntmktval": 473770,
+   "ownernme1": "TESTOWNER 408887 LLC",
+   "parcelid": "R72 16702 0081",
+   "pstladdress": "7147 TEST ST",
+   "pstlcity": "DAYTON OH 45404",
+   "usecd": "455",
+   "usedscrp": "C - COMMERCIAL GARAGES"
+  },
+  {
+   "OBJECTID": 3,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 16710 0046",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 4,
+   "cntmktval": 57940,
+   "ownernme1": "TESTOWNER C1F3E0 LLC",
+   "parcelid": "R72 12306 0022",
+   "pstladdress": "3368 TEST ST",
+   "pstlcity": "DAYTON OH 45417",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 5,
+   "cntmktval": 27030,
+   "ownernme1": "TESTOWNER 1239B8",
+   "parcelid": "R72 08702 0039",
+   "pstladdress": "4868 TEST ST",
+   "pstlcity": "DAYTON OH 45402",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 6,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 06308 0064",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 7,
+   "cntmktval": 267540,
+   "ownernme1": "TESTOWNER 15452D",
+   "parcelid": "K45 25610 0008",
+   "pstladdress": "6998 TEST ST",
+   "pstlcity": "MIAMISBURG OH 45342 4568",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 8,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 05114 0034",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 9,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 16713 0009",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 10,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 00803 0009",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 11,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 00707 0004",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 12,
+   "cntmktval": 283490,
+   "ownernme1": "TESTOWNER C268E6 LLC",
+   "parcelid": "Q71 51463 0029",
+   "pstladdress": "5426 TEST ST",
+   "pstlcity": "CINCINNATI OH 45242 4524",
+   "usecd": "550",
+   "usedscrp": "R - CONDOMINIUM"
+  },
+  {
+   "OBJECTID": 13,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 00710 0016",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 14,
+   "cntmktval": 8880,
+   "ownernme1": "TESTOWNER 6BB0C5",
+   "parcelid": "O67 51409 0203",
+   "pstladdress": "5125 TEST ST",
+   "pstlcity": "MIAMISBURG OH 45342",
+   "usecd": "599",
+   "usedscrp": "R - OTHER RESIDENTIAL"
+  },
+  {
+   "OBJECTID": 15,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 06911 0018",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  },
+  {
+   "OBJECTID": 16,
+   "cntmktval": 45750,
+   "ownernme1": "TESTOWNER CFAC97",
+   "parcelid": "R72 09203 0019",
+   "pstladdress": "7833 TEST ST",
+   "pstlcity": "TROY OH 45373",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 17,
+   "cntmktval": 464930,
+   "ownernme1": "TESTOWNER A12C7D",
+   "parcelid": "M60 03202 0115",
+   "pstladdress": "4868 TEST ST",
+   "pstlcity": "CLAYTON OH 45315 0272",
+   "usecd": "511",
+   "usedscrp": "R - SINGLE FAMILY, O-9.999 AC"
+  },
+  {
+   "OBJECTID": 18,
+   "cntmktval": 415230,
+   "ownernme1": "TESTOWNER 8645B2",
+   "parcelid": "M60 03202 0087",
+   "pstladdress": "205 TEST ST",
+   "pstlcity": "CLAYTON OH 45315 9720",
+   "usecd": "511",
+   "usedscrp": "R - SINGLE FAMILY, O-9.999 AC"
+  },
+  {
+   "OBJECTID": 19,
+   "cntmktval": 164090,
+   "ownernme1": "TESTOWNER D32F9A",
+   "parcelid": "H33 02106 0003",
+   "pstladdress": "1593 TEST ST",
+   "pstlcity": "BROOKVILLE OH 45309",
+   "usecd": "511",
+   "usedscrp": "R - SINGLE FAMILY, O-9.999 AC"
+  },
+  {
+   "OBJECTID": 20,
+   "cntmktval": 63310,
+   "ownernme1": "TESTOWNER C2F74F INC",
+   "parcelid": "R72 07409 0029",
+   "pstladdress": "8506 TEST ST",
+   "pstlcity": "COLUMBUS OH 43219",
+   "usecd": "680",
+   "usedscrp": "E - CHARIT EXEMT HOSP HOMS AGED ETC,PRIV"
+  },
+  {
+   "OBJECTID": 21,
+   "cntmktval": 81550,
+   "ownernme1": "TESTOWNER 7C3CB6",
+   "parcelid": "E21 17403 0117",
+   "pstladdress": "1495 TEST ST",
+   "pstlcity": "DAYTON OH 45414 5531",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 22,
+   "cntmktval": 84750,
+   "ownernme1": "TESTOWNER 841DB9",
+   "parcelid": "R72 07406 0037",
+   "pstladdress": "8099 TEST ST",
+   "pstlcity": "DAYTON OH 45417 2743",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 23,
+   "cntmktval": 64630,
+   "ownernme1": "TESTOWNER D31061",
+   "parcelid": "R72 07406 0040",
+   "pstladdress": "6141 TEST ST",
+   "pstlcity": "DAYTON OH 45402",
+   "usecd": "510",
+   "usedscrp": "R - SINGLE FAMILY DWELLING, PLATTED LOT"
+  },
+  {
+   "OBJECTID": 24,
+   "cntmktval": 396700,
+   "ownernme1": "TESTOWNER 09EB65",
+   "parcelid": "R72 50509 0010",
+   "pstladdress": "1129 TEST ST",
+   "pstlcity": "DAYTON OH 45409",
+   "usecd": "550",
+   "usedscrp": "R - CONDOMINIUM"
+  },
+  {
+   "OBJECTID": 25,
+   "cntmktval": 0,
+   "ownernme1": " ",
+   "parcelid": "R72 03103 0046",
+   "pstladdress": " ",
+   "pstlcity": null,
+   "usecd": null,
+   "usedscrp": null
+  }
+ ],
+ "layer": "https://services8.arcgis.com/O6MENQVX63Jn4008/arcgis/rest/services/TaxParcel2025_public/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.251112,
+    39.7632373
+   ]
+  },
+  {
+   "centroid": [
+    -84.1657258,
+    39.7924374
+   ]
+  },
+  {
+   "centroid": [
+    -84.1574562,
+    39.7856427
+   ]
+  },
+  {
+   "centroid": [
+    -84.2489131,
+    39.7621582
+   ]
+  },
+  {
+   "centroid": [
+    -84.2157483,
+    39.7535189
+   ]
+  },
+  {
+   "centroid": [
+    -84.2145142,
+    39.7922811
+   ]
+  },
+  {
+   "centroid": [
+    -84.2212961,
+    39.6053933
+   ]
+  },
+  {
+   "centroid": [
+    -84.1603875,
+    39.7847205
+   ]
+  },
+  {
+   "centroid": [
+    -84.1705007,
+    39.7957554
+   ]
+  },
+  {
+   "centroid": [
+    -84.1813853,
+    39.7617682
+   ]
+  },
+  {
+   "centroid": [
+    -84.183518,
+    39.7634055
+   ]
+  },
+  {
+   "centroid": [
+    -84.1883202,
+    39.7315861
+   ]
+  },
+  {
+   "centroid": [
+    -84.1827551,
+    39.7616811
+   ]
+  },
+  {
+   "centroid": [
+    -84.2055222,
+    39.6156589
+   ]
+  },
+  {
+   "centroid": [
+    -84.2166562,
+    39.7775875
+   ]
+  },
+  {
+   "centroid": [
+    -84.2396206,
+    39.7522661
+   ]
+  },
+  {
+   "centroid": [
+    -84.3573187,
+    39.8494618
+   ]
+  },
+  {
+   "centroid": [
+    -84.3573533,
+    39.8502518
+   ]
+  },
+  {
+   "centroid": [
+    -84.3501934,
+    39.8310222
+   ]
+  },
+  {
+   "centroid": [
+    -84.2073949,
+    39.7629146
+   ]
+  },
+  {
+   "centroid": [
+    -84.1924254,
+    39.792041
+   ]
+  },
+  {
+   "centroid": [
+    -84.2140963,
+    39.7645007
+   ]
+  },
+  {
+   "centroid": [
+    -84.2136898,
+    39.7645068
+   ]
+  },
+  {
+   "centroid": [
+    -84.1837355,
+    39.7356395
+   ]
+  },
+  {
+   "centroid": [
+    -84.1803209,
+    39.73835
+   ]
+  }
+ ],
+ "where": "(parcelid IS NOT NULL AND parcelid <> 'ROW') AND (1=1)"
+}

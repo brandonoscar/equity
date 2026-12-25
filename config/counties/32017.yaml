@@ -1,0 +1,35 @@
+source_id: nv.lincoln.parcels
+state: NV
+# Lincoln County (NV) 'Tax Parcels Viewer' (ArcGIS Online item owner mfree1, 'A service for the
+# Lincoln County Tax Parcels Layers'; the layer behind the Tax Parcel Viewer that the County
+# Assessor's page on lincolncountynv.org links; layer 0 'Tax Parcels', 5,195 rows on
+# 2026-12-18, data edited 2026-12-17, status_cd A on every row with a status): owner, mailing
+# address, site address, land use, Nevada assessed value. owner_name is filled on 5,193 rows,
+# site_addr on 2,574 (rural parcels have none), owner_addr on 4,969.
+# owner_addr is one string laid out 'LINE CITY ST ZIP' with no commas; without the
+# 'LINE, CITY, ST ZIP' commas it stays whole as the mailing street line (no city/ZIP split is
+# guessed). DOCNUM is blank on sampled rows and dos (sale date, text) has no document number,
+# so no deed is mapped. Sale price, exemption and neighbourhood columns are not mapped.
+layer_url: https://services7.arcgis.com/zEd0UM6DWpfqnURg/arcgis/rest/services/Tax_Parcels_Viewer/FeatureServer/0
+order_by: OBJECTID_12
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: dsp_strap   # '005-031-02' (APN '00503102')
+  owner1: owner_name
+  mail_full: owner_addr
+  situs_line1: site_addr
+  situs_state: {const: NV}
+  assessed_value: adj_cap_val
+  land_use_code: use_cd
+  land_use_desc: use_dscr
+value_basis: "adj_cap_val (alias 'Assessed Value') = Nevada assessed value, 35% of taxable value (NRS 361.225; adj_cap_val = 35% of cap_val on sampled rows); 4,751 of 5,195 rows carry a market value above 0. bxcm_val (alias 'Market Value') differs from cap_val on some rows and is not documented, so neither is mapped as appraised; ex_val (exempt value) and tax_val (net of exemptions) are not mapped. No roll-year field (last_rev_dt is the review date, 2023-2026): tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. hc_pct_cap and homestead (0 on sampled rows) are not documented and not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a2058c43f7154fa68637f51d5ba40a43
+  summary: "Lincoln County (NV) tax parcel feature service on ArcGIS Online (item 'Tax Parcels Viewer', owner mfree1; the account's items are Lincoln County NV's addressing, roads, zoning and tax parcel viewers, and the County Assessor's page links its Tax Parcel Viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found; lincolncountynv.org's /terms-of-service answers HTTP 404. services7.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

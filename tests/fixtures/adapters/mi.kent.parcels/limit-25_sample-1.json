@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PNUM": "41-01-06-100-019",
+   "PROPADDRESSCITY": "GRANT                    ",
+   "PROPERTYADDRESS": "5039 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 83300
+  },
+  {
+   "OBJECTID": 2,
+   "PNUM": "41-01-04-200-031",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "6280 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 133100
+  },
+  {
+   "OBJECTID": 4,
+   "PNUM": "41-01-06-100-015",
+   "PROPADDRESSCITY": "GRANT                    ",
+   "PROPERTYADDRESS": "1487 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 146000
+  },
+  {
+   "OBJECTID": 5,
+   "PNUM": "41-01-04-200-032",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "6603 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 69000
+  },
+  {
+   "OBJECTID": 6,
+   "PNUM": "41-01-04-200-033",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "2328 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 238100
+  },
+  {
+   "OBJECTID": 7,
+   "PNUM": "41-01-04-200-030",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "5361 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 74100
+  },
+  {
+   "OBJECTID": 8,
+   "PNUM": "41-01-02-100-027",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "7626 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 130900
+  },
+  {
+   "OBJECTID": 9,
+   "PNUM": "41-01-05-200-056",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "2414 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 214900
+  },
+  {
+   "OBJECTID": 10,
+   "PNUM": "41-01-04-200-022",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "2610 TEST ST",
+   "PROPERTYCLASS": "102  ",
+   "SEVTRIBUNAL1": 36900
+  },
+  {
+   "OBJECTID": 11,
+   "PNUM": "41-01-06-100-037",
+   "PROPADDRESSCITY": "GRANT                    ",
+   "PROPERTYADDRESS": "6629 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 25400
+  },
+  {
+   "OBJECTID": 12,
+   "PNUM": "41-01-05-200-058",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "5265 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 189300
+  },
+  {
+   "OBJECTID": 16,
+   "PNUM": "41-01-22-100-049",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "260 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 408400
+  },
+  {
+   "OBJECTID": 19,
+   "PNUM": "41-02-18-201-013",
+   "PROPADDRESSCITY": "CEDAR SPRINGS            ",
+   "PROPERTYADDRESS": "3382 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 182600
+  },
+  {
+   "OBJECTID": 20,
+   "PNUM": "41-01-23-100-012",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "4925 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 214700
+  },
+  {
+   "OBJECTID": 21,
+   "PNUM": "41-01-23-100-010",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "8461 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 162000
+  },
+  {
+   "OBJECTID": 24,
+   "PNUM": "41-01-03-400-004",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "5189 TEST ST",
+   "PROPERTYCLASS": "402  ",
+   "SEVTRIBUNAL1": 50500
+  },
+  {
+   "OBJECTID": 25,
+   "PNUM": "41-02-18-201-012",
+   "PROPADDRESSCITY": "CEDAR SPRINGS            ",
+   "PROPERTYADDRESS": "8375 TEST ST",
+   "PROPERTYCLASS": "006  ",
+   "SEVTRIBUNAL1": 0
+  },
+  {
+   "OBJECTID": 28,
+   "PNUM": "41-01-20-100-004",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "374 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 140900
+  },
+  {
+   "OBJECTID": 30,
+   "PNUM": "41-02-03-226-013",
+   "PROPADDRESSCITY": "SAND LAKE                ",
+   "PROPERTYADDRESS": "6320 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 30500
+  },
+  {
+   "OBJECTID": 31,
+   "PNUM": "41-02-02-101-016",
+   "PROPADDRESSCITY": "SAND LAKE                ",
+   "PROPERTYADDRESS": "639 TEST ST",
+   "PROPERTYCLASS": "402  ",
+   "SEVTRIBUNAL1": 30800
+  },
+  {
+   "OBJECTID": 33,
+   "PNUM": "41-02-18-201-011",
+   "PROPADDRESSCITY": "CEDAR SPRINGS            ",
+   "PROPERTYADDRESS": "3673 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 172300
+  },
+  {
+   "OBJECTID": 34,
+   "PNUM": "41-01-22-100-012",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "8368 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 101400
+  },
+  {
+   "OBJECTID": 35,
+   "PNUM": "41-01-08-200-035",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "5328 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 204100
+  },
+  {
+   "OBJECTID": 36,
+   "PNUM": "41-01-09-400-056",
+   "PROPADDRESSCITY": "KENT CITY                ",
+   "PROPERTYADDRESS": "5416 TEST ST",
+   "PROPERTYCLASS": "401  ",
+   "SEVTRIBUNAL1": 154300
+  },
+  {
+   "OBJECTID": 38,
+   "PNUM": "41-02-14-400-003",
+   "PROPADDRESSCITY": "CEDAR SPRINGS            ",
+   "PROPERTYADDRESS": "4689 TEST ST",
+   "PROPERTYCLASS": "201  ",
+   "SEVTRIBUNAL1": 1224200
+  }
+ ],
+ "layer": "https://gis.kentcountymi.gov/agisprod/rest/services/ParcelsPublicView/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.7832755,
+    43.291429
+   ]
+  },
+  {
+   "centroid": [
+    -85.7378046,
+    43.2927519
+   ]
+  },
+  {
+   "centroid": [
+    -85.7858069,
+    43.2914155
+   ]
+  },
+  {
+   "centroid": [
+    -85.7399537,
+    43.2914899
+   ]
+  },
+  {
+   "centroid": [
+    -85.7385889,
+    43.2921571
+   ]
+  },
+  {
+   "centroid": [
+    -85.7387623,
+    43.2927509
+   ]
+  },
+  {
+   "centroid": [
+    -85.7116453,
+    43.2926031
+   ]
+  },
+  {
+   "centroid": [
+    -85.7578597,
+    43.2877318
+   ]
+  },
+  {
+   "centroid": [
+    -85.7337782,
+    43.2923657
+   ]
+  },
+  {
+   "centroid": [
+    -85.7847429,
+    43.291822
+   ]
+  },
+  {
+   "centroid": [
+    -85.7598888,
+    43.2868893
+   ]
+  },
+  {
+   "centroid": [
+    -85.7280875,
+    43.2466752
+   ]
+  },
+  {
+   "centroid": [
+    -85.6582016,
+    43.2601873
+   ]
+  },
+  {
+   "centroid": [
+    -85.7103871,
+    43.2447794
+   ]
+  },
+  {
+   "centroid": [
+    -85.7088879,
+    43.2447369
+   ]
+  },
+  {
+   "centroid": [
+    -85.715024,
+    43.281447
+   ]
+  },
+  {
+   "centroid": [
+    -85.6580311,
+    43.2606964
+   ]
+  },
+  {
+   "centroid": [
+    -85.7650574,
+    43.2484088
+   ]
+  },
+  {
+   "centroid": [
+    -85.5936591,
+    43.2910025
+   ]
+  },
+  {
+   "centroid": [
+    -85.58822,
+    43.2911296
+   ]
+  },
+  {
+   "centroid": [
+    -85.6577589,
+    43.2609916
+   ]
+  },
+  {
+   "centroid": [
+    -85.7242174,
+    43.2484147
+   ]
+  },
+  {
+   "centroid": [
+    -85.7544479,
+    43.2728991
+   ]
+  },
+  {
+   "centroid": [
+    -85.7351191,
+    43.2684669
+   ]
+  },
+  {
+   "centroid": [
+    -85.5738866,
+    43.2521598
+   ]
+  }
+ ],
+ "where": "1=1"
+}

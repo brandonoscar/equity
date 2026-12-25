@@ -1,0 +1,40 @@
+source_id: nc.craven.parcels
+state: NC
+# Craven County (NC) GIS 'Parcels' layer of the county's download service (DownloadLayers
+# layer 25 on gis.cravencountync.gov, the tax parcels joined to the CAMA and sales tables;
+# 60,055 rows on 2026-12-22, owner name and PID on every row): owner name, mailing address,
+# property street, land / building / total values, last deed book/page and its recording date.
+# What this adds over nc.statewide.parcels: values (NC OneMap has no parval for any of its
+# 60,044 Craven rows) and the last deed's date, written as an instrument linked to the parcel
+# (NC OneMap carries only the 'Deed Book/Page' reference in sourceref, no date).
+layer_url: https://gis.cravencountync.gov/arcgis/rest/services/DownloadLayers/MapServer/25
+order_by: OBJECTID
+location: rings          # MapServer polygon layer: centroid computed from the rings
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "049"}
+fields:
+  parcel_id: PID         # '1-044   -31000' (township-map-parcel, spaces as published)
+  owner1: PANAME
+  mail_line1: TMADDR
+  mail_city: CITYNM
+  mail_state: TAXSTE
+  mail_zip: ZIP
+  situs_line1: {join: [PASTNU, PASTDR, PASTNA, PASTAB]}   # house number often blank
+  situs_city: PACITY     # municipality; blank outside town limits
+  situs_state: {const: NC}
+  deed_book: PABOOK      # '3881'
+  deed_page: PAPAGE      # '0324'
+  deed_date: {date_of: SALE_DATE}
+  land_value: totlnd
+  bldg_value: totbld
+  total_value: totval
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  land_use_desc: LUDESC
+value_basis: "totlnd + totbld = totval, the county's appraised value (North Carolina appraises at 100% of market value as of the last general reappraisal); exemptions (PAEXMP) not subtracted. No roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date, not assigned to a roll year. SALE_DATE is the recording date of the deed at PABOOK/PAPAGE: it equals PRECYR/PRECMN/PRECDY (the CAMA's deed recording year, month, day) on 1,989 of 2,000 rows checked on 2026-12-22 (the rest one day apart). It is blank on 3,833 rows (no instrument written); dates back to the 1800s are real old deeds, not placeholders. SALE_PRICE, STSTYP (sale type), SELLER1/2 and BUYER1/2 are not mapped; FULLADD (the E-911 address, blank on many rows), LEGDES and MAPCABINET are not mapped."
+terms:
+  url: https://gis.cravencountync.gov/downloads
+  summary: "Craven County GIS's own ArcGIS server (gis.cravencountync.gov), the service behind its public downloads page, which offers the same layers as free county-wide shapefiles and says 'For ArcGIS Pro users, it is recommended to add this data directly to your project via the REST Service URL.' No login, token or fee. Downloads-page disclaimer (read 2026-12-22): no warranty of accuracy, timeliness, completeness or fitness; no liability for errors or for decisions made in reliance; services may be modified or removed at will. No resale, redistribution, commercial-use or mailing-list clause. gis.cravencountync.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Parcel_No": "001    001",
+   "city": "VIDALIA",
+   "curr_val": 54383,
+   "digclass": "A",
+   "lastname": "TESTOWNER 99064A LLC",
+   "state": "GA",
+   "zip_code": "30475"
+  },
+  {
+   "FID": 2,
+   "Parcel_No": "001    001A",
+   "city": "WADLEY",
+   "curr_val": 587846,
+   "digclass": "V",
+   "lastname": "TESTOWNER FC6CBF",
+   "state": "GA",
+   "zip_code": "30477"
+  },
+  {
+   "FID": 3,
+   "Parcel_No": "001    001B",
+   "city": "MIDVILLE",
+   "curr_val": 109759,
+   "digclass": "V",
+   "lastname": "TESTOWNER 0E15E9 LLC",
+   "state": "GA",
+   "zip_code": "30441"
+  },
+  {
+   "FID": 4,
+   "Parcel_No": "002    001",
+   "city": "WEST END",
+   "curr_val": 83453,
+   "digclass": "J",
+   "lastname": "TESTOWNER 429AC2",
+   "state": "NC",
+   "zip_code": "27376"
+  },
+  {
+   "FID": 5,
+   "Parcel_No": "002    002",
+   "city": "WEST END",
+   "curr_val": 207598,
+   "digclass": "J",
+   "lastname": "TESTOWNER 429AC2",
+   "state": "NC",
+   "zip_code": "27376"
+  },
+  {
+   "FID": 6,
+   "Parcel_No": "002    003",
+   "city": "PIEDMONT",
+   "curr_val": 138870,
+   "digclass": "V",
+   "lastname": "TESTOWNER A4E94E",
+   "state": "SC",
+   "zip_code": "29673"
+  },
+  {
+   "FID": 7,
+   "Parcel_No": "002    004",
+   "city": "WADLEY",
+   "curr_val": 294287,
+   "digclass": "V",
+   "lastname": "TESTOWNER 1D4780",
+   "state": "GA",
+   "zip_code": "30477"
+  },
+  {
+   "FID": 8,
+   "Parcel_No": "002    004A",
+   "city": "EVANS",
+   "curr_val": 78451,
+   "digclass": "A",
+   "lastname": "TESTOWNER B78FEE",
+   "state": "GA",
+   "zip_code": "30809"
+  },
+  {
+   "FID": 9,
+   "Parcel_No": "002    004B",
+   "city": "GIBSON",
+   "curr_val": 84015,
+   "digclass": "V",
+   "lastname": "TESTOWNER 8C0B76",
+   "state": "GA",
+   "zip_code": "30810"
+  },
+  {
+   "FID": 10,
+   "Parcel_No": "002    004C",
+   "city": "EVANS",
+   "curr_val": 15547,
+   "digclass": "A",
+   "lastname": "TESTOWNER E65F36",
+   "state": "GA",
+   "zip_code": "30809"
+  },
+  {
+   "FID": 11,
+   "Parcel_No": "002    006",
+   "city": "WEST POINT",
+   "curr_val": 929803,
+   "digclass": "V",
+   "lastname": "TESTOWNER 147CF9",
+   "state": "GA",
+   "zip_code": "31833"
+  },
+  {
+   "FID": 12,
+   "Parcel_No": "003    001",
+   "city": "APPLING",
+   "curr_val": 276548,
+   "digclass": "V",
+   "lastname": "TESTOWNER C6159C",
+   "state": "GA",
+   "zip_code": "30802"
+  },
+  {
+   "FID": 13,
+   "Parcel_No": "003    002",
+   "city": "HEPHZIBAH",
+   "curr_val": 264866,
+   "digclass": "V",
+   "lastname": "TESTOWNER 7AC8BF",
+   "state": "GA",
+   "zip_code": "30815"
+  },
+  {
+   "FID": 14,
+   "Parcel_No": "003    005",
+   "city": "WILDLIGHT",
+   "curr_val": 25911,
+   "digclass": "A",
+   "lastname": "TESTOWNER 017B26 LP",
+   "state": "FL",
+   "zip_code": "32097"
+  },
+  {
+   "FID": 15,
+   "Parcel_No": "003    006",
+   "city": "APPLING",
+   "curr_val": 213326,
+   "digclass": "A",
+   "lastname": "TESTOWNER 3818E4",
+   "state": "GA",
+   "zip_code": "30802"
+  },
+  {
+   "FID": 16,
+   "Parcel_No": "003    007",
+   "city": "BLYTHE",
+   "curr_val": 42163,
+   "digclass": "R",
+   "lastname": "TESTOWNER D5D212",
+   "state": "GA",
+   "zip_code": "30805"
+  },
+  {
+   "FID": 17,
+   "Parcel_No": "005    001",
+   "city": "KEYSVILLE",
+   "curr_val": 202292,
+   "digclass": "R",
+   "lastname": "TESTOWNER 876505",
+   "state": "GA",
+   "zip_code": "30816"
+  },
+  {
+   "FID": 18,
+   "Parcel_No": "005    002",
+   "city": "WRENS",
+   "curr_val": 35634,
+   "digclass": "R",
+   "lastname": "TESTOWNER F3359A",
+   "state": "GA",
+   "zip_code": "30816"
+  },
+  {
+   "FID": 19,
+   "Parcel_No": "005    003",
+   "city": "KEYSVILLE",
+   "curr_val": 132158,
+   "digclass": "R",
+   "lastname": "TESTOWNER 5ADE2B",
+   "state": "GA",
+   "zip_code": "30816"
+  },
+  {
+   "FID": 20,
+   "Parcel_No": "005    004",
+   "city": "KEYSVILLE",
+   "curr_val": 99908,
+   "digclass": "J",
+   "lastname": "TESTOWNER 6BC683",
+   "state": "GA",
+   "zip_code": "30816"
+  },
+  {
+   "FID": 21,
+   "Parcel_No": "005    005",
+   "city": "THOMSON",
+   "curr_val": 219164,
+   "digclass": "J",
+   "lastname": "TESTOWNER 8A49CE LLC",
+   "state": "GA",
+   "zip_code": "30824"
+  },
+  {
+   "FID": 22,
+   "Parcel_No": "005    005A",
+   "city": "KEYSVILLE",
+   "curr_val": 249024,
+   "digclass": "J",
+   "lastname": "TESTOWNER E422D5",
+   "state": "GA",
+   "zip_code": "30816"
+  },
+  {
+   "FID": 23,
+   "Parcel_No": "006    001",
+   "city": "AUGUSTA",
+   "curr_val": 173738,
+   "digclass": "V",
+   "lastname": "TESTOWNER 8E66B5",
+   "state": "GA",
+   "zip_code": "30909"
+  },
+  {
+   "FID": 24,
+   "Parcel_No": "006    001A",
+   "city": "AUGUSTA",
+   "curr_val": 205399,
+   "digclass": "V",
+   "lastname": "TESTOWNER 8E66B5",
+   "state": "GA",
+   "zip_code": "30909"
+  },
+  {
+   "FID": 25,
+   "Parcel_No": "006    002",
+   "city": "AUGUSTA",
+   "curr_val": 162262,
+   "digclass": "A",
+   "lastname": "TESTOWNER 64A3A0",
+   "state": "GA",
+   "zip_code": "30909"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/YwCV9A7cLN6cgxhP/arcgis/rest/services/Parcel_Regions_w_WinGAP_2026_05_20/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.2939065,
+    32.8763506
+   ]
+  },
+  {
+   "centroid": [
+    -82.2948009,
+    32.8649081
+   ]
+  },
+  {
+   "centroid": [
+    -82.2947441,
+    32.8723222
+   ]
+  },
+  {
+   "centroid": [
+    -82.2999576,
+    32.8628555
+   ]
+  },
+  {
+   "centroid": [
+    -82.2994796,
+    32.8564725
+   ]
+  },
+  {
+   "centroid": [
+    -82.3020309,
+    32.8505315
+   ]
+  },
+  {
+   "centroid": [
+    -82.2903267,
+    32.8535226
+   ]
+  },
+  {
+   "centroid": [
+    -82.292997,
+    32.8490305
+   ]
+  },
+  {
+   "centroid": [
+    -82.2942927,
+    32.8455156
+   ]
+  },
+  {
+   "centroid": [
+    -82.2956531,
+    32.8486238
+   ]
+  },
+  {
+   "centroid": [
+    -82.3015891,
+    32.836586
+   ]
+  },
+  {
+   "centroid": [
+    -82.2423742,
+    33.2503335
+   ]
+  },
+  {
+   "centroid": [
+    -82.2408746,
+    33.256372
+   ]
+  },
+  {
+   "centroid": [
+    -82.2648758,
+    33.2670514
+   ]
+  },
+  {
+   "centroid": [
+    -82.2490361,
+    33.2553239
+   ]
+  },
+  {
+   "centroid": [
+    -82.2474453,
+    33.2571096
+   ]
+  },
+  {
+   "centroid": [
+    -82.2426933,
+    33.1944468
+   ]
+  },
+  {
+   "centroid": [
+    -82.2441559,
+    33.1940358
+   ]
+  },
+  {
+   "centroid": [
+    -82.2453542,
+    33.1926719
+   ]
+  },
+  {
+   "centroid": [
+    -82.2470121,
+    33.1845642
+   ]
+  },
+  {
+   "centroid": [
+    -82.2571359,
+    33.1658039
+   ]
+  },
+  {
+   "centroid": [
+    -82.2456692,
+    33.1783282
+   ]
+  },
+  {
+   "centroid": [
+    -82.2475317,
+    33.1510618
+   ]
+  },
+  {
+   "centroid": [
+    -82.2440385,
+    33.1587694
+   ]
+  },
+  {
+   "centroid": [
+    -82.267045,
+    33.1465418
+   ]
+  }
+ ],
+ "where": "1=1"
+}

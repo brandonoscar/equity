@@ -18,6 +18,7 @@
    "parval": 155637.0,
    "scity": "",
    "siteadd": "TESTOWNER CE15DC",
+   "sourceref": "1113/533",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -40,6 +41,7 @@
    "parval": 61683.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "1067/853",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -62,6 +64,7 @@
    "parval": 65953.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "1110/131",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -84,6 +87,7 @@
    "parval": 22460.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "14E/166",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -106,6 +110,7 @@
    "parval": 131692.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "964/176",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -128,6 +133,7 @@
    "parval": 7808.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "735/778",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -150,6 +156,7 @@
    "parval": 10573.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "973/731",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -172,6 +179,7 @@
    "parval": 14588.0,
    "scity": "",
    "siteadd": "TESTOWNER 92609C",
+   "sourceref": "1082/829",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -194,6 +202,7 @@
    "parval": 932415.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "PB4/41",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -216,6 +225,7 @@
    "parval": 19877.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "997/300",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -238,6 +248,7 @@
    "parval": 187062.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "980/344",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -260,6 +271,7 @@
    "parval": 168836.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "12E/107",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -282,6 +294,7 @@
    "parval": 39705.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "980/344",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -304,6 +317,7 @@
    "parval": 9512.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "22E/145",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -326,6 +340,7 @@
    "parval": 6083.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "912/736",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -348,6 +363,7 @@
    "parval": 33765.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "643/240",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -370,6 +386,7 @@
    "parval": 25306.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "973/731",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -392,6 +409,7 @@
    "parval": 126826.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "1115/754",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -414,6 +432,7 @@
    "parval": 26704.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "931/850",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -436,6 +455,7 @@
    "parval": 18835.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "1015/746",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -458,6 +478,7 @@
    "parval": 115977.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "899/1",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -480,6 +501,7 @@
    "parval": 15659.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "0/0",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -502,6 +524,7 @@
    "parval": 15878.0,
    "scity": "",
    "siteadd": "",
+   "sourceref": "1086/655",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -524,6 +547,7 @@
    "parval": 27183.0,
    "scity": "",
    "siteadd": "TESTOWNER BBFCD7",
+   "sourceref": "831/854",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
@@ -546,11 +570,164 @@
    "parval": 37409.0,
    "scity": "",
    "siteadd": "TESTOWNER 0102E5",
+   "sourceref": "831/854",
    "stcntyfips": "37131",
    "szip": "",
    "transfdate": 1749186000000
   }
  ],
  "layer": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -77.1808816,
+    36.5436907
+   ]
+  },
+  {
+   "centroid": [
+    -77.1699916,
+    36.542714
+   ]
+  },
+  {
+   "centroid": [
+    -77.1614787,
+    36.540979
+   ]
+  },
+  {
+   "centroid": [
+    -77.2417522,
+    36.5433696
+   ]
+  },
+  {
+   "centroid": [
+    -77.2542672,
+    36.5394856
+   ]
+  },
+  {
+   "centroid": [
+    -77.2615655,
+    36.543225
+   ]
+  },
+  {
+   "centroid": [
+    -77.2649856,
+    36.5434854
+   ]
+  },
+  {
+   "centroid": [
+    -77.6359948,
+    36.5445641
+   ]
+  },
+  {
+   "centroid": [
+    -77.1992186,
+    36.5376634
+   ]
+  },
+  {
+   "centroid": [
+    -77.2318083,
+    36.5438742
+   ]
+  },
+  {
+   "centroid": [
+    -77.27688,
+    36.5390186
+   ]
+  },
+  {
+   "centroid": [
+    -77.2855799,
+    36.5412492
+   ]
+  },
+  {
+   "centroid": [
+    -77.2926912,
+    36.5421086
+   ]
+  },
+  {
+   "centroid": [
+    -77.3061063,
+    36.5439742
+   ]
+  },
+  {
+   "centroid": [
+    -77.6446156,
+    36.5450381
+   ]
+  },
+  {
+   "centroid": [
+    -77.315711,
+    36.5433929
+   ]
+  },
+  {
+   "centroid": [
+    -77.3236047,
+    36.5424307
+   ]
+  },
+  {
+   "centroid": [
+    -77.3642194,
+    36.5394057
+   ]
+  },
+  {
+   "centroid": [
+    -77.381183,
+    36.5427971
+   ]
+  },
+  {
+   "centroid": [
+    -77.2136792,
+    36.3936429
+   ]
+  },
+  {
+   "centroid": [
+    -77.3987981,
+    36.5412383
+   ]
+  },
+  {
+   "centroid": [
+    -77.4039214,
+    36.5426613
+   ]
+  },
+  {
+   "centroid": [
+    -77.4059227,
+    36.5422646
+   ]
+  },
+  {
+   "centroid": [
+    -77.4071049,
+    36.5423078
+   ]
+  },
+  {
+   "centroid": [
+    -77.4079916,
+    36.5422335
+   ]
+  }
+ ],
  "where": "1=1"
 }

@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "ParcelNumber": "04-19-403-011",
+   "PrimaryName": "TESTOWNER 4CD40A",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 2,
+   "ParcelNumber": "04-19-403-006",
+   "PrimaryName": "TESTOWNER FB4B96",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 3,
+   "ParcelNumber": "04-19-340-003",
+   "PrimaryName": "TESTOWNER 188027",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 4,
+   "ParcelNumber": "04-19-340-002",
+   "PrimaryName": "TESTOWNER 65B088",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 5,
+   "ParcelNumber": "04-19-340-001",
+   "PrimaryName": "TESTOWNER 13CA9E",
+   "UseCode": 90
+  },
+  {
+   "OBJECTID": 6,
+   "ParcelNumber": "04-19-339-004",
+   "PrimaryName": "TESTOWNER 90BE80",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 7,
+   "ParcelNumber": "04-19-339-003",
+   "PrimaryName": "TESTOWNER 0DBDBB",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 8,
+   "ParcelNumber": "04-19-339-009",
+   "PrimaryName": "TESTOWNER E88213",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 9,
+   "ParcelNumber": "04-19-338-015",
+   "PrimaryName": "TESTOWNER A86873",
+   "UseCode": 90
+  },
+  {
+   "OBJECTID": 10,
+   "ParcelNumber": "04-19-403-005",
+   "PrimaryName": "TESTOWNER EF1241",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 11,
+   "ParcelNumber": "03-24-407-007",
+   "PrimaryName": "TESTOWNER EBBC16",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 12,
+   "ParcelNumber": "04-19-403-004",
+   "PrimaryName": "TESTOWNER 2E1C3E",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 13,
+   "ParcelNumber": "04-24-300-008",
+   "PrimaryName": "TESTOWNER F55DC3",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 14,
+   "ParcelNumber": "04-19-402-004",
+   "PrimaryName": "TESTOWNER 7E05B3",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 15,
+   "ParcelNumber": "04-19-402-003",
+   "PrimaryName": "TESTOWNER 172F5D",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 16,
+   "ParcelNumber": "04-19-402-002",
+   "PrimaryName": "TESTOWNER AC40DD",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 17,
+   "ParcelNumber": "04-19-402-001",
+   "PrimaryName": "TESTOWNER B31C94",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 18,
+   "ParcelNumber": "04-19-337-013",
+   "PrimaryName": "TESTOWNER 097FF8",
+   "UseCode": 90
+  },
+  {
+   "OBJECTID": 19,
+   "ParcelNumber": "04-19-334-012",
+   "PrimaryName": "TESTOWNER C10837",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 20,
+   "ParcelNumber": "04-19-333-001",
+   "PrimaryName": "TESTOWNER E4AF56",
+   "UseCode": 90
+  },
+  {
+   "OBJECTID": 21,
+   "ParcelNumber": "04-19-332-001",
+   "PrimaryName": "TESTOWNER F70A0C LLC",
+   "UseCode": 60
+  },
+  {
+   "OBJECTID": 22,
+   "ParcelNumber": "04-19-331-004",
+   "PrimaryName": "TESTOWNER CBE983",
+   "UseCode": 90
+  },
+  {
+   "OBJECTID": 23,
+   "ParcelNumber": "04-19-331-003",
+   "PrimaryName": "TESTOWNER E88213",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 24,
+   "ParcelNumber": "04-19-331-002",
+   "PrimaryName": "TESTOWNER E88213",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 25,
+   "ParcelNumber": "03-24-407-004",
+   "PrimaryName": "TESTOWNER 3D3026",
+   "UseCode": 30
+  }
+ ],
+ "layer": "https://services6.arcgis.com/IMZwRRU1qL5MDxBH/arcgis/rest/services/LandParcels_Public_View/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -89.8521225,
+    41.0924592
+   ]
+  },
+  {
+   "centroid": [
+    -89.8514031,
+    41.0925653
+   ]
+  },
+  {
+   "centroid": [
+    -89.8647343,
+    41.0926627
+   ]
+  },
+  {
+   "centroid": [
+    -89.864992,
+    41.0926646
+   ]
+  },
+  {
+   "centroid": [
+    -89.8654258,
+    41.0927148
+   ]
+  },
+  {
+   "centroid": [
+    -89.8661079,
+    41.0925999
+   ]
+  },
+  {
+   "centroid": [
+    -89.8663332,
+    41.0926747
+   ]
+  },
+  {
+   "centroid": [
+    -89.866811,
+    41.0926782
+   ]
+  },
+  {
+   "centroid": [
+    -89.8680146,
+    41.092708
+   ]
+  },
+  {
+   "centroid": [
+    -89.8517665,
+    41.0926808
+   ]
+  },
+  {
+   "centroid": [
+    -89.8690301,
+    41.0928791
+   ]
+  },
+  {
+   "centroid": [
+    -89.8521213,
+    41.0927936
+   ]
+  },
+  {
+   "centroid": [
+    -89.76769,
+    41.0921844
+   ]
+  },
+  {
+   "centroid": [
+    -89.857822,
+    41.0935867
+   ]
+  },
+  {
+   "centroid": [
+    -89.8582389,
+    41.093617
+   ]
+  },
+  {
+   "centroid": [
+    -89.858656,
+    41.0935578
+   ]
+  },
+  {
+   "centroid": [
+    -89.8590729,
+    41.0936205
+   ]
+  },
+  {
+   "centroid": [
+    -89.8599763,
+    41.0938207
+   ]
+  },
+  {
+   "centroid": [
+    -89.8648558,
+    41.0936882
+   ]
+  },
+  {
+   "centroid": [
+    -89.8657911,
+    41.0934271
+   ]
+  },
+  {
+   "centroid": [
+    -89.8668581,
+    41.093805
+   ]
+  },
+  {
+   "centroid": [
+    -89.8673631,
+    41.0936132
+   ]
+  },
+  {
+   "centroid": [
+    -89.8675505,
+    41.0936143
+   ]
+  },
+  {
+   "centroid": [
+    -89.8677434,
+    41.0936154
+   ]
+  },
+  {
+   "centroid": [
+    -89.868647,
+    41.0936396
+   ]
+  }
+ ],
+ "where": "1=1"
+}
