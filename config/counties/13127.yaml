@@ -1,0 +1,43 @@
+source_id: ga.glynn.parcels
+state: GA
+# Glynn County (GA) GIS ArcGIS Online item 'CAMA Data-Tax Digest 2026' (owner
+# billie.gooch@glynncounty_ga.gov_glynn; 'CAMA layer for the 2026 Digest year. Parcel geometry
+# joined with the CAMA data. This data does not include condominiums.'), layer 0 'Parcel Join
+# CAMA' (46,500 rows on 2026-12-18, data edited 2026-08-19; OWNDAT filled on 3,987 of the first
+# 4,000): owner and co-owner name, owner mailing address, property address, 2026 land, building
+# and total value. Condominium units are not in this layer.
+# The CAMA columns carry generic names; their meaning is read from the values: OWNDAT owner,
+# OWNDAT1 second owner line, OWNDAT2-3 mailing lines, OWNDAT4-6 mailing city, state, ZIP;
+# LEGDAT2-4 house number, street, suffix; LEGDAT5-6 property city and ZIP; ASMT land, ASMT1
+# building, ASMT2 total (ASMT + ASMT1 = ASMT2 on 1,935 of 2,000 rows checked).
+layer_url: https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/CAMA_Data_2026/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "127"}
+fields:
+  parcel_id: PARCEL_ID   # '04-01395' (the tax parcel id; PIN is the map number)
+  owner1: OWNDAT
+  owner2: OWNDAT1        # co-owner line as published, often starting '&'
+  mail_line1: OWNDAT2
+  mail_line2: OWNDAT3
+  mail_city: OWNDAT4
+  mail_state: OWNDAT5
+  mail_zip: OWNDAT6
+  situs_line1: [LEGDAT2, LEGDAT3, LEGDAT4]   # house number, street, suffix
+  situs_city: LEGDAT5
+  situs_state: {const: GA}
+  situs_zip: LEGDAT6
+  land_value: ASMT
+  bldg_value: ASMT1
+  total_value: ASMT2
+  tax_year: {const: 2026}
+  zoning: ZONE_1
+value_basis: "ASMT / ASMT1 / ASMT2 = land, building and total appraised (fair market) value for the 2026 digest year (the item says 'CAMA layer for the 2026 Digest year'); the sampled mean total is $451,194 (median $237,350), the scale of 100% value, not Georgia's 40% assessed value. tax_year is the const 2026 from the item title. Values are text fields; ASMT2 is 0 on 226 of 4,000 rows (kept as published). The house number LEGDAT2 is 0 on 77 of the first 4,000 rows (kept as published). SALES / SALES1 (a recent sale date and price, filled on 143 of 4,000 rows), EXADMN (exemption codes, no code table published) and the DWELDAT building columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c1ee5e7ee2f04b588d3b082e24e0dccd
+  summary: "Glynn County (GA) ArcGIS Online organization ('Glynn County Georgia'), item 'CAMA Data-Tax Digest 2026' (owner billie.gooch@glynncounty_ga.gov_glynn), public hosted feature service (Query, Extract), no login, token or fee. Layer copyrightText 'Glynn County GIS'; layer description: the county's digital tax parcel layer, 'Contact Glynn County GIS Department'. The item's accessInformation and licenseInfo are empty (read 2026-12-18): no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

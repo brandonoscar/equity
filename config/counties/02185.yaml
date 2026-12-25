@@ -1,0 +1,32 @@
+source_id: ak.northslope.parcels
+state: AK
+# North Slope Borough 'OpenGov_NSB02_feature01' (ArcGIS Online item owner dh.nsbgis, the account
+# that runs the NSB Open Data Portal; layer 291 'GIS.Parcels_linked', 7,033 rows on 2026-12-18,
+# data edited 2026-03-26): parcels linked to the Borough Assessing records: owner name, street,
+# land use. No values, mailing address or zoning are published (Zoning_Code is blank).
+# 1,080 polygons with no Parcel_ID are left out by the filter. Owner names come in parts
+# (Last_Name on 5,955 rows, First_Name on 3,794; entities fill Last_Name only), joined last-first.
+# The street line is Building_Number + Street_Name (number on 2,278 rows). Location_City is not
+# mapped: it reads 'NORTH SLOPE BOROUGH' on 760 rows outside the villages. Owner_Type /
+# OwnerTypeDesc (shareholder homesite, village corporation, native allotment ...) are not mapped.
+layer_url: https://services6.arcgis.com/Y7pceKxvo6htl90x/arcgis/rest/services/OpenGov_NSB02_feature01/FeatureServer/291
+filter: "Parcel_ID IS NOT NULL AND Parcel_ID <> ''"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "185"}
+fields:
+  parcel_id: Parcel_ID   # 'R-052-001-544'
+  owner1: {join: [Last_Name, First_Name]}
+  situs_line1: [Building_Number, Street_Name]
+  situs_state: {const: AK}
+  land_use_code: Land_Use_Code
+  land_use_desc: LUCDesc
+value_basis: "No values: the layer publishes no assessed or appraised value, tax year or exemption column."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=24055ba46c364a21b3f6da0f91b182d9
+  summary: "North Slope Borough GIS public hosted feature service on ArcGIS Online (owner dh.nsbgis, whose items include the NSB Open Data Portal), no login, token or fee. The item has no licenseInfo, description or use-constraint text (read 2026-12-18), so no use restriction was found. services6.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

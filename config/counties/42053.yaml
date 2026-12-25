@@ -1,0 +1,42 @@
+source_id: pa.forest.parcels
+state: PA
+# Forest County (PA) parcels with the assessment record as republished on PASDA ('Forest County
+# Parcels 202602', a February 2026 release; 11,320 rows on 2026-12-18; owner on 11,280): owner,
+# mailing address, total assessed value (mapped), homestead flag, deed book and page.
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "053"}
+# One polygon carries the placeholder parcel '???' and no owner: it is filtered out.
+filter: "PARCEL <> '???'"
+fields:
+  parcel_id: PARCEL        # '11-01 -100-00'
+  owner1: OWNER1
+  mail_line1: ADDR1
+  mail_line2: ADDR2
+  mail_city: CITY
+  mail_state: ST
+  mail_zip: ZIP            # numeric: ZIPs with a leading zero lose it and are not mapped
+  tax_year: {const: "2026"}   # the PASDA release 202602 (February 2026): the 2026 roll values
+  assessed_value: TOTAL_VALU
+  homestead: HOMESTD_FA    # Y / N
+  land_use_code: PROP_USE
+  deed_book: BOOK          # filled on 4,182 rows (older deeds, no sale date)
+  deed_page: PAGE
+  # The last sale's instrument number (SALE_DOCNO, '2015000414') dated by DATE_OF_SA (ISO
+  # text), the sale date the county lists, not documented as the recording date; the number's
+  # first four digits equal the sale year on 2,426 of 2,437 rows. Written as an instrument
+  # (DEED, no parties, no price) linked to the parcel: 2,437 rows (1977-08-18 to 2026-01-28,
+  # 2026-12-23). BOOK / PAGE rows carry no date and write none.
+  deed_number: SALE_DOCNO
+  deed_date: DATE_OF_SA
+deed_label: "last sale deed (SALE_DOCNO; dated by DATE_OF_SA, the sale date)"
+value_basis: "LAND_VALUE / BLDG_VALUE / TOTAL_VALU = Forest County assessed land, building and total values (not market value) in the February 2026 release; there is no roll-year field, so tax_year is the constant 2026 (the release year), not the retrieval year. HOMESTD_FA = homestead flag (Y/N). BOOK / PAGE = recorder book and page of the last deed where given; SALE_DOCNO (the last sale's instrument number) is written as an instrument dated by DATE_OF_SA (the sale date, not documented as the recording date); DOCUMENT_N (instrument numbers, '0' on many rows; on some parcels a later document than the sale) is not mapped. The situs is split over SITUS_HOUS (0 when none), SITUS_STRE and SITUS_STR2 and is not mapped (a 0 house number would be written as an address). Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ForestCounty/MapServer/3
+  summary: "Forest County PA parcels served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 11,320 polygons on 2026-12-18. No description, licence or use-restriction text on the service or layer (read 2026-12-18). mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

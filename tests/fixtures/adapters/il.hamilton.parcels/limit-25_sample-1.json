@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "MailingAddress1": "7352 TEST ST",
+   "MailingCity": "MCLEANSBORO",
+   "MailingComnbinedPostalCode": "62859",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 64152B",
+   "OBJECTID": 1,
+   "ParcelNumber": "15-18-300-004",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 130
+  },
+  {
+   "MailingAddress1": "6451 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER B72DA3",
+   "OBJECTID": 2,
+   "ParcelNumber": "13-13-400-001",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 22347
+  },
+  {
+   "MailingAddress1": "6451 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER B72DA3",
+   "OBJECTID": 3,
+   "ParcelNumber": "13-13-400-002",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 5030
+  },
+  {
+   "MailingAddress1": "6243 TEST ST",
+   "MailingCity": "MC LEANSBORO",
+   "MailingComnbinedPostalCode": "62859-0296",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4791EE LLC",
+   "OBJECTID": 4,
+   "ParcelNumber": "14-18-300-004",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 221
+  },
+  {
+   "MailingAddress1": null,
+   "MailingCity": null,
+   "MailingComnbinedPostalCode": null,
+   "MailingState": null,
+   "Name1": null,
+   "OBJECTID": 5,
+   "ParcelNumber": null,
+   "SitusAddress1": null,
+   "SitusCity": null,
+   "SitusComnbinedPostalCode": null,
+   "SitusState": null,
+   "StateCodeClass": null,
+   "TaxYear": null,
+   "TotalAssessedValue": null
+  },
+  {
+   "MailingAddress1": "8882 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935-3016",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 6A788A",
+   "OBJECTID": 6,
+   "ParcelNumber": "13-13-300-005",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 11,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 5869
+  },
+  {
+   "MailingAddress1": "8882 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935-3016",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 6A788A",
+   "OBJECTID": 7,
+   "ParcelNumber": "13-13-300-004",
+   "SitusAddress1": "3491 TEST ST",
+   "SitusCity": "GALATIA",
+   "SitusComnbinedPostalCode": "62935-3016",
+   "SitusState": "IL",
+   "StateCodeClass": 40,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 16585
+  },
+  {
+   "MailingAddress1": "5037 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 5174C9",
+   "OBJECTID": 8,
+   "ParcelNumber": "14-18-400-005",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 11,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 1259
+  },
+  {
+   "MailingAddress1": "8882 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935-3016",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 6A788A",
+   "OBJECTID": 9,
+   "ParcelNumber": "13-13-300-004",
+   "SitusAddress1": "3491 TEST ST",
+   "SitusCity": "GALATIA",
+   "SitusComnbinedPostalCode": "62935-3016",
+   "SitusState": "IL",
+   "StateCodeClass": 40,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 16585
+  },
+  {
+   "MailingAddress1": "190 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935-3013",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 7F8B39",
+   "OBJECTID": 10,
+   "ParcelNumber": "13-15-300-004",
+   "SitusAddress1": "2728 TEST ST",
+   "SitusCity": "GALATIA",
+   "SitusComnbinedPostalCode": "62935-3013",
+   "SitusState": "IL",
+   "StateCodeClass": 40,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 43012
+  },
+  {
+   "MailingAddress1": "1639 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935-2023",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 23305C",
+   "OBJECTID": 11,
+   "ParcelNumber": "13-13-300-008",
+   "SitusAddress1": "7062 TEST ST",
+   "SitusCity": "GALATIA",
+   "SitusComnbinedPostalCode": "62935",
+   "SitusState": "IL",
+   "StateCodeClass": 11,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 59908
+  },
+  {
+   "MailingAddress1": "5037 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 5174C9",
+   "OBJECTID": 12,
+   "ParcelNumber": "14-18-400-004",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 5512
+  },
+  {
+   "MailingAddress1": "4928 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935-3014",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER B6F2A1",
+   "OBJECTID": 13,
+   "ParcelNumber": "13-15-400-003",
+   "SitusAddress1": "2172 TEST ST",
+   "SitusCity": "GALATIA",
+   "SitusComnbinedPostalCode": "62935-3014",
+   "SitusState": "IL",
+   "StateCodeClass": 40,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 39552
+  },
+  {
+   "MailingAddress1": "1167 TEST ST",
+   "MailingCity": "ELDORADO",
+   "MailingComnbinedPostalCode": "62930",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 0237DD",
+   "OBJECTID": 14,
+   "ParcelNumber": "15-18-300-007",
+   "SitusAddress1": "6169 TEST ST",
+   "SitusCity": "ELDORADO",
+   "SitusComnbinedPostalCode": "62930",
+   "SitusState": "IL",
+   "StateCodeClass": 11,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 95063
+  },
+  {
+   "MailingAddress1": "5303 TEST ST",
+   "MailingCity": "ELDORADO",
+   "MailingComnbinedPostalCode": "62930-3441",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER D42F0D",
+   "OBJECTID": 15,
+   "ParcelNumber": "15-18-300-003",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 6413
+  },
+  {
+   "MailingAddress1": "5303 TEST ST",
+   "MailingCity": "ELDORADO",
+   "MailingComnbinedPostalCode": "62930-3441",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER D42F0D",
+   "OBJECTID": 16,
+   "ParcelNumber": "15-18-300-006",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 1667
+  },
+  {
+   "MailingAddress1": "5996 TEST ST",
+   "MailingCity": "ELDORADO",
+   "MailingComnbinedPostalCode": "62930-3075",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER FD0DCE",
+   "OBJECTID": 17,
+   "ParcelNumber": "15-18-400-004",
+   "SitusAddress1": "3839 TEST ST",
+   "SitusCity": "ELDORADO",
+   "SitusComnbinedPostalCode": "62930-3075",
+   "SitusState": "IL",
+   "StateCodeClass": 40,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 45489
+  },
+  {
+   "MailingAddress1": "5361 TEST ST",
+   "MailingCity": "ELDORADO",
+   "MailingComnbinedPostalCode": "62930-3003",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER B1BC8C",
+   "OBJECTID": 18,
+   "ParcelNumber": "15-18-400-005",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 20,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 3232
+  },
+  {
+   "MailingAddress1": "8679 TEST ST",
+   "MailingCity": "BROUGHTON",
+   "MailingComnbinedPostalCode": "62817-1145",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 49A22C",
+   "OBJECTID": 19,
+   "ParcelNumber": "14-17-300-004",
+   "SitusAddress1": "6562 TEST ST",
+   "SitusCity": "BROUGHTON",
+   "SitusComnbinedPostalCode": "62817-1145",
+   "SitusState": "IL",
+   "StateCodeClass": 11,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 43930
+  },
+  {
+   "MailingAddress1": "3967 TEST ST",
+   "MailingCity": "PORT ALLEN",
+   "MailingComnbinedPostalCode": "70767",
+   "MailingState": "LA",
+   "Name1": "TESTOWNER 53AB32",
+   "OBJECTID": 20,
+   "ParcelNumber": "15-14-300-004",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 761
+  },
+  {
+   "MailingAddress1": "6294 TEST ST",
+   "MailingCity": "BROUGHTON",
+   "MailingComnbinedPostalCode": "62817-1137",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 6C6EB7",
+   "OBJECTID": 21,
+   "ParcelNumber": "14-17-300-003",
+   "SitusAddress1": "6909 TEST ST",
+   "SitusCity": "BROUGHTON",
+   "SitusComnbinedPostalCode": "62817-1137",
+   "SitusState": "IL",
+   "StateCodeClass": 11,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 55566
+  },
+  {
+   "MailingAddress1": "2644 TEST ST",
+   "MailingCity": "HARRISBURG",
+   "MailingComnbinedPostalCode": "62946-5248",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER C72675",
+   "OBJECTID": 22,
+   "ParcelNumber": "15-17-400-006",
+   "SitusAddress1": "3038 TEST ST",
+   "SitusCity": "BROUGHTON",
+   "SitusComnbinedPostalCode": "62817-1197",
+   "SitusState": "IL",
+   "StateCodeClass": 40,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 2519
+  },
+  {
+   "MailingAddress1": "6451 TEST ST",
+   "MailingCity": "GALATIA",
+   "MailingComnbinedPostalCode": "62935",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER B72DA3",
+   "OBJECTID": 23,
+   "ParcelNumber": "13-13-400-002",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 5030
+  },
+  {
+   "MailingAddress1": "2576 TEST ST",
+   "MailingCity": "BROUGHTON",
+   "MailingComnbinedPostalCode": "62817-1042",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 6BE965",
+   "OBJECTID": 24,
+   "ParcelNumber": "14-15-300-001",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 15180
+  },
+  {
+   "MailingAddress1": "2576 TEST ST",
+   "MailingCity": "BROUGHTON",
+   "MailingComnbinedPostalCode": "62817-1042",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 894B3A",
+   "OBJECTID": 25,
+   "ParcelNumber": "14-16-300-004",
+   "SitusAddress1": "2921 TEST ST",
+   "SitusCity": "HAMILTON COUNTY",
+   "SitusComnbinedPostalCode": null,
+   "SitusState": "IL",
+   "StateCodeClass": 21,
+   "TaxYear": 2024,
+   "TotalAssessedValue": 11106
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Hamilton2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -88.4849744,
+    37.9071649
+   ]
+  },
+  {
+   "centroid": [
+    -88.6014384,
+    37.9071963
+   ]
+  },
+  {
+   "centroid": [
+    -88.6037264,
+    37.9072084
+   ]
+  },
+  {
+   "centroid": [
+    -88.5957306,
+    37.9069934
+   ]
+  },
+  {
+   "centroid": [
+    -88.6076431,
+    37.9072275
+   ]
+  },
+  {
+   "centroid": [
+    -88.6111121,
+    37.9072394
+   ]
+  },
+  {
+   "centroid": [
+    -88.6134413,
+    37.9072468
+   ]
+  },
+  {
+   "centroid": [
+    -88.5812306,
+    37.9070961
+   ]
+  },
+  {
+   "centroid": [
+    -88.6134411,
+    37.907391
+   ]
+  },
+  {
+   "centroid": [
+    -88.650408,
+    37.9072629
+   ]
+  },
+  {
+   "centroid": [
+    -88.6094075,
+    37.9076395
+   ]
+  },
+  {
+   "centroid": [
+    -88.5842589,
+    37.907472
+   ]
+  },
+  {
+   "centroid": [
+    -88.6409046,
+    37.9075128
+   ]
+  },
+  {
+   "centroid": [
+    -88.4776525,
+    37.9077016
+   ]
+  },
+  {
+   "centroid": [
+    -88.4828705,
+    37.9077132
+   ]
+  },
+  {
+   "centroid": [
+    -88.4799326,
+    37.9076968
+   ]
+  },
+  {
+   "centroid": [
+    -88.4754721,
+    37.9077041
+   ]
+  },
+  {
+   "centroid": [
+    -88.4743053,
+    37.9077121
+   ]
+  },
+  {
+   "centroid": [
+    -88.570269,
+    37.9084339
+   ]
+  },
+  {
+   "centroid": [
+    -88.4097627,
+    37.9082128
+   ]
+  },
+  {
+   "centroid": [
+    -88.5762174,
+    37.9085749
+   ]
+  },
+  {
+   "centroid": [
+    -88.4541529,
+    37.9090849
+   ]
+  },
+  {
+   "centroid": [
+    -88.6039894,
+    37.9081362
+   ]
+  },
+  {
+   "centroid": [
+    -88.5383831,
+    37.9082867
+   ]
+  },
+  {
+   "centroid": [
+    -88.5520187,
+    37.9084069
+   ]
+  }
+ ],
+ "where": "1=1"
+}

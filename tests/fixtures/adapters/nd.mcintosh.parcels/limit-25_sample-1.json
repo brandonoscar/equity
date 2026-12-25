@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Address1": "6252 TEST ST",
+   "Address2": null,
+   "City": "RAPID CITY",
+   "Class": "AG",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER B53458",
+   "PIN": "02977001",
+   "State": "SD",
+   "Zip": "57702"
+  },
+  {
+   "Address1": "4030 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 14B736",
+   "PIN": "02977002",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "1133 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 9C5EA0",
+   "PIN": "02995005",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "7023 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER A20601",
+   "PIN": "02861000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "327 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER A89705",
+   "PIN": "02863000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "4785 TEST ST",
+   "Address2": "8326 TEST ST",
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER B12AA8",
+   "PIN": "02864000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "4785 TEST ST",
+   "Address2": "8326 TEST ST",
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 9CCC39",
+   "PIN": "02867000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "9087 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 3E286D",
+   "PIN": "02868000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "9087 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 3E286D",
+   "PIN": "02869000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "4785 TEST ST",
+   "Address2": "8326 TEST ST",
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER B0CDA4",
+   "PIN": "02870000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "9087 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 3E286D",
+   "PIN": "02871000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "6866 TEST ST",
+   "Address2": null,
+   "City": "FARGO",
+   "Class": "AG",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER DD7971",
+   "PIN": "02873000",
+   "State": "ND",
+   "Zip": "58103"
+  },
+  {
+   "Address1": "6866 TEST ST",
+   "Address2": null,
+   "City": "FARGO",
+   "Class": "AG",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER DD7971",
+   "PIN": "02874000",
+   "State": "ND",
+   "Zip": "58103"
+  },
+  {
+   "Address1": "3699 TEST ST",
+   "Address2": null,
+   "City": "NAPOLEON",
+   "Class": "AG",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 60B5CF",
+   "PIN": "02875000",
+   "State": "ND",
+   "Zip": "58561"
+  },
+  {
+   "Address1": "3699 TEST ST",
+   "Address2": null,
+   "City": "NAPOLEON",
+   "Class": "AG",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 60B5CF",
+   "PIN": "02876000",
+   "State": "ND",
+   "Zip": "58561"
+  },
+  {
+   "Address1": "3699 TEST ST",
+   "Address2": null,
+   "City": "NAPOLEON",
+   "Class": "AG",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 60B5CF",
+   "PIN": "02877000",
+   "State": "ND",
+   "Zip": "58561"
+  },
+  {
+   "Address1": "3699 TEST ST",
+   "Address2": null,
+   "City": "NAPOLEON",
+   "Class": "AG",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 60B5CF",
+   "PIN": "02878000",
+   "State": "ND",
+   "Zip": "58561"
+  },
+  {
+   "Address1": "6135 TEST ST",
+   "Address2": null,
+   "City": "BISMARCK",
+   "Class": "AG",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 1F5526",
+   "PIN": "02879001",
+   "State": "ND",
+   "Zip": "58501"
+  },
+  {
+   "Address1": "6135 TEST ST",
+   "Address2": null,
+   "City": "BISMARCK",
+   "Class": "AG",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 1F5526",
+   "PIN": "02879002",
+   "State": "ND",
+   "Zip": "58501"
+  },
+  {
+   "Address1": "6135 TEST ST",
+   "Address2": null,
+   "City": "BISMARCK",
+   "Class": "AG",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 1F5526",
+   "PIN": "02880001",
+   "State": "ND",
+   "Zip": "58501"
+  },
+  {
+   "Address1": "6135 TEST ST",
+   "Address2": null,
+   "City": "BISMARCK",
+   "Class": "AG",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 1F5526",
+   "PIN": "02880002",
+   "State": "ND",
+   "Zip": "58501"
+  },
+  {
+   "Address1": "7023 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 648D48",
+   "PIN": "02883000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "7023 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "NA",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 648D48",
+   "PIN": "02884000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "7023 TEST ST",
+   "Address2": null,
+   "City": "WISHEK",
+   "Class": "AG",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 648D48",
+   "PIN": "02885000",
+   "State": "ND",
+   "Zip": "58495"
+  },
+  {
+   "Address1": "3699 TEST ST",
+   "Address2": null,
+   "City": "NAPOLEON",
+   "Class": "AG",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 60B5CF",
+   "PIN": "02887000",
+   "State": "ND",
+   "Zip": "58561"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/McIntosh_County_Parcels_Layer/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -99.8645663,
+    46.2223344
+   ]
+  },
+  {
+   "centroid": [
+    -99.8593495,
+    46.222302
+   ]
+  },
+  {
+   "centroid": [
+    -99.7863806,
+    46.2146349
+   ]
+  },
+  {
+   "centroid": [
+    -99.7575829,
+    46.2801792
+   ]
+  },
+  {
+   "centroid": [
+    -99.77841,
+    46.2802754
+   ]
+  },
+  {
+   "centroid": [
+    -99.7887935,
+    46.280324
+   ]
+  },
+  {
+   "centroid": [
+    -99.7991698,
+    46.280366
+   ]
+  },
+  {
+   "centroid": [
+    -99.809562,
+    46.2803853
+   ]
+  },
+  {
+   "centroid": [
+    -99.8096034,
+    46.2761769
+   ]
+  },
+  {
+   "centroid": [
+    -99.7992036,
+    46.2761652
+   ]
+  },
+  {
+   "centroid": [
+    -99.8199862,
+    46.2804204
+   ]
+  },
+  {
+   "centroid": [
+    -99.8304945,
+    46.2762862
+   ]
+  },
+  {
+   "centroid": [
+    -99.8200276,
+    46.2762177
+   ]
+  },
+  {
+   "centroid": [
+    -99.8408929,
+    46.2804999
+   ]
+  },
+  {
+   "centroid": [
+    -99.8513587,
+    46.2805711
+   ]
+  },
+  {
+   "centroid": [
+    -99.8513911,
+    46.2764564
+   ]
+  },
+  {
+   "centroid": [
+    -99.8409345,
+    46.2763565
+   ]
+  },
+  {
+   "centroid": [
+    -99.8592151,
+    46.2806379
+   ]
+  },
+  {
+   "centroid": [
+    -99.8643779,
+    46.2806674
+   ]
+  },
+  {
+   "centroid": [
+    -99.869603,
+    46.2807101
+   ]
+  },
+  {
+   "centroid": [
+    -99.8753572,
+    46.2807436
+   ]
+  },
+  {
+   "centroid": [
+    -99.8618691,
+    46.2711273
+   ]
+  },
+  {
+   "centroid": [
+    -99.8688247,
+    46.2744715
+   ]
+  },
+  {
+   "centroid": [
+    -99.8728281,
+    46.2640729
+   ]
+  },
+  {
+   "centroid": [
+    -99.840972,
+    46.2709488
+   ]
+  }
+ ],
+ "where": "1=1"
+}

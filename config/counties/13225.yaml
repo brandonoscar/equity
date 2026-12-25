@@ -1,0 +1,24 @@
+source_id: ga.peach.parcels
+state: GA
+# Peach County (GA) ArcGIS Online item 'Peach County Parcels' (owner nwilliams_MGRC, Middle
+# Georgia Regional Commission, on the Georgia regional commissions' shared ArcGIS Online
+# organization; 14,431 rows on 2026-12-18, last edited 2026-09-14; F_v_ON blank on 11): parcels
+# with the owner name and digest class from the Tax Assessors' file. No mailing address, site
+# street or values are published.
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Peach_County_Parcels/FeatureServer/5
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "225"}
+fields:
+  parcel_id: PARCELS     # '054C   226' (whitespace removed in the key); QPID differs on 11 rows
+  owner1: F_v_ON         # owner name (some rows carry leading spaces, trimmed)
+  land_use_code: DIGCLASS  # digest class ('R', 'A', 'C', 'E', 'J', ...)
+value_basis: "No value fields are published, so no assessment facts are emitted. F_v_HN is a house number only (no street name in the layer) and is not mapped; F_v_SY (a year) is not defined by the layer and is not mapped. TaxDistric and Vacant_PC are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2d19f87d00ad4295a6290f3138bd1cdf
+  summary: "ArcGIS Online item 'Peach County Parcels' (owner nwilliams_MGRC, Middle Georgia Regional Commission), public hosted feature service, no login, token or fee. Item description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

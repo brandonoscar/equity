@@ -1,0 +1,27 @@
+source_id: ca.colusa.parcels
+state: CA
+# Colusa County (CA) 'Colusa County Tax Parcels', layer 'Parcels 2026' (ArcGIS Online user
+# CountyofColusaDPW, the county Department of Public Works; 15,056 rows on 2026-12-22, data
+# edited 2026-08-31, TAX_YEAR 2026): Assessor parcel id, situs address, land use and year
+# built. NO owner names or values. Found through the ArcGIS Online pointer item 'Parcels - CA -
+# Colusa County' (owner GDITAdmin), which links this service.
+layer_url: https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "011"}
+fields:
+  parcel_id: APN         # '001-011-001-000'
+  situs_line1: SITUS_1   # '1251 <street>' (filled on 7,351 rows); SITUS_2 ('<city> CA 95932' in
+                         # one string) is not mapped
+  situs_state: {const: CA}
+  land_use_code: LAND_USE_1
+  land_use_desc: LAND_USE_D
+value_basis: "The layer has no owner or value fields, so no owner or assessment facts are emitted (TAX_YEAR 2026 is present but there is no value to date). YEAR_BUILT, ACRES, AG_PRESERV, PARCEL_DES (a short legal description), TRA and the zoning columns (blank on sampled rows) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=09edc3983ec44125943a5a5631d03843
+  summary: "County of Colusa Department of Public Works (ArcGIS Online user CountyofColusaDPW) public hosted feature service 'Colusa County Tax Parcels' ('Layer containing the tax parcels within Colusa County.'), free, no login, token or fee; item modified 2026-08-31. licenseInfo, description and accessInformation are empty (read 2026-12-22); no resale, redistribution, commercial-use or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

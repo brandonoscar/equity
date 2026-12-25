@@ -1,0 +1,27 @@
+source_id: co.costilla.parcels
+state: CO
+# Costilla County (CO) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service ParcelPolygon_CostillaCO; 64,670
+# rows on 2026-12-18, last edited 2026-06-25).
+# Owner name and mailing address (Address is the mailing street line; Mailing_Address repeats
+# it with city and ZIP). Name is a subdivision name ('<Null>' on many rows), not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPolygon_CostillaCO/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "023"}
+fields:
+  parcel_id: Parcel         # 40001721
+  owner1: Owner_Name
+  mail_line1: Address
+  mail_city: City
+  mail_state: State
+  mail_zip: ZIP
+value_basis: "No value field (Tax_Year is present but no values), so no values are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=35ec31d28aaa49748acd36e6cde1c125
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'ParcelPolygon_CostillaCO', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item b53923ff848b41ddb1cde5b8bb9c1b80) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

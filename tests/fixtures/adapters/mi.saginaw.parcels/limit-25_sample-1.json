@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "04-10-4-11-1111-700",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 3E12D5",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 153053",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER F793D0",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "04-10-4-12-2007-700",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 871E49",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER A541B8",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 496066",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "04-10-4-18-4110-800",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 71726B",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 4E6EB3",
+   "ownerzip": "48417",
+   "propcity": "ST CHARLES",
+   "propclass": 201,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 588068",
+   "propzip": "48655"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "04-10-4-13-3008-700",
+   "ownercity": "LANSING",
+   "ownername": "TESTOWNER 575FBF",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 27CC69",
+   "ownerzip": "48909",
+   "propcity": "BURT",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 20E2DA",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "04-10-4-25-3002-700",
+   "ownercity": "MONTROSE",
+   "ownername": "TESTOWNER 9D905B",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER F86262",
+   "ownerzip": "48457",
+   "propcity": "BURT",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 4E55B0",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "04-10-4-26-4001-708",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER ECE12D",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 4AEA77",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 27A4C0",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "04-10-4-26-4001-808",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER AAE391",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER C4B65C",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 074E9B",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "04-10-4-12-4001-002",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 724D1B",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER B41D3B",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FDCB39",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "04-10-4-12-4001-001",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 724D1B",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER B41D3B",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 8D4F57",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "04-10-4-14-3003-000",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 9553D3",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 7681D8",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 101,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 3DC019",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "04-10-4-15-4002-002",
+   "ownercity": "ST CHARLES",
+   "ownername": "TESTOWNER F53E3D",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 4D7F4E",
+   "ownerzip": "48655",
+   "propcity": "BURT",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 435BA7",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "04-10-4-06-1002-002",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 9E843E",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 96AB5C",
+   "ownerzip": "48417",
+   "propcity": "ST CHARLES",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FE0046",
+   "propzip": "48655"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "04-10-4-01-1002-000",
+   "ownercity": "ST CHARLES",
+   "ownername": "TESTOWNER D26942",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 734123",
+   "ownerzip": "48655",
+   "propcity": "BURT",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 64DEC4",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "04-10-4-01-2001-001",
+   "ownercity": "BIRCH RUN",
+   "ownername": "TESTOWNER AB38E8 LLC",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 09CB49",
+   "ownerzip": "48415",
+   "propcity": "BURT",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 8D4F57",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "04-10-4-01-2003-000",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 9B413E",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER D30A5E",
+   "ownerzip": "48417",
+   "propcity": "BURT",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER E0C78E",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "04-10-4-02-1003-001",
+   "ownercity": "SAGINAW",
+   "ownername": "TESTOWNER 51931E",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 92977C",
+   "ownerzip": "48601",
+   "propcity": "SAGINAW",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 3B3C52",
+   "propzip": "48601"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "04-10-4-02-1003-000",
+   "ownercity": "BIRCH RUN",
+   "ownername": "TESTOWNER AB38E8 LLC",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER B700B1",
+   "ownerzip": "48415",
+   "propcity": "SAGINAW",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FE0046",
+   "propzip": "48601"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "04-10-4-02-1002-000",
+   "ownercity": "BIRCH RUN",
+   "ownername": "TESTOWNER AB38E8 LLC",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 64CBEE",
+   "ownerzip": "48415",
+   "propcity": "SAGINAW",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FE0046",
+   "propzip": "48601"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "04-10-4-02-2001-000",
+   "ownercity": "SAGINAW",
+   "ownername": "TESTOWNER E7318F",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 736F2D",
+   "ownerzip": "48601",
+   "propcity": "SAGINAW",
+   "propclass": 101,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 7041D0",
+   "propzip": "48601"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "04-10-4-02-2001-001",
+   "ownercity": "SAGINAW",
+   "ownername": "TESTOWNER E7318F",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 736F2D",
+   "ownerzip": "48601",
+   "propcity": "SAGINAW",
+   "propclass": 401,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER D0BE61",
+   "propzip": "48601"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "04-10-4-03-1001-000",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 71726B",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER BA268D",
+   "ownerzip": "48417-",
+   "propcity": "SAGINAW",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FE0046",
+   "propzip": "48601"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "04-10-4-01-2001-000",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 5ED6E8",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER DCBD0C",
+   "ownerzip": "48417-",
+   "propcity": "BURT",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER 20E2DA",
+   "propzip": "48417"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "04-10-4-03-2001-001",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER 4E7637 LLC",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER BA268D",
+   "ownerzip": "48417",
+   "propcity": "SAGINAW",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FE0046",
+   "propzip": "48601"
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "04-10-4-06-1002-000",
+   "ownercity": "AKRON",
+   "ownername": "TESTOWNER 84D196",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER CF4E84",
+   "ownerzip": "48701",
+   "propcity": "ST CHARLES",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FE0046",
+   "propzip": "48655"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "04-10-4-06-1002-001",
+   "ownercity": "BURT",
+   "ownername": "TESTOWNER EC2FCA LLC",
+   "ownerstate": "MI",
+   "ownerstreetaddr": "TESTOWNER 96AB5C",
+   "ownerzip": "48417",
+   "propcity": "ST CHARLES",
+   "propclass": 102,
+   "propstate": "MI",
+   "propstreetcombined": "TESTOWNER FE0046",
+   "propzip": "48655"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/CmHnqlf5e6ltOCrY/arcgis/rest/services/County_Parcels/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -83.9536516,
+    43.2858185
+   ]
+  },
+  {
+   "centroid": [
+    -83.9512568,
+    43.2856166
+   ]
+  },
+  {
+   "centroid": [
+    -84.0323581,
+    43.2703866
+   ]
+  },
+  {
+   "centroid": [
+    -83.9526042,
+    43.2686408
+   ]
+  },
+  {
+   "centroid": [
+    -83.9517616,
+    43.2393291
+   ]
+  },
+  {
+   "centroid": [
+    -83.9527411,
+    43.235061
+   ]
+  },
+  {
+   "centroid": [
+    -83.956315,
+    43.2350259
+   ]
+  },
+  {
+   "centroid": [
+    -83.9341675,
+    43.284259
+   ]
+  },
+  {
+   "centroid": [
+    -83.934176,
+    43.2849124
+   ]
+  },
+  {
+   "centroid": [
+    -83.9694257,
+    43.2673317
+   ]
+  },
+  {
+   "centroid": [
+    -83.976929,
+    43.265442
+   ]
+  },
+  {
+   "centroid": [
+    -84.0356422,
+    43.3075115
+   ]
+  },
+  {
+   "centroid": [
+    -83.9413058,
+    43.3034001
+   ]
+  },
+  {
+   "centroid": [
+    -83.9473288,
+    43.306909
+   ]
+  },
+  {
+   "centroid": [
+    -83.9526688,
+    43.307573
+   ]
+  },
+  {
+   "centroid": [
+    -83.9583775,
+    43.307384
+   ]
+  },
+  {
+   "centroid": [
+    -83.9592831,
+    43.30475
+   ]
+  },
+  {
+   "centroid": [
+    -83.9608272,
+    43.3059
+   ]
+  },
+  {
+   "centroid": [
+    -83.9650926,
+    43.3055091
+   ]
+  },
+  {
+   "centroid": [
+    -83.9650621,
+    43.3072969
+   ]
+  },
+  {
+   "centroid": [
+    -83.9773741,
+    43.3066377
+   ]
+  },
+  {
+   "centroid": [
+    -83.9454166,
+    43.3027751
+   ]
+  },
+  {
+   "centroid": [
+    -83.9849709,
+    43.3053793
+   ]
+  },
+  {
+   "centroid": [
+    -84.0462457,
+    43.3076125
+   ]
+  },
+  {
+   "centroid": [
+    -84.0400165,
+    43.3075812
+   ]
+  }
+ ],
+ "where": "1=1"
+}

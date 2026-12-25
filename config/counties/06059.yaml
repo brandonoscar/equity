@@ -1,0 +1,30 @@
+source_id: ca.orange.parcels
+state: CA
+# Orange County 'Parcels' (OC Public Works / OC Survey Geospatial Services public map service
+# Map_Layers/Parcels on www.ocgis.com; 703,000 rows on 2026-12-18): assessment number (APN as
+# '072-478-23'), site address, year built, bedrooms. NO OWNER NAMES, NO MAILING ADDRESS and NO
+# VALUES. Added for parcel id + situs. 885 rows have no ASSESSMENT_NO and are skipped; rows
+# sharing an assessment number keep the lowest OBJECTID.
+# SITE_ADDRESS is one string, street then city with no comma or ZIP ('<number> <street> ANAHEIM',
+# sometimes no city): it cannot be split without guessing where the street ends, so it is kept
+# whole as the situs line (filled on 654,704 rows). (The Treasurer-Tax Collector's
+# Secured_Property_Tax_Information layer on the same server carries land / improvement / total
+# values per legal lot, 988,643 rows, with no roll year; not used.)
+layer_url: https://www.ocgis.com/arcpub/rest/services/Map_Layers/Parcels/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "059"}
+fields:
+  parcel_id: ASSESSMENT_NO
+  situs_line1: SITE_ADDRESS
+  situs_state: {const: CA}
+  year_built: YEAR_BUILT
+value_basis: "No values are emitted: the layer has no Assessor value, owner or mailing fields. YEAR_BUILT (filled on 522,491 rows) is mapped as the building year; NBR_BEDROOMS is not mapped."
+terms:
+  url: https://www.ocgis.com/arcpub/rest/services/Map_Layers/Parcels/MapServer
+  summary: "County of Orange public ArcGIS Server (www.ocgis.com/arcpub, OC Public Works), map service 'Orange County Parcels' (keywords 'Parcels, OC Survey'; copyright 'OC Survey, Geospatial Services'), no login, token or fee. No license, use-constraint or disclaimer text on the service or layer (read 2026-12-18); no resale, redistribution or commercial-use clause found. No owner names are in this layer. www.ocgis.com/robots.txt (read 2026-12-18) disallows only /art; /arcpub is allowed."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

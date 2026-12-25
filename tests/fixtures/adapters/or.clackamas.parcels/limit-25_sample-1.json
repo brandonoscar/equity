@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "ASSESSVAL": 513323,
+   "BLDGVAL": 762110,
+   "FID": 10726,
+   "LANDUSE": "AGR",
+   "LANDVAL": 643410,
+   "PRIMACCNUM": "00927313",
+   "PROP_CODE": "551",
+   "SITEADDR": "TESTOWNER 665DF4",
+   "SITECITY": "EAGLE CREEK",
+   "SITEZIP": "97022",
+   "TOTALVAL": 1405520
+  },
+  {
+   "ASSESSVAL": 11808,
+   "BLDGVAL": 0,
+   "FID": 10727,
+   "LANDUSE": "AGR",
+   "LANDVAL": 447190,
+   "PRIMACCNUM": "00927368",
+   "PROP_CODE": "550",
+   "SITEADDR": "TESTOWNER FC6E61",
+   "SITECITY": "ADDRESS",
+   "SITEZIP": "97022",
+   "TOTALVAL": 447190
+  },
+  {
+   "ASSESSVAL": 19769,
+   "BLDGVAL": 0,
+   "FID": 10728,
+   "LANDUSE": "AGR",
+   "LANDVAL": 597532,
+   "PRIMACCNUM": "00927386",
+   "PROP_CODE": "550",
+   "SITEADDR": "TESTOWNER FC6E61",
+   "SITECITY": "ADDRESS",
+   "SITEZIP": "97022",
+   "TOTALVAL": 597532
+  },
+  {
+   "ASSESSVAL": 18306,
+   "BLDGVAL": 0,
+   "FID": 10729,
+   "LANDUSE": "AGR",
+   "LANDVAL": 592964,
+   "PRIMACCNUM": "00927395",
+   "PROP_CODE": "550",
+   "SITEADDR": "TESTOWNER FC6E61",
+   "SITECITY": "ADDRESS",
+   "SITEZIP": "97022",
+   "TOTALVAL": 592964
+  },
+  {
+   "ASSESSVAL": 70343,
+   "BLDGVAL": 0,
+   "FID": 10730,
+   "LANDUSE": "VAC",
+   "LANDVAL": 270317,
+   "PRIMACCNUM": "00989443",
+   "PROP_CODE": "800",
+   "SITEADDR": "TESTOWNER FC6E61",
+   "SITECITY": "ADDRESS",
+   "SITEZIP": "97028",
+   "TOTALVAL": 270317
+  },
+  {
+   "ASSESSVAL": 46130,
+   "BLDGVAL": 0,
+   "FID": 10731,
+   "LANDUSE": "VAC",
+   "LANDVAL": 184954,
+   "PRIMACCNUM": "00989452",
+   "PROP_CODE": "800",
+   "SITEADDR": "TESTOWNER FC6E61",
+   "SITECITY": "ADDRESS",
+   "SITEZIP": "97028",
+   "TOTALVAL": 184954
+  },
+  {
+   "ASSESSVAL": 63149,
+   "BLDGVAL": 0,
+   "FID": 10732,
+   "LANDUSE": "VAC",
+   "LANDVAL": 184954,
+   "PRIMACCNUM": "00989470",
+   "PROP_CODE": "800",
+   "SITEADDR": "TESTOWNER FC6E61",
+   "SITECITY": "ADDRESS",
+   "SITEZIP": "97028",
+   "TOTALVAL": 184954
+  },
+  {
+   "ASSESSVAL": 2633120,
+   "BLDGVAL": 2161800,
+   "FID": 10737,
+   "LANDUSE": "SFR",
+   "LANDVAL": 2332079,
+   "PRIMACCNUM": "00265616",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER BFFFE3",
+   "SITECITY": "LAKE OSWEGO",
+   "SITEZIP": "97034",
+   "TOTALVAL": 4493879
+  },
+  {
+   "ASSESSVAL": 292237,
+   "BLDGVAL": 213930,
+   "FID": 10746,
+   "LANDUSE": "SFR",
+   "LANDVAL": 347187,
+   "PRIMACCNUM": "00280733",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 31F477",
+   "SITECITY": "MILWAUKIE",
+   "SITEZIP": "97267",
+   "TOTALVAL": 561117
+  },
+  {
+   "ASSESSVAL": 158396,
+   "BLDGVAL": 127570,
+   "FID": 10748,
+   "LANDUSE": "SFR",
+   "LANDVAL": 248812,
+   "PRIMACCNUM": "00280751",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 24946E",
+   "SITECITY": "MILWAUKIE",
+   "SITEZIP": "97267",
+   "TOTALVAL": 376382
+  },
+  {
+   "ASSESSVAL": 2241922,
+   "BLDGVAL": 2987950,
+   "FID": 10750,
+   "LANDUSE": "COM",
+   "LANDVAL": 714987,
+   "PRIMACCNUM": "00514134",
+   "PROP_CODE": "201",
+   "SITEADDR": "TESTOWNER 963BAA",
+   "SITECITY": "MILWAUKIE",
+   "SITEZIP": "97267",
+   "TOTALVAL": 3702937
+  },
+  {
+   "ASSESSVAL": 126195,
+   "BLDGVAL": 77990,
+   "FID": 10751,
+   "LANDUSE": "COM",
+   "LANDVAL": 154788,
+   "PRIMACCNUM": "00514170",
+   "PROP_CODE": "201",
+   "SITEADDR": "TESTOWNER 8172CA",
+   "SITECITY": "MILWAUKIE",
+   "SITEZIP": "97267",
+   "TOTALVAL": 232778
+  },
+  {
+   "ASSESSVAL": 307980,
+   "BLDGVAL": 371680,
+   "FID": 10760,
+   "LANDUSE": "SFR",
+   "LANDVAL": 209549,
+   "PRIMACCNUM": "00051017",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 1222D5",
+   "SITECITY": "HAPPY VALLEY",
+   "SITEZIP": "97086",
+   "TOTALVAL": 581229
+  },
+  {
+   "ASSESSVAL": 267973,
+   "BLDGVAL": 242570,
+   "FID": 10825,
+   "LANDUSE": "SFR",
+   "LANDVAL": 290263,
+   "PRIMACCNUM": "00267598",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER FB6C0F",
+   "SITECITY": "LAKE OSWEGO",
+   "SITEZIP": "97034",
+   "TOTALVAL": 532833
+  },
+  {
+   "ASSESSVAL": 160951,
+   "BLDGVAL": 189670,
+   "FID": 10829,
+   "LANDUSE": "SFR",
+   "LANDVAL": 148721,
+   "PRIMACCNUM": "00581285",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 647722",
+   "SITECITY": "OREGON CITY",
+   "SITEZIP": "97045",
+   "TOTALVAL": 338391
+  },
+  {
+   "ASSESSVAL": 2476691,
+   "BLDGVAL": 2831380,
+   "FID": 10832,
+   "LANDUSE": "COM",
+   "LANDVAL": 890325,
+   "PRIMACCNUM": "01352333",
+   "PROP_CODE": "201",
+   "SITEADDR": "TESTOWNER AD3371",
+   "SITECITY": "MILWAUKIE",
+   "SITEZIP": "97222",
+   "TOTALVAL": 3721705
+  },
+  {
+   "ASSESSVAL": 635885,
+   "BLDGVAL": 324300,
+   "FID": 10850,
+   "LANDUSE": "IND",
+   "LANDVAL": 2129993,
+   "PRIMACCNUM": "00485692",
+   "PROP_CODE": "301",
+   "SITEADDR": "TESTOWNER B1BEA6",
+   "SITECITY": "CLACKAMAS",
+   "SITEZIP": "97015",
+   "TOTALVAL": 2454293
+  },
+  {
+   "ASSESSVAL": 1049942,
+   "BLDGVAL": 1170960,
+   "FID": 10853,
+   "LANDUSE": "COM",
+   "LANDVAL": 488646,
+   "PRIMACCNUM": "00100713",
+   "PROP_CODE": "201",
+   "SITEADDR": "TESTOWNER C38E11",
+   "SITECITY": "HAPPY VALLEY",
+   "SITEZIP": "97086",
+   "TOTALVAL": 1659606
+  },
+  {
+   "ASSESSVAL": 255118,
+   "BLDGVAL": 431480,
+   "FID": 10876,
+   "LANDUSE": "MFR",
+   "LANDVAL": 0,
+   "PRIMACCNUM": "05012897",
+   "PROP_CODE": "102",
+   "SITEADDR": "TESTOWNER 8DBF89",
+   "SITECITY": "MILWAUKIE",
+   "SITEZIP": "97222",
+   "TOTALVAL": 431480
+  },
+  {
+   "ASSESSVAL": 487476,
+   "BLDGVAL": 198120,
+   "FID": 10888,
+   "LANDUSE": "SFR",
+   "LANDVAL": 1150911,
+   "PRIMACCNUM": "01589383",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER B809F4",
+   "SITECITY": "LAKE OSWEGO",
+   "SITEZIP": "97034",
+   "TOTALVAL": 1349031
+  },
+  {
+   "ASSESSVAL": 337203,
+   "BLDGVAL": 318770,
+   "FID": 10917,
+   "LANDUSE": "SFR",
+   "LANDVAL": 251035,
+   "PRIMACCNUM": "05006331",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 4F34F6",
+   "SITECITY": "CANBY",
+   "SITEZIP": "97013",
+   "TOTALVAL": 569805
+  },
+  {
+   "ASSESSVAL": 257469,
+   "BLDGVAL": 407640,
+   "FID": 10933,
+   "LANDUSE": "SFR",
+   "LANDVAL": 219611,
+   "PRIMACCNUM": "00575050",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER C0D3E4",
+   "SITECITY": "OREGON CITY",
+   "SITEZIP": "97045",
+   "TOTALVAL": 627251
+  },
+  {
+   "ASSESSVAL": 537186,
+   "BLDGVAL": 588020,
+   "FID": 10937,
+   "LANDUSE": "COM",
+   "LANDVAL": 246504,
+   "PRIMACCNUM": "00019143",
+   "PROP_CODE": "201",
+   "SITEADDR": "TESTOWNER 610829",
+   "SITECITY": "MILWAUKIE",
+   "SITEZIP": "97222",
+   "TOTALVAL": 834524
+  },
+  {
+   "ASSESSVAL": 269337,
+   "BLDGVAL": 329390,
+   "FID": 10941,
+   "LANDUSE": "SFR",
+   "LANDVAL": 204959,
+   "PRIMACCNUM": "00570233",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER C650DB",
+   "SITECITY": "OREGON CITY",
+   "SITEZIP": "97045",
+   "TOTALVAL": 534349
+  },
+  {
+   "ASSESSVAL": 444521,
+   "BLDGVAL": 581200,
+   "FID": 10957,
+   "LANDUSE": "SFR",
+   "LANDVAL": 681983,
+   "PRIMACCNUM": "00191697",
+   "PROP_CODE": "101",
+   "SITEADDR": "TESTOWNER 85C02F",
+   "SITECITY": "LAKE OSWEGO",
+   "SITEZIP": "97034",
+   "TOTALVAL": 1263183
+  }
+ ],
+ "layer": "https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services/Taxlots_(Public)/FeatureServer/3",
+ "shapes": [
+  {
+   "centroid": [
+    -122.3703373,
+    45.3398537
+   ]
+  },
+  {
+   "centroid": [
+    -122.367473,
+    45.3399742
+   ]
+  },
+  {
+   "centroid": [
+    -122.3653732,
+    45.3385217
+   ]
+  },
+  {
+   "centroid": [
+    -122.3634891,
+    45.338541
+   ]
+  },
+  {
+   "centroid": [
+    -121.7520205,
+    45.3074803
+   ]
+  },
+  {
+   "centroid": [
+    -121.7520058,
+    45.3078881
+   ]
+  },
+  {
+   "centroid": [
+    -121.7519767,
+    45.3077522
+   ]
+  },
+  {
+   "centroid": [
+    -122.6704654,
+    45.4104032
+   ]
+  },
+  {
+   "centroid": [
+    -122.6302268,
+    45.4117008
+   ]
+  },
+  {
+   "centroid": [
+    -122.6297363,
+    45.4112484
+   ]
+  },
+  {
+   "centroid": [
+    -122.6146108,
+    45.3952045
+   ]
+  },
+  {
+   "centroid": [
+    -122.614129,
+    45.3946951
+   ]
+  },
+  {
+   "centroid": [
+    -122.5597882,
+    45.4471759
+   ]
+  },
+  {
+   "centroid": [
+    -122.6709129,
+    45.4055494
+   ]
+  },
+  {
+   "centroid": [
+    -122.6070627,
+    45.3481461
+   ]
+  },
+  {
+   "centroid": [
+    -122.6414343,
+    45.4474418
+   ]
+  },
+  {
+   "centroid": [
+    -122.5555109,
+    45.4003956
+   ]
+  },
+  {
+   "centroid": [
+    -122.5792247,
+    45.4467197
+   ]
+  },
+  {
+   "centroid": [
+    -122.5852546,
+    45.4454382
+   ]
+  },
+  {
+   "centroid": [
+    -122.6674398,
+    45.4164181
+   ]
+  },
+  {
+   "centroid": [
+    -122.673877,
+    45.2555463
+   ]
+  },
+  {
+   "centroid": [
+    -122.6007609,
+    45.3539336
+   ]
+  },
+  {
+   "centroid": [
+    -122.6413001,
+    45.4427857
+   ]
+  },
+  {
+   "centroid": [
+    -122.5999677,
+    45.3584586
+   ]
+  },
+  {
+   "centroid": [
+    -122.6767231,
+    45.4227339
+   ]
+  }
+ ],
+ "where": "(COUNTY = 'C' AND PRIMACCNUM <> ' ') AND (1=1)"
+}

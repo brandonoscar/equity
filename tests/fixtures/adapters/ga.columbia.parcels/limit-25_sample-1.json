@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1573745,
+   "ParcelNum": "051 2462",
+   "Tax_Actual_Year_Built": 0,
+   "Tax_Deed_Book": "15934",
+   "Tax_Deed_Page": "0104",
+   "Tax_Improvement_Value": 0.0,
+   "Tax_Land_Value": 10374.0,
+   "Tax_Mailing_Address1": "2225 TEST ST",
+   "Tax_Mailing_City": "EVANS",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30809",
+   "Tax_OwnerName1": "TESTOWNER 1F243A",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "2887 TEST ST",
+   "Tax_Total_Value": 10374.0
+  },
+  {
+   "OBJECTID": 1573746,
+   "ParcelNum": "074C060J",
+   "Tax_Actual_Year_Built": 2011,
+   "Tax_Deed_Book": "10851",
+   "Tax_Deed_Page": "244",
+   "Tax_Improvement_Value": 191619.0,
+   "Tax_Land_Value": 51510.0,
+   "Tax_Mailing_Address1": "3180 TEST ST",
+   "Tax_Mailing_City": "APPLING",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30802",
+   "Tax_OwnerName1": "TESTOWNER 8A1289 LLC",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "7928 TEST ST",
+   "Tax_Total_Value": 243129.0
+  },
+  {
+   "OBJECTID": 1573747,
+   "ParcelNum": "054A031",
+   "Tax_Actual_Year_Built": 1970,
+   "Tax_Deed_Book": "15111",
+   "Tax_Deed_Page": "0148",
+   "Tax_Improvement_Value": 4552.0,
+   "Tax_Land_Value": 18037.0,
+   "Tax_Mailing_Address1": "4337 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER 44FA20",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "6090 TEST ST",
+   "Tax_Total_Value": 22589.0
+  },
+  {
+   "OBJECTID": 1573748,
+   "ParcelNum": "054A033",
+   "Tax_Actual_Year_Built": 1971,
+   "Tax_Deed_Book": "8834",
+   "Tax_Deed_Page": "058",
+   "Tax_Improvement_Value": 77781.0,
+   "Tax_Land_Value": 34603.0,
+   "Tax_Mailing_Address1": "7811 TEST ST",
+   "Tax_Mailing_City": "THOMSON",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30824",
+   "Tax_OwnerName1": "TESTOWNER B7A576 LLC",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "3745 TEST ST",
+   "Tax_Total_Value": 112384.0
+  },
+  {
+   "OBJECTID": 1573749,
+   "ParcelNum": "054 027D",
+   "Tax_Actual_Year_Built": 2006,
+   "Tax_Deed_Book": "10830",
+   "Tax_Deed_Page": "019",
+   "Tax_Improvement_Value": 99664.0,
+   "Tax_Land_Value": 68750.0,
+   "Tax_Mailing_Address1": "319 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER BB51CD",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "111 TEST ST",
+   "Tax_Total_Value": 168414.0
+  },
+  {
+   "OBJECTID": 1573751,
+   "ParcelNum": "043 088D",
+   "Tax_Actual_Year_Built": 0,
+   "Tax_Deed_Book": "3457",
+   "Tax_Deed_Page": "094",
+   "Tax_Improvement_Value": 1389.0,
+   "Tax_Land_Value": 90642.0,
+   "Tax_Mailing_Address1": "3546 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER E4923A",
+   "Tax_OwnerName2": "TESTOWNER 1C1C13",
+   "Tax_Physical_Address": "1296 TEST ST",
+   "Tax_Total_Value": 92031.0
+  },
+  {
+   "OBJECTID": 1573752,
+   "ParcelNum": "049 071A",
+   "Tax_Actual_Year_Built": 1953,
+   "Tax_Deed_Book": "13820",
+   "Tax_Deed_Page": "0259",
+   "Tax_Improvement_Value": 494672.0,
+   "Tax_Land_Value": 211377.0,
+   "Tax_Mailing_Address1": "6324 TEST ST",
+   "Tax_Mailing_City": "APPLING",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30802",
+   "Tax_OwnerName1": "TESTOWNER D4CA9C",
+   "Tax_OwnerName2": "TESTOWNER 5C043C",
+   "Tax_Physical_Address": "1660 TEST ST",
+   "Tax_Total_Value": 706049.0
+  },
+  {
+   "OBJECTID": 1573753,
+   "ParcelNum": "063 005",
+   "Tax_Actual_Year_Built": 1979,
+   "Tax_Deed_Book": "6493",
+   "Tax_Deed_Page": "205",
+   "Tax_Improvement_Value": 98654.0,
+   "Tax_Land_Value": 91434.0,
+   "Tax_Mailing_Address1": "3223 TEST ST",
+   "Tax_Mailing_City": "GROVETOWN",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30813",
+   "Tax_OwnerName1": "TESTOWNER 5B8A57",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "6222 TEST ST",
+   "Tax_Total_Value": 190088.0
+  },
+  {
+   "OBJECTID": 1573755,
+   "ParcelNum": "043 060P",
+   "Tax_Actual_Year_Built": 0,
+   "Tax_Deed_Book": "14620",
+   "Tax_Deed_Page": "0262",
+   "Tax_Improvement_Value": 231455.0,
+   "Tax_Land_Value": 68103.0,
+   "Tax_Mailing_Address1": "8325 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER B505E3",
+   "Tax_OwnerName2": "TESTOWNER BEADAE",
+   "Tax_Physical_Address": "1468 TEST ST",
+   "Tax_Total_Value": 299558.0
+  },
+  {
+   "OBJECTID": 1573756,
+   "ParcelNum": "043 088E",
+   "Tax_Actual_Year_Built": 0,
+   "Tax_Deed_Book": "3457",
+   "Tax_Deed_Page": "094",
+   "Tax_Improvement_Value": 1196.0,
+   "Tax_Land_Value": 22869.0,
+   "Tax_Mailing_Address1": "3546 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER E4923A",
+   "Tax_OwnerName2": "TESTOWNER 1C1C13",
+   "Tax_Physical_Address": "3946 TEST ST",
+   "Tax_Total_Value": 24065.0
+  },
+  {
+   "OBJECTID": 1573757,
+   "ParcelNum": "065 1261",
+   "Tax_Actual_Year_Built": 2014,
+   "Tax_Deed_Book": "14932",
+   "Tax_Deed_Page": "0198",
+   "Tax_Improvement_Value": 735815.0,
+   "Tax_Land_Value": 212909.0,
+   "Tax_Mailing_Address1": "4698 TEST ST",
+   "Tax_Mailing_City": "DALLAS",
+   "Tax_Mailing_State": "TX",
+   "Tax_Mailing_Zipcode": "75225",
+   "Tax_OwnerName1": "TESTOWNER B846D7 LLC",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "8607 TEST ST",
+   "Tax_Total_Value": 948724.0
+  },
+  {
+   "OBJECTID": 1573758,
+   "ParcelNum": "033 001",
+   "Tax_Actual_Year_Built": 1965,
+   "Tax_Deed_Book": "1898",
+   "Tax_Deed_Page": "069",
+   "Tax_Improvement_Value": 130493.0,
+   "Tax_Land_Value": 245610.0,
+   "Tax_Mailing_Address1": "1039 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER C1B19D",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "1137 TEST ST",
+   "Tax_Total_Value": 376103.0
+  },
+  {
+   "OBJECTID": 1573759,
+   "ParcelNum": "032 080",
+   "Tax_Actual_Year_Built": 1945,
+   "Tax_Deed_Book": "11499",
+   "Tax_Deed_Page": "156",
+   "Tax_Improvement_Value": 55184.0,
+   "Tax_Land_Value": 24762.0,
+   "Tax_Mailing_Address1": "569 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER F61DD6",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "5350 TEST ST",
+   "Tax_Total_Value": 79946.0
+  },
+  {
+   "OBJECTID": 1573761,
+   "ParcelNum": "043 060C",
+   "Tax_Actual_Year_Built": 1992,
+   "Tax_Deed_Book": "1558",
+   "Tax_Deed_Page": "114",
+   "Tax_Improvement_Value": 56752.0,
+   "Tax_Land_Value": 797468.0,
+   "Tax_Mailing_Address1": "1574 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER EFD8CA",
+   "Tax_OwnerName2": "TESTOWNER 14CB29",
+   "Tax_Physical_Address": "7680 TEST ST",
+   "Tax_Total_Value": 854220.0
+  },
+  {
+   "OBJECTID": 1573762,
+   "ParcelNum": "043 034",
+   "Tax_Actual_Year_Built": 0,
+   "Tax_Deed_Book": "000",
+   "Tax_Deed_Page": "000",
+   "Tax_Improvement_Value": 0.0,
+   "Tax_Land_Value": 295379.0,
+   "Tax_Mailing_Address1": "7091 TEST ST",
+   "Tax_Mailing_City": "APPLING",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30802",
+   "Tax_OwnerName1": "TESTOWNER BDB946 INC",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "2442 TEST ST",
+   "Tax_Total_Value": 295379.0
+  },
+  {
+   "OBJECTID": 1573763,
+   "ParcelNum": "043 114",
+   "Tax_Actual_Year_Built": 1986,
+   "Tax_Deed_Book": "7192",
+   "Tax_Deed_Page": "018",
+   "Tax_Improvement_Value": 10957.0,
+   "Tax_Land_Value": 47168.0,
+   "Tax_Mailing_Address1": "7934 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER 4C3999",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "3267 TEST ST",
+   "Tax_Total_Value": 58125.0
+  },
+  {
+   "OBJECTID": 1573764,
+   "ParcelNum": "043 065",
+   "Tax_Actual_Year_Built": 1998,
+   "Tax_Deed_Book": "1949",
+   "Tax_Deed_Page": "052",
+   "Tax_Improvement_Value": 72345.0,
+   "Tax_Land_Value": 51230.0,
+   "Tax_Mailing_Address1": "299 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER 80C794",
+   "Tax_OwnerName2": "TESTOWNER F05891",
+   "Tax_Physical_Address": "8663 TEST ST",
+   "Tax_Total_Value": 123575.0
+  },
+  {
+   "OBJECTID": 1573767,
+   "ParcelNum": "043 036",
+   "Tax_Actual_Year_Built": 1989,
+   "Tax_Deed_Book": "9595",
+   "Tax_Deed_Page": "251",
+   "Tax_Improvement_Value": 14543.0,
+   "Tax_Land_Value": 45321.0,
+   "Tax_Mailing_Address1": "7934 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER 4C3999",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "9089 TEST ST",
+   "Tax_Total_Value": 59864.0
+  },
+  {
+   "OBJECTID": 1573770,
+   "ParcelNum": "043 083A",
+   "Tax_Actual_Year_Built": 2002,
+   "Tax_Deed_Book": "2412",
+   "Tax_Deed_Page": "051",
+   "Tax_Improvement_Value": 56486.0,
+   "Tax_Land_Value": 22528.0,
+   "Tax_Mailing_Address1": "1023 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER DBDBFD",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "1522 TEST ST",
+   "Tax_Total_Value": 79014.0
+  },
+  {
+   "OBJECTID": 1573771,
+   "ParcelNum": "032 095A",
+   "Tax_Actual_Year_Built": 0,
+   "Tax_Deed_Book": "9095",
+   "Tax_Deed_Page": "228",
+   "Tax_Improvement_Value": 0.0,
+   "Tax_Land_Value": 489820.0,
+   "Tax_Mailing_Address1": "5377 TEST ST",
+   "Tax_Mailing_City": "WATKINSVILLE",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30677",
+   "Tax_OwnerName1": "TESTOWNER AD34F1",
+   "Tax_OwnerName2": "TESTOWNER 659877",
+   "Tax_Physical_Address": "3948 TEST ST",
+   "Tax_Total_Value": 489820.0
+  },
+  {
+   "OBJECTID": 1573772,
+   "ParcelNum": "043 037B",
+   "Tax_Actual_Year_Built": 1986,
+   "Tax_Deed_Book": "0580",
+   "Tax_Deed_Page": "089",
+   "Tax_Improvement_Value": 6856.0,
+   "Tax_Land_Value": 128741.0,
+   "Tax_Mailing_Address1": "1181 TEST ST",
+   "Tax_Mailing_City": "ATLANTA",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30314",
+   "Tax_OwnerName1": "TESTOWNER 8E03D3",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "5555 TEST ST",
+   "Tax_Total_Value": 135597.0
+  },
+  {
+   "OBJECTID": 1573773,
+   "ParcelNum": "032 096",
+   "Tax_Actual_Year_Built": 1984,
+   "Tax_Deed_Book": "16003",
+   "Tax_Deed_Page": "0296",
+   "Tax_Improvement_Value": 229779.0,
+   "Tax_Land_Value": 66830.0,
+   "Tax_Mailing_Address1": "8217 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER 74B913",
+   "Tax_OwnerName2": "TESTOWNER 12DBEF",
+   "Tax_Physical_Address": "5629 TEST ST",
+   "Tax_Total_Value": 296609.0
+  },
+  {
+   "OBJECTID": 1573774,
+   "ParcelNum": "043 118",
+   "Tax_Actual_Year_Built": 1976,
+   "Tax_Deed_Book": "14302",
+   "Tax_Deed_Page": "0293",
+   "Tax_Improvement_Value": 63878.0,
+   "Tax_Land_Value": 41652.0,
+   "Tax_Mailing_Address1": "6245 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER 32BB0D",
+   "Tax_OwnerName2": "TESTOWNER CCF6FA",
+   "Tax_Physical_Address": "2622 TEST ST",
+   "Tax_Total_Value": 105530.0
+  },
+  {
+   "OBJECTID": 1573775,
+   "ParcelNum": "057 002",
+   "Tax_Actual_Year_Built": 0,
+   "Tax_Deed_Book": "9381",
+   "Tax_Deed_Page": "133",
+   "Tax_Improvement_Value": 0.0,
+   "Tax_Land_Value": 1590716.0,
+   "Tax_Mailing_Address1": "7091 TEST ST",
+   "Tax_Mailing_City": "APPLING",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30802",
+   "Tax_OwnerName1": "TESTOWNER A0C005 LLLP",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "245 TEST ST",
+   "Tax_Total_Value": 1590716.0
+  },
+  {
+   "OBJECTID": 1573776,
+   "ParcelNum": "043 037",
+   "Tax_Actual_Year_Built": 2001,
+   "Tax_Deed_Book": "6317",
+   "Tax_Deed_Page": "183",
+   "Tax_Improvement_Value": 37548.0,
+   "Tax_Land_Value": 32584.0,
+   "Tax_Mailing_Address1": "6174 TEST ST",
+   "Tax_Mailing_City": "HARLEM",
+   "Tax_Mailing_State": "GA",
+   "Tax_Mailing_Zipcode": "30814",
+   "Tax_OwnerName1": "TESTOWNER 9AB2C5",
+   "Tax_OwnerName2": "",
+   "Tax_Physical_Address": "2726 TEST ST",
+   "Tax_Total_Value": 70132.0
+  }
+ ],
+ "layer": "https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003",
+ "shapes": [
+  {
+   "centroid": [
+    -82.2537067,
+    33.5058187
+   ]
+  },
+  {
+   "centroid": [
+    -82.146118,
+    33.4856436
+   ]
+  },
+  {
+   "centroid": [
+    -82.2580029,
+    33.3998709
+   ]
+  },
+  {
+   "centroid": [
+    -82.257821,
+    33.4000969
+   ]
+  },
+  {
+   "centroid": [
+    -82.257726,
+    33.3996079
+   ]
+  },
+  {
+   "centroid": [
+    -82.293525,
+    33.3980764
+   ]
+  },
+  {
+   "centroid": [
+    -82.2631272,
+    33.5506652
+   ]
+  },
+  {
+   "centroid": [
+    -82.225202,
+    33.4444468
+   ]
+  },
+  {
+   "centroid": [
+    -82.2724424,
+    33.3949773
+   ]
+  },
+  {
+   "centroid": [
+    -82.2939675,
+    33.3986639
+   ]
+  },
+  {
+   "centroid": [
+    -82.1619706,
+    33.5933843
+   ]
+  },
+  {
+   "centroid": [
+    -82.3207337,
+    33.3875184
+   ]
+  },
+  {
+   "centroid": [
+    -82.3146979,
+    33.3971598
+   ]
+  },
+  {
+   "centroid": [
+    -82.2645533,
+    33.3913344
+   ]
+  },
+  {
+   "centroid": [
+    -82.2833961,
+    33.3926369
+   ]
+  },
+  {
+   "centroid": [
+    -82.280652,
+    33.3949765
+   ]
+  },
+  {
+   "centroid": [
+    -82.2752292,
+    33.3920777
+   ]
+  },
+  {
+   "centroid": [
+    -82.2808802,
+    33.3956435
+   ]
+  },
+  {
+   "centroid": [
+    -82.2945174,
+    33.3959033
+   ]
+  },
+  {
+   "centroid": [
+    -82.3113515,
+    33.3951035
+   ]
+  },
+  {
+   "centroid": [
+    -82.2797671,
+    33.3926687
+   ]
+  },
+  {
+   "centroid": [
+    -82.3083706,
+    33.39684
+   ]
+  },
+  {
+   "centroid": [
+    -82.2813126,
+    33.3969476
+   ]
+  },
+  {
+   "centroid": [
+    -82.2024497,
+    33.6335837
+   ]
+  },
+  {
+   "centroid": [
+    -82.2804279,
+    33.3961522
+   ]
+  }
+ ],
+ "where": "1=1"
+}

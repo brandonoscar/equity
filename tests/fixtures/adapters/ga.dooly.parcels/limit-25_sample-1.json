@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Parcel_No": " 12C    44",
+   "address1": "6298 TEST ST",
+   "address2": " ",
+   "city": "VIENNA",
+   "curr_val": 191800,
+   "digclass": "R",
+   "lastname": "TESTOWNER 6A20FF",
+   "state": "GA",
+   "zip_code": "31092"
+  },
+  {
+   "FID": 2,
+   "Parcel_No": "  1      1",
+   "address1": "1430 TEST ST",
+   "address2": "429 TEST ST",
+   "city": "ATLANTA",
+   "curr_val": 4064020,
+   "digclass": "E",
+   "lastname": "TESTOWNER D94DAC",
+   "state": "GA",
+   "zip_code": "30334"
+  },
+  {
+   "FID": 3,
+   "Parcel_No": " 12C    45",
+   "address1": " ",
+   "address2": "1442 TEST ST",
+   "city": "DOUGLAS",
+   "curr_val": 5000,
+   "digclass": "R",
+   "lastname": "TESTOWNER 13AF10 LLC",
+   "state": "GA",
+   "zip_code": "31533"
+  },
+  {
+   "FID": 4,
+   "Parcel_No": " 12C    46",
+   "address1": "2959 TEST ST",
+   "address2": " ",
+   "city": "VIENNA",
+   "curr_val": 196400,
+   "digclass": "R",
+   "lastname": "TESTOWNER 7FE2FF",
+   "state": "GA",
+   "zip_code": "31092"
+  },
+  {
+   "FID": 5,
+   "Parcel_No": "  2      1",
+   "address1": " ",
+   "address2": "5093 TEST ST",
+   "city": "ALACHUA",
+   "curr_val": 312500,
+   "digclass": "J",
+   "lastname": "TESTOWNER 38BFCA",
+   "state": "FL",
+   "zip_code": "32615"
+  },
+  {
+   "FID": 6,
+   "Parcel_No": " 12C    47",
+   "address1": " ",
+   "address2": "5430 TEST ST",
+   "city": "OCILLA",
+   "curr_val": 11700,
+   "digclass": "R",
+   "lastname": "TESTOWNER 441276",
+   "state": "GA",
+   "zip_code": "31774"
+  },
+  {
+   "FID": 7,
+   "Parcel_No": " 12C    48",
+   "address1": "5684 TEST ST",
+   "address2": " ",
+   "city": "VIENNA",
+   "curr_val": 195300,
+   "digclass": "R",
+   "lastname": "TESTOWNER DA0AF5",
+   "state": "GA",
+   "zip_code": "31092"
+  },
+  {
+   "FID": 8,
+   "Parcel_No": " 12C    49",
+   "address1": " ",
+   "address2": "1442 TEST ST",
+   "city": "DOUGLAS",
+   "curr_val": 5200,
+   "digclass": "R",
+   "lastname": "TESTOWNER 13AF10 LLC",
+   "state": "GA",
+   "zip_code": "31533"
+  },
+  {
+   "FID": 9,
+   "Parcel_No": " 12C    50",
+   "address1": "6504 TEST ST",
+   "address2": " ",
+   "city": "VIENNA",
+   "curr_val": 195300,
+   "digclass": "R",
+   "lastname": "TESTOWNER 0FD42A",
+   "state": "GA",
+   "zip_code": "31092"
+  },
+  {
+   "FID": 10,
+   "Parcel_No": " 12C    51",
+   "address1": " ",
+   "address2": "1442 TEST ST",
+   "city": "DOUGLAS",
+   "curr_val": 5200,
+   "digclass": "R",
+   "lastname": "TESTOWNER 13AF10 LLC",
+   "state": "GA",
+   "zip_code": "31533"
+  },
+  {
+   "FID": 11,
+   "Parcel_No": " 12C    52",
+   "address1": " ",
+   "address2": "1442 TEST ST",
+   "city": "DOUGLAS",
+   "curr_val": 14500,
+   "digclass": "R",
+   "lastname": "TESTOWNER 13AF10 LLC",
+   "state": "GA",
+   "zip_code": "31533"
+  },
+  {
+   "FID": 12,
+   "Parcel_No": " 36      4",
+   "address1": " ",
+   "address2": "817 TEST ST",
+   "city": "FORT LAUDERDALE",
+   "curr_val": 178800,
+   "digclass": "V",
+   "lastname": "TESTOWNER 83E3AC",
+   "state": "FL",
+   "zip_code": "33311"
+  },
+  {
+   "FID": 13,
+   "Parcel_No": " 23     22",
+   "address1": " ",
+   "address2": "8853 TEST ST",
+   "city": "BYROMVILLE",
+   "curr_val": 161970,
+   "digclass": "R",
+   "lastname": "TESTOWNER EB9152",
+   "state": "GA",
+   "zip_code": "31007"
+  },
+  {
+   "FID": 14,
+   "Parcel_No": " 12C    53",
+   "address1": " ",
+   "address2": "1442 TEST ST",
+   "city": "DOUGLAS",
+   "curr_val": 76930,
+   "digclass": "R",
+   "lastname": "TESTOWNER 13AF10 LLC",
+   "state": "GA",
+   "zip_code": "31533"
+  },
+  {
+   "FID": 15,
+   "Parcel_No": "  2      2",
+   "address1": " ",
+   "address2": "685 TEST ST",
+   "city": "ANDERSONVILLE",
+   "curr_val": 2661400,
+   "digclass": "J",
+   "lastname": "TESTOWNER FDF085 LLC",
+   "state": "GA",
+   "zip_code": "31711"
+  },
+  {
+   "FID": 16,
+   "Parcel_No": " 36      5",
+   "address1": " ",
+   "address2": "817 TEST ST",
+   "city": "FORT LAUDERDALE",
+   "curr_val": 55100,
+   "digclass": "R",
+   "lastname": "TESTOWNER 83E3AC",
+   "state": "FL",
+   "zip_code": "33311"
+  },
+  {
+   "FID": 17,
+   "Parcel_No": " 23     22A",
+   "address1": " ",
+   "address2": "8853 TEST ST",
+   "city": "BYROMVILLE",
+   "curr_val": 10400,
+   "digclass": "R",
+   "lastname": "TESTOWNER EB9152",
+   "state": "GA",
+   "zip_code": "31007"
+  },
+  {
+   "FID": 18,
+   "Parcel_No": " 12C    54",
+   "address1": " ",
+   "address2": "2203 TEST ST",
+   "city": "GIBSONTON",
+   "curr_val": 83100,
+   "digclass": "R",
+   "lastname": "TESTOWNER 50F3F5",
+   "state": "FL",
+   "zip_code": "33535"
+  },
+  {
+   "FID": 19,
+   "Parcel_No": " 36      6",
+   "address1": " ",
+   "address2": "4383 TEST ST",
+   "city": "BYROMVILLE",
+   "curr_val": 105710,
+   "digclass": "R",
+   "lastname": "TESTOWNER 290C38",
+   "state": "GA",
+   "zip_code": "31007"
+  },
+  {
+   "FID": 20,
+   "Parcel_No": " 12C    55",
+   "address1": " ",
+   "address2": "1442 TEST ST",
+   "city": "DOUGLAS",
+   "curr_val": 5200,
+   "digclass": "R",
+   "lastname": "TESTOWNER 13AF10 LLC",
+   "state": "GA",
+   "zip_code": "31533"
+  },
+  {
+   "FID": 21,
+   "Parcel_No": " 12C    56",
+   "address1": "7855 TEST ST",
+   "address2": " ",
+   "city": "VIENNA",
+   "curr_val": 195300,
+   "digclass": "R",
+   "lastname": "TESTOWNER 990611",
+   "state": "GA",
+   "zip_code": "31092"
+  },
+  {
+   "FID": 22,
+   "Parcel_No": " 23     23",
+   "address1": "8222 TEST ST",
+   "address2": " ",
+   "city": "BYROMVILLE",
+   "curr_val": 87340,
+   "digclass": "R",
+   "lastname": "TESTOWNER 953510",
+   "state": "GA",
+   "zip_code": "31007"
+  },
+  {
+   "FID": 23,
+   "Parcel_No": " 12C    57",
+   "address1": " ",
+   "address2": "1442 TEST ST",
+   "city": "DOUGLAS",
+   "curr_val": 5200,
+   "digclass": "R",
+   "lastname": "TESTOWNER 13AF10 LLC",
+   "state": "GA",
+   "zip_code": "31533"
+  },
+  {
+   "FID": 24,
+   "Parcel_No": " 36      7",
+   "address1": " ",
+   "address2": "4383 TEST ST",
+   "city": "BYROMVILLE",
+   "curr_val": 191400,
+   "digclass": "V",
+   "lastname": "TESTOWNER 290C38",
+   "state": "GA",
+   "zip_code": "31007"
+  },
+  {
+   "FID": 25,
+   "Parcel_No": " 23     24",
+   "address1": " ",
+   "address2": "1352 TEST ST",
+   "city": "BYROMVILLE",
+   "curr_val": 6600,
+   "digclass": "R",
+   "lastname": "TESTOWNER A87948",
+   "state": "GA",
+   "zip_code": "31007"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/x9uoDq5JB3OouaRv/arcgis/rest/services/Parcel_Regions_w_WinGAP/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.961018,
+    32.058611
+   ]
+  },
+  {
+   "centroid": [
+    -83.9974962,
+    32.1442629
+   ]
+  },
+  {
+   "centroid": [
+    -83.9616638,
+    32.0586198
+   ]
+  },
+  {
+   "centroid": [
+    -83.9623956,
+    32.0586245
+   ]
+  },
+  {
+   "centroid": [
+    -84.0258512,
+    32.1739602
+   ]
+  },
+  {
+   "centroid": [
+    -83.9622913,
+    32.0594159
+   ]
+  },
+  {
+   "centroid": [
+    -83.9615829,
+    32.0594086
+   ]
+  },
+  {
+   "centroid": [
+    -83.9609117,
+    32.059395
+   ]
+  },
+  {
+   "centroid": [
+    -83.9602405,
+    32.0593815
+   ]
+  },
+  {
+   "centroid": [
+    -83.9595692,
+    32.0593679
+   ]
+  },
+  {
+   "centroid": [
+    -83.958898,
+    32.0593544
+   ]
+  },
+  {
+   "centroid": [
+    -83.8865121,
+    32.251694
+   ]
+  },
+  {
+   "centroid": [
+    -83.9263594,
+    32.165682
+   ]
+  },
+  {
+   "centroid": [
+    -83.9582265,
+    32.0593416
+   ]
+  },
+  {
+   "centroid": [
+    -84.0085401,
+    32.1718141
+   ]
+  },
+  {
+   "centroid": [
+    -83.8845433,
+    32.2519534
+   ]
+  },
+  {
+   "centroid": [
+    -83.9260819,
+    32.1665
+   ]
+  },
+  {
+   "centroid": [
+    -83.9582124,
+    32.059942
+   ]
+  },
+  {
+   "centroid": [
+    -83.8845065,
+    32.249365
+   ]
+  },
+  {
+   "centroid": [
+    -83.9588837,
+    32.0599552
+   ]
+  },
+  {
+   "centroid": [
+    -83.9595549,
+    32.0599699
+   ]
+  },
+  {
+   "centroid": [
+    -83.9265561,
+    32.165111
+   ]
+  },
+  {
+   "centroid": [
+    -83.9602261,
+    32.0599846
+   ]
+  },
+  {
+   "centroid": [
+    -83.8877875,
+    32.246939
+   ]
+  },
+  {
+   "centroid": [
+    -83.9267111,
+    32.164499
+   ]
+  }
+ ],
+ "where": "1=1"
+}

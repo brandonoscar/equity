@@ -1,0 +1,38 @@
+source_id: ks.ellis.parcels
+state: KS
+# City of Hays / Ellis County joint GIS Division ArcGIS Server (geodataportal.net, 'Geospatial
+# Data Portal - City of Hays / Ellis County'), MapServer 'CityCountyData' layer 54 'AllParcels'
+# (16,061 rows on 2026-12-18; OwnerName on 16,049): parcels joined to the County Appraiser's
+# roll: owner, mailing address, situs, property type, appraised land / building / total values,
+# last sale date and the parcel's centre point (POINT_X / POINT_Y, WGS84).
+# MailingAddress2 and MailingAddress3 hold the text 'NULL' on most rows (MailingAddress2 has a
+# real line on 1,034) and are not mapped, so a second mailing line is lost on those rows.
+# PARCEL_ID repeats on a few multi-polygon parcels (15,879 distinct); the lowest OBJECTID row is
+# used. SaleDate (text 'Oct  1 1997 12:00AM', 'NULL' when none) is a sale date with no deed
+# reference and is not mapped.
+layer_url: https://geodataportal.net/arcgis/rest/services/CityCountyData/MapServer/54
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "051"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_ID   # '026-203-07-0-30-10-013.05-0'
+  owner1: OwnerName
+  mail_line1: MailingAddress1
+  mail_city_state_zip: MailingCityStateZip
+  situs_full: SitusAddress   # 'LINE, CITY, KS  ZIP'
+  land_use_code: PropertyType  # 'R', 'A', 'C', 'F', 'V', 'E' ...
+  land_value: AppraisedLandValue
+  bldg_value: AppraisedBldgValue
+  total_value: AppraisedTotal
+  lat: POINT_Y
+  lon: POINT_X
+value_basis: "AppraisedLandValue / AppraisedBldgValue / AppraisedTotal = the County Appraiser's appraised values (market; agricultural land at use value), published as text ('118570.000000'). The portal's disclaimer says 'The appraised values are for current and previous years' and gives no year; the layer has no roll-year field, so tax_year is {as_retrieved: true}: values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. The agricultural acre / value columns are not mapped."
+terms:
+  url: https://geodataportal.net/disclaimer.html
+  summary: "City of Hays / Ellis County GIS Division public ArcGIS Server, no login, token or fee; the service and its siblings carry no copyright or licence text (read 2026-12-18). The portal's disclaimer page (read 2026-12-18) has the City of Hays data disclaimer (no warranty, user indemnifies the City) and the County Appraisal Information Disclaimer ('This public information is furnished as a public service ... The Appraiser's Office and Treasurer's Office assume no liability'), and quotes K.S.A. 45-230 ('No person shall knowingly sell, give or receive, for the purpose of selling or offering for sale, any property or service to persons listed therein, any list of names and addresses contained in, or derived from public records'): recorded as no_mailing_list and no_resale. No redistribution, reproduction or automated-access clause. geodataportal.net/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

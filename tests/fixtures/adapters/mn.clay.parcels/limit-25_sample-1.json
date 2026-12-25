@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 129500,
+   "EMV_TOTAL": 129500,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372722,
+   "PIN": "010000050",
+   "POSTCOMM": null,
+   "PropertyAddress": null,
+   "TAX_ADD_L1": "TESTOWNER 2D0F79",
+   "TAX_ADD_L2": "TAMPA",
+   "TAX_ADD_L3": "FL",
+   "TAX_ADD_L4": "33630",
+   "TAX_NAME": "TESTOWNER 0B489D",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "360 Pub Util RR",
+   "ZIP": null
+  },
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 46000,
+   "EMV_TOTAL": 46000,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372723,
+   "PIN": "010011400",
+   "POSTCOMM": null,
+   "PropertyAddress": null,
+   "TAX_ADD_L1": "TESTOWNER 61BC31",
+   "TAX_ADD_L2": "BARNESVILLE",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56514",
+   "TAX_NAME": "TESTOWNER 8B4CCE",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "200 Agricultural",
+   "ZIP": null
+  },
+  {
+   "EMV_BLDG": 240100,
+   "EMV_LAND": 85000,
+   "EMV_TOTAL": 325100,
+   "HOMESTEAD": "Yes",
+   "OBJECTID": 9372724,
+   "PIN": "010133001",
+   "POSTCOMM": "BARNESVILLE",
+   "PropertyAddress": "1794 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER EA5FA6",
+   "TAX_ADD_L2": "BARNESVILLE",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56514",
+   "TAX_NAME": "TESTOWNER 684BDB",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "100 Res 1 unit",
+   "ZIP": "56514"
+  },
+  {
+   "EMV_BLDG": 265700,
+   "EMV_LAND": 1192000,
+   "EMV_TOTAL": 1457700,
+   "HOMESTEAD": "Yes",
+   "OBJECTID": 9372725,
+   "PIN": "040282800",
+   "POSTCOMM": "HAWLEY",
+   "PropertyAddress": "6266 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 8EAD43",
+   "TAX_ADD_L2": "HAWLEY",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56549",
+   "TAX_NAME": "TESTOWNER 3FCFE2",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "200 Agricultural/940 Wetlands",
+   "ZIP": "56549"
+  },
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 205600,
+   "EMV_TOTAL": 205600,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372726,
+   "PIN": "529000040",
+   "POSTCOMM": "DILWORTH",
+   "PropertyAddress": "496 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER B53C5D",
+   "TAX_ADD_L2": "FARGO",
+   "TAX_ADD_L3": "ND",
+   "TAX_ADD_L4": "58107-0510",
+   "TAX_NAME": "TESTOWNER 399BAB INC",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "300 Commercial",
+   "ZIP": "56529"
+  },
+  {
+   "EMV_BLDG": 9300,
+   "EMV_LAND": 101800,
+   "EMV_TOTAL": 111100,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372727,
+   "PIN": "529000050",
+   "POSTCOMM": "DILWORTH",
+   "PropertyAddress": "5745 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER AD091C",
+   "TAX_ADD_L2": "DILWORTH",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56529-0187",
+   "TAX_NAME": "TESTOWNER 7B5B02",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "958 Muni Srvc Other",
+   "ZIP": "56529"
+  },
+  {
+   "EMV_BLDG": 341400,
+   "EMV_LAND": 831800,
+   "EMV_TOTAL": 1173200,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372728,
+   "PIN": "529000060",
+   "POSTCOMM": "DILWORTH",
+   "PropertyAddress": "8818 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER AD01A0",
+   "TAX_ADD_L2": "SPOKANE",
+   "TAX_ADD_L3": "WA",
+   "TAX_ADD_L4": "99223",
+   "TAX_NAME": "TESTOWNER 46A9AF LLC",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "350 MH Park",
+   "ZIP": "56529"
+  },
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 233600,
+   "EMV_TOTAL": 233600,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372729,
+   "PIN": "529000070",
+   "POSTCOMM": "DILWORTH",
+   "PropertyAddress": "6565 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER B53C5D",
+   "TAX_ADD_L2": "FARGO",
+   "TAX_ADD_L3": "ND",
+   "TAX_ADD_L4": "58107-0510",
+   "TAX_NAME": "TESTOWNER 399BAB INC",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "300 Commercial",
+   "ZIP": "56529"
+  },
+  {
+   "EMV_BLDG": 616500,
+   "EMV_LAND": 94400,
+   "EMV_TOTAL": 710900,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372730,
+   "PIN": "529000080",
+   "POSTCOMM": "DILWORTH",
+   "PropertyAddress": "8814 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 4C99C2",
+   "TAX_ADD_L2": "BARNESVILLE",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56514",
+   "TAX_NAME": "TESTOWNER 5F9409 LLC",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "110 Apt 4+ units",
+   "ZIP": "56529"
+  },
+  {
+   "EMV_BLDG": 661200,
+   "EMV_LAND": 72600,
+   "EMV_TOTAL": 733800,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372731,
+   "PIN": "529000100",
+   "POSTCOMM": "DILWORTH",
+   "PropertyAddress": "6051 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 4C99C2",
+   "TAX_ADD_L2": "BARNESVILLE",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56514",
+   "TAX_NAME": "TESTOWNER 5F9409 LLC",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "110 Apt 4+ units",
+   "ZIP": "56529"
+  },
+  {
+   "EMV_BLDG": 24900,
+   "EMV_LAND": 31200,
+   "EMV_TOTAL": 56100,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372732,
+   "PIN": "529000110",
+   "POSTCOMM": null,
+   "PropertyAddress": null,
+   "TAX_ADD_L1": "TESTOWNER AD091C",
+   "TAX_ADD_L2": "DILWORTH",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56529-0187",
+   "TAX_NAME": "TESTOWNER 7B5B02",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "958 Muni Srvc Other",
+   "ZIP": null
+  },
+  {
+   "EMV_BLDG": 84200,
+   "EMV_LAND": 10000,
+   "EMV_TOTAL": 94200,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372733,
+   "PIN": "554000570",
+   "POSTCOMM": "GLYNDON",
+   "PropertyAddress": "3651 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 9E1C74",
+   "TAX_ADD_L2": "PERHAM",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56573",
+   "TAX_NAME": "TESTOWNER E745F5",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "305 Industrial",
+   "ZIP": "56547"
+  },
+  {
+   "EMV_BLDG": 262500,
+   "EMV_LAND": 8800,
+   "EMV_TOTAL": 271300,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372734,
+   "PIN": "554000580",
+   "POSTCOMM": "GLYNDON",
+   "PropertyAddress": "709 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER F636D2",
+   "TAX_ADD_L2": "GLYNDON",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56547",
+   "TAX_NAME": "TESTOWNER F2ED97",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "956 Muni Srvc Ent",
+   "ZIP": "56547"
+  },
+  {
+   "EMV_BLDG": 54700,
+   "EMV_LAND": 8800,
+   "EMV_TOTAL": 63500,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372735,
+   "PIN": "554000610",
+   "POSTCOMM": "GLYNDON",
+   "PropertyAddress": "3926 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 9FD568",
+   "TAX_ADD_L2": "GLYNDON",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56547",
+   "TAX_NAME": "TESTOWNER E74544",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "305 Industrial",
+   "ZIP": "56547"
+  },
+  {
+   "EMV_BLDG": 298500,
+   "EMV_LAND": 98200,
+   "EMV_TOTAL": 396700,
+   "HOMESTEAD": "Yes",
+   "OBJECTID": 9372736,
+   "PIN": "040600101",
+   "POSTCOMM": "HAWLEY",
+   "PropertyAddress": "4495 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 66EB83",
+   "TAX_ADD_L2": "HAWLEY",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56549",
+   "TAX_NAME": "TESTOWNER ADCCFE",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "100 Res 1 unit",
+   "ZIP": "56549"
+  },
+  {
+   "EMV_BLDG": 900,
+   "EMV_LAND": 4400,
+   "EMV_TOTAL": 5300,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372737,
+   "PIN": "554000620",
+   "POSTCOMM": "GLYNDON",
+   "PropertyAddress": "7963 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER F636D2",
+   "TAX_ADD_L2": "GLYNDON",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56547",
+   "TAX_NAME": "TESTOWNER F2ED97",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "956 Muni Srvc Ent",
+   "ZIP": "56547"
+  },
+  {
+   "EMV_BLDG": 113400,
+   "EMV_LAND": 4400,
+   "EMV_TOTAL": 117800,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372738,
+   "PIN": "554000630",
+   "POSTCOMM": "GLYNDON",
+   "PropertyAddress": "6900 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER F636D2",
+   "TAX_ADD_L2": "GLYNDON",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56547",
+   "TAX_NAME": "TESTOWNER F2ED97",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "958 Muni Srvc Other",
+   "ZIP": "56547"
+  },
+  {
+   "EMV_BLDG": 138200,
+   "EMV_LAND": 21000,
+   "EMV_TOTAL": 159200,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372739,
+   "PIN": "554000640",
+   "POSTCOMM": "GLYNDON",
+   "PropertyAddress": "3541 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER F636D2",
+   "TAX_ADD_L2": "GLYNDON",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56547",
+   "TAX_NAME": "TESTOWNER F2ED97",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "958 Muni Srvc Other",
+   "ZIP": "56547"
+  },
+  {
+   "EMV_BLDG": 163900,
+   "EMV_LAND": 22100,
+   "EMV_TOTAL": 186000,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372740,
+   "PIN": "554000660",
+   "POSTCOMM": "GLYNDON",
+   "PropertyAddress": "3080 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER B4AA17",
+   "TAX_ADD_L2": "FRAZEE",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56544",
+   "TAX_NAME": "TESTOWNER 3A41DC",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "110 Apt 4+ units",
+   "ZIP": "56547"
+  },
+  {
+   "EMV_BLDG": 275200,
+   "EMV_LAND": 144000,
+   "EMV_TOTAL": 419200,
+   "HOMESTEAD": "Yes",
+   "OBJECTID": 9372741,
+   "PIN": "240243300",
+   "POSTCOMM": "HAWLEY",
+   "PropertyAddress": "6116 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 7EF278",
+   "TAX_ADD_L2": "HAWLEY",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56549",
+   "TAX_NAME": "TESTOWNER 737BD6",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "200 Agricultural",
+   "ZIP": "56549"
+  },
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 220900,
+   "EMV_TOTAL": 220900,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372742,
+   "PIN": "240213400",
+   "POSTCOMM": null,
+   "PropertyAddress": null,
+   "TAX_ADD_L1": "TESTOWNER 34A9C7",
+   "TAX_ADD_L2": "HAWLEY",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56549",
+   "TAX_NAME": "TESTOWNER 747083",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "200 Agricultural",
+   "ZIP": null
+  },
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 52100,
+   "EMV_TOTAL": 52100,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372743,
+   "PIN": "050073300",
+   "POSTCOMM": null,
+   "PropertyAddress": null,
+   "TAX_ADD_L1": "TESTOWNER E882BD",
+   "TAX_ADD_L2": "WOLVERTON",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56594-9511",
+   "TAX_NAME": "TESTOWNER 56D8CC",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "200 Agricultural",
+   "ZIP": null
+  },
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 416500,
+   "EMV_TOTAL": 416500,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372744,
+   "PIN": "090181800",
+   "POSTCOMM": null,
+   "PropertyAddress": null,
+   "TAX_ADD_L1": "TESTOWNER 7D4229",
+   "TAX_ADD_L2": "DILWORTH",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56529",
+   "TAX_NAME": "TESTOWNER 5CF84C",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "200 Agricultural",
+   "ZIP": null
+  },
+  {
+   "EMV_BLDG": 311500,
+   "EMV_LAND": 120400,
+   "EMV_TOTAL": 431900,
+   "HOMESTEAD": "Yes",
+   "OBJECTID": 9372745,
+   "PIN": "010191800",
+   "POSTCOMM": "SABIN",
+   "PropertyAddress": "2473 TEST ST",
+   "TAX_ADD_L1": "TESTOWNER 076C4B",
+   "TAX_ADD_L2": "SABIN",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56580",
+   "TAX_NAME": "TESTOWNER 0BBD20",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "200 Agricultural",
+   "ZIP": "56580"
+  },
+  {
+   "EMV_BLDG": null,
+   "EMV_LAND": 0,
+   "EMV_TOTAL": 0,
+   "HOMESTEAD": "No",
+   "OBJECTID": 9372746,
+   "PIN": "200179006",
+   "POSTCOMM": null,
+   "PropertyAddress": null,
+   "TAX_ADD_L1": "TESTOWNER B739A7",
+   "TAX_ADD_L2": "MOORHEAD",
+   "TAX_ADD_L3": "MN",
+   "TAX_ADD_L4": "56560",
+   "TAX_NAME": "TESTOWNER 9C02EB",
+   "TAX_YEAR": 2026,
+   "USECLASS1": "970 T E Misc Co D 11",
+   "ZIP": null
+  }
+ ],
+ "layer": "https://map.claycountymn.gov/arcgis/rest/services/Authoritative/Tax_Parcels_with_Tax_Data_in_State_Standard/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.5545939,
+    46.7135749
+   ]
+  },
+  {
+   "centroid": [
+    -96.5484119,
+    46.7117031
+   ]
+  },
+  {
+   "centroid": [
+    -96.5670979,
+    46.6777781
+   ]
+  },
+  {
+   "centroid": [
+    -96.2520837,
+    46.8265596
+   ]
+  },
+  {
+   "centroid": [
+    -96.7116813,
+    46.8770814
+   ]
+  },
+  {
+   "centroid": [
+    -96.7140997,
+    46.8773756
+   ]
+  },
+  {
+   "centroid": [
+    -96.7129168,
+    46.8791173
+   ]
+  },
+  {
+   "centroid": [
+    -96.7128482,
+    46.8770796
+   ]
+  },
+  {
+   "centroid": [
+    -96.7109031,
+    46.8786547
+   ]
+  },
+  {
+   "centroid": [
+    -96.7109004,
+    46.8779217
+   ]
+  },
+  {
+   "centroid": [
+    -96.7108555,
+    46.8798644
+   ]
+  },
+  {
+   "centroid": [
+    -96.5791767,
+    46.8745039
+   ]
+  },
+  {
+   "centroid": [
+    -96.5791773,
+    46.8743119
+   ]
+  },
+  {
+   "centroid": [
+    -96.5794769,
+    46.8744099
+   ]
+  },
+  {
+   "centroid": [
+    -96.2903467,
+    46.8694142
+   ]
+  },
+  {
+   "centroid": [
+    -96.5796269,
+    46.8744108
+   ]
+  },
+  {
+   "centroid": [
+    -96.5797269,
+    46.8744115
+   ]
+  },
+  {
+   "centroid": [
+    -96.5799769,
+    46.8744132
+   ]
+  },
+  {
+   "centroid": [
+    -96.5798959,
+    46.8747726
+   ]
+  },
+  {
+   "centroid": [
+    -96.1938881,
+    46.7473649
+   ]
+  },
+  {
+   "centroid": [
+    -96.2515705,
+    46.7486393
+   ]
+  },
+  {
+   "centroid": [
+    -96.5457009,
+    46.7766906
+   ]
+  },
+  {
+   "centroid": [
+    -96.7989007,
+    47.1181722
+   ]
+  },
+  {
+   "centroid": [
+    -96.654112,
+    46.6722566
+   ]
+  },
+  {
+   "centroid": [
+    -96.6435198,
+    46.9343935
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN NOT IN ('ROAD', 'RIVER')) AND (1=1)"
+}

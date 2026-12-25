@@ -1,0 +1,26 @@
+source_id: il.bureau.parcels
+state: IL
+# Bureau County (IL) tax parcels with the assessment roll joined, as published in the county's
+# ArcGIS Online org for its Sidwell Portico parcel site (item 'Parcel_BureauIL', owner
+# bureaucountysa; 31,875 rows on 2026-12-18, data last edited 2026-03-11; PrimaryName on 31,589):
+# owner name only.
+# PrimaryAddress holds the owner's whole address in one string with '~' between the street and
+# 'CITY, ST  ZIP'; the adapter only splits 'LINE, CITY, ST ZIP', so it is not mapped rather than
+# stored as a garbled street line. The layer has no property (situs) address.
+layer_url: https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/Parcel_BureauIL/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "011"}
+fields:
+  parcel_id: PIN   # 10-digit PIN (ParcelNumber is the dashed form, blank on 668 rows)
+  owner1: PrimaryName
+  land_use_code: UseCode
+value_basis: "No value field with a roll year: Land, Farmland, Bulding and Farm_Buildings (assessed values) are present, with no total column and no roll-year field; Taxable_Value holds unrelated large integers. No values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3a2f67f6f9c64426a2e3a9e424948a89
+  summary: "Public hosted feature service in Bureau County's ArcGIS Online org (item owner bureaucountysa), no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18); the org's other items carry only Esri template licences. The county's Sidwell Portico parcel site (Experience 759f743de39444d49c4c89a10915a2e8) disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and Bureau County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

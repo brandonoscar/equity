@@ -183,6 +183,8 @@ from equity.adapters.tx.denton_taxroll import (
 from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
 from equity.adapters.tx.harris_clerk_rp import HarrisClerkRealProperty
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
+from equity.adapters.tx.harris_district_addresses import HarrisDistrictCivilPartyAddresses
+from equity.adapters.tx.harris_district_parties import HarrisDistrictCivilCaseParties
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
 from equity.adapters.tx.stratmap import TexasStratMapParcels
@@ -408,6 +410,8 @@ _ALL: tuple[type[Adapter], ...] = (
     UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
     RichmondCivilJudgments,  # Augusta-Richmond County GA Superior and State Court dockets
     WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
+    HarrisDistrictCivilCaseParties,
+    HarrisDistrictCivilPartyAddresses,
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,

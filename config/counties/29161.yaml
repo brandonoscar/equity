@@ -1,0 +1,36 @@
+source_id: mo.phelps.parcels
+state: MO
+# Phelps County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Phelps_County_MO_Public, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Boundary' (22,016 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values. Layer 'Parcel Boundary' of the county's public site
+# (Phelps_County_MO_Public). DEEDHOLDER2-5 (further owners, under 5% of rows) are not mapped.
+layer_url: https://phelpsgis.integritygis.com/Geocortex/Essentials/REST/sites/Phelps_County_MO_Public/map/mapservices/7/rest/services/x/MapServer/6
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 10000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "161"}
+fields:
+  parcel_id: PARCELPIN
+  owner1: DEEDHOLDER
+  mail_line1: MAILTO_ADDRESS1
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: [HOUSENUM, ADDRESS]
+  situs_city: CITY
+  situs_state: {const: MO}
+  situs_zip: ZIP
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  total_value: CUR_TOTALVAL
+  assessed_value: CUR_TOTALASSESSEDVAL
+value_basis: "CUR_TOTALVAL = the Assessor's current total appraised value (market value; agricultural land at its productive value); CUR_TOTALASSESSEDVAL = current total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised). No roll-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). Class splits and Document (recording number) are not mapped."
+terms:
+  url: https://phelpsgis.integritygis.com/Geocortex/Essentials/REST/sites/Phelps_County_MO_Public
+  summary: "Phelps County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Phelps_County_MO_Public; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. phelpsgis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

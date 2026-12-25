@@ -1,0 +1,37 @@
+source_id: mi.van_buren.parcels
+state: MI
+# Van Buren County (MI) 'County wide parcels. View Only', the layer of the County's Parcel Viewer
+# (ArcGIS Online item owner ElsnerWalter, in the county org that also publishes VBC_Imagery_2026,
+# the county drains and property addresses; 51,318 rows on 2026-12-18, data last edited
+# 2026-06-16; PARCEL_NO and OWNERNAME on 50,996, CURRMBORA above 0 on 48,706): owner, owner
+# mailing address, property address, class, current assessed and taxable value, principal
+# residence exemption percent.
+# PREVMBORA / PREVMBORT are empty on every row (2026-12-18) and are not mapped.
+layer_url: https://services3.arcgis.com/fOViEAUKl91t9cT6/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "159"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_NO   # '80-01-024-014-60'
+  owner1: OWNERNAME
+  mail_line1: OWNSTRADD
+  mail_city: OWNCITY
+  mail_state: OWNST
+  mail_zip: OWNZIP
+  situs_line1: ADDRESSALL
+  situs_city: PROPCITY
+  situs_state: STATE
+  situs_zip: PROPZIP
+  land_use_code: CURRCLASS
+  assessed_value: CURRMBORA
+  homestead: CURRHOME
+value_basis: "CURRMBORA = current assessed value after the March Board of Review (Michigan: 50% of true cash value); CURRMBORT (current taxable value, capped under Proposal A) is not mapped. CURRHOME = current principal residence exemption percent, mapped as homestead (> 0). The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. LEGAL / LEGALDESC are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=527a0bd411454b79aebccd5a501a8fcd
+  summary: "Van Buren County ArcGIS Online org (items by ElsnerWalter and ParmanJoe: County Parcel Viewer, VBC_Imagery_2026, County_Drains_view, Property_Addresses_View) item 'Parcels', snippet 'County wide parcels. View Only', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

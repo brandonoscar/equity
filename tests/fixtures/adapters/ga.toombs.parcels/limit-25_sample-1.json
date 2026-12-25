@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "Parcel_No": "C01    001",
+   "address1": "8605 TEST ST",
+   "address2": " ",
+   "city": "VIDALIA",
+   "curr_val": 487693,
+   "digclass": "R",
+   "lastname": "TESTOWNER 59AEE8",
+   "state": "GA",
+   "zip_code": "30474"
+  },
+  {
+   "OBJECTID": 2,
+   "Parcel_No": "C01    001A",
+   "address1": " ",
+   "address2": "4541 TEST ST",
+   "city": "UVALDA",
+   "curr_val": 33024,
+   "digclass": "R",
+   "lastname": "TESTOWNER 5154F7",
+   "state": "GA",
+   "zip_code": "30473"
+  },
+  {
+   "OBJECTID": 3,
+   "Parcel_No": "C01    001B",
+   "address1": "3920 TEST ST",
+   "address2": "2530 TEST ST",
+   "city": "EAST DUBLIN",
+   "curr_val": 11136,
+   "digclass": "R",
+   "lastname": "TESTOWNER 9D9F36",
+   "state": "GA",
+   "zip_code": "31027"
+  },
+  {
+   "OBJECTID": 4,
+   "Parcel_No": "C01    001C",
+   "address1": "1878 TEST ST",
+   "address2": "2186 TEST ST",
+   "city": "UVALDA",
+   "curr_val": 33024,
+   "digclass": "R",
+   "lastname": "TESTOWNER 30105C",
+   "state": "GA",
+   "zip_code": "30473"
+  },
+  {
+   "OBJECTID": 5,
+   "Parcel_No": "C01    001D",
+   "address1": "8917 TEST ST",
+   "address2": "1359 TEST ST",
+   "city": "BONAIRE",
+   "curr_val": 11040,
+   "digclass": "R",
+   "lastname": "TESTOWNER E37EB8",
+   "state": "GA",
+   "zip_code": "31005"
+  },
+  {
+   "OBJECTID": 6,
+   "Parcel_No": "C01    001E",
+   "address1": "2151 TEST ST",
+   "address2": "2941 TEST ST",
+   "city": "DUBLIN",
+   "curr_val": 11040,
+   "digclass": "R",
+   "lastname": "TESTOWNER E37EB8",
+   "state": "GA",
+   "zip_code": "31021"
+  },
+  {
+   "OBJECTID": 7,
+   "Parcel_No": "C01    002",
+   "address1": " ",
+   "address2": "2530 TEST ST",
+   "city": "DUBLIN",
+   "curr_val": 33024,
+   "digclass": "R",
+   "lastname": "TESTOWNER 9D9F36",
+   "state": "GA",
+   "zip_code": "31021"
+  },
+  {
+   "OBJECTID": 8,
+   "Parcel_No": "C01    003",
+   "address1": " ",
+   "address2": "5851 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 51993,
+   "digclass": "A",
+   "lastname": "TESTOWNER 27D8F6",
+   "state": "GA",
+   "zip_code": "304750269"
+  },
+  {
+   "OBJECTID": 9,
+   "Parcel_No": "C01    003A",
+   "address1": "963 TEST ST",
+   "address2": "2080 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 15580,
+   "digclass": "R",
+   "lastname": "TESTOWNER 772F81",
+   "state": "GA",
+   "zip_code": "304751600"
+  },
+  {
+   "OBJECTID": 10,
+   "Parcel_No": "C01    003B",
+   "address1": "6805 TEST ST",
+   "address2": " ",
+   "city": "VIDALIA",
+   "curr_val": 640218,
+   "digclass": "R",
+   "lastname": "TESTOWNER EA09F3",
+   "state": "GA",
+   "zip_code": "30475"
+  },
+  {
+   "OBJECTID": 11,
+   "Parcel_No": "C01    004",
+   "address1": " ",
+   "address2": "7127 TEST ST",
+   "city": "ATLANTA",
+   "curr_val": 17100,
+   "digclass": "R",
+   "lastname": "TESTOWNER 6CFFC7",
+   "state": "GA",
+   "zip_code": "30316"
+  },
+  {
+   "OBJECTID": 12,
+   "Parcel_No": "C01    005",
+   "address1": "8316 TEST ST",
+   "address2": "3969 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 157545,
+   "digclass": "R",
+   "lastname": "TESTOWNER 4584BB",
+   "state": "GA",
+   "zip_code": "30474"
+  },
+  {
+   "OBJECTID": 13,
+   "Parcel_No": "C01    006",
+   "address1": "3724 TEST ST",
+   "address2": "9003 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 235292,
+   "digclass": "R",
+   "lastname": "TESTOWNER BC58F1",
+   "state": "GA",
+   "zip_code": "30474"
+  },
+  {
+   "OBJECTID": 14,
+   "Parcel_No": "C01    009",
+   "address1": "5615 TEST ST",
+   "address2": "6152 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 687251,
+   "digclass": "R",
+   "lastname": "TESTOWNER 3EDF64",
+   "state": "GA",
+   "zip_code": "30474"
+  },
+  {
+   "OBJECTID": 15,
+   "Parcel_No": "C01    010",
+   "address1": "3412 TEST ST",
+   "address2": "4692 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 167542,
+   "digclass": "A",
+   "lastname": "TESTOWNER F3B52B",
+   "state": "GA",
+   "zip_code": "30475"
+  },
+  {
+   "OBJECTID": 16,
+   "Parcel_No": "C01    010A",
+   "address1": "3262 TEST ST",
+   "address2": "7238 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 271855,
+   "digclass": "V",
+   "lastname": "TESTOWNER 8BBE34",
+   "state": "GA",
+   "zip_code": "30474"
+  },
+  {
+   "OBJECTID": 17,
+   "Parcel_No": "C01    010B",
+   "address1": "4015 TEST ST",
+   "address2": " ",
+   "city": "VIDALIA",
+   "curr_val": 9750,
+   "digclass": "R",
+   "lastname": "TESTOWNER F623C1 LLC",
+   "state": "GA",
+   "zip_code": "30474"
+  },
+  {
+   "OBJECTID": 18,
+   "Parcel_No": "C01    010C",
+   "address1": "6928 TEST ST",
+   "address2": "7840 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 564041,
+   "digclass": "R",
+   "lastname": "TESTOWNER 8BBE34",
+   "state": "GA",
+   "zip_code": "30474"
+  },
+  {
+   "OBJECTID": 19,
+   "Parcel_No": "C01    UT01",
+   "address1": "6215 TEST ST",
+   "address2": "992 TEST ST",
+   "city": "LYONS",
+   "curr_val": 36017013,
+   "digclass": "U",
+   "lastname": "TESTOWNER 8ECBA7",
+   "state": "GA",
+   "zip_code": "30436"
+  },
+  {
+   "OBJECTID": 20,
+   "Parcel_No": "C01    UT03",
+   "address1": "5561 TEST ST",
+   "address2": "2139 TEST ST",
+   "city": "SAINT LOUIS",
+   "curr_val": 1701787,
+   "digclass": "U",
+   "lastname": "TESTOWNER 987169",
+   "state": "MO",
+   "zip_code": "63101"
+  },
+  {
+   "OBJECTID": 21,
+   "Parcel_No": "C01    UT07",
+   "address1": "1445 TEST ST",
+   "address2": "4031 TEST ST",
+   "city": "AUSTIN",
+   "curr_val": 2025547,
+   "digclass": "U",
+   "lastname": "TESTOWNER F2ABA4",
+   "state": "TX",
+   "zip_code": "787012750"
+  },
+  {
+   "OBJECTID": 22,
+   "Parcel_No": "C01    UT09",
+   "address1": "6575 TEST ST",
+   "address2": "1938 TEST ST",
+   "city": "ATLANTA",
+   "curr_val": 19332017,
+   "digclass": "U",
+   "lastname": "TESTOWNER 6FCFA3 CO",
+   "state": "GA",
+   "zip_code": "303083374"
+  },
+  {
+   "OBJECTID": 23,
+   "Parcel_No": "C01    UT12",
+   "address1": "1367 TEST ST",
+   "address2": "4871 TEST ST",
+   "city": "TUCKER",
+   "curr_val": 263495,
+   "digclass": "U",
+   "lastname": "TESTOWNER 5EBFD6",
+   "state": "GA",
+   "zip_code": "300841349"
+  },
+  {
+   "OBJECTID": 24,
+   "Parcel_No": "C01    UT14",
+   "address1": "7239 TEST ST",
+   "address2": "5345 TEST ST",
+   "city": "ATLANTA",
+   "curr_val": 1000,
+   "digclass": "U",
+   "lastname": "TESTOWNER 6FCFA3 CO",
+   "state": "GA",
+   "zip_code": "303083374"
+  },
+  {
+   "OBJECTID": 25,
+   "Parcel_No": "C01A   003",
+   "address1": "4799 TEST ST",
+   "address2": "7086 TEST ST",
+   "city": "VIDALIA",
+   "curr_val": 13898,
+   "digclass": "R",
+   "lastname": "TESTOWNER D72812",
+   "state": "GA",
+   "zip_code": "30474"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/HHvUPZ2XuLOAJxjR/arcgis/rest/services/Toombs_County_Wide_View/FeatureServer/19",
+ "shapes": [
+  {
+   "centroid": [
+    -82.4459306,
+    32.1964827
+   ]
+  },
+  {
+   "centroid": [
+    -82.4452791,
+    32.1951974
+   ]
+  },
+  {
+   "centroid": [
+    -82.4448138,
+    32.1957354
+   ]
+  },
+  {
+   "centroid": [
+    -82.4442495,
+    32.1964662
+   ]
+  },
+  {
+   "centroid": [
+    -82.4445024,
+    32.196133
+   ]
+  },
+  {
+   "centroid": [
+    -82.444654,
+    32.1959497
+   ]
+  },
+  {
+   "centroid": [
+    -82.4445823,
+    32.1946286
+   ]
+  },
+  {
+   "centroid": [
+    -82.4440758,
+    32.193711
+   ]
+  },
+  {
+   "centroid": [
+    -82.4459859,
+    32.1916712
+   ]
+  },
+  {
+   "centroid": [
+    -82.4440852,
+    32.1913519
+   ]
+  },
+  {
+   "centroid": [
+    -82.4462863,
+    32.1945452
+   ]
+  },
+  {
+   "centroid": [
+    -82.4457375,
+    32.194062
+   ]
+  },
+  {
+   "centroid": [
+    -82.446474,
+    32.1936952
+   ]
+  },
+  {
+   "centroid": [
+    -82.4458353,
+    32.1896163
+   ]
+  },
+  {
+   "centroid": [
+    -82.4452696,
+    32.1794612
+   ]
+  },
+  {
+   "centroid": [
+    -82.4450831,
+    32.1847072
+   ]
+  },
+  {
+   "centroid": [
+    -82.4446522,
+    32.1820579
+   ]
+  },
+  {
+   "centroid": [
+    -82.4446951,
+    32.1854057
+   ]
+  },
+  {
+   "centroid": [
+    -82.3621754,
+    32.2247851
+   ]
+  },
+  {
+   "centroid": [
+    -82.3005264,
+    32.0649239
+   ]
+  },
+  {
+   "centroid": [
+    -82.2914623,
+    32.1996961
+   ]
+  },
+  {
+   "centroid": [
+    -82.3526807,
+    31.9485647
+   ]
+  },
+  {
+   "centroid": [
+    -82.3617899,
+    32.1329511
+   ]
+  },
+  {
+   "centroid": [
+    -82.3350251,
+    31.9444662
+   ]
+  },
+  {
+   "centroid": [
+    -82.4486237,
+    32.1806758
+   ]
+  }
+ ],
+ "where": "1=1"
+}

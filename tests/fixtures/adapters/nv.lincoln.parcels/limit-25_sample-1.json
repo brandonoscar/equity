@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_12": 1,
+   "adj_cap_val": 2766522,
+   "dsp_strap": "005-031-02",
+   "owner_addr": null,
+   "owner_name": "TESTOWNER 3BA57B",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  },
+  {
+   "OBJECTID_12": 2,
+   "adj_cap_val": 37947,
+   "dsp_strap": "005-031-03",
+   "owner_addr": "TESTOWNER 89D1D6",
+   "owner_name": "TESTOWNER 0E2E0A LLC",
+   "site_addr": "TESTOWNER 3DD503",
+   "use_cd": 310,
+   "use_dscr": "Two Single Family Units"
+  },
+  {
+   "OBJECTID_12": 3,
+   "adj_cap_val": 1478358,
+   "dsp_strap": "005-081-01",
+   "owner_addr": null,
+   "owner_name": "TESTOWNER 3BA57B",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  },
+  {
+   "OBJECTID_12": 4,
+   "adj_cap_val": 149,
+   "dsp_strap": "005-141-11",
+   "owner_addr": "TESTOWNER 739B5C",
+   "owner_name": "TESTOWNER D11033",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 5,
+   "adj_cap_val": 48972,
+   "dsp_strap": "005-121-08",
+   "owner_addr": "TESTOWNER 001176",
+   "owner_name": "TESTOWNER BA908B",
+   "site_addr": "TESTOWNER 973D34",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 6,
+   "adj_cap_val": 131997,
+   "dsp_strap": "005-121-02",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": "TESTOWNER C3518B",
+   "use_cd": 692,
+   "use_dscr": "Agricultural Deferred with Residence"
+  },
+  {
+   "OBJECTID_12": 7,
+   "adj_cap_val": 109480,
+   "dsp_strap": "005-121-04",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 8,
+   "adj_cap_val": 271,
+   "dsp_strap": "005-131-13",
+   "owner_addr": "TESTOWNER 25B7E2",
+   "owner_name": "TESTOWNER 4C89EA",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 9,
+   "adj_cap_val": 126533,
+   "dsp_strap": "005-121-06",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": "TESTOWNER DA3EB7",
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 10,
+   "adj_cap_val": 61916,
+   "dsp_strap": "005-121-12",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 11,
+   "adj_cap_val": 156,
+   "dsp_strap": "005-131-14",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 434CE3 LLC",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 12,
+   "adj_cap_val": 196,
+   "dsp_strap": "005-161-03",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 434CE3 LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 13,
+   "adj_cap_val": 453,
+   "dsp_strap": "005-171-17",
+   "owner_addr": "TESTOWNER 363C54",
+   "owner_name": "TESTOWNER A1EE2B",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 14,
+   "adj_cap_val": 14000,
+   "dsp_strap": "005-181-03",
+   "owner_addr": "TESTOWNER A023C8",
+   "owner_name": "TESTOWNER 8738E6",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  },
+  {
+   "OBJECTID_12": 15,
+   "adj_cap_val": 1715,
+   "dsp_strap": "005-161-23",
+   "owner_addr": "TESTOWNER 363C54",
+   "owner_name": "TESTOWNER A1EE2B",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 16,
+   "adj_cap_val": 2768,
+   "dsp_strap": "005-271-04",
+   "owner_addr": "TESTOWNER 08F70E",
+   "owner_name": "TESTOWNER 22C69B LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 17,
+   "adj_cap_val": 1381,
+   "dsp_strap": "005-271-01",
+   "owner_addr": "TESTOWNER 08F70E",
+   "owner_name": "TESTOWNER 22C69B LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 18,
+   "adj_cap_val": 235,
+   "dsp_strap": "005-171-13",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 434CE3 LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 19,
+   "adj_cap_val": 235,
+   "dsp_strap": "005-171-25",
+   "owner_addr": "TESTOWNER 25B7E2",
+   "owner_name": "TESTOWNER 4C89EA",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 20,
+   "adj_cap_val": 33,
+   "dsp_strap": "005-171-30",
+   "owner_addr": "TESTOWNER 08F70E",
+   "owner_name": "TESTOWNER 22C69B LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 21,
+   "adj_cap_val": 21,
+   "dsp_strap": "005-171-28",
+   "owner_addr": "TESTOWNER 739B5C",
+   "owner_name": "TESTOWNER DF1E5E",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 22,
+   "adj_cap_val": 69641,
+   "dsp_strap": "005-221-09",
+   "owner_addr": "TESTOWNER 169863",
+   "owner_name": "TESTOWNER FE109B",
+   "site_addr": "TESTOWNER DC922E",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 23,
+   "adj_cap_val": 98515,
+   "dsp_strap": "005-251-17",
+   "owner_addr": "TESTOWNER 86EA0B",
+   "owner_name": "TESTOWNER 9F66C6",
+   "site_addr": "TESTOWNER C950EC",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 24,
+   "adj_cap_val": 65282,
+   "dsp_strap": "005-231-36",
+   "owner_addr": "TESTOWNER 789D5E",
+   "owner_name": "TESTOWNER AA6CAF",
+   "site_addr": "TESTOWNER 3B4478",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 25,
+   "adj_cap_val": 17500,
+   "dsp_strap": "005-251-11",
+   "owner_addr": "TESTOWNER 4F10F6",
+   "owner_name": "TESTOWNER DA750D",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/zEd0UM6DWpfqnURg/arcgis/rest/services/Tax_Parcels_Viewer/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -114.6209342,
+    38.6335229
+   ]
+  },
+  {
+   "centroid": [
+    -114.6335495,
+    38.6431765
+   ]
+  },
+  {
+   "centroid": [
+    -114.9756409,
+    38.4145953
+   ]
+  },
+  {
+   "centroid": [
+    -114.2431937,
+    38.3692445
+   ]
+  },
+  {
+   "centroid": [
+    -114.6116015,
+    38.3606901
+   ]
+  },
+  {
+   "centroid": [
+    -114.5929016,
+    38.3572886
+   ]
+  },
+  {
+   "centroid": [
+    -114.5563671,
+    38.3470967
+   ]
+  },
+  {
+   "centroid": [
+    -114.3075388,
+    38.342643
+   ]
+  },
+  {
+   "centroid": [
+    -114.5586616,
+    38.3371301
+   ]
+  },
+  {
+   "centroid": [
+    -114.5724659,
+    38.3409365
+   ]
+  },
+  {
+   "centroid": [
+    -114.2983315,
+    38.3317894
+   ]
+  },
+  {
+   "centroid": [
+    -114.2025033,
+    38.3178404
+   ]
+  },
+  {
+   "centroid": [
+    -114.4045031,
+    38.3205219
+   ]
+  },
+  {
+   "centroid": [
+    -114.5978689,
+    38.3201302
+   ]
+  },
+  {
+   "centroid": [
+    -114.2760466,
+    38.3105635
+   ]
+  },
+  {
+   "centroid": [
+    -114.1847249,
+    38.2815972
+   ]
+  },
+  {
+   "centroid": [
+    -114.1979229,
+    38.2816111
+   ]
+  },
+  {
+   "centroid": [
+    -114.3265654,
+    38.2670258
+   ]
+  },
+  {
+   "centroid": [
+    -114.3725865,
+    38.2670342
+   ]
+  },
+  {
+   "centroid": [
+    -114.3691379,
+    38.2620557
+   ]
+  },
+  {
+   "centroid": [
+    -114.3725876,
+    38.2620552
+   ]
+  },
+  {
+   "centroid": [
+    -114.4353279,
+    38.2626283
+   ]
+  },
+  {
+   "centroid": [
+    -114.6326282,
+    38.2641803
+   ]
+  },
+  {
+   "centroid": [
+    -114.4471997,
+    38.2555675
+   ]
+  },
+  {
+   "centroid": [
+    -114.6320565,
+    38.2551194
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,33 @@
+source_id: ok.rogers.parcels
+state: OK
+# INCOG (Indian Nations Council of Governments) regional GIS server, 'Parcels_RogersCo'
+# FeatureServer layer 0 (51,965 rows on 2026-12-18; layer copyrightText 'Rogers County
+# Assessor', description 'Parcels in Rogers County. It was last updated July 2023.'): parcel
+# polygons with the Assessor's owner name, situs, property class and legal description. NO
+# mailing address and NO values: the layer carries none. No date field, so the age of the owner
+# names is not known from the layer (INCOG's Creek layer with the same 'July 2023' wording
+# carries 2026 sales, so INCOG refreshes these layers without changing the text); owner rows are
+# recorded with the retrieval date.
+# CADASTRAL (the Assessor's map number, '01-19-16-01800') is blank on 1,628 rows, which also have
+# no owner, CAMA account or class (polygons without a roll record) and are skipped. SITUS is
+# blank on 11,146 rows. ACCOUNT / CAMA (account number), YEARBUILT, TOTALAREA, LOTSIZE and the
+# legal description are not mapped.
+layer_url: https://map11.incog.org/arcgis11wa/rest/services/Parcels_RogersCo/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "131"}
+fields:
+  parcel_id: CADASTRAL
+  owner1: OWNERSNAM
+  situs_line1: SITUS     # street address only, no situs city or ZIP
+  situs_state: {const: OK}
+  land_use_code: PROPERTYC   # 'URP', 'RRP', 'RA', 'RR', 'UR', 'UCP', 'STAT' ...
+value_basis: "The layer has no value fields (OBJECTID, ACCOUNT, CAMA, CADASTRAL, LOTSIZE, OWNERSNAM, DESCRIPTI, PROPERTYC, LEGAL, SITUS, YEARBUILT, TOTALAREA, areas), so no assessment facts are emitted and no tax_year is mapped."
+terms:
+  url: https://map11.incog.org/arcgis11wa/rest/services/Parcels_RogersCo/FeatureServer
+  summary: "INCOG regional GIS (Tulsa-area council of governments), 'Parcels_RogersCo' FeatureServer (Query only), public, no login, token or fee; 51,965 rows on 2026-12-18. Layer copyrightText 'Rogers County Assessor'; service item info licenseInfo and accessInformation empty. INCOG's general map disclaimer on the same server ('This map is provided as a public resource for general information only ... not intended to replace any official source ... Copyright 2021 INCOG') limits warranty only; no ban on reproduction, redistribution, commercial or automated use found. The Rogers County Assessor's own map (rogersok.interactivegis.com) is a vendor web app, not used. map11.incog.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

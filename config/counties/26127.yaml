@@ -1,0 +1,38 @@
+source_id: mi.oceana.parcels
+state: MI
+# Oceana County (MI) parcels joined to the assessing roll, the layer of the County's 'Oceana
+# County Parcel Viewer - External' (ArcGIS Online item 'Parcel Join View Layer', owner
+# oceanacogis; 26,678 rows on 2026-12-18, data last edited 2026-12-14; Full_Name on 26,385,
+# Prop_Street_Num on 18,164 (12 are '0'), Current_Mbor_Sev above 0 on 24,320): owner, owner
+# mailing address, property address, class, current and previous assessed / SEV / taxable value,
+# last sale with grantor and grantee.
+# Name_Extra (filled on 4,121 rows) is not documented (a second owner or in-care-of line) and is
+# not mapped.
+layer_url: https://services8.arcgis.com/qB4jROUe2zYBi3yY/arcgis/rest/services/Parcel_Join_View_Layer/FeatureServer/0
+order_by: ObjectId
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "127"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: Parcel_Number   # '002-450-028-00' (PIN on the parcel polygon)
+  owner1: Full_Name
+  mail_line1: Owner_Addres
+  mail_city: Owner_City
+  mail_state: Owner_State
+  mail_zip: Owner_ZIP
+  situs_line1: [Prop_Street_Num, Property_Pre_Directional, Property_Street_Name, Property_Street_Suffix]
+  situs_city: Property_City
+  situs_state: {const: MI}
+  situs_zip: Property_ZIP
+  land_use_code: Code
+  land_use_desc: Code_Description
+  assessed_value: Current_Mbor_Sev
+value_basis: "Current_Mbor_Sev = current state equalized value after the March Board of Review (Michigan: 50% of true cash value, MCL 211.27a); Current_Assessed, Current_Mbor_Taxable (capped under Proposal A) and the Previous_Year_* columns are not mapped. The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. SaleDate is the sale date, not a recording date, so Liber_Page writes no instrument; Grantor / Grantee, SalePrice and the legal description are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a449c6eb94ca46d4b3351f16ba115f57
+  summary: "Oceana County GIS ArcGIS Online org (items by oceanacogis: Oceana County Parcel Viewer - External, Mailing List App, county roads, PLSS and lakes views) item 'Parcel Join View Layer', public hosted feature view, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

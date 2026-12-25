@@ -1,0 +1,37 @@
+source_id: tx.el_paso.parcels
+state: TX
+# City of El Paso GIS parcel layer with the El Paso Central Appraisal District roll joined
+# (CachedServices / Parcels_Uncached FeatureServer layer 0 'testing.DBO.Parcels' on the city's
+# ArcGIS Server gis.elpasotexas.gov, countywide; 404,577 rows on 2026-12-19, PROP_VAL_Y 2026 on
+# all but 3,960 rows without a roll record; the filter drops the 3,731 shapes with PROP_ID 0
+# or null): owner, owner mailing address, situs, state class, year built.
+# tx.statewide.parcels (StratMap, annual) keys the same district property id.
+# The city firewall answers 403 to a where clause holding "1=1" (the adapter's sample=1 query),
+# so the fixture was recorded with an OBJECTID window (oid_min=1 oid_max=200), as full runs query.
+layer_url: https://gis.elpasotexas.gov/arcgis/rest/services/CachedServices/Parcels_Uncached/FeatureServer/0
+filter: "PROP_ID > 0"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 10000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "141"}
+fields:
+  parcel_id: PROP_ID_PI  # EPCAD property id as text, e.g. '364745' (PROP_ID is the same as a double)
+  owner1: FILE_AS_NA
+  mail_line1: ADDR_LINE2 # the layer carries only the street line (no ADDR_LINE1 / LINE3)
+  mail_city: ADDR_CITY
+  mail_state: ADDR_STATE
+  mail_zip: ADDR_ZIP
+  situs_line1: {join: [SITUS_NUM, SITUS_STRE, SITUS_DIR, SITUS_UNIT]}   # SITUS_DIR holds the suffix (RD, DR)
+  situs_city: SITUS_CITY
+  situs_state: SITUS_STAT
+  situs_zip: SITUS_ZIP
+  land_use_code: STATE_CD   # Comptroller state property category (A1 ...)
+  year_built: YR_BLT
+value_basis: "No values are mapped: the value columns are labelled by roll year (X021_ASSES / X021_APPRA, X022_ASSES / X022_APPRA / X022_IMP_V / X022_LAND_; read as 2021 and 2022 values) and are blank on many rows, while PROP_VAL_Y reads 2026, so which year a value belongs to cannot be read reliably. No assessment facts are emitted. EXEMPTIONS holds comma lists ('HS,OV65'), so homestead is not mapped. LEGAL_DESC, ZONING and the taxing-unit codes are not mapped."
+terms:
+  url: https://gis.elpasotexas.gov/arcgis/rest/services/CachedServices/Parcels_Uncached/FeatureServer
+  summary: "City of El Paso public ArcGIS Server (gis.elpasotexas.gov; the city's GIS staff also publish yearly 'parcels from epcad' archives, ArcGIS Online items Parcel2021 / Parcel2022 by VelozRX@elpasotexas.gov_CoEPGIS, which carry no licence), anonymous access, no login, token or fee. No licence, use constraint, copyright or disclaimer on the service or layer (read 2026-12-19); the city's GIS web page could not be read (HTTP 404), so any terms there are UNVERIFIED. No resale, redistribution, commercial-use or mailing-list clause found. gis.elpasotexas.gov/robots.txt redirects to a page that answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

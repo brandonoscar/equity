@@ -1,0 +1,33 @@
+source_id: ne.washington.parcels
+state: NE
+# City of Blair GIS item 'Parcel and Address (public)' (Blair Nebraska Parcel and Address),
+# layer 3 'Ownership Parcels': Washington County (NE) ownership parcels with the assessor's
+# owner name and owner mailing street and ZIP (15,727 rows on 2026-12-22, 14,860 with a
+# parcel number; 13,343 distinct parcel numbers; data last edited 2026-11-16).
+# ne.statewide.parcels has no owner names. ParcelID is the county parcel number
+# ('890022239'), the same key as ne.statewide.parcels Parcel_ID: 13,105 of the 13,343 distinct
+# ids are in the statewide layer's 13,163 Washington ids (checked 2026-12-22). A parcel cut in
+# several polygons is several rows with the same ParcelID; the adapter keeps one.
+# Rows with ParcelID '0' (right of way and other unnumbered polygons, about 870) are filtered.
+layer_url: https://services9.arcgis.com/ksv1wRvySwOGRs8x/arcgis/rest/services/Parcel_and_Address_(public)/FeatureServer/3
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+filter: "ParcelID IS NOT NULL AND ParcelID <> '0' AND ParcelID <> '' AND ParcelID <> ' '"
+county: {constant: "177"}
+fields:
+  parcel_id: ParcelID    # '890022239'
+  owner1: CurrentOwn     # all owners in one string
+  mail_line1: Mail1      # owner mailing street line
+  mail_line2: Mail2      # a second line (PO box) on about 4% of rows; Mail3 is empty
+  mail_zip: Zipcode      # '68008' or '68008-1424'; the layer has no mailing city or state
+  # Situs is not mapped: it holds placeholders ('VACANT' on about a quarter of rows, 'EXEMPT',
+  # 'OUTBUILDING', blank) next to street lines; ne.statewide.parcels carries Situs_Address.
+value_basis: "AssessedValue is present but the layer has no tax-year field (and 0 on about 10% of rows), so no values or tax_year are mapped and no assessment facts are emitted; ne.statewide.parcels carries the county's assessed values. BookPage, PropClass and PropType are empty on every row sampled; Legal is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=28bea8773cbc4d04804e77f7c90e5886
+  summary: "City of Blair (NE) ArcGIS Online org (urlKey Blair) item 'Parcel and Address (public)' (owner cpoulsenblair; snippet 'Blair Nebraska Parcel and Address.'), public hosted feature service, no login, token or fee. The item, its layers and the org's public map and app items ('Blair Public Map', 'Blair GIS Public App 2.0') have no licenseInfo, accessInformation or disclaimer text (read 2026-12-22); blairne.gov links the app with no GIS terms found (its CivicPlus 'Copyright Notices' page rendered no text). No resale, redistribution or commercial-use clause found. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

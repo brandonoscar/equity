@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ASMTWithDash": "009-171-015-000",
+   "CurrentDocumentDate": 1777939200000,
+   "CurrentDocumentNumber": "2026-0006424",
+   "CurrentMarketLandValue": 446146,
+   "CurrentStructuralImprValue": 187329,
+   "LandUseDescription": "SINGLE FAMILY RESIDENTIAL",
+   "Landuse1": "11  ",
+   "OBJECTID": 1,
+   "StreetAddr": "TESTOWNER F00879",
+   "TotalLandImprValue": 633475,
+   "Zip": "94574",
+   "Zoning": "St Helena - MR"
+  },
+  {
+   "ASMTWithDash": "044-090-046-000",
+   "CurrentDocumentDate": 1415836800000,
+   "CurrentDocumentNumber": "2014-0023647",
+   "CurrentMarketLandValue": 275820,
+   "CurrentStructuralImprValue": 384922,
+   "LandUseDescription": "SINGLE FAMILY RESIDENTIAL",
+   "Landuse1": "11  ",
+   "OBJECTID": 2,
+   "StreetAddr": "TESTOWNER 35AE4D",
+   "TotalLandImprValue": 660742,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "059-371-022-000",
+   "CurrentDocumentDate": 1167264000000,
+   "CurrentDocumentNumber": "2006-0045522",
+   "CurrentMarketLandValue": 507000,
+   "CurrentStructuralImprValue": 640500,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111 ",
+   "OBJECTID": 3,
+   "StreetAddr": "TESTOWNER 7CCC31",
+   "TotalLandImprValue": 1147500,
+   "Zip": "94503",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "038-342-036-000",
+   "CurrentDocumentDate": 1694131200000,
+   "CurrentDocumentNumber": "2023-0013108",
+   "CurrentMarketLandValue": 164182,
+   "CurrentStructuralImprValue": 170750,
+   "LandUseDescription": "CONDOMINIUMS - TOWNHOUSES",
+   "Landuse1": "12  ",
+   "OBJECTID": 4,
+   "StreetAddr": "TESTOWNER D9A926",
+   "TotalLandImprValue": 334932,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "041-321-034-000",
+   "CurrentDocumentDate": 1717545600000,
+   "CurrentDocumentNumber": "2024-0007864",
+   "CurrentMarketLandValue": 350614,
+   "CurrentStructuralImprValue": 475462,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111 ",
+   "OBJECTID": 5,
+   "StreetAddr": "TESTOWNER 1B3392",
+   "TotalLandImprValue": 826076,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "007-142-020-000",
+   "CurrentDocumentDate": 1306454400000,
+   "CurrentDocumentNumber": "2011-0012345",
+   "CurrentMarketLandValue": 369317,
+   "CurrentStructuralImprValue": 361929,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111E",
+   "OBJECTID": 6,
+   "StreetAddr": "TESTOWNER B6B0F6",
+   "TotalLandImprValue": 731246,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "018-290-014-000",
+   "CurrentDocumentDate": 1674604800000,
+   "CurrentDocumentNumber": "2023-0001590",
+   "CurrentMarketLandValue": 84896,
+   "CurrentStructuralImprValue": 0,
+   "LandUseDescription": "VACANT LAND RURAL",
+   "Landuse1": "30  ",
+   "OBJECTID": 7,
+   "StreetAddr": null,
+   "TotalLandImprValue": 84896,
+   "Zip": "94567",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "044-370-030-000",
+   "CurrentDocumentDate": 1785715200000,
+   "CurrentDocumentNumber": "2026-0011247",
+   "CurrentMarketLandValue": 91800,
+   "CurrentStructuralImprValue": 321300,
+   "LandUseDescription": "CONDOMINIUMS - TOWNHOUSES",
+   "Landuse1": "12  ",
+   "OBJECTID": 8,
+   "StreetAddr": "TESTOWNER 0206A3",
+   "TotalLandImprValue": 413100,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "001-573-005-000",
+   "CurrentDocumentDate": 1434067200000,
+   "CurrentDocumentNumber": "2015-0015042",
+   "CurrentMarketLandValue": 294208,
+   "CurrentStructuralImprValue": 330981,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111E",
+   "OBJECTID": 9,
+   "StreetAddr": "TESTOWNER 3B9E6D",
+   "TotalLandImprValue": 625189,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "007-263-015-000",
+   "CurrentDocumentDate": 1741824000000,
+   "CurrentDocumentNumber": "2025-0003582",
+   "CurrentMarketLandValue": 395260,
+   "CurrentStructuralImprValue": 592889,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111 ",
+   "OBJECTID": 10,
+   "StreetAddr": "TESTOWNER 087F68",
+   "TotalLandImprValue": 988149,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "007-312-005-000",
+   "CurrentDocumentDate": 1592524800000,
+   "CurrentDocumentNumber": "2020-0014318",
+   "CurrentMarketLandValue": 276646,
+   "CurrentStructuralImprValue": 414970,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111 ",
+   "OBJECTID": 11,
+   "StreetAddr": "TESTOWNER 514F26",
+   "TotalLandImprValue": 691616,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "017-140-015-000",
+   "CurrentDocumentDate": 1727049600000,
+   "CurrentDocumentNumber": "2024-0013580",
+   "CurrentMarketLandValue": 1008362,
+   "CurrentStructuralImprValue": 1647,
+   "LandUseDescription": "VINEYARD LAND >5 AC",
+   "Landuse1": "34  ",
+   "OBJECTID": 12,
+   "StreetAddr": null,
+   "TotalLandImprValue": 1010009,
+   "Zip": "94515",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "046-261-019-000",
+   "CurrentDocumentDate": 928195200000,
+   "CurrentDocumentNumber": "1999-0017689",
+   "CurrentMarketLandValue": 271831,
+   "CurrentStructuralImprValue": 7982,
+   "LandUseDescription": "SINGLE FAMILY RESIDENTIAL",
+   "Landuse1": "11  ",
+   "OBJECTID": 13,
+   "StreetAddr": "TESTOWNER 5E87C0",
+   "TotalLandImprValue": 279813,
+   "Zip": "94559",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "032-020-030-000",
+   "CurrentDocumentDate": null,
+   "CurrentDocumentNumber": null,
+   "CurrentMarketLandValue": 25486,
+   "CurrentStructuralImprValue": 0,
+   "LandUseDescription": "VACANT LAND RURAL",
+   "Landuse1": "30  ",
+   "OBJECTID": 14,
+   "StreetAddr": null,
+   "TotalLandImprValue": 25486,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "057-370-045-000",
+   "CurrentDocumentDate": 1737590400000,
+   "CurrentDocumentNumber": "2025-0001125",
+   "CurrentMarketLandValue": 76500,
+   "CurrentStructuralImprValue": 321300,
+   "LandUseDescription": "INDUSTRIAL CONDO",
+   "Landuse1": "4C12",
+   "OBJECTID": 15,
+   "StreetAddr": null,
+   "TotalLandImprValue": 397800,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "001-241-002-000",
+   "CurrentDocumentDate": 1764115200000,
+   "CurrentDocumentNumber": "2025-0017418",
+   "CurrentMarketLandValue": 213523,
+   "CurrentStructuralImprValue": 251207,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111E",
+   "OBJECTID": 16,
+   "StreetAddr": "TESTOWNER 376BEA",
+   "TotalLandImprValue": 464730,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "046-345-004-000",
+   "CurrentDocumentDate": 1413504000000,
+   "CurrentDocumentNumber": "2014-0021555",
+   "CurrentMarketLandValue": 111027,
+   "CurrentStructuralImprValue": 132976,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111 ",
+   "OBJECTID": 17,
+   "StreetAddr": "TESTOWNER 432BAA",
+   "TotalLandImprValue": 244003,
+   "Zip": "94559",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "034-110-040-000",
+   "CurrentDocumentDate": null,
+   "CurrentDocumentNumber": null,
+   "CurrentMarketLandValue": 206094,
+   "CurrentStructuralImprValue": 0,
+   "LandUseDescription": "VINEYARD LAND >5 AC",
+   "Landuse1": "34  ",
+   "OBJECTID": 18,
+   "StreetAddr": null,
+   "TotalLandImprValue": 206094,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "059-233-016-000",
+   "CurrentDocumentDate": 1170288000000,
+   "CurrentDocumentNumber": "2007-0003693",
+   "CurrentMarketLandValue": 147717,
+   "CurrentStructuralImprValue": 487745,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111 ",
+   "OBJECTID": 19,
+   "StreetAddr": "TESTOWNER CC77F8",
+   "TotalLandImprValue": 635462,
+   "Zip": "94503",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "006-255-009-000",
+   "CurrentDocumentDate": 1629417600000,
+   "CurrentDocumentNumber": "2021-0026920",
+   "CurrentMarketLandValue": 256535,
+   "CurrentStructuralImprValue": 314445,
+   "LandUseDescription": "SFR-DIRECT ENTRY SALES PROG",
+   "Landuse1": "111 ",
+   "OBJECTID": 20,
+   "StreetAddr": "TESTOWNER 2A4578",
+   "TotalLandImprValue": 570980,
+   "Zip": "94559",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "044-012-010-000",
+   "CurrentDocumentDate": 1780012800000,
+   "CurrentDocumentNumber": "2026-0007888",
+   "CurrentMarketLandValue": 218000,
+   "CurrentStructuralImprValue": 407000,
+   "LandUseDescription": "COMMERCIAL IMPROVED",
+   "Landuse1": "51  ",
+   "OBJECTID": 21,
+   "StreetAddr": "TESTOWNER 02D2C0",
+   "TotalLandImprValue": 625000,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "005-122-011-000",
+   "CurrentDocumentDate": 1737676800000,
+   "CurrentDocumentNumber": "2025-0001180",
+   "CurrentMarketLandValue": 357000,
+   "CurrentStructuralImprValue": 586500,
+   "LandUseDescription": "DUPLEX",
+   "Landuse1": "2122",
+   "OBJECTID": 22,
+   "StreetAddr": "TESTOWNER E877B6",
+   "TotalLandImprValue": 943500,
+   "Zip": "94559",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "036-054-022-000",
+   "CurrentDocumentDate": 1777593600000,
+   "CurrentDocumentNumber": "2026-0006297",
+   "CurrentMarketLandValue": 119616,
+   "CurrentStructuralImprValue": 0,
+   "LandUseDescription": "VACANT LOT RESIDENTIAL",
+   "Landuse1": "10  ",
+   "OBJECTID": 23,
+   "StreetAddr": null,
+   "TotalLandImprValue": 119616,
+   "Zip": "94599",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "027-500-015-000",
+   "CurrentDocumentDate": 1758758400000,
+   "CurrentDocumentNumber": "2025-0013340",
+   "CurrentMarketLandValue": 5151847,
+   "CurrentStructuralImprValue": 535500,
+   "LandUseDescription": "CONTRACT VINEYARD W/1 RES",
+   "Landuse1": "38  ",
+   "OBJECTID": 24,
+   "StreetAddr": "TESTOWNER D8FBA5",
+   "TotalLandImprValue": 5687347,
+   "Zip": "94558",
+   "Zoning": null
+  },
+  {
+   "ASMTWithDash": "024-114-001-000",
+   "CurrentDocumentDate": 1423180800000,
+   "CurrentDocumentNumber": "2015-0003434",
+   "CurrentMarketLandValue": 96649,
+   "CurrentStructuralImprValue": 137313,
+   "LandUseDescription": "VACANT RURAL W/MISC IMPS",
+   "Landuse1": "3001",
+   "OBJECTID": 25,
+   "StreetAddr": "TESTOWNER E1051E",
+   "TotalLandImprValue": 233962,
+   "Zip": "94508",
+   "Zoning": null
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Napa_County_Public_Parcels/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -122.4783047,
+    38.5054681
+   ]
+  },
+  {
+   "centroid": [
+    -122.2878203,
+    38.3180105
+   ]
+  },
+  {
+   "centroid": [
+    -122.2479501,
+    38.1742345
+   ]
+  },
+  {
+   "centroid": [
+    -122.2916735,
+    38.3265081
+   ]
+  },
+  {
+   "centroid": [
+    -122.316072,
+    38.3028037
+   ]
+  },
+  {
+   "centroid": [
+    -122.3279294,
+    38.3245691
+   ]
+  },
+  {
+   "centroid": [
+    -122.4165186,
+    38.6613569
+   ]
+  },
+  {
+   "centroid": [
+    -122.2832368,
+    38.3215992
+   ]
+  },
+  {
+   "centroid": [
+    -122.3096246,
+    38.3247642
+   ]
+  },
+  {
+   "centroid": [
+    -122.323533,
+    38.3213202
+   ]
+  },
+  {
+   "centroid": [
+    -122.3163629,
+    38.3213857
+   ]
+  },
+  {
+   "centroid": [
+    -122.5938108,
+    38.6068433
+   ]
+  },
+  {
+   "centroid": [
+    -122.2731504,
+    38.2816383
+   ]
+  },
+  {
+   "centroid": [
+    -122.2675989,
+    38.4711336
+   ]
+  },
+  {
+   "centroid": [
+    -122.2749676,
+    38.240004
+   ]
+  },
+  {
+   "centroid": [
+    -122.2980577,
+    38.3202722
+   ]
+  },
+  {
+   "centroid": [
+    -122.2598748,
+    38.2812738
+   ]
+  },
+  {
+   "centroid": [
+    -122.4093986,
+    38.3481199
+   ]
+  },
+  {
+   "centroid": [
+    -122.2336155,
+    38.1584737
+   ]
+  },
+  {
+   "centroid": [
+    -122.2719192,
+    38.297441
+   ]
+  },
+  {
+   "centroid": [
+    -122.2925039,
+    38.3227866
+   ]
+  },
+  {
+   "centroid": [
+    -122.2859962,
+    38.2894547
+   ]
+  },
+  {
+   "centroid": [
+    -122.3629202,
+    38.4035287
+   ]
+  },
+  {
+   "centroid": [
+    -122.3915703,
+    38.4155612
+   ]
+  },
+  {
+   "centroid": [
+    -122.448825,
+    38.5813834
+   ]
+  }
+ ],
+ "where": "1=1"
+}

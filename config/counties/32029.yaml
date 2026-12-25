@@ -1,0 +1,41 @@
+source_id: nv.storey.parcels
+state: NV
+# Storey County (NV) Assessor parcels as published for the County's Pictometry viewer (ArcGIS
+# Online item 'Pictometry - Storey Assessor Feature Layer', owner storey_admin@dowl, the County
+# GIS account run with its contractor DOWL, the same set-up as Pershing County's; layer 2
+# 'Parcels', 4,906 rows on 2026-12-18, data last edited 2026-11-11): parcel polygons joined to
+# the Assessor's DevNet export (the schema of Pershing's and Churchill's): assessed owner, owner
+# mailing street, physical address, land use, zoning, net assessed value.
+# assess_name is filled on 4,872 rows; legal_name equals it on every row (0 differ on
+# 2026-12-18). mzip is published with a leading dash ('-89437' on 4,737 rows), which is not a
+# ZIP the adapter reads, and mcity is city and state without a ZIP ('MCCARRAN, NV'), so neither
+# is mapped: the mailing address is the street line only. phys_addr is filled on 4,551 rows; on
+# 890 of them (no house number) it holds a legal description ('LOT 14S-40S SW4NE4-S17/18N/21E')
+# rather than an address, kept as published. deed_book (3,613 rows) has no page or date and is
+# not mapped; the vesting-document columns are empty.
+layer_url: https://services6.arcgis.com/uqDdpZNvJheIun5o/arcgis/rest/services/StoreyCo_Pictometry/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "029"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: APN_TOTAL   # '005-021-55' (APN_NODASH '00502155')
+  owner1: assess_name
+  mail_line1: address1
+  mail_line2: address2
+  situs_line1: phys_addr
+  situs_state: {const: NV}
+  land_value: land_value
+  bldg_value: improv_value
+  assessed_value: net_assessed_value
+  land_use_code: py_use_code
+  zoning: Z1
+value_basis: "land_value / improv_value / net_assessed_value = Nevada assessed values (35% of taxable value, NRS 361.225): land_value + improv_value = net_assessed_value on every row with an owner (4,872), so the components are assessed, not taxable or market, values; 4,571 rows above 0. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8423211def8d4461a51162459f1be9c4
+  summary: "Storey County, NV parcel feature service on ArcGIS Online (item 'Pictometry - Storey Assessor Feature Layer', owner storey_admin@dowl; the same org holds the County's land base, address points, zoning and its CWPP land-ownership layer; the org's name is not public), public hosted feature service, no login, token or fee. Item description: '11/9/26 - Being used in Pictometry as the Storey - REST (DOWL 7/23) data source'. No licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. services6.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

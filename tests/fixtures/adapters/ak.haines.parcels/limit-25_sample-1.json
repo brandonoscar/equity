@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": "5790 TEST ST",
+   "BLDG": null,
+   "LAND": 83200,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43404,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-3000",
+   "TOTAL": 83200,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 1700,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43405,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-0600",
+   "TOTAL": 1700,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "6837 TEST ST",
+   "ADDRESS2": "1646 TEST ST",
+   "BLDG": 100400,
+   "LAND": 55100,
+   "LandType": "R - Residential",
+   "OBJECTID": 43406,
+   "OWNER1": "TESTOWNER B09493",
+   "OWNER2": null,
+   "PIN": "3-HHY-33-0630",
+   "TOTAL": 155500,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "6837 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": 97200,
+   "LAND": 53400,
+   "LandType": "R - Residential",
+   "OBJECTID": 43407,
+   "OWNER1": "TESTOWNER B09493",
+   "OWNER2": null,
+   "PIN": "3-HHY-33-0500",
+   "TOTAL": 150600,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "6837 TEST ST",
+   "ADDRESS2": "2184 TEST ST",
+   "BLDG": 251100,
+   "LAND": 46200,
+   "LandType": "R - Residential",
+   "OBJECTID": 43408,
+   "OWNER1": "TESTOWNER B09493",
+   "OWNER2": null,
+   "PIN": "3-HHY-33-0400",
+   "TOTAL": 297300,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "7561 TEST ST",
+   "ADDRESS2": "8665 TEST ST",
+   "BLDG": 91400,
+   "LAND": 67300,
+   "LandType": "R - Residential",
+   "OBJECTID": 43409,
+   "OWNER1": "TESTOWNER EEB9D7",
+   "OWNER2": null,
+   "PIN": "3-HHY-33-0100",
+   "TOTAL": 158700,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 10000,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43410,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-0900",
+   "TOTAL": 10000,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 1700,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43411,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-0600",
+   "TOTAL": 1700,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "6129 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 21600,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43412,
+   "OWNER1": "TESTOWNER BA0006",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-1400",
+   "TOTAL": 21600,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "6129 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 21600,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43413,
+   "OWNER1": "TESTOWNER BA0006",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-1400",
+   "TOTAL": 21600,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "1584 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 15000,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43414,
+   "OWNER1": "TESTOWNER 39B104",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-2400",
+   "TOTAL": 15000,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2525 TEST ST",
+   "ADDRESS2": "5483 TEST ST",
+   "BLDG": 111000,
+   "LAND": 55500,
+   "LandType": "R - Residential",
+   "OBJECTID": 43415,
+   "OWNER1": "TESTOWNER 96DCDD",
+   "OWNER2": "TESTOWNER 93F2A6 LLC",
+   "PIN": "3-MLR-00-0700",
+   "TOTAL": 166500,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": "5790 TEST ST",
+   "BLDG": null,
+   "LAND": 83200,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43416,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-3000",
+   "TOTAL": 83200,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2525 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 37500,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43417,
+   "OWNER1": "TESTOWNER 41C766 LLC",
+   "OWNER2": "TESTOWNER 1B797E",
+   "PIN": "3-MLR-00-0730",
+   "TOTAL": 37500,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "8081 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 18200,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43418,
+   "OWNER1": "TESTOWNER A9A58A",
+   "OWNER2": "TESTOWNER 444AD4",
+   "PIN": "3-MVE-00-2800",
+   "TOTAL": 18200,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": "5790 TEST ST",
+   "BLDG": null,
+   "LAND": 83200,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43419,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-3000",
+   "TOTAL": 83200,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": "5790 TEST ST",
+   "BLDG": null,
+   "LAND": 83200,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43420,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": null,
+   "PIN": "3-MVE-00-3000",
+   "TOTAL": 83200,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "2950 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 17200,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43421,
+   "OWNER1": "TESTOWNER A8DA38",
+   "OWNER2": "TESTOWNER E9A6F0",
+   "PIN": "3-MVE-00-4800",
+   "TOTAL": 17200,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "6427 TEST ST",
+   "ADDRESS2": "7697 TEST ST",
+   "BLDG": 1000,
+   "LAND": 47000,
+   "LandType": "R - Residential",
+   "OBJECTID": 43422,
+   "OWNER1": "TESTOWNER 4B787D",
+   "OWNER2": "TESTOWNER 47874A",
+   "PIN": "3-HHY-33-0920",
+   "TOTAL": 48000,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "7897 TEST ST",
+   "ADDRESS2": "1140 TEST ST",
+   "BLDG": 136800,
+   "LAND": 68600,
+   "LandType": "R - Residential",
+   "OBJECTID": 43423,
+   "OWNER1": "TESTOWNER C241F9",
+   "OWNER2": "TESTOWNER 8AB1A0",
+   "PIN": "3-HHY-33-0910",
+   "TOTAL": 205400,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "5636 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 131400,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43424,
+   "OWNER1": "TESTOWNER 335E87",
+   "OWNER2": null,
+   "PIN": "3-HHY-33-0800",
+   "TOTAL": 131400,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "6837 TEST ST",
+   "ADDRESS2": "5265 TEST ST",
+   "BLDG": 223000,
+   "LAND": 32400,
+   "LandType": "C - Commercial",
+   "OBJECTID": 43425,
+   "OWNER1": "TESTOWNER B09493",
+   "OWNER2": null,
+   "PIN": "3-HHY-33-02A0",
+   "TOTAL": 255400,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "7561 TEST ST",
+   "ADDRESS2": null,
+   "BLDG": null,
+   "LAND": 23600,
+   "LandType": "V - Vacant Land",
+   "OBJECTID": 43426,
+   "OWNER1": "TESTOWNER 30E860",
+   "OWNER2": "TESTOWNER 4678C1",
+   "PIN": "3-HHY-33-0300",
+   "TOTAL": 23600,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "1427 TEST ST",
+   "ADDRESS2": "7721 TEST ST",
+   "BLDG": 30100,
+   "LAND": 35100,
+   "LandType": "R - Residential",
+   "OBJECTID": 43427,
+   "OWNER1": "TESTOWNER 366770",
+   "OWNER2": "TESTOWNER F074EB",
+   "PIN": "3-HHY-31-1700",
+   "TOTAL": 65200,
+   "TaxYear": "2026"
+  },
+  {
+   "ADDRESS1": "5636 TEST ST",
+   "ADDRESS2": "4816 TEST ST",
+   "BLDG": 30400,
+   "LAND": 148300,
+   "LandType": "R - Residential",
+   "OBJECTID": 43428,
+   "OWNER1": "TESTOWNER 335E87",
+   "OWNER2": null,
+   "PIN": "3-HHY-33-0700",
+   "TOTAL": 178700,
+   "TaxYear": "2026"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/pMlUMMROURtJLUZt/arcgis/rest/services/ParcelsOnline/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -136.0112319,
+    59.4354695
+   ]
+  },
+  {
+   "centroid": [
+    -136.0208164,
+    59.4352795
+   ]
+  },
+  {
+   "centroid": [
+    -136.1798658,
+    59.4319034
+   ]
+  },
+  {
+   "centroid": [
+    -136.1783602,
+    59.4319095
+   ]
+  },
+  {
+   "centroid": [
+    -136.1772424,
+    59.4319143
+   ]
+  },
+  {
+   "centroid": [
+    -136.1753418,
+    59.431923
+   ]
+  },
+  {
+   "centroid": [
+    -136.0196229,
+    59.4350298
+   ]
+  },
+  {
+   "centroid": [
+    -136.0205573,
+    59.4349679
+   ]
+  },
+  {
+   "centroid": [
+    -136.0182172,
+    59.4350296
+   ]
+  },
+  {
+   "centroid": [
+    -136.0165078,
+    59.4350411
+   ]
+  },
+  {
+   "centroid": [
+    -136.0148597,
+    59.4350299
+   ]
+  },
+  {
+   "centroid": [
+    -136.033564,
+    59.4330757
+   ]
+  },
+  {
+   "centroid": [
+    -136.0122105,
+    59.4350321
+   ]
+  },
+  {
+   "centroid": [
+    -136.0281873,
+    59.4330817
+   ]
+  },
+  {
+   "centroid": [
+    -136.0148619,
+    59.4343401
+   ]
+  },
+  {
+   "centroid": [
+    -136.0131226,
+    59.4343526
+   ]
+  },
+  {
+   "centroid": [
+    -136.0112864,
+    59.4343597
+   ]
+  },
+  {
+   "centroid": [
+    -136.0095049,
+    59.4339513
+   ]
+  },
+  {
+   "centroid": [
+    -136.1854441,
+    59.4307217
+   ]
+  },
+  {
+   "centroid": [
+    -136.1840608,
+    59.430724
+   ]
+  },
+  {
+   "centroid": [
+    -136.1806759,
+    59.4291786
+   ]
+  },
+  {
+   "centroid": [
+    -136.178278,
+    59.4313427
+   ]
+  },
+  {
+   "centroid": [
+    -136.1744338,
+    59.4313295
+   ]
+  },
+  {
+   "centroid": [
+    -136.160204,
+    59.4313215
+   ]
+  },
+  {
+   "centroid": [
+    -136.1756059,
+    59.4286393
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> '') AND (1=1)"
+}
