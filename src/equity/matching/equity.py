@@ -82,9 +82,8 @@ FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
 WHERE ip.role IN ('borrower', 'grantee', 'lender')
   AND ip.instrument_uid IN (SELECT instrument_uid FROM m_docs)
   AND name_words(name_key(p.raw_name)) >= 2;
--- Each document's names in one role as a list. Two documents are paired by lot or citation
--- first and their lists compared after: joined on the name, every borrower met every buyer of
--- that name in the city before the lot was checked (New York never finished).
+-- Each document's names in one role as a list: two documents are paired by lot or citation
+-- first and their lists compared after (joined on the names, New York filled the disk).
 CREATE TEMP TABLE m_ks AS
 SELECT instrument_uid, role, list(DISTINCT k) AS ks FROM m_names GROUP BY instrument_uid, role;
 CREATE TEMP TABLE cited AS

@@ -685,17 +685,19 @@ WITH formed AS (
     JOIN boss n ON n.sos_id = dc.sos_id AND n.name_key = d.name_key
     WHERE dc.decision = 'auto' AND dc.rule_id = 'person_officer_address'
       AND coalesce(d.party_kind, '') <> 'org'
+), dated AS MATERIALIZED (  -- before the dates are compared: every company by every debt is
+                            -- 26 of Rhode Island's 40 seconds
+    SELECT h.*, f.formed_on FROM hits h JOIN formed f ON f.sos_id = h.sos_id
 )
 SELECT 'derived_facts.company_formed_after_debt.' || h.how AS rule_id,
        x.debt_kind AS subject_kind, h.debt_uid AS subject_id, 'business' AS related_kind,
        h.sos_id AS related_id, 'company_formed_after_debt' AS fact,
-       date_diff('day', x.debt_on, f.formed_on) AS value_num,
+       date_diff('day', x.debt_on, h.formed_on) AS value_num,
        [h.debt_uid, h.sos_id, min(h.via)] AS citations
-FROM hits h JOIN df_debt x ON x.debt_uid = h.debt_uid
-JOIN formed f ON f.sos_id = h.sos_id
-WHERE x.debt_on IS NOT NULL AND f.formed_on > x.debt_on
+FROM dated h JOIN df_debt x ON x.debt_uid = h.debt_uid
+WHERE x.debt_on IS NOT NULL AND h.formed_on > x.debt_on
   AND h.sos_id NOT IN (SELECT sos_id FROM own WHERE own.debt_uid = h.debt_uid)
-GROUP BY h.debt_uid, h.sos_id, h.how, x.debt_kind, x.debt_on, f.formed_on;
+GROUP BY h.debt_uid, h.sos_id, h.how, x.debt_kind, x.debt_on, h.formed_on;
 """
 
 # A debtor's own address (street line and ZIP) is the situs address of a parcel owned by one of
@@ -1221,9 +1223,8 @@ SELECT 'derived_facts.same_lender_mortgage_days_from_release' AS rule_id,
 FROM hit;
 """
 
-# Each side is keyed by parcel and by what must agree, so only hits are ever paired: pairing a
-# parcel's debtors with its mortgages first is thousands by thousands on a condominium's one
-# billing lot.
+# Each side is keyed by parcel and by what must agree (name, address or company), so only hits
+# are ever paired (joined on the name or address first, New York filled the disk).
 INSIDER_LENDER_SQL = """
 INSERT INTO df_rows BY NAME
 WITH ms AS MATERIALIZED (
