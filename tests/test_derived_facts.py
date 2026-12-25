@@ -1488,6 +1488,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
                 "debtor_holds_mortgage_or_contract",
                 "debtor_plaintiff_pending",
                 "lender_sued_mortgagor",
+                "open_mortgage_same_lender_prior",
                 "tax_lien_vs_value",
                 "upcoming_sale_with_junior",
             )

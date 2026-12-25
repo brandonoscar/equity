@@ -501,6 +501,7 @@ as YAML, overrides the file's), leaves out restricted debt kinds and writes
 | `debtor_plaintiff_pending` | per lead with open debts and same-name plaintiff on a case with no judgment: the case (name-match lead) | `debtor_refs`, `plaintiff_ref`, `case_ref`, `defendant_refs` |
 | `debtor_holds_mortgage_or_contract` | per lead with open debts whose name is the lender on an open mortgage or deed of trust, or the vendor on a land contract, on another's parcel: a note receivable (name-match lead) | `debtor_refs`, `holder_ref`, `document_ref`, `parcel_uids`, `obligor_refs` |
 | `lender_sued_mortgagor` | per open mortgage whose lender later sued a party with the borrower's name (name-match lead) | `mortgage_ref`, `lender_ref`, `borrower_ref`, `case_ref`, `plaintiff_ref`, `defendant_ref` |
+| `open_mortgage_same_lender_prior` | per open mortgage, parcel and earlier mortgage on that parcel from a lender of the same name: a refinance whose earlier loan may be paid (release missing or late) or two loans that stack, with the earlier one's release of record; the lead fact sheet lists the same rows per parcel (`open_mortgages_same_lender_prior`) | `mortgage_ref`, `prior_ref`, `prior_release_ref`, `lender_ref`, `prior_lender_ref`, `parcel_uid` |
 
 `--parcel` also carries `bankruptcy_facts` (the stored `co_owner_in_bankruptcy` rows of the
 parcel: an owner of record with the name of a bankruptcy debtor of the state while another

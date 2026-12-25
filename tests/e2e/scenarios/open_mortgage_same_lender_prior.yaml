@@ -1,0 +1,151 @@
+name: open_mortgage_same_lender_prior
+doc: 'open_mortgage_same_lender_prior (over the index) pairs an open mortgage with each earlier
+  mortgage on the same parcel whose lender has the same name (organizations by org_key, so
+  "N.A." and "NA" compare equal), with whether the earlier one is released and how many days
+  after the open one its release was recorded; a different lender, a same-lender mortgage on
+  another parcel and a released later mortgage are left out, and two mortgages recorded the
+  same day are not each other''s earlier mortgage. The lead''s fact
+  sheet lists the same rows on its parcel.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - {party_id: o1, raw_name: TESTOWNER ALPHA SMITH, address_id: a1}
+    - {party_id: o2, raw_name: TESTOWNER ALPHA SMITH, address_id: a1}
+    - {party_id: o3, raw_name: TESTOWNER OMEGA WHITE, address_id: a2}
+    owner_snapshot:
+    - {party_id: o1, parcel_uid: 39001-0001}
+    - {party_id: o2, parcel_uid: 39001-0002}
+    - {party_id: o3, parcel_uid: 39001-0003}
+    parcel:
+    - {parcel_uid: 39001-0001, jurisdiction: '39001'}
+    - {parcel_uid: 39001-0002, jurisdiction: '39001'}
+    - {parcel_uid: 39001-0003, jurisdiction: '39001'}
+    parcel_assessment:
+    - {parcel_uid: 39001-0001, tax_year: 2025, appraised_total: 300000}
+    - {parcel_uid: 39001-0002, tax_year: 2025, appraised_total: 150000}
+    - {parcel_uid: 39001-0003, tax_year: 2025, appraised_total: 100000}
+    address:
+    - {address_id: a1, line1: 1 ELM TEST ST, city: TESTVILLE, state: OH, zip5: '43001'}
+    - {address_id: a2, line1: 9 OAK TEST ST, city: TESTVILLE, state: OH, zip5: '43001'}
+  oh.testcounty.recorder:
+    party:
+    - {party_id: b1, raw_name: TESTOWNER ALPHA SMITH}
+    - {party_id: l1, raw_name: 'TESTOWNER SAVINGS BANK, N.A.', party_kind: org}
+    - {party_id: l2, raw_name: TESTOWNER SAVINGS BANK NA, party_kind: org}
+    - {party_id: l3, raw_name: TESTOWNER OTHER BANK, party_kind: org}
+    - {party_id: l4, raw_name: TESTOWNER CREDIT UNION, party_kind: org}
+    - {party_id: b9, raw_name: TESTOWNER OMEGA WHITE}
+    instrument:
+    - {instrument_uid: m1, doc_type: MORTGAGE, recorded_on: '2015-03-01',
+       principal_amount: 150000}
+    - {instrument_uid: m2, doc_type: MORTGAGE, recorded_on: '2020-06-01',
+       principal_amount: 160000}
+    - {instrument_uid: r1, doc_type: RELEASE, recorded_on: '2020-06-21'}
+    - {instrument_uid: m3, doc_type: MORTGAGE, recorded_on: '2021-01-10',
+       principal_amount: 20000}
+    - {instrument_uid: m4, doc_type: MORTGAGE, recorded_on: '2016-04-01',
+       principal_amount: 90000}
+    - {instrument_uid: m5, doc_type: DEED_OF_TRUST, recorded_on: '2019-08-01',
+       principal_amount: 30000}
+    - {instrument_uid: m6, doc_type: MORTGAGE, recorded_on: '2023-02-01',
+       principal_amount: 25000}
+    - {instrument_uid: r6, doc_type: RELEASE, recorded_on: '2024-02-01'}
+    - {instrument_uid: m7, doc_type: MORTGAGE, recorded_on: '2019-08-01',
+       principal_amount: 5000}
+    - {instrument_uid: m8, doc_type: MORTGAGE, recorded_on: '2022-05-01',
+       principal_amount: 70000}
+    instrument_party:
+    - {instrument_uid: m1, party_id: b1, role: borrower}
+    - {instrument_uid: m1, party_id: l1, role: lender}
+    - {instrument_uid: m2, party_id: b1, role: borrower}
+    - {instrument_uid: m2, party_id: l2, role: lender}
+    - {instrument_uid: m3, party_id: b1, role: borrower}
+    - {instrument_uid: m3, party_id: l3, role: lender}
+    - {instrument_uid: m4, party_id: b1, role: borrower}
+    - {instrument_uid: m4, party_id: l4, role: lender}
+    - {instrument_uid: m5, party_id: b1, role: grantor}
+    - {instrument_uid: m5, party_id: l4, role: beneficiary}
+    - {instrument_uid: m6, party_id: b1, role: borrower}
+    - {instrument_uid: m6, party_id: l4, role: lender}
+    - {instrument_uid: m7, party_id: b1, role: borrower}
+    - {instrument_uid: m7, party_id: l4, role: lender}
+    - {instrument_uid: m8, party_id: b9, role: borrower}
+    - {instrument_uid: m8, party_id: l4, role: lender}
+    instrument_parcel:
+    - {instrument_uid: m1, parcel_uid: 39001-0001}
+    - {instrument_uid: m2, parcel_uid: 39001-0001}
+    - {instrument_uid: m3, parcel_uid: 39001-0001}
+    - {instrument_uid: m4, parcel_uid: 39001-0002}
+    - {instrument_uid: m5, parcel_uid: 39001-0002}
+    - {instrument_uid: m6, parcel_uid: 39001-0002}
+    - {instrument_uid: m7, parcel_uid: 39001-0002}
+    - {instrument_uid: m8, parcel_uid: 39001-0003}
+    instrument_ref:
+    - {from_uid: r1, to_uid: m1, ref_type: releases}
+    - {from_uid: r6, to_uid: m6, ref_type: releases}
+  oh.testcounty.liens:
+    party:
+    - {party_id: d1, raw_name: TESTOWNER ALPHA SMITH, address_id: a1}
+    instrument:
+    - {instrument_uid: j1, doc_type: JUDGMENT_LIEN, recorded_on: '2024-01-15',
+       principal_amount: 40000}
+    instrument_party:
+    - {instrument_uid: j1, party_id: d1, role: debtor}
+    address: []
+expect:
+- saved_search:
+    name: open_mortgage_same_lender_prior
+    key: mortgage_ref
+    params:
+      state: OH
+    rows: [oh.testcounty.recorder:m2, oh.testcounty.recorder:m5, oh.testcounty.recorder:m7]
+    on:
+      oh.testcounty.recorder:m2:
+        parcel_uid: 39001-0001
+        prior_ref: oh.testcounty.recorder:m1
+        prior_recorded_on: '2015-03-01'
+        days_prior_to_mortgage: 1919
+        prior_released: true
+        prior_release_ref: oh.testcounty.recorder:r1
+        days_mortgage_to_prior_release: 20
+        lender_ref: oh.testcounty.recorder:l2
+        prior_lender_ref: oh.testcounty.recorder:l1
+        lender_match_rule: org_name
+        match_label: same_lender_name
+      oh.testcounty.recorder:m5:
+        parcel_uid: 39001-0002
+        prior_ref: oh.testcounty.recorder:m4
+        prior_released: false
+        prior_release_ref: null
+        days_mortgage_to_prior_release: null
+        days_prior_to_mortgage: 1218
+      oh.testcounty.recorder:m7:
+        prior_ref: oh.testcounty.recorder:m4
+- saved_search:
+    name: open_mortgage_same_lender_prior
+    key: mortgage_ref
+    params:
+      state: OH
+      max_days_between: 1500
+    rows: [oh.testcounty.recorder:m5, oh.testcounty.recorder:m7]
+- saved_search:
+    name: open_mortgage_same_lender_prior
+    key: mortgage_ref
+    params:
+      state: OH
+      parcels: [39001-0001]
+    rows: [oh.testcounty.recorder:m2]
+- facts:
+    name: TESTOWNER ALPHA SMITH
+    state: OH
+    fields:
+      parcels.0.parcel_uid: 39001-0001
+      parcels.0.open_mortgages_same_lender_prior.0.mortgage_ref: oh.testcounty.recorder:m2
+      parcels.0.open_mortgages_same_lender_prior.0.prior_ref: oh.testcounty.recorder:m1
+      parcels.0.open_mortgages_same_lender_prior.0.prior_release_ref: oh.testcounty.recorder:r1
+      parcels.0.open_mortgages_same_lender_prior.1: null
+      parcels.1.parcel_uid: 39001-0002
+      parcels.1.open_mortgages_same_lender_prior.0.mortgage_ref: oh.testcounty.recorder:m5
+      parcels.1.open_mortgages_same_lender_prior.0.prior_released: false
+      parcels.1.open_mortgages_same_lender_prior.1.mortgage_ref: oh.testcounty.recorder:m7
+      parcels.1.open_mortgages_same_lender_prior.2: null
