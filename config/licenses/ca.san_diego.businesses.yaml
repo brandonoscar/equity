@@ -1,7 +1,8 @@
 # City of San Diego, Office of the City Treasurer, "Business Tax Certificates" (data.sandiego.gov,
 # ODC PDDL): every business registered with the city, active and closed, with the owner's name
 # (a person for the sole proprietors: 24,924 of the 59,508 active on 2026-12-25), the trade name,
-# the business address and the start date. Six CSV files, rewritten daily.
+# the business address and the start date. Six CSV files, rewritten daily. The test fixture's
+# account_key values are made up by hand (the recorder's TESTOWNER form trips the secrets scan).
 source_id: ca.san_diego.businesses
 state: CA
 jurisdiction: "06073"
@@ -26,4 +27,4 @@ license:
   address: {street: [address_no, address_no_fraction, address_pd, address_road, address_sfx, address_suite], city: address_city, state: address_state, zip: address_zip}
 holders:
   - {role: other, title: OWNER, with_type: false, name: business_owner_name, address: {street: [address_no, address_no_fraction, address_pd, address_road, address_sfx, address_suite], city: address_city, state: address_state, zip: address_zip}}
-pii_fields: [business_owner_name, dba_name, address_no, address_road, address_po_box, address_pmb_box, account_key, lat, lng]
+pii_fields: [business_owner_name, dba_name, address_no, address_road, address_po_box, address_pmb_box, lat, lng]

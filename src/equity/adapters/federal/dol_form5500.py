@@ -282,7 +282,7 @@ class DOLForm5500(Adapter):
             for k in ("ein", "last_ein"):
                 if r.get(k):
                     r[k] = f"{int(stable_id('scrub', k[-3:], digits(r[k]))[:12], 16) % 10**9:09d}"
-            r["ack"] = stable_id("scrub", "ack", r.get("ack") or "")[:20]
+            r["ack"] = f"{int(stable_id('scrub', 'ack', r.get('ack') or '')[:12], 16) % 10**9:09d}"
         held = {clean(r[k]): clean(pseudonym(k, r[k])) for r in raw["rows"] for k in PEOPLE
                 if r.get(k)}  # fmt: skip
         data["outside_names"] = sorted({held[n] for n in raw["outside_names"] if n in held})

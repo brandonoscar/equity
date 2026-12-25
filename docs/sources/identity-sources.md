@@ -16,7 +16,7 @@ that is not already stored, and how directly it says "owner" or "officer".
 | 2 | `us.epa.frs.owners_operators` | Owner, operator and parent company of regulated sites (gas stations, dry cleaners, plants, building sites), at the site's street address | 57 state and territory files; 21,945 sites in a quarter of Florida | Some records are decades old |
 | 3 | `ca.san_diego.businesses` | Owner behind every San Diego business, active and closed; most are sole proprietors | 635,176 | One city |
 | 4 | `tx.rrc.p5_organizations` | Officers, partners, owners and agents of Texas oil, gas and pipeline operators, each with an address | 78,489 organizations, 185,708 officer records | One industry; most organizations are inactive |
-| 5 | `us.irs.ptin_holders` | Every paid tax preparer: name, trade name, business address, profession | 68,746 in Florida; national total counted at load | Says where someone works, so it is searched but not used to link people to property |
+| 5 | `us.irs.ptin_holders` | Every paid tax preparer: name, trade name, business address, profession | 784,540 | Says where someone works, so it is searched but not used to link people to property |
 
 Two rules protect the matcher, which links a person found at a company officer's address to that
 company automatically:
