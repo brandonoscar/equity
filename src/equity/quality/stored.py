@@ -58,6 +58,7 @@ from equity.schema.catalog import FACT_TABLES
 OUT = Path("data") / "derived" / "stored_audit"
 SAMPLE = 12
 DATED_SAMPLE = 60
+WHOLE = "00000"
 # The date each table's partitions are planned by, most telling first.
 PLANNED_BY = (("instrument", "recorded_on"), ("judgment", "entered_on"), ("court_case", "filed_on"))
 OLDEST = "1700-01-01"
@@ -87,7 +88,7 @@ def window(params: Mapping[str, Any]) -> tuple[date, date] | None:
     return None
 
 
-def part_of(name: str) -> str:
+def part_named(name: str) -> str:
     return re.split(r"[_.]", name)[0]
 
 
@@ -157,12 +158,13 @@ def scan_source(
     bundle: dict[str, str] = json.loads(store.download(f"{source_id}/{BUNDLE}"))
     plan: list[dict[str, Any]] = json.loads(bundle.get("_plan.json", "[]"))
     marks = {Path(k).stem: json.loads(v) for k, v in bundle.items() if k.startswith("_parts/")}
-    if not marks and "_counts.json" in bundle:  # one store, exported as part 00000
-        marks = {"00000": {"counts": json.loads(bundle["_counts.json"])}}
-        stored_parts = {part_of(n) for f in names.values() for n in f if n.endswith(".parquet")}
-        if stored_parts and "00000" not in stored_parts:  # many parts, and no record of them
-            out["no_state"] = {t: len(f) for t, f in names.items()}
-            return out
+    one = not marks and "_counts.json" in bundle  # built whole: its files are one part
+    if one:
+        marks = {WHOLE: {"counts": json.loads(bundle["_counts.json"])}}
+
+    def part_of(name: str) -> str:
+        return WHOLE if one and name[:1].isdigit() else part_named(name)
+
     out |= {"finished": "_counts.json" in bundle, "planned": len(plan), "parts": len(marks)}
     if out["finished"]:
         out["unbuilt"] = max(0, len(plan) - len(marks)) if any(
@@ -196,7 +198,7 @@ def scan_source(
         for n in sorted(listed):
             if n.endswith(".parquet") and name not in NOT_FACTS:
                 mark = marks.get(part_of(n))
-                if mark is None and out["finished"]:
+                if mark is None and out["finished"] and n[:1].isdigit():
                     beside["extra"][name].append(n)
                 elif mark is not None and not mark["counts"].get(name):
                     beside["hidden"][name].append(n)
@@ -390,12 +392,13 @@ PROBLEMS: dict[str, tuple[str, str, str]] = {
     "wrong_dates": ("Rows stored under a day they do not belong to", "rows",
                     "The part was loaded for one day (or month) and holds another's records."),
     "unbuilt": ("Marked finished with planned parts not built", "parts", "Never loaded."),
+    "hidden_rows": ("Rows the weekly match skips", "rows",
+                    "Their marker counts no rows in the table: the file is an old one, left when "
+                    "its part was loaded again, or the marker is the old one. (A source built "
+                    "whole is skipped by the search index only.)"),
     "extra_rows": ("Rows left over from an older, larger build", "rows",
                    "No marker lists their part, and the weekly match reads them beside the "
                    "current ones: likely repeats, or records since withdrawn."),
-    "hidden_rows": ("Rows the weekly match skips", "rows",
-                    "The marker of their part counts no rows in the table. Either the file is an "
-                    "old one, left when its part was loaded again, or the marker is the old one."),
     "other_counts": ("Files that hold another number of rows than their marker says", "rows",
                      "File and marker are from different builds; the rows may be fine."),
     "impossible_dates": ("Dates before 1700 or after the file was read", "files",

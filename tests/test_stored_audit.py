@@ -136,13 +136,16 @@ def test_files_beside_the_marked_ones(src: Path) -> None:
     assert problems(Stored(src).scan()) == {("hidden_rows", "party"): 10}
 
 
-def test_state_that_lists_no_parts(src: Path) -> None:
+def test_a_source_built_whole_is_one_part_however_many_files(src: Path) -> None:
+    """Its state counts the tables and lists no parts: the files are added up. A file a later rule
+    wrote beside them (named, not numbered) is not left over from an older build."""
     s = Stored(src)
-    s.bucket.objects[f"{SID}/_state.json"] = json.dumps({"_counts.json": '{"party": 50}'}).encode()
-    assert problems(s.scan())  # part 00000 exists: taken for a source exported whole
-    for t in ("party", "instrument"):
-        del s.bucket.objects[f"{SID}/{t}/00000.parquet"]
-    assert problems(s.scan()) == {("no_state", ""): 8}
+    counts = {"instrument": 50, "party": 48}
+    s.bucket.objects[f"{SID}/_state.json"] = json.dumps(
+        {"_counts.json": json.dumps(counts)}).encode()  # fmt: skip
+    assert problems(s.scan()) == {("other_counts", "party"): 2}
+    write(src / "party" / "deed_links.parquet", "SELECT 1 AS party_id")
+    assert problems(Stored(src).scan()) == {}
 
 
 def test_unfinished_plans_and_missing_state(src: Path) -> None:
