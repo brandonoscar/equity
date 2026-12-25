@@ -1480,25 +1480,40 @@ WHERE d.party_kind = 'org' AND o.party_kind = 'org' AND d.org_name_norm <> ''
 # Two addresses one name is known at: a deed, mortgage or owner-role record's party at the
 # parcel's property address and at their own address; and one owner name at two mailing
 # addresses for one parcel (across roll years). Both directions are kept.
+# One table per step, so each is planned knowing how small the one before came out: New York's
+# records name 93 million parties, and as one query this filled the disk.
 HISTORY_FROM_RECORDS_SQL = """
-INSERT INTO addr_history
-WITH named AS MATERIALIZED (  -- the debtors' names are the only ones looked up
-    SELECT p.party_id, name_key(p.raw_name) AS name_key, pa.addr_key
-    FROM ro_party p JOIN addr pa ON pa.address_id = p.address_id
-    WHERE coalesce(p.party_kind, '') <> 'org' AND name_words(name_key(p.raw_name)) >= 2
-      AND pa.addr_key IS NOT NULL
-      AND name_key(p.raw_name) IN (SELECT name_key FROM debtors)
-), seen AS MATERIALIZED (
-    SELECT DISTINCT ip.instrument_uid, n.name_key, n.addr_key
-    FROM ro_ip ip JOIN named n ON n.party_id = ip.party_id
-    WHERE ip.role IN ('grantor', 'grantee', 'borrower', 'owner')
-)
-SELECT DISTINCT s.name_key, sa.addr_key, s.addr_key
-FROM seen s JOIN ro_lot l ON l.instrument_uid = s.instrument_uid
+-- The record parties' printed names that are a debtor's, each normalized once.
+CREATE OR REPLACE TEMP TABLE ro_name AS
+SELECT raw_name, name_key(raw_name) AS name_key
+FROM (SELECT DISTINCT raw_name FROM ro_party
+      WHERE coalesce(party_kind, '') <> 'org' AND raw_name IS NOT NULL)
+WHERE name_key(raw_name) IN (SELECT name_key FROM debtors WHERE party_kind <> 'org');
+CREATE OR REPLACE TEMP TABLE ro_debtor AS
+SELECT DISTINCT p.party_id, n.name_key, a.addr_key
+FROM ro_party p JOIN ro_name n ON n.raw_name = p.raw_name
+JOIN addr a ON a.address_id = p.address_id
+WHERE coalesce(p.party_kind, '') <> 'org' AND name_words(n.name_key) >= 2
+  AND a.addr_key IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE ro_seen AS
+SELECT DISTINCT ip.instrument_uid, d.name_key, d.addr_key
+FROM ro_ip ip JOIN ro_debtor d ON d.party_id = ip.party_id
+WHERE ip.role IN ('grantor', 'grantee', 'borrower', 'owner');
+DROP TABLE ro_debtor;
+CREATE OR REPLACE TEMP TABLE ro_place AS
+SELECT DISTINCT l.instrument_uid, a.addr_key
+FROM (SELECT instrument_uid, parcel_uid FROM ro_lot
+      WHERE instrument_uid IN (SELECT instrument_uid FROM ro_seen)) l
 JOIN roll_lot rl ON rl.k = parcel_key(l.parcel_uid)
 JOIN o_parcel pc ON pc.parcel_uid = rl.parcel_uid
-JOIN addr sa ON sa.address_id = pc.situs_address_id
-WHERE sa.addr_key IS NOT NULL AND sa.addr_key <> s.addr_key;
+JOIN addr a ON a.address_id = pc.situs_address_id
+WHERE a.addr_key IS NOT NULL;
+INSERT INTO addr_history
+SELECT DISTINCT s.name_key, p.addr_key, s.addr_key
+FROM ro_seen s JOIN ro_place p ON p.instrument_uid = s.instrument_uid
+WHERE p.addr_key <> s.addr_key;
+DROP TABLE ro_seen;
+DROP TABLE ro_place;
 """
 AT_LIEN_SQL = """
 CREATE OR REPLACE TEMP TABLE deed_held AS
@@ -1518,9 +1533,9 @@ FROM deeds WHERE instrument_uid IN (
     WHERE ip.role = 'grantee' AND coalesce(p.party_kind, '') <> 'org');
 CREATE OR REPLACE TEMP TABLE deed_grantee AS
 WITH named AS MATERIALIZED (  -- only the grantees with a debtor's name
-    SELECT party_id, raw_name, name_key(raw_name) AS name_key, address_id FROM ro_party
-    WHERE coalesce(party_kind, '') <> 'org'
-      AND name_key(raw_name) IN (SELECT name_key FROM debtors WHERE party_kind <> 'org')
+    SELECT p.party_id, p.raw_name, n.name_key, p.address_id
+    FROM ro_party p JOIN ro_name n ON n.raw_name = p.raw_name
+    WHERE coalesce(p.party_kind, '') <> 'org'
 )
 SELECT d.parcel_uid, d.instrument_uid, d.recorded_on, d.next_on, p.name_key,
        suffix_key(p.raw_name) AS suffix_key, a.addr_key, a.zip5
@@ -1528,6 +1543,7 @@ FROM deed_held d JOIN ro_ip ip ON ip.instrument_uid = d.instrument_uid AND ip.ro
 JOIN named p ON p.party_id = ip.party_id
 LEFT JOIN addr a ON a.address_id = p.address_id;
 DROP TABLE deed_held;
+DROP TABLE ro_name;
 CREATE OR REPLACE TEMP TABLE linked_lot AS
 SELECT DISTINCT debtor_party_id AS party_id, instrument_uid, parcel_uid FROM candidates;
 INSERT INTO candidates
@@ -1565,7 +1581,7 @@ INSERT INTO addr_history
 SELECT DISTINCT o1.name_key, o1.mail_key, o2.mail_key
 FROM owners o1 JOIN owners o2 ON o2.parcel_uid = o1.parcel_uid AND o2.name_key = o1.name_key
 WHERE o1.party_kind <> 'org' AND name_words(o1.name_key) >= 2
-  AND o1.name_key IN (SELECT name_key FROM debtors)
+  AND o1.name_key IN (SELECT name_key FROM debtors WHERE party_kind <> 'org')
   AND coalesce(o1.name_variant, 'alias') = 'alias'
   AND o1.mail_key IS NOT NULL AND o2.mail_key IS NOT NULL AND o1.mail_key <> o2.mail_key;
 CREATE OR REPLACE TEMP TABLE addr_hist AS
