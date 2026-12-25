@@ -52,9 +52,12 @@ from equity.matching.names import trust_facts
 from equity.search_index import (
     DEFAULT_DB,
     INITIAL_SOUNDS,
+    UNSPLIT,
     VALUE_HISTORY_PARTS,
+    by_key,
     connect,
     not_restricted,
+    positions,
     restricted_ref,
     restricted_sources,
     value_history_sql,
@@ -277,7 +280,7 @@ def _doc_table(con: duckdb.DuckDBPyConnection) -> str:
 def _named(con: duckdb.DuckDBPyConnection, pairs: Iterable[tuple[str, str]],
            cols: str = "*") -> list[dict[str, Any]]:  # fmt: skip
     """names rows for these (source_id, party_id) pairs: from party_names (sorted by party,
-    the parties leads and judgments refer to) first, the rest from names (a scan)."""
+    the parties leads and judgments refer to) first, the rest from names (by_key)."""
     want = {(str(s), str(p)) for s, p in pairs}
     rows: list[dict[str, Any]] = []
     if want and _has(con, "party_names"):
@@ -285,9 +288,26 @@ def _named(con: duckdb.DuckDBPyConnection, pairs: Iterable[tuple[str, str]],
         rows = [r for r in _rows(con, sql, []) if (r["source_id"], r["party_id"]) in want]
     missing = want - {(r["source_id"], r["party_id"]) for r in rows}
     if missing:
-        sql = f"SELECT {cols} FROM names WHERE party_id IN {_in(p for _s, p in missing)}"  # noqa: S608
+        at = by_key(con, "names", "party_id", (p for _s, p in missing))
+        sql = f"SELECT {cols} FROM names WHERE {at}"  # noqa: S608
         rows += [r for r in _rows(con, sql, []) if (r["source_id"], r["party_id"]) in missing]
     return rows
+
+
+def lots_of(con: duckdb.DuckDBPyConnection, docs: Iterable[tuple[str, str]]
+            ) -> dict[tuple[str, str], list[str]]:  # fmt: skip
+    """The parcel_uids each document (source_id, instrument_uid) is recorded against, in
+    stored order, a parcel twice when the source lists it twice (by_key)."""
+    want = {(str(s), str(u)) for s, u in docs}
+    out: dict[tuple[str, str], list[str]] = defaultdict(list)
+    if want:
+        at = by_key(con, "instrument_parcels", "instrument_uid", (u for _s, u in want))
+        sql = ("SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels "  # noqa: S608
+               f"WHERE {at} ORDER BY rowid")  # fmt: skip
+        for src, uid, parcel in con.execute(sql).fetchall():
+            if (src, uid) in want:
+                out[(src, uid)].append(parcel)
+    return out
 
 
 def _in(values: Iterable[str]) -> str:
@@ -641,7 +661,8 @@ def _annotate(
     firm_ids = {h.party_id.removeprefix("business:") for h in hits
                 if h.party_id.startswith("business:")}  # fmt: skip
     officers = con.execute(
-        f"SELECT source_id, sos_id, count(*) FROM business_roles WHERE sos_id IN {_in(firm_ids)} "  # noqa: S608
+        f"SELECT source_id, sos_id, count(*) FROM business_roles "  # noqa: S608
+        f"WHERE {by_key(con, 'business_roles', 'sos_id', firm_ids)} "
         "GROUP BY ALL").fetchall() if firm_ids else []  # fmt: skip
     staff = {(str(s), "business:" + str(b)): int(n) for s, b, n in officers}
     addr_ids = [a for a in addr.values() if a]
@@ -745,14 +766,15 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
                               "situs_zip")}})  # fmt: skip
     e.documents = _rows(con, """
         SELECT i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount,
-               i.consideration, ip.role,
-               (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid) FROM instrument_parcels x
-                 WHERE x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid)
-                 AS parcels
+               i.consideration, ip.role
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.source_id = ? AND ip.party_id = ?
         ORDER BY i.recorded_on DESC NULLS LAST, i.instrument_uid
     """, [source_id, party_id])  # fmt: skip
+    lots = lots_of(con, ((source_id, d["instrument_uid"]) for d in e.documents))
+    for d in e.documents:
+        found = {p for p in lots.get((source_id, d["instrument_uid"]), []) if p is not None}
+        d["parcels"] = sorted(found) or None
     e.cases = _rows(con, """
         SELECT c.case_uid, c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.filed_on,
                c.closed_on, c.status, cp.role, j.entered_on AS judgment_on,
@@ -1145,7 +1167,7 @@ def show_parcel(
     # instruments in one query makes DuckDB build a hash table over all of it (gigabytes).
     all_owner_rows = _rows(con, f"""
         SELECT parcel_uid, source_id, party_id, observed_on FROM owners
-        WHERE parcel_uid IN {_in(uids | near_uids)}""", []) if uids else []  # noqa: S608  # fmt: skip
+        WHERE {by_key(con, "owners", "parcel_uid", uids | near_uids)}""", []) if uids else []  # noqa: S608  # fmt: skip
     owner_rows = [o for o in all_owner_rows if o["parcel_uid"] in uids]
     links = _rows(con, f"""
         SELECT parcel_uid, source_id, instrument_uid FROM instrument_parcels
@@ -1162,7 +1184,7 @@ def show_parcel(
                 if t in ("releases", "satisfies_judgment")} if iids else set()  # fmt: skip
     roles = _rows(con, f"""
         SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
-        WHERE instrument_uid IN {_in(iids)}""", []) if iids else []  # noqa: S608  # fmt: skip
+        WHERE {by_key(con, _doc_table(con), "instrument_uid", iids)}""", []) if iids else []  # noqa: S608  # fmt: skip
     facts: dict[tuple[str, str], dict[str, Any]] = {}
     if iids and _has(con, "instrument_facts"):  # a sale's flags, a declaration's lines
         for f in _rows(con, f"""
@@ -1221,7 +1243,8 @@ def show_parcel(
     sales = {(d["source_id"], d["instrument_uid"]) for d in docs
              if d.get("doc_type") == "DEED" and (d.get("consideration") or 0) > 0}  # fmt: skip
     lsql = f"""SELECT source_id, instrument_uid, count(DISTINCT parcel_uid)
-               FROM instrument_parcels WHERE instrument_uid IN {_in({u for _, u in sales})}
+               FROM instrument_parcels
+               WHERE {by_key(con, "instrument_parcels", "instrument_uid", {u for _, u in sales})}
                GROUP BY ALL"""  # noqa: S608
     lots = {(str(a), str(b)): int(n) for a, b, n in con.execute(lsql).fetchall()} if sales else {}
     history = value_history(con, uids)
@@ -1350,7 +1373,8 @@ def _parcel_records(con: duckdb.DuckDBPyConnection, parcel: str) -> list[dict[st
     cols = "source_id, parcel_uid, parid_raw, land_use_desc, zoning, situs_address_id"
     rows = _rows(con, f"SELECT {cols} FROM parcels WHERE parcel_uid = ?", [parcel])  # noqa: S608
     if not rows:
-        rows = _rows(con, f"SELECT {cols} FROM parcels WHERE parid_raw = ?", [parcel])  # noqa: S608
+        at = by_key(con, "parcels", "parid_raw", [parcel])
+        rows = _rows(con, f"SELECT {cols} FROM parcels WHERE {at}", [])  # noqa: S608
     if not rows:
         return []
     aids = {r["situs_address_id"] for r in rows if r["situs_address_id"]}
@@ -1459,7 +1483,8 @@ def network(
         uids = {r["parcel_uid"] for r in own}
         held = {(r["source_id"], r["party_id"], r["parcel_uid"]) for r in own}
         for r in _rows(con, "SELECT source_id, party_id, parcel_uid FROM owners "  # noqa: S608
-                            f"WHERE parcel_uid IN {_in(uids)}", []) if uids else []:  # fmt: skip
+                            f"WHERE {by_key(con, 'owners', 'parcel_uid', uids)}",
+                       []) if uids else []:  # fmt: skip
             nxt.add((r["source_id"], r["party_id"]))
             owner_node = f"party:{r['source_id']}:{r['party_id']}"
             edges.add((owner_node, f"parcel:{r['parcel_uid']}", "owns"))
@@ -1482,7 +1507,7 @@ def network(
                 nodes.setdefault(n, {"kind": label, "label": r["k"]})
                 edges.add((pnode[(r["source_id"], r["party_id"])], n, f"{kind}:{r['role']}"))
             ks = {r["k"] for r in mine}
-            by_key = _doc_table(con) if table == "instrument_parties" else table
+            by_doc = _doc_table(con) if table == "instrument_parties" else table
             # co_grantee: on a DEED, another grantee beside a grantee this party is
             deeds = {str(x[0]) for x in con.execute(
                 f"SELECT DISTINCT instrument_uid FROM instruments WHERE instrument_uid IN "  # noqa: S608
@@ -1490,8 +1515,9 @@ def network(
             ).fetchall()} if table == "instrument_parties" else set()  # fmt: skip
             grantee = {(r["source_id"], r["k"]): pnode[(r["source_id"], r["party_id"])]
                        for r in mine if r["role"] == "grantee" and r["k"] in deeds}  # fmt: skip
-            for r in _rows(con, f"SELECT source_id, party_id, {key} AS k, role FROM {by_key} "  # noqa: S608
-                                f"WHERE {key} IN {_in(ks)}", []) if ks else []:  # fmt: skip
+            others = f"""SELECT source_id, party_id, {key} AS k, role FROM {by_doc}
+                WHERE {by_key(con, by_doc, key, ks)}"""  # noqa: S608
+            for r in _rows(con, others, []) if ks else []:
                 if r["role"] not in HUB_ROLES:  # a county treasurer is on every lien
                     nxt.add((r["source_id"], r["party_id"]))
                 me_node = f"party:{r['source_id']}:{r['party_id']}"
@@ -1502,8 +1528,9 @@ def network(
                     edges.add((g, me_node, "co_grantee"))
         # documents recorded against a parcel
         docs = {n.split(":", 2)[2] for n in nodes if n.startswith("doc:")}
-        q = "SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels "
-        for r in _rows(con, q + f"WHERE instrument_uid IN {_in(docs)}", []) if docs else []:
+        q = f"""SELECT source_id, instrument_uid, parcel_uid FROM instrument_parcels
+            WHERE {by_key(con, "instrument_parcels", "instrument_uid", docs)}"""  # noqa: S608
+        for r in _rows(con, q, []) if docs else []:
             n = f"parcel:{r['parcel_uid']}"
             nodes.setdefault(n, {"kind": "parcel", "label": r["parcel_uid"]})
             edges.add((f"doc:{r['source_id']}:{r['instrument_uid']}", n, "recorded_against"))
@@ -1515,11 +1542,11 @@ def network(
                 f"GROUP BY name_key HAVING count(*) > {MAX_SAME_NAME}").fetchall()  # fmt: skip
             keys -= {str(c[0]) for c in common}
         addrs = {r["address_id"] for r in me if r["address_id"]}
-        # Every value in the SQL text is quoted by _in().
-        near = f"""
-            SELECT source_id, party_id, name_key, address_id FROM names
-            WHERE name_key IN {_in(keys)} OR address_id IN {_in(addrs)}"""  # noqa: S608
-        for r in _rows(con, near, []):
+        # Two lookups, not one with OR (which reads every block); a record both find adds the
+        # same edges twice, and edges is a set.
+        near = "SELECT source_id, party_id, name_key, address_id FROM names WHERE "
+        for r in (_rows(con, near + f"name_key IN {_in(keys)}", [])
+                  + _rows(con, near + by_key(con, "names", "address_id", addrs), [])):  # fmt: skip
             other = (r["source_id"], r["party_id"])
             for m in me:
                 if other == (m["source_id"], m["party_id"]):
@@ -1535,8 +1562,9 @@ def network(
     # label the last ring of parties
     tail = {n.split(":", 2)[2] for a, b, _k in edges for n in (a, b)
             if n.startswith("party:") and n not in nodes}  # fmt: skip
-    for r in _rows(con, "SELECT source_id, party_id, raw_name, party_kind FROM names "  # noqa: S608
-                        f"WHERE party_id IN {_in(tail)}", []) if tail else []:  # fmt: skip
+    last = f"""SELECT source_id, party_id, raw_name, party_kind FROM names
+        WHERE {by_key(con, "names", "party_id", tail)}"""  # noqa: S608
+    for r in _rows(con, last, []) if tail else []:
         nodes.setdefault(f"party:{r['source_id']}:{r['party_id']}",
                          {"kind": "party", "label": r["raw_name"],
                           "party_kind": r["party_kind"]})  # fmt: skip
@@ -1573,22 +1601,46 @@ def address_search(
     if city:
         cond += " AND (a.city IS NULL OR street_norm(a.city) = street_norm(?))"
         params.append(city)
-    parcels = _rows(con, f"""
+    # Each big table is cut to the few rows that matter by its own key (by_key), then joined.
+    words = skey.split(" ")
+    split = positions(con, "addresses", "street_key", [skey])
+    line = positions(con, *UNSPLIT, [" ".join(words[:2])]) if len(words) > 1 else None
+    if split is not None and line is not None:
+        rows = ", ".join(map(str, sorted({*split, *line}))) or "NULL"
+        cond = f"a.rowid IN ({rows}) AND {cond}"
+    con.execute(f"CREATE OR REPLACE TEMP TABLE _at_addr AS SELECT * FROM addresses a WHERE {cond}",  # noqa: S608
+                params)  # fmt: skip
+    ids = [r[0] for r in con.execute("SELECT DISTINCT address_id FROM _at_addr").fetchall()]
+
+    def cut(name: str, table: str, col: str, values: Iterable[str]) -> None:
+        con.execute(f"CREATE OR REPLACE TEMP TABLE {name} AS SELECT * FROM {table} "  # noqa: S608
+                    f"WHERE {by_key(con, table, col, values)}")  # fmt: skip
+
+    cut("_at_parcel", "parcels", "situs_address_id", ids)
+    uids = [r[0] for r in con.execute("SELECT DISTINCT parcel_uid FROM _at_parcel").fetchall()]
+    cut("_at_value", "parcel_values", "parcel_uid", uids)
+    cut("_at_owner", "owners", "parcel_uid", uids)
+    held = [r[0] for r in con.execute("SELECT DISTINCT party_id FROM _at_owner").fetchall()]
+    cut("_at_owner_name", "names", "party_id", held)
+    cut("_at_name", "names", "address_id", ids)
+    parcels = _rows(con, """
         SELECT p.source_id, p.parcel_uid, a.line1, a.city, a.zip5, v.tax_year,
                v.appraised_total, v.assessed_value,
-               (SELECT list(DISTINCT n.raw_name) FROM owners o JOIN names n
+               (SELECT list(DISTINCT n.raw_name) FROM _at_owner o JOIN _at_owner_name n
                   ON n.source_id = o.source_id AND n.party_id = o.party_id
                 WHERE o.source_id = p.source_id AND o.parcel_uid = p.parcel_uid) AS owners
-        FROM addresses a JOIN parcels p ON p.situs_address_id = a.address_id
-        LEFT JOIN parcel_values v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
-        WHERE {cond} ORDER BY p.source_id, p.parcel_uid LIMIT ?
-    """, [*params, limit])  # noqa: S608  # fmt: skip
+        FROM _at_addr a JOIN _at_parcel p ON p.situs_address_id = a.address_id
+        LEFT JOIN _at_value v ON v.source_id = p.source_id AND v.parcel_uid = p.parcel_uid
+        ORDER BY p.source_id, p.parcel_uid LIMIT ?
+    """, [limit])  # fmt: skip
     parties = _rows(con, f"""
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, n.party_kind,
                a.line1, a.city, a.zip5
-        FROM addresses a JOIN names n ON n.address_id = a.address_id
-        WHERE {cond} {not_restricted("n.source_id")} ORDER BY n.raw_name, ref LIMIT ?
-    """, [*params, limit])  # noqa: S608  # fmt: skip
+        FROM _at_addr a JOIN _at_name n ON n.address_id = a.address_id
+        WHERE true {not_restricted("n.source_id")} ORDER BY n.raw_name, ref LIMIT ?
+    """, [limit])  # noqa: S608  # fmt: skip
+    for t in ("addr", "parcel", "value", "owner", "owner_name", "name"):
+        con.execute(f"DROP TABLE _at_{t}")
     return {"parcels": parcels, "parties": parties}
 
 

@@ -41,15 +41,17 @@ from equity.parcel_context import rental_name_list_matches
 from equity.search import (
     DEBT_TYPES,
     _in,
+    _named,
     _rows,
     grade_pair,
+    lots_of,
     pair_names,
     show,
     show_parcel,
     suppressed,
     suppression_keys,
 )
-from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
+from equity.search_index import DEFAULT_DB, by_key, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
@@ -84,10 +86,12 @@ LISTING_COUNT_KEYS = ("listings", "sources_searched", "sources_found", "first_da
 
 def _parcel_address_ids(con: duckdb.DuckDBPyConnection, uid: str) -> set[str]:
     """The parcel's situs addresses and its owners' mailing addresses (address_ids)."""
-    return {str(r[0]) for r in con.execute("""
-        SELECT situs_address_id FROM parcels WHERE parcel_uid = ?
-        UNION SELECT n.address_id FROM owners o JOIN names n USING (source_id, party_id)
-        WHERE o.parcel_uid = ?""", [uid, uid]).fetchall() if r[0] is not None}  # fmt: skip
+    situs = con.execute("SELECT situs_address_id FROM parcels WHERE parcel_uid = ?", [uid])
+    out = {str(r[0]) for r in situs.fetchall() if r[0] is not None}
+    held = con.execute(f"""SELECT source_id, party_id FROM owners
+        WHERE {by_key(con, "owners", "parcel_uid", [uid])}""").fetchall()  # noqa: S608
+    who = _named(con, [(str(s), str(p)) for s, p in held], "source_id, party_id, address_id")
+    return out | {str(r["address_id"]) for r in who if r["address_id"] is not None}
 
 
 def _listing_counts(context: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -177,21 +181,26 @@ def fact_sheet(
                     f"{len(debtors)} debtor and {len(owners)} owner records")  # fmt: skip
 
     ids = {_ref(r)[1] for r in debtors}
+    # the documents by literal ids: joined on the parties alone, all of instruments is read
+    docs = {str(u) for (u,) in con.execute(
+        f"SELECT DISTINCT instrument_uid FROM instrument_parties WHERE party_id IN {_in(ids)}"  # noqa: S608
+    ).fetchall()} if ids else set()  # fmt: skip
     debts = _rows(con, f"""
         SELECT ip.source_id || ':' || ip.party_id AS debtor_ref, ip.role, i.source_id,
                i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount,
                EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                        AND r.to_uid = i.instrument_uid
                        AND r.ref_type IN ('releases', 'satisfies_judgment'))
-               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released,
-               (SELECT list(x.parcel_uid) FROM instrument_parcels x
-                 WHERE x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid)
-                 AS recorded_against
+               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released
         FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
         WHERE ip.party_id IN {_in(ids)} AND i.doc_type IN {_in(DEBT_TYPES)}
+          AND i.instrument_uid IN {_in(docs)}
         ORDER BY i.recorded_on, i.instrument_uid
-    """, []) if ids else []  # noqa: S608  # fmt: skip
+    """, []) if docs else []  # noqa: S608  # fmt: skip
     debts = [d for d in debts if d["debtor_ref"] in set(debtors)]
+    lots = lots_of(con, ((d["source_id"], d["instrument_uid"]) for d in debts))
+    for d in debts:
+        d["recorded_against"] = lots.get((d["source_id"], d["instrument_uid"])) or None
     open_debts = [d for d in debts if not d["released"]]
     if any(d["amount"] is None for d in open_debts):
         gaps.append(f"{sum(d['amount'] is None for d in open_debts)} open debts have no "

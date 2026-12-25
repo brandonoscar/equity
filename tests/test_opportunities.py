@@ -416,3 +416,35 @@ def test_docs_categories_is_up_to_date(capsys: pytest.CaptureFixture[str]) -> No
     assert capsys.readouterr().out == committed, (
         "run: uv run python -m equity.opportunities --coverage > docs/categories.md"
     )
+
+
+def test_scoped_tables_give_the_same_tags(
+    idx: duckdb.DuckDBPyConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A party's or parcel's tags read only the rows they can need (_scope): the same tags as
+    the rules over the whole tables, with and without row locators; a party on too many records
+    reads the whole tables."""
+    from equity.search_index import build_locators, drop_locators
+
+    refs = [f"{s}:{p}" for s, p in idx.execute(
+        "SELECT source_id, party_id FROM names UNION "
+        "SELECT source_id, 'business:' || sos_id FROM businesses ORDER BY ALL"
+    ).fetchall()]  # fmt: skip
+    uids = [str(r[0]) for r in idx.execute(
+        "SELECT parcel_uid FROM parcels UNION SELECT parcel_uid FROM owners ORDER BY 1"
+    ).fetchall()]  # fmt: skip
+
+    def tags() -> list[Any]:
+        got: list[Any] = [entity_categories(idx, r) for r in refs]
+        return got + [parcel_categories(idx, [u]) for u in uids] + [parcel_categories(idx, uids)]
+
+    drop_locators(idx)
+    scoped = tags()
+    assert sum(bool(t) for t in scoped) > 5
+    build_locators(idx)
+    assert tags() == scoped
+    with monkeypatch.context() as m:
+        m.setattr(opportunities, "SCOPE_MAX", 0)
+        assert opportunities._scope(idx, None, ["39001-P1"]) == ""
+    monkeypatch.setattr(opportunities, "_scope", lambda *_a: "")
+    assert tags() == scoped

@@ -364,7 +364,7 @@ def same_name_listings(con: duckdb.DuckDBPyConnection, key: str,
     """Listings of any listed source naming a party with this name key (two or more words):
     permits, rental registrations and short-term rental licences the name appears on, each a
     same-name lead to read, never a match. Newest first, at most limit."""
-    from equity.search_index import not_restricted
+    from equity.search_index import by_key, not_restricted
 
     sources = settings().sources()
     if not key or len(key.split()) < 2 or not sources:
@@ -388,7 +388,8 @@ def same_name_listings(con: duckdb.DuckDBPyConnection, key: str,
     lots: dict[tuple[str, str], list[str]] = defaultdict(list)
     for r in _rows(con, f"""
         SELECT DISTINCT source_id, instrument_uid, parcel_uid FROM instrument_parcels
-        WHERE instrument_uid IN {_q(iids)} AND source_id IN {_q({s for s, _i in inst})}
+        WHERE {by_key(con, "instrument_parcels", "instrument_uid", iids)}
+          AND source_id IN {_q({s for s, _i in inst})}
         ORDER BY parcel_uid""") if inst else []:  # noqa: S608  # fmt: skip
         lots[(r["source_id"], r["instrument_uid"])].append(r["parcel_uid"])
     numbers = listing_numbers(con, iids)
