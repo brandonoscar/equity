@@ -40,13 +40,20 @@ AT = datetime(2026, 12, 24, tzinfo=UTC)
         ("XX-XX-0000", ""),
         ("XX-XX0000", ""),
         ("X-XX-0000", ""),
+        ("TESTOWNER ANN XXX-XX-XXX0000", "TESTOWNER ANN"),
         ("TESTOWNER ANN 000-XX-XXX0", "TESTOWNER ANN"),
         ("XXXX-XX-0000", ""),
         ("XX-XXXX0000", ""),
         ("XXX-XX-000000", ""),
         ("SS NO XXX-XX-0000", ""),
-        ("TESTOWNER ANN DBA SOCIAL SECURITY TRUST # XXX-XX-0000", "TESTOWNER ANN DBA"),
-        ("TESTOWNER ANN DBA SOCIAL SECURITY TRUST 000 00 0000", "TESTOWNER ANN DBA"),
+        (
+            "TESTOWNER ANN DBA SOCIAL SECURITY TRUST # XXX-XX-0000",
+            "TESTOWNER ANN DBA SOCIAL SECURITY TRUST",
+        ),
+        (
+            "TESTOWNER ANN DBA SOCIAL SECURITY TRUST 000 00 0000",
+            "TESTOWNER ANN DBA SOCIAL SECURITY TRUST",
+        ),
     ],
 )
 def test_what_is_cut(printed: str, kept: str) -> None:
@@ -88,6 +95,8 @@ def test_scrub_leaves_keys_and_provenance_alone() -> None:
     out = scrub({"party": [row], "fetch_log": log})
     assert out["party"] == [{**row, "raw_name": "TESTOWNER ANN"}]
     assert out["fetch_log"] == log
+    rest = scrub({"party": [{"party_id": "p1", "raw_name": "XXX-XX-0000-001"}]})
+    assert rest["party"][0]["raw_name"] == "-"  # what is left of a number is no name
     assert row["raw_name"].endswith("1900")  # the caller's row is not changed
 
 

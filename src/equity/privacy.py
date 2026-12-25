@@ -26,21 +26,20 @@ _DATE = (
     r"|[0-9]{4}-[0-9]{2}-[0-9]{2}(?![0-9])"
     rf"|{_MONTH}\s+[0-9]{{1,2}}(?:st|nd|rd|th)?,?\s+[0-9]{{4}}(?![0-9]))"
 )
-_SSN = (
-    r"(?:SSN|S\.S\.N\.?|SS\s?\#|SS\s?No\b\.?|social security(?:\s(?:number|no\b\.?|\#))?"
-    r"(?:\s+trust(?:\s+acc(?:oun)?t)?)?)"
-)
+_SSN = r"(?:SSN|S\.S\.N\.?|SS\s?\#|SS\s?No\b\.?|social security(?:\s(?:number|no\b\.?|\#))?)"
 _DIGITS = r"(?:[0-9X*]{3}[- ]?[0-9X*]{2}[- ]?[0-9X*]{4}|[X*-]*[0-9]{4})(?![0-9])"
 _OPEN, _CLOSE = r"[\s,;(\[]*", r"[)\]]?"
 
 _LABELED = re.compile(
+    # 'DBA SOCIAL SECURITY TRUST # 000-00-0000': the trust is part of the name and stays.
+    rf"(?P<kept>\bsocial security trust(?:\s+acc(?:oun)?t)?)[\s:.,\#]*(?:id\s?\#?\s*)?{_DIGITS}|"
     rf"{_OPEN}\b(?:DOB|D\.O\.B\.?|date\s+of\s+birth|born(?:\s+on)?)[\s:.\#-]*{_DATE}{_CLOSE}"
     rf"|{_OPEN}\blast\s+(?:four|4)(?:\s+digits)?(?:\s+of)?(?:\s+(?:the|his|her|their))?\s+{_SSN}"
     rf"[\s:.\#]*(?:is\s+)?{_DIGITS}{_CLOSE}"
     rf"|{_OPEN}(?<![A-Za-z]){_SSN}[\s:.\#]*"
     rf"(?:\(?(?:last\s+(?:four|4)(?:\s+digits)?|ending(?:\s+in)?)\)?[\s:.\#]*)?{_DIGITS}{_CLOSE}"
     rf"|{_OPEN}(?<![A-Za-z0-9*-])(?:[X*]{{3}}-?[X*]{{2}}-?[0-9]{{4}}(?![0-9])"
-    rf"|[X*]{{1,6}}-[X*]{{1,6}}-?[0-9]{{4,}}(?:\.[0-9]+)?"
+    rf"|[X*]{{1,6}}-[X*]{{1,6}}-?[X*]*[0-9]{{4,}}(?:\.[0-9]+)?"
     rf"|(?=[0-9-]*[X*])[0-9X*]{{3}}-[0-9X*]{{2}}-[0-9X*]{{4}}(?![\w*-])){_CLOSE}",
     re.IGNORECASE,
 )
@@ -68,7 +67,7 @@ def strip_private(text: str, *, name: bool = False) -> str:
     """The text without birth dates and Social Security numbers; the same text if it has none."""
     if not _MAYBE.search(text):
         return text
-    bare = _LABELED.sub("", text)
+    bare = _LABELED.sub(lambda m: m["kept"] or "", text)
     if name:
         bare = _BARE_SSN.sub("", bare)
     return text if bare == text else " ".join(bare.split()).strip(" ,;([")
@@ -84,7 +83,8 @@ def _scrub_row(row: Mapping[str, Any]) -> dict[str, Any]:
     for column, value in row.items():
         if isinstance(value, str) and column not in _KEYS and not _KEY.search(column):
             out[column] = strip_private(value, name=column in NAME_COLUMNS)
-    if row.get("raw_name") and not out["raw_name"]:
+    name = out.get("raw_name")
+    if isinstance(name, str) and name != row["raw_name"] and not re.search(r"[^\W\d_]", name):
         out["raw_name"] = NO_NAME
     return out
 
