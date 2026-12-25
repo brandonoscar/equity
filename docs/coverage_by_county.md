@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (1787). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (1792). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,7 +16,7 @@ Cost model as the source rows state it: free (1787). Adapters never log in or pa
 | AL | 67 | 17 | 25 | 1 | parcels (16), recorder (1), sales (4), tax (3), liens (1) | tax (1) |
 | AR | 75 | 1 | 1 | 2 | parcels (1) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 40 | 0 | parcels (15), recorder (2), sales (2), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 30 | 64 | 10 | parcels (11), recorder (14), court (5), tax (3), other (31) | parcels (1), tax (3), other (6) |
+| CA | 58 | 30 | 65 | 10 | parcels (11), recorder (14), court (5), tax (3), other (32) | parcels (1), tax (3), other (6) |
 | CO | 64 | 17 | 30 | 12 | parcels (1), recorder (7), sales (6), court (2), tax (4), other (10) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
 | CT | 8 | 0 | 0 | 9 | — | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
@@ -56,7 +56,7 @@ Cost model as the source rows state it: free (1787). Adapters never log in or pa
 | SC | 46 | 16 | 29 | 0 | parcels (14), recorder (3), sales (8), tax (3), other (1) | — |
 | SD | 66 | 6 | 7 | 1 | parcels (6), sales (1) | tax (1) |
 | TN | 95 | 6 | 19 | 2 | parcels (6), recorder (1), sales (5), tax (2), other (5) | parcels (2) |
-| TX | 254 | 51 | 95 | 23 | parcels (8), recorder (37), court (10), tax (14), other (26) | parcels (2), court (1), tax (2), liens (1), other (17) |
+| TX | 254 | 51 | 95 | 24 | parcels (8), recorder (37), court (10), tax (14), other (26) | parcels (2), court (1), tax (2), liens (1), other (18) |
 | UT | 29 | 10 | 13 | 4 | parcels (4), recorder (7), tax (2) | parcels (2), court (1), other (1) |
 | VA | 133 | 34 | 63 | 4 | parcels (28), sales (20), tax (5), other (10) | other (4) |
 | VT | 14 | 0 | 0 | 9 | — | parcels (1), sales (1), court (1), tax (2), other (4) |
@@ -67,11 +67,11 @@ Cost model as the source rows state it: free (1787). Adapters never log in or pa
 
 ## Federal and national sources
 
-173 sources whose jurisdiction is national or a federal court district; they are not tied to one county.
+176 sources whose jurisdiction is national or a federal court district; they are not tied to one county.
 
 - Court cases (110): `us.akb.rss`, `us.almb.rss`, `us.almd.rss`, `us.alnb.rss`, `us.alsb.rss`, `us.alsd.rss`, `us.azb.rss`, `us.cacb.rss`, `us.cacd.rss`, `us.caeb.rss`, `us.caed.rss`, `us.cand.rss`, `us.casb.rss`, `us.casd.rss`, `us.cob.rss`, `us.courtlistener.bankruptcy_dockets`, `us.courtlistener.dockets`, `us.courtlistener.judgment_registrations`, `us.ctb.rss`, `us.dcb.rss`, `us.deb.rss`, `us.epa.echo.judicial_cases`, `us.fjc.idb.civil_judgments`, `us.fjc.idb.direct.civil_judgments`, `us.flmb.rss`, `us.flmd.rss`, `us.flnb.rss`, `us.flsb.rss`, `us.flsd.rss`, `us.gamb.rss`, `us.gamd.rss`, `us.ganb.rss`, `us.gasb.rss`, `us.hib.rss`, `us.ianb.rss`, `us.iasb.rss`, `us.idb.rss`, `us.ilcb.rss`, `us.ilsb.rss`, `us.innb.rss`, `us.innd.rss`, `us.insb.rss`, `us.insd.rss`, `us.ksb.rss`, `us.kywb.rss`, `us.laeb.rss`, `us.laed.rss`, `us.lamb.rss`, `us.lamd.rss`, `us.lawb.rss`, `us.lawd.rss`, `us.mab.rss`, `us.meb.rss`, `us.mieb.rss`, `us.mied.rss`, `us.miwd.rss`, `us.mnb.rss`, `us.moeb.rss`, `us.mowb.rss`, `us.msnb.rss`, `us.mssb.rss`, `us.mtb.rss`, `us.nced.rss`, `us.ncmb.rss`, `us.ncmd.rss`, `us.ncwb.rss`, `us.ncwd.rss`, `us.ndb.rss`, `us.neb.rss`, `us.nhb.rss`, `us.njb.rss`, `us.njd.rss`, `us.nvb.rss`, `us.nynb.rss`, `us.nynd.rss`, `us.nysb.rss`, `us.nysd.rss`, `us.nywb.rss`, `us.ohnb.rss`, `us.ohsb.rss`, `us.ohsd.rss`, `us.okeb.rss`, `us.oknb.rss`, `us.okwb.rss`, `us.orb.rss`, `us.paeb.rss`, `us.paed.rss`, `us.pawb.rss`, `us.pawd.rss`, `us.rib.rss`, `us.scb.rss`, `us.sdb.rss`, `us.tneb.rss`, `us.tnmb.rss`, `us.tnwb.rss`, `us.txeb.rss`, `us.txed.rss`, `us.txnb.rss`, `us.txsd.rss`, `us.txwb.rss`, `us.txwd.rss`, `us.vaeb.rss`, `us.vawb.rss`, `us.vtb.rss`, `us.waeb.rss`, `us.wieb.rss`, `us.wvnb.rss`, `us.wvnd.rss`, `us.wvsb.rss`, `us.wyb.rss`
 - Liens / other debts (4): `us.dol.msha_assessed_penalties`, `us.epa.echo.administrative_orders`, `us.sba.chargeoffs`, `us.sba.ppp_chargeoffs`
-- Other (59): `us.cdfi.qoz_2018`, `us.census.acs5`, `us.census.tiger_tracts`, `us.census.tiger_tracts_2010`, `us.census.tract_rel_2020`, `us.cms.nppes`, `us.cms.open_payments`, `us.cms.opt_out_affidavits`, `us.cms.revoked_providers`, `us.dol.msha_mines`, `us.dol.whd_cases`, `us.eia.form860`, `us.epa.cimc_brownfields`, `us.epa.echo.facilities`, `us.epa.npl_boundaries`, `us.epa.npl_sites`, `us.fcc.uls_amateur`, `us.fcc.uls_gmrs`, `us.fcc.uls_land_mobile_broadcast`, `us.fcc.uls_land_mobile_commercial`, `us.fcc.uls_land_mobile_private`, `us.fda.drug_establishments`, `us.fdic.institutions`, `us.fdic.locations`, `us.federalregister.loan_sales`, `us.federalregister.realty_notices`, `us.fema.nfhl`, `us.ffiec.hmda_lar`, `us.fhfa.hpi_tract`, `us.fhfa.hpi_zip5`, `us.fmcsa.carrier_census`, `us.fmcsa.licensing_insurance`, `us.fws.nwi`, `us.hhs_oig.leie`, `us.hud.fha_reo`, `us.hud.fmr`, `us.hud.safmr`, `us.irs.990_officers`, `us.irs.eo_bmf`, `us.local.zoning`, `us.lsc.evictions`, `us.ncua.credit_unions`, `us.osm.power_substations`, `us.overture.buildings`, `us.pjm.interconnection_queue`, `us.sba.7a_504_loans`, `us.sba.ppp_loans`, `us.sec.form_d`, `us.sec.iapd_advisers`, `us.sec.insiders`, `us.sec.submissions`, `us.senate.lda_clients`, `us.senate.lda_lobbyists`, `us.senate.lda_registrants`, `us.treasury.ofac_consolidated`, `us.treasury.ofac_sdn`, `us.treasury.qoz_2027`, `us.usaspending.recipients`, `us.usgs.orphan_wells`
+- Other (62): `us.cdfi.qoz_2018`, `us.census.acs5`, `us.census.tiger_tracts`, `us.census.tiger_tracts_2010`, `us.census.tract_rel_2020`, `us.cms.nppes`, `us.cms.open_payments`, `us.cms.opt_out_affidavits`, `us.cms.revoked_providers`, `us.dol.form5500`, `us.dol.msha_mines`, `us.dol.whd_cases`, `us.eia.form860`, `us.epa.cimc_brownfields`, `us.epa.echo.facilities`, `us.epa.frs.owners_operators`, `us.epa.npl_boundaries`, `us.epa.npl_sites`, `us.fcc.uls_amateur`, `us.fcc.uls_gmrs`, `us.fcc.uls_land_mobile_broadcast`, `us.fcc.uls_land_mobile_commercial`, `us.fcc.uls_land_mobile_private`, `us.fda.drug_establishments`, `us.fdic.institutions`, `us.fdic.locations`, `us.federalregister.loan_sales`, `us.federalregister.realty_notices`, `us.fema.nfhl`, `us.ffiec.hmda_lar`, `us.fhfa.hpi_tract`, `us.fhfa.hpi_zip5`, `us.fmcsa.carrier_census`, `us.fmcsa.licensing_insurance`, `us.fws.nwi`, `us.hhs_oig.leie`, `us.hud.fha_reo`, `us.hud.fmr`, `us.hud.safmr`, `us.irs.990_officers`, `us.irs.eo_bmf`, `us.irs.ptin_holders`, `us.local.zoning`, `us.lsc.evictions`, `us.ncua.credit_unions`, `us.osm.power_substations`, `us.overture.buildings`, `us.pjm.interconnection_queue`, `us.sba.7a_504_loans`, `us.sba.ppp_loans`, `us.sec.form_d`, `us.sec.iapd_advisers`, `us.sec.insiders`, `us.sec.submissions`, `us.senate.lda_clients`, `us.senate.lda_lobbyists`, `us.senate.lda_registrants`, `us.treasury.ofac_consolidated`, `us.treasury.ofac_sdn`, `us.treasury.qoz_2027`, `us.usaspending.recipients`, `us.usgs.orphan_wells`
 
 ## AK
 
@@ -229,6 +229,7 @@ Cost model as the source rows state it: free (1787). Adapters never log in or pa
 | San Bernardino County | 06071 | Parcels / owners | `ca.sanbernardino.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | San Bernardino County | 06071 | Court cases | `ca.san_bernardino.sheriff_sales` | html | free | every 24 h, listing |  |  |  |  |  |
 | San Diego County | 06073 | Parcels / owners | `ca.sandiego.parcels` | arcgis | free | by hand |  |  |  |  |  |
+| San Diego County | 06073 | Other | `ca.san_diego.businesses` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | San Diego County | 06073 | Other | `ca.san_diego.code_enforcement` | bulk | free | by hand |  |  |  |  |  |
 | San Diego County | 06073 | Other | `ca.san_diego.short_term_rentals` | bulk | free | by hand |  |  |  |  |  |
 | San Francisco County | 06075 | Court cases | `ca.san_francisco.eviction_notices` | api | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1580,6 +1581,7 @@ Cost model as the source rows state it: free (1787). Adapters never log in or pa
 | (state) | 48 | Other | `tx.cpa.franchise_taxpayers` | api | free | by hand |  |  |  |  |  |
 | (state) | 48 | Other | `tx.cpa.fuels_taxpayers` | api | free | by hand |  |  |  |  |  |
 | (state) | 48 | Other | `tx.rrc.orphan_wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| (state) | 48 | Other | `tx.rrc.p5_organizations` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 48 | Other | `tx.rrc.well_locations` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 48 | Other | `tx.sos.notaries` | api | free | by hand |  |  |  |  |  |
 | (state) | 48 | Other | `tx.tabc.licenses` | api | free | by hand |  |  |  |  |  |
