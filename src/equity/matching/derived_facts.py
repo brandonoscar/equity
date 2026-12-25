@@ -609,8 +609,8 @@ GROUP BY x.deed_uid, x.parcel_uid;
 REGISTRY_SQL = """
 CREATE OR REPLACE TEMP TABLE df_grantee_biz AS
 SELECT DISTINCT ge.instrument_uid AS deed_uid, b.sos_id
-FROM deed_party ge JOIN biz_by_key k ON k.org_key = ge.org_name_norm
-JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
+FROM deed_party ge JOIN biz_key_id i ON i.org_key = ge.org_name_norm
+JOIN biz b ON b.sos_id = i.sos_id
 WHERE ge.role = 'grantee' AND ge.party_kind = 'org' AND coalesce(ge.org_name_norm, '') <> ''
   AND ge.instrument_uid IN (SELECT deed_uid FROM df_scope);
 INSERT INTO df_rows BY NAME

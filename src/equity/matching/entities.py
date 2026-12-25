@@ -39,7 +39,7 @@ Outputs (Parquet in the state's derived folder, git-ignored: they name people):
                                              officer's name                            review
                     (an address also counts as its building without the unit)
                     (the same evidence levels as the debtor-owner rules)
-  debtor_company_parcels  parcels owned by a debtor's registry entities
+  debtor_company_parcels  parcels owned by a debtor's registry entities, one row per company name
 """
 
 from __future__ import annotations
@@ -110,8 +110,10 @@ SELECT org_key, list(DISTINCT sos_id ORDER BY sos_id) AS ids FROM (
     WHERE sos_id IS NOT NULL AND name IS NOT NULL)
 WHERE org_key <> '' GROUP BY org_key;
 -- The same, one row per id, to join on: list_contains(ids, sos_id) in a join compares every
--- name with every entity.
-CREATE TEMP TABLE biz_key_id AS SELECT org_key, unnest(ids) AS sos_id FROM biz_by_key;
+-- name with every entity. ambiguous: the name has other entities too (kept instead of the list:
+-- a chain with 1,000 entities would carry 1,000 ids on each of its 1,000 rows).
+CREATE TEMP TABLE biz_key_id AS
+SELECT org_key, unnest(ids) AS sos_id, len(ids) > 1 AS ambiguous FROM biz_by_key;
 -- The same with AND / & / THE, spaces and punctuation dropped (resolve.org_loose): "SMITH AND
 -- SONS LLC" on the roll reaches the registry's "SMITH & SONS, LLC".
 CREATE TEMP TABLE biz_by_loose AS
@@ -119,7 +121,8 @@ SELECT org_loose(org_key) AS loose, list(DISTINCT sos_id ORDER BY sos_id) AS ids
     SELECT sos_id, org_key(name) AS org_key FROM r_business
     WHERE sos_id IS NOT NULL AND name IS NOT NULL)
 WHERE org_loose(org_key) <> '' GROUP BY 1;
-CREATE TEMP TABLE biz_loose_id AS SELECT loose, unnest(ids) AS sos_id FROM biz_by_loose;
+CREATE TEMP TABLE biz_loose_id AS
+SELECT loose, unnest(ids) AS sos_id, len(ids) > 1 AS ambiguous FROM biz_by_loose;
 CREATE TEMP TABLE company_people AS
 SELECT DISTINCT r.sos_id, b.business_name, r.role, r.title, p.party_id, p.raw_name AS name,
        p.party_kind, name_key(p.raw_name) AS name_key, suffix_key(p.raw_name) AS suffix_key,
@@ -138,17 +141,23 @@ LEFT JOIN r_addr a ON a.address_id = p.address_id;
 -- AKA JACK DOE"): each name is a role holder (rows added by compute, see OFFICER_VARIANT_SQL).
 CREATE TEMP TABLE owner_companies AS
 SELECT DISTINCT o.parcel_uid, o.party_id AS owner_party_id, o.raw_name AS owner_name,
-       b.sos_id, b.business_name, b.status, len(k.ids) > 1 AS ambiguous
-FROM owners o JOIN biz_by_key k ON k.org_key = o.org_name_norm
-JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
+       b.sos_id, b.business_name, b.status, i.ambiguous
+FROM owners o JOIN biz_key_id i ON i.org_key = o.org_name_norm
+JOIN biz b ON b.sos_id = i.sos_id
 WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> '';
 INSERT INTO owner_companies
+WITH rest AS MATERIALIZED (  -- the owners with no exact link first: a utility's thousands of
+                             -- lots by its thousands of registry rows are only thrown away
+    SELECT DISTINCT o.parcel_uid, o.party_id, o.raw_name, org_loose(o.org_name_norm) AS loose
+    FROM owners o
+    WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> ''
+      AND (o.party_id, o.parcel_uid) NOT IN (SELECT (owner_party_id, parcel_uid)
+                                             FROM owner_companies)
+)
 SELECT DISTINCT o.parcel_uid, o.party_id, o.raw_name, b.sos_id, b.business_name, b.status,
-       len(k.ids) > 1
-FROM owners o JOIN biz_by_loose k ON k.loose = org_loose(o.org_name_norm)
-JOIN biz_loose_id i ON i.loose = k.loose JOIN biz b ON b.sos_id = i.sos_id
-WHERE o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> ''
-  AND (o.party_id, o.parcel_uid) NOT IN (SELECT (owner_party_id, parcel_uid) FROM owner_companies);
+       i.ambiguous
+FROM rest o JOIN biz_loose_id i ON i.loose = o.loose
+JOIN biz b ON b.sos_id = i.sos_id;
 CREATE TEMP TABLE debtor_companies AS
 WITH debtor_place AS MATERIALIZED (  -- addresses first: joined all at once, every debtor could be
                                      -- paired with every officer before the address is checked
@@ -157,15 +166,15 @@ WITH debtor_place AS MATERIALIZED (  -- addresses first: joined all at once, eve
 )
 SELECT DISTINCT d.party_id AS debtor_party_id, d.raw_name AS debtor_name, b.sos_id,
        b.business_name, 'org_name_registry' AS rule_id, 'auto' AS decision,
-       len(k.ids) > 1 AS ambiguous
-FROM debtors d JOIN biz_by_key k ON k.org_key = d.org_name_norm
-JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
+       i.ambiguous
+FROM debtors d JOIN biz_key_id i ON i.org_key = d.org_name_norm
+JOIN biz b ON b.sos_id = i.sos_id
 WHERE d.party_kind = 'org' AND coalesce(d.org_name_norm, '') <> ''
 UNION
 SELECT DISTINCT d.party_id, d.raw_name, b.sos_id, b.business_name, 'org_name_registry_loose',
-       'auto', len(k.ids) > 1
-FROM debtors d JOIN biz_by_loose k ON k.loose = org_loose(d.org_name_norm)
-JOIN biz_loose_id i ON i.loose = k.loose JOIN biz b ON b.sos_id = i.sos_id
+       'auto', i.ambiguous
+FROM debtors d JOIN biz_loose_id i ON i.loose = org_loose(d.org_name_norm)
+JOIN biz b ON b.sos_id = i.sos_id
 WHERE d.party_kind = 'org' AND coalesce(d.org_name_norm, '') <> ''
   AND d.org_name_norm NOT IN (SELECT org_key FROM biz_by_key)
 UNION
@@ -204,11 +213,32 @@ WHERE c.party_kind <> 'org' AND name_words(d.name_key) >= 2
        OR (name_typo(d.name_key, c.name_key)
            AND NOT two_first_names(name_only(d.name_key, c.name_key)[1],
                                    name_only(c.name_key, d.name_key)[1])));
+-- One row per debtor, company name and parcel. A registry that lists a name many times (a tax
+-- roll of business property: 725 rows for one utility) links each entry to the same lots, and
+-- a row for each is hundreds of millions in Florida. The first entity id stands for the name;
+-- debtor_companies and owner_companies keep them all.
 CREATE TEMP TABLE debtor_company_parcels AS
-SELECT DISTINCT dc.debtor_party_id, dc.debtor_name, dc.sos_id, dc.business_name, dc.rule_id,
-       dc.decision, oc.parcel_uid, oc.owner_name, v.value AS parcel_value
-FROM debtor_companies dc JOIN owner_companies oc ON oc.sos_id = dc.sos_id
-LEFT JOIN parcel_value v ON v.parcel_uid = oc.parcel_uid;
+WITH lot AS MATERIALIZED (  -- a parcel's owner string and the set of entities it links to
+    SELECT parcel_uid, owner_name, sum(hash(sos_id)) AS entities
+    FROM owner_companies GROUP BY parcel_uid, owner_name
+), entity_set AS MATERIALIZED (  -- each set's entities once, however many parcels share it
+    SELECT DISTINCT l.owner_name, l.entities, oc.sos_id
+    FROM (SELECT owner_name, entities, min(parcel_uid) AS parcel_uid FROM lot
+          GROUP BY owner_name, entities) l
+    JOIN owner_companies oc ON oc.parcel_uid = l.parcel_uid AND oc.owner_name = l.owner_name
+), reached AS MATERIALIZED (
+    SELECT dc.debtor_party_id, dc.debtor_name, dc.rule_id, dc.decision, e.owner_name,
+           e.entities, min(dc.sos_id) AS sos_id
+    FROM debtor_companies dc JOIN biz b ON b.sos_id = dc.sos_id
+    JOIN entity_set e ON e.sos_id = dc.sos_id
+    GROUP BY dc.debtor_party_id, dc.debtor_name, dc.rule_id, dc.decision, e.owner_name,
+             e.entities, b.org_key
+)
+SELECT DISTINCT r.debtor_party_id, r.debtor_name, r.sos_id, b.business_name, r.rule_id,
+       r.decision, l.parcel_uid, r.owner_name, v.value AS parcel_value
+FROM reached r JOIN lot l ON l.owner_name = r.owner_name AND l.entities = r.entities
+JOIN biz b ON b.sos_id = r.sos_id
+LEFT JOIN parcel_value v ON v.parcel_uid = l.parcel_uid;
 """
 
 

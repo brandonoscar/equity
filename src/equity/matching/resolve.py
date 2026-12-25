@@ -1173,30 +1173,31 @@ SELECT DISTINCT addr_key AS k, addr_key AS k2 FROM addr WHERE addr_key IS NOT NU
 UNION SELECT a, b FROM unit_pair;
 """
 NAMES_AT_ADDRESS_SQL = """
+CREATE TEMP TABLE debtor_name_at AS
+SELECT DISTINCT d.addr_key, d.name_key, d.suffix_key, aa.k2 AS place
+FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
+WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2;
+-- Owners at an address where a debtor is (all of Florida's took 8 GB).
 CREATE TEMP TABLE o_by_addr AS
+WITH place AS MATERIALIZED (SELECT DISTINCT place FROM debtor_name_at)
 SELECT party_id, parcel_uid, name_key, suffix_key, mail_key AS k FROM owners
-WHERE party_kind <> 'org' AND mail_key IS NOT NULL AND name_words(name_key) >= 2
+WHERE party_kind <> 'org' AND mail_key IN (SELECT place FROM place) AND name_words(name_key) >= 2
 UNION
 SELECT party_id, parcel_uid, name_key, suffix_key, situs_key FROM owners
-WHERE party_kind <> 'org' AND situs_key IS NOT NULL AND name_words(name_key) >= 2;
+WHERE party_kind <> 'org' AND situs_key IN (SELECT place FROM place) AND name_words(name_key) >= 2;
 -- Every two different person names, a debtor's and an owner's, found at one address (or its
 -- building), once each however many liens and lots they stand for. The rules below compare
 -- names only here. Joined to the debtors themselves, a rule that also asks for equal word
 -- counts let the planner join every debtor to every owner on that count before looking at
 -- the address: hours for a state with a few thousand real pairs (run 50778706763).
 CREATE TEMP TABLE addr_names AS
-WITH dn AS MATERIALIZED (
-    SELECT DISTINCT d.addr_key, d.name_key, d.suffix_key, aa.k2 AS place
-    FROM debtors d JOIN addr_alias aa ON aa.k = d.addr_key
-    WHERE d.party_kind <> 'org' AND name_words(d.name_key) >= 2
-), owner_name AS (
-    SELECT DISTINCT k, name_key, suffix_key FROM o_by_addr
-)
 SELECT DISTINCT d.addr_key AS d_addr, d.name_key AS d_name, d.suffix_key AS d_suffix,
        o.k AS o_addr, o.name_key AS o_name, o.suffix_key AS o_suffix,
        suffix_conflict(d.suffix_key, o.suffix_key) AS suffixes_differ
-FROM dn d JOIN owner_name o ON o.k = d.place
+FROM debtor_name_at d
+JOIN (SELECT DISTINCT k, name_key, suffix_key FROM o_by_addr) o ON o.k = d.place
 WHERE d.name_key <> o.name_key;
+DROP TABLE debtor_name_at;
 """
 
 

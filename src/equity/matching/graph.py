@@ -180,9 +180,9 @@ FROM g_officer c JOIN hub USING (place) WHERE c.sos_id <> hub.h;
 COMPANY_SQL = """
 INSERT INTO graph_edges
 SELECT DISTINCT 'officer:' || c.party_id, 'company:' || b.sos_id, 'member_company',
-       'org_name_registry', CASE WHEN len(k.ids) > 1 THEN 'review' ELSE 'auto' END
-FROM company_people c JOIN biz_by_key k ON k.org_key = org_key(c.name)
-JOIN biz_key_id i ON i.org_key = k.org_key JOIN biz b ON b.sos_id = i.sos_id
+       'org_name_registry', CASE WHEN i.ambiguous THEN 'review' ELSE 'auto' END
+FROM company_people c JOIN biz_key_id i ON i.org_key = org_key(c.name)
+JOIN biz b ON b.sos_id = i.sos_id
 WHERE (c.party_kind = 'org' OR org_key(c.name) <> upper(trim(c.name)))
   AND org_key(c.name) <> '' AND b.sos_id <> c.sos_id;
 INSERT INTO graph_edges
