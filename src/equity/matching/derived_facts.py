@@ -1403,27 +1403,43 @@ DEBTOR_AS_LENDER_SQL = """
 # A mortgage whose borrower has a debtor's name (same rule as lender_related_to_debtor) on a
 # parcel the debtor neither owns of record (no owner of the parcel has the debtor's name) nor
 # is matched to: the parcels, as value_text. Name only; who holds title is the roll's word.
+# Settled per name and parcel first, and only then per debtor: a common name has thousands of
+# debtors, and New York has 12 million owner records.
 BORROWER_NOT_OWNER_SQL = """
 INSERT INTO df_rows BY NAME
-WITH bor AS (
-    SELECT DISTINCT ip.instrument_uid, ip.party_id,
-           df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
-    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
-    WHERE ip.role = 'borrower'
-), deb AS (
+WITH deb AS MATERIALIZED (
     SELECT DISTINCT party_id, df_who(party_kind, name_key, org_name_norm) AS who FROM debtors
-), own AS (
+), pn AS MATERIALIZED (  -- each printed name normalized once
+    SELECT raw_name, party_kind, org_name_norm,
+           df_who(party_kind, name_key(raw_name), org_name_norm) AS who
+    FROM (SELECT DISTINCT raw_name, party_kind, org_name_norm FROM m_party)
+    WHERE df_who(party_kind, name_key(raw_name), org_name_norm) IN (SELECT who FROM deb)
+), bp AS MATERIALIZED (
+    SELECT DISTINCT p.party_id, pn.who
+    FROM m_party p JOIN pn ON pn.raw_name = p.raw_name
+                          AND pn.party_kind IS NOT DISTINCT FROM p.party_kind
+                          AND pn.org_name_norm IS NOT DISTINCT FROM p.org_name_norm
+), bor AS MATERIALIZED (
+    SELECT ip.instrument_uid, bp.who, min(ip.party_id) AS party_id
+    FROM m_ip ip JOIN bp ON bp.party_id = ip.party_id
+    WHERE ip.role = 'borrower' GROUP BY ip.instrument_uid, bp.who
+), lot AS MATERIALIZED (
+    SELECT DISTINCT instrument_uid, parcel_uid FROM m_lot
+    WHERE instrument_uid IN (SELECT instrument_uid FROM bor)
+      AND parcel_uid IN (SELECT parcel_uid FROM owners)
+), own AS MATERIALIZED (
     SELECT DISTINCT parcel_uid, df_who(party_kind, name_key, org_name_norm) AS who FROM owners
+    WHERE parcel_uid IN (SELECT parcel_uid FROM lot)
+), elsewhere AS MATERIALIZED (
+    SELECT b.instrument_uid, b.who, b.party_id, l.parcel_uid
+    FROM bor b JOIN lot l ON l.instrument_uid = b.instrument_uid
+    WHERE NOT EXISTS (SELECT 1 FROM own o WHERE o.parcel_uid = l.parcel_uid AND o.who = b.who)
 ), hit AS (
-    SELECT b.instrument_uid, d.party_id AS debtor_party_id, b.party_id AS borrower_party_id,
-           l.parcel_uid
-    FROM bor b JOIN deb d ON d.who = b.who
-    JOIN (SELECT DISTINCT instrument_uid, parcel_uid FROM m_lot) l
-      ON l.instrument_uid = b.instrument_uid
-    WHERE EXISTS (SELECT 1 FROM owners o WHERE o.parcel_uid = l.parcel_uid)
-      AND NOT EXISTS (SELECT 1 FROM own o WHERE o.parcel_uid = l.parcel_uid AND o.who = d.who)
-      AND NOT EXISTS (SELECT 1 FROM df_auto a WHERE a.party_id = d.party_id
-                      AND a.parcel_uid = l.parcel_uid)
+    SELECT e.instrument_uid, d.party_id AS debtor_party_id, e.party_id AS borrower_party_id,
+           e.parcel_uid
+    FROM elsewhere e JOIN deb d ON d.who = e.who
+    WHERE NOT EXISTS (SELECT 1 FROM df_auto a WHERE a.party_id = d.party_id
+                      AND a.parcel_uid = e.parcel_uid)
 )
 SELECT 'derived_facts.debtor_borrower_not_owner' AS rule_id, 'instrument' AS subject_kind,
        instrument_uid AS subject_id, 'party' AS related_kind, debtor_party_id AS related_id,
