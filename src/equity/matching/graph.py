@@ -351,27 +351,46 @@ def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col:
 
 
 # A person reaches every parcel linked to a node of their set: 'auto' when the person's
-# automatic set holds a node with an automatic link to it, else 'review'.
+# automatic set holds a node with an automatic link to it, else 'review'. A set held together
+# by review links can be a city's worth of landlords (New York has one of 6,602 people and
+# 21,030 parcels: 139 million pairs, each saying next to nothing), so a set with more than
+# REACH_PAIRS_MAX pairs lists its automatic reach only; g_big holds those sets.
+REACH_PAIRS_MAX = 1_000_000
 REACH_SQL = """
+CREATE OR REPLACE TEMP TABLE g_person AS
+SELECT node, comp_auto, comp_any FROM graph_nodes WHERE kind = 'person';
+CREATE OR REPLACE TEMP TABLE g_lot AS
+SELECT n.comp_any, n.comp_auto, e.lot, bool_or(e.decision = 'auto') AS auto
+FROM (SELECT src AS node, dst AS lot, decision FROM graph_edges WHERE starts_with(dst, 'parcel:')
+      UNION ALL
+      SELECT dst, src, decision FROM graph_edges WHERE starts_with(src, 'parcel:')) e
+JOIN graph_nodes n ON n.node = e.node
+GROUP BY ALL;
+CREATE OR REPLACE TEMP TABLE g_big AS
+SELECT comp_any FROM (SELECT comp_any, count(*) AS n FROM g_person GROUP BY comp_any) p
+JOIN (SELECT comp_any, count(DISTINCT lot) AS n FROM g_lot GROUP BY comp_any) l USING (comp_any)
+WHERE p.n * l.n > {pairs_max};
 CREATE OR REPLACE TEMP TABLE person_reach AS
-WITH p AS (SELECT node, comp_auto, comp_any FROM graph_nodes WHERE kind = 'person'),
-lot_edge AS (
-    SELECT src AS node, dst AS lot, decision FROM graph_edges WHERE starts_with(dst, 'parcel:')
-    UNION ALL
-    SELECT dst, src, decision FROM graph_edges WHERE starts_with(src, 'parcel:')
-),
-direct AS (
+WITH direct AS (
     SELECT DISTINCT 'person:' || po.person_id AS node, 'parcel:' || m.parcel_uid AS lot
     FROM matches m JOIN person_of po ON po.party_id = m.debtor_party_id
     WHERE m.decision = 'auto'
+), r AS (
+    SELECT p.node, l.lot, bool_or(l.comp_auto = p.comp_auto AND l.auto) AS auto
+    FROM g_person p JOIN g_lot l ON l.comp_any = p.comp_any
+    WHERE p.comp_any NOT IN (SELECT comp_any FROM g_big)
+    GROUP BY p.node, l.lot
+    UNION ALL
+    SELECT p.node, l.lot, true
+    FROM g_person p JOIN g_lot l ON l.comp_auto = p.comp_auto
+    WHERE l.auto AND p.comp_any IN (SELECT comp_any FROM g_big)
 )
-SELECT substr(p.node, 8) AS person_id, substr(e.lot, 8) AS parcel_uid,
-       CASE WHEN bool_or(n.comp_auto = p.comp_auto AND e.decision = 'auto') THEN 'auto'
-            ELSE 'review' END AS strength,
-       (p.node, e.lot) IN (SELECT (node, lot) FROM direct) AS direct
-FROM p JOIN graph_nodes n ON n.comp_any = p.comp_any
-JOIN lot_edge e ON e.node = n.node
-GROUP BY p.node, e.lot;
+SELECT substr(r.node, 8) AS person_id, substr(r.lot, 8) AS parcel_uid,
+       CASE WHEN r.auto THEN 'auto' ELSE 'review' END AS strength,
+       (r.node, r.lot) IN (SELECT (node, lot) FROM direct) AS direct
+FROM r;
+DROP TABLE g_person;
+DROP TABLE g_lot;
 """
 
 
@@ -408,7 +427,7 @@ def compute(
     con.execute(NODES_SQL.format(hub_max=int(HUB_MAX_DEGREE)))
     _components(con, ("auto",), "comp_auto")
     _components(con, ("auto", "review"), "comp_any")
-    con.execute(REACH_SQL)
+    con.execute(REACH_SQL.format(pairs_max=int(REACH_PAIRS_MAX)))
 
 
 TABLES = ("graph_edges", "graph_nodes", "person_reach", "households")
@@ -440,4 +459,6 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         "household_links": one("SELECT count(*) FROM households"),
         "parcels_reached_review": one(
             "SELECT count(*) FROM person_reach WHERE strength = 'review'"),
+        # Sets too big to list what they reach through review links (REACH_PAIRS_MAX).
+        "sets_with_review_reach_not_listed": one("SELECT count(*) FROM g_big"),
     }  # fmt: skip

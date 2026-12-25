@@ -177,7 +177,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     with its evidence and rule; match_decision_log.parquet keeps every run's
                     decisions, append-only (see .decisions)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
-                    sets and the parcels each person reaches through chains (see .graph)
+                    sets and the parcels each person reaches through chains (see .graph;
+                    a set with over 1,000,000 person-parcel pairs lists its automatic ones)
 and a summary with counts only, printed and written to summary.json.
 """
 
