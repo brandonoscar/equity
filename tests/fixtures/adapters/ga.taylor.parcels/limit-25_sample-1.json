@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "CURR_VAL": 64400,
+   "Class": "E",
+   "Land_Val": 14600,
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER C2E724",
+   "PARCEL_NO": "001    001"
+  },
+  {
+   "CURR_VAL": 27700,
+   "Class": "R",
+   "Land_Val": 27700,
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 7E6861",
+   "PARCEL_NO": "001    002 A"
+  },
+  {
+   "CURR_VAL": 231200,
+   "Class": "V",
+   "Land_Val": 231200,
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER F3044E",
+   "PARCEL_NO": "001    003"
+  },
+  {
+   "CURR_VAL": 239840,
+   "Class": "R",
+   "Land_Val": 30000,
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 829601",
+   "PARCEL_NO": "001    004"
+  },
+  {
+   "CURR_VAL": 274600,
+   "Class": "A",
+   "Land_Val": 52700,
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 28D323",
+   "PARCEL_NO": "001    004 A"
+  },
+  {
+   "CURR_VAL": 57887,
+   "Class": "V",
+   "Land_Val": 28300,
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER D84796",
+   "PARCEL_NO": "001    004 B"
+  },
+  {
+   "CURR_VAL": 27700,
+   "Class": "A",
+   "Land_Val": 27700,
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 3E2A1D",
+   "PARCEL_NO": "001    004 C"
+  },
+  {
+   "CURR_VAL": 394500,
+   "Class": "J",
+   "Land_Val": 394500,
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 435CD6 INC",
+   "PARCEL_NO": "002    001"
+  },
+  {
+   "CURR_VAL": 418600,
+   "Class": "J",
+   "Land_Val": 418600,
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 435CD6 INC",
+   "PARCEL_NO": "002    002"
+  },
+  {
+   "CURR_VAL": 415000,
+   "Class": "J",
+   "Land_Val": 415000,
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 435CD6 INC",
+   "PARCEL_NO": "002    003"
+  },
+  {
+   "CURR_VAL": 360000,
+   "Class": "C",
+   "Land_Val": 344900,
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER A44961 INC",
+   "PARCEL_NO": "002    004"
+  },
+  {
+   "CURR_VAL": 86650,
+   "Class": "R",
+   "Land_Val": 31900,
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 9E60DB",
+   "PARCEL_NO": "002    005"
+  },
+  {
+   "CURR_VAL": 20100,
+   "Class": "R",
+   "Land_Val": 20100,
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER A44961 INC",
+   "PARCEL_NO": "002    006"
+  },
+  {
+   "CURR_VAL": 546900,
+   "Class": "C",
+   "Land_Val": 546900,
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER DA1F62",
+   "PARCEL_NO": "002    007"
+  },
+  {
+   "CURR_VAL": 230600,
+   "Class": "R",
+   "Land_Val": 45500,
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER A8CAB4",
+   "PARCEL_NO": "002    008"
+  },
+  {
+   "CURR_VAL": 7400,
+   "Class": "R",
+   "Land_Val": 7400,
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER DA1F62",
+   "PARCEL_NO": "002    009"
+  },
+  {
+   "CURR_VAL": 39200,
+   "Class": "R",
+   "Land_Val": 39200,
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER DA1F62",
+   "PARCEL_NO": "002    010"
+  },
+  {
+   "CURR_VAL": 103000,
+   "Class": "R",
+   "Land_Val": 43200,
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 5C0FF4",
+   "PARCEL_NO": "002    011"
+  },
+  {
+   "CURR_VAL": 157190,
+   "Class": "A",
+   "Land_Val": 131000,
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER A26FF2",
+   "PARCEL_NO": "002    012"
+  },
+  {
+   "CURR_VAL": 42500,
+   "Class": "E",
+   "Land_Val": 42500,
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 4D246B",
+   "PARCEL_NO": "002    013"
+  },
+  {
+   "CURR_VAL": 116700,
+   "Class": "V",
+   "Land_Val": 116700,
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER B481C8",
+   "PARCEL_NO": "002    015"
+  },
+  {
+   "CURR_VAL": 245400,
+   "Class": "R",
+   "Land_Val": 17200,
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER BB4829",
+   "PARCEL_NO": "002    016"
+  },
+  {
+   "CURR_VAL": 21900,
+   "Class": "R",
+   "Land_Val": 20100,
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 48C302",
+   "PARCEL_NO": "002    017"
+  },
+  {
+   "CURR_VAL": 396800,
+   "Class": "V",
+   "Land_Val": 396800,
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 64BB17",
+   "PARCEL_NO": "002    018"
+  },
+  {
+   "CURR_VAL": 127200,
+   "Class": "R",
+   "Land_Val": 16300,
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER CBB36F",
+   "PARCEL_NO": "002    018 A"
+  }
+ ],
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Taylor_Web_Map_2025_WFL1/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -84.4453082,
+    32.5420872
+   ]
+  },
+  {
+   "centroid": [
+    -84.4489127,
+    32.5420353
+   ]
+  },
+  {
+   "centroid": [
+    -84.4502181,
+    32.5382708
+   ]
+  },
+  {
+   "centroid": [
+    -84.4442177,
+    32.5364185
+   ]
+  },
+  {
+   "centroid": [
+    -84.4454984,
+    32.5384289
+   ]
+  },
+  {
+   "centroid": [
+    -84.4490545,
+    32.5345409
+   ]
+  },
+  {
+   "centroid": [
+    -84.4516782,
+    32.5345603
+   ]
+  },
+  {
+   "centroid": [
+    -84.4162592,
+    32.5600652
+   ]
+  },
+  {
+   "centroid": [
+    -84.4139411,
+    32.5531561
+   ]
+  },
+  {
+   "centroid": [
+    -84.4209158,
+    32.5533884
+   ]
+  },
+  {
+   "centroid": [
+    -84.4329831,
+    32.5602031
+   ]
+  },
+  {
+   "centroid": [
+    -84.4415617,
+    32.561353
+   ]
+  },
+  {
+   "centroid": [
+    -84.442851,
+    32.5591222
+   ]
+  },
+  {
+   "centroid": [
+    -84.4376137,
+    32.554786
+   ]
+  },
+  {
+   "centroid": [
+    -84.4359622,
+    32.5557775
+   ]
+  },
+  {
+   "centroid": [
+    -84.4375964,
+    32.5532753
+   ]
+  },
+  {
+   "centroid": [
+    -84.4348789,
+    32.5497462
+   ]
+  },
+  {
+   "centroid": [
+    -84.4371342,
+    32.5491954
+   ]
+  },
+  {
+   "centroid": [
+    -84.4410774,
+    32.5484069
+   ]
+  },
+  {
+   "centroid": [
+    -84.4381486,
+    32.5481451
+   ]
+  },
+  {
+   "centroid": [
+    -84.4370292,
+    32.5453336
+   ]
+  },
+  {
+   "centroid": [
+    -84.434737,
+    32.5447488
+   ]
+  },
+  {
+   "centroid": [
+    -84.4347519,
+    32.5457875
+   ]
+  },
+  {
+   "centroid": [
+    -84.4269471,
+    32.5540146
+   ]
+  },
+  {
+   "centroid": [
+    -84.4342208,
+    32.5488632
+   ]
+  }
+ ],
+ "where": "1=1"
+}

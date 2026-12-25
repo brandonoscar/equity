@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "BillingAddress": "5734 TEST ST",
+   "BillingAddress2": "",
+   "City": "ANDOVER",
+   "LanduseCode": "410C",
+   "OBJECTID_1": 5860545,
+   "Owner1": "TESTOWNER 250E2A",
+   "Owner2": "TESTOWNER CE3247",
+   "ParcelID": "0268-0005-0000",
+   "State": "MA",
+   "StreetAddress": "2531 TEST ST",
+   "TotalBuildingValue": 86500,
+   "TotalLandValue": 1009400,
+   "TotalValue": 1293600,
+   "Zip": "01810"
+  },
+  {
+   "BillingAddress": "345 TEST ST",
+   "BillingAddress2": "",
+   "City": "DUNDEE",
+   "LanduseCode": "410I",
+   "OBJECTID_1": 5860546,
+   "Owner1": "TESTOWNER 6EAC57",
+   "Owner2": "",
+   "ParcelID": "0268-0005-0001",
+   "State": "MI",
+   "StreetAddress": "1400 TEST ST",
+   "TotalBuildingValue": 154200,
+   "TotalLandValue": 372000,
+   "TotalValue": 536100,
+   "Zip": "48131-9527"
+  },
+  {
+   "BillingAddress": "6495 TEST ST",
+   "BillingAddress2": "",
+   "City": "BELMONT",
+   "LanduseCode": "410C",
+   "OBJECTID_1": 5860547,
+   "Owner1": "TESTOWNER 610FD1 INC",
+   "Owner2": "",
+   "ParcelID": "0268-0006-0000",
+   "State": "NH",
+   "StreetAddress": "3990 TEST ST",
+   "TotalBuildingValue": 63200,
+   "TotalLandValue": 1042900,
+   "TotalValue": 1122900,
+   "Zip": "03220-5856"
+  },
+  {
+   "BillingAddress": "5734 TEST ST",
+   "BillingAddress2": "",
+   "City": "ANDOVER",
+   "LanduseCode": "6110",
+   "OBJECTID_1": 5860548,
+   "Owner1": "TESTOWNER 250E2A",
+   "Owner2": "TESTOWNER CE3247",
+   "ParcelID": "0268-0003-0000",
+   "State": "MA",
+   "StreetAddress": "3672 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 4228,
+   "TotalValue": 4228,
+   "Zip": "01810"
+  },
+  {
+   "BillingAddress": "4553 TEST ST",
+   "BillingAddress2": "",
+   "City": "DOVER",
+   "LanduseCode": "6310",
+   "OBJECTID_1": 5860549,
+   "Owner1": "TESTOWNER 03C638",
+   "Owner2": "",
+   "ParcelID": "0268-0004-0000",
+   "State": "NH",
+   "StreetAddress": "8636 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 2626,
+   "TotalValue": 2626,
+   "Zip": "03820-6017"
+  },
+  {
+   "BillingAddress": "1894 TEST ST",
+   "BillingAddress2": "",
+   "City": "DOVER",
+   "LanduseCode": "4080",
+   "OBJECTID_1": 5860550,
+   "Owner1": "TESTOWNER 8F64ED",
+   "Owner2": "",
+   "ParcelID": "0268-0001-0000",
+   "State": "NH",
+   "StreetAddress": "1171 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 45000,
+   "TotalValue": 172800,
+   "Zip": "03820-4169"
+  },
+  {
+   "BillingAddress": "6495 TEST ST",
+   "BillingAddress2": "",
+   "City": "BELMONT",
+   "LanduseCode": "4100",
+   "OBJECTID_1": 5860551,
+   "Owner1": "TESTOWNER 610FD1 INC",
+   "Owner2": "",
+   "ParcelID": "0268-0007-0000",
+   "State": "NH",
+   "StreetAddress": "8636 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 983797,
+   "TotalValue": 983797,
+   "Zip": "03220-5856"
+  },
+  {
+   "BillingAddress": "4553 TEST ST",
+   "BillingAddress2": "",
+   "City": "DOVER",
+   "LanduseCode": "6310",
+   "OBJECTID_1": 5860552,
+   "Owner1": "TESTOWNER 03C638",
+   "Owner2": "",
+   "ParcelID": "0268-0004-0000",
+   "State": "NH",
+   "StreetAddress": "8636 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 2626,
+   "TotalValue": 2626,
+   "Zip": "03820-6017"
+  },
+  {
+   "BillingAddress": "1332 TEST ST",
+   "BillingAddress2": "",
+   "City": "CHICAGO",
+   "LanduseCode": "6120",
+   "OBJECTID_1": 5860553,
+   "Owner1": "TESTOWNER 373172 INC",
+   "Owner2": "",
+   "ParcelID": "0268-0008-0000",
+   "State": "IL",
+   "StreetAddress": "8636 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 3669,
+   "TotalValue": 3669,
+   "Zip": "60690-1450"
+  },
+  {
+   "BillingAddress": "1332 TEST ST",
+   "BillingAddress2": "",
+   "City": "CHICAGO",
+   "LanduseCode": "3320",
+   "OBJECTID_1": 5860555,
+   "Owner1": "TESTOWNER 373172 INC",
+   "Owner2": "",
+   "ParcelID": "0268-0002-0000",
+   "State": "IL",
+   "StreetAddress": "5632 TEST ST",
+   "TotalBuildingValue": 513900,
+   "TotalLandValue": 243748,
+   "TotalValue": 780948,
+   "Zip": "60690-1450"
+  },
+  {
+   "BillingAddress": "1332 TEST ST",
+   "BillingAddress2": "",
+   "City": "CHICAGO",
+   "LanduseCode": "6120",
+   "OBJECTID_1": 5860556,
+   "Owner1": "TESTOWNER 373172 INC",
+   "Owner2": "TESTOWNER 05C8CF",
+   "ParcelID": "0266-0001-0000",
+   "State": "IL",
+   "StreetAddress": "8803 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 15790,
+   "TotalValue": 15790,
+   "Zip": "60690-1450"
+  },
+  {
+   "BillingAddress": "1332 TEST ST",
+   "BillingAddress2": "",
+   "City": "CHICAGO",
+   "LanduseCode": "6120",
+   "OBJECTID_1": 5860557,
+   "Owner1": "TESTOWNER 373172 INC",
+   "Owner2": "TESTOWNER 05C8CF",
+   "ParcelID": "0266-0001-0000",
+   "State": "IL",
+   "StreetAddress": "8803 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 15790,
+   "TotalValue": 15790,
+   "Zip": "60690-1450"
+  },
+  {
+   "BillingAddress": "1332 TEST ST",
+   "BillingAddress2": "",
+   "City": "CHICAGO",
+   "LanduseCode": "6730",
+   "OBJECTID_1": 5860558,
+   "Owner1": "TESTOWNER 373172 INC",
+   "Owner2": "",
+   "ParcelID": "0266-0002-0000",
+   "State": "IL",
+   "StreetAddress": "5794 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 6037,
+   "TotalValue": 6037,
+   "Zip": "60690-1450"
+  },
+  {
+   "BillingAddress": "716 TEST ST",
+   "BillingAddress2": "",
+   "City": "BROOKLYN",
+   "LanduseCode": "6110",
+   "OBJECTID_1": 5860559,
+   "Owner1": "TESTOWNER FEB0F7",
+   "Owner2": "",
+   "ParcelID": "0265-0008-0000",
+   "State": "NY",
+   "StreetAddress": "6194 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 6943,
+   "TotalValue": 6943,
+   "Zip": "11238-1533"
+  },
+  {
+   "BillingAddress": "1332 TEST ST",
+   "BillingAddress2": "",
+   "City": "CHICAGO",
+   "LanduseCode": "4000",
+   "OBJECTID_1": 5860560,
+   "Owner1": "TESTOWNER 373172 INC",
+   "Owner2": "",
+   "ParcelID": "0267-0003-0000",
+   "State": "IL",
+   "StreetAddress": "7885 TEST ST",
+   "TotalBuildingValue": 7133100,
+   "TotalLandValue": 1092096,
+   "TotalValue": 20311496,
+   "Zip": "60690-1450"
+  },
+  {
+   "BillingAddress": "1332 TEST ST",
+   "BillingAddress2": "",
+   "City": "CHICAGO",
+   "LanduseCode": "4410",
+   "OBJECTID_1": 5860561,
+   "Owner1": "TESTOWNER 373172 INC",
+   "Owner2": "",
+   "ParcelID": "0267-0004-0000",
+   "State": "IL",
+   "StreetAddress": "4134 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 26874534,
+   "TotalValue": 27016734,
+   "Zip": "60690-1450"
+  },
+  {
+   "BillingAddress": "4851 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "1010",
+   "OBJECTID_1": 5860562,
+   "Owner1": "TESTOWNER 18E179",
+   "Owner2": "TESTOWNER C48A48",
+   "ParcelID": "0265-0006-0000",
+   "State": "NH",
+   "StreetAddress": "9075 TEST ST",
+   "TotalBuildingValue": 417600,
+   "TotalLandValue": 133300,
+   "TotalValue": 638000,
+   "Zip": "03867-4629"
+  },
+  {
+   "BillingAddress": "815 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "9120",
+   "OBJECTID_1": 5860563,
+   "Owner1": "TESTOWNER 21FDED",
+   "Owner2": "TESTOWNER E134B9",
+   "ParcelID": "0267-0001-0000",
+   "State": "NH",
+   "StreetAddress": "4963 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 9600,
+   "TotalValue": 9600,
+   "Zip": "03867"
+  },
+  {
+   "BillingAddress": "1359 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "101A",
+   "OBJECTID_1": 5860564,
+   "Owner1": "TESTOWNER C3D684",
+   "Owner2": "TESTOWNER 555874",
+   "ParcelID": "0265-0009-0000",
+   "State": "NH",
+   "StreetAddress": "6361 TEST ST",
+   "TotalBuildingValue": 240700,
+   "TotalLandValue": 124765,
+   "TotalValue": 602565,
+   "Zip": "03867"
+  },
+  {
+   "BillingAddress": "876 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "1010",
+   "OBJECTID_1": 5860565,
+   "Owner1": "TESTOWNER 22958B",
+   "Owner2": "TESTOWNER 12AE73",
+   "ParcelID": "0267-0007-0000",
+   "State": "NH",
+   "StreetAddress": "1945 TEST ST",
+   "TotalBuildingValue": 388700,
+   "TotalLandValue": 127431,
+   "TotalValue": 544031,
+   "Zip": "03839"
+  },
+  {
+   "BillingAddress": "4851 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "1300",
+   "OBJECTID_1": 5860566,
+   "Owner1": "TESTOWNER 18E179",
+   "Owner2": "TESTOWNER C48A48",
+   "ParcelID": "0265-0006-0001",
+   "State": "NH",
+   "StreetAddress": "7296 TEST ST",
+   "TotalBuildingValue": 0,
+   "TotalLandValue": 145800,
+   "TotalValue": 145800,
+   "Zip": "03867-4629"
+  },
+  {
+   "BillingAddress": "2188 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "3400",
+   "OBJECTID_1": 5860567,
+   "Owner1": "TESTOWNER 591CE3",
+   "Owner2": "TESTOWNER D3DC45",
+   "ParcelID": "0265-0010-0000",
+   "State": "NH",
+   "StreetAddress": "4741 TEST ST",
+   "TotalBuildingValue": 162900,
+   "TotalLandValue": 191300,
+   "TotalValue": 363100,
+   "Zip": "03867"
+  },
+  {
+   "BillingAddress": "4486 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "1010",
+   "OBJECTID_1": 5860568,
+   "Owner1": "TESTOWNER FA2C0D",
+   "Owner2": "TESTOWNER 8FA81E",
+   "ParcelID": "0265-0011-0000",
+   "State": "NH",
+   "StreetAddress": "8945 TEST ST",
+   "TotalBuildingValue": 312800,
+   "TotalLandValue": 119000,
+   "TotalValue": 460900,
+   "Zip": "03867"
+  },
+  {
+   "BillingAddress": "876 TEST ST",
+   "BillingAddress2": "",
+   "City": "ROCHESTER",
+   "LanduseCode": "1010",
+   "OBJECTID_1": 5860569,
+   "Owner1": "TESTOWNER 22958B",
+   "Owner2": "TESTOWNER 12AE73",
+   "ParcelID": "0267-0007-0000",
+   "State": "NH",
+   "StreetAddress": "1945 TEST ST",
+   "TotalBuildingValue": 388700,
+   "TotalLandValue": 127431,
+   "TotalValue": 544031,
+   "Zip": "03839"
+  },
+  {
+   "BillingAddress": "2589 TEST ST",
+   "BillingAddress2": "",
+   "City": "FARMINGTON",
+   "LanduseCode": "1010",
+   "OBJECTID_1": 5860570,
+   "Owner1": "TESTOWNER 5D02E3",
+   "Owner2": "",
+   "ParcelID": "0265-0003-0000",
+   "State": "NH",
+   "StreetAddress": "2059 TEST ST",
+   "TotalBuildingValue": 72400,
+   "TotalLandValue": 120600,
+   "TotalValue": 198700,
+   "Zip": "03835"
+  }
+ ],
+ "layer": "https://services.arcgis.com/tslDSeWNuCpGNCV9/arcgis/rest/services/TaxParcels_Vision/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.9531928,
+    43.2276055
+   ]
+  },
+  {
+   "centroid": [
+    -70.9531339,
+    43.229077
+   ]
+  },
+  {
+   "centroid": [
+    -70.9551195,
+    43.2296351
+   ]
+  },
+  {
+   "centroid": [
+    -70.9517578,
+    43.2300477
+   ]
+  },
+  {
+   "centroid": [
+    -70.9495056,
+    43.2311627
+   ]
+  },
+  {
+   "centroid": [
+    -70.9547947,
+    43.233266
+   ]
+  },
+  {
+   "centroid": [
+    -70.9596288,
+    43.2314036
+   ]
+  },
+  {
+   "centroid": [
+    -70.9467121,
+    43.2335537
+   ]
+  },
+  {
+   "centroid": [
+    -70.9568302,
+    43.2328061
+   ]
+  },
+  {
+   "centroid": [
+    -70.9524664,
+    43.2331025
+   ]
+  },
+  {
+   "centroid": [
+    -70.9491223,
+    43.2368922
+   ]
+  },
+  {
+   "centroid": [
+    -70.9464964,
+    43.2378028
+   ]
+  },
+  {
+   "centroid": [
+    -70.9504195,
+    43.2418255
+   ]
+  },
+  {
+   "centroid": [
+    -70.9415254,
+    43.2405111
+   ]
+  },
+  {
+   "centroid": [
+    -70.9634857,
+    43.2384449
+   ]
+  },
+  {
+   "centroid": [
+    -70.9676781,
+    43.2376753
+   ]
+  },
+  {
+   "centroid": [
+    -70.9396114,
+    43.2447896
+   ]
+  },
+  {
+   "centroid": [
+    -70.9700522,
+    43.2453662
+   ]
+  },
+  {
+   "centroid": [
+    -70.9420673,
+    43.2434806
+   ]
+  },
+  {
+   "centroid": [
+    -70.9794357,
+    43.2441049
+   ]
+  },
+  {
+   "centroid": [
+    -70.9389652,
+    43.2453067
+   ]
+  },
+  {
+   "centroid": [
+    -70.9424279,
+    43.2452789
+   ]
+  },
+  {
+   "centroid": [
+    -70.9427786,
+    43.2454868
+   ]
+  },
+  {
+   "centroid": [
+    -70.9813901,
+    43.2445183
+   ]
+  },
+  {
+   "centroid": [
+    -70.9407678,
+    43.2457096
+   ]
+  }
+ ],
+ "where": "(ParcelID > ' ' AND Owner1 > ' ') AND (1=1)"
+}

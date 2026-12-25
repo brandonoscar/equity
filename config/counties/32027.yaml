@@ -1,0 +1,37 @@
+source_id: nv.pershing.parcels
+state: NV
+# Pershing County (NV) 'Parcel Boundaries' (ArcGIS Online org 'Pershing County, NV', item owner
+# pershing_gisadmin@dowl, the County GIS account run with its contractor DOWL; layer 5 'Parcel
+# Boundary', 12,155 rows on 2026-12-18, data last edited 2026-11-16): parcel polygons joined to
+# the Assessor's DevNet export: assessed owner, owner mailing address, physical address, land use, zoning.
+# assess_name is filled on 12,145 rows; legal_name equals it on every row (0 differ on
+# 2026-12-18), so assess_name is mapped. mcity is city and state in one string
+# ('WINNEMUCCA, NV') with no ZIP and is not mapped (as for Churchill); mzip is the mailing ZIP.
+# phys_addr is filled on 12,076 rows: 4,822 with a house number; on the 7,254 without one
+# (Loc1 0) it holds a street name alone or a township / range / section description
+# ('T29 R36 SEC 7'), not an address, kept as published (it matches no mailing address).
+# The value columns (improv_value, land_value, net_assessed_value) and the vesting document
+# and deed columns are empty on every row (2026-12-18), so no values or deeds are mapped.
+layer_url: https://services9.arcgis.com/qOD0sKAJC4zVpWPR/arcgis/rest/services/Parcel_Boundaries/FeatureServer/5
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "027"}
+fields:
+  parcel_id: APN_TOTAL   # '013-050-15' (APN_NODASH '01305015')
+  owner1: assess_name
+  mail_line1: address1
+  mail_line2: address2
+  mail_zip: mzip
+  situs_line1: phys_addr
+  situs_state: {const: NV}
+  land_use_code: py_use_code
+  zoning: Z1
+value_basis: "No values: improv_value, land_value and net_assessed_value are empty on every row (2026-12-18), so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=de2540509b9f4a52abb9c0b89e36ec9f
+  summary: "Pershing County, NV ArcGIS Online organization (urlKey pershing-co; item 'Parcel Boundaries', snippet 'Pershing County parcels', owner pershing_gisadmin@dowl; the org also runs the County's Hub site webgis-pershing-co.hub.arcgis.com), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. services9.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

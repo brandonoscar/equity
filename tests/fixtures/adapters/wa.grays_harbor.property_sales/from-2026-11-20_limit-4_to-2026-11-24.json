@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "acres": "12.70000",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "2026-11230011",
+   "document_type": "",
+   "parcel_number": "317092011012",
+   "price": "400000",
+   "statecode": "69 - Services - Misc",
+   "street": "",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.00000",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "2026-11230015",
+   "document_type": "",
+   "parcel_number": "094900202400",
+   "price": "0",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER D54A78",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.00000",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "2026-11230021",
+   "document_type": "",
+   "parcel_number": "090800105100",
+   "price": "0",
+   "statecode": "14 - Residential - Condo",
+   "street": "TESTOWNER 70BF78",
+   "unnumbered_parcel": "",
+   "zip": ""
+  },
+  {
+   "acres": "0.00000",
+   "city": "",
+   "date": "2026-11-23",
+   "document_number": "2026-11230026",
+   "document_type": "",
+   "parcel_number": "014600105802",
+   "price": "65000",
+   "statecode": "11 - Residential - Single Fami",
+   "street": "TESTOWNER C4F2A6",
+   "unnumbered_parcel": "",
+   "zip": ""
+  }
+ ],
+ "search": {
+  "from": "2026-11-20",
+  "to": "2026-11-24"
+ },
+ "url": "https://graysharborwa-taxsifter.publicaccessnow.com"
+}

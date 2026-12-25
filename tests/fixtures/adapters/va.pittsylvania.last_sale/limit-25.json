@@ -1,0 +1,156 @@
+{
+ "layer": "https://services2.arcgis.com/mTpBDvIjv8OhMDVd/arcgis/rest/services/Assessed_Parcels/FeatureServer/4",
+ "rows": [
+  {
+   "ASSESSED_G": "1326-63-7845",
+   "Date_Recorded": 1652932800000,
+   "OBJECTID": 13010068,
+   "Sale_Price": 365000
+  },
+  {
+   "ASSESSED_G": "1326-63-9873",
+   "Date_Recorded": 1652932800000,
+   "OBJECTID": 13010069,
+   "Sale_Price": 365000
+  },
+  {
+   "ASSESSED_G": "1326-64-7606",
+   "Date_Recorded": 1665633600000,
+   "OBJECTID": 13010070,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-74-0681",
+   "Date_Recorded": 1063080000000,
+   "OBJECTID": 13010073,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-77-6632",
+   "Date_Recorded": 1063080000000,
+   "OBJECTID": 13010074,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-83-0485",
+   "Date_Recorded": 1636693200000,
+   "OBJECTID": 13010075,
+   "Sale_Price": 605144
+  },
+  {
+   "ASSESSED_G": "1326-84-0133",
+   "Date_Recorded": 1686801600000,
+   "OBJECTID": 13010076,
+   "Sale_Price": 17000
+  },
+  {
+   "ASSESSED_G": "1326-84-2198",
+   "Date_Recorded": 1717473600000,
+   "OBJECTID": 13010077,
+   "Sale_Price": 17000
+  },
+  {
+   "ASSESSED_G": "1326-84-5285",
+   "Date_Recorded": 1674450000000,
+   "OBJECTID": 13010078,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-84-8279",
+   "Date_Recorded": 1674450000000,
+   "OBJECTID": 13010079,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-84-8500",
+   "Date_Recorded": 1481000400000,
+   "OBJECTID": 13010080,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-85-2611",
+   "Date_Recorded": 1418965200000,
+   "OBJECTID": 13010081,
+   "Sale_Price": 54930
+  },
+  {
+   "ASSESSED_G": "1326-89-6271",
+   "Date_Recorded": 1677214800000,
+   "OBJECTID": 13010082,
+   "Sale_Price": 150000
+  },
+  {
+   "ASSESSED_G": "1326-93-1945",
+   "Date_Recorded": 1579669200000,
+   "OBJECTID": 13010083,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-94-0406",
+   "Date_Recorded": 995342400000,
+   "OBJECTID": 13010084,
+   "Sale_Price": 28650
+  },
+  {
+   "ASSESSED_G": "1326-94-2433",
+   "Date_Recorded": 1577941200000,
+   "OBJECTID": 13010085,
+   "Sale_Price": 102500
+  },
+  {
+   "ASSESSED_G": "1326-94-5448",
+   "Date_Recorded": 1577941200000,
+   "OBJECTID": 13010086,
+   "Sale_Price": 102500
+  },
+  {
+   "ASSESSED_G": "1326-94-6396",
+   "Date_Recorded": 1577941200000,
+   "OBJECTID": 13010087,
+   "Sale_Price": 102500
+  },
+  {
+   "ASSESSED_G": "1326-95-2531",
+   "Date_Recorded": 1388379600000,
+   "OBJECTID": 13010088,
+   "Sale_Price": 70044
+  },
+  {
+   "ASSESSED_G": "1326-96-3975",
+   "Date_Recorded": 937972800000,
+   "OBJECTID": 13010089,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-97-2898",
+   "Date_Recorded": 1364443200000,
+   "OBJECTID": 13010090,
+   "Sale_Price": 11000
+  },
+  {
+   "ASSESSED_G": "1326-97-6525",
+   "Date_Recorded": 1596513600000,
+   "OBJECTID": 13010091,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-97-7474",
+   "Date_Recorded": 1588737600000,
+   "OBJECTID": 13010092,
+   "Sale_Price": 0
+  },
+  {
+   "ASSESSED_G": "1326-98-6363",
+   "Date_Recorded": 1677214800000,
+   "OBJECTID": 13010093,
+   "Sale_Price": 150000
+  },
+  {
+   "ASSESSED_G": "1326-98-7920",
+   "Date_Recorded": 1112760000000,
+   "OBJECTID": 13010094,
+   "Sale_Price": 0
+  }
+ ],
+ "where": "(Date_Recorded >= DATE '1901-01-01' AND Date_Recorded <= CURRENT_TIMESTAMP)"
+}

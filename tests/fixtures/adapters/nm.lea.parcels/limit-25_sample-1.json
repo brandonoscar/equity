@@ -1,0 +1,658 @@
+{
+ "attributes": [
+  {
+   "GADIR": " ",
+   "GANUM": "TESTOWNER 96D673",
+   "GOAD1": "TESTOWNER A28EF8",
+   "GOAD2": "                                  ",
+   "GOCIT": "KINGSLAND           ",
+   "GONAM": "TESTOWNER 569926 LLC",
+   "GOST": "TX",
+   "GOZP5": "78639",
+   "GPBK": "2228",
+   "GPPG": 548,
+   "GSTNAM": "TESTOWNER CA8CC0",
+   "GTFULL": 223350,
+   "GTTXBL": 74450,
+   "GTVALI": 187467,
+   "GTVALL": 35883,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 1,
+   "PARCELCODE": "4000516490007"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "TESTOWNER 96FB41",
+   "GOAD2": "                                  ",
+   "GOCIT": "HOUSTON             ",
+   "GONAM": "TESTOWNER B7C2AB LLC",
+   "GOST": "TX",
+   "GOZP5": "77057",
+   "GPBK": "2184",
+   "GPPG": 207,
+   "GSTNAM": "                                   ",
+   "GTFULL": 111495,
+   "GTTXBL": 37165,
+   "GTVALI": 107448,
+   "GTVALL": 4047,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 2,
+   "PARCELCODE": "4000517860001"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "TESTOWNER 55FED5",
+   "GOAD2": "                                  ",
+   "GOCIT": "MIDLAND             ",
+   "GONAM": "TESTOWNER A68F74 INC",
+   "GOST": "TX",
+   "GOZP5": "79701",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 59046,
+   "GTTXBL": 19682,
+   "GTVALI": 0,
+   "GTVALL": 59046,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 3,
+   "PARCELCODE": "4000516490013"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 4,
+   "PARCELCODE": "4960218133705"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 6E0876",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 45426,
+   "GTTXBL": 15142,
+   "GTVALI": 0,
+   "GTVALL": 45426,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 5,
+   "PARCELCODE": "4951229091044"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 6,
+   "PARCELCODE": "4960218133857"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 7,
+   "PARCELCODE": "4960218134004"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 8,
+   "PARCELCODE": "4960218134125"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 6E0876",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 45426,
+   "GTTXBL": 15142,
+   "GTVALI": 0,
+   "GTVALL": 45426,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 9,
+   "PARCELCODE": "4951229091315"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 10,
+   "PARCELCODE": "4960218153826"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 6E0876",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 45426,
+   "GTTXBL": 15142,
+   "GTVALI": 0,
+   "GTVALL": 45426,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 11,
+   "PARCELCODE": "4951229092816"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 12,
+   "PARCELCODE": "4960218153958"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 13,
+   "PARCELCODE": "4960218154117"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "TESTOWNER 96FB41",
+   "GOAD2": "                                  ",
+   "GOCIT": "HOUSTON             ",
+   "GONAM": "TESTOWNER B7C2AB LLC",
+   "GOST": "TX",
+   "GOZP5": "77057",
+   "GPBK": "2184",
+   "GPPG": 207,
+   "GSTNAM": "                                   ",
+   "GTFULL": 55101,
+   "GTTXBL": 18367,
+   "GTVALI": 0,
+   "GTVALL": 55101,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 14,
+   "PARCELCODE": "4000789790004"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 15,
+   "PARCELCODE": "4960218154256"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 6E0876",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 45426,
+   "GTTXBL": 15142,
+   "GTVALI": 0,
+   "GTVALL": 45426,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 16,
+   "PARCELCODE": "4960218155351"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 17,
+   "PARCELCODE": "4960219094719"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 6E0876",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 45426,
+   "GTTXBL": 15142,
+   "GTVALI": 0,
+   "GTVALL": 45426,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 18,
+   "PARCELCODE": "4951229093707"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 6E0876",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 45426,
+   "GTTXBL": 15142,
+   "GTVALI": 0,
+   "GTVALL": 45426,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 19,
+   "PARCELCODE": "4951229093837"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 20,
+   "PARCELCODE": "4960219094909"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 21,
+   "PARCELCODE": "4960219095050"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 22,
+   "PARCELCODE": "4960219095144"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 23,
+   "PARCELCODE": "4960219095306"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 6E0876",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 45426,
+   "GTTXBL": 15142,
+   "GTVALI": 0,
+   "GTVALL": 45426,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 24,
+   "PARCELCODE": "4951229094034"
+  },
+  {
+   "GADIR": " ",
+   "GANUM": "      ",
+   "GOAD1": "                                  ",
+   "GOAD2": "                                  ",
+   "GOCIT": "                    ",
+   "GONAM": "TESTOWNER 8608EF",
+   "GOST": "  ",
+   "GOZP5": "00000",
+   "GPBK": "    ",
+   "GPPG": 0,
+   "GSTNAM": "                                   ",
+   "GTFULL": 229794,
+   "GTTXBL": 76598,
+   "GTVALI": 0,
+   "GTVALL": 229794,
+   "GTYRC": 2026,
+   "OBJECTID_12_13_14_15_16": 25,
+   "PARCELCODE": "4960219113254"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/haQkIWW9RWRd8Arf/arcgis/rest/services/Owner_Parcels/FeatureServer/22",
+ "shapes": [
+  {
+   "centroid": [
+    -103.2955417,
+    32.0142362
+   ]
+  },
+  {
+   "centroid": [
+    -103.6821725,
+    32.0263998
+   ]
+  },
+  {
+   "centroid": [
+    -103.3018721,
+    32.0018172
+   ]
+  },
+  {
+   "centroid": [
+    -103.7143985,
+    32.0032222
+   ]
+  },
+  {
+   "centroid": [
+    -103.6972258,
+    32.003214
+   ]
+  },
+  {
+   "centroid": [
+    -103.6800515,
+    32.0032178
+   ]
+  },
+  {
+   "centroid": [
+    -103.662854,
+    32.0032188
+   ]
+  },
+  {
+   "centroid": [
+    -103.6456739,
+    32.0032154
+   ]
+  },
+  {
+   "centroid": [
+    -103.6284618,
+    32.0032167
+   ]
+  },
+  {
+   "centroid": [
+    -103.6113428,
+    32.0037419
+   ]
+  },
+  {
+   "centroid": [
+    -103.5942943,
+    32.0037435
+   ]
+  },
+  {
+   "centroid": [
+    -103.5772692,
+    32.0037268
+   ]
+  },
+  {
+   "centroid": [
+    -103.5602036,
+    32.0037032
+   ]
+  },
+  {
+   "centroid": [
+    -103.5445255,
+    32.0026327
+   ]
+  },
+  {
+   "centroid": [
+    -103.5410059,
+    32.005342
+   ]
+  },
+  {
+   "centroid": [
+    -103.5260961,
+    32.0036844
+   ]
+  },
+  {
+   "centroid": [
+    -103.5089684,
+    32.003686
+   ]
+  },
+  {
+   "centroid": [
+    -103.4961421,
+    32.0036957
+   ]
+  },
+  {
+   "centroid": [
+    -103.4876095,
+    32.0036891
+   ]
+  },
+  {
+   "centroid": [
+    -103.4770432,
+    32.0038175
+   ]
+  },
+  {
+   "centroid": [
+    -103.4686376,
+    32.0033159
+   ]
+  },
+  {
+   "centroid": [
+    -103.4578224,
+    32.0036784
+   ]
+  },
+  {
+   "centroid": [
+    -103.440773,
+    32.0036642
+   ]
+  },
+  {
+   "centroid": [
+    -103.4237281,
+    32.0036458
+   ]
+  },
+  {
+   "centroid": [
+    -103.4066118,
+    32.0036243
+   ]
+  }
+ ],
+ "where": "1=1"
+}

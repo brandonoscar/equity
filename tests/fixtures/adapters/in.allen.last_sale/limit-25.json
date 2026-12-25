@@ -1,0 +1,131 @@
+{
+ "layer": "https://gis.acimap.us/ACServices/rest/services/AC_AUD_Parcels/Parcel_Owner/FeatureServer/1",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "TransferDate": 949536000000,
+   "UnformattedStateKey": "020101100001000044"
+  },
+  {
+   "OBJECTID": 2,
+   "TransferDate": 146793600000,
+   "UnformattedStateKey": "020101100002000044"
+  },
+  {
+   "OBJECTID": 3,
+   "TransferDate": 1686182400000,
+   "UnformattedStateKey": "020101100002001044"
+  },
+  {
+   "OBJECTID": 4,
+   "TransferDate": 1458864000000,
+   "UnformattedStateKey": "020101100002002044"
+  },
+  {
+   "OBJECTID": 5,
+   "TransferDate": 1607558400000,
+   "UnformattedStateKey": "020101100002003044"
+  },
+  {
+   "OBJECTID": 6,
+   "TransferDate": 1623715200000,
+   "UnformattedStateKey": "020101100002004044"
+  },
+  {
+   "OBJECTID": 8,
+   "TransferDate": 1686182400000,
+   "UnformattedStateKey": "020101100002006044"
+  },
+  {
+   "OBJECTID": 9,
+   "TransferDate": 1672358400000,
+   "UnformattedStateKey": "020101100003000044"
+  },
+  {
+   "OBJECTID": 10,
+   "TransferDate": 1626739200000,
+   "UnformattedStateKey": "020101100004000044"
+  },
+  {
+   "OBJECTID": 11,
+   "TransferDate": 1130284800000,
+   "UnformattedStateKey": "020101100005000044"
+  },
+  {
+   "OBJECTID": 12,
+   "TransferDate": -24883200000,
+   "UnformattedStateKey": "020101100007000044"
+  },
+  {
+   "OBJECTID": 13,
+   "TransferDate": 1507593600000,
+   "UnformattedStateKey": "020101100008000044"
+  },
+  {
+   "OBJECTID": 14,
+   "TransferDate": 937180800000,
+   "UnformattedStateKey": "020101100009000044"
+  },
+  {
+   "OBJECTID": 15,
+   "TransferDate": 893721600000,
+   "UnformattedStateKey": "020101200001000044"
+  },
+  {
+   "OBJECTID": 16,
+   "TransferDate": 1727308800000,
+   "UnformattedStateKey": "020101200002000044"
+  },
+  {
+   "OBJECTID": 17,
+   "TransferDate": 772416000000,
+   "UnformattedStateKey": "020101200003000044"
+  },
+  {
+   "OBJECTID": 18,
+   "TransferDate": 1084147200000,
+   "UnformattedStateKey": "020101200004000044"
+  },
+  {
+   "OBJECTID": 20,
+   "TransferDate": 1695254400000,
+   "UnformattedStateKey": "020101200005000044"
+  },
+  {
+   "OBJECTID": 21,
+   "TransferDate": 1694476800000,
+   "UnformattedStateKey": "020101200005001044"
+  },
+  {
+   "OBJECTID": 22,
+   "TransferDate": 1694649600000,
+   "UnformattedStateKey": "020101200005002044"
+  },
+  {
+   "OBJECTID": 23,
+   "TransferDate": 1044835200000,
+   "UnformattedStateKey": "020101200006000044"
+  },
+  {
+   "OBJECTID": 24,
+   "TransferDate": 1044835200000,
+   "UnformattedStateKey": "020101200007000044"
+  },
+  {
+   "OBJECTID": 26,
+   "TransferDate": 1450742400000,
+   "UnformattedStateKey": "020101200008000044"
+  },
+  {
+   "OBJECTID": 27,
+   "TransferDate": 1450742400000,
+   "UnformattedStateKey": "020101200009000044"
+  },
+  {
+   "OBJECTID": 29,
+   "TransferDate": 406166400000,
+   "UnformattedStateKey": "020101200010000044"
+  }
+ ],
+ "where": "(TransferDate >= DATE '1901-01-01' AND TransferDate <= CURRENT_TIMESTAMP)"
+}

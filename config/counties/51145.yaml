@@ -1,0 +1,40 @@
+source_id: va.powhatan.parcels
+state: VA
+# Powhatan County (VA) 'Tax Parcels' on the County's ArcGIS Online organization (item owner
+# jgarcia@powhatanva.gov_powhatancounty; 15,955 rows on 2026-12-22, data last edited
+# 2024-12-16; MAP_PIN on 15,954, MLNAM on 15,746): parcel polygons joined to the Commissioner
+# of the Revenue's real estate (CAMA) record for tax year 2024: owner, owner mailing address,
+# land / improvement / total values, land use, zoning, deed book and page.
+# The layer was last refreshed in December 2024: owners and values are as of then.
+# ParcelAddress (the site address) is filled on 25 rows only and the CAMA street fields are
+# blank, so no situs is mapped. MFNAM mixes a second owner and care-of lines; MADD2 is a
+# second mailing line; neither is mapped. The legal description (MDESC1-4) is not mapped.
+layer_url: https://services5.arcgis.com/nip9boeHfv9Av5yj/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "145"}
+fields:
+  parcel_id: MAP_PIN     # '1-1'; CAMA_PIN_LINK '001-1' is the CAMA map number
+  owner1: MLNAM
+  mail_line1: MADD1
+  mail_city: MCITY
+  mail_state: MSTATE
+  mail_zip: MZIP5
+  land_value: MTOTLD
+  bldg_value: MIMPRV
+  total_value: MTOTPR
+  tax_year: METXYR       # 2024 on 15,815 rows (blank on 137, 2023 on 2, 2025 on 1)
+  land_use_code: MLUSE
+  zoning: Zoning
+  deed_book: MDBOOK
+  deed_page: MDPAGE
+extra_pii: [MFNAM, MADD2, MDESC1, MDESC2, MDESC3, MDESC4, MREM1, MREM2, ParcelAddress]
+value_basis: "MTOTLD / MIMPRV / MTOTPR = the Commissioner of the Revenue's real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); MTOTPR is filled on 15,818 rows. tax_year = METXYR as published: 2024 on 15,815 rows, matching MCVYR / MCVEXP (2024, 'REVALUED-GENERAL REASS.', the 2024 general reassessment) and the layer's last edit (2024-12-16); rows without METXYR write no assessment. MASSL / MASSLU (land-use values), MSELLP and the building fields are not mapped. MDBOOK / MDPAGE = the deed book and page of the last transfer, carried on owner rows; no recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b02fa215204d45349d8a91648e4a438c
+  summary: "Powhatan County ArcGIS Online item 'Tax Parcels' ('Parcels for Powhatan County, VA'; item owner jgarcia@powhatanva.gov_powhatancounty, a County GIS account), public hosted feature service, no login, token or fee. The item and the service have no description, licenseInfo, accessInformation or copyright text (read 2026-12-22); no use restriction found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

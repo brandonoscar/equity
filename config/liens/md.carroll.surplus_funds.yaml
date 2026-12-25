@@ -1,0 +1,36 @@
+source_id: md.carroll.surplus_funds
+state: MD
+county_fips: "24013"   # Carroll County
+# Carroll County (MD) Comptroller 'Tax Sale Surplus Funds List' (an HTML table, 26 rows
+# adding up to $276,587.14 on 2026-12-23; the page's own total, $212,507.40, is lower): money left over from tax sales of 1972 to 2025 after the holder
+# took the deed, held for the owner before the tax deed: account number, that owner, the sale
+# and transfer dates, the bid, the balance owed to the owner, the tax deed's liber and folio,
+# the property and its present owner. Each row is OTHER with the former owner as role 'other'
+# (a possible claimant, not a debtor); the present owner is not stored. The county updates it
+# each July. Rows that print no sale date take the transfer date.
+# The account is written three ways ('02-0-180300', '09-001859', '03-0009262'); all are
+# rewritten to SDAT's ACCTID (county code 07 + district + six-digit account).
+api: html
+url: https://www.carrollcountymd.gov/government/directory/comptroller/collectionstaxes/surplus-funds-list/
+table: 0
+header_row: 4
+skip_rows: {property_id: '^\s*$'}   # blank lines and the total
+us_dates: [date_sold, date_transferred]
+first_filled: {listed_date: [date_sold, date_transferred]}
+date_field: listed_date
+uid: [property_id, listed_date]
+doc_type: OTHER
+doc_type_raw: Carroll County tax sale surplus funds
+amount: balance_owed
+surplus: {sale_type: tax_lien_certificate, holder: county, winning_bid: bid, held_on: date_sold}
+parties:
+  - {role: other, name: [last_name_or_co, first_name]}
+  - {role: other, const: Carroll County Comptroller, person_names: false}
+parcel: {kind: pin, field: property_id, county_fips: "24013", rewrite: {pattern: '^([0-9]{2})-(?:0-)?0?([0-9]{6})$', replace: '07\1\2'}}
+extra_pii: [first_name, last_name_or_co, premise, legal_desc, current_owner, comment]
+terms:
+  url: https://www.carrollcountymd.gov/policies-forms/user-terms/
+  summary: "Carroll County MD Comptroller surplus funds list, a public web page, no login, CAPTCHA or fee. The site's User Terms (read 2026-12-23) cover true information given by users, privacy and what users may transmit; they set no limit on reading, reusing or automated reading of what the county publishes. carrollcountymd.gov/robots.txt allows the page."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

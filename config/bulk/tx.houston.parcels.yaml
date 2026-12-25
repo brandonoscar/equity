@@ -1,0 +1,52 @@
+# Houston County, TX parcels: Houston County Appraisal District's 2026 certified appraisal roll
+# (real and personal property), published as one CSV on the district's 'Data and Records' page
+# (https://houstoncad.org/home/DataRecords, link '2026 Certified Real and Personal Appraisal Roll
+# (Excel)'). Same Pritchard & Abbott site and file layout as tx.navarro.parcels. Read by
+# src/equity/adapters/csv_parcels.py. The file name carries an upload stamp, so each new roll is
+# a new URL: point layer_url at the next year's link.
+#
+# Why a separate source: StratMap 2026 has Houston's 26,621 polygons with owner names and PROP_ID, but MKT_VALUE,
+# LAND_VALUE and IMP_VALUE are 0 on every one, so it yields no values there. 25,044 of this file's
+# 27,184 real-property Parcel_IDs are StratMap PROP_IDs, so parcel_uid (48225-<Parcel_ID>) is the
+# same in both and this source adds the certified values and homestead codes to those parcels.
+#
+# Checked 2026-12-22: 28,207 rows, Year = 2026 on all; 28,207 distinct Parcel_ID. 1,023 rows
+# are business personal property / special inventory accounts (category L* (1,011, Account 09...) and S* (12)): not
+# parcels, dropped. Parcels with several rows (one per undivided-interest owner,
+# Ownership_Sequence 1, 2, ...): none; only the lowest sequence is kept as owner. 102 rows are
+# Tax Code 25.025 confidential owners (Is_Owner_Confidential True): name '*** CONFIDENTIAL OWNER
+# ***', no address; read as no owner.
+source_id: tx.houston.parcels
+state: TX
+layer_url: "https://houstoncad.org/Forms/ExcelDownload?subPath=Data%20Records&fileName=1784655257_2026+Houston+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_160514.csv"
+order_by: Ownership_Sequence   # a parcel's lowest-sequence owner row wins
+min_interval_s: 1.0
+county: {constant: "225"}      # FIPS 48225
+csv:
+  encoding: utf-8-sig
+  exclude_prefix:
+    Primary_Category_Code: [L, S]    # Comptroller categories L (business personal), S (special inventory)
+  null_values: ["*** CONFIDENTIAL OWNER ***"]
+fields:
+  parcel_id: Parcel_ID       # district property id; Account is the geographic id
+  owner1: Name
+  mail_line1: Street
+  mail_line2: Street_Overflow
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip5
+  situs_line1: [Prop_Street_Number, Prop_Street, Prop_Street_Dir]
+  situs_city: Prop_City
+  situs_state: Prop_State
+  situs_zip: Prop_Zip5
+  total_value: Market_Value
+  tax_year: Year
+  homestead: Homestead_Code  # 'H' = homestead; blank = unknown, not 'no'
+  land_use_code: Primary_Category_Code   # Comptroller state property category (e.g. A1 single-family)
+value_basis: "Market_Value = Houston CAD 2026 certified market value (total), stored as appraised total. Land and improvement values are split across homestead / non-homestead / productivity columns (Land_Hs, Land_Nhs, Land_Productivity_Market, Improvement_Hs, Improvement_Nhs...), so no single land or building value is mapped. Net_Taxable_Value (after exemptions), Cap_Value and CircuitBreaker_Value are not mapped. tax_year = Year (2026); Texas appraises as of January 1. Careof (care-of name, sometimes a street line) is not fetched."
+terms:
+  url: https://houstoncad.org/home/DataRecords
+  summary: "Houston County Appraisal District 'Data and Records' page: 2026 Certified Real and Personal Appraisal Roll (Excel) as a CSV download (11.1 MB), free, no login (the site offers an optional account). No license or use terms on the page (read 2026-12-22). The site's 'Terms And Conditions Of Website Use' (/home/privacypolicy, the Pritchard & Abbott template also on navarrocad.com) say the service is 'for use by the public for interactive use. It is not intended to support electronic transfer of data', data 'as is', no warranty: a disclaimer, no prohibition, license, resale or redistribution clause, and no paid tier for the file. Texas Tax Code 25.025 confidential owners are masked by the district. houstoncad.org/robots.txt answers 404 (no rules); the host ignores byte ranges (whole file per read)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

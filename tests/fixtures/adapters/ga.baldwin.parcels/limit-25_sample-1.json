@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Address_Li": "2677 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 1,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 8C94E3",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER D1058E",
+   "Parcel_No": "023 014B",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "8870 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 2,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 5096F9",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER AC4053",
+   "Parcel_No": "025A 032",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "3552 TEST ST",
+   "City": "GORDON",
+   "Class": "Commercial Lots",
+   "FID": 3,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER AD4EB4",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 6AA5A0",
+   "Parcel_No": "025A 033",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "1102 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 4,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 8C1C27",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 2F479F",
+   "Parcel_No": "025A 034",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "5590 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 5,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER AE358B",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 9B0032",
+   "Parcel_No": "025A 035",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "2334 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 6,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER DE1F3A",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 7D128B",
+   "Parcel_No": "025A 036",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "2652 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 7,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 910849",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 3B5623",
+   "Parcel_No": "025A 037",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "1576 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 8,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 603604",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 972A35",
+   "Parcel_No": "025A 037A",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "4343 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Small Tracts",
+   "FID": 9,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER A4400E",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER DE3CDB",
+   "Parcel_No": "025A 038",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "2726 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 10,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 39D580",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 734A8A",
+   "Parcel_No": "025A 039",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "2535 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 11,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER FB3987",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 391306",
+   "Parcel_No": "025A 039A",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "4739 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 12,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER 80CB94",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 7EB3E3",
+   "Parcel_No": "025A 040",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "3996 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 13,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER 2EFDAD",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 1E9841",
+   "Parcel_No": "025A 041",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "6044 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 14,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER 840783",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 56F52D",
+   "Parcel_No": "025A 042",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "951 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 15,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER 80CB94",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 8A7F13",
+   "Parcel_No": "025A 043",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "4665 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 16,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER 46D022",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 868AF1",
+   "Parcel_No": "025A 044",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "415 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Small Tracts",
+   "FID": 17,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER D4DD0E",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 4638FA",
+   "Parcel_No": "025A 045",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "6988 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 18,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER B9C4B9",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 567508",
+   "Parcel_No": "025A 045A",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Residential"
+  },
+  {
+   "Address_Li": "419 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Small Tracts",
+   "FID": 19,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 14563F",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 78ABB3",
+   "Parcel_No": "023 015",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "8071 TEST ST",
+   "City": "HOSCHTON",
+   "Class": "Residential Small Tracts",
+   "FID": 20,
+   "Land_Use_C": "Rural",
+   "Mailing_Ad": "TESTOWNER 00430C",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER B83220",
+   "Parcel_No": "025A 045B",
+   "State": "GA",
+   "Zipcode": "30548",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "5156 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 21,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER C338B9",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER D6E058",
+   "Parcel_No": "025A 046",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "7095 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 22,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER E0E182",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER AA42E3",
+   "Parcel_No": "025A 047",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "8989 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 23,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER 80CB94",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER 8A7F13",
+   "Parcel_No": "025A 048",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "4504 TEST ST",
+   "City": "GORDON",
+   "Class": "Residential Lots",
+   "FID": 24,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER B90E1D",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER B9C490",
+   "Parcel_No": "025A 049",
+   "State": "GA",
+   "Zipcode": "31031",
+   "Zoning": "Unzoned Rural"
+  },
+  {
+   "Address_Li": "9064 TEST ST",
+   "City": "MILLEDGEVILLE",
+   "Class": "Residential Lots",
+   "FID": 25,
+   "Land_Use_C": "Residential",
+   "Mailing_Ad": "TESTOWNER F1F7B0",
+   "Mailing__1": " ",
+   "Owner_Name": "TESTOWNER D6FA26",
+   "Parcel_No": "025A 050",
+   "State": "GA",
+   "Zipcode": "31061",
+   "Zoning": "Unzoned Rural"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/Da8HZMsU25Hzzob3/arcgis/rest/services/Parcels_Feb2026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.3164597,
+    32.9892944
+   ]
+  },
+  {
+   "centroid": [
+    -83.282408,
+    32.9747642
+   ]
+  },
+  {
+   "centroid": [
+    -83.2816348,
+    32.97486
+   ]
+  },
+  {
+   "centroid": [
+    -83.2819355,
+    32.9751185
+   ]
+  },
+  {
+   "centroid": [
+    -83.2821498,
+    32.9753039
+   ]
+  },
+  {
+   "centroid": [
+    -83.2823876,
+    32.9754834
+   ]
+  },
+  {
+   "centroid": [
+    -83.2830425,
+    32.9756343
+   ]
+  },
+  {
+   "centroid": [
+    -83.2842364,
+    32.977039
+   ]
+  },
+  {
+   "centroid": [
+    -83.2856158,
+    32.9771799
+   ]
+  },
+  {
+   "centroid": [
+    -83.2856796,
+    32.9782459
+   ]
+  },
+  {
+   "centroid": [
+    -83.2861602,
+    32.9778957
+   ]
+  },
+  {
+   "centroid": [
+    -83.2872395,
+    32.9773512
+   ]
+  },
+  {
+   "centroid": [
+    -83.2868532,
+    32.9770215
+   ]
+  },
+  {
+   "centroid": [
+    -83.2863832,
+    32.9766134
+   ]
+  },
+  {
+   "centroid": [
+    -83.2860661,
+    32.976344
+   ]
+  },
+  {
+   "centroid": [
+    -83.2856939,
+    32.976025
+   ]
+  },
+  {
+   "centroid": [
+    -83.2839356,
+    32.976235
+   ]
+  },
+  {
+   "centroid": [
+    -83.2850102,
+    32.9758032
+   ]
+  },
+  {
+   "centroid": [
+    -83.3139306,
+    32.9900614
+   ]
+  },
+  {
+   "centroid": [
+    -83.2841343,
+    32.9751104
+   ]
+  },
+  {
+   "centroid": [
+    -83.285625,
+    32.9752276
+   ]
+  },
+  {
+   "centroid": [
+    -83.2859232,
+    32.9748685
+   ]
+  },
+  {
+   "centroid": [
+    -83.2862895,
+    32.9748061
+   ]
+  },
+  {
+   "centroid": [
+    -83.2860338,
+    32.9745121
+   ]
+  },
+  {
+   "centroid": [
+    -83.2863239,
+    32.9744248
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,50 @@
+source_id: va.wythe.delinquent_personal_property
+state: VA
+county_fips: "51197"   # Wythe County (Wytheville)
+# Wythe County Treasurer, '2025 Delinquent Personal Property Tax' (Va. Code 58.1-3924), as of
+# 11/04/2026: 3,964 lines, $771,159.12 when added. Each line has the taxpayer, sometimes a second
+# name, and the total due for 2025 with penalty and interest to that day; earlier years and fees
+# are not in it (the page says so). A personal property tax is a debt of the taxpayer, not a
+# lien on land, and the list names no parcel or address. A taxpayer can have several lines, and
+# two can be alike, so each keeps its place among the like ones. The page's 'Real Estate' link
+# opened this same file when read, so the real estate list is not loaded.
+# A second name that is a care-of ('%', 'C/O'), an attention line or a trade name ('DBA') stays
+# in second_name and is not made a debtor.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://www.wytheco.org/DocumentCenter/View/1456/Delinquent-Personal-Property-Tax-Listing-2025-Updated-11-4-26
+link_from:
+  page: https://www.wytheco.org/494/Delinquent-Taxes
+  pattern: '/DocumentCenter/View/[0-9]+/Delinquent-Personal-Property-Tax-Listing[^"]*$'
+min_interval_s: 20.0
+header: Name 1
+pdf_blocks:
+  start: '^.*\$[0-9,]+\.[0-9]{2}\s*$'
+  run_sep: ' | '
+  regions: {who: [40, 262], second: [262, 430], due: [430, 580]}
+  drop: 'Delinquent Personal Property Tax|^\s*as of|Name 1'
+  fields:
+    name: {region: who, pattern: '^\s*(.+?)\s*$'}
+    second_name: {region: second, pattern: '^\s*(.+?)\s*$'}
+    co_taxpayer: {region: second, pattern: '^\s*((?!%|[Cc]/[Oo]|DBA|ATT)[^:]+?)\s*$'}
+    total_due: {region: due, pattern: '\$([0-9,]+\.[0-9]{2})'}
+  require: [name, total_due]
+one_per: {by: [name, second_name, total_due], latest: name, sum: {amount_due: [total_due]}}
+as_of: {field: listed_as_of, after: as of}
+us_dates: [listed_as_of]
+date_field: listed_as_of
+uid: [name, second_name, total_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Wythe County delinquent personal property tax
+amount: amount_due
+parties:
+  - {role: debtor, name: name}
+  - {role: debtor, name: co_taxpayer}
+  - {role: creditor, const: Wythe County, person_names: false}
+extra_pii: [second_name]
+terms:
+  url: https://www.wytheco.org/494/Delinquent-Taxes
+  summary: "Wythe County VA Treasurer's delinquent personal property list, a free PDF on the county's site; no login, CAPTCHA or fee; no reuse restriction stated on the page. www.wytheco.org/robots.txt allows the paths and asks 20 seconds between requests, which is kept."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

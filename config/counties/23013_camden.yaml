@@ -1,0 +1,33 @@
+source_id: me.camden.parcels
+state: ME
+# Town of Camden (ME, Knox County) parcels with the assessor's records (3,108 rows with an owner
+# on 2026-12-23, data edited 2026-12-20): owner, mailing address, property address.
+# me.statewide.parcels also names owners, but as each town last sent them in, years ago for most
+# towns; this is the town's own current list. No mailing ZIP is published.
+layer_url: https://services3.arcgis.com/dr8GeFQ5wswR46pO/arcgis/rest/services/AxisGISDataSync/FeatureServer/2
+filter: "CamaNum IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "013"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "13020_"
+fields:
+  parcel_id: CamaNum
+  owner1: OwnerName
+  owner2: CoOwnerNam
+  mail_line1: OwnerAddre
+  mail_line2: OwnerAdd_1
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  situs_line1: PropertyAd
+  situs_state: {const: ME}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9d1b688256cf44789b14d8a6552538a5
+  summary: "Town of Camden, ME ArcGIS Online item 'AxisGISDataSync', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

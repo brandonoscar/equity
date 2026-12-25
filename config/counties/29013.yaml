@@ -1,0 +1,29 @@
+source_id: mo.bates.parcels
+state: MO
+# Bates County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Bates_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel' (13,802 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address. sit_stnm (site street) is '~' or 'N/A ~' on about 13% of sampled rows and is
+# not mapped; name2/name3 mix second owners and care-of lines and are not mapped.
+layer_url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Bates_County_MO/map/mapservices/0/rest/services/x/MapServer/9
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "013"}
+fields:
+  parcel_id: PID
+  owner1: name
+  mail_line1: address1
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+value_basis: "Not mapped: the layer has appraised (total_appval) and assessed (land_assval, total_assval) columns but no roll-year field, and total_assval equals land_assval on sampled rows, so it is not clear what they hold. deed_bkpg (book-page) and date_acquire are not mapped."
+terms:
+  url: https://batesgis.integritygis.com/Geocortex/Essentials/REST/sites/Bates_County_MO
+  summary: "Bates County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Bates_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. batesgis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

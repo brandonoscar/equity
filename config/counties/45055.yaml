@@ -1,0 +1,38 @@
+source_id: sc.kershaw.parcels
+state: SC
+# Kershaw County (SC) parcels joined to the assessor's records, published by the state's Revenue
+# and Fiscal Affairs Office for its county boundary program: owner, mailing address, site
+# address, full and taxable value, last sale (42,968 rows on 2026-12-23, data last edited
+# 2025-10).
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Fairfield_Kershaw_Richland_Map_WFL1/FeatureServer/7
+filter: "taxParcelI IS NOT NULL AND taxParcelI <> '' AND taxOwnerNa > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "055"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: taxParcelI   # '012-00-00-016'
+  owner1: taxOwnerNa
+  owner2: taxOwner1
+  mail_line1: taxMailing
+  mail_city: taxMaili2
+  mail_state: taxMailSta
+  mail_zip: taxMaili3
+  situs_line1: [taxLocStre, taxlocSt1]
+  situs_city: taxLocCity
+  situs_state: taxLocStat
+  situs_zip: taxLocZip
+  total_value: taxTotFull
+  year_built: taxYearBui
+  deed_ref: taxDeedBoo     # '3866-142'
+  land_use_code: taxPrimary
+deed_ref_pattern: '^\s*(?P<book>\d+)\s*-\s*(?P<page>\d+)\s*$'
+value_basis: "taxTotFull is the assessor's full market value. taxTotalTa (the capped taxable value) and its parts are not mapped. The layer states no roll year, so values are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0c38fe6d35fc4960afb4d21057d4de16
+  summary: "South Carolina Revenue and Fiscal Affairs Office ArcGIS Online organization (urlKey RFA), item 'Fairfield Kershaw Richland Feature Layer' (its Kershaw_Parcels layer is the whole county), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "DeedRecordDate": 986289180000,
+   "DeedRecordNumber": "2001-000168-0",
+   "DeedType": "NATIVE ALLOTMENT",
+   "FirstOwner": "TESTOWNER 950BA4",
+   "OBJECTID": 1,
+   "ParcelID": "EGK-03-48",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": 986289180000,
+   "DeedRecordNumber": "2001-000168-0",
+   "DeedType": "NATIVE ALLOTMENT",
+   "FirstOwner": "TESTOWNER 950BA4",
+   "OBJECTID": 2,
+   "ParcelID": "EGK-03-47",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 3EF82F",
+   "OBJECTID": 3,
+   "ParcelID": "EGK-01-26",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 3EF82F",
+   "OBJECTID": 4,
+   "ParcelID": "EGK-01-27",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": 1389883680000,
+   "DeedRecordNumber": "2014-000019-0",
+   "DeedType": "QUITCLAIM DEED",
+   "FirstOwner": "TESTOWNER 01308B",
+   "OBJECTID": 5,
+   "ParcelID": "EGK-02-67",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": 1764596160000,
+   "DeedRecordNumber": "2025-000193-0",
+   "DeedType": "STAT WARRANTY DEED",
+   "FirstOwner": "TESTOWNER 23D900 LLC",
+   "OBJECTID": 6,
+   "ParcelID": "EGK-01-45",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": 1264585020000,
+   "DeedRecordNumber": "2010-000020-0",
+   "DeedType": "WARRANTY DEED",
+   "FirstOwner": "TESTOWNER 3EF82F",
+   "OBJECTID": 7,
+   "ParcelID": "EGK-02-29",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER FFB210",
+   "OBJECTID": 8,
+   "ParcelID": "EGK-02-28",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 1BEC6D",
+   "OBJECTID": 9,
+   "ParcelID": "EGK-05-06",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 1BEC6D",
+   "OBJECTID": 10,
+   "ParcelID": "EGK-05-05",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 3EF82F",
+   "OBJECTID": 11,
+   "ParcelID": "EGK-02-63",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 3EF82F",
+   "OBJECTID": 12,
+   "ParcelID": "EGK-02-65",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 3EF82F",
+   "OBJECTID": 13,
+   "ParcelID": "EGK-02-64",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 3EF82F",
+   "OBJECTID": 14,
+   "ParcelID": "EGK-02-66",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": 915118500000,
+   "DeedRecordNumber": "1998-000522-0",
+   "DeedType": "STAT WARRANTY DEED",
+   "FirstOwner": "TESTOWNER CFA3E0",
+   "OBJECTID": 15,
+   "ParcelID": "EGK-03-19",
+   "SecondOwner": "TESTOWNER DEBB46"
+  },
+  {
+   "DeedRecordDate": 916047000000,
+   "DeedRecordNumber": "1999-000013-0",
+   "DeedType": "QUITCLAIM DEED",
+   "FirstOwner": "TESTOWNER ABAA96",
+   "OBJECTID": 16,
+   "ParcelID": "EGK-03-18",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER EDBBA2 CORP",
+   "OBJECTID": 17,
+   "ParcelID": "EGK-04-19",
+   "SecondOwner": "TESTOWNER DD33F6"
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER EDBBA2 CORP",
+   "OBJECTID": 18,
+   "ParcelID": "EGK-05-09",
+   "SecondOwner": "TESTOWNER C81757 CORP"
+  },
+  {
+   "DeedRecordDate": 1301051220000,
+   "DeedRecordNumber": "2011-000062-0",
+   "DeedType": "WARRANTY DEED",
+   "FirstOwner": "TESTOWNER 81E7E8",
+   "OBJECTID": 19,
+   "ParcelID": "EGK-03-20",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": 777911100000,
+   "DeedRecordNumber": "1994-000387-0",
+   "DeedType": "QUITCLAIM",
+   "FirstOwner": "TESTOWNER C9A956",
+   "OBJECTID": 20,
+   "ParcelID": "EGK-03-25",
+   "SecondOwner": "TESTOWNER 66D87A"
+  },
+  {
+   "DeedRecordDate": 1632831420000,
+   "DeedRecordNumber": "2021-000177-0",
+   "DeedType": "QUIT CLAIM DEED",
+   "FirstOwner": "TESTOWNER 466B71",
+   "OBJECTID": 21,
+   "ParcelID": "EGK-03-23",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 7842C4",
+   "OBJECTID": 22,
+   "ParcelID": "EGK-03-37",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": 777911100000,
+   "DeedRecordNumber": "1994-000386-0",
+   "DeedType": "QUITCLAIM",
+   "FirstOwner": "TESTOWNER 86C052",
+   "OBJECTID": 23,
+   "ParcelID": "EGK-03-22",
+   "SecondOwner": "TESTOWNER 312388"
+  },
+  {
+   "DeedRecordDate": 1166611080000,
+   "DeedRecordNumber": "2006-000478-0",
+   "DeedType": "QUITCLAIM DEED",
+   "FirstOwner": "TESTOWNER 63FC90",
+   "OBJECTID": 24,
+   "ParcelID": "EGK-03-38",
+   "SecondOwner": null
+  },
+  {
+   "DeedRecordDate": null,
+   "DeedRecordNumber": null,
+   "DeedType": "CERTIFICATE OF OWNERSHIP",
+   "FirstOwner": "TESTOWNER 7842C4",
+   "OBJECTID": 25,
+   "ParcelID": "EGK-03-39",
+   "SecondOwner": null
+  }
+ ],
+ "layer": "https://services5.arcgis.com/WksF4eh55tBXkYCI/arcgis/rest/services/LakeandPenCadastralOnline/FeatureServer/5",
+ "shapes": [
+  {
+   "centroid": [
+    -157.3649254,
+    58.2027319
+   ]
+  },
+  {
+   "centroid": [
+    -157.3664909,
+    58.2082514
+   ]
+  },
+  {
+   "centroid": [
+    -157.3704262,
+    58.2136952
+   ]
+  },
+  {
+   "centroid": [
+    -157.369114,
+    58.2136951
+   ]
+  },
+  {
+   "centroid": [
+    -157.3724278,
+    58.2037498
+   ]
+  },
+  {
+   "centroid": [
+    -157.370302,
+    58.2129938
+   ]
+  },
+  {
+   "centroid": [
+    -157.3759164,
+    58.2111272
+   ]
+  },
+  {
+   "centroid": [
+    -157.3760011,
+    58.2118827
+   ]
+  },
+  {
+   "centroid": [
+    -157.3285146,
+    58.2076595
+   ]
+  },
+  {
+   "centroid": [
+    -157.3285069,
+    58.2066041
+   ]
+  },
+  {
+   "centroid": [
+    -157.3755807,
+    58.2091247
+   ]
+  },
+  {
+   "centroid": [
+    -157.3747294,
+    58.208555
+   ]
+  },
+  {
+   "centroid": [
+    -157.375215,
+    58.2095844
+   ]
+  },
+  {
+   "centroid": [
+    -157.3741466,
+    58.207674
+   ]
+  },
+  {
+   "centroid": [
+    -157.3698815,
+    58.2090585
+   ]
+  },
+  {
+   "centroid": [
+    -157.370065,
+    58.2096787
+   ]
+  },
+  {
+   "centroid": [
+    -157.3543047,
+    58.1954354
+   ]
+  },
+  {
+   "centroid": [
+    -157.3222336,
+    58.1674206
+   ]
+  },
+  {
+   "centroid": [
+    -157.3674844,
+    58.2098438
+   ]
+  },
+  {
+   "centroid": [
+    -157.3600846,
+    58.2114162
+   ]
+  },
+  {
+   "centroid": [
+    -157.3609575,
+    58.2111934
+   ]
+  },
+  {
+   "centroid": [
+    -157.3588984,
+    58.2118438
+   ]
+  },
+  {
+   "centroid": [
+    -157.3610109,
+    58.2119649
+   ]
+  },
+  {
+   "centroid": [
+    -157.3598299,
+    58.2122841
+   ]
+  },
+  {
+   "centroid": [
+    -157.3582257,
+    58.2124206
+   ]
+  }
+ ],
+ "where": "(ParcelID IS NOT NULL AND ParcelID <> '' AND ParcelID NOT LIKE '%-00') AND (1=1)"
+}

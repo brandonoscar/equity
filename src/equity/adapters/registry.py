@@ -18,6 +18,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
+from equity.adapters.bristol_north import bristol_north_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.caselook import all_caselook_adapters
@@ -30,9 +31,12 @@ from equity.adapters.code_links import NJMunicipalCodeLinks
 from equity.adapters.cogov_index import cogov_index_adapters
 from equity.adapters.compiled_idx import compiled_idx_adapters
 from equity.adapters.computer_arts import computer_arts_adapters
+from equity.adapters.cott_esearch import cott_esearch_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
+from equity.adapters.countysuite_listing import all_countysuite_listing_adapters
 from equity.adapters.courtview_eservices import all_courtview_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
+from equity.adapters.ctrack_judgments import all_ctrack_judgment_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
     CookBurials,
@@ -110,6 +114,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.ga.richmond_civil import RichmondCivilJudgments
 from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
@@ -147,7 +152,11 @@ from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.or_delinquent import OregonDelinquentTaxpayers
 from equity.adapters.osm_substations import OsmSubstations
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
+from equity.adapters.pa.carbon_journal import CarbonJournalMortgages
+from equity.adapters.pa.legal_journal import all_legal_journal_adapters
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
+from equity.adapters.pa.wayne_journal import WayneJournal
+from equity.adapters.pa.wayne_recordings import WayneRecordings
 from equity.adapters.person_lists import all_person_list_adapters
 from equity.adapters.pjm_queue import PJMInterconnectionQueue
 from equity.adapters.psi_prothonotary import all_psi_adapters
@@ -177,6 +186,8 @@ from equity.adapters.tx.denton_taxroll import (
 from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
 from equity.adapters.tx.harris_clerk_rp import HarrisClerkRealProperty
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
+from equity.adapters.tx.harris_district_addresses import HarrisDistrictCivilPartyAddresses
+from equity.adapters.tx.harris_district_parties import HarrisDistrictCivilCaseParties
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
 from equity.adapters.tx.stratmap import TexasStratMapParcels
@@ -289,8 +300,14 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
+    *all_countysuite_listing_adapters(),  # the same on CountySuite's older ASP.NET search
+    *all_ctrack_judgment_adapters(),  # Pennsylvania prothonotary judgments on C-Track
     *all_caselook_adapters(),  # Ohio certificates of judgment on CaseLook
     *all_courtview_adapters(),  # Ohio certificates of judgment on CourtView eServices
+    CarbonJournalMortgages,  # Carbon County PA: mortgages printed in its journal
+    WayneRecordings,  # Wayne County PA: mortgages and deeds printed in its journal
+    WayneJournal,  # Wayne County PA: its journal's judgment docket and civil actions
+    *all_legal_journal_adapters(),  # Pennsylvania judgments printed in county legal journals
     *all_psi_adapters(),  # Pennsylvania prothonotary judgments on the PSI viewer
     *all_tyler_eagleweb_adapters(),  # Pennsylvania recorder indexes on Tyler EagleWeb
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
@@ -301,6 +318,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cds_public_inquiry_adapters(),  # Creative Data Solutions Public Inquiry clerks (FL)
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *cott_esearch_adapters(),  # Cott eSearch clerks (SC)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *eagleweb_adapters(),  # Tyler EagleWeb recorders, guest sessions (WA, CO, MT, NM, UT, WY, CA)
     *clatsop_records_adapters(),  # Clatsop County OR recording index (GraphQL)
@@ -313,8 +331,9 @@ _ALL: tuple[type[Adapter], ...] = (
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
     *mtcounty_webx_adapters(),  # mtcounty.com Document Search recorders (MT)
-    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
     *ccs_asp_adapters(),  # Courthouse Computer Systems ASP land index (no county configured)
+    *bis_davidson_adapters(),  # BIS The Lookup, Tennessee form (Shelby TN)
+    *bristol_north_adapters(),  # Northern Bristol MA Registry of Deeds (Taunton)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
@@ -395,7 +414,10 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilJudgments,
     WaSuperiorJudgments,  # Washington superior courts, statewide Judgment Search
     UtWeeklyJudgments,  # Utah district courts, weekly Judgments Report
+    RichmondCivilJudgments,  # Augusta-Richmond County GA Superior and State Court dockets
     WilliamsonJpCivil,  # Williamson County TX justice courts (Odyssey Public Access)
+    HarrisDistrictCivilCaseParties,
+    HarrisDistrictCivilPartyAddresses,
     HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,

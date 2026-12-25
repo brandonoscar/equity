@@ -1,0 +1,43 @@
+source_id: ms.lauderdale.delinquent_garbage_fees
+state: MS
+county_fips: "28075"   # Lauderdale County (Meridian)
+# Lauderdale County Solid Waste Department, 'Delinquent Garbage' list: customers with unpaid county
+# garbage collection fees as of December 31, 2023, less what was paid through September 25, 2025,
+# with the name, the service address and the amount due ($328,820.75, the list's own total). The
+# fee statute (Miss. Code 19-5-22) lets a county's yearly garbage fees be a lien on the property
+# served; the list does not say which accounts carry one, and prints no parcel number or city. A
+# customer may be a tenant and not the owner. A status after
+# a slash ('/VACANT', '/CLOSED', '/EST', often cut short) is not part of the name and is cut off it.
+api: xlsx
+url: https://www.lauderdalecounty.org/wp-content/uploads/2025/09/Del-Gar-9-5-25.xlsx
+link_from:
+  page: https://www.lauderdalecounty.org/
+  pattern: '/wp-content/uploads/[0-9/]+Del-Gar[^"]*\.xlsx'
+header_row: 3
+header_names: [name, house_no, street, due]
+regex_fields:
+  customer: {field: name, pattern: '^(.*?)\s*/\s*(?:(?:V|CL|E|SEE?|TEMP|DEC).*|C?|C/.*)$'}
+skip_rows: {name: '^\s*-*\s*$'}
+min_interval_s: 5.0
+as_of: {field: list_as_of, after: "as of"}
+date_field: list_as_of
+# several accounts at one address (rental units) print the same name and amount: one row, summed
+one_per:
+  by: [name, house_no, street]
+  latest: list_as_of
+  sum: {total_due: [due]}
+uid: [name, house_no, street]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Lauderdale County unpaid garbage collection fee
+amount: total_due
+parties:
+  - {role: debtor, name: customer, cut_at: ["C/O"]}
+  - {role: creditor, const: Lauderdale County Solid Waste Department, person_names: false}
+property_address: {line1: [house_no, street], state_const: MS}
+extra_pii: [name, customer, street]
+terms:
+  url: https://www.lauderdalecounty.org/
+  summary: "Lauderdale County MS's delinquent garbage list, a free xlsx linked from the county's home page; no login, CAPTCHA or fee; no reuse restriction stated. www.lauderdalecounty.org/robots.txt allows everything."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {
+   "first_year": "2025",
+   "owner": "TESTOWNER 22C271",
+   "parcel_number": "01-032-2010",
+   "plan": "",
+   "run_on": "2026-11-02",
+   "total_due": "1,032.77"
+  },
+  {
+   "first_year": "2025",
+   "owner": "TESTOWNER DB6FC8",
+   "parcel_number": "02-006-1030",
+   "plan": "",
+   "run_on": "2026-11-02",
+   "total_due": "705.35"
+  }
+ ],
+ "url": "https://www.wadenacounty.gov/DocumentCenter/View/4483/Delinquent-Taxes-8-1-25"
+}

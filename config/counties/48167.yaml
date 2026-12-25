@@ -1,0 +1,45 @@
+source_id: tx.galveston.parcels
+state: TX
+# Galveston Central Appraisal District 'Parcels' (hosted feature layer MyMapService in the
+# district's ArcGIS Online org galvestoncad.maps.arcgis.com, item owner agarrett528), the
+# layer behind the 'Interactive Map' linked from galvestoncad.org; 190,324 rows on 2026-12-22
+# (item modified 2026-10): owner, owner mailing address, situs, 2026 land / improvement /
+# total value, homestead exemption code, state land-use code.
+# tx.statewide.parcels (StratMap, annual) covers the same county once a year.
+# Confidential accounts (SECURE 'T', Tax Code 25.025: 1,263 rows) carry the placeholder owner
+# 'CONFIDENTIAL OWNER' and no mailing address, so they are left out by the filter (their
+# values with them). ADDRESS is a care-of / attention line ('C/O ...' on 2,266 rows, 'ATTN ...'
+# on 416), so it is kept as personal data only; the mailing street is ADDRESS2 (+ ADDRESS3).
+# SITUS is one string 'NUMBER STREET CITY, TX ZIP' with a single comma, so it is kept whole as
+# the situs line (we never guess where the street ends and the city begins).
+layer_url: https://services2.arcgis.com/7Zo7vX4Yxo9Z7Vw3/arcgis/rest/services/MyMapService/FeatureServer/0
+order_by: FID
+filter: "SECURE <> 'T'"
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "167"}
+fields:
+  parcel_id: PID           # GCAD property id, e.g. 185950 (GEOID '4428-0016-0200-002' is the map id)
+  owner1: NAME             # blank on 2,288 rows (polygons with no account)
+  mail_line1: ADDRESS2
+  mail_line2: ADDRESS3
+  mail_city: CITY
+  mail_state: ST
+  mail_zip: ZIP            # ZIP+4 as '77553-1139'
+  situs_full: SITUS        # blank on 27,772 rows
+  situs_state: {const: TX}
+  tax_year: {const: 2026}  # the value columns are named VAL26LAND / VAL26IMP / VAL26TOT
+  land_value: VAL26LAND
+  bldg_value: VAL26IMP
+  total_value: VAL26TOT
+  homestead: {lookup: [EXEMPT], codes: {"HS": "Y", "HS, OTHER": "Y"}}
+  land_use_code: LANDUSE   # state property category as GCAD codes it (A1, RF ...)
+extra_pii: [ADDRESS, SITUS_NO]
+value_basis: "VAL26LAND / VAL26IMP / VAL26TOT = Galveston Central Appraisal District land, improvement and total value for 2026 as the column names state (tax_year const 2026; the layer does not say whether the total is market or appraised value). VAL26TOT is never '0'. homestead = 'Y' when EXEMPT is 'HS' (47,667 rows) or 'HS, OTHER' (39,969 rows), the Comptroller's general residence homestead code; other codes (EX-XV, HT, CHODO ...) and blank leave it unknown. INTEREST (the owner's percent interest, below 100 on ~1,000 rows) is not mapped. Confidential accounts (SECURE 'T') are not fetched."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b538bbd63aa44dd0b97f04b0bbce60b9
+  summary: "Public hosted feature service in the Galveston Central Appraisal District's ArcGIS Online org (portal galvestoncad.maps.arcgis.com; item 'Parcels', owner agarrett528, the parcel layer of the district's web map 'Parcel Map 2021' and web app linked as 'Interactive Map' from galvestoncad.org), no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-22). The district's site (galvestoncad.org, web design credited to BIS Consultants; the GIS data, public data and roll export pages) states no licence, redistribution, commercial-use or consent clause. The layer is the district's own service, not a BIS-built layer (no BIS host, service or item name). galvestoncad.org/robots.txt disallows only /wp-admin/; services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

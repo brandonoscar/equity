@@ -1,0 +1,28 @@
+source_id: ks.reno.parcels
+state: KS
+# Reno County (KS) parcels, the county GIS org's working layer (item 'Eagleview Features', layer 3;
+# 35,820 rows on 2026-12-23, all with an owner, data last edited 2026-07): owner, mailing address,
+# property address, class and current appraised values.
+layer_url: https://services6.arcgis.com/Z4v2bMJenWjCbO4R/arcgis/rest/services/Eagleview_Features/FeatureServer/3
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "155"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN             # '1261304026006000' (KSPID adds the county number 078)
+  owner1: OWNER1             # 'LAST, FIRST & SPOUSE'
+  mail_full: OWNADD          # lines: street, then 'HUTCHINSON, KS 67502-3108'
+  situs_full: PROPADD        # '3700 PANORAMA DR, Hutchinson, KS  67502'
+  land_value: CURAPRLND
+  bldg_value: CURAPRBLD
+  total_value: CURAPRTOT
+  land_use_code: CLASS       # Kansas class ('R' residential, 'A' agricultural)
+value_basis: "CURAPRTOT is the county appraiser's current appraised value (fair market value; agricultural land at its use value). The layer states no roll year, so it is dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f8161bddb56a4f9e8152840e7df7925a
+  summary: "Reno County (KS) GIS ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23). K.S.A. 45-230 bars using names and addresses from public records to sell to the people listed. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

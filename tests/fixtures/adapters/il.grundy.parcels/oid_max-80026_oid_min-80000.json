@@ -1,0 +1,1820 @@
+{
+ "attributes": [
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER D18920",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "GARDNER",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "604246129",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 705B85",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80000,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1236100009"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER EDE276",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "URBANA",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "61801",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER F917EC",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80001,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1130400003"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 6406D6",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "GARDNER",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60424    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER D0ADAF LP",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80002,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1236200001"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 6406D6",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "GARDNER",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60424    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER D0ADAF LP",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80003,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1236200002"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 14BDA7",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "REDDICK",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60961",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER D7EA4F",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80004,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1236200004"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 506F21",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "604020   ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "TESTOWNER 18A65F",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER DE9E52",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80005,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1128400003"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER E91038",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "REDDICK",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60961",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "TESTOWNER FA5C0B",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": "REDDICK",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": "60961",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER D83E84",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80006,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1225400006"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 516B62",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 2E5735",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80007,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1028300002"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 0AB2F6",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "HOUSTON",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "TX",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "77253    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "TESTOWNER 84BC24",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": "KINSMAN",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": "60437",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER C6A422",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80008,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1029400004"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 3FACD9",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "PONTIAC",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "61764",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER E0DCC8",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80009,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1030400001"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 10BCB9",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "HOUSTON",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "TX",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "77253    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "TESTOWNER 44036B",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": "KINSMAN",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": "60437",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 80CE22",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80010,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1030400004"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 54A6FC",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "BOURBONNAIS",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60914",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER CC54B4",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80011,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1029300005"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 29FF59",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "COAL CITY",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60416",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 62E109",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80012,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1025300001"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 772F8A",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "CHANNAHON",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60410",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "TESTOWNER 61C34C",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER B73D5B",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80013,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1025300002"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 41EFF1",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "NEVADA",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IA",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "502010500",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER FC5458",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80014,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1025400001"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 41EFF1",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "NEVADA",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IA",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "502010500",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 88F094",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80015,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1025400005"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 314FEE",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "TESTOWNER 8DC2FA",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER DDB14A",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80016,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1025400006"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 793037",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "TESTOWNER 50B97D",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER A9D28F",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80017,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1130300001"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 24791D",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "LAKEWOOD",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "OH",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "44107",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 9B3CD2",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80018,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1130300002"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 518D98",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "DWIGHT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60420",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER C88C5B",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80019,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1129300009"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 6486C9",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "LOGAN",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "UT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "843233701",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 0D66ED",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80020,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1130300005"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 3F2DE3",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "LOGAN",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "UT",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "843233701",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 42975E LTD",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80021,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1130300006"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 74C640",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "UTICA ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "61373    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER C6BD3A",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80022,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1228300002"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER 1BCA2D",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "PIPER CITY",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60959",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER C60161",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80023,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1130400004"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER AF97BC",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "ROMEOVILLE",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "60446    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 7C6065",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80024,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1228300003"
+  },
+  {
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr1": "TESTOWNER A41D46",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailAddr2": "",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailCity": "JOLIET",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailState": "IL",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.MailZip": "604352841",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusAddr1": "    ",
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusCity": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusState": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.SitusZip": null,
+   "GrundyParcels.dbo.GISParcelsLegalDescriptionIncluded.taxname": "TESTOWNER 9FC593",
+   "Grundy_Master.SDEDATA.Parcel_Poly.OID": 80025,
+   "Grundy_Master.SDEDATA.Parcel_Poly.PIN": "1130400002"
+  }
+ ],
+ "layer": "https://maps.grundyco.org/arcgis/rest/services/CountyWebsiteMaps/CountyParcelsBaseLayer_SPIE/MapServer/0",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -88.2507759,
+      41.1251615
+     ],
+     [
+      -88.2507143,
+      41.1233504
+     ],
+     [
+      -88.2602627,
+      41.1231874
+     ],
+     [
+      -88.2603353,
+      41.1231861
+     ],
+     [
+      -88.2603936,
+      41.1249851
+     ],
+     [
+      -88.2604822,
+      41.1277189
+     ],
+     [
+      -88.2604097,
+      41.1277202
+     ],
+     [
+      -88.2591903,
+      41.127741
+     ],
+     [
+      -88.2592177,
+      41.1285861
+     ],
+     [
+      -88.2592195,
+      41.128641
+     ],
+     [
+      -88.2557216,
+      41.1287007
+     ],
+     [
+      -88.2508992,
+      41.128783
+     ],
+     [
+      -88.2508973,
+      41.1287281
+     ],
+     [
+      -88.2507759,
+      41.1251615
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4526497,
+      41.1263371
+     ],
+     [
+      -88.4597429,
+      41.1261342
+     ],
+     [
+      -88.4598335,
+      41.1261316
+     ],
+     [
+      -88.4598336,
+      41.1261316
+     ],
+     [
+      -88.4599298,
+      41.1285692
+     ],
+     [
+      -88.4598391,
+      41.1285718
+     ],
+     [
+      -88.4527441,
+      41.1287748
+     ],
+     [
+      -88.4526497,
+      41.1263371
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.2483559,
+      41.1252165
+     ],
+     [
+      -88.2507759,
+      41.1251615
+     ],
+     [
+      -88.2508973,
+      41.1287281
+     ],
+     [
+      -88.2508992,
+      41.128783
+     ],
+     [
+      -88.2484624,
+      41.1288296
+     ],
+     [
+      -88.2484608,
+      41.1287747
+     ],
+     [
+      -88.2483559,
+      41.1252165
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.2459359,
+      41.1252713
+     ],
+     [
+      -88.2483559,
+      41.1252165
+     ],
+     [
+      -88.2484608,
+      41.1287747
+     ],
+     [
+      -88.2484624,
+      41.1288296
+     ],
+     [
+      -88.2460257,
+      41.1288762
+     ],
+     [
+      -88.2460243,
+      41.1288213
+     ],
+     [
+      -88.2459359,
+      41.1252713
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.241265,
+      41.1253771
+     ],
+     [
+      -88.2413375,
+      41.1253754
+     ],
+     [
+      -88.2459359,
+      41.1252713
+     ],
+     [
+      -88.2460243,
+      41.1288213
+     ],
+     [
+      -88.2460257,
+      41.1288762
+     ],
+     [
+      -88.2430549,
+      41.1289329
+     ],
+     [
+      -88.241392,
+      41.1289647
+     ],
+     [
+      -88.241265,
+      41.1253771
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4145698,
+      41.1292611
+     ],
+     [
+      -88.4151508,
+      41.1292477
+     ],
+     [
+      -88.4151808,
+      41.1299225
+     ],
+     [
+      -88.4145999,
+      41.1299359
+     ],
+     [
+      -88.4145698,
+      41.1292611
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.2430549,
+      41.1289329
+     ],
+     [
+      -88.2430478,
+      41.128988
+     ],
+     [
+      -88.2430237,
+      41.1291758
+     ],
+     [
+      -88.2430985,
+      41.1302496
+     ],
+     [
+      -88.2425363,
+      41.1302603
+     ],
+     [
+      -88.2415182,
+      41.1302797
+     ],
+     [
+      -88.2414456,
+      41.1302811
+     ],
+     [
+      -88.241392,
+      41.1289647
+     ],
+     [
+      -88.2430549,
+      41.1289329
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.5477804,
+      41.1301894
+     ],
+     [
+      -88.5383564,
+      41.1302062
+     ],
+     [
+      -88.5383629,
+      41.1265765
+     ],
+     [
+      -88.5477585,
+      41.1265563
+     ],
+     [
+      -88.5478783,
+      41.126556
+     ],
+     [
+      -88.5478838,
+      41.1274643
+     ],
+     [
+      -88.547887,
+      41.1280052
+     ],
+     [
+      -88.5477672,
+      41.1280054
+     ],
+     [
+      -88.546867,
+      41.1280074
+     ],
+     [
+      -88.5468696,
+      41.1284328
+     ],
+     [
+      -88.5477698,
+      41.1284309
+     ],
+     [
+      -88.5478896,
+      41.1284306
+     ],
+     [
+      -88.5478922,
+      41.128868
+     ],
+     [
+      -88.5478926,
+      41.1289366
+     ],
+     [
+      -88.5479002,
+      41.1301891
+     ],
+     [
+      -88.5477804,
+      41.1301894
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.5478926,
+      41.1289366
+     ],
+     [
+      -88.5478922,
+      41.128868
+     ],
+     [
+      -88.548012,
+      41.1288678
+     ],
+     [
+      -88.5547417,
+      41.1288577
+     ],
+     [
+      -88.5547502,
+      41.1288251
+     ],
+     [
+      -88.5547641,
+      41.1287945
+     ],
+     [
+      -88.5547829,
+      41.1287666
+     ],
+     [
+      -88.5548062,
+      41.1287424
+     ],
+     [
+      -88.5548333,
+      41.1287224
+     ],
+     [
+      -88.5548633,
+      41.1287073
+     ],
+     [
+      -88.5548954,
+      41.1286974
+     ],
+     [
+      -88.5549288,
+      41.1286931
+     ],
+     [
+      -88.5549624,
+      41.1286945
+     ],
+     [
+      -88.5549953,
+      41.1287016
+     ],
+     [
+      -88.5550265,
+      41.1287141
+     ],
+     [
+      -88.5550552,
+      41.1287317
+     ],
+     [
+      -88.5550804,
+      41.1287539
+     ],
+     [
+      -88.5551016,
+      41.12878
+     ],
+     [
+      -88.5551181,
+      41.1288093
+     ],
+     [
+      -88.5551293,
+      41.128841
+     ],
+     [
+      -88.5551351,
+      41.1288741
+     ],
+     [
+      -88.5551352,
+      41.1289078
+     ],
+     [
+      -88.5551296,
+      41.1289409
+     ],
+     [
+      -88.5551185,
+      41.1289727
+     ],
+     [
+      -88.5551022,
+      41.1290021
+     ],
+     [
+      -88.5550811,
+      41.1290283
+     ],
+     [
+      -88.555056,
+      41.1290506
+     ],
+     [
+      -88.5550274,
+      41.1290684
+     ],
+     [
+      -88.5549963,
+      41.129081
+     ],
+     [
+      -88.5549634,
+      41.1290883
+     ],
+     [
+      -88.5549298,
+      41.1290898
+     ],
+     [
+      -88.5548964,
+      41.1290857
+     ],
+     [
+      -88.5548642,
+      41.1290761
+     ],
+     [
+      -88.5548341,
+      41.1290611
+     ],
+     [
+      -88.554807,
+      41.1290412
+     ],
+     [
+      -88.5547836,
+      41.1290171
+     ],
+     [
+      -88.5547646,
+      41.1289893
+     ],
+     [
+      -88.5547505,
+      41.1289588
+     ],
+     [
+      -88.5547419,
+      41.1289263
+     ],
+     [
+      -88.5480124,
+      41.1289365
+     ],
+     [
+      -88.5478926,
+      41.1289366
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.5719182,
+      41.122886
+     ],
+     [
+      -88.5739981,
+      41.1228792
+     ],
+     [
+      -88.5740888,
+      41.1228789
+     ],
+     [
+      -88.5767205,
+      41.1228702
+     ],
+     [
+      -88.576721,
+      41.1229607
+     ],
+     [
+      -88.5767658,
+      41.1301383
+     ],
+     [
+      -88.5719547,
+      41.1301568
+     ],
+     [
+      -88.5719186,
+      41.1229766
+     ],
+     [
+      -88.5719182,
+      41.122886
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.5699711,
+      41.1228924
+     ],
+     [
+      -88.5700618,
+      41.1228921
+     ],
+     [
+      -88.5700625,
+      41.1229827
+     ],
+     [
+      -88.5700882,
+      41.1264938
+     ],
+     [
+      -88.5701125,
+      41.1265036
+     ],
+     [
+      -88.5701347,
+      41.1265175
+     ],
+     [
+      -88.5701543,
+      41.1265349
+     ],
+     [
+      -88.5701706,
+      41.1265554
+     ],
+     [
+      -88.5701831,
+      41.1265784
+     ],
+     [
+      -88.5701915,
+      41.1266033
+     ],
+     [
+      -88.5701955,
+      41.1266292
+     ],
+     [
+      -88.5701951,
+      41.1266553
+     ],
+     [
+      -88.5701901,
+      41.1266811
+     ],
+     [
+      -88.5701808,
+      41.1267056
+     ],
+     [
+      -88.5701675,
+      41.1267281
+     ],
+     [
+      -88.5701505,
+      41.1267481
+     ],
+     [
+      -88.5701303,
+      41.1267648
+     ],
+     [
+      -88.5701076,
+      41.1267778
+     ],
+     [
+      -88.570083,
+      41.1267868
+     ],
+     [
+      -88.5700572,
+      41.1267914
+     ],
+     [
+      -88.570031,
+      41.1267915
+     ],
+     [
+      -88.5700052,
+      41.1267871
+     ],
+     [
+      -88.5699805,
+      41.1267783
+     ],
+     [
+      -88.5699576,
+      41.1267655
+     ],
+     [
+      -88.5699373,
+      41.126749
+     ],
+     [
+      -88.5699201,
+      41.1267292
+     ],
+     [
+      -88.5699066,
+      41.1267067
+     ],
+     [
+      -88.5698971,
+      41.1266823
+     ],
+     [
+      -88.569892,
+      41.1266566
+     ],
+     [
+      -88.5698913,
+      41.1266304
+     ],
+     [
+      -88.5698951,
+      41.1266045
+     ],
+     [
+      -88.5699033,
+      41.1265796
+     ],
+     [
+      -88.5699156,
+      41.1265565
+     ],
+     [
+      -88.5699317,
+      41.1265358
+     ],
+     [
+      -88.5699511,
+      41.1265182
+     ],
+     [
+      -88.5699733,
+      41.1265042
+     ],
+     [
+      -88.5699975,
+      41.1264942
+     ],
+     [
+      -88.5699717,
+      41.122983
+     ],
+     [
+      -88.5699711,
+      41.1228924
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.5575268,
+      41.1301825
+     ],
+     [
+      -88.5575116,
+      41.1274581
+     ],
+     [
+      -88.5575065,
+      41.12655
+     ],
+     [
+      -88.5670099,
+      41.1265386
+     ],
+     [
+      -88.5671297,
+      41.1265384
+     ],
+     [
+      -88.5671435,
+      41.1301751
+     ],
+     [
+      -88.5670238,
+      41.1301752
+     ],
+     [
+      -88.5575268,
+      41.1301825
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4855245,
+      41.1232331
+     ],
+     [
+      -88.4903002,
+      41.1231497
+     ],
+     [
+      -88.4903532,
+      41.130398
+     ],
+     [
+      -88.4902335,
+      41.1304001
+     ],
+     [
+      -88.4867053,
+      41.1304595
+     ],
+     [
+      -88.4855967,
+      41.1304781
+     ],
+     [
+      -88.4855254,
+      41.1233237
+     ],
+     [
+      -88.4855245,
+      41.1232331
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4783609,
+      41.1233528
+     ],
+     [
+      -88.4807488,
+      41.1233163
+     ],
+     [
+      -88.4855245,
+      41.1232331
+     ],
+     [
+      -88.4855254,
+      41.1233237
+     ],
+     [
+      -88.4855967,
+      41.1304781
+     ],
+     [
+      -88.4823242,
+      41.1305331
+     ],
+     [
+      -88.4808401,
+      41.130558
+     ],
+     [
+      -88.4784544,
+      41.1306052
+     ],
+     [
+      -88.478362,
+      41.1234434
+     ],
+     [
+      -88.4783609,
+      41.1233528
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.475973,
+      41.1233893
+     ],
+     [
+      -88.4783609,
+      41.1233528
+     ],
+     [
+      -88.478362,
+      41.1234434
+     ],
+     [
+      -88.4784544,
+      41.1306052
+     ],
+     [
+      -88.4760686,
+      41.1306523
+     ],
+     [
+      -88.4759741,
+      41.1234798
+     ],
+     [
+      -88.475973,
+      41.1233893
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4723422,
+      41.1255716
+     ],
+     [
+      -88.4728201,
+      41.1254014
+     ],
+     [
+      -88.4747407,
+      41.1253722
+     ],
+     [
+      -88.4747149,
+      41.123499
+     ],
+     [
+      -88.4747136,
+      41.1234085
+     ],
+     [
+      -88.475973,
+      41.1233893
+     ],
+     [
+      -88.4759741,
+      41.1234798
+     ],
+     [
+      -88.4760686,
+      41.1306523
+     ],
+     [
+      -88.4736828,
+      41.1306993
+     ],
+     [
+      -88.472413,
+      41.1307243
+     ],
+     [
+      -88.4723422,
+      41.1255716
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4712095,
+      41.1243678
+     ],
+     [
+      -88.4715688,
+      41.1243623
+     ],
+     [
+      -88.4715576,
+      41.1235471
+     ],
+     [
+      -88.4715564,
+      41.1234566
+     ],
+     [
+      -88.4735595,
+      41.1234261
+     ],
+     [
+      -88.4747136,
+      41.1234085
+     ],
+     [
+      -88.4747149,
+      41.123499
+     ],
+     [
+      -88.4747407,
+      41.1253722
+     ],
+     [
+      -88.4728201,
+      41.1254014
+     ],
+     [
+      -88.4723422,
+      41.1255716
+     ],
+     [
+      -88.472413,
+      41.1307243
+     ],
+     [
+      -88.471297,
+      41.1307463
+     ],
+     [
+      -88.4712828,
+      41.1297092
+     ],
+     [
+      -88.4712694,
+      41.1287387
+     ],
+     [
+      -88.4712637,
+      41.1283177
+     ],
+     [
+      -88.4712441,
+      41.126887
+     ],
+     [
+      -88.4712095,
+      41.1243678
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4683848,
+      41.1296963
+     ],
+     [
+      -88.4692958,
+      41.1296773
+     ],
+     [
+      -88.4703619,
+      41.1290912
+     ],
+     [
+      -88.470286,
+      41.1235538
+     ],
+     [
+      -88.4702851,
+      41.1234852
+     ],
+     [
+      -88.4711971,
+      41.123462
+     ],
+     [
+      -88.4711981,
+      41.1235331
+     ],
+     [
+      -88.4711983,
+      41.1235526
+     ],
+     [
+      -88.4712095,
+      41.1243678
+     ],
+     [
+      -88.4712441,
+      41.126887
+     ],
+     [
+      -88.4712637,
+      41.1283177
+     ],
+     [
+      -88.4712694,
+      41.1287387
+     ],
+     [
+      -88.4712828,
+      41.1297092
+     ],
+     [
+      -88.471297,
+      41.1307463
+     ],
+     [
+      -88.4712971,
+      41.130753
+     ],
+     [
+      -88.4699642,
+      41.1307808
+     ],
+     [
+      -88.4684001,
+      41.1308134
+     ],
+     [
+      -88.4683848,
+      41.1296963
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4669338,
+      41.1235616
+     ],
+     [
+      -88.4698725,
+      41.1234946
+     ],
+     [
+      -88.4702851,
+      41.1234852
+     ],
+     [
+      -88.470286,
+      41.1235538
+     ],
+     [
+      -88.4703619,
+      41.1290912
+     ],
+     [
+      -88.4692958,
+      41.1296773
+     ],
+     [
+      -88.4683848,
+      41.1296963
+     ],
+     [
+      -88.4684001,
+      41.1308134
+     ],
+     [
+      -88.4672534,
+      41.1308373
+     ],
+     [
+      -88.4669369,
+      41.1236301
+     ],
+     [
+      -88.4669338,
+      41.1235616
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4504744,
+      41.1258137
+     ],
+     [
+      -88.4513513,
+      41.1257904
+     ],
+     [
+      -88.4513285,
+      41.1252447
+     ],
+     [
+      -88.4523667,
+      41.1252171
+     ],
+     [
+      -88.4524864,
+      41.1252139
+     ],
+     [
+      -88.4526061,
+      41.1252107
+     ],
+     [
+      -88.4526497,
+      41.1263371
+     ],
+     [
+      -88.4527441,
+      41.1287748
+     ],
+     [
+      -88.452797,
+      41.1301401
+     ],
+     [
+      -88.4527417,
+      41.1301507
+     ],
+     [
+      -88.4520775,
+      41.1302121
+     ],
+     [
+      -88.4510111,
+      41.1303096
+     ],
+     [
+      -88.4509267,
+      41.1303362
+     ],
+     [
+      -88.4508565,
+      41.130376
+     ],
+     [
+      -88.4508249,
+      41.1304026
+     ],
+     [
+      -88.4507793,
+      41.1304902
+     ],
+     [
+      -88.4507302,
+      41.1306548
+     ],
+     [
+      -88.4506703,
+      41.1308818
+     ],
+     [
+      -88.4504744,
+      41.1258137
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4643452,
+      41.1236205
+     ],
+     [
+      -88.4669338,
+      41.1235616
+     ],
+     [
+      -88.4669369,
+      41.1236301
+     ],
+     [
+      -88.4672534,
+      41.1308373
+     ],
+     [
+      -88.4646328,
+      41.1308919
+     ],
+     [
+      -88.464348,
+      41.1236891
+     ],
+     [
+      -88.4643452,
+      41.1236206
+     ],
+     [
+      -88.4643452,
+      41.1236205
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4632186,
+      41.1236461
+     ],
+     [
+      -88.4643452,
+      41.1236205
+     ],
+     [
+      -88.4643452,
+      41.1236206
+     ],
+     [
+      -88.464348,
+      41.1236891
+     ],
+     [
+      -88.4646328,
+      41.1308919
+     ],
+     [
+      -88.4635059,
+      41.1309153
+     ],
+     [
+      -88.4632213,
+      41.1237147
+     ],
+     [
+      -88.4632186,
+      41.1236461
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.3134093,
+      41.1274104
+     ],
+     [
+      -88.3182127,
+      41.1272889
+     ],
+     [
+      -88.3182148,
+      41.1273438
+     ],
+     [
+      -88.3183539,
+      41.1309451
+     ],
+     [
+      -88.3135492,
+      41.1310584
+     ],
+     [
+      -88.3134114,
+      41.1274653
+     ],
+     [
+      -88.3134093,
+      41.1274104
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4599298,
+      41.1285692
+     ],
+     [
+      -88.4598336,
+      41.1261316
+     ],
+     [
+      -88.4597387,
+      41.1237281
+     ],
+     [
+      -88.4621449,
+      41.1236706
+     ],
+     [
+      -88.4621912,
+      41.1236694
+     ],
+     [
+      -88.4632186,
+      41.1236461
+     ],
+     [
+      -88.4632213,
+      41.1237147
+     ],
+     [
+      -88.4635059,
+      41.1309153
+     ],
+     [
+      -88.4625543,
+      41.1309351
+     ],
+     [
+      -88.4624636,
+      41.130937
+     ],
+     [
+      -88.4600261,
+      41.1310068
+     ],
+     [
+      -88.4599298,
+      41.1285692
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.3086059,
+      41.1275317
+     ],
+     [
+      -88.3134093,
+      41.1274104
+     ],
+     [
+      -88.3134114,
+      41.1274653
+     ],
+     [
+      -88.3135492,
+      41.1310584
+     ],
+     [
+      -88.3088719,
+      41.1311685
+     ],
+     [
+      -88.3087449,
+      41.1311715
+     ],
+     [
+      -88.3086059,
+      41.1275317
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -88.4600261,
+      41.1310068
+     ],
+     [
+      -88.4599354,
+      41.1310094
+     ],
+     [
+      -88.4539557,
+      41.1311805
+     ],
+     [
+      -88.4528385,
+      41.1312125
+     ],
+     [
+      -88.452797,
+      41.1301401
+     ],
+     [
+      -88.4527441,
+      41.1287748
+     ],
+     [
+      -88.4598391,
+      41.1285718
+     ],
+     [
+      -88.4599298,
+      41.1285692
+     ],
+     [
+      -88.4600261,
+      41.1310068
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "Grundy_Master.SDEDATA.Parcel_Poly.OID>=80000 AND Grundy_Master.SDEDATA.Parcel_Poly.OID<80026"
+}

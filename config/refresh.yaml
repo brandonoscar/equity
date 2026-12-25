@@ -43,12 +43,37 @@ rules:
   - match: [or.sos.ucc]
     every_hours: 168
     mode: append
+  # Utah state tax warrants: weekly files, each up for about six weeks.
+  - match: [ut.courts.tax_liens]
+    every_hours: 168
+    mode: append
+  # Minnesota liquor and cannabis tax delinquency postings: reissued each business day; a name
+  # taken off stays about a month under 'Recently Removed', so a weekly poll sees every change.
+  - match: [mn.dor.liquor_posting, mn.dor.cannabis_posting]
+    every_hours: 168
+    mode: append
+  # Sabine County TX and Stafford County VA delinquent tax lists: replaced weekly; a paid account
+  # drops off, so the list is rebuilt and dated copies are kept.
+  - match: [tx.sabine.delinquent_taxes, va.stafford.delinquent_real_estate]
+    every_hours: 168
+    mode: listing
+    listing_table: instrument
   # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
   # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
   # part, rows already stored dropped): no day is lost.
   - match: [ak.courts.general_civil_filed]
     every_hours: 24
     mode: append
+  # Judgments, mortgages and deeds printed weekly in Pennsylvania journals: one part per issue;
+  # then a weekly poll reads the newest four issues, rows already stored dropped.
+  - match: [pa.montgomery.civil_judgments, pa.carbon.journal_mortgages, pa.wayne.journal_deeds]
+    every_hours: 168
+    mode: append
+  # Wayne County (PA) legal journal: a satisfaction can only be tied to its judgment with the whole
+  # archive read together (about 390 issues, 25 minutes), so it is read again monthly.
+  - match: [pa.wayne.civil_judgments]
+    every_hours: 720
+    mode: rebuild
   # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.
@@ -94,14 +119,23 @@ rules:
   - match: [az.phoenix.eviction_filings]
     every_hours: 168
     mode: append
-  # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
-  # and Fresno County excess proceeds lists and King County WA excess funds lists: each page
+  # Sugar Hill GA and St. John the Baptist LA tax sale notices, Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
+  # and Fresno County excess proceeds lists, Imperial, San Diego, Humboldt, San Joaquin
+  # and Lassen County CA power-to-sell,
+  # tax default and excess proceeds lists and King County WA excess funds lists: each page
   # links the current proceeding's, year's or auction's list and drops or archives older ones,
   # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
   # already stored dropped).
   - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
             ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
-            ca.fresno.excess_proceeds, wa.king.excess_proceeds]
+            ca.fresno.excess_proceeds, wa.king.excess_proceeds, ca.imperial.excess_proceeds,
+            ca.imperial.impending_power_to_sell, ca.imperial.tax_default_list,
+            ca.san_diego.impending_power_to_sell, ca.humboldt.excess_proceeds,
+            ca.san_joaquin.impending_power_to_sell, ca.san_joaquin.tax_default_list,
+            ca.san_diego.tax_default_list, ca.shasta.tax_default_list,
+            ca.lassen.impending_power_to_sell,
+            ga.sugar_hill.tax_sale, pa.berks.deed_transfers,
+            la.st_john_the_baptist.delinquent_taxes]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
@@ -110,14 +144,21 @@ rules:
   # Clayton GA excess funds, Worcester MD excess proceeds, Pasco FL tax deed surplus,
   # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily; Tom Green,
   # Young and Matagorda TX excess proceeds, a new file at each update; Osceola FL tax deed
-  # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change):
+  # surplus, regenerated daily, and Volusia FL tax deed surplus, replaced as balances change;
+  # Frederick and Carroll MD tax sale surplus lists, updated a few times a year or yearly;
+  # Douglas, Elko, Eureka, Humboldt and Lander NV delinquent tax accounts, a live search):
   # a weekly dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
             nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
             tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
             fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds,
             tx.tom_green.excess_funds, tx.young.excess_proceeds, tx.matagorda.excess_proceeds,
-            fl.osceola.excess_funds, fl.volusia.excess_funds]
+            fl.osceola.excess_funds, fl.volusia.excess_funds, md.frederick.excess_proceeds,
+            md.carroll.surplus_funds, md.harford.surplus_funds, md.caroline.surplus_funds,
+            md.queen_annes.excess_funds, md.calvert.surplus_checks,
+            mn.morrison.delinquent_taxes,
+            nv.douglas.delinquent_taxes, nv.elko.delinquent_taxes, nv.eureka.delinquent_taxes, nv.humboldt.delinquent_taxes,
+            nv.lander.delinquent_taxes]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -161,6 +202,196 @@ rules:
     every_hours: 24
     mode: listing
     listing_table: instrument
+  # Northampton County (PA) judgments: a read is one search per 1,000 case numbers plus a page
+  # per case with several entries (civil_judgments, about 4 hours) or per lawsuit
+  # (suit_judgments, about 9), so monthly and quarterly, not the weekly "*judgments" rule.
+  - match: [pa.northampton.civil_judgments]
+    every_hours: 720
+    mode: rebuild
+  - match: [pa.northampton.suit_judgments]
+    every_hours: 2160
+    mode: rebuild
+  # Washington County (PA) judgment index: a request or two per case (about 13 hours), so
+  # quarterly too.
+  - match: [pa.washington.civil_judgments]
+    every_hours: 2160
+    mode: rebuild
+  # Northern Bristol County (MA) registry liens: one partition per document type over the whole
+  # window or five years (about 5 hours in all), so a rebuild monthly picks up new documents.
+  - match: [ma.bristol_north.recorder_liens]
+    every_hours: 720
+    mode: rebuild
+  # Sales by parcel and Nevada assessor rolls from the GSA records searches (equity.adapters.gsa_search): a few requests a
+  # year, up to about 90 pages where the export is empty, so all of it is read again monthly (the
+  # county adds and corrects older rows).
+  - match: [co.washington.property_sales, fl.franklin.property_sales,
+            fl.gilchrist.property_sales, fl.suwannee.property_sales, fl.wakulla.property_sales,
+            nv.douglas.property_sales, nv.eureka.property_sales, nv.humboldt.property_sales,
+            nv.lander.property_sales, nv.douglas.assessor_roll, nv.elko.assessor_roll]
+    every_hours: 720
+    mode: rebuild
+  # Delinquent tax accounts from Montana's Tyler iTax sites (equity.adapters.itax): every page of a
+  # county's account list and two pages an account, hours for a large county. Dated monthly copies.
+  - match: [mt.big_horn.delinquent_taxes, mt.cascade.delinquent_taxes,
+            mt.fergus.delinquent_taxes, mt.hill.delinquent_taxes,
+            mt.lewis_and_clark.delinquent_taxes, mt.park.delinquent_taxes,
+            mt.powell.delinquent_taxes, mt.silver_bow.delinquent_taxes,
+            mt.daniels.delinquent_taxes, mt.prairie.delinquent_taxes,
+            co.bent.delinquent_taxes, co.conejos.delinquent_taxes,
+            co.costilla.delinquent_taxes, co.crowley.delinquent_taxes,
+            co.gilpin.delinquent_taxes,
+            co.jackson.delinquent_taxes,
+            co.lake.delinquent_taxes,
+            co.ouray.delinquent_taxes,
+            co.saguache.delinquent_taxes,
+            ut.salt_lake.delinquent_taxes,
+            nd.burleigh.delinquent_taxes, nd.morton.delinquent_taxes,
+            nd.ward.delinquent_taxes,
+            nd.benson.delinquent_taxes, nd.bottineau.delinquent_taxes,
+            nd.bowman.delinquent_taxes, nd.divide.delinquent_taxes,
+            nd.dunn.delinquent_taxes, nd.emmons.delinquent_taxes,
+            nd.grand_forks.delinquent_taxes, nd.grant.delinquent_taxes,
+            nd.mclean.delinquent_taxes, nd.mercer.delinquent_taxes,
+            nd.mountrail.delinquent_taxes, nd.nelson.delinquent_taxes,
+            nd.ramsey.delinquent_taxes, nd.renville.delinquent_taxes,
+            nd.richland.delinquent_taxes, nd.rolette.delinquent_taxes,
+            nd.sargent.delinquent_taxes, nd.sheridan.delinquent_taxes,
+            nd.sioux.delinquent_taxes, nd.stark.delinquent_taxes,
+            nd.steele.delinquent_taxes, nd.traill.delinquent_taxes,
+            nd.walsh.delinquent_taxes, nd.williams.delinquent_taxes,
+            wy.albany.delinquent_taxes, wy.campbell.delinquent_taxes,
+            wy.carbon.delinquent_taxes, wy.converse.delinquent_taxes,
+            wy.crook.delinquent_taxes, wy.fremont.delinquent_taxes,
+            wy.goshen.delinquent_taxes, wy.johnson.delinquent_taxes,
+            wy.lincoln.delinquent_taxes, wy.niobrara.delinquent_taxes,
+            wy.park.delinquent_taxes, wy.sheridan.delinquent_taxes,
+            wy.washakie.delinquent_taxes, wy.weston.delinquent_taxes,
+            mt.sweet_grass.delinquent_taxes, mt.teton.delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
+  # Unpaid tax bills of Tennessee counties and towns, tennesseetrustee.org (equity.adapters.tn_trustee):
+  # a search per map number and a page per late bill. Dated monthly copies.
+  - match: [tn.clay.delinquent_taxes, tn.fentress.delinquent_taxes, tn.macon.delinquent_taxes,
+            tn.rhea.delinquent_taxes, tn.sequatchie.delinquent_taxes, tn.trousdale.delinquent_taxes,
+            tn.dunlap.city_delinquent_taxes, tn.erwin.city_delinquent_taxes,
+            tn.martin.city_delinquent_taxes, tn.medina.city_delinquent_taxes,
+            tn.south_pittsburg.city_delinquent_taxes, tn.waverly.city_delinquent_taxes,
+            tn.clinton.city_delinquent_taxes, tn.dickson.city_delinquent_taxes,
+            tn.etowah.city_delinquent_taxes, tn.lewisburg.city_delinquent_taxes,
+            tn.loudon.city_delinquent_taxes, tn.cookeville.city_delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
+  # Unpaid real estate tax of South Carolina counties, QPayBill (equity.adapters.qpaybill): a few
+  # searches per tax year and a page per bill. Dated monthly copies.
+  - match: [sc.allendale.delinquent_taxes, sc.bamberg.delinquent_taxes, sc.barnwell.delinquent_taxes,
+            sc.calhoun.delinquent_taxes, sc.cherokee.delinquent_taxes, sc.clarendon.delinquent_taxes,
+            sc.darlington.delinquent_taxes, sc.dillon.delinquent_taxes, sc.horry.delinquent_taxes,
+            sc.kershaw.delinquent_taxes, sc.laurens.delinquent_taxes, sc.lee.delinquent_taxes,
+            sc.lexington.delinquent_taxes, sc.mccormick.delinquent_taxes, sc.newberry.delinquent_taxes,
+            sc.orangeburg.delinquent_taxes, sc.saluda.delinquent_taxes, sc.union.delinquent_taxes,
+            sc.williamsburg.delinquent_taxes,
+            sc.edgefield.delinquent_taxes, sc.sumter.delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
+  # New Jersey towns' tax sale certificates and overdue tax (equity.adapters.nj_wipp). A redeemed
+  # certificate or paid quarter leaves the page. A town takes 2 to 8 hours to walk: monthly.
+  - match: [nj.bridgeton.municipal_tax_liens,
+            nj.east_orange.municipal_tax_liens,
+            nj.hammonton.municipal_tax_liens,
+            nj.atlantic_egg_harbor_township.municipal_tax_liens,
+            nj.vineland.municipal_tax_liens,
+            nj.irvington.municipal_tax_liens,
+            nj.millville.municipal_tax_liens,
+            nj.pleasantville.municipal_tax_liens]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
+  # Virginia treasurers' overdue real estate tickets (equity.adapters.va_treasurer). A paid ticket
+  # leaves the list. A county takes 6 to 20 hours to walk, so quarterly dated copies.
+  - match: [va.buchanan.delinquent_taxes,
+            va.cumberland.delinquent_taxes,
+            va.giles.delinquent_taxes,
+            va.greene.delinquent_taxes,
+            va.lunenburg.delinquent_taxes,
+            va.page.delinquent_taxes,
+            va.prince_edward.delinquent_taxes,
+            va.surry.delinquent_taxes,
+            va.sussex.delinquent_taxes]
+    every_hours: 2160
+    mode: listing
+    listing_table: instrument
+  # West Virginia sheriffs' tax tickets with an overdue half (equity.adapters.wv_sheriff). A paid
+  # ticket leaves the list. Dated monthly copies.
+  - match: [wv.berkeley.delinquent_taxes, wv.boone.delinquent_taxes, wv.braxton.delinquent_taxes,
+            wv.brooke.delinquent_taxes, wv.cabell.delinquent_taxes, wv.calhoun.delinquent_taxes,
+            wv.clay.delinquent_taxes, wv.doddridge.delinquent_taxes, wv.fayette.delinquent_taxes,
+            wv.grant.delinquent_taxes, wv.greenbrier.delinquent_taxes,
+            wv.hancock.delinquent_taxes, wv.harrison.delinquent_taxes,
+            wv.jackson.delinquent_taxes, wv.jefferson.delinquent_taxes,
+            wv.kanawha.delinquent_taxes, wv.lewis.delinquent_taxes, wv.lincoln.delinquent_taxes,
+            wv.logan.delinquent_taxes, wv.marion.delinquent_taxes, wv.marshall.delinquent_taxes,
+            wv.mcdowell.delinquent_taxes, wv.mercer.delinquent_taxes, wv.mineral.delinquent_taxes,
+            wv.mingo.delinquent_taxes, wv.monongalia.delinquent_taxes, wv.monroe.delinquent_taxes,
+            wv.morgan.delinquent_taxes, wv.nicholas.delinquent_taxes, wv.ohio.delinquent_taxes,
+            wv.pendleton.delinquent_taxes, wv.preston.delinquent_taxes,
+            wv.putnam.delinquent_taxes, wv.randolph.delinquent_taxes, wv.roane.delinquent_taxes,
+            wv.taylor.delinquent_taxes, wv.upshur.delinquent_taxes, wv.webster.delinquent_taxes,
+            wv.wood.delinquent_taxes, wv.wyoming.delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
+  # Kentucky county clerks' delinquent tax lists (equity.adapters.ky_dtax): one PDF per county,
+  # replaced through the summer and after each sale. Dated monthly copies.
+  - match: [ky.county_clerks.delinquent_tax_bills, ky.dor.delinquent_tax_bills,
+            mn.wadena.delinquent_taxes, mn.lac_qui_parle.delinquent_taxes,
+            ny.steuben.delinquent_taxes, ca.modoc.tax_default_list,
+            ca.modoc.impending_power_to_sell, ct.enfield.delinquent_taxes,
+            ri.east_providence.tax_sale, ri.pawtucket.tax_sale, co.pueblo.tax_lien_sale,
+            sd.meade.delinquent_taxes, ca.el_dorado.tax_sale,
+            de.kent.sheriff_sale_results, va.northampton.unpaid_bills,
+            ms.jackson.tax_sale, tx.real.delinquent_taxes, al.coosa.tax_lien_list,
+            va.wythe.delinquent_personal_property, ia.warren.delinquent_tax_list,
+            il.st_clair.delinquent_real_estate, mt.chouteau.delinquent_taxes,
+            md.montgomery.excess_proceeds, ny.broome.excess_proceeds,
+            pa.carbon.excess_funds, mo.platte.excess_funds, sd.perkins.delinquent_taxes,
+            ms.lauderdale.delinquent_garbage_fees, mo.greene.excess_proceeds,
+            ny.franklin.excess_proceeds, wa.island.excess_proceeds,
+            ga.hall.excess_funds, ia.grundy.delinquent_tax_list,
+            ri.taxation.delinquent_businesses, ri.taxation.delinquent_individuals,
+            ma.weymouth.tax_titles, co.arapahoe.delinquent_personal_property,
+            co.el_paso.delinquent_personal_property, nc.pasquotank.delinquent_taxes,
+            nc.surry.tax_liens_2025, nc.stanly.tax_liens_2025, nc.edgecombe.tax_liens_2025,
+            nc.elkin.delinquent_taxes]
+    every_hours: 720
+    mode: listing
+    listing_table: instrument
+  # Illinois parcel lists from DEVNET wEdge searches (equity.adapters.devnet_wedge): a few requests.
+  - match: [il.coles.parcels, il.ogle.parcels]
+    every_hours: 720
+    mode: rebuild
+  # Nebraska owner lists from Nebraska Assessors Online (equity.adapters.nebraska_assessors):
+  # minutes to hours a county, 20 parcels a page, so read again quarterly.
+  - match: [ne.banner.parcels, ne.boyd.parcels, ne.brown.parcels,
+            ne.buffalo.parcels, ne.cherry.parcels, ne.cheyenne.parcels, ne.clay.parcels,
+            ne.colfax.parcels, ne.cuming.parcels, ne.custer.parcels, ne.dawson.parcels,
+            ne.deuel.parcels, ne.franklin.parcels, ne.gosper.parcels, ne.greeley.parcels,
+            ne.jefferson.parcels, ne.kearney.parcels, ne.keith.parcels, ne.kimball.parcels,
+            ne.merrick.parcels, ne.morrill.parcels, ne.nuckolls.parcels, ne.pawnee.parcels,
+            ne.phelps.parcels, ne.pierce.parcels, ne.richardson.parcels, ne.scotts_bluff.parcels,
+            ne.sioux.parcels, ne.webster.parcels]
+    every_hours: 2160
+    mode: rebuild
+  # Assessor's sales by parcel from Washington TaxSifter sites (equity.adapters.taxsifter): one
+  # search a year, 50 rows a page, up to an hour or so a county; prices and document numbers are
+  # filled in later, so all of it is read again monthly.
+  - match: [wa.douglas.property_sales, wa.ferry.property_sales, wa.garfield.property_sales,
+            wa.grays_harbor.property_sales, wa.lincoln.property_sales,
+            wa.pacific.property_sales, wa.skamania.property_sales]
+    every_hours: 720
+    mode: rebuild
   # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
   - match: [ky.jefferson.commissioner_sale_results]
     every_hours: 168
@@ -386,6 +617,18 @@ rules:
   - match: [ia.dnr.ust_liens]
     every_hours: 720
     mode: rebuild
+  # Harris County District Clerk Civil_Historical zip (every party of every civil case): the
+  # page offers one dated file (2026-02-07 when read 2026-12-23, 315 MB), replaced about once a
+  # year; a monthly look picks up the next one.
+  - match: [tx.harris.district.civil_case_parties]
+    every_hours: 720
+    mode: rebuild
+  # Harris County District Clerk Civil Parties JWEB files (party addresses): the page keeps the
+  # last 12 daily snapshots, so the newest is polled daily in append mode (rows already stored
+  # dropped) and addresses of cases that leave the snapshot stay in the lake.
+  - match: [tx.harris.district.civil_party_addresses]
+    every_hours: 24
+    mode: append
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
@@ -394,10 +637,11 @@ rules:
             "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
+    # Augusta GA is read docket by docket (about 35 hours): never rebuilt on a schedule.
     # Nassau NY is paused: the county site's robots.txt disallows every path for all bots (read
     # 2026-12-23). The stored lists stay; drop the entry if the site opens again.
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
-              "ny.nassau.delinquent_*"]
+              "ny.nassau.delinquent_*", "ga.richmond.civil_judgments"]
     every_hours: 168
     mode: rebuild
 
@@ -455,6 +699,7 @@ publisher_updates:
   fl.walton.recorder_index: null
   nj.hudson.recorder_index: null
   sc.pickens.recorder_index: null
+  sc.marlboro.recorder_index: null
   pa.dauphin.recorder_index: null
   ca.nevada.recorder_index: null
   wa.pend_oreille.recorder_index: null
@@ -557,6 +802,7 @@ publisher_updates:
   ne.york.recorder_index: null
   # Compiled Technologies IDX counties (OH, WV): searched by date window, no stated cadence.
   oh.crawford.recorder_index: null
+  oh.gallia.recorder_index: null
   oh.meigs.recorder_index: null
   oh.noble.recorder_index: null
   wv.boone.recorder_index: null
@@ -615,6 +861,7 @@ publisher_updates:
   id.bonneville.recorder_index: null
   nv.nye.recorder_index: null
   tx.lavaca.recorder_index: null
+  tx.wichita.recorder_index: null
   ca.humboldt.recorder_index: null
   ca.inyo.recorder_index: null
   ca.calaveras.recorder_index: null

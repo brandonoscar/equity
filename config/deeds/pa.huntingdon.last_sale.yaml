@@ -1,0 +1,27 @@
+source_id: pa.huntingdon.last_sale
+state: PA
+county_fips: "42061"
+# Huntingdon County PA parcel layer (the layer pa.huntingdon.parcels reads; 30,138 rows, 28,944
+# with SaleDate2 on 2026-12-23): each parcel's latest sale as the layer carries it. Deed_Book /
+# Deed_Page are the deed reference. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 42061-<TAXIDNUM>: the pa.huntingdon.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1
+where: "SaleDate2 >= DATE '1901-01-01' AND SaleDate2 <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, TAXIDNUM, SaleDate2, Sale_Price, Deed_Book, Deed_Page]
+date_field: SaleDate2
+single_partition: true
+uid: [TAXIDNUM, SaleDate2]
+doc_type: DEED
+doc_type_raw: Huntingdon County PA assessor last sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TAXIDNUM, county_fips: "42061"}   # = pa.huntingdon.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=abb199124cbb4b6b8808afaf3eb4b62a
+  summary: "Huntingdon County (PA) ArcGIS Online org (urlKey HuntingdonCo, item owner DirectorHCMD), item 'ParcelsWithCAMA' ('Huntingdon County Parcels With Cama'), public hosted feature service, no login, token or fee; data last edited 2026-12-07. No licenseInfo or use restriction on the item or service (read 2026-12-18). The county's own server (mapping.huntingdoncounty.net) resets connections from this environment. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

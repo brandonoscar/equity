@@ -1,0 +1,181 @@
+{
+ "layer": "https://services1.arcgis.com/iOG1OLysrxLAswZi/arcgis/rest/services/Parcels_with_Devnet_Public_View/FeatureServer/36",
+ "rows": [
+  {
+   "Document_Number": 1902071,
+   "Net_Sale_Price": 250000,
+   "OBJECTID": 1,
+   "PIN": "1830200004",
+   "Sale_Date": 1559538000000
+  },
+  {
+   "Document_Number": 2203188,
+   "Net_Sale_Price": 258000,
+   "OBJECTID": 2,
+   "PIN": "1827100003",
+   "Sale_Date": 1660021200000
+  },
+  {
+   "Document_Number": 2103569,
+   "Net_Sale_Price": 1026360,
+   "OBJECTID": 13,
+   "PIN": "1825200004",
+   "Sale_Date": 1624942800000
+  },
+  {
+   "Document_Number": 2303042,
+   "Net_Sale_Price": 673575,
+   "OBJECTID": 14,
+   "PIN": "1930200006",
+   "Sale_Date": 1694494800000
+  },
+  {
+   "Document_Number": null,
+   "Net_Sale_Price": 61600,
+   "OBJECTID": 15,
+   "PIN": "1825100005",
+   "Sale_Date": 964501200000
+  },
+  {
+   "Document_Number": 1803336,
+   "Net_Sale_Price": 258000,
+   "OBJECTID": 16,
+   "PIN": "1826100011",
+   "Sale_Date": 1534222800000
+  },
+  {
+   "Document_Number": null,
+   "Net_Sale_Price": 30000,
+   "OBJECTID": 17,
+   "PIN": "1826100017",
+   "Sale_Date": 1045720800000
+  },
+  {
+   "Document_Number": null,
+   "Net_Sale_Price": 30000,
+   "OBJECTID": 18,
+   "PIN": "1826100018",
+   "Sale_Date": 1045720800000
+  },
+  {
+   "Document_Number": 1303838,
+   "Net_Sale_Price": 342500,
+   "OBJECTID": 19,
+   "PIN": "1826100020",
+   "Sale_Date": 1372222800000
+  },
+  {
+   "Document_Number": null,
+   "Net_Sale_Price": 222000,
+   "OBJECTID": 21,
+   "PIN": "1826100014",
+   "Sale_Date": 1059109200000
+  },
+  {
+   "Document_Number": 2103569,
+   "Net_Sale_Price": 1026360,
+   "OBJECTID": 23,
+   "PIN": "1825200004",
+   "Sale_Date": 1624942800000
+  },
+  {
+   "Document_Number": 1702313,
+   "Net_Sale_Price": 200000,
+   "OBJECTID": 26,
+   "PIN": "1829100004",
+   "Sale_Date": 1496898000000
+  },
+  {
+   "Document_Number": 11002103,
+   "Net_Sale_Price": 152500,
+   "OBJECTID": 27,
+   "PIN": "1825200008",
+   "Sale_Date": 1302843600000
+  },
+  {
+   "Document_Number": 11006231,
+   "Net_Sale_Price": 30500,
+   "OBJECTID": 28,
+   "PIN": "1826100023",
+   "Sale_Date": 1318395600000
+  },
+  {
+   "Document_Number": null,
+   "Net_Sale_Price": 160000,
+   "OBJECTID": 30,
+   "PIN": "1828100001",
+   "Sale_Date": 1051506000000
+  },
+  {
+   "Document_Number": 1300246,
+   "Net_Sale_Price": 275500,
+   "OBJECTID": 31,
+   "PIN": "1826100024",
+   "Sale_Date": 1356588000000
+  },
+  {
+   "Document_Number": 1300246,
+   "Net_Sale_Price": 275500,
+   "OBJECTID": 32,
+   "PIN": "1826100025",
+   "Sale_Date": 1356588000000
+  },
+  {
+   "Document_Number": 2103569,
+   "Net_Sale_Price": 1026360,
+   "OBJECTID": 34,
+   "PIN": "1825200006",
+   "Sale_Date": 1624942800000
+  },
+  {
+   "Document_Number": 1900599,
+   "Net_Sale_Price": 286350,
+   "OBJECTID": 38,
+   "PIN": "1826100006",
+   "Sale_Date": 1549346400000
+  },
+  {
+   "Document_Number": 2102386,
+   "Net_Sale_Price": 53000,
+   "OBJECTID": 40,
+   "PIN": "1826100026",
+   "Sale_Date": 1620018000000
+  },
+  {
+   "Document_Number": 2502140,
+   "Net_Sale_Price": 450000,
+   "OBJECTID": 41,
+   "PIN": "1826100015",
+   "Sale_Date": 1749704400000
+  },
+  {
+   "Document_Number": 1403638,
+   "Net_Sale_Price": 317000,
+   "OBJECTID": 42,
+   "PIN": "1826100021",
+   "Sale_Date": 1408683600000
+  },
+  {
+   "Document_Number": 2503289,
+   "Net_Sale_Price": 550000,
+   "OBJECTID": 44,
+   "PIN": "1826100010",
+   "Sale_Date": 1757653200000
+  },
+  {
+   "Document_Number": 1804497,
+   "Net_Sale_Price": 167500,
+   "OBJECTID": 45,
+   "PIN": "1826100004",
+   "Sale_Date": 1541048400000
+  },
+  {
+   "Document_Number": 1602291,
+   "Net_Sale_Price": 264000,
+   "OBJECTID": 46,
+   "PIN": "1826100034",
+   "Sale_Date": 1464066000000
+  }
+ ],
+ "where": "(Sale_Date > DATE '1900-01-02' AND Sale_Date <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,30 @@
+source_id: oh.clinton.last_sale
+state: OH
+county_fips: "39027"
+# Clinton County OH GIS parcel layer (27,197 rows, 26,699 with Date_Conveyed on 2026-12-23): each
+# parcel's latest sale as the layer carries it. Date_Conveyed is M/D/YYYY text. Valid_Sale
+# (True/False) is kept as doc_type_raw. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 39027-<Parcel_Number>: the oh.clinton.parcels key.
+api: arcgis
+layer_url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/cntyparcelsRealPropData_gdb/FeatureServer/0
+where: "Consideration IS NULL OR Consideration < 1000000000"   # one row (sold 2026-01-09) carries its parcel number as the price
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_Number, Date_Conveyed, Consideration, Deed_Volume, Deed_Page, Valid_Sale]
+date_field: Date_Conveyed
+date_format: {Date_Conveyed: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [Parcel_Number, Date_Conveyed]
+doc_type: DEED
+doc_type_raw: {field: Valid_Sale}
+consideration: Consideration
+facts: {sale_validity: Valid_Sale}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_Number, county_fips: "39027"}   # = oh.clinton.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3dd988a35ee745448db431d8b653becf
+  summary: "Clinton County Ohio GIS ArcGIS Online organization, service 'cntyparcelsRealPropData_gdb', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

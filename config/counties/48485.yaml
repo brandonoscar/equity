@@ -1,0 +1,37 @@
+source_id: tx.wichita.parcels
+state: TX
+# Wichita Appraisal District 'Parcel service for Wichita Appraisal District' (3rd_party /
+# Parcels_Pictometry MapServer layer 0 'GISData.DBO.Parcels' on the district's own ArcGIS
+# Server propaccess.wadtx.com; 57,577 rows on 2026-12-19, prop_id and NAME null on 146, which
+# are skipped): owner, owner mailing address, situs street, state class.
+# tx.statewide.parcels (StratMap, annual) keys the same district property id.
+# The district's main parcel service (WCAD/Parcels) answered 'not started' on 2026-12-19.
+# 418 rows carry a confidential-owner placeholder name (Tax Code 25.025), loaded as published.
+# addr_line1 (3,720 rows) is a care-of / second-owner line ('% NAME'); the street is in
+# addr_line2, so addr_line1 is kept as personal data only.
+layer_url: https://propaccess.wadtx.com/arcgis/rest/services/3rd_party/Parcels_Pictometry/MapServer/0
+order_by: OBJECTID
+# No location: the service returns no geometry for this layer (returnGeometry and returnCentroid
+# both answer attributes only, 2026-12-19), so parcels come without a point.
+page_size: 2000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "485"}
+fields:
+  parcel_id: prop_id     # Wichita AD property id, e.g. 125442 (ACCT is the map account)
+  owner1: NAME
+  mail_line1: addr_line2
+  mail_line2: addr_line3
+  mail_city: addr_city
+  mail_state: addr_state
+  mail_zip: zip
+  situs_line1: {join: [SITUS_NUM, STREET_PREFIX, STREET]}   # no situs city or ZIP field
+  situs_state: {const: TX}
+  land_use_code: STATE_CD   # Comptroller state property category (A1, C2, D1F ...)
+extra_pii: [addr_line1]
+value_basis: "The layer carries no value fields (YEAR is blank on sampled rows); no assessment facts are emitted. VOL_PG (deed volume-page as one string, no date) is not mapped. YR_BLT is 0 on vacant rows and is not mapped; CLASS / SUB_CLASS / CONDITION are not mapped."
+terms:
+  url: https://propaccess.wadtx.com/arcgis/rest/services/3rd_party/Parcels_Pictometry/MapServer
+  summary: "Wichita Appraisal District public ArcGIS Server (propaccess.wadtx.com), folder '3rd_party', service description 'Parcel service for Wichita Appraisal District'; anonymous access, no login, token or fee. No licence, use constraint, copyright or disclaimer on the service or layer (read 2026-12-19); wadtx.com pages read on 2026-12-19 state no data-use, resale, redistribution or commercial-use terms. propaccess.wadtx.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

@@ -1,0 +1,29 @@
+source_id: in.porter.parcels
+state: IN
+# Porter County (IN) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcels_Porter; 83,046
+# rows on 2026-12-18, last edited 2026-07-01).
+# Owner name, homestead filed flag, land and improvement assessments. TSC_Owner1_Address and
+# TSC_Site_Address have no commas between street, city, state and ZIP and are not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Porter/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "127"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: TSC_Alternate_Parcel_Number   # '64-15-23-277-013.000-013' (state parcel number)
+  owner1: TSC_Owner1
+  homestead: TSC_Homestead_Filed            # 'True' / 'False'
+  land_value: LandAsmt
+  bldg_value: ImprovAsmt
+  land_use_code: PropClass
+  land_use_desc: PropDscr
+value_basis: "LandAsmt and ImprovAsmt = the assessor's land and improvement assessed values (Indiana gross assessed value, market-value-in-use); no roll-year field, so they are recorded as observed on the retrieval date (layer last edited 2026-07-01)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e3e2ca9055924b479e26c85048186e95
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcels_Porter', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 042c717e572341fc988e3aab19cf9dbb) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

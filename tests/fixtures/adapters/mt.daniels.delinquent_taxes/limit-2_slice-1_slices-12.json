@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "0000000019",
+   "as_of": "2026-12-23",
+   "geocodes": "37490327401014001",
+   "interest": "0.21",
+   "mail_city": "SCOBEY",
+   "mail_state": "MT",
+   "mail_street": "TESTOWNER 2751D1",
+   "mail_zip": "59263",
+   "oldest_due_date": "2026-11-30",
+   "owner": "TESTOWNER 2A282F",
+   "past_due": "33.52",
+   "penalty": "0.65",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "32.66",
+   "tax_years": "2026",
+   "type": "RE"
+  },
+  {
+   "account": "0001S07530",
+   "as_of": "2026-12-23",
+   "geocodes": "37479615201080000",
+   "interest": "14.17",
+   "mail_city": "MCMINNVILLE",
+   "mail_state": "OR",
+   "mail_street": "TESTOWNER CBEE39",
+   "mail_zip": "97128",
+   "oldest_due_date": "2026-11-30",
+   "owner": "TESTOWNER 11D4DB",
+   "past_due": "2307.57",
+   "penalty": "44.97",
+   "site_address": "3932 TEST ST",
+   "site_city": "SCOBEY",
+   "site_zip": "59263",
+   "status": "Delinquent",
+   "tax": "2248.43",
+   "tax_years": "2026",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "12"
+ },
+ "url": "https://itax.tylertech.com/DanielsMT"
+}

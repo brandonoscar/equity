@@ -1,0 +1,37 @@
+source_id: va.augusta.parcels
+state: VA
+# Augusta County (VA) 'Parcels' (Augusta_GIS_Map MapServer layer 1 on the County's own
+# gis.co.augusta.va.us server, the County GIS map's parcel layer; 43,017 rows on 2026-12-22,
+# MAPNO / RECNO / OWNERNAME on 42,061, PROPADDRESS on 41,691): tax parcel polygons joined to the
+# Commissioner of the Revenue's real estate record: owner, owner mailing address, property
+# address, land and total value, property description. Polygons without a joined record
+# (956) are skipped. One account can cover several polygons (MAPNO repeats; the lowest
+# OBJECTID row is used).
+# LAST_NAME / FIRST_NAME split the owner name and are not mapped; PROP_DESC (legal text) is not
+# mapped.
+layer_url: https://gis.co.augusta.va.us/arcgis/rest/services/Augusta_GIS_Map/MapServer/1
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md (MapServer)
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: MAPNO       # '001            M' as published (CAMA map number)
+  owner1: OWNERNAME
+  mail_line1: MAILADDRESS
+  mail_city: MAILCITY
+  mail_state: MAILSTATE
+  mail_zip: MAILZIP5
+  situs_line1: PROPADDRESS
+  situs_state: PROPSTATE
+  land_value: LAND_VALUE
+  total_value: TOTAL_VALUE
+extra_pii: [LAST_NAME, FIRST_NAME, PROP_DESC, EDITORNAME]
+value_basis: "LAND_VALUE / TOTAL_VALUE = the Commissioner of the Revenue's current real estate assessment of land and the parcel total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); TOTAL_VALUE is above 0 on 41,847 rows. No building value field. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (the map service joins the live assessment table; it has no edit date)."
+terms:
+  url: https://gis.co.augusta.va.us/arcgis/rest/services/Augusta_GIS_Map/MapServer
+  summary: "Augusta County's own ArcGIS Server (gis.co.augusta.va.us), MapServer 'Augusta_GIS_Map', public, no login, token or fee. The service has no description, copyright text or document info, and no ArcGIS Online item states a licence for it (read 2026-12-22); no use restriction found. gis.co.augusta.va.us/robots.txt answers an HTML 'not found' page (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

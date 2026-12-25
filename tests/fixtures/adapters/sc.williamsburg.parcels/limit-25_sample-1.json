@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "MapNumber": "45-017-002",
+   "OBJECTID": 1,
+   "taxAddre1": "TESTOWNER AC7908",
+   "taxAddre2": "WILMINGTON NC",
+   "taxDeedBoo": "564",
+   "taxDeedPag": "157",
+   "taxName": "TESTOWNER CA8C3D LLC",
+   "taxTotMktA": "2013000",
+   "taxTotTaxA": "11740",
+   "taxYearBui": "1900",
+   "taxZipCode": "28412"
+  },
+  {
+   "MapNumber": "45-280-010",
+   "OBJECTID": 2,
+   "taxAddre1": "TESTOWNER 879A70",
+   "taxAddre2": "MT PLEASANT SC",
+   "taxDeedBoo": "701",
+   "taxDeedPag": "022",
+   "taxName": "TESTOWNER 826A39",
+   "taxTotMktA": "240560",
+   "taxTotTaxA": "2580",
+   "taxYearBui": "1905",
+   "taxZipCode": "29466"
+  },
+  {
+   "MapNumber": "45-231-002",
+   "OBJECTID": 3,
+   "taxAddre1": "TESTOWNER 0CFC96",
+   "taxAddre2": "KINGSTREE SC",
+   "taxDeedBoo": "A256",
+   "taxDeedPag": "165",
+   "taxName": "TESTOWNER 1156B2",
+   "taxTotMktA": "591800",
+   "taxTotTaxA": "2300",
+   "taxYearBui": "1900",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-138-001",
+   "OBJECTID": 4,
+   "taxAddre1": "TESTOWNER 2D958C",
+   "taxAddre2": "KINGSTREE      SC",
+   "taxDeedBoo": "605",
+   "taxDeedPag": "226",
+   "taxName": "TESTOWNER EA48C5",
+   "taxTotMktA": "1853818",
+   "taxTotTaxA": "10870",
+   "taxYearBui": "1972",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-155-003",
+   "OBJECTID": 6,
+   "taxAddre1": "TESTOWNER BEF358",
+   "taxAddre2": "ANDREWS SC",
+   "taxDeedBoo": "055",
+   "taxDeedPag": "019",
+   "taxName": "TESTOWNER 6FF058 LLC",
+   "taxTotMktA": "3393087",
+   "taxTotTaxA": "15220",
+   "taxYearBui": "2010",
+   "taxZipCode": "29510"
+  },
+  {
+   "MapNumber": "45-320-005",
+   "OBJECTID": 7,
+   "taxAddre1": "TESTOWNER 61B541",
+   "taxAddre2": "KNIGHTDALE  NC",
+   "taxDeedBoo": "A184",
+   "taxDeedPag": "525",
+   "taxName": "TESTOWNER D905CE CORP",
+   "taxTotMktA": "1974693",
+   "taxTotTaxA": "14230",
+   "taxYearBui": "1925",
+   "taxZipCode": "27545"
+  },
+  {
+   "MapNumber": "45-196-001",
+   "OBJECTID": 8,
+   "taxAddre1": "TESTOWNER EACD53",
+   "taxAddre2": "MOBILE AL",
+   "taxDeedBoo": "109",
+   "taxDeedPag": "038",
+   "taxName": "TESTOWNER C5D94E LLC",
+   "taxTotMktA": "3427000",
+   "taxTotTaxA": "10050",
+   "taxYearBui": "19",
+   "taxZipCode": "36633"
+  },
+  {
+   "MapNumber": "45-221-002",
+   "OBJECTID": 9,
+   "taxAddre1": "TESTOWNER 94B3C5",
+   "taxAddre2": "KINGSTREE  SC",
+   "taxDeedBoo": "752",
+   "taxDeedPag": "144",
+   "taxName": "TESTOWNER 58B157 LLC",
+   "taxTotMktA": "849000",
+   "taxTotTaxA": "2270",
+   "taxYearBui": "0",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-298-003",
+   "OBJECTID": 10,
+   "taxAddre1": "TESTOWNER 121543",
+   "taxAddre2": "KINGSTREE     SC",
+   "taxDeedBoo": "208",
+   "taxDeedPag": "066",
+   "taxName": "TESTOWNER 541C2D",
+   "taxTotMktA": "1083953",
+   "taxTotTaxA": "7110",
+   "taxYearBui": "1855",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-063-006",
+   "OBJECTID": 11,
+   "taxAddre1": "TESTOWNER C0CDE8",
+   "taxAddre2": " ",
+   "taxDeedBoo": "A275",
+   "taxDeedPag": "194",
+   "taxName": "TESTOWNER 0ECDEE",
+   "taxTotMktA": "294500",
+   "taxTotTaxA": "1340",
+   "taxYearBui": "1900",
+   "taxZipCode": "29554"
+  },
+  {
+   "MapNumber": "45-063-007",
+   "OBJECTID": 12,
+   "taxAddre1": "TESTOWNER A31C7F",
+   "taxAddre2": "GREELEYVILLE SC",
+   "taxDeedBoo": "A479",
+   "taxDeedPag": "161",
+   "taxName": "TESTOWNER 34AD8E",
+   "taxTotMktA": "293700",
+   "taxTotTaxA": "1540",
+   "taxYearBui": "1900",
+   "taxZipCode": "29056"
+  },
+  {
+   "MapNumber": "45-082-001",
+   "OBJECTID": 13,
+   "taxAddre1": "TESTOWNER C67518",
+   "taxAddre2": "GREELEYVILLE   SC",
+   "taxDeedBoo": "A218",
+   "taxDeedPag": "70",
+   "taxName": "TESTOWNER 0E1C0A",
+   "taxTotMktA": "845347",
+   "taxTotTaxA": "6910",
+   "taxYearBui": "1958",
+   "taxZipCode": "29056"
+  },
+  {
+   "MapNumber": "45-299-001",
+   "OBJECTID": 14,
+   "taxAddre1": "TESTOWNER 121543",
+   "taxAddre2": "KINGSTREE SC",
+   "taxDeedBoo": "208",
+   "taxDeedPag": "073",
+   "taxName": "TESTOWNER EC5A11",
+   "taxTotMktA": "1378850",
+   "taxTotTaxA": "4300",
+   "taxYearBui": "1900",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-127-003",
+   "OBJECTID": 15,
+   "taxAddre1": "TESTOWNER 1CD543",
+   "taxAddre2": "KINGSTREE  SC",
+   "taxDeedBoo": "255",
+   "taxDeedPag": "263",
+   "taxName": "TESTOWNER 5AB8D8",
+   "taxTotMktA": "476840",
+   "taxTotTaxA": "890",
+   "taxYearBui": "1994",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-328-004",
+   "OBJECTID": 16,
+   "taxAddre1": "TESTOWNER 08337A",
+   "taxAddre2": "KINGSTREE  SC",
+   "taxDeedBoo": "728",
+   "taxDeedPag": "240",
+   "taxName": "TESTOWNER F4F9F7",
+   "taxTotMktA": "607752",
+   "taxTotTaxA": "4740",
+   "taxYearBui": "1958",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-019-007",
+   "OBJECTID": 17,
+   "taxAddre1": "TESTOWNER 2FE60E",
+   "taxAddre2": "KINGSTREE SC",
+   "taxDeedBoo": "A198",
+   "taxDeedPag": "76",
+   "taxName": "TESTOWNER 2D40A8",
+   "taxTotMktA": "2780000",
+   "taxTotTaxA": "10670",
+   "taxYearBui": "1900",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-330-006",
+   "OBJECTID": 18,
+   "taxAddre1": "TESTOWNER 2C8AD3",
+   "taxAddre2": " ",
+   "taxDeedBoo": "A586",
+   "taxDeedPag": "275",
+   "taxName": "TESTOWNER 0B4693",
+   "taxTotMktA": "1361800",
+   "taxTotTaxA": "4470",
+   "taxYearBui": "0",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-397-001",
+   "OBJECTID": 19,
+   "taxAddre1": "TESTOWNER EC3EA9",
+   "taxAddre2": "BIRMINGHAM AL",
+   "taxDeedBoo": "647",
+   "taxDeedPag": "115",
+   "taxName": "TESTOWNER 547754 LLC",
+   "taxTotMktA": "4378000",
+   "taxTotTaxA": "22860",
+   "taxYearBui": "19",
+   "taxZipCode": "35242"
+  },
+  {
+   "MapNumber": "45-068-003",
+   "OBJECTID": 20,
+   "taxAddre1": "TESTOWNER 3BA4CD",
+   "taxAddre2": "CADES SC",
+   "taxDeedBoo": "A472",
+   "taxDeedPag": "074",
+   "taxName": "TESTOWNER 576C61",
+   "taxTotMktA": "1304312",
+   "taxTotTaxA": "7980",
+   "taxYearBui": "1925",
+   "taxZipCode": "29518"
+  },
+  {
+   "MapNumber": "45-280-003",
+   "OBJECTID": 21,
+   "taxAddre1": "TESTOWNER B12388",
+   "taxAddre2": "KINGSTREE SC",
+   "taxDeedBoo": "190",
+   "taxDeedPag": "223",
+   "taxName": "TESTOWNER F2EDEE LLC",
+   "taxTotMktA": "589000",
+   "taxTotTaxA": "1610",
+   "taxYearBui": "19",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-230-002",
+   "OBJECTID": 22,
+   "taxAddre1": "TESTOWNER FF5650",
+   "taxAddre2": "KINGSTREE SC",
+   "taxDeedBoo": "A300",
+   "taxDeedPag": "140",
+   "taxName": "TESTOWNER 23D6D5 INC",
+   "taxTotMktA": "1984248",
+   "taxTotTaxA": "10680",
+   "taxYearBui": "1900",
+   "taxZipCode": "29556"
+  },
+  {
+   "MapNumber": "45-358-001",
+   "OBJECTID": 23,
+   "taxAddre1": "TESTOWNER ACB71D",
+   "taxAddre2": "COLUMBIA SC",
+   "taxDeedBoo": "706",
+   "taxDeedPag": "046",
+   "taxName": "TESTOWNER 10338B",
+   "taxTotMktA": "1796080",
+   "taxTotTaxA": "0",
+   "taxYearBui": "19",
+   "taxZipCode": "29201"
+  },
+  {
+   "MapNumber": "45-001-006",
+   "OBJECTID": 24,
+   "taxAddre1": "TESTOWNER 038945",
+   "taxAddre2": "LAKE FOREST IL",
+   "taxDeedBoo": "360",
+   "taxDeedPag": "239",
+   "taxName": "TESTOWNER C25F43 LLC",
+   "taxTotMktA": "1119800",
+   "taxTotTaxA": "1570",
+   "taxYearBui": "1900",
+   "taxZipCode": "60045"
+  },
+  {
+   "MapNumber": "12-014-001",
+   "OBJECTID": 25,
+   "taxAddre1": "TESTOWNER D0977F",
+   "taxAddre2": "GEORGETOWN SC",
+   "taxDeedBoo": "142",
+   "taxDeedPag": "001",
+   "taxName": "TESTOWNER E8F195 LLC",
+   "taxTotMktA": "587000",
+   "taxTotTaxA": "3430",
+   "taxYearBui": "1900",
+   "taxZipCode": "29440"
+  },
+  {
+   "MapNumber": "45-185-001",
+   "OBJECTID": 26,
+   "taxAddre1": "TESTOWNER 9A479D",
+   "taxAddre2": "LANE SC",
+   "taxDeedBoo": "268",
+   "taxDeedPag": "110",
+   "taxName": "TESTOWNER A81EDD LLC",
+   "taxTotMktA": "4798316",
+   "taxTotTaxA": "30600",
+   "taxYearBui": "1997",
+   "taxZipCode": "29564"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Georgetown_Williamsburg_Web_Map_WFL1/FeatureServer/4",
+ "shapes": [
+  {
+   "centroid": [
+    -80.0034878,
+    33.6612357
+   ]
+  },
+  {
+   "centroid": [
+    -79.6973993,
+    33.5671696
+   ]
+  },
+  {
+   "centroid": [
+    -79.7465253,
+    33.5297354
+   ]
+  },
+  {
+   "centroid": [
+    -79.8603359,
+    33.4747925
+   ]
+  },
+  {
+   "centroid": [
+    -79.8338048,
+    33.6198712
+   ]
+  },
+  {
+   "centroid": [
+    -79.6515377,
+    33.790335
+   ]
+  },
+  {
+   "centroid": [
+    -79.776842,
+    33.7617656
+   ]
+  },
+  {
+   "centroid": [
+    -79.7549363,
+    33.7482066
+   ]
+  },
+  {
+   "centroid": [
+    -79.6708775,
+    33.7064708
+   ]
+  },
+  {
+   "centroid": [
+    -79.9258425,
+    33.6947657
+   ]
+  },
+  {
+   "centroid": [
+    -79.9240748,
+    33.6939611
+   ]
+  },
+  {
+   "centroid": [
+    -79.9194706,
+    33.6949446
+   ]
+  },
+  {
+   "centroid": [
+    -79.6778943,
+    33.6964276
+   ]
+  },
+  {
+   "centroid": [
+    -79.8722185,
+    33.6898816
+   ]
+  },
+  {
+   "centroid": [
+    -79.6598421,
+    33.6325156
+   ]
+  },
+  {
+   "centroid": [
+    -80.0128235,
+    33.6113511
+   ]
+  },
+  {
+   "centroid": [
+    -79.6500686,
+    33.5984397
+   ]
+  },
+  {
+   "centroid": [
+    -79.589967,
+    33.5877161
+   ]
+  },
+  {
+   "centroid": [
+    -79.92879,
+    33.5930606
+   ]
+  },
+  {
+   "centroid": [
+    -79.6937952,
+    33.5606317
+   ]
+  },
+  {
+   "centroid": [
+    -79.7436925,
+    33.5533259
+   ]
+  },
+  {
+   "centroid": [
+    -79.630875,
+    33.5375332
+   ]
+  },
+  {
+   "centroid": [
+    -80.0921853,
+    33.509281
+   ]
+  },
+  {
+   "centroid": [
+    -79.8737562,
+    33.5141803
+   ]
+  },
+  {
+   "centroid": [
+    -79.81707,
+    33.4946563
+   ]
+  }
+ ],
+ "where": "(MapNumber IS NOT NULL AND MapNumber <> '' AND taxName > ' ') AND (1=1)"
+}

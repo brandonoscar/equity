@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "07-8000-00500-000",
+   "as_of": "2026-12-23",
+   "interest": "75.11",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-03-01",
+   "owner": "",
+   "past_due": "210.32",
+   "penalty": "10.02",
+   "real_account": "",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "125.19",
+   "tax_years": "2016",
+   "type": "MH"
+  },
+  {
+   "account": "13-8000-00810-000",
+   "as_of": "2026-12-23",
+   "interest": "29.19",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-03-01",
+   "owner": "",
+   "past_due": "81.74",
+   "penalty": "3.90",
+   "real_account": "",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "48.65",
+   "tax_years": "2016",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/WalshND"
+}

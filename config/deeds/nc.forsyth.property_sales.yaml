@@ -1,0 +1,28 @@
+source_id: nc.forsyth.property_sales
+state: NC
+county_fips: "37067"   # Forsyth County (Winston-Salem)
+# Forsyth County NC property transfers ('SalesApp_Hosted' of MapForsyth, the county's sales
+# search; 82,707 rows from 2021 on, read 2026-12-23): transfer date, price, revenue stamps, deed book and page,
+# and the Tax Office's qualification code with its reason. No seller or buyer is published.
+# One DEED instrument per parcel, date and deed page. XFER_PIN is the nc.statewide.parcels key.
+api: arcgis
+layer_url: https://services1.arcgis.com/5Yf8nIJWE7cxpd3N/arcgis/rest/services/SalesApp_Hosted/FeatureServer/0
+where: "XFER_XFERDATE >= DATE '1901-01-01' AND XFER_XFERDATE <= CURRENT_TIMESTAMP"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, XFER_PIN, XFER_XFERDATE, XFER_SALEPRICE, XFER_BOOK, XFER_PAGE, XFER_QUALCODE,
+         XFER_DQDESC]
+date_field: XFER_XFERDATE
+uid: [XFER_PIN, XFER_XFERDATE, XFER_BOOK, XFER_PAGE]
+doc_type: DEED
+doc_type_raw: Forsyth County transfer
+consideration: XFER_SALEPRICE
+facts: {sale_validity: XFER_QUALCODE}
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: XFER_PIN, county_fips: "37067"}   # = nc.statewide.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e7764735805f4b8d87099d5fd622d508
+  summary: "MapForsyth (Forsyth County / Winston-Salem GIS) public hosted feature service, no login, token or fee; no license text on the item. No names are published."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

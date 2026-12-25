@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "CITY": "OCEAN PARK",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "211-17-5-1",
+   "LOCATION": "TESTOWNER B60BEC",
+   "MAILING_ADDRESS": "4227 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 73529F",
+   "ObjectId": 1,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 305500,
+   "TOTAL_ASSESSED_LAND_VALUE": 22900,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 328400,
+   "ZIP": "04063"
+  },
+  {
+   "CITY": "SACO",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "312-3-9",
+   "LOCATION": "TESTOWNER 984912",
+   "MAILING_ADDRESS": "7955 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 30EB89 LLC",
+   "ObjectId": 2,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 524800,
+   "TOTAL_ASSESSED_LAND_VALUE": 158945,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 683745,
+   "ZIP": "04072"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "211-17-5-0",
+   "LOCATION": "TESTOWNER E37D6C",
+   "MAILING_ADDRESS": "1379 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 78672D",
+   "ObjectId": 3,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 0,
+   "TOTAL_ASSESSED_LAND_VALUE": 0,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 0,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "NASHUA",
+   "CO_GRANTEE_S_NAME": "TESTOWNER AF0252",
+   "CamaFullNumber": "312-3-4",
+   "LOCATION": "TESTOWNER 19254D",
+   "MAILING_ADDRESS": "2951 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 79F462",
+   "ObjectId": 4,
+   "STATE": "NH",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 512800,
+   "TOTAL_ASSESSED_LAND_VALUE": 128300,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 641100,
+   "ZIP": "03060"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "314-1-3",
+   "LOCATION": "TESTOWNER B34AF8",
+   "MAILING_ADDRESS": "7953 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER D8A596",
+   "ObjectId": 5,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 140200,
+   "TOTAL_ASSESSED_LAND_VALUE": 117400,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 257600,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "BANGOR",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "313-5-5",
+   "LOCATION": "TESTOWNER 345B9E",
+   "MAILING_ADDRESS": "6773 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 04D4BA LLC",
+   "ObjectId": 6,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 988700,
+   "TOTAL_ASSESSED_LAND_VALUE": 709500,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 1698200,
+   "ZIP": "04401"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "314-15-6",
+   "LOCATION": "TESTOWNER F71A73",
+   "MAILING_ADDRESS": "6767 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 27DE96",
+   "ObjectId": 7,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 275300,
+   "TOTAL_ASSESSED_LAND_VALUE": 133700,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 409000,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "ALPHARETTA",
+   "CO_GRANTEE_S_NAME": "TESTOWNER E2F9B1",
+   "CamaFullNumber": "208-3-8",
+   "LOCATION": "TESTOWNER 319597",
+   "MAILING_ADDRESS": "8969 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 1090FF",
+   "ObjectId": 8,
+   "STATE": "GA",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 158200,
+   "TOTAL_ASSESSED_LAND_VALUE": 151400,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 309600,
+   "ZIP": "30004"
+  },
+  {
+   "CITY": "WINCHESTER",
+   "CO_GRANTEE_S_NAME": "TESTOWNER 125E01",
+   "CamaFullNumber": "315-20-12",
+   "LOCATION": "TESTOWNER C4090C",
+   "MAILING_ADDRESS": "5937 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 438E94",
+   "ObjectId": 9,
+   "STATE": "CA",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 357600,
+   "TOTAL_ASSESSED_LAND_VALUE": 138100,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 495700,
+   "ZIP": "92596"
+  },
+  {
+   "CITY": "SAUGUS",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "211-13-2",
+   "LOCATION": "TESTOWNER F8271B",
+   "MAILING_ADDRESS": "5804 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER F6319E",
+   "ObjectId": 10,
+   "STATE": "MA",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 247100,
+   "TOTAL_ASSESSED_LAND_VALUE": 128800,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 375900,
+   "ZIP": "01906"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "315-20-1",
+   "LOCATION": "TESTOWNER 4B4D50",
+   "MAILING_ADDRESS": "4332 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 7D7B95",
+   "ObjectId": 11,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 324500,
+   "TOTAL_ASSESSED_LAND_VALUE": 133500,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 458000,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "LOWELL",
+   "CO_GRANTEE_S_NAME": "TESTOWNER 626FA4",
+   "CamaFullNumber": "315-10-3",
+   "LOCATION": "TESTOWNER 31DDC6",
+   "MAILING_ADDRESS": "1017 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 8C9558",
+   "ObjectId": 12,
+   "STATE": "MA",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 185200,
+   "TOTAL_ASSESSED_LAND_VALUE": 131900,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 317100,
+   "ZIP": "01854"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "312-9-2",
+   "LOCATION": "TESTOWNER E5F02D",
+   "MAILING_ADDRESS": "5054 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER B40A6C",
+   "ObjectId": 13,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 401000,
+   "TOTAL_ASSESSED_LAND_VALUE": 158256,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 559256,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "BIDDEFORD",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "312-4-1",
+   "LOCATION": "TESTOWNER 525FDE",
+   "MAILING_ADDRESS": "2292 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER DC8978 LLC",
+   "ObjectId": 14,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 0,
+   "TOTAL_ASSESSED_LAND_VALUE": 75800,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 75800,
+   "ZIP": "04005"
+  },
+  {
+   "CITY": "BURLINGTON",
+   "CO_GRANTEE_S_NAME": "TESTOWNER D445D6",
+   "CamaFullNumber": "312-9-8",
+   "LOCATION": "TESTOWNER 0D34D8",
+   "MAILING_ADDRESS": "2375 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 7558D6",
+   "ObjectId": 15,
+   "STATE": "MA",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 125100,
+   "TOTAL_ASSESSED_LAND_VALUE": 115200,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 240300,
+   "ZIP": "01803"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "315-12-6",
+   "LOCATION": "TESTOWNER 210D68",
+   "MAILING_ADDRESS": "4248 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 3DABBF",
+   "ObjectId": 16,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 250400,
+   "TOTAL_ASSESSED_LAND_VALUE": 118400,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 368800,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "317-4-5",
+   "LOCATION": "TESTOWNER 674E61",
+   "MAILING_ADDRESS": "515 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 1D3120",
+   "ObjectId": 17,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 205800,
+   "TOTAL_ASSESSED_LAND_VALUE": 120300,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 326100,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "PEABODY",
+   "CO_GRANTEE_S_NAME": "TESTOWNER D71AC0",
+   "CamaFullNumber": "316-13-2-3",
+   "LOCATION": "TESTOWNER 85C102",
+   "MAILING_ADDRESS": "5591 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER EDB883",
+   "ObjectId": 18,
+   "STATE": "MA",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 257700,
+   "TOTAL_ASSESSED_LAND_VALUE": 125300,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 383000,
+   "ZIP": "01960"
+  },
+  {
+   "CITY": "OLD ORCHARD BCH",
+   "CO_GRANTEE_S_NAME": "TESTOWNER 1BA98C",
+   "CamaFullNumber": "314-4-2",
+   "LOCATION": "TESTOWNER 0F08DF",
+   "MAILING_ADDRESS": "1154 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 741161",
+   "ObjectId": 19,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 262400,
+   "TOTAL_ASSESSED_LAND_VALUE": 131900,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 394300,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "BANGOR",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "313-4-2",
+   "LOCATION": "TESTOWNER F34DA3",
+   "MAILING_ADDRESS": "4506 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 04D4BA LLC",
+   "ObjectId": 20,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 841000,
+   "TOTAL_ASSESSED_LAND_VALUE": 785400,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 1626400,
+   "ZIP": "04401"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": "TESTOWNER A51525",
+   "CamaFullNumber": "315-12-5",
+   "LOCATION": "TESTOWNER 81F1B6",
+   "MAILING_ADDRESS": "5200 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 83AA97",
+   "ObjectId": 21,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 259400,
+   "TOTAL_ASSESSED_LAND_VALUE": 115200,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 374600,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "SOMERVILLE",
+   "CO_GRANTEE_S_NAME": "TESTOWNER 4BAE80",
+   "CamaFullNumber": "312-3-10",
+   "LOCATION": "TESTOWNER 963D89",
+   "MAILING_ADDRESS": "4206 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 75F7D7",
+   "ObjectId": 22,
+   "STATE": "MA",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 197500,
+   "TOTAL_ASSESSED_LAND_VALUE": 110900,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 308400,
+   "ZIP": "02145"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "210-2-15-9",
+   "LOCATION": "TESTOWNER B66310",
+   "MAILING_ADDRESS": "1824 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 98464C",
+   "ObjectId": 23,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 183500,
+   "TOTAL_ASSESSED_LAND_VALUE": 7300,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 190800,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "OLD ORCHARD BEACH",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "210-2-15-2",
+   "LOCATION": "TESTOWNER D55340",
+   "MAILING_ADDRESS": "2601 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER ACB08F",
+   "ObjectId": 24,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 154000,
+   "TOTAL_ASSESSED_LAND_VALUE": 7300,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 161300,
+   "ZIP": "04064"
+  },
+  {
+   "CITY": "YORK",
+   "CO_GRANTEE_S_NAME": null,
+   "CamaFullNumber": "210-2-15-12",
+   "LOCATION": "TESTOWNER CFAE93",
+   "MAILING_ADDRESS": "5904 TEST ST",
+   "MAILING_ADDRESS_2": null,
+   "OWNER_S_NAME": "TESTOWNER 0B0286",
+   "ObjectId": 25,
+   "STATE": "ME",
+   "TOTAL_ASSESSED_IMPROVEMENTS": 183500,
+   "TOTAL_ASSESSED_LAND_VALUE": 7300,
+   "TOTAL_ASSESSED_PARCEL_VALUE": 190800,
+   "ZIP": "03909"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/RZTrYQP8JmfsPLQG/arcgis/rest/services/Parcels_-_Forerunner/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.4051973,
+    43.5104924
+   ]
+  },
+  {
+   "centroid": [
+    -70.3819167,
+    43.5095183
+   ]
+  },
+  {
+   "centroid": [
+    -70.4051973,
+    43.5104924
+   ]
+  },
+  {
+   "centroid": [
+    -70.3822696,
+    43.5095248
+   ]
+  },
+  {
+   "centroid": [
+    -70.3912917,
+    43.5108131
+   ]
+  },
+  {
+   "centroid": [
+    -70.3782884,
+    43.509465
+   ]
+  },
+  {
+   "centroid": [
+    -70.3867828,
+    43.5108337
+   ]
+  },
+  {
+   "centroid": [
+    -70.4013138,
+    43.5093743
+   ]
+  },
+  {
+   "centroid": [
+    -70.3853103,
+    43.5108213
+   ]
+  },
+  {
+   "centroid": [
+    -70.4069668,
+    43.5094878
+   ]
+  },
+  {
+   "centroid": [
+    -70.3857409,
+    43.5108526
+   ]
+  },
+  {
+   "centroid": [
+    -70.386523,
+    43.5094821
+   ]
+  },
+  {
+   "centroid": [
+    -70.3827848,
+    43.5108713
+   ]
+  },
+  {
+   "centroid": [
+    -70.3813634,
+    43.5091534
+   ]
+  },
+  {
+   "centroid": [
+    -70.3824575,
+    43.5109146
+   ]
+  },
+  {
+   "centroid": [
+    -70.3858138,
+    43.5095617
+   ]
+  },
+  {
+   "centroid": [
+    -70.3909016,
+    43.5095202
+   ]
+  },
+  {
+   "centroid": [
+    -70.379598,
+    43.5078587
+   ]
+  },
+  {
+   "centroid": [
+    -70.3876404,
+    43.5095506
+   ]
+  },
+  {
+   "centroid": [
+    -70.379273,
+    43.5095023
+   ]
+  },
+  {
+   "centroid": [
+    -70.3859533,
+    43.5096103
+   ]
+  },
+  {
+   "centroid": [
+    -70.3820868,
+    43.5096312
+   ]
+  },
+  {
+   "centroid": [
+    -70.4117661,
+    43.5093777
+   ]
+  },
+  {
+   "centroid": [
+    -70.4117661,
+    43.5093777
+   ]
+  },
+  {
+   "centroid": [
+    -70.4117661,
+    43.5093777
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OWNER_S_NAME > ' ') AND (1=1)"
+}

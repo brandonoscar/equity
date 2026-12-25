@@ -1,0 +1,39 @@
+source_id: nv.carsoncity.parcels
+state: NV
+# Carson City (NV, consolidated municipality, county-equivalent FIPS 510) Assessor attributes
+# table CARSON_GIS.GISDATA.AssrData, layer 4 of the city's public ParcelReporter map service
+# (21,735 rows, one per APN, on 2026-12-18): assessed owner, owner mailing address, situs, land
+# use, land and improvement values. A table: no geometry, so no parcel location (the city's
+# Parcels layer, OpenData MapServer/36, 21,806 rows, carries APN and zoning only).
+# Legal_Owner equals Assessed_Owner on every row (0 differ on 2026-12-18): Assessed_Owner is
+# mapped. Mailing block: Mail_Addr is the street when Mail2_Addr is empty; when Mail2_Addr is
+# filled (7,820 rows; 7,610 of them start with a house number or PO BOX) Mail_Addr is a care-of
+# or second-owner line and Mail2_Addr is the street, so mail_line1 is the first non-empty of
+# Mail2_Addr, Mail_Addr. MCity is 'CITY, ST', joined with MZip ('89703-' / '89511-0000').
+# Phy_Addr (filled on 20,725 rows) is the situs line; there is no situs city or ZIP field.
+layer_url: https://portal.carsoncity.gov/server/rest/services/ParcelReporter/AssessorReportParcel/MapServer/4
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "510"}
+use_restrictions: [attribution_required]
+extra_pii: [Mail2_Addr, Mail_Addr]   # read through first_of, which pii_fields does not follow
+fields:
+  parcel_id: APN         # '00101102' (8-digit APN)
+  owner1: Assessed_Owner
+  mail_line1: {first_of: [Mail2_Addr, Mail_Addr]}
+  mail_city_state_zip: {join: [MCity, MZip]}
+  situs_line1: Phy_Addr
+  situs_state: {const: NV}
+  land_use_code: LU
+  land_value: Land_Value
+  bldg_value: Improv_Val
+  total_value: NetAssedVal
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Land_Value / Improv_Val / NetAssedVal: Land_Value + Improv_Val = NetAssedVal on all 21,735 rows. Despite its name, NetAssedVal is on the Nevada TAXABLE-value scale, not the 35% assessed scale: for one checked parcel on 2026-12-18 the table read 96,500 + 94,400 = 190,900, while the Assessor's record (carsoncitynv.devnetwedge.com) showed 2026-27 taxable 90,000 + 89,410 = 179,410 and assessed 62,794. The table matches no published roll year (it is likely the next roll), so values are mapped as land / building / total (taxable: land at market, improvements at replacement cost less depreciation) with tax_year {as_retrieved: true}: recorded as observed on the retrieval date, not a guessed roll year; assessed_value is not mapped. 20,548 rows carry values above 0; exempt and public land read 0. Exempt, zoning, building and acreage columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3a0d8884204b490b8f6067caac8f70c5
+  summary: "Carson City GIS Department public ArcGIS Server (portal.carsoncity.gov), ParcelReporter service ('Published to support the Parcel Reporter', the city's public parcel report app), no login, token or fee. Terms: the city's Parcels open-data item (owner GIS_Admin_CC; accessInformation 'Carson City, NV GIS Department, Carson City, NV Assessor's Office') carries the city's GIS disclaimer (read 2026-12-18): no warranty; 'If any GIS data or Assessor attribute is used to create or support or is otherwise incorporated into any other document, credit for the data or attribute must be conspicuously credited to Carson City with specific notice ... that Carson City is not responsible for the accuracy of the information'; modified data must carry notice that 'modifications were made without the involvement or knowledge of Carson City'; the data are 'exclusively for informational purposes only and should not be used to determine or prepare precise boundaries, parcel boundaries, appraisals, engineering documents or legal descriptions'. No ban on automated access, redistribution or commercial use. Any document built on these attributes must credit Carson City and state it is not responsible for their accuracy. portal.carsoncity.gov/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

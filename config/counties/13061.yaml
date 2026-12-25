@@ -1,0 +1,30 @@
+source_id: ga.clay.parcels
+state: GA
+# Clay County (GA) parcels joined to the Tax Assessors' WinGAP file, as published by the River
+# Valley Regional Commission (item 'Clay_County_Parcels_10_23', owner RVRC_ELA, 'Clay County
+# parcels - 10/23 update', layer 'Parcel_Regions_w_WinGAP') on the Georgia regional commissions'
+# shared ArcGIS Online organization. 3,063 rows on 2026-12-18, data last edited 2024-05-09
+# (an October 2023 update; the owner and mailing address are as of that file, not current);
+# lastname blank on 12: owner name, owner mailing address, digest class.
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Clay_County_Parcels_10_23/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "061"}
+fields:
+  parcel_id: Parcel_No   # '001    001A' (whitespace removed in the key)
+  owner1: lastname       # the full owner string despite the name (firstname is blank on every row)
+  mail_line1: address1   # blank on 126 rows
+  mail_line2: address2   # filled on 436 rows (address3 not mapped)
+  mail_city: city
+  mail_state: state
+  mail_zip: zip_code     # mailing ZIP (zip is the property ZIP, blank on sampled rows)
+  land_use_code: digclass  # digest class: R, V, A, E, C, J
+value_basis: "curr_val (the WinGAP current value) is present but the layer has no roll-year field and is a 2023 file (histyr1, the latest prior year in the value history, is 2021 on 2,889 rows), so it is not a current value: no values or tax_year are mapped and no assessment facts are emitted. The site address (house_no, street_nam) is not mapped: house_no is 0 or null on 1,598 rows, which would put a false house number on the line. homeexempt (exemption codes, no code table published) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8bd274bcf5b14376b709f4dd01f7b148
+  summary: "River Valley Regional Commission (GA) item 'Clay_County_Parcels_10_23' (owner RVRC_ELA) on the Georgia regional commissions' shared ArcGIS Online organization, public hosted feature service, no login, token or fee. The item's description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); none of RVRC_ELA's other parcel items states a licence, and RVRC's GIS page (rivervalleyrc.org) says it releases public information under the Georgia Open Records Act (O.C.G.A. 50-18-70) with no use restriction. GDOT's conditions of use ('may not be altered or transformed without written consent', 'may not be sold') appear only on RVRC's Clay road-inventory items built from GDOT data and bind GDOT's data, not the parcels. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

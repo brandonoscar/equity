@@ -1,0 +1,45 @@
+source_id: wa.douglas.parcels
+state: WA
+# Douglas County (WA) GIS ArcGIS Online organization (urlKey DouglasWA, item owner
+# tlarsen_DouglasWA), hosted feature service view 'Parcels view (Joined)' layer 0 (item
+# 1a678c795d074275b882c88b191587ce; 30,874 rows on 2026-12-22): parcel polygons joined to the
+# Assessor's roll. Owner (LastName / FirstName), owner mailing address, situs, DOR land use,
+# market, assessed, land and building values. The same organization publishes the county's
+# 'All Parcel Sales view' (wa.douglas.parcel_sales), keyed by the same ParcelNumb.
+# ParcelNumb ('03500004703') is filled on every row (30,812 distinct; ParcNo and ParcelNumber
+# are copies, ParcelID is a short internal number). LastName is filled on every row, FirstName
+# on 21,339 (blank for companies and agencies). Address1 is an attention / care-of line where
+# Address2 also holds a street (5,817 rows, e.g. 'ATTN: ...') and the street itself where
+# Address2 is blank (4,731), so the mailing street is the first of Address2, Address1. Situs
+# is blank on 11,208 rows (rural parcels without an address). AFN / AFN_DATE (last auditor
+# file number, 'M/D/YY' text on 17,304 rows) are not mapped: the adapter does not read that
+# date form.
+layer_url: https://services2.arcgis.com/fjst9C4kBtvXuiLQ/arcgis/rest/services/Parcels_view_(Joined)/FeatureServer/0
+order_by: ObjectId
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelNumb   # '03500004703' (= wa.statewide.parcels ORIG_PARCEL_ID, county 17)
+  owner1: {join: [LastName, FirstName]}
+  mail_line1: {first_of: [Address2, Address1]}
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: Situs
+  situs_state: {const: WA}
+  land_use_desc: DORCode   # '11 - Residential - Single Family'
+  land_value: Landvalu
+  bldg_value: BuildingVa
+  total_value: MarketValu
+  assessed_value: AssessedVa
+extra_pii: [Address1, Address2]   # first_of columns are not picked up as PII on their own
+value_basis: "MarketValu = the Assessor's market value (Landvalu + BuildingVa = MarketValu on 29,843 of 30,874 rows); AssessedVa = assessed (taxable) value, equal to MarketValu on 25,263 rows and lower where current-use or other programs apply. Washington assesses at 100% of market value. 783 rows have MarketValu 0. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No homestead flag in the layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1a678c795d074275b882c88b191587ce
+  summary: "GIS, Douglas County, WA ArcGIS Online organization (DouglasWA), public hosted feature service view, no login, token or fee; 30,874 rows on 2026-12-22. Item licenseInfo and accessInformation empty; of the organization's 230 public items none states a licence or use restriction; the only text is a map disclaimer: 'This map is intended for general information purposes only. Douglas County makes no claim as to the accuracy or current condition of the data shown on this map.' No ban on reproduction, redistribution, commercial or automated use. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

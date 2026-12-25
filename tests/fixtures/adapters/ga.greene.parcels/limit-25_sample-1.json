@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Parcel_No": "034C000970",
+   "address1": "9096 TEST ST",
+   "address2": " ",
+   "city": "GREENSBORO",
+   "digclass": "R",
+   "lastname": "TESTOWNER 8DC4F5",
+   "state": "GA",
+   "zip_code": "30642"
+  },
+  {
+   "FID": 2,
+   "Parcel_No": "021A000580",
+   "address1": "4446 TEST ST",
+   "address2": " ",
+   "city": "GREENSBORO",
+   "digclass": "R",
+   "lastname": "TESTOWNER C06F20",
+   "state": "GA",
+   "zip_code": "30642"
+  },
+  {
+   "FID": 3,
+   "Parcel_No": "021A000590",
+   "address1": "4446 TEST ST",
+   "address2": " ",
+   "city": "GREENSBORO",
+   "digclass": "R",
+   "lastname": "TESTOWNER C06F20",
+   "state": "GA",
+   "zip_code": "30642"
+  },
+  {
+   "FID": 4,
+   "Parcel_No": "034C000980",
+   "address1": "6062 TEST ST",
+   "address2": " ",
+   "city": "NEWBURGH",
+   "digclass": "R",
+   "lastname": "TESTOWNER E0DC01",
+   "state": "NY",
+   "zip_code": "12550"
+  },
+  {
+   "FID": 5,
+   "Parcel_No": "021A000600",
+   "address1": "1253 TEST ST",
+   "address2": " ",
+   "city": "TIGNALL",
+   "digclass": "R",
+   "lastname": "TESTOWNER 06A7E6",
+   "state": "GA",
+   "zip_code": "30668"
+  },
+  {
+   "FID": 6,
+   "Parcel_No": "034C000990",
+   "address1": "8537 TEST ST",
+   "address2": " ",
+   "city": "HOSCHTON",
+   "digclass": "R",
+   "lastname": "TESTOWNER 33843B LLC",
+   "state": "GA",
+   "zip_code": "30548"
+  },
+  {
+   "FID": 7,
+   "Parcel_No": "021A000610",
+   "address1": "864 TEST ST",
+   "address2": "3293 TEST ST",
+   "city": "GREENSBORO",
+   "digclass": "R",
+   "lastname": "TESTOWNER ED5407",
+   "state": "GA",
+   "zip_code": "30642"
+  },
+  {
+   "FID": 8,
+   "Parcel_No": "034C001000",
+   "address1": "4151 TEST ST",
+   "address2": " ",
+   "city": "MADISON",
+   "digclass": "R",
+   "lastname": "TESTOWNER B4A849 LLC",
+   "state": "GA",
+   "zip_code": "30650"
+  },
+  {
+   "FID": 9,
+   "Parcel_No": "034C001010",
+   "address1": "1880 TEST ST",
+   "address2": " ",
+   "city": "FRANKLIN",
+   "digclass": "R",
+   "lastname": "TESTOWNER 3E91C5 LLC",
+   "state": "TN",
+   "zip_code": "37067"
+  },
+  {
+   "FID": 10,
+   "Parcel_No": "034C001020",
+   "address1": "859 TEST ST",
+   "address2": " ",
+   "city": "SNELLVILLE",
+   "digclass": "R",
+   "lastname": "TESTOWNER 7AC860",
+   "state": "GA",
+   "zip_code": "30039"
+  },
+  {
+   "FID": 11,
+   "Parcel_No": "034C001030",
+   "address1": "6921 TEST ST",
+   "address2": " ",
+   "city": "GREENSBORO",
+   "digclass": "R",
+   "lastname": "TESTOWNER 76C359",
+   "state": "GA",
+   "zip_code": "30642"
+  },
+  {
+   "FID": 12,
+   "Parcel_No": "034C001040",
+   "address1": "7931 TEST ST",
+   "address2": "1949 TEST ST",
+   "city": "MATTHEWS",
+   "digclass": "R",
+   "lastname": "TESTOWNER 925841",
+   "state": "NC",
+   "zip_code": "28105"
+  },
+  {
+   "FID": 13,
+   "Parcel_No": "034C001050",
+   "address1": "1883 TEST ST",
+   "address2": " ",
+   "city": "VANCOUVER",
+   "digclass": "R",
+   "lastname": "TESTOWNER A2B8CF LLC",
+   "state": "WA",
+   "zip_code": "98687"
+  },
+  {
+   "FID": 14,
+   "Parcel_No": "034C001060",
+   "address1": "2748 TEST ST",
+   "address2": " ",
+   "city": "HOLLYWOOD",
+   "digclass": "R",
+   "lastname": "TESTOWNER 6F55C4",
+   "state": "FL",
+   "zip_code": "33026"
+  },
+  {
+   "FID": 15,
+   "Parcel_No": "034C001070",
+   "address1": "1883 TEST ST",
+   "address2": " ",
+   "city": "VANCOUVER",
+   "digclass": "R",
+   "lastname": "TESTOWNER A2B8CF LLC",
+   "state": "WA",
+   "zip_code": "98687"
+  },
+  {
+   "FID": 16,
+   "Parcel_No": "034C001080",
+   "address1": "6481 TEST ST",
+   "address2": " ",
+   "city": "ATHENS",
+   "digclass": "R",
+   "lastname": "TESTOWNER 559AAC LLC",
+   "state": "GA",
+   "zip_code": "30606"
+  },
+  {
+   "FID": 17,
+   "Parcel_No": "034C001090",
+   "address1": "3338 TEST ST",
+   "address2": " ",
+   "city": "ATLANTA",
+   "digclass": "R",
+   "lastname": "TESTOWNER 8E8438 CO",
+   "state": "GA",
+   "zip_code": "30366"
+  },
+  {
+   "FID": 18,
+   "Parcel_No": "034C00109A",
+   "address1": "3338 TEST ST",
+   "address2": " ",
+   "city": "ATLANTA",
+   "digclass": "R",
+   "lastname": "TESTOWNER 8E8438 CO",
+   "state": "GA",
+   "zip_code": "30366"
+  },
+  {
+   "FID": 19,
+   "Parcel_No": "034C001100",
+   "address1": "859 TEST ST",
+   "address2": " ",
+   "city": "SNELLVILLE",
+   "digclass": "R",
+   "lastname": "TESTOWNER 7E8DAC",
+   "state": "GA",
+   "zip_code": "30039"
+  },
+  {
+   "FID": 20,
+   "Parcel_No": "034C001110",
+   "address1": "1011 TEST ST",
+   "address2": " ",
+   "city": "JOHNS CREEK",
+   "digclass": "R",
+   "lastname": "TESTOWNER 846279",
+   "state": "GA",
+   "zip_code": "30022"
+  },
+  {
+   "FID": 21,
+   "Parcel_No": "034C001120",
+   "address1": "4477 TEST ST",
+   "address2": " ",
+   "city": "UNION POINT",
+   "digclass": "R",
+   "lastname": "TESTOWNER 745B99",
+   "state": "GA",
+   "zip_code": "30669"
+  },
+  {
+   "FID": 22,
+   "Parcel_No": "034C001130",
+   "address1": "6786 TEST ST",
+   "address2": "8759 TEST ST",
+   "city": "JEFFERSON",
+   "digclass": "R",
+   "lastname": "TESTOWNER 723BC7",
+   "state": "GA",
+   "zip_code": "30549"
+  },
+  {
+   "FID": 23,
+   "Parcel_No": "034C001140",
+   "address1": "7614 TEST ST",
+   "address2": "3156 TEST ST",
+   "city": "OXFORD",
+   "digclass": "R",
+   "lastname": "TESTOWNER FEF1DC",
+   "state": "GA",
+   "zip_code": "30054"
+  },
+  {
+   "FID": 24,
+   "Parcel_No": "034C001150",
+   "address1": "6832 TEST ST",
+   "address2": " ",
+   "city": "SPRINGFIELD",
+   "digclass": "R",
+   "lastname": "TESTOWNER CE7FE9",
+   "state": "VA",
+   "zip_code": "22152"
+  },
+  {
+   "FID": 25,
+   "Parcel_No": "034C001160",
+   "address1": "1883 TEST ST",
+   "address2": " ",
+   "city": "VANCOUVER",
+   "digclass": "R",
+   "lastname": "TESTOWNER A2B8CF LLC",
+   "state": "WA",
+   "zip_code": "98687"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/QbbsWI5nIfBp4cMB/arcgis/rest/services/Parcel_Regions_w_WinGAP_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.2604677,
+    33.5363946
+   ]
+  },
+  {
+   "centroid": [
+    -83.3137932,
+    33.5752812
+   ]
+  },
+  {
+   "centroid": [
+    -83.314082,
+    33.5754147
+   ]
+  },
+  {
+   "centroid": [
+    -83.2604863,
+    33.5367221
+   ]
+  },
+  {
+   "centroid": [
+    -83.3147184,
+    33.5753339
+   ]
+  },
+  {
+   "centroid": [
+    -83.2605016,
+    33.5370518
+   ]
+  },
+  {
+   "centroid": [
+    -83.3146437,
+    33.5759067
+   ]
+  },
+  {
+   "centroid": [
+    -83.2605136,
+    33.5373769
+   ]
+  },
+  {
+   "centroid": [
+    -83.2597131,
+    33.5374163
+   ]
+  },
+  {
+   "centroid": [
+    -83.2596763,
+    33.5370902
+   ]
+  },
+  {
+   "centroid": [
+    -83.2596553,
+    33.5367613
+   ]
+  },
+  {
+   "centroid": [
+    -83.2596501,
+    33.5364337
+   ]
+  },
+  {
+   "centroid": [
+    -83.2597212,
+    33.5360517
+   ]
+  },
+  {
+   "centroid": [
+    -83.2594609,
+    33.5357161
+   ]
+  },
+  {
+   "centroid": [
+    -83.2587627,
+    33.5357589
+   ]
+  },
+  {
+   "centroid": [
+    -83.2584676,
+    33.5360541
+   ]
+  },
+  {
+   "centroid": [
+    -83.258566,
+    33.5364739
+   ]
+  },
+  {
+   "centroid": [
+    -83.258938,
+    33.5365637
+   ]
+  },
+  {
+   "centroid": [
+    -83.2586364,
+    33.5368075
+   ]
+  },
+  {
+   "centroid": [
+    -83.2586574,
+    33.5371366
+   ]
+  },
+  {
+   "centroid": [
+    -83.2586751,
+    33.5374634
+   ]
+  },
+  {
+   "centroid": [
+    -83.2579124,
+    33.5373819
+   ]
+  },
+  {
+   "centroid": [
+    -83.2578251,
+    33.5370374
+   ]
+  },
+  {
+   "centroid": [
+    -83.2578041,
+    33.5367225
+   ]
+  },
+  {
+   "centroid": [
+    -83.2578317,
+    33.5363743
+   ]
+  }
+ ],
+ "where": "1=1"
+}

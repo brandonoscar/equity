@@ -1,0 +1,181 @@
+{
+ "layer": "https://services5.arcgis.com/n3KaqXoFYDuIhfyz/arcgis/rest/services/Fayette_County_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "BOOK": "RB3483-1",
+   "FID": 1,
+   "PRICE": "1",
+   "SALEDATE": "2021-0817",
+   "taxidnum": "01-01-0001"
+  },
+  {
+   "BOOK": "RB998-20",
+   "FID": 2,
+   "PRICE": "1",
+   "SALEDATE": "1992-0611",
+   "taxidnum": "01-01-0002"
+  },
+  {
+   "BOOK": "RB3307-1",
+   "FID": 3,
+   "PRICE": "46000",
+   "SALEDATE": "2016-0429",
+   "taxidnum": "01-01-0003"
+  },
+  {
+   "BOOK": "DB1309-2",
+   "FID": 8,
+   "PRICE": "500",
+   "SALEDATE": "1982-0825",
+   "taxidnum": "02-06-0053"
+  },
+  {
+   "BOOK": "RB3536-5",
+   "FID": 11,
+   "PRICE": "3000",
+   "SALEDATE": "2022-1116",
+   "taxidnum": "02-06-0056"
+  },
+  {
+   "BOOK": "RB2482-2",
+   "FID": 18,
+   "PRICE": "12000",
+   "SALEDATE": "2000-0218",
+   "taxidnum": "02-06-0064"
+  },
+  {
+   "BOOK": "RB3466-5",
+   "FID": 20,
+   "PRICE": "50",
+   "SALEDATE": "2010-0603",
+   "taxidnum": "02-06-0066"
+  },
+  {
+   "BOOK": "RB3326-6",
+   "FID": 21,
+   "PRICE": "1",
+   "SALEDATE": "2016-1130",
+   "taxidnum": "02-06-0067"
+  },
+  {
+   "BOOK": "RB3383-1",
+   "FID": 22,
+   "PRICE": "1",
+   "SALEDATE": "2018-0907",
+   "taxidnum": "02-06-0068"
+  },
+  {
+   "BOOK": "RB3361-1",
+   "FID": 24,
+   "PRICE": "130000",
+   "SALEDATE": "2017-1213",
+   "taxidnum": "01-01-0004"
+  },
+  {
+   "BOOK": "RB3470-8",
+   "FID": 25,
+   "PRICE": "682",
+   "SALEDATE": "2021-0420",
+   "taxidnum": "02-06-0070"
+  },
+  {
+   "BOOK": "RB3416-6",
+   "FID": 26,
+   "PRICE": "1013",
+   "SALEDATE": "2019-0801",
+   "taxidnum": "02-06-0071"
+  },
+  {
+   "BOOK": "RB2891-1",
+   "FID": 27,
+   "PRICE": "1000",
+   "SALEDATE": "2013-0617",
+   "taxidnum": "02-06-0072"
+  },
+  {
+   "BOOK": "RB527-26",
+   "FID": 28,
+   "PRICE": "400",
+   "SALEDATE": "1985-1203",
+   "taxidnum": "02-06-0073"
+  },
+  {
+   "BOOK": "RB3228-6",
+   "FID": 34,
+   "PRICE": "78500",
+   "SALEDATE": "2013-0814",
+   "taxidnum": "02-06-0079"
+  },
+  {
+   "BOOK": "RB3437-3",
+   "FID": 39,
+   "PRICE": "2811",
+   "SALEDATE": "2020-0604",
+   "taxidnum": "02-06-0084"
+  },
+  {
+   "BOOK": "RB1517-2",
+   "FID": 42,
+   "PRICE": "199",
+   "SALEDATE": "1995-0329",
+   "taxidnum": "02-06-0087"
+  },
+  {
+   "BOOK": "RB1869-5",
+   "FID": 45,
+   "PRICE": "4900",
+   "SALEDATE": "1991-0114",
+   "taxidnum": "02-06-0090"
+  },
+  {
+   "BOOK": "RB1481-1",
+   "FID": 56,
+   "PRICE": "18000",
+   "SALEDATE": "1992-0117",
+   "taxidnum": "02-06-0101"
+  },
+  {
+   "BOOK": "RB3234-2",
+   "FID": 62,
+   "PRICE": "4000",
+   "SALEDATE": "2013-1015",
+   "taxidnum": "02-06-0107"
+  },
+  {
+   "BOOK": "RB3448-2",
+   "FID": 63,
+   "PRICE": "1",
+   "SALEDATE": "2020-0824",
+   "taxidnum": "02-06-0108"
+  },
+  {
+   "BOOK": "RB3448-2",
+   "FID": 64,
+   "PRICE": "1",
+   "SALEDATE": "2020-0824",
+   "taxidnum": "02-06-0109"
+  },
+  {
+   "BOOK": "RB3049-6",
+   "FID": 67,
+   "PRICE": "415",
+   "SALEDATE": "2007-1212",
+   "taxidnum": "02-06-0112"
+  },
+  {
+   "BOOK": "RB3525-2",
+   "FID": 69,
+   "PRICE": "235000",
+   "SALEDATE": "2022-0831",
+   "taxidnum": "02-06-0114-01"
+  },
+  {
+   "BOOK": "RB3525-2",
+   "FID": 71,
+   "PRICE": "235000",
+   "SALEDATE": "2022-0831",
+   "taxidnum": "02-06-0115"
+  }
+ ],
+ "where": "(SALEDATE >= '1901' AND SALEDATE < '2068')"
+}

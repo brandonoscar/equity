@@ -1,0 +1,30 @@
+source_id: mi.ypsilanti_township.parcels
+state: MI
+# Ypsilanti Charter Township (MI, Washtenaw County) parcel owners: the ParcelOwner table of the
+# township's own public parcel service (18,080 parcels on 2026-12-23, each with an owner; newest
+# edit 2026-12-14): owner, mailing address, property address. The rest of Washtenaw County is not
+# covered: the county's own parcel layer is limited to applications the county approves. An
+# owner's row changes only when something on it does, so old edit dates are not stale rows.
+layer_url: https://services8.arcgis.com/6m86fn7rrAVhWRoc/arcgis/rest/services/Ypsilanti_Township_Parcels_Public/FeatureServer/1
+order_by: OBJECTID
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "161"}
+fields:
+  parcel_id: PIN   # 'K -11-03-175-028', the county's own form
+  owner1: OwnerFull   # 'LAST, FIRST & FIRST'
+  mail_line1: MailAddr
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip
+  situs_line1: PropAddr
+  situs_city: PropCity
+  situs_state: PropState
+  situs_zip: PropZip
+value_basis: "The service carries no values."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=17b390b4b17743bdbcc3a6f635cc35ce
+  summary: "Ypsilanti Charter Township ArcGIS Online item 'Ypsilanti Township Parcels (Public)', no login, token or fee. Licence text, read 2026-12-23: provided for general reference; parcel lines are not a survey; no warranty of accuracy or completeness. No limit on use, resale or mailing lists. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

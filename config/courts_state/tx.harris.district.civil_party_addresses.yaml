@@ -1,0 +1,58 @@
+# Harris County (TX) District Clerk "Public Datasets": the Civil Parties JWEB files, the parties
+# of civil cases with each party's address. Read by
+# src/equity/adapters/tx/harris_district_addresses.py.
+#
+# Same page, folder and download button as tx.harris.district.civil_case_parties (an ASP.NET
+# form post, no login, no account, no fee). Read on 2026-12-23 the page offered
+# "Civil Parties_daily JWEB <yyyymmdd>.txt" for 2026-12-10 to 2026-12-21 (the last 12 days),
+# "Civil Parties_weekly JWEB" for 2026-11-29 to 2026-12-20 (4 weeks) and one
+# "Civil Parties_monthly JWEB 20230905.txt". Each is a snapshot, not the day's changes: about
+# 100,000 rows of about 30,000 cases (cases filed from the 1980s on), 25-28 MB.
+#
+# Layout: none is published (2014-03-26 OVERVIEW.pdf and 2024-08-15 FIELD_CODES.xlsx cover the
+# tab-delimited *Mods files only; the Criminal record layouts are criminal). The positions in
+# the adapter's LAYOUT were read from the files: UTF-8, CRLF, every data row exactly 255
+# characters (100,786 rows of the 2026-12-21 daily file; the rest are 14 blank lines and a
+# 4-line '*' trailer). A per-position character profile of those rows gives fixed digit,
+# letter and blank runs; city starts at column 203 (HOUSTON there 29,063 times, nowhere else
+# aligned) and state + ZIP at 238 ('TX' + 5 digits there 49,525 times, once elsewhere).
+# Checked against the tab-delimited files of the same days: court (133-136) equals
+# CaseSummaryMods curr_crt on 1,909 of 1,909 shared rows and the case type code (136-144)
+# equals cs_typ on 1,907; party name (19-69) and role code (124-127) equal PartyMods
+# party_name and coc on 2,186 of 2,304 rows joined on case and name (the rest: one name, two
+# roles). The earliest party date (127-133, MMDDYY) of a case equals its CaseSummaryMods
+# file_dt for 490 of 521 cases, so the case number's year (its first 4 digits) is checked too.
+# Street (158-203) is a 6-character house number then the street name ('PO    BOX 3064'),
+# then city (203-238), state (238-240), ZIP (240-245), ZIP+4 (245-249, rarely filled).
+#
+# Whose address: the one the clerk holds for that party. For a represented party it is often
+# its attorney's (Harris County taxing units show their tax lawyers' PO boxes); for a
+# defendant in a debt case it is the address the petition gave for service. It is not
+# checked against any other record.
+#
+# Kept: base cases (no ancillary suffix) of the debt case type codes of
+# tx.harris.district.civil_judgments (its case_types), filed on or after the first_day of
+# tx.harris.district.civil_case_parties, and the party roles below. Registered agents,
+# attorneys ad litem, guardians, mediators, receivers and other non-party roles are dropped at
+# fetch time and never stored. Yield (2026-12-23): the 2026-12-21 daily file has 1,895 such
+# cases, 1,523 with an address on a party (2,756 parties with an address, 1,796 defendants);
+# the 17 files then listed together: 4,905 cases filed 2017-02-09 to 2026-12-21, 3,977 with an
+# address, 7,137 parties with an address (4,873 defendants), against 59,643 cases in
+# civil_case_parties. A party printed with two addresses becomes two party rows.
+source_id: tx.harris.district.civil_party_addresses
+# coc code (FIELD_CODES.xlsx sheet coc) -> case_party.role.
+party_roles:
+  PLT: plaintiff
+  DEF: defendant
+  IVP: intervenor
+  IVD: intervenor
+  XPL: other
+  XDF: other
+  3PP: other
+  3PD: other
+terms:
+  url: https://www.hcdistrictclerk.com/Common/e-services/PublicDatasets.aspx
+  summary: "Harris County District Clerk Public Datasets: extracts 'made available at no cost' (Civil OVERVIEW.pdf, 2014-03-26). The Civil Parties JWEB files are downloaded anonymously through the page's own Download button (an ASP.NET form post); no login, no account, no CAPTCHA, no fee. No terms of use are posted on the page, and the Privacy Statement sets no limit on use, redistribution or commercial use. robots.txt disallows only /edocs/public/ case search pages and *.axd, not the datasets page (re-read 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

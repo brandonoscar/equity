@@ -1,0 +1,25 @@
+source_id: oh.allen.parcels
+state: OH
+# Allen County (OH) tax parcels with the Auditor's owner data, published by the county Sanitary Engineer's GIS
+# (52,773 rows on 2026-12-23, data last edited 2026-12): owner names and address, property class.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services3.arcgis.com/CMorYfgNoMMl9pPf/arcgis/rest/services/CurrentParcels_Sanitary/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "003"}
+fields:
+  parcel_id: PARCEL          # '25-3007-12-012.000', the statewide layer's form; PARCEL_NO is undashed
+  owner1: {join: [OWNNAM1, OWNNAM2]}   # OWNNAM2 continues OWNNAM1 ('LIMA COMMUNITY CHURCH OF' + 'THE NAZARENE')
+  mail_line1: OWNADR1
+  mail_city_state_zip: OWNADR2   # 'DELPHOS OH 45833'
+  situs_line1: [HOUSENO, ST_DIR, STREET, ST_DESC]
+  land_use_code: LNDUSECD
+value_basis: "MKTLNDVAL / MKTIMPVAL / MKTTOTTOT are present but blank on this layer, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2b55b6c25f5f4379b5d4a07856cb9ac1
+  summary: "Allen County (OH) Sanitary Engineer ArcGIS Online organization, item 'CurrentParcels_Sanitary', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -36,6 +36,7 @@ from equity.adapters.clatsop_records import PLATFORM as CLATSOP_PLATFORM
 from equity.adapters.cogov_index import PLATFORM as COGOV_PLATFORM
 from equity.adapters.compiled_idx import PLATFORM as COMPILED_IDX_PLATFORM
 from equity.adapters.computer_arts import PLATFORM as COMPUTER_ARTS_PLATFORM
+from equity.adapters.cott_esearch import PLATFORM as COTT_ESEARCH_PLATFORM
 from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
@@ -84,6 +85,7 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "ok.oklahoma.recorder_index", "nm.rio_arriba.recorder_index",
            "tx.potter.recorder_index", "id.bonneville.recorder_index",
            "nv.nye.recorder_index", "tx.lavaca.recorder_index",
+           "tx.wichita.recorder_index",
            "ca.humboldt.recorder_index", "ca.inyo.recorder_index",
            "ca.calaveras.recorder_index",
            "al.shelby.recorder_index", "az.gila.recorder_index",
@@ -114,13 +116,14 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
            "ca.san_mateo.recorder_index", "ca.orange.recorder_index",
            "oh.hamilton.recorder_index", "sc.horry.recorder_index",
            "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
-           "fl.duval.recorder_index")  # fmt: skip
+           "fl.duval.recorder_index",
+           "pa.carbon.journal_mortgages", "pa.wayne.journal_deeds")  # fmt: skip
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
 # Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Clatsop OR records,
 # Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State Archives land records, Creative
-# Data Solutions Public Inquiry FL).
+# Data Solutions Public Inquiry FL, Cott eSearch SC).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -128,6 +131,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_PLATFORM,
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
+        COTT_ESEARCH_PLATFORM,
         HELION_PLATFORM,
         CLATSOP_PLATFORM,
         MISSOULA_PLATFORM,

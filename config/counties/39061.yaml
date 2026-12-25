@@ -1,0 +1,36 @@
+source_id: oh.hamilton.parcels
+state: OH
+# Hamilton County (OH) Auditor parcels, CAGIS open data (420,154 rows on 2026-12-23, data last edited 2026-12): owner
+# names and address, site address, class, market values, owner-occupancy flag. oh.hamilton.delinquent_taxes and
+# oh.hamilton.recorder_index name the same parcels by PARCELID; the statewide layer uses a 13-digit form
+# (PROPTYID without its first digit), so it does not join them.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services.arcgis.com/JyZag7oO4NteHGiq/arcgis/rest/services/Parcel_Polygons/FeatureServer/0
+filter: "OWNNM1 IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "061"}
+fields:
+  parcel_id: PARCELID        # '050001240211'
+  owner1: {join: [OWNNM1, OWNNM2]}   # OWNNM2 continues OWNNM1 ('BALTIMORE & OHIO RAILROAD' + 'COMPANY')
+  mail_line1: OWNAD1
+  mail_line2: OWNAD1A
+  mail_city: OWNADCITY
+  mail_state: OWNADSTATE
+  mail_zip: OWNADZIP
+  situs_line1: [ADDRNO, LOC_ST_DIR, ADDRST, ADDRSF]
+  land_use_code: CLASS
+  land_value: MKTLND
+  bldg_value: MKTIMP
+  total_value: MKT_TOTAL_VAL
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  homestead: {lookup: [RED_25_FLAG], codes: {Y: 'Y'}}   # Ohio 2.5% owner-occupancy reduction (ORC 323.152(B)); N = unknown
+value_basis: "MKTLND / MKTIMP / MKT_TOTAL_VAL = Auditor market (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date. MLNM1 / MLADR* (often a mortgage servicer) are not mapped. PREVOWN1 (previous owner) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b9c115e7b74a44fd95b951905101cdb2
+  summary: "CAGIS (Cincinnati Area GIS) ArcGIS Online open data item 'Hamilton County Parcels - Open Data', public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): provided 'as is', CAGIS cannot license third-party data; no resale, redistribution, bulk or automation clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

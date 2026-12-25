@@ -1,0 +1,26 @@
+source_id: oh.madison.last_sale
+state: OH
+county_fips: "39097"
+# Madison County OH parcel layer (the layer oh.madison.parcels reads; 26,176 rows, 19,361 with
+# XFER_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. DEED is the deed
+# reference (OR201/2203). No price is published. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, linked to 39097-<TAXPIN>: the
+# oh.madison.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services8.arcgis.com/HCOT30BFUWvevW8A/arcgis/rest/services/Parcels_Engineer/FeatureServer/13
+where: "XFER_DATE >= DATE '1901-01-01' AND XFER_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, TAXPIN, XFER_DATE, DEED, VOLUME, PAGE]
+date_field: XFER_DATE
+single_partition: true
+uid: [TAXPIN, XFER_DATE]
+doc_type: DEED
+doc_type_raw: Madison County OH assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TAXPIN, county_fips: "39097", strip: '-.'}   # = oh.madison.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9264b400772c4c76969da85ef49b1c4e
+  summary: "Madison County (OH) Engineer ArcGIS Online account, item 'Parcels Engineer', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

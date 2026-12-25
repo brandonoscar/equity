@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "197 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 201586,
+   "CITY": "HOQUIAM",
+   "FID": 1,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 26260,
+   "MRKTVALUE": 227846,
+   "OWNER": "TESTOWNER 45764B",
+   "PARCELATT": "010600600400",
+   "SITUS": "TESTOWNER E83D13",
+   "STATE": "WA",
+   "ZIPCODE": "98550",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "563 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 442932,
+   "CITY": "ABERDEEN",
+   "FID": 2,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 65650,
+   "MRKTVALUE": 508582,
+   "OWNER": "TESTOWNER BDE5F8",
+   "PARCELATT": "010700100100",
+   "SITUS": "TESTOWNER 9E5D85",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "2154 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 417491,
+   "CITY": "ABERDEEN",
+   "FID": 3,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 52520,
+   "MRKTVALUE": 470011,
+   "OWNER": "TESTOWNER 7D3E92",
+   "PARCELATT": "010700100201",
+   "SITUS": "TESTOWNER 124E13",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "1128 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 459623,
+   "CITY": "ABERDEEN",
+   "FID": 4,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 59085,
+   "MRKTVALUE": 518708,
+   "OWNER": "TESTOWNER 66495E",
+   "PARCELATT": "010700100202",
+   "SITUS": "TESTOWNER B288E3",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "2491 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 310037,
+   "CITY": "ABERDEEN",
+   "FID": 5,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 52520,
+   "MRKTVALUE": 362557,
+   "OWNER": "TESTOWNER F94BCC",
+   "PARCELATT": "010700100301",
+   "SITUS": "TESTOWNER 044543",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "8282 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 272777,
+   "CITY": "WESTPORT",
+   "FID": 6,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 52520,
+   "MRKTVALUE": 325297,
+   "OWNER": "TESTOWNER 475AA8",
+   "PARCELATT": "010700100302",
+   "SITUS": "TESTOWNER 7A71AF",
+   "STATE": "WA",
+   "ZIPCODE": "98595",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "4460 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 383041,
+   "CITY": "ABERDEEN",
+   "FID": 7,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 59085,
+   "MRKTVALUE": 442126,
+   "OWNER": "TESTOWNER 8EAB97",
+   "PARCELATT": "010700100303",
+   "SITUS": "TESTOWNER 394ADD",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "6046 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 393134,
+   "CITY": "ABERDEEN",
+   "FID": 8,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 52520,
+   "MRKTVALUE": 445654,
+   "OWNER": "TESTOWNER C06837",
+   "PARCELATT": "010700100401",
+   "SITUS": "TESTOWNER 1944CA",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "4039 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 279796,
+   "CITY": "ABERDEEN",
+   "FID": 9,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 325751,
+   "OWNER": "TESTOWNER 695A3D",
+   "PARCELATT": "010700100402",
+   "SITUS": "TESTOWNER ABFB8F",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "7882 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 200575,
+   "CITY": "ABERDEEN",
+   "FID": 10,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 246530,
+   "OWNER": "TESTOWNER B3CE81",
+   "PARCELATT": "010700100403",
+   "SITUS": "TESTOWNER 0EE16F",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "6151 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 162156,
+   "CITY": "ABERDEEN",
+   "FID": 11,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 208111,
+   "OWNER": "TESTOWNER FBAC37",
+   "PARCELATT": "010700100404",
+   "SITUS": "TESTOWNER C1AFE6",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "2545 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 227466,
+   "CITY": "SAN JOSE",
+   "FID": 12,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 52520,
+   "MRKTVALUE": 279986,
+   "OWNER": "TESTOWNER 5E9018",
+   "PARCELATT": "010700100501",
+   "SITUS": "TESTOWNER B9D930",
+   "STATE": "CA",
+   "ZIPCODE": "95139",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "4006 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 396960,
+   "CITY": "ABERDEEN",
+   "FID": 13,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 442915,
+   "OWNER": "TESTOWNER A04048",
+   "PARCELATT": "010700100503",
+   "SITUS": "TESTOWNER 75BA25",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "8760 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 152397,
+   "CITY": "ABERDEEN",
+   "FID": 14,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 198352,
+   "OWNER": "TESTOWNER CABF31",
+   "PARCELATT": "010700100504",
+   "SITUS": "TESTOWNER 706E12",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "6046 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 0,
+   "CITY": "ABERDEEN",
+   "FID": 15,
+   "LANDUSE": "91 - Undeveloped - Land",
+   "LANDVALUE": 6565,
+   "MRKTVALUE": 6565,
+   "OWNER": "TESTOWNER C06837",
+   "PARCELATT": "010700100505",
+   "SITUS": " ",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "7022 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 280639,
+   "CITY": "ABERDEEN",
+   "FID": 16,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 326594,
+   "OWNER": "TESTOWNER E0EE2B",
+   "PARCELATT": "010700100601",
+   "SITUS": "TESTOWNER F5A709",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "3489 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 242898,
+   "CITY": "ABERDEEN",
+   "FID": 17,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 288853,
+   "OWNER": "TESTOWNER 78278A",
+   "PARCELATT": "010700100602",
+   "SITUS": "TESTOWNER 658763",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "119 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 253469,
+   "CITY": "ABERDEEN",
+   "FID": 18,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 299424,
+   "OWNER": "TESTOWNER 660B73",
+   "PARCELATT": "010700100603",
+   "SITUS": "TESTOWNER F5A709",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "1299 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 291570,
+   "CITY": "MONTESANO",
+   "FID": 19,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 39390,
+   "MRKTVALUE": 330960,
+   "OWNER": "TESTOWNER BEA5D4",
+   "PARCELATT": "010700100701",
+   "SITUS": "TESTOWNER 711868",
+   "STATE": "WA",
+   "ZIPCODE": "98563",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "4837 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 246917,
+   "CITY": "ABERDEEN",
+   "FID": 20,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 59085,
+   "MRKTVALUE": 306002,
+   "OWNER": "TESTOWNER 09A16D",
+   "PARCELATT": "010700100702",
+   "SITUS": "TESTOWNER 3B09D6",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "1312 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 346194,
+   "CITY": "ABERDEEN",
+   "FID": 21,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 392149,
+   "OWNER": "TESTOWNER F855E9",
+   "PARCELATT": "010700100703",
+   "SITUS": "TESTOWNER 0292D5",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "3321 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 170582,
+   "CITY": "ABERDEEN",
+   "FID": 22,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 39390,
+   "MRKTVALUE": 209972,
+   "OWNER": "TESTOWNER 7C3A5B",
+   "PARCELATT": "010700100801",
+   "SITUS": "TESTOWNER 570D8C",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "4749 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 171690,
+   "CITY": "ABERDEEN",
+   "FID": 23,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 39390,
+   "MRKTVALUE": 211080,
+   "OWNER": "TESTOWNER 23BD88",
+   "PARCELATT": "010700100802",
+   "SITUS": "TESTOWNER 474E10",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "4020 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 158528,
+   "CITY": "ABERDEEN",
+   "FID": 24,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 45955,
+   "MRKTVALUE": 204483,
+   "OWNER": "TESTOWNER 6998FD",
+   "PARCELATT": "010700100803",
+   "SITUS": "TESTOWNER 8A6B43",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  },
+  {
+   "ADDRESS": "3207 TEST ST",
+   "ADDRESS2": " ",
+   "APR_YEAR": "2024",
+   "BLDGVALUE": 737482,
+   "CITY": "ABERDEEN",
+   "FID": 25,
+   "LANDUSE": "11 - Residential - Single Family",
+   "LANDVALUE": 72215,
+   "MRKTVALUE": 809697,
+   "OWNER": "TESTOWNER 08F702",
+   "PARCELATT": "010700200100",
+   "SITUS": "TESTOWNER CE6EDF",
+   "STATE": "WA",
+   "ZIPCODE": "98520",
+   "ZONING": " "
+  }
+ ],
+ "layer": "https://services3.arcgis.com/DFyRaSpv1Dj5z8yi/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -123.810376,
+    46.9986102
+   ]
+  },
+  {
+   "centroid": [
+    -123.8289516,
+    46.9803821
+   ]
+  },
+  {
+   "centroid": [
+    -123.8291279,
+    46.9801246
+   ]
+  },
+  {
+   "centroid": [
+    -123.8286068,
+    46.9801147
+   ]
+  },
+  {
+   "centroid": [
+    -123.8284046,
+    46.9799213
+   ]
+  },
+  {
+   "centroid": [
+    -123.8283228,
+    46.9797811
+   ]
+  },
+  {
+   "centroid": [
+    -123.8290289,
+    46.979854
+   ]
+  },
+  {
+   "centroid": [
+    -123.8291307,
+    46.9796002
+   ]
+  },
+  {
+   "centroid": [
+    -123.8291355,
+    46.9793992
+   ]
+  },
+  {
+   "centroid": [
+    -123.8292354,
+    46.9791853
+   ]
+  },
+  {
+   "centroid": [
+    -123.8290407,
+    46.9791864
+   ]
+  },
+  {
+   "centroid": [
+    -123.8287183,
+    46.9795347
+   ]
+  },
+  {
+   "centroid": [
+    -123.828606,
+    46.9792207
+   ]
+  },
+  {
+   "centroid": [
+    -123.8288355,
+    46.9792195
+   ]
+  },
+  {
+   "centroid": [
+    -123.8288373,
+    46.979647
+   ]
+  },
+  {
+   "centroid": [
+    -123.8282412,
+    46.9795635
+   ]
+  },
+  {
+   "centroid": [
+    -123.8284411,
+    46.9795784
+   ]
+  },
+  {
+   "centroid": [
+    -123.8282553,
+    46.9792202
+   ]
+  },
+  {
+   "centroid": [
+    -123.8279711,
+    46.9796349
+   ]
+  },
+  {
+   "centroid": [
+    -123.8279382,
+    46.9792133
+   ]
+  },
+  {
+   "centroid": [
+    -123.8279193,
+    46.9794781
+   ]
+  },
+  {
+   "centroid": [
+    -123.827616,
+    46.9793952
+   ]
+  },
+  {
+   "centroid": [
+    -123.8276501,
+    46.9791802
+   ]
+  },
+  {
+   "centroid": [
+    -123.8274066,
+    46.9791581
+   ]
+  },
+  {
+   "centroid": [
+    -123.8299807,
+    46.9802557
+   ]
+  }
+ ],
+ "where": "(PARCELATT > ' ' AND OWNER > ' ') AND (1=1)"
+}

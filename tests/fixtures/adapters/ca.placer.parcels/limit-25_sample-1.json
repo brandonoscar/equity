@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "Apn": "013-221-030-000",
+   "FormattedSitus1": "TESTOWNER A27AF9",
+   "LandValue": 24217,
+   "OBJECTID": 1,
+   "SitusZip": "95678",
+   "Structure": 118315,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "014-072-032-000",
+   "FormattedSitus1": "TESTOWNER CB2D19",
+   "LandValue": 71024,
+   "OBJECTID": 2,
+   "SitusZip": "95678",
+   "Structure": 224917,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "009-190-019-000",
+   "FormattedSitus1": "TESTOWNER 513265",
+   "LandValue": 175099,
+   "OBJECTID": 3,
+   "SitusZip": "95648",
+   "Structure": 281220,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "012-163-012-000",
+   "FormattedSitus1": "TESTOWNER 511480",
+   "LandValue": 73849,
+   "OBJECTID": 4,
+   "SitusZip": "95678",
+   "Structure": 155104,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "011-204-005-000",
+   "FormattedSitus1": "TESTOWNER E73B23",
+   "LandValue": 84518,
+   "OBJECTID": 5,
+   "SitusZip": "95678",
+   "Structure": 195606,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "013-022-043-000",
+   "FormattedSitus1": "TESTOWNER 43B3C9",
+   "LandValue": 196809,
+   "OBJECTID": 6,
+   "SitusZip": "95678",
+   "Structure": 117533,
+   "UseCode": "26  ",
+   "UseCodeName": "AUTO SALES, REPAIR"
+  },
+  {
+   "Apn": "014-072-033-000",
+   "FormattedSitus1": "TESTOWNER B5DAAB",
+   "LandValue": 65333,
+   "OBJECTID": 7,
+   "SitusZip": "95678",
+   "Structure": 77747,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "012-163-013-000",
+   "FormattedSitus1": "TESTOWNER 0E86C2",
+   "LandValue": 72444,
+   "OBJECTID": 8,
+   "SitusZip": "95678",
+   "Structure": 194881,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "009-190-020-000",
+   "FormattedSitus1": "TESTOWNER D340DA",
+   "LandValue": 81269,
+   "OBJECTID": 9,
+   "SitusZip": "95648",
+   "Structure": 150038,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "013-132-017-000",
+   "FormattedSitus1": "TESTOWNER 3A6ECB",
+   "LandValue": 99366,
+   "OBJECTID": 10,
+   "SitusZip": "95678",
+   "Structure": 590682,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "013-221-031-000",
+   "FormattedSitus1": "TESTOWNER E00185",
+   "LandValue": 23761,
+   "OBJECTID": 11,
+   "SitusZip": "95678",
+   "Structure": 174123,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "009-390-018-000",
+   "FormattedSitus1": "TESTOWNER 2E7D3D",
+   "LandValue": 173188,
+   "OBJECTID": 12,
+   "SitusZip": "95648",
+   "Structure": 405898,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "011-144-001-000",
+   "FormattedSitus1": "TESTOWNER 3B5376",
+   "LandValue": 232913,
+   "OBJECTID": 13,
+   "SitusZip": "95678",
+   "Structure": 134842,
+   "UseCode": "21  ",
+   "UseCodeName": "RESTAURANTS, COCKTAIL LOUNGES"
+  },
+  {
+   "Apn": "009-430-003-000",
+   "FormattedSitus1": "TESTOWNER DB7B09",
+   "LandValue": 89760,
+   "OBJECTID": 14,
+   "SitusZip": "95648",
+   "Structure": 0,
+   "UseCode": "10  ",
+   "UseCodeName": "VACANT, SUBDIVIDED RESIDENTIAL"
+  },
+  {
+   "Apn": "013-260-044-540",
+   "FormattedSitus1": "TESTOWNER CE8E7F",
+   "LandValue": 28695,
+   "OBJECTID": 15,
+   "SitusZip": "95678",
+   "Structure": 66018,
+   "UseCode": "04  ",
+   "UseCodeName": "SINGLE FAM RES, CONDO"
+  },
+  {
+   "Apn": "010-100-011-000",
+   "FormattedSitus1": "TESTOWNER A026B2",
+   "LandValue": 102049,
+   "OBJECTID": 16,
+   "SitusZip": "95677",
+   "Structure": 287992,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "010-323-005-000",
+   "FormattedSitus1": "TESTOWNER 8A4C18",
+   "LandValue": 77167,
+   "OBJECTID": 17,
+   "SitusZip": "95677",
+   "Structure": 136066,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "014-223-023-000",
+   "FormattedSitus1": "TESTOWNER 1EBDFA",
+   "LandValue": 130214,
+   "OBJECTID": 18,
+   "SitusZip": "95678",
+   "Structure": 384730,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "014-143-008-000",
+   "FormattedSitus1": "TESTOWNER B636D9",
+   "LandValue": 82829,
+   "OBJECTID": 19,
+   "SitusZip": "95678",
+   "Structure": 509393,
+   "UseCode": "02  ",
+   "UseCodeName": "2 SINGLE FAM RES, DUPLEX"
+  },
+  {
+   "Apn": "010-191-086-000",
+   "FormattedSitus1": null,
+   "LandValue": 280884,
+   "OBJECTID": 20,
+   "SitusZip": "",
+   "Structure": 0,
+   "UseCode": "20  ",
+   "UseCodeName": "VACANT, COMMERCIAL"
+  },
+  {
+   "Apn": "009-100-039-000",
+   "FormattedSitus1": "TESTOWNER FE8600",
+   "LandValue": 116056,
+   "OBJECTID": 21,
+   "SitusZip": "95648",
+   "Structure": 417808,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "009-290-003-000",
+   "FormattedSitus1": "TESTOWNER F929CB",
+   "LandValue": 120744,
+   "OBJECTID": 22,
+   "SitusZip": "95648",
+   "Structure": 478944,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "010-410-009-000",
+   "FormattedSitus1": "TESTOWNER 3EDEE5",
+   "LandValue": 101652,
+   "OBJECTID": 23,
+   "SitusZip": "95677",
+   "Structure": 220264,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  },
+  {
+   "Apn": "012-163-015-000",
+   "FormattedSitus1": "TESTOWNER F2A86D",
+   "LandValue": 127271,
+   "OBJECTID": 24,
+   "SitusZip": "95678",
+   "Structure": 207657,
+   "UseCode": "02  ",
+   "UseCodeName": "2 SINGLE FAM RES, DUPLEX"
+  },
+  {
+   "Apn": "012-220-059-000",
+   "FormattedSitus1": "TESTOWNER 421AC9",
+   "LandValue": 18840,
+   "OBJECTID": 25,
+   "SitusZip": "95678",
+   "Structure": 109732,
+   "UseCode": "01  ",
+   "UseCodeName": "SINGLE FAM RES, HALF PLEX"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/PArfeTGcwA9RGNzN/arcgis/rest/services/Public_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.2740863,
+    38.7508928
+   ]
+  },
+  {
+   "centroid": [
+    -121.2974449,
+    38.7360638
+   ]
+  },
+  {
+   "centroid": [
+    -121.3119058,
+    38.8923791
+   ]
+  },
+  {
+   "centroid": [
+    -121.2975492,
+    38.7466428
+   ]
+  },
+  {
+   "centroid": [
+    -121.2776338,
+    38.7567577
+   ]
+  },
+  {
+   "centroid": [
+    -121.2740668,
+    38.7559634
+   ]
+  },
+  {
+   "centroid": [
+    -121.2976457,
+    38.7360459
+   ]
+  },
+  {
+   "centroid": [
+    -121.2976744,
+    38.746736
+   ]
+  },
+  {
+   "centroid": [
+    -121.3119127,
+    38.8924934
+   ]
+  },
+  {
+   "centroid": [
+    -121.281788,
+    38.7458993
+   ]
+  },
+  {
+   "centroid": [
+    -121.2738954,
+    38.7508023
+   ]
+  },
+  {
+   "centroid": [
+    -121.335203,
+    38.8928688
+   ]
+  },
+  {
+   "centroid": [
+    -121.2883331,
+    38.7526528
+   ]
+  },
+  {
+   "centroid": [
+    -121.3306779,
+    38.8864211
+   ]
+  },
+  {
+   "centroid": [
+    -121.269828,
+    38.7508508
+   ]
+  },
+  {
+   "centroid": [
+    -121.2417587,
+    38.7933966
+   ]
+  },
+  {
+   "centroid": [
+    -121.2384753,
+    38.8015139
+   ]
+  },
+  {
+   "centroid": [
+    -121.2784942,
+    38.7382063
+   ]
+  },
+  {
+   "centroid": [
+    -121.2869909,
+    38.7408607
+   ]
+  },
+  {
+   "centroid": [
+    -121.2404173,
+    38.7856849
+   ]
+  },
+  {
+   "centroid": [
+    -121.3189713,
+    38.8915194
+   ]
+  },
+  {
+   "centroid": [
+    -121.317619,
+    38.8726339
+   ]
+  },
+  {
+   "centroid": [
+    -121.2432699,
+    38.7965071
+   ]
+  },
+  {
+   "centroid": [
+    -121.298005,
+    38.7468885
+   ]
+  },
+  {
+   "centroid": [
+    -121.3046714,
+    38.7463084
+   ]
+  }
+ ],
+ "where": "1=1"
+}

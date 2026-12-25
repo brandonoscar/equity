@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000130000",
+   "FullAddress": "3654 TEST ST",
+   "MarketBuildingValue": 382513,
+   "MarketLandValue": 97750,
+   "OBJECTID": 3,
+   "OwnerAddress1": "6801 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 188DC0",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 480263
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000120000",
+   "FullAddress": "1421 TEST ST",
+   "MarketBuildingValue": 452988,
+   "MarketLandValue": 97750,
+   "OBJECTID": 4,
+   "OwnerAddress1": "2664 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER D3F607",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 550738
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000110000",
+   "FullAddress": "6697 TEST ST",
+   "MarketBuildingValue": 493227,
+   "MarketLandValue": 97750,
+   "OBJECTID": 5,
+   "OwnerAddress1": "7838 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER B55B5F",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 590977
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000010000",
+   "FullAddress": "5339 TEST ST",
+   "MarketBuildingValue": 579584,
+   "MarketLandValue": 97750,
+   "OBJECTID": 6,
+   "OwnerAddress1": "5588 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 136031",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 677334
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000020000",
+   "FullAddress": "7973 TEST ST",
+   "MarketBuildingValue": 571110,
+   "MarketLandValue": 97750,
+   "OBJECTID": 9,
+   "OwnerAddress1": "2842 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER D23D39",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 668860
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000080000",
+   "FullAddress": "7821 TEST ST",
+   "MarketBuildingValue": 0,
+   "MarketLandValue": 97750,
+   "OBJECTID": 13,
+   "OwnerAddress1": "4431 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 00E065 INC",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 97750
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000050000",
+   "FullAddress": "1433 TEST ST",
+   "MarketBuildingValue": 0,
+   "MarketLandValue": 97750,
+   "OBJECTID": 14,
+   "OwnerAddress1": "4431 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 9119FA",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 97750
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000070000",
+   "FullAddress": "2083 TEST ST",
+   "MarketBuildingValue": 0,
+   "MarketLandValue": 97750,
+   "OBJECTID": 15,
+   "OwnerAddress1": "4431 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 9119FA",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 97750
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112370000060000",
+   "FullAddress": "4478 TEST ST",
+   "MarketBuildingValue": 0,
+   "MarketLandValue": 97750,
+   "OBJECTID": 16,
+   "OwnerAddress1": "4431 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 9119FA",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 97750
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230002010000",
+   "FullAddress": "375 TEST ST",
+   "MarketBuildingValue": 572193,
+   "MarketLandValue": 115277,
+   "OBJECTID": 32,
+   "OwnerAddress1": "6342 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 178A83",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 687470
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001010000",
+   "FullAddress": "4722 TEST ST",
+   "MarketBuildingValue": 365441,
+   "MarketLandValue": 117036,
+   "OBJECTID": 33,
+   "OwnerAddress1": "5679 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER B52048",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 482477
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001030000",
+   "FullAddress": "5603 TEST ST",
+   "MarketBuildingValue": 538927,
+   "MarketLandValue": 115711,
+   "OBJECTID": 34,
+   "OwnerAddress1": "4337 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 5AF7C7",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 654638
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001040000",
+   "FullAddress": "5583 TEST ST",
+   "MarketBuildingValue": 457729,
+   "MarketLandValue": 105467,
+   "OBJECTID": 35,
+   "OwnerAddress1": "5180 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BURLINGTON",
+   "OwnerFullName": "TESTOWNER CB6D4E LLC",
+   "OwnerState": "WA",
+   "OwnerZip": "98233",
+   "TotalMarketValue": 563196
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001050000",
+   "FullAddress": "3623 TEST ST",
+   "MarketBuildingValue": 454917,
+   "MarketLandValue": 100706,
+   "OBJECTID": 36,
+   "OwnerAddress1": "8077 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER BEE048",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 555623
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001060000",
+   "FullAddress": "5560 TEST ST",
+   "MarketBuildingValue": 599310,
+   "MarketLandValue": 98877,
+   "OBJECTID": 37,
+   "OwnerAddress1": "746 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "REDMOND",
+   "OwnerFullName": "TESTOWNER 76B9C2",
+   "OwnerState": "WA",
+   "OwnerZip": "98053",
+   "TotalMarketValue": 698187
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001070000",
+   "FullAddress": "1042 TEST ST",
+   "MarketBuildingValue": 381644,
+   "MarketLandValue": 95220,
+   "OBJECTID": 38,
+   "OwnerAddress1": "3308 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER D719B8",
+   "OwnerState": "WA",
+   "OwnerZip": "99111",
+   "TotalMarketValue": 476864
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001100000",
+   "FullAddress": "2118 TEST ST",
+   "MarketBuildingValue": 479511,
+   "MarketLandValue": 98576,
+   "OBJECTID": 40,
+   "OwnerAddress1": "6873 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 34CFDC",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 578087
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001080000",
+   "FullAddress": "2908 TEST ST",
+   "MarketBuildingValue": 546237,
+   "MarketLandValue": 89165,
+   "OBJECTID": 41,
+   "OwnerAddress1": "7312 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 9BAEA4",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 635402
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001020000",
+   "FullAddress": "6330 TEST ST",
+   "MarketBuildingValue": 497996,
+   "MarketLandValue": 120074,
+   "OBJECTID": 42,
+   "OwnerAddress1": "571 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 724464",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 618070
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230001090000",
+   "FullAddress": "1634 TEST ST",
+   "MarketBuildingValue": 574701,
+   "MarketLandValue": 92736,
+   "OBJECTID": 43,
+   "OwnerAddress1": "2259 TEST ST",
+   "OwnerAddress2": "7656 TEST ST",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER BB1ACF",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 667437
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230002020000",
+   "FullAddress": "2508 TEST ST",
+   "MarketBuildingValue": 396624,
+   "MarketLandValue": 92952,
+   "OBJECTID": 44,
+   "OwnerAddress1": "1465 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 910472",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 489576
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230002030000",
+   "FullAddress": "3018 TEST ST",
+   "MarketBuildingValue": 599602,
+   "MarketLandValue": 90554,
+   "OBJECTID": 45,
+   "OwnerAddress1": "6092 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 6A2D87",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 690156
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230002040000",
+   "FullAddress": "8991 TEST ST",
+   "MarketBuildingValue": 572881,
+   "MarketLandValue": 89416,
+   "OBJECTID": 46,
+   "OwnerAddress1": "1832 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULLMAN",
+   "OwnerFullName": "TESTOWNER 61C3CE",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 662297
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230002050000",
+   "FullAddress": "5314 TEST ST",
+   "MarketBuildingValue": 524682,
+   "MarketLandValue": 88251,
+   "OBJECTID": 47,
+   "OwnerAddress1": "6014 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PULMAN",
+   "OwnerFullName": "TESTOWNER 68C9F5",
+   "OwnerState": "WA",
+   "OwnerZip": "99163",
+   "TotalMarketValue": 612933
+  },
+  {
+   "AssrParcel_DORCode": "11 - Residential - Single Family",
+   "AssrTaxParcelID": "112230002060000",
+   "FullAddress": "8634 TEST ST",
+   "MarketBuildingValue": 547242,
+   "MarketLandValue": 101568,
+   "OBJECTID": 48,
+   "OwnerAddress1": "6326 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SNOQUALMIE",
+   "OwnerFullName": "TESTOWNER D7BFF3",
+   "OwnerState": "WA",
+   "OwnerZip": "98065",
+   "TotalMarketValue": 648810
+  }
+ ],
+ "layer": "https://services7.arcgis.com/Tg1NKl9jSAarBGJc/arcgis/rest/services/Tax_Parcels/FeatureServer/8",
+ "shapes": [
+  {
+   "centroid": [
+    -117.2010105,
+    46.7225442
+   ]
+  },
+  {
+   "centroid": [
+    -117.2008171,
+    46.722394
+   ]
+  },
+  {
+   "centroid": [
+    -117.2006204,
+    46.7222563
+   ]
+  },
+  {
+   "centroid": [
+    -117.2005,
+    46.7228307
+   ]
+  },
+  {
+   "centroid": [
+    -117.2003346,
+    46.7226899
+   ]
+  },
+  {
+   "centroid": [
+    -117.199945,
+    46.7217635
+   ]
+  },
+  {
+   "centroid": [
+    -117.1996721,
+    46.7223601
+   ]
+  },
+  {
+   "centroid": [
+    -117.1995966,
+    46.7218874
+   ]
+  },
+  {
+   "centroid": [
+    -117.1993967,
+    46.7221232
+   ]
+  },
+  {
+   "centroid": [
+    -117.1938612,
+    46.7492083
+   ]
+  },
+  {
+   "centroid": [
+    -117.1937485,
+    46.7498242
+   ]
+  },
+  {
+   "centroid": [
+    -117.192972,
+    46.7499247
+   ]
+  },
+  {
+   "centroid": [
+    -117.1925547,
+    46.7498412
+   ]
+  },
+  {
+   "centroid": [
+    -117.1921792,
+    46.7497902
+   ]
+  },
+  {
+   "centroid": [
+    -117.1918141,
+    46.7497158
+   ]
+  },
+  {
+   "centroid": [
+    -117.1914679,
+    46.7496208
+   ]
+  },
+  {
+   "centroid": [
+    -117.1905987,
+    46.7492548
+   ]
+  },
+  {
+   "centroid": [
+    -117.1911558,
+    46.7495125
+   ]
+  },
+  {
+   "centroid": [
+    -117.1933346,
+    46.7499439
+   ]
+  },
+  {
+   "centroid": [
+    -117.1908706,
+    46.7493919
+   ]
+  },
+  {
+   "centroid": [
+    -117.1934979,
+    46.7493011
+   ]
+  },
+  {
+   "centroid": [
+    -117.1931678,
+    46.7493454
+   ]
+  },
+  {
+   "centroid": [
+    -117.1928319,
+    46.7493486
+   ]
+  },
+  {
+   "centroid": [
+    -117.192495,
+    46.7493263
+   ]
+  },
+  {
+   "centroid": [
+    -117.1921705,
+    46.7492468
+   ]
+  }
+ ],
+ "where": "(AssrTaxParcelID > '0' AND AssrTaxParcelID < 'A' AND OwnerFullName > ' ') AND (1=1)"
+}

@@ -1082,7 +1082,7 @@ def test_list_sources_names_every_source_a_state_reads(
                                           *STATES["NY"]["record_owners"],
                                           "ny.sos.business", "ny.sos.name_history",
                                           "ny.nyc.acris.real", "ny.sullivan.conveyances",
-                                          "ny.nyc.dof.condo_units",
+                                          "ny.nyc.dof.condo_units", "ny.niagara.last_sale",
                                           "us.nynb.rss", "us.nysb.rss", "us.nywb.rss",  # NY bankr.
                                           "us.courtlistener.bankruptcy_dockets",
                                           "us.sba.chargeoffs",
@@ -1370,7 +1370,7 @@ def test_every_mortgage_source_yields_mortgages_on_parcels() -> None:
     for sid in sources:
         cls = by_source_id(sid)
         path = sorted((fixtures / sid).glob("*"))[0].resolve()
-        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2025, 12, 31, tzinfo=UTC),
+        rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2026, 12, 31, tzinfo=UTC),
                                             200, path.read_bytes(), "")))  # fmt: skip
         mortgages = {r.row["instrument_uid"] for r in rows
                      if r.table == "instrument"

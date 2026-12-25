@@ -1,0 +1,34 @@
+source_id: me.portland.parcels
+state: ME
+# City of Portland (ME, Cumberland County) parcels with the assessor's records (22,713 rows with
+# an owner on 2026-12-23, data edited 2026-09-30): owner, mailing address, property address.
+# me.statewide.parcels also names owners, but as each town last sent them in, years ago for most
+# towns; this is the city's own current list. Parcels within reach of a sewer line, which is
+# nearly all of the city. IAS_PARCEL_ID ends in a 3-digit account the state's id does not have.
+layer_url: https://services1.arcgis.com/Z84SVYy1QoXoOXkk/arcgis/rest/services/Parcels_with_Access_to_Sewer/FeatureServer/423
+filter: "IAS_PARCEL_ID IS NOT NULL AND OWN > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "005"}
+# The state's id is the town geocode, '_' and the map-lot. The city writes its map-lots
+# differently from the state table, so the two do not meet on one parcel id.
+parcel_id_prefix: "05170_"
+fields:
+  parcel_id: IAS_PARCEL_ID
+  owner1: OWN
+  mail_line1: OWN_ADDR
+  mail_city: OWN_CITY
+  mail_state: OWN_ST
+  mail_zip: OWN_ZIP
+  situs_line1: [ST_NUM, ST_NAME]
+  situs_state: {const: ME}
+  land_use_desc: LAND_USE
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9a2702cb9f8547d79da9c4890a0fc70a
+  summary: "City of Portland, ME ArcGIS Online item 'Parcels with Access to Sewer', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

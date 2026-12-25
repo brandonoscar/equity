@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "1263 TEST ST",
+   "FID": 1,
+   "Gross_Impr": 0,
+   "Gross_Land": 33100,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-011-324",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 33100,
+   "ZONING": "MOBILE HOME PARK"
+  },
+  {
+   "ADDRESS": "4899 TEST ST",
+   "FID": 2,
+   "Gross_Impr": 0,
+   "Gross_Land": 10500,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-006-594",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 10500,
+   "ZONING": "PUBLIC USE"
+  },
+  {
+   "ADDRESS": "5299 TEST ST",
+   "FID": 3,
+   "Gross_Impr": 0,
+   "Gross_Land": 7500,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-011-343",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 7500,
+   "ZONING": "MOBILE HOME PARK"
+  },
+  {
+   "ADDRESS": "2101 TEST ST",
+   "FID": 4,
+   "Gross_Impr": 0,
+   "Gross_Land": 9800,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-006-592",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 9800,
+   "ZONING": "PUBLIC USE"
+  },
+  {
+   "ADDRESS": "1180 TEST ST",
+   "FID": 5,
+   "Gross_Impr": 0,
+   "Gross_Land": 7500,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-011-358",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 7500,
+   "ZONING": "MOBILE HOME PARK"
+  },
+  {
+   "ADDRESS": "8003 TEST ST",
+   "FID": 6,
+   "Gross_Impr": 0,
+   "Gross_Land": 1000,
+   "OWNER": "TESTOWNER F33C01",
+   "PIDN": "01-007-708",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 1000,
+   "ZONING": "SINGLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "7837 TEST ST",
+   "FID": 7,
+   "Gross_Impr": 0,
+   "Gross_Land": 7500,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-011-352",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 7500,
+   "ZONING": "MOBILE HOME PARK"
+  },
+  {
+   "ADDRESS": "8003 TEST ST",
+   "FID": 8,
+   "Gross_Impr": 0,
+   "Gross_Land": 3000,
+   "OWNER": "TESTOWNER F33C01",
+   "PIDN": "01-007-707",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 3000,
+   "ZONING": "SINGLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "4888 TEST ST",
+   "FID": 9,
+   "Gross_Impr": 0,
+   "Gross_Land": 0,
+   "OWNER": "TESTOWNER 90EEFF",
+   "PIDN": "01-010-851",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 0,
+   "ZONING": "INDUSTRIAL"
+  },
+  {
+   "ADDRESS": "6852 TEST ST",
+   "FID": 10,
+   "Gross_Impr": 4128000,
+   "Gross_Land": 747300,
+   "OWNER": "TESTOWNER 90EEFF",
+   "PIDN": "01-010-850",
+   "Parcel_Use": "C - Commercial",
+   "Total_Gros": 4875300,
+   "ZONING": "INDUSTRIAL"
+  },
+  {
+   "ADDRESS": "4773 TEST ST",
+   "FID": 11,
+   "Gross_Impr": 871400,
+   "Gross_Land": 372000,
+   "OWNER": "TESTOWNER 52303D",
+   "PIDN": "01-010-820",
+   "Parcel_Use": "C - Commercial",
+   "Total_Gros": 1243400,
+   "ZONING": "INDUSTRIAL"
+  },
+  {
+   "ADDRESS": "1611 TEST ST",
+   "FID": 12,
+   "Gross_Impr": 0,
+   "Gross_Land": 20200,
+   "OWNER": "TESTOWNER 01B620",
+   "PIDN": "01-007-946",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 20200,
+   "ZONING": "COMMERCIAL 2"
+  },
+  {
+   "ADDRESS": "3549 TEST ST",
+   "FID": 13,
+   "Gross_Impr": 0,
+   "Gross_Land": 7500,
+   "OWNER": "TESTOWNER 77A61D",
+   "PIDN": "01-011-304",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 7500,
+   "ZONING": "SINGLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "3291 TEST ST",
+   "FID": 14,
+   "Gross_Impr": 0,
+   "Gross_Land": 4200,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-007-804",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 4200,
+   "ZONING": "COMMERCIAL 2"
+  },
+  {
+   "ADDRESS": "4045 TEST ST",
+   "FID": 15,
+   "Gross_Impr": 0,
+   "Gross_Land": 29700,
+   "OWNER": "TESTOWNER 758CFF",
+   "PIDN": "01-007-761",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 29700,
+   "ZONING": "SINGLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "2133 TEST ST",
+   "FID": 16,
+   "Gross_Impr": 0,
+   "Gross_Land": 6300,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-007-705",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 6300,
+   "ZONING": "MULTIPLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "621 TEST ST",
+   "FID": 17,
+   "Gross_Impr": 106500,
+   "Gross_Land": 34900,
+   "OWNER": "TESTOWNER DEEC39",
+   "PIDN": "01-007-831",
+   "Parcel_Use": "R - Residential",
+   "Total_Gros": 141400,
+   "ZONING": "COMMERCIAL 2"
+  },
+  {
+   "ADDRESS": "5728 TEST ST",
+   "FID": 18,
+   "Gross_Impr": 0,
+   "Gross_Land": 31800,
+   "OWNER": "TESTOWNER 321A54 LLC",
+   "PIDN": "01-007-821",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 31800,
+   "ZONING": "COMMERCIAL 2"
+  },
+  {
+   "ADDRESS": "3291 TEST ST",
+   "FID": 19,
+   "Gross_Impr": 0,
+   "Gross_Land": 3600,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-007-803",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 3600,
+   "ZONING": "COMMERCIAL 2"
+  },
+  {
+   "ADDRESS": "5997 TEST ST",
+   "FID": 20,
+   "Gross_Impr": 0,
+   "Gross_Land": 2600,
+   "OWNER": "TESTOWNER BC88A5",
+   "PIDN": "01-007-802",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 2600,
+   "ZONING": "SINGLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "4210 TEST ST",
+   "FID": 21,
+   "Gross_Impr": 0,
+   "Gross_Land": 800,
+   "OWNER": "TESTOWNER BC88A5",
+   "PIDN": "01-007-763",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 800,
+   "ZONING": "SINGLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "2133 TEST ST",
+   "FID": 22,
+   "Gross_Impr": 0,
+   "Gross_Land": 4000,
+   "OWNER": "TESTOWNER E6ADC8",
+   "PIDN": "01-007-703",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 4000,
+   "ZONING": "MULTIPLE-FAMILY RESIDENTIAL"
+  },
+  {
+   "ADDRESS": "1435 TEST ST",
+   "FID": 23,
+   "Gross_Impr": 116300,
+   "Gross_Land": 35400,
+   "OWNER": "TESTOWNER 97B6B1",
+   "PIDN": "01-007-654",
+   "Parcel_Use": "M - Mobile Home",
+   "Total_Gros": 151700,
+   "ZONING": "SINGLE-FAMILY MOBILE HOME"
+  },
+  {
+   "ADDRESS": "4544 TEST ST",
+   "FID": 24,
+   "Gross_Impr": 75400,
+   "Gross_Land": 32000,
+   "OWNER": "TESTOWNER 321A54 LLC",
+   "PIDN": "01-007-820",
+   "Parcel_Use": "R - Residential",
+   "Total_Gros": 107400,
+   "ZONING": "COMMERCIAL 2"
+  },
+  {
+   "ADDRESS": "5997 TEST ST",
+   "FID": 25,
+   "Gross_Impr": 0,
+   "Gross_Land": 7300,
+   "OWNER": "TESTOWNER BC88A5",
+   "PIDN": "01-007-801",
+   "Parcel_Use": "V - Vacant Land",
+   "Total_Gros": 7300,
+   "ZONING": "SINGLE-FAMILY RESIDENTIAL"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/RqATEQTpM1W1xU9c/arcgis/rest/services/Lots/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -132.9590249,
+    56.8067409
+   ]
+  },
+  {
+   "centroid": [
+    -132.9521695,
+    56.808567
+   ]
+  },
+  {
+   "centroid": [
+    -132.9565291,
+    56.806733
+   ]
+  },
+  {
+   "centroid": [
+    -132.951504,
+    56.8085649
+   ]
+  },
+  {
+   "centroid": [
+    -132.9557804,
+    56.8067306
+   ]
+  },
+  {
+   "centroid": [
+    -132.9569786,
+    56.808736
+   ]
+  },
+  {
+   "centroid": [
+    -132.9552812,
+    56.806729
+   ]
+  },
+  {
+   "centroid": [
+    -132.9568428,
+    56.8087385
+   ]
+  },
+  {
+   "centroid": [
+    -132.974853,
+    56.8068068
+   ]
+  },
+  {
+   "centroid": [
+    -132.9760405,
+    56.8078291
+   ]
+  },
+  {
+   "centroid": [
+    -132.9787196,
+    56.8061975
+   ]
+  },
+  {
+   "centroid": [
+    -132.9636638,
+    56.8087081
+   ]
+  },
+  {
+   "centroid": [
+    -132.9611457,
+    56.806816
+   ]
+  },
+  {
+   "centroid": [
+    -132.9604057,
+    56.808797
+   ]
+  },
+  {
+   "centroid": [
+    -132.959431,
+    56.8087955
+   ]
+  },
+  {
+   "centroid": [
+    -132.9565713,
+    56.8087852
+   ]
+  },
+  {
+   "centroid": [
+    -132.9612899,
+    56.8088377
+   ]
+  },
+  {
+   "centroid": [
+    -132.9609936,
+    56.8087024
+   ]
+  },
+  {
+   "centroid": [
+    -132.9603433,
+    56.8089289
+   ]
+  },
+  {
+   "centroid": [
+    -132.9602436,
+    56.8089853
+   ]
+  },
+  {
+   "centroid": [
+    -132.9597056,
+    56.8089332
+   ]
+  },
+  {
+   "centroid": [
+    -132.9565599,
+    56.8089039
+   ]
+  },
+  {
+   "centroid": [
+    -132.9540804,
+    56.8088469
+   ]
+  },
+  {
+   "centroid": [
+    -132.9607959,
+    56.8088246
+   ]
+  },
+  {
+   "centroid": [
+    -132.9602899,
+    56.8090355
+   ]
+  }
+ ],
+ "where": "(PIDN IS NOT NULL AND PIDN <> '' AND PIDN <> ' ') AND (1=1)"
+}

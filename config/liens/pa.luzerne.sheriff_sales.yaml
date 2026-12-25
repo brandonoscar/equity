@@ -1,0 +1,31 @@
+source_id: pa.luzerne.sheriff_sales
+state: PA
+county_fips: "42079"
+# Luzerne County PA sheriff sale list of December 2024 ('December2024Parcels_SheriffSale' of the
+# county's GIS server; 94 parcels on 2026-12-23): case number, plaintiff, defendant, the judgment
+# amount and the sale status (Active, Postponed, Cancelled with its date). One LIS_PENDENS per
+# case, dated the day the list was added (adddate, 2024-11-04; the judgment and sale days are not
+# published), the judgment as amount and the status as doc_type_raw. A cancelled sale is not
+# proof that the debt was paid, so none is marked satisfied. The county's lists of February and
+# August 2023 carry no date at all and are not read. pin is the pa.luzerne.parcels key. Debt
+# kind: judgment.
+api: arcgis
+layer_url: https://gis.luzernecounty.org/server/rest/services/Hosted/December2024Parcels_SheriffSale/FeatureServer/0
+single_partition: true
+order_by: [fid]
+select: [fid, pin, case_no_, plaintiff, defendant, judgment, status, adddate]
+date_field: adddate
+uid: [case_no_]
+doc_type: LIS_PENDENS
+doc_type_raw: {field: status}
+amount: judgment
+parties:
+  - {role: creditor, name: plaintiff}
+  - {role: debtor, name: defendant}
+parcel: {kind: pin, field: pin, county_fips: "42079"}   # = pa.luzerne.parcels parcel_id
+terms:
+  url: https://gis.luzernecounty.org/server/rest/services/PublicMap/MapServer
+  summary: "Luzerne County (PA) GIS ArcGIS Server, PublicMap MapServer (description 'Luzerne County, PA Public Map', copyright and accessInformation 'Luzerne County, PA'), layer 1 TAX PARCELS; public, no login, token or fee. No licence or use-restriction text on the service or its item info (read 2026-11-25). gis.luzernecounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

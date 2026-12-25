@@ -1,0 +1,32 @@
+source_id: oh.jackson.parcels
+state: OH
+# Jackson County (OH) parcels joined to the Auditor's property records, refreshed daily (30,569
+# rows with an owner on 2026-12-23): owner, mailing and site address, class, appraised values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services6.arcgis.com/F0O3nTvCeKfO7Yd6/arcgis/rest/services/parcel_joinedJAC/FeatureServer/0
+filter: "Parcel > ' ' AND PPOwner > ' '"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "079"}
+situs_form: line_city_state_zip
+fields:
+  parcel_id: Parcel
+  owner1: PPOwner
+  mail_line1: PPOwnerAddress1
+  mail_line2: PPOwnerAddress2
+  mail_city_state_zip: PPOwnerAddress3
+  situs_full: PPAddress      # ends in OH, with a city and ZIP on some rows: see situs_form
+  land_use_code: PPClassNumber
+  land_value: PPLandValue
+  bldg_value: PPImprValue
+  total_value: PPTotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "PPLandValue / PPImprValue / PPTotalValue = Auditor appraised (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date (sales on the layer run to December 2026)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=59503a2b0ca0451f8f1a035b893da403
+  summary: "Jackson County (OH) Auditor's ArcGIS Online account, item 'parcel_joinedJAC', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,31 @@
+source_id: ga.candler.parcels
+state: GA
+# Candler County (GA) parcels with the tax assessors' record (7,183 rows on 2026-12-23, edited
+# 2026-10-28): owner, mailing and property address, current value, homestead code. The 36 rows
+# the county marks 'NonDisclosure' or no_release are not fetched, nor the 3 outside the county.
+layer_url: https://services3.arcgis.com/iG8fhK5OCgXOEoXg/arcgis/rest/services/Parcel/FeatureServer/0
+filter: "parcel_no > ' ' AND lastname > ' ' AND no_release = 0 AND classification NOT IN ('NonDisclosure', 'NotCandler')"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "043"}
+fields:
+  parcel_id: parcel_no     # '001    003' (whitespace removed in the key)
+  tax_year: {as_retrieved: true}
+  owner1: lastname
+  mail_line1: seiownerstreetaddress
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  situs_line1: seiparcelstreetaddress
+  situs_state: {const: GA}
+  total_value: curr_val
+  homestead: {lookup: [homeexempt], codes: {S1: 'Y', S4: 'Y', S5: 'Y'}}   # Georgia DOR homestead codes (S1 regular, S4 elderly, S5 disabled veteran); S0 = none, not recorded
+value_basis: "curr_val = the assessors' current total (fair market) value; Georgia taxes 40% of it. The layer states no digest year, so values are dated by retrieval. The homestead codes SC, S3 and SG (106 parcels) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=18be6771a911474e86e4e9595e30c7fc
+  summary: "Candler County, GA ArcGIS Online organization (urlKey CandlerCountyGA), item 'Parcel' ('Candler County Parcel Layer'), public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

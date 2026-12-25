@@ -21,6 +21,7 @@ from equity.adapters import burlington_press as bp
 from equity.adapters import ccs_asp as ccs
 from equity.adapters import cogov_index as cg
 from equity.adapters import computer_arts as ca
+from equity.adapters import cott_esearch as cott
 from equity.adapters import day_index as di
 from equity.adapters import duprocess as dup
 from equity.adapters import dutchess_clerk as dc
@@ -165,6 +166,7 @@ FACTORIES = (
     bis.bis_lookup_adapters,
     edt.edoctec_records_adapters,
     dup.duprocess_adapters,
+    cott.cott_esearch_adapters,
     hel.helion_drr_adapters,
     ca.computer_arts_adapters,
     bnp.bis_namepick_adapters,
@@ -908,6 +910,35 @@ def test_bis_namepick_refuses_missing_counts_and_short_listings() -> None:
     b, _ = _adapter(bnp.BisNamePick, short, base_url=BNP_BASE)
     with pytest.raises(di.SearchRefused, match="1 records read, the site counts 2"):
         b.search(DAY)
+
+
+def test_bis_namepick_keeps_an_over_read_day_that_merges_away() -> None:
+    # The name list counts the day's party rows; the detail listing can repeat a party line
+    # (seen on Forsyth 2024-03-13), so more rows are read than counted. An over-read is kept, not
+    # refused: merge_party_rows keys on the instrument number and drops the repeat, so the extra
+    # row cannot add or change a stored document. Only an under-read (missing data) is refused.
+    anne = _bnp_group(
+        "TESTOWNER ANNE",
+        "Grantor",
+        [(2025000001, "DEED OF TRUST", 0), (2025000001, "DEED OF TRUST", 0)],
+    )
+    bank = _bnp_group("TESTOWNER BANK", "Grantee", [(2025000001, "DEED OF TRUST", 0)])
+    listing = anne + bank
+
+    def over(method: str, url: str, form: dict[str, str]) -> tuple[int, str]:
+        if url.endswith("testNameSearch.php?Accept=Accept"):
+            return 200, "<form></form>"
+        if url.endswith("testNamePick.php"):
+            return 200, _bnp_pick([(11, 1), (12, 1)])  # the site counts 2 party rows
+        return 200, f"<table>{listing}</table>"  # the listing yields 3 (a grantor line repeats)
+
+    a, _ = _adapter(bnp.BisNamePick, over, base_url=BNP_BASE)
+    found = a.search(DAY)
+    assert (found.total, found.read) == (2, 3)  # read more than counted: an over-read, kept
+    (doc,) = found.docs
+    assert doc["number"] == "2025000001"
+    assert doc["grantors"] == ["TESTOWNER ANNE"]  # the repeated grantor merged to one
+    assert doc["grantees"] == ["TESTOWNER BANK"]
 
 
 def test_bis_namepick_reads_an_empty_day_without_a_listing() -> None:

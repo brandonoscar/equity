@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "18-09B-0",
+   "CoOwnerName": "",
+   "OBJECTID": 1,
+   "OwnerAddress": "6340 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "DOVER",
+   "OwnerState": "NH",
+   "OwnerZip": "03820-5105",
+   "Owner_Name": "TESTOWNER 65D1BA",
+   "PRIM_LUC": "702",
+   "PropertyAddress": "5603 TEST ST"
+  },
+  {
+   "CamaFullNumber": "17-31A-0",
+   "CoOwnerName": "",
+   "OBJECTID": 2,
+   "OwnerAddress": "8110 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-2107",
+   "Owner_Name": "TESTOWNER B96FF7",
+   "PRIM_LUC": "702",
+   "PropertyAddress": "1219 TEST ST"
+  },
+  {
+   "CamaFullNumber": "36-36-0",
+   "CoOwnerName": "TESTOWNER FE7109",
+   "OBJECTID": 3,
+   "OwnerAddress": "4130 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-0224",
+   "Owner_Name": "TESTOWNER F86000",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8664 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-1H-0",
+   "CoOwnerName": "TESTOWNER 58E847",
+   "OBJECTID": 4,
+   "OwnerAddress": "2387 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "DOVER",
+   "OwnerState": "NH",
+   "OwnerZip": "03820",
+   "Owner_Name": "TESTOWNER 35FFD1",
+   "PRIM_LUC": "907",
+   "PropertyAddress": "2285 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-1L-0",
+   "CoOwnerName": "",
+   "OBJECTID": 5,
+   "OwnerAddress": "8791 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NORTH BERWICK",
+   "OwnerState": "ME",
+   "OwnerZip": "03906",
+   "Owner_Name": "TESTOWNER 3814D8 LLC",
+   "PRIM_LUC": "440",
+   "PropertyAddress": "6388 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-1E-0",
+   "CoOwnerName": "TESTOWNER 304B5B",
+   "OBJECTID": 6,
+   "OwnerAddress": "4758 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "AMBLER",
+   "OwnerState": "PA",
+   "OwnerZip": "19002",
+   "Owner_Name": "TESTOWNER 9CC8AA",
+   "PRIM_LUC": "390",
+   "PropertyAddress": "3381 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-1F-0",
+   "CoOwnerName": "TESTOWNER 304B5B",
+   "OBJECTID": 7,
+   "OwnerAddress": "4758 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "AMBLER",
+   "OwnerState": "PA",
+   "OwnerZip": "19002",
+   "Owner_Name": "TESTOWNER 9CC8AA",
+   "PRIM_LUC": "390",
+   "PropertyAddress": "3381 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-1G-0",
+   "CoOwnerName": "",
+   "OBJECTID": 8,
+   "OwnerAddress": "1760 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER 22EB03 LLC",
+   "PRIM_LUC": "390",
+   "PropertyAddress": "3381 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-1I-0",
+   "CoOwnerName": "",
+   "OBJECTID": 9,
+   "OwnerAddress": "7519 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER C2AE65 LLC",
+   "PRIM_LUC": "401",
+   "PropertyAddress": "4027 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-1K-0",
+   "CoOwnerName": "",
+   "OBJECTID": 10,
+   "OwnerAddress": "7338 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "WOBURN",
+   "OwnerState": "MA",
+   "OwnerZip": "01801",
+   "Owner_Name": "TESTOWNER 924A70 LLC",
+   "PRIM_LUC": "390",
+   "PropertyAddress": "6388 TEST ST"
+  },
+  {
+   "CamaFullNumber": "03-36-0",
+   "CoOwnerName": "",
+   "OBJECTID": 11,
+   "OwnerAddress": "411 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-3019",
+   "Owner_Name": "TESTOWNER 4D799F",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "1205 TEST ST"
+  },
+  {
+   "CamaFullNumber": "03-150-0",
+   "CoOwnerName": "",
+   "OBJECTID": 12,
+   "OwnerAddress": "1283 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER 4AB814",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "7887 TEST ST"
+  },
+  {
+   "CamaFullNumber": "03-149-0",
+   "CoOwnerName": "",
+   "OBJECTID": 13,
+   "OwnerAddress": "3436 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER 800A47",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8715 TEST ST"
+  },
+  {
+   "CamaFullNumber": "21-102-0",
+   "CoOwnerName": "TESTOWNER 8AADB7",
+   "OBJECTID": 14,
+   "OwnerAddress": "2391 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-1741",
+   "Owner_Name": "TESTOWNER 7EC071",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8109 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3G-0",
+   "CoOwnerName": "TESTOWNER A221E1",
+   "OBJECTID": 15,
+   "OwnerAddress": "5658 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER AA7BF2",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "3253 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3F-0",
+   "CoOwnerName": "TESTOWNER 659D37",
+   "OBJECTID": 16,
+   "OwnerAddress": "7954 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "DOVER",
+   "OwnerState": "NH",
+   "OwnerZip": "03820",
+   "Owner_Name": "TESTOWNER 13002E",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "4153 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3E-0",
+   "CoOwnerName": "TESTOWNER 8DDA37",
+   "OBJECTID": 17,
+   "OwnerAddress": "2965 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-2826",
+   "Owner_Name": "TESTOWNER 0F5D62",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8160 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3D-0",
+   "CoOwnerName": "TESTOWNER 4E5CD8",
+   "OBJECTID": 18,
+   "OwnerAddress": "6080 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER DF5C7F",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "4163 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3H-0",
+   "CoOwnerName": "",
+   "OBJECTID": 19,
+   "OwnerAddress": "1380 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER EC5834",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8902 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3I-0",
+   "CoOwnerName": "TESTOWNER DBA058",
+   "OBJECTID": 20,
+   "OwnerAddress": "2381 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER 132D07",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8409 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3J-0",
+   "CoOwnerName": "TESTOWNER E9F89A",
+   "OBJECTID": 21,
+   "OwnerAddress": "5365 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-2826",
+   "Owner_Name": "TESTOWNER C3816E",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8768 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3C-0",
+   "CoOwnerName": "",
+   "OBJECTID": 22,
+   "OwnerAddress": "348 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER 67EAC8",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "7813 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3B-0",
+   "CoOwnerName": "",
+   "OBJECTID": 23,
+   "OwnerAddress": "4286 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-2829",
+   "Owner_Name": "TESTOWNER B28E44",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "8459 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3A-0",
+   "CoOwnerName": "",
+   "OBJECTID": 24,
+   "OwnerAddress": "8391 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878-2829",
+   "Owner_Name": "TESTOWNER CA14E7",
+   "PRIM_LUC": "101",
+   "PropertyAddress": "3529 TEST ST"
+  },
+  {
+   "CamaFullNumber": "53-3U-0",
+   "CoOwnerName": "",
+   "OBJECTID": 25,
+   "OwnerAddress": "5658 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SOMERSWORTH",
+   "OwnerState": "NH",
+   "OwnerZip": "03878",
+   "Owner_Name": "TESTOWNER 8D082E",
+   "PRIM_LUC": "132",
+   "PropertyAddress": "5938 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/XkdDZYW8NX3K6bNb/arcgis/rest/services/AxisGISDataSync/FeatureServer/26",
+ "shapes": [
+  {
+   "centroid": [
+    -70.8614885,
+    43.2374049
+   ]
+  },
+  {
+   "centroid": [
+    -70.8635044,
+    43.2437317
+   ]
+  },
+  {
+   "centroid": [
+    -70.8804319,
+    43.2395043
+   ]
+  },
+  {
+   "centroid": [
+    -70.8872562,
+    43.2400419
+   ]
+  },
+  {
+   "centroid": [
+    -70.8878485,
+    43.2431637
+   ]
+  },
+  {
+   "centroid": [
+    -70.8843686,
+    43.2380136
+   ]
+  },
+  {
+   "centroid": [
+    -70.8848886,
+    43.23876
+   ]
+  },
+  {
+   "centroid": [
+    -70.8866928,
+    43.2388206
+   ]
+  },
+  {
+   "centroid": [
+    -70.885371,
+    43.2397149
+   ]
+  },
+  {
+   "centroid": [
+    -70.8854953,
+    43.2413427
+   ]
+  },
+  {
+   "centroid": [
+    -70.8519022,
+    43.2543987
+   ]
+  },
+  {
+   "centroid": [
+    -70.8523699,
+    43.2546827
+   ]
+  },
+  {
+   "centroid": [
+    -70.8523938,
+    43.2544399
+   ]
+  },
+  {
+   "centroid": [
+    -70.8711473,
+    43.2431835
+   ]
+  },
+  {
+   "centroid": [
+    -70.8941911,
+    43.2816035
+   ]
+  },
+  {
+   "centroid": [
+    -70.8939597,
+    43.2818932
+   ]
+  },
+  {
+   "centroid": [
+    -70.8936418,
+    43.2821252
+   ]
+  },
+  {
+   "centroid": [
+    -70.8933223,
+    43.2823916
+   ]
+  },
+  {
+   "centroid": [
+    -70.8951281,
+    43.2820581
+   ]
+  },
+  {
+   "centroid": [
+    -70.8949322,
+    43.282474
+   ]
+  },
+  {
+   "centroid": [
+    -70.8946235,
+    43.282667
+   ]
+  },
+  {
+   "centroid": [
+    -70.8942869,
+    43.2828413
+   ]
+  },
+  {
+   "centroid": [
+    -70.8953216,
+    43.2831502
+   ]
+  },
+  {
+   "centroid": [
+    -70.896008,
+    43.2834931
+   ]
+  },
+  {
+   "centroid": [
+    -70.8952844,
+    43.2813157
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND Owner_Name > ' ') AND (1=1)"
+}

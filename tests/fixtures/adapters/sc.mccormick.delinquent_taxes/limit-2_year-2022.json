@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "770.55",
+   "bill": "2022-000003225",
+   "cost": "323.66",
+   "description": "TESTOWNER C95FB0",
+   "issue_date": "2024-02-01",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "088-00-15-019.",
+   "market_value": "19700",
+   "notice": "000003225",
+   "owner": "TESTOWNER 3462C2",
+   "penalty": "58.29",
+   "property_address": "",
+   "status": "Sold at Tax Sale",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "1304.26",
+   "bill": "2022-000007225",
+   "cost": "323.66",
+   "description": "TESTOWNER F42289",
+   "issue_date": "2024-03-07",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "126-09-02-015.",
+   "market_value": "37210",
+   "notice": "000007225",
+   "owner": "TESTOWNER DAE4F3",
+   "penalty": "117.47",
+   "property_address": "1314 TEST ST",
+   "status": "Sold at Tax Sale",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://mccormicktreasurer.qpaybill.com"
+}

@@ -1,0 +1,28 @@
+source_id: ga.fayette.parcels
+state: GA
+# Fayette County (GA) ArcGIS Online item 'Parcels_Data_SAGES' (owner admin_fayettecounty;
+# 'Parcel drawn and Maintained by Fayette County Tax Assessor office for taxation record
+# keeping'; 49,139 rows on 2026-12-18, data edited 2026-12-18): parcel number, property address
+# and zoning. NO owner names or values: the county's public parcel layers with owner names
+# (TaxParcels_public, data edited 2019-05-29) are years out of date and are not used.
+layer_url: https://services5.arcgis.com/Hg5aLg4LtSINzVWa/arcgis/rest/services/Parcels_Data_SAGES/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "113"}
+fields:
+  parcel_id: PARCEL_NO   # '042901007' / '0411  001' (whitespace removed in the key); PARCEL_KEY is a dashed form
+  situs_line1: [street_number, street_prefix, street_name, street_type, street_suffix, unit_type,
+                unit_number]
+  situs_city: City
+  situs_state: {const: GA}
+  situs_zip: ZipCode
+  zoning: Zoning         # 'NA' inside city limits (kept as published)
+value_basis: "The layer has no owner or value fields, so no owner or assessment facts are emitted. street_number is blank on parcels without a site address (the address then carries only city and ZIP) and 0 on 10 of the first 4,000 rows (kept as published). single_line_address (the same address as one string) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fc67df19732e4bbb8b496db8ae25307b
+  summary: "Fayette County (GA) ArcGIS Online organization ('Fayette County, GA'), item 'Parcels_Data_SAGES' (owner admin_fayettecounty, accessInformation 'Bryan Fairrel', description 'Parcel Polygons for Fayette County Ga'), public hosted feature service, no login, token or fee. licenseInfo is empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "01-01-01",
+   "ShortName": "TESTOWNER 7B2EA1 LLC",
+   "Situs": "TESTOWNER E3138B"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "01-01-04",
+   "ShortName": "TESTOWNER D592B4",
+   "Situs": "TESTOWNER 177F6F"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "01-01-04A",
+   "ShortName": "TESTOWNER 4C8507",
+   "Situs": "TESTOWNER 177F6F"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "01-01-05",
+   "ShortName": "TESTOWNER 131FF1",
+   "Situs": "TESTOWNER 177F6F"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "01-01-06",
+   "ShortName": "TESTOWNER 05A011",
+   "Situs": "TESTOWNER 40FA60"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "01-01-09A",
+   "ShortName": "TESTOWNER FE521C",
+   "Situs": "TESTOWNER 177F6F"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "01-01-09B",
+   "ShortName": "TESTOWNER 881EE4",
+   "Situs": "TESTOWNER 177F6F"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "01-01-100",
+   "ShortName": "TESTOWNER EA0CBF",
+   "Situs": "TESTOWNER B31507"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "01-01-101",
+   "ShortName": "TESTOWNER 6EB533 CO",
+   "Situs": "TESTOWNER 9F98D7"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "01-01-102",
+   "ShortName": "TESTOWNER 243DBE",
+   "Situs": "TESTOWNER 0DB908"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "01-01-102A",
+   "ShortName": "TESTOWNER 6AB272",
+   "Situs": "TESTOWNER 276F46"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "01-01-102B",
+   "ShortName": "TESTOWNER D0A510",
+   "Situs": "TESTOWNER 9F98D7"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "01-01-103",
+   "ShortName": "TESTOWNER 6EB533 CO",
+   "Situs": "TESTOWNER 9F98D7"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "01-01-103A",
+   "ShortName": "TESTOWNER 68882E",
+   "Situs": "TESTOWNER 9F98D7"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "01-01-107",
+   "ShortName": "TESTOWNER 9433D2",
+   "Situs": "TESTOWNER 5E1A30"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "01-01-107A",
+   "ShortName": "TESTOWNER B6EBCF",
+   "Situs": "TESTOWNER 770E67"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "01-01-107B",
+   "ShortName": "TESTOWNER FCCAAA",
+   "Situs": "TESTOWNER 7F8458"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "01-01-108",
+   "ShortName": "TESTOWNER 8AAF85",
+   "Situs": "TESTOWNER A30FD6"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "01-01-109",
+   "ShortName": "TESTOWNER 12CB87",
+   "Situs": "TESTOWNER DFCBE1"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "01-01-11",
+   "ShortName": "TESTOWNER CAB43A",
+   "Situs": "TESTOWNER 87C97B"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "01-01-110",
+   "ShortName": "TESTOWNER 031D00 LTD",
+   "Situs": "TESTOWNER 9F98D7"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "01-01-111",
+   "ShortName": "TESTOWNER 1F2C50",
+   "Situs": "TESTOWNER F30EDB"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "01-01-112",
+   "ShortName": "TESTOWNER 1F2C50",
+   "Situs": "TESTOWNER 9F98D7"
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "01-01-112A",
+   "ShortName": "TESTOWNER 607771",
+   "Situs": "TESTOWNER 460D27"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "01-01-112B",
+   "ShortName": "TESTOWNER 1F2C50",
+   "Situs": "TESTOWNER 9F98D7"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/6h8O0NpKpUyHiCti/arcgis/rest/services/Venango_County_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.5602362,
+    41.6208713
+   ]
+  },
+  {
+   "centroid": [
+    -79.5440618,
+    41.6170743
+   ]
+  },
+  {
+   "centroid": [
+    -79.5461147,
+    41.6201796
+   ]
+  },
+  {
+   "centroid": [
+    -79.5379276,
+    41.6219192
+   ]
+  },
+  {
+   "centroid": [
+    -79.5398615,
+    41.6201242
+   ]
+  },
+  {
+   "centroid": [
+    -79.5339657,
+    41.6204297
+   ]
+  },
+  {
+   "centroid": [
+    -79.5322019,
+    41.6187414
+   ]
+  },
+  {
+   "centroid": [
+    -79.5693679,
+    41.5950548
+   ]
+  },
+  {
+   "centroid": [
+    -79.5522795,
+    41.5964894
+   ]
+  },
+  {
+   "centroid": [
+    -79.5699045,
+    41.5925701
+   ]
+  },
+  {
+   "centroid": [
+    -79.5673957,
+    41.5900642
+   ]
+  },
+  {
+   "centroid": [
+    -79.5668174,
+    41.5917711
+   ]
+  },
+  {
+   "centroid": [
+    -79.5498768,
+    41.5939958
+   ]
+  },
+  {
+   "centroid": [
+    -79.5595209,
+    41.5895902
+   ]
+  },
+  {
+   "centroid": [
+    -79.532933,
+    41.5981128
+   ]
+  },
+  {
+   "centroid": [
+    -79.5289093,
+    41.5982471
+   ]
+  },
+  {
+   "centroid": [
+    -79.5306697,
+    41.5978835
+   ]
+  },
+  {
+   "centroid": [
+    -79.5375543,
+    41.5966005
+   ]
+  },
+  {
+   "centroid": [
+    -79.5356877,
+    41.5942412
+   ]
+  },
+  {
+   "centroid": [
+    -79.5246204,
+    41.6231717
+   ]
+  },
+  {
+   "centroid": [
+    -79.5377411,
+    41.5915029
+   ]
+  },
+  {
+   "centroid": [
+    -79.5293057,
+    41.5945279
+   ]
+  },
+  {
+   "centroid": [
+    -79.5266408,
+    41.5889665
+   ]
+  },
+  {
+   "centroid": [
+    -79.5304901,
+    41.5869003
+   ]
+  },
+  {
+   "centroid": [
+    -79.5296986,
+    41.584426
+   ]
+  }
+ ],
+ "where": "1=1"
+}

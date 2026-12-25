@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OWNER_ADDR": "TESTOWNER E249DD",
+   "OWNER_NAME": "TESTOWNER 071BF8",
+   "PARCELID": "302-000-001-112-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 2,
+   "OWNER_ADDR": "TESTOWNER 289DD3",
+   "OWNER_NAME": "TESTOWNER 25B891 LLC",
+   "PARCELID": "302-000-001-109-01",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49546",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 4,
+   "OWNER_ADDR": "TESTOWNER E249DD",
+   "OWNER_NAME": "TESTOWNER 071BF8",
+   "PARCELID": "301-000-000-007-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 5,
+   "OWNER_ADDR": "TESTOWNER 7AA30D",
+   "OWNER_NAME": "TESTOWNER B1AE68",
+   "PARCELID": "304-000-000-077-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 6,
+   "OWNER_ADDR": "TESTOWNER 1410FB",
+   "OWNER_NAME": "TESTOWNER 1AF6F9 LLC",
+   "PARCELID": "301-000-000-705-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49507",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 8,
+   "OWNER_ADDR": "TESTOWNER CF7F12",
+   "OWNER_NAME": "TESTOWNER 09D950 LLC",
+   "PARCELID": "304-000-000-627-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "48084",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 9,
+   "OWNER_ADDR": "TESTOWNER 7C7C94",
+   "OWNER_NAME": "TESTOWNER FB09A9",
+   "PARCELID": "303-000-000-028-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 10,
+   "OWNER_ADDR": "TESTOWNER FC2C29",
+   "OWNER_NAME": "TESTOWNER AA9278 CORP",
+   "PARCELID": "304-000-000-614-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49720",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 11,
+   "OWNER_ADDR": "TESTOWNER 1A2942",
+   "OWNER_NAME": "TESTOWNER F32C59 INC",
+   "PARCELID": "304-000-000-641-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 12,
+   "OWNER_ADDR": "TESTOWNER 1A2942",
+   "OWNER_NAME": "TESTOWNER 54C6F8 LLC",
+   "PARCELID": "304-000-000-627-01",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 13,
+   "OWNER_ADDR": "TESTOWNER 00270D",
+   "OWNER_NAME": "TESTOWNER 76AE59 INC",
+   "PARCELID": "304-000-000-625-00",
+   "PARCEL_ADD": null,
+   "STATE": "IN",
+   "ZIP": "46737",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 14,
+   "OWNER_ADDR": "TESTOWNER 1A2942",
+   "OWNER_NAME": "TESTOWNER 54C6F8 LLC",
+   "PARCELID": "304-000-000-624-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 15,
+   "OWNER_ADDR": "TESTOWNER 698CF7",
+   "OWNER_NAME": "TESTOWNER 3C2BEA LLC",
+   "PARCELID": "304-000-000-623-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 16,
+   "OWNER_ADDR": "TESTOWNER E249DD",
+   "OWNER_NAME": "TESTOWNER 9E1C9A",
+   "PARCELID": "303-000-000-950-01",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 17,
+   "OWNER_ADDR": "TESTOWNER FDB349",
+   "OWNER_NAME": "TESTOWNER FD8EFB",
+   "PARCELID": "303-000-000-039-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 18,
+   "OWNER_ADDR": "TESTOWNER 396BC4",
+   "OWNER_NAME": "TESTOWNER 330549",
+   "PARCELID": "303-000-000-038-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 19,
+   "OWNER_ADDR": "TESTOWNER 44B4AC",
+   "OWNER_NAME": "TESTOWNER 50C82F",
+   "PARCELID": "303-000-000-037-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 20,
+   "OWNER_ADDR": "TESTOWNER 224100",
+   "OWNER_NAME": "TESTOWNER 50855C",
+   "PARCELID": "303-000-000-036-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 21,
+   "OWNER_ADDR": "TESTOWNER 1CF683",
+   "OWNER_NAME": "TESTOWNER 494303",
+   "PARCELID": "303-000-000-035-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 22,
+   "OWNER_ADDR": "TESTOWNER FC2C29",
+   "OWNER_NAME": "TESTOWNER B042F6",
+   "PARCELID": "303-000-000-034-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49720",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 23,
+   "OWNER_ADDR": "TESTOWNER 1CB80C",
+   "OWNER_NAME": "TESTOWNER 21DAE1",
+   "PARCELID": "303-000-000-033-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49092",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 24,
+   "OWNER_ADDR": "TESTOWNER CD5345",
+   "OWNER_NAME": "TESTOWNER A7C7C7",
+   "PARCELID": "303-000-000-032-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 25,
+   "OWNER_ADDR": "TESTOWNER 50AE85",
+   "OWNER_NAME": "TESTOWNER 183BA8",
+   "PARCELID": "303-000-000-031-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 26,
+   "OWNER_ADDR": "TESTOWNER B523D0",
+   "OWNER_NAME": "TESTOWNER 0F1318 LLC",
+   "PARCELID": "303-000-000-030-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  },
+  {
+   "OBJECTID": 27,
+   "OWNER_ADDR": "TESTOWNER BF41E5",
+   "OWNER_NAME": "TESTOWNER BC9349",
+   "PARCELID": "303-000-000-029-00",
+   "PARCEL_ADD": null,
+   "STATE": "MI",
+   "ZIP": "49036",
+   "ZONING": null
+  }
+ ],
+ "layer": "https://services2.arcgis.com/OHynDFZ1SVDsGFwm/arcgis/rest/services/BranchCountyParcels/FeatureServer/191",
+ "shapes": [
+  {
+   "centroid": [
+    -84.9792338,
+    41.9522566
+   ]
+  },
+  {
+   "centroid": [
+    -84.979385,
+    41.9457327
+   ]
+  },
+  {
+   "centroid": [
+    -85.000751,
+    41.9406589
+   ]
+  },
+  {
+   "centroid": [
+    -85.0164727,
+    41.9439503
+   ]
+  },
+  {
+   "centroid": [
+    -84.9773303,
+    41.9341975
+   ]
+  },
+  {
+   "centroid": [
+    -85.0211033,
+    41.9346132
+   ]
+  },
+  {
+   "centroid": [
+    -85.0126376,
+    41.9501607
+   ]
+  },
+  {
+   "centroid": [
+    -85.0164042,
+    41.9337318
+   ]
+  },
+  {
+   "centroid": [
+    -85.0186084,
+    41.9334825
+   ]
+  },
+  {
+   "centroid": [
+    -85.0220153,
+    41.9331402
+   ]
+  },
+  {
+   "centroid": [
+    -85.0192288,
+    41.9350174
+   ]
+  },
+  {
+   "centroid": [
+    -85.0179898,
+    41.9350217
+   ]
+  },
+  {
+   "centroid": [
+    -85.0161106,
+    41.9350292
+   ]
+  },
+  {
+   "centroid": [
+    -85.0151759,
+    41.9522703
+   ]
+  },
+  {
+   "centroid": [
+    -85.0123128,
+    41.9522807
+   ]
+  },
+  {
+   "centroid": [
+    -85.0119801,
+    41.95228
+   ]
+  },
+  {
+   "centroid": [
+    -85.0116473,
+    41.9522795
+   ]
+  },
+  {
+   "centroid": [
+    -85.0113145,
+    41.9522797
+   ]
+  },
+  {
+   "centroid": [
+    -85.0109818,
+    41.9522805
+   ]
+  },
+  {
+   "centroid": [
+    -85.0106491,
+    41.9522813
+   ]
+  },
+  {
+   "centroid": [
+    -85.0108186,
+    41.9487195
+   ]
+  },
+  {
+   "centroid": [
+    -85.0108613,
+    41.9483703
+   ]
+  },
+  {
+   "centroid": [
+    -85.0106897,
+    41.9480258
+   ]
+  },
+  {
+   "centroid": [
+    -85.0106899,
+    41.9478306
+   ]
+  },
+  {
+   "centroid": [
+    -85.0111003,
+    41.9479163
+   ]
+  }
+ ],
+ "where": "(PARCELID LIKE '%-%' AND OWNER_NAME > ' ') AND (1=1)"
+}

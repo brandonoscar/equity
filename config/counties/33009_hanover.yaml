@@ -1,0 +1,32 @@
+source_id: nh.hanover.parcels
+state: NH
+# Town of Hanover (NH, Grafton County) parcels with the assessor's records (3,516 rows with an
+# owner on 2026-12-23, edited 2026-12-20): owner, co-owner, mailing address, property address.
+# nh.statewide.parcels has no owner names.
+layer_url: https://services5.arcgis.com/rdJ2ehOugHqP6CdX/arcgis/rest/services/AxisGISDataSync/FeatureServer/89
+filter: "CamaFullNumber IS NOT NULL AND OWNER_NAME > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "009"}
+# CamaFullNumber is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "HANOVER "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OWNER_NAME
+  owner2: CoOwner_Full_Name
+  mail_line1: MAILING_ADDRESS
+  mail_line2: MAILING_ADDRESS_2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: LOCATION
+  situs_state: {const: NH}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e7acfceef21c444c97e91e28c1d22352
+  summary: "Town of Hanover, NH ArcGIS Online account, item 'AxisGISDataSync', credit 'CAI Technologies', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

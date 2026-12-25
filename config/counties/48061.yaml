@@ -1,0 +1,38 @@
+source_id: tx.cameron.parcels
+state: TX
+# Cameron County (TX) GIS 'PARCELS' (hosted feature layer CamCoGIS.DBO.Parcles26 in the county
+# GIS org, item owner CAMERONCOUNTY_GIS3; parcel shapes joined to the Cameron Appraisal District
+# roll, data date Parcel_Dat 2025-12-30 on all but 342 rows; 187,706 rows on 2026-12-19):
+# owner, owner mailing address, situs.
+# tx.statewide.parcels (StratMap, annual) keys the same district property id.
+# The filter drops 269 shapes with PROP_ID 0 (no property record; they would all share the key
+# '0') and 177 accounts whose Tax_Owner is the district's placeholder 'Undefined: NO DEED FOUND'
+# (and similar 'Undefined: ...' research notes), which are not owner names.
+# Tax_Addr00 (41 rows, some with an embedded line break) is a second mailing line; mapped as
+# published.
+layer_url: https://services5.arcgis.com/p65BQlkv8na0Y5l9/arcgis/rest/services/PARCELS/FeatureServer/0
+filter: "PROP_ID > 0 AND (Tax_Owner IS NULL OR Tax_Owner NOT LIKE 'Undefined%')"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "061"}
+fields:
+  parcel_id: PROP_ID     # Cameron AD property id, e.g. 173810 (GEO_ID is the map id)
+  owner1: Tax_Owner
+  mail_line1: Tax_Addres
+  mail_line2: Tax_Addr00
+  mail_city: Tax_Addr01
+  mail_state: Tax_Addr02
+  mail_zip: Tax_Addr03
+  situs_line1: {join: [CAD_Situs_, CAD_Situ00, CAD_Situ01, CAD_Situ02]}   # number, prefix, street, suffix
+  situs_city: CAD_Situ03
+  situs_state: {const: TX}
+extra_pii: [Business_N, CAD_Situ04]
+value_basis: "The layer carries no value fields; no assessment facts are emitted. Document_N / Deed_Type / volume / page (the last deed's county clerk number, type and volume-page) have no recording date (Parcel_Dat is the data extract date), so no instrument is written. exms (exemption codes), legal description, subdivision, lot and block are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6ff181794f3447aebf305e13bbf0b9f9
+  summary: "Cameron County (TX) GIS ArcGIS Online item 'PARCELS' (6ff181794f3447aebf305e13bbf0b9f9, owner CAMERONCOUNTY_GIS3, snippet 'CAMERON COUNTY PARCELS'), public hosted feature layer, no login, token or fee; links each row to the appraisal district's Prodigy CAD property page and the county clerk's public search. Item licenseInfo empty; no use constraint, copyright or disclaimer on the item, service or layer (read 2026-12-19); no resale, redistribution, commercial-use or mailing-list clause found. The county's yearly copies (PARCELS_2023, PARCELS_2024) carry no licence either. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

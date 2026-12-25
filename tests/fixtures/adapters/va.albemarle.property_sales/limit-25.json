@@ -1,0 +1,256 @@
+{
+ "layer": "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/parcel_info/FeatureServer/2",
+ "rows": [
+  {
+   "ESRI_OID": 1,
+   "REM_PIN": "00200000000100",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "WB97",
+   "deedpage": "063",
+   "saledate": "07/18/2000",
+   "saledate_plus1": 963964800000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 2,
+   "REM_PIN": "00200000000100",
+   "ValidityCode": null,
+   "deedbook": "4040",
+   "deedpage": "224",
+   "saledate": "06/07/2011",
+   "saledate_plus1": 1307491200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 3,
+   "REM_PIN": "00200000000100",
+   "ValidityCode": "Invalid Land",
+   "deedbook": "4417",
+   "deedpage": "437",
+   "saledate": "09/26/2013",
+   "saledate_plus1": 1380240000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 4,
+   "REM_PIN": "00200000000100",
+   "ValidityCode": "Multi Parcel Valid",
+   "deedbook": "3641",
+   "deedpage": "450",
+   "saledate": "08/29/2008",
+   "saledate_plus1": 1220054400000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 5,
+   "REM_PIN": "00200000000100",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "3088",
+   "deedpage": "577",
+   "saledate": "10/18/2005",
+   "saledate_plus1": 1129680000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 7,
+   "REM_PIN": "00200000000200",
+   "ValidityCode": null,
+   "deedbook": "4040",
+   "deedpage": "224",
+   "saledate": "06/07/2011",
+   "saledate_plus1": 1307491200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 8,
+   "REM_PIN": "00200000000200",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "WB97",
+   "deedpage": "063",
+   "saledate": "07/18/2000",
+   "saledate_plus1": 963964800000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 9,
+   "REM_PIN": "00200000000200",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "3088",
+   "deedpage": "577",
+   "saledate": "10/18/2005",
+   "saledate_plus1": 1129680000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 10,
+   "REM_PIN": "00200000000200",
+   "ValidityCode": null,
+   "deedbook": "4417",
+   "deedpage": "437",
+   "saledate": "09/26/2013",
+   "saledate_plus1": 1380240000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 12,
+   "REM_PIN": "00200000000200",
+   "ValidityCode": "Multi Parcel Valid",
+   "deedbook": "3641",
+   "deedpage": "450",
+   "saledate": "08/29/2008",
+   "saledate_plus1": 1220054400000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 13,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": null,
+   "deedbook": "4040",
+   "deedpage": "224",
+   "saledate": "06/07/2011",
+   "saledate_plus1": 1307491200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 14,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": "Invalid Land",
+   "deedbook": "4417",
+   "deedpage": "437",
+   "saledate": "09/26/2013",
+   "saledate_plus1": 1380240000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 15,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": "Invalid Land",
+   "deedbook": "N/A",
+   "deedpage": "",
+   "saledate": "12/21/2023",
+   "saledate_plus1": 1703203200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 16,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": "Invalid Land",
+   "deedbook": "WB169",
+   "deedpage": "93",
+   "saledate": "06/12/2019",
+   "saledate_plus1": 1560384000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 17,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "WB97",
+   "deedpage": "063",
+   "saledate": "07/18/2000",
+   "saledate_plus1": 963964800000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 18,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "WB125",
+   "deedpage": "397",
+   "saledate": "10/08/2008",
+   "saledate_plus1": 1223510400000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 19,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": null,
+   "deedbook": "4040",
+   "deedpage": "217",
+   "saledate": "06/07/2011",
+   "saledate_plus1": 1307491200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 21,
+   "REM_PIN": "00200000000300",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "3088",
+   "deedpage": "577",
+   "saledate": "10/18/2005",
+   "saledate_plus1": 1129680000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 22,
+   "REM_PIN": "00300000000100",
+   "ValidityCode": "Invalid Land",
+   "deedbook": "WB169",
+   "deedpage": "94",
+   "saledate": "06/12/2019",
+   "saledate_plus1": 1560384000000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 23,
+   "REM_PIN": "00300000000100",
+   "ValidityCode": "Invalid Land",
+   "deedbook": "N/A",
+   "deedpage": "",
+   "saledate": "12/21/2023",
+   "saledate_plus1": 1703203200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 24,
+   "REM_PIN": "00300000000100",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "WB125",
+   "deedpage": "397",
+   "saledate": "10/08/2008",
+   "saledate_plus1": 1223510400000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 25,
+   "REM_PIN": "00300000000100",
+   "ValidityCode": null,
+   "deedbook": "4040",
+   "deedpage": "217",
+   "saledate": "06/07/2011",
+   "saledate_plus1": 1307491200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 26,
+   "REM_PIN": "00300000000100",
+   "ValidityCode": null,
+   "deedbook": "4040",
+   "deedpage": "224",
+   "saledate": "06/07/2011",
+   "saledate_plus1": 1307491200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 27,
+   "REM_PIN": "00300000000100",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "3501",
+   "deedpage": "521",
+   "saledate": "10/11/2007",
+   "saledate_plus1": 1192147200000,
+   "saleprice": 0
+  },
+  {
+   "ESRI_OID": 28,
+   "REM_PIN": "00300000000100",
+   "ValidityCode": "Invalid Improved",
+   "deedbook": "WB120",
+   "deedpage": "407",
+   "saledate": "05/23/2007",
+   "saledate_plus1": 1179964800000,
+   "saleprice": 0
+  }
+ ],
+ "where": "(saledate_plus1 >= DATE '1901-01-01' AND saledate_plus1 <= CURRENT_TIMESTAMP)"
+}

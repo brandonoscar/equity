@@ -1,0 +1,27 @@
+source_id: mi.manistee.last_sale
+state: MI
+county_fips: "26101"
+# Manistee County MI parcel layer (the layer mi.manistee.parcels reads; 24,693 rows, 15,677 with
+# lastSaleDa on 2026-12-23): each parcel's latest sale as the layer carries it. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 26101-<BSA_PIN>: the mi.manistee.parcels key. Read
+# whole in one pass.
+api: arcgis
+layer_url: https://services5.arcgis.com/QwUGi3frbpIwhPdx/arcgis/rest/services/6_16_26_BSA_Parcels_legals/FeatureServer/0
+where: "lastSaleDa >= DATE '1901-01-01' AND lastSaleDa <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, BSA_PIN, lastSaleDa, lastSalePr]
+date_field: lastSaleDa
+single_partition: true
+uid: [BSA_PIN, lastSaleDa]
+doc_type: DEED
+doc_type_raw: Manistee County MI assessor last sale
+consideration: lastSalePr
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: BSA_PIN, county_fips: "26101"}   # = mi.manistee.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=360b432b81e147f99246736f3f90ac62
+  summary: "ArcGIS Online org of Manistee County's parcel search (owner hvasquez2; its public items are 'Manistee County Parcel Search', 'Manistee Co Parcel Map', township boundaries, roads and 2025_Manistee_6in imagery) item '6_16_26_BSA_Parcels_legals', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

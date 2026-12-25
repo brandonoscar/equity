@@ -1,7 +1,8 @@
 source_id: nj.statewide.parcels
 state: NJ
 # NJOGIS "Parcels and MOD-IV Composite of NJ": statewide parcel polygons with matched MOD-IV
-# tax-list attributes. Owner names are redacted (Daniel's Law), so no owner fields.
+# tax-list attributes. Owner names are redacted (Daniel's Law), so no owner fields; the last
+# deed (book, page, date) is written as an instrument linked to the parcel.
 layer_url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0
 order_by: OBJECTID
 location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
@@ -583,6 +584,16 @@ fields:
   land_use_code: PROP_CLASS
   situs_line1: PROP_LOC
   parcel_id: PAMS_PIN         # "<mun>_<block>_<lot>[_<qual>]", unique statewide
+  # MOD-IV last deed: book, page and date (YYMMDD text). 2026-12-22: 3,481,240 rows, DEED_DATE
+  # blank on 689,645 and DEED_BOOK on 687,701 (about 80% filled). Rows per two-digit year:
+  # 00-24 hold 48k-198k each, 25 holds 174 (154 of them January 2025, then about one a
+  # month), 26-49 hold 7-75 each and the count rises again from 50 (132) to 99 (49k). So the
+  # layer's deeds end in January 2025 and YY 25 is 2025: century_pivot 26 reads 00-25 as
+  # 2000-2025 and 26-99 as 1926-1999 (about 20 YY-25 rows after January may be 1925 deeds and
+  # are read as 2025; dates after the fetch day are dropped by the adapter).
+  deed_book: DEED_BOOK
+  deed_page: DEED_PAGE
+  deed_date: {yymmdd: DEED_DATE, century_pivot: 26}
   # Not mapped: OWNER_NAME (blank); ST_ADDRESS/CITY_STATE/ZIP_CODE (MOD-IV owner mailing
   # address of a redacted owner, and Daniel's Law also covers covered persons' addresses);
   # LAND_VAL/IMPRVT_VAL/NET_VALUE (no tax-year field to date them; see value_basis).

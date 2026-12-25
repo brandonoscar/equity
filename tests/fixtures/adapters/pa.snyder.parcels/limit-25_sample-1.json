@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145072,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": null,
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": 9340,
+   "CurLandVal": 5260,
+   "CurTotlVal": 14600,
+   "DeedBook": "1323",
+   "DeedPage": "516",
+   "LandUseCod": "F ",
+   "OBJECTID": 145073,
+   "Owner": "TESTOWNER 5C8924",
+   "Owner2": null,
+   "OwnerAddr": "TESTOWNER C986B3",
+   "OwnerAddr2": null,
+   "OwnerCity": "BEAVERTOWN              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17813,
+   "PIN": "01-05-001",
+   "SitusDesc": "TESTOWNER 1DAB1D"
+  },
+  {
+   "CurImprVal": 9210,
+   "CurLandVal": 2080,
+   "CurTotlVal": 11290,
+   "DeedBook": "1298",
+   "DeedPage": "180",
+   "LandUseCod": "R ",
+   "OBJECTID": 145074,
+   "Owner": "TESTOWNER 47FA11",
+   "Owner2": "TESTOWNER 021D78",
+   "OwnerAddr": "TESTOWNER 834FBA",
+   "OwnerAddr2": null,
+   "OwnerCity": "BEAVERTOWN              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17813,
+   "PIN": "01-05-002",
+   "SitusDesc": "TESTOWNER 172C74"
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145075,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": null,
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": 5300,
+   "CurLandVal": 2800,
+   "CurTotlVal": 8100,
+   "DeedBook": "1298",
+   "DeedPage": "180",
+   "LandUseCod": "R ",
+   "OBJECTID": 145076,
+   "Owner": "TESTOWNER 47FA11",
+   "Owner2": "TESTOWNER 021D78",
+   "OwnerAddr": "TESTOWNER 834FBA",
+   "OwnerAddr2": null,
+   "OwnerCity": "BEAVERTOWN              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17813,
+   "PIN": "01-05-003",
+   "SitusDesc": "TESTOWNER DBB70E"
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145077,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": null,
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": 23630,
+   "CurLandVal": 5160,
+   "CurTotlVal": 28790,
+   "DeedBook": "1413",
+   "DeedPage": "184",
+   "LandUseCod": "R ",
+   "OBJECTID": 145078,
+   "Owner": "TESTOWNER E9460B",
+   "Owner2": null,
+   "OwnerAddr": "TESTOWNER 44465A",
+   "OwnerAddr2": null,
+   "OwnerCity": "BEAVERTOWN              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17813,
+   "PIN": "01-05-004",
+   "SitusDesc": "TESTOWNER A53C68"
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145079,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": null,
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": 2050,
+   "CurLandVal": 770,
+   "CurTotlVal": 2820,
+   "DeedBook": "1346",
+   "DeedPage": "612",
+   "LandUseCod": "R ",
+   "OBJECTID": 145080,
+   "Owner": "TESTOWNER 529907",
+   "Owner2": null,
+   "OwnerAddr": "TESTOWNER B4756C",
+   "OwnerAddr2": null,
+   "OwnerCity": "BEAVER SPRINGS          ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17812,
+   "PIN": "01-05-005",
+   "SitusDesc": "TESTOWNER 1AC85E"
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145081,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": null,
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": 9280,
+   "CurLandVal": 2050,
+   "CurTotlVal": 11330,
+   "DeedBook": "1402",
+   "DeedPage": "561",
+   "LandUseCod": "R ",
+   "OBJECTID": 145082,
+   "Owner": "TESTOWNER DB699B",
+   "Owner2": "TESTOWNER D2B5D6",
+   "OwnerAddr": "TESTOWNER A0A021",
+   "OwnerAddr2": null,
+   "OwnerCity": "BEAVERTOWN              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17813,
+   "PIN": "01-05-006",
+   "SitusDesc": "TESTOWNER C9013D"
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145083,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "\b",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145084,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "JUNIATA CO",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145085,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145086,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145087,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": " ",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145088,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "JUNIATA CO",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145089,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "JUNIATA CO",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145090,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145091,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": null,
+   "CurLandVal": null,
+   "CurTotlVal": null,
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCod": null,
+   "OBJECTID": 145092,
+   "Owner": null,
+   "Owner2": null,
+   "OwnerAddr": null,
+   "OwnerAddr2": null,
+   "OwnerCity": null,
+   "OwnerSt": null,
+   "OwnerZip": null,
+   "PIN": "<Null>",
+   "SitusDesc": null
+  },
+  {
+   "CurImprVal": 34250,
+   "CurLandVal": 3760,
+   "CurTotlVal": 38010,
+   "DeedBook": "825",
+   "DeedPage": "310",
+   "LandUseCod": "F ",
+   "OBJECTID": 145093,
+   "Owner": "TESTOWNER 5D6480",
+   "Owner2": null,
+   "OwnerAddr": "TESTOWNER 1B0B46",
+   "OwnerAddr2": null,
+   "OwnerCity": "MIDDLEBURG              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17842,
+   "PIN": "01-01-002",
+   "SitusDesc": "TESTOWNER 7F90D6"
+  },
+  {
+   "CurImprVal": 34250,
+   "CurLandVal": 3760,
+   "CurTotlVal": 38010,
+   "DeedBook": "825",
+   "DeedPage": "310",
+   "LandUseCod": "F ",
+   "OBJECTID": 145094,
+   "Owner": "TESTOWNER 5D6480",
+   "Owner2": null,
+   "OwnerAddr": "TESTOWNER 1B0B46",
+   "OwnerAddr2": null,
+   "OwnerCity": "MIDDLEBURG              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17842,
+   "PIN": "01-01-002",
+   "SitusDesc": "TESTOWNER 7F90D6"
+  },
+  {
+   "CurImprVal": 21380,
+   "CurLandVal": 2000,
+   "CurTotlVal": 23380,
+   "DeedBook": "1313",
+   "DeedPage": "687",
+   "LandUseCod": "R ",
+   "OBJECTID": 145095,
+   "Owner": "TESTOWNER AE45F5",
+   "Owner2": null,
+   "OwnerAddr": "TESTOWNER D5984D",
+   "OwnerAddr2": null,
+   "OwnerCity": "BEAVERTOWN              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17813,
+   "PIN": "01-01-003",
+   "SitusDesc": "TESTOWNER E33EB6"
+  },
+  {
+   "CurImprVal": 0,
+   "CurLandVal": 5410,
+   "CurTotlVal": 5410,
+   "DeedBook": "1338",
+   "DeedPage": "133",
+   "LandUseCod": "F ",
+   "OBJECTID": 145096,
+   "Owner": "TESTOWNER 7203FF",
+   "Owner2": null,
+   "OwnerAddr": "TESTOWNER 3A8EFA",
+   "OwnerAddr2": null,
+   "OwnerCity": "MIDDLEBURG              ",
+   "OwnerSt": "PA",
+   "OwnerZip": 17842,
+   "PIN": "01-01-004",
+   "SitusDesc": "TESTOWNER 1A2796"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/SnyderOnlineParcels_July302025/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -76.9786027,
+    40.7652359
+   ]
+  },
+  {
+   "centroid": [
+    -77.1713608,
+    40.7986603
+   ]
+  },
+  {
+   "centroid": [
+    -77.1688086,
+    40.7996988
+   ]
+  },
+  {
+   "centroid": [
+    -76.8668702,
+    40.7898942
+   ]
+  },
+  {
+   "centroid": [
+    -77.1674797,
+    40.7996037
+   ]
+  },
+  {
+   "centroid": [
+    -76.8664621,
+    40.7899366
+   ]
+  },
+  {
+   "centroid": [
+    -77.1605423,
+    40.8026069
+   ]
+  },
+  {
+   "centroid": [
+    -76.9348516,
+    40.8849487
+   ]
+  },
+  {
+   "centroid": [
+    -77.1634852,
+    40.802868
+   ]
+  },
+  {
+   "centroid": [
+    -77.0460879,
+    40.7839288
+   ]
+  },
+  {
+   "centroid": [
+    -77.1626368,
+    40.8020799
+   ]
+  },
+  {
+   "centroid": [
+    -77.3254079,
+    40.7074072
+   ]
+  },
+  {
+   "centroid": [
+    -77.1109445,
+    40.6906391
+   ]
+  },
+  {
+   "centroid": [
+    -76.8153268,
+    40.8529463
+   ]
+  },
+  {
+   "centroid": [
+    -76.8248181,
+    40.8542814
+   ]
+  },
+  {
+   "centroid": [
+    -76.8897638,
+    40.886859
+   ]
+  },
+  {
+   "centroid": [
+    -77.0115234,
+    40.6586659
+   ]
+  },
+  {
+   "centroid": [
+    -77.0183189,
+    40.6578277
+   ]
+  },
+  {
+   "centroid": [
+    -76.8244687,
+    40.8539925
+   ]
+  },
+  {
+   "centroid": [
+    -77.3593367,
+    40.7523287
+   ]
+  },
+  {
+   "centroid": [
+    -76.8868802,
+    40.6861217
+   ]
+  },
+  {
+   "centroid": [
+    -77.133,
+    40.8343171
+   ]
+  },
+  {
+   "centroid": [
+    -77.1366544,
+    40.833803
+   ]
+  },
+  {
+   "centroid": [
+    -77.137569,
+    40.8348874
+   ]
+  },
+  {
+   "centroid": [
+    -77.1375818,
+    40.8389132
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,32 @@
+source_id: tx.jefferson.parcels
+state: TX
+# Jefferson County (TX) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (JCAD ArcGIS Online org, service Parcel_JeffersonCAD; 128,668
+# rows on 2026-12-18, last edited 2026-11-30).
+# Owner, mailing address, situs and homestead code. Values are not mapped (see value_basis).
+layer_url: https://services.arcgis.com/ZXAF35aJr7XcgDMv/arcgis/rest/services/Parcel_JeffersonCAD/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "245"}
+fields:
+  parcel_id: prop_id        # JCAD property id, 13546
+  owner1: file_as_na
+  mail_line1: addr_line1
+  mail_line2: addr_line2
+  mail_city: addr_city
+  mail_state: addr_state
+  mail_zip: zip
+  situs_line1: [situs, situs_st_1, situs_st_2]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  homestead: {present: HS}  # 'HS' when the homestead exemption is on the account, blank otherwise
+  land_use_code: state_code
+value_basis: "No values mapped: land_val, imprv_val and market are labelled prop_val_yr 2027 (an appraisal year not yet certified on 2026-12-18) and market is below land_val + imprv_val on homestead rows, so the columns' basis cannot be stated."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b3b34fc3040e47d19d994f72e00a4913
+  summary: "Public hosted feature service of the Jefferson Central Appraisal District's own ArcGIS Online org (urlKey JCAD), the layer its Sidwell-built parcel viewer loads (the Sidwell org's copy it first linked is gone), item 'Parcel_JeffersonCAD' (owner nwtaylor1), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 24fa78c52a9e473b9909e14b12ec0616) shows only its own disclaimer. The Sidwell sites' disclaimer (no warranty, not for legal purposes, no liability) has no licence, redistribution, commercial-use or consent clause. JCAD's own site (jcad.org, data download page) states no use restriction; its robots.txt disallows only /wp-admin/. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

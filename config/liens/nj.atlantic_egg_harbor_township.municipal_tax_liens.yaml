@@ -1,0 +1,49 @@
+source_id: nj.atlantic_egg_harbor_township.municipal_tax_liens
+state: NJ
+county_fips: "34001"   # Atlantic County (Township of Egg Harbor)
+# Township of Egg Harbor's tax sale certificates and overdue property tax, from the town's public tax page
+# (Edmunds WIPP), read account by account (20,736 accounts on 2026-12-23). Only debts are kept,
+# never the roll of owners:
+#   certificate: one row per tax sale certificate open on the lot, dated by its sale. amount is
+#     the sale amount plus the charges added since, as the page shows them. Interest and penalty
+#     are not in it (the page says to ask the tax office for the redemption amount). The holder is
+#     the creditor.
+#   tax: one row per account and tax year with quarters unpaid over 10 days past due, $10 or more
+#     in all. amount is their balance, interest what the page adds to it today.
+# Both are liens on the land ahead of other liens (N.J.S.A. 54:5-6, 54:5-9); not judgments.
+# pin is the PAMS_PIN of nj.statewide.parcels. starts: the first block of each run of about 400
+# accounts; a new block falls into the run it sorts in.
+api: nj_wipp
+url: https://wipp.edmundsassoc.com/Wipp
+town: "0108"
+collector: Township of Egg Harbor Tax Collector
+starts: ["0", "502", "522", "917", "1104", "1209", "1302", "1312", "1440", "1603", "1616",
+         "1805", "1917", "2104", "2202", "2205", "2502", "2608", "2717", "2803", "2923",
+         "3225", "3324", "3426", "3803", "3911", "4102", "4220", "5001", "5106", "5217",
+         "5402", "5425", "5604", "5701", "5812", "5947", "6102", "6301", "6318", "6505",
+         "6705", "6902", "7116", "7401", "7902", "8601", "9502"]
+select: [ref, kind, town, account, pin, block, lot, qualifier, owner, mail_line_1, mail_line_2,
+         mail_city, mail_state, mail_zip, location, class, bankruptcy, in_tax_sale, tax_year, date,
+         amount, interest, certificate, sale_date, sale_amount, later_charges, charge_types,
+         years_in_sale, creditor, label]
+date_field: date
+uid: ref
+number: ref
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: label}
+amount: amount
+tax_sale_events:
+  - {stage: certificate_sale, date: sale_date, amount: sale_amount, certificate: certificate}
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: mail_line_1, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, name: creditor}
+parcel: {kind: pin, field: pin, county_fips: "34001"}
+extra_pii: [mail_line_1, mail_line_2, location]
+terms:
+  url: https://wipp.edmundsassoc.com/Wipp/?wippid=0108
+  summary: "Township of Egg Harbor NJ's public tax page on Edmunds WIPP (account search, no login or CAPTCHA for it; login is only for saved payments). wipp.edmundsassoc.com has no robots.txt (404); no terms of use shown on the page."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

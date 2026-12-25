@@ -1,0 +1,44 @@
+source_id: ok.wagoner.parcels
+state: OK
+# Wagoner County (OK) ArcGIS Online organization (item 'ENERGOV FS', owner
+# rcooper@wagonercounty.ok.gov, snippet 'EFS - ****DO NOT ALTER****', the county's EnerGov
+# permitting feature service), layer 6 'PARCELS' (53,956 rows on 2026-12-18, data last edited
+# 2026-11-11): parcel polygons joined to the Wagoner County Assessor's roll: owner name, owner
+# mailing address, situs, property class and market land / improvement / total values.
+# INCOG's Parcels_WagonerCo (map11.incog.org, copyright 'Wagoner County Assessor', 53,962
+# rows) carries the same attributes (identical values on the accounts compared); the county's
+# own service is used. Neither has a roll-year or date field.
+# PARCELID (the 18-character Oklahoma parcel number) is blank (' ') on 1,018 rows, which carry no
+# owner, class or values either and are skipped; 12 ids repeat (a parcel drawn as several
+# polygons; the lowest OBJECTID_1 row is used). SITUS is blank on 19,911 rows. MAILINFO (filled
+# on 10,339 rows) is free text: a second owner, a trust name and date or a c/o line; it is not
+# mapped and is scrubbed as personal data.
+layer_url: https://services3.arcgis.com/isyssYY3DsxBggm1/arcgis/rest/services/ENERGOV_FS/FeatureServer/6
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "145"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCELID    # '301021-000009-001000'; ACCOUNT ('730066954') not mapped
+  owner1: OWNERS
+  mail_line1: ADD1
+  mail_line2: ADD2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE      # '74015-' / '74015-1234'
+  situs_line1: SITUS     # street address only, no situs city or ZIP
+  situs_state: {const: OK}
+  land_use_code: CLASS   # 'RR', 'UR', 'RA', 'UC', 'EXM' ...
+  land_value: LANDV
+  bldg_value: IMPRV
+  total_value: TOTALV
+extra_pii: [MAILINFO]
+value_basis: "LANDV + IMPRV + MOBHV = TOTALV on sampled rows: the Assessor's fair cash (market) land, improvement, manufactured-home and total values (MOBHV not mapped on its own). TAXABLEV is not mapped: its ratio to TOTALV (9.7%, 5.5%, 3.5% on three sampled rows) shows it is net of the 3%/5% cap and exemptions, not a fixed assessment ratio. 1,015 rows have TOTALV 0 or none. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. INCOG's copy says 'last updated July 2023', but INCOG's Creek County layer with the same wording carries 2,929 sales dated 2026, and this county service was last edited 2026-11-11, so the values are taken as current (not asserted)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3203e4d3bba64265b211a383995c0dc6
+  summary: "Wagoner County, Oklahoma ArcGIS Online organization, public hosted feature service (item owner rcooper@wagonercounty.ok.gov), no login, token or fee; 53,956 rows on 2026-12-18. Item licenseInfo, accessInformation and description empty; none of the org's 29 public items states a licence, disclaimer or use restriction. The INCOG copy's server shows INCOG's general disclaimer ('provided as a public resource for general information only ... not intended to replace any official source'); no ban on reproduction, redistribution, commercial or automated use found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

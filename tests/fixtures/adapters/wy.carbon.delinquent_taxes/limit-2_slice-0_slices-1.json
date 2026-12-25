@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "10010921",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "275.87",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2018-11-10",
+   "owner": "",
+   "past_due": "541.67",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "265.80",
+   "tax_years": "2018 2019 2020 2021 2022",
+   "type": "MH"
+  },
+  {
+   "account": "10010996",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "86.75",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2019-11-10",
+   "owner": "",
+   "past_due": "207.22",
+   "penalty": "0.00",
+   "site_address": "1907 TEST ST",
+   "site_city": "RAWLINS 0",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "120.47",
+   "tax_years": "2019 2020 2021 2022 2023 2024",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/CarbonWY"
+}

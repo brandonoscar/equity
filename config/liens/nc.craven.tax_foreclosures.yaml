@@ -1,0 +1,33 @@
+source_id: nc.craven.tax_foreclosures
+state: NC
+county_fips: "37049"
+# Craven County NC parcels sent to the county's attorney for tax foreclosure ('Foreclosure_View'
+# of the county's download service; 448 rows on 2026-12-23, 438 with the day they were sent): the
+# owner, total taxes due and the assignment number. The suit's court file number and filing date
+# are published for the few already filed. The date is the day the account went to the attorney.
+# An unpaid NC property tax is a lien on the parcel (G.S. 105-355), foreclosed in court (G.S.
+# 105-374); a senior lien. nc.craven.delinquent_taxes lists the bills themselves. The property's
+# street address is not read as the owner's. PID is the nc.craven.parcels key. Debt kind:
+# tax_delinquency.
+api: arcgis
+layer_url: https://gis.cravencountync.gov/arcgis/rest/services/DownloadLayers/MapServer/11
+single_partition: true
+where: "Date_Sent_to_Attorney IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, Tax_Num, Clerk_Court_File_Num, Date_Suit_Filed_by_Attorney,
+         Date_Sent_to_Attorney, TOTAL_TAXES_DUE, AssignmentNumber, PID, PANAME]
+date_field: Date_Sent_to_Attorney
+uid: [Tax_Num, PID, AssignmentNumber]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Craven County tax foreclosure, sent to attorney
+amount: TOTAL_TAXES_DUE
+parties:
+  - {role: debtor, name: PANAME}
+  - {role: creditor, const: Craven County Tax Collector, person_names: false}
+parcel: {kind: pin, field: PID, county_fips: "37049"}   # = nc.craven.parcels parcel_id
+terms:
+  url: https://gis.cravencountync.gov/downloads
+  summary: "Craven County GIS's own ArcGIS server (gis.cravencountync.gov), the service behind its public downloads page, which offers the same layers as free county-wide shapefiles and says 'For ArcGIS Pro users, it is recommended to add this data directly to your project via the REST Service URL.' No login, token or fee. Downloads-page disclaimer (read 2026-12-22): no warranty of accuracy, timeliness, completeness or fitness; no liability for errors or for decisions made in reliance; services may be modified or removed at will. No resale, redistribution, commercial-use or mailing-list clause. gis.cravencountync.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

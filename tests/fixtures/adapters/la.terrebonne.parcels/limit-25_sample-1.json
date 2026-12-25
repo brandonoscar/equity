@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address_Number": "442 TEST ST",
+   "Assessed_Value": 3270.0,
+   "Book": "2414      ",
+   "OBJECTID": 1,
+   "Owner_Address": "7200 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70364-0000",
+   "Owner_Name": "TESTOWNER 6E0627",
+   "Page": "562       ",
+   "ParcelNumber": "25387",
+   "Street_Name": "TESTOWNER 65C358"
+  },
+  {
+   "Address_Number": "476 TEST ST",
+   "Assessed_Value": 8740.0,
+   "Book": "1710      ",
+   "OBJECTID": 2,
+   "Owner_Address": "4387 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 49672C",
+   "Page": "540       ",
+   "ParcelNumber": "22403",
+   "Street_Name": "TESTOWNER 361ED3"
+  },
+  {
+   "Address_Number": "4541 TEST ST",
+   "Assessed_Value": 9990.0,
+   "Book": "240       ",
+   "OBJECTID": 3,
+   "Owner_Address": "602 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70364-    ",
+   "Owner_Name": "TESTOWNER 104AA7",
+   "Page": "245       ",
+   "ParcelNumber": "25763",
+   "Street_Name": "TESTOWNER 74E68B"
+  },
+  {
+   "Address_Number": "2726 TEST ST",
+   "Assessed_Value": 17920.0,
+   "Book": "686       ",
+   "OBJECTID": 4,
+   "Owner_Address": "9011 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70363-0000",
+   "Owner_Name": "TESTOWNER 86CF53",
+   "Page": "26        ",
+   "ParcelNumber": "16557",
+   "Street_Name": "TESTOWNER A04325"
+  },
+  {
+   "Address_Number": "4306 TEST ST",
+   "Assessed_Value": 13280.0,
+   "Book": "939       ",
+   "OBJECTID": 5,
+   "Owner_Address": "1761 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 9CF8F0",
+   "Page": "95        ",
+   "ParcelNumber": "28710",
+   "Street_Name": "TESTOWNER EBB699"
+  },
+  {
+   "Address_Number": "8012 TEST ST",
+   "Assessed_Value": 17200.0,
+   "Book": "2545      ",
+   "OBJECTID": 6,
+   "Owner_Address": "666 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70363-0000",
+   "Owner_Name": "TESTOWNER E7D208",
+   "Page": "738       ",
+   "ParcelNumber": "57596",
+   "Street_Name": "TESTOWNER 6224EB"
+  },
+  {
+   "Address_Number": "7113 TEST ST",
+   "Assessed_Value": 21260.0,
+   "Book": "2730      ",
+   "OBJECTID": 7,
+   "Owner_Address": "5027 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 1367D6",
+   "Page": "381       ",
+   "ParcelNumber": "41985",
+   "Street_Name": "TESTOWNER 7D1060"
+  },
+  {
+   "Address_Number": "808 TEST ST",
+   "Assessed_Value": 2440.0,
+   "Book": "          ",
+   "OBJECTID": 8,
+   "Owner_Address": "7379 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70363-    ",
+   "Owner_Name": "TESTOWNER E62BE7",
+   "Page": "          ",
+   "ParcelNumber": "18310",
+   "Street_Name": "TESTOWNER C7A507"
+  },
+  {
+   "Address_Number": "7707 TEST ST",
+   "Assessed_Value": 13710.0,
+   "Book": "1619      ",
+   "OBJECTID": 9,
+   "Owner_Address": "7120 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 3BFED2",
+   "Page": "684       ",
+   "ParcelNumber": "39635",
+   "Street_Name": "TESTOWNER 378629"
+  },
+  {
+   "Address_Number": "5372 TEST ST",
+   "Assessed_Value": 16940.0,
+   "Book": "128       ",
+   "OBJECTID": 10,
+   "Owner_Address": "4077 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 4E3AB3",
+   "Page": "380       ",
+   "ParcelNumber": "23310",
+   "Street_Name": "TESTOWNER 707AD8"
+  },
+  {
+   "Address_Number": "5108 TEST ST",
+   "Assessed_Value": 17300.0,
+   "Book": "688       ",
+   "OBJECTID": 11,
+   "Owner_Address": "555 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 8BF37F LLC",
+   "Page": "772       ",
+   "ParcelNumber": "52795",
+   "Street_Name": "TESTOWNER 3D1303"
+  },
+  {
+   "Address_Number": "4392 TEST ST",
+   "Assessed_Value": 60210.0,
+   "Book": "373       ",
+   "OBJECTID": 12,
+   "Owner_Address": "8365 TEST ST",
+   "Owner_CityStateZipCode": "SCHRIEVER LA 70395-0000",
+   "Owner_Name": "TESTOWNER D74D0E LLC",
+   "Page": "406       ",
+   "ParcelNumber": "25057",
+   "Street_Name": "TESTOWNER 3D1303"
+  },
+  {
+   "Address_Number": "7090 TEST ST",
+   "Assessed_Value": 45530.0,
+   "Book": "83        ",
+   "OBJECTID": 13,
+   "Owner_Address": "5891 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70361-0000",
+   "Owner_Name": "TESTOWNER FA8E04",
+   "Page": "366       ",
+   "ParcelNumber": "47083",
+   "Street_Name": "TESTOWNER 97E565"
+  },
+  {
+   "Address_Number": "4801 TEST ST",
+   "Assessed_Value": 1610.0,
+   "Book": "1732      ",
+   "OBJECTID": 14,
+   "Owner_Address": "4815 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER AD5C87",
+   "Page": "452       ",
+   "ParcelNumber": "20835",
+   "Street_Name": "TESTOWNER E0DF44"
+  },
+  {
+   "Address_Number": "166 TEST ST",
+   "Assessed_Value": 2850.0,
+   "Book": "145       ",
+   "OBJECTID": 15,
+   "Owner_Address": "3375 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-    ",
+   "Owner_Name": "TESTOWNER 765F35",
+   "Page": "576       ",
+   "ParcelNumber": "23325",
+   "Street_Name": "TESTOWNER E0DF44"
+  },
+  {
+   "Address_Number": "3958 TEST ST",
+   "Assessed_Value": 329110.0,
+   "Book": "1411      ",
+   "OBJECTID": 16,
+   "Owner_Address": "244 TEST ST",
+   "Owner_CityStateZipCode": "PLATTENVILLE LA 70393-0000",
+   "Owner_Name": "TESTOWNER 0937E2 LLC",
+   "Page": "235       ",
+   "ParcelNumber": "11369",
+   "Street_Name": "TESTOWNER DE136A"
+  },
+  {
+   "Address_Number": "5104 TEST ST",
+   "Assessed_Value": 64380.0,
+   "Book": "1632      ",
+   "OBJECTID": 17,
+   "Owner_Address": "7212 TEST ST",
+   "Owner_CityStateZipCode": "THIBODAUX LA 70301-    ",
+   "Owner_Name": "TESTOWNER BED9FA LLC",
+   "Page": "324       ",
+   "ParcelNumber": "45969",
+   "Street_Name": "TESTOWNER DE136A"
+  },
+  {
+   "Address_Number": "4803 TEST ST",
+   "Assessed_Value": 40750.0,
+   "Book": "785       ",
+   "OBJECTID": 18,
+   "Owner_Address": "5579 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-    ",
+   "Owner_Name": "TESTOWNER 111BB5 LLC",
+   "Page": "585       ",
+   "ParcelNumber": "11306",
+   "Street_Name": "TESTOWNER DE136A"
+  },
+  {
+   "Address_Number": "8376 TEST ST",
+   "Assessed_Value": 221900.0,
+   "Book": "828       ",
+   "OBJECTID": 19,
+   "Owner_Address": "1537 TEST ST",
+   "Owner_CityStateZipCode": "PLATTENVILLE LA 70393-0000",
+   "Owner_Name": "TESTOWNER 7D0842",
+   "Page": "886       ",
+   "ParcelNumber": "11293",
+   "Street_Name": "TESTOWNER DE136A"
+  },
+  {
+   "Address_Number": "7132 TEST ST",
+   "Assessed_Value": 92310.0,
+   "Book": "2394      ",
+   "OBJECTID": 20,
+   "Owner_Address": "8705 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 968A9B",
+   "Page": "606       ",
+   "ParcelNumber": "54590",
+   "Street_Name": "TESTOWNER A0C1DB"
+  },
+  {
+   "Address_Number": "1143 TEST ST",
+   "Assessed_Value": 128680.0,
+   "Book": "189       ",
+   "OBJECTID": 21,
+   "Owner_Address": "414 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-    ",
+   "Owner_Name": "TESTOWNER 87AE13",
+   "Page": "268       ",
+   "ParcelNumber": "39546",
+   "Street_Name": "TESTOWNER 0E459B"
+  },
+  {
+   "Address_Number": "8965 TEST ST",
+   "Assessed_Value": 64090.0,
+   "Book": "1433      ",
+   "OBJECTID": 22,
+   "Owner_Address": "7832 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 71BDB2",
+   "Page": "663       ",
+   "ParcelNumber": "52449",
+   "Street_Name": "TESTOWNER 997A98"
+  },
+  {
+   "Address_Number": "2498 TEST ST",
+   "Assessed_Value": 11670.0,
+   "Book": "1433      ",
+   "OBJECTID": 23,
+   "Owner_Address": "4922 TEST ST",
+   "Owner_CityStateZipCode": "THIBODAUX LA 70302-0000",
+   "Owner_Name": "TESTOWNER 9A0DC6 INC",
+   "Page": "663       ",
+   "ParcelNumber": "54594",
+   "Street_Name": "TESTOWNER A0C1DB"
+  },
+  {
+   "Address_Number": "6603 TEST ST",
+   "Assessed_Value": 10360.0,
+   "Book": "2640      ",
+   "OBJECTID": 24,
+   "Owner_Address": "2070 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-0000",
+   "Owner_Name": "TESTOWNER 37C27B",
+   "Page": "192       ",
+   "ParcelNumber": "54593",
+   "Street_Name": "TESTOWNER A0C1DB"
+  },
+  {
+   "Address_Number": "7078 TEST ST",
+   "Assessed_Value": 86560.0,
+   "Book": "2107      ",
+   "OBJECTID": 25,
+   "Owner_Address": "3963 TEST ST",
+   "Owner_CityStateZipCode": "HOUMA LA 70360-    ",
+   "Owner_Name": "TESTOWNER 8726C5",
+   "Page": "136       ",
+   "ParcelNumber": "54592",
+   "Street_Name": "TESTOWNER A0C1DB"
+  }
+ ],
+ "layer": "https://gis.tpcg.org/server/rest/services/Assessor/Parcel_Join/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.7178084,
+    29.6021161
+   ]
+  },
+  {
+   "centroid": [
+    -90.7244036,
+    29.5919836
+   ]
+  },
+  {
+   "centroid": [
+    -90.7222291,
+    29.6078878
+   ]
+  },
+  {
+   "centroid": [
+    -90.6792115,
+    29.5840989
+   ]
+  },
+  {
+   "centroid": [
+    -90.6731803,
+    29.5553373
+   ]
+  },
+  {
+   "centroid": [
+    -90.67508,
+    29.5644715
+   ]
+  },
+  {
+   "centroid": [
+    -90.7356032,
+    29.5732091
+   ]
+  },
+  {
+   "centroid": [
+    -90.7036333,
+    29.5944563
+   ]
+  },
+  {
+   "centroid": [
+    -90.7443596,
+    29.5704172
+   ]
+  },
+  {
+   "centroid": [
+    -90.7194123,
+    29.5806238
+   ]
+  },
+  {
+   "centroid": [
+    -90.7094459,
+    29.578467
+   ]
+  },
+  {
+   "centroid": [
+    -90.7108245,
+    29.5776104
+   ]
+  },
+  {
+   "centroid": [
+    -90.7220513,
+    29.5867327
+   ]
+  },
+  {
+   "centroid": [
+    -90.727842,
+    29.5929606
+   ]
+  },
+  {
+   "centroid": [
+    -90.7278021,
+    29.5931221
+   ]
+  },
+  {
+   "centroid": [
+    -90.7437939,
+    29.5896669
+   ]
+  },
+  {
+   "centroid": [
+    -90.7436312,
+    29.5887036
+   ]
+  },
+  {
+   "centroid": [
+    -90.7440398,
+    29.5880299
+   ]
+  },
+  {
+   "centroid": [
+    -90.7443231,
+    29.588783
+   ]
+  },
+  {
+   "centroid": [
+    -90.7460505,
+    29.5688599
+   ]
+  },
+  {
+   "centroid": [
+    -90.7472113,
+    29.5699089
+   ]
+  },
+  {
+   "centroid": [
+    -90.7451845,
+    29.5696058
+   ]
+  },
+  {
+   "centroid": [
+    -90.7462741,
+    29.5676535
+   ]
+  },
+  {
+   "centroid": [
+    -90.7464132,
+    29.5681098
+   ]
+  },
+  {
+   "centroid": [
+    -90.7464769,
+    29.5684823
+   ]
+  }
+ ],
+ "where": "1=1"
+}

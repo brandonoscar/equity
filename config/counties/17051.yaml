@@ -1,0 +1,39 @@
+source_id: il.fayette.parcels
+state: IL
+# Fayette County (IL) tax parcels with the assessment roll joined, as synced by Sidwell into the
+# county's ArcGIS Online org (item 'Parcels_Fayette2', layer 'Staging'; 22,036 rows on
+# 2026-12-18, synced 2026-11-24; Name1 on 21,606): owner name(s), owner mailing address,
+# property address, total assessed value with its TaxYear (2026 on 21,606 rows, 0 on 430 rows
+# that carry no roll record).
+# The county's Portico site still names the older 'Parcels_Fayette' service, which now holds
+# 0 rows; this is the service the sync now writes. SitusAddress1 holds a section-township-range
+# legal text ('SEC 12-5N-3E ...') instead of a street on 7,074 rural rows: kept as published.
+# MailingAddress2 repeats 'CITY, ST ZIP' and is not mapped (MailingCity / State / PostalCode are).
+layer_url: https://services6.arcgis.com/Z4Q9ZsVmYEJy5ct5/arcgis/rest/services/Parcels_Fayette2/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "051"}
+fields:
+  parcel_id: ParcelNumber   # '12-34-56-789-012' style
+  owner1: Name1
+  owner2: Name2
+  mail_line1: MailingAddress1
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingPostalCode
+  situs_line1: SitusAddress1
+  situs_city: SitusCity
+  situs_state: {const: IL}
+  situs_zip: SitusPostalCode   # 0 when unknown: no ZIP written
+  land_use_code: StateCodeClass
+  assessed_value: TotalAssessedValue
+  tax_year: TaxYear   # 0 on rows without a roll record: no assessment written for them
+value_basis: "TotalAssessedValue = total assessed value (non-farm land + non-farm improvements + farm land + farm improvements + mineral; Illinois assesses non-farm property at one third of market value, farmland on its farmland assessment) for the roll year in TaxYear (2026 on 2026-12-18), at the assessment level in AssessmentLevelCode ('TA', the township assessor's level, on every 2026 row: not yet the Board of Review's final). Exemptions and equalization are not applied. Values are as published, not adjusted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=de62b9673bed4b67beaf85ad7aee9114
+  summary: "Public hosted feature service in Fayette County's ArcGIS Online org (item owner Parker07, 'Sidwell Leviathan Sync' from the county roll), no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18); the org's other items carry only Esri template licences. The county's Sidwell Portico parcel site (Experience 4c808bfefe114d8c8ae738a1aabac004) disclaimer: 'The data on this website is provided as is without warranty of accuracy, timeliness or completeness ... The Sidwell Company and Fayette County, IL make no warranties of merchantability or fitness ... No liability is assumed for this data.' No licence, redistribution, commercial-use or consent clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

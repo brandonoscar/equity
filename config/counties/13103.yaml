@@ -1,0 +1,30 @@
+source_id: ga.effingham.parcels
+state: GA
+# Effingham County (GA) GIS ArcGIS Online organization (EffinghamCounty), item Parcels2024
+# (owner Effingham_GIS; 34,351 rows on 2026-12-18, data edited 2026-12-17; LASTNAME empty on
+# 243): parcels joined to the Tax Assessors' WinGAP roll, with owner name, owner mailing address
+# and the last deed's book and page.
+layer_url: https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Parcels2024/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "103"}
+fields:
+  parcel_id: PARCEL_NO   # '0302B001'
+  owner1: LASTNAME       # the full owner string despite the name
+  mail_line1: address1   # the mailing lines as published: address1 is a care-of line on some
+  mail_line2: address2   # rows, with the street in address2 (address3, 2 rows in 3,000, not mapped)
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  deed_ref: DEEDPAGE     # '  264  515' = book, page (fixed-width)
+  land_use_code: DIGCLASS  # digest class: R, E, C, V...
+deed_ref_pattern: '^\s*(?P<book>\d+)\s+(?P<page>\d+)\s*$'
+value_basis: "The layer has no value field (esttax is an estimated tax amount, not a value), so no assessment facts are emitted. SalesDate (the sale date, not the recording date of DEEDPAGE) is not mapped, so no deed instrument is written; DEEDPAGE gives the book and page on owner rows. PLOTPAGE (plat book/page), HOMEEXEMPT (exemption codes S0, S1, S4, SC...; no code table published) and REASON (sale reason codes) are not mapped. The site address (StreetAdd) is not mapped: it starts with a 0 house number on 4,949 rows, which would put a false house number on the line."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=418183e9b970425f8dfce879e47e3878
+  summary: "Effingham County (GA) GIS ArcGIS Online organization (EffinghamCounty), item 'Parcels2024' (owner Effingham_GIS), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

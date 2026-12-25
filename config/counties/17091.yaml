@@ -1,0 +1,32 @@
+source_id: il.kankakee.parcels
+state: IL
+# Kankakee County (IL) tax parcels with the county tax-system (DEVNET TSC) roll joined, as
+# published by Kankakee County GIS (K3GIS, k3gis.net, service Cadastral/Tax_Parcels_and_Subdivisions
+# layer 'Tax Parcels'; 54,906 rows on 2026-12-18; owner1_name on 54,836): owner name, tax-bill
+# (mail-to) address, property address with city and ZIP (43,556 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_address* is not.
+layer_url: https://k3gis.net/arcgis/rest/services/Cadastral/Tax_Parcels_and_Subdivisions/MapServer/0
+order_by: objectid
+location: rings             # MapServer without returnCentroid: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "091"}
+fields:
+  parcel_id: pin   # '12-34-56-789-012' style (parcel_number is the 12-digit form)
+  owner1: owner1_name
+  owner2: owner2_name
+  mail_line1: mailto_addr1
+  mail_line2: mailto_addr2
+  mail_city_state_zip: mailto_csz   # 'KANKAKEE IL 609011234'
+  situs_line1: site_address
+  situs_city: site_city
+  situs_state: site_state
+  situs_zip: site_zip
+  land_use_code: use_code
+value_basis: "No value field with a roll year: eav (equalized assessed value), farm_land, farm_building, nonfarm_land and nonfarm_building are present, but the layer names no assessment year (assessed_last is blank or a date stamp, not a roll year), so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://k3gis.net/
+  summary: "Public ArcGIS Server map service of Kankakee County GIS (K3GIS; AGOL item 'Tax Parcels and Subdivisions', accessInformation 'K3GIS'; document info: 'These are the Kankakee County Parcels and Subdivisions. It is from a publishing service with VIEWONLY rights'), no login, token or fee. K3GIS site disclaimer (read 2026-12-18): 'All the information provided on K3gis.com, K3-Mapper, and the K3 GIS Data Hub are provided as-is without express or implied warranties of any kind, or representation of its accuracy, timeliness, and completeness.' The site also offers the parcels for download on its Open Data Hub. No licence, redistribution, commercial-use or consent clause. k3gis.net/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

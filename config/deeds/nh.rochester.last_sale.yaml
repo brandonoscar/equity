@@ -1,0 +1,32 @@
+source_id: nh.rochester.last_sale
+state: NH
+county_fips: "33017"
+# Rochester NH tax parcel layer (the layer nh.rochester.parcels reads; 13,748 rows, 13,328
+# with LegalRefDate on 2026-12-23): each parcel's latest deed as the assessor carries it, with the
+# seller, the price (0 = none) and the registry book-page. Salecode is the assessor's code for the
+# kind of sale (02 on 5,883 rows; the city publishes no code list, so it is kept, not read). One
+# DEED instrument per parcel and date, linked to 33017-ROCHESTER <ParcelID>: the
+# nh.rochester.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/tslDSeWNuCpGNCV9/arcgis/rest/services/TaxParcels_Vision/FeatureServer/0
+where: "LegalRefDate > DATE '1900-01-02' AND LegalRefDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, ParcelID, LegalRefDate, SalePrice, Grantor, LegalReference, Salecode]
+date_field: LegalRefDate
+partition: year
+first_year: 1910     # the oldest dated row; 1900-01-01 is the 'no date' placeholder
+rewrite:   # nh.rochester.parcels parcel_id_prefix
+  ParcelID: {pattern: "^", replace: "ROCHESTER "}
+uid: [ParcelID, LegalRefDate]
+doc_type: DEED
+doc_type_raw: Rochester NH assessor last sale
+consideration: SalePrice
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: ParcelID, county_fips: "33017"}   # = nh.rochester.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=23455610804d4af4ac2849e15ed63a83
+  summary: "City of Rochester, NH ArcGIS Online organization, item 'TaxParcels_Vision' ('CAMA-related attributes are updated nightly'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): 'provided for informational and planning purposes only. It is not a legal survey'; no resale, redistribution or mailing-list clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

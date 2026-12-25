@@ -1,0 +1,35 @@
+source_id: mo.christian.parcels
+state: MO
+# Christian County (MO) Assessor parcels as published on the county's public IntegrityGIS web
+# map (Geocortex Essentials site Christian_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel' (43,373 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values.
+layer_url: https://christiangis.integritygis.com/Geocortex/Essentials/REST/sites/Christian_County_MO/map/mapservices/4/rest/services/x/MapServer/8
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "043"}
+fields:
+  parcel_id: PID
+  owner1: name
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  situs_line1: sit_stnm
+  situs_city: sit_city
+  situs_state: {const: MO}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  land_value: land_totalval_app
+  bldg_value: imp_totalval_app
+value_basis: "land_totalval_app / imp_totalval_app = the Assessor's appraised land and improvement value (market value; agricultural land at its productive value). The layer has no roll-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). The class splits (appr_res, appr_ag...), 'valuation' (meaning not documented), sale amount/date and deed_bkpg are not mapped."
+terms:
+  url: https://christiangis.integritygis.com/Geocortex/Essentials/REST/sites/Christian_County_MO
+  summary: "Christian County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Christian_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. christiangis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

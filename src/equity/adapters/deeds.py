@@ -2,8 +2,8 @@
 config/liens source: one YAML per source in config/deeds/, with every config/liens key (see
 equity.adapters.liens) plus:
 
-  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | dd-mon-yy |
-                  mon d yyyy}: ymd is a
+  date_format     {field: ymd | mdy | mmddyyyy | mm-dd-yyyy | dd-mon-yyyy | dd-mon-yy |
+                  mon d yyyy | us text}: ymd is a
                   yyyymmdd number or text (20150121), mdy a 'M/D/YYYY[ h:mm:ss AM]' text;
                   the field is rewritten to an ISO date before the row is read. When the
                   date_field has a format the year windows are queried on the raw value:
@@ -12,13 +12,20 @@ equity.adapters.liens) plus:
                   '%/2015 %' OR field LIKE '%/2015', socrata or arcgis; partition must be
                   year). An mdy date in a source read whole (a file api,
                   single_partition, partition none or oid) needs no window and any api works.
-                  Four more text forms have no year window, so a source using one on its
+                  The other text forms have no year window, so a source using one on its
                   date_field must be read whole (partition oid or none, a file api):
                     mmddyyyy     '05222023', eight digits (Baltimore City's SALEDATE)
                     dd-mon-yyyy  '22-DEC-1999' (York County PA's SALEDT)
-                    dd-mon-yy    '31-MAY-07' (Onslow County NC's SALEDATE): 20YY, or 19YY
-                                 when 20YY is later than today (a past sale)
+                    mm-dd-yyyy   '08-02-2019' (Newton County GA's SaleDate)
+                    dd-mon-yy    '31-MAY-07' (Onslow County NC's SALEDATE; an Oracle default):
+                                 the century by century_pivot when the config sets one, else
+                                 20YY, or 19YY when 20YY is later than today (a past sale)
                     mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
+                    us text      yyyymmdd, yyyy-m-d (or /), m/d/yyyy or m-d-yyyy, dd-mon-yy when
+                                 century_pivot is set: one layer compiled from many counties
+                                 that each spell the date their own way (NC OneMap)
+  century_pivot   P, for two-digit years: YY < P is 20YY, YY >= P is 19YY. Fixed per config,
+                  never chosen per row (the rule equity.adapters.state_parcels uses for mmddyy)
   date_parts      {name: {century, year, month, day}}: a date the source splits over number
                   columns, joined into a new ISO date field (century is optional: 19 and 83
                   read 1983; a blank, zero or impossible part gives no date). The source must
@@ -29,6 +36,12 @@ equity.adapters.liens) plus:
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer. A list
                   of them is applied in order (one adds zeros, the next cuts to width)
+  sales_per_row   {count: N, fields: {NAME: 'SOLD_{n}', ...}}: a parcel row that carries its last
+                  N sales side by side is read as up to N rows, NAME filled from the n-th
+                  column (n from 1), every other column kept. date_field must be one of the
+                  NAMEs and partition none or oid (the date is no column of the layer, so there
+                  is no window); a slot without a date, dated before first_year or after the day
+                  it was read, gives no row
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -36,30 +49,38 @@ parties, the price as consideration), linked to the parcel the row names.
 
 from __future__ import annotations
 
+import json
 import re
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
+from equity.adapters.base import Fetched
 from equity.adapters.liens import (
     FILE_APIS,
     LienAdapter,
     LienConfig,
     LienConfigError,
+    _date,
     load_lien_config,
 )
 from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")
-WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy")  # no year window
+WHOLE_ONLY_FORMATS = ("mmddyyyy", "mm-dd-yyyy", "dd-mon-yyyy", "dd-mon-yy", "mon d yyyy",
+                      "us text")  # fmt: skip
+DATE_FORMATS = ("ymd", "mdy", *WHOLE_ONLY_FORMATS)  # whole only: no year window is written
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
 MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
+MM_DD_YYYY = re.compile(r"^\s*(\d{1,2})-(\d{1,2})-(\d{4})\s*$")
+ISO_TEXT = re.compile(r"^\s*(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T ].*)?$")
 DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
 DD_MON_YY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{2})\s*$")
 MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
+M_D_YY = re.compile(r"^\s*(\d{1,2})([-/])(\d{1,2})\2(\d{2})\s*$")
+FIRST_YEAR = 1700  # 'us text' columns are typed by hand: '12/1/0072' and '00080422' are not dates
 MONTHS = {m: i + 1 for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL",
                                           "AUG", "SEP", "OCT", "NOV", "DEC"))}  # fmt: skip
 
@@ -94,20 +115,44 @@ def _iso(year: str, month: int, day: str) -> str | None:
         return None
 
 
-def text_date(value: Any, fmt: str) -> str | None:
+def _us_text(text: str, pivot: int) -> str | None:
+    m = ISO_TEXT.match(text)
+    if m:
+        return _iso(m.group(1), int(m.group(2)), m.group(3))
+    m = M_D_YY.match(text)
+    if m:
+        year = int(m.group(4)) + (2000 if int(m.group(4)) < pivot else 1900)
+        return _iso(str(year), int(m.group(1)), m.group(3)) if pivot else None
+    return (ymd_date(text) or mdy_date(text) or text_date(text, "mm-dd-yyyy")
+            or (text_date(text, "dd-mon-yy", pivot) if pivot else None))  # fmt: skip
+
+
+def text_date(value: Any, fmt: str, pivot: int = 0) -> str | None:
     """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
-    (dd-mon-yyyy), '31-MAY-07' (dd-mon-yy, never read as a later day than today),
-    'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000', another form)
-    -> None."""
+    (dd-mon-yyyy), '08-02-2019' (mm-dd-yyyy), '30-SEP-26' (dd-mon-yy: with a pivot YY < pivot
+    is 20YY, else 19YY; without one never read as a later day than today),
+    'May 15 2017 12:00AM' (mon d yyyy), or any mix of
+    yyyymmdd, yyyy-m-d, m/d/yyyy and m-d-yyyy (us text; with a century pivot also dd-mon-yy,
+    m/d/yy and m-d-yy, and never a year before 1700); anything else (blank, '00000000', another
+    form) -> None."""
     text = "" if value is None or isinstance(value, bool) else str(value)
+    if fmt == "us text":  # one layer, many counties, each with its own spelling
+        found = _us_text(text, pivot)
+        return found if found and int(found[:4]) >= FIRST_YEAR else None
     if fmt == "mmddyyyy":
         m = MMDDYYYY.match(text)
+        return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None
+    if fmt == "mm-dd-yyyy":
+        m = MM_DD_YYYY.match(text)
         return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None
     if fmt == "dd-mon-yy":
         m = DD_MON_YY.match(text)
         month = MONTHS.get(m.group(2).upper()) if m else None
         if not m or not month:
             return None
+        if pivot:
+            century = 20 if int(m.group(3)) < pivot else 19
+            return _iso(f"{century}{m.group(3)}", month, m.group(1))
         past = _iso(f"20{m.group(3)}", month, m.group(1))
         if past and past <= datetime.now(UTC).date().isoformat():
             return past
@@ -141,6 +186,9 @@ def load_deed_config(path: Path) -> LienConfig:
     bad = {k: v for k, v in formats.items() if v not in DATE_FORMATS}
     if bad:
         raise LienConfigError(f"{path.name}: date_format must be one of {DATE_FORMATS}: {bad}")
+    pivot = cfg.get("century_pivot")
+    if pivot is not None and not (isinstance(pivot, int) and 0 < pivot < 100):
+        raise LienConfigError(f"{path.name}: century_pivot must be a year from 1 to 99")
     api, partition = cfg.get("api", "socrata"), cfg.get("partition", "year")
     windowed = api in ("socrata", "arcgis") and partition == "year"
     # A file, a single partition or partition none is read whole: no window on the raw date.
@@ -165,6 +213,21 @@ def load_deed_config(path: Path) -> LienConfig:
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")
         re.compile(str(spec["pattern"]))
+    slots = cfg.get("sales_per_row")
+    if slots is not None:
+        fields = slots.get("fields") or {}
+        if not (isinstance(slots.get("count"), int) and slots["count"] > 1) or not all(
+            "{n}" in str(v) for v in fields.values()
+        ):
+            raise LienConfigError(f"{path.name}: sales_per_row needs count above 1 and a {{n}} "
+                                  "in every field")  # fmt: skip
+        if cfg["date_field"] not in fields or not whole:
+            raise LienConfigError(f"{path.name}: sales_per_row must hold the date_field and be "
+                                  "read whole (partition oid or none)")  # fmt: skip
+        # The raw columns behind a name are masked in fixtures like the name itself.
+        named = [str(fields[f]).format(n=n) for f in cfg.pii_fields if f in fields
+                 for n in range(1, slots["count"] + 1)]  # fmt: skip
+        cfg = LienConfig({**cfg.data, "extra_pii": [*(cfg.get("extra_pii") or []), *named]})
     return cfg
 
 
@@ -187,12 +250,38 @@ class DeedAdapter(LienAdapter):
             clauses.append(f"({f} LIKE '%/{year} %' OR {f} LIKE '%/{year}')")
         return " AND ".join(clauses)
 
+    def _possible_date(self, day: date, retrieved: date) -> bool:
+        """A deed dated after the day it was read is a typing error at the source ('2/12/2037'):
+        no date, so no row, as in state_parcels. Kept, it would read as a transfer made after
+        any debt."""
+        return self.config.get("doc_type") != "DEED" or day <= retrieved
+
+    def _raw_rows(self, fetched: Fetched) -> Iterator[Mapping[str, Any]]:
+        slots = self.config.get("sales_per_row")
+        if not slots:
+            yield from super()._raw_rows(fetched)
+            return
+        columns = [{name: str(col).format(n=n) for name, col in slots["fields"].items()}
+                   for n in range(1, slots["count"] + 1)]  # fmt: skip
+        since = int(self.config.get("first_year", 0))  # a source's 1900-01-01 is no date
+        numbered = {col for slot in columns for col in slot.values()}
+        for row in json.loads(fetched.content).get("rows") or []:
+            parcel = {k: v for k, v in row.items() if k not in numbered}
+            for slot in columns:
+                sale = {**parcel, **{name: row.get(col) for name, col in slot.items()}}
+                # A sale dated after the day it was read is a typing error at the source; kept,
+                # it would read as a transfer made after any debt.
+                sold = _date(self._derive(sale).get(self.config["date_field"]))
+                if sold and since <= sold.year and sold <= fetched.retrieved_at.date():
+                    yield sale
+
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
         out = dict(row)
+        pivot = int(self.config.get("century_pivot", 0))
         for field, fmt in (self.config.get("date_format") or {}).items():
             value = row.get(field)
             out[field] = (ymd_date(value) if fmt == "ymd" else mdy_date(value) if fmt == "mdy"
-                          else text_date(value, fmt))  # fmt: skip
+                          else text_date(value, fmt, pivot))  # fmt: skip
         for field, spec in (self.config.get("date_parts") or {}).items():
             out[field] = parts_date(row, spec)
         for name, fields in (self.config.get("first_of") or {}).items():

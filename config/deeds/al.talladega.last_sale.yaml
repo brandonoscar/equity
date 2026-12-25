@@ -1,0 +1,26 @@
+source_id: al.talladega.last_sale
+state: AL
+county_fips: "01121"
+# Talladega County AL parcel layer (the layer al.talladega.parcels reads; 58,013 rows, 50,270
+# with DeedRecorded on 2026-12-23): each parcel's latest sale as the layer carries it. DeedBook /
+# DeedPage are the deed book and page. No price is published. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, linked to 01121-<PARCELID>: the
+# al.talladega.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://al61portal.kcsgis.com/al61server/rest/services/Talladega_Public_ISV/MapServer/51
+where: "DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, DeedRecorded, DeedBook, DeedPage]
+date_field: DeedRecorded
+single_partition: true
+uid: [PARCELID, DeedRecorded]
+doc_type: DEED
+doc_type_raw: Talladega County AL assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "01121"}   # = al.talladega.parcels parcel_id
+terms:
+  url: https://al61portal.kcsgis.com/al61server/rest/services/Talladega_Public_ISV/MapServer
+  summary: "Layer 51 'Parcels' of the Revenue Commission's public interactive viewer service (Talladega_Public_ISV). Talladega County (AL) Revenue Commission tax-parcel map service on the county's public ArcGIS Server, hosted by its mapping contractor KCS (al61portal.kcsgis.com; copyrightText 'KCS'; keywords 'Talladega,County,Alabama,Revenue,GIS'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service metadata (read 2026-11-24); no resale, redistribution or mailing-list clause found. al61portal.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

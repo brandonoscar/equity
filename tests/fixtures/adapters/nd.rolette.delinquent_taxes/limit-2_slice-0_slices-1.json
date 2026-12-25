@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "09-0000-09003-000",
+   "as_of": "2026-12-23",
+   "interest": "131.67",
+   "mail_city": "SAINT JOHN",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER D7AA96",
+   "mail_zip": "58369",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER 5C25C3",
+   "past_due": "2570.78",
+   "penalty": "201.39",
+   "real_account": "09-0000-09003-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2237.72",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "09-0000-09004-000",
+   "as_of": "2026-12-23",
+   "interest": "53.89",
+   "mail_city": "SAINT JOHN",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER D7AA96",
+   "mail_zip": "58369",
+   "oldest_due_date": "2025-10-16",
+   "owner": "TESTOWNER 5C25C3",
+   "past_due": "541.96",
+   "penalty": "27.63",
+   "real_account": "09-0000-09004-000",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "460.44",
+   "tax_years": "2024",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/RoletteND"
+}

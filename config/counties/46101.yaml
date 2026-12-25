@@ -1,0 +1,29 @@
+source_id: sd.moody.parcels
+state: SD
+# Moody County (Flandreau) parcels on the First District Association of Local Governments GIS
+# server (moodymapnetpro MapServer layer 7 'Moody Parcels'; 6,274 rows for 5,513 PINs on
+# 2026-12-18, deedhold filled on 6,109): deed holder (owner), additional owner and mailing
+# address. No property address or values. A PIN drawn as several polygons repeats; the lowest
+# OBJECTID row is used (every repeated PIN carries one deedhold on 2026-12-18). 45 rows have a
+# blank PIN and are skipped.
+# deedaddr3 is city and state in one padded string ('FLANDREAU  SD'), read with deedzip as one
+# 'CITY ST ZIP' string.
+layer_url: https://www.1stdistrict.org/arcgis/rest/services/Moody/moodymapnetpro/MapServer/7
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "101"}
+fields:
+  parcel_id: PIN         # '105.47.07.325'
+  owner1: deedhold       # alias 'Owner'
+  owner2: deedaddr1      # alias 'Addl Owner'
+  mail_line1: deedaddr2  # alias 'Owner Address'
+  mail_city_state_zip: {join: [deedaddr3, deedzip]}   # 'FLANDREAU SD' + '57028'
+value_basis: "No value, tax-year or deed fields in this layer (owner, mailing address, property class, legal description and acres only). Class1 (property class) and NameType are not mapped."
+terms:
+  url: https://www.1stdistrict.org/arcgis/rest/services/Moody/moodymapnetpro/MapServer
+  summary: "First District Association of Local Governments (Watertown, SD) public ArcGIS Server MapServer behind the Moody County MapNet viewer; no login, token or fee. No copyrightText, licenseInfo or use-constraint text on the service (read 2026-12-18). The MapNet viewer's disclaimer (the www.1stdistrict.org county viewer's app bundle, read 2026-12-18): the data is 'provided \"as is\" without warranty', 'not a legal document and should not be substituted for a title search, appraisal, survey, or for zoning verification'; no resale, redistribution, commercial-use or automated-access clause. www.1stdistrict.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

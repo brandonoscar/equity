@@ -1,0 +1,25 @@
+source_id: ga.liberty.parcels
+state: GA
+# Liberty County (GA) parcels on the Coastal Regional Commission of Georgia GIS server
+# (maps.crc.ga.gov, Liberty/Parcels layer 0; 28,170 rows on 2026-12-18, rows last edited by CRC
+# staff in 2025-11; Owner_Name blank on 190): owner name and site address. No mailing address or
+# values are published.
+layer_url: https://maps.crc.ga.gov/crcarcgis/rest/services/Liberty/Parcels/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "179"}
+fields:
+  parcel_id: Parcels_PIN       # '059C   164' (whitespace removed in the key)
+  owner1: Owner_Name           # all owners in one string
+  situs_line1: Property_Address  # ' 1103 MAIN ST'; the street alone where House_No is 0 (no false 0)
+  situs_state: {const: GA}
+  land_use_desc: Tax_District  # 'HINESVILLE', ...
+value_basis: "No value fields are published, so no assessment facts are emitted. No owner mailing address is published. Parcel_No2 (old PIN) and Legal_Description are not mapped."
+terms:
+  url: https://maps.crc.ga.gov/crcarcgis/rest/services/Liberty/Parcels/MapServer/info/iteminfo
+  summary: "Coastal Regional Commission of Georgia ArcGIS Server, Liberty/Parcels layer 0 'Parcels' (item 'Liberty County Parcels'); public MapServer, no login, token or fee. Item licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. maps.crc.ga.gov/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

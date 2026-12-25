@@ -75,6 +75,18 @@ pa.lancaster.civil_judgments:
   min_interval_s: 4.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Northampton County (PA) on CountySuite's older search page (src/equity/adapters/
+# countysuite_listing.py): one search per block of 1,000 case numbers (5 to 25 seconds each to
+# answer); a case with several amounts, and every lawsuit, is then opened. No rate is stated.
+pa.northampton.civil_judgments:
+  min_interval_s: 2.0
+pa.northampton.suit_judgments:
+  min_interval_s: 2.0
+# Washington County (PA) judgment index on C-Track (src/equity/adapters/ctrack_judgments.py): two
+# searches a week of entries, then one or two small requests per kept case (about 45,000 cases in
+# ten years). No rate is stated.
+pa.washington.civil_judgments:
+  min_interval_s: 1.0
 # Ohio clerks of courts on CourtView eServices (src/equity/adapters/courtview_eservices.py): one
 # search per day filed (more over 25 parties) plus one page per case. No rate is stated.
 oh.allen.judgment_liens:
@@ -96,6 +108,16 @@ pa.bradford.civil_judgments:
   min_interval_s: 3.0
 pa.cumberland.civil_judgments:
   min_interval_s: 3.0
+# Pennsylvania legal journals on palegalads.org (src/equity/adapters/pa/legal_journal.py): an
+# issue is two requests, the PDF about 0.6 MB. No rate is stated.
+pa.montgomery.civil_judgments:
+  min_interval_s: 1.5
+pa.carbon.journal_mortgages:
+  min_interval_s: 1.5
+pa.wayne.civil_judgments:
+  min_interval_s: 1.5
+pa.wayne.journal_deeds:
+  min_interval_s: 1.5
 # Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
@@ -251,6 +273,8 @@ nv.nye.recorder_index:
   min_interval_s: 3.0
 tx.lavaca.recorder_index:
   min_interval_s: 3.0
+tx.wichita.recorder_index:
+  min_interval_s: 3.0
 ca.humboldt.recorder_index:
   min_interval_s: 3.0
 ca.inyo.recorder_index:
@@ -357,6 +381,10 @@ ms.copiah.recorder_index:
   min_interval_s: 3.0
 
 ms.lowndes.recorder_index:
+  min_interval_s: 3.0
+
+# Cott eSearch (cott_esearch.py), South Carolina. Built, not loaded (the owner's open question).
+sc.marlboro.recorder_index:
   min_interval_s: 3.0
 
 # Helion Software Digital Research Room (src/equity/adapters/helion_drr.py; OR, NV): one
@@ -486,6 +514,10 @@ ut.courts.weekly_judgments:
 # williamson_jp.py): civil cases by filing day, one page per case.
 tx.williamson.jp_civil_judgments:
   min_interval_s: 3.0
+# Augusta-Richmond County GA dockets (src/equity/adapters/ga/richmond_civil.py): civil cases by
+# filing day, one page per opened case.
+ga.richmond.civil_judgments:
+  min_interval_s: 3.0
 
 # Clatsop County Records (src/equity/adapters/clatsop_records.py; OR): a public GraphQL search
 # that needs a name, so a day is 36 small searches (one per letter and digit): one every 3 s.
@@ -544,6 +576,12 @@ mt.lincoln.recorder_index:
 # every 3 seconds.
 tn.shelby.recorder_index:
   min_interval_s: 3.0
+
+# Northern Bristol County MA Registry of Deeds (src/equity/adapters/bristol_north.py): one
+# document type is 36 searches a span plus a request per further 20 rows, and the site takes 3
+# to 10 seconds to answer each; one request at a time, 2 seconds apart.
+ma.bristol_north.recorder_liens:
+  min_interval_s: 2.0
 
 # Burlington County NJ Clerk PRESS (src/equity/adapters/burlington_press.py): a month is one
 # form GET and one search POST per document type (211), plus 100-row pages; the site notes a

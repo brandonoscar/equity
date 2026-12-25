@@ -1,0 +1,231 @@
+{
+ "layer": "https://services.arcgis.com/tslDSeWNuCpGNCV9/arcgis/rest/services/TaxParcels_Vision/FeatureServer/0",
+ "rows": [
+  {
+   "Grantor": "TESTOWNER 49BE54",
+   "LegalRefDate": 1135728000000,
+   "LegalReference": "3316-946",
+   "OBJECTID_1": 5860545,
+   "ParcelID": "0268-0005-0000",
+   "SalePrice": 2667,
+   "Salecode": "44"
+  },
+  {
+   "Grantor": "TESTOWNER 1CC836 INC",
+   "LegalRefDate": 1031270400000,
+   "LegalReference": "2577-685",
+   "OBJECTID_1": 5860546,
+   "ParcelID": "0268-0005-0001",
+   "SalePrice": 166333,
+   "Salecode": "02"
+  },
+  {
+   "Grantor": "TESTOWNER 169368 CORP",
+   "LegalRefDate": 798076800000,
+   "LegalReference": "1798-564",
+   "OBJECTID_1": 5860547,
+   "ParcelID": "0268-0006-0000",
+   "SalePrice": 4000,
+   "Salecode": "40"
+  },
+  {
+   "Grantor": "TESTOWNER D19A2A",
+   "LegalRefDate": 1135728000000,
+   "LegalReference": "3316-954",
+   "OBJECTID_1": 5860548,
+   "ParcelID": "0268-0003-0000",
+   "SalePrice": 2667,
+   "Salecode": "44"
+  },
+  {
+   "Grantor": "TESTOWNER 7D362B",
+   "LegalRefDate": 1160092800000,
+   "LegalReference": "3574-841",
+   "OBJECTID_1": 5860549,
+   "ParcelID": "0268-0004-0000",
+   "SalePrice": 0,
+   "Salecode": "39"
+  },
+  {
+   "Grantor": "TESTOWNER B59053",
+   "LegalRefDate": 418003200000,
+   "LegalReference": "1097-56",
+   "OBJECTID_1": 5860550,
+   "ParcelID": "0268-0001-0000",
+   "SalePrice": 0,
+   "Salecode": "99"
+  },
+  {
+   "Grantor": "TESTOWNER 6A6F45 CORP",
+   "LegalRefDate": 798076800000,
+   "LegalReference": "1798-558",
+   "OBJECTID_1": 5860551,
+   "ParcelID": "0268-0007-0000",
+   "SalePrice": 4000,
+   "Salecode": "40"
+  },
+  {
+   "Grantor": "TESTOWNER 7D362B",
+   "LegalRefDate": 1160092800000,
+   "LegalReference": "3574-841",
+   "OBJECTID_1": 5860552,
+   "ParcelID": "0268-0004-0000",
+   "SalePrice": 0,
+   "Salecode": "39"
+  },
+  {
+   "Grantor": "TESTOWNER EE404A",
+   "LegalRefDate": 859507200000,
+   "LegalReference": "1917-374",
+   "OBJECTID_1": 5860553,
+   "ParcelID": "0268-0008-0000",
+   "SalePrice": 145000,
+   "Salecode": "90"
+  },
+  {
+   "Grantor": "TESTOWNER A7AAD0 INC",
+   "LegalRefDate": 1568764800000,
+   "LegalReference": "4699-983",
+   "OBJECTID_1": 5860555,
+   "ParcelID": "0268-0002-0000",
+   "SalePrice": 0,
+   "Salecode": "45"
+  },
+  {
+   "Grantor": "TESTOWNER DFBC46",
+   "LegalRefDate": 1616630400000,
+   "LegalReference": "4886-578",
+   "OBJECTID_1": 5860556,
+   "ParcelID": "0266-0001-0000",
+   "SalePrice": 290000,
+   "Salecode": "24"
+  },
+  {
+   "Grantor": "TESTOWNER DFBC46",
+   "LegalRefDate": 1616630400000,
+   "LegalReference": "4886-578",
+   "OBJECTID_1": 5860557,
+   "ParcelID": "0266-0001-0000",
+   "SalePrice": 290000,
+   "Salecode": "24"
+  },
+  {
+   "Grantor": "TESTOWNER 4C5C69",
+   "LegalRefDate": 1544227200000,
+   "LegalReference": "4623-577",
+   "OBJECTID_1": 5860558,
+   "ParcelID": "0266-0002-0000",
+   "SalePrice": 582534,
+   "Salecode": "90"
+  },
+  {
+   "Grantor": "TESTOWNER 5AA3B3",
+   "LegalRefDate": 1595548800000,
+   "LegalReference": "4786-1",
+   "OBJECTID_1": 5860559,
+   "ParcelID": "0265-0008-0000",
+   "SalePrice": 0,
+   "Salecode": "81"
+  },
+  {
+   "Grantor": "TESTOWNER A7AAD0 INC",
+   "LegalRefDate": 1615507200000,
+   "LegalReference": "4883-216",
+   "OBJECTID_1": 5860560,
+   "ParcelID": "0267-0003-0000",
+   "SalePrice": 0,
+   "Salecode": "45"
+  },
+  {
+   "Grantor": "TESTOWNER A7AAD0 INC",
+   "LegalRefDate": 1615507200000,
+   "LegalReference": "4883-219",
+   "OBJECTID_1": 5860561,
+   "ParcelID": "0267-0004-0000",
+   "SalePrice": 0,
+   "Salecode": "45"
+  },
+  {
+   "Grantor": "TESTOWNER 7CF290",
+   "LegalRefDate": 1466380800000,
+   "LegalReference": "4395-510",
+   "OBJECTID_1": 5860562,
+   "ParcelID": "0265-0006-0000",
+   "SalePrice": 0,
+   "Salecode": "44"
+  },
+  {
+   "Grantor": "TESTOWNER DFBC46",
+   "LegalRefDate": 1626998400000,
+   "LegalReference": "4935-196",
+   "OBJECTID_1": 5860564,
+   "ParcelID": "0265-0009-0000",
+   "SalePrice": 270000,
+   "Salecode": "38"
+  },
+  {
+   "Grantor": "TESTOWNER 567294",
+   "LegalRefDate": 1744934400000,
+   "LegalReference": "5257-639",
+   "OBJECTID_1": 5860565,
+   "ParcelID": "0267-0007-0000",
+   "SalePrice": 0,
+   "Salecode": "38"
+  },
+  {
+   "Grantor": "TESTOWNER 7CF290",
+   "LegalRefDate": 1466380800000,
+   "LegalReference": "4395-510",
+   "OBJECTID_1": 5860566,
+   "ParcelID": "0265-0006-0001",
+   "SalePrice": 0,
+   "Salecode": "44"
+  },
+  {
+   "Grantor": "TESTOWNER 3A2C8D",
+   "LegalRefDate": 1707177600000,
+   "LegalReference": "5164-673",
+   "OBJECTID_1": 5860567,
+   "ParcelID": "0265-0010-0000",
+   "SalePrice": 0,
+   "Salecode": "38"
+  },
+  {
+   "Grantor": "TESTOWNER 2C61B6",
+   "LegalRefDate": 1628035200000,
+   "LegalReference": "4960-172",
+   "OBJECTID_1": 5860568,
+   "ParcelID": "0265-0011-0000",
+   "SalePrice": 2667,
+   "Salecode": "38"
+  },
+  {
+   "Grantor": "TESTOWNER 567294",
+   "LegalRefDate": 1744934400000,
+   "LegalReference": "5257-639",
+   "OBJECTID_1": 5860569,
+   "ParcelID": "0267-0007-0000",
+   "SalePrice": 0,
+   "Salecode": "38"
+  },
+  {
+   "Grantor": "TESTOWNER AB7C89",
+   "LegalRefDate": 1468281600000,
+   "LegalReference": "0-0",
+   "OBJECTID_1": 5860570,
+   "ParcelID": "0265-0003-0000",
+   "SalePrice": 0,
+   "Salecode": "81"
+  },
+  {
+   "Grantor": "TESTOWNER 986864",
+   "LegalRefDate": 650851200000,
+   "LegalReference": "1519-232",
+   "OBJECTID_1": 5860571,
+   "ParcelID": "0267-0005-0000",
+   "SalePrice": 0,
+   "Salecode": "99"
+  }
+ ],
+ "where": "(LegalRefDate > DATE '1900-01-02' AND LegalRefDate <= CURRENT_TIMESTAMP)"
+}

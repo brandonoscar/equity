@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "000000101359",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "53.55",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "94.08",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "40.53",
+   "tax_years": "2017 2018 2019 2020",
+   "type": "MH"
+  },
+  {
+   "account": "000000101863",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "112.58",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "183.05",
+   "penalty": "0.00",
+   "site_address": "4918 TEST ST",
+   "site_city": "BUFFALO",
+   "site_zip": "82834",
+   "status": "Delinquent",
+   "tax": "70.47",
+   "tax_years": "2017",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/JohnsonWY"
+}

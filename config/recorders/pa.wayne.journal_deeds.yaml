@@ -1,0 +1,17 @@
+# Wayne County (PA): mortgages and deeds recorded, as printed in the county's official legal
+# journal, the Wayne County Legal Journal (https://www.palegalads.org/legal-ads/wayne-county).
+# Read by src/equity/adapters/pa/wayne_recordings.py (see its docstring).
+platform: pa_wayne_recordings
+source_id: pa.wayne.journal_deeds
+county: "42127"
+slug: wayne-county
+# From this issue on (March 2024) each entry is a labelled block. The older issues print a table
+# whose rows do not say where one entry ends: not read.
+oldest_issue: [14, 3]
+column_split: 200   # points: the right column starts at 207
+terms:
+  url: https://www.palegalads.org/privacy-policy
+  summary: "Conference of County Legal Journals, PA Legal Ads: 'provides the information on this site as a service to its members and the public'; 'All uploaded legal journals are easily searched - free of charge'. No login, key, CAPTCHA or fee, and no term about automated reading or reuse; liability disclaimer only. robots.txt closes /admin/ and three index.php pages for every agent and nothing else. The issues are copyright of the Legal Journal of Wayne County: only the recorded facts are stored, no text of the journal. The journal prints that the accuracy of the entries is not guaranteed."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

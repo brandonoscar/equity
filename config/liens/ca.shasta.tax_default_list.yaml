@@ -1,0 +1,48 @@
+source_id: ca.shasta.tax_default_list
+state: CA
+county_fips: "06089"   # Shasta County
+# Shasta County Tax Collector 'Property Tax Default (Delinquent) List' (Rev. & Tax. Code 3371,
+# 3436; two one-page PDFs in three columns, August 29, 2025, headed 'First Year Delinquent
+# List 2025'): parcels whose fiscal 2023-2024 taxes defaulted on July 1, 2024 and were still
+# unpaid: parcel number, assessee and amount to redeem in September 2025. The 2026 list was not
+# on the site on 2026-12-23. A redemption since is not marked. Dated by the list. Debt kind:
+# tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://www.shastacounty.gov/DocumentCenter/View/4630/First-Year-Delinquent-List-2025---Page-1
+link_from:
+  page: https://www.shastacounty.gov/1490/Publications
+  pattern: '/DocumentCenter/View/[0-9]+/[^"]*Year-Delinquent-Ll?ist-2025[^"]*'
+  all: true
+header: (every line)
+pdf_blocks:
+  columns: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3} *$'
+  start: '^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}'
+  drop: "(?i)assessor.s *(amount|september|$)|parcel number *(assessee|to redeem|$)|assessee name|executed at|published in|i certify|tax collector *$|^ *RS-|^ */s/"
+  run_sep: '|'
+  line_sep: '~'
+  fields:
+    apn: '^([0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3})'
+    assessee: '^[0-9-]{15} *\|([^|~$]+?) ?\|? ?\$[ |]*[0-9,.]+ ?(?:~([^~|]*))?'
+    amount: '\$[ |]*([0-9,]+\.[0-9]{2})'
+  require: [apn, amount]
+listed_on: list_on
+list_date: 2025-09-01
+date_field: list_on
+uid: [apn, list_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Shasta County property tax default (delinquent) list
+amount: amount
+parties:
+  - {role: debtor, name: assessee}
+  - {role: creditor, const: Shasta County Tax Collector, person_names: false}
+parcel: {kind: pin, field: apn, strip: "-", county_fips: "06089"}   # = ca.shasta.parcels APN
+tax_sale_events:
+  - {stage: delinquent, date: listed, amount: amount}
+append_polls: true   # one list a year: earlier ones are kept
+terms:
+  url: https://www.shastacounty.gov/328/Legal-Disclaimers
+  summary: "Shasta County CA Tax Collector's published list, free PDFs linked from the Publications page (/1490/Publications), no login, CAPTCHA or fee. The county's Legal Disclaimers page covers liability, links, endorsement and comments; no clause on automated access or copying (read 2026-12-23). www.shastacounty.gov/robots.txt does not disallow /DocumentCenter/View or /1490 and asks for a crawl delay of 10 seconds."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

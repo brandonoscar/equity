@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "account_id": "000-000-004",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "250.12",
+   "delinquent_since": "2008",
+   "owner": "TESTOWNER 2834C0",
+   "site_address": "7572 TEST ST"
+  },
+  {
+   "account_id": "000-000-008",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "1064.49",
+   "delinquent_since": "2022",
+   "owner": "TESTOWNER 1DD24C",
+   "site_address": "4088 TEST ST"
+  },
+  {
+   "account_id": "000-023-002",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "128.85",
+   "delinquent_since": "2024",
+   "owner": "TESTOWNER 66A966",
+   "site_address": "8751 TEST ST"
+  },
+  {
+   "account_id": "000-220-012",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "53.30",
+   "delinquent_since": "2017",
+   "owner": "TESTOWNER 4CC6F1",
+   "site_address": "635 TEST ST"
+  },
+  {
+   "account_id": "001-013-019",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "635.20",
+   "delinquent_since": "2022",
+   "owner": "TESTOWNER 66A966",
+   "site_address": "3223 TEST ST"
+  },
+  {
+   "account_id": "001-014-003",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "262.32",
+   "delinquent_since": "2025",
+   "owner": "TESTOWNER 6BEA2C",
+   "site_address": "412 TEST ST"
+  },
+  {
+   "account_id": "001-01F-367",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "3.27",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 75A99B LLC",
+   "site_address": "4018 TEST ST"
+  },
+  {
+   "account_id": "001-01J-040",
+   "account_type": "Real Estate",
+   "bill_year": "2027",
+   "delinquent_balance": "1056.52",
+   "delinquent_since": "2026",
+   "owner": "TESTOWNER 26F5E1 LLC",
+   "site_address": "8586 TEST ST"
+  }
+ ],
+ "search": {
+  "query[acct][delq_min]": "1"
+ },
+ "url": "https://elko-search.gsacorp.io"
+}

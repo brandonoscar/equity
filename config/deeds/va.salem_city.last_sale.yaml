@@ -1,0 +1,30 @@
+source_id: va.salem_city.last_sale
+state: VA
+county_fips: "51775"
+# City of Salem VA parcel layer (the layer va.salem_city.parcels reads; 10,683 rows, 10,519 with
+# date_of_transfer on 2026-12-23): each parcel's latest sale as the layer carries it.
+# date_of_transfer is M/D/YYYY text. deed_book_ref is the clerk's instrument number, prev_owner
+# the owner before the sale, read as the seller. One DEED instrument per parcel and sale date,
+# the seller as grantor, the price as consideration (0 or blank = none), linked to
+# 51775-<tax_map_number>: the va.salem_city.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services7.arcgis.com/RL8aZgZHmJOdyNXk/arcgis/rest/services/TaxParcels/FeatureServer/5
+where: "tax_map_number IS NOT NULL AND tax_map_number <> '' AND date_of_transfer > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, tax_map_number, date_of_transfer, sale_price, deed_book_ref, prev_owner]
+date_field: date_of_transfer
+date_format: {date_of_transfer: mdy}
+single_partition: true
+uid: [tax_map_number, date_of_transfer]
+doc_type: DEED
+doc_type_raw: City of Salem VA assessor last sale
+consideration: sale_price
+parties:
+  - {role: grantor, name: prev_owner}
+parcel: {kind: pin, field: tax_map_number, county_fips: "51775"}   # = va.salem_city.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=56334a3c28a848619f3b404a7cb0f014
+  summary: "City of Salem (VA) GIS ArcGIS Online organization, item 'TaxParcels' ('City of Salem, Virginia tax parcel layer'; credit 'City of Salem, Virginia Community Development Department, Geographic Information Systems (GIS) Division'). licenseInfo: the data 'should only be used for graphic representation and should not be considered as positionally accurate', is provided 'as is', and the user must 'use the data in an appropriate and responsible manner'; no redistribution, commercial-use or mailing-list clause, public hosted feature service, no login, token or fee. (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

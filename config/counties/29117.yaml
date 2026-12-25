@@ -1,0 +1,37 @@
+source_id: mo.livingston.parcels
+state: MO
+# Livingston County (MO) Assessor parcels as published on the county's public IntegrityGIS web
+# map (Geocortex Essentials site Livingston_County_MO_Public, hosted by Surveying And Mapping,
+# LLC / IntegrityGIS), layer 'Parcel' (10,884 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values.
+layer_url: https://livingstongis.integritygis.com/Geocortex/Essentials/REST/sites/Livingston_County_MO_Public/map/mapservices/1/rest/services/x/MapServer/7
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "117"}
+filter: "PID LIKE '%[1-9]%'"   # drops 1 rows whose parcel id is only zeros (placeholder; SQL Server LIKE class)
+fields:
+  parcel_id: PID
+  owner1: DEEDHOLDER
+  mail_line1: MAILTO_ADDRESS1
+  mail_line2: MAILTO_ADDRESS2
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+  situs_line1: [HOUSENUM, ADDRESS]
+  situs_city: CITY
+  situs_state: {const: MO}
+  situs_zip: ZIP
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  total_value: TOTALVAL
+  assessed_value: TOTALASSESSEDVAL
+value_basis: "TOTALVAL = the Assessor's total appraised value (market value; agricultural land at its productive value); TOTALASSESSEDVAL = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised). No roll-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). Class splits, sale fields and RECORDING are not mapped."
+terms:
+  url: https://livingstongis.integritygis.com/Geocortex/Essentials/REST/sites/Livingston_County_MO_Public
+  summary: "Livingston County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Livingston_County_MO_Public; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. livingstongis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,27 @@
+source_id: nm.lea.last_sale
+state: NM
+county_fips: "35025"
+# Lea County NM parcel layer (the layer nm.lea.parcels reads; 44,036 rows, 42,415 with GPRDAT on
+# 2026-12-23): each parcel's latest sale as the layer carries it. GPRDAT is a YYYYMMDD number (0
+# = none), the assessor's date of the current owner's deed. No price is published. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, linked to
+# 35025-<PARCELCODE>: the nm.lea.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services3.arcgis.com/haQkIWW9RWRd8Arf/arcgis/rest/services/Owner_Parcels/FeatureServer/22
+where: "GPRDAT >= 19010101"
+order_by: [OBJECTID_12_13_14_15_16]
+select: [OBJECTID_12_13_14_15_16, PARCELCODE, GPRDAT]
+date_field: GPRDAT
+date_format: {GPRDAT: ymd}
+single_partition: true
+uid: [PARCELCODE, GPRDAT]
+doc_type: DEED
+doc_type_raw: Lea County NM assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELCODE, county_fips: "35025"}   # = nm.lea.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=81d63e72b31a4d099b7c71b6ae4d9cbd
+  summary: "Lea County, NM ArcGIS Online organization (org name 'Lea County', item owner leacounty), public hosted feature service 'Owner Parcels' behind the county's Portico parcel application; no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18), so no use restriction was found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

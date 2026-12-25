@@ -1,0 +1,35 @@
+source_id: ca.lake.parcels
+state: CA
+# Lake County (CA) 'Parcels' (ArcGIS Online org 'Lake County, California', item owner lonsharp;
+# accessInformation 'Lake County I.T. Dept.'; 63,836 rows on 2026-12-22, data edited
+# 2026-11-28): the Planning Division's countywide parcel layer joined to the Assessor's roll and
+# the Tax Collector's bills: situs, owner MAILING address, roll year and enrolled values. NO
+# owner names (the layer carries none). Found through the ArcGIS Online pointer item
+# 'Parcels - CA - Lake County' (owner GDITAdmin), which links this service.
+layer_url: https://services.arcgis.com/W9F9wfM5YRkBzUKB/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  parcel_id: APN         # '00202552' (8 digits; PARCEL is the dashed form); blank on 1 row
+  tax_year: TAXYEAR      # 2026 on 60,664 rows
+  mail_line1: MAILADD    # filled on 62,520 rows
+  mail_city: MAILCITY
+  mail_state: MAILST
+  mail_zip: MAILZIP
+  situs_line1: SITUS1    # '10874 <street>' (filled on 63,761 rows)
+  situs_city: SITUSFULL  # the situs city alone (SITUS2 is city + 'CA')
+  situs_state: {const: CA}
+  situs_zip: SITUSZIP
+  land_value: LAND
+  bldg_value: STRUC
+  assessed_value: NETVAL
+value_basis: "LAND / STRUC = Assessor's enrolled land and structure values (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value) for roll year TAXYEAR. NETVAL = net assessed value: LAND + GROWING + STRUC + FIX + PP less exemptions (on 8,789 of 63,836 rows on 2026-12-22 it is exactly 7,000 below the sum, the homeowners' exemption); mapped as assessed_value. GROWING (trees and vines), FIX (fixtures) and PP (personal property) are not mapped separately. There is no exemption-type field, so no homestead flag is mapped (the 7,000 gap is not read as one). The tax bill columns (TAXAMT1/2, PENAMT1/2, PAYDATE1/2, PDAMT1/2), CRNTDOC / DOCDATE and TRANSDOC / TRANSDATE (the current and last transfer document, dates as M/D/YYYY text the adapter does not read), DTT and the planning overlays are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5f289ef20e12469db9a0fb102cec6e17
+  summary: "Lake County, California ArcGIS Online org (accessInformation 'Lake County I.T. Dept.') public hosted feature service 'Parcels', free, no login, token or fee; item modified 2026-11-28. Snippet: 'This data was developed as a Planning Division tool for general information purposes only ... may not necessarily represent parcel size or boundaries reflected in legal descriptions.' licenseInfo and description are empty (read 2026-12-22); no resale, redistribution, commercial-use or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

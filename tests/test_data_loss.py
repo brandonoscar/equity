@@ -416,9 +416,10 @@ def test_a_site_that_is_down_is_not_a_day_without_records() -> None:
 # Platforms whose "total" is their own count of what they read: search_rows_missing can never
 # fire for them, so a day cut short looks whole. Some sites show no count to compare with. Take a
 # name off when the site's own number is read; before adding one, look for that number.
+# bristol_north: the site shows no count; its search refuses a missing, repeated or short page.
 OWN_COUNT = {
-    "bis_davidson", "burlington_press", "clatsop_records", "cogov_index", "computer_arts",
-    "dutchess_clerk", "edoctec_webforms", "missoula_research", "mtcounty_webx",
+    "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "cogov_index",
+    "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research", "mtcounty_webx",
 }  # fmt: skip
 
 
@@ -564,23 +565,23 @@ def test_party_rows_that_disagree_on_a_numbers_type_are_reported() -> None:
     assert "number_repeated" in loaded(cls, {**body, "docs": [doc]})[1]
 
 
-def test_a_part_remade_without_a_table_is_not_read_from_storage(
+def test_a_stored_file_is_read_even_when_its_marker_counts_no_rows(
     machine: Callable[..., Path],
 ) -> None:
-    """A push adds and replaces files but deletes none, so the old one stays in storage."""
+    """Stored markers can be of an older build than the files: skipping by them hid 4.7 million
+    current addresses. The price: a part made again with no rows still brings its old file."""
     where = machine("a", Planned)
     build(where)
-    bucket = FakeBucket()
-    push(make_store(bucket), where)
     marker = where / SID / "_parts" / "00001.json"
     made = json.loads(marker.read_text())
     del made["counts"]["parcel"]
     marker.write_text(json.dumps(made))
-    (where / SID / "parcel" / "00001.parquet").unlink()
+    bucket = FakeBucket()
     push(make_store(bucket), where)
-    reader = where.parent / "reader"
-    pull_parts(make_store(bucket), reader, [SID])
-    assert parcels(reader) == ["1"]
+    for tables in (None, ["parcel"]):
+        reader = where.parent / f"reader-{tables}"
+        pull_parts(make_store(bucket), reader, [SID], tables)
+        assert parcels(reader) == parcels(where) != ["1"]
 
 
 def test_keys_of_old_polls_without_a_time_still_drop_what_is_known(
@@ -653,3 +654,23 @@ def test_missoulas_empty_list_is_believed_only_while_the_site_answers_other_days
     site.up = False
     with pytest.raises(SearchRefused, match="so is a day that is not"):
         make(client=site).fetch(sunday)
+
+
+def test_a_span_read_at_once_flags_only_the_days_outside_it() -> None:
+    """Burlington NJ reads a month at a time and Northern Bristol MA years at a time: a document
+    dated inside the span asked for is not misdated, and one outside it is reported."""
+    spans = {
+        "nj.burlington.recorder_index": {"day": "2024-05-01", "last": "2024-05-31"},
+        "ma.bristol_north.recorder_liens": {"day": "2024-05-01 to 2024-05-31, EXECUTION"},
+    }
+    classes = {cls.source_id: cls for cls in REGISTRY}
+    for source_id, label in spans.items():
+        for filed, flagged in (("05/20/2024", False), ("06/02/2024", True)):
+            doc = {"number": "1", "key": "1", "code": "TESTCODE", "filed": filed, "grantors": [],
+                   "grantees": [], "legal": "", "refs": []}  # fmt: skip
+            body = {**label, "total": 1, "unit": "rows", "read": 1, "cap": None, "pages": 1,
+                    "partial": False, "docs": [doc]}  # fmt: skip
+            got = Fetched(source_id, "mem://span", NOW, 200, json.dumps(body).encode(), "json")
+            rows = classes[source_id]().normalize(got)
+            issues = {r.row["issue_code"] for r in rows if r.table == "data_issue"}
+            assert ("recorded_date_mismatch" in issues) is flagged, (source_id, filed)

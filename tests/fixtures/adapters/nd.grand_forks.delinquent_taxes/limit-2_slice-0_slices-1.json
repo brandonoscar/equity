@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "08-5403-00002-000",
+   "as_of": "2026-12-23",
+   "interest": "609.90",
+   "mail_city": "FARGO",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 74EFBF",
+   "mail_zip": "58104",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER BB8C23 LLC",
+   "past_due": "14281.35",
+   "penalty": "1057.06",
+   "real_account": "08-5403-00002-000",
+   "site_address": "2378 TEST ST",
+   "site_city": "GRAND FORKS",
+   "site_zip": "58201",
+   "status": "Delinquent",
+   "tax": "12614.39",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  },
+  {
+   "account": "44-3307-00048-001",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "GRAND FORKS",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER E17A9E",
+   "mail_zip": "58203",
+   "oldest_due_date": "2026-10-15",
+   "owner": "TESTOWNER 5DDD34 LLC",
+   "past_due": "2464.04",
+   "penalty": "139.47",
+   "real_account": "44-3307-00048-001",
+   "site_address": "5324 TEST ST",
+   "site_city": "GRAND FORKS",
+   "site_zip": "58201",
+   "status": "Delinquent",
+   "tax": "2324.57",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/GrandForksND"
+}

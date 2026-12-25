@@ -1,0 +1,34 @@
+source_id: ky.mccracken.parcels
+state: KY
+# Paducah-McCracken County GIS (ArcGIS Online org of the City of Paducah, owner
+# MAP_GIS_Site_Admin) item 'PVAParcels', 'Polygon layer for parcels with ownership provided from
+# the McCracken County, KY PVA' (35,365 rows on 2026-12-18, item modified 2026-12-18): PVA owner,
+# mailing address, property location, class and deed book-page. No values.
+# Some parcels have more than one polygon row (same PIDN). YEAR reads 2027 on 35,343 rows and 0
+# on 22; with no value fields it is not mapped. DESCRIPTIO (legal description) is not mapped.
+layer_url: https://services1.arcgis.com/xkOPDyh2DVxtFEGe/arcgis/rest/services/PVAParcels/FeatureServer/1
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "145"}
+fields:
+  parcel_id: PIDN        # '002-00-00-002'
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2   # filled on a few rows
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: LOCATION
+  situs_state: {const: KY}
+  land_use_desc: CLASS   # 'RESIDENTIAL (10)', 'FARM (20)'
+  deed_ref: DEED         # 'book-page', '723-597'; will-book ('WB 12-345') and text refs write nothing
+deed_ref_pattern: '^(?P<book>\d+)-(?P<page>\d+)$'
+value_basis: "No value fields in this layer (owner, mailing address, location, class, deed reference, districts only)."
+terms:
+  url: https://services1.arcgis.com/xkOPDyh2DVxtFEGe/arcgis/rest/services/PVAParcels/FeatureServer
+  summary: "City of Paducah / McCracken County GIS ArcGIS Online organization, public hosted feature service 'PVAParcels', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). Of the org's 620 public items, none carries a resale, redistribution, consent or mailing-list clause (only 'not for site-specific decisions' disclaimers on utility maps, read 2026-12-18). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

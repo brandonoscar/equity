@@ -1,0 +1,733 @@
+{
+ "attributes": [
+  {
+   "AddressCity": "WHITESBORO",
+   "AddressLine2": "5256 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76273",
+   "DeedDate": "04/10/2013",
+   "DeedPage": "495                 ",
+   "DeedVolume": "5283                ",
+   "ImprovementValue": 806902,
+   "LandValue": 1552006,
+   "MarketValue": 2358908,
+   "ObjectID_1": 1,
+   "OwnerName": "TESTOWNER 3AA5F1",
+   "PropertyId": 123944,
+   "SitusCity": "WHITESBORO",
+   "SitusNumber": "TESTOWNER 212397",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 6F6288",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": "76273"
+  },
+  {
+   "AddressCity": "CROSSRROADS",
+   "AddressLine2": "1081 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "76227",
+   "DeedDate": "11/27/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 290072,
+   "MarketValue": 290072,
+   "ObjectID_1": 2,
+   "OwnerName": "TESTOWNER D2E2DF",
+   "PropertyId": 484563,
+   "SitusCity": "WHITESBORO",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 6F6288",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "DENISON",
+   "AddressLine2": "6961 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75020",
+   "DeedDate": "06/29/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 122045,
+   "LandValue": 218097,
+   "MarketValue": 340142,
+   "ObjectID_1": 3,
+   "OwnerName": "TESTOWNER A34864",
+   "PropertyId": 435536,
+   "SitusCity": "DENISON",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER A24E3B",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "DENISON",
+   "AddressLine2": "6961 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75020",
+   "DeedDate": "06/29/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 15649,
+   "MarketValue": 15649,
+   "ObjectID_1": 4,
+   "OwnerName": "TESTOWNER A34864",
+   "PropertyId": 484566,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": null,
+   "SitusStreet": null,
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "FRISCO",
+   "AddressLine2": "1647 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "75035",
+   "DeedDate": "06/23/2021",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 892400,
+   "MarketValue": 892400,
+   "ObjectID_1": 5,
+   "OwnerName": "TESTOWNER 09C85C LLC",
+   "PropertyId": 123647,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 08A76A",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "HOUSTON",
+   "AddressLine2": "8442 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "77041",
+   "DeedDate": "11/20/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 515716,
+   "MarketValue": 515716,
+   "ObjectID_1": 6,
+   "OwnerName": "TESTOWNER 2D0320 LLC",
+   "PropertyId": 484559,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": null,
+   "SitusStreet": null,
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "HOUSTON",
+   "AddressLine2": "5130 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "77025",
+   "DeedDate": "11/20/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 760000,
+   "MarketValue": 760000,
+   "ObjectID_1": 7,
+   "OwnerName": "TESTOWNER 035A5E LLC",
+   "PropertyId": 484558,
+   "SitusCity": "SOUTHMAYD",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 08A76A",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "DENISON",
+   "AddressLine2": "5768 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75020",
+   "DeedDate": "10/16/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 6753,
+   "LandValue": 739025,
+   "MarketValue": 745778,
+   "ObjectID_1": 8,
+   "OwnerName": "TESTOWNER CCF21C",
+   "PropertyId": 484562,
+   "SitusCity": "DENISON",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 169398",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "MESA",
+   "AddressLine2": "1064 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "AZ",
+   "AddressZip": "85215",
+   "DeedDate": "10/16/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 168547,
+   "LandValue": 126187,
+   "MarketValue": 294734,
+   "ObjectID_1": 9,
+   "OwnerName": "TESTOWNER 8299F6",
+   "PropertyId": 112008,
+   "SitusCity": "DENISON",
+   "SitusNumber": "TESTOWNER 36BC1D",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 169398",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "SHERMAN",
+   "AddressLine2": "6315 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75090",
+   "DeedDate": "09/30/2021",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 108685,
+   "MarketValue": 108685,
+   "ObjectID_1": 10,
+   "OwnerName": "TESTOWNER 160345",
+   "PropertyId": 130501,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 1B0D84",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "MCKINNEY",
+   "AddressLine2": "5168 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75070",
+   "DeedDate": "11/23/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 821265,
+   "LandValue": 106999,
+   "MarketValue": 928264,
+   "ObjectID_1": 11,
+   "OwnerName": "TESTOWNER E169C7 LLC",
+   "PropertyId": 484556,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": "TESTOWNER 173ADB",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 1B0D84",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "SHERMAN",
+   "AddressLine2": "6315 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75090",
+   "DeedDate": "09/30/2021",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 55475,
+   "MarketValue": 55475,
+   "ObjectID_1": 12,
+   "OwnerName": "TESTOWNER 160345",
+   "PropertyId": 130496,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 1B0D84",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "MCKINNEY",
+   "AddressLine2": "5168 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75070",
+   "DeedDate": "11/23/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 73395,
+   "MarketValue": 73395,
+   "ObjectID_1": 13,
+   "OwnerName": "TESTOWNER E169C7 LLC",
+   "PropertyId": 484557,
+   "SitusCity": "SHERMAN",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 1B0D84",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "4230 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "11/05/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 102866,
+   "MarketValue": 102866,
+   "ObjectID_1": 14,
+   "OwnerName": "TESTOWNER 4030FA",
+   "PropertyId": 484545,
+   "SitusCity": "COLLINSVILLE",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 048CCC",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "6415 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "05/30/2024",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 277033,
+   "LandValue": 61914,
+   "MarketValue": 338947,
+   "ObjectID_1": 15,
+   "OwnerName": "TESTOWNER A0A478",
+   "PropertyId": 385281,
+   "SitusCity": "COLLINSVILLE",
+   "SitusNumber": "TESTOWNER 0C9AFF",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 048CCC",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "4197 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "11/05/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 102866,
+   "MarketValue": 102866,
+   "ObjectID_1": 16,
+   "OwnerName": "TESTOWNER 2E9243",
+   "PropertyId": 484544,
+   "SitusCity": "COLLINSVILLE",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 048CCC",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "1064 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "10/07/2015",
+   "DeedPage": "176                 ",
+   "DeedVolume": "5709                ",
+   "ImprovementValue": 251246,
+   "LandValue": 59494,
+   "MarketValue": 310740,
+   "ObjectID_1": 17,
+   "OwnerName": "TESTOWNER 385B31",
+   "PropertyId": 379927,
+   "SitusCity": "COLLINSVILLE",
+   "SitusNumber": "TESTOWNER 1FA8BC",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 048CCC",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "4197 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "12/29/1989",
+   "DeedPage": "109                 ",
+   "DeedVolume": "472                 ",
+   "ImprovementValue": 0,
+   "LandValue": 2256507,
+   "MarketValue": 2256507,
+   "ObjectID_1": 18,
+   "OwnerName": "TESTOWNER D82C27",
+   "PropertyId": 124471,
+   "SitusCity": "COLLINSVILLE",
+   "SitusNumber": "TESTOWNER 245B0B",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 048CCC",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "11/05/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 133749,
+   "MarketValue": 133749,
+   "ObjectID_1": 19,
+   "OwnerName": "TESTOWNER D28996",
+   "PropertyId": 484551,
+   "SitusCity": "COLLINSVILLE",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 048CCC",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "4197 TEST ST",
+   "AddressLine3": "",
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "12/29/1989",
+   "DeedPage": "109                 ",
+   "DeedVolume": "472                 ",
+   "ImprovementValue": 0,
+   "LandValue": 2256507,
+   "MarketValue": 2256507,
+   "ObjectID_1": 20,
+   "OwnerName": "TESTOWNER D82C27",
+   "PropertyId": 124471,
+   "SitusCity": "COLLINSVILLE",
+   "SitusNumber": "TESTOWNER 245B0B",
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 048CCC",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "COLLINSVILLE",
+   "AddressLine2": "1064 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "76233",
+   "DeedDate": "11/05/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 55806,
+   "MarketValue": 55806,
+   "ObjectID_1": 21,
+   "OwnerName": "TESTOWNER 74981A",
+   "PropertyId": 484543,
+   "SitusCity": null,
+   "SitusNumber": null,
+   "SitusState": null,
+   "SitusStreet": null,
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": null,
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "SHERMAN",
+   "AddressLine2": "4830 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75092",
+   "DeedDate": "05/02/2025",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 163000,
+   "MarketValue": 163000,
+   "ObjectID_1": 22,
+   "OwnerName": "TESTOWNER 26C979",
+   "PropertyId": 458700,
+   "SitusCity": "POTTSBORO",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 13834B",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 654221",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "CELINA",
+   "AddressLine2": "8797 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75009",
+   "DeedDate": "11/20/2026",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ImprovementValue": 0,
+   "LandValue": 90751,
+   "MarketValue": 90751,
+   "ObjectID_1": 23,
+   "OwnerName": "TESTOWNER B2FB2E",
+   "PropertyId": 484550,
+   "SitusCity": "POTTSBORO",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER C3661C",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 654221",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "DENISON",
+   "AddressLine2": "5260 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75020",
+   "DeedDate": "11/24/1998",
+   "DeedPage": "419                 ",
+   "DeedVolume": "2744                ",
+   "ImprovementValue": 0,
+   "LandValue": 333741,
+   "MarketValue": 333741,
+   "ObjectID_1": 24,
+   "OwnerName": "TESTOWNER CD638C",
+   "PropertyId": 112842,
+   "SitusCity": "DENISON",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 3ADE1A",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  },
+  {
+   "AddressCity": "DENISON",
+   "AddressLine2": "5260 TEST ST",
+   "AddressLine3": null,
+   "AddressState": "TX",
+   "AddressZip": "75020",
+   "DeedDate": "11/24/1998",
+   "DeedPage": "419                 ",
+   "DeedVolume": "2744                ",
+   "ImprovementValue": 0,
+   "LandValue": 333741,
+   "MarketValue": 333741,
+   "ObjectID_1": 25,
+   "OwnerName": "TESTOWNER CD638C",
+   "PropertyId": 112842,
+   "SitusCity": "DENISON",
+   "SitusNumber": null,
+   "SitusState": "TX",
+   "SitusStreet": "TESTOWNER 3ADE1A",
+   "SitusStreetPrefix": null,
+   "SitusStreetSufix": "TESTOWNER 6B5573",
+   "SitusZip": null
+  }
+ ],
+ "layer": "https://services1.arcgis.com/EVxyUkKpll765a5X/arcgis/rest/services/GraysonWebService/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.9253461,
+    33.6167006
+   ]
+  },
+  {
+   "centroid": [
+    -96.9295398,
+    33.6180112
+   ]
+  },
+  {
+   "centroid": [
+    -96.5700951,
+    33.7821984
+   ]
+  },
+  {
+   "centroid": [
+    -96.5691815,
+    33.7818284
+   ]
+  },
+  {
+   "centroid": [
+    -96.7936452,
+    33.6278
+   ]
+  },
+  {
+   "centroid": [
+    -96.7955088,
+    33.6291395
+   ]
+  },
+  {
+   "centroid": [
+    -96.7979918,
+    33.6294022
+   ]
+  },
+  {
+   "centroid": [
+    -96.6358896,
+    33.7480477
+   ]
+  },
+  {
+   "centroid": [
+    -96.6366927,
+    33.7511885
+   ]
+  },
+  {
+   "centroid": [
+    -96.536071,
+    33.5140902
+   ]
+  },
+  {
+   "centroid": [
+    -96.5359544,
+    33.515553
+   ]
+  },
+  {
+   "centroid": [
+    -96.5351871,
+    33.5146408
+   ]
+  },
+  {
+   "centroid": [
+    -96.535185,
+    33.5155825
+   ]
+  },
+  {
+   "centroid": [
+    -96.8839511,
+    33.5827226
+   ]
+  },
+  {
+   "centroid": [
+    -96.8837801,
+    33.5809866
+   ]
+  },
+  {
+   "centroid": [
+    -96.8839718,
+    33.5821831
+   ]
+  },
+  {
+   "centroid": [
+    -96.8837635,
+    33.5815523
+   ]
+  },
+  {
+   "centroid": [
+    -96.8786026,
+    33.5816699
+   ]
+  },
+  {
+   "centroid": [
+    -96.8835526,
+    33.5834153
+   ]
+  },
+  {
+   "centroid": [
+    -96.8823264,
+    33.5834201
+   ]
+  },
+  {
+   "centroid": [
+    -96.8842127,
+    33.5816262
+   ]
+  },
+  {
+   "centroid": [
+    -96.7111639,
+    33.8021414
+   ]
+  },
+  {
+   "centroid": [
+    -96.7110998,
+    33.802326
+   ]
+  },
+  {
+   "centroid": [
+    -96.4136278,
+    33.7307724
+   ]
+  },
+  {
+   "centroid": [
+    -96.4147066,
+    33.733416
+   ]
+  }
+ ],
+ "where": "1=1"
+}

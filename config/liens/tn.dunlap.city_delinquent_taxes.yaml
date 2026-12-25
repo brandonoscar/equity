@@ -1,0 +1,38 @@
+source_id: tn.dunlap.city_delinquent_taxes
+state: TN
+county_fips: "47153"   # Sequatchie County
+# The City of Dunlap's own unpaid property tax bills past their date, from the Tennessee
+# Trustee's Association site (the county bills the same land separately): one row per bill.
+# amount_due is the tax alone: interest and penalty are not shown. Bills for the current year are
+# not late and are left out, as are bills marked Pending or Dismissed. Check tax_year: a town may
+# list old bills.
+# Personal property bills (a business's equipment, property_id '... 04011P ...') and special
+# interests are debts with no parcel link; real property carries the GISLINK of tn.owners.parcels.
+# lien_date is January 1 of the tax year (T.C.A. 67-5-2101), as in tn.hamilton.delinquent_taxes.
+# Debt kind: tax_delinquency.
+api: tn_trustee
+url: https://tennesseetrustee.org
+entity: cityofdunlap
+select: [bill, receipt, tax_year, status, owner, mail_street, mail_city, mail_state, mail_zip,
+         property_address, property_id, parcel_id, county_no, property_class, amount_due,
+         tax_amount, assessed_value, lien_date, as_of]
+date_field: lien_date
+uid: bill
+number: receipt
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Dunlap delinquent property tax
+amount: amount_due
+property_address: {line1: property_address, state_const: TN}
+parties:
+  - role: debtor
+    name: owner
+    split: " | "
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: City of Dunlap, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "47153", match: "077[0-9A-Z]+"}
+terms:
+  url: https://tennesseetrustee.org/infoPage.php?info=tos
+  summary: "Tennessee Trustee's Association tax search (Business Information Systems); free, no login or CAPTCHA. robots.txt answers 404 (no rules). Terms of service, policies and disclaimer read in full: payments, fees, refunds and accuracy; nothing on automated access or reuse."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

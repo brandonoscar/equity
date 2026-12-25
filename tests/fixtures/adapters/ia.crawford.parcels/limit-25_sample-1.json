@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "AssessedLandValue": 83470,
+   "AssessedTotalValue": 83470,
+   "ObjectId2": 1,
+   "OwnerName": "TESTOWNER 550A38",
+   "PIN": "2022200003",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 88930,
+   "AssessedTotalValue": 88930,
+   "ObjectId2": 2,
+   "OwnerName": "TESTOWNER 30A06D",
+   "PIN": "2032200004",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 89730,
+   "AssessedTotalValue": 89730,
+   "ObjectId2": 3,
+   "OwnerName": "TESTOWNER F66F6E",
+   "PIN": "2036400004",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 77430,
+   "AssessedTotalValue": 77430,
+   "ObjectId2": 4,
+   "OwnerName": "TESTOWNER 0C8D03",
+   "PIN": "2029200004",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 94810,
+   "AssessedTotalValue": 94810,
+   "ObjectId2": 5,
+   "OwnerName": "TESTOWNER F1A079 LLC",
+   "PIN": "1623300003",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 65550,
+   "AssessedTotalValue": 76330,
+   "ObjectId2": 6,
+   "OwnerName": "TESTOWNER CECADC",
+   "PIN": "1731300002",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 56820,
+   "AssessedTotalValue": 56820,
+   "ObjectId2": 7,
+   "OwnerName": "TESTOWNER 0ABDF0",
+   "PIN": "1621400003",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 3990,
+   "AssessedTotalValue": 107610,
+   "ObjectId2": 8,
+   "OwnerName": "TESTOWNER 6F8CDD",
+   "PIN": "1926282009",
+   "SitusCityName": "MANILLA",
+   "SitusPostalCode": 51454,
+   "SitusStreetName": "TESTOWNER 86BA63",
+   "SitusStreetNumber": 665
+  },
+  {
+   "AssessedLandValue": 94330,
+   "AssessedTotalValue": 336520,
+   "ObjectId2": 9,
+   "OwnerName": "TESTOWNER 488AAB",
+   "PIN": "2036300006",
+   "SitusCityName": "MANNING",
+   "SitusPostalCode": 51455,
+   "SitusStreetName": "TESTOWNER EC3957",
+   "SitusStreetNumber": 3946
+  },
+  {
+   "AssessedLandValue": 3750,
+   "AssessedTotalValue": 28750,
+   "ObjectId2": 10,
+   "OwnerName": "TESTOWNER 06D8CE",
+   "PIN": "1926280013",
+   "SitusCityName": "MANILLA",
+   "SitusPostalCode": 51454,
+   "SitusStreetName": "TESTOWNER 86BA63",
+   "SitusStreetNumber": 469
+  },
+  {
+   "AssessedLandValue": 84000,
+   "AssessedTotalValue": 84000,
+   "ObjectId2": 11,
+   "OwnerName": "TESTOWNER B01A07",
+   "PIN": "1934200003",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 64060,
+   "AssessedTotalValue": 64060,
+   "ObjectId2": 12,
+   "OwnerName": "TESTOWNER D29E6A LLC",
+   "PIN": "1723400002",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 82330,
+   "AssessedTotalValue": 82330,
+   "ObjectId2": 13,
+   "OwnerName": "TESTOWNER FF3DEE LLC",
+   "PIN": "2033400004",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 3560,
+   "AssessedTotalValue": 48420,
+   "ObjectId2": 14,
+   "OwnerName": "TESTOWNER 2813E8",
+   "PIN": "1926255007",
+   "SitusCityName": "MANILLA",
+   "SitusPostalCode": 51454,
+   "SitusStreetName": "TESTOWNER 86BA63",
+   "SitusStreetNumber": 261
+  },
+  {
+   "AssessedLandValue": 73410,
+   "AssessedTotalValue": 73410,
+   "ObjectId2": 15,
+   "OwnerName": "TESTOWNER 89C563 LLC",
+   "PIN": "2031200003",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 50490,
+   "AssessedTotalValue": 50490,
+   "ObjectId2": 16,
+   "OwnerName": "TESTOWNER 27F6D4",
+   "PIN": "1721300001",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 92260,
+   "AssessedTotalValue": 92260,
+   "ObjectId2": 17,
+   "OwnerName": "TESTOWNER 279092",
+   "PIN": "1932300004",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 17250,
+   "AssessedTotalValue": 17250,
+   "ObjectId2": 18,
+   "OwnerName": "TESTOWNER 5358F9",
+   "PIN": "1925152010",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 86600,
+   "AssessedTotalValue": 86600,
+   "ObjectId2": 19,
+   "OwnerName": "TESTOWNER 3A6515",
+   "PIN": "1735400001",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 57030,
+   "AssessedTotalValue": 57030,
+   "ObjectId2": 20,
+   "OwnerName": "TESTOWNER A953FB LLC",
+   "PIN": "1719300001",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 55700,
+   "AssessedTotalValue": 55700,
+   "ObjectId2": 21,
+   "OwnerName": "TESTOWNER 0ABDF0",
+   "PIN": "1621400002",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 45890,
+   "AssessedTotalValue": 312820,
+   "ObjectId2": 22,
+   "OwnerName": "TESTOWNER 5140AE",
+   "PIN": "2016400005",
+   "SitusCityName": "MANNING",
+   "SitusPostalCode": 51455,
+   "SitusStreetName": "TESTOWNER 01610F",
+   "SitusStreetNumber": 3091
+  },
+  {
+   "AssessedLandValue": 4280,
+   "AssessedTotalValue": 52940,
+   "ObjectId2": 23,
+   "OwnerName": "TESTOWNER E72F2F",
+   "PIN": "1926231001",
+   "SitusCityName": "MANILLA",
+   "SitusPostalCode": 51454,
+   "SitusStreetName": "TESTOWNER 1CBAF8",
+   "SitusStreetNumber": 432
+  },
+  {
+   "AssessedLandValue": 5100,
+   "AssessedTotalValue": 5100,
+   "ObjectId2": 24,
+   "OwnerName": "TESTOWNER FED041",
+   "PIN": "1926202002",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  },
+  {
+   "AssessedLandValue": 3450,
+   "AssessedTotalValue": 3450,
+   "ObjectId2": 25,
+   "OwnerName": "TESTOWNER FB3632",
+   "PIN": "1926227005",
+   "SitusCityName": null,
+   "SitusPostalCode": null,
+   "SitusStreetName": null,
+   "SitusStreetNumber": null
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_CrawfordIA/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.1388359,
+    41.9015172
+   ]
+  },
+  {
+   "centroid": [
+    -95.17272,
+    41.872576
+   ]
+  },
+  {
+   "centroid": [
+    -95.1000929,
+    41.8652516
+   ]
+  },
+  {
+   "centroid": [
+    -95.1774434,
+    41.8870673
+   ]
+  },
+  {
+   "centroid": [
+    -95.5933347,
+    41.8941647
+   ]
+  },
+  {
+   "centroid": [
+    -95.548132,
+    41.8676394
+   ]
+  },
+  {
+   "centroid": [
+    -95.6225486,
+    41.8941406
+   ]
+  },
+  {
+   "centroid": [
+    -95.2301986,
+    41.887929
+   ]
+  },
+  {
+   "centroid": [
+    -95.1049102,
+    41.8652424
+   ]
+  },
+  {
+   "centroid": [
+    -95.232531,
+    41.8879378
+   ]
+  },
+  {
+   "centroid": [
+    -95.254415,
+    41.87225
+   ]
+  },
+  {
+   "centroid": [
+    -95.4621647,
+    41.8975772
+   ]
+  },
+  {
+   "centroid": [
+    -95.1532971,
+    41.8653252
+   ]
+  },
+  {
+   "centroid": [
+    -95.2359553,
+    41.8879506
+   ]
+  },
+  {
+   "centroid": [
+    -95.1967837,
+    41.8726375
+   ]
+  },
+  {
+   "centroid": [
+    -95.5155464,
+    41.897769
+   ]
+  },
+  {
+   "centroid": [
+    -95.2983675,
+    41.866211
+   ]
+  },
+  {
+   "centroid": [
+    -95.2258642,
+    41.8889249
+   ]
+  },
+  {
+   "centroid": [
+    -95.4669607,
+    41.8685976
+   ]
+  },
+  {
+   "centroid": [
+    -95.5544268,
+    41.8978791
+   ]
+  },
+  {
+   "centroid": [
+    -95.6178522,
+    41.8978335
+   ]
+  },
+  {
+   "centroid": [
+    -95.1516036,
+    41.9085654
+   ]
+  },
+  {
+   "centroid": [
+    -95.2332089,
+    41.8905613
+   ]
+  },
+  {
+   "centroid": [
+    -95.2357916,
+    41.8903474
+   ]
+  },
+  {
+   "centroid": [
+    -95.2325256,
+    41.8915062
+   ]
+  }
+ ],
+ "where": "1=1"
+}

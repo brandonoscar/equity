@@ -1,0 +1,44 @@
+source_id: sc.york.sales_history
+state: SC
+county_fips: "45091"   # York County
+# York County SC "Patriot_YCGIS_DeedHistory" (ArcGIS Online, owner yorkcountysc_gisonline, marked
+# authoritative; 455,669 rows on 2026-12-24, sale dates 1900 to 2026-12-22): every transfer in
+# the assessor's file, with deed book and page, date, price, sellers (Grantors), buyers
+# (Grantees) and the assessor's kind of sale (SaleType). sc.york.last_deed is only each
+# parcel's latest one. The table names a parcel by the assessor's internal property number;
+# the sibling table Patriot_YCGIS_PropMain gives its ParcelID (= sc.york.parcels parcel_id).
+# Rows the assessor files as a mortgage, easement, right of way, personal property or a
+# property only under contract (2,563) are not transfers of the parcel and are not read.
+# A death certificate, court order, probate case, lease, contract or annexation is kept as
+# OTHER, never as a deed. A blank DeedType is an ordinary deed (425,992 rows).
+api: arcgis
+layer_url: https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Patriot_YCGIS_DeedHistory/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, propertyid, SaleDate, SalePrice, Book, Page, DeedType, SaleType, Grantors, Grantees]
+where: "SaleType NOT IN ('MORTGAGE', 'EASEMENT/UTILITY EASEMENT', 'RIGHT OF WAY', 'PERSONAL', 'PROPERTY UNDER CONTRACT')"
+date_field: SaleDate
+partition: oid
+oid_window: 20000
+enrich:
+  arcgis: https://services1.arcgis.com/2AGLxyiJoNiVHKwq/arcgis/rest/services/Patriot_YCGIS_PropMain/FeatureServer/0
+  key: PropertyID
+  field: propertyid
+  columns: [ParcelID]
+  whole_layer: true
+  unique: true
+uid: [propertyid, SaleDate, Book, Page]
+doc_type: {field: DeedType, map: {DEATH CERT: OTHER, COURT ORDER: OTHER, PROBATE CASE: OTHER, LEASE: OTHER, CONTRACT FOR SALE: OTHER, ANNEXATION: OTHER, "ANNEXATION ": OTHER}, default: DEED}
+doc_type_raw: {field: [DeedType, SaleType]}
+consideration: SalePrice
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: SaleType}
+parties:
+  - {role: grantor, name: Grantors}
+  - {role: grantee, name: Grantees}
+parcel: {kind: pin, field: ParcelID, county_fips: "45091"}   # = sc.york.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2bc4b282823546e3bcbcece97aa67b24
+  summary: "York County SC public ArcGIS Online table 'Patriot_YCGIS_DeedHistory' (owner yorkcountysc_gisonline, content status public_authoritative), free, no login, token or fee. Item licenseInfo, accessInformation and description are empty (read 2026-12-24): no license grant, no use, resale or redistribution clause. services1.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

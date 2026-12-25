@@ -1,0 +1,29 @@
+source_id: me.brunswick.last_sale
+state: ME
+county_fips: "23005"
+# Brunswick ME parcel layer (the layer me.brunswick.parcels reads; 10,098 rows, 9,837 with a real
+# SLH_SALE_DATE on 2026-12-23): each parcel's latest sale as the assessor carries it, with its
+# price. No seller is published. One DEED instrument per parcel and sale date, linked to
+# 23005-05030_<CamaFullNumber>: the me.brunswick.parcels key.
+api: arcgis
+layer_url: https://services8.arcgis.com/WTosIGSFx8SISAaB/arcgis/rest/services/Parcels_Full_Assessor_Data2/FeatureServer/25
+where: "SLH_SALE_DATE > DATE '1900-01-02'"
+order_by: [OBJECTID]
+select: [OBJECTID, CamaFullNumber, SLH_SALE_DATE, SLH_PRICE, SLH_BOOK, SLH_PAGE]
+date_field: SLH_SALE_DATE
+partition: year
+first_year: 1900
+rewrite:   # me.brunswick.parcels parcel_id_prefix
+  CamaFullNumber: {pattern: "^", replace: "05030_"}
+uid: [CamaFullNumber, SLH_SALE_DATE]
+doc_type: DEED
+doc_type_raw: Brunswick ME assessor last sale
+consideration: SLH_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CamaFullNumber, county_fips: "23005"}   # = me.brunswick.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cb375e545deb407d842fe075960333fc
+  summary: "Town of Brunswick, ME ArcGIS Online item 'Parcels Full Assessor Data2', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

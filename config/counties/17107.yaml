@@ -1,0 +1,38 @@
+source_id: il.logan.parcels
+state: IL
+# Logan County (IL) Assessor parcels as published by the Tri-County Regional Planning
+# Commission (Peoria), which runs the county's public map viewer (item 'Logan County Parcels',
+# owner tcrpcgisadmin, layer 'November 2026 Parcels'; 18,981 rows on 2026-12-22, item updated
+# 2026-11-12; owner1_name on 18,536, parcel_number on 18,570): owner, owner address, site
+# address, class and tax status.
+# Rows with no parcel_number (411, mostly retired fabric parcels with no owner) are left out
+# by filter. owner1_address1/2 + owner1_csz is the owner's own address (14,650 rows);
+# mailto_* (the tax-bill addressee, a different name on 4,381 rows) is not mapped.
+# site_address is the street line (12,621 rows; no '0' house numbers), site_city / site_zip
+# the site city and ZIP.
+layer_url: https://services.arcgis.com/pPTAs43AFhhk0pXQ/arcgis/rest/services/Logan_County_Parcels/FeatureServer/11
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+filter: "parcel_number IS NOT NULL AND parcel_number <> ''"
+county: {constant: "107"}
+fields:
+  parcel_id: parcel_number   # '17-132-004-70' (the county PIN; PIN / alternate_parcel_number is the map number)
+  owner1: owner1_name
+  owner2: owner2_name        # filled on 144 rows
+  mail_line1: owner1_address1
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz   # 'CITY ST 62682'
+  situs_line1: site_address
+  situs_city: site_city
+  situs_state: site_state
+  situs_zip: site_zip
+  land_use_code: class       # Illinois property class code ('40')
+value_basis: "farm_land, farm_building, non_farm_land and non_farm_building are the assessed values (Illinois assesses non-farm property at one third of market value; farmland by its use-value formula), but the layer has no total and no roll-year field (assessed_last is an update timestamp, 2026-09 on sampled rows, which does not say which assessment year the values belong to), so no values or tax_year are mapped and no assessment facts are emitted. document_no1 (a document number) and date_of_sale are present, but the layer does not say date_of_sale is the recording date of that document, so no deed instrument is written. tax_billed, the exemption flags (hel/his/hie/hes/hep/faf/vez/vet/xmpt/saf/drn, no code table published) and the legal description are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=396751c22b10401ab1a6d10b4e3674fc
+  summary: "Tri-County Regional Planning Commission (Peoria, IL; regional planning commission) ArcGIS Online organization, public hosted feature service, no login, token or fee. The parcel item has no licence text; its description: 'parcel boundary information for Logan County ... ownership name, and legal description'. The Logan County Public Map Viewer item that uses it (accessInformation 'Logan County; Tri-County Regional Planning Commission', read 2026-12-22): 'The data is supplied by Logan County and the Experience is maintained by Tri-County Regional Planning Commission GIS Staff'; licence: '... provided as a public service. It is your responsibility to use the Information for a legally permissible purpose. This Information is provided \"AS IS\" ...' (warranty and liability disclaimer, no claims against the County). No resale, redistribution, commercial-use, consent or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

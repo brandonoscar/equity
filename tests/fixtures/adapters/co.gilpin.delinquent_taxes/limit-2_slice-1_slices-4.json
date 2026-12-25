@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N000543",
+   "interest_due": "0.00",
+   "legal": "S: 22 T: 3S R: 73W MINE: GOLDEN CLOUD - 642 100% 4.69 ACRES RUSSELL",
+   "lien_due": "2233.39",
+   "lien_interest_due": "557.50",
+   "mail_city": "ARVADA",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER D97BEE",
+   "mail_zip": "80007",
+   "misc_due": "7.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2021",
+   "owner": "TESTOWNER 8E251E",
+   "parcel_number": "",
+   "past_due": "2797.89",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2021 2022 2023 2024 2025"
+  },
+  {
+   "account": "N000952",
+   "interest_due": "0.00",
+   "legal": "S: 28 T: 2S R: 73W MINE: SVENGALI - 19602 100% 5.79 ACRES PINE & SILVER LAKE",
+   "lien_due": "1745.12",
+   "lien_interest_due": "353.27",
+   "mail_city": "Stuart",
+   "mail_state": "FL",
+   "mail_street": "TESTOWNER 3C8DDE",
+   "mail_zip": "34997",
+   "misc_due": "7.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2023",
+   "owner": "TESTOWNER C0E2F3",
+   "parcel_number": "",
+   "past_due": "2105.39",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://gilpincountyco-treasurer.tylerhost.net/treasurer"
+}

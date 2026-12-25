@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "HasHomestead": "Yes",
+   "OBJECTID": 1,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "3481 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 235825,
+   "landvalue": 30994,
+   "ownername": "TESTOWNER 93180B",
+   "parcelid": "0000-08-016-008-0-002-00",
+   "propclass": "RA",
+   "situs": "TESTOWNER 925D77",
+   "totalvalue": 266819,
+   "zipcode": "74010-1257"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 2,
+   "Sale_BookNumber": "902",
+   "Sale_PageNumber": "50",
+   "Sale_SaleDate": "04/24/2014",
+   "address2": "8487 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 0,
+   "landvalue": 40337,
+   "ownername": "TESTOWNER FAAD41",
+   "parcelid": "0000-17-016-008-0-003-04",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 40337,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 3,
+   "Sale_BookNumber": "1446",
+   "Sale_PageNumber": "931",
+   "Sale_SaleDate": "08/04/2023",
+   "address2": "1079 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 117446,
+   "landvalue": 57421,
+   "ownername": "TESTOWNER D2C06F",
+   "parcelid": "0000-18-016-008-0-005-01",
+   "propclass": "RR",
+   "situs": "TESTOWNER 2C29DC",
+   "totalvalue": 174867,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 4,
+   "Sale_BookNumber": "696",
+   "Sale_PageNumber": "474",
+   "Sale_SaleDate": "05/27/2009",
+   "address2": "330 TEST ST",
+   "citystate": "JENKS OK",
+   "imprvalue": 24645,
+   "landvalue": 5556,
+   "ownername": "TESTOWNER 020421",
+   "parcelid": "0000-17-016-008-0-003-03",
+   "propclass": "RA",
+   "situs": "TESTOWNER 7B5A94",
+   "totalvalue": 30201,
+   "zipcode": "74037-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 5,
+   "Sale_BookNumber": "1309",
+   "Sale_PageNumber": "248",
+   "Sale_SaleDate": "05/12/2021",
+   "address2": "7696 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 27569,
+   "landvalue": 130000,
+   "ownername": "TESTOWNER 418403",
+   "parcelid": "0000-16-016-008-0-002-02",
+   "propclass": "RR",
+   "situs": "TESTOWNER 1C35BA",
+   "totalvalue": 198280,
+   "zipcode": "74010-"
+  },
+  {
+   "HasHomestead": "Yes",
+   "OBJECTID": 6,
+   "Sale_BookNumber": "841",
+   "Sale_PageNumber": "912",
+   "Sale_SaleDate": "04/09/2013",
+   "address2": "1241 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 137755,
+   "landvalue": 26517,
+   "ownername": "TESTOWNER 032FDA",
+   "parcelid": "0000-07-016-008-0-002-01",
+   "propclass": "RR",
+   "situs": "TESTOWNER EC15A9",
+   "totalvalue": 164272,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 7,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "4908 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 0,
+   "landvalue": 2252,
+   "ownername": "TESTOWNER 83E9A0",
+   "parcelid": "0000-17-016-008-0-006-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 2252,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "Yes",
+   "OBJECTID": 8,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "1310 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 141441,
+   "landvalue": 26876,
+   "ownername": "TESTOWNER 83E9A0",
+   "parcelid": "0000-17-016-008-0-006-01",
+   "propclass": "RR",
+   "situs": "TESTOWNER B28514",
+   "totalvalue": 168317,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 9,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "6781 TEST ST",
+   "citystate": "RAYTOWN MO",
+   "imprvalue": 0,
+   "landvalue": 6597,
+   "ownername": "TESTOWNER 8D5B2F",
+   "parcelid": "0000-18-016-008-0-001-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 6597,
+   "zipcode": "64138-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 10,
+   "Sale_BookNumber": "1482",
+   "Sale_PageNumber": "20",
+   "Sale_SaleDate": "02/22/2024",
+   "address2": "4132 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 0,
+   "landvalue": 724,
+   "ownername": "TESTOWNER 1E5F64",
+   "parcelid": "0000-18-016-008-0-002-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 724,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 11,
+   "Sale_BookNumber": "1293",
+   "Sale_PageNumber": "636",
+   "Sale_SaleDate": "02/02/2021",
+   "address2": "6378 TEST ST",
+   "citystate": "SAPULPA OK",
+   "imprvalue": 0,
+   "landvalue": 20900,
+   "ownername": "TESTOWNER 5EA00E",
+   "parcelid": "0000-18-016-008-0-003-00",
+   "propclass": "RR",
+   "situs": " ",
+   "totalvalue": 20900,
+   "zipcode": "74066-"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 12,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "3481 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 0,
+   "landvalue": 25937,
+   "ownername": "TESTOWNER 3C4444",
+   "parcelid": "0000-18-016-008-0-004-01",
+   "propclass": "RR",
+   "situs": " ",
+   "totalvalue": 25937,
+   "zipcode": "74010-1257"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 13,
+   "Sale_BookNumber": "1605",
+   "Sale_PageNumber": "435",
+   "Sale_SaleDate": "01/13/2026",
+   "address2": "8016 TEST ST",
+   "citystate": "DEPEW OK",
+   "imprvalue": 0,
+   "landvalue": 3155,
+   "ownername": "TESTOWNER 997143",
+   "parcelid": "0000-18-016-008-0-006-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 3155,
+   "zipcode": "74028"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 14,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "1354 TEST ST",
+   "citystate": "GAITHERSBERG MD",
+   "imprvalue": 0,
+   "landvalue": 2972,
+   "ownername": "TESTOWNER B08E18",
+   "parcelid": "0000-18-016-008-0-008-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 2972,
+   "zipcode": "20882-4448"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 15,
+   "Sale_BookNumber": "1605",
+   "Sale_PageNumber": "435",
+   "Sale_SaleDate": "01/13/2026",
+   "address2": "8016 TEST ST",
+   "citystate": "DEPEW OK",
+   "imprvalue": 0,
+   "landvalue": 6909,
+   "ownername": "TESTOWNER 997143",
+   "parcelid": "0000-18-016-008-0-009-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 6909,
+   "zipcode": "74028"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 16,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "7711 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 0,
+   "landvalue": 12500,
+   "ownername": "TESTOWNER 6CEDCB",
+   "parcelid": "0000-18-016-008-0-010-00",
+   "propclass": "RR",
+   "situs": " ",
+   "totalvalue": 12500,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "Yes",
+   "OBJECTID": 17,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "7711 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 149467,
+   "landvalue": 7651,
+   "ownername": "TESTOWNER 6CEDCB",
+   "parcelid": "0000-18-016-008-0-015-00",
+   "propclass": "RR",
+   "situs": "TESTOWNER 929DBD",
+   "totalvalue": 157118,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 18,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "7711 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 0,
+   "landvalue": 10365,
+   "ownername": "TESTOWNER E49BFB",
+   "parcelid": "0000-18-016-008-0-011-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 10365,
+   "zipcode": "74010-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 19,
+   "Sale_BookNumber": "737",
+   "Sale_PageNumber": "1806",
+   "Sale_SaleDate": "12/28/2010",
+   "address2": "8970 TEST ST",
+   "citystate": "OKLAHOMA CITY OK",
+   "imprvalue": 0,
+   "landvalue": 3995,
+   "ownername": "TESTOWNER 01921D",
+   "parcelid": "0000-18-016-008-0-012-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 3995,
+   "zipcode": "73132-"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 20,
+   "Sale_BookNumber": "411",
+   "Sale_PageNumber": "569",
+   "Sale_SaleDate": "09/15/1999",
+   "address2": "7924 TEST ST",
+   "citystate": "OK CITY OK",
+   "imprvalue": 0,
+   "landvalue": 4334,
+   "ownername": "TESTOWNER 7D2EBA LLC",
+   "parcelid": "0000-18-016-008-0-013-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 4334,
+   "zipcode": "73104-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 21,
+   "Sale_BookNumber": null,
+   "Sale_PageNumber": null,
+   "Sale_SaleDate": null,
+   "address2": "4491 TEST ST",
+   "citystate": "DUNCAN OK",
+   "imprvalue": 0,
+   "landvalue": 2028,
+   "ownername": "TESTOWNER E27D0E",
+   "parcelid": "0000-18-016-008-0-014-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 2028,
+   "zipcode": "73533-0000"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 22,
+   "Sale_BookNumber": "1138",
+   "Sale_PageNumber": "705",
+   "Sale_SaleDate": "04/18/2018",
+   "address2": "8970 TEST ST",
+   "citystate": "OKLAHOMA CITY OK",
+   "imprvalue": 0,
+   "landvalue": 15003,
+   "ownername": "TESTOWNER 01921D",
+   "parcelid": "0000-18-016-008-0-016-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 15003,
+   "zipcode": "73132-"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 23,
+   "Sale_BookNumber": "889",
+   "Sale_PageNumber": "76",
+   "Sale_SaleDate": "01/29/2014",
+   "address2": "4070 TEST ST",
+   "citystate": "HURDLE MILLS NC",
+   "imprvalue": 0,
+   "landvalue": 14588,
+   "ownername": "TESTOWNER 147A53",
+   "parcelid": "0000-08-016-008-0-003-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 14588,
+   "zipcode": "27541-0000"
+  },
+  {
+   "HasHomestead": "Yes",
+   "OBJECTID": 24,
+   "Sale_BookNumber": "1595",
+   "Sale_PageNumber": "357",
+   "Sale_SaleDate": "11/03/2025",
+   "address2": "3276 TEST ST",
+   "citystate": "BRISTOW OK",
+   "imprvalue": 262801,
+   "landvalue": 49580,
+   "ownername": "TESTOWNER DF5180",
+   "parcelid": "0000-07-016-008-0-009-00",
+   "propclass": "RR",
+   "situs": "TESTOWNER CFA762",
+   "totalvalue": 312381,
+   "zipcode": "74010"
+  },
+  {
+   "HasHomestead": "No",
+   "OBJECTID": 25,
+   "Sale_BookNumber": "1628",
+   "Sale_PageNumber": "639",
+   "Sale_SaleDate": "04/28/2026",
+   "address2": "5284 TEST ST",
+   "citystate": "BROKEN ARROW OK",
+   "imprvalue": 0,
+   "landvalue": 759,
+   "ownername": "TESTOWNER 764BFF",
+   "parcelid": "0000-07-016-008-0-006-00",
+   "propclass": "RA",
+   "situs": " ",
+   "totalvalue": 759,
+   "zipcode": "74014-"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/VmD080l0BEMle6aa/arcgis/rest/services/CAMAData_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -96.4893951,
+    35.878039
+   ]
+  },
+  {
+   "centroid": [
+    -96.4909757,
+    35.8669129
+   ]
+  },
+  {
+   "centroid": [
+    -96.5025029,
+    35.8670009
+   ]
+  },
+  {
+   "centroid": [
+    -96.4831622,
+    35.8679737
+   ]
+  },
+  {
+   "centroid": [
+    -96.4697943,
+    35.8672494
+   ]
+  },
+  {
+   "centroid": [
+    -96.501046,
+    35.8743085
+   ]
+  },
+  {
+   "centroid": [
+    -96.4835518,
+    35.8622041
+   ]
+  },
+  {
+   "centroid": [
+    -96.4820438,
+    35.8634238
+   ]
+  },
+  {
+   "centroid": [
+    -96.4988314,
+    35.8697649
+   ]
+  },
+  {
+   "centroid": [
+    -96.4955518,
+    35.8652138
+   ]
+  },
+  {
+   "centroid": [
+    -96.5000086,
+    35.8652123
+   ]
+  },
+  {
+   "centroid": [
+    -96.4947583,
+    35.867617
+   ]
+  },
+  {
+   "centroid": [
+    -96.5055169,
+    35.8697509
+   ]
+  },
+  {
+   "centroid": [
+    -96.5055661,
+    35.8661182
+   ]
+  },
+  {
+   "centroid": [
+    -96.510055,
+    35.867934
+   ]
+  },
+  {
+   "centroid": [
+    -96.5028558,
+    35.861121
+   ]
+  },
+  {
+   "centroid": [
+    -96.5028433,
+    35.8620296
+   ]
+  },
+  {
+   "centroid": [
+    -96.5009198,
+    35.8626123
+   ]
+  },
+  {
+   "centroid": [
+    -96.5012096,
+    35.8588459
+   ]
+  },
+  {
+   "centroid": [
+    -96.4956133,
+    35.8606566
+   ]
+  },
+  {
+   "centroid": [
+    -96.497842,
+    35.8606599
+   ]
+  },
+  {
+   "centroid": [
+    -96.507906,
+    35.8606758
+   ]
+  },
+  {
+   "centroid": [
+    -96.4809365,
+    35.8752562
+   ]
+  },
+  {
+   "centroid": [
+    -96.50385,
+    35.8762974
+   ]
+  },
+  {
+   "centroid": [
+    -96.5041531,
+    35.8789871
+   ]
+  }
+ ],
+ "where": "1=1"
+}

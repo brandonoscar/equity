@@ -1,0 +1,38 @@
+source_id: nm.valencia.parcels
+state: NM
+# Village of Los Lunas (Valencia County, NM) parcels with the county assessor's record (9,326 rows,
+# 9,321 with an owner, uploaded 2026-11-19): owner, mailing and property address, values. Los
+# Lunas only: the rest of the county (Belen, Bosque Farms, Peralta, the unincorporated part) is
+# not in it. HOHEXMT, the $2,000 head-of-family exemption, is not mapped as a homestead: it goes
+# to any New Mexico resident who heads a household, on one property of their choice.
+layer_url: https://services.arcgis.com/wQmwBTDjgFbdIrkt/arcgis/rest/services/LL_Parcels/FeatureServer/25
+filter: "UPC >= '0' AND UPC < 'A' AND Owner > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000             # maxRecordCount 1000
+min_interval_s: 1.0
+county: {constant: "061"}
+fields:
+  parcel_id: UPC             # the 19-digit uniform parcel code, as in nm.valencia.tax_auction
+  tax_year: {as_retrieved: true}
+  owner1: Owner
+  mail_line1: CAREOF
+  mail_line2: OwnerAddre
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: Situs
+  situs_city: SitusCity
+  situs_state: SitusState
+  situs_zip: SitusZip
+  land_value: LANDACT
+  bldg_value: IMPACT
+  total_value: ActualValu
+  assessed_value: PrimaryTax
+value_basis: "ActualValu / LANDACT / IMPACT = the County Assessor's full ('actual') value, which for a home can rise at most 3% a year (NMSA 7-36-21.2) and so may be under the market; PrimaryTax = the taxable value, one third of it, before exemptions. The layer states no roll year, so values are dated by retrieval."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=10267b7ebdee4935b375e863a8a4ec13
+  summary: "Item 'LL_Parcels' ('Los Lunas Parcel layer uploaded November 19, 2026') of a loslunasnm.gov account (Village of Los Lunas, NM), public hosted feature service, no login, token or fee. The item and the service have no licence text, credits or description beyond that line (read 2026-12-24); no use restriction found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

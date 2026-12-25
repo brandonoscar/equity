@@ -1,0 +1,31 @@
+source_id: ca.alameda.ownership_transfers
+state: CA
+county_fips: "06001"
+# Alameda County CA Assessor's ownership transfer list ('Two year rolling list of property
+# ownership transfers on file with the Assessor'; 197,567 rows on 2026-12-23, one per transferor
+# or transferee, whose names are not published): the recorder's document year and series, the
+# transfer date and the value implied by the documentary transfer tax. One DEED instrument per
+# document and parcel; the consideration is that implied value (blank when no tax was paid). apn
+# is the ca.alameda.parcels key.
+api: arcgis
+layer_url: https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Assessor_Office_Ownership_Transfer_List/FeatureServer/1
+where: "doc_prefix IS NOT NULL AND transfer_dt >= DATE '1901-01-01'"
+partition: oid
+oid_window: 100000
+order_by: [OBJECTID]
+select: [OBJECTID, apn, transfer_dt, doc_prefix, doc_series, value_from_trans_tax,
+         doc_parcel_count]
+date_field: transfer_dt
+uid: [doc_prefix, doc_series, apn]
+doc_type: DEED
+doc_type_raw: Alameda County ownership transfer
+consideration: value_from_trans_tax
+facts: {parcels_in_sale: doc_parcel_count}
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: apn, county_fips: "06001"}   # = ca.alameda.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2b026350b5dd40b18ed7a321fdcdba81
+  summary: "Alameda County (ArcGIS Online org AlamedaCounty.CA.US) public hosted layer 'Parcels', 'Alameda County Parcel Boundaries. Maintained by Alameda County Information Technology Department'; free, no login, token or fee. The item has no licenseInfo and no access or use constraint text (read 2026-12-01); no resale, redistribution or mailing-list clause found. Owner names are not published (California counties withhold them from public layers; cf. Gov. Code 7928.205 on San Bernardino's layer); the mailing address is published without a name. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

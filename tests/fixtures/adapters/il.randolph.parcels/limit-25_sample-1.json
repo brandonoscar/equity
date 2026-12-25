@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER C8244F",
+   "mailto_csz": "EVANSVILLE IL 622420000",
+   "owner1_nam": "TESTOWNER 330677",
+   "parcel_num": "1300100700",
+   "site_addre": " "
+  },
+  {
+   "FID": 2,
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER CB3811",
+   "mailto_add": "TESTOWNER BA279D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 87EA21",
+   "parcel_num": "1300100600",
+   "site_addre": " "
+  },
+  {
+   "FID": 3,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER DFDEF9",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER DC9C27",
+   "parcel_num": "1300100850",
+   "site_addre": " "
+  },
+  {
+   "FID": 4,
+   "class": "0011",
+   "mailto_a_1": "TESTOWNER 2AE781",
+   "mailto_add": "TESTOWNER 0BC20E",
+   "mailto_csz": "PRAIRIE DU ROCHER IL 62277",
+   "owner1_nam": "TESTOWNER 7C712A",
+   "parcel_num": "1300100800",
+   "site_addre": "TESTOWNER AF5A56"
+  },
+  {
+   "FID": 5,
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER CB3811",
+   "mailto_add": "TESTOWNER BA279D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 87EA21",
+   "parcel_num": "1300100100",
+   "site_addre": " "
+  },
+  {
+   "FID": 6,
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER CB3811",
+   "mailto_add": "TESTOWNER BA279D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 87EA21",
+   "parcel_num": "1300100200",
+   "site_addre": " "
+  },
+  {
+   "FID": 7,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER DFDEF9",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER DC9C27",
+   "parcel_num": "1300100300",
+   "site_addre": " "
+  },
+  {
+   "FID": 8,
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER CB3811",
+   "mailto_add": "TESTOWNER BA279D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 87EA21",
+   "parcel_num": "1300100500",
+   "site_addre": " "
+  },
+  {
+   "FID": 9,
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER CB3811",
+   "mailto_add": "TESTOWNER BA279D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 87EA21",
+   "parcel_num": "1300100400",
+   "site_addre": " "
+  },
+  {
+   "FID": 10,
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D8553A",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 0F2F5A",
+   "parcel_num": "1300101000",
+   "site_addre": "TESTOWNER C9B8C1"
+  },
+  {
+   "FID": 11,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER A97606",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER C0C4DF",
+   "parcel_num": "1300101100",
+   "site_addre": " "
+  },
+  {
+   "FID": 12,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D8553A",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 0F2F5A",
+   "parcel_num": "1300101200",
+   "site_addre": " "
+  },
+  {
+   "FID": 13,
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 5E96CA",
+   "mailto_csz": "RED BUD IL 622780000",
+   "owner1_nam": "TESTOWNER 61232E",
+   "parcel_num": "1300101250",
+   "site_addre": "TESTOWNER 1A0567"
+  },
+  {
+   "FID": 14,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D8553A",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 0F2F5A",
+   "parcel_num": "1300101800",
+   "site_addre": " "
+  },
+  {
+   "FID": 15,
+   "class": "0011",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER CFB44C",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 165EE8",
+   "parcel_num": "1300101900",
+   "site_addre": "TESTOWNER 4E737E"
+  },
+  {
+   "FID": 16,
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER CF4BFC",
+   "mailto_csz": "RED BUD IL 622780000",
+   "owner1_nam": "TESTOWNER DCD37D",
+   "parcel_num": "1300200350",
+   "site_addre": "TESTOWNER B93E0D"
+  },
+  {
+   "FID": 17,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D8553A",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 0F2F5A",
+   "parcel_num": "1300101700",
+   "site_addre": " "
+  },
+  {
+   "FID": 18,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D8553A",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 0F2F5A",
+   "parcel_num": "1300201700",
+   "site_addre": " "
+  },
+  {
+   "FID": 19,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER AD363D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 8F34B6",
+   "parcel_num": "1300201500",
+   "site_addre": " "
+  },
+  {
+   "FID": 20,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 531A41",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 0642BB",
+   "parcel_num": "1300300100",
+   "site_addre": " "
+  },
+  {
+   "FID": 21,
+   "class": "0011",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D776C3",
+   "mailto_csz": "RED BUD IL 622780000",
+   "owner1_nam": "TESTOWNER 2BAC25",
+   "parcel_num": "1300201300",
+   "site_addre": " "
+  },
+  {
+   "FID": 22,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER AD363D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 8F34B6",
+   "parcel_num": "1300201400",
+   "site_addre": " "
+  },
+  {
+   "FID": 23,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER AD363D",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER 8F34B6",
+   "parcel_num": "1300300200",
+   "site_addre": " "
+  },
+  {
+   "FID": 24,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER F393C4",
+   "mailto_csz": "RED BUD IL 62278",
+   "owner1_nam": "TESTOWNER FD1CD1",
+   "parcel_num": "1300300500",
+   "site_addre": " "
+  },
+  {
+   "FID": 25,
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER D776C3",
+   "mailto_csz": "RED BUD IL 622780000",
+   "owner1_nam": "TESTOWNER 2BAC25",
+   "parcel_num": "1300201200",
+   "site_addre": " "
+  }
+ ],
+ "layer": "https://services5.arcgis.com/pweYHqdOby1TE9DD/arcgis/rest/services/PublishedFabric/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.9409066,
+    38.2196231
+   ]
+  },
+  {
+   "centroid": [
+    -89.9363208,
+    38.2194567
+   ]
+  },
+  {
+   "centroid": [
+    -89.9382025,
+    38.2165445
+   ]
+  },
+  {
+   "centroid": [
+    -89.9423054,
+    38.2159476
+   ]
+  },
+  {
+   "centroid": [
+    -89.929376,
+    38.2192041
+   ]
+  },
+  {
+   "centroid": [
+    -89.9299754,
+    38.2173386
+   ]
+  },
+  {
+   "centroid": [
+    -89.9317521,
+    38.2159274
+   ]
+  },
+  {
+   "centroid": [
+    -89.9270737,
+    38.2170588
+   ]
+  },
+  {
+   "centroid": [
+    -89.9271048,
+    38.2153054
+   ]
+  },
+  {
+   "centroid": [
+    -89.9428488,
+    38.2132869
+   ]
+  },
+  {
+   "centroid": [
+    -89.940849,
+    38.2097155
+   ]
+  },
+  {
+   "centroid": [
+    -89.9363044,
+    38.2093583
+   ]
+  },
+  {
+   "centroid": [
+    -89.9357167,
+    38.2077864
+   ]
+  },
+  {
+   "centroid": [
+    -89.9383416,
+    38.2129759
+   ]
+  },
+  {
+   "centroid": [
+    -89.9401154,
+    38.2145093
+   ]
+  },
+  {
+   "centroid": [
+    -89.93391,
+    38.2079175
+   ]
+  },
+  {
+   "centroid": [
+    -89.9327272,
+    38.2125989
+   ]
+  },
+  {
+   "centroid": [
+    -89.9326988,
+    38.209353
+   ]
+  },
+  {
+   "centroid": [
+    -89.9593481,
+    38.219488
+   ]
+  },
+  {
+   "centroid": [
+    -89.9592254,
+    38.2164812
+   ]
+  },
+  {
+   "centroid": [
+    -89.9547488,
+    38.2205931
+   ]
+  },
+  {
+   "centroid": [
+    -89.9547508,
+    38.21911
+   ]
+  },
+  {
+   "centroid": [
+    -89.9547523,
+    38.2179513
+   ]
+  },
+  {
+   "centroid": [
+    -89.9546169,
+    38.2164715
+   ]
+  },
+  {
+   "centroid": [
+    -89.9509354,
+    38.2183691
+   ]
+  }
+ ],
+ "where": "1=1"
+}
