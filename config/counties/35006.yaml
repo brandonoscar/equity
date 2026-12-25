@@ -1,0 +1,32 @@
+source_id: nm.cibola.parcels
+state: NM
+# Cibola County NM (Grants, Milan) parcels with the assessor's roll joined, hosted for the county
+# by Sidwell and synchronised by it (last edited 2026-11-24): 22,826 polygons on 2026-12-23, 22,532
+# with an owner (about 21,140 parcel numbers), tax year 2026. No sale or deed fields.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPoly_CibolaNM/FeatureServer/0
+order_by: ObjectID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "006"}
+fields:
+  parcel_id: PARCELID       # 13 digits, the UPC
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: SiteAddress
+  situs_city: LOCCITY
+  situs_state: {const: NM}
+  total_value: TotalCurrentValue
+  assessed_value: TotalTaxableValue
+  tax_year: TAXYEAR
+value_basis: "TotalCurrentValue is the county's current full value; TotalTaxableValue is a third of it (22,160 rows; New Mexico's one-third ratio) and is mapped as the assessed value."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9374a419df9d47bdaf7fccd2cb1f562f
+  summary: "Public hosted feature service in the Sidwell Company's ArcGIS Online organisation (urlKey Sidwell, the company that hosts county parcel sites), item 'ParcelPoly_CibolaNM', free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

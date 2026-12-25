@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "buyer": "TESTOWNER F9AECE",
+   "certificate": "202400001",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 2EDD2C",
+   "parcel_number": "01-01-300-009",
+   "sale_amount": "455.05"
+  },
+  {
+   "buyer": "TESTOWNER 1671B4 INC",
+   "certificate": "202400002",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER F4A026",
+   "parcel_number": "01-03-400-009",
+   "sale_amount": "226.60"
+  },
+  {
+   "buyer": "TESTOWNER 44BA1A",
+   "certificate": "202400003",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 1030DB CO",
+   "parcel_number": "01-05-100-003",
+   "sale_amount": "403.94"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400004",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 4C0A75",
+   "parcel_number": "01-07-100-011",
+   "sale_amount": "1,279.03"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400005",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 371D65",
+   "parcel_number": "01-16-476-005",
+   "sale_amount": "1,258.27"
+  },
+  {
+   "buyer": "TESTOWNER 3B42EF LTD",
+   "certificate": "202400006",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 3EBE67",
+   "parcel_number": "01-19-200-005",
+   "sale_amount": "2,379.18"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400007",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 9548A8",
+   "parcel_number": "01-19-400-007",
+   "sale_amount": "2,037.90"
+  },
+  {
+   "buyer": "TESTOWNER ECE785",
+   "certificate": "202400008",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER E93D89",
+   "parcel_number": "01-24-402-007",
+   "sale_amount": "200.95"
+  },
+  {
+   "buyer": "TESTOWNER ECE785",
+   "certificate": "202400009",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER E93D89",
+   "parcel_number": "01-24-402-009",
+   "sale_amount": "202.40"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400010",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 03B969",
+   "parcel_number": "01-25-200-004",
+   "sale_amount": "905.49"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400011",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 303674",
+   "parcel_number": "01-29-100-003",
+   "sale_amount": "7,406.39"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400012",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 98397D",
+   "parcel_number": "01-35-200-020",
+   "sale_amount": "1,111.32"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400013",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER E23345",
+   "parcel_number": "02-02-300-020",
+   "sale_amount": "2,324.69"
+  },
+  {
+   "buyer": "TESTOWNER 09EB94 INC",
+   "certificate": "202400014",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER E677BA",
+   "parcel_number": "02-02-477-001",
+   "sale_amount": "2,432.86"
+  },
+  {
+   "buyer": "TESTOWNER 12B5C7",
+   "certificate": "202400015",
+   "file": "2025-12-09",
+   "owner": "TESTOWNER 29A3B6",
+   "parcel_number": "02-04-178-004",
+   "sale_amount": "95.48"
+  }
+ ],
+ "url": "https://jeffersoncounty.illinois.gov/2024%20Final%20Sale%20List.pdf"
+}

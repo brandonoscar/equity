@@ -1,0 +1,51 @@
+source_id: mn.roseville.certified_charges
+state: MN
+county_fips: "27123"   # Ramsey County
+# City of Roseville MN: unpaid police false alarm, nuisance violation and property work charges put
+# to the City Council to be certified to the Ramsey County auditor and collected with the
+# property tax. They follow the utility accounts in the same council exhibit; the utility
+# accounts are mn.roseville.unpaid_utility_charges. The raw label is the city's own heading.
+# It is the list the council was asked to certify: a charge paid before the county's cut-off
+# is not marked, and later payments are not read.
+# The amount is the one to collect with the taxes, the city's $2.00 fee included. The list names
+# nobody. The city's 23 quarterly lists from August 2017 to May 2023 were
+# read, and only this one has such sections. The last two false alarm lines are not in the city's own
+# subtotal ($5,418.00); all 16 are loaded.
+# Debt kind: code_enforcement_charge.
+# Not in a match run: a past roll, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.cityofroseville.com/AgendaCenter
+files:
+  "2017-11-06": https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/1048?fileID=20787
+header: Account
+pdf_blocks:
+  start: '[0-9]{12}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '([0-9]{12})'
+    service_address: '[0-9]{12}\s*\|\s*([0-9]+ [^|]*?)\s*\|'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=\s*(?: // |$))'
+  carry: {section: '(?i)City of Roseville (.*(?:False Alarm|Nuisance|Property Work).*)'}
+  require: [parcel_number, certified]
+skip_rows: {section: '^$'}
+date_field: file
+uid: [file, section, parcel_number, service_address, certified]
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: section}
+amount: certified
+parties:
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: Roseville, state_const: MN}
+  - {role: creditor, const: City of Roseville, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27123"}
+extra_pii: [service_address]
+terms:
+  url: https://www.cityofroseville.com/copyright
+  summary: "City of Roseville MN council agenda exhibits, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy pages (read 2026-12-23) reserve rights but do not bar automated access, copying or reuse; no separate terms of use were found. www.cityofroseville.com/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

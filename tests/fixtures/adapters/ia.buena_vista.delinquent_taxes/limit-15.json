@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "41.00",
+   "entry": "14",
+   "owner": "TESTOWNER B3D830",
+   "parcel_number": "0814360009"
+  },
+  {
+   "amount_due": "446.00",
+   "entry": "15",
+   "owner": "TESTOWNER 50C023",
+   "parcel_number": "0814378005"
+  },
+  {
+   "amount_due": "2,182.00",
+   "entry": "16",
+   "owner": "TESTOWNER 6E2395",
+   "parcel_number": "0814379009"
+  },
+  {
+   "amount_due": "1,253.00",
+   "entry": "17",
+   "owner": "TESTOWNER 9AF587",
+   "parcel_number": "0926110004"
+  },
+  {
+   "amount_due": "625.00",
+   "entry": "18",
+   "owner": "TESTOWNER 9DAEF4",
+   "parcel_number": "0926152005"
+  },
+  {
+   "amount_due": "2,758.00",
+   "entry": "19",
+   "owner": "TESTOWNER 01173A",
+   "parcel_number": "0926186003"
+  },
+  {
+   "amount_due": "1,154.00",
+   "entry": "20",
+   "owner": "TESTOWNER 6DD748",
+   "parcel_number": "0926251010"
+  },
+  {
+   "amount_due": "69.00",
+   "entry": "21",
+   "owner": "TESTOWNER 360069",
+   "parcel_number": "0927228023"
+  },
+  {
+   "amount_due": "380.00",
+   "entry": "22",
+   "owner": "TESTOWNER 94BEAF LLC",
+   "parcel_number": "1411479014"
+  },
+  {
+   "amount_due": "365.00",
+   "entry": "23",
+   "owner": "TESTOWNER 6521D6",
+   "parcel_number": "1411480004"
+  },
+  {
+   "amount_due": "2,195.00",
+   "entry": "24",
+   "owner": "TESTOWNER 9032AC LLC",
+   "parcel_number": "1411481021"
+  },
+  {
+   "amount_due": "2,208.00",
+   "entry": "25",
+   "owner": "TESTOWNER 9032AC LLC",
+   "parcel_number": "1411481022"
+  },
+  {
+   "amount_due": "112.00",
+   "entry": "26",
+   "owner": "TESTOWNER 074773",
+   "parcel_number": "1414205006"
+  },
+  {
+   "amount_due": "670.00",
+   "entry": "27",
+   "owner": "TESTOWNER BACD42",
+   "parcel_number": "1414226015"
+  },
+  {
+   "amount_due": "1,242.00",
+   "entry": "28",
+   "owner": "TESTOWNER ABD591",
+   "parcel_number": "1414226027"
+  }
+ ],
+ "url": "https://buenavistacounty.iowa.gov/wp-content/uploads/BV-FILES/Treasurers/DelinquentTaxList-2026.pdf"
+}

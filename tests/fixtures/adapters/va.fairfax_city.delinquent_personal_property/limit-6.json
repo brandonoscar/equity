@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount_due": "1000.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER 67BC22 INC"
+  },
+  {
+   "amount_due": "1001.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER 1EDCD2 LLC"
+  },
+  {
+   "amount_due": "1002.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER 948284 LLC"
+  },
+  {
+   "amount_due": "1003.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER C66C5A LLC"
+  },
+  {
+   "amount_due": "1004.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER A7E041 INC"
+  },
+  {
+   "amount_due": "1005.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER 9A2C9F LLC"
+  }
+ ],
+ "url": "https://www.fairfaxva.gov/files/c1927072-90e9-4d63-9847-cbf0dbce7206/December-2026-Personal-Property-Delinquent-Accounts-by-Name.pdf"
+}

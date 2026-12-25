@@ -1,0 +1,46 @@
+source_id: md.anne_arundel.tax_sale_2026
+state: MD
+county_fips: "24003"   # Anne Arundel County
+# Anne Arundel County Office of Finance, '2026 Tax Sale Results' (printed 6/9/2026, after the sale
+# of 2026-06-03): 958 liens, $5,353,640.29 (our sum: no total is printed). Each row has the list
+# number, 12-digit tax account, owner, assessment, winning bidder, bid, sale amount (the taxes and
+# charges the lien was sold for: the amount loaded), bid premium and total due from the bidder.
+# Unpaid Maryland property taxes are a lien on the property, sold at the county's tax sale (MD
+# Tax-Property 14-804, 14-808), as in md.washington.tax_sale_2026. The date is the day the list was
+# printed; a lien redeemed since then still reads as sold.
+api: pdf
+url: https://www.aacounty.org/sites/default/files/2026-06/2026-tax-sale-results.pdf
+header: PARCEL
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{1,4} [0-9]{12}'
+  drop: 'LIST NUMBER|OWNER NAME|TAX SALE|[0-9]+ OF [0-9]+$|[0-9]:[0-9]{2}[AP]M'
+  run_sep: ' '
+  regions: {left: [30, 330], assessment: [330, 400], bidder: [400, 540], bid: [540, 610], sale: [610, 655]}
+  fields:
+    account: {region: left, pattern: '^\s*[0-9]{1,4} ([0-9]{12})'}
+    owner: {region: left, pattern: '^\s*[0-9]{1,4} [0-9]{12}\s+(\S.*?)\s*$'}
+    assessment: {region: assessment, pattern: '([0-9,]+)'}
+    bidder_name: {region: bidder, pattern: '^\s*[0-9]+\s+(\S.*?)\s*$'}
+    bid_amount: {region: bid, pattern: '([0-9,]+\.[0-9]{2})'}
+    sale_amount: {region: sale, pattern: '([0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: '(?:MON|TUE|WED|THU|FRI|SAT|SUN) ([A-Z]{3}) ([0-9]{1,2})[A-Z]{2} ([0-9]{4})'
+  require: [account, owner, sale_amount]
+text_dates: [list_as_of]
+date_field: list_as_of
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Anne Arundel County 2026 tax sale lien
+amount: sale_amount
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Anne Arundel County Office of Finance, person_names: false}
+parcel: {kind: pin, field: account, county_fips: "24003"}
+extra_pii: [bidder_name]
+terms:
+  url: https://www.aacounty.org/terms-and-conditions-use
+  summary: "Anne Arundel County MD 2026 tax sale results, free PDF linked from the county's tax sale page, no login, CAPTCHA or fee; robots.txt allows the path. The county's terms and conditions of use (read 2026-12-23) cover accuracy, links and comments; no clause on automated access, scraping, data mining, bulk copying or non-commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

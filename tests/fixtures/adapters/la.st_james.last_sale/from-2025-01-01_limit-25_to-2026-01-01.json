@@ -1,0 +1,256 @@
+{
+ "layer": "https://services7.arcgis.com/UgFir2NPOBP6GiJV/arcgis/rest/services/Tax_Parcels_View_2/FeatureServer/0",
+ "rows": [
+  {
+   "Book": 540,
+   "FID": 9,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198524,
+   "PIN": "0100062100",
+   "Page": 30,
+   "Purchase_P": 140000,
+   "TransferDa": 1762732800000
+  },
+  {
+   "Book": 536,
+   "FID": 21,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 197391,
+   "PIN": "0100063300",
+   "Page": 768,
+   "Purchase_P": 165000,
+   "TransferDa": 1752192000000
+  },
+  {
+   "Book": 539,
+   "FID": 104,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198199,
+   "PIN": "0100075900",
+   "Page": 110,
+   "Purchase_P": 220000,
+   "TransferDa": 1759449600000
+  },
+  {
+   "Book": 540,
+   "FID": 110,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198624,
+   "PIN": "0100076550",
+   "Page": 189,
+   "Purchase_P": 115000,
+   "TransferDa": 1764028800000
+  },
+  {
+   "Book": 533,
+   "FID": 114,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 196303,
+   "PIN": "0100077210",
+   "Page": 491,
+   "Purchase_P": 180000,
+   "TransferDa": 1741910400000
+  },
+  {
+   "Book": 540,
+   "FID": 126,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198622,
+   "PIN": "0100078800",
+   "Page": 185,
+   "Purchase_P": 220000,
+   "TransferDa": 1764028800000
+  },
+  {
+   "Book": 537,
+   "FID": 198,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 197661,
+   "PIN": "0100081200",
+   "Page": 780,
+   "Purchase_P": 30000,
+   "TransferDa": 1754352000000
+  },
+  {
+   "Book": 538,
+   "FID": 244,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 1978520,
+   "PIN": "0100086310",
+   "Page": 141,
+   "Purchase_P": 200000,
+   "TransferDa": 1755820800000
+  },
+  {
+   "Book": 538,
+   "FID": 371,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198128,
+   "PIN": "0100099090",
+   "Page": 839,
+   "Purchase_P": 52000,
+   "TransferDa": 1758758400000
+  },
+  {
+   "Book": 534,
+   "FID": 382,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 196410,
+   "PIN": "0100100533",
+   "Page": 17,
+   "Purchase_P": 143000,
+   "TransferDa": 1742774400000
+  },
+  {
+   "Book": 534,
+   "FID": 427,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 196423,
+   "PIN": "0100001400",
+   "Page": 27,
+   "Purchase_P": 28000,
+   "TransferDa": 1742947200000
+  },
+  {
+   "Book": 539,
+   "FID": 431,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198170,
+   "PIN": "0100033700",
+   "Page": 86,
+   "Purchase_P": 175000,
+   "TransferDa": 1759190400000
+  },
+  {
+   "Book": 539,
+   "FID": 435,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198351,
+   "PIN": "0200015000",
+   "Page": 432,
+   "Purchase_P": 205000,
+   "TransferDa": 1760918400000
+  },
+  {
+   "Book": 534,
+   "FID": 501,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 196646,
+   "PIN": "0100008500",
+   "Page": 559,
+   "Purchase_P": 120000,
+   "TransferDa": 1745798400000
+  },
+  {
+   "Book": 540,
+   "FID": 516,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198572,
+   "PIN": "0100010300",
+   "Page": 96,
+   "Purchase_P": 174000,
+   "TransferDa": 1763683200000
+  },
+  {
+   "Book": 537,
+   "FID": 578,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 197558,
+   "PIN": "0100016300",
+   "Page": 546,
+   "Purchase_P": 470000,
+   "TransferDa": 1753660800000
+  },
+  {
+   "Book": 534,
+   "FID": 696,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 196606,
+   "PIN": "0100029900",
+   "Page": 510,
+   "Purchase_P": 175000,
+   "TransferDa": 1745280000000
+  },
+  {
+   "Book": 539,
+   "FID": 700,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198325,
+   "PIN": "0100030300",
+   "Page": 399,
+   "Purchase_P": 220000,
+   "TransferDa": 1763078400000
+  },
+  {
+   "Book": 538,
+   "FID": 740,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 197950,
+   "PIN": "0100031461",
+   "Page": 358,
+   "Purchase_P": 350000,
+   "TransferDa": 1756857600000
+  },
+  {
+   "Book": 534,
+   "FID": 747,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 196655,
+   "PIN": "0100031475",
+   "Page": 600,
+   "Purchase_P": 254000,
+   "TransferDa": 1745798400000
+  },
+  {
+   "Book": 539,
+   "FID": 789,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 198161,
+   "PIN": "0100031815",
+   "Page": 69,
+   "Purchase_P": 75000,
+   "TransferDa": 1759104000000
+  },
+  {
+   "Book": 535,
+   "FID": 889,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 196903,
+   "PIN": "0100107834",
+   "Page": 313,
+   "Purchase_P": 260000,
+   "TransferDa": 1748476800000
+  },
+  {
+   "Book": 538,
+   "FID": 897,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 197940,
+   "PIN": "0200105900",
+   "Page": 332,
+   "Purchase_P": 175000,
+   "TransferDa": 1756771200000
+  },
+  {
+   "Book": 532,
+   "FID": 950,
+   "Instrume_1": "WARRANTY DEED",
+   "Instrument": 195991,
+   "PIN": "0100036200",
+   "Page": 484,
+   "Purchase_P": 10,
+   "TransferDa": 1738886400000
+  },
+  {
+   "Book": 536,
+   "FID": 1048,
+   "Instrume_1": "ACT OF CONVEYANCE",
+   "Instrument": 197171,
+   "PIN": "0100038100",
+   "Page": 265,
+   "Purchase_P": 205000,
+   "TransferDa": 1751241600000
+  }
+ ],
+ "where": "(Purchase_P > 0 AND Instrume_1 IN ('ACT OF CONVEYANCE', 'DONATION', 'QUITCLAIM', 'WARRANTY DEED', 'SHERIFF''S DEED', 'TRUST DEED', 'CREDIT DEED', 'CASH DEED', 'COMMUNITY PROPERTY SETTLEMENT') AND TransferDa >= DATE '2016-12-11') AND TransferDa >= DATE '2025-01-01' AND TransferDa < DATE '2026-01-01'"
+}

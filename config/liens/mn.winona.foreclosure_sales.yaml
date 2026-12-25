@@ -1,0 +1,68 @@
+source_id: mn.winona.foreclosure_sales
+state: MN
+county_fips: "27169"
+# Winona County MN Sheriff's "Mortgage Foreclosure Sales" PDFs, one a year: the sale date,
+# property address, mortgagor, mortgagee, status and sale amount. Files for 2021, 2024, 2025 and
+# 2026 (which also sets early 2027 sales); none is posted for 2022, and the one named 2023 holds
+# only the first lines of the 2024 one. The mortgagor is the debtor and the mortgagee the
+# creditor; the amount, printed for some sold sales, is the consideration. As for Dakota and
+# Sherburne counties the lists do not say which sales came by court action, so nothing here is a
+# court judgment: LIS_PENDENS, and a forced_sale of type other with the status printed (blank:
+# unknown). A postponed sale is listed again under its new date. Lines with a clock time in place
+# of the mortgagee, 'judgment sale' lines and lines without a mortgagor are other sheriff's sales
+# or cannot be read, and are left out. The 2025 file's few 2026 sales are read from the 2026 file.
+# Debt kind: foreclosure.
+adapter_version: "2"
+api: pdf
+min_interval_s: 10.0     # robots.txt Crawl-delay
+url: https://www.co.winona.mn.us/DocumentCenter/View/5450/Mortgage-Foreclosure-Sales-2026-PDF
+files:
+  "2021": https://www.co.winona.mn.us/DocumentCenter/View/2010/Mortgage-Foreclosure-Sales-2021
+  "2024": https://www.co.winona.mn.us/DocumentCenter/View/4604/Mortgage-Foreclosure-Sales-2024
+  "2025": https://www.co.winona.mn.us/DocumentCenter/View/4993/2025-Mortgage-Foreclosure-Sales
+  "2026": https://www.co.winona.mn.us/DocumentCenter/View/5450/Mortgage-Foreclosure-Sales-2026-PDF
+header: Date
+pdf_columns:
+  names: [listing, mortgagor, mortgagee, status, amount, firm]
+  cuts:                   # the columns move from year to year
+    "2021": [195, 295, 400, 460, 535]
+    "2024": [235, 365, 475, 530, 600]
+    "2025": [230, 355, 422, 700, 701]
+    "2026": [235, 367, 478, 540, 700]
+  require:
+    "2021": {listing: '^\d{1,2}/\d{1,2}/(?:20)?\d\d\s'}
+    "2024": {listing: '^\d{1,2}/\d{1,2}/(?:20)?\d\d\s'}
+    "2025": {listing: '^\d{1,2}/\d{1,2}/(?:20)?25\s'}
+    "2026": {listing: '^\d{1,2}/\d{1,2}/(?:20)?\d\d\s'}
+skip_rows:
+  mortgagor: '(?i)^$|property|\d:\d'
+  mortgagee: '(?i)property|judgment|\d:\d'
+  status: '\d:\d'
+regex_fields:
+  sale_date: {field: listing, pattern: '^(\S+)'}
+  address: {field: listing, pattern: '^\S+\s+(.*)$'}
+  # the town is printed after the street with no comma: split where it is one of the county's
+  prop_line1: {field: listing, pattern: '^\S+\s+(.+?),?(?:\s+(?i:Winona|Wnona|Lewiston|Dakota|St\.? Charles|Goodview|Utica|Altura|Rollingstone|Minnesota City|Stockton|Minneiska|Elba|La ?Crescent|Rushford|Houston))?,?(?:\s+MN)?(?:\s+\d{5})?$'}
+  prop_city: {field: listing, pattern: '(?:\s(?i:(Winona|Wnona|Lewiston|Dakota|St\.? Charles|Goodview|Utica|Altura|Rollingstone|Minnesota City|Stockton|Minneiska|Elba|La ?Crescent|Rushford|Houston)),?(?:\s+MN\b.*)?$|$)'}
+us_short_dates: [sale_date]
+date_field: sale_date
+uid: [sale_date, address]
+doc_type: LIS_PENDENS
+doc_type_raw: Winona County MN mortgage foreclosure sale
+consideration: amount
+forced_sale:
+  sale_type: other
+  date: sale_date
+  status: {field: status, map: {'^sold': held, 'cancel': cancelled, 'postpone': postponed}, default: unknown, unmatched: unknown}
+parties:
+  - role: debtor
+    name: mortgagor
+    address: {line1: prop_line1, city: prop_city, state_const: MN}   # the property
+  - {role: creditor, name: mortgagee}
+extra_pii: [listing, address, mortgagor, firm]
+terms:
+  url: https://www.co.winona.mn.us/312/Foreclosure-Sales
+  summary: "Winona County MN Sheriff's public PDFs, no login, CAPTCHA or fee. No terms of use linked, only a privacy policy and text-message terms (looked at 2026-12-23). robots.txt allows the files, for named AI crawlers too, and asks for a 10-second crawl delay, which is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

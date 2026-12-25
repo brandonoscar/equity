@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "amount_due": "55,728.07",
+   "bill_number": "8387",
+   "list_as_of": "2026-10-31",
+   "location": "TESTOWNER 2CF9CE",
+   "parcel_number": "1060493",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "22,628.16",
+   "bill_number": "8348",
+   "list_as_of": "2026-10-31",
+   "location": "TESTOWNER 2CF9CE",
+   "parcel_number": "1060493",
+   "tax_year": "2023"
+  },
+  {
+   "amount_due": "39,421.05",
+   "bill_number": "8404",
+   "list_as_of": "2026-10-31",
+   "location": "TESTOWNER 2CF9CE",
+   "parcel_number": "1060493",
+   "tax_year": "2024"
+  },
+  {
+   "amount_due": "40,854.92",
+   "bill_number": "18755",
+   "list_as_of": "2026-10-31",
+   "location": "TESTOWNER 2CF9CE",
+   "parcel_number": "1060493",
+   "tax_year": "2025"
+  },
+  {
+   "amount_due": "2,151.07",
+   "bill_number": "6706",
+   "list_as_of": "2026-10-31",
+   "location": "TESTOWNER DC8272",
+   "parcel_number": "0930060",
+   "tax_year": "2019"
+  },
+  {
+   "amount_due": "1,726.38",
+   "bill_number": "6707",
+   "list_as_of": "2026-10-31",
+   "location": "TESTOWNER 49C2F1",
+   "parcel_number": "2850015",
+   "tax_year": "2019"
+  }
+ ],
+ "url": "https://hopewellva.gov/DocumentCenter/View/4819/Delinquent-Report---RE---October-2026-PDF?bidId="
+}

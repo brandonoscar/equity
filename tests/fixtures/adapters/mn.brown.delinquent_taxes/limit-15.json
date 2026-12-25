@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$247.63",
+   "parcel_number": "00100105901010",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 88DFC7"
+  },
+  {
+   "amount_due": "$3,320.39",
+   "parcel_number": "00100107407070",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 6B3AEF"
+  },
+  {
+   "amount_due": "$601.01",
+   "parcel_number": "00100113004040",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER EFF649"
+  },
+  {
+   "amount_due": "$1,269.49",
+   "parcel_number": "00100113607070",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 295ED3"
+  },
+  {
+   "amount_due": "$1,374.40",
+   "parcel_number": "00100117808080",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER DBDB81"
+  },
+  {
+   "amount_due": "$2,851.04",
+   "parcel_number": "00100209207070",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 166412 LLC"
+  },
+  {
+   "amount_due": "$4,673.38",
+   "parcel_number": "00100217711110",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER F7C61A"
+  },
+  {
+   "amount_due": "$4,492.51",
+   "parcel_number": "00123500102020",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 348C53 INC"
+  },
+  {
+   "amount_due": "$1,940.41",
+   "parcel_number": "00138500213130",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER DD5D2C"
+  },
+  {
+   "amount_due": "$973.02",
+   "parcel_number": "00138500502020",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 37A3DF"
+  },
+  {
+   "amount_due": "$51.40",
+   "parcel_number": "00138500601010",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 3C87F6"
+  },
+  {
+   "amount_due": "$339.59",
+   "parcel_number": "00138500602020",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 3C87F6"
+  },
+  {
+   "amount_due": "$318.98",
+   "parcel_number": "00138500604040",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 3C87F6"
+  },
+  {
+   "amount_due": "$307.54",
+   "parcel_number": "00138500605050",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 3C87F6"
+  },
+  {
+   "amount_due": "$312.11",
+   "parcel_number": "00138500607070",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 3C87F6"
+  }
+ ],
+ "url": "https://www.browncountymn.gov/DocumentCenter/View/4339"
+}

@@ -1,0 +1,31 @@
+source_id: me.bangor.last_sale
+state: ME
+county_fips: "23019"
+# City of Bangor (ME) table 'Parcel_Assessing_Data' of the city's parcel service: each account's last
+# sale: date, price. On 2026-12-23, 6,319 of 11,845 accounts had a sale dated 2016-12-11 (the
+# data window's first day) or later, 4,668 of them with a price above 0. The seller is not
+# published as such (OWN_PREV, the previous owner, is not tied to the sale date and is not
+# read). One DEED instrument per account and sale date, no parties, the price as consideration
+# (0 = none). A map-lot can hold several accounts ('050-017' has 10): each keeps its own sale.
+api: arcgis
+layer_url: https://mapping.bangormaine.gov/server/rest/services/ParcelViewer/Parcels/FeatureServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, RE_ACCT, MAP_LOT, SALE_DATE, SALE_PRICE, SALE_TYPE]
+date_field: SALE_DATE
+partition: year
+first_year: 2016
+where: "SALE_DATE >= DATE '2016-12-11'"
+rewrite:   # the statewide id is the town geocode, '_' and the map-lot
+  MAP_LOT: {pattern: "^", replace: "19020_"}
+uid: [RE_ACCT, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Bangor ME assessor last sale
+consideration: SALE_PRICE
+parties: []   # the table names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MAP_LOT, county_fips: "23019"}   # = me.statewide.parcels STATE_ID
+terms:
+  url: https://mapping.bangormaine.gov/server/rest/services/ParcelViewer/Parcels/FeatureServer
+  summary: "City of Bangor (ME) public FeatureServer 'ParcelViewer/Parcels' on mapping.bangormaine.gov (ArcGIS Online item 'City of Bangor Parcels and Sublots Feature Layer', owner BangorGIS), no login, token or fee. The service's item page has no license, access information or description (read 2026-12-23); copyrightText credits the City's Geographic Information Specialist and the Assessing Department. No clause on automated access, scraping, bulk copying, resale or redistribution was found; no separate terms page was found. robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

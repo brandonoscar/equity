@@ -1,0 +1,41 @@
+{
+ "layer": "https://services8.arcgis.com/bYfYRqfEIT1288d1/arcgis/rest/services/ConverseCountyWY_BeaconUpdated/FeatureServer/3",
+ "rows": [
+  {
+   "OBJECTID": 2,
+   "accountno": "R0002263",
+   "bookpage": "1176 CONV 0932",
+   "deed_date": "2001-12-11",
+   "pidn": "27710520000100"
+  },
+  {
+   "OBJECTID": 4,
+   "accountno": "R0002265",
+   "bookpage": "1792 WD 385",
+   "deed_date": "2023-12-07",
+   "pidn": "27720210000300"
+  },
+  {
+   "OBJECTID": 5,
+   "accountno": "R0002266",
+   "bookpage": "1076 CONV 0588",
+   "deed_date": "1995-08-07",
+   "pidn": "27720210000900"
+  },
+  {
+   "OBJECTID": 6,
+   "accountno": "R0002267",
+   "bookpage": "0952 CONV 0594",
+   "deed_date": "1989-07-24",
+   "pidn": "27720310000600"
+  },
+  {
+   "OBJECTID": 8,
+   "accountno": "R0002269",
+   "bookpage": "1298 WD 588",
+   "deed_date": "2007-06-07",
+   "pidn": "27720420000400"
+  }
+ ],
+ "where": "(deed_date >= DATE '1901-01-01' AND deed_date < DATE '2100-01-01')"
+}

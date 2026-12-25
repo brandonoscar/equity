@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$266.00",
+   "entry": "1",
+   "owner": "TESTOWNER 28859B",
+   "parcel_number": "0913376003"
+  },
+  {
+   "amount_due": "$4,040.00",
+   "entry": "2",
+   "owner": "TESTOWNER 8499D7",
+   "parcel_number": "0924301008"
+  },
+  {
+   "amount_due": "$3,409.00",
+   "entry": "3",
+   "owner": "TESTOWNER C9A5EF",
+   "parcel_number": "0924352004"
+  },
+  {
+   "amount_due": "$2,899.00",
+   "entry": "4",
+   "owner": "TESTOWNER 58465E",
+   "parcel_number": "1018302017"
+  },
+  {
+   "amount_due": "$2,581.00",
+   "entry": "5",
+   "owner": "TESTOWNER E59B24",
+   "parcel_number": "1019230023"
+  },
+  {
+   "amount_due": "$3,985.00",
+   "entry": "6",
+   "owner": "TESTOWNER 83370D",
+   "parcel_number": "1018429017"
+  },
+  {
+   "amount_due": "$884.00",
+   "entry": "7",
+   "owner": "TESTOWNER 470350",
+   "parcel_number": "1017304009"
+  },
+  {
+   "amount_due": "$2,581.00",
+   "entry": "8",
+   "owner": "TESTOWNER 470350",
+   "parcel_number": "1017304010"
+  },
+  {
+   "amount_due": "$440.00",
+   "entry": "9",
+   "owner": "TESTOWNER 592A5E",
+   "parcel_number": "1018477035"
+  },
+  {
+   "amount_due": "$989.00",
+   "entry": "10",
+   "owner": "TESTOWNER 4F9E08 LLC",
+   "parcel_number": "1020154026"
+  },
+  {
+   "amount_due": "$3,969.00",
+   "entry": "11",
+   "owner": "TESTOWNER C7C9BF",
+   "parcel_number": "0923104002"
+  },
+  {
+   "amount_due": "$2,531.00",
+   "entry": "12",
+   "owner": "TESTOWNER 235AD6",
+   "parcel_number": "1018352009"
+  },
+  {
+   "amount_due": "$1,872.00",
+   "entry": "13",
+   "owner": "TESTOWNER 4D9AF4",
+   "parcel_number": "1018457009"
+  },
+  {
+   "amount_due": "$23.00",
+   "entry": "14",
+   "owner": "TESTOWNER 4D9AF4",
+   "parcel_number": "1018457019"
+  },
+  {
+   "amount_due": "$1,893.00",
+   "entry": "15",
+   "owner": "TESTOWNER 6BA720",
+   "parcel_number": "1020128017"
+  }
+ ],
+ "url": "https://www.dubuquecountyiowa.gov/DocumentCenter/View/8222/2026-Publication-Report-5-26-2026-PDF"
+}

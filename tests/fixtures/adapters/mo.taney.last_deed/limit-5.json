@@ -1,0 +1,41 @@
+{
+ "layer": "https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "DateRecord": "2003-06-06",
+   "DeedType": "WD                            ",
+   "OBJECTID": 1,
+   "PropertyNumber": "23-5.0-16-000-000-007.006     ",
+   "deed_bkpg": "418-7723    "
+  },
+  {
+   "DateRecord": "2023-01-13",
+   "DeedType": "WD                            ",
+   "OBJECTID": 2,
+   "PropertyNumber": "24-6.0-14-000-000-009.004     ",
+   "deed_bkpg": "2023-907    "
+  },
+  {
+   "DateRecord": "2023-08-02",
+   "DeedType": "WD                            ",
+   "OBJECTID": 3,
+   "PropertyNumber": "24-5.0-15-000-000-004.000     ",
+   "deed_bkpg": "2023-16073  "
+  },
+  {
+   "DateRecord": "2004-05-10",
+   "DeedType": "BENE                          ",
+   "OBJECTID": 4,
+   "PropertyNumber": "24-6.0-14-000-000-013.000     ",
+   "deed_bkpg": "441-438     "
+  },
+  {
+   "DateRecord": "2020-09-30",
+   "DeedType": "PLAT                          ",
+   "OBJECTID": 5,
+   "PropertyNumber": "24-6.0-14-000-000-012.001     ",
+   "deed_bkpg": "L-766       "
+  }
+ ],
+ "where": "(PropertyNumber IS NOT NULL AND DateRecord >= DATE '1901-01-01' AND DateRecord <= CURRENT_DATE)"
+}

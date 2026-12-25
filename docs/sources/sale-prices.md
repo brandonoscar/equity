@@ -38,10 +38,15 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | FL | `fl.franklin.property_sales` | Franklin County | every sale | 2016-12-11 on | 18,669 | seller, buyer | `FL` |
 | FL | `fl.hillsborough.or`, `fl.hernando.or`, `fl.putnam.or` | 3 counties | recorder index | per config | not counted | grantor, grantee | `FL` |
 | FL | `fl.orange.property_sales` | Orange County (Orlando) | every sale, one row per parcel | 2022 on | 218,688 (136,709 above $100) | seller, buyer | `FL` |
-| ID | `id.bear_lake.property_transfers` | Bear Lake County | every transfer | most from 2000 on | 32,652 (718 priced) | seller, buyer | `ID` |
-| IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK`, `IL-COUNTIES` |
-| IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
+| IA | `ia.butler.last_sale` | Butler County (2026-06) | latest sale | 2024-01 to 2026-05 | 2,277 | none | not read (the layer names no owner) |
+| IA | `ia.clinton.last_sale` | Clinton County, part (copy of 2024) | latest sale | 2016-12 to 2024-11 | 5,727 | none | not read (dated copy) |
 | IA | `ia.johnson.iowa_city_sales` | Iowa City | every listed sale | most from 1995 on | 37,283 (34,689 sales, one row per parcel) | sellers, buyers | `IA` |
+| IA | `ia.warren.last_sale` | Warren County (copy of 2023-05) | latest sale | 2016-12 to 2023-05 | 15,800 | none | not read (no run has a Warren owner layer) |
+| IA | `ia.wayne.last_sale` | Wayne County (copy of 2024-01) | latest sale | 2016-12 to 2024-01 | 6,203 | none | not read (no run has a Wayne owner layer) |
+| ID | `id.bear_lake.property_transfers` | Bear Lake County | every transfer | most from 2000 on | 32,652 (718 priced) | seller, buyer | `ID` |
+| IL | `il.cook.sales` | Cook County | every sale | 1971 on | 2.69M | seller, buyer | `IL-COOK` |
+| IL | `il.dekalb.parcel_sales` | DeKalb County | every sale | 2023 to 2026-09 | 3,518 | none | not read (`il.ptax.transfers` carries the same sales with names) |
+| IL | `il.ptax.transfers` | statewide | every deed (PTAX-203) | 2014 on | not counted | seller, buyer | `IL-COOK`, `IL-COUNTIES` |
 | IN | `in.dlgf.sales_disclosures` | statewide | every sale (SDF) | 2008 on | about 3.5M forms | seller, buyer | `IN` (record_owners) |
 | IN | `in.st_joseph.transfer_history` | St. Joseph County | every transfer | per config | 473,210 | seller, buyer | `IN`, `IN-STJOSEPH` |
 | MA | `ma.statewide.last_sale` (new) | statewide (351 towns) | latest sale | all years | 2,183,537 with a price | none | `MA` |
@@ -53,11 +58,30 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | NC | `nc.statewide.last_sale_text` | 21 more counties, date sent as text | latest sale | all years | no prices, deed book/page | none | `NC` |
 | MN | `mn.grant.parcel_sales`, `mn.isanti.parcel_sales`, `mn.polk.parcel_sales` | 3 counties | every sale | per config | 7,260; 38,323; 26,223 | seller, buyer | `MN` |
 | MN | `mn.minneapolis.property_sales` (+ 3 archive layers) | Minneapolis | every sale (eCRV) | 2002-2017, 2021-2025 | 38,566 + 82,357 | seller, buyer | `MN` |
+| MN | `mn.moorhead.property_sales` | Moorhead (copy of 2023-10) | latest sale | 2016-12 to 2023-10 | 4,423 | seller, buyer | `MN` |
+| MO | `mo.bates.last_deed` | Bates County | last deed of each parcel | 1901 on | 13,059 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.buchanan.last_deed` | Buchanan County (St. Joseph) | last deed of each parcel | 1901 to October 2025 | 39,458 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.cooper.last_deed` | Cooper County | last deed of each parcel | 1901 on | 8,513 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.greene.last_sale` | Greene County (Springfield) | last sale of each parcel | 1901 to 2026 | 120,011 (loaded 2026-12-23; no price) | none | `MO` |
+| MO | `mo.henry.last_deed` | Henry County | last deed of each parcel | 1901 on | 16,258 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.johnson.last_deed` | Johnson County | last deed of each parcel | 1901 on | 26,457 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.laclede.last_deed` | Laclede County | last deed of each parcel | 1901 on | 19,799 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.lawrence.last_deed` | Lawrence County | last deed of each parcel | 1901 on | 21,586 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
+| MO | `mo.osage.last_deed` | Osage County | last transfer of the other parcels | to September 2026 | 9,522 (loaded 2026-12-23; no type on most) | none | not read (no run has this county's owner layer) |
+| MO | `mo.osage.property_sales` | Osage County | last sale where the buyer is named | to September 2026 | 1,886 (loaded 2026-12-23; few prices) | seller, buyer | not read (no run has this county's owner layer) |
+| MO | `mo.saline.last_deed` | Saline County | last deed of each parcel | 1902 on | 15,573 (loaded 2026-12-23; no price) | none | not read (no run has a Saline owner layer) |
+| MO | `mo.st_charles.wentzville_sales_1`, `mo.st_charles.wentzville_sales_2`, `mo.st_charles.wentzville_sales_3`, `mo.st_charles.wentzville_sales_4` | the Wentzville part of St. Charles County | up to four sales of each parcel | to 2026 | 23,786; 17,874; 12,503; 8,238 (loaded 2026-12-23) | seller | `MO` |
+| MO | `mo.st_louis_city.property_sales` | St. Louis City | every sale | 2009 to 2026-07 | 111,969 | none | `MO` |
+| MO | `mo.taney.last_deed` | Taney County (Branson) | last recorded document of each parcel, with its type | 1901 to December 2026 | 45,905 (loaded 2026-12-23; no price) | none | not read (no run has this county's owner layer) |
 | ND | `nd.cass.property_sales` | Cass County outside Fargo | sales the county judged usable | most from 2010 on | 12,578 | seller, buyer | `ND` |
 | NE | `ne.statewide.last_sale` (new) | statewide (93 counties) | latest sale | all years | 824,607 dated, 559,414 priced | none | `NE-COUNTIES`, `NE-DOUGLAS` |
 | NE | `ne.lancaster.property_sales_2013_2018` | Lancaster County | every sale | 2013-2018 | 7,000 | seller, buyer | `NE-COUNTIES` |
 | NJ | `nj.treasury.sr1a` (new) | statewide (21 counties) | every deed (SR1A) | recorded 2019 to 2026-10 | 1,446,181 deeds, 1,422,932 priced (8 files, counted 2026-12-10) | none (published blank) | `NJ` |
 | NV | `nv.clark.property_sales` | Clark County | every sale | 1950 on | 1,971,674 | seller, buyer | `NV-COUNTIES` |
+| ND | `nd.ramsey.recorded_sales` | Ramsey County | recorded deeds the county lists | January 2017 to July 2024 (the table stops there) | 4,454 (loaded 2026-12-23) | seller, buyer | `ND` |
+| NM | `nm.colfax.last_deed` | Colfax County | last deed, where the layer has one | 2004 to 2010 | 616 (loaded 2026-12-23; no price) | none | `NM` |
+| NM | `nm.torrance.last_deed_2024` | Torrance County | last deed of each parcel, no type | September 2023 to 2024 | 1,089 (loaded 2026-12-23; no price) | none | `NM` |
+| NM | `nm.torrance.last_deed` | Torrance County | last deed of each parcel | 1964 to September 2023 | 13,903 (loaded 2026-12-23; no price) | none | `NM` |
 | NV | `nv.douglas.property_sales` | Douglas County | every document in the assessor's history | 2016-12-11 on | 44,509 | seller, buyer | `NV-COUNTIES` |
 | NV | `nv.humboldt.property_sales` | Humboldt County | every document in the assessor's history | 2016-12-11 on | 25,185 | seller, buyer | `NV-COUNTIES` |
 | NV | `nv.lander.property_sales` | Lander County | every document in the assessor's history | 2016-12-11 on | 8,828 | seller, buyer | `NV-COUNTIES` |
@@ -74,8 +98,14 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | PR | `pr.bayamon.property_sales` | Bayamon, Puerto Rico | latest sale | 1928 on | 52,635 (37,703 above $1) | seller, buyer | `PR` |
 | NC | `nc.haywood.property_sales` | Haywood County | qualified sales | 2018 to 2020 | 4,839 (4,828 priced) | none | `NC` |
 | SC | `sc.spartanburg.last_deed`, `sc.york.last_deed` | 2 counties | latest sale | as the roll | 182,642; 129,091 | seller, owner | `SC` |
-| TN | `tn.rutherford.cama_last_sale` | Rutherford County | latest sale | as the roll | 137,287 | seller, buyer | `TN` (in place of `tn.rutherford.last_sale`, the city copy) |
+| SD | `sd.beadle.last_deed`, `sd.deuel.last_deed`, `sd.edmunds.last_deed`, `sd.hamlin.last_deed`, `sd.hand.last_deed`, `sd.kingsbury.last_deed` | 6 counties | deed of record of each parcel | as the roll | 13,716; 4,649; 6,171; 6,710; 8,154; 6,570 (loaded 2026-12-23; prices only where the sale number is of the filing year, none in Deuel and Edmunds) | none | `SD` (Beadle) |
+| SD | `sd.dor.property_sales_2021_2022` | all 66 counties (state Department of Revenue) | the same, with the kind of document; the instrument's date, no recording date | assessment years 2021 and 2022 | 95,501 (loaded 2026-12-23) | none | `SD` |
+| SD | `sd.dor.property_sales` | all 66 counties (state Department of Revenue) | every sale reported for the sales ratio study, with the state's verdict | assessment years 2023 to 2025 | 116,587 (loaded 2026-12-23) | none | `SD` |
+| SD | `sd.grant.property_sales` | Grant County | recent sales | 2024 and 2025 | 250 (loaded 2026-12-23) | seller, buyer | not read (no run has a Grant owner layer) |
 | SD | `sd.lincoln.property_sales` | Lincoln County | every sale | most from 1995 on | 100,659 (83,797 sales, one row per parcel) | seller, buyer | `SD` |
+| SD | `sd.minnehaha.property_sales`, `sd.minnehaha.residential_sales_2025`, `sd.minnehaha.commercial_sales_2025`, `sd.minnehaha.property_sales_2021`, `sd.minnehaha.property_sales_2020`, `sd.minnehaha.property_sales_2019`, `sd.minnehaha.property_sales_2018` | Minnehaha County | sales the assessor lists by year | November 2017 to October 2025, less November 2021 to October 2022 (no layer) | 5,517; 2,637; 112; 3,609; 3,747; 3,850; 3,932 (loaded 2026-12-23) | none | `SD` |
+| SD | `sd.pennington.last_deed` | Pennington County | last instrument of each parcel | 1927 on | 41,663 (loaded 2026-12-23; no price) | grantee | `SD` |
+| TN | `tn.rutherford.cama_last_sale` | Rutherford County | latest sale | as the roll | 137,287 | seller, buyer | `TN` (in place of `tn.rutherford.last_sale`, the city copy) |
 | NY | `ny.sullivan.conveyances` | Sullivan County | deeds as the tax map office logs them | most from 2006 on | 70,157 (no prices) | buyer | `NY` |
 | OH | `oh.union.sales` | Union County | every sale | 1970 on | 68,544 rows, all priced | buyer | `OH-COUNTIES` |
 | VA | `va.fairfax.real_estate_sales` | Fairfax County | every sale | 1867 on | 1,448,305 | none | not read (no run has a Fairfax owner layer) |
@@ -110,6 +140,11 @@ parcel (the one the assessor roll carries), so an earlier sale is not in them.
 | WA | `wa.lincoln.property_sales` | Lincoln County | every sale in TaxSifter's Sales Search | 2016-12 on | 8,463 (4,516 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
 | WA | `wa.pacific.property_sales` | Pacific County | every sale in TaxSifter's Sales Search | 2016-12 on | 18,303 (9,546 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
 | WA | `wa.skamania.property_sales` | Skamania County | every sale in TaxSifter's Sales Search | 2016-12 on | 5,948 (2,736 with a price) | none (names are not read) | not read yet (no owner layer for the county) |
+| WY | `wy.converse.last_deed` | Converse County | last deed of each parcel | 1940 on | 7,966 (loaded 2026-12-23; no price) | none | `WY` |
+| WY | `wy.green_river.last_deed` | City of Green River | last deed of each parcel | to September 2026 | 4,642 (loaded 2026-12-23; no price) | none | `WY` |
+| WY | `wy.hot_springs.last_deed` | Hot Springs County | last deed of each parcel | to June 2026 | 3,273 (loaded 2026-12-23; no price) | none | `WY` |
+| WY | `wy.natrona.parcel_deeds` | Natrona County | recorded instrument noted on a parcel | mostly 2016 to May 2026 | 5,093 (loaded 2026-12-23; no price) | none | `WY` |
+| WY | `wy.sheridan.last_deed` | Sheridan County | last deed of each parcel | 1892 on | 17,376 (loaded 2026-12-23; no price) | none | `WY` |
 
 Deed indexes without a price, for transfer dates only: `tx.harris.clerk.rp` (Harris County
 TX), `tx.williamson.cad_last_transfer`, `ut.utah.recorder_index`, `al.madison.last_deed`.
@@ -178,6 +213,9 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | LA | `la.tangipahoa.last_sale` | `la.tangipahoa.parcels` | 75,329 (75,443) | `transfer_date` (date field) | `purchase_price` | `conv_book`, `conv_folio`, `instru_no` | none | `LA-COUNTIES` |
 | MD | `md.baltimore_city.last_sale` | `md.baltimore_city.parcels` | 237,515 (237,515) | `SALEDATE` (MMDDYYYY text (id windows)) | `SALEPRIC` | `DEEDBOOK`, `DEEDPAGE` | none | `MD-BALTIMORE` |
 | MD | `md.montgomery.last_sale` | `md.montgomery.parcels` | 260,620 (282,537) | `TRANSFER_DATE` (date field) | `SALES_PRICE` | `LIBER`, `FOLIO` | none | `MD-COUNTIES` |
+| MA | `ma.cambridge.property_sales` | `ma.statewide.parcels` | 16,408 in the data window (twelve yearly rolls, FY2016-FY2027) | `saledate` (date field) | `saleprice` | none | none (`book_page` in the raw rows) | `MA` |
+| ME | `me.bangor.last_sale` | `me.statewide.parcels` | 6,319 in the data window (11,845) | `SALE_DATE` (date field) | `SALE_PRICE` | none | none | `ME` |
+| ME | `me.statewide.last_sale` | `me.statewide.parcels` | 16,073 in the data window (8,945 priced), sent by some towns only: York 7,779 and Franklin 2,495 sales, one in Waldo | `LS_DATE` (date field) | `LS_PRICE` | none | none | `ME` |
 | MI | `mi.bay.last_sale` | `mi.bay.parcels` | 36,385 (52,297) | `lastSaleDa` (date field) | `lastSalePr` | `liberpage` | none | not read yet |
 | MI | `mi.cass.last_sale` | `mi.cass.parcels` | 8,161 (36,105) | `SaleDate` (date field) | `SalePrice` | `SaleLP` | `Grantor` | `MI-COUNTIES` |
 | MI | `mi.grand_traverse.last_sale` | `mi.grand_traverse.parcels` | 38,945 (56,797) | `Last_Sale_Date` (date field) | `Last_Sale_Price` | `Last_Sale_Liber_page` | none | `MI-COUNTIES` |
@@ -265,6 +303,8 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | PA | `pa.perry.last_sale` | `pa.perry.parcels` | 22,460 (22,489) | `SLH_SALE_D` (date field) | `SLH_PRICE` | `SLH_BOOK` | none | not read yet |
 | PA | `pa.snyder.last_sale` | `pa.snyder.parcels` | 15,433 (24,187) | `SaleCn`, `SaleYr`, `SaleMo`, `SaleDa` (number columns (id windows)) | `SaleAmt` | `DeedBook`, `DeedPage` | none | not read yet |
 | PA | `pa.york.last_sale` | `pa.york.parcels` | 173,180 (176,509) | `SALEDT` (DD-MON-YYYY text (id windows)) | `PRICE` | `DEED_BK`, `DEED_PG` | seller | `PA` |
+| RI | `ri.cranston.last_sale` | `ri.cranston.parcels` | 20,830 in the data window (36,632) | `CAMAExtract_LastSaleDate` (date field) | `CAMAExtract_LastSalePrice` | `CAMAExtract_LastBook`, `CAMAExtract_LastPage` | none | `RI` |
+| RI | `ri.foster.last_sale` | `ri.foster.parcels` | 1,057 in the data window (2,319 parcels) | `SLH_RECORD_DATE` (date field) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE` | none | `RI` |
 | RI | `ri.portsmouth.last_sale` | `ri.portsmouth.parcels` | 9,544 (9,574) | `SALE_DATE` (ISO text) | `PRICE` | `Book` | none | `RI` |
 | SC | `sc.beaufort.last_sale` | `sc.beaufort.parcels` | 138,522 (141,584) | `GisFile_SaleDate` (M/D/YYYY text) | `GisFile_SalePrice` | `GisFile_Book`, `GisFile_Page`, `GisFile_RecordDate` | none | `SC` |
 | SC | `sc.berkeley.last_sale` | `sc.berkeley.parcels` | 122,695 (123,521) | `SaleDate` (date field) | `SalePrice` | `DeedBook`, `DeedPage` | none | `SC` |
@@ -290,11 +330,14 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | VA | `va.franklin_county.last_sale` | `va.franklin_county.parcels` | 49,027 (49,475) | `consider_1` (date field) | `considerat` | `deed_book`, `deed_page` | seller | not read yet |
 | VA | `va.fredericksburg.last_sale` | `va.fredericksburg.parcels` | 9,301 (9,315) | `MostRecentSaleDate` (date field) | none | none | none | none yet |
 | VA | `va.henrico.last_sale` | `va.henrico.parcels` | 124,391 (124,457) | `LAST_SALE_DATE` (date field) | `LAST_SALE_PRICE` | `DEED_BOOK`, `DEED_PAGE` | none | `VA-COUNTIES` |
+| VA | `va.culpeper.last_sale` | `va.culpeper.parcels` | 9,294 in the data window (17,617 parcels) | `Sale_Date_Start` (M/D/YYYY text) | `Sale_Price` | `Book`, `Page`, `Instr_Num` | none | `VA-COUNTIES` |
 | VA | `va.lunenburg.last_sale` | `va.lunenburg.parcels` | 10,180 (16,429) | `Most_Recent_Sale_Date` (M/D/YYYY text) | `Most_Recent_Consideration` | `Most_Recent_Instrument` | `Most_Recent_Grantor` | none yet |
 | VA | `va.manassas.last_sale` | `va.manassas.parcels` | 13,503 (13,646) | `SALE_DATE` (M/D/YYYY text) | `SALE_PRICE` | `DEED_BOOK_PAGE` | none | none yet |
 | VA | `va.manassas_park.last_sale` | `va.manassas_park.parcels` | 5,142 (5,417) | `SALE_DATE_1` (date field) | `SALE_PRICE_1` | `DEED_BOOK`, `DEED_PAGE`, `VALIDITY_1` | none | none yet |
 | VA | `va.mathews.last_sale` | `va.mathews.parcels` | 12,019 (12,163) | `Sale1D` (M/D/YYYY text (id windows)) | `Sale1Amt` | none | none | not read yet |
 | VA | `va.mecklenburg.last_sale` | `va.mecklenburg.parcels` | 32,742 (34,461) | `TransferDate` (date field) | `Consideration` | `InstrumentNumber` | `Grantor` | none yet |
+| VA | `va.montgomery.last_sale` | `va.montgomery.parcels` | 45,830 (45,841) | `SALE_DATE` (DD-MON-YY text (id windows)) | `NSALE_PRIC` | `DEEDBOOK`, `DEEDPAGE` | none | `VA-COUNTIES` |
+| VA | `va.new_kent.last_sale` | `va.new_kent.parcels` | 12,698 in the data window (18,993) | `SLH_SALE_DATE` (date field) | `SLH_PRICE` | `SLH_BOOK`, `SLH_PAGE` | none | `VA-COUNTIES` |
 | VA | `va.orange.last_sale` | `va.orange.parcels` | 17,973 (22,632) | `LatestSaleDate` (date field) | `LatestSalePrice` | `Deed` | none | none yet |
 | VA | `va.pittsylvania.last_sale` | `va.pittsylvania.parcels` | 0 (50,381) | `Date_Recorded` (date field) | `Sale_Price` | none | none | none yet |
 | VA | `va.pulaski.last_sale` | `va.pulaski.parcels` | 22,401 (26,954) | `pxfer_date` (date field) | `considerat` | `deed_type`, `deed_book`, `deed_page` | `grantor` | none yet |
@@ -368,6 +411,24 @@ sales. "Not read yet": the county's owner layer is on another branch, or publish
 | TN | `tn.hamblen.last_sale` | `tn.hamblen.parcels` | 30,983 (30,983) | `V_SALEDATE` (M/D/YYYY text) | `V_PRICE` | `V_DEEDBKPG` | none | none yet |
 | OR | `or.baker.last_sale` | `or.baker.parcels` | 16,682 (16,682) | `SALEDATE` (YYYYMMDD) | `SALEPRICE` | none | none | none yet |
 
+## Assessor layers' last sales, southern counties (2026-12-23)
+
+Five more county parcel layers in Louisiana, read the same way: one DEED per parcel
+and sale date, the price as printed, no parties. Two differences from the tables above: only sales
+dated 2016-12-11 on are read (the project's data window), and only rows with a price above zero.
+No run reads them yet: their parcel keys are those of configs on branch
+`claude/county-parcels-r2-1797615061`, not on main.
+Counts are the sales loaded on 2026-12-23: where a parcel has several shapes with the same sale, it
+counts once. Jefferson Davis has no sale after 2022.
+
+| State | Source id | Rows with a price in the window (of all) | Date | Price | Reference | Parties |
+|---|---|---|---|---|---|---|
+| LA | `la.acadia.last_sale` | 8,288 (46,684) | `transfer_date` | `purchase_price` | `instru_no` | none |
+| LA | `la.jefferson_davis.last_sale` | 1,870 (24,797) | `SaleDate` (M/D/YYYY text) | `SalesPrice` | `DeedNumber`, `Book`, `Page` | none |
+| LA | `la.st_james.last_sale` | 1,832 (10,489) | `TransferDa` | `Purchase_P` | `Instrument`, `Book`, `Page` | none |
+| LA | `la.west_baton_rouge.last_sale` | 1,867 (13,181) | `AISSaleDat` | `AISSalesPr` | `AISDeedNum`, `AISBook`, `AISPage` | none |
+| LA | `la.west_feliciana.last_sale` | 1,591 (6,611) | `SaleDate` | `SalesPrice` | `Book`, `Page` | none |
+
 ## Added in batch 1
 
 One live fetch per source on 2026-12-10 (the partition named), normalized with the adapter:
@@ -432,7 +493,7 @@ in batch 2 and not loaded, see below).
 | New York ORPTS SalesWeb (sales outside NYC, 10 years) | Rechecked 2026-12-22: no longer behind a login; an anonymous JSON service (`pad.tax.ny.gov/api/nimu-pad-sales-web/...`) answers searches by county and sale-date range (2,739,375 sales since 2016-11; buyer and seller names, price, SWIS and print key, address). The tax.ny.gov copyright page says the material "is not to be reproduced, used, or disclosed except upon written authorization": owner's call before loading. |
 | King County WA assessor sales | The data download page requires accepting an acknowledgment of RCW 42.56.070(9) (no use of lists of individuals for commercial purposes) before the files. Not loaded. |
 | Connecticut OPM "Real Estate Sales 2001-2024 GL" (data.ct.gov 5mzw-sjtu) | Town, address, price and dates, but no parcel id: it can be linked only by address. Checked in batch 2: not linked (see below). |
-| Maine GeoLibrary last sale (`me.statewide.parcels` LS_PRICE) | 66,078 of 522,253 rows have a price above zero. Deferred. |
+| Maine GeoLibrary last sale (`me.statewide.parcels` LS_PRICE) | 66,078 of 522,253 rows have a price above zero. Loaded 2026-12-23 as `me.statewide.last_sale`, sales from 2016-12-11 on. |
 | Wayne County MI parcel layer (sale_date, amt_sale_price; 273,969 priced) | Detroit's own sales are loaded (`mi.detroit.property_sales`); loaded in batch 2 as `mi.wayne.last_sale`. |
 | `nj.statewide.parcels` MOD-IV last sale (SALE_PRICE, DEED_DATE) | The SR1A file carries every deed since 2019 with its price. |
 
@@ -472,6 +533,20 @@ owner layer keys parcels (a live sample of both ids, or the same layer):
 | `pa.hampton_twp.property_sales` (Hampton Township, 25,287 deeds 1931 to 2026 with seller and buyer) | `PA-ALLEGHENY` | PARCELID '618-H-228' written as `pa.allegheny.parcels` PIN '0618H00228000000' (195 of 200 sampled parcels are in that layer) |
 | `pa.allegheny.property_sales` | `PA-ALLEGHENY` | PARID = `pa.allegheny.parcels` PIN (16 characters, '0102P00193000000') |
 | `il.ptax.transfers` | `IL-COUNTIES` (added; `IL-COOK` already read it) | primary PIN, no dashes = `il.coles.parcels`, `il.ogle.parcels` Parcel (8,731 of 9,778 Coles deeds, 10,273 of 11,043 Ogle deeds, 2017 on) |
+| `mo.greene.last_sale` | `MO` | PIN = `mo.greene.parcels` PIN (12 digits) |
+| `mo.st_charles.wentzville_sales_1` to `_4` | `MO` | Parcel_ID = `mo.st_charles.parcels` Parcel_ID |
+| `mo.st_louis_city.property_sales` | `MO` | parcelnumber = `mo.st_louis_city.parcels` HANDLE (11 digits) |
+| `nd.ramsey.recorded_sales` | `ND` | PARCEL '26-0000-07161-000', the county tax roll's number (40 of 60 found in `nd.statewide.parcels`, 2026-12-23) |
+| `nm.colfax.last_deed`, `nm.torrance.last_deed`, `nm.torrance.last_deed_2024` | `NM` | UPC, the number of the county's own parcels in `nm.colfax.parcels` and `nm.torrance.parcels` |
+| `sd.beadle.last_deed` | `SD` | RECORD = `sd.beadle.parcels` PARCEL_ID (40 of 40 tested, 2026-12-23) |
+| `sd.dor.property_sales_2021_2022` | `SD` | Parcel No., as in `sd.dor.property_sales`. Ids of 20 characters are cut off in the file and left unlinked |
+| `sd.dor.property_sales` | `SD` | StatePID: the county's own number in Beadle, Deuel, Edmunds, Grant, Hamlin, Hand, Kingsbury and Lincoln (51 to 94% of the 2025 numbers found, 2026-12-23), another number in Minnehaha and Pennington (none found), the rest not compared |
+| `sd.lincoln.property_sales` | `SD` | PARCEL_ID = `sd.lincoln.parcels` Parcel_ID (45 of the 51 newest parcel ids tested were on the layer, 2026-12-23) |
+| `sd.minnehaha.*` sales (7) | `SD` | TAG = `sd.minnehaha.parcels` TAG inside Sioux Falls (26 to 36 of 40 tested per layer, 2026-12-23), `sd.minnehaha_county.parcels` TAG outside it |
+| `sd.pennington.last_deed` | `SD` | the owner layer itself |
+| `wy.converse.last_deed`, `wy.sheridan.last_deed`, `wy.hot_springs.last_deed` | `WY` | the 14-digit state parcel number = `wy.statewide.parcels` parcelnb (58, 59 and 56 of 60 tested, 2026-12-23) |
+| `wy.green_river.last_deed` | `WY` | the same 14-digit number (60 of 60 tested, 2026-12-23) |
+| `wy.natrona.parcel_deeds` | `WY` | the same 14-digit number (57 of 60 tested, 2026-12-23) |
 | `wa.grant.parcel_sales` | `WA` | PARCELNUMBER = `wa.grant.parcels` PARCEL (9 digits) |
 | `fl.dor.sdf` | `FL` | `<FIPS5>-<PARCEL_ID>`, the key of `fl.dor.nal` (the same DOR roll) |
 | `md.sdat.transfers_1`, `_2`, `_3` | `MD-COUNTIES` (added; `MD-BALTIMORE` already read them) | SDAT's acctid ('2201003739', '2305028280') = the Washington (CountyCode + TaxAccNo), Wicomico, Charles and St. Mary's layers' keys; Montgomery's DISTRICT + ACCT lacks SDAT's county code '16', so Montgomery gets `md.montgomery.last_sale` instead |

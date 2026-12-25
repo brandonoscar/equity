@@ -1,0 +1,41 @@
+{
+ "layer": "https://services7.arcgis.com/FoNeaE7T0zfL3Ub1/arcgis/rest/services/Boundaries/FeatureServer/5",
+ "rows": [
+  {
+   "BOOK": "1476",
+   "OBJECTID": 1,
+   "PAGE": "0005",
+   "PIN": "880113100001",
+   "SALEDT": -61948800000
+  },
+  {
+   "BOOK": "2014",
+   "OBJECTID": 2,
+   "PAGE": "02940014",
+   "PIN": "880113100002",
+   "SALEDT": 1408924800000
+  },
+  {
+   "BOOK": "2024",
+   "OBJECTID": 3,
+   "PAGE": "3609724",
+   "PIN": "880113100013",
+   "SALEDT": 1731456000000
+  },
+  {
+   "BOOK": "2025",
+   "OBJECTID": 4,
+   "PAGE": "03181925",
+   "PIN": "880113100016",
+   "SALEDT": 1758844800000
+  },
+  {
+   "BOOK": "2025",
+   "OBJECTID": 5,
+   "PAGE": "03182025",
+   "PIN": "880113100017",
+   "SALEDT": 1758844800000
+  }
+ ],
+ "where": "(SALEDT >= DATE '1901-01-01' AND SALEDT <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,30 @@
+source_id: ia.dickinson.parcels
+state: IA
+# Dickinson County (IA) parcels, item 'Parcels2026_01' ('County Information as of 2026-01'),
+# 26,897 rows on 2026-12-23. Deed holder, mailing address, site address and class; a dated
+# copy (2026-01). The publishing ArcGIS org does not name itself.
+layer_url: https://services6.arcgis.com/XusgTLrcsuwzsI9l/arcgis/rest/services/Parcels2026_01/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "059"}
+filter: "GIS_NUMBER IS NOT NULL AND GIS_NUMBER <> ''"
+fields:
+  parcel_id: GIS_NUMBER    # 10 digits
+  owner1: DEEDHOLDER
+  mail_line1: MAILING
+  mail_line2: MAILING_1
+  mail_city: CITY           # the mailing city: out-of-county cities occur
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: {join: [HOUSE_NUMB, PHYSICAL]}
+  situs_state: {const: IA}
+  land_use_code: CLASS      # Iowa property class
+value_basis: "No value field, so no values are mapped. CONTRACTTO (contract buyer, 4 of 600 sampled rows) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=27407b957afd4d268ab4bec8e37b0b25
+  summary: "Dickinson County (IA) parcel item on ArcGIS Online (the org is unnamed), public hosted feature service, no login, token or fee. The item has no licence, description or credit text (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

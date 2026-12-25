@@ -1,0 +1,32 @@
+source_id: va.montgomery.last_sale
+state: VA
+county_fips: "51121"
+# Montgomery County (VA) public parcel layer (PARCEL_ID is the county's parcel id): each
+# parcel's last sale: date, price, deed book and page. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 = none). The
+# date is 'DD-MON-YY' text, so the layer is read in id windows, and `where` keeps the data window
+# (2016-12-11 on) by the text: the last days of December 2016 by name, 2017 to 2029 by the year
+# (which also lets in the 5 rows printed '27' to '29', read as 1927 to 1929).
+api: arcgis
+layer_url: https://maps.montva.com/server/rest/services/Land/Parcels_Public/MapServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, SALE_DATE, NSALE_PRIC, DEEDBOOK, DEEDPAGE]
+date_field: SALE_DATE
+date_format: {SALE_DATE: dd-mon-yy}
+partition: oid
+where: >-
+  SALE_DATE LIKE '%-17' OR SALE_DATE LIKE '%-18' OR SALE_DATE LIKE '%-19' OR SALE_DATE LIKE '%-2_'
+  OR SALE_DATE IN ('11-DEC-16', '12-DEC-16', '13-DEC-16', '14-DEC-16', '15-DEC-16', '16-DEC-16', '17-DEC-16', '18-DEC-16',
+  '19-DEC-16', '20-DEC-16', '21-DEC-16', '22-DEC-16', '23-DEC-16', '24-DEC-16', '25-DEC-16', '26-DEC-16', '27-DEC-16', '28-DEC-16', '29-DEC-16', '30-DEC-16', '31-DEC-16')
+uid: [PARCEL_ID, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Montgomery County VA assessor last sale
+consideration: NSALE_PRIC
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "51121"}
+terms:
+  url: https://maps.montva.com/server/rest/services/Land/Parcels_Public/MapServer/info/iteminfo
+  summary: "Montgomery County (VA) Planning & GIS Services public MapServer 'Parcels_Public' on maps.montva.com, no login, token or fee. Item licenseInfo (read 2026-12-23) is a disclaimer only: the information is for reference purposes, is not a legal determination of record, and the county is not responsible for inaccuracies or for damages from its use or misuse. No clause on automated access, scraping, bulk copying, resale or redistribution. robots.txt does not disallow the path (PoliteClient, 2026-12-23)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

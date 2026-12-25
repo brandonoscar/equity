@@ -1,0 +1,33 @@
+source_id: sd.sioux_falls.code_citations
+state: SD
+min_interval_s: 2.0
+county_fips: "46099"
+# City of Sioux Falls code enforcement citations (City Attorney's Office, one page of 100 rows
+# at a time, newest first): the date cited, the address, the complaint type and which citation
+# it is (1st, 2nd, 3rd or subsequent). The City's page says the list covers one year, but its
+# 122 pages ran back to 2014-08-29 on 2026-12-23. It is updated within
+# a few days of a citation, and still shows a citation that was later changed or rescinded: a
+# row says only that a citation was issued. No parcel, owner or amount is printed (the City's
+# page says a first citation is generally $100, a second $200 and a third $300; not loaded).
+# Jurisdiction: Minnehaha County (46099), the county seat and most of the city; its south side
+# lies in Lincoln County (46083) and the row does not say which, so the county is approximate.
+api: html
+url: https://epldata.siouxfalls.gov/Citations.aspx
+table: 1
+header_row: 1
+gridview: ctl00$ContentPlaceHolder1$GridView1
+max_pages: 300
+us_dates: [cited]
+date_field: cited
+uid: [cited, address, complaint_type, action_type]
+doc_type: OTHER
+doc_type_raw: {field: action_type}   # "Citation - 1st"
+parties: []
+property_address: {line1: address, city_const: SIOUX FALLS, state_const: SD}
+append_polls: true
+terms:
+  url: https://www.siouxfalls.gov/health-safety/code-enforcement/categories/citations-disclaimer
+  summary: "City of Sioux Falls (City Attorney's Office) public web list, free, no login, no CAPTCHA. The disclaimer page (read 2026-12-23) covers accuracy and rescinded citations and sets no limit on use or automated access; the list's footer link 'Disclaimer & Privacy Statement' answers 404, so that page could not be read. epldata.siouxfalls.gov/robots.txt: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

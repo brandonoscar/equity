@@ -1,0 +1,110 @@
+{
+ "rows": [
+  {
+   "account_number": "0000000280",
+   "amount_due": "591.06",
+   "legal": "TESTOWNER AA7D1C",
+   "owner": "TESTOWNER 94D1DE INC",
+   "parcel_number": "07 04 20 0 003 016.014"
+  },
+  {
+   "account_number": "0000291610",
+   "amount_due": "1143.53",
+   "legal": "TESTOWNER FE04C8",
+   "owner": "TESTOWNER AF928D LLC",
+   "parcel_number": "08 01 11 0 000 005.000"
+  },
+  {
+   "account_number": "0000291610",
+   "amount_due": "599.14",
+   "legal": "TESTOWNER 0AD399",
+   "owner": "TESTOWNER AF928D LLC",
+   "parcel_number": "08 02 10 0 000 001.000"
+  },
+  {
+   "account_number": "0000291610",
+   "amount_due": "210.4",
+   "legal": "TESTOWNER 0F9685",
+   "owner": "TESTOWNER AF928D LLC",
+   "parcel_number": "08 02 03 0 000 020.000"
+  },
+  {
+   "account_number": "0000298970",
+   "amount_due": "207.89",
+   "legal": "TESTOWNER 537851",
+   "owner": "TESTOWNER AD8FF4",
+   "parcel_number": "07 04 19 4 000 068.000"
+  },
+  {
+   "account_number": "0000002760",
+   "amount_due": "226.79",
+   "legal": "TESTOWNER B3EF53",
+   "owner": "TESTOWNER 8B83A3",
+   "parcel_number": "08 03 08 0 000 009.000"
+  },
+  {
+   "account_number": "0000002780",
+   "amount_due": "143.18",
+   "legal": "TESTOWNER DC1CAD",
+   "owner": "TESTOWNER 26A25D",
+   "parcel_number": "07 04 19 3 003 048.000"
+  },
+  {
+   "account_number": "12100059",
+   "amount_due": "419.98",
+   "legal": "TESTOWNER 272C83",
+   "owner": "TESTOWNER BA43B4 LLC",
+   "parcel_number": "21 07 25 0 000 002.001"
+  },
+  {
+   "account_number": "0000005960",
+   "amount_due": "190.12",
+   "legal": "TESTOWNER 99F592",
+   "owner": "TESTOWNER CC8F93",
+   "parcel_number": "15 01 02 1 001 067.000"
+  },
+  {
+   "account_number": "0000281980",
+   "amount_due": "1701.43",
+   "legal": "TESTOWNER AF9B6C",
+   "owner": "TESTOWNER CC8F93",
+   "parcel_number": "13 01 02 0 001 048.001"
+  },
+  {
+   "account_number": "0000310820",
+   "amount_due": "1852.85",
+   "legal": "TESTOWNER 6D3895",
+   "owner": "TESTOWNER CC8F93",
+   "parcel_number": "13 01 02 0 001 056.000"
+  },
+  {
+   "account_number": "0000284010",
+   "amount_due": "221.61",
+   "legal": "TESTOWNER 8D7077",
+   "owner": "TESTOWNER CC8F93",
+   "parcel_number": "23 03 08 0 000 007.000"
+  },
+  {
+   "account_number": "0000280220",
+   "amount_due": "195.03",
+   "legal": "TESTOWNER 0E6CA2",
+   "owner": "TESTOWNER CC8F93",
+   "parcel_number": "02 06 23 0 000 017.000"
+  },
+  {
+   "account_number": "0000006220",
+   "amount_due": "336.18",
+   "legal": "TESTOWNER 4ABEE4",
+   "owner": "TESTOWNER CC8F93",
+   "parcel_number": "19 08 33 0 000 004.000"
+  },
+  {
+   "account_number": "0000322810",
+   "amount_due": "141.91",
+   "legal": "TESTOWNER 4CE9D6",
+   "owner": "TESTOWNER CC8F93",
+   "parcel_number": "15 01 02 1 001 066.000"
+  }
+ ],
+ "url": "https://maconcountyal.com/wp-content/uploads/2025/04/Tax-Lien-Sale-Newspaper-List-2026-Revised.pdf"
+}

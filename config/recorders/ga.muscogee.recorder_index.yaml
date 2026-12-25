@@ -1,0 +1,218 @@
+# Muscogee County (Columbus), Georgia: Clerk and Recorder document index on Tyler Technologies
+# EagleWeb (http://er-web.muscogeecourts.com/recorder/, version 2026.1.9, read 2026-12-23). Read by
+# the generic adapter src/equity/adapters/tyler_eagleweb.py (platform: tyler_eagleweb).
+#
+# One partition per recording day: open the disclaimer, press "Public Login" (guest=true, no user
+# id or password), post the document search with Recording Date = that day over every document
+# type, and read every result page (100 rows a page). Rows give the type name, document number,
+# recording time, book and first page, the book and page of related documents, both party lists
+# and a legal description. No amount and no parcel number; the detail page adds neither.
+#
+# Names: rows recorded before 2019-12-09 write a person "SMITH JOHN", later rows "SMITH, JOHN"
+# (0 of 47 deed and writ sides on 2019-12-03 and 0 of 36 on 2019-12-06 start with a one-word
+# last name, 58 of 75 on 2019-12-09). Checked 2026-12-23 against the detail pages, which list one
+# party a row: 42 of 42 older and 56 of 56 newer sides split the same.
+#
+# codes: every document type the search form lists, keyed by the form's code; rows carry the
+# name. Party direction was read from 2,384 rows of 22 sampled days, 2017 to 2026 (party classes
+# only):
+#  - FI FA (the writ of execution on the General Execution Docket): debtor first, 89 of 110
+#    person > company; NULLA BONA, FEDERAL TAX LIEN, STATE TAX LIEN and LIEN run the same way;
+#  - their cancellations and releases keep the lien's order (CANCELLATION OF LIEN: 23 of 29
+#    person first and company or government second; FEDERAL TAX LIEN RELEASE: 13 of 13
+#    government second), so grantor = debtor;
+#  - SECURITY DEED borrower > lender; CANCELLATION OF SECURITY DEED lender > borrower (306 of 333);
+#  - ASSIGNMENT OF RENTS AND LEASES borrower > lender (573 loaded rows, 2016-12 to 2019-01: the
+#    first name is not a lender's in 567, the second is in 415).
+# Related gives the earlier document's book and page. Lien books run to 3 digits and deed books to
+# 5, so a book and page names one document (2,077 keys sampled, none shared).
+#
+# Days without documents: 41 weekdays from 2016-12-11 to 2026-12-09. 39 are holidays or the days
+# offices close for them. 2025-11-25 and 2025-11-26 are neither: the site was asked again on
+# 2026-12-23 and shows 0 documents for both (2 on 2025-11-24, 319 on 2025-12-01), so they are
+# empty at the source; why is not stated.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - FI FA is EXECUTION, as in ga.dougherty. No judgment_filings.yaml entry: whether a recorded
+#    Georgia fi. fa. counts as a judgment lien is the owner's call;
+#  - NULLA BONA (the sheriff's "no property found" return on a writ) is OTHER; it cites the writ;
+#  - LIEN is STATUTORY_LIEN: 25 of 27 sampled name the City of Columbus as creditor; the index
+#    does not say for what;
+#  - CANCELLATION-DEED, RELEASE and QUIT CLAIM DEED (RELEASE) are OTHER: the name does not say
+#    what they end, or whether all of it; re-recorded and corrective deeds are OTHER;
+#  - types that are unclear (GED, COUNTY TAX LIEN, NOTICE OF LIEN, MISCELLANEOUS LIEN FILINGS,
+#    amendments) are OTHER; types not seen in the sample have other/other roles unless they
+#    share a sampled type's form;
+#  - exclude_codes: hospital and child support liens (medical and family records) and plats
+#    (their book numbers are a separate series) are dropped before storage.
+platform: tyler_eagleweb
+source_id: ga.muscogee.recorder_index
+name: Muscogee County GA Clerk and Recorder document index (Tyler EagleWeb)
+state: GA
+county_name: Muscogee
+fips: "13215"
+base_url: http://er-web.muscogeecourts.com/recorder/
+search_id: docSearch
+date_field: RecordingDateID
+plain_names_before: 2019-12-09
+first_day: 2016-12-11  # Same 10-year window as the owner's 2026-12-11 decision
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: http://er-web.muscogeecourts.com/recorder/web/splash.jsp
+  summary: "Muscogee County Clerk and Recorder EagleWeb entry page (read in full 2026-12-23): 'Online Document searching, provided by the Muscogee County Clerk and Recorder's office', then an 'I Acknowledge' button; no terms and no clause on automated access, robots, scraping, data mining or bulk download were found on the entry, login, help or search pages. The login page says 'Public Users - Click Public Login button to search for recorded documents, without images'; accounts are for images, which are never requested. No CAPTCHA on the entry, login, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). The site has no https. Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+  owner_decision: "2026-12-22: owner allowed credential-free guest sessions, Tyler EagleWeb guest search named, where no terms bar automation"
+codes:
+  "ABSTJDG": {desc: "ABSTRACT JUDGEMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: other, grantees: other}
+  "AFF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "GEDAFF": {desc: "AFFIDAVIT GED", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFPT61": {desc: "AFFIDAVIT WITH A PT-61", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFINTANG": {desc: "AFFIDAVIT WITH INTANGIBLE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGRE": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGREEINTANG": {desc: "AGREEMENT WITH INTANGIBLE", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGN": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "ASGNEST": {desc: "ASSIGNMENT OF ESTATE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGNRL": {desc: "ASSIGNMENT OF RENTS AND LEASES", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "AL": {desc: "ATTORNEY LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "TOD": {desc: "BENEFICIARY AFFADAVIT PT61", doc_type: OTHER, grantors: other, grantees: other}
+  "ASGNSD": {desc: "BLANKET ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "BOND": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "FORFEIT": {desc: "BOND FORFEITURE", doc_type: OTHER, grantors: other, grantees: other}
+  "MLBOND": {desc: "BOND TO DISCHARGE LIEN", doc_type: LIEN_RELEASE_BOND, grantors: other, grantees: other}
+  "BL": {desc: "BOUNDARY LINE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BUSAFF": {desc: "BUSINESS AFFIDAVIT/TRADE NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "CANWEED": {desc: "CANC OF WEED DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCBAF": {desc: "CANCELLATION BUS AFF/TRADE NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCDEM": {desc: "CANCELLATION DEMOLITION LIEN", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "CANCAL": {desc: "CANCELLATION OF ATTORNEY LIEN", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "CANCHL": {desc: "CANCELLATION OF HOMEOWNERS ?LN", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "CANCLEN": {desc: "CANCELLATION OF LIEN", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "CANCLP": {desc: "CANCELLATION OF LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCML": {desc: "CANCELLATION OF MAT. LIEN", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "CANCNOT": {desc: "CANCELLATION OF NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCNOTLEN": {desc: "CANCELLATION OF NOTICE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCSD": {desc: "CANCELLATION OF SECURITY DEED", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "CANC": {desc: "CANCELLATION-DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT": {desc: "CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CNDO": {desc: "CONDOMINIUM DECLARTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CNTYTX": {desc: "COUNTY TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CNYAMND": {desc: "COUNTY TAX LIEN AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CNYCANC": {desc: "COUNTY TAX LIEN CANCELLATION", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "ORDWPT61": {desc: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "ORD": {desc: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "COVE": {desc: "DECLARATION RESTRICTIVE COVE", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "FCD": {desc: "DEED - FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FCDRR": {desc: "DEED - FORECLOSURE (RE-RECORD)", doc_type: OTHER, grantors: other, grantees: other}
+  "ESTD": {desc: "DEED - FROM ESTATE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "ESTDRR": {desc: "DEED - FROM ESTATE (RE-RECORD)", doc_type: OTHER, grantors: other, grantees: other}
+  "GOMD": {desc: "DEED - GAS, OIL, MINERAL", doc_type: OTHER, grantors: other, grantees: other}
+  "GIFD": {desc: "DEED OF GIFT", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GIFDRR": {desc: "DEED OF GIFT (RERECORD)", doc_type: OTHER, grantors: other, grantees: other}
+  "EASE": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ENVIRCOV": {desc: "ENVIRONMENTAL COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "ENVIRCOVC": {desc: "ENVIRONMENTAL COVENANTS CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "EST": {desc: "ESTATE DOCUMENTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "FEDTX": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor, creditor_side: us_government}
+  "FEDCANC": {desc: "FEDERAL TAX LIEN CANCELLATION", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases, creditor_side: us_government}
+  "FEDREL": {desc: "FEDERAL TAX LIEN RELEASE", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases, creditor_side: us_government}
+  "FIFA": {desc: "FI FA", doc_type: EXECUTION, grantors: debtor, grantees: creditor}
+  "GEDTRNS": {desc: "G.E.D. TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "GED": {desc: "GED", doc_type: OTHER, grantors: other, grantees: other}
+  "GEDAGRE": {desc: "GED AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "GEDAMND": {desc: "GED AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "GEDCANC": {desc: "GED CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "GEDMISC": {desc: "GED MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDGED": {desc: "GED ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "GEDPR": {desc: "GED PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "GEDREL": {desc: "GED RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "GEDVAC": {desc: "GED VACATE AND SET ASIDE", doc_type: OTHER, grantors: other, grantees: other}
+  "GENPART": {desc: "GENERAL PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCH": {desc: "HISTORIC UCC", doc_type: OTHER, grantors: other, grantees: other}
+  "HOMLIEN": {desc: "HOMEOWNERS LIEN", doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
+  "HIST": {desc: "Historical Record", doc_type: OTHER, grantors: other, grantees: other}
+  "LEAS": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LIEN": {desc: "LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "LienAFF": {desc: "LIEN AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "LienASGN": {desc: "LIEN ASSIGNMENT", doc_type: ASSIGNMENT, grantors: other, grantees: other, ref: assigns}
+  "LIENDEM": {desc: "LIEN FOR DEMOLITION", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "LIENREL": {desc: "LIEN RELEASE", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "LLP": {desc: "LIMITED LIABILITY PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "LP": {desc: "LIMITED PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "LISPEND": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LISAMEN": {desc: "LIS PENDENS AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LISCANC": {desc: "LIS PENDENS CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LSMISC": {desc: "LIS PENDENS MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "LSREL": {desc: "LIS PENDENS RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "ML": {desc: "MATERIALMAN`S LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MISC": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "LIENMISC": {desc: "MISCELLANEOUS LIEN FILINGS", doc_type: OTHER, grantors: other, grantees: other}
+  "MISCPUBFILING": {desc: "MISCELLANEOUS PUBLIC FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "MLCANC": {desc: "MLCANC", doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  "NOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "BKRP": {desc: "NOTICE OF BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "NOC": {desc: "NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOCAMND": {desc: "NOTICE OF COMMENCEMENT AMEND", doc_type: OTHER, grantors: other, grantees: other}
+  "NOCCANC": {desc: "NOTICE OF COMMENCEMENT CANC", doc_type: OTHER, grantors: other, grantees: other}
+  "NOCMISC": {desc: "NOTICE OF COMMENCEMENT MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTLIEN": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "NULBONA": {desc: "NULLA BONA", doc_type: OTHER, grantors: debtor, grantees: creditor}
+  "OPT": {desc: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "PPL": {desc: "PERSONAL PROPERTY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "POA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PLNCANC": {desc: "PRELIM NOT OF LIEN RIGHTS CANC", doc_type: OTHER, grantors: other, grantees: other}
+  "PLNMISC": {desc: "PRELIM NOT OF LIEN RIGHTS MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "PLNREL": {desc: "PRELIM NOT OF LIEN RIGHTS REL", doc_type: OTHER, grantors: other, grantees: other}
+  "PLN": {desc: "PRELIM. NOTICE OF LIEN RIGHTS", doc_type: OTHER, grantors: other, grantees: other}
+  "QCD": {desc: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "QCDREL": {desc: "QUIT CLAIM DEED (RELEASE)", doc_type: OTHER, grantors: other, grantees: other}
+  "QCDRRCOR": {desc: "QUIT CLAIM DEED (RERECORD / CORRECTION)", doc_type: OTHER, grantors: other, grantees: other}
+  "REL": {desc: "RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RPOA": {desc: "REVOCATION OF POA", doc_type: OTHER, grantors: other, grantees: other}
+  "RWD": {desc: "RIGHT OF WAY DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  "RWDRRCOR": {desc: "RIGHT OF WAY DEED RERECORD OR CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SD": {desc: "SECURITY DEED", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "SHFD": {desc: "SHERIFF`S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "STATETX": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "STAMND": {desc: "STATE TAX LIEN AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "STCANC": {desc: "STATE TAX LIEN CANCELLATION", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "STMISC": {desc: "STATE TAX LIEN MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "STREL": {desc: "STATE TAX LIEN RELEASE", doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  "TAXD": {desc: "TAX SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SHFDRR": {desc: "TAX SALE DEED RERECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "TIMD": {desc: "TIMBER DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "TRSDRR": {desc: "TRUSTEE'S DEED RERECORD", doc_type: OTHER, grantors: other, grantees: other}
+  "TRSD": {desc: "TRUSTEE`S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UCC1ASGN": {desc: "UCC 1 ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC1": {desc: "UCC 1 INITIAL FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC2AS": {desc: "UCC 2 ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC2CA": {desc: "UCC 2 CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC2": {desc: "UCC 2 INITIAL FILING", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC2MIS": {desc: "UCC 2 MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC3AM": {desc: "UCC 3 AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC3AS": {desc: "UCC 3 ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC3CAN": {desc: "UCC 3 CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC3CON": {desc: "UCC 3 CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCUFN": {desc: "UCCUFN", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC5": {desc: "UNIFORM COMMERCIAL CODE 5", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WD": {desc: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WDCOR": {desc: "WARRANTY DEED (CORRECTIVE)", doc_type: OTHER, grantors: other, grantees: other}
+  "WDRR": {desc: "WARRANTY DEED (RE-RECORD)", doc_type: OTHER, grantors: other, grantees: other}
+  "WEED": {desc: "WEED DEED", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "SUPTLN": "CHILD SUPPORT LIEN"
+  "FLPL": "CONDOMINIUM AND OTHER FLOOR PLANS"
+  "CONDOPLN": "CONDOMINIUM FLOOR PLAN"
+  "CPLT": "CONDOMINIUM PLAT"
+  "PLAT_INDEX_CP": "Georgia Real Estate Condo Plat Documents"
+  "PLAT_INDEX_FP": "Georgia Real Estate Floor Plan Plat Documents"
+  "HL": "HOSPITAL LIEN"
+  "HLAMEND": "HOSPITAL LIEN AMENDMENT"
+  "HLCANC": "HOSPITAL LIEN CANCELLATION"
+  "HLREL": "HOSPITAL LIEN RELEASE"
+  "PLAT": "PLAT"
+  "PLATH": "PLAT HISTORICAL"

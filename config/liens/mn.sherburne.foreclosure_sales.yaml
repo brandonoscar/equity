@@ -1,0 +1,45 @@
+source_id: mn.sherburne.foreclosure_sales
+state: MN
+county_fips: "27141"
+# Sherburne County MN Sheriff's Office "Completed Foreclosure Sales" pages, one a year since
+# 2024 (101 sales on 2026-12-23, 100 of them loaded: one prints the year "20224"; for older sales the office takes an inquiry form, not used):
+# the sale date, mortgagor(s), redemption period, property address and city, parcel number(s),
+# high bidder, bid amount and the lender's attorney. The mortgagor is the debtor; the high
+# bidder (usually the lender) is a party of role other, as the page names no lender; the bid is
+# the consideration, not a debt still owed. The page does not say which sales were by
+# advertisement (Minn. Stat. 580) and which by court action (581), so nothing here is a court
+# judgment: typed LIS_PENDENS like Dakota County's sales, and a forced_sale of type other,
+# status held. The owner may redeem within the period printed. Debt kind: foreclosure. Names
+# are printed 'Last, First & First'; each mortgagor cell is kept as one name. Add each new
+# year's page to `files`.
+adapter_version: "2"
+api: html
+min_interval_s: 10.0     # robots.txt Crawl-delay
+url: https://www.co.sherburne.mn.us/1516/2026-Completed-Foreclosure-Sales
+files:
+  "2024": https://www.co.sherburne.mn.us/1362/2024-Completed-Foreclosure-Sales
+  "2025": https://www.co.sherburne.mn.us/1489/2025-Completed-Foreclosure-Sales
+  "2026": https://www.co.sherburne.mn.us/1516/2026-Completed-Foreclosure-Sales
+us_short_dates: [date]
+date_field: date
+uid: [date, pid, mortgagor]
+doc_type: LIS_PENDENS
+doc_type_raw: Sherburne County MN completed foreclosure sale
+consideration: bid_amount
+forced_sale:
+  sale_type: other
+  date: date
+  status: {default: held}
+parties:
+  - role: debtor
+    name: mortgagor
+    address: {line1: address, city: city, state_const: MN}   # the property
+  - {role: other, name: high_bidder}
+parcel: {kind: pin, field: pid, split: " & ", county_fips: "27141"}   # = mn.statewide.parcels county_pin
+extra_pii: [address, mortgagor, attorney]
+terms:
+  url: https://www.co.sherburne.mn.us/911/Completed-Foreclosure-Sales
+  summary: "Sherburne County MN Sheriff's public pages, no login, CAPTCHA or fee on the pages read. No terms of use linked, only a privacy policy (read 2026-12-23). robots.txt allows the pages and asks for a 10-second crawl delay, which is kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

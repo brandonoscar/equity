@@ -1,0 +1,25 @@
+# Clayton County GA State Court (Jonesboro): civil judgments with their amounts, from the county's
+# Court Case Inquiry. Read by src/equity/adapters/ga_clayton_courts.py.
+source_id: ga.clayton.court_judgments
+base_url: https://weba.claytoncountyga.gov/casinqcgi-bin/wci010r.pgm
+courts:
+  - {code: L, court_id: ga.state.clayton, court_level: county, case_type: CV, years: [2025, 2024, 2023]}
+block: 50         # case numbers per part
+max_number: 15000
+stop_after: 25    # numbers in a row the site does not have: past the year's last case
+# Outcomes that state a judgment for the plaintiff. Any other outcome is only counted.
+judgment_dispositions:
+  Default Judgment: {type: default, entry_method: default}
+  Consent Judgment (for Pltf): {type: consent, entry_method: consent}
+  Summary Judgment Granted Pltf: {type: money, entry_method: summary}
+possession: '(?i)^patho'   # evictions; a judgment without an amount is for possession only
+partly_satisfied: 'PARTIAL SATISF'
+satisfied: '^(?!.*(?:MOTION|REQUEST|DEMAND)).*SATISF(?:ACTION|IED).*(?:JUDGMENT|FI ?FA)|(?:JUDGMENT|FI ?FA) (?:PAID AND )?SATISFIED'
+vacated: '^(?!.*(?:DEN(?:Y|IED)|MOTION TO|ORDER ON)).*(?:ORDER|GRANTED).*(?:SET(?:TING)? ASIDE|VACAT(?:E|ING)|(?:RE-?)?OPEN(?:ING)? (?:THE )?DEFAULT).*(?:JUDGMENT|DEFAULT)'
+vacate_unclear: '^(?!.*DEN(?:Y|IED)).*ORDER.*(?:SET(?:TING)? ASIDE|VACAT(?:E|ING)).*JUDGMENT'
+terms:
+  url: https://weba.claytoncountyga.gov/casinqsvr/
+  summary: "Clayton County (GA) Court Search Options: the county's public civil and criminal case search by name or case number, linked from the county site. No login, CAPTCHA or fee; no terms of use, disclaimer, or bar on automated access or copying is on the search, form or case pages (read 2026-12-23). robots.txt answers 404."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

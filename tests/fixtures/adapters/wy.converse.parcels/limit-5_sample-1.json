@@ -1,0 +1,103 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "address": null,
+   "addresscsz": "CHEYENNE,, WY 82002",
+   "name1": "TESTOWNER 9DC8B6",
+   "name2": null,
+   "pidn": "27710410090900",
+   "st_address": "6518 TEST ST",
+   "taxyear": "2026",
+   "totalacctval": null,
+   "totalassdval": null,
+   "totalimpsval": null,
+   "totallandval": null
+  },
+  {
+   "OBJECTID": 2,
+   "address": "1745 TEST ST",
+   "addresscsz": "DOUGLAS, WY 82633",
+   "name1": "TESTOWNER CF623B LLC",
+   "name2": null,
+   "pidn": "27710520000100",
+   "st_address": "6518 TEST ST",
+   "taxyear": "2026",
+   "totalacctval": 10139,
+   "totalassdval": 963,
+   "totalimpsval": null,
+   "totallandval": 10139.22
+  },
+  {
+   "OBJECTID": 3,
+   "address": null,
+   "addresscsz": "CHEYENNE,, WY 82002",
+   "name1": "TESTOWNER 9DC8B6",
+   "name2": null,
+   "pidn": "27720110090900",
+   "st_address": "6518 TEST ST",
+   "taxyear": "2026",
+   "totalacctval": null,
+   "totalassdval": null,
+   "totalimpsval": null,
+   "totallandval": null
+  },
+  {
+   "OBJECTID": 4,
+   "address": "6579 TEST ST",
+   "addresscsz": "ALPHARETTA, GA 30009",
+   "name1": "TESTOWNER EFE93A LLC",
+   "name2": null,
+   "pidn": "27720210000300",
+   "st_address": "6764 TEST ST",
+   "taxyear": "2026",
+   "totalacctval": 184487,
+   "totalassdval": 17526,
+   "totalimpsval": 1845,
+   "totallandval": 182642
+  },
+  {
+   "OBJECTID": 5,
+   "address": null,
+   "addresscsz": "WASHINGTON, DC",
+   "name1": "TESTOWNER 25561C",
+   "name2": null,
+   "pidn": "27720210000900",
+   "st_address": "1012 TEST ST",
+   "taxyear": "2026",
+   "totalacctval": null,
+   "totalassdval": null,
+   "totalimpsval": null,
+   "totallandval": null
+  }
+ ],
+ "layer": "https://services8.arcgis.com/bYfYRqfEIT1288d1/arcgis/rest/services/ConverseCountyWY_BeaconUpdated/FeatureServer/3",
+ "shapes": [
+  {
+   "point": [
+    -105.3998795,
+    42.3170927
+   ]
+  },
+  {
+   "point": [
+    -105.3949915,
+    42.3441846
+   ]
+  },
+  {
+   "point": [
+    -105.4329011,
+    42.3187692
+   ]
+  },
+  {
+   "point": [
+    -105.4516416,
+    42.3375434
+   ]
+  },
+  null
+ ],
+ "where": "1=1"
+}

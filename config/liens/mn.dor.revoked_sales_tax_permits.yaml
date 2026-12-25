@@ -1,0 +1,40 @@
+source_id: mn.dor.revoked_sales_tax_permits
+state: MN
+county_fips: "27"   # statewide; the list gives a city, no county or street address
+# Minnesota Department of Revenue, 'Revoked Sales Tax Permits': businesses (and some sole
+# proprietors) whose sales tax permit was revoked for unpaid or unfiled sales tax (Minn. Stat.
+# 270C.722), each with the legal name, DBA name, city, revocation date and sales tax due. A
+# text PDF reissued about monthly under a dated name, so the current link is taken from the
+# page. The date is the list's own ('Updated'), when the balance was still owed, as for the
+# other states' lists; the revocation date (2007 to 2026) stays in the raw row as revoked_on.
+# The page does not say a lien was filed, so the debt kind is tax_delinquency.
+api: pdf
+min_interval_s: 2.0
+url: https://www.revenue.state.mn.us/sites/default/files/2026-12/strevocationsorted120226.pdf
+link_from: {page: "https://www.revenue.state.mn.us/sales-tax-permit-revocations", pattern: 'strevocationsorted[0-9]+[^/]*\.pdf$'}
+header: DBA Name
+# A row prints on one line. 604 rows, $39,495,590.42; 601 are read, $38,979,116.03
+# (2026-12-22). The other rows' legal names wrap around their line, so they have no name on it
+# and are left out, not guessed. A wrapped DBA name is left blank.
+pdf_columns:
+  names: [legal_name, dba_name, city, revoked_on, sales_tax_due]
+  cuts: [230, 380, 460, 505]
+  require: {legal_name: '\S', revoked_on: '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', sales_tax_due: '^\$[0-9,]+\.[0-9]{2}$'}
+as_of: {field: list_updated, after: "Updated"}
+date_field: list_updated
+uid: [legal_name, dba_name, city, revoked_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Minnesota revoked sales tax permit, sales tax due
+amount: sales_tax_due
+parties:
+  - role: debtor
+    name: legal_name
+    address: {city: city}
+  - {role: creditor, const: Minnesota Department of Revenue}
+extra_pii: [dba_name]   # a trade name (often a franchise), kept in the raw row, not a party
+terms:
+  url: https://www.revenue.state.mn.us/sales-tax-permit-revocations
+  summary: "MN Department of Revenue posts the list as a free PDF on revenue.state.mn.us, no login or CAPTCHA. The site's Use of Information page covers taxpayers' own data and states no limit on reuse of published lists; robots.txt (Drupal's standard file) does not disallow /sites/default/files/."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

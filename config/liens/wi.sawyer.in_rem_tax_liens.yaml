@@ -1,0 +1,44 @@
+source_id: wi.sawyer.in_rem_tax_liens
+state: WI
+county_fips: "55113"   # Sawyer County (Hayward)
+# Sawyer County Treasurer, the 2026 list of tax liens being foreclosed in rem (Wis. Stat.
+# 75.521), taxes of 2021 and 2022, dated April 28, 2026. One labelled block per parcel: the
+# parcel and tax numbers, the legal description, the last owner of record with an address and
+# the principal sum of the tax certificates. 48 parcels,
+# $48,065.82 (2026-12-23).
+# The amount is that principal sum: the interest and penalty accrue on top. An owner may have
+# paid since the filing: the list does not say. A new file each year.
+# Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.sawyercounty.gov/DocumentCenter/View/77148/2021-2022-LIST-OF-TAX-LEINS-OF-SAWYER-COUNTY-FORCLOSED-BY-PROCEEDING-IN-REM-2026pdf
+header: PARCEL
+pdf_blocks:
+  start: '^PARCEL [0-9]+\s*$'
+  line_sep: " // "
+  fields:
+    list_number: '^PARCEL ([0-9]+)'
+    tax_id: 'TAX ID: *([0-9]+) '
+    parcel_number: 'TAX ID: *[0-9]+ +([0-9]{3}-[0-9]{3}-[0-9]{2}-[0-9]{4})'
+    taxpayer: 'OWNER/S OF RECORD:\s*(?: // \s*)+(\S(?:(?! // ).)*?)\s*(?: // |$)'
+    principal_sum: 'PRINCIPLE SUM *(\$[0-9,]+\.[0-9]{2})'
+  require: [list_number, tax_id, parcel_number, taxpayer, principal_sum]
+listed_on: list_date
+list_date: "2026-04-28"
+date_field: list_date
+uid: tax_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Sawyer County list of tax liens foreclosed in rem, 2026
+amount: principal_sum
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: County of Sawyer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "55113"}
+extra_pii: [taxpayer]
+terms:
+  url: https://www.sawyercounty.gov/739/In-Rem--Tax-Deed-Notices
+  summary: "Sawyer County WI Treasurer's list of tax liens in its in rem foreclosure, a free PDF on the county's site, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file. www.sawyercounty.gov/robots.txt (read 2026-12-23): neither the wildcard group nor one naming Claude crawlers disallows the file; Crawl-delay 10."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

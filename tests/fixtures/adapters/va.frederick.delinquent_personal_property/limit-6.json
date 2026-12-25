@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,239.93",
+   "list_as_of": "2026-12-23",
+   "name": "TESTOWNER 0A8DBC"
+  },
+  {
+   "amount_due": "212.17",
+   "list_as_of": "2026-12-23",
+   "name": "TESTOWNER 638E9F LLC"
+  },
+  {
+   "amount_due": "151.88",
+   "list_as_of": "2026-12-23",
+   "name": "TESTOWNER 7CCD28 INC"
+  },
+  {
+   "amount_due": "27,047.20",
+   "list_as_of": "2026-12-23",
+   "name": "TESTOWNER 2FA361 INC"
+  },
+  {
+   "amount_due": "65.09",
+   "list_as_of": "2026-12-23",
+   "name": "TESTOWNER 081D64 INC"
+  },
+  {
+   "amount_due": "29,166.85",
+   "list_as_of": "2026-12-23",
+   "name": "TESTOWNER 81425C INC"
+  }
+ ],
+ "url": "https://frdnet.fcva.us/PPDLQTAXES.pdf"
+}

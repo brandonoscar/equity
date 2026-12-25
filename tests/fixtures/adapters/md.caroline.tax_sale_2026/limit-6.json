@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "account": "01-000152",
+   "base_amount": "365.80"
+  },
+  {
+   "account": "01-000918",
+   "base_amount": "2,283.73"
+  },
+  {
+   "account": "01-001124",
+   "base_amount": "1,229.56"
+  },
+  {
+   "account": "01-001868",
+   "base_amount": "3,004.20"
+  },
+  {
+   "account": "01-003933",
+   "base_amount": "2,411.85"
+  },
+  {
+   "account": "01-006274",
+   "base_amount": "1,034.27"
+  }
+ ],
+ "url": "https://www.carolinemd.org/DocumentCenter/View/12385"
+}

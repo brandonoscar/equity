@@ -1,0 +1,35 @@
+source_id: mo.st_charles.wentzville_sales_1
+state: MO
+min_interval_s: 2.0
+county_fips: "29183"
+# St. Charles County MO parcels around Wentzville, as the City of Wentzville's GIS office publishes
+# them (26,578 parcels, a part of the county; data edited 2026-08-28): the latest sale of each parcel
+# (23,813 dated on 2026-12-23, 14,822 since 2016-12-11) with price, seller, book and page. The row
+# holds up to four sales, newest first; each is a source of its own (_1 to _4).
+# PrevOwner1 stands in the same numbered block as the sale's date, price and book and page and is read
+# as the seller: PrevOwner1 is the owner on the roll on only 45 of 2,000 rows sampled. The buyer is
+# not on the row. SaleCode1 has no published key and is kept as the raw type.
+# 27 rows dated before 1901 are not read. A price of 0 stands for none given.
+# The county's own layer with the same columns was taken down between 2026-11-24 and 2026-12-23.
+api: arcgis
+layer_url: https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/Wentzville_Parcels/FeatureServer/1
+where: "Parcel_ID IS NOT NULL AND SaleDate1 >= DATE '1901-01-01' AND SaleDate1 <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_ID, PrevOwner1, SaleCode1, SalePrice1, SaleDate1, BookPage1]
+date_field: SaleDate1
+date_format: {SaleDate1: epoch_ms}   # sales of 1966 to 1973 are small numbers
+single_partition: true
+uid: [Parcel_ID, SaleDate1, BookPage1]
+doc_type: DEED
+doc_type_raw: {field: SaleCode1}
+consideration: SalePrice1
+parties:
+  - role: grantor
+    name: PrevOwner1
+parcel: {kind: pin, field: Parcel_ID, county_fips: "29183"}   # = mo.st_charles.parcels Parcel_ID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=47be5dcb9125446293d1433325c632c7
+  summary: "Public hosted feature service 'Wentzville Parcels' of the City of Wentzville, MO GIS office (owner Wentzville_GIS), free, no login, token or CAPTCHA. The item states no licence, credit, terms or access note, so none was found that bars automated reading (read 2026-12-23). services2.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

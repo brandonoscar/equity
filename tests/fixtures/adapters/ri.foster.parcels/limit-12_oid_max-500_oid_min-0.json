@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "LND_USE_DESC": "Mixed Use  Mdl-01",
+   "LND_ZONE_DESC": "NC",
+   "MAD_MAIL_ADDR1": "TESTOWNER E3A2A1",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 1,
+   "OWN_NAME1": "TESTOWNER E1D473 LLC",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 585300,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER B02A98",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 3C1284",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "199",
+   "SLH_PAGE": "922",
+   "parcel_id": "17/0085-B"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER A143D1",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 2,
+   "OWN_NAME1": "TESTOWNER 4A9CD3",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 600100,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER 7BC9F2",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 3C1284",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "215",
+   "SLH_PAGE": "583",
+   "parcel_id": "16/0021"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER A65634",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 3,
+   "OWN_NAME1": "TESTOWNER 47786D",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 512400,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER C2F68F",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 3C1284",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "138",
+   "SLH_PAGE": "899",
+   "parcel_id": "16/0025-I"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER 3CBFD6",
+   "MAD_MAIL_CITY": "NORTH SCITUATE",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02857",
+   "OBJECTID": 4,
+   "OWN_NAME1": "TESTOWNER F15B47",
+   "OWN_NAME2": "TESTOWNER 214C12",
+   "PRC_TTL_ASSESS": 709900,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER 641DB6",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 5F66B3",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "227",
+   "SLH_PAGE": "401",
+   "parcel_id": "18/0023"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER D3C4FA",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 5,
+   "OWN_NAME1": "TESTOWNER 8AFCDD",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 394200,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER E439F6",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 5AB7FE",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "219",
+   "SLH_PAGE": "444",
+   "parcel_id": "17/0081"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER A8BA98",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 6,
+   "OWN_NAME1": "TESTOWNER AE2EAC",
+   "OWN_NAME2": "TESTOWNER DDEAD3",
+   "PRC_TTL_ASSESS": 530800,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER 04F001",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 5AB7FE",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "223",
+   "SLH_PAGE": "357",
+   "parcel_id": "17/0079"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER 91FD6E",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 7,
+   "OWN_NAME1": "TESTOWNER 21436E",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 580100,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER DD720E",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER F25431",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "190",
+   "SLH_PAGE": "0155",
+   "parcel_id": "16/0025-B"
+  },
+  {
+   "LND_USE_DESC": "State Land Res",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER 080974",
+   "MAD_MAIL_CITY": "PROVIDENCE",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02908-5767",
+   "OBJECTID": 8,
+   "OWN_NAME1": "TESTOWNER 5B9048",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 83300,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER CC2EA2",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 3C1284",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "183",
+   "SLH_PAGE": "975",
+   "parcel_id": "16/0048"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER 698983",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 9,
+   "OWN_NAME1": "TESTOWNER 6976E1",
+   "OWN_NAME2": "TESTOWNER 8962CD",
+   "PRC_TTL_ASSESS": 515300,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER 4B56DD",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 371BF6",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "221",
+   "SLH_PAGE": "646",
+   "parcel_id": "06/0012-G"
+  },
+  {
+   "LND_USE_DESC": "Vac Res Land",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER 543EE3",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 10,
+   "OWN_NAME1": "TESTOWNER 7CE5D2",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 144600,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER CC2EA2",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER C3DB2A",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "226",
+   "SLH_PAGE": "1082",
+   "parcel_id": "06/0013"
+  },
+  {
+   "LND_USE_DESC": "Single Family",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER B0827B",
+   "MAD_MAIL_CITY": "FOSTER",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02825",
+   "OBJECTID": 11,
+   "OWN_NAME1": "TESTOWNER BA7840",
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 590300,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER 8BB647",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 371BF6",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "0",
+   "SLH_PAGE": "0",
+   "parcel_id": "06/0012-E"
+  },
+  {
+   "LND_USE_DESC": "Farm/Forest Mdl 01",
+   "LND_ZONE_DESC": "AR",
+   "MAD_MAIL_ADDR1": "TESTOWNER E1B606",
+   "MAD_MAIL_CITY": "CRANSTON",
+   "MAD_MAIL_STATE": "RI",
+   "MAD_MAIL_ZIP": "02910",
+   "OBJECTID": 12,
+   "OWN_NAME1": "TESTOWNER 06DD96",
+   "OWN_NAME2": "TESTOWNER 9E8E27",
+   "PRC_TTL_ASSESS": 330800,
+   "REM_PRCL_LOCN_CITY": "FOSTER",
+   "REM_PRCL_LOCN_NUM_CHAR": "TESTOWNER C03DF8",
+   "REM_PRCL_LOCN_STREET": "TESTOWNER 14CF1E",
+   "REM_PRCL_LOCN_ZIP": "02825",
+   "SLH_BOOK": "226",
+   "SLH_PAGE": "759",
+   "parcel_id": "05/0054"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/8RrO0ekquQVFmkUS/arcgis/rest/services/CAMA_Sept2026_parcels_w_newCama_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.7571376,
+    41.8537349
+   ]
+  },
+  {
+   "centroid": [
+    -71.7610388,
+    41.8542884
+   ]
+  },
+  {
+   "centroid": [
+    -71.762218,
+    41.852263
+   ]
+  },
+  {
+   "centroid": [
+    -71.7007797,
+    41.8502702
+   ]
+  },
+  {
+   "centroid": [
+    -71.7500016,
+    41.8503918
+   ]
+  },
+  {
+   "centroid": [
+    -71.7454483,
+    41.8488183
+   ]
+  },
+  {
+   "centroid": [
+    -71.7659569,
+    41.8497286
+   ]
+  },
+  {
+   "centroid": [
+    -71.7787178,
+    41.8492101
+   ]
+  },
+  {
+   "centroid": [
+    -71.7106498,
+    41.7686161
+   ]
+  },
+  {
+   "centroid": [
+    -71.700234,
+    41.7679253
+   ]
+  },
+  {
+   "centroid": [
+    -71.7073856,
+    41.7685868
+   ]
+  },
+  {
+   "centroid": [
+    -71.7207746,
+    41.7649246
+   ]
+  }
+ ],
+ "where": "OBJECTID>=0 AND OBJECTID<500"
+}

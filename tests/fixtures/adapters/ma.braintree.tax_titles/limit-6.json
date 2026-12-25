@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "list_as_of": "2026-08-24",
+   "location": "TESTOWNER 1F794A",
+   "owner": "TESTOWNER 137114",
+   "parcel_number": "1119-0-32",
+   "taking_year": "1972"
+  },
+  {
+   "list_as_of": "2026-08-24",
+   "location": "TESTOWNER 400041",
+   "owner": "TESTOWNER 5FABE3",
+   "parcel_number": "3027-0-1S",
+   "taking_year": "1972"
+  },
+  {
+   "list_as_of": "2026-08-24",
+   "location": "TESTOWNER 1C790E",
+   "owner": "TESTOWNER F8BC2C",
+   "parcel_number": "1025-0-137",
+   "taking_year": "1976"
+  },
+  {
+   "list_as_of": "2026-08-24",
+   "location": "TESTOWNER C8DB95",
+   "owner": "TESTOWNER 52D3DA",
+   "parcel_number": "2047-0-15A",
+   "taking_year": "1976"
+  },
+  {
+   "list_as_of": "2026-08-24",
+   "location": "TESTOWNER 9CFFDA",
+   "owner": "TESTOWNER 6D6E55",
+   "parcel_number": "1025-0-12",
+   "taking_year": "1979"
+  },
+  {
+   "list_as_of": "2026-08-24",
+   "location": "TESTOWNER 5AB373",
+   "owner": "TESTOWNER DA9B18",
+   "parcel_number": "1069-0-93",
+   "taking_year": "1979"
+  }
+ ],
+ "url": "https://www.braintreema.gov/DocumentCenter/View/18556/Braintree-MA-Active-Tax-Title-Listing-as-of-August-25-2026"
+}

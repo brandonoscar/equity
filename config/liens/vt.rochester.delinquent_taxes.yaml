@@ -1,0 +1,38 @@
+source_id: vt.rochester.delinquent_taxes
+state: VT
+county_fips: "50027"   # Windsor County (Rochester)
+# Town of Rochester annual report 2025, 'Delinquent property taxes as of January 15, 2026': 29
+# rows, $89,577.03, equal to the report's own total. Each row is the name, tax year and total due.
+# The report marks some rows as on a payment plan. The page's second, shorter list (delinquent
+# charges as of January 22, 2026) is not loaded. The list is a snapshot of that date: a debt on it
+# may have been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://rochestervermont.org/wp-content/uploads/2026/02/Rochester-Town-Report-FY-2025.pdf
+header: 'DELINQUENT PROPERTY TAXES'
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: 'DELINQUENT PROPERTY TAXES AS OF'
+  run_sep: ' '
+  start: '20[0-9]{2}-20[0-9]{2}.*[0-9]\.[0-9]{2}'
+  drop: '^(?!.*20[0-9]{2}-20[0-9]{2})'
+  fields:
+    taxpayer: '^\s*(\S.*?)\s+20[0-9]{2}-20[0-9]{2}'
+    tax_year: '\s(20[0-9]{2}-20[0-9]{2})\s'
+    amount: '([0-9][0-9,]*\.[0-9]{2})'
+listed_on: listed_on
+list_date: 2026-01-15
+date_field: listed_on
+positive_amount: true
+uid: [taxpayer, tax_year, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Rochester delinquent property tax
+amount: amount
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Rochester, person_names: false}
+terms:
+  url: https://rochestervermont.org/
+  summary: "Town of Rochester VT annual report, a free PDF, no login, CAPTCHA or fee. No terms of use found on the site (home page links read 2026-12-23: none on automated access, scraping, data mining, bulk copying or non-commercial use); robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

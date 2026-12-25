@@ -1,0 +1,36 @@
+source_id: mn.moorhead.property_sales
+state: MN
+county_fips: "27027"
+# City of Moorhead MN 'Sales_Ratios_AGOL' (9,354 rows, last edited 2023-10-18): each parcel's
+# latest sale in the city assessor's system, with seller, buyer, price and deed kind; 4,452 are
+# dated 2016-12-11 to 2023-10-10. A dated copy. Contracts for deed (27) are left out: they pass
+# no title. mn.statewide.last_sale has no names. NUTC (the assessor's reading of the sale) and
+# the assessed values stay in the source record.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services.arcgis.com/t2tplTEKxuL7eSvF/arcgis/rest/services/Sales_Ratios_AGOL/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, PROPTYPE, NUTC, SLSTYP, SLSDATE, SLSAMT, SELLER, BUYER, MULTIPLEPARCELSALE, ADDRESS]
+date_field: SLSDATE
+partition: year
+first_year: 2016
+where: "SLSDATE >= DATE '2016-12-11' AND SLSTYP <> 'C - Contract for Deed'"
+uid: [PARCELID, SLSDATE]
+doc_type: DEED
+doc_type_raw: {field: SLSTYP}
+consideration: SLSAMT
+parties:
+  - {role: grantor, name: SELLER}
+  - {role: grantee, name: BUYER}
+extra_pii: [ADDRESS]
+parcel:
+  kind: pin
+  field: PARCELID       # '580100010'
+  county_fips: "27027"
+  rewrite: {pattern: '^(\d{2})(\d{3})(\d{4})$', replace: '\1-\2-\3'}   # = mn.statewide.parcels county_pin
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e50c595b17334891a4eebd79e201b327
+  summary: "City of Moorhead GIS public ArcGIS Online item, hosted feature service, no login, token or fee. The item's only licence text is 'Citation of Source Appreciated' (read 2026-12-23): source, City of Moorhead GIS. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,58 @@
+source_id: ia.more_county_sites.sheriff_sales
+state: IA
+county_fips: "19"   # several counties; each row's county comes from its site
+# Sheriff's sales on nine more Iowa county websites built on the vendor template that
+# ia.county_sites.sheriff_sales reads (nine other counties; its notes explain the page and the
+# caption read from a notice's file name): Benton (2021 on), Hancock, Jackson, Mahaska
+# (/sheriff/sheriff_sale/, December 2021 on), Marion (2020 on), Muscatine, Sac, Shelby and
+# Worth. Read 2026-12-23. Benton, Mahaska and Marion print the judgment amount; Marion the buyer and price;
+# Hancock, Jackson, Mahaska, Marion, Sac and Shelby the case number; Muscatine a caption and a date only.
+# Benton's page repeats every sale under each year's heading: a sale is kept once. An amount
+# with a misplaced point ('$123.456.78') is left empty, and so is Mahaska's placeholder date
+# (12/31/2069). Jackson, Marion and Shelby also list the parcel.
+# A sheriff's sale here follows a district court judgment, nearly all foreclosures (a few small
+# claims and law cases): one EXECUTION per county and case number (else notice file, else date
+# and address), dated by the sale. Debt kind: foreclosure. One partition per county site.
+# Looked at and left out 2026-12-23: Dallas (prints the month of a sale, never its day);
+# Humboldt, Lyon, Monona and Ringgold (an empty sales page).
+api: listing
+parser: county_sales
+url: https://bentoncountyia.gov/sheriff/sheriff_sales/
+sites:
+  benton: {county: Benton, urls: ["https://bentoncountyia.gov/sheriff/sheriff_sales/"]}
+  hancock: {county: Hancock, urls: ["https://hancockcountyia.gov/sheriff/sheriff_sales/"]}
+  jackson: {county: Jackson, urls: ["https://jacksoncounty.iowa.gov/sheriff/sheriff_sales/"]}
+  mahaska: {county: Mahaska, urls: ["https://mahaskacountyia.gov/sheriff/sheriff_sale/"]}
+  marion: {county: Marion, urls: ["https://www.marioncountyiowa.gov/sheriff/sheriff_sales/"]}
+  muscatine: {county: Muscatine, urls: ["https://www.muscatinecountyiowa.gov/sheriff/sheriff_sales/"]}
+  sac: {county: Sac, urls: ["https://www.saccountyiowa.gov/sheriff/sheriff_sales/"]}
+  shelby: {county: Shelby, urls: ["https://shelbycounty.iowa.gov/sheriff/sheriff_sales/"]}
+  worth: {county: Worth, urls: ["https://www.worthcountyiowa.gov/sheriff/sheriff_sales/"]}
+row_key: [county, sale_key]
+address_split: {field: address, prefix: prop_}   # '628 W 5th St., Boone, IA 50036'
+caption_field: caption
+county_name_field: county
+date_field: sale_date
+uid: row_key
+doc_type: EXECUTION
+doc_type_raw: Iowa sheriff's sale (county website listing)
+amount: judgment_amount
+consideration: price
+parties:
+  - role: debtor
+    name: caption_defendant
+    split: "; "
+    address: {line1: prop_line1, city: prop_city, state_const: IA, zip: prop_zip}
+  - role: creditor
+    name: caption_plaintiff
+  - {role: other, name: buyer}
+skip_names: [PARTIES IN POSSESSION, Parties In Possession, Parties in Possession,
+             Persons In Possession, UNKNOWN PARTIES IN POSSESSION]
+parcel: {kind: pin, field: parcel, strip: "-"}   # county from the row (county_name_field)
+extra_pii: [address, caption, notice_url, status, sale_key, row_key]
+terms:
+  url: https://bentoncountyia.gov/page/privacy_policy/
+  summary: "Nine Iowa county government websites, public sheriff's sale pages, no login, token, CAPTCHA or fee. Benton's privacy and disclaimer page does not bar automated access or reuse; Mahaska links only an open records policy and the other seven no terms (read 2026-12-23). robots.txt answers 404 or an empty file on every host but Marion's (RFC 9309: no rules). Marion's bars only /employment/applications/resumes/."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

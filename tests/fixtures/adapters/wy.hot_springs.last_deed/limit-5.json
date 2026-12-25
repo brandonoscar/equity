@@ -1,0 +1,41 @@
+{
+ "layer": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/Hot_Springs_County_Parcels_(View)/FeatureServer/1",
+ "rows": [
+  {
+   "FID": 234065,
+   "accountno": "R0000506",
+   "bookpage": "141 QCNC 105",
+   "deed_date": 1271116800000,
+   "pidn": "42950210500700"
+  },
+  {
+   "FID": 234066,
+   "accountno": "R0000979",
+   "bookpage": "131 WD 656",
+   "deed_date": 1215475200000,
+   "pidn": "42950234600100"
+  },
+  {
+   "FID": 234067,
+   "accountno": "R0000507",
+   "bookpage": "198 QCNC 551",
+   "deed_date": 1640217600000,
+   "pidn": "42950210500800"
+  },
+  {
+   "FID": 234070,
+   "accountno": "R0000984",
+   "bookpage": "184 WD 932-934",
+   "deed_date": 1553817600000,
+   "pidn": "42950240001700"
+  },
+  {
+   "FID": 234071,
+   "accountno": "R0000985",
+   "bookpage": "0043 WD 00194",
+   "deed_date": 608169600000,
+   "pidn": "42950240002200"
+  }
+ ],
+ "where": "(deed_date >= DATE '1901-01-01')"
+}

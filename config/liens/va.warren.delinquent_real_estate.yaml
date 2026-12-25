@@ -1,0 +1,33 @@
+source_id: va.warren.delinquent_real_estate
+state: VA
+county_fips: "51187"   # Warren County
+# Warren County Treasurer, delinquent real estate tax list (the statutory list, Va. Code
+# 58.1-3924), run 10/7/2026 for tax years 2006 to 2025 when read on 2026-12-23: 849 rows,
+# $1,419,481.80 (our sum: the file prints no total). Each row is the span of unpaid years, the
+# owner (a care-of line follows a '%'), the county's map number and the tax due: "local levies do
+# not include penalty and interest". The file is comma-separated text though the page calls it a
+# database. Unpaid Virginia real estate tax is a lien on the parcel (Va. Code 58.1-3340). The map
+# number is kept as printed: no parcel layer of the county is loaded. Debt kind: tax_delinquency.
+api: csv
+url: https://warrencountyva.gov/DocumentCenter/View/3230
+header_row: 7   # seven title lines, repeated through the file
+skip_rows: {type: '^(?!RE$)'}
+as_of: {field: list_as_of}
+split_note: {field: name, pattern: '\s*%.*$', into: care_of}
+positive_amount: true
+single_partition: true
+date_field: list_as_of
+uid: [map, years]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Warren County delinquent real estate tax
+amount: amount_due
+parties:
+  - {role: debtor, name: name, split: "/"}
+  - {role: creditor, const: Warren County Treasurer, person_names: false}
+extra_pii: [care_of]
+terms:
+  url: https://warrencountyva.gov/282/Delinquent-Tax-Databases
+  summary: "Warren County VA delinquent real estate tax list, free file linked from the Treasurer's Delinquent Tax Databases page, no login, CAPTCHA or fee; robots.txt allows the path. The page's disclaimer covers accuracy and liability only; the site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining or bulk copying."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,108 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "3866 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATIO": "TESTOWNER 33AAA8",
+   "DIRECTION": " ",
+   "NAME": "TESTOWNER 839B0A LLC",
+   "OBJECTID": 1,
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER 0A9E45",
+   "STREETNO": "TESTOWNER 9AB41C",
+   "UPC": "1048052437337000000",
+   "ZIPCODE": "87111"
+  },
+  {
+   "ADDRESS1": "7270 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "EDGEWOOD",
+   "DESIGNATIO": "TESTOWNER 6C9277",
+   "DIRECTION": " ",
+   "NAME": "TESTOWNER 687176",
+   "OBJECTID": 2,
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER D2D46B",
+   "STREETNO": "TESTOWNER 13502E",
+   "UPC": "1052052493032000000",
+   "ZIPCODE": "87015"
+  },
+  {
+   "ADDRESS1": "5273 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATIO": " ",
+   "DIRECTION": " ",
+   "NAME": "TESTOWNER F1EFCA INC",
+   "OBJECTID": 3,
+   "STATE": "NM",
+   "STREETNAME": " ",
+   "STREETNO": " ",
+   "UPC": "1052051020336000000",
+   "ZIPCODE": "87190"
+  },
+  {
+   "ADDRESS1": "5486 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "MORIARTY",
+   "DESIGNATIO": "TESTOWNER 6C9277",
+   "DIRECTION": " ",
+   "NAME": "TESTOWNER F9519E",
+   "OBJECTID": 4,
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER 64B601",
+   "STREETNO": "TESTOWNER 7CBC7F",
+   "UPC": "1043051286457000000",
+   "ZIPCODE": "87035"
+  },
+  {
+   "ADDRESS1": "3248 TEST ST",
+   "ADDRESS2": " ",
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATIO": "TESTOWNER F27662",
+   "DIRECTION": " ",
+   "NAME": "TESTOWNER CB5F6B",
+   "OBJECTID": 5,
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER B7E76F",
+   "STREETNO": "TESTOWNER E5AC64",
+   "UPC": "1052051023123000000",
+   "ZIPCODE": "87121"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPoly/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -106.0364415,
+    35.0062729
+   ]
+  },
+  {
+   "centroid": [
+    -105.9629399,
+    34.998166
+   ]
+  },
+  {
+   "centroid": [
+    -105.9787999,
+    34.9919885
+   ]
+  },
+  {
+   "centroid": [
+    -106.129114,
+    34.9949201
+   ]
+  },
+  {
+   "centroid": [
+    -105.9784528,
+    34.9861274
+   ]
+  }
+ ],
+ "where": "1=1"
+}

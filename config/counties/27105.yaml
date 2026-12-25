@@ -1,0 +1,28 @@
+source_id: mn.nobles.parcels
+state: MN
+# Nobles County MN parcels, item 'Parcels_PublicView' ('Parcels from Nobles County'), 5,164 rows on
+# 2026-12-23: part of the county, a dated copy (data last edited 2024-10-03). Taxpayer and
+# address, class. Rows without a taxpayer are left out. Nobles County is not in
+# mn.statewide.parcels (no Nobles rows on 2026-12-23).
+layer_url: https://services5.arcgis.com/3Ww0xxsxao12Dntv/arcgis/rest/services/Parcels_PublicView/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "105"}
+filter: "TaxName IS NOT NULL AND TaxName <> ''"
+fields:
+  parcel_id: PIN            # '31-0001-000' form
+  owner1: TaxName           # taxpayer, 'LAST/FIRST' form; see value_basis
+  mail_line1: TaxAddr1
+  mail_line2: TaxAddr2      # often the city, state and ZIP line
+  situs_line1: PropAddr1
+  situs_state: {const: MN}
+  land_use_desc: PropClass
+value_basis: "No value field, so no values are mapped. owner1 is the taxpayer (as in mn.kandiyohi.parcels); OwnerName is filled on 25 of 600 sampled rows, where the fee owner differs, and is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=84d0a0ddf3c64ede92ce6fc2db01895f
+  summary: "Nobles County (MN) parcel item on ArcGIS Online, public hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

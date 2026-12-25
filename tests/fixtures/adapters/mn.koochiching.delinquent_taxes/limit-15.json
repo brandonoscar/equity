@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$203.75",
+   "parcel_number": "05-049-42000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 69460C"
+  },
+  {
+   "amount_due": "$52.99",
+   "parcel_number": "05-081-03131",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER E2F92C"
+  },
+  {
+   "amount_due": "$6.62",
+   "parcel_number": "05-083-01110",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER CB61E2"
+  },
+  {
+   "amount_due": "$583.79",
+   "parcel_number": "06-027-11000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 69460C"
+  },
+  {
+   "amount_due": "$290.75",
+   "parcel_number": "06-027-24000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 69460C"
+  },
+  {
+   "amount_due": "$929.49",
+   "parcel_number": "06-028-11000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 69460C"
+  },
+  {
+   "amount_due": "$21.98",
+   "parcel_number": "06-032-14000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 5DA938"
+  },
+  {
+   "amount_due": "$210.99",
+   "parcel_number": "06-032-31000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 5DA938"
+  },
+  {
+   "amount_due": "$428.11",
+   "parcel_number": "10-014-31100",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 087871 LLC"
+  },
+  {
+   "amount_due": "$945.51",
+   "parcel_number": "10-023-11100",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 087871 LLC"
+  },
+  {
+   "amount_due": "$272.44",
+   "parcel_number": "10-023-21100",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 087871 LLC"
+  },
+  {
+   "amount_due": "$13.74",
+   "parcel_number": "10-023-24100",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 087871 LLC"
+  },
+  {
+   "amount_due": "$283.07",
+   "parcel_number": "12-023-31000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER AE8685"
+  },
+  {
+   "amount_due": "$364.01",
+   "parcel_number": "13-002-44400",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER B69D5C"
+  },
+  {
+   "amount_due": "$964.88",
+   "parcel_number": "13-003-01300",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 4B89EB"
+  }
+ ],
+ "url": "https://www.koochiching.gov/DocumentCenter/View/3098/2026-Delinquent-Tax-List"
+}

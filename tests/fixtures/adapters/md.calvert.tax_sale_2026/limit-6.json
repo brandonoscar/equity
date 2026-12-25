@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "account": "01-008153",
+   "assessment": "133,000",
+   "base_amount": "3,743.93",
+   "bid_amount": "15,000.00",
+   "owner": "TESTOWNER 9BF31E",
+   "property": "TESTOWNER 5478DC",
+   "sale_date": "2026-05-22"
+  },
+  {
+   "account": "01-013947",
+   "assessment": "117,367",
+   "base_amount": "4,508.88",
+   "bid_amount": "10,000.00",
+   "owner": "TESTOWNER 060590",
+   "property": "TESTOWNER 428F04",
+   "sale_date": "2026-05-22"
+  },
+  {
+   "account": "01-015923",
+   "assessment": "380,700",
+   "base_amount": "14,970.13",
+   "bid_amount": "380,000.00",
+   "owner": "TESTOWNER EE9B5C",
+   "property": "TESTOWNER 14D0F1",
+   "sale_date": "2026-05-22"
+  },
+  {
+   "account": "01-021125",
+   "assessment": "196,500",
+   "base_amount": "4,997.16",
+   "bid_amount": "30,000.00",
+   "owner": "TESTOWNER 92672F",
+   "property": "TESTOWNER 954CF5",
+   "sale_date": "2026-05-22"
+  },
+  {
+   "account": "01-031457",
+   "assessment": "102,700",
+   "base_amount": "3,949.92",
+   "bid_amount": "3,949.92",
+   "owner": "TESTOWNER 0E9205",
+   "property": "TESTOWNER E95FED",
+   "sale_date": "2026-05-22"
+  },
+  {
+   "account": "01-032577",
+   "assessment": "91,400",
+   "base_amount": "3,516.98",
+   "bid_amount": "3,516.98",
+   "owner": "TESTOWNER 33C100",
+   "property": "TESTOWNER BAED8A",
+   "sale_date": "2026-05-22"
+  }
+ ],
+ "url": "https://www.calvertcountymd.gov/DocumentCenter/View/57137"
+}

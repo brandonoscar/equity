@@ -1,0 +1,46 @@
+source_id: md.cecil.tax_sale_2026
+state: MD
+county_fips: "24015"   # Cecil County
+# Cecil County (MD) Treasurer, '2026 Tax Sale Advertisement ... as of 5.27.26' (the fourth and last
+# weekly notice): 587 accounts, $2,216,255.37 (our sum: the notice prints no total). Each row has
+# the property tax account number, size, location, owner of record, assessment and the amount due.
+# Unpaid Maryland property taxes are a lien on the property, sold at the county's tax sale (MD
+# Tax-Property 14-804, 14-808), as in md.washington.tax_sale_2026. The date is the notice's own.
+# The list was printed before the sale and shows no payment or redemption after it, so an account
+# paid since then still reads as owed.
+api: pdf
+url: https://www.cecilcountymd.gov/DocumentCenter/View/5971
+header: PARCEL
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{2}-[0-9]{6}'
+  drop: 'TAX SALE ADV|PARCEL ID'
+  run_sep: ' '
+  regions: {account: [15, 73], property: [73, 370], owner: [370, 680], assessment: [680, 728], amount: [728, 900]}
+  fields:
+    account: {region: account, pattern: '([0-9]{2}-[0-9]{6})'}
+    property: {region: property, pattern: '^\s*(\S.*?)\s*$'}
+    owner: {region: owner, pattern: '^\s*(\S.*?)\s*$'}
+    assessment: {region: assessment, pattern: '\$([0-9,]+)'}
+    amount_due: {region: amount, pattern: '\$([0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: 'AS OF (5\.27\.26)'
+  require: [account, owner, amount_due]
+us_short_dates: [list_as_of]
+date_field: list_as_of
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Cecil County 2026 tax sale account
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Cecil County Treasurer, person_names: false}
+# '01-000519' -> the SDAT account id md.cecil.parcels keys (county 08, district, account).
+parcel: {kind: pin, field: account, county_fips: "24015", rewrite: {pattern: '^([0-9]{2})-([0-9]{6})$', replace: '08\1\2'}}
+extra_pii: [property]
+terms:
+  url: https://www.cecilcountymd.gov/376/Tax-Sale
+  summary: "Cecil County MD tax sale advertisement, free PDF linked from the Tax Sale page, no login, CAPTCHA or fee; robots.txt allows the path. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining or bulk copying. The sale's bidding site is separate and is not used."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

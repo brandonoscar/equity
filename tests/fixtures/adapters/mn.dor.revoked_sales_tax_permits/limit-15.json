@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "city": "APPLE VALLEY",
+   "dba_name": "TESTOWNER F851BE",
+   "legal_name": "TESTOWNER 2D8F15 INC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "02/13/2014",
+   "sales_tax_due": "$175,327.68"
+  },
+  {
+   "city": "ARDEN HILLS",
+   "dba_name": "",
+   "legal_name": "TESTOWNER D64B6A LLC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "04/08/2019",
+   "sales_tax_due": "$34,853.76"
+  },
+  {
+   "city": "ARLINGTON",
+   "dba_name": "TESTOWNER 2BE886",
+   "legal_name": "TESTOWNER 0D09E0",
+   "list_updated": "2026-12-01",
+   "revoked_on": "03/11/2011",
+   "sales_tax_due": "$7,022.03"
+  },
+  {
+   "city": "AUSTIN",
+   "dba_name": "",
+   "legal_name": "TESTOWNER 639D5F INC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "12/01/2008",
+   "sales_tax_due": "$20,617.97"
+  },
+  {
+   "city": "AUSTIN",
+   "dba_name": "",
+   "legal_name": "TESTOWNER A69EF0 LLC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "10/31/2017",
+   "sales_tax_due": "$31,321.01"
+  },
+  {
+   "city": "AUSTIN",
+   "dba_name": "TESTOWNER 411B4E",
+   "legal_name": "TESTOWNER 1A525E INC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "05/05/2015",
+   "sales_tax_due": "$10,067.37"
+  },
+  {
+   "city": "AUSTIN",
+   "dba_name": "TESTOWNER E58867",
+   "legal_name": "TESTOWNER C11C5E",
+   "list_updated": "2026-12-01",
+   "revoked_on": "07/15/2016",
+   "sales_tax_due": "$2,223.40"
+  },
+  {
+   "city": "BAINBRIDGE",
+   "dba_name": "",
+   "legal_name": "TESTOWNER EE2752 LLC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "09/30/2019",
+   "sales_tax_due": "$58,984.42"
+  },
+  {
+   "city": "BAINBRIDGE",
+   "dba_name": "",
+   "legal_name": "TESTOWNER 7BE9ED LLC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "09/30/2019",
+   "sales_tax_due": "$26,941.49"
+  },
+  {
+   "city": "BALDWIN",
+   "dba_name": "TESTOWNER 52B8B1",
+   "legal_name": "TESTOWNER 5E8126",
+   "list_updated": "2026-12-01",
+   "revoked_on": "05/29/2014",
+   "sales_tax_due": "$15,681.81"
+  },
+  {
+   "city": "BAUDETTE",
+   "dba_name": "TESTOWNER D9AA94",
+   "legal_name": "TESTOWNER A864FA INC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "12/15/2011",
+   "sales_tax_due": "$103,109.17"
+  },
+  {
+   "city": "BAXTER",
+   "dba_name": "TESTOWNER A7683B",
+   "legal_name": "TESTOWNER 10631D INC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "06/16/2011",
+   "sales_tax_due": "$124,216.20"
+  },
+  {
+   "city": "BAXTER",
+   "dba_name": "",
+   "legal_name": "TESTOWNER 888832 LLC",
+   "list_updated": "2026-12-01",
+   "revoked_on": "04/04/2013",
+   "sales_tax_due": "$10,509.98"
+  },
+  {
+   "city": "BAY CITY",
+   "dba_name": "TESTOWNER F7D8DA",
+   "legal_name": "TESTOWNER BDA484",
+   "list_updated": "2026-12-01",
+   "revoked_on": "12/22/2011",
+   "sales_tax_due": "$41,396.01"
+  },
+  {
+   "city": "BECKER",
+   "dba_name": "TESTOWNER 641BDA",
+   "legal_name": "TESTOWNER 488E7F",
+   "list_updated": "2026-12-01",
+   "revoked_on": "06/18/2010",
+   "sales_tax_due": "$7,644.63"
+  }
+ ],
+ "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/strevocationsorted120226.pdf"
+}

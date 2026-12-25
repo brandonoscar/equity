@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "certified": "143.47",
+   "file": "2022-08-08",
+   "parcel_number": "162923240090",
+   "service_address": "6982 TEST ST"
+  },
+  {
+   "certified": "219.39",
+   "file": "2022-08-08",
+   "parcel_number": "032923340047",
+   "service_address": "4331 TEST ST"
+  },
+  {
+   "certified": "139.20",
+   "file": "2022-08-08",
+   "parcel_number": "102923240100",
+   "service_address": "3819 TEST ST"
+  },
+  {
+   "certified": "181.92",
+   "file": "2022-08-08",
+   "parcel_number": "012923130045",
+   "service_address": "705 TEST ST"
+  },
+  {
+   "certified": "199.41",
+   "file": "2022-08-08",
+   "parcel_number": "012923140085",
+   "service_address": "3857 TEST ST"
+  },
+  {
+   "certified": "192.09",
+   "file": "2022-08-08",
+   "parcel_number": "152923230007",
+   "service_address": "5605 TEST ST"
+  },
+  {
+   "certified": "186.45",
+   "file": "2022-08-08",
+   "parcel_number": "132923120032",
+   "service_address": "3998 TEST ST"
+  },
+  {
+   "certified": "171.62",
+   "file": "2022-08-08",
+   "parcel_number": "032923430067",
+   "service_address": "5832 TEST ST"
+  },
+  {
+   "certified": "198.96",
+   "file": "2022-08-08",
+   "parcel_number": "042923130042",
+   "service_address": "418 TEST ST"
+  },
+  {
+   "certified": "264.97",
+   "file": "2022-08-08",
+   "parcel_number": "032923130025",
+   "service_address": "452 TEST ST"
+  },
+  {
+   "certified": "237.72",
+   "file": "2022-08-08",
+   "parcel_number": "152923210005",
+   "service_address": "3890 TEST ST"
+  },
+  {
+   "certified": "204.53",
+   "file": "2022-08-08",
+   "parcel_number": "152923110053",
+   "service_address": "6981 TEST ST"
+  },
+  {
+   "certified": "124.66",
+   "file": "2022-08-08",
+   "parcel_number": "112923320019",
+   "service_address": "8428 TEST ST"
+  },
+  {
+   "certified": "166.05",
+   "file": "2022-08-08",
+   "parcel_number": "102923440078",
+   "service_address": "3417 TEST ST"
+  },
+  {
+   "certified": "121.16",
+   "file": "2022-08-08",
+   "parcel_number": "132923110130",
+   "service_address": "2261 TEST ST"
+  },
+  {
+   "certified": "229.19",
+   "file": "2022-08-08",
+   "parcel_number": "112923230021",
+   "service_address": "8515 TEST ST"
+  },
+  {
+   "certified": "226.69",
+   "file": "2022-08-08",
+   "parcel_number": "122923440009",
+   "service_address": "5439 TEST ST"
+  },
+  {
+   "certified": "152.74",
+   "file": "2022-08-08",
+   "parcel_number": "032923320045",
+   "service_address": "1543 TEST ST"
+  },
+  {
+   "certified": "293.76",
+   "file": "2022-08-08",
+   "parcel_number": "032923230035",
+   "service_address": "2527 TEST ST"
+  },
+  {
+   "certified": "312.44",
+   "file": "2022-08-08",
+   "parcel_number": "102923220027",
+   "service_address": "8815 TEST ST"
+  }
+ ],
+ "url": "https://www.cityofroseville.com/AgendaCenter/ViewFile/Item/9748?fileID=59404"
+}

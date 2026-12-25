@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 2D12A7",
+   "FID": 1,
+   "GIS_NUMBER": "0127130017",
+   "HOUSE_NUMB": "TESTOWNER 56401C",
+   "MAILING": "TESTOWNER 5A5893",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 35CFE2",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER F38B87",
+   "FID": 2,
+   "GIS_NUMBER": "0127130016",
+   "HOUSE_NUMB": "TESTOWNER 6B6B56",
+   "MAILING": "TESTOWNER 04BA9B",
+   "MAILING_1": "TESTOWNER 309E69",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 55D3CC",
+   "FID": 3,
+   "GIS_NUMBER": "0127130011",
+   "HOUSE_NUMB": " ",
+   "MAILING": "TESTOWNER 7714E1",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 55D3CC",
+   "FID": 4,
+   "GIS_NUMBER": "0127130012",
+   "HOUSE_NUMB": "TESTOWNER BA5AEB",
+   "MAILING": "TESTOWNER 7714E1",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "ROCK RAPIDS",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER AF78F6",
+   "FID": 5,
+   "GIS_NUMBER": "0127130013",
+   "HOUSE_NUMB": "TESTOWNER D45ED4",
+   "MAILING": "TESTOWNER FDC9A0",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51246"
+  },
+  {
+   "CITY": "ROCK RAPIDS",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER AF78F6",
+   "FID": 6,
+   "GIS_NUMBER": "0127130014",
+   "HOUSE_NUMB": " ",
+   "MAILING": "TESTOWNER FDC9A0",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51246"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 21AFD3",
+   "FID": 7,
+   "GIS_NUMBER": "0127130015",
+   "HOUSE_NUMB": "TESTOWNER 0A44E5",
+   "MAILING": "TESTOWNER 0DA8F5",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER BEAE01",
+   "FID": 8,
+   "GIS_NUMBER": "0127131001",
+   "HOUSE_NUMB": "TESTOWNER B58393",
+   "MAILING": "TESTOWNER 4EFA53",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 1EF843",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "SIBLEY",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER ECAABB",
+   "FID": 9,
+   "GIS_NUMBER": "0127131002",
+   "HOUSE_NUMB": "TESTOWNER 6BF652",
+   "MAILING": "TESTOWNER FD7A5D",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 35CFE2",
+   "STATE": "IA",
+   "ZIP": "51249"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER B0E117",
+   "FID": 10,
+   "GIS_NUMBER": "0127131003",
+   "HOUSE_NUMB": "TESTOWNER 6079F6",
+   "MAILING": "TESTOWNER 160413",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 1EF843",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER D0A4DD",
+   "FID": 11,
+   "GIS_NUMBER": "0127131014",
+   "HOUSE_NUMB": "TESTOWNER 289C3D",
+   "MAILING": "TESTOWNER 492C71",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 1EF843",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 9B658A",
+   "FID": 12,
+   "GIS_NUMBER": "0127131006",
+   "HOUSE_NUMB": "TESTOWNER FE0D1D",
+   "MAILING": "TESTOWNER 7CAE9D",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 35CFE2",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER B1F57F",
+   "FID": 13,
+   "GIS_NUMBER": "0127131007",
+   "HOUSE_NUMB": "TESTOWNER 099803",
+   "MAILING": "TESTOWNER 051671",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 5C9D0D",
+   "FID": 14,
+   "GIS_NUMBER": "0127131008",
+   "HOUSE_NUMB": "TESTOWNER 934E2B",
+   "MAILING": "TESTOWNER 5B0F3C",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 42B7E0",
+   "FID": 15,
+   "GIS_NUMBER": "0127131009",
+   "HOUSE_NUMB": "TESTOWNER 006435",
+   "MAILING": "TESTOWNER 1309CF",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "SPIRIT LAKE",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 84FDBC",
+   "FID": 16,
+   "GIS_NUMBER": "0127131010",
+   "HOUSE_NUMB": "TESTOWNER 56401C",
+   "MAILING": "TESTOWNER 112C48",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 012139",
+   "STATE": "IA",
+   "ZIP": "51360"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 76ADDE",
+   "FID": 17,
+   "GIS_NUMBER": "0127131011",
+   "HOUSE_NUMB": "TESTOWNER 0C136D",
+   "MAILING": "TESTOWNER 06E0B4",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 012139",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER DBC0CB",
+   "FID": 18,
+   "GIS_NUMBER": "0127131012",
+   "HOUSE_NUMB": "TESTOWNER BB6357",
+   "MAILING": "TESTOWNER C9BABB",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 012139",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER AEF9E2",
+   "FID": 19,
+   "GIS_NUMBER": "0127131013",
+   "HOUSE_NUMB": "TESTOWNER 16C0D4",
+   "MAILING": "TESTOWNER 70A365",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 8F2467",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "SPIRIT LAKE",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER A27314",
+   "FID": 20,
+   "GIS_NUMBER": "0333461003",
+   "HOUSE_NUMB": "TESTOWNER 6D2A48",
+   "MAILING": "TESTOWNER 805F26",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER EA2884",
+   "STATE": "IA",
+   "ZIP": "51360"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 1D0D86",
+   "FID": 21,
+   "GIS_NUMBER": "0127132001",
+   "HOUSE_NUMB": "TESTOWNER 70E727",
+   "MAILING": "TESTOWNER 773885",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 012139",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 8E6791",
+   "FID": 22,
+   "GIS_NUMBER": "0127132002",
+   "HOUSE_NUMB": "TESTOWNER 006435",
+   "MAILING": "TESTOWNER E3A953",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER DD1C64",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER 32DD57",
+   "FID": 23,
+   "GIS_NUMBER": "0127132003",
+   "HOUSE_NUMB": "TESTOWNER 6BF652",
+   "MAILING": "TESTOWNER FC36FC",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 012139",
+   "STATE": "IA",
+   "ZIP": "51347-1014"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER ABF329",
+   "FID": 24,
+   "GIS_NUMBER": "0127132004",
+   "HOUSE_NUMB": "TESTOWNER FE0D1D",
+   "MAILING": "TESTOWNER A7FFDE",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 012139",
+   "STATE": "IA",
+   "ZIP": "51347"
+  },
+  {
+   "CITY": "LAKE PARK",
+   "CLASS": "R",
+   "DEEDHOLDER": "TESTOWNER D93909",
+   "FID": 25,
+   "GIS_NUMBER": "0127132005",
+   "HOUSE_NUMB": "TESTOWNER 289C3D",
+   "MAILING": "TESTOWNER 3FC25D",
+   "MAILING_1": " ",
+   "PHYSICAL": "TESTOWNER 69298E",
+   "STATE": "IA",
+   "ZIP": "51347"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/XusgTLrcsuwzsI9l/arcgis/rest/services/Parcels2026_01/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.321796,
+    43.4578776
+   ]
+  },
+  {
+   "centroid": [
+    -95.3230387,
+    43.4578243
+   ]
+  },
+  {
+   "centroid": [
+    -95.3227822,
+    43.4577441
+   ]
+  },
+  {
+   "centroid": [
+    -95.3226112,
+    43.4576906
+   ]
+  },
+  {
+   "centroid": [
+    -95.32244,
+    43.4576372
+   ]
+  },
+  {
+   "centroid": [
+    -95.3222688,
+    43.4575839
+   ]
+  },
+  {
+   "centroid": [
+    -95.322012,
+    43.4575038
+   ]
+  },
+  {
+   "centroid": [
+    -95.3212379,
+    43.457798
+   ]
+  },
+  {
+   "centroid": [
+    -95.3213402,
+    43.4576212
+   ]
+  },
+  {
+   "centroid": [
+    -95.321027,
+    43.4576269
+   ]
+  },
+  {
+   "centroid": [
+    -95.3206327,
+    43.4575049
+   ]
+  },
+  {
+   "centroid": [
+    -95.3214945,
+    43.457355
+   ]
+  },
+  {
+   "centroid": [
+    -95.3212322,
+    43.4572739
+   ]
+  },
+  {
+   "centroid": [
+    -95.3209699,
+    43.457193
+   ]
+  },
+  {
+   "centroid": [
+    -95.3207074,
+    43.4571122
+   ]
+  },
+  {
+   "centroid": [
+    -95.3201361,
+    43.457469
+   ]
+  },
+  {
+   "centroid": [
+    -95.3202334,
+    43.4573033
+   ]
+  },
+  {
+   "centroid": [
+    -95.3203406,
+    43.4571213
+   ]
+  },
+  {
+   "centroid": [
+    -95.32045,
+    43.4569354
+   ]
+  },
+  {
+   "centroid": [
+    -95.0986968,
+    43.4309469
+   ]
+  },
+  {
+   "centroid": [
+    -95.3195122,
+    43.4572317
+   ]
+  },
+  {
+   "centroid": [
+    -95.3190708,
+    43.4570387
+   ]
+  },
+  {
+   "centroid": [
+    -95.3196519,
+    43.4569942
+   ]
+  },
+  {
+   "centroid": [
+    -95.3197899,
+    43.4567635
+   ]
+  },
+  {
+   "centroid": [
+    -95.3193194,
+    43.4567065
+   ]
+  }
+ ],
+ "where": "(GIS_NUMBER IS NOT NULL AND GIS_NUMBER <> '') AND (FID>=1 AND FID<50001)"
+}

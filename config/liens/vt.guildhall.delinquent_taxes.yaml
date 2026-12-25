@@ -1,0 +1,40 @@
+source_id: vt.guildhall.delinquent_taxes
+state: VT
+county_fips: "50009"   # Essex County (Guildhall)
+# Town of Guildhall 2025 report, '2024 - 2025 real estate taxes (principal) remaining due': 16
+# names, parcel numbers and amounts. They add up to $33,487.46; the report prints $33,454.95. No
+# date is printed on the list, so the read date is the row's date. The list is a snapshot of its
+# date: a debt on it may have been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://guildhallvt.org/uploads/5/8/4/0/5840249/guildhall_2025_vermontmunicipalreport.pdf
+header: Delinquent
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: REMAINING DUE
+  run_sep: ' '
+  start: \s[0-9]{3}-[0-9]{4}\s.*\$
+  fields:
+    taxpayer: ^\s*(\S.*?)\s+[0-9]{3}-[0-9]{4}\s
+    parcel_no: \s([0-9]{3}-[0-9]{4})\s
+    unpaid: \$\s*([0-9][0-9,]*\.[0-9]{2})\s*$
+listed_on: listed_on
+date_field: listed_on
+uid:
+- parcel_no
+- unpaid
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Guildhall delinquent property tax
+amount: unpaid
+parties:
+- role: debtor
+  name: taxpayer
+- role: creditor
+  const: Town of Guildhall
+  person_names: false
+terms:
+  url: https://guildhallvt.org/uploads/5/8/4/0/5840249/guildhall_2025_vermontmunicipalreport.pdf
+  summary: Town of Guildhall VT annual report, free PDF on the town's site, no login or CAPTCHA; robots.txt
+    allows the path; no terms of use found on the town site.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "buyer": "TESTOWNER CB24A3 LLC",
+   "certificate": "2024-00001",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 1257AB",
+   "parcel_number": "01-1-24-04-17-301-004",
+   "sale_amount": "2,961.04"
+  },
+  {
+   "buyer": "TESTOWNER A6D6F6 LLC",
+   "certificate": "2024-00002",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 14F66E",
+   "parcel_number": "01-1-24-05-09-102-022.001",
+   "sale_amount": "556.84"
+  },
+  {
+   "buyer": "TESTOWNER 9511BF INC",
+   "certificate": "2024-00003",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 5F6AB3",
+   "parcel_number": "01-1-24-16-00-000-013.008",
+   "sale_amount": "7,761.41"
+  },
+  {
+   "buyer": "TESTOWNER 6C99C4 LLC",
+   "certificate": "2024-00004",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 2B87AD",
+   "parcel_number": "01-1-24-19-00-000-015",
+   "sale_amount": "801.68"
+  },
+  {
+   "buyer": "TESTOWNER D91CD6",
+   "certificate": "2024-00005",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 3858BE",
+   "parcel_number": "01-1-24-19-00-000-017",
+   "sale_amount": "8,303.33"
+  },
+  {
+   "buyer": "TESTOWNER 9511BF INC",
+   "certificate": "2024-00006",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER CBB77F",
+   "parcel_number": "01-1-24-33-00-000-001.006",
+   "sale_amount": "1,955.70"
+  },
+  {
+   "buyer": "TESTOWNER A6D6F6 LLC",
+   "certificate": "2024-00007",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 84F09F",
+   "parcel_number": "01-1-24-35-00-000-015",
+   "sale_amount": "176.16"
+  },
+  {
+   "buyer": "TESTOWNER 6C99C4 LLC",
+   "certificate": "2024-00008",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 33ED98",
+   "parcel_number": "01-2-24-04-13-302-021",
+   "sale_amount": "416.95"
+  },
+  {
+   "buyer": "TESTOWNER D91CD6",
+   "certificate": "2024-00009",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 5577DA",
+   "parcel_number": "01-2-24-04-14-301-018",
+   "sale_amount": "994.12"
+  },
+  {
+   "buyer": "TESTOWNER D91CD6",
+   "certificate": "2024-00010",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 7A0C64",
+   "parcel_number": "01-2-24-04-15-401-002",
+   "sale_amount": "2,775.29"
+  },
+  {
+   "buyer": "TESTOWNER 9511BF INC",
+   "certificate": "2024-00011",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 2B5682",
+   "parcel_number": "01-2-24-04-15-402-022",
+   "sale_amount": "7,100.76"
+  },
+  {
+   "buyer": "TESTOWNER 04393C",
+   "certificate": "2024-00012",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 527FE7",
+   "parcel_number": "01-2-24-04-17-301-027",
+   "sale_amount": "3,839.25"
+  },
+  {
+   "buyer": "TESTOWNER 52EB5C LLC",
+   "certificate": "2024-00013",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 8E1A57",
+   "parcel_number": "01-2-24-05-06-103-013",
+   "sale_amount": "4,356.67"
+  },
+  {
+   "buyer": "TESTOWNER CECB01",
+   "certificate": "2024-00014",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER 0AEF76",
+   "parcel_number": "01-2-24-05-07-203-014",
+   "sale_amount": "1,219.08"
+  },
+  {
+   "buyer": "TESTOWNER 9511BF INC",
+   "certificate": "2024-00015",
+   "file": "2026-02-17",
+   "owner": "TESTOWNER F8F313",
+   "parcel_number": "01-2-24-05-16-401-006",
+   "sale_amount": "4,727.76"
+  }
+ ],
+ "url": "https://www.madisoncountyil.gov/document_center/Treasurer/Tax%20Sale%20Rpt/2024Posted/Final%20Sale%20List%20RE%20TY%202024%20MH%20TY%202025.pdf"
+}

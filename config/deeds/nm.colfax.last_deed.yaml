@@ -1,0 +1,29 @@
+source_id: nm.colfax.last_deed
+state: NM
+min_interval_s: 2.0
+county_fips: "35007"
+# Colfax County NM parcels with the assessor's roll joined, hosted for the county by Sidwell (the
+# layer nm.colfax.parcels reads): the few rows that carry a sale date and the deed type
+# 'ConveyanceDeeds', 649 on 2026-12-23, dated 2004-02-19 to 2010-02-25, with the reception number
+# where the layer has one. The other rows carry no usable deed. No price. The layer names the
+# present owner, not the parties to the deed, so no party is loaded. A deed of several parcels
+# has one row per parcel.
+api: arcgis
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Colfax/FeatureServer/0
+order_by: [FID]
+select: [FID, PIN, UPC, SALEDT, DEEDTYPE, RECEPTION_]
+where: "SALEDT >= DATE '1971-01-01' AND DEEDTYPE = 'ConveyanceDeeds'"
+date_field: SALEDT
+date_format: {SALEDT: epoch_ms}
+single_partition: true
+uid: [UPC, RECEPTION_, SALEDT]
+doc_type: DEED
+doc_type_raw: {field: DEEDTYPE}
+parties: []
+parcel: {kind: pin, field: UPC, county_fips: "35007"}   # = nm.colfax.parcels PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=50dfec5bbe5141f2994fd722a0ad6d1f
+  summary: "Public hosted feature service in the Sidwell Company's ArcGIS Online organisation (urlKey Sidwell, the company that hosts county parcel sites), item 'Parcel_Colfax', free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

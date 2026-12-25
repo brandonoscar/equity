@@ -1,0 +1,51 @@
+source_id: ma.lowell.tax_title
+state: MA
+county_fips: "25017"   # Middlesex County (Lowell)
+# City of Lowell Treasurer, Tax Title Division: the 'Short Title Detail Report', published on
+# the first business day of each month. "Each property listed has a lien recorded at the
+# Middlesex North Registry of Deeds for unpaid real estate taxes": a tax title, redeemable until
+# the Land Court forecloses (G.L. c. 60, s. 65). 335 titles, $12,703,137.29 on 2026-12-22, one fixed-width line a title: the
+# year and number of the title, the assessor's parcel, location, owner (cut by the report at 21
+# characters), status (A on every row), principal, interest, fees, per diem and the total due,
+# loaded as the amount. The date is the report's interest date: the taking date is not printed.
+# The city says the list is not a payoff statement. Its parcel ('S20920') is an account number,
+# not the MassGIS PROP_ID, so no parcel id is loaded.
+api: pdf
+url: https://www.lowellma.gov/DocumentCenter/View/37252
+link_from:
+  page: https://lowellma.gov/413/Tax-Title-Division
+  pattern: '/DocumentCenter/View/[0-9]+'
+header: SHORT TITLE DETAIL REPORT
+pdf_blocks:
+  start: '^[0-9]{4} +[0-9]+ +\S'
+  drop: '^(?![0-9]{4} +[0-9]+ +\S)'   # every other line is a page heading, footer or total
+  keep_spaces: true
+  fields:
+    title_year: '^([0-9]{4})'
+    title_number: '^[0-9]{4} +([0-9]+)'
+    parcel_number: '^.{15}(.{21})'
+    location: '^.{36}(.{21})'
+    owner: '^.{57}(.{21})'
+    principal_due: '([0-9]*\.[0-9]{2}) +[0-9]*\.[0-9]{2} +[0-9]*\.[0-9]{2} +[0-9]*\.[0-9]{2} +[0-9]*\.[0-9]{2}\s*$'
+    title_due: '([0-9]*\.[0-9]{2})\s*$'
+  doc_fields:
+    interest_date: 'INTEREST DATE: ([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [title_year, title_number, owner, title_due]
+us_dates: [interest_date]
+date_field: interest_date
+uid: [title_year, title_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Lowell tax title
+amount: title_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: location, city_const: LOWELL, state_const: MA}   # the parcel
+  - {role: creditor, const: City of Lowell, person_names: false}
+extra_pii: [location]
+terms:
+  url: https://lowellma.gov/413/Tax-Title-Division
+  summary: "City of Lowell MA monthly tax title list, free PDF linked from the Tax Title Division page 'available for public viewing', no login or CAPTCHA; no license or reuse terms stated."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

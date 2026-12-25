@@ -1,0 +1,63 @@
+source_id: mn.hopkins.certified_charges
+state: MN
+county_fips: "27053"   # Hennepin County
+# City of Hopkins MN: unpaid city invoices and citations put to the City Council to be assessed against
+# the property and certified to the Hennepin County auditor, payable in one year at 5% interest.
+# Exhibit A of each autumn's assessment hearing, read from that council packet, after the utility
+# bills, which are mn.hopkins.unpaid_utility_charges. The raw label is the exhibit's own heading; the
+# list does not say what each invoice was for.
+# The 2020 and 2021 exhibits are scans and are not read, and no 2018 list was found.
+# They are the lists the council was asked to certify: a line marked paid before the hearing is left
+# out, and a later payment is not read. The list names nobody and prints no total. Five lines (three in
+# 2025, two in 2026) repeat another line exactly and load as one.
+# Debt kind: code_enforcement_charge.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.hopkinsmn.com/AgendaCenter
+files:
+  "2019-10-15": https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10152019-141
+  "2022-10-18": https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10182022-348
+  "2023-10-17": https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10172023-409
+  "2024-10-15": https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10152024-469
+  "2025-10-21": https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10212025-530
+  "2026-10-06": https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10062026-585
+pdf_pages:   # the roll's pages in each council packet
+  "2019-10-15": [29, 31]
+  "2022-10-18": [68, 69]
+  "2023-10-17": [38, 39]
+  "2024-10-15": [15, 16]
+  "2025-10-21": [93, 96]
+  "2026-10-06": [52, 54]
+header: PID NUMBER
+pdf_blocks:
+  start: '^[^0-9A-Za-z]*[0-9]{13}'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '([0-9]{13})'
+    service_address: '[0-9]{13}[\s|]*([0-9]+[^|$]*?)\s*[$|]'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=[\s|]*(?:PAID[^|/]*[0-9/]*)?[\s|]*(?: // |$))'
+    paid: '(PAID) '
+  carry: {section: '(DELINQUENT .*?) *- *Payable'}
+  require: [parcel_number, certified]
+skip_rows: {section: '^(?:DELINQUENT UTILITY.*)?$', paid: 'PAID'}
+date_field: file
+uid: [file, section, parcel_number, service_address, certified]
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: section}
+amount: certified
+parties:
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: Hopkins, state_const: MN}
+  - {role: creditor, const: City of Hopkins, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27053"}
+extra_pii: [service_address]
+terms:
+  url: https://www.hopkinsmn.com/copyright
+  summary: "City of Hopkins MN council packets, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy pages (read 2026-12-23) do not bar automated access, copying or reuse; no separate terms of use were found. www.hopkinsmn.com/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

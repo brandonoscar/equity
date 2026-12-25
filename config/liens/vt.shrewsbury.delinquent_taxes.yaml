@@ -1,0 +1,45 @@
+source_id: vt.shrewsbury.delinquent_taxes
+state: VT
+county_fips: "50021"   # Rutland County (Shrewsbury)
+# Town of Shrewsbury 2025 annual report, 'Delinquent Taxes due as of 02/03/2026': 39 lines of tax
+# year, name and tax balance, $91,965.48, the report's own total. Interest and penalty are extra
+# and not printed by name. The list is a snapshot of its date: a debt on it may have been paid
+# since. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.shrewsburyvt.org/wp-content/uploads/2026/02/2025-Shrewsbury-Annual-Report.pdf
+header: Delinquent
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: Delinquent Taxes due as of
+  run_sep: ' '
+  start: ^\s*20[0-9]{2}\s*[^0-9].*[0-9][0-9,]*\.[0-9]{2}
+  drop: (?i)abated
+  fields:
+    tax_year: ^\s*(20[0-9]{2})
+    taxpayer: ^\s*20[0-9]{2}\s+(\S.*?)\s+[0-9][0-9,]*\.[0-9]{2}
+    unpaid: \s([0-9][0-9,]*\.[0-9]{2})
+  doc_fields:
+    as_of: Delinquent Taxes due as of\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})
+us_dates:
+- as_of
+date_field: as_of
+uid:
+- tax_year
+- taxpayer
+- unpaid
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Shrewsbury delinquent property tax
+amount: unpaid
+parties:
+- role: debtor
+  name: taxpayer
+- role: creditor
+  const: Town of Shrewsbury
+  person_names: false
+terms:
+  url: https://www.shrewsburyvt.org/wp-content/uploads/2026/02/2025-Shrewsbury-Annual-Report.pdf
+  summary: Town of Shrewsbury VT annual report, free PDF on the town's site, no login or CAPTCHA; robots.txt
+    allows the path; no terms of use found on the town site.
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

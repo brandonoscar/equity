@@ -1,0 +1,58 @@
+source_id: ma.wareham.tax_takings
+state: MA
+county_fips: "25023"   # Plymouth County (Wareham)
+# Town of Wareham 'Notice of tax taking' (G.L. c. 60 s. 53), fiscal 2024: 67 parcels, $123,953.67.
+# Each block is the assessed owner, the property, the assessors' parcel, the deed's book and page
+# and one line a charge (tax, community preservation, fire district, sewer, trash, betterments and
+# their committed interest); the unpaid balances are added up as the amount. A supposed present
+# owner is kept as another party, not a debtor. The date loaded is the day named for the taking,
+# June 23, 2026: a parcel paid before then was not taken. Debt kind: tax_lien.
+api: pdf
+url: https://www.wareham.gov/DocumentCenter/View/8515/Town-of-Wareham-Notice-of-Tax-Taking-PDF
+header: 'NOTICE OF TAX TAKING'
+pdf_engine: pdfminer
+pdf_blocks:
+  run_sep: ' '
+  columns: [0, 270, 530]
+  start: '(?i)^\s*Assessed\s+to'
+  fields:
+    owner: 'Assessed\s+to\s+(\S.*?)\s+A\s+(?:parcel\s+of|condominium)\s'
+    present_owner: 'Supposed\s+Present\s+Owner\s+(?:N/F\s+)?(\S.*?)\s+(?:A\s+parcel\s+of|Tax\s+Year)'
+    location: 'located\s+and\s+known\s+as\s+(\S.*?)\s+shown\s+on'
+    parcel_number: 'Parcel\s+Identifier\s+([0-9A-Z]+-\s*[0-9A-Z]+(?:-\s*[0-9A-Z]+)*)'
+    deed_book: 'recorded\s+in\s+book\s+([0-9]+)'
+    deed_page: 'recorded\s+in\s+book\s+[0-9]+\s+on\s+page\s+([0-9]+)'
+    tax: '20[0-9]{2}\s+Tax\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    cpa: '20[0-9]{2}\s+CPA\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    wareham_fire: '20[0-9]{2}\s+Wareham\s+Fire\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    onset_fire: '20[0-9]{2}\s+Onset\s+Fire\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    sewer_lien: '20[0-9]{2}\s+Sewer\s+Lien\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    sewer_lien_interest: '20[0-9]{2}\s+Sewer\s+Lien\s+CI\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    trash_lien: '20[0-9]{2}\s+Trash\s+Lien\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    trash_lien_interest: '20[0-9]{2}\s+Trash\s+Lien\s+CI\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    sewer_betterment: '20[0-9]{2}\s+Sewer\s+Bett\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    sewer_betterment_interest: '20[0-9]{2}\s+Sewer\s+Bett\s+CI\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    water_betterment: '20[0-9]{2}\s+Water\s+Bett\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    water_betterment_interest: '20[0-9]{2}\s+Water\s+Bett\s+CI\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+    ie: '20[0-9]{2}\s+IE\s+\$[0-9,]+\.[0-9]{2}\s+\$([0-9][0-9,]*\.[0-9]{2})'
+  require: [owner, parcel_number]
+listed_on: listed_on
+list_date: 2026-06-23
+date_field: listed_on
+positive_amount: true
+uid: [parcel_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Wareham notice of tax taking (G.L. c. 60 s. 53)
+amount: [tax, cpa, wareham_fire, onset_fire, sewer_lien, sewer_lien_interest, trash_lien, trash_lien_interest, sewer_betterment, sewer_betterment_interest, water_betterment, water_betterment_interest, ie]
+parties:
+  - {role: debtor, name: owner}
+  - {role: other, name: present_owner}
+  - {role: creditor, const: Town of Wareham Collector of Taxes, person_names: false}
+parcel: {kind: pin, field: parcel_number, rewrite: {pattern: '^([^-]+)-\s*([^-]+)$', replace: '310-\1_\2'}}
+extra_pii: [location, present_owner]
+terms:
+  url: https://www.wareham.gov/copyright
+  summary: "Town of Wareham MA notice of tax taking, a free PDF, no login, CAPTCHA or fee. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining, bulk copying or non-commercial use; robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

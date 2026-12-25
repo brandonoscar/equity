@@ -1,0 +1,256 @@
+{
+ "layer": "https://gis3.totaland.com/arcgis/rest/services/WestBatonRougeTaxAssessor/WestBatonRouge/MapServer/1",
+ "rows": [
+  {
+   "AISBook": "584",
+   "AISDeedNum": "2019-00044641",
+   "AISPage": "196",
+   "AISQualifi": 1,
+   "AISSaleDat": 1561334400000,
+   "AISSalesPr": 182000.0,
+   "OBJECTID": 52,
+   "ParcelNumb": "305300016400"
+  },
+  {
+   "AISBook": "586",
+   "AISDeedNum": "2019-00045856",
+   "AISPage": "298",
+   "AISQualifi": 1,
+   "AISSaleDat": 1569974400000,
+   "AISSalesPr": 234000.0,
+   "OBJECTID": 57,
+   "ParcelNumb": "305300016900"
+  },
+  {
+   "AISBook": "585",
+   "AISDeedNum": "2019-00045160",
+   "AISPage": "115",
+   "AISQualifi": 1,
+   "AISSaleDat": 1565222400000,
+   "AISSalesPr": 165000.0,
+   "OBJECTID": 98,
+   "ParcelNumb": "035200007000"
+  },
+  {
+   "AISBook": "581",
+   "AISDeedNum": "2019-00043645",
+   "AISPage": "496",
+   "AISQualifi": 1,
+   "AISSaleDat": 1554940800000,
+   "AISSalesPr": 169000.0,
+   "OBJECTID": 111,
+   "ParcelNumb": "035200008600"
+  },
+  {
+   "AISBook": "583",
+   "AISDeedNum": "2019-00044260",
+   "AISPage": "27",
+   "AISQualifi": 0,
+   "AISSaleDat": 1559174400000,
+   "AISSalesPr": 350.47,
+   "OBJECTID": 150,
+   "ParcelNumb": "010150003703"
+  },
+  {
+   "AISBook": "583",
+   "AISDeedNum": "2019-00044272",
+   "AISPage": "49",
+   "AISQualifi": 0,
+   "AISSaleDat": 1559174400000,
+   "AISSalesPr": 929.42,
+   "OBJECTID": 269,
+   "ParcelNumb": "010130011002"
+  },
+  {
+   "AISBook": "580",
+   "AISDeedNum": "2019-00043207",
+   "AISPage": "492",
+   "AISQualifi": 0,
+   "AISSaleDat": 1551312000000,
+   "AISSalesPr": 64000.0,
+   "OBJECTID": 282,
+   "ParcelNumb": "010110009101"
+  },
+  {
+   "AISBook": "587",
+   "AISDeedNum": "2019-00046616",
+   "AISPage": "495",
+   "AISQualifi": 1,
+   "AISSaleDat": 1575331200000,
+   "AISSalesPr": 192000.0,
+   "OBJECTID": 369,
+   "ParcelNumb": "010110008300"
+  },
+  {
+   "AISBook": "581",
+   "AISDeedNum": "2019-00043765",
+   "AISPage": "690",
+   "AISQualifi": 1,
+   "AISSaleDat": 1555891200000,
+   "AISSalesPr": 64200.0,
+   "OBJECTID": 527,
+   "ParcelNumb": "014700010500"
+  },
+  {
+   "AISBook": "583",
+   "AISDeedNum": "2019-00044307",
+   "AISPage": "123",
+   "AISQualifi": 0,
+   "AISSaleDat": 1559260800000,
+   "AISSalesPr": 10.0,
+   "OBJECTID": 607,
+   "ParcelNumb": "014830003500"
+  },
+  {
+   "AISBook": "585",
+   "AISDeedNum": "2019-00045395",
+   "AISPage": "412",
+   "AISQualifi": 1,
+   "AISSaleDat": 1566950400000,
+   "AISSalesPr": 185000.0,
+   "OBJECTID": 693,
+   "ParcelNumb": "014800008200"
+  },
+  {
+   "AISBook": "585",
+   "AISDeedNum": "2019-00045156",
+   "AISPage": "112",
+   "AISQualifi": 1,
+   "AISSaleDat": 1565136000000,
+   "AISSalesPr": 255000.0,
+   "OBJECTID": 779,
+   "ParcelNumb": "020220008700"
+  },
+  {
+   "AISBook": "586",
+   "AISDeedNum": "2019-00045655",
+   "AISPage": "32",
+   "AISQualifi": 0,
+   "AISSaleDat": 1568764800000,
+   "AISSalesPr": 125500.0,
+   "OBJECTID": 995,
+   "ParcelNumb": "020220009500"
+  },
+  {
+   "AISBook": "579",
+   "AISDeedNum": "2019-00042663",
+   "AISPage": "397",
+   "AISQualifi": 1,
+   "AISSaleDat": 1547078400000,
+   "AISSalesPr": 75000.0,
+   "OBJECTID": 1027,
+   "ParcelNumb": "020220005100"
+  },
+  {
+   "AISBook": "587",
+   "AISDeedNum": "2019-000046766",
+   "AISPage": "612",
+   "AISQualifi": 1,
+   "AISSaleDat": 1576627200000,
+   "AISSalesPr": 198700.0,
+   "OBJECTID": 1147,
+   "ParcelNumb": "020210003401"
+  },
+  {
+   "AISBook": "584",
+   "AISDeedNum": "2019-00044677",
+   "AISPage": "243",
+   "AISQualifi": 1,
+   "AISSaleDat": 1561420800000,
+   "AISSalesPr": 148000.0,
+   "OBJECTID": 1178,
+   "ParcelNumb": "020250001600"
+  },
+  {
+   "AISBook": "580",
+   "AISDeedNum": "2019-0043165",
+   "AISPage": "425",
+   "AISQualifi": 1,
+   "AISSaleDat": 1551139200000,
+   "AISSalesPr": 174900.0,
+   "OBJECTID": 1290,
+   "ParcelNumb": "020220011800"
+  },
+  {
+   "AISBook": "582",
+   "AISDeedNum": "2019-00044121",
+   "AISPage": "511",
+   "AISQualifi": 0,
+   "AISSaleDat": 1558396800000,
+   "AISSalesPr": 4203.28,
+   "OBJECTID": 1357,
+   "ParcelNumb": "020250006600"
+  },
+  {
+   "AISBook": "580",
+   "AISDeedNum": "2019-00043202",
+   "AISPage": "483",
+   "AISQualifi": 1,
+   "AISSaleDat": 1551312000000,
+   "AISSalesPr": 120000.0,
+   "OBJECTID": 1555,
+   "ParcelNumb": "020250003100"
+  },
+  {
+   "AISBook": "580",
+   "AISDeedNum": "2019-00043095",
+   "AISPage": "293",
+   "AISQualifi": 1,
+   "AISSaleDat": 1550534400000,
+   "AISSalesPr": 115000.0,
+   "OBJECTID": 1605,
+   "ParcelNumb": "020270006800"
+  },
+  {
+   "AISBook": "583",
+   "AISDeedNum": "2019-00044274",
+   "AISPage": "53",
+   "AISQualifi": 0,
+   "AISSaleDat": 1559174400000,
+   "AISSalesPr": 714.73,
+   "OBJECTID": 1803,
+   "ParcelNumb": "030330003300"
+  },
+  {
+   "AISBook": "586",
+   "AISDeedNum": "2019-00046164",
+   "AISPage": "679",
+   "AISQualifi": 1,
+   "AISSaleDat": 1571961600000,
+   "AISSalesPr": 204000.0,
+   "OBJECTID": 1812,
+   "ParcelNumb": "020280001800"
+  },
+  {
+   "AISBook": "581",
+   "AISDeedNum": "2019-00043357",
+   "AISPage": "107",
+   "AISQualifi": 1,
+   "AISSaleDat": 1552867200000,
+   "AISSalesPr": 78500.0,
+   "OBJECTID": 1831,
+   "ParcelNumb": "030320000212"
+  },
+  {
+   "AISBook": "587",
+   "AISDeedNum": "2019-00046441",
+   "AISPage": "244",
+   "AISQualifi": 0,
+   "AISSaleDat": 1574121600000,
+   "AISSalesPr": 45000.0,
+   "OBJECTID": 1918,
+   "ParcelNumb": "030320002504"
+  },
+  {
+   "AISBook": "581",
+   "AISDeedNum": "2019-00043559",
+   "AISPage": "421",
+   "AISQualifi": 1,
+   "AISSaleDat": 1554336000000,
+   "AISSalesPr": 108000.0,
+   "OBJECTID": 1938,
+   "ParcelNumb": "030310017000"
+  }
+ ],
+ "where": "(AISSalesPr > 0 AND AISSaleDat >= DATE '2016-12-11') AND AISSaleDat >= DATE '2019-01-01' AND AISSaleDat < DATE '2020-01-01'"
+}

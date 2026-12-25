@@ -1,0 +1,25 @@
+source_id: ia.chickasaw.parcels
+state: IA
+# Chickasaw County (IA) parcels with owner, site address and zoning district, item 'Parcels',
+# 10,010 rows on 2026-12-23. The county is read from the layer's extent and the publishing
+# ArcGIS org does not name itself. No mailing address, class or value.
+layer_url: https://services6.arcgis.com/gTVQjOemHjQpAWul/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "037"}
+filter: "ParcelNum IS NOT NULL AND ParcelNum <> ''"
+fields:
+  parcel_id: ParcelNum      # '01-02-03-4-05-006' form
+  owner1: OwnerName
+  situs_line1: Situs
+  situs_state: {const: IA}
+  zoning: ZONINGDIST
+value_basis: "No value field, so no values are mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=11629c2bd4d440768c64e251a201bfe0
+  summary: "Chickasaw County (IA) parcel item on ArcGIS Online (the org is unnamed), public hosted feature service, no login, token or fee. Item licence, description and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

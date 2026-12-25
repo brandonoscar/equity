@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$817.48",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 55E258 LLC",
+   "parcel_number": "17-01-408-040"
+  },
+  {
+   "amount_due": "$1,434.01",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER E0A863",
+   "parcel_number": "17-10-405-011"
+  },
+  {
+   "amount_due": "$3,630.37",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER C1DCDE",
+   "parcel_number": "17-14-113-059"
+  },
+  {
+   "amount_due": "$613.95",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 2E673E",
+   "parcel_number": "17-09-116-012"
+  },
+  {
+   "amount_due": "$5,087.04",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 457D8E",
+   "parcel_number": "17-02-206-021"
+  },
+  {
+   "amount_due": "$1,683.94",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER F2EDA2",
+   "parcel_number": "08-36-119-010"
+  },
+  {
+   "amount_due": "$1,759.83",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 4DF9ED LLC",
+   "parcel_number": "17-01-406-033"
+  },
+  {
+   "amount_due": "$3,203.32",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 5E7475",
+   "parcel_number": "08-35-420-022"
+  },
+  {
+   "amount_due": "$3,204.91",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER A5D0E8",
+   "parcel_number": "17-04-404-082"
+  },
+  {
+   "amount_due": "$2,510.32",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER E132C7 LLC",
+   "parcel_number": "08-34-318-121"
+  },
+  {
+   "amount_due": "$2,557.00",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 2C44DE",
+   "parcel_number": "08-36-201-016"
+  },
+  {
+   "amount_due": "$868.73",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER C825A2 LLC",
+   "parcel_number": "17-02-312-004"
+  },
+  {
+   "amount_due": "$80,294.58",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 1ACEDD LLC",
+   "parcel_number": "17-18-208-003"
+  },
+  {
+   "amount_due": "$5,692.08",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 1FBB95",
+   "parcel_number": "17-04-404-080"
+  },
+  {
+   "amount_due": "$2,835.84",
+   "file": "2024-12-31",
+   "owner": "TESTOWNER 84F0AB",
+   "parcel_number": "17-08-412-031"
+  }
+ ],
+ "url": "https://rockislandcountyil.gov/ArchiveCenter/ViewFile/Item/430"
+}

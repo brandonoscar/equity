@@ -1,0 +1,102 @@
+{
+ "dataset": "f8su-kv88",
+ "rows": [
+  {
+   "case_open_date": "2024-10-03T00:00:00.000",
+   "code": "410.570",
+   "correction_required_by": "10/10/2024",
+   "corrective_action": "42.367139",
+   "description": "Maintenance of Areas in a Sanitary and Safe Condition",
+   "full_address": "6217 TEST ST",
+   "id": "1329633",
+   "issue_date": "2026-03-27T00:00:00",
+   "mbl": "88-55",
+   "violation_status": "Cited"
+  },
+  {
+   "case_open_date": "2024-10-30T00:00:00.000",
+   "code": "410.550",
+   "correction_required_by": "11/06/2024",
+   "corrective_action": "42.366212",
+   "description": "Elimination of Pests",
+   "full_address": "1487 TEST ST",
+   "id": "1334979",
+   "issue_date": "2026-07-21T00:00:00",
+   "mbl": "76-62",
+   "violation_status": "Corrected"
+  },
+  {
+   "case_open_date": "2024-10-30T00:00:00.000",
+   "code": "410.570",
+   "correction_required_by": "11/06/2024",
+   "corrective_action": "42.366212",
+   "description": "Maintenance of Areas in a Sanitary and Safe Condition",
+   "full_address": "1487 TEST ST",
+   "id": "1334979",
+   "issue_date": "2026-07-21T00:00:00",
+   "mbl": "76-62",
+   "violation_status": "Corrected"
+  },
+  {
+   "case_open_date": "2024-10-02T00:00:00.000",
+   "code": "410.550",
+   "correction_required_by": "11/07/2024",
+   "corrective_action": "42.366192",
+   "description": "Elimination of Pests",
+   "full_address": "4720 TEST ST",
+   "id": "1335684",
+   "issue_date": "2026-07-21T00:00:00",
+   "mbl": "76-78",
+   "violation_status": "Corrected"
+  },
+  {
+   "case_open_date": "2024-10-02T00:00:00.000",
+   "code": "410.570",
+   "correction_required_by": "11/07/2024",
+   "corrective_action": "42.366192",
+   "description": "Maintenance of Areas in a Sanitary and Safe Condition",
+   "full_address": "4720 TEST ST",
+   "id": "1335684",
+   "issue_date": "2026-07-21T00:00:00",
+   "mbl": "76-78",
+   "violation_status": "Corrected"
+  },
+  {
+   "case_open_date": "2024-11-22T00:00:00.000",
+   "code": "410.240",
+   "correction_required_by": "11/29/2024",
+   "corrective_action": "42.367688",
+   "description": "Occupant's Installation and Maintenance Responsibilities",
+   "full_address": "7976 TEST ST",
+   "id": "1339456",
+   "issue_date": "2026-01-06T00:00:00",
+   "mbl": "118-2-24",
+   "violation_status": "Cited"
+  },
+  {
+   "case_open_date": "2024-11-22T00:00:00.000",
+   "code": "410.260",
+   "correction_required_by": "11/29/2024",
+   "corrective_action": "42.367688",
+   "description": "Means of Egress",
+   "full_address": "7976 TEST ST",
+   "id": "1339456",
+   "issue_date": "2026-01-06T00:00:00",
+   "mbl": "118-2-24",
+   "violation_status": "Cited"
+  },
+  {
+   "case_open_date": "2024-11-22T00:00:00.000",
+   "code": "410.330",
+   "correction_required_by": "11/29/2024",
+   "corrective_action": "42.367688",
+   "description": "Smoke Detectors and Carbon Monoxide Alarms",
+   "full_address": "7976 TEST ST",
+   "id": "1339456",
+   "issue_date": "2026-01-06T00:00:00",
+   "mbl": "118-2-24",
+   "violation_status": "Cited"
+  }
+ ],
+ "where": "issue_date >= '2026-01-01T00:00:00' AND issue_date < '2027-01-01T00:00:00'"
+}
