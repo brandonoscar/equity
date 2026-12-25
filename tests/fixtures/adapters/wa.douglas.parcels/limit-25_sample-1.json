@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "Address1": "",
+   "Address2": "8706 TEST ST",
+   "AssessedVa": 391600,
+   "BuildingVa": 271600,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER 7811C2",
+   "Landvalu": 120000,
+   "LastName": "TESTOWNER 9585FC",
+   "MarketValu": 391600,
+   "ObjectId": 1,
+   "ParcelNumb": "07000000504",
+   "Situs": "TESTOWNER 9D8623",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "",
+   "Address2": "5898 TEST ST",
+   "AssessedVa": 472700,
+   "BuildingVa": 352700,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER 7CB58A",
+   "Landvalu": 120000,
+   "LastName": "TESTOWNER 2D5733",
+   "MarketValu": 472700,
+   "ObjectId": 2,
+   "ParcelNumb": "07000000505",
+   "Situs": "TESTOWNER 8B092B",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "",
+   "Address2": "7218 TEST ST",
+   "AssessedVa": 40000,
+   "BuildingVa": 0,
+   "City": "EAST WENATCHEE",
+   "DORCode": "68 - Services - Educational",
+   "FirstName": "",
+   "Landvalu": 40000,
+   "LastName": "TESTOWNER AA9B4C",
+   "MarketValu": 40000,
+   "ObjectId": 3,
+   "ParcelNumb": "03500003600",
+   "Situs": "TESTOWNER A3FD5F",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "3831 TEST ST",
+   "Address2": "518 TEST ST",
+   "AssessedVa": 1620200,
+   "BuildingVa": 1452100,
+   "City": "SEATTLE",
+   "DORCode": "13 - Residential - Multiunits",
+   "FirstName": "",
+   "Landvalu": 168100,
+   "LastName": "TESTOWNER 5AC206 LLC",
+   "MarketValu": 1620200,
+   "ObjectId": 4,
+   "ParcelNumb": "03500004702",
+   "Situs": "TESTOWNER 6ED36C",
+   "State": "WA",
+   "Zip": "98115"
+  },
+  {
+   "Address1": "3831 TEST ST",
+   "Address2": "518 TEST ST",
+   "AssessedVa": 1697200,
+   "BuildingVa": 1478500,
+   "City": "SEATTLE",
+   "DORCode": "13 - Residential - Multiunits",
+   "FirstName": "",
+   "Landvalu": 218700,
+   "LastName": "TESTOWNER 5AC206 LLC",
+   "MarketValu": 1697200,
+   "ObjectId": 5,
+   "ParcelNumb": "03500004703",
+   "Situs": "TESTOWNER 725027",
+   "State": "WA",
+   "Zip": "98115"
+  },
+  {
+   "Address1": "6182 TEST ST",
+   "Address2": "5152 TEST ST",
+   "AssessedVa": 1342700,
+   "BuildingVa": 1255600,
+   "City": "CASHMERE",
+   "DORCode": "13 - Residential - Multiunits",
+   "FirstName": "",
+   "Landvalu": 87100,
+   "LastName": "TESTOWNER 26602E LLC",
+   "MarketValu": 1342700,
+   "ObjectId": 6,
+   "ParcelNumb": "03500004704",
+   "Situs": "TESTOWNER 0D8F6D",
+   "State": "WA",
+   "Zip": "98815-0000"
+  },
+  {
+   "Address1": "",
+   "Address2": "6958 TEST ST",
+   "AssessedVa": 18000,
+   "BuildingVa": 0,
+   "City": "EAST WENATCHEE",
+   "DORCode": "72 - Recreational - Public assembly",
+   "FirstName": "",
+   "Landvalu": 18000,
+   "LastName": "TESTOWNER DD12A5",
+   "MarketValu": 18000,
+   "ObjectId": 7,
+   "ParcelNumb": "03500004707",
+   "Situs": "TESTOWNER 4E0678",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "",
+   "Address2": "7949 TEST ST",
+   "AssessedVa": 120000,
+   "BuildingVa": 0,
+   "City": "EAST WENATCHEE",
+   "DORCode": "91 - Undeveloped - Land",
+   "FirstName": "TESTOWNER 8D0CB3",
+   "Landvalu": 120000,
+   "LastName": "TESTOWNER D99008",
+   "MarketValu": 120000,
+   "ObjectId": 8,
+   "ParcelNumb": "03500004800",
+   "Situs": "",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "",
+   "Address2": "8660 TEST ST",
+   "AssessedVa": 391800,
+   "BuildingVa": 183700,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER 32B213",
+   "Landvalu": 208100,
+   "LastName": "TESTOWNER D91673",
+   "MarketValu": 391800,
+   "ObjectId": 9,
+   "ParcelNumb": "03500006101",
+   "Situs": "TESTOWNER 5B86B5",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "",
+   "Address2": "1330 TEST ST",
+   "AssessedVa": 178700,
+   "BuildingVa": 0,
+   "City": "EAST WENATCHEE",
+   "DORCode": "91 - Undeveloped - Land",
+   "FirstName": "TESTOWNER EF79F2",
+   "Landvalu": 178700,
+   "LastName": "TESTOWNER 0B6C56",
+   "MarketValu": 178700,
+   "ObjectId": 10,
+   "ParcelNumb": "03500006102",
+   "Situs": "TESTOWNER 6C8B96",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "568 TEST ST",
+   "Address2": "",
+   "AssessedVa": 512200,
+   "BuildingVa": 347200,
+   "City": "EAST WENATCHEE",
+   "DORCode": "12 - Residential - 2-4 Units",
+   "FirstName": "TESTOWNER 9973D2",
+   "Landvalu": 165000,
+   "LastName": "TESTOWNER 230908",
+   "MarketValu": 512200,
+   "ObjectId": 11,
+   "ParcelNumb": "03500006103",
+   "Situs": "TESTOWNER 0FFA23",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "5951 TEST ST",
+   "Address2": "7509 TEST ST",
+   "AssessedVa": 431000,
+   "BuildingVa": 311000,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER EE1CCA",
+   "Landvalu": 120000,
+   "LastName": "TESTOWNER 244207",
+   "MarketValu": 431000,
+   "ObjectId": 12,
+   "ParcelNumb": "03500006104",
+   "Situs": "TESTOWNER F7D84B",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "3777 TEST ST",
+   "Address2": "6667 TEST ST",
+   "AssessedVa": 593000,
+   "BuildingVa": 465000,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER DE954F",
+   "Landvalu": 128000,
+   "LastName": "TESTOWNER 5A5A1D",
+   "MarketValu": 593000,
+   "ObjectId": 13,
+   "ParcelNumb": "03500006122",
+   "Situs": "TESTOWNER A2BD5D",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "8195 TEST ST",
+   "Address2": "961 TEST ST",
+   "AssessedVa": 369600,
+   "BuildingVa": 249600,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER 56C0A3",
+   "Landvalu": 120000,
+   "LastName": "TESTOWNER 907030",
+   "MarketValu": 369600,
+   "ObjectId": 14,
+   "ParcelNumb": "03500006118",
+   "Situs": "TESTOWNER AE81C5",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "",
+   "Address2": "5442 TEST ST",
+   "AssessedVa": 411300,
+   "BuildingVa": 291300,
+   "City": "CASHMERE",
+   "DORCode": "12 - Residential - 2-4 Units",
+   "FirstName": "",
+   "Landvalu": 120000,
+   "LastName": "TESTOWNER 5EB0A0 LLC",
+   "MarketValu": 411300,
+   "ObjectId": 15,
+   "ParcelNumb": "03500006119",
+   "Situs": "TESTOWNER 9C1BF8",
+   "State": "WA",
+   "Zip": "98815"
+  },
+  {
+   "Address1": "",
+   "Address2": "2036 TEST ST",
+   "AssessedVa": 456900,
+   "BuildingVa": 336900,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER 284EEF",
+   "Landvalu": 120000,
+   "LastName": "TESTOWNER 7721D8",
+   "MarketValu": 456900,
+   "ObjectId": 16,
+   "ParcelNumb": "03500006120",
+   "Situs": "TESTOWNER EFC507",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "",
+   "Address2": "1415 TEST ST",
+   "AssessedVa": 480700,
+   "BuildingVa": 330700,
+   "City": "EAST WENATCHEE",
+   "DORCode": "11 - Residential - Single Family",
+   "FirstName": "TESTOWNER 062F7A",
+   "Landvalu": 150000,
+   "LastName": "TESTOWNER 37BD45",
+   "MarketValu": 480700,
+   "ObjectId": 17,
+   "ParcelNumb": "03500006121",
+   "Situs": "TESTOWNER 599A56",
+   "State": "WA",
+   "Zip": "98802-0000"
+  },
+  {
+   "Address1": "",
+   "Address2": "8577 TEST ST",
+   "AssessedVa": 149500,
+   "BuildingVa": 0,
+   "City": "EAST WENATCHEE",
+   "DORCode": "91 - Undeveloped - Land",
+   "FirstName": "",
+   "Landvalu": 149500,
+   "LastName": "TESTOWNER 3B98E4 LLC",
+   "MarketValu": 149500,
+   "ObjectId": 18,
+   "ParcelNumb": "03700000701",
+   "Situs": "TESTOWNER C2EF13",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "",
+   "Address2": "8577 TEST ST",
+   "AssessedVa": 433200,
+   "BuildingVa": 304400,
+   "City": "EAST WENATCHEE",
+   "DORCode": "64 - Services - Repair",
+   "FirstName": "",
+   "Landvalu": 128800,
+   "LastName": "TESTOWNER 3B98E4 LLC",
+   "MarketValu": 433200,
+   "ObjectId": 19,
+   "ParcelNumb": "03700000704",
+   "Situs": "TESTOWNER FEFD34",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "6719 TEST ST",
+   "Address2": "",
+   "AssessedVa": 44300,
+   "BuildingVa": 0,
+   "City": "EAST WENATCHEE",
+   "DORCode": "91 - Undeveloped - Land",
+   "FirstName": "",
+   "Landvalu": 44300,
+   "LastName": "TESTOWNER 7B6B00 LLC",
+   "MarketValu": 44300,
+   "ObjectId": 20,
+   "ParcelNumb": "03700000801",
+   "Situs": "TESTOWNER 578851",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "",
+   "Address2": "7401 TEST ST",
+   "AssessedVa": 149100,
+   "BuildingVa": 36400,
+   "City": "EAST WENATCHEE",
+   "DORCode": "39 - Commercial - Misc Commercial",
+   "FirstName": "",
+   "Landvalu": 112700,
+   "LastName": "TESTOWNER 8711BF LLC",
+   "MarketValu": 149100,
+   "ObjectId": 21,
+   "ParcelNumb": "03700000805",
+   "Situs": "TESTOWNER 472874",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "",
+   "Address2": "5767 TEST ST",
+   "AssessedVa": 420800,
+   "BuildingVa": 324200,
+   "City": "MALAGA",
+   "DORCode": "69 - Services - Misc",
+   "FirstName": "",
+   "Landvalu": 96600,
+   "LastName": "TESTOWNER 4C8DB0 LLC",
+   "MarketValu": 420800,
+   "ObjectId": 22,
+   "ParcelNumb": "03700000806",
+   "Situs": "TESTOWNER 88FFE3",
+   "State": "WA",
+   "Zip": "98828"
+  },
+  {
+   "Address1": "",
+   "Address2": "7401 TEST ST",
+   "AssessedVa": 393100,
+   "BuildingVa": 155600,
+   "City": "EAST WENATCHEE",
+   "DORCode": "39 - Commercial - Misc Commercial",
+   "FirstName": "",
+   "Landvalu": 237500,
+   "LastName": "TESTOWNER 8711BF LLC",
+   "MarketValu": 393100,
+   "ObjectId": 23,
+   "ParcelNumb": "03700000807",
+   "Situs": "TESTOWNER DCF4E2",
+   "State": "WA",
+   "Zip": "98802"
+  },
+  {
+   "Address1": "",
+   "Address2": "6583 TEST ST",
+   "AssessedVa": 208200,
+   "BuildingVa": 168000,
+   "City": "EAST WENATCHEE",
+   "DORCode": "39 - Commercial - Misc Commercial",
+   "FirstName": "TESTOWNER AE860B",
+   "Landvalu": 40200,
+   "LastName": "TESTOWNER 409A44",
+   "MarketValu": 208200,
+   "ObjectId": 24,
+   "ParcelNumb": "03700000902",
+   "Situs": "TESTOWNER 15B37C",
+   "State": "WA",
+   "Zip": "98802-4646"
+  },
+  {
+   "Address1": "",
+   "Address2": "5462 TEST ST",
+   "AssessedVa": 375800,
+   "BuildingVa": 246400,
+   "City": "WENATCHEE",
+   "DORCode": "69 - Services - Misc",
+   "FirstName": "TESTOWNER 81488E",
+   "Landvalu": 129400,
+   "LastName": "TESTOWNER 83B3FE",
+   "MarketValu": 375800,
+   "ObjectId": 25,
+   "ParcelNumb": "03700000904",
+   "Situs": "TESTOWNER 0781C0",
+   "State": "WA",
+   "Zip": "98801-0000"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/fjst9C4kBtvXuiLQ/arcgis/rest/services/Parcels_view_(Joined)/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -120.29211,
+    47.424653
+   ]
+  },
+  {
+   "centroid": [
+    -120.2917465,
+    47.4246507
+   ]
+  },
+  {
+   "centroid": [
+    -120.2909953,
+    47.4268738
+   ]
+  },
+  {
+   "centroid": [
+    -120.2827763,
+    47.4239971
+   ]
+  },
+  {
+   "centroid": [
+    -120.284134,
+    47.4234588
+   ]
+  },
+  {
+   "centroid": [
+    -120.2822966,
+    47.4232826
+   ]
+  },
+  {
+   "centroid": [
+    -120.2823741,
+    47.4248193
+   ]
+  },
+  {
+   "centroid": [
+    -120.2826479,
+    47.4243984
+   ]
+  },
+  {
+   "centroid": [
+    -120.2917141,
+    47.4207649
+   ]
+  },
+  {
+   "centroid": [
+    -120.2915815,
+    47.4220185
+   ]
+  },
+  {
+   "centroid": [
+    -120.2905275,
+    47.4215094
+   ]
+  },
+  {
+   "centroid": [
+    -120.2905362,
+    47.4212192
+   ]
+  },
+  {
+   "centroid": [
+    -120.2907961,
+    47.4207929
+   ]
+  },
+  {
+   "centroid": [
+    -120.2921016,
+    47.4212071
+   ]
+  },
+  {
+   "centroid": [
+    -120.2914417,
+    47.4212115
+   ]
+  },
+  {
+   "centroid": [
+    -120.2921544,
+    47.4215076
+   ]
+  },
+  {
+   "centroid": [
+    -120.2915771,
+    47.4214656
+   ]
+  },
+  {
+   "centroid": [
+    -120.2963248,
+    47.4201018
+   ]
+  },
+  {
+   "centroid": [
+    -120.2960603,
+    47.4195628
+   ]
+  },
+  {
+   "centroid": [
+    -120.2952202,
+    47.4181722
+   ]
+  },
+  {
+   "centroid": [
+    -120.2950985,
+    47.4176565
+   ]
+  },
+  {
+   "centroid": [
+    -120.2954349,
+    47.4182759
+   ]
+  },
+  {
+   "centroid": [
+    -120.2952774,
+    47.4179312
+   ]
+  },
+  {
+   "centroid": [
+    -120.2942893,
+    47.4166684
+   ]
+  },
+  {
+   "centroid": [
+    -120.2949559,
+    47.4169608
+   ]
+  }
+ ],
+ "where": "1=1"
+}

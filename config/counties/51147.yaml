@@ -1,0 +1,41 @@
+source_id: va.prince_edward.parcels
+state: VA
+# Prince Edward County (VA) WebLogistics parcel layer ('PrinceEdward_WL_P', layer 4 'Parcels')
+# on the County's ArcGIS Online organization (item owner PECVAGIS; WebLogistics is Timmons
+# Group's county GIS viewer; 13,853 rows on 2026-12-18, data last edited 2026-12-15): tax map
+# polygons joined to the Commissioner of the Revenue's real estate record: owner, owner mailing
+# address, property address, land / improvement / total values.
+# One real estate account (REACCT) can cover several polygons (up to 16); every polygon of an
+# account carries the account's values. REACCT is the parcel id, so an account is one parcel
+# (its lowest OBJECTID row is used) and its value is counted once; ACCOUNT ('002 1 1') is the
+# polygon's tax map number. 708 polygons without an account (REACCT 0: roads, water, no owner)
+# are left out by the filter.
+# ParcelAddress2 holds only the town and state ('FARMVILLE, VA'), not mapped. DeedBookPage
+# ('2025 2035', '248 128') does not say whether a pair is a book and page or an instrument
+# year and number, so it is not mapped. RECLS1/RECLS2/REUSE are undocumented codes: not mapped.
+layer_url: https://services7.arcgis.com/7uRcISB6fkHAMbyM/arcgis/rest/services/PrinceEdward_WL_P/FeatureServer/4
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "147"}
+filter: "REACCT > 0"     # polygons with a real estate account only
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: REACCT      # real estate account number (23103)
+  owner1: RENAME
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'FARMVILLE, VA 23901' or 'FARMVILLE VA 23901'
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_value: RELAND
+  bldg_value: REIMP
+  total_value: TotalValue
+extra_pii: [REDES1, REDES2, ParcelAddress2]
+value_basis: "RELAND / REIMP / TotalValue = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); TotalValue is above 0 on 13,141 rows. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. REUSE (land-use value) and REACRE (acres) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=388dde17fa9e48d2a6af07b542b64acb
+  summary: "ArcGIS Online organization 'Prince Edward County VA' (urlKey PECVA, item owner PECVAGIS, the only owner of the organization's 9 public items), item 'PrinceEdward_WL_P' ('GIS Mapping for Prince Edward County, VA'; the data service of the County's Timmons Group WebLogistics viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18) and no other item of the organization states a licence, resale, redistribution or mailing-list restriction. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

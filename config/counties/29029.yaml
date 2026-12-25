@@ -1,0 +1,30 @@
+source_id: mo.camden.parcels
+state: MO
+# Camden County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Camden_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (59,509 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address. No situs street on this layer (PARCEL_LOCATION is only rural/urban).
+# DEEDHOLDER_NAME2 (about 15% of rows) mixes second owners and other lines and is not mapped.
+# MAILING_ADDRESS_POSTAL_CODE is '00000-0000' on about 3% of sampled rows (kept as published).
+layer_url: https://camdengis.integritygis.com/Geocortex/Essentials/REST/sites/Camden_County_MO/map/mapservices/0/rest/services/x/MapServer/8
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "029"}
+fields:
+  parcel_id: PID
+  owner1: DEEDHOLDER
+  mail_line1: MAILING_ADDRESS_LINE1
+  mail_city: MAILING_ADDRESS_CITY
+  mail_state: MAILING_ADDRESS_STATE
+  mail_zip: MAILING_ADDRESS_POSTAL_CODE
+value_basis: "No value fields on this public layer; sale date/amount, recording book/page, year built and living area are present but not mapped."
+terms:
+  url: https://camdengis.integritygis.com/Geocortex/Essentials/REST/sites/Camden_County_MO
+  summary: "Camden County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Camden_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. camdengis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

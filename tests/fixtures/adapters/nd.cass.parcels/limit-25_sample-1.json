@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER E96420",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58102",
+   "Name": "TESTOWNER 4C31CD LLC",
+   "OBJECTID": 190467747,
+   "PIN": "01001000025000",
+   "PropertyAddress": "4628 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 3FD06F",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER 3930FB",
+   "OBJECTID": 190467748,
+   "PIN": "01001000100209",
+   "PropertyAddress": "8281 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 71DBE6",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58102",
+   "Name": "TESTOWNER 1F1E9A",
+   "OBJECTID": 190467749,
+   "PIN": "01001000115000",
+   "PropertyAddress": "856 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 7A6DDD",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58102",
+   "Name": "TESTOWNER 392B9B",
+   "OBJECTID": 190467750,
+   "PIN": "01001000120000",
+   "PropertyAddress": "3619 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 37A09B",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER 8F8EA4",
+   "OBJECTID": 190467751,
+   "PIN": "01001000100208",
+   "PropertyAddress": "5876 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 9000A4",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58102",
+   "Name": "TESTOWNER 66A77A",
+   "OBJECTID": 190467752,
+   "PIN": "01001000015000",
+   "PropertyAddress": "457 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 0055C5",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER FCF04D LLC",
+   "OBJECTID": 190467753,
+   "PIN": "01001000100211",
+   "PropertyAddress": "5056 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 1BE289",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER DB077D",
+   "OBJECTID": 190467754,
+   "PIN": "01016100430000",
+   "PropertyAddress": "2292 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 4AF4D5",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER 9C78C4",
+   "OBJECTID": 190467755,
+   "PIN": "01012002530000",
+   "PropertyAddress": "2360 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER E11DB6",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER 792731",
+   "OBJECTID": 190467756,
+   "PIN": "01012002590000",
+   "PropertyAddress": "9039 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 9C24F7",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER 998487",
+   "OBJECTID": 190467757,
+   "PIN": "01034000590000",
+   "PropertyAddress": "2018 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 821553",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER B5E79F",
+   "OBJECTID": 190467758,
+   "PIN": "01028000480000",
+   "PropertyAddress": "380 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 8694C4",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER D2EE41",
+   "OBJECTID": 190467759,
+   "PIN": "01028000700000",
+   "PropertyAddress": "8414 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 87C214",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58102",
+   "Name": "TESTOWNER DA180B",
+   "OBJECTID": 190467760,
+   "PIN": "01048001940000",
+   "PropertyAddress": "8658 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 804D93",
+   "MailCity": "WEST FARGO",
+   "MailState": "ND",
+   "MailZip": "58078",
+   "Name": "TESTOWNER 001B69",
+   "OBJECTID": 190467761,
+   "PIN": "01048001980000",
+   "PropertyAddress": "8199 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER FCED7D",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER CF2D03",
+   "OBJECTID": 190467762,
+   "PIN": "01047500110000",
+   "PropertyAddress": "1732 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 051536",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER 8E0238",
+   "OBJECTID": 190467763,
+   "PIN": "01047500180000",
+   "PropertyAddress": "4003 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER D5F7F3",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER 7C93F9",
+   "OBJECTID": 190467764,
+   "PIN": "01047500210000",
+   "PropertyAddress": "3012 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 1C8ACC",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER C1B568",
+   "OBJECTID": 190467765,
+   "PIN": "01047500350000",
+   "PropertyAddress": "8698 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER D69EA2",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58102",
+   "Name": "TESTOWNER 4AF807",
+   "OBJECTID": 190467766,
+   "PIN": "01073000420000",
+   "PropertyAddress": "5833 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58102",
+   "MailAddr": "TESTOWNER 1702CD",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58102",
+   "Name": "TESTOWNER 8D5E21",
+   "OBJECTID": 190467767,
+   "PIN": "01073000500000",
+   "PropertyAddress": "6908 TEST ST"
+  },
+  {
+   "LandCity": null,
+   "LandSt": null,
+   "LandZip": null,
+   "MailAddr": null,
+   "MailCity": null,
+   "MailState": null,
+   "MailZip": null,
+   "Name": null,
+   "OBJECTID": 190467768,
+   "PIN": null,
+   "PropertyAddress": null
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 5D0A0F",
+   "MailCity": "PLYMOUTH",
+   "MailState": "MN",
+   "MailZip": "55446",
+   "Name": "TESTOWNER 97BFA8",
+   "OBJECTID": 190467769,
+   "PIN": "01074000780000",
+   "PropertyAddress": "5184 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER 1A4352",
+   "MailCity": "LINCOLN",
+   "MailState": "NE",
+   "MailZip": "68528",
+   "Name": "TESTOWNER 9A82CF LLC",
+   "OBJECTID": 190467770,
+   "PIN": "01074000810000",
+   "PropertyAddress": "8941 TEST ST"
+  },
+  {
+   "LandCity": "FARGO",
+   "LandSt": "ND",
+   "LandZip": "58103",
+   "MailAddr": "TESTOWNER E2B06B",
+   "MailCity": "FARGO",
+   "MailState": "ND",
+   "MailZip": "58103",
+   "Name": "TESTOWNER CC3B17",
+   "OBJECTID": 190467771,
+   "PIN": "01078000910000",
+   "PropertyAddress": "4127 TEST ST"
+  }
+ ],
+ "layer": "https://gisweb.casscountynd.gov/arcgis/rest/services/OpenData/OpenData/FeatureServer/7",
+ "shapes": [
+  {
+   "centroid": [
+    -96.7966272,
+    46.9101566
+   ]
+  },
+  {
+   "centroid": [
+    -96.7951128,
+    46.9110809
+   ]
+  },
+  {
+   "centroid": [
+    -96.7947886,
+    46.9103414
+   ]
+  },
+  {
+   "centroid": [
+    -96.7966306,
+    46.9095762
+   ]
+  },
+  {
+   "centroid": [
+    -96.7951128,
+    46.9110809
+   ]
+  },
+  {
+   "centroid": [
+    -96.7966227,
+    46.9108981
+   ]
+  },
+  {
+   "centroid": [
+    -96.7951128,
+    46.9110809
+   ]
+  },
+  {
+   "centroid": [
+    -96.8020258,
+    46.8531338
+   ]
+  },
+  {
+   "centroid": [
+    -96.7862154,
+    46.856462
+   ]
+  },
+  {
+   "centroid": [
+    -96.7817579,
+    46.8565566
+   ]
+  },
+  {
+   "centroid": [
+    -96.805634,
+    46.8705031
+   ]
+  },
+  {
+   "centroid": [
+    -96.7972901,
+    46.8574272
+   ]
+  },
+  {
+   "centroid": [
+    -96.7960552,
+    46.8585098
+   ]
+  },
+  {
+   "centroid": [
+    -96.8207195,
+    46.8856285
+   ]
+  },
+  {
+   "centroid": [
+    -96.8207387,
+    46.8861767
+   ]
+  },
+  {
+   "centroid": [
+    -96.823924,
+    46.8549005
+   ]
+  },
+  {
+   "centroid": [
+    -96.8245594,
+    46.8544807
+   ]
+  },
+  {
+   "centroid": [
+    -96.8246636,
+    46.8546558
+   ]
+  },
+  {
+   "centroid": [
+    -96.8230795,
+    46.8549661
+   ]
+  },
+  {
+   "centroid": [
+    -96.7797643,
+    46.9187802
+   ]
+  },
+  {
+   "centroid": [
+    -96.7823715,
+    46.9187285
+   ]
+  },
+  {
+   "centroid": [
+    -96.8922216,
+    46.8516183
+   ]
+  },
+  {
+   "centroid": [
+    -96.8131197,
+    46.8738386
+   ]
+  },
+  {
+   "centroid": [
+    -96.8130686,
+    46.8742484
+   ]
+  },
+  {
+   "centroid": [
+    -96.7893344,
+    46.862881
+   ]
+  }
+ ],
+ "where": "1=1"
+}

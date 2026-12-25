@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "Address_Nu": " ",
+   "Assessment": "40022500",
+   "Book": "196",
+   "OBJECTID_12": 1,
+   "Owner_Addr": "TESTOWNER 72CF18",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER BF587F",
+   "Page": "341",
+   "SaleDate": 1366693200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40041410",
+   "Book": "234",
+   "OBJECTID_12": 2,
+   "Owner_Addr": "TESTOWNER 92EB8A",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER 59920A",
+   "Page": "616",
+   "SaleDate": 1631509200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40014750",
+   "Book": "234",
+   "OBJECTID_12": 3,
+   "Owner_Addr": "TESTOWNER 92EB8A",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER 59920A",
+   "Page": "616",
+   "SaleDate": 1631509200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40013650",
+   "Book": "172",
+   "OBJECTID_12": 4,
+   "Owner_Addr": "TESTOWNER 1BDC34",
+   "Owner_City": "NEW ORLEANS",
+   "Owner_Name": "TESTOWNER 9D7167",
+   "Page": "208",
+   "SaleDate": 1244437200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 987EE8"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40050810",
+   "Book": "247",
+   "OBJECTID_12": 5,
+   "Owner_Addr": "TESTOWNER 425E11",
+   "Owner_City": "LAFAYETTE",
+   "Owner_Name": "TESTOWNER E3E20D",
+   "Page": "104",
+   "SaleDate": 1743397200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40042175",
+   "Book": "238",
+   "OBJECTID_12": 6,
+   "Owner_Addr": "TESTOWNER 3114A4",
+   "Owner_City": "BATON ROUGE",
+   "Owner_Name": "TESTOWNER E15179",
+   "Page": "809",
+   "SaleDate": 1667973600000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40022705",
+   "Book": "175",
+   "OBJECTID_12": 7,
+   "Owner_Addr": "TESTOWNER CF1C10",
+   "Owner_City": "BATON ROUGE",
+   "Owner_Name": "TESTOWNER 3509A4",
+   "Page": "259",
+   "SaleDate": 1274677200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 85F41D"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "100001984",
+   "Book": "214",
+   "OBJECTID_12": 8,
+   "Owner_Addr": "TESTOWNER 443AA6",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER 13A69D INC",
+   "Page": "803",
+   "SaleDate": 1514440800000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40032000",
+   "Book": "165",
+   "OBJECTID_12": 9,
+   "Owner_Addr": "TESTOWNER E87A1E",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER 098F77",
+   "Page": "150",
+   "SaleDate": 1183698000000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40037060",
+   "Book": "235",
+   "OBJECTID_12": 10,
+   "Owner_Addr": "TESTOWNER 92B779",
+   "Owner_City": "ZACHARY",
+   "Owner_Name": "TESTOWNER 08255C LLC",
+   "Page": "318",
+   "SaleDate": 1637647200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40028255",
+   "Book": "235",
+   "OBJECTID_12": 11,
+   "Owner_Addr": "TESTOWNER DEAEF1",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER A712B5",
+   "Page": "37",
+   "SaleDate": 1635829200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 862B9F"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40050060",
+   "Book": "206",
+   "OBJECTID_12": 12,
+   "Owner_Addr": "TESTOWNER A02B3E",
+   "Owner_City": "NEW ORLEANS",
+   "Owner_Name": "TESTOWNER 91A04B",
+   "Page": "121",
+   "SaleDate": 1440997200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER AFA554"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40019800",
+   "Book": "233",
+   "OBJECTID_12": 13,
+   "Owner_Addr": "TESTOWNER 39D700",
+   "Owner_City": "PRAIRIEVILLE,",
+   "Owner_Name": "TESTOWNER 213040",
+   "Page": "795",
+   "SaleDate": 1623214800000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40046640",
+   "Book": "193",
+   "OBJECTID_12": 14,
+   "Owner_Addr": "TESTOWNER AB2883",
+   "Owner_City": "BATON ROUGE",
+   "Owner_Name": "TESTOWNER CCEE07",
+   "Page": "130",
+   "SaleDate": 1344229200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40032950",
+   "Book": "241",
+   "OBJECTID_12": 15,
+   "Owner_Addr": "TESTOWNER 8DFAD0",
+   "Owner_City": "BROUSSARD",
+   "Owner_Name": "TESTOWNER 816E91",
+   "Page": "871",
+   "SaleDate": 1695272400000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40002900",
+   "Book": "157",
+   "OBJECTID_12": 16,
+   "Owner_Addr": "TESTOWNER 323160",
+   "Owner_City": "BATON ROUGE",
+   "Owner_Name": "TESTOWNER 1AD129",
+   "Page": "380",
+   "SaleDate": 1137736800000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER E891A6"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40004500",
+   "Book": "165",
+   "OBJECTID_12": 17,
+   "Owner_Addr": "TESTOWNER 13B5EF",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER F84EF9",
+   "Page": "508",
+   "SaleDate": 1186376400000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 3DBD6C"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "90005450",
+   "Book": "209",
+   "OBJECTID_12": 18,
+   "Owner_Addr": "TESTOWNER 78A1A7",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER B84CCA",
+   "Page": "315",
+   "SaleDate": 1467262800000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER C18D22"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40028270",
+   "Book": "240",
+   "OBJECTID_12": 19,
+   "Owner_Addr": "TESTOWNER EEFFC3",
+   "Owner_City": "NEW ORLEANS",
+   "Owner_Name": "TESTOWNER 421536",
+   "Page": "455",
+   "SaleDate": 1685595600000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 2333C7"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40022650",
+   "Book": "229",
+   "OBJECTID_12": 20,
+   "Owner_Addr": "TESTOWNER 11A694",
+   "Owner_City": "LAFAYETTE",
+   "Owner_Name": "TESTOWNER B8628E",
+   "Page": "71",
+   "SaleDate": 1592283600000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40032800",
+   "Book": "213",
+   "OBJECTID_12": 21,
+   "Owner_Addr": "TESTOWNER 45938B",
+   "Owner_City": "BATON ROUGE",
+   "Owner_Name": "TESTOWNER F816D1",
+   "Page": "222",
+   "SaleDate": 1502254800000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40000540",
+   "Book": "205",
+   "OBJECTID_12": 22,
+   "Owner_Addr": "TESTOWNER C32342",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER 904DB2",
+   "Page": "190",
+   "SaleDate": 1431061200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0257AB"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40014710",
+   "Book": "164",
+   "OBJECTID_12": 23,
+   "Owner_Addr": "TESTOWNER 8F0533",
+   "Owner_City": "ZACHARY",
+   "Owner_Name": "TESTOWNER D4740E",
+   "Page": "918",
+   "SaleDate": 1182142800000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER F77611"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40000550",
+   "Book": "206",
+   "OBJECTID_12": 24,
+   "Owner_Addr": "TESTOWNER 0B83E8",
+   "Owner_City": "BATON ROUGE",
+   "Owner_Name": "TESTOWNER B76DB2",
+   "Page": "364",
+   "SaleDate": 1443157200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER 0D1DD0"
+  },
+  {
+   "Address_Nu": " ",
+   "Assessment": "40017210",
+   "Book": "213",
+   "OBJECTID_12": 25,
+   "Owner_Addr": "TESTOWNER 2E9018",
+   "Owner_City": "ST. FRANCISVILLE",
+   "Owner_Name": "TESTOWNER AFEAE0",
+   "Page": "143",
+   "SaleDate": 1501477200000,
+   "Street_Dir": " ",
+   "Street_Nam": "TESTOWNER F77611"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/SkttgSmcq6CPonms/arcgis/rest/services/Tax_Parcels_view/FeatureServer/250",
+ "shapes": [
+  {
+   "centroid": [
+    -91.3665768,
+    30.9930398
+   ]
+  },
+  {
+   "centroid": [
+    -91.3669757,
+    30.9930338
+   ]
+  },
+  {
+   "centroid": [
+    -91.3668151,
+    30.9925255
+   ]
+  },
+  {
+   "centroid": [
+    -91.3617678,
+    30.9894736
+   ]
+  },
+  {
+   "centroid": [
+    -91.3652559,
+    30.9955757
+   ]
+  },
+  {
+   "centroid": [
+    -91.3651801,
+    30.9953875
+   ]
+  },
+  {
+   "centroid": [
+    -91.3649029,
+    30.9952852
+   ]
+  },
+  {
+   "centroid": [
+    -91.3673526,
+    30.9954916
+   ]
+  },
+  {
+   "centroid": [
+    -91.3644767,
+    30.9948015
+   ]
+  },
+  {
+   "centroid": [
+    -91.3669909,
+    30.9945552
+   ]
+  },
+  {
+   "centroid": [
+    -91.3644715,
+    30.994318
+   ]
+  },
+  {
+   "centroid": [
+    -91.3667643,
+    30.9941648
+   ]
+  },
+  {
+   "centroid": [
+    -91.3667473,
+    30.9935073
+   ]
+  },
+  {
+   "centroid": [
+    -91.3666614,
+    30.9932643
+   ]
+  },
+  {
+   "centroid": [
+    -91.3672964,
+    30.9950772
+   ]
+  },
+  {
+   "centroid": [
+    -91.3652089,
+    30.9944707
+   ]
+  },
+  {
+   "centroid": [
+    -91.3485872,
+    30.9189925
+   ]
+  },
+  {
+   "centroid": [
+    -91.3585147,
+    30.8192427
+   ]
+  },
+  {
+   "centroid": [
+    -91.3636736,
+    30.9919547
+   ]
+  },
+  {
+   "centroid": [
+    -91.3662791,
+    30.9914861
+   ]
+  },
+  {
+   "centroid": [
+    -91.3658856,
+    30.991488
+   ]
+  },
+  {
+   "centroid": [
+    -91.3655937,
+    30.9912101
+   ]
+  },
+  {
+   "centroid": [
+    -91.3640181,
+    30.9874248
+   ]
+  },
+  {
+   "centroid": [
+    -91.3682574,
+    30.9872627
+   ]
+  },
+  {
+   "centroid": [
+    -91.3643183,
+    30.9872834
+   ]
+  }
+ ],
+ "where": "1=1"
+}

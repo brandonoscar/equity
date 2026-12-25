@@ -1,0 +1,33 @@
+source_id: va.harrisonburg_city.parcels
+state: VA
+# City of Harrisonburg (VA) 'Real Estate and Ownership' (CityServices FeatureServer layer 0 on
+# the City's own gis.harrisonburgva.gov server; copyright 'City of Harrisonburg'; 13,639 rows on
+# 2026-12-22, REISTaxNum on every row, Owner on 13,524, SiteAddress on 13,614): the City's real
+# estate parcels dissolved by owner account, 'used as the basis for real estate tax billing':
+# owner, owner mailing address, site address and ZIP, last deed book and page.
+# The layer has no values. REISParcelID ('P1000003') is the REIS record id, not mapped.
+layer_url: https://gis.harrisonburgva.gov/arcgis/rest/services/CityServices/Real_Estate_and_Ownership/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 15000; pages kept small
+min_interval_s: 1.0
+county: {constant: "660"}
+fields:
+  parcel_id: REISTaxNum  # '001 A 13' (tax map number)
+  owner1: Owner
+  mail_line1: OwnAddress
+  mail_city_state_zip: {join: [OwnCityState, OwnZIPCODE]}   # 'HARRISONBURG VA' + '22801'
+  situs_line1: SiteAddress
+  situs_state: {const: VA}
+  situs_zip: SiteZIPCODE
+  # DEEDBOOK is the last deed's book and page ('3127/106'); rows listing several deeds
+  # ('3127/106; 3127/110') or '0/0' write no reference.
+  deed_ref: DEEDBOOK
+deed_ref_pattern: '^\s*(?P<book>\d+)\s*/\s*(?P<page>\d+)\s*$'
+value_basis: "The layer has no value fields (tax number, owner, owner and site address, deed book/page, acreage); no assessment facts are emitted. DEEDBOOK = the deed book and page of the last transfer, carried on owner rows; no recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=55c5e830a368415dbcb04da11bf2f689
+  summary: "City of Harrisonburg ArcGIS Online organization (urlKey harrisonburg, item owner ChipBrownHBG, accessInformation 'City of Harrisonburg') item 'Real Estate and Ownership' ('the Real Estate layer dissolved by owner ... used as the basis for real estate tax billing'), public FeatureServer on the City's own server, no login, token or fee. Item licenseInfo (read 2026-12-22): 'Every reasonable effort has been made to assure the accuracy ... The City of Harrisonburg assumes no liability arising from use of these maps or data. THE MAPS ARE PROVIDED WITHOUT WARRANTY OF ANY KIND'; no ban on reproduction, redistribution or commercial use. The same server's RockinghamCounty folder needs a token and is not used. gis.harrisonburgva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

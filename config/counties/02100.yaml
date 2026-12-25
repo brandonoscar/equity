@@ -1,0 +1,38 @@
+source_id: ak.haines.parcels
+state: AK
+# Haines Borough 'Haines Borough Parcels' (ArcGIS Online item owner hnsboro, 'the current year
+# tax parcels for the Haines Borough', developed 'to support taxation and the assessment of
+# borough lands'; layer 0, 4,726 rows on 2026-12-18, data edited 2026-11-03): owners, mailing
+# address, physical address, land use, Borough Assessor land/building/total value by TaxYear.
+# 130 rows have no PIN and are left out by the filter. OWNER1 is filled on 3,839 rows, OWNER2
+# on 1,895, ADDRESS1 (mailing) on 3,896, ADDRESS2 (physical) on 1,379.
+# ADDRESS1 and ADDRESS2 are one string each laid out 'LINE CITY ST ZIP' with no commas; without
+# the 'LINE, CITY, ST ZIP' commas they stay whole as the street line (no city/ZIP split is
+# guessed). ALPHA (an owner sort name) is not mapped. DeedLink carries a State Recorder's
+# Office document number but no recording date, so no deed is mapped.
+layer_url: https://services3.arcgis.com/pMlUMMROURtJLUZt/arcgis/rest/services/ParcelsOnline/FeatureServer/0
+filter: "PIN IS NOT NULL AND PIN <> ''"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "100"}
+fields:
+  parcel_id: PIN         # '3-MVE-00-3000'
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_full: ADDRESS1
+  situs_full: ADDRESS2
+  situs_state: {const: AK}
+  land_value: LAND
+  bldg_value: BLDG
+  total_value: TOTAL
+  tax_year: TaxYear
+  land_use_desc: LandType
+value_basis: "LAND / BLDG / TOTAL (aliases 'Land Value', 'Bldg Value', 'Total Value') = Haines Borough Assessor land, building and total value (land + building = total on sampled rows) for TaxYear (text: '2026' on 3,726 rows, '2022' on 976, 2023-2025 on 4); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). TOTAL is 0 or blank on 1,739 rows, mostly state, federal, borough, trust and other public land and all of the 2022 rows; recorded as the source gives it. TAXABLE, Exmpt (exemption amount, not documented as homestead), TAX, MILLRATE and the prior-year columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b7b555577c49447490210a92aaf50704
+  summary: "Haines Borough (Planning/Lands Department) public hosted feature service on ArcGIS Online, no login, token or fee. Item licenseInfo 'Public Domain' (read 2026-12-18); description carries an accuracy disclaimer only. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

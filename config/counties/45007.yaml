@@ -1,0 +1,34 @@
+source_id: sc.anderson.parcels
+state: SC
+# Anderson County (SC) GIS tax parcels joined to the assessor roll, on the County's own public
+# ArcGIS Server (propertyviewer.andersoncountysc.org, service QueryMap, layer 8 'Parcels';
+# 120,889 rows on 2026-12-18, TMS on every row; SALE_YEAR 2026 on 8,598 rows): market value,
+# deed book/page. NO OWNER NAMES: the layer publishes no owner name or mailing street
+# (TAXOWNSTR is a 3-digit code on 534 rows), so it ties recorded deeds to a parcel and a value
+# only.
+# A parcel cut into several polygons repeats its row (2 rows on some TMS numbers).
+# PHYS_ADDR mixes a leading name or subdivision text with the street address on many rows, so
+# it is not mapped; CITY / ZIPCODE ('ANDERSON  SC', ZIP+4) have no street line and are not
+# mapped. (Layer 0 of service PropertyViewer, 'Parcels by Sales Year', lists 2022-2026 sales
+# with the buyer's name, sale date and deed book/page; it has a different schema and is not
+# configured here.)
+layer_url: https://propertyviewer.andersoncountysc.org/arcgis/rest/services/QueryMap/MapServer/8
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "007"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: TMS         # tax map number without dashes, '1490402013'
+  total_value: MRKT_VALUE
+  deed_book: DBOOK       # '18064' (filled on 118,632 rows)
+  deed_page: DPAGE
+extra_pii: [PHYS_ADDR, TAXOWNSTR]
+value_basis: "NO OWNER NAMES. MRKT_VALUE = the assessor's market value (total; above 0 on 118,413 rows; the layer documents no field). No land / improvement split and no assessed value; RATIO (assessment-ratio class letters R, C, A) and IMPRV (improved flag) are not mapped. The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. DBOOK / DPAGE are the book and page of the last deed; the layer has only SALE_YEAR, no date, so no instrument is written. SALE_PRICE, SALE_YEAR, the legal description (DESCRIPTIO), plat (CPLAT) and neighborhood fields are not mapped."
+terms:
+  url: https://propertyviewer.andersoncountysc.org/arcgis/rest/services/QueryMap/MapServer
+  summary: "Anderson County (SC) public ArcGIS Server behind the County's Property Viewer (propertyviewer.andersoncountysc.org/mapsjs, linked from andersoncountysc.org), service QueryMap (copyrightText 'ESRI, Highland Mapping, and Anderson County GIS'; keywords 'Anderson County,Roads,Parcels'), public, no login, token or fee (the Hosted and Opengov folders need a token and are not used). No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); the viewer's help page (mapsjs/help.htm) served no readable terms to a plain fetch. No resale, redistribution, mailing-list or automated-access clause found. No public service on the server carries licence or use-restriction text. propertyviewer.andersoncountysc.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER A00FE8",
+   "ObjectId": 1,
+   "Owner_Addres": "TESTOWNER 92B822",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449",
+   "Parcel_Number": "002-450-028-00",
+   "Prop_Street_Num": "TESTOWNER 755B69",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER EEA94A",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER F4955B",
+   "ObjectId": 2,
+   "Owner_Addres": "TESTOWNER 9FEFB7",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449-0729",
+   "Parcel_Number": "002-450-029-00",
+   "Prop_Street_Num": "TESTOWNER 93AB3E",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER EEA94A",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 662EB9",
+   "ObjectId": 3,
+   "Owner_Addres": "TESTOWNER 759A6D",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449-0476",
+   "Parcel_Number": "002-450-030-00",
+   "Prop_Street_Num": "TESTOWNER 8116C9",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER EEA94A",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 151B69",
+   "ObjectId": 4,
+   "Owner_Addres": "TESTOWNER 6DDC53",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449-8564",
+   "Parcel_Number": "002-450-022-00",
+   "Prop_Street_Num": "TESTOWNER B3FF97",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER EEA94A",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 1795C7",
+   "ObjectId": 5,
+   "Owner_Addres": "TESTOWNER 367F6A",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449",
+   "Parcel_Number": "002-450-023-00",
+   "Prop_Street_Num": "TESTOWNER 7EB7B1",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER EEA94A",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 7D0106",
+   "ObjectId": 6,
+   "Owner_Addres": "TESTOWNER 43D9FF",
+   "Owner_City": "ROCKFORD",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49341-7020",
+   "Parcel_Number": "002-450-018-00",
+   "Prop_Street_Num": null,
+   "Property_City": null,
+   "Property_Pre_Directional": null,
+   "Property_Street_Name": null,
+   "Property_Street_Suffix": null,
+   "Property_ZIP": null
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 81F95A",
+   "ObjectId": 7,
+   "Owner_Addres": "TESTOWNER 05BB45",
+   "Owner_City": "GRAND RAPIDS",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49546",
+   "Parcel_Number": "002-450-017-00",
+   "Prop_Street_Num": "TESTOWNER B6F031",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER 6582E6",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 78B73E",
+   "ObjectId": 8,
+   "Owner_Addres": "TESTOWNER 9D2783",
+   "Owner_City": "SWARTZ CREEK",
+   "Owner_State": "MI",
+   "Owner_ZIP": "48473-9759",
+   "Parcel_Number": "002-450-016-00",
+   "Prop_Street_Num": "TESTOWNER 755B69",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER 6582E6",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER CAE456",
+   "ObjectId": 9,
+   "Owner_Addres": "TESTOWNER AF412D",
+   "Owner_City": "GOSHEN",
+   "Owner_State": "IN",
+   "Owner_ZIP": "46526-5412",
+   "Parcel_Number": "002-450-015-00",
+   "Prop_Street_Num": "TESTOWNER 93AB3E",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER 6582E6",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER D71CD4",
+   "ObjectId": 10,
+   "Owner_Addres": "TESTOWNER BE1D65",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449",
+   "Parcel_Number": "002-450-008-00",
+   "Prop_Street_Num": "TESTOWNER B3FF97",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER 6582E6",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 1F9007 LLC",
+   "ObjectId": 11,
+   "Owner_Addres": "TESTOWNER 6963D4",
+   "Owner_City": "OAK BROOK",
+   "Owner_State": "IL",
+   "Owner_ZIP": "60523-1650",
+   "Parcel_Number": "002-450-007-00",
+   "Prop_Street_Num": "TESTOWNER AEFD2B",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER 6582E6",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER F032FA",
+   "ObjectId": 12,
+   "Owner_Addres": "TESTOWNER C2E929",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449-0503",
+   "Parcel_Number": "002-450-006-00",
+   "Prop_Street_Num": "TESTOWNER 65065B",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER 6582E6",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 7BAF44",
+   "ObjectId": 13,
+   "Owner_Addres": "TESTOWNER 4056D1",
+   "Owner_City": "LUDINGTON",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49431",
+   "Parcel_Number": "002-450-005-00",
+   "Prop_Street_Num": null,
+   "Property_City": null,
+   "Property_Pre_Directional": null,
+   "Property_Street_Name": null,
+   "Property_Street_Suffix": null,
+   "Property_ZIP": null
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 73CBAE",
+   "ObjectId": 14,
+   "Owner_Addres": "TESTOWNER F16E63",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449",
+   "Parcel_Number": "002-450-003-00",
+   "Prop_Street_Num": "TESTOWNER C88791",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 9BE3F6",
+   "Property_Street_Name": "TESTOWNER 629673",
+   "Property_Street_Suffix": "TESTOWNER 0D372D",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 524C3F",
+   "ObjectId": 15,
+   "Owner_Addres": "TESTOWNER AB1F9F",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449-0900",
+   "Parcel_Number": "002-450-002-00",
+   "Prop_Street_Num": "TESTOWNER D5CA3E",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 9BE3F6",
+   "Property_Street_Name": "TESTOWNER 629673",
+   "Property_Street_Suffix": "TESTOWNER 0D372D",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 36500,
+   "Full_Name": "TESTOWNER 21F706",
+   "ObjectId": 16,
+   "Owner_Addres": "TESTOWNER 1D92BA",
+   "Owner_City": "MUSKEGON",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49441",
+   "Parcel_Number": "002-450-001-00",
+   "Prop_Street_Num": "TESTOWNER 6468D0",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 9BE3F6",
+   "Property_Street_Name": "TESTOWNER 629673",
+   "Property_Street_Suffix": "TESTOWNER 0D372D",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "402",
+   "Code_Description": "RESIDENTIAL-VACANT",
+   "Current_Mbor_Sev": 12000,
+   "Full_Name": "TESTOWNER 91DFDF",
+   "ObjectId": 17,
+   "Owner_Addres": "TESTOWNER F73100",
+   "Owner_City": "HART",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49420",
+   "Parcel_Number": "002-027-100-16",
+   "Prop_Street_Num": "TESTOWNER 7896B5",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER A3B542",
+   "Property_Street_Suffix": "TESTOWNER CA3D43",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "402",
+   "Code_Description": "RESIDENTIAL-VACANT",
+   "Current_Mbor_Sev": 12000,
+   "Full_Name": "TESTOWNER 4837F7",
+   "ObjectId": 18,
+   "Owner_Addres": "TESTOWNER D9B714",
+   "Owner_City": "HART",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49420",
+   "Parcel_Number": "002-027-100-13",
+   "Prop_Street_Num": null,
+   "Property_City": null,
+   "Property_Pre_Directional": null,
+   "Property_Street_Name": null,
+   "Property_Street_Suffix": null,
+   "Property_ZIP": null
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 138100,
+   "Full_Name": "TESTOWNER 2A7581",
+   "ObjectId": 19,
+   "Owner_Addres": "TESTOWNER 41003B",
+   "Owner_City": "PENTWATER",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49449",
+   "Parcel_Number": "002-005-300-08",
+   "Prop_Street_Num": "TESTOWNER A3D85D",
+   "Property_City": "PENTWATER",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER FF0F04",
+   "Property_Street_Suffix": "TESTOWNER A4A6F6",
+   "Property_ZIP": "49449"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 329500,
+   "Full_Name": "TESTOWNER B69373",
+   "ObjectId": 20,
+   "Owner_Addres": "TESTOWNER DC5D3F",
+   "Owner_City": "GRAND RAPIDS",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49525",
+   "Parcel_Number": "002-031-300-14",
+   "Prop_Street_Num": "TESTOWNER E240F5",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 9BE3F6",
+   "Property_Street_Name": "TESTOWNER 0E273D",
+   "Property_Street_Suffix": "TESTOWNER 0EE6BE",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "101",
+   "Code_Description": "AGRICULTURAL-IMPROVED",
+   "Current_Mbor_Sev": 171500,
+   "Full_Name": "TESTOWNER 67388D LLC",
+   "ObjectId": 21,
+   "Owner_Addres": "TESTOWNER D7B22B",
+   "Owner_City": "HART",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49420",
+   "Parcel_Number": "002-002-200-01",
+   "Prop_Street_Num": null,
+   "Property_City": null,
+   "Property_Pre_Directional": null,
+   "Property_Street_Name": null,
+   "Property_Street_Suffix": null,
+   "Property_ZIP": null
+  },
+  {
+   "Code": "402",
+   "Code_Description": "RESIDENTIAL-VACANT",
+   "Current_Mbor_Sev": 89800,
+   "Full_Name": "TESTOWNER 150877",
+   "ObjectId": 22,
+   "Owner_Addres": "TESTOWNER 6F0140",
+   "Owner_City": "OAK PARK",
+   "Owner_State": "MI",
+   "Owner_ZIP": "48237",
+   "Parcel_Number": "002-019-100-02",
+   "Prop_Street_Num": "TESTOWNER D2C583",
+   "Property_City": "PENTWATER",
+   "Property_Pre_Directional": "TESTOWNER 9BE3F6",
+   "Property_Street_Name": "TESTOWNER 26E465",
+   "Property_Street_Suffix": "TESTOWNER 0EE6BE",
+   "Property_ZIP": "49449"
+  },
+  {
+   "Code": "202",
+   "Code_Description": "COMMERCIAL-VACANT",
+   "Current_Mbor_Sev": 0,
+   "Full_Name": "TESTOWNER D20998",
+   "ObjectId": 23,
+   "Owner_Addres": "TESTOWNER D3DF92",
+   "Owner_City": "LANSING",
+   "Owner_State": "MI",
+   "Owner_ZIP": "48909",
+   "Parcel_Number": "002-019-100-03",
+   "Prop_Street_Num": null,
+   "Property_City": null,
+   "Property_Pre_Directional": null,
+   "Property_Street_Name": null,
+   "Property_Street_Suffix": null,
+   "Property_ZIP": null
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 431500,
+   "Full_Name": "TESTOWNER 794D87",
+   "ObjectId": 24,
+   "Owner_Addres": "TESTOWNER 7100D1",
+   "Owner_City": "MACATAWA",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49434-0280",
+   "Parcel_Number": "002-019-200-01",
+   "Prop_Street_Num": "TESTOWNER BF3347",
+   "Property_City": "HART",
+   "Property_Pre_Directional": "TESTOWNER 6B848A",
+   "Property_Street_Name": "TESTOWNER 15E571",
+   "Property_Street_Suffix": "TESTOWNER 0D372D",
+   "Property_ZIP": "49420"
+  },
+  {
+   "Code": "401",
+   "Code_Description": "RESIDENTIAL-IMPROVED",
+   "Current_Mbor_Sev": 263300,
+   "Full_Name": "TESTOWNER 4600BC",
+   "ObjectId": 25,
+   "Owner_Addres": "TESTOWNER BF8256",
+   "Owner_City": "HART",
+   "Owner_State": "MI",
+   "Owner_ZIP": "49420",
+   "Parcel_Number": "002-019-300-11",
+   "Prop_Street_Num": "TESTOWNER 7A6A36",
+   "Property_City": "PENTWATER",
+   "Property_Pre_Directional": "TESTOWNER 9BE3F6",
+   "Property_Street_Name": "TESTOWNER D9A9A8",
+   "Property_Street_Suffix": "TESTOWNER 0EE6BE",
+   "Property_ZIP": "49449"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/qB4jROUe2zYBi3yY/arcgis/rest/services/Parcel_Join_View_Layer/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -86.369732,
+    43.7630365
+   ]
+  },
+  {
+   "centroid": [
+    -86.3697285,
+    43.7632313
+   ]
+  },
+  {
+   "centroid": [
+    -86.369725,
+    43.7634261
+   ]
+  },
+  {
+   "centroid": [
+    -86.3701112,
+    43.7632364
+   ]
+  },
+  {
+   "centroid": [
+    -86.3701147,
+    43.7630416
+   ]
+  },
+  {
+   "centroid": [
+    -86.37039,
+    43.7626553
+   ]
+  },
+  {
+   "centroid": [
+    -86.3703866,
+    43.7628502
+   ]
+  },
+  {
+   "centroid": [
+    -86.3703831,
+    43.7630451
+   ]
+  },
+  {
+   "centroid": [
+    -86.3703797,
+    43.76324
+   ]
+  },
+  {
+   "centroid": [
+    -86.3707523,
+    43.7632449
+   ]
+  },
+  {
+   "centroid": [
+    -86.3707558,
+    43.7630501
+   ]
+  },
+  {
+   "centroid": [
+    -86.3707592,
+    43.7628552
+   ]
+  },
+  {
+   "centroid": [
+    -86.3707626,
+    43.7626603
+   ]
+  },
+  {
+   "centroid": [
+    -86.3704702,
+    43.7622971
+   ]
+  },
+  {
+   "centroid": [
+    -86.37074,
+    43.7623007
+   ]
+  },
+  {
+   "centroid": [
+    -86.371025,
+    43.7623045
+   ]
+  },
+  {
+   "centroid": [
+    -86.3307159,
+    43.7600686
+   ]
+  },
+  {
+   "centroid": [
+    -86.3314253,
+    43.7580243
+   ]
+  },
+  {
+   "centroid": [
+    -86.377263,
+    43.8057466
+   ]
+  },
+  {
+   "centroid": [
+    -86.388201,
+    43.7349805
+   ]
+  },
+  {
+   "centroid": [
+    -86.3032743,
+    43.8161771
+   ]
+  },
+  {
+   "centroid": [
+    -86.3950369,
+    43.7704009
+   ]
+  },
+  {
+   "centroid": [
+    -86.3867112,
+    43.7668512
+   ]
+  },
+  {
+   "centroid": [
+    -86.3831295,
+    43.772423
+   ]
+  },
+  {
+   "centroid": [
+    -86.3982322,
+    43.766203
+   ]
+  }
+ ],
+ "where": "1=1"
+}

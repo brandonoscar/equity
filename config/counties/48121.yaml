@@ -1,0 +1,43 @@
+source_id: tx.denton.parcels
+state: TX
+# Denton County (TX) GIS 'Parcels' (Parcels_FC MapServer layer 0), parcel data provided by the
+# Denton Central Appraisal District (387,777 rows on 2026-12-19, all propType R; name blank on
+# 1,426 rows with no property record; pid null on 3, which are skipped): owner, owner mailing
+# address, situs, market and improvement value, state class, year built and living area.
+# tx.statewide.parcels (StratMap, annual) keys the same district property id.
+# 1,794 rows have confidential = 1 (Tax Code 25.025): their name reads as a placeholder and
+# their mailing fields are blank or a placeholder, loaded as published (the layer has no
+# per-row filter in this config); the parcel, situs and values are real.
+# nameSecondary (12,619 rows) mixes second owners with care-of lines ('C/O ...'), so it is not
+# mapped as owner2.
+layer_url: https://gis.dentoncounty.gov/arcgis/rest/services/Parcels_FC/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "121"}
+fields:
+  tax_year: {as_retrieved: true}   # pYear is 2027 (the district's working roll), see value_basis
+  parcel_id: pid         # Denton CAD property id, e.g. 260954 (geoID is the map/legal id)
+  owner1: name
+  mail_line1: addrDeliveryLine
+  mail_city: addrCity
+  mail_state: addrState
+  mail_zip: addrZip
+  situs_line1: situs_street_address   # blank on 13,000 rows
+  situs_city: situsCity
+  situs_state: situsState
+  situs_zip: situsZip
+  bldg_value: improvementValue
+  total_value: ownerMarketValue
+  land_use_code: stateCodes   # Comptroller state property category (A1 single-family ...)
+  year_built: imprvActualYearBuilt
+  living_sqft: imprvMainArea
+extra_pii: [nameSecondary, addrUnitDesignator, addrFreeForm3, situs_full_address]
+value_basis: "ownerMarketValue = Denton CAD market value of the owner's interest (equals ownerAppraisedValue on rows without a homestead cap); improvementValue = improvement market value. Land value is split into landHSValue / landNHSValue (homestead / non-homestead) with no total field, so land_value is not mapped. pYear reads 2027 on every row on 2026-12-19: the district's working roll year, before the 2027 reappraisal, so the values are not 2027 appraisals and are not assigned to it; tax_year is {as_retrieved: true} (values recorded as observed on the retrieval date). ownerAppraisedValue, ownerNetAppraisedValue and the HS / ag / tax-limitation splits are not mapped. exemptions holds comma lists ('HS,OV65'), which the exact-code lookup cannot read, so homestead is not mapped. The last deed (deedDt as an integer YYYYMMDD, instrumentNum, deedType) is not mapped: the adapter reads no integer date form."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4cc6f4b95e174ff69246ed2e032a71ec
+  summary: "Denton County GIS (ArcGIS Online item owner DentonCountyGIS), 'Parcels from the Denton Central Appraisal District' / 'Parcel data for Denton County, provided by Denton Central Appraisal District (DCAD)'; public map service on gis.dentoncounty.gov, no login, token or fee. No licence, use constraint, copyright or disclaimer on the item (licenseInfo empty), service or layer (read 2026-12-19); no resale, redistribution, commercial-use or mailing-list clause found. gis.dentoncounty.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

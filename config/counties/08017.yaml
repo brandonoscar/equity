@@ -1,0 +1,33 @@
+source_id: co.cheyenne.parcels
+state: CO
+# Cheyenne County (CO) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcel_Cheyenne; 4,409
+# rows on 2026-12-18, last edited 2025-08-14).
+# Parcels joined to the county's CAMA accounts (last edited 2025-08-14): owner names, mailing
+# address, situs. The county's Sidwell site (Experience ee6e8974056e40918dfd49a8ebba6245) loads
+# an Equitable Property Value view that is empty, so this layer is used.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Cheyenne/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "017"}
+fields:
+  parcel_id: PARCEL_NUM     # '310303100005' style
+  owner1: NAME1
+  owner2: NAME2
+  mail_line1: MAILADDRESS1
+  mail_line2: MAILADDRESS2
+  mail_city: MAILCITY
+  mail_state: MAILSTATE
+  mail_zip: MAILZIPCODE
+  situs_line1: ADDRESS
+  situs_city: CITY
+  land_use_desc: ACCTTYPE
+value_basis: "No values mapped: ACTUALVALUE and ASSESSEDVALUE have no roll-year field (Year is empty; BUILDDATEID is the CAMA extract's build id), so no tax_year can be given."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a06fd7f8602e4562972b5b35824e4ea1
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_Cheyenne', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). No county parcel site of the org links this item. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

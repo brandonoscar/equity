@@ -1,0 +1,78 @@
+source_id: la.acadia.parcels
+state: LA
+# Acadia Parish Assessor's hosted 'Tax Parcel CAMA One to One View' (ArcGIS Online, item
+# ce3593f9b00c45f58ba3a713098bee41, maintained by the Assessor's vendor ES2; 46,682 rows on
+# 2026-12-18, one row per assessment 'regardless of the number of owners listed', tax_year 2027
+# on every row, data last edited 2026-10): taxpayer name, mailing lines, physical address
+# (30,352 rows), last recorded instrument (number, date, type).
+# Mailing block: taxpayer_addr1-3 shift. On 42,019 rows addr1 is the street and addr2 the
+# 'CITY, ST ZIP' line (addr3 empty); on 4,663 rows addr1 is a care-of or second name line, addr2
+# the street and addr3 'CITY, ST ZIP'. addr1 is mapped as the street line and the city line is
+# the first non-empty of addr3, addr2, so on those 4,663 rows the street line holds the care-of
+# line (kept as published, never rebuilt). OWNERS (every owner, one string), contact_name and
+# primary_owner are not mapped. conv_book / conv_folio are 0 on sampled rows (not mapped).
+layer_url: https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0
+order_by: ObjectId
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: ASSESSMENT_NO   # '0200078260'
+  owner1: taxpayer_name
+  mail_line1: taxpayer_addr1
+  mail_city_state_zip: {first_of: [taxpayer_addr3, taxpayer_addr2]}   # 'CROWLEY, LA 70526'
+  situs_line1: par_address   # street only, no city or ZIP
+  situs_state: {const: LA}
+  deed_number: instru_no     # the Clerk of Court instrument number, '973859'
+  deed_date: {date_of: transfer_date}
+  deed_type: instr_type
+# The layer's own instrument-type text (instr_type, counts read 2026-12-18). Conveyances are
+# DEED; judgments of possession and succession judgments COURT_ORDER; listed affidavits,
+# servitudes, leases, restrictions and lis pendens their own type. Types not listed here
+# (UNKNOWN on 7,506 rows, Plat, Misc., Building Code Exemption, Tr Immobilization, Will, ...)
+# write no instrument.
+deed_types:
+  "Cash Sale": [DEED, "Cash Sale"]
+  "Credit Sale": [DEED, "Credit Sale"]
+  "ACT OF SALE": [DEED, "Act of Sale"]
+  "Act of Conveyance": [DEED, "Act of Conveyance"]
+  "Act of Transfer": [DEED, "Act of Transfer"]
+  "Act of Donation": [DEED, "Act of Donation"]
+  "Act of Partition": [DEED, "Act of Partition"]
+  "Partition by Licitation": [DEED, "Partition by Licitation"]
+  "Comm Prop Set": [DEED, "Community Property Settlement"]
+  "Transfer To Community": [DEED, "Transfer To Community"]
+  "Exchange": [DEED, "Exchange"]
+  "Dation Paiement": [DEED, "Dation en Paiement"]
+  "Deed": [DEED, "Deed"]
+  "Warranty Deed": [DEED, "Warranty Deed"]
+  "Quit Claim": [DEED, "Quit Claim"]
+  "Mortgage Sale": [DEED, "Mortgage Sale"]
+  "Sheriff Sale": [DEED, "Sheriff Sale"]
+  "Sheriffs Sale": [DEED, "Sheriff Sale"]
+  "Tax Sale": [DEED, "Tax Sale"]
+  "Parish Tax Sale": [DEED, "Parish Tax Sale"]
+  "City Tax Sale": [DEED, "City Tax Sale"]
+  "Bond for Deed": [LAND_CONTRACT, "Bond for Deed"]
+  "Judgment of Possession": [COURT_ORDER, "Judgment of Possession"]
+  "Partial Judgment of Possession": [COURT_ORDER, "Partial Judgment of Possession"]
+  "Amend Judgment of Possession": [COURT_ORDER, "Amended Judgment of Possession"]
+  "Succession": [COURT_ORDER, "Succession"]
+  "Judgment": [COURT_ORDER, "Judgment"]
+  "Affidavit": [AFFIDAVIT, "Affidavit"]
+  "Affidavit of Death/Heirship": [AFFIDAVIT, "Affidavit of Death/Heirship"]
+  "Succession-Affidavit": [AFFIDAVIT, "Small Succession Affidavit"]
+  "Servitude": [EASEMENT, "Servitude"]
+  "Right of Way": [EASEMENT, "Right of Way"]
+  "Lease Agreement": [LEASE, "Lease Agreement"]
+  "Notice of Lis Pendens": [LIS_PENDENS, "Notice of Lis Pendens"]
+  "Restrictions": [RESTRICTIVE_COVENANT, "Restrictions"]
+  "Amended Restrictions": [RESTRICTIVE_COVENANT, "Amended Restrictions"]
+value_basis: "The layer has no value fields (tax_year 2027 and assess_date are present; neither is mapped). purchase_price / Verified, tax_sale / taxsale_date, occupancy, lender_id and own_percent are not mapped. instru_no / transfer_date / instr_type = the parcel's last recorded instrument as the Assessor carries it, written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ce3593f9b00c45f58ba3a713098bee41
+  summary: "Public hosted feature layer of the Acadia Parish Assessor (ArcGIS Online org apa-o, account ES2support_apa; snippet 'Polygon hosted feature layer displaying the tax parcels in Acadia Parish, Louisiana'), no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no use-constraint text found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

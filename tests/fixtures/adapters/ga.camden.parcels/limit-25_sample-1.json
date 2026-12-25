@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "LASTNAME": "TESTOWNER 94AA51",
+   "Name": "108A   006A"
+  },
+  {
+   "FID": 2,
+   "LASTNAME": "TESTOWNER EA344C",
+   "Name": "127A   017B"
+  },
+  {
+   "FID": 3,
+   "LASTNAME": "TESTOWNER DBC4E8",
+   "Name": "160C   1077"
+  },
+  {
+   "FID": 4,
+   "LASTNAME": "TESTOWNER 98E2BF",
+   "Name": "133M   028"
+  },
+  {
+   "FID": 5,
+   "LASTNAME": "TESTOWNER 707395",
+   "Name": "097A   019A"
+  },
+  {
+   "FID": 6,
+   "LASTNAME": "TESTOWNER 0F8BB9",
+   "Name": "135I   032"
+  },
+  {
+   "FID": 7,
+   "LASTNAME": "TESTOWNER 23EBDE",
+   "Name": "131B   077H"
+  },
+  {
+   "FID": 8,
+   "LASTNAME": "TESTOWNER 609892",
+   "Name": "120K   017"
+  },
+  {
+   "FID": 9,
+   "LASTNAME": "TESTOWNER 0ECF73",
+   "Name": "022B   034"
+  },
+  {
+   "FID": 10,
+   "LASTNAME": "TESTOWNER 5A1747",
+   "Name": "053    088"
+  },
+  {
+   "FID": 11,
+   "LASTNAME": "TESTOWNER 9F2A8C",
+   "Name": "107D   038"
+  },
+  {
+   "FID": 12,
+   "LASTNAME": "TESTOWNER 80071D",
+   "Name": "105A   041"
+  },
+  {
+   "FID": 13,
+   "LASTNAME": "TESTOWNER 1ADD2E LLC",
+   "Name": "S27 01 004"
+  },
+  {
+   "FID": 14,
+   "LASTNAME": "TESTOWNER 6E1FD2",
+   "Name": "082R   045"
+  },
+  {
+   "FID": 15,
+   "LASTNAME": "TESTOWNER 102DC8",
+   "Name": "S31 01 017C"
+  },
+  {
+   "FID": 16,
+   "LASTNAME": "TESTOWNER 3C55C7 LLC",
+   "Name": "K22A01 003"
+  },
+  {
+   "FID": 17,
+   "LASTNAME": "TESTOWNER 7BE8C6",
+   "Name": "082K   003B"
+  },
+  {
+   "FID": 18,
+   "LASTNAME": "TESTOWNER 631D0D",
+   "Name": "140    002D"
+  },
+  {
+   "FID": 19,
+   "LASTNAME": "TESTOWNER 51F22C",
+   "Name": "106B   005"
+  },
+  {
+   "FID": 20,
+   "LASTNAME": "TESTOWNER CB0225",
+   "Name": "097A   015C"
+  },
+  {
+   "FID": 21,
+   "LASTNAME": "TESTOWNER B42554",
+   "Name": "019B   009"
+  },
+  {
+   "FID": 22,
+   "LASTNAME": "TESTOWNER DF7605",
+   "Name": "120J01 039B"
+  },
+  {
+   "FID": 23,
+   "LASTNAME": "TESTOWNER 954034",
+   "Name": "135N   185"
+  },
+  {
+   "FID": 24,
+   "LASTNAME": "TESTOWNER AEAFE3",
+   "Name": "107D   003"
+  },
+  {
+   "FID": 25,
+   "LASTNAME": "TESTOWNER F0AD6E",
+   "Name": "148I   011"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/feUM6sTOP0Mfde8s/arcgis/rest/services/2025_Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -81.6608338,
+    30.7668609
+   ]
+  },
+  {
+   "centroid": [
+    -81.5649233,
+    31.0185131
+   ]
+  },
+  {
+   "centroid": [
+    -81.5138514,
+    30.7263937
+   ]
+  },
+  {
+   "centroid": [
+    -81.5827404,
+    30.8041086
+   ]
+  },
+  {
+   "centroid": [
+    -81.6335813,
+    31.1072872
+   ]
+  },
+  {
+   "centroid": [
+    -81.5694242,
+    30.7514511
+   ]
+  },
+  {
+   "centroid": [
+    -81.5842379,
+    30.8746178
+   ]
+  },
+  {
+   "centroid": [
+    -81.6076303,
+    30.8048329
+   ]
+  },
+  {
+   "centroid": [
+    -81.8186639,
+    31.1362318
+   ]
+  },
+  {
+   "centroid": [
+    -81.7597359,
+    30.9395128
+   ]
+  },
+  {
+   "centroid": [
+    -81.6496789,
+    30.7969245
+   ]
+  },
+  {
+   "centroid": [
+    -81.6362113,
+    30.8556167
+   ]
+  },
+  {
+   "centroid": [
+    -81.5596038,
+    30.7359476
+   ]
+  },
+  {
+   "centroid": [
+    -81.7127966,
+    30.8139445
+   ]
+  },
+  {
+   "centroid": [
+    -81.5584157,
+    30.7283743
+   ]
+  },
+  {
+   "centroid": [
+    -81.6787685,
+    30.8008678
+   ]
+  },
+  {
+   "centroid": [
+    -81.697622,
+    30.8049537
+   ]
+  },
+  {
+   "centroid": [
+    -81.557705,
+    31.0244206
+   ]
+  },
+  {
+   "centroid": [
+    -81.6442837,
+    30.829309
+   ]
+  },
+  {
+   "centroid": [
+    -81.6463475,
+    31.1118911
+   ]
+  },
+  {
+   "centroid": [
+    -81.8531013,
+    30.9025646
+   ]
+  },
+  {
+   "centroid": [
+    -81.6192863,
+    30.8122375
+   ]
+  },
+  {
+   "centroid": [
+    -81.591484,
+    30.7450007
+   ]
+  },
+  {
+   "centroid": [
+    -81.6512113,
+    30.7956284
+   ]
+  },
+  {
+   "centroid": [
+    -81.5541438,
+    30.7640476
+   ]
+  }
+ ],
+ "where": "1=1"
+}

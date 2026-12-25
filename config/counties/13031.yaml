@@ -1,0 +1,25 @@
+source_id: ga.bulloch.parcels
+state: GA
+# Bulloch County (GA) GIS ArcGIS Online item 'Bullochparcels_CAMA' (owner cbrown72, on the
+# organization that publishes the county's BC_ zoning, fire-tax and wetlands layers; 'Created as
+# an update-able layer periodically refreshed with changes to Proppoly and CAMA data'): 38,430
+# rows on 2026-12-18, data edited 2026-11-02; LASTNAME empty on 669: owner name, zoning. A few
+# parcels are published as more than one row (3,979 parcel numbers in the first 4,000 rows); the
+# adapter keeps the lowest OBJECTID row. The layer has no mailing address or value.
+layer_url: https://services6.arcgis.com/XxfLDid4CNOqpdhy/arcgis/rest/services/Bullochparcels_CAMA/FeatureServer/1325
+order_by: OBJECTID_12
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "031"}
+fields:
+  parcel_id: PARCEL_NO   # tax parcel number (whitespace removed in the key); PROP_PIN is the map PIN '7888-29-4956'
+  owner1: LASTNAME       # the full owner string despite the name
+  zoning: ZONINGCODE
+value_basis: "The layer has no value fields, so no assessment facts are emitted. The site address (HOUSE_NO, STREET_NAM, STTYPE) is not mapped: HOUSE_NO is 0 on 780 of the first 4,000 rows, which would put a false house number on the line. LAT/LON (text) are not mapped: the polygon's centroid is used."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ef12eeaa5bcf4673a99294bbbce2bcf8
+  summary: "Bulloch County (GA) GIS ArcGIS Online item 'Bullochparcels_CAMA' (owner cbrown72), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

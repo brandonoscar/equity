@@ -1,0 +1,42 @@
+source_id: nv.nye.parcels
+state: NV
+# Nye County (NV) parcels as hosted by the County's GIS contractor, The Sidwell Company (ArcGIS
+# Online org 'The Sidwell Company', item 'Parcel_Nye', owner pabitra_Magnasoft; Nye County's
+# home page links its Sidwell Portico GIS portal), layer 0 'Parcel_Nye_polygons': 60,513 rows on
+# 2026-12-18, 'Last automated update: 2026-12-08' (Sidwell sync of the Assessor's DevNet export,
+# the schema of Churchill's, Pershing's and Storey's): assessed owner, owner mailing address,
+# physical address, land use, zoning, Nevada assessed values for roll year 2027.
+# assess_name is filled on 60,421 rows; legal_name equals it on every row (0 differ on
+# 2026-12-18). mcity is city and state without a ZIP ('PAHRUMP, NV') and is not mapped (as for
+# Churchill); mzip is the mailing ZIP (+4). phys_addr is filled on 59,906 rows (on 317 with no
+# house number it starts '0 '). Address is the mailing address again in one string and is not
+# mapped. 81 parcel numbers are on more than one polygon row (the lowest OBJECTID row is used).
+# deed_number (the recorder's number of the vesting deed) has no recording date in the layer,
+# so no instrument is written; building, neighbourhood and master-plan columns are not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_Nye/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "023"}
+fields:
+  parcel_id: PARCELID    # '046-412-24' (PIN '04641224')
+  owner1: assess_name
+  mail_line1: address1
+  mail_line2: address2
+  mail_zip: mzip
+  situs_line1: phys_addr
+  situs_state: {const: NV}
+  land_value: land_value
+  bldg_value: improv_value
+  assessed_value: net_assessed_value
+  tax_year: last_year_assessed
+  land_use_code: py_use_code
+  zoning: Z1
+value_basis: "land_value / improv_value / net_assessed_value = Nevada assessed values (35% of taxable value, NRS 361.225): land_value + improv_value = net_assessed_value on every row (60,513), so the parts are assessed, not taxable or market, values; 57,887 rows above 0. last_year_assessed = the roll year, 2027 on 60,422 rows (0 on 91, which write no assessment), read like Churchill's (2027 = the 2027-28 fiscal year roll); valid_from follows the project default (Jan 1 of that year). reappraisal_year and year_of_construction are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b03700a6abaf4a0eb7e1c961d103d012
+  summary: "The Sidwell Company's ArcGIS Online organization (Sidwell is Nye County's parcel-mapping and Portico GIS contractor; nyecountynv.gov links the County's Sidwell Portico portal), item 'Parcel_Nye', public hosted feature service, no login, token or fee. The item has no licenseInfo or accessInformation (read 2026-12-18); its description is the sync log ('Sidwell Leviathan Sync Last Updated: 2026-12-08'). Sidwell's published terms (sidwellco.com/terms-and-conditions, read 2026-12-18) are its software licence and subscription agreement with its customers, not terms on published parcel data; no data-use restriction was found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

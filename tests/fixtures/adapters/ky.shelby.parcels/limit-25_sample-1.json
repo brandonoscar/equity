@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Address1": "1045 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 65EE21",
+   "Name": "TESTOWNER FD0D02",
+   "OBJECTID": 1,
+   "PARCEL_ID": "028-00-001",
+   "State": "KY",
+   "Zip": "40065-"
+  },
+  {
+   "Address1": "4268 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER E1E194",
+   "Name": "TESTOWNER 78DC43",
+   "OBJECTID": 2,
+   "PARCEL_ID": "028-00-003",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "9098 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 107975",
+   "Name": "TESTOWNER 16EAAE",
+   "OBJECTID": 3,
+   "PARCEL_ID": "028-00-006",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "3167 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 63F13B",
+   "Name": "TESTOWNER 64AD83",
+   "OBJECTID": 4,
+   "PARCEL_ID": "028-00-009",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "7534 TEST ST",
+   "Address2": "2091 TEST ST",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER E5BB09",
+   "Name": "TESTOWNER 38A2A7",
+   "OBJECTID": 5,
+   "PARCEL_ID": "028-00-012",
+   "State": "KY",
+   "Zip": "40065-7715"
+  },
+  {
+   "Address1": "5459 TEST ST",
+   "Address2": "2616 TEST ST",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 2C56E0",
+   "Name": "TESTOWNER CE212B",
+   "OBJECTID": 6,
+   "PARCEL_ID": "028-00-008",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "6994 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER A318CF",
+   "Name": "TESTOWNER 241F0E",
+   "OBJECTID": 7,
+   "PARCEL_ID": "028-00-015",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "5595 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 73CF4E",
+   "Name": "TESTOWNER 8B7219",
+   "OBJECTID": 8,
+   "PARCEL_ID": "028-00-013",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "8268 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 074AD7",
+   "Name": "TESTOWNER DC28E5",
+   "OBJECTID": 9,
+   "PARCEL_ID": "028-00-014",
+   "State": "KY",
+   "Zip": "40065-"
+  },
+  {
+   "Address1": "8636 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER FD8C71",
+   "Name": "TESTOWNER 224015",
+   "OBJECTID": 10,
+   "PARCEL_ID": "028-00-016",
+   "State": "KY",
+   "Zip": "40065-"
+  },
+  {
+   "Address1": "4268 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 96C8DE",
+   "Name": "TESTOWNER 78DC43",
+   "OBJECTID": 11,
+   "PARCEL_ID": "028-00-017",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "2114 TEST ST",
+   "Address2": "4472 TEST ST",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 3BB769",
+   "Name": "TESTOWNER 801F07",
+   "OBJECTID": 12,
+   "PARCEL_ID": "028-00-025",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "5569 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 0913E8",
+   "Name": "TESTOWNER 773C69",
+   "OBJECTID": 13,
+   "PARCEL_ID": "028-00-024",
+   "State": "KY",
+   "Zip": "40065-"
+  },
+  {
+   "Address1": "8184 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER ED75A8",
+   "Name": "TESTOWNER 86ACCC LLC",
+   "OBJECTID": 14,
+   "PARCEL_ID": "028-00-018",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "1986 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 74613B",
+   "Name": "TESTOWNER 1A1DA8",
+   "OBJECTID": 15,
+   "PARCEL_ID": "028-00-023",
+   "State": "KY",
+   "Zip": "40065-"
+  },
+  {
+   "Address1": "3741 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER D15D28",
+   "Name": "TESTOWNER B1C2F8",
+   "OBJECTID": 16,
+   "PARCEL_ID": "028-00-019",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "4542 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 972A69",
+   "Name": "TESTOWNER 424352",
+   "OBJECTID": 17,
+   "PARCEL_ID": "028-00-019A",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "287 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER F489F5",
+   "Name": "TESTOWNER 64C44D",
+   "OBJECTID": 18,
+   "PARCEL_ID": "028-00-020",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "2525 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 5CE9B9",
+   "Name": "TESTOWNER 9425DF",
+   "OBJECTID": 19,
+   "PARCEL_ID": "028-00-022",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "6716 TEST ST",
+   "Address2": "3050 TEST ST",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 63F2B0",
+   "Name": "TESTOWNER C5CD74",
+   "OBJECTID": 20,
+   "PARCEL_ID": "028-00-021",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "3745 TEST ST",
+   "Address2": " ",
+   "City": "SIMPSONVILLE",
+   "Location": "TESTOWNER 7211B9",
+   "Name": "TESTOWNER A83AFB",
+   "OBJECTID": 21,
+   "PARCEL_ID": "028-00-004",
+   "State": "KY",
+   "Zip": "40067"
+  },
+  {
+   "Address1": "1794 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 7EA277",
+   "Name": "TESTOWNER 826F94",
+   "OBJECTID": 22,
+   "PARCEL_ID": "028-00-005",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "5412 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 8EFD27",
+   "Name": "TESTOWNER B0DDF5",
+   "OBJECTID": 23,
+   "PARCEL_ID": "028-00-010",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "207 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER B1D81C",
+   "Name": "TESTOWNER 97E051",
+   "OBJECTID": 24,
+   "PARCEL_ID": "028-00-011",
+   "State": "KY",
+   "Zip": "40065"
+  },
+  {
+   "Address1": "7064 TEST ST",
+   "Address2": " ",
+   "City": "SHELBYVILLE",
+   "Location": "TESTOWNER 0DBA45",
+   "Name": "TESTOWNER A2B230",
+   "OBJECTID": 25,
+   "PARCEL_ID": "028-00-028B",
+   "State": "KY",
+   "Zip": "40065-"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/VqPd1Ybcc46AvijK/arcgis/rest/services/Parcels_Service/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.3024946,
+    38.3252586
+   ]
+  },
+  {
+   "centroid": [
+    -85.3028962,
+    38.3231837
+   ]
+  },
+  {
+   "centroid": [
+    -85.3010907,
+    38.3204439
+   ]
+  },
+  {
+   "centroid": [
+    -85.3010804,
+    38.3170362
+   ]
+  },
+  {
+   "centroid": [
+    -85.2998275,
+    38.3179586
+   ]
+  },
+  {
+   "centroid": [
+    -85.3012199,
+    38.3176161
+   ]
+  },
+  {
+   "centroid": [
+    -85.2980556,
+    38.3177676
+   ]
+  },
+  {
+   "centroid": [
+    -85.2987036,
+    38.3176152
+   ]
+  },
+  {
+   "centroid": [
+    -85.2983682,
+    38.3176903
+   ]
+  },
+  {
+   "centroid": [
+    -85.2987655,
+    38.3198942
+   ]
+  },
+  {
+   "centroid": [
+    -85.2993054,
+    38.322885
+   ]
+  },
+  {
+   "centroid": [
+    -85.2925498,
+    38.3231825
+   ]
+  },
+  {
+   "centroid": [
+    -85.2959508,
+    38.3225952
+   ]
+  },
+  {
+   "centroid": [
+    -85.2951752,
+    38.3191795
+   ]
+  },
+  {
+   "centroid": [
+    -85.2948036,
+    38.3199865
+   ]
+  },
+  {
+   "centroid": [
+    -85.2935461,
+    38.3188195
+   ]
+  },
+  {
+   "centroid": [
+    -85.2937843,
+    38.3194815
+   ]
+  },
+  {
+   "centroid": [
+    -85.2939925,
+    38.3200005
+   ]
+  },
+  {
+   "centroid": [
+    -85.2942453,
+    38.3205992
+   ]
+  },
+  {
+   "centroid": [
+    -85.2941165,
+    38.3202905
+   ]
+  },
+  {
+   "centroid": [
+    -85.3019772,
+    38.3221348
+   ]
+  },
+  {
+   "centroid": [
+    -85.3014833,
+    38.321359
+   ]
+  },
+  {
+   "centroid": [
+    -85.3003624,
+    38.3171856
+   ]
+  },
+  {
+   "centroid": [
+    -85.2998256,
+    38.3173158
+   ]
+  },
+  {
+   "centroid": [
+    -85.2985155,
+    38.316111
+   ]
+  }
+ ],
+ "where": "1=1"
+}

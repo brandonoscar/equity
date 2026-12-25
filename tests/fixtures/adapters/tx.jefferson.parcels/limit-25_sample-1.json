@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "HS": "HS",
+   "OBJECTID": 1,
+   "addr_city": "LAGO VISTA",
+   "addr_line1": "TESTOWNER AE8451",
+   "addr_line2": "TESTOWNER 2CE134",
+   "addr_state": "TX",
+   "file_as_na": "TESTOWNER 352989",
+   "prop_id": 13546,
+   "situs": "TESTOWNER F5061C",
+   "situs_city": "BEAUMONT",
+   "situs_st_1": "TESTOWNER ADA999",
+   "situs_st_2": "TESTOWNER 2E0D7F",
+   "situs_zip": "77713",
+   "state_code": "A1",
+   "zip": "78645"
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 2,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5254,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": "HS",
+   "OBJECTID": 3,
+   "addr_city": "BEAUMONT",
+   "addr_line1": " ",
+   "addr_line2": "TESTOWNER 38369E",
+   "addr_state": "TX",
+   "file_as_na": "TESTOWNER 912FAB",
+   "prop_id": 13547,
+   "situs": "TESTOWNER 32CE06",
+   "situs_city": "BEAUMONT",
+   "situs_st_1": "TESTOWNER ADA999",
+   "situs_st_2": "TESTOWNER 2E0D7F",
+   "situs_zip": "77713",
+   "state_code": "A1",
+   "zip": "77713"
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 4,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5255,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": "HS",
+   "OBJECTID": 5,
+   "addr_city": "BEAUMONT",
+   "addr_line1": " ",
+   "addr_line2": "TESTOWNER 314B8D",
+   "addr_state": "TX",
+   "file_as_na": "TESTOWNER E21F69",
+   "prop_id": 14341,
+   "situs": "TESTOWNER 98C22C",
+   "situs_city": "BEAUMONT",
+   "situs_st_1": "TESTOWNER E5B501",
+   "situs_st_2": "TESTOWNER AA8CDA",
+   "situs_zip": "77706",
+   "state_code": "A1",
+   "zip": "77706"
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 6,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408600,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": "HS",
+   "OBJECTID": 7,
+   "addr_city": "BEAUMONT",
+   "addr_line1": "TESTOWNER 2CFF37",
+   "addr_line2": "TESTOWNER E8CD63",
+   "addr_state": "TX",
+   "file_as_na": "TESTOWNER A9989E",
+   "prop_id": 24855,
+   "situs": "TESTOWNER 27DC70",
+   "situs_city": "BEAUMONT",
+   "situs_st_1": "TESTOWNER 9FD6C6",
+   "situs_st_2": "TESTOWNER 7CAFF1",
+   "situs_zip": "77703",
+   "state_code": "A1",
+   "zip": "77703"
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 8,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408600,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 9,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5256,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 10,
+   "addr_city": "BEAUMONT",
+   "addr_line1": " ",
+   "addr_line2": "TESTOWNER 3E47D5",
+   "addr_state": "TX",
+   "file_as_na": "TESTOWNER 12C353",
+   "prop_id": 4,
+   "situs": "TESTOWNER 7DD645",
+   "situs_city": "BEAUMONT",
+   "situs_st_1": "TESTOWNER 7A52BB",
+   "situs_st_2": " ",
+   "situs_zip": "77703",
+   "state_code": "A1",
+   "zip": "77703"
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 11,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5257,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 12,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408601,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 13,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408601,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 14,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5258,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 15,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5259,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 16,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408602,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 17,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408602,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 18,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5260,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 19,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5261,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 20,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408603,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 21,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408603,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 22,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5262,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 23,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 5263,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 24,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408604,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  },
+  {
+   "HS": " ",
+   "OBJECTID": 25,
+   "addr_city": " ",
+   "addr_line1": " ",
+   "addr_line2": " ",
+   "addr_state": " ",
+   "file_as_na": "TESTOWNER 1480FF",
+   "prop_id": 408604,
+   "situs": " ",
+   "situs_city": " ",
+   "situs_st_1": " ",
+   "situs_st_2": " ",
+   "situs_zip": " ",
+   "state_code": "C1",
+   "zip": " "
+  }
+ ],
+ "layer": "https://services.arcgis.com/ZXAF35aJr7XcgDMv/arcgis/rest/services/Parcel_JeffersonCAD/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -94.1887102,
+    30.1693265
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908351,
+    30.1396082
+   ]
+  },
+  {
+   "centroid": [
+    -94.1890164,
+    30.1693248
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908351,
+    30.1396082
+   ]
+  },
+  {
+   "centroid": [
+    -94.1472216,
+    30.1108053
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908351,
+    30.1396082
+   ]
+  },
+  {
+   "centroid": [
+    -94.115017,
+    30.1241938
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908351,
+    30.1396082
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908327,
+    30.1394708
+   ]
+  },
+  {
+   "centroid": [
+    -94.1381401,
+    30.1199431
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908327,
+    30.1394708
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908327,
+    30.1394708
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908327,
+    30.1394708
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908303,
+    30.1393333
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908303,
+    30.1393333
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908303,
+    30.1393333
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908303,
+    30.1393333
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908279,
+    30.1391958
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908279,
+    30.1391958
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908279,
+    30.1391958
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908279,
+    30.1391958
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908255,
+    30.1390584
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908255,
+    30.1390584
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908255,
+    30.1390584
+   ]
+  },
+  {
+   "centroid": [
+    -94.1908255,
+    30.1390584
+   ]
+  }
+ ],
+ "where": "1=1"
+}

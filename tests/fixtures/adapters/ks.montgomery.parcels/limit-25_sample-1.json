@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "Class": "R - Residential",
+   "OBJECTID": 1,
+   "OwnerAddr1": "TESTOWNER 64D978",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 232C63",
+   "ParcelID": "0630872501015013000",
+   "Situs": "TESTOWNER 23C65A",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 43550
+  },
+  {
+   "Class": "R - Residential",
+   "OBJECTID": 2,
+   "OwnerAddr1": "TESTOWNER CE9F37",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 3D17B6",
+   "ParcelID": "0630872501016005000",
+   "Situs": "TESTOWNER 814B68",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 62270
+  },
+  {
+   "Class": "R - Residential",
+   "OBJECTID": 3,
+   "OwnerAddr1": "TESTOWNER 74F0E4",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "ARLINGTON, TX 76017",
+   "OwnerName": "TESTOWNER 5F6963",
+   "ParcelID": "0630872501012001000",
+   "Situs": "TESTOWNER 5566D6",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 299110
+  },
+  {
+   "Class": "R - Residential",
+   "OBJECTID": 4,
+   "OwnerAddr1": "TESTOWNER AA742E",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 0B8B64",
+   "ParcelID": "0630872502011018000",
+   "Situs": "TESTOWNER 9DA73D",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 166420
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 5,
+   "OwnerAddr1": "TESTOWNER DE1177",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 4F3789 INC",
+   "ParcelID": "0630352200000006010",
+   "Situs": "TESTOWNER 5090E7",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 693310
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 6,
+   "OwnerAddr1": "TESTOWNER DE1177",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 4F3789 INC",
+   "ParcelID": "0630352200000006000",
+   "Situs": "TESTOWNER 5090E7",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 183780
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 7,
+   "OwnerAddr1": "TESTOWNER DE1177",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 4F3789 INC",
+   "ParcelID": "0630362300000003000",
+   "Situs": "TESTOWNER B1CD27",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 295250
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 8,
+   "OwnerAddr1": "TESTOWNER E7FD0B",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "SYCAMORE, KS 67363",
+   "OwnerName": "TESTOWNER 58D61B",
+   "ParcelID": "0630362300000005000",
+   "Situs": "TESTOWNER 52CCF1",
+   "SitusCity": "Neodesha",
+   "SitusState": "KS",
+   "Value": 6710
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 9,
+   "OwnerAddr1": "TESTOWNER 6DA29D",
+   "OwnerAddr2": "TESTOWNER 3F7B52",
+   "OwnerCSZ": "SYCAMORE, KS 67363",
+   "OwnerName": "TESTOWNER FC9385",
+   "ParcelID": "0630362404002001000",
+   "Situs": "TESTOWNER 6E39DB",
+   "SitusCity": "Sycamore",
+   "SitusState": "KS",
+   "Value": 7090
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 10,
+   "OwnerAddr1": "TESTOWNER 6DA29D",
+   "OwnerAddr2": "TESTOWNER 3F7B52",
+   "OwnerCSZ": "SYCAMORE, KS 67363",
+   "OwnerName": "TESTOWNER FC9385",
+   "ParcelID": "0630362404001001000",
+   "Situs": "TESTOWNER 8F0E16",
+   "SitusCity": "Sycamore",
+   "SitusState": "KS",
+   "Value": 15530
+  },
+  {
+   "Class": "C - Commercial & Industrial",
+   "OBJECTID": 11,
+   "OwnerAddr1": "TESTOWNER 53BFF0",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "ATLANTA, GA 31139",
+   "OwnerName": "TESTOWNER 590B04 INC",
+   "ParcelID": "0630362404001001010",
+   "Situs": "TESTOWNER DEEC7E",
+   "SitusCity": "Sycamore",
+   "SitusState": "KS",
+   "Value": 16960
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 12,
+   "OwnerAddr1": "TESTOWNER 912A9E",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 76BF15 LLC",
+   "ParcelID": "0630362300000007070",
+   "Situs": "TESTOWNER B68F69",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 1830
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 13,
+   "OwnerAddr1": "TESTOWNER 6E4176",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 38A152",
+   "ParcelID": "0630362300000007050",
+   "Situs": "TESTOWNER 8E52CD",
+   "SitusCity": "Neodesha",
+   "SitusState": "KS",
+   "Value": 910
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 14,
+   "OwnerAddr1": "TESTOWNER 619F56",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "HAMILTON, MT 59840",
+   "OwnerName": "TESTOWNER 679B1D",
+   "ParcelID": "0630362300000007060",
+   "Situs": "TESTOWNER B68F69",
+   "SitusCity": "Neodesha",
+   "SitusState": "KS",
+   "Value": 920
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 15,
+   "OwnerAddr1": "TESTOWNER 912A9E",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 76BF15 LLC",
+   "ParcelID": "0630362300000007020",
+   "Situs": "TESTOWNER 794AA4",
+   "SitusCity": "Neodesha",
+   "SitusState": "KS",
+   "Value": 8660
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 16,
+   "OwnerAddr1": "TESTOWNER 912A9E",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 76BF15 LLC",
+   "ParcelID": "0630362300000007010",
+   "Situs": "TESTOWNER 9DAF90",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 95370
+  },
+  {
+   "Class": "R - Residential",
+   "OBJECTID": 17,
+   "OwnerAddr1": "TESTOWNER 516074",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "INDEPENDENCE, KS 67301",
+   "OwnerName": "TESTOWNER 4921F3",
+   "ParcelID": "0630352100000004000",
+   "Situs": "TESTOWNER A8CAE1",
+   "SitusCity": "Independence",
+   "SitusState": "KS",
+   "Value": 314570
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 18,
+   "OwnerAddr1": "TESTOWNER 3BD9A1",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "ELK CITY, KS 67344",
+   "OwnerName": "TESTOWNER 330408",
+   "ParcelID": "0630341900000003000",
+   "Situs": "TESTOWNER D7B818",
+   "SitusCity": "Elk City",
+   "SitusState": "KS",
+   "Value": 11410
+  },
+  {
+   "Class": "A - Agricultural Use",
+   "OBJECTID": 19,
+   "OwnerAddr1": "TESTOWNER 0BE535",
+   "OwnerAddr2": "TESTOWNER 7A6C01",
+   "OwnerCSZ": "FREDONIA, KS 66736-0562",
+   "OwnerName": "TESTOWNER 2C2DCF INC",
+   "ParcelID": "0630341900000002000",
+   "Situs": "TESTOWNER A3990D",
+   "SitusCity": "Elk City",
+   "SitusState": "KS",
+   "Value": 6860
+  },
+  {
+   "Class": "E - Exempt",
+   "OBJECTID": 20,
+   "OwnerAddr1": "TESTOWNER 0B7A3B",
+   "OwnerAddr2": "TESTOWNER CEAF66",
+   "OwnerCSZ": "CHERRYVALE, KS 67335",
+   "OwnerName": "TESTOWNER 21C2CF",
+   "ParcelID": "0630193220000005000",
+   "Situs": "TESTOWNER 871700",
+   "SitusCity": "Cherryvale",
+   "SitusState": "KS",
+   "Value": 18910
+  },
+  {
+   "Class": "V - Vacant",
+   "OBJECTID": 21,
+   "OwnerAddr1": "TESTOWNER 926205",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "BILLINGS, MO 65610",
+   "OwnerName": "TESTOWNER FC84B5",
+   "ParcelID": "0630193220000004010",
+   "Situs": "TESTOWNER E9C9E0",
+   "SitusCity": "Cherryvale",
+   "SitusState": "KS",
+   "Value": 28970
+  },
+  {
+   "Class": "R - Residential",
+   "OBJECTID": 22,
+   "OwnerAddr1": "TESTOWNER 0B2B0B",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "CHERRYVALE, KS 67335",
+   "OwnerName": "TESTOWNER 8A2596",
+   "ParcelID": "0630193220000003000",
+   "Situs": "TESTOWNER DDBF7D",
+   "SitusCity": "Cherryvale",
+   "SitusState": "KS",
+   "Value": 53920
+  },
+  {
+   "Class": "R - Residential",
+   "OBJECTID": 23,
+   "OwnerAddr1": "TESTOWNER D19EB6",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "EVERETT, WA 98210",
+   "OwnerName": "TESTOWNER 140D29",
+   "ParcelID": "0630183300000009010",
+   "Situs": "TESTOWNER 586A2F",
+   "SitusCity": "Cherryvale",
+   "SitusState": "KS",
+   "Value": 310
+  },
+  {
+   "Class": "C - Commercial & Industrial",
+   "OBJECTID": 24,
+   "OwnerAddr1": "TESTOWNER C816BC",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "ERIE, KS 66733",
+   "OwnerName": "TESTOWNER B444A1 LLC",
+   "ParcelID": "0630183300000009000",
+   "Situs": "TESTOWNER 9D1D1B",
+   "SitusCity": "Cherryvale",
+   "SitusState": "KS",
+   "Value": 77820
+  },
+  {
+   "Class": "F - Farm Homesite",
+   "OBJECTID": 25,
+   "OwnerAddr1": "TESTOWNER 78B5E5",
+   "OwnerAddr2": "",
+   "OwnerCSZ": "CHERRYVALE, KS 67335",
+   "OwnerName": "TESTOWNER 1E4E43",
+   "ParcelID": "0630183300000011000",
+   "Situs": "TESTOWNER 2E4326",
+   "SitusCity": "Cherryvale",
+   "SitusState": "KS",
+   "Value": 93710
+  }
+ ],
+ "layer": "https://services8.arcgis.com/NlV1tPHJ1eShmjwO/arcgis/rest/services/MontgomeryCountyKS_BeaconUpdated/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -95.712287,
+    37.2339051
+   ]
+  },
+  {
+   "centroid": [
+    -95.7116298,
+    37.2338879
+   ]
+  },
+  {
+   "centroid": [
+    -95.7174315,
+    37.2332672
+   ]
+  },
+  {
+   "centroid": [
+    -95.7229604,
+    37.2339532
+   ]
+  },
+  {
+   "centroid": [
+    -95.7608342,
+    37.33107
+   ]
+  },
+  {
+   "centroid": [
+    -95.7519638,
+    37.3310134
+   ]
+  },
+  {
+   "centroid": [
+    -95.7449607,
+    37.3309472
+   ]
+  },
+  {
+   "centroid": [
+    -95.7404509,
+    37.332667
+   ]
+  },
+  {
+   "centroid": [
+    -95.7169964,
+    37.332425
+   ]
+  },
+  {
+   "centroid": [
+    -95.7119821,
+    37.3328298
+   ]
+  },
+  {
+   "centroid": [
+    -95.7113961,
+    37.3339983
+   ]
+  },
+  {
+   "centroid": [
+    -95.7330588,
+    37.3325099
+   ]
+  },
+  {
+   "centroid": [
+    -95.731678,
+    37.3346563
+   ]
+  },
+  {
+   "centroid": [
+    -95.7319601,
+    37.3324371
+   ]
+  },
+  {
+   "centroid": [
+    -95.7358113,
+    37.3330511
+   ]
+  },
+  {
+   "centroid": [
+    -95.7357821,
+    37.3364908
+   ]
+  },
+  {
+   "centroid": [
+    -95.7672993,
+    37.3391561
+   ]
+  },
+  {
+   "centroid": [
+    -95.8173589,
+    37.3384918
+   ]
+  },
+  {
+   "centroid": [
+    -95.8130998,
+    37.3384747
+   ]
+  },
+  {
+   "centroid": [
+    -95.5575845,
+    37.2962125
+   ]
+  },
+  {
+   "centroid": [
+    -95.5617548,
+    37.2969895
+   ]
+  },
+  {
+   "centroid": [
+    -95.5696101,
+    37.2985722
+   ]
+  },
+  {
+   "centroid": [
+    -95.5442124,
+    37.2990542
+   ]
+  },
+  {
+   "centroid": [
+    -95.5453798,
+    37.2972446
+   ]
+  },
+  {
+   "centroid": [
+    -95.5407595,
+    37.2978972
+   ]
+  }
+ ],
+ "where": "1=1"
+}

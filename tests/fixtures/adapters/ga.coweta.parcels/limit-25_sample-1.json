@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "City": "ATLANTA             ",
+   "CurrentValue": 1289457,
+   "OBJECTID": 8633812,
+   "OwnerName": "TESTOWNER 2BACEE",
+   "ParcelNumber": "001  4156 001",
+   "State": "GA",
+   "StreetAddress": "6265 TEST ST",
+   "Zip": "30334     "
+  },
+  {
+   "City": "TUCKER              ",
+   "CurrentValue": 192160,
+   "OBJECTID": 8633813,
+   "OwnerName": "TESTOWNER 9E8D2C",
+   "ParcelNumber": "001  4161 001",
+   "State": "GA",
+   "StreetAddress": "5801 TEST ST",
+   "Zip": "30085     "
+  },
+  {
+   "City": "ATLANTA             ",
+   "CurrentValue": 8540,
+   "OBJECTID": 8633814,
+   "OwnerName": "TESTOWNER 2BACEE",
+   "ParcelNumber": "001  4161 002",
+   "State": "GA",
+   "StreetAddress": "6645 TEST ST",
+   "Zip": "30334     "
+  },
+  {
+   "City": "                    ",
+   "CurrentValue": 1,
+   "OBJECTID": 8633815,
+   "OwnerName": "TESTOWNER DB0C4E CO",
+   "ParcelNumber": "001  4176 001",
+   "State": "  ",
+   "StreetAddress": "                                        ",
+   "Zip": "          "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 731662,
+   "OBJECTID": 8633816,
+   "OwnerName": "TESTOWNER E3582D",
+   "ParcelNumber": "001  4176 002",
+   "State": "GA",
+   "StreetAddress": "5616 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 731662,
+   "OBJECTID": 8633817,
+   "OwnerName": "TESTOWNER E3582D",
+   "ParcelNumber": "001  4176 002",
+   "State": "GA",
+   "StreetAddress": "5616 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 107174,
+   "OBJECTID": 8633818,
+   "OwnerName": "TESTOWNER EDBF3D",
+   "ParcelNumber": "002  4141 001",
+   "State": "GA",
+   "StreetAddress": "3631 TEST ST",
+   "Zip": "30265     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 333317,
+   "OBJECTID": 8633819,
+   "OwnerName": "TESTOWNER 814349",
+   "ParcelNumber": "002  4154 001",
+   "State": "GA",
+   "StreetAddress": "891 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 401268,
+   "OBJECTID": 8633820,
+   "OwnerName": "TESTOWNER 956FFC",
+   "ParcelNumber": "002  4154 002",
+   "State": "GA",
+   "StreetAddress": "3172 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 144009,
+   "OBJECTID": 8633821,
+   "OwnerName": "TESTOWNER DD2F0E",
+   "ParcelNumber": "002  4154 003",
+   "State": "GA",
+   "StreetAddress": "6481 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 430047,
+   "OBJECTID": 8633822,
+   "OwnerName": "TESTOWNER 0AF1A3",
+   "ParcelNumber": "002  4154 004",
+   "State": "GA",
+   "StreetAddress": "5667 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 209660,
+   "OBJECTID": 8633823,
+   "OwnerName": "TESTOWNER 5F1F33",
+   "ParcelNumber": "002  4154 005",
+   "State": "GA",
+   "StreetAddress": "5699 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 188923,
+   "OBJECTID": 8633824,
+   "OwnerName": "TESTOWNER 4E2D86",
+   "ParcelNumber": "002  4154 006",
+   "State": "GA",
+   "StreetAddress": "1496 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 44476,
+   "OBJECTID": 8633825,
+   "OwnerName": "TESTOWNER 509AE8",
+   "ParcelNumber": "002  4154 007",
+   "State": "GA",
+   "StreetAddress": "9081 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "BUFORD              ",
+   "CurrentValue": 288912,
+   "OBJECTID": 8633826,
+   "OwnerName": "TESTOWNER F0C804",
+   "ParcelNumber": "002  4154 008",
+   "State": "GA",
+   "StreetAddress": "2878 TEST ST",
+   "Zip": "30519     "
+  },
+  {
+   "City": "TUCKER              ",
+   "CurrentValue": 644070,
+   "OBJECTID": 8633827,
+   "OwnerName": "TESTOWNER 9E8D2C",
+   "ParcelNumber": "002  4162 001",
+   "State": "GA",
+   "StreetAddress": "5175 TEST ST",
+   "Zip": "30085     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 302786,
+   "OBJECTID": 8633828,
+   "OwnerName": "TESTOWNER AB0062",
+   "ParcelNumber": "002  4163 001",
+   "State": "GA",
+   "StreetAddress": "5000 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "DOUGLASVILLE        ",
+   "CurrentValue": 214750,
+   "OBJECTID": 8633829,
+   "OwnerName": "TESTOWNER 1CE624",
+   "ParcelNumber": "002  4163 002",
+   "State": "GA",
+   "StreetAddress": "4970 TEST ST",
+   "Zip": "30135     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 462355,
+   "OBJECTID": 8633830,
+   "OwnerName": "TESTOWNER 298272 LLC",
+   "ParcelNumber": "002  4164 001",
+   "State": "GA",
+   "StreetAddress": "4681 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 376764,
+   "OBJECTID": 8633831,
+   "OwnerName": "TESTOWNER 0C705F",
+   "ParcelNumber": "002  4164 002",
+   "State": "GA",
+   "StreetAddress": "3046 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "ATLANTA             ",
+   "CurrentValue": 196738,
+   "OBJECTID": 8633832,
+   "OwnerName": "TESTOWNER 2BACEE",
+   "ParcelNumber": "002  4175 001",
+   "State": "GA",
+   "StreetAddress": "6645 TEST ST",
+   "Zip": "30334     "
+  },
+  {
+   "City": "SANDY               ",
+   "CurrentValue": 196739,
+   "OBJECTID": 8633833,
+   "OwnerName": "TESTOWNER 9E34E7",
+   "ParcelNumber": "003  4149 001",
+   "State": "UT",
+   "StreetAddress": "3311 TEST ST",
+   "Zip": "84070     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 180630,
+   "OBJECTID": 8633834,
+   "OwnerName": "TESTOWNER 986B6B",
+   "ParcelNumber": "003  4149 002",
+   "State": "GA",
+   "StreetAddress": "1325 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 6891,
+   "OBJECTID": 8633835,
+   "OwnerName": "TESTOWNER E02908",
+   "ParcelNumber": "003  4149 003",
+   "State": "GA",
+   "StreetAddress": "595 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "CurrentValue": 989986,
+   "OBJECTID": 8633836,
+   "OwnerName": "TESTOWNER AB0062",
+   "ParcelNumber": "003  4150 001",
+   "State": "GA",
+   "StreetAddress": "5707 TEST ST",
+   "Zip": "30263     "
+  }
+ ],
+ "layer": "https://services1.arcgis.com/AaPyNbrJpNGryRqh/arcgis/rest/services/WeeklyUpdate_WinGapParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.9962113,
+    33.43035
+   ]
+  },
+  {
+   "centroid": [
+    -85.0001106,
+    33.4231515
+   ]
+  },
+  {
+   "centroid": [
+    -85.0046709,
+    33.4213432
+   ]
+  },
+  {
+   "centroid": [
+    -85.0119012,
+    33.4231648
+   ]
+  },
+  {
+   "centroid": [
+    -85.007053,
+    33.4231034
+   ]
+  },
+  {
+   "centroid": [
+    -85.007053,
+    33.4231034
+   ]
+  },
+  {
+   "centroid": [
+    -84.9872286,
+    33.413846
+   ]
+  },
+  {
+   "centroid": [
+    -84.9894719,
+    33.4180537
+   ]
+  },
+  {
+   "centroid": [
+    -84.9884021,
+    33.4200758
+   ]
+  },
+  {
+   "centroid": [
+    -84.9878387,
+    33.4176715
+   ]
+  },
+  {
+   "centroid": [
+    -84.9857214,
+    33.4197442
+   ]
+  },
+  {
+   "centroid": [
+    -84.9900739,
+    33.4201015
+   ]
+  },
+  {
+   "centroid": [
+    -84.9868931,
+    33.4198986
+   ]
+  },
+  {
+   "centroid": [
+    -84.9890583,
+    33.4157326
+   ]
+  },
+  {
+   "centroid": [
+    -84.9882567,
+    33.4145877
+   ]
+  },
+  {
+   "centroid": [
+    -84.9984642,
+    33.4166309
+   ]
+  },
+  {
+   "centroid": [
+    -85.002973,
+    33.4106367
+   ]
+  },
+  {
+   "centroid": [
+    -85.0020555,
+    33.4063765
+   ]
+  },
+  {
+   "centroid": [
+    -85.0005441,
+    33.4004584
+   ]
+  },
+  {
+   "centroid": [
+    -84.9975811,
+    33.3983189
+   ]
+  },
+  {
+   "centroid": [
+    -85.0089192,
+    33.4178254
+   ]
+  },
+  {
+   "centroid": [
+    -84.9916194,
+    33.3751241
+   ]
+  },
+  {
+   "centroid": [
+    -84.9959163,
+    33.3796851
+   ]
+  },
+  {
+   "centroid": [
+    -84.994916,
+    33.3796011
+   ]
+  },
+  {
+   "centroid": [
+    -84.9915865,
+    33.3841269
+   ]
+  }
+ ],
+ "where": "1=1"
+}

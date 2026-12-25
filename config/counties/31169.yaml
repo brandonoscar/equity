@@ -1,0 +1,30 @@
+source_id: ne.thayer.parcels
+state: NE
+# Thayer County (NE) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Thayer_Parcels_2026_2; 7,204
+# rows on 2026-12-18, last edited 2026-12-11).
+# Taxpayer names, mailing address and assessed values. Situs is one string without commas
+# ('NUMBER STREET CITY NE ZIP') and is not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Thayer_Parcels_2026_2/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "169"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PID            # '850012228' style
+  owner1: Taxpayer_Name_1
+  owner2: Taxpayer_Name_2
+  mail_line1: Address_1
+  mail_city: Address_City
+  mail_state: Address_State
+  mail_zip: Address_Postal_Code
+  assessed_value: Total_Assessed_Value
+value_basis: "Total_Assessed_Value = the assessor's assessed value (Nebraska assesses residential and commercial at actual value and agricultural land at 75% of it); no roll-year field, so it is recorded as observed on the retrieval date (layer updated 2026-12-11)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cfb65bdaca564e08a84d17b1a99a3624
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Thayer_Parcels_2026_2', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item f6370f3098174d93829151023e18cef5) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

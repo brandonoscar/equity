@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "GIS_Parcel_Number": "050534400005",
+   "OBJECTID": 1,
+   "TSC_Owner1": "TESTOWNER 42226A"
+  },
+  {
+   "GIS_Parcel_Number": "060634400004",
+   "OBJECTID": 2,
+   "TSC_Owner1": "TESTOWNER 9C0EF6"
+  },
+  {
+   "GIS_Parcel_Number": "050536300014",
+   "OBJECTID": 3,
+   "TSC_Owner1": "TESTOWNER DB3265"
+  },
+  {
+   "GIS_Parcel_Number": "050531300002",
+   "OBJECTID": 4,
+   "TSC_Owner1": "TESTOWNER B2D7D8"
+  },
+  {
+   "GIS_Parcel_Number": "060634300005",
+   "OBJECTID": 5,
+   "TSC_Owner1": "TESTOWNER 9C0EF6"
+  },
+  {
+   "GIS_Parcel_Number": "050532000001",
+   "OBJECTID": 6,
+   "TSC_Owner1": "TESTOWNER 3EC34C"
+  },
+  {
+   "GIS_Parcel_Number": "050532300004",
+   "OBJECTID": 7,
+   "TSC_Owner1": "TESTOWNER 3FC9F7"
+  },
+  {
+   "GIS_Parcel_Number": "060635400003",
+   "OBJECTID": 8,
+   "TSC_Owner1": "TESTOWNER 7E59D6"
+  },
+  {
+   "GIS_Parcel_Number": "060631200003",
+   "OBJECTID": 9,
+   "TSC_Owner1": "TESTOWNER 1D7C7A"
+  },
+  {
+   "GIS_Parcel_Number": "060631200001",
+   "OBJECTID": 10,
+   "TSC_Owner1": "TESTOWNER 5690E6"
+  },
+  {
+   "GIS_Parcel_Number": "0505ROW",
+   "OBJECTID": 11,
+   "TSC_Owner1": null
+  },
+  {
+   "GIS_Parcel_Number": "050525300002",
+   "OBJECTID": 12,
+   "TSC_Owner1": "TESTOWNER BC1D41 CO"
+  },
+  {
+   "GIS_Parcel_Number": "060631100002",
+   "OBJECTID": 13,
+   "TSC_Owner1": "TESTOWNER 5690E6"
+  },
+  {
+   "GIS_Parcel_Number": "050536200005",
+   "OBJECTID": 14,
+   "TSC_Owner1": "TESTOWNER B20C27"
+  },
+  {
+   "GIS_Parcel_Number": "050530300013",
+   "OBJECTID": 15,
+   "TSC_Owner1": "TESTOWNER 520446"
+  },
+  {
+   "GIS_Parcel_Number": "0505ROW",
+   "OBJECTID": 16,
+   "TSC_Owner1": null
+  },
+  {
+   "GIS_Parcel_Number": "060625400008",
+   "OBJECTID": 17,
+   "TSC_Owner1": "TESTOWNER E632C5"
+  },
+  {
+   "GIS_Parcel_Number": "0505ROW",
+   "OBJECTID": 18,
+   "TSC_Owner1": null
+  },
+  {
+   "GIS_Parcel_Number": "050530300014",
+   "OBJECTID": 19,
+   "TSC_Owner1": "TESTOWNER 66980A"
+  },
+  {
+   "GIS_Parcel_Number": "050530300015",
+   "OBJECTID": 20,
+   "TSC_Owner1": "TESTOWNER 66980A"
+  },
+  {
+   "GIS_Parcel_Number": "050530300007",
+   "OBJECTID": 21,
+   "TSC_Owner1": "TESTOWNER 496EBD"
+  },
+  {
+   "GIS_Parcel_Number": "010107100054",
+   "OBJECTID": 22,
+   "TSC_Owner1": "TESTOWNER 8F2EDB"
+  },
+  {
+   "GIS_Parcel_Number": "010108100011",
+   "OBJECTID": 23,
+   "TSC_Owner1": "TESTOWNER A3CEA2 LLC"
+  },
+  {
+   "GIS_Parcel_Number": "010107200003",
+   "OBJECTID": 24,
+   "TSC_Owner1": "TESTOWNER 493A7F"
+  },
+  {
+   "GIS_Parcel_Number": "050531100001",
+   "OBJECTID": 25,
+   "TSC_Owner1": "TESTOWNER 13C449 LLC"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/gnvxvf9aoRBjW15Q/ArcGIS/rest/services/ClintonILFeatures/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -89.638645,
+    38.5696131
+   ]
+  },
+  {
+   "centroid": [
+    -89.5234675,
+    38.5689035
+   ]
+  },
+  {
+   "centroid": [
+    -89.6088934,
+    38.5697641
+   ]
+  },
+  {
+   "centroid": [
+    -89.7006883,
+    38.5697573
+   ]
+  },
+  {
+   "centroid": [
+    -89.5281424,
+    38.5689313
+   ]
+  },
+  {
+   "centroid": [
+    -89.6863552,
+    38.5702352
+   ]
+  },
+  {
+   "centroid": [
+    -89.6794648,
+    38.5698546
+   ]
+  },
+  {
+   "centroid": [
+    -89.5029657,
+    38.5702988
+   ]
+  },
+  {
+   "centroid": [
+    -89.5766602,
+    38.5824985
+   ]
+  },
+  {
+   "centroid": [
+    -89.5793104,
+    38.5792359
+   ]
+  },
+  {
+   "centroid": [
+    -89.6060842,
+    38.5830171
+   ]
+  },
+  {
+   "centroid": [
+    -89.6121327,
+    38.5830608
+   ]
+  },
+  {
+   "centroid": [
+    -89.583999,
+    38.5811219
+   ]
+  },
+  {
+   "centroid": [
+    -89.6004759,
+    38.5828263
+   ]
+  },
+  {
+   "centroid": [
+    -89.7028121,
+    38.5828811
+   ]
+  },
+  {
+   "centroid": [
+    -89.6060859,
+    38.5831192
+   ]
+  },
+  {
+   "centroid": [
+    -89.4797469,
+    38.5813541
+   ]
+  },
+  {
+   "centroid": [
+    -89.705116,
+    38.5827095
+   ]
+  },
+  {
+   "centroid": [
+    -89.7054321,
+    38.5831029
+   ]
+  },
+  {
+   "centroid": [
+    -89.7048154,
+    38.5831075
+   ]
+  },
+  {
+   "centroid": [
+    -89.7039193,
+    38.583117
+   ]
+  },
+  {
+   "centroid": [
+    -89.5941083,
+    38.723956
+   ]
+  },
+  {
+   "centroid": [
+    -89.5672487,
+    38.7225644
+   ]
+  },
+  {
+   "centroid": [
+    -89.5765271,
+    38.7227673
+   ]
+  },
+  {
+   "centroid": [
+    -89.703319,
+    38.5787708
+   ]
+  }
+ ],
+ "where": "1=1"
+}

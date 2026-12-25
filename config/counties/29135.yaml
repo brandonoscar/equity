@@ -1,0 +1,30 @@
+source_id: mo.moniteau.parcels
+state: MO
+# Moniteau County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Moniteau_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (10,348 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address. No situs street on this layer; name2/name3 (care-of and second owners) are
+# not mapped.
+layer_url: https://moniteaugis.integritygis.com/Geocortex/Essentials/REST/sites/Moniteau_County_MO/map/mapservices/0/rest/services/x/MapServer/9
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "135"}
+fields:
+  parcel_id: PID
+  owner1: name
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+value_basis: "No value fields on this public layer."
+terms:
+  url: https://moniteaugis.integritygis.com/Geocortex/Essentials/REST/sites/Moniteau_County_MO
+  summary: "Moniteau County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Moniteau_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. moniteaugis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

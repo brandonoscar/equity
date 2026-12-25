@@ -1,0 +1,26 @@
+source_id: il.mercer.parcels
+state: IL
+# Mercer County (IL) county parcels with the roll owner columns joined, served by the Western
+# Illinois University GIS Center (map service 'mercer_parcels', layer 25 'county parcels'; 11,923
+# rows on 2026-12-18, PIN on 11,299, owner1_nam on 11,272): owner name and owner mailing address.
+# No property address or value fields in the layer.
+layer_url: https://gis.wiu.edu/arcgis/rest/services/mercer_parcels/MapServer/25
+order_by: OBJECTID
+location: rings             # MapServer without returnCentroid: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "131"}
+fields:
+  parcel_id: PIN        # 12-digit PIN '161636300004'
+  owner1: owner1_nam
+  mail_line1: owner1_add   # a 'C/O' line on some rows, the street then in owner1_a_1
+  mail_line2: owner1_a_1
+  mail_city_state_zip: owner1_csz   # 'ALEDO IL 612311234'
+  land_use_code: class
+value_basis: "No value fields in the layer: no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://gis.wiu.edu/arcgis/rest/services/mercer_parcels/MapServer
+  summary: "Western Illinois University GIS Center ArcGIS Server (gis.wiu.edu), which hosts the parcel maps of Hancock, McDonough and Mercer counties; map service 'mercer_parcels' ('county parcels'), public, no login, token or fee. Service iteminfo licenseInfo and accessInformation empty; no copyright, licence or use-constraint text on the service or layer (read 2026-12-18). gis.wiu.edu/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "Address1": "3450 TEST ST",
+   "Address2": "4814 TEST ST",
+   "City": "BISMARCK",
+   "OBJECTID_1": 1,
+   "PIN": "05725000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 00EC29",
+   "Zip": 58501
+  },
+  {
+   "Address1": "8541 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 2,
+   "PIN": "11333000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER ED381C",
+   "Zip": 58639
+  },
+  {
+   "Address1": "6109 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 3,
+   "PIN": "05030000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 7FD10C",
+   "Zip": 58639
+  },
+  {
+   "Address1": "1382 TEST ST",
+   "Address2": null,
+   "City": "MOTT",
+   "OBJECTID_1": 4,
+   "PIN": "17080000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 69DCFB",
+   "Zip": 58646
+  },
+  {
+   "Address1": "2439 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 5,
+   "PIN": "13480000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 216F59",
+   "Zip": 58639
+  },
+  {
+   "Address1": "1989 TEST ST",
+   "Address2": null,
+   "City": "MOORHEAD",
+   "OBJECTID_1": 6,
+   "PIN": "11940000",
+   "State": "MN",
+   "TAXPAYER": "TESTOWNER 847BAD",
+   "Zip": 56560
+  },
+  {
+   "Address1": "2351 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 7,
+   "PIN": "10970000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER EBFC83",
+   "Zip": 58639
+  },
+  {
+   "Address1": "7915 TEST ST",
+   "Address2": null,
+   "City": "ROCHESTER",
+   "OBJECTID_1": 8,
+   "PIN": "04185000",
+   "State": "MN",
+   "TAXPAYER": "TESTOWNER EE0747",
+   "Zip": 55901
+  },
+  {
+   "Address1": "5300 TEST ST",
+   "Address2": null,
+   "City": "REEDER",
+   "OBJECTID_1": 9,
+   "PIN": "08195000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 8F0040",
+   "Zip": 58649
+  },
+  {
+   "Address1": "5489 TEST ST",
+   "Address2": null,
+   "City": "LEMMON",
+   "OBJECTID_1": 10,
+   "PIN": "01515000",
+   "State": "SD",
+   "TAXPAYER": "TESTOWNER DA8BE6",
+   "Zip": 57638
+  },
+  {
+   "Address1": "596 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 11,
+   "PIN": "11420000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 3BE5D0 LLC",
+   "Zip": 58639
+  },
+  {
+   "Address1": "7922 TEST ST",
+   "Address2": null,
+   "City": "SPRING BUTTE TWP",
+   "OBJECTID_1": 12,
+   "PIN": "09505000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 27A684",
+   "Zip": 57638
+  },
+  {
+   "Address1": "4036 TEST ST",
+   "Address2": null,
+   "City": "LONE TREE",
+   "OBJECTID_1": 13,
+   "PIN": "12235000",
+   "State": "CO",
+   "TAXPAYER": "TESTOWNER 3F0A04",
+   "Zip": 80124
+  },
+  {
+   "Address1": "2670 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 14,
+   "PIN": "10370000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 667881",
+   "Zip": 58639
+  },
+  {
+   "Address1": "2351 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 15,
+   "PIN": "10720000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER EBFC83",
+   "Zip": 58639
+  },
+  {
+   "Address1": "414 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 16,
+   "PIN": "06275000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 5BE527",
+   "Zip": 58639
+  },
+  {
+   "Address1": "7557 TEST ST",
+   "Address2": null,
+   "City": "BISMARCK",
+   "OBJECTID_1": 17,
+   "PIN": "15615000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 18161B",
+   "Zip": 58503
+  },
+  {
+   "Address1": "4827 TEST ST",
+   "Address2": null,
+   "City": "FORT COLLINS",
+   "OBJECTID_1": 18,
+   "PIN": "11535000",
+   "State": "CO",
+   "TAXPAYER": "TESTOWNER 2977FA",
+   "Zip": 80528
+  },
+  {
+   "Address1": "8356 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 19,
+   "PIN": "05295000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 9640CE INC",
+   "Zip": 58639
+  },
+  {
+   "Address1": "8933 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 20,
+   "PIN": "04135000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 390057",
+   "Zip": 58639
+  },
+  {
+   "Address1": "7996 TEST ST",
+   "Address2": null,
+   "City": "DAYTON",
+   "OBJECTID_1": 21,
+   "PIN": "18580000",
+   "State": "MN",
+   "TAXPAYER": "TESTOWNER BDBAC9",
+   "Zip": 55327
+  },
+  {
+   "Address1": "3665 TEST ST",
+   "Address2": "7622 TEST ST",
+   "City": "ALEXANDRIA",
+   "OBJECTID_1": 22,
+   "PIN": "20640000",
+   "State": "VA",
+   "TAXPAYER": "TESTOWNER 284215 LLLP",
+   "Zip": 22314
+  },
+  {
+   "Address1": "6109 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 23,
+   "PIN": "08385000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 7FD10C",
+   "Zip": 58639
+  },
+  {
+   "Address1": "1878 TEST ST",
+   "Address2": null,
+   "City": "LEMMON",
+   "OBJECTID_1": 24,
+   "PIN": "10260000",
+   "State": "SD",
+   "TAXPAYER": "TESTOWNER D95975",
+   "Zip": 57638
+  },
+  {
+   "Address1": "6109 TEST ST",
+   "Address2": null,
+   "City": "HETTINGER",
+   "OBJECTID_1": 25,
+   "PIN": "17000000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 7FD10C",
+   "Zip": 58639
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Adams_County_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.6997436,
+    45.999403
+   ]
+  },
+  {
+   "centroid": [
+    -102.4918835,
+    46.0573827
+   ]
+  },
+  {
+   "centroid": [
+    -102.6991563,
+    46.0221756
+   ]
+  },
+  {
+   "centroid": [
+    -102.3880936,
+    46.1586256
+   ]
+  },
+  {
+   "centroid": [
+    -102.8140357,
+    46.0428518
+   ]
+  },
+  {
+   "centroid": [
+    -102.5335735,
+    46.0500818
+   ]
+  },
+  {
+   "centroid": [
+    -102.3993249,
+    46.1000736
+   ]
+  },
+  {
+   "centroid": [
+    -102.5127816,
+    46.0138221
+   ]
+  },
+  {
+   "centroid": [
+    -102.948951,
+    46.0283956
+   ]
+  },
+  {
+   "centroid": [
+    -102.2418537,
+    45.9623203
+   ]
+  },
+  {
+   "centroid": [
+    -102.4088811,
+    46.0446386
+   ]
+  },
+  {
+   "centroid": [
+    -102.1907157,
+    46.1058375
+   ]
+  },
+  {
+   "centroid": [
+    -102.6998332,
+    46.1080536
+   ]
+  },
+  {
+   "centroid": [
+    -102.336281,
+    46.0644128
+   ]
+  },
+  {
+   "centroid": [
+    -102.432309,
+    46.1061415
+   ]
+  },
+  {
+   "centroid": [
+    -102.8451954,
+    46.0283661
+   ]
+  },
+  {
+   "centroid": [
+    -102.2221037,
+    46.1801395
+   ]
+  },
+  {
+   "centroid": [
+    -102.5831062,
+    46.1080008
+   ]
+  },
+  {
+   "centroid": [
+    -102.6364387,
+    46.0140933
+   ]
+  },
+  {
+   "centroid": [
+    -102.5543633,
+    46.0065881
+   ]
+  },
+  {
+   "centroid": [
+    -102.8558856,
+    46.1732254
+   ]
+  },
+  {
+   "centroid": [
+    -102.793521,
+    46.2763978
+   ]
+  },
+  {
+   "centroid": [
+    -102.9176699,
+    45.9921863
+   ]
+  },
+  {
+   "centroid": [
+    -102.2634381,
+    46.1005135
+   ]
+  },
+  {
+   "centroid": [
+    -102.4610773,
+    46.1586942
+   ]
+  }
+ ],
+ "where": "1=1"
+}

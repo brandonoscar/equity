@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "3701 TEST ST",
+   "CAREOF": "TESTOWNER DD1921",
+   "CITY": "LAS ANIMAS",
+   "FULL_IMP_ACT": 1455,
+   "FULL_LAND_ACT": 28890,
+   "NAME": "TESTOWNER 666C58",
+   "OBJECTID": 1,
+   "PIN": "00541140849007",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 30345,
+   "TOTAL_ASSESSED_VALUE": 7587,
+   "ZIPCODE": "81054-1024"
+  },
+  {
+   "ADDRESS1": "3701 TEST ST",
+   "CAREOF": "TESTOWNER DD1921",
+   "CITY": "LAS ANIMAS",
+   "FULL_IMP_ACT": 1455,
+   "FULL_LAND_ACT": 28890,
+   "NAME": "TESTOWNER 666C58",
+   "OBJECTID": 2,
+   "PIN": "00541140849007",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 30345,
+   "TOTAL_ASSESSED_VALUE": 7587,
+   "ZIPCODE": "81054-1024"
+  },
+  {
+   "ADDRESS1": "3701 TEST ST",
+   "CAREOF": "TESTOWNER DD1921",
+   "CITY": "LAS ANIMAS",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 24410,
+   "NAME": "TESTOWNER 666C58",
+   "OBJECTID": 3,
+   "PIN": "00541140849008",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 24410,
+   "TOTAL_ASSESSED_VALUE": 6103,
+   "ZIPCODE": "81054"
+  },
+  {
+   "ADDRESS1": "8239 TEST ST",
+   "CAREOF": "",
+   "CITY": "BURLINGTON",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 16500,
+   "NAME": "TESTOWNER B03D70",
+   "OBJECTID": 4,
+   "PIN": "00571040949023",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 16500,
+   "TOTAL_ASSESSED_VALUE": 1010,
+   "ZIPCODE": "80807-1238"
+  },
+  {
+   "ADDRESS1": "8239 TEST ST",
+   "CAREOF": "TESTOWNER 7B6F01",
+   "CITY": "BURLINGTON",
+   "FULL_IMP_ACT": 283899,
+   "FULL_LAND_ACT": 12950,
+   "NAME": "TESTOWNER 305226",
+   "OBJECTID": 5,
+   "PIN": "00571040949022",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 296849,
+   "TOTAL_ASSESSED_VALUE": 18168,
+   "ZIPCODE": "80807"
+  },
+  {
+   "ADDRESS1": "4856 TEST ST",
+   "CAREOF": "",
+   "CITY": "SEIBERT",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 45810,
+   "NAME": "TESTOWNER B745B3",
+   "OBJECTID": 6,
+   "PIN": "00571040949024",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 45810,
+   "TOTAL_ASSESSED_VALUE": 11911,
+   "ZIPCODE": "80834-0207"
+  },
+  {
+   "ADDRESS1": "5650 TEST ST",
+   "CAREOF": "",
+   "CITY": "SEIBERT",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 35000,
+   "NAME": "TESTOWNER DD10AB",
+   "OBJECTID": 7,
+   "PIN": "00571040949017",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 35000,
+   "TOTAL_ASSESSED_VALUE": 9100,
+   "ZIPCODE": "80834-9522"
+  },
+  {
+   "ADDRESS1": "8631 TEST ST",
+   "CAREOF": "",
+   "CITY": "SEIBERT",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 25000,
+   "NAME": "TESTOWNER 5A2FE9",
+   "OBJECTID": 8,
+   "PIN": "00571040949020",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 25000,
+   "TOTAL_ASSESSED_VALUE": 6500,
+   "ZIPCODE": "80834-0266"
+  },
+  {
+   "ADDRESS1": "2049 TEST ST",
+   "CAREOF": "",
+   "CITY": "SEIBERT",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 22750,
+   "NAME": "TESTOWNER 759F8E",
+   "OBJECTID": 9,
+   "PIN": "00571040949016",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 22750,
+   "TOTAL_ASSESSED_VALUE": 5915,
+   "ZIPCODE": "80834-0028"
+  },
+  {
+   "ADDRESS1": "3947 TEST ST",
+   "CAREOF": "TESTOWNER F6E93F",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 16608,
+   "NAME": "TESTOWNER 327E8B",
+   "OBJECTID": 10,
+   "PIN": "00575120941029",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 16608,
+   "TOTAL_ASSESSED_VALUE": 4152,
+   "ZIPCODE": "80815-0203"
+  },
+  {
+   "ADDRESS1": "2766 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 74622,
+   "FULL_LAND_ACT": 133668,
+   "NAME": "TESTOWNER F2F82D INC",
+   "OBJECTID": 11,
+   "PIN": "00000029901001",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 208290,
+   "TOTAL_ASSESSED_VALUE": 52073,
+   "ZIPCODE": "80815-0301"
+  },
+  {
+   "ADDRESS1": "2766 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 10,
+   "NAME": "TESTOWNER F2F82D INC",
+   "OBJECTID": 12,
+   "PIN": "00575120941030",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 10,
+   "TOTAL_ASSESSED_VALUE": 3,
+   "ZIPCODE": "80815-0301"
+  },
+  {
+   "ADDRESS1": "3947 TEST ST",
+   "CAREOF": "TESTOWNER F6E93F",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 16608,
+   "NAME": "TESTOWNER 327E8B",
+   "OBJECTID": 13,
+   "PIN": "00575120941029",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 16608,
+   "TOTAL_ASSESSED_VALUE": 4152,
+   "ZIPCODE": "80815-0203"
+  },
+  {
+   "ADDRESS1": "3803 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 14271,
+   "NAME": "TESTOWNER B1BCF3",
+   "OBJECTID": 14,
+   "PIN": "00573200950004",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 14271,
+   "TOTAL_ASSESSED_VALUE": 3568,
+   "ZIPCODE": "80815"
+  },
+  {
+   "ADDRESS1": "3803 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 5335,
+   "NAME": "TESTOWNER B1BCF3",
+   "OBJECTID": 15,
+   "PIN": "00573200950003",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 5335,
+   "TOTAL_ASSESSED_VALUE": 1334,
+   "ZIPCODE": "80815"
+  },
+  {
+   "ADDRESS1": "3154 TEST ST",
+   "CAREOF": "",
+   "CITY": "BURLINGTON",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 10863,
+   "NAME": "TESTOWNER CE9C32 LLC",
+   "OBJECTID": 16,
+   "PIN": "00000018000022",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 10863,
+   "TOTAL_ASSESSED_VALUE": 2716,
+   "ZIPCODE": "80807"
+  },
+  {
+   "ADDRESS1": "6784 TEST ST",
+   "CAREOF": "",
+   "CITY": "SEIBERT",
+   "FULL_IMP_ACT": 136700,
+   "FULL_LAND_ACT": 41642,
+   "NAME": "TESTOWNER 05694F",
+   "OBJECTID": 17,
+   "PIN": "00000018000021",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 178342,
+   "TOTAL_ASSESSED_VALUE": 44586,
+   "ZIPCODE": "80834"
+  },
+  {
+   "ADDRESS1": "3505 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 355945,
+   "FULL_LAND_ACT": 27225,
+   "NAME": "TESTOWNER AB7EB3 LLC",
+   "OBJECTID": 18,
+   "PIN": "00575010951060",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 383170,
+   "TOTAL_ASSESSED_VALUE": 95792,
+   "ZIPCODE": "80815-0144"
+  },
+  {
+   "ADDRESS1": "3505 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 12850,
+   "NAME": "TESTOWNER AB7EB3 LLC",
+   "OBJECTID": 19,
+   "PIN": "00575010951059",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 12850,
+   "TOTAL_ASSESSED_VALUE": 3213,
+   "ZIPCODE": "80815-0144"
+  },
+  {
+   "ADDRESS1": "8214 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER",
+   "FULL_IMP_ACT": 314308,
+   "FULL_LAND_ACT": 15692,
+   "NAME": "TESTOWNER 259D78",
+   "OBJECTID": 20,
+   "PIN": "00000022003018",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 330000,
+   "TOTAL_ASSESSED_VALUE": 20196,
+   "ZIPCODE": "80815-9296"
+  },
+  {
+   "ADDRESS1": "3956 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER ",
+   "FULL_IMP_ACT": 248729,
+   "FULL_LAND_ACT": 31350,
+   "NAME": "TESTOWNER FA6B4B",
+   "OBJECTID": 21,
+   "PIN": "00000022003016",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 280079,
+   "TOTAL_ASSESSED_VALUE": 17141,
+   "ZIPCODE": "80815-9296"
+  },
+  {
+   "ADDRESS1": "3547 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER ",
+   "FULL_IMP_ACT": 304436,
+   "FULL_LAND_ACT": 26121,
+   "NAME": "TESTOWNER D25905",
+   "OBJECTID": 22,
+   "PIN": "00000022003015",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 330557,
+   "TOTAL_ASSESSED_VALUE": 20230,
+   "ZIPCODE": "80815-9296"
+  },
+  {
+   "ADDRESS1": "589 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER ",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 24160,
+   "NAME": "TESTOWNER 53C2C1",
+   "OBJECTID": 23,
+   "PIN": "00537340851007",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 24160,
+   "TOTAL_ASSESSED_VALUE": 6040,
+   "ZIPCODE": "80815-0093"
+  },
+  {
+   "ADDRESS1": "8445 TEST ST",
+   "CAREOF": "",
+   "CITY": "FLAGLER ",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 24160,
+   "NAME": "TESTOWNER 721B05",
+   "OBJECTID": 24,
+   "PIN": "00537340851006",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 24160,
+   "TOTAL_ASSESSED_VALUE": 6040,
+   "ZIPCODE": "80815-0313"
+  },
+  {
+   "ADDRESS1": "4247 TEST ST",
+   "CAREOF": "",
+   "CITY": "SEIBERT",
+   "FULL_IMP_ACT": 0,
+   "FULL_LAND_ACT": 24160,
+   "NAME": "TESTOWNER 69917A",
+   "OBJECTID": 25,
+   "PIN": "00839171149002",
+   "STATE": "CO",
+   "TAXYEAR": 2026,
+   "TOTAL_ACTUAL_VALUE": 24160,
+   "TOTAL_ASSESSED_VALUE": 6040,
+   "ZIPCODE": "80834-9415"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/KitCarson_ParcelPolyJoin/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.8503006,
+    39.3560762
+   ]
+  },
+  {
+   "centroid": [
+    -102.841094,
+    39.3488899
+   ]
+  },
+  {
+   "centroid": [
+    -102.850367,
+    39.3487929
+   ]
+  },
+  {
+   "centroid": [
+    -102.8754246,
+    39.2978316
+   ]
+  },
+  {
+   "centroid": [
+    -102.8748805,
+    39.297
+   ]
+  },
+  {
+   "centroid": [
+    -102.8757062,
+    39.2956178
+   ]
+  },
+  {
+   "centroid": [
+    -102.8768643,
+    39.2969505
+   ]
+  },
+  {
+   "centroid": [
+    -102.8753808,
+    39.2986281
+   ]
+  },
+  {
+   "centroid": [
+    -102.8753423,
+    39.2995344
+   ]
+  },
+  {
+   "centroid": [
+    -103.0538596,
+    39.2759426
+   ]
+  },
+  {
+   "centroid": [
+    -103.0568314,
+    39.2821984
+   ]
+  },
+  {
+   "centroid": [
+    -103.0606034,
+    39.2814852
+   ]
+  },
+  {
+   "centroid": [
+    -103.0610997,
+    39.2815268
+   ]
+  },
+  {
+   "centroid": [
+    -103.0147388,
+    39.2531001
+   ]
+  },
+  {
+   "centroid": [
+    -103.0170314,
+    39.2564685
+   ]
+  },
+  {
+   "centroid": [
+    -102.8753467,
+    39.290998
+   ]
+  },
+  {
+   "centroid": [
+    -102.8762466,
+    39.2918834
+   ]
+  },
+  {
+   "centroid": [
+    -103.0608824,
+    39.2928738
+   ]
+  },
+  {
+   "centroid": [
+    -103.0608754,
+    39.2934362
+   ]
+  },
+  {
+   "centroid": [
+    -103.0671801,
+    39.3008072
+   ]
+  },
+  {
+   "centroid": [
+    -103.0671981,
+    39.3013206
+   ]
+  },
+  {
+   "centroid": [
+    -103.0672128,
+    39.3016993
+   ]
+  },
+  {
+   "centroid": [
+    -103.0945535,
+    39.3057004
+   ]
+  },
+  {
+   "centroid": [
+    -103.0853094,
+    39.3056547
+   ]
+  },
+  {
+   "centroid": [
+    -102.9177991,
+    39.0938024
+   ]
+  }
+ ],
+ "where": "1=1"
+}

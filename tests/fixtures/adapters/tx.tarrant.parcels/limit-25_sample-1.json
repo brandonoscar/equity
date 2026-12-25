@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "Account_Num": 1711164,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "2014-03-27",
+   "Improvement_Value": 364223,
+   "Instrument_No": "D214061302",
+   "Land_Value": 76083,
+   "Living_Area": 2623,
+   "OBJECTID": 1,
+   "Owner_Name": "TESTOWNER B2F7AC",
+   "Situs_Address": "384 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 440306,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711180,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0007762",
+   "DEED_PAGE": "0001865",
+   "Deed_Date": "1983-02-25",
+   "Improvement_Value": 376773,
+   "Instrument_No": "00077620001865",
+   "Land_Value": 75898,
+   "Living_Area": 2460,
+   "OBJECTID": 2,
+   "Owner_Name": "TESTOWNER A0F50B",
+   "Situs_Address": "4994 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 452671,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711202,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0012600",
+   "DEED_PAGE": "0002000",
+   "Deed_Date": "1996-12-01",
+   "Improvement_Value": 366274,
+   "Instrument_No": "00126000002000",
+   "Land_Value": 76148,
+   "Living_Area": 2277,
+   "OBJECTID": 3,
+   "Owner_Name": "TESTOWNER C4FADD",
+   "Situs_Address": "3123 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 442422,
+   "Year_Built": 1982
+  },
+  {
+   "Account_Num": 1711210,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2021-06-04",
+   "Improvement_Value": 469683,
+   "Instrument_No": "D221161393",
+   "Land_Value": 86230,
+   "Living_Area": 3289,
+   "OBJECTID": 4,
+   "Owner_Name": "TESTOWNER F1220B",
+   "Situs_Address": "3817 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 555913,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711229,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2018-11-05",
+   "Improvement_Value": 259607,
+   "Instrument_No": "D218248617",
+   "Land_Value": 76550,
+   "Living_Area": 2395,
+   "OBJECTID": 5,
+   "Owner_Name": "TESTOWNER ABB783",
+   "Situs_Address": "4023 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 336157,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711253,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "2012-03-06",
+   "Improvement_Value": 299421,
+   "Instrument_No": "D212064549",
+   "Land_Value": 75579,
+   "Living_Area": 2362,
+   "OBJECTID": 6,
+   "Owner_Name": "TESTOWNER 004706",
+   "Situs_Address": "5061 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 375000,
+   "Year_Built": 1982
+  },
+  {
+   "Account_Num": 1711261,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2026-05-01",
+   "Improvement_Value": 364404,
+   "Instrument_No": "D226083380",
+   "Land_Value": 79908,
+   "Living_Area": 2414,
+   "OBJECTID": 7,
+   "Owner_Name": "TESTOWNER E536B6",
+   "Situs_Address": "3620 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 444312,
+   "Year_Built": 1981
+  },
+  {
+   "Account_Num": 1711296,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2019-12-27",
+   "Improvement_Value": 345073,
+   "Instrument_No": "D219274520",
+   "Land_Value": 75730,
+   "Living_Area": 2504,
+   "OBJECTID": 8,
+   "Owner_Name": "TESTOWNER 89F275",
+   "Situs_Address": "6092 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 420803,
+   "Year_Built": 1981
+  },
+  {
+   "Account_Num": 1711369,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0015840",
+   "DEED_PAGE": "0000307",
+   "Deed_Date": "2002-07-18",
+   "Improvement_Value": 316776,
+   "Instrument_No": "00158400000307",
+   "Land_Value": 83224,
+   "Living_Area": 2845,
+   "OBJECTID": 9,
+   "Owner_Name": "TESTOWNER C244DA",
+   "Situs_Address": "3621 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 400000,
+   "Year_Built": 1982
+  },
+  {
+   "Account_Num": 1711393,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "2001-01-15",
+   "Improvement_Value": 368963,
+   "Instrument_No": "00000000000000",
+   "Land_Value": 75478,
+   "Living_Area": 2399,
+   "OBJECTID": 10,
+   "Owner_Name": "TESTOWNER 5AE21B",
+   "Situs_Address": "2519 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 444441,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711466,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2016-12-30",
+   "Improvement_Value": 152071,
+   "Instrument_No": "D217000265",
+   "Land_Value": 75182,
+   "Living_Area": 2297,
+   "OBJECTID": 11,
+   "Owner_Name": "TESTOWNER 21996B",
+   "Situs_Address": "3075 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 227253,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711539,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "2012-05-25",
+   "Improvement_Value": 240338,
+   "Instrument_No": "D212128615",
+   "Land_Value": 85052,
+   "Living_Area": 2420,
+   "OBJECTID": 12,
+   "Owner_Name": "TESTOWNER 07E381",
+   "Situs_Address": "7675 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 325390,
+   "Year_Built": 1982
+  },
+  {
+   "Account_Num": 1711547,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2017-05-01",
+   "Improvement_Value": 291271,
+   "Instrument_No": "D217098269",
+   "Land_Value": 75312,
+   "Living_Area": 2818,
+   "OBJECTID": 13,
+   "Owner_Name": "TESTOWNER 1A541D",
+   "Situs_Address": "9018 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 366583,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711598,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0012040",
+   "DEED_PAGE": "0002028",
+   "Deed_Date": "1995-07-19",
+   "Improvement_Value": 382549,
+   "Instrument_No": "00120400002028",
+   "Land_Value": 80440,
+   "Living_Area": 2519,
+   "OBJECTID": 14,
+   "Owner_Name": "TESTOWNER 03939D",
+   "Situs_Address": "4302 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 462989,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711636,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0010893",
+   "DEED_PAGE": "0002397",
+   "Deed_Date": "1992-12-22",
+   "Improvement_Value": 321496,
+   "Instrument_No": "00108930002397",
+   "Land_Value": 71302,
+   "Living_Area": 2114,
+   "OBJECTID": 15,
+   "Owner_Name": "TESTOWNER 13F9DB",
+   "Situs_Address": "8245 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 392798,
+   "Year_Built": 1981
+  },
+  {
+   "Account_Num": 1711644,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2021-03-04",
+   "Improvement_Value": 346081,
+   "Instrument_No": "D221060703",
+   "Land_Value": 75609,
+   "Living_Area": 2473,
+   "OBJECTID": 16,
+   "Owner_Name": "TESTOWNER 2AC552",
+   "Situs_Address": "7596 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 421690,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711687,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2017-02-24",
+   "Improvement_Value": 338984,
+   "Instrument_No": "D217043805",
+   "Land_Value": 76498,
+   "Living_Area": 2420,
+   "OBJECTID": 17,
+   "Owner_Name": "TESTOWNER FEAFB4",
+   "Situs_Address": "1804 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 415482,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1711768,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "2005-02-24",
+   "Improvement_Value": 341788,
+   "Instrument_No": "D205065434",
+   "Land_Value": 81664,
+   "Living_Area": 2455,
+   "OBJECTID": 18,
+   "Owner_Name": "TESTOWNER A670BA",
+   "Situs_Address": "7316 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 423452,
+   "Year_Built": 1982
+  },
+  {
+   "Account_Num": 1711776,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2018-03-09",
+   "Improvement_Value": 331641,
+   "Instrument_No": "D218051470",
+   "Land_Value": 78393,
+   "Living_Area": 2370,
+   "OBJECTID": 19,
+   "Owner_Name": "TESTOWNER 6AE374",
+   "Situs_Address": "4827 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 410034,
+   "Year_Built": 1981
+  },
+  {
+   "Account_Num": 1711784,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0010960",
+   "DEED_PAGE": "0001702",
+   "Deed_Date": "1993-02-12",
+   "Improvement_Value": 289025,
+   "Instrument_No": "00109600001702",
+   "Land_Value": 76442,
+   "Living_Area": 2073,
+   "OBJECTID": 20,
+   "Owner_Name": "TESTOWNER 36A80E",
+   "Situs_Address": "1713 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 365467,
+   "Year_Built": 1982
+  },
+  {
+   "Account_Num": 1711822,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "2008-09-17",
+   "Improvement_Value": 336309,
+   "Instrument_No": "D208360384",
+   "Land_Value": 75924,
+   "Living_Area": 2411,
+   "OBJECTID": 21,
+   "Owner_Name": "TESTOWNER D5CF50",
+   "Situs_Address": "7736 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 412233,
+   "Year_Built": 1982
+  },
+  {
+   "Account_Num": 1711830,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "1995-04-14",
+   "Improvement_Value": 314825,
+   "Instrument_No": "00000000000000",
+   "Land_Value": 74175,
+   "Living_Area": 2350,
+   "OBJECTID": 22,
+   "Owner_Name": "TESTOWNER 3297A9",
+   "Situs_Address": "3614 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 389000,
+   "Year_Built": 1980
+  },
+  {
+   "Account_Num": 1711873,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "2009-01-06",
+   "Improvement_Value": 401280,
+   "Instrument_No": "D209004898",
+   "Land_Value": 79504,
+   "Living_Area": 2018,
+   "OBJECTID": 23,
+   "Owner_Name": "TESTOWNER C26935",
+   "Situs_Address": "8182 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 480784,
+   "Year_Built": 1984
+  },
+  {
+   "Account_Num": 1711903,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "",
+   "DEED_PAGE": "",
+   "Deed_Date": "2015-05-27",
+   "Improvement_Value": 371485,
+   "Instrument_No": "D215115770",
+   "Land_Value": 75352,
+   "Living_Area": 2445,
+   "OBJECTID": 24,
+   "Owner_Name": "TESTOWNER 8CEC75",
+   "Situs_Address": "7778 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 446837,
+   "Year_Built": 1983
+  },
+  {
+   "Account_Num": 1712012,
+   "Appraisal_Year": 2026,
+   "DEED_BOOK": "0000000",
+   "DEED_PAGE": "0000000",
+   "Deed_Date": "1900-12-31",
+   "Improvement_Value": 352395,
+   "Instrument_No": "00000000000000",
+   "Land_Value": 106430,
+   "Living_Area": 2568,
+   "OBJECTID": 25,
+   "Owner_Name": "TESTOWNER 228DA9",
+   "Situs_Address": "146 TEST ST",
+   "State_Use_Code": "A",
+   "Total_Value": 458825,
+   "Year_Built": 1981
+  }
+ ],
+ "layer": "https://services2.arcgis.com/5S5T6XdxjqI5BK2Y/arcgis/rest/services/OD_ParcelView/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.2478376,
+    32.8377247
+   ]
+  },
+  {
+   "centroid": [
+    -97.248344,
+    32.8375932
+   ]
+  },
+  {
+   "centroid": [
+    -97.2489187,
+    32.8374947
+   ]
+  },
+  {
+   "centroid": [
+    -97.2492132,
+    32.8373448
+   ]
+  },
+  {
+   "centroid": [
+    -97.249043,
+    32.8370602
+   ]
+  },
+  {
+   "centroid": [
+    -97.2485813,
+    32.8364995
+   ]
+  },
+  {
+   "centroid": [
+    -97.2484256,
+    32.8362861
+   ]
+  },
+  {
+   "centroid": [
+    -97.2489596,
+    32.8363341
+   ]
+  },
+  {
+   "centroid": [
+    -97.2501652,
+    32.8371627
+   ]
+  },
+  {
+   "centroid": [
+    -97.2497821,
+    32.8365156
+   ]
+  },
+  {
+   "centroid": [
+    -97.2500992,
+    32.8362682
+   ]
+  },
+  {
+   "centroid": [
+    -97.2514559,
+    32.8364934
+   ]
+  },
+  {
+   "centroid": [
+    -97.2511284,
+    32.8363091
+   ]
+  },
+  {
+   "centroid": [
+    -97.2509532,
+    32.8359534
+   ]
+  },
+  {
+   "centroid": [
+    -97.2467062,
+    32.83719
+   ]
+  },
+  {
+   "centroid": [
+    -97.2468405,
+    32.8374687
+   ]
+  },
+  {
+   "centroid": [
+    -97.2478501,
+    32.8372017
+   ]
+  },
+  {
+   "centroid": [
+    -97.2470563,
+    32.8370316
+   ]
+  },
+  {
+   "centroid": [
+    -97.2428765,
+    32.8376528
+   ]
+  },
+  {
+   "centroid": [
+    -97.2428776,
+    32.8373975
+   ]
+  },
+  {
+   "centroid": [
+    -97.2428864,
+    32.8364601
+   ]
+  },
+  {
+   "centroid": [
+    -97.2428887,
+    32.8362346
+   ]
+  },
+  {
+   "centroid": [
+    -97.2428439,
+    32.8352108
+   ]
+  },
+  {
+   "centroid": [
+    -97.2434258,
+    32.8350801
+   ]
+  },
+  {
+   "centroid": [
+    -97.2458676,
+    32.8359759
+   ]
+  }
+ ],
+ "where": "1=1"
+}

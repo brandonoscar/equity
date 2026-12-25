@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 2,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 3,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 4,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 217800,
+   "MADDRESS": "2566 TEST ST",
+   "M_CITY": "VALDEZ",
+   "M_ST": "AK",
+   "M_ZIP": "99686-0507",
+   "OWNER1": "TESTOWNER B794BE",
+   "OWNER2": " ",
+   "PIDN": "00791170012",
+   "StreetAddr": "TESTOWNER 607C7E",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 217800,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "R1"
+  },
+  {
+   "FID": 5,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 6,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 16300,
+   "MADDRESS": "2092 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99518",
+   "OWNER1": "TESTOWNER 2B8F0A",
+   "OWNER2": " ",
+   "PIDN": "71550040000",
+   "StreetAddr": "TESTOWNER FE55C0",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 16300,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "R2"
+  },
+  {
+   "FID": 7,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 8,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 9,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 10,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 1500,
+   "MADDRESS": "3231 TEST ST",
+   "M_CITY": "VALDEZ",
+   "M_ST": "AK",
+   "M_ZIP": "99686-0467",
+   "OWNER1": "TESTOWNER 7968A2 INC",
+   "OWNER2": " ",
+   "PIDN": "00100000040",
+   "StreetAddr": "TESTOWNER 066622",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 1500,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "P"
+  },
+  {
+   "FID": 11,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 12,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 13,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71500000000",
+   "StreetAddr": " ",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 14,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 1300,
+   "MADDRESS": "5665 TEST ST",
+   "M_CITY": "VALDEZ",
+   "M_ST": "AK",
+   "M_ZIP": "99686-0307",
+   "OWNER1": "TESTOWNER 09DB71",
+   "OWNER2": " ",
+   "PIDN": "00100000030",
+   "StreetAddr": "TESTOWNER 8E9D45",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 1300,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": " "
+  },
+  {
+   "FID": 15,
+   "IMPR_VAL": 827700,
+   "LAND_VAL": 28700,
+   "MADDRESS": "6771 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99509-2355",
+   "OWNER1": "TESTOWNER 62C91B LLC",
+   "OWNER2": " ",
+   "PIDN": "70990010000",
+   "StreetAddr": "TESTOWNER 638EB5",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 856400,
+   "USE_CODE": "A - Apartment",
+   "ZoningLetr": "R2"
+  },
+  {
+   "FID": 16,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71250010000",
+   "StreetAddr": "TESTOWNER 390590",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "P"
+  },
+  {
+   "FID": 17,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 0,
+   "MADDRESS": " ",
+   "M_CITY": " ",
+   "M_ST": " ",
+   "M_ZIP": " ",
+   "OWNER1": " ",
+   "OWNER2": " ",
+   "PIDN": "71050000000",
+   "StreetAddr": "TESTOWNER 666723",
+   "TAXYEAR": " ",
+   "TOT_VAL": 0,
+   "USE_CODE": " ",
+   "ZoningLetr": "RR"
+  },
+  {
+   "FID": 18,
+   "IMPR_VAL": 29600,
+   "LAND_VAL": 34300,
+   "MADDRESS": "8202 TEST ST",
+   "M_CITY": "VALDEZ",
+   "M_ST": "AK",
+   "M_ZIP": "99686-1876",
+   "OWNER1": "TESTOWNER 5B4E80",
+   "OWNER2": "TESTOWNER D1D286",
+   "PIDN": "70990030000",
+   "StreetAddr": "TESTOWNER 74F223",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 63900,
+   "USE_CODE": "C - Commercial",
+   "ZoningLetr": "LI"
+  },
+  {
+   "FID": 19,
+   "IMPR_VAL": 98600,
+   "LAND_VAL": 43200,
+   "MADDRESS": "8202 TEST ST",
+   "M_CITY": "VALDEZ",
+   "M_ST": "AK",
+   "M_ZIP": "99686-1876",
+   "OWNER1": "TESTOWNER 5B4E80",
+   "OWNER2": "TESTOWNER D1D286",
+   "PIDN": "70990020000",
+   "StreetAddr": "TESTOWNER 11559C",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 141800,
+   "USE_CODE": "C - Commercial",
+   "ZoningLetr": "NMU"
+  },
+  {
+   "FID": 20,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 49700,
+   "MADDRESS": "2246 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99501-1958",
+   "OWNER1": "TESTOWNER 2714CF INC",
+   "OWNER2": "TESTOWNER 4AB7E3",
+   "PIDN": "10360010000",
+   "StreetAddr": " ",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 49700,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "P"
+  },
+  {
+   "FID": 21,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 49700,
+   "MADDRESS": "2246 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99501-1958",
+   "OWNER1": "TESTOWNER 2714CF INC",
+   "OWNER2": "TESTOWNER 4AB7E3",
+   "PIDN": "10360010000",
+   "StreetAddr": " ",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 49700,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "P"
+  },
+  {
+   "FID": 22,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 49700,
+   "MADDRESS": "2246 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99501-1958",
+   "OWNER1": "TESTOWNER 2714CF INC",
+   "OWNER2": "TESTOWNER 4AB7E3",
+   "PIDN": "10360010000",
+   "StreetAddr": " ",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 49700,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "P"
+  },
+  {
+   "FID": 23,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 49700,
+   "MADDRESS": "2246 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99501-1958",
+   "OWNER1": "TESTOWNER 2714CF INC",
+   "OWNER2": "TESTOWNER 4AB7E3",
+   "PIDN": "10360010000",
+   "StreetAddr": " ",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 49700,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "P"
+  },
+  {
+   "FID": 24,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 49700,
+   "MADDRESS": "2246 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99501-1958",
+   "OWNER1": "TESTOWNER 2714CF INC",
+   "OWNER2": "TESTOWNER 4AB7E3",
+   "PIDN": "10360010000",
+   "StreetAddr": " ",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 49700,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "P"
+  },
+  {
+   "FID": 25,
+   "IMPR_VAL": 0,
+   "LAND_VAL": 49700,
+   "MADDRESS": "2246 TEST ST",
+   "M_CITY": "ANCHORAGE",
+   "M_ST": "AK",
+   "M_ZIP": "99501-1958",
+   "OWNER1": "TESTOWNER 2714CF INC",
+   "OWNER2": "TESTOWNER 4AB7E3",
+   "PIDN": "10360010000",
+   "StreetAddr": " ",
+   "TAXYEAR": "2027",
+   "TOT_VAL": 49700,
+   "USE_CODE": "V - Vacant Land",
+   "ZoningLetr": "P"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/pDiwEHErgACQrcA3/arcgis/rest/services/Parcels2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -146.2721515,
+    61.1194461
+   ]
+  },
+  {
+   "centroid": [
+    -146.2666585,
+    61.1187284
+   ]
+  },
+  {
+   "centroid": [
+    -146.2667119,
+    61.1176676
+   ]
+  },
+  {
+   "centroid": [
+    -146.4108175,
+    61.1328558
+   ]
+  },
+  {
+   "centroid": [
+    -146.2675533,
+    61.1175563
+   ]
+  },
+  {
+   "centroid": [
+    -146.2727602,
+    61.1261231
+   ]
+  },
+  {
+   "centroid": [
+    -146.2710366,
+    61.1194303
+   ]
+  },
+  {
+   "centroid": [
+    -146.2670783,
+    61.1190981
+   ]
+  },
+  {
+   "centroid": [
+    -146.267669,
+    61.1176582
+   ]
+  },
+  {
+   "centroid": [
+    -146.2638489,
+    61.1100508
+   ]
+  },
+  {
+   "centroid": [
+    -146.2700849,
+    61.1185923
+   ]
+  },
+  {
+   "centroid": [
+    -146.267484,
+    61.1194442
+   ]
+  },
+  {
+   "centroid": [
+    -146.2680877,
+    61.1180032
+   ]
+  },
+  {
+   "centroid": [
+    -146.2801515,
+    61.1166045
+   ]
+  },
+  {
+   "centroid": [
+    -146.1712224,
+    61.0790322
+   ]
+  },
+  {
+   "centroid": [
+    -146.0955813,
+    61.0726675
+   ]
+  },
+  {
+   "centroid": [
+    -146.0444875,
+    61.0494459
+   ]
+  },
+  {
+   "centroid": [
+    -146.1739238,
+    61.0795471
+   ]
+  },
+  {
+   "centroid": [
+    -146.1722852,
+    61.0792039
+   ]
+  },
+  {
+   "centroid": [
+    -146.5675979,
+    61.126668
+   ]
+  },
+  {
+   "centroid": [
+    -146.5630573,
+    61.1237898
+   ]
+  },
+  {
+   "centroid": [
+    -146.5662601,
+    61.1237168
+   ]
+  },
+  {
+   "centroid": [
+    -146.5711121,
+    61.1264776
+   ]
+  },
+  {
+   "centroid": [
+    -146.5737567,
+    61.1258477
+   ]
+  },
+  {
+   "centroid": [
+    -146.5716714,
+    61.1241838
+   ]
+  }
+ ],
+ "where": "(PIDN IS NOT NULL AND PIDN <> '' AND PIDN <> ' ' AND PIDN <> '<Null>') AND (1=1)"
+}

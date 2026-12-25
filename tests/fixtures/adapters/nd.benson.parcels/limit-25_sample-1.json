@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "Address": "5061 TEST ST",
+   "OBJECTID": 1,
+   "Owner_Name_1": "TESTOWNER FEAE7F",
+   "Owner_Name_2": "TESTOWNER 4DAA35",
+   "PIN": "30-0000-07224-600",
+   "Tax_Year": 2026,
+   "True_Full_Value": 19306
+  },
+  {
+   "Address": "2207 TEST ST",
+   "OBJECTID": 2,
+   "Owner_Name_1": "TESTOWNER 1AD01B",
+   "Owner_Name_2": "",
+   "PIN": "24-0000-05618-001",
+   "Tax_Year": 2026,
+   "True_Full_Value": 23428
+  },
+  {
+   "Address": "3121 TEST ST",
+   "OBJECTID": 3,
+   "Owner_Name_1": "TESTOWNER 8B5D1E",
+   "Owner_Name_2": "TESTOWNER CA9B76",
+   "PIN": "26-0000-06078-001",
+   "Tax_Year": 2026,
+   "True_Full_Value": 142392
+  },
+  {
+   "Address": "1516 TEST ST",
+   "OBJECTID": 4,
+   "Owner_Name_1": "TESTOWNER B2FC99",
+   "Owner_Name_2": "TESTOWNER F3A91B",
+   "PIN": "06-0000-01418-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 142840
+  },
+  {
+   "Address": "7721 TEST ST",
+   "OBJECTID": 5,
+   "Owner_Name_1": "TESTOWNER 71343E",
+   "Owner_Name_2": "TESTOWNER 4CB0B9",
+   "PIN": "02-0000-00350-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 144062
+  },
+  {
+   "Address": "8188 TEST ST",
+   "OBJECTID": 6,
+   "Owner_Name_1": "TESTOWNER 0790D6",
+   "Owner_Name_2": "TESTOWNER C7F583",
+   "PIN": "01-0000-00090-600",
+   "Tax_Year": 2026,
+   "True_Full_Value": 37498
+  },
+  {
+   "Address": "8188 TEST ST",
+   "OBJECTID": 7,
+   "Owner_Name_1": "TESTOWNER A0A01E",
+   "Owner_Name_2": "TESTOWNER C7F583",
+   "PIN": "16-0000-03627-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 95814
+  },
+  {
+   "Address": "8341 TEST ST",
+   "OBJECTID": 8,
+   "Owner_Name_1": "TESTOWNER 68CBA3",
+   "Owner_Name_2": "TESTOWNER BC5316",
+   "PIN": "22-0000-05204-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 102218
+  },
+  {
+   "Address": "8161 TEST ST",
+   "OBJECTID": 9,
+   "Owner_Name_1": "TESTOWNER 02DEED",
+   "Owner_Name_2": "TESTOWNER 4812DD",
+   "PIN": "11-0000-02484-600",
+   "Tax_Year": 2026,
+   "True_Full_Value": 62500
+  },
+  {
+   "Address": "4544 TEST ST",
+   "OBJECTID": 10,
+   "Owner_Name_1": "TESTOWNER 592634",
+   "Owner_Name_2": "TESTOWNER 08DE89",
+   "PIN": "13-0000-02885-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 103334
+  },
+  {
+   "Address": "4308 TEST ST",
+   "OBJECTID": 11,
+   "Owner_Name_1": "TESTOWNER 8BC90D",
+   "Owner_Name_2": "TESTOWNER 03C54A",
+   "PIN": "06-0000-01423-001",
+   "Tax_Year": 2026,
+   "True_Full_Value": 79998
+  },
+  {
+   "Address": "7803 TEST ST",
+   "OBJECTID": 12,
+   "Owner_Name_1": "TESTOWNER 590D46",
+   "Owner_Name_2": "TESTOWNER 5DB4FF",
+   "PIN": "04-0005-00998-010",
+   "Tax_Year": 2026,
+   "True_Full_Value": 842
+  },
+  {
+   "Address": "4684 TEST ST",
+   "OBJECTID": 13,
+   "Owner_Name_1": "TESTOWNER C330E7",
+   "Owner_Name_2": "TESTOWNER 8DFD5C",
+   "PIN": "32-0000-07710-030",
+   "Tax_Year": 2026,
+   "True_Full_Value": 13378
+  },
+  {
+   "Address": "8263 TEST ST",
+   "OBJECTID": 14,
+   "Owner_Name_1": "TESTOWNER 492C82",
+   "Owner_Name_2": "TESTOWNER 0C0D02",
+   "PIN": "35-0000-08569-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 38566
+  },
+  {
+   "Address": "7812 TEST ST",
+   "OBJECTID": 15,
+   "Owner_Name_1": "TESTOWNER 78448F",
+   "Owner_Name_2": "TESTOWNER 111341",
+   "PIN": "17-0000-03951-001",
+   "Tax_Year": 2026,
+   "True_Full_Value": 88074
+  },
+  {
+   "Address": "8009 TEST ST",
+   "OBJECTID": 16,
+   "Owner_Name_1": "TESTOWNER 100AC3",
+   "Owner_Name_2": "TESTOWNER C5D4B3",
+   "PIN": "17-0000-03851-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 40282
+  },
+  {
+   "Address": "6430 TEST ST",
+   "OBJECTID": 17,
+   "Owner_Name_1": "TESTOWNER 42BE5F",
+   "Owner_Name_2": "TESTOWNER 93F097",
+   "PIN": "33-0000-08246-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 2230
+  },
+  {
+   "Address": "1771 TEST ST",
+   "OBJECTID": 18,
+   "Owner_Name_1": "TESTOWNER 1E4507",
+   "Owner_Name_2": "TESTOWNER 71FB75",
+   "PIN": "03-0000-00429-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 68060
+  },
+  {
+   "Address": "8188 TEST ST",
+   "OBJECTID": 19,
+   "Owner_Name_1": "TESTOWNER A0A01E",
+   "Owner_Name_2": "TESTOWNER C7F583",
+   "PIN": "16-0000-03623-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 69446
+  },
+  {
+   "Address": "553 TEST ST",
+   "OBJECTID": 20,
+   "Owner_Name_1": "TESTOWNER 142048",
+   "Owner_Name_2": "TESTOWNER 4383BD",
+   "PIN": "23-0000-05419-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 120970
+  },
+  {
+   "Address": "345 TEST ST",
+   "OBJECTID": 21,
+   "Owner_Name_1": "TESTOWNER 0B7D1F",
+   "Owner_Name_2": "TESTOWNER 781E84",
+   "PIN": "29-0000-06890-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 16666
+  },
+  {
+   "Address": "1062 TEST ST",
+   "OBJECTID": 22,
+   "Owner_Name_1": "TESTOWNER 9D89A3",
+   "Owner_Name_2": "TESTOWNER 1A576E",
+   "PIN": "19-0000-04193-001",
+   "Tax_Year": 2026,
+   "True_Full_Value": 137826
+  },
+  {
+   "Address": "1137 TEST ST",
+   "OBJECTID": 23,
+   "Owner_Name_1": "TESTOWNER 10C265",
+   "Owner_Name_2": "TESTOWNER CFE7BD",
+   "PIN": "35-0000-08687-100",
+   "Tax_Year": 2026,
+   "True_Full_Value": 99256
+  },
+  {
+   "Address": "979 TEST ST",
+   "OBJECTID": 24,
+   "Owner_Name_1": "TESTOWNER 5E7719",
+   "Owner_Name_2": "",
+   "PIN": "04-0000-00745-000",
+   "Tax_Year": 2026,
+   "True_Full_Value": 130406
+  },
+  {
+   "Address": "918 TEST ST",
+   "OBJECTID": 25,
+   "Owner_Name_1": "",
+   "Owner_Name_2": "",
+   "PIN": "06-0000-01312-010",
+   "Tax_Year": 0,
+   "True_Full_Value": 0
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_BensonND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -99.5272643,
+    47.9038159
+   ]
+  },
+  {
+   "centroid": [
+    -99.6075251,
+    48.1642439
+   ]
+  },
+  {
+   "centroid": [
+    -99.7317094,
+    48.0029005
+   ]
+  },
+  {
+   "centroid": [
+    -99.3893072,
+    48.3034286
+   ]
+  },
+  {
+   "centroid": [
+    -99.292341,
+    48.3288031
+   ]
+  },
+  {
+   "centroid": [
+    -99.4403433,
+    48.0609135
+   ]
+  },
+  {
+   "centroid": [
+    -99.2735416,
+    47.881251
+   ]
+  },
+  {
+   "centroid": [
+    -99.475339,
+    48.1260854
+   ]
+  },
+  {
+   "centroid": [
+    -99.5795199,
+    48.0945343
+   ]
+  },
+  {
+   "centroid": [
+    -99.367442,
+    48.1694847
+   ]
+  },
+  {
+   "centroid": [
+    -99.4110364,
+    48.2979843
+   ]
+  },
+  {
+   "centroid": [
+    -99.196084,
+    48.1141771
+   ]
+  },
+  {
+   "centroid": [
+    -98.8267896,
+    47.9028778
+   ]
+  },
+  {
+   "centroid": [
+    -99.6244465,
+    47.9211025
+   ]
+  },
+  {
+   "centroid": [
+    -99.3241283,
+    47.850246
+   ]
+  },
+  {
+   "centroid": [
+    -99.3778825,
+    47.8702062
+   ]
+  },
+  {
+   "centroid": [
+    -99.1666421,
+    48.0239525
+   ]
+  },
+  {
+   "centroid": [
+    -99.3216475,
+    47.995096
+   ]
+  },
+  {
+   "centroid": [
+    -99.2816055,
+    47.8775547
+   ]
+  },
+  {
+   "centroid": [
+    -99.5933504,
+    48.0532681
+   ]
+  },
+  {
+   "centroid": [
+    -98.7518072,
+    47.9212357
+   ]
+  },
+  {
+   "centroid": [
+    -99.6691479,
+    48.0000603
+   ]
+  },
+  {
+   "centroid": [
+    -99.6270706,
+    47.8776606
+   ]
+  },
+  {
+   "centroid": [
+    -99.3243756,
+    48.1911721
+   ]
+  },
+  {
+   "centroid": [
+    -99.4375808,
+    48.340649
+   ]
+  }
+ ],
+ "where": "1=1"
+}

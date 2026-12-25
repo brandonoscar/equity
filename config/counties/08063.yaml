@@ -1,0 +1,35 @@
+source_id: co.kitcarson.parcels
+state: CO
+# Kit Carson County (CO) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service KitCarson_ParcelPolyJoin; 9,818
+# rows on 2026-12-18, last edited 2026-11-30).
+# Parcels joined to the county's tax roll, the parcel layer of the county's 'Kit Carson Portico'
+# web map (item 06fe0ca2a0bb4c6f9834b7e1d4b8e437): owner, mailing address, actual and assessed
+# values. Situs parts are mostly blank or 0 on rural rows and are not mapped; the last sale
+# (RECEPTION_NO, SALEDT) is not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/KitCarson_ParcelPolyJoin/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "063"}
+fields:
+  parcel_id: PIN            # '00541140849007' style
+  owner1: NAME
+  mail_line1: CAREOF
+  mail_line2: ADDRESS1
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  land_value: FULL_LAND_ACT
+  bldg_value: FULL_IMP_ACT
+  total_value: TOTAL_ACTUAL_VALUE
+  assessed_value: TOTAL_ASSESSED_VALUE
+  tax_year: TAXYEAR
+value_basis: "FULL_LAND_ACT, FULL_IMP_ACT and TOTAL_ACTUAL_VALUE = Colorado actual (market) values; TOTAL_ASSESSED_VALUE = assessed value; TAXYEAR = tax year (2026 on rows checked 2026-12-18)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=60180a8ac41f4128a642380743200778
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'KitCarson_ParcelPolyJoin', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). No county parcel site of the org links this item. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

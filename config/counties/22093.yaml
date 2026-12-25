@@ -1,0 +1,64 @@
+source_id: la.st_james.parcels
+state: LA
+# St. James Parish Assessor's Office hosted 'Tax Parcels_View' (ArcGIS Online, item
+# c6e53db434894612af2c6251884240af, 'Feature Class for the mapping and editing of tax parcels
+# within St. James Parish Louisiana'; 10,489 rows on 2026-12-18, TAXPAYER on 10,366, data last
+# edited 2026-12-17): taxpayer name, mailing address, physical address, assessed value, last
+# transfer (instrument number, book/page, date, type).
+# CONTACT (care-of) is not mapped. Physical_A is one string 'NUMBER STREET  CITY ZIP' with no
+# comma, read with the line/city/ZIP rule (situs_form line_city_zip).
+layer_url: https://services7.arcgis.com/UgFir2NPOBP6GiJV/arcgis/rest/services/Tax_Parcels_View_2/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "093"}
+situs_form: line_city_zip
+fields:
+  parcel_id: PIN         # '0100032600'
+  owner1: TAXPAYER
+  mail_line1: Owner_Addr
+  mail_line2: Owner_Ad_1
+  mail_city: Owner_City
+  mail_state: Owner_Stat
+  mail_zip: Owner_Zip
+  situs_full: Physical_A
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: Assessed_V
+  deed_number: Instrument   # 0 = none
+  deed_book: Book
+  deed_page: Page
+  deed_date: {date_of: TransferDa}
+  deed_type: Instrume_1
+# The layer's own transfer-type text (Instrume_1, counts read 2026-12-18). Conveyances are
+# DEED, successions and judgments COURT_ORDER. Blank (4,165 rows), SUBDIVISION PLAT, NAME
+# CHANGE, ACQUIRED BY SPLIT PARCEL, CORRECTION FROM, MERGER and the other unlisted types write
+# no instrument.
+deed_types:
+  "ACT OF CONVEYANCE": [DEED, "Act of Conveyance"]
+  "DONATION": [DEED, "Donation"]
+  "QUITCLAIM": [DEED, "Quitclaim"]
+  "COMMUNITY PROPERTY SETTLEMENT": [DEED, "Community Property Settlement"]
+  "PARTITION": [DEED, "Partition"]
+  "WARRANTY DEED": [DEED, "Warranty Deed"]
+  "EXCHANGE DEED": [DEED, "Exchange Deed"]
+  "SHERIFF'S DEED": [DEED, "Sheriff's Deed"]
+  "TRUST DEED": [DEED, "Trust Deed"]
+  "CREDIT DEED": [DEED, "Credit Deed"]
+  "CASH DEED": [DEED, "Cash Deed"]
+  "PARISH TAX DEED": [DEED, "Parish Tax Deed"]
+  "PARISH TAX DEED - PARTIAL INTEREST": [DEED, "Parish Tax Deed - Partial Interest"]
+  "DATION EN PAIMENT FROM": [DEED, "Dation en Paiement"]
+  "TRANSFER SEP. PROP. TO COMMUNITY PROP.": [DEED, "Transfer of Separate Property to Community"]
+  "CONTRIBUTION TO CAPITAL": [DEED, "Contribution to Capital"]
+  "SUCCESION": [COURT_ORDER, "Succession"]
+  "JUDGEMENT": [COURT_ORDER, "Judgment"]
+  "MORTGAGE": [MORTGAGE, "Mortgage"]
+  "AFFIDAVIT OF DEATH AND HEIRSHIP": [AFFIDAVIT, "Affidavit of Death and Heirship"]
+value_basis: "Assessed_V = the Assessor's total assessed value (Louisiana: 10% of fair market value for land and residences, 15% for commercial improvements); LandValue / ImpValue (assessed land and improvement parts) are not mapped. No tax-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date, not a guessed roll year. Purchase_P (sale price), Legal_desc and Flood_Zone are not mapped. Instrument / Book / Page / TransferDa / Instrume_1 = the parcel's last transfer, written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c6e53db434894612af2c6251884240af
+  summary: "Public hosted feature layer of the St. James Parish Assessor's Office (account adam.babin, which also publishes the 'St. James Parish Assessor's Office Online Viewer'), no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no use-constraint text found. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

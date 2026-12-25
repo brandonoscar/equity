@@ -1,0 +1,40 @@
+source_id: mi.jackson.parcels
+state: MI
+# Jackson County (MI) tax parcels published by the County Equalization GIS (ArcGIS Online item
+# 'TaxParcel_11302026', owner EQ_JC_GIS, snippet '11-30-2026 updated'; 77,827 rows on 2026-12-18;
+# PARCELID on 77,826, OWNERNME1 on 77,737, SITEADDRES on 77,477, Parcels_mborass above 0 on
+# 73,935): owner(s), owner mailing address, property address, class, assessed and taxable value
+# history from BS&A, principal residence exemption percent, liber/page of the last deed.
+# The layer carries two owner blocks: the parcel layer's own (OWNERNME1 / PSTL*, filled on
+# nearly every row) and a BS&A ParcelMaster join (ParcelMaster_ownerzip empty on 27,600 rows);
+# the first is mapped.
+layer_url: https://services2.arcgis.com/aL7oFTnnlZAfBpP1/arcgis/rest/services/TaxParcel_11302026/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "075"}
+fields:
+  tax_year: {const: 2026}
+  parcel_id: PARCELID    # '000-08-01-101-001-00'
+  owner1: OWNERNME1
+  owner2: OWNERNME2
+  mail_line1: PSTLADDRES
+  mail_city: PSTLCITY
+  mail_state: PSTLSTATE
+  mail_zip: PSTLZIP5
+  situs_line1: SITEADDRES
+  situs_city: SITECITY
+  situs_state: SITESTATE
+  situs_zip: SITEZIP
+  land_use_code: CLASSCD
+  land_use_desc: CLASSDSCRP
+  assessed_value: Parcels_mborass
+  homestead: ParcelReadonly_AdjPRE_0_3
+value_basis: "Parcels_mborass = BS&A assessed value after the March Board of Review for the current roll (Michigan: 50% of true cash value). It equals ParcelReadonly_adjass_0_3, the newest of four yearly assessed values (adjass_1_3 equals CNTASSDVAL and adjass_2_3 PRVASSDVAL, the parcel layer's own current / previous columns last refreshed 2026-01-27), so it is the 2026 roll: tax_year is the const 2026 for this 2026-11-30 export; point layer_url at the next TaxParcel_<date> export and bump the const after the 2027 March Board of Review. Parcels_mbortax (taxable value, capped under Proposal A), the older years and LNDVALUE (0 on sampled rows) are not mapped. ParcelReadonly_AdjPRE_0_3 = current principal residence exemption percent, mapped as homestead (> 0). LBRPAGE (liber-page of the last deed) has no recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8f5d37a0852c4a1e8ffa8bffcab89d73
+  summary: "Jackson County Equalization's ArcGIS Online org (item owner EQ_JC_GIS; its public items are the county tax parcel exports and parcel bearings) item 'TaxParcel_11302026', snippet '11-30-2026 updated', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

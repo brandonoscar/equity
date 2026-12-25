@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "MADD1": "TESTOWNER 5AC55D",
+   "MAP_PIN": "15-2A",
+   "MCITY": "PETERSBURG",
+   "MIMPRV": 193000,
+   "MLNAM": "TESTOWNER DFC737",
+   "MLUSE": "2",
+   "MPRCIT": "FORD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23850",
+   "MSTATE": "VA",
+   "MTOTLD": 25000,
+   "MTOTPR": 218000,
+   "MZIP5": "23803",
+   "OBJECTID": 2,
+   "ParcelAddress": "227 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 5AC55D",
+   "MAP_PIN": "15-2B",
+   "MCITY": "PETERSBURG",
+   "MIMPRV": 195400,
+   "MLNAM": "TESTOWNER DFC737",
+   "MLUSE": "2",
+   "MPRCIT": "FORD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23850",
+   "MSTATE": "VA",
+   "MTOTLD": 25000,
+   "MTOTPR": 220400,
+   "MZIP5": "23803",
+   "OBJECTID": 3,
+   "ParcelAddress": "6954 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER F9109B",
+   "MAP_PIN": "17-28A",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 296800,
+   "MLNAM": "TESTOWNER 675379",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH RD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 35000,
+   "MTOTPR": 331800,
+   "MZIP5": "23833",
+   "OBJECTID": 4,
+   "ParcelAddress": "6421 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER EC5A04",
+   "MAP_PIN": "15-2C",
+   "MCITY": "MOSELEY",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 15AF58",
+   "MLUSE": "2",
+   "MPRCIT": null,
+   "MPRSTA": "VA",
+   "MPRZIP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 30000,
+   "MTOTPR": 30000,
+   "MZIP5": "23120",
+   "OBJECTID": 5,
+   "ParcelAddress": null,
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER EA494E",
+   "MAP_PIN": "1-1-A",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 379600,
+   "MLNAM": "TESTOWNER 0846C7",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 108000,
+   "MTOTPR": 487600,
+   "MZIP5": "23833",
+   "OBJECTID": 6,
+   "ParcelAddress": "4086 TEST ST",
+   "Zoning": "R-R"
+  },
+  {
+   "MADD1": "TESTOWNER 8D8CAB",
+   "MAP_PIN": "17-3-A",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 314A81",
+   "MLUSE": "2",
+   "MPRCIT": null,
+   "MPRSTA": "VA",
+   "MPRZIP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 55600,
+   "MTOTPR": 55600,
+   "MZIP5": "23833",
+   "OBJECTID": 7,
+   "ParcelAddress": null,
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER E67005",
+   "MAP_PIN": "17-3-B",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 260760,
+   "MLNAM": "TESTOWNER BEFCAD",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 82700,
+   "MTOTPR": 343460,
+   "MZIP5": "23833",
+   "OBJECTID": 8,
+   "ParcelAddress": "2883 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 38A7A0",
+   "MAP_PIN": "17-3-B1",
+   "MCITY": "Dinwiddie",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER A681AE",
+   "MLUSE": "76",
+   "MPRCIT": null,
+   "MPRSTA": "VA",
+   "MPRZIP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 100,
+   "MTOTPR": 100,
+   "MZIP5": "23841",
+   "OBJECTID": 9,
+   "ParcelAddress": null,
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 7F8175",
+   "MAP_PIN": "17-30",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 87900,
+   "MLNAM": "TESTOWNER 7F3B5B",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 20000,
+   "MTOTPR": 107900,
+   "MZIP5": "23833",
+   "OBJECTID": 10,
+   "ParcelAddress": "2918 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER E7E7D4",
+   "MAP_PIN": "17-31",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 252768,
+   "MLNAM": "TESTOWNER 21DB6B",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 33800,
+   "MTOTPR": 286568,
+   "MZIP5": "23833",
+   "OBJECTID": 11,
+   "ParcelAddress": "8075 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 7C3CFF",
+   "MAP_PIN": "17-31A",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 206504,
+   "MLNAM": "TESTOWNER 0EC3B5",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 91900,
+   "MTOTPR": 298404,
+   "MZIP5": "23833",
+   "OBJECTID": 12,
+   "ParcelAddress": "2259 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER C3D139",
+   "MAP_PIN": "17-31B",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 355268,
+   "MLNAM": "TESTOWNER D01EB7",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 30000,
+   "MTOTPR": 385268,
+   "MZIP5": "23833",
+   "OBJECTID": 13,
+   "ParcelAddress": "3997 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 11E0EE",
+   "MAP_PIN": "17-31C",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 257300,
+   "MLNAM": "TESTOWNER EB49E6",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 29900,
+   "MTOTPR": 287200,
+   "MZIP5": "23833",
+   "OBJECTID": 14,
+   "ParcelAddress": "4931 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER B09AF0",
+   "MAP_PIN": "17-31D",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 658600,
+   "MLNAM": "TESTOWNER 7171F7",
+   "MLUSE": "5",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 217800,
+   "MTOTPR": 876400,
+   "MZIP5": "23833",
+   "OBJECTID": 15,
+   "ParcelAddress": "4962 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER B125D1",
+   "MAP_PIN": "17-31E",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 373132,
+   "MLNAM": "TESTOWNER AC292E",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 45000,
+   "MTOTPR": 418132,
+   "MZIP5": "23833",
+   "OBJECTID": 16,
+   "ParcelAddress": "6547 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER D7FC72",
+   "MAP_PIN": "17-32",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER BC959A",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 25260,
+   "MTOTPR": 25260,
+   "MZIP5": "23833",
+   "OBJECTID": 17,
+   "ParcelAddress": "7453 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 993B4F",
+   "MAP_PIN": "17-33",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 4B34CD",
+   "MLUSE": "6",
+   "MPRCIT": null,
+   "MPRSTA": "VA",
+   "MPRZIP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 420100,
+   "MTOTPR": 420100,
+   "MZIP5": "23833",
+   "OBJECTID": 18,
+   "ParcelAddress": null,
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 435541",
+   "MAP_PIN": "17-33A",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 187740,
+   "MLNAM": "TESTOWNER 28CD7F",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 75000,
+   "MTOTPR": 262740,
+   "MZIP5": "23833",
+   "OBJECTID": 19,
+   "ParcelAddress": "5936 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 5E3A70",
+   "MAP_PIN": "17-34",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 179580,
+   "MLNAM": "TESTOWNER 4B34CD",
+   "MLUSE": "5",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 292900,
+   "MTOTPR": 472480,
+   "MZIP5": "23833",
+   "OBJECTID": 20,
+   "ParcelAddress": "4206 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER C4D3FC",
+   "MAP_PIN": "17-35",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 43A47E",
+   "MLUSE": "5",
+   "MPRCIT": null,
+   "MPRSTA": "VA",
+   "MPRZIP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 142200,
+   "MTOTPR": 142200,
+   "MZIP5": "23833",
+   "OBJECTID": 21,
+   "ParcelAddress": null,
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 1AA8D1",
+   "MAP_PIN": "17-35A",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 174900,
+   "MLNAM": "TESTOWNER 00BCC0",
+   "MLUSE": "5",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 125200,
+   "MTOTPR": 300100,
+   "MZIP5": "23833",
+   "OBJECTID": 22,
+   "ParcelAddress": "1743 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER C4D3FC",
+   "MAP_PIN": "17-36",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 479724,
+   "MLNAM": "TESTOWNER 97E2C7",
+   "MLUSE": "5",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 117000,
+   "MTOTPR": 596724,
+   "MZIP5": "23833",
+   "OBJECTID": 23,
+   "ParcelAddress": "7254 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 627A45",
+   "MAP_PIN": "17-36A",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 200300,
+   "MLNAM": "TESTOWNER D60607",
+   "MLUSE": "2",
+   "MPRCIT": "CHURCH ROAD",
+   "MPRSTA": "VA",
+   "MPRZIP1": "23833",
+   "MSTATE": "VA",
+   "MTOTLD": 45000,
+   "MTOTPR": 245300,
+   "MZIP5": "23833",
+   "OBJECTID": 24,
+   "ParcelAddress": "4573 TEST ST",
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER F456BC",
+   "MAP_PIN": "17-37",
+   "MCITY": "CREWE",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER A01EA0",
+   "MLUSE": "6",
+   "MPRCIT": null,
+   "MPRSTA": "VA",
+   "MPRZIP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 297200,
+   "MTOTPR": 297200,
+   "MZIP5": "23930",
+   "OBJECTID": 25,
+   "ParcelAddress": null,
+   "Zoning": "A-2"
+  },
+  {
+   "MADD1": "TESTOWNER 026B29",
+   "MAP_PIN": "17-38",
+   "MCITY": "CHURCH ROAD",
+   "MIMPRV": 0,
+   "MLNAM": "TESTOWNER 7B709A",
+   "MLUSE": "5",
+   "MPRCIT": null,
+   "MPRSTA": "VA",
+   "MPRZIP1": null,
+   "MSTATE": "VA",
+   "MTOTLD": 95000,
+   "MTOTPR": 95000,
+   "MZIP5": "23833",
+   "OBJECTID": 26,
+   "ParcelAddress": null,
+   "Zoning": "A-2"
+  }
+ ],
+ "layer": "https://services.arcgis.com/pXJ1hE8HkwpsRwne/arcgis/rest/services/Dinwiddie_Operational_Layers_view/FeatureServer/13",
+ "shapes": [
+  {
+   "centroid": [
+    -77.7457245,
+    37.1679099
+   ]
+  },
+  {
+   "centroid": [
+    -77.7460061,
+    37.1685255
+   ]
+  },
+  {
+   "centroid": [
+    -77.6388531,
+    37.1831668
+   ]
+  },
+  {
+   "centroid": [
+    -77.7465486,
+    37.1689618
+   ]
+  },
+  {
+   "centroid": [
+    -77.6459108,
+    37.2548583
+   ]
+  },
+  {
+   "centroid": [
+    -77.653192,
+    37.1785494
+   ]
+  },
+  {
+   "centroid": [
+    -77.6543325,
+    37.1780513
+   ]
+  },
+  {
+   "centroid": [
+    -77.6527592,
+    37.1765104
+   ]
+  },
+  {
+   "centroid": [
+    -77.6390022,
+    37.1838414
+   ]
+  },
+  {
+   "centroid": [
+    -77.6424976,
+    37.1865363
+   ]
+  },
+  {
+   "centroid": [
+    -77.6414316,
+    37.1857626
+   ]
+  },
+  {
+   "centroid": [
+    -77.6449941,
+    37.1877109
+   ]
+  },
+  {
+   "centroid": [
+    -77.6457969,
+    37.187973
+   ]
+  },
+  {
+   "centroid": [
+    -77.647553,
+    37.1900765
+   ]
+  },
+  {
+   "centroid": [
+    -77.6438753,
+    37.1875846
+   ]
+  },
+  {
+   "centroid": [
+    -77.6431208,
+    37.186987
+   ]
+  },
+  {
+   "centroid": [
+    -77.6532259,
+    37.1928509
+   ]
+  },
+  {
+   "centroid": [
+    -77.6584012,
+    37.1943565
+   ]
+  },
+  {
+   "centroid": [
+    -77.6536802,
+    37.1980389
+   ]
+  },
+  {
+   "centroid": [
+    -77.6512314,
+    37.2011251
+   ]
+  },
+  {
+   "centroid": [
+    -77.6575424,
+    37.2035567
+   ]
+  },
+  {
+   "centroid": [
+    -77.6563611,
+    37.2014837
+   ]
+  },
+  {
+   "centroid": [
+    -77.6551432,
+    37.2006825
+   ]
+  },
+  {
+   "centroid": [
+    -77.6531797,
+    37.2059007
+   ]
+  },
+  {
+   "centroid": [
+    -77.6499347,
+    37.2062892
+   ]
+  }
+ ],
+ "where": "1=1"
+}

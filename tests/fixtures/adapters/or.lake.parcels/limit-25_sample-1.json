@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "MailAdd1": "TESTOWNER 5E3904",
+   "MailAdd2": "TESTOWNER 7E7014",
+   "MailCity": "LITTLETON",
+   "MailState": "CO",
+   "MailZip": 80120,
+   "OBJECTID": 1,
+   "OwnerLine1": "TESTOWNER 2B64C9",
+   "PrimAccNum": 8847,
+   "PrpClass": 970,
+   "PrpClsDsc": "EXEMPT FEDERAL VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 755E46",
+   "MailAdd2": " ",
+   "MailCity": "SALEM",
+   "MailState": "OR",
+   "MailZip": 97301,
+   "OBJECTID": 2,
+   "OwnerLine1": "TESTOWNER 825FC3",
+   "PrimAccNum": 8848,
+   "PrpClass": 960,
+   "PrpClsDsc": "EXEMPT STATE VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 37C263",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 3,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8849,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 755E46",
+   "MailAdd2": " ",
+   "MailCity": "SALEM",
+   "MailState": "OR",
+   "MailZip": 97301,
+   "OBJECTID": 4,
+   "OwnerLine1": "TESTOWNER 825FC3",
+   "PrimAccNum": 8850,
+   "PrpClass": 960,
+   "PrpClsDsc": "EXEMPT STATE VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER ACFCA2",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 5,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8851,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER ACFCA2",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 6,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8856,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER DA700C",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 7,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8858,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 5E3904",
+   "MailAdd2": "TESTOWNER 7E7014",
+   "MailCity": "LITTLETON",
+   "MailState": "CO",
+   "MailZip": 80120,
+   "OBJECTID": 8,
+   "OwnerLine1": "TESTOWNER 2B64C9",
+   "PrimAccNum": 8867,
+   "PrpClass": 970,
+   "PrpClsDsc": "EXEMPT FEDERAL VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER A75F72",
+   "MailAdd2": " ",
+   "MailCity": "PAISLEY",
+   "MailState": "OR",
+   "MailZip": 97636,
+   "OBJECTID": 9,
+   "OwnerLine1": "TESTOWNER B4B5F2",
+   "PrimAccNum": 8868,
+   "PrpClass": 970,
+   "PrpClsDsc": "EXEMPT FEDERAL VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 5E3904",
+   "MailAdd2": "TESTOWNER 7E7014",
+   "MailCity": "LITTLETON",
+   "MailState": "CO",
+   "MailZip": 80120,
+   "OBJECTID": 10,
+   "OwnerLine1": "TESTOWNER 2B64C9",
+   "PrimAccNum": 8870,
+   "PrpClass": 970,
+   "PrpClsDsc": "EXEMPT FEDERAL VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 5E3904",
+   "MailAdd2": "TESTOWNER 7E7014",
+   "MailCity": "LITTLETON",
+   "MailState": "CO",
+   "MailZip": 80120,
+   "OBJECTID": 11,
+   "OwnerLine1": "TESTOWNER 2B64C9",
+   "PrimAccNum": 8869,
+   "PrpClass": 970,
+   "PrpClsDsc": "EXEMPT FEDERAL VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 755E46",
+   "MailAdd2": " ",
+   "MailCity": "SALEM",
+   "MailState": "OR",
+   "MailZip": 97301,
+   "OBJECTID": 12,
+   "OwnerLine1": "TESTOWNER 825FC3",
+   "PrimAccNum": 8853,
+   "PrpClass": 960,
+   "PrpClsDsc": "EXEMPT STATE VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 755E46",
+   "MailAdd2": " ",
+   "MailCity": "SALEM",
+   "MailState": "OR",
+   "MailZip": 97301,
+   "OBJECTID": 13,
+   "OwnerLine1": "TESTOWNER 825FC3",
+   "PrimAccNum": 8854,
+   "PrpClass": 960,
+   "PrpClsDsc": "EXEMPT STATE VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 11FF93",
+   "MailAdd2": "TESTOWNER D56E49",
+   "MailCity": "LAKEVIEW",
+   "MailState": "OR",
+   "MailZip": 97630,
+   "OBJECTID": 14,
+   "OwnerLine1": "TESTOWNER C500CD",
+   "PrimAccNum": 8857,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 755E46",
+   "MailAdd2": " ",
+   "MailCity": "SALEM",
+   "MailState": "OR",
+   "MailZip": 97301,
+   "OBJECTID": 15,
+   "OwnerLine1": "TESTOWNER 825FC3",
+   "PrimAccNum": 8862,
+   "PrpClass": 960,
+   "PrpClsDsc": "EXEMPT STATE VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER ACFCA2",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 16,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8861,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER DA700C",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 17,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8860,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER ACFCA2",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 18,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8859,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER ACFCA2",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 19,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8865,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER DA700C",
+   "MailAdd2": " ",
+   "MailCity": "PLUSH",
+   "MailState": "OR",
+   "MailZip": 97637,
+   "OBJECTID": 20,
+   "OwnerLine1": "TESTOWNER 6A8687 LLC",
+   "PrimAccNum": 8866,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER A75F72",
+   "MailAdd2": " ",
+   "MailCity": "PAISLEY",
+   "MailState": "OR",
+   "MailZip": 97636,
+   "OBJECTID": 21,
+   "OwnerLine1": "TESTOWNER 95A218",
+   "PrimAccNum": 8864,
+   "PrpClass": 960,
+   "PrpClsDsc": "EXEMPT STATE VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 755E46",
+   "MailAdd2": " ",
+   "MailCity": "SALEM",
+   "MailState": "OR",
+   "MailZip": 97301,
+   "OBJECTID": 22,
+   "OwnerLine1": "TESTOWNER 825FC3",
+   "PrimAccNum": 18699,
+   "PrpClass": 960,
+   "PrpClsDsc": "EXEMPT STATE VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 5E3904",
+   "MailAdd2": "TESTOWNER 7E7014",
+   "MailCity": "LITTLETON",
+   "MailState": "CO",
+   "MailZip": 80120,
+   "OBJECTID": 23,
+   "OwnerLine1": "TESTOWNER 2B64C9",
+   "PrimAccNum": 8846,
+   "PrpClass": 970,
+   "PrpClsDsc": "EXEMPT FEDERAL VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER 11FF93",
+   "MailAdd2": "TESTOWNER D56E49",
+   "MailCity": "LAKEVIEW",
+   "MailState": "OR",
+   "MailZip": 97630,
+   "OBJECTID": 24,
+   "OwnerLine1": "TESTOWNER C500CD",
+   "PrimAccNum": 8845,
+   "PrpClass": 550,
+   "PrpClsDsc": "FARM EFU SPCL ASSMT VACANT"
+  },
+  {
+   "MailAdd1": "TESTOWNER FD5566",
+   "MailAdd2": " ",
+   "MailCity": "CRESCENT CITY",
+   "MailState": "CA",
+   "MailZip": 95531,
+   "OBJECTID": 25,
+   "OwnerLine1": "TESTOWNER 61A029",
+   "PrimAccNum": 8844,
+   "PrpClass": 800,
+   "PrpClsDsc": "RECREATIONAL VACANT"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Lake01_TL_Addresspoints/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -119.6101001,
+    42.7459024
+   ]
+  },
+  {
+   "centroid": [
+    -119.6062725,
+    42.7389891
+   ]
+  },
+  {
+   "centroid": [
+    -119.6197771,
+    42.7436964
+   ]
+  },
+  {
+   "centroid": [
+    -119.6297971,
+    42.7468466
+   ]
+  },
+  {
+   "centroid": [
+    -119.633459,
+    42.7358562
+   ]
+  },
+  {
+   "centroid": [
+    -119.6321391,
+    42.7286492
+   ]
+  },
+  {
+   "centroid": [
+    -119.6289248,
+    42.7249034
+   ]
+  },
+  {
+   "centroid": [
+    -119.6057828,
+    42.6889582
+   ]
+  },
+  {
+   "centroid": [
+    -119.6116986,
+    42.6712798
+   ]
+  },
+  {
+   "centroid": [
+    -119.6300408,
+    42.6620822
+   ]
+  },
+  {
+   "centroid": [
+    -119.6223141,
+    42.6724037
+   ]
+  },
+  {
+   "centroid": [
+    -119.6717467,
+    42.7213339
+   ]
+  },
+  {
+   "centroid": [
+    -119.6619471,
+    42.7213492
+   ]
+  },
+  {
+   "centroid": [
+    -119.6348166,
+    42.7232559
+   ]
+  },
+  {
+   "centroid": [
+    -119.651975,
+    42.7140983
+   ]
+  },
+  {
+   "centroid": [
+    -119.6505677,
+    42.7104125
+   ]
+  },
+  {
+   "centroid": [
+    -119.6433257,
+    42.7118211
+   ]
+  },
+  {
+   "centroid": [
+    -119.6283755,
+    42.7213129
+   ]
+  },
+  {
+   "centroid": [
+    -119.6584496,
+    42.6952969
+   ]
+  },
+  {
+   "centroid": [
+    -119.6675847,
+    42.6809374
+   ]
+  },
+  {
+   "centroid": [
+    -119.6814774,
+    42.703071
+   ]
+  },
+  {
+   "centroid": [
+    -119.6311066,
+    42.6981398
+   ]
+  },
+  {
+   "centroid": [
+    -119.7161264,
+    42.665974
+   ]
+  },
+  {
+   "centroid": [
+    -119.7729858,
+    42.7063906
+   ]
+  },
+  {
+   "centroid": [
+    -119.782914,
+    42.7064182
+   ]
+  }
+ ],
+ "where": "1=1"
+}

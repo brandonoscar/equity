@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "7117 TEST ST",
+   "OwnerName": "TESTOWNER 38F1C9",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036737000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 36600
+  },
+  {
+   "OBJECTID": 2,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "7117 TEST ST",
+   "OwnerName": "TESTOWNER 38F1C9",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036736000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 37700
+  },
+  {
+   "OBJECTID": 3,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "7117 TEST ST",
+   "OwnerName": "TESTOWNER 38F1C9",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036739000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 28100
+  },
+  {
+   "OBJECTID": 4,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "7117 TEST ST",
+   "OwnerName": "TESTOWNER 38F1C9",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036738000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 35500
+  },
+  {
+   "OBJECTID": 5,
+   "Owner2Name": "TESTOWNER 42588F",
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "6693 TEST ST",
+   "OwnerName": "TESTOWNER CA6F8F",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036741000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 46600
+  },
+  {
+   "OBJECTID": 6,
+   "Owner2Name": "TESTOWNER 85A72F",
+   "OwnerCity": "GLADSTONE",
+   "OwnerMailingAddress": "3020 TEST ST",
+   "OwnerName": "TESTOWNER 9B960E",
+   "OwnerState": "ND",
+   "OwnerZip": 58630,
+   "PID": "036740000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 28600
+  },
+  {
+   "OBJECTID": 7,
+   "Owner2Name": null,
+   "OwnerCity": null,
+   "OwnerMailingAddress": null,
+   "OwnerName": null,
+   "OwnerState": null,
+   "OwnerZip": null,
+   "PID": "NDSU DRC",
+   "PrimaryParcelUse": null,
+   "TaxRollYear": null,
+   "TotalValue": null
+  },
+  {
+   "OBJECTID": 8,
+   "Owner2Name": null,
+   "OwnerCity": "RICHARDTON",
+   "OwnerMailingAddress": "2139 TEST ST",
+   "OwnerName": "TESTOWNER 1782CF",
+   "OwnerState": "ND",
+   "OwnerZip": 58652,
+   "PID": "035446001",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 5500
+  },
+  {
+   "OBJECTID": 9,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "2049 TEST ST",
+   "OwnerName": "TESTOWNER D9A326",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036743000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 24700
+  },
+  {
+   "OBJECTID": 10,
+   "Owner2Name": null,
+   "OwnerCity": null,
+   "OwnerMailingAddress": null,
+   "OwnerName": null,
+   "OwnerState": null,
+   "OwnerZip": null,
+   "PID": "NDSU DRC",
+   "PrimaryParcelUse": null,
+   "TaxRollYear": null,
+   "TotalValue": null
+  },
+  {
+   "OBJECTID": 11,
+   "Owner2Name": null,
+   "OwnerCity": "RICHARDTON",
+   "OwnerMailingAddress": "2139 TEST ST",
+   "OwnerName": "TESTOWNER 1782CF",
+   "OwnerState": "ND",
+   "OwnerZip": 58652,
+   "PID": "035452000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 30200
+  },
+  {
+   "OBJECTID": 12,
+   "Owner2Name": "TESTOWNER 7E4B05",
+   "OwnerCity": "INDEPENDENCE",
+   "OwnerMailingAddress": "832 TEST ST",
+   "OwnerName": "TESTOWNER FF97AC",
+   "OwnerState": "IA",
+   "OwnerZip": 50644,
+   "PID": "036742000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 27900
+  },
+  {
+   "OBJECTID": 13,
+   "Owner2Name": null,
+   "OwnerCity": null,
+   "OwnerMailingAddress": null,
+   "OwnerName": null,
+   "OwnerState": null,
+   "OwnerZip": null,
+   "PID": "NDSU DRC",
+   "PrimaryParcelUse": null,
+   "TaxRollYear": null,
+   "TotalValue": null
+  },
+  {
+   "OBJECTID": 14,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "1698 TEST ST",
+   "OwnerName": "TESTOWNER A7587C LLLP",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "035453000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 34500
+  },
+  {
+   "OBJECTID": 15,
+   "Owner2Name": "TESTOWNER 464E8F",
+   "OwnerCity": "BISMARCK",
+   "OwnerMailingAddress": "1378 TEST ST",
+   "OwnerName": "TESTOWNER BE0DF0",
+   "OwnerState": "ND",
+   "OwnerZip": 58503,
+   "PID": "024391000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 21300
+  },
+  {
+   "OBJECTID": 16,
+   "Owner2Name": "TESTOWNER F2984F",
+   "OwnerCity": "DICKINSON",
+   "OwnerMailingAddress": "4757 TEST ST",
+   "OwnerName": "TESTOWNER 05F382",
+   "OwnerState": "ND",
+   "OwnerZip": 58601,
+   "PID": "036743001",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 41400
+  },
+  {
+   "OBJECTID": 17,
+   "Owner2Name": null,
+   "OwnerCity": "RICHARDTON",
+   "OwnerMailingAddress": "2139 TEST ST",
+   "OwnerName": "TESTOWNER 1782CF",
+   "OwnerState": "ND",
+   "OwnerZip": 58652,
+   "PID": "035454000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 44400
+  },
+  {
+   "OBJECTID": 18,
+   "Owner2Name": "TESTOWNER 464E8F",
+   "OwnerCity": "BISMARCK",
+   "OwnerMailingAddress": "1378 TEST ST",
+   "OwnerName": "TESTOWNER BE0DF0",
+   "OwnerState": "ND",
+   "OwnerZip": 58503,
+   "PID": "024392000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 38700
+  },
+  {
+   "OBJECTID": 19,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "7381 TEST ST",
+   "OwnerName": "TESTOWNER 0D21B6",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036746000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 35000
+  },
+  {
+   "OBJECTID": 20,
+   "Owner2Name": null,
+   "OwnerCity": "RICHARDTON",
+   "OwnerMailingAddress": "2139 TEST ST",
+   "OwnerName": "TESTOWNER 1782CF",
+   "OwnerState": "ND",
+   "OwnerZip": 58652,
+   "PID": "035450000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 10000
+  },
+  {
+   "OBJECTID": 21,
+   "Owner2Name": null,
+   "OwnerCity": "MANNING",
+   "OwnerMailingAddress": "834 TEST ST",
+   "OwnerName": "TESTOWNER B76F89",
+   "OwnerState": "ND",
+   "OwnerZip": 58642,
+   "PID": "024396001",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 13100
+  },
+  {
+   "OBJECTID": 22,
+   "Owner2Name": null,
+   "OwnerCity": "RICHARDTON",
+   "OwnerMailingAddress": "2139 TEST ST",
+   "OwnerName": "TESTOWNER 1782CF",
+   "OwnerState": "ND",
+   "OwnerZip": 58652,
+   "PID": "035451000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 12500
+  },
+  {
+   "OBJECTID": 23,
+   "Owner2Name": null,
+   "OwnerCity": "TAYLOR",
+   "OwnerMailingAddress": "2049 TEST ST",
+   "OwnerName": "TESTOWNER D9A326",
+   "OwnerState": "ND",
+   "OwnerZip": 58656,
+   "PID": "036747000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 51200
+  },
+  {
+   "OBJECTID": 24,
+   "Owner2Name": null,
+   "OwnerCity": "MANNING",
+   "OwnerMailingAddress": "4668 TEST ST",
+   "OwnerName": "TESTOWNER 173D71",
+   "OwnerState": "ND",
+   "OwnerZip": 58642,
+   "PID": "024980000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 19500
+  },
+  {
+   "OBJECTID": 25,
+   "Owner2Name": null,
+   "OwnerCity": "RICHARDTON",
+   "OwnerMailingAddress": "6726 TEST ST",
+   "OwnerName": "TESTOWNER 83F089",
+   "OwnerState": "ND",
+   "OwnerZip": 58652,
+   "PID": "035455000",
+   "PrimaryParcelUse": "Agricultural",
+   "TaxRollYear": 2026,
+   "TotalValue": 27900
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_DunnND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.4779186,
+    47.07889
+   ]
+  },
+  {
+   "centroid": [
+    -102.4673356,
+    47.0788967
+   ]
+  },
+  {
+   "centroid": [
+    -102.477976,
+    47.0716573
+   ]
+  },
+  {
+   "centroid": [
+    -102.4673854,
+    47.071664
+   ]
+  },
+  {
+   "centroid": [
+    -102.4567465,
+    47.078904
+   ]
+  },
+  {
+   "centroid": [
+    -102.4462324,
+    47.0789115
+   ]
+  },
+  {
+   "centroid": [
+    -102.8472974,
+    47.1941807
+   ]
+  },
+  {
+   "centroid": [
+    -102.2690792,
+    47.0263869
+   ]
+  },
+  {
+   "centroid": [
+    -102.4594414,
+    47.0716693
+   ]
+  },
+  {
+   "centroid": [
+    -102.8579023,
+    47.1941611
+   ]
+  },
+  {
+   "centroid": [
+    -102.2558387,
+    47.0209755
+   ]
+  },
+  {
+   "centroid": [
+    -102.448918,
+    47.073484
+   ]
+  },
+  {
+   "centroid": [
+    -102.8366987,
+    47.1941952
+   ]
+  },
+  {
+   "centroid": [
+    -102.2558588,
+    47.0137399
+   ]
+  },
+  {
+   "centroid": [
+    -102.8048813,
+    47.1941893
+   ]
+  },
+  {
+   "centroid": [
+    -102.4489394,
+    47.0698666
+   ]
+  },
+  {
+   "centroid": [
+    -102.2664553,
+    47.0137268
+   ]
+  },
+  {
+   "centroid": [
+    -102.8154978,
+    47.1941664
+   ]
+  },
+  {
+   "centroid": [
+    -102.4354727,
+    47.0789175
+   ]
+  },
+  {
+   "centroid": [
+    -102.2637736,
+    47.0209651
+   ]
+  },
+  {
+   "centroid": [
+    -102.7943863,
+    47.1923798
+   ]
+  },
+  {
+   "centroid": [
+    -102.2690882,
+    47.0209606
+   ]
+  },
+  {
+   "centroid": [
+    -102.4355224,
+    47.0716809
+   ]
+  },
+  {
+   "centroid": [
+    -103.0271982,
+    47.1939842
+   ]
+  },
+  {
+   "centroid": [
+    -102.2452699,
+    47.0209868
+   ]
+  }
+ ],
+ "where": "1=1"
+}

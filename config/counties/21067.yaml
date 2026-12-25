@@ -1,0 +1,27 @@
+source_id: ky.fayette.parcels
+state: KY
+# Lexington-Fayette Urban County Government (LFUCG) ArcGIS Online item 'Parcel' (owner
+# gis_lfucg; copyright 'LFUCG GIS, LFUCG Addressing, LFUCG Planning, Fayette County Property
+# Valuation Administrator (PVA)'; 114,514 rows on 2026-12-18, PVANUM and ADDRESS filled on
+# 114,494): PVA parcel number, property address and PVA class. NO owner names, mailing addresses
+# or values: LFUCG's public layer does not carry them. (A copy named 'AmericanWater_FayettePVA_parcel'
+# on a water utility's ArcGIS Online account is a third party's republication and is not used.)
+# TAX (taxing district code), PVA_ACRE, CONDO and CAB_SLIDE are not mapped.
+layer_url: https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/Parcel/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "067"}
+fields:
+  parcel_id: PVANUM      # 8-character PVA parcel number
+  situs_line1: ADDRESS   # '2546 B... LN' (no city or ZIP on the layer)
+  situs_state: {const: KY}
+  land_use_code: CLASS   # one-letter PVA class code
+value_basis: "No value fields in this layer (parcel number, address parts, taxing district, class, acreage only)."
+terms:
+  url: https://services1.arcgis.com/Mg7DLdfYcSWIaDnu/arcgis/rest/services/Parcel/FeatureServer
+  summary: "LFUCG ArcGIS Online organization, public hosted feature service, no login, token or fee. Item licenseInfo = the LFUCG data Terms of Use (read 2026-12-18): use or download is acceptance; no warranty; user indemnifies LFUCG; LFUCG IP rights not affected; Kentucky law and Fayette County venue. No resale, redistribution, consent, commercial-use or mailing-list clause, and none in any of the org's 692 public items (read 2026-12-18). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

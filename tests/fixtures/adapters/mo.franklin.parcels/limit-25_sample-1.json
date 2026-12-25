@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "MAILING_ADDRESS_1": "7371 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068     ",
+   "OBJECTID": 1,
+   "OWNER_NAME_1": "TESTOWNER 8E4B25",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "01-9-31.2-0-000-002.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7371 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068     ",
+   "OBJECTID": 2,
+   "OWNER_NAME_1": "TESTOWNER 8E4B25",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "01-9-31.2-0-000-003.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7371 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068     ",
+   "OBJECTID": 3,
+   "OWNER_NAME_1": "TESTOWNER 8E4B25",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "01-9-31.2-0-000-006.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7371 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068     ",
+   "OBJECTID": 4,
+   "OWNER_NAME_1": "TESTOWNER 8E4B25",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "01-9-31.2-0-000-005.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7371 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068     ",
+   "OBJECTID": 5,
+   "OWNER_NAME_1": "TESTOWNER 8E4B25",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "01-9-31.2-0-000-007.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "9046 TEST ST",
+   "MAILING_CITY": "HERMANN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "65041",
+   "OBJECTID": 6,
+   "OWNER_NAME_1": "TESTOWNER 9FDADD",
+   "OWNER_NAME_2": null,
+   "PID_NUMBER__MASTER_": "01-9-31.2-0-000-001.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "2174 TEST ST",
+   "MAILING_CITY": "HERMANN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "65041     ",
+   "OBJECTID": 7,
+   "OWNER_NAME_1": "TESTOWNER 5C0820",
+   "OWNER_NAME_2": "                    ",
+   "PID_NUMBER__MASTER_": "01-9-32.0-0-000-002.000",
+   "SITUS_ADDRESS": "4824 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "2174 TEST ST",
+   "MAILING_CITY": "HERMANN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "65041     ",
+   "OBJECTID": 8,
+   "OWNER_NAME_1": "TESTOWNER 5C0820",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "01-9-32.0-0-000-001.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "8221 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 9,
+   "OWNER_NAME_1": "TESTOWNER 7F7C82",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-25.0-0-000-004.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "6728 TEST ST",
+   "MAILING_CITY": "HERNDON",
+   "MAILING_STATE": "VA",
+   "MAILING_ZIP_CODE": "20170",
+   "OBJECTID": 10,
+   "OWNER_NAME_1": "TESTOWNER 039D5A",
+   "OWNER_NAME_2": "                    ",
+   "PID_NUMBER__MASTER_": "02-7-25.0-0-000-003.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "3398 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 11,
+   "OWNER_NAME_1": "TESTOWNER 23C536",
+   "OWNER_NAME_2": "TESTOWNER 419DC4",
+   "PID_NUMBER__MASTER_": "02-7-25.0-0-000-002.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "8221 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 12,
+   "OWNER_NAME_1": "TESTOWNER 7F7C82",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-25.0-0-000-005.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7822 TEST ST",
+   "MAILING_CITY": "HERMANN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "65041",
+   "OBJECTID": 13,
+   "OWNER_NAME_1": "TESTOWNER 92102C LLC",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-25.0-0-000-001.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7811 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 14,
+   "OWNER_NAME_1": "TESTOWNER 64BFD7",
+   "OWNER_NAME_2": "TESTOWNER F295C2",
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-002.100",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "2289 TEST ST",
+   "MAILING_CITY": "UNION",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63084",
+   "OBJECTID": 15,
+   "OWNER_NAME_1": "TESTOWNER 700A36",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-004.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7811 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 16,
+   "OWNER_NAME_1": "TESTOWNER 64BFD7",
+   "OWNER_NAME_2": "TESTOWNER F295C2",
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-007.000",
+   "SITUS_ADDRESS": "818 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "5558 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 17,
+   "OWNER_NAME_1": "TESTOWNER 462723",
+   "OWNER_NAME_2": null,
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-005.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7811 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 18,
+   "OWNER_NAME_1": "TESTOWNER D5C403",
+   "OWNER_NAME_2": "                    ",
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-006.000",
+   "SITUS_ADDRESS": "818 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "7811 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 19,
+   "OWNER_NAME_1": "TESTOWNER 64BFD7",
+   "OWNER_NAME_2": "TESTOWNER F295C2",
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-008.100",
+   "SITUS_ADDRESS": "818 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "1143 TEST ST",
+   "MAILING_CITY": "OMAHA",
+   "MAILING_STATE": "NE",
+   "MAILING_ZIP_CODE": "68102     ",
+   "OBJECTID": 20,
+   "OWNER_NAME_1": "TESTOWNER 34A37A CORP",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-009.000",
+   "SITUS_ADDRESS": "818 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "1969 TEST ST",
+   "MAILING_CITY": "WASHINGTON",
+   "MAILING_STATE": "DC",
+   "MAILING_ZIP_CODE": "20530",
+   "OBJECTID": 21,
+   "OWNER_NAME_1": "TESTOWNER F5BC08",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-35.0-0-000-001.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "8221 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 22,
+   "OWNER_NAME_1": "TESTOWNER 7F7C82",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-36.0-0-000-009.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "6728 TEST ST",
+   "MAILING_CITY": "HERNDON",
+   "MAILING_STATE": "VA",
+   "MAILING_ZIP_CODE": "20170",
+   "OBJECTID": 23,
+   "OWNER_NAME_1": "TESTOWNER 039D5A",
+   "OWNER_NAME_2": "",
+   "PID_NUMBER__MASTER_": "02-7-36.0-0-000-004.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "6728 TEST ST",
+   "MAILING_CITY": "HERNDON",
+   "MAILING_STATE": "VA",
+   "MAILING_ZIP_CODE": "20170",
+   "OBJECTID": 24,
+   "OWNER_NAME_1": "TESTOWNER 039D5A",
+   "OWNER_NAME_2": "                    ",
+   "PID_NUMBER__MASTER_": "02-7-36.0-0-000-005.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  },
+  {
+   "MAILING_ADDRESS_1": "3398 TEST ST",
+   "MAILING_CITY": "NEW HAVEN",
+   "MAILING_STATE": "MO",
+   "MAILING_ZIP_CODE": "63068",
+   "OBJECTID": 25,
+   "OWNER_NAME_1": "TESTOWNER 23C536",
+   "OWNER_NAME_2": "TESTOWNER 419DC4",
+   "PID_NUMBER__MASTER_": "02-7-36.0-0-000-002.000",
+   "SITUS_ADDRESS": "6896 TEST ST"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/FRANKLIN_CO_LAND_LAYERS/FeatureServer/37",
+ "shapes": [
+  {
+   "centroid": [
+    -91.3048277,
+    38.6962648
+   ]
+  },
+  {
+   "centroid": [
+    -91.3060693,
+    38.6969298
+   ]
+  },
+  {
+   "centroid": [
+    -91.3047388,
+    38.6912934
+   ]
+  },
+  {
+   "centroid": [
+    -91.305972,
+    38.6916358
+   ]
+  },
+  {
+   "centroid": [
+    -91.3052908,
+    38.6879292
+   ]
+  },
+  {
+   "centroid": [
+    -91.3006362,
+    38.6932935
+   ]
+  },
+  {
+   "centroid": [
+    -91.2946816,
+    38.688104
+   ]
+  },
+  {
+   "centroid": [
+    -91.2942214,
+    38.6885528
+   ]
+  },
+  {
+   "centroid": [
+    -91.3266518,
+    38.703841
+   ]
+  },
+  {
+   "centroid": [
+    -91.3255334,
+    38.7040739
+   ]
+  },
+  {
+   "centroid": [
+    -91.3239205,
+    38.7040357
+   ]
+  },
+  {
+   "centroid": [
+    -91.3282138,
+    38.7032767
+   ]
+  },
+  {
+   "centroid": [
+    -91.3189475,
+    38.7038968
+   ]
+  },
+  {
+   "centroid": [
+    -91.3376957,
+    38.6964405
+   ]
+  },
+  {
+   "centroid": [
+    -91.3429562,
+    38.6945672
+   ]
+  },
+  {
+   "centroid": [
+    -91.3479484,
+    38.6941056
+   ]
+  },
+  {
+   "centroid": [
+    -91.3443332,
+    38.6941369
+   ]
+  },
+  {
+   "centroid": [
+    -91.3459873,
+    38.6940609
+   ]
+  },
+  {
+   "centroid": [
+    -91.3480491,
+    38.6933161
+   ]
+  },
+  {
+   "centroid": [
+    -91.3499457,
+    38.6881437
+   ]
+  },
+  {
+   "centroid": [
+    -91.3333439,
+    38.6989268
+   ]
+  },
+  {
+   "centroid": [
+    -91.3281905,
+    38.7021929
+   ]
+  },
+  {
+   "centroid": [
+    -91.3253879,
+    38.7009098
+   ]
+  },
+  {
+   "centroid": [
+    -91.3255398,
+    38.7019943
+   ]
+  },
+  {
+   "centroid": [
+    -91.3238989,
+    38.7020335
+   ]
+  }
+ ],
+ "where": "1=1"
+}

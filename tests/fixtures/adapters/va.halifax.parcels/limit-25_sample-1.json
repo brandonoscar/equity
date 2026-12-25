@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Address_Line_1_Current": "4984 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 4,
+   "OWNER_CURRENT": "TESTOWNER 088A17",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 98F06F",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 176785",
+   "PRNText": "13360",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "98407",
+   "TOTAL_ASSESSED": 98407,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "6155 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 5,
+   "OWNER_CURRENT": "TESTOWNER 752E4B",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 93094B",
+   "PRNText": "22544",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "4800",
+   "TOTAL_ASSESSED": 4800,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "5871 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "HALIFAX",
+   "OBJECTID": 6,
+   "OWNER_CURRENT": "TESTOWNER 26B140",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 537915",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 93094B",
+   "PRNText": "27209",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "63394",
+   "TOTAL_ASSESSED": 63394,
+   "Zip_Current": "24558"
+  },
+  {
+   "Address_Line_1_Current": "4749 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "ROXBORO",
+   "OBJECTID": 7,
+   "OWNER_CURRENT": "TESTOWNER 0FBE8D",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER D300DD",
+   "PRNText": "20838",
+   "State_Current": "NC",
+   "TOTAL_APPRAISED": "12498",
+   "TOTAL_ASSESSED": 12498,
+   "Zip_Current": "27574"
+  },
+  {
+   "Address_Line_1_Current": "3225 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "AMELIA COURTHOUSE ",
+   "OBJECTID": 8,
+   "OWNER_CURRENT": "TESTOWNER 011CA9",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "15051",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "4200",
+   "TOTAL_ASSESSED": 4200,
+   "Zip_Current": "23002"
+  },
+  {
+   "Address_Line_1_Current": "1388 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 9,
+   "OWNER_CURRENT": "TESTOWNER E7BC2F",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 93094B",
+   "PRNText": "25057",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "6500",
+   "TOTAL_ASSESSED": 6500,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "7701 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 10,
+   "OWNER_CURRENT": "TESTOWNER 0C599F",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 40B127",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "15050",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "120772",
+   "TOTAL_ASSESSED": 120772,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "6720 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "ALTON",
+   "OBJECTID": 11,
+   "OWNER_CURRENT": "TESTOWNER AB55E5",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "23148",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "5500",
+   "TOTAL_ASSESSED": 5500,
+   "Zip_Current": "24520"
+  },
+  {
+   "Address_Line_1_Current": "8960 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 12,
+   "OWNER_CURRENT": "TESTOWNER F14BBE",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "19421",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "1300",
+   "TOTAL_ASSESSED": 1300,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "1983 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 13,
+   "OWNER_CURRENT": "TESTOWNER 028423",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 2A867A",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 176785",
+   "PRNText": "17882",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "8200",
+   "TOTAL_ASSESSED": 8200,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "4984 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 14,
+   "OWNER_CURRENT": "TESTOWNER 088A17",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 98F06F",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 176785",
+   "PRNText": "13360",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "98407",
+   "TOTAL_ASSESSED": 98407,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "7597 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 15,
+   "OWNER_CURRENT": "TESTOWNER 70C611",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER E524A8",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 93094B",
+   "PRNText": "15714",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "1367",
+   "TOTAL_ASSESSED": 1367,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "3482 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 16,
+   "OWNER_CURRENT": "TESTOWNER 16A211",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER FC28F0",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "19425",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "184307",
+   "TOTAL_ASSESSED": 184307,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "1983 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 17,
+   "OWNER_CURRENT": "TESTOWNER 87E00F",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "12133",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "2700",
+   "TOTAL_ASSESSED": 2700,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 18,
+   "OWNER_CURRENT": "TESTOWNER F0C5E5 CO",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 04299C",
+   "PRNText": "8654",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "10600",
+   "TOTAL_ASSESSED": 10600,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "932 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "RALEIGH",
+   "OBJECTID": 19,
+   "OWNER_CURRENT": "TESTOWNER 2EB9F1 LLC",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 552410",
+   "PRNText": "12132",
+   "State_Current": "NC",
+   "TOTAL_APPRAISED": "798",
+   "TOTAL_ASSESSED": 798,
+   "Zip_Current": "27607"
+  },
+  {
+   "Address_Line_1_Current": "8960 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 20,
+   "OWNER_CURRENT": "TESTOWNER F14BBE",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "19423",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "1800",
+   "TOTAL_ASSESSED": 1800,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "7597 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 21,
+   "OWNER_CURRENT": "TESTOWNER 70C611",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 93094B",
+   "PRNText": "15715",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "2099",
+   "TOTAL_ASSESSED": 2099,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "8960 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 22,
+   "OWNER_CURRENT": "TESTOWNER F14BBE",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "35473",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "1300",
+   "TOTAL_ASSESSED": 1300,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "8844 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "BUFFALO JUNCTION",
+   "OBJECTID": 23,
+   "OWNER_CURRENT": "TESTOWNER B27A37",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 7BA68A",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 04299C",
+   "PRNText": "13448",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "53578",
+   "TOTAL_ASSESSED": 53578,
+   "Zip_Current": "24529"
+  },
+  {
+   "Address_Line_1_Current": "2466 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 24,
+   "OWNER_CURRENT": "TESTOWNER CC0992",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 0ED761",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "19422",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "126870",
+   "TOTAL_ASSESSED": 126870,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "1983 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 25,
+   "OWNER_CURRENT": "TESTOWNER 87E00F",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 176785",
+   "PRNText": "30218",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "533",
+   "TOTAL_ASSESSED": 533,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "7597 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 27,
+   "OWNER_CURRENT": "TESTOWNER 70C611",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 93094B",
+   "PRNText": "15715",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "2099",
+   "TOTAL_ASSESSED": 2099,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "7772 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 28,
+   "OWNER_CURRENT": "TESTOWNER 90EB96",
+   "PARCEL_LOCATION_NUMBER": "TESTOWNER 2BFBBA",
+   "PARCEL_LOCATION_STREET": "TESTOWNER CA0E9B",
+   "PRNText": "22865",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "64349",
+   "TOTAL_ASSESSED": 64349,
+   "Zip_Current": "24598"
+  },
+  {
+   "Address_Line_1_Current": "1983 TEST ST",
+   "Address_Line_2_Current": "",
+   "City_Current": "VIRGILINA",
+   "OBJECTID": 29,
+   "OWNER_CURRENT": "TESTOWNER 317969",
+   "PARCEL_LOCATION_NUMBER": "",
+   "PARCEL_LOCATION_STREET": "TESTOWNER 176785",
+   "PRNText": "24955",
+   "State_Current": "VA",
+   "TOTAL_APPRAISED": "9500",
+   "TOTAL_ASSESSED": 9500,
+   "Zip_Current": "24598"
+  }
+ ],
+ "layer": "https://services.arcgis.com/O8ZpeBC0xLM5nL34/arcgis/rest/services/TaxParcel_HAL_ALL/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -78.7747103,
+    36.5417051
+   ]
+  },
+  {
+   "centroid": [
+    -78.7782422,
+    36.5417851
+   ]
+  },
+  {
+   "centroid": [
+    -78.7770723,
+    36.5418027
+   ]
+  },
+  {
+   "centroid": [
+    -78.7682425,
+    36.5418354
+   ]
+  },
+  {
+   "centroid": [
+    -78.7694337,
+    36.5418885
+   ]
+  },
+  {
+   "centroid": [
+    -78.7778213,
+    36.5419674
+   ]
+  },
+  {
+   "centroid": [
+    -78.7698795,
+    36.5419103
+   ]
+  },
+  {
+   "centroid": [
+    -78.770581,
+    36.5419281
+   ]
+  },
+  {
+   "centroid": [
+    -78.7730931,
+    36.5419577
+   ]
+  },
+  {
+   "centroid": [
+    -78.776109,
+    36.5420598
+   ]
+  },
+  {
+   "centroid": [
+    -78.7753318,
+    36.5419345
+   ]
+  },
+  {
+   "centroid": [
+    -78.7783218,
+    36.542086
+   ]
+  },
+  {
+   "centroid": [
+    -78.7710631,
+    36.5420575
+   ]
+  },
+  {
+   "centroid": [
+    -78.7737475,
+    36.5420021
+   ]
+  },
+  {
+   "centroid": [
+    -78.7574871,
+    36.5421973
+   ]
+  },
+  {
+   "centroid": [
+    -78.7959464,
+    36.5419703
+   ]
+  },
+  {
+   "centroid": [
+    -78.7728896,
+    36.5423332
+   ]
+  },
+  {
+   "centroid": [
+    -78.779075,
+    36.5420095
+   ]
+  },
+  {
+   "centroid": [
+    -78.7733292,
+    36.5418164
+   ]
+  },
+  {
+   "centroid": [
+    -78.7640154,
+    36.5421986
+   ]
+  },
+  {
+   "centroid": [
+    -78.7715884,
+    36.5421224
+   ]
+  },
+  {
+   "centroid": [
+    -78.7744892,
+    36.5418898
+   ]
+  },
+  {
+   "centroid": [
+    -78.7796512,
+    36.5420736
+   ]
+  },
+  {
+   "centroid": [
+    -78.7736071,
+    36.542401
+   ]
+  },
+  {
+   "centroid": [
+    -78.7760162,
+    36.5423578
+   ]
+  }
+ ],
+ "where": "(ACCOUNT_NUMBER IS NOT NULL) AND (1=1)"
+}
