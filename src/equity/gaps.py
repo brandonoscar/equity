@@ -41,6 +41,7 @@ from equity.adapters.duprocess import PLATFORM as DUPROCESS_PLATFORM
 from equity.adapters.dutchess_clerk import PLATFORM as DUTCHESS_PLATFORM
 from equity.adapters.edoctec_records import PLATFORM as EDOCTEC_PLATFORM
 from equity.adapters.edoctec_webforms import PLATFORM as EDOCTEC_WEBFORMS_PLATFORM
+from equity.adapters.fl.volusia_or import PLATFORM as VOLUSIA_PLATFORM
 from equity.adapters.greenwood_docsearch import PLATFORM as GREENWOOD_PLATFORM
 from equity.adapters.helion_drr import PLATFORM as HELION_PLATFORM
 from equity.adapters.laserfiche_weblink import PLATFORM as LASERFICHE_PLATFORM
@@ -48,6 +49,7 @@ from equity.adapters.missoula_research import PLATFORM as MISSOULA_PLATFORM
 from equity.adapters.mtcounty_webx import PLATFORM as MTCOUNTY_WEBX_PLATFORM
 from equity.adapters.nc_nwpub import PLATFORM as NC_NWPUB_PLATFORM
 from equity.adapters.nebraska_deeds_online import PLATFORM as NEBRASKA_PLATFORM
+from equity.adapters.ny.westchester_land import PLATFORM as WESTCHESTER_LAND_PLATFORM
 from equity.adapters.recorder_platform import platform_configs
 from equity.adapters.socrata_parcels import api_config_paths, load_api_config
 from equity.adapters.state_parcels import config_paths, load_config
@@ -60,7 +62,8 @@ LOCAL_ZONING = Path(__file__).resolve().parents[2] / "config" / "zoning" / "loca
 
 # Source-id prefixes for the non-parcel layers. A source counts for its state's two-letter
 # prefix; us.* federal court feeds name their district (us.flmb -> FL).
-_LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
+_LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "pa.susquehanna.journal_deeds",
+           "fl.hillsborough.or",
            "fl.hernando.or", "fl.putnam.or", "il.ptax.", "il.cook.sales",
            "il.cook.recorder_", "ut.utah.recorder_index", "md.sdat.",
            "in.dlgf.sales_disclosures", "tx.harris.clerk.rp", "ky.fayette.recorder_",
@@ -121,9 +124,9 @@ _LISTED = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
 # Plus each county config of the Nebraska Deeds Online platform (config/recorders/ne.*) and of
 # the day-index vendors (BIS The Lookup and name-pick NC, eDocTec TX, DuProcess MS, Helion OR
 # and NV, Computer Arts ID, mtcounty.com MT, BIS The Lookup TN, Missoula MT, Courthouse
-# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Clatsop OR records,
-# Greenwood SC deeds, Cowlitz WA Laserfiche WebLink, WA State Archives land records, Creative
-# Data Solutions Public Inquiry FL, Cott eSearch SC).
+# Computer Systems ASP NC, Burlington NJ PRESS, Dutchess NY clerk, Westchester NY land records,
+# Volusia FL records, Clatsop OR records, Greenwood SC deeds, Cowlitz WA Laserfiche WebLink,
+# WA State Archives land records, Creative Data Solutions Public Inquiry FL, Cott eSearch SC).
 INSTRUMENT_SOURCES = _LISTED + tuple(
     str(d["source_id"])
     for platform in (
@@ -131,6 +134,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         BIS_PLATFORM,
         EDOCTEC_PLATFORM,
         DUPROCESS_PLATFORM,
+        VOLUSIA_PLATFORM,
         COTT_ESEARCH_PLATFORM,
         HELION_PLATFORM,
         CLATSOP_PLATFORM,
@@ -144,6 +148,7 @@ INSTRUMENT_SOURCES = _LISTED + tuple(
         CCS_ASP_PLATFORM,
         BURLINGTON_PLATFORM,
         DUTCHESS_PLATFORM,
+        WESTCHESTER_LAND_PLATFORM,
         LASERFICHE_PLATFORM,
         COGOV_PLATFORM,
         EDOCTEC_WEBFORMS_PLATFORM,

@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "attorney": "TESTOWNER 567437 LLP",
+   "case_note": null,
+   "city": "GILLETT",
+   "defendant": "TESTOWNER DBB43B",
+   "docket": null,
+   "first_listed": "2027-03-31",
+   "judgment": null,
+   "listing_url": "https://countysuite.bradfordco.org/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=207&searchAllSales=false&searchText=",
+   "municipality": "RIDGEBURY TOWNSHIP",
+   "parcels": null,
+   "plaintiff": "TESTOWNER BB8DBA",
+   "sale_date": "2027-03-31",
+   "sale_no": "2026MF0024",
+   "sold_for": null,
+   "status": "Active (P)",
+   "status_date": null,
+   "street": "TESTOWNER 744F20",
+   "upi": null,
+   "zip": "16925"
+  },
+  {
+   "attorney": "TESTOWNER BB78B7 LLC",
+   "case_note": null,
+   "city": "GILLETT",
+   "defendant": "TESTOWNER A9AC3E",
+   "docket": null,
+   "first_listed": "2027-02-24",
+   "judgment": null,
+   "listing_url": "https://countysuite.bradfordco.org/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=206&searchAllSales=false&searchText=",
+   "municipality": "WELLS TOWNSHIP",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 824D4E",
+   "sale_date": "2027-02-24",
+   "sale_no": "2026MF0046",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER F4993E",
+   "upi": null,
+   "zip": "16925"
+  },
+  {
+   "attorney": "TESTOWNER 762B23",
+   "case_note": null,
+   "city": "GRANVILLE SMT",
+   "defendant": "TESTOWNER E3583C",
+   "docket": null,
+   "first_listed": "2027-02-24",
+   "judgment": null,
+   "listing_url": "https://countysuite.bradfordco.org/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id=206&searchAllSales=false&searchText=",
+   "municipality": "GRANVILLE TOWNSHIP",
+   "parcels": null,
+   "plaintiff": "TESTOWNER 3ECF5C",
+   "sale_date": "2027-02-24",
+   "sale_no": "2026MF0055",
+   "sold_for": null,
+   "status": "Active",
+   "status_date": null,
+   "street": "TESTOWNER 1C0FE9",
+   "upi": null,
+   "zip": "16926"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://countysuite.bradfordco.org/"
+ ]
+}

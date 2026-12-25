@@ -1,0 +1,228 @@
+{
+ "capped": [],
+ "cases": [
+  {
+   "AgeDays": 680,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 176673,
+   "CaseNumber": "0170-CD-2025-1",
+   "CategoryName": "Civil: Contract",
+   "EnteredDate": "2025-02-10T08:12:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 7806.81,
+     "CaseJudgmentId": 83750,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 311098,
+       "Name": "TESTOWNER 4378BC"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 315815,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 964B9C NA"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 311098,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 4378BC"
+    }
+   ],
+   "SubCategoryName": "Debt Collection: Credit Card"
+  },
+  {
+   "AgeDays": 680,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 176674,
+   "CaseNumber": "0171-CD-2025-1",
+   "CategoryName": "Civil: Contract",
+   "EnteredDate": "2025-02-10T08:37:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 10730.41,
+     "CaseJudgmentId": 83489,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 311099,
+       "Name": "TESTOWNER 6A9E9F"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 315815,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 964B9C NA"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 311099,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 6A9E9F"
+    }
+   ],
+   "SubCategoryName": "Debt Collection: Credit Card"
+  },
+  {
+   "AgeDays": 680,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 176677,
+   "CaseNumber": "0174-CD-2025-7",
+   "CategoryName": "Federal Tax Lien",
+   "EnteredDate": "2025-02-10T14:10:00.0000000",
+   "IsOpen": false,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 322439.28,
+     "CaseJudgmentId": 82653,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 311107,
+       "Name": "TESTOWNER ABD681"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 86560,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 2C2121"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 311107,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER ABD681"
+    }
+   ],
+   "SubCategoryName": null
+  },
+  {
+   "AgeDays": 680,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 176678,
+   "CaseNumber": "0175-CD-2025-7",
+   "CategoryName": "Federal Tax Lien",
+   "EnteredDate": "2025-02-10T14:20:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 86770.66,
+     "CaseJudgmentId": 82655,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 311109,
+       "Name": "TESTOWNER 3B2834"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    },
+    {
+     "Amount": 86770.66,
+     "CaseJudgmentId": 82654,
+     "Creditors": [],
+     "Debtors": [
+      {
+       "ContactId": 311108,
+       "Name": "TESTOWNER 049963 CORP"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "ContactId": 86560,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 2C2121"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 311109,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 3B2834"
+    }
+   ],
+   "SubCategoryName": null
+  }
+ ],
+ "day": "2025-02-10",
+ "judgment_records": {
+  "83489": {
+   "Amount": 10730.41,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2025-07-21T10:16:00.0000000"
+  },
+  "83750": {
+   "Amount": 7806.81,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2025-09-08T13:18:00.0000000"
+  }
+ },
+ "listed": 4,
+ "pages": 1,
+ "total": 4
+}

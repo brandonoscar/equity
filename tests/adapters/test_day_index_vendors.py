@@ -32,6 +32,7 @@ from equity.adapters import laserfiche_weblink as lf
 from equity.adapters import mtcounty_webx as mtw
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient, Response
+from equity.adapters.ny import westchester_land as wl
 from equity.adapters.recorder_platform import ChallengeError, CodeSpec
 from equity.adapters.registry import REGISTRY, by_source_id
 from equity.adapters.rows import canonical_json
@@ -174,6 +175,7 @@ FACTORIES = (
     bd.bis_davidson_adapters,
     bp.burlington_press_adapters,
     dc.dutchess_clerk_adapters,
+    wl.westchester_land_adapters,
     lf.laserfiche_weblink_adapters,
     cg.cogov_index_adapters,
     ewf.edoctec_webforms_adapters,
@@ -1007,7 +1009,7 @@ def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
         assert url.startswith(MTW_BASE + "bmsrdl.php?customer_id=188&")
         if form.get("func") == "webdoc2":
             return 200, _mtw_detail(int(form["doc_numb"]), [313548])
-        assert form["LDSTARTDATE"] == form["LDENDDATE"] == "06/02/2025"
+        assert (form["LDSTARTDATE"], form["LDENDDATE"]) == ("06/01/2025", "06/30/2025")
         assert form["body_include"] == "doc_search_list"
         return 500, _mtw_day([
             _mtw_row(101, "DEED", ["TESTOWNER, ANNE", "TESTOWNER, BOB"], ["TESTOWNER, CAROL"]),
@@ -1027,6 +1029,27 @@ def test_mtcounty_webx_reads_the_day_and_details_only_for_cited_types() -> None:
     read = [f.get("doc_numb") for _m, _u, f in site.calls if f.get("func") == "webdoc2"]
     assert read == ["102"]  # only the type with a ref is opened
     assert a.search_url == MTW_BASE + "bmsrdl.php?customer_id=188"
+
+
+def test_mtcounty_webx_asks_a_month_once_and_checks_it() -> None:
+    def asked(site: FakeSite) -> list[str]:
+        return [f["LDSTARTDATE"] for _m, _u, f in site.calls if "LDSTARTDATE" in f]
+
+    other = _mtw_row(9, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"])
+    june = [_mtw_row(5, "DEED", ["TESTOWNER, A"], ["TESTOWNER, B"]),
+            other.replace("06-02-2025", "06-04-2025")]  # fmt: skip
+    a, site = _mtw_adapter(lambda m, u, f: (500, _mtw_day(june)))
+    days = [a.search(date(2025, 6, d)) for d in (2, 3, 4)]
+    assert [[d["number"] for d in x.docs] for x in days] == [["5"], [], ["9"]]
+    assert ([x.total for x in days], asked(site)) == ([1, 0, 1], ["06/01/2025"])
+    a.search(date(2025, 7, 1))  # another month is another list, and June's rows do not fit it
+    assert asked(site)[1:] == ["07/01/2025", "07/01/2025"]
+    # A month that answers no records may have met the site's hidden cap: ask each day.
+    b, site = _mtw_adapter(
+        lambda m, u, f: (500, _mtw_day(june[:1] if f["LDSTARTDATE"] == f["LDENDDATE"] else []))
+    )
+    assert [d["number"] for d in b.search(DAY).docs] == ["5"]
+    assert asked(site) == ["06/01/2025", "06/02/2025"]
 
 
 def test_mtcounty_webx_reads_an_empty_day_and_refuses_cut_or_other_answers() -> None:
@@ -1750,3 +1773,27 @@ def test_unmapped_vital_and_military_types_are_dropped() -> None:
         assert di.dropped(name, cfg), name
     for name in ("REVOCATION OF TRANSFER ON DEATH DEED", "DEED-WARRANTY DEED", "A NEW DEED"):
         assert not di.dropped(name, cfg), name
+
+
+def test_laserfiche_keeps_every_name_of_a_number_listed_twice() -> None:
+    entries = [
+        _lf_entry(3800571, "RECON, SUB", "TESTOWNER BANK", "TESTOWNER ANN"),
+        _lf_entry(3800571, "RECON", "TESTOWNER BANK", "TESTOWNER ANN B, TESTOWNER CARL"),
+        _lf_entry(3800571, "RECON", "", ""),  # no names: nothing to add
+        _lf_entry(3800571, "RECON", "TESTOWNER DORA", "TESTOWNER EARL"),  # another document
+        _lf_entry(3800571, "D/T", "TESTOWNER ANN", "TESTOWNER BANK"),  # another type
+        _lf_entry(3800572, "D/T", "TESTOWNER FAY", "TESTOWNER BANK"),
+    ]  # fmt: skip
+    a, _ = _lf_adapter(lambda m, u, f: (200, _lf_answer(6, entries)))
+    out = _norm(a, _body(a.search(DAY).docs, total=6, read=6))
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    held: dict[str, list[str]] = {}
+    for p in _of(out, "instrument_party"):
+        held.setdefault(p["instrument_uid"].rsplit(":", 1)[-1], []).append(names[p["party_id"]])
+    assert {k: sorted(v) for k, v in held.items()} == {
+        "3800571": ["TESTOWNER ANN", "TESTOWNER ANN B", "TESTOWNER BANK", "TESTOWNER CARL"],
+        "3800571-2": ["TESTOWNER DORA", "TESTOWNER EARL"],
+        "3800571-3": ["TESTOWNER ANN", "TESTOWNER BANK"],
+        "3800572": ["TESTOWNER BANK", "TESTOWNER FAY"],
+    }
+    assert [i["issue_code"] for i in _of(out, "data_issue")] == ["unknown_doc_code"]  # RECON, SUB

@@ -1,0 +1,94 @@
+{
+ "capped": [],
+ "cases": [
+  {
+   "AgeDays": 1022,
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": 264363,
+   "CaseNumber": "CV-2024-00274-CV",
+   "CategoryName": "Civil: Real Property",
+   "EnteredDate": "2024-03-05T13:35:00.0000000",
+   "IsOpen": true,
+   "IsSealed": false,
+   "Judgments": [
+    {
+     "Amount": 198051.99,
+     "CaseJudgmentId": 41077,
+     "Creditors": [
+      {
+       "ContactId": 254152,
+       "Name": "TESTOWNER 8A4DFF"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 197479,
+       "Name": "TESTOWNER 04496B"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    },
+    {
+     "Amount": 198051.99,
+     "CaseJudgmentId": 41066,
+     "Creditors": [
+      {
+       "ContactId": 254152,
+       "Name": "TESTOWNER 8A4DFF"
+      }
+     ],
+     "Debtors": [
+      {
+       "ContactId": 197479,
+       "Name": "TESTOWNER 04496B"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "MatchedContacts": [],
+   "MatchedReferenceNumber": null,
+   "Participants": [
+    {
+     "Address": null,
+     "Category": "Plaintiff",
+     "CompanyName": "TESTOWNER 8A4DFF",
+     "ContactId": 254152,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 8A4DFF"
+    },
+    {
+     "Address": null,
+     "Category": "Defendant",
+     "CompanyName": null,
+     "ContactId": 197479,
+     "IsPrivate": false,
+     "IsWithdrawn": false,
+     "Name": "TESTOWNER 04496B"
+    }
+   ],
+   "SubCategoryName": "Mortgage Foreclosure: Residential"
+  }
+ ],
+ "day": "2024-03-05",
+ "judgment_records": {
+  "41066": {
+   "Amount": 198051.99,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2025-01-31T15:36:00.0000000"
+  },
+  "41077": {
+   "Amount": 198051.99,
+   "DispositionCategoryName": null,
+   "DispositionDate": null,
+   "FilingDate": "2025-02-03T08:44:00.0000000"
+  }
+ },
+ "listed": 1,
+ "pages": 1,
+ "total": 1
+}

@@ -47,8 +47,8 @@
 # ELECTION (owner > lender 13 of 20).
 #
 # TODO(Brandon): confirm every mapping. In particular:
-#  - CO: which recorded documents are judgment liens under CO law is not settled here (no
-#    judgment_filings.yaml entry). Grand records money judgments as JUDGEMENT (99 in 2 years,
+#  - CO: a recorded transcript of judgment is the lien (C.R.S. 13-52-102), listed in
+#    config/judgment_filings.yaml; JUDGEMENT is not. Grand records money judgments as JUDGEMENT (99 in 2 years,
 #    no amount; TRANSCRIPT OF JUDGMENT is on the type list but in none of the rows read).
 #    JUDGEMENT is COURT_ORDER (debtor, creditor), as co.montrose maps JUD; TRANSCRIPT OF
 #    JUDGMENT is ABSTRACT_OF_JUDGMENT other/other, as co.montrose maps TJ.

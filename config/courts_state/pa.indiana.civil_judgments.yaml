@@ -1,0 +1,61 @@
+# Indiana County (PA) Prothonotary: judgments on the county's CountySuite public case search
+# (https://portal.indiana.pa.countysuite-azuregov.us/courts.civil.publicsearch/). Read by src/equity/adapters/countysuite.py (see its docstring).
+#
+# The search page calls its own JSON API (POST api/v2/Case/Search, one day of cases opened, only
+# cases with a judgment); no login, key, CAPTCHA or fee (checked 2026-12-23).
+platform: countysuite
+source_id: pa.indiana.civil_judgments
+county: Indiana
+fips: "42063"
+base_url: https://portal.indiana.pa.countysuite-azuregov.us/courts.civil.publicsearch/
+# The 10-year window the owner chose for the Tyler recorder counties (2026-12-11), as for the
+# other CountySuite counties. 10,987 judgment cases from this day to 2026-12-20.
+first_day: 2016-12-11
+index_lag_days: 3
+# The county's case categories (case_type) and how each is read. opens_with_judgment: the case
+# is the judgment's filing, so the judgment was entered when the case opened; any other category's
+# judgment date comes from the judgment's own record. Categories not listed are read like a civil
+# action, with a data_issue 'case_category_unmapped'. "Muncipal" is the county's spelling.
+categories:
+  "Magisterial District Justice Transcripts (JP Judgments)": {opens_with_judgment: true, court_level: justice, filing_kind: transcript}
+  "Muncipal Tax Lien": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "Commonwealth Tax Lien": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "Federal Tax Lien": {opens_with_judgment: true, filing_kind: certified_copy, judgment_type: other}
+  "Mechanics Lien": {opens_with_judgment: true, judgment_type: other}
+  "Lien": {opens_with_judgment: true, judgment_type: other}
+  "Certified Judgment": {opens_with_judgment: true, filing_kind: certified_copy}
+  "Exemplified Judgment": {opens_with_judgment: true, filing_kind: certified_copy}
+  "Complaint in Confession of Judgment": {opens_with_judgment: true, entry_method: confession}
+  "Judgment by Agreement": {entry_method: agreed}
+  "Judgment": {}
+  "Judgment by Court Order (Finding or Opinion)": {}
+  "Writ of Execution (Execution of Judgment)": {}
+  "Writ of Execution": {}
+  "Notice of Appeal": {}
+  "Appeals to this Court (from the Magistrate Level)": {}
+  "Civil: Appeals": {}
+  "Civil: Complaint": {}
+  "Civil: Contract": {}
+  "Civil: Miscellaneous": {}
+  "Civil: Professional Liability": {}
+  "Civil: Real Property": {}
+  "Civil: Tort": {}
+# Left out. Clerk of Courts (criminal) cost, fine and restitution judgments: TODO(Brandon), as
+# in.hamilton leaves criminal judgments out. Domestic relations by word (repo policy).
+excluded: ["CRIM JUDGMENT (JUDGMENTS FROM CLERK OF COURTS)"]
+excluded_words: ["DIVORCE", "CUSTODY", "SUPPORT", "PROTECTION FROM ABUSE", "PFA", "ADOPTION", "MARRIAGE", "PATERNITY", "SEXUAL VIOLENCE"]
+# Judgment dispositions -> judgment_event (satisfied, vacated, partial_satisfaction) or ignore.
+# Seen and not mapped: 'X - Excluded (Unknown)', Dissolved, Settled, Discontinued, Stricken
+# (whether the judgment ended with them is not stated). TODO(Brandon): map them or leave them.
+dispositions:
+  "Satisfied": satisfied
+  "Vacated": vacated
+  "Vacated by Court": vacated
+terms:
+  url: https://portal.indiana.pa.countysuite-azuregov.us/courts.civil.publicsearch/
+  summary: "Indiana County PA Prothonotary CountySuite public case search: the page's own JSON API (case search by opened date, only cases with judgments; a judgment's own record for its filing date), free, no login, CAPTCHA, key or account. portal.indiana.pa.countysuite-azuregov.us/robots.txt answers HTTP 404 (no rules). Domestic relations and criminal cost judgments are not read; sealed cases and participants marked private are skipped."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+# TODO(Brandon): the UJS Case Records Public Access Policy (204 Pa. Code 213.71-213.81) was not
+# reviewed against daily reads of a county's own portal.

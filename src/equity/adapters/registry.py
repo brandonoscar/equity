@@ -15,6 +15,7 @@ from equity.adapters.assessment_ratios import (
 # REGISTRY is re-exported: importing it from here guarantees every adapter below is registered.
 from equity.adapters.base import REGISTRY as REGISTRY
 from equity.adapters.base import Adapter, register
+from equity.adapters.benchmark_courts import all_benchmark_courts_adapters
 from equity.adapters.bis_davidson import bis_davidson_adapters
 from equity.adapters.bis_lookup import bis_lookup_adapters
 from equity.adapters.bis_namepick import bis_namepick_adapters
@@ -22,6 +23,8 @@ from equity.adapters.bristol_north import bristol_north_adapters
 from equity.adapters.burlington_press import burlington_press_adapters
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.caselook import all_caselook_adapters
+from equity.adapters.caselook_courts import all_caselook_courts_adapters
+from equity.adapters.caselook_forms import all_caselook_forms_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.cds_public_inquiry import cds_public_inquiry_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
@@ -35,6 +38,7 @@ from equity.adapters.cott_esearch import cott_esearch_adapters
 from equity.adapters.countysuite import all_countysuite_adapters
 from equity.adapters.countysuite_listing import all_countysuite_listing_adapters
 from equity.adapters.courtview_eservices import all_courtview_adapters
+from equity.adapters.courtview_municipal import all_courtview_municipal_adapters
 from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.ctrack_judgments import all_ctrack_judgment_adapters
 from equity.adapters.dc_business import DCBusiness
@@ -114,6 +118,7 @@ from equity.adapters.fl.hillsborough_civil import (
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
+from equity.adapters.fl.volusia_or import volusia_or_adapters
 from equity.adapters.ga.richmond_civil import RichmondCivilJudgments
 from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
@@ -125,6 +130,7 @@ from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
+from equity.adapters.infocon_prothonotary import all_infocon_adapters
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
 from equity.adapters.landmarkweb import landmarkweb_adapters
@@ -144,10 +150,15 @@ from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
 from equity.adapters.nj_modiv import NewJerseyModivLenders
 from equity.adapters.nj_sr1a import NewJerseySR1A
+from equity.adapters.nv_clark_justice import all_nv_clark_justice_adapters
 from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
+from equity.adapters.ny.westchester_judgments import WestchesterJudgments
+from equity.adapters.ny.westchester_land import westchester_land_adapters
+from equity.adapters.ny.westchester_pendency import WestchesterPendency
+from equity.adapters.odyssey_public_access import all_odyssey_public_access_adapters
 from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.or_delinquent import OregonDelinquentTaxpayers
 from equity.adapters.osm_substations import OsmSubstations
@@ -155,6 +166,7 @@ from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.carbon_journal import CarbonJournalMortgages
 from equity.adapters.pa.legal_journal import all_legal_journal_adapters
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
+from equity.adapters.pa.susquehanna_journal import SusquehannaJournalDeeds
 from equity.adapters.pa.wayne_journal import WayneJournal
 from equity.adapters.pa.wayne_recordings import WayneRecordings
 from equity.adapters.person_lists import all_person_list_adapters
@@ -190,6 +202,7 @@ from equity.adapters.tx.harris_district_addresses import HarrisDistrictCivilPart
 from equity.adapters.tx.harris_district_parties import HarrisDistrictCivilCaseParties
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
+from equity.adapters.tx.oca_reports import all_oca_reports_adapters
 from equity.adapters.tx.stratmap import TexasStratMapParcels
 from equity.adapters.tx.tarrant_constable_writs import TarrantConstable3Writs
 from equity.adapters.tx.tarrant_taxroll import (
@@ -251,6 +264,7 @@ _ALL: tuple[type[Adapter], ...] = (
     MauiOwners,
     AcrisPersonalProperty,
     PhiladelphiaRTT,
+    SusquehannaJournalDeeds,
     IndianaSalesDisclosures,
     NewJerseySR1A,
     NewJerseyModivLenders,
@@ -300,6 +314,14 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # county records indexes on Tyler Self-Service
     *all_countysuite_adapters(),  # Pennsylvania prothonotary judgments on CountySuite
+    *all_caselook_forms_adapters(),  # Butler County OH Area Courts, on the older CaseLook
+    *all_courtview_municipal_adapters(),  # Auglaize County OH Municipal Court
+    *all_nv_clark_justice_adapters(),  # Clark County NV justice courts on CourtView
+    *all_infocon_adapters(),  # Pennsylvania prothonotary on INFOCON: Lackawanna
+    *all_benchmark_courts_adapters(),  # Ohio courts on Benchmark: Columbiana, Warren, Wayne
+    *all_caselook_courts_adapters(),  # more Ohio courts on CaseLook
+    *all_odyssey_public_access_adapters(),  # court judgments on county Odyssey portals
+    *all_oca_reports_adapters(),  # Texas clerks' monthly court activity reports
     *all_countysuite_listing_adapters(),  # the same on CountySuite's older ASP.NET search
     *all_ctrack_judgment_adapters(),  # Pennsylvania prothonotary judgments on C-Track
     *all_caselook_adapters(),  # Ohio certificates of judgment on CaseLook
@@ -318,6 +340,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *cds_public_inquiry_adapters(),  # Creative Data Solutions Public Inquiry clerks (FL)
     *bis_lookup_adapters(),  # BIS "The Lookup" registers of deeds (NC)
     *edoctec_records_adapters(),  # eDocTec PublicRecords county clerks (TX)
+    *volusia_or_adapters(),  # Volusia County clerk Official Records (FL)
     *cott_esearch_adapters(),  # Cott eSearch clerks (SC)
     *duprocess_adapters(),  # DuProcess Web Inquiry chancery clerks (MS)
     *eagleweb_adapters(),  # Tyler EagleWeb recorders, guest sessions (WA, CO, MT, NM, UT, WY, CA)
@@ -336,6 +359,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *bristol_north_adapters(),  # Northern Bristol MA Registry of Deeds (Taunton)
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
+    *westchester_land_adapters(),  # Westchester NY land records index
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
     *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
@@ -419,6 +443,8 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisDistrictCivilCaseParties,
     HarrisDistrictCivilPartyAddresses,
     HamiltonJudgmentDockets,
+    WestchesterJudgments,
+    WestchesterPendency,  # notices of pendency (foreclosures), the same site
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,

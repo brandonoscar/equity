@@ -1,0 +1,53 @@
+# What a recorded judgment is, as its own county index entry prints it: the rules behind
+# judgment_lien_filing.judgment_class (V0064, equity.judgment_filings v3). Owner ruling
+# 2026-12-23: take all recorded judgments, but label each by its exact type, so a search can
+# tell which ones can be acted on; when the entry does not say, mark it unclear, never guess.
+#
+# rule_sets: {source_id prefix: rules}. Rules are tried in order and the first match decides.
+# `in: type` reads the document type, `in: text` the index text (both upper-cased, spaces
+# collapsed). class is one of VOCABULARIES[judgment_lien_filing.judgment_class], or `drop`
+# (no filing row: family-court records are not kept as judgments here). No match: unclear.
+#
+# A creditor's name never decides a class: it says who is owed, not which court ruled.
+rule_sets:
+  # West Virginia county clerks (Compiled Technologies IDX). Most entries print the court's
+  # case number: 20-M03C-00012 (magistrate court; 03 the county, C the case type),
+  # CC-03-2020-C-12 or 20-C-12 (circuit court), FC-03-2020-D-9 or 20-D-9 (family court),
+  # 2:20-CV-00012 (federal). No court page defines the letters (searched 2026-12-23), so they
+  # were checked against the entries' creditors in a sample of Boone and Brooke counties:
+  # M (misdemeanor): the State or a county on 582 of 585; F (felony): criminal in
+  # circuit numbering; C: the text says CIVIL, creditors are banks, businesses and people.
+  # W, B, P, S, AF and circuit M are too few or unconfirmed: unclear.
+  wv.:
+    # Family court numbers and support orders; releases and assignments filed among judgments.
+    - {class: drop, in: text, pattern: '\bFC-\d|\bFD-\d|\b\d{2,4} ?- ?(D|DV|FIG|CIG|JA|JP) ?- ?\d|-(D|DV|FIG|CIG|JA|JP)-\d'}
+    - {class: drop, in: text, pattern: '(#|\bNO\.?|\bCASE|\bACTION) ?\d{2,4}D-\d'}
+    - {class: drop, in: text, pattern: '\bCHILD\b|\bSUPPORT\b|\bALIMONY\b|\bFAMILY COURT\b'}
+    - {class: drop, in: text, pattern: '^(PARTIAL )?RELEASE\b|\bRELEASE OF\b|^ASSIGNMENT\b|^DISMISSAL\b'}
+    # The case number, the most exact thing an entry prints.
+    - {class: federal_money_judgment, in: text, pattern: '\b\d:\d{2} ?-? ?CV\b'}
+    - {class: criminal_case_judgment, in: text, pattern: '\b\d:\d{2} ?-? ?CR\b'}
+    - {class: criminal_case_judgment, in: text, pattern: '(\b\d{2,4} ?-? ?|\b)M ?\d{1,2} ?[MF] ?-? ?\d'}
+    - {class: criminal_case_judgment, in: text, pattern: '\bCC-\d{1,2}-\d{2,4}-F-\d|\b\d{2,4} ?- ?F ?- ?\d'}
+    - {class: state_money_judgment, in: text, pattern: '(\b\d{2,4} ?-? ?|\b)M ?\d{1,2} ?C ?-? ?\d'}
+    - {class: state_money_judgment, in: text, pattern: '\bCC-\d{1,2}-\d{2,4}-C-\d|\b\d{2,4} ?- ?C ?- ?\d'}
+    - {class: state_money_judgment, in: text, pattern: '(#|\bNO\.?|\bCASE|\bACTION) ?\d{2,4}C-\d'}
+    # Then what the entry calls itself.
+    - {class: criminal_case_judgment, in: type, pattern: 'PROSECUTING'}
+    - {class: tax_lien, in: type, pattern: '\bTAX\b|\bIRS\b'}
+    - {class: tax_lien, in: text, pattern: '\bTAX LIENS?\b'}
+    - {class: other_lien, in: text, pattern: '\bNOTICE OF LIEN\b|\b(STATUTORY|CITY|MUNICIPAL|MECHANICS?) LIEN\b|^LIEN NOTICE\b'}
+    - {class: judgment_lien, in: type, pattern: '\bJUDG(E?MENT)?/? ?(LIEN|LN)\b'}
+    - {class: judgment_lien, in: text, pattern: '\bJUDGE?MENT LIEN\b'}
+  # Walton FL (LandmarkWeb): the legal line names the paper ("CERT COPY: JUDGMENT: FINES &
+  # COSTS", "DEFAULT FINAL JUDGMENT"), not a case number. Criminal fines and costs are left out
+  # by the source's own config (exclude_legal; some spellings got past it), and family
+  # court papers are not kept. A FINAL JUDGMENT does not say it is for money: unclear.
+  fl.walton.:
+    - {class: drop, in: text, pattern: '\bFINES?\b|\bJUDGMENT:? COSTS\b'}
+    - {class: drop, in: text, pattern: '\bDISSOLUTION\b|\bSUPPORT\b|\bALIMONY\b|\bPATERNITY\b|\bADOPTION\b|\bNAME CHANGE\b|\bCHANGE OF NAME\b|\bINJUNCTION\b'}
+    - {class: criminal_case_judgment, in: text, pattern: '\bPROBATION\b|\bRESTITUTION\b'}
+  # Gadsden FL prints the court and most often a case number; CF, MM and CT are criminal and
+  # traffic cases. COUNTY COURT or CIRCUIT COURT alone does not say money: unclear.
+  fl.gadsden.:
+    - {class: criminal_case_judgment, in: text, pattern: '\b\d{2,4} ?-? ?(CF|MM|CT) ?-? ?\d'}

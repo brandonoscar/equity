@@ -123,6 +123,16 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "release",
         "vacated",
     ),
+    # V0064: what the index entry itself says the judgment is.
+    ("judgment_lien_filing", "judgment_class"): (
+        "state_money_judgment",
+        "federal_money_judgment",
+        "judgment_lien",
+        "tax_lien",
+        "other_lien",
+        "criminal_case_judgment",
+        "unclear",
+    ),
     ("clock_event", "event"): (
         "renewal_motion_filed",
         "renewal_granted",

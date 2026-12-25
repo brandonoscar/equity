@@ -1,0 +1,47 @@
+# Westchester County (NY) Clerk: money judgments docketed with the County Clerk, from the Legal
+# Records search of Westchester Records Online (https://wro.westchesterclerk.com/). Read by
+# src/equity/adapters/ny/westchester_judgments.py (see its docstring).
+source_id: ny.westchester.civil_judgments
+county_fips: "36119"
+base_url: https://wro.westchesterclerk.com/
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# The site prints how current its index is: on 2026-12-23 paper filings were indexed through
+# 2026-12-12, 11 days behind. A built day is never read again.
+index_lag_days: 21
+# Plaintiffs whose judgments are never opened or stored (data minimization), as regular
+# expressions. Criminal fines and surcharges are docketed as judgments of the People (599 of the
+# 688 rows of the sampled search of 2026-12-08) or of a town or village justice court.
+excluded_plaintiffs:
+  - '^(THE\s+)?PEOPLE\s+(OF|ST)\b'
+  - '\bJUSTICE\s+COURT\b'
+  - '\bSUPPORT\s+COLLECTION\b|\bCHILD\s+SUPPORT\b'
+  - '\bSOCIAL\s+SERV'
+  - '\bCRIME\s+VICTIM'
+  - '\bPROBATION\b'
+# State tax warrants are ny.dtf.tax_warrants already.
+  - '\bTAX\s+COMM|\bTAXATION\s+(AND|&)\s+FINANCE|\bDEPT\s+OF\s+TAX'
+# Courts whose judgments are dropped as soon as the opened record names them ("WHITE PLAINS
+# FAMILY": five of the eight others kept from 2020-01-15).
+excluded_courts:
+  - '\bFAMILY\b|\bSURROGATE|\bJUVENILE\b'
+# Amendment text -> judgment_event, first match wins; anything else is a data_issue
+# 'judgment_amendment_unmapped'.
+amendments:
+  '\bPARTIAL\s+SAT|\bSATISF.*\bPARTIAL': partial_satisfaction
+  '^SATISFACTION\s+PIECE': satisfied
+  # An execution returned satisfied (CPLR 5021); one returned in part reads PARTIAL SAT EXECUTION.
+  '^SATISFACTION\s+EXECUTION': satisfied
+  '^VACAT': vacated
+# Court named under "where perfected" -> judgment_detail.court_level, first match wins.
+court_levels:
+  '\bSUPREME\b': superior
+  '\bCOUNTY\s+C(OUR)?T': county
+  '\bCITY\b|\bCIVIL\b': municipal
+  '\b(TOWN|VILLAGE|JUSTICE)\b': justice
+  '\bDISTRICT\b': district
+terms:
+  url: https://wro.westchesterclerk.com/policies/pv_disclaimer.html
+  summary: "Westchester Records Online, a public service of the County Clerk: the Legal Records search opens from the front page without an account, CAPTCHA or fee (an account is needed only for document images, which are not read). The disclaimer gives no warranty of accuracy, says the site is a separate database from the official records and that only certified copies are equal to the originals; neither it nor the privacy policy limits automated reading, reuse or commercial use. robots.txt is not served (the request answers with the front page)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

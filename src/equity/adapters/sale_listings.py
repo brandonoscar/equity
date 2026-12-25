@@ -39,6 +39,15 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   an empty label, 'APN: ...' among them) and its 'Sale Notice' link.
   volusia_surplus the Volusia County, FL Clerk's 'TAX DEED SURPLUS' workbook printed to PDF:
                   columns by x position (see the function).
+  countysuite_sales
+                  one sale date of a Pennsylvania sheriff's CountySuite 'Sale Listings' page
+                  (Teleosoft): a table with a header row (Case No., Case Participants, Attorney,
+                  Property Address, Judgment, Status; past dates add Balance Due). A cell's
+                  lines are its <br>s: the sheriff's number then '(court docket)'; plaintiff,
+                  'vs.', defendant; street lines, 'CITY, PA ZIP', municipality, 'UPI#: parcel'
+                  (Greene County: 'OPA/BRT#:');
+                  the status then '(date)', which is the new sale date of a postponed sale and
+                  the day a cancelled one was cancelled.
   in_tax_sale     an Indiana county's 'Notice of Real Property Tax Sale' (PDF or web page): one
                   form for every county, 'SALE_NO PARCEL $AMOUNT OWNER PROPERTY' run on in
                   columns (see the function).
@@ -56,7 +65,7 @@ import html
 import itertools
 import json
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from typing import Any
@@ -103,6 +112,25 @@ def first_date(text: str | None) -> str | None:
     except ValueError:
         return None
     return None
+
+
+def select_dates(content: bytes, name: str) -> dict[str, str]:
+    """{option value: ISO date} of the page's <select> with that name; an option whose text is
+    not a date is left out."""
+    page = content.decode("utf-8", "replace")
+    select = re.search(rf'<select[^>]*\bname="{re.escape(name)}"[^>]*>(.*?)</select>', page,
+                       re.S | re.I)  # fmt: skip
+    pairs = re.findall(r'<option[^>]*\bvalue="([^"]+)"[^>]*>([^<]*)', select[1] if select else "")
+    return {v: day for v, text in pairs if (day := first_date(html.unescape(text)))}
+
+
+def latest_rows(rows: list[dict[str, Any]], spec: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """The rows of each key's latest date, with the key's first date in the field `first`."""
+    days: dict[Any, list[str]] = {}
+    for r in rows:
+        days.setdefault(r[spec["key"]], []).append(r[spec["date"]])
+    return [{**r, spec["first"]: min(days[r[spec["key"]]])}
+            for r in rows if r[spec["date"]] == max(days[r[spec["key"]]])]  # fmt: skip
 
 
 def _key(label: str) -> str:
@@ -1017,6 +1045,105 @@ def label_tables(content: bytes) -> list[dict[str, Any]]:
     return out
 
 
+# --- CountySuite Sheriff (Teleosoft) -------------------------------------------------------
+
+CS_ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
+CS_CELL = re.compile(r"<t([hd])[^>]*>(.*?)</t\1>", re.S | re.I)
+CS_BREAK = re.compile(r"<br\s*/?>", re.I)
+CS_TAG = re.compile(r"<[^>]+>")
+CS_COLUMNS = {"case_no", "case_participants", "property_address", "judgment", "status"}
+CS_CITY = re.compile(r"^(?P<city>.*?),?\s+PA(?:\s+(?P<zip>[0-9][0-9A-Z-]*))?$")
+CS_UPI = re.compile(r"^(?:UPI|OPA/BRT)\s*#?\s*:?\s*(.*)$", re.I)
+CS_ZERO = re.compile(r"\$?\s*0*(?:\.0*)?")
+# Greene County prints the result in the status: 'THIRD PARTY $40,000'.
+CS_SOLD = re.compile(r"\bTHIRD PARTY\s+\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)", re.I)
+# The court docket in the case cell: 'CV 2021-10234', '2026-20814', '21-10234'. Anything else
+# there (a judgment's date and amount, a list of dockets) is kept as printed only.
+CS_DOCKET = re.compile(r"^\(((?:[A-Z]{2} )?(?:[0-9]{4}|[0-9]{2})-[0-9]{4,6})\)$")
+CS_PARCEL = re.compile(r"^[0-9][0-9A-Z]*\.?(?:-+[0-9A-Z]*(?:\.[0-9A-Z]*)?)+$")
+
+
+def _cs_lines(cell: str) -> list[str]:
+    parts = (_clean(html.unescape(CS_TAG.sub(" ", x))) for x in CS_BREAK.split(cell))
+    return [x for x in parts if x]
+
+
+def _cs_parcels(text: str) -> list[str]:
+    """The parcel numbers of a UPI line, as printed ('23-0Q12G-090.-000000'). Several are listed
+    with '&', 'AND', ';' or ', '; a long list is cut off mid-number ('120-S4-A539-0000 &
+    120-S4-A540-': the last is dropped). Centre County prints commas inside the number and
+    building notes after it ('28-003-,055-,0000-;SF;ASP;2BDR;2-STORY': no parcel number has
+    fewer than five digits)."""
+    listed = [p.strip() for p in re.split(r"[&;]| AND |, ", text) if p.strip()]
+    if len(listed) > 1 and listed[-1].endswith("-"):
+        listed.pop()
+    pins = [p.split()[0].replace(",", "").rstrip("-") for p in listed]
+    return [p for p in dict.fromkeys(pins)
+            if CS_PARCEL.match(p) and sum(ch.isdigit() for ch in p) >= 5]  # fmt: skip
+
+
+def _cs_property(lines: list[str]) -> dict[str, Any]:
+    out: dict[str, Any] = {"street": None, "city": None, "zip": None, "municipality": None,
+                           "upi": None, "parcels": None}  # fmt: skip
+    street: list[str] = []
+    for line in lines:
+        upi, city = CS_UPI.match(line), CS_CITY.match(line)
+        if upi:
+            out["upi"] = upi[1] or None
+            out["parcels"] = " & ".join(_cs_parcels(upi[1])) or None
+        elif city and out["city"] is None:
+            out["city"] = city["city"] or None
+            out["zip"] = city["zip"] if ZIP.fullmatch(city["zip"] or "") else None  # or a typo
+        elif out["city"] is None:
+            street.append(line)
+        else:
+            out["municipality"] = line
+    # 'C/O' and 'AKA' lines are not the property's street, nor is Cumberland County's extra
+    # municipality line ('Hampden - Township'); a unit line ('APT D') follows the street.
+    town = out["municipality"] or ""
+    own = [x for x in street if not re.match(r"(?:C/O|A/?K/?A)\b", x, re.I)
+           and x.replace(" - ", " ") != town]  # fmt: skip
+    out["street"] = " ".join(own) or None
+    return out
+
+
+def countysuite_sales(content: bytes) -> list[dict[str, Any]]:
+    """One dict per sale of one sale date; the date is not in this page (the config's `options`
+    adds it). `sale_no` is the sheriff's number without the 'ED-' it carries on some dates."""
+    page = content.decode("utf-8", "replace")
+    names: list[str] = []
+    out: list[dict[str, Any]] = []
+    for row in CS_ROW.findall(page):
+        cells = CS_CELL.findall(row)
+        if cells and all(kind.lower() == "h" for kind, _ in cells):
+            names = [_key(_clean(html.unescape(CS_TAG.sub(" ", c)))) for _, c in cells]
+            continue
+        if not set(names) >= CS_COLUMNS or len(cells) != len(names):
+            continue
+        c = {n: _cs_lines(cell) for n, (_, cell) in zip(names, cells, strict=True)}
+        case, who, status = c["case_no"], c["case_participants"], c["status"]
+        owed = " ".join(c["judgment"]).strip()
+        if not case:
+            continue
+        at = next((i for i, x in enumerate(who) if x.lower() in ("vs.", "vs", "v.")), None)
+        docket = CS_DOCKET.match(case[1]) if len(case) > 1 else None
+        out.append({
+            "sale_no": re.sub(r"^ED-", "", case[0]),
+            "docket": docket[1] if docket else None,
+            "case_note": " ".join(case[1:]) or None,
+            "plaintiff": " ".join(who[:at]) or None if at is not None else None,
+            "defendant": " ".join(who[at + 1:]) or None if at is not None else None,
+            "attorney": next(iter(c.get("attorney", [])), None),
+            **_cs_property(c["property_address"]),
+            # Greene County prints $0.00 on every sale: no amount given, not a judgment of zero.
+            "judgment": None if CS_ZERO.fullmatch(owed) else owed,
+            "status": status[0] if status else None,
+            "status_date": first_date(" ".join(status[1:])),
+            "sold_for": sold[1] if (sold := CS_SOLD.search(" ".join(status))) else None,
+        })  # fmt: skip
+    return out
+
+
 # --- in_tax_sale (Indiana county tax sale notices) --------------------------------------------
 
 _IN_ITEM = re.compile(r"(?<![0-9])([0-9]{9}) (\S+) \$([0-9][0-9,]*\.[0-9]{2})(?= )")
@@ -1278,6 +1405,7 @@ PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "wp_listings": wp_listings,
     "label_tables": label_tables,
     "volusia_surplus": volusia_surplus,
+    "countysuite_sales": countysuite_sales,
     "in_tax_sale": in_tax_sale,
     "ks_tax_notice": ks_tax_notice,
     "ks_tax_petition": ks_tax_petition,

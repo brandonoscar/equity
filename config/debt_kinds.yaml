@@ -62,6 +62,15 @@ sources:
   us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
+  tx.denton.county_civil_judgments: court_judgment       # Odyssey Public Access portals
+  tx.denton.jp_civil_judgments: court_judgment       # Odyssey Public Access portals
+  tx.montgomery.district_civil_judgments: court_judgment
+  tx.travis.jp_civil_judgments: court_judgment
+  tx.wise.civil_judgments: court_judgment
+  tx.angelina.district_civil_judgments: court_judgment   # Texas clerks' monthly activity reports
+  tx.calhoun.district_civil_judgments: court_judgment
+  tx.dallas.county_civil_judgments: court_judgment
+  tx.tarrant.county_civil_judgments: court_judgment
   wa.courts.superior_judgments: court_judgment     # WA statewide superior court Judgment Search
   ut.courts.weekly_judgments: court_judgment       # UT district court weekly Judgments Report
   tx.williamson.jp_civil_judgments: court_judgment # Williamson County TX justice courts
@@ -72,20 +81,52 @@ sources:
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
   in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
+  # Ohio courts on Benchmark: municipal and county courts, and certificates of judgment
+  oh.columbiana.judgment_liens: court_judgment
+  oh.columbiana.municipal_civil_judgments: court_judgment
+  oh.warren.county_civil_judgments: court_judgment
+  oh.warren.judgment_liens: court_judgment
+  oh.wayne.judgment_liens: court_judgment
+  oh.wayne.municipal_civil_judgments: court_judgment
+  # Ohio courts on CaseLook: municipal and county courts, and certificates of judgment
+  oh.cambridge.municipal_civil_judgments: court_judgment
+  oh.coshocton.municipal_civil_judgments: court_judgment
+  nv.clark.justice_civil_judgments: court_judgment
+  oh.auglaize.municipal_civil_judgments: court_judgment
+  oh.butler_area1.county_civil_judgments: court_judgment
+  oh.butler_area2.county_civil_judgments: court_judgment
+  oh.butler_area3.county_civil_judgments: court_judgment
+  oh.gallipolis.municipal_civil_judgments: court_judgment
+  oh.hillsboro.municipal_civil_judgments: court_judgment
+  oh.portsmouth.municipal_civil_judgments: court_judgment
+  oh.south_euclid.municipal_civil_judgments: court_judgment
+  oh.lebanon.municipal_civil_judgments: court_judgment
+  oh.noble.county_civil_judgments: court_judgment
+  oh.perrysburg.municipal_civil_judgments: court_judgment
+  oh.rocky_river.municipal_civil_judgments: court_judgment
+  oh.sandusky.county_civil_judgments: court_judgment
+  oh.sandusky.judgment_liens: court_judgment
+  ny.westchester.civil_judgments: court_judgment  # Westchester County NY Clerk judgment docket
   pa.butler.civil_judgments: court_judgment      # PA prothonotaries on CountySuite
+  pa.centre.civil_judgments: court_judgment
   pa.dauphin.civil_judgments: court_judgment
+  pa.indiana.civil_judgments: court_judgment
   pa.lancaster.civil_judgments: court_judgment
+  pa.lebanon.civil_judgments: court_judgment
+  pa.lycoming.civil_judgments: court_judgment
   pa.york.civil_judgments: court_judgment
   pa.northampton.civil_judgments: court_judgment
   pa.northampton.suit_judgments: court_judgment
   pa.washington.civil_judgments: court_judgment
   pa.greene.civil_judgments: court_judgment
   pa.bradford.civil_judgments: court_judgment    # PA prothonotaries on the PSI viewer
+  pa.lackawanna.civil_judgments: court_judgment  # PA prothonotary on INFOCON
   pa.cumberland.civil_judgments: court_judgment
   pa.montgomery.civil_judgments: court_judgment  # printed weekly in the county legal journal
   pa.wayne.civil_judgments: court_judgment  # printed weekly in the county legal journal
   oh.allen.judgment_liens: court_judgment
   oh.auglaize.judgment_liens: court_judgment
+  oh.hancock.judgment_liens: court_judgment
   oh.crawford.judgment_liens: court_judgment
   oh.meigs.judgment_liens: court_judgment
   oh.washington.judgment_liens: court_judgment
@@ -339,6 +380,7 @@ sources:
   ca.siskiyou.recorder_index: recorded_judgment_or_lien
   fl.brevard.recorder_index: recorded_judgment_or_lien
   fl.highlands.recorder_index: recorded_judgment_or_lien
+  fl.volusia.recorder_index: recorded_judgment_or_lien
   nj.hudson.recorder_index: recorded_judgment_or_lien
   sc.pickens.recorder_index: recorded_judgment_or_lien
   sc.marlboro.recorder_index: recorded_judgment_or_lien   # Cott eSearch
@@ -347,6 +389,7 @@ sources:
   wa.pend_oreille.recorder_index: recorded_judgment_or_lien
   ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
   ny.dutchess.clerk_index: recorded_judgment_or_lien  # Dutchess NY County Clerk Document Search
+  ny.westchester.clerk_index: recorded_judgment_or_lien  # Westchester NY land records index
   wa.cowlitz.recorder_index: recorded_judgment_or_lien  # Cowlitz WA Laserfiche WebLink
   wa.adams.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
   wa.klickitat.archive_land_records: recorded_judgment_or_lien  # WA State Archives, year-dated
@@ -439,6 +482,7 @@ sources:
   ky.louisville.property_maintenance_violations: code_enforcement_charge   # citation amount
   ny.nyc.hpd_relocation_charges: code_enforcement_charge   # monthly relocation cost charged to the owner
   # foreclosure and housing
+  ny.westchester.notices_of_pendency: foreclosure   # lis pendens filed by an organization
   pa.allegheny.foreclosures: foreclosure
   pa.washington.sheriff_sales: foreclosure
   pa.luzerne.sheriff_sales: foreclosure
@@ -898,6 +942,13 @@ sources:
   ny.nyc.hpd_hwo_charges: code_enforcement_charge
   ny.nyc.hpd_omo_charges: code_enforcement_charge
   pa.allegheny.sheriff_sales: foreclosure
+  pa.adams.sheriff_sales: foreclosure
+  pa.bradford.sheriff_sales: foreclosure
+  pa.butler.sheriff_sales: foreclosure
+  pa.greene.sheriff_sales: foreclosure
+  pa.luzerne.sheriff_sale_listings: foreclosure
+  pa.lycoming.sheriff_sales: foreclosure
+  pa.susquehanna.sheriff_sales: foreclosure
   pa.lehigh.sheriff_sales: foreclosure
   pa.montgomery.sheriff_sales: foreclosure
   pa.philadelphia.sheriff_sales: foreclosure

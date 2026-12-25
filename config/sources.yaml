@@ -61,20 +61,127 @@ ky.fayette.recorder_index:
 in.hamilton.judgment_dockets:
   min_interval_s: 2.0
   poll_days: 35
+# Pennsylvania sheriffs' sale listings on CountySuite Sheriff: one GET per sale date, on the same
+# hosts as the prothonotaries below. The pages state no rate.
+pa.adams.sheriff_sales:
+  min_interval_s: 4.0
+pa.bradford.sheriff_sales:
+  min_interval_s: 4.0
+pa.butler.sheriff_sales:
+  min_interval_s: 4.0
+pa.greene.sheriff_sales:
+  min_interval_s: 4.0
+pa.luzerne.sheriff_sale_listings:
+  min_interval_s: 4.0
+pa.lycoming.sheriff_sales:
+  min_interval_s: 4.0
+pa.susquehanna.sheriff_sales:
+  min_interval_s: 4.0
 # Pennsylvania prothonotaries on CountySuite (src/equity/adapters/countysuite.py; categories and
 # terms in config/courts_state/pa.<county>.civil_judgments.yaml): one search POST per day of cases
 # opened (more for a day at the 2,000-case search cap: one per case-number prefix), plus one GET
 # per judgment whose date is not the case's own. The portals state no rate.
 pa.butler.civil_judgments:
   min_interval_s: 4.0
+pa.centre.civil_judgments:
+  min_interval_s: 4.0
 pa.dauphin.civil_judgments:
   min_interval_s: 4.0
 pa.greene.civil_judgments:
   min_interval_s: 4.0
+pa.indiana.civil_judgments:
+  min_interval_s: 4.0
 pa.lancaster.civil_judgments:
   min_interval_s: 4.0
+pa.lebanon.civil_judgments:
+  min_interval_s: 4.0
+# Its server dropped connections three times in 170 searches 4 s apart (2026-12-23).
+pa.lycoming.civil_judgments:
+  min_interval_s: 8.0
 pa.york.civil_judgments:
   min_interval_s: 4.0
+# Ohio courts on Benchmark (src/equity/adapters/benchmark_courts.py): two requests per filing day,
+# then up to two per case. The sites state no rate.
+oh.columbiana.judgment_liens:
+  min_interval_s: 2.5
+oh.columbiana.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.warren.county_civil_judgments:
+  min_interval_s: 2.5
+oh.warren.judgment_liens:
+  min_interval_s: 2.5
+oh.wayne.judgment_liens:
+  min_interval_s: 2.5
+oh.wayne.municipal_civil_judgments:
+  min_interval_s: 2.5
+# More Ohio courts on CaseLook (src/equity/adapters/caselook_courts.py): one search per filing day,
+# then one or two pages per case. The sites state no rate.
+oh.cambridge.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.coshocton.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.gallipolis.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.auglaize.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.butler_area1.county_civil_judgments:
+  min_interval_s: 2.5
+oh.butler_area2.county_civil_judgments:
+  min_interval_s: 2.5
+oh.butler_area3.county_civil_judgments:
+  min_interval_s: 2.5
+oh.hillsboro.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.portsmouth.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.south_euclid.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.lebanon.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.noble.county_civil_judgments:
+  min_interval_s: 2.5
+oh.perrysburg.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.rocky_river.municipal_civil_judgments:
+  min_interval_s: 2.5
+oh.sandusky.county_civil_judgments:
+  min_interval_s: 2.5
+oh.sandusky.judgment_liens:
+  min_interval_s: 2.5
+# Westchester County NY Clerk, judgments docketed (src/equity/adapters/ny/westchester_judgments.py):
+# one search per file date, then one request per judgment. The site states no rate.
+ny.westchester.civil_judgments:
+  min_interval_s: 2.5
+# The same site's land records (ny/westchester_land.py): one to six searches per recording day.
+ny.westchester.clerk_index:
+  min_interval_s: 3
+# The same site's notices of pendency (ny/westchester_pendency.py): one search per week of filings.
+ny.westchester.notices_of_pendency:
+  min_interval_s: 4
+# Court judgments on county-hosted Odyssey Public Access portals (src/equity/adapters/
+# odyssey_public_access.py; terms in config/courts_state/<source_id>.yaml): one search per filing
+# day, then one page per case of a kept type. The portals state no rate.
+tx.denton.county_civil_judgments:
+  min_interval_s: 2.0
+tx.denton.jp_civil_judgments:
+  min_interval_s: 2.0
+tx.montgomery.district_civil_judgments:
+  min_interval_s: 2.0
+tx.travis.jp_civil_judgments:
+  min_interval_s: 2.0
+tx.wise.civil_judgments:
+  min_interval_s: 2.0
+# Texas clerks' monthly court activity reports (src/equity/adapters/tx/oca_reports.py): one PDF of
+# up to 16 MB a month. No rate is stated.
+tx.angelina.district_civil_judgments:
+  min_interval_s: 3.0
+tx.calhoun.district_civil_judgments:
+  min_interval_s: 3.0
+tx.dallas.county_civil_judgments:
+  min_interval_s: 3.0
+  poll_days: 35
+tx.tarrant.county_civil_judgments:
+  min_interval_s: 3.0
 # Northampton County (PA) on CountySuite's older search page (src/equity/adapters/
 # countysuite_listing.py): one search per block of 1,000 case numbers (5 to 25 seconds each to
 # answer); a case with several amounts, and every lawsuit, is then opened. No rate is stated.
@@ -93,6 +200,8 @@ oh.allen.judgment_liens:
   min_interval_s: 3.0
 oh.auglaize.judgment_liens:
   min_interval_s: 3.0
+oh.hancock.judgment_liens:
+  min_interval_s: 3.0
 oh.meigs.judgment_liens:
   min_interval_s: 3.0
 oh.washington.judgment_liens:
@@ -108,6 +217,10 @@ pa.bradford.civil_judgments:
   min_interval_s: 3.0
 pa.cumberland.civil_judgments:
   min_interval_s: 3.0
+# Pennsylvania prothonotary on INFOCON (src/equity/adapters/infocon_prothonotary.py): one request
+# per nine index rows plus one per case with a judgment. No rate is stated.
+pa.lackawanna.civil_judgments:
+  min_interval_s: 2.5
 # Pennsylvania legal journals on palegalads.org (src/equity/adapters/pa/legal_journal.py): an
 # issue is two requests, the PDF about 0.6 MB. No rate is stated.
 pa.montgomery.civil_judgments:
@@ -590,10 +703,21 @@ ma.bristol_north.recorder_liens:
 nj.burlington.recorder_index:
   min_interval_s: 3.0
 
+# Volusia County FL Clerk Official Records (src/equity/adapters/fl/volusia_or.py): a month of
+# judgments is about 15 search pages of up to 500 party rows (1 MB each); one connection and
+# one request every 3 seconds.
+fl.volusia.recorder_index:
+  min_interval_s: 3.0
+
 # Dutchess County NY Clerk Document Search (src/equity/adapters/dutchess_clerk.py): a day is
 # about 5 GET result pages of 100 party rows; one request every 2 seconds.
 ny.dutchess.clerk_index:
   min_interval_s: 2.0
+
+# Susquehanna County PA legal journal (src/equity/adapters/pa/susquehanna_journal.py): one PDF
+# per weekly issue from the county's site; one request every 2.5 seconds.
+pa.susquehanna.journal_deeds:
+  min_interval_s: 2.5
 
 # Cowlitz County WA Auditor's Public Record Search (Laserfiche WebLink; src/equity/adapters/
 # laserfiche_weblink.py): one JSON post a day, 500 documents a page.
@@ -671,6 +795,8 @@ nh.merrimack.recorder_index:
 
 nv.churchill.recorder_index:
   min_interval_s: 3.0
+nv.clark.justice_civil_judgments:
+  min_interval_s: 2.0
 
 nv.elko.recorder_index:
   min_interval_s: 3.0

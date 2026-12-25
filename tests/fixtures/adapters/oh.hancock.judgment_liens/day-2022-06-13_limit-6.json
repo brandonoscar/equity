@@ -1,0 +1,207 @@
+{
+ "cases": [
+  {
+   "amounts": [],
+   "docket_released": [
+    "09/19/2023"
+   ],
+   "filed": "06/13/2022",
+   "lien": {},
+   "number": "2022 CJ 00128",
+   "parties": [
+    {
+     "address": [
+      "803 TEST ST",
+      "4372 TEST ST",
+      "GREENVILLE , SC 29601"
+     ],
+     "name": "TESTOWNER F88FF3 LLC",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "4277 TEST ST",
+      "FOSTORIA , OH 44830"
+     ],
+     "name": "TESTOWNER 523B34",
+     "role": "debtor"
+    }
+   ],
+   "status": "CLOSED",
+   "type": "CERTIFICATE OF JUDGMENT"
+  },
+  {
+   "amounts": [],
+   "docket_released": [
+    "06/06/2025"
+   ],
+   "filed": "06/13/2022",
+   "lien": {},
+   "number": "2022 CJ 00129",
+   "parties": [
+    {
+     "address": [
+      "1407 TEST ST",
+      "RICHMOND , VA 23238"
+     ],
+     "name": "TESTOWNER D89205 NA",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "3915 TEST ST",
+      "6648 TEST ST",
+      "FINDLAY , OH 45840"
+     ],
+     "name": "TESTOWNER 40A8F3",
+     "role": "debtor"
+    }
+   ],
+   "status": "CLOSED",
+   "type": "CERTIFICATE OF JUDGMENT"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "10197.17",
+     "Cost": "",
+     "Interest": "5.33",
+     "Per": "ANNUM"
+    }
+   ],
+   "docket_released": [
+    "01/11/2023"
+   ],
+   "filed": "06/13/2022",
+   "lien": {
+    "Court": "COMMON PLEAS",
+    "Rendered Date": "10/28/2020"
+   },
+   "number": "2022 CJ 00130",
+   "parties": [
+    {
+     "address": [
+      "943 TEST ST",
+      "FINDLAY , OH 45840"
+     ],
+     "name": "TESTOWNER 1C2C0A",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "4958 TEST ST",
+      "ARLINGTON , OH 45814"
+     ],
+     "name": "TESTOWNER 9A220F",
+     "role": "debtor"
+    }
+   ],
+   "status": "CLOSED",
+   "type": "CERTIFICATE OF JUDGMENT"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "792.50",
+     "Cost": "",
+     "Interest": "3.0",
+     "Per": ""
+    }
+   ],
+   "docket_released": [
+    "01/11/2023"
+   ],
+   "filed": "06/13/2022",
+   "lien": {
+    "Court": "COMMON PLEAS",
+    "Rendered Date": "03/24/2022"
+   },
+   "number": "2022 CJ 00131",
+   "parties": [
+    {
+     "address": [
+      "943 TEST ST",
+      "FINDLAY , OH 45840"
+     ],
+     "name": "TESTOWNER 1C2C0A",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "4958 TEST ST",
+      "ARLINGTON , OH 45814"
+     ],
+     "name": "TESTOWNER 9A220F",
+     "role": "debtor"
+    }
+   ],
+   "status": "CLOSED",
+   "type": "CERTIFICATE OF JUDGMENT"
+  },
+  {
+   "amounts": [
+    {
+     "Amount": "2867.50",
+     "Cost": "",
+     "Interest": "5.33",
+     "Per": "ANNUM"
+    }
+   ],
+   "docket_released": [
+    "01/11/2023"
+   ],
+   "filed": "06/13/2022",
+   "lien": {
+    "Court": "COMMON PLEAS",
+    "Rendered Date": "10/28/2020"
+   },
+   "number": "2022 CJ 00132",
+   "parties": [
+    {
+     "address": [
+      "943 TEST ST",
+      "FINDLAY , OH 45840"
+     ],
+     "name": "TESTOWNER 1C2C0A",
+     "role": "creditor"
+    },
+    {
+     "address": [
+      "4958 TEST ST",
+      "ARLINGTON , OH 45814"
+     ],
+     "name": "TESTOWNER 9A220F",
+     "role": "debtor"
+    }
+   ],
+   "status": "CLOSED",
+   "type": "CERTIFICATE OF JUDGMENT"
+  },
+  {
+   "amounts": [],
+   "docket_released": [],
+   "filed": "06/13/2022",
+   "lien": {},
+   "number": "2022 TL 00687",
+   "parties": [
+    {
+     "address": [
+      "7544 TEST ST",
+      "FINDLAY , OH 45840"
+     ],
+     "name": "TESTOWNER 82649E INC",
+     "role": "debtor"
+    },
+    {
+     "address": [],
+     "name": "TESTOWNER 7A8ED6",
+     "role": "creditor"
+    }
+   ],
+   "status": "OPEN",
+   "type": "TL - TAX/LIEN IMPORT"
+  }
+ ],
+ "day": "2022-06-13",
+ "listed": 45
+}

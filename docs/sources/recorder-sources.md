@@ -90,6 +90,7 @@ Abbreviations: G/G = grantor/grantee names; Mtg$ = mortgage amount; ND = non-dis
 | OK | None found | n/a | n/a | No |
 | OR | None found | n/a | n/a | No |
 | PA | Allegheny County Property Sale Transactions (WPRDC, CC0; names removed by ordinance). Philadelphia is loaded. | Deeds: price, deed book/page, instrument type | Allegheny, 2013 on | Yes (no names) |
+| PA | **Susquehanna County Legal Journal** (`pa.susquehanna.journal_deeds`, `src/equity/adapters/pa/susquehanna_journal.py`, built 2026-12-23): the county posts the bar association's weekly PDF on its own site (`susqco.com`); each lists every mortgage and deed recorded that week. No recording number or exact day (the period's last day is stored), no satisfactions, no issue from 18 March 2023 to 29 August 2024. The Pike County journal has the same lists but only September 2020 to January 2021 is posted (not built) | Deeds and mortgages: both sides' names, amount, parcel number, municipality | Susquehanna, December 2016 to December 2025: 18,927 loaded (11,387 deeds, 7,075 mortgages) | Yes |
 | RI | None found | n/a | n/a | No |
 | SC | None found | n/a | n/a | No |
 | SD | None found | n/a | n/a | No |

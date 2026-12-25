@@ -420,6 +420,7 @@ def test_a_site_that_is_down_is_not_a_day_without_records() -> None:
 OWN_COUNT = {
     "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "cogov_index",
     "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research", "mtcounty_webx",
+    "volusia_or",  # no total over several pages; every page's own row numbers are checked
 }  # fmt: skip
 
 
@@ -518,7 +519,9 @@ def test_a_recorded_day_holds_only_its_own_documents() -> None:
             dates = {r.row["recorded_on"] for r in rows if r.table == "instrument"}
             issues = {r.row["issue_code"] for r in rows if r.table == "data_issue"}
             checked += bool(dates)
-            if dates - {day} and "recorded_date_mismatch" not in issues:
+            last = date.fromisoformat(body.get("last") or day.isoformat())  # a part of days
+            outside = {d for d in dates if not day <= d <= last}
+            if outside and "recorded_date_mismatch" not in issues:
                 other.add(cls.source_id)
     assert checked > 60, "the samples are no longer read"
     assert other == set()

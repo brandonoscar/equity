@@ -1,0 +1,148 @@
+{
+ "broken": [],
+ "cases": [
+  {
+   "cause": "CIVIL 2500 OR LESS/$74 FILING FEE",
+   "disposition": null,
+   "docket": [
+    {
+     "day": "10/01/2024",
+     "text": "TEST FOR DEFAULT JUDGMENT - TEST FEE"
+    },
+    {
+     "day": "10/15/2024",
+     "text": "DEFAULT JUDGMENT TEST FOR PLAINTIFF"
+    }
+   ],
+   "filed": "05/14/2024",
+   "judged": "10/15/2024",
+   "judgments": [
+    {
+     "against": "TESTOWNER 2C9943 - DEFENDANT",
+     "amount": "1,003.65",
+     "costs": "423.96",
+     "date": "10/15/2024",
+     "day": "10/15/2024",
+     "for": "TESTOWNER 5C11E2 NA - PLAINTIFF",
+     "type": "DEFAULT JUDGMENT FOR PLAINTIFF"
+    }
+   ],
+   "number": "24CH002105",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER 5C11E2 NA",
+     "outcome": "",
+     "side": "PLAINTIFF"
+    },
+    {
+     "address": "5733 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 2C9943",
+     "outcome": "",
+     "side": "DEFENDANT"
+    }
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "cause": "CIVIL 2500 OR LESS/$74 FILING FEE",
+   "disposition": null,
+   "docket": [
+    {
+     "day": "10/01/2024",
+     "text": "TEST FOR DEFAULT JUDGMENT - TEST FEE"
+    },
+    {
+     "day": "10/15/2024",
+     "text": "DEFAULT JUDGMENT TEST FOR PLAINTIFF"
+    }
+   ],
+   "filed": "05/14/2024",
+   "judged": "10/15/2024",
+   "judgments": [
+    {
+     "against": "TESTOWNER ACE6E9 - DEFENDANT",
+     "amount": "717.75",
+     "costs": "372.14",
+     "date": "10/15/2024",
+     "day": "10/15/2024",
+     "for": "TESTOWNER F88FF3 LLC - PLAINTIFF",
+     "type": "DEFAULT JUDGMENT FOR PLAINTIFF"
+    }
+   ],
+   "number": "24CH002110",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER F88FF3 LLC",
+     "outcome": "",
+     "side": "PLAINTIFF"
+    },
+    {
+     "address": "5722 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER ACE6E9",
+     "outcome": "",
+     "side": "DEFENDANT"
+    }
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "cause": "CIVIL 2500.01 TO 5000/$124 FILING FEE",
+   "disposition": null,
+   "docket": [
+    {
+     "day": "09/17/2024",
+     "text": "TEST FOR DEFAULT JUDGMENT - TEST FEE"
+    },
+    {
+     "day": "09/18/2024",
+     "text": "DEFAULT JUDGMENT TEST FOR PLAINTIFF"
+    }
+   ],
+   "filed": "05/14/2024",
+   "judged": "09/18/2024",
+   "judgments": [
+    {
+     "against": "TESTOWNER 736600 - DEFENDANT",
+     "amount": "2,652.31",
+     "costs": "",
+     "date": "09/18/2024",
+     "day": "09/18/2024",
+     "for": "TESTOWNER F5DAD1 NA - PLAINTIFF",
+     "type": "DEFAULT JUDGMENT FOR PLAINTIFF"
+    }
+   ],
+   "number": "24CH002113",
+   "parties": [
+    {
+     "address": "",
+     "city": "",
+     "name": "TESTOWNER F5DAD1 NA",
+     "outcome": "",
+     "side": "PLAINTIFF"
+    },
+    {
+     "address": "138 TEST ST",
+     "city": "TESTVILLE, OH 43999",
+     "name": "TESTOWNER 736600",
+     "outcome": "",
+     "side": "DEFENDANT"
+    }
+   ],
+   "status": "CLOSED"
+  }
+ ],
+ "cases_opened": 38,
+ "day": "2024-05-14",
+ "left_out": {
+  "creditor": 0,
+  "no_judgment": 10
+ },
+ "listed": 77,
+ "total": 77
+}

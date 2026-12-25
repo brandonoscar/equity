@@ -113,6 +113,16 @@ rules:
   - match: [in.hamilton.judgment_dockets]
     every_hours: 168
     mode: append
+  # Susquehanna County PA's weekly legal journal: the backfill is one part per issue; a refresh
+  # reads the newest four issues, rows already stored dropped.
+  - match: [pa.susquehanna.journal_deeds]
+    every_hours: 168
+    mode: append
+  # Dallas County Courts at Law: the clerk's page keeps about 20 months of reports, so a weekly
+  # poll reads the newest two and an old month is not lost when the page drops it.
+  - match: [tx.dallas.county_civil_judgments]
+    every_hours: 168
+    mode: append
   # Phoenix eviction filings: the layer holds the courts' latest filing report and is
   # replaced as it rolls forward, so it is polled weekly in append mode (rows already stored
   # dropped) and no filing is lost.
@@ -159,6 +169,14 @@ rules:
             mn.morrison.delinquent_taxes,
             nv.douglas.delinquent_taxes, nv.elko.delinquent_taxes, nv.eureka.delinquent_taxes, nv.humboldt.delinquent_taxes,
             nv.lander.delinquent_taxes]
+    every_hours: 168
+    mode: listing
+    listing_table: instrument
+  # CountySuite sheriff's sales: every sale date stays on the page (over 100 in some counties),
+  # so the whole list is read weekly, not daily.
+  - match: [pa.adams.sheriff_sales, pa.bradford.sheriff_sales, pa.butler.sheriff_sales,
+            pa.greene.sheriff_sales, pa.luzerne.sheriff_sale_listings, pa.lycoming.sheriff_sales,
+            pa.susquehanna.sheriff_sales]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -630,7 +648,9 @@ rules:
     every_hours: 24
     mode: append
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
-  # and the Cook County Medical Examiner death lists.
+  # and the Cook County Medical Examiner death lists. The Odyssey Public Access courts are
+  # excluded: one partition per filing day and one page per case, so a rebuild would read ten
+  # years again (days of requests). So are the CountySuite counties added 2026-12-23.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
             "*_fines", "*lot_abatement", "*unpaid_bills", "*noncompliance", "*wage_watchlist",
             "*.wall", "*administrative_orders", "*hpd_litigation", "*evictions",
@@ -641,7 +661,27 @@ rules:
     # Nassau NY is paused: the county site's robots.txt disallows every path for all bots (read
     # 2026-12-23). The stored lists stay; drop the entry if the site opens again.
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*",
-              "ny.nassau.delinquent_*", "ga.richmond.civil_judgments"]
+              "ny.nassau.delinquent_*", "ga.richmond.civil_judgments",
+              nv.clark.justice_civil_judgments, oh.auglaize.municipal_civil_judgments,
+              oh.columbiana.judgment_liens, oh.columbiana.municipal_civil_judgments,
+              oh.warren.county_civil_judgments, oh.warren.judgment_liens,
+              oh.wayne.judgment_liens, oh.wayne.municipal_civil_judgments,
+              oh.hancock.judgment_liens,
+              oh.butler_area1.county_civil_judgments, oh.butler_area2.county_civil_judgments,
+              oh.butler_area3.county_civil_judgments,
+              oh.cambridge.municipal_civil_judgments, oh.coshocton.municipal_civil_judgments,
+              oh.gallipolis.municipal_civil_judgments,
+              oh.hillsboro.municipal_civil_judgments, oh.lebanon.municipal_civil_judgments,
+              oh.noble.county_civil_judgments, oh.perrysburg.municipal_civil_judgments,
+              oh.portsmouth.municipal_civil_judgments, oh.rocky_river.municipal_civil_judgments,
+              oh.sandusky.county_civil_judgments, oh.sandusky.judgment_liens,
+              oh.south_euclid.municipal_civil_judgments,
+              ny.westchester.civil_judgments, ny.westchester.notices_of_pendency,
+              pa.centre.civil_judgments, pa.indiana.civil_judgments, pa.lackawanna.civil_judgments,
+              pa.lebanon.civil_judgments,
+              pa.lycoming.civil_judgments, tx.denton.county_civil_judgments,
+              tx.denton.jp_civil_judgments, tx.montgomery.district_civil_judgments,
+              tx.travis.jp_civil_judgments, tx.wise.civil_judgments]
     every_hours: 168
     mode: rebuild
 
@@ -693,6 +733,7 @@ publisher_updates:
   ca.siskiyou.recorder_index: null
   fl.brevard.recorder_index: null
   fl.highlands.recorder_index: null
+  fl.volusia.recorder_index: null
   # Gadsden FL (Creative Data Solutions Public Inquiry, by 7-day window) and Walton FL
   # (LandmarkWeb, by recording day): neither site states a posting cadence.
   fl.gadsden.recorder_index: null
@@ -967,6 +1008,8 @@ publisher_updates:
   nj.burlington.recorder_index: null
   # Dutchess County Clerk Document Search (NY): daily partitions; no cadence checked yet.
   ny.dutchess.clerk_index: null
+  # Westchester County Clerk land records (NY): daily partitions; no cadence checked yet.
+  ny.westchester.clerk_index: null
   # Cowlitz County Auditor's Public Record Search (WA): daily partitions; no cadence checked yet.
   wa.cowlitz.recorder_index: null
   # WA State Archives land records: yearly partitions, a year loaded 90 days after it ends.

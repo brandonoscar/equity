@@ -1,0 +1,262 @@
+{
+ "day": "2024-03-04",
+ "left_out": {
+  "defendant_names_nobody": 34,
+  "plaintiff_not_an_organization": 5
+ },
+ "listed": 332,
+ "notices": [
+  {
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    },
+    {
+     "code": "MIS",
+     "date": "2025/11/19"
+    }
+   ],
+   "defendants": [
+    "TESTOWNER 9EB912 CORP",
+    "TESTOWNER 10D652 LLC",
+    "TESTOWNER F71C39 LLC",
+    "TESTOWNER 76F493 LLC",
+    "TESTOWNER 4A4C07 LLC",
+    "TESTOWNER 897E2F",
+    "TESTOWNER 2B3E0C",
+    "TESTOWNER 3C9114",
+    "TESTOWNER BE6778",
+    "TESTOWNER 6FFD9B",
+    "TESTOWNER 0AEF09",
+    "TESTOWNER 58DCB7",
+    "TESTOWNER B21C35",
+    "TESTOWNER 6FE1B9",
+    "TESTOWNER 2245F8",
+    "TESTOWNER E2A72F",
+    "TESTOWNER 5656E6",
+    "TESTOWNER EB25FB",
+    "TESTOWNER FEA799",
+    "TESTOWNER CC2EF3",
+    "TESTOWNER 82697F",
+    "TESTOWNER 742E45",
+    "TESTOWNER CE873B",
+    "TESTOWNER 871A86",
+    "TESTOWNER 0082FA",
+    "TESTOWNER 686784",
+    "TESTOWNER A45549",
+    "TESTOWNER 28EBEA",
+    "TESTOWNER D0A964",
+    "TESTOWNER C2BEF2",
+    "TESTOWNER 4C2C71",
+    "TESTOWNER 3958B8",
+    "TESTOWNER F4F6EB",
+    "TESTOWNER 4C71CA",
+    "TESTOWNER A8BBB0",
+    "TESTOWNER A44B27",
+    "TESTOWNER 037B28",
+    "TESTOWNER BE2FBD",
+    "TESTOWNER 3E2E05",
+    "TESTOWNER E7731F",
+    "TESTOWNER 9B8A63",
+    "TESTOWNER 49A20D",
+    "TESTOWNER 9AE392",
+    "TESTOWNER 04C50A",
+    "TESTOWNER B21919",
+    "TESTOWNER 7855AF",
+    "TESTOWNER C08150",
+    "TESTOWNER 8FE0F8",
+    "TESTOWNER BE309D",
+    "TESTOWNER CCFD5A",
+    "TESTOWNER D28D3A",
+    "TESTOWNER C852B0",
+    "TESTOWNER 202FD0",
+    "TESTOWNER 221DCB",
+    "TESTOWNER F6E16D",
+    "TESTOWNER 743D00",
+    "TESTOWNER FAD3D5",
+    "TESTOWNER 8D7F7C",
+    "TESTOWNER 71171C",
+    "TESTOWNER 7B8F0F",
+    "TESTOWNER CB5FBF",
+    "TESTOWNER E6B8AB",
+    "TESTOWNER 7DCE3C",
+    "TESTOWNER 731F1D",
+    "TESTOWNER 633EF5",
+    "TESTOWNER EC4E14",
+    "TESTOWNER 1C6ABC",
+    "TESTOWNER D96EA2",
+    "TESTOWNER 2E3102 INC",
+    "TESTOWNER 53CBAF",
+    "TESTOWNER 42378C",
+    "TESTOWNER 9C9A2C",
+    "TESTOWNER 38A600",
+    "TESTOWNER 4ED52D LLC",
+    "TESTOWNER 8FB98C",
+    "TESTOWNER B4C4F1",
+    "TESTOWNER 48804E",
+    "TESTOWNER 6D6458",
+    "TESTOWNER A03457",
+    "TESTOWNER 0EF6D1",
+    "TESTOWNER 1A1854",
+    "TESTOWNER 661D91",
+    "TESTOWNER 546108",
+    "TESTOWNER C5EE55",
+    "TESTOWNER 685294",
+    "TESTOWNER 33952C",
+    "TESTOWNER 5FA05E",
+    "TESTOWNER 21BD39",
+    "TESTOWNER 270B14 LLC",
+    "TESTOWNER 0B5ECE LLC",
+    "TESTOWNER A42358",
+    "TESTOWNER 4DA675",
+    "TESTOWNER 3F0015",
+    "TESTOWNER 70B3B9",
+    "TESTOWNER B6547A",
+    "TESTOWNER 116F0E",
+    "TESTOWNER 6419B6",
+    "TESTOWNER 876142",
+    "TESTOWNER BC2748",
+    "TESTOWNER A039A0",
+    "TESTOWNER 6B8774 LLC",
+    "TESTOWNER BBA522",
+    "TESTOWNER E4446D",
+    "TESTOWNER E3DEB3",
+    "TESTOWNER 066381",
+    "TESTOWNER 064142",
+    "TESTOWNER 518D79",
+    "TESTOWNER 93C587",
+    "TESTOWNER 3D6B93",
+    "TESTOWNER A51230",
+    "TESTOWNER FFAA5B",
+    "TESTOWNER 12BEF0 INC",
+    "TESTOWNER 5CE980 INC",
+    "TESTOWNER 20707C",
+    "TESTOWNER F9E6AA",
+    "TESTOWNER 9A73AE",
+    "TESTOWNER 068B75",
+    "TESTOWNER 95DF7E",
+    "TESTOWNER FBE21E",
+    "TESTOWNER F0876F",
+    "TESTOWNER 1371CD",
+    "TESTOWNER DAC8B6",
+    "TESTOWNER 9D66C4",
+    "TESTOWNER CF056D",
+    "TESTOWNER B52374 LLC",
+    "TESTOWNER 18C8DA",
+    "TESTOWNER 4D2FE9",
+    "TESTOWNER D06C2C",
+    "TESTOWNER B18D70",
+    "TESTOWNER B681AD",
+    "TESTOWNER 910F53",
+    "TESTOWNER 0AA019",
+    "TESTOWNER 5128DE",
+    "TESTOWNER 31EF7C",
+    "TESTOWNER D494E3",
+    "TESTOWNER 93318D",
+    "TESTOWNER A7BA1A",
+    "TESTOWNER E77100",
+    "TESTOWNER 75C65F",
+    "TESTOWNER FA2741",
+    "TESTOWNER 402999",
+    "TESTOWNER A70185"
+   ],
+   "file_no": "2674-24",
+   "filed": "2024-03-06",
+   "plaintiff": "TESTOWNER C66287",
+   "town": "WHITE PLAINS"
+  },
+  {
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
+   "defendants": [
+    "TESTOWNER F5E60A"
+   ],
+   "file_no": "27397-09",
+   "filed": "2024-03-07",
+   "plaintiff": "TESTOWNER 49A6D7 CO",
+   "town": "RYE TOWN"
+  },
+  {
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
+   "defendants": [
+    "TESTOWNER E08C8A",
+    "TESTOWNER D1597E",
+    "TESTOWNER 039971",
+    "TESTOWNER BC1D69",
+    "TESTOWNER 892DA6",
+    "TESTOWNER 93D209"
+   ],
+   "file_no": "52666-21",
+   "filed": "2024-03-06",
+   "plaintiff": "TESTOWNER B6C496 LLC",
+   "town": "MAMARONECK"
+  },
+  {
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
+   "defendants": [
+    "TESTOWNER C6A26F",
+    "TESTOWNER 1F7246"
+   ],
+   "file_no": "57133-24",
+   "filed": "2024-03-08",
+   "plaintiff": "TESTOWNER 7FE749",
+   "town": "HARRISON"
+  },
+  {
+   "amendments": [
+    {
+     "code": "",
+     "date": ""
+    }
+   ],
+   "defendants": [
+    "TESTOWNER 5294CD",
+    "TESTOWNER F0B8F4",
+    "TESTOWNER 260C93",
+    "TESTOWNER 34432A",
+    "TESTOWNER DF0E0D",
+    "TESTOWNER 5EA1CA",
+    "TESTOWNER F33416 INC"
+   ],
+   "file_no": "57907-24",
+   "filed": "2024-03-04",
+   "plaintiff": "TESTOWNER 5EA1CA",
+   "town": "NEW CASTLE"
+  },
+  {
+   "amendments": [
+    {
+     "code": "CAX",
+     "date": "2024/05/14"
+    }
+   ],
+   "defendants": [
+    "TESTOWNER 0C4465",
+    "TESTOWNER 83A015",
+    "TESTOWNER 1EED9E",
+    "TESTOWNER 746FF6",
+    "TESTOWNER 93D209"
+   ],
+   "file_no": "57916-24",
+   "filed": "2024-03-04",
+   "plaintiff": "TESTOWNER 7A6F5A LLC",
+   "town": "MT VERNON"
+  }
+ ],
+ "total": 332
+}
