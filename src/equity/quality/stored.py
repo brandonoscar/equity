@@ -15,7 +15,7 @@ was; `report` ranks them. What is compared, per source:
                    file and the marker are from different builds
   not Parquet      the file is there but is cut short or is something else
   extra rows       a finished source's files whose part has no marker: left by an older, larger
-                   build, and still read by the weekly match beside the current ones
+                   build, or the markers are of another build. The weekly match reads them
   hidden rows      files with rows whose marker counts none in that table: the match skips them
   missing columns  columns of today's schema that a stored file lacks (built before they existed)
   wrong dates      parts planned for a day (or month, or date range) whose documents or
@@ -187,9 +187,9 @@ def scan_source(
             t["missing_parts"] = len(gone)
             t["missing_rows"] = sum(rows[p] for p in gone)
             t["missing_examples"] = gone[:5]
-    # Files beside the marked ones. No marker in a finished source: left by an older, larger build,
-    # and lake_sync.pull_parts reads them. A marker of no rows: pull_parts skips the file. (No
-    # marker in an unfinished source is a load in progress, or days the next run loads again.)
+    # Files beside the marked ones. No marker in a finished source: another build's, and
+    # lake_sync.pull_parts reads them. A marker of no rows: pull_parts skips the file. (No marker
+    # in an unfinished source is a load in progress, or days the next run loads again.)
     beside: dict[str, dict[str, list[str]]] = {
         "extra": defaultdict(list),
         "hidden": defaultdict(list),
@@ -355,6 +355,12 @@ def schema_columns() -> dict[str, list[str]]:
     return dict(out)
 
 
+def read_whole(result: Path) -> bool:
+    """Whether an earlier scan read every dated file: a new one must not know less."""
+    dates = json.loads(result.read_text()).get("dates") if result.exists() else None
+    return dates is not None and dates["parts_read"] == dates["parts_of"]
+
+
 def scan(store: Store, out: Path, only: list[str], every_part: bool, now: datetime) -> int:
     """Scan every source not yet in `out`. Returns how many could not be read."""
     out.mkdir(parents=True, exist_ok=True)
@@ -368,7 +374,8 @@ def scan(store: Store, out: Path, only: list[str], every_part: bool, now: dateti
 
     def one(sid: str) -> bool:
         try:
-            found = scan_source(sid, store, tail, columns, now, every_part, workers)
+            whole = every_part or read_whole(out / f"{sid}.json")
+            found = scan_source(sid, store, tail, columns, now, whole, workers)
         except Exception as exc:  # one source must not stop the others
             print(f"{sid}: not scanned: {exc}", file=sys.stderr, flush=True)
             return False
@@ -396,9 +403,10 @@ PROBLEMS: dict[str, tuple[str, str, str]] = {
                     "Their marker counts no rows in the table: the file is an old one, left when "
                     "its part was loaded again, or the marker is the old one. (A source built "
                     "whole is skipped by the search index only.)"),
-    "extra_rows": ("Rows left over from an older, larger build", "rows",
-                   "No marker lists their part, and the weekly match reads them beside the "
-                   "current ones: likely repeats, or records since withdrawn."),
+    "extra_rows": ("Rows in parts the build record does not list", "rows",
+                   "The weekly match reads them; counts and later loads do not know them. They "
+                   "repeat current rows, or are found nowhere else because the record is of "
+                   "another build: compare before deleting any."),
     "other_counts": ("Files that hold another number of rows than their marker says", "rows",
                      "File and marker are from different builds; the rows may be fine."),
     "impossible_dates": ("Dates before 1700 or after the file was read", "files",

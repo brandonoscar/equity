@@ -250,3 +250,12 @@ def test_a_source_dated_otherwise_by_design_is_named_and_not_counted() -> None:
     assert problems(found) == {}
     assert "- ny.dtf.tax_warrants: planned by the filing" in stored.report([found])
     assert problems({**found, "source_id": "zz.a"}) == {("wrong_dates", "instrument"): 9}
+
+
+def test_a_second_scan_reads_no_less_than_the_first(tmp_path: Path) -> None:
+    result = tmp_path / "zz.a.json"
+    assert not stored.read_whole(result)
+    result.write_text('{"dates": {"parts_read": 60, "parts_of": 500}}')
+    assert not stored.read_whole(result)
+    result.write_text('{"dates": {"parts_read": 500, "parts_of": 500}}')
+    assert stored.read_whole(result)
