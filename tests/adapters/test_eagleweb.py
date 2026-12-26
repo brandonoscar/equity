@@ -223,3 +223,10 @@ def test_eagleweb_refuses_typed_instruments_without_parties_but_not_an_image_bat
     assert len(adapter("Scanned Images").search(DAY).docs) == 6
     with pytest.raises(di.SearchRefused, match="no party read from 6"):
         adapter("Deed").search(DAY)
+
+
+def test_eagleweb_reads_a_one_document_day_written_in_words() -> None:
+    assert ew.parse_total("<p>You searched for: ...</p> One item found. 1") == 1
+    assert ew.parse_total("<p>12 items found</p>") == 12
+    assert ew.parse_total("<p>No results found</p>") == 0
+    assert ew.parse_total("<p>Search</p>") is None

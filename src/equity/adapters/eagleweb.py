@@ -41,6 +41,8 @@ PLATFORM = "eagleweb"
 MAX_PAGES = 200
 
 _TOTAL = re.compile(r"(\d[\d,]*)\s+items?\s+found", re.I)
+# A day with one document says so in words (Kane UT 2026-02-18: "One item found.").
+_ONE = re.compile(r"\bOne\s+item\s+found", re.I)
 _NONE = re.compile(r"No\s+(?:results|documents|items|records)\s+(?:were\s+)?found", re.I)
 _SEARCH_ID = re.compile(r"docSearchResults\.jsp\?searchId=(\d+)")
 # A row opens with a cell <td><strong>TYPE<br/>NUMBER</strong>; the type and number are a link to
@@ -67,6 +69,8 @@ def parse_total(page: str) -> int | None:
     m = _TOTAL.search(_text(page))
     if m is not None:
         return int(m.group(1).replace(",", ""))
+    if _ONE.search(_text(page)):
+        return 1
     return 0 if _NONE.search(_text(page)) else None
 
 
