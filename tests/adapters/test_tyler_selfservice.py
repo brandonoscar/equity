@@ -6,6 +6,7 @@ from __future__ import annotations
 import dataclasses
 import http.cookiejar
 import json
+import ssl
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -34,12 +35,16 @@ from equity.adapters.tyler_selfservice import (
     all_tyler_selfservice_adapters,
     book_page,
     check_challenge,
+    detail_address,
+    detail_date,
     heading_parties,
     load_config,
+    parse_detail,
     parse_doc_type,
     parse_related,
     parse_rows,
     side_roles,
+    tls_context,
     us_date,
 )
 from equity.config import CONFIG_DIR, source_params
@@ -54,6 +59,11 @@ COUNTIES = sorted(c.source_id for c in all_tyler_selfservice_adapters())
 
 
 # --- a fake Self-Service site ------------------------------------------------------------
+
+
+# Outside Texas, the counties whose creditor and debtor sides were read off live rows and their
+# document pages (the config says how many).
+SAMPLED_DIRECTIONS = frozenset({"ny.orleans.recorder_index", "ny.wayne.recorder_index"})
 
 
 def _col(label: str, values: list[str], count: int | None = None) -> str:
@@ -178,7 +188,7 @@ def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
 
 
 def test_every_county_is_registered_once_with_its_config() -> None:
-    assert len(COUNTIES) == 65
+    assert len(COUNTIES) == 66
     registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
     assert sorted(registered) == COUNTIES
     for sid in COUNTIES:
@@ -254,6 +264,8 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
                     "HOSPITAL",
                     "PHYSIC",  # the county spells it PHYSICAN
                     "AMBULANCE",
+                    # A family record, as in Forsyth NC (Wayne NY).
+                    "SEPARATION",
                 )
             )
             or desc.upper() == "DISCHARGE"
@@ -265,6 +277,8 @@ def test_config_maps_to_known_vocabularies(sid: str) -> None:
         # Abstracts of judgment: the creditor is the grantor in every Texas county sampled.
         assert ajs and all((s.grantors, s.grantees) == ("creditor", "debtor") for s in ajs)
         assert feds
+    elif sid in SAMPLED_DIRECTIONS:
+        assert not ajs
     else:
         # Elsewhere no direction was sampled: a creditor or debtor side is found only by a
         # government's name, and the counties' judgment liens are not settled here.
@@ -460,10 +474,188 @@ def test_a_form_without_the_date_field_stops_the_fetch() -> None:
         a.fetch(FetchRequest({"day": "2025-06-02"}))
 
 
+def test_a_form_that_misses_its_date_field_once_is_read_again() -> None:
+    a, _ = _adapter(FakeSite({"/web/search/DOCSEARCH402S1 GET": [
+        (200, "<form></form>"), (200, FORM)]}))  # fmt: skip
+    assert json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)["total"] == 6
+
+
 def test_limit_keeps_n_rows_of_each_type() -> None:
     a, _ = _adapter()
     body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02", "limit": "1"})).content)
     assert body["limited"] is True and len(body["rows"]) == 5
+
+
+# --- the document page of a judgment or lien (detail_doc_types) ---------------------------
+
+
+def _field(label: str, *values: str) -> str:
+    body = (
+        values[0]
+        if len(values) == 1
+        else (
+            '<ul class="ui-unbulleted-list" >'
+            + "".join(f"<li >{v} </li>" for v in values)
+            + "</ul>"
+        )
+    )
+    return f"<td ><div ><strong >{label}:</strong> </div> <div >{body} </div> </td>"  # fmt: skip
+
+
+DETAIL = (
+    _field("Creditor", "TESTOWNER BANK NA", "TESTOWNER BANK")
+    + _field("Add1", "1 TEST ST", "2 TEST ST")
+    + _field("Add3", "TESTTOWN OH 43213", "TESTTOWN OH 43213-1234")
+    + _field("Debtor", "TESTOWNER AA")
+    + _field("Add1", "3 TEST RD")
+    + _field("Add2", "APT 2")
+    + _field("Add3", "TESTVILLE NY 14513")
+    + _field("Creditor Attorney", "TESTOWNER LAW")
+    + _field("Add1", "4 TEST DR")
+    + _field("Add3", "TESTTOWN NY 11797")
+    + _field("Court Rendered", "SUPREME")
+    + _field("Date Rendered", "Wed Jun 04 00:00:00 EDT 2025")
+    + _field("Costs", "$320.00")
+    + _field("Total", "$5,739.37")
+)
+WAYNE = "ny.wayne.recorder_index"
+
+
+def _wayne(detail: str) -> list[NormalizedRow]:
+    row = _row("DOC9", ["CV000001", "Judgements/Transcripts Filed"],
+               _col("Recording Date", ["06/10/2025 09:00 AM"])
+               + _col("Grantor", ["TESTOWNER BANK NA", "TESTOWNER BANK"])
+               + _col("Grantee", ["TESTOWNER AA"]))  # fmt: skip
+    form = "DOCSEARCH872S7"
+    site = FakeSite({
+        f"/web/search/{form} GET": (200, FORM),
+        f"/web/searchPost/{form} POST": (200, '{"validationMessages":{},"totalPages":1}'),
+        f"/web/searchResults/{form} GET": (
+            200, row + "<span>Showing page 1 of 1 for 1 Total Results</span>"),
+        "/web/document/DOC9 GET": (200, detail),
+    })  # fmt: skip
+    a, _ = _adapter(site, WAYNE)
+    return _rows(a, a.fetch(FetchRequest({"day": "2025-06-10"})).content)
+
+
+def test_a_judgment_page_gives_the_amount_the_date_and_the_addresses() -> None:
+    rows = _wayne(DETAIL)
+    (inst,) = _of(rows, "instrument")
+    assert (inst["doc_type"], str(inst["principal_amount"]), inst["executed_on"]) == (
+        "JUDGMENT_LIEN", "5739.37", date(2025, 6, 4))  # fmt: skip
+    assert inst["amount_source"] == "index"
+    adr = {r["address_id"]: r for r in _of(rows, "address")}
+    parties = {r["party_id"]: r for r in _of(rows, "party")}
+    got = {(parties[r["party_id"]]["raw_name"], r["role"],
+            adr[parties[r["party_id"]]["address_id"]]["zip5"])
+           for r in _of(rows, "instrument_party")}  # fmt: skip
+    assert got == {("TESTOWNER BANK NA", "creditor", "43213"),
+                   ("TESTOWNER BANK", "creditor", "43213"),
+                   ("TESTOWNER AA", "debtor", "14513")}  # fmt: skip
+    assert len(adr) == 3 and not _of(rows, "data_issue")
+
+
+def test_a_short_address_list_is_given_to_nobody_and_a_zero_total_is_no_amount() -> None:
+    page = parse_detail(DETAIL.replace("<li >2 TEST ST </li>", ""))
+    assert [p["address"] for p in page["parties"]] == [
+        [], [], ["3 TEST RD", "APT 2", "TESTVILLE NY 14513"]]  # fmt: skip
+    rows = _wayne(DETAIL.replace("$5,739.37", "$0.00"))
+    (inst,) = _of(rows, "instrument")
+    assert inst["principal_amount"] is None and inst["amount_source"] is None
+    assert [r["issue_code"] for r in _of(rows, "data_issue")] == ["lien_amount_missing"]
+
+
+def _cells(**cells: str) -> str:
+    return "<tr >" + "".join(
+        f'<td ><span class="ui-block-a-uneven" >{k.replace("_", " ")}: </span> '
+        f'<span class="ui-block-b-uneven" >{v} </span> </td>' for k, v in cells.items()
+    ) + "</tr>"  # fmt: skip
+
+
+def test_parties_listed_in_tables_are_read_with_their_side() -> None:
+    page = parse_detail(
+        _cells(Petitioner="TESTOWNER BANK", Address_1="1 TEST ST", City="TESTTOWN", State="NY",
+               Zip="14411")
+        + _cells(Respondent="TESTOWNER AA")
+        + _cells(Plaintiff_Attorney="TESTOWNER LAW")
+    )  # fmt: skip
+    assert page["parties"] == [
+        {"side": "Creditor", "name": "TESTOWNER BANK",
+         "address": ["1 TEST ST", "TESTTOWN NY 14411"]},
+        {"side": "Debtor", "name": "TESTOWNER AA", "address": []},
+    ]  # fmt: skip
+
+
+def _priced(sid: str, desc: str, label: str, amount: str) -> list[NormalizedRow]:
+    row = {"docid": "DOC9", "number": "2025000900", "volref": "", "desc": desc,
+           "stamp": "06/10/2025 09:00 AM", "cols": {}, "related": None,
+           "detail": parse_detail(_field(label, amount), (label,))}  # fmt: skip
+    body = {"day": "2025-06-10", "total": 1, "listed": 1, "limited": False, "rows": [row]}
+    a, _ = _adapter(sid=sid)
+    return _rows(a, json.dumps(body).encode())
+
+
+def test_a_loan_is_principal_a_price_is_consideration_and_a_dollar_loan_is_neither() -> None:
+    beaver = "pa.beaver.recorder_index"
+    got = []
+    for desc, amount in (("MORTGAGE", "$50,000.00"), ("DEED", "$197,054.00"), ("DEED", "$1.00"),
+                         ("MORTGAGE", "$1.00"), ("MORTGAGE", "$0.00")):  # fmt: skip
+        rows = _priced(beaver, desc, "Consideration", amount)
+        (i,) = _of(rows, "instrument")
+        codes = {r["issue_code"] for r in _of(rows, "data_issue")} - {"no_parties_indexed"}
+        got.append((str(i["principal_amount"]), str(i["consideration"]), codes))
+    assert got == [
+        ("50000.00", "None", set()),
+        ("None", "197054.00", set()),
+        ("None", "1.00", set()),
+        ("None", "None", {"lien_amount_nominal"}),
+        ("None", "None", {"lien_amount_missing"}),
+    ]
+
+
+@pytest.mark.parametrize(("sid", "label", "desc"), [
+    ("id.bonneville.recorder_index", "Amount", "DEED OF TRUST"),
+    ("ks.reno.recorder_index", "Consideration", "MORTGAGE"),
+    ("nm.rio_arriba.recorder_index", "Loan Amount", "Mortgage"),
+    ("ny.orleans.recorder_index", "Mtg/Consid Amt", "MORTGAGE"),
+    ("pa.cambria.recorder_index", "Consideration", "MORTGAGE"),
+    ("pa.lackawanna.recorder_index", "Consideration", "MORTGAGE"),
+    ("tx.mills.recorder_index", "Amount", "DEED OF TRUST"),
+])  # fmt: skip
+def test_each_county_reads_its_own_amount_label(sid: str, label: str, desc: str) -> None:
+    (i,) = _of(_priced(sid, desc, label, "152000.00"), "instrument")
+    assert str(i["principal_amount"]) == "152000.00"
+
+
+def test_types_that_are_not_new_loans_do_not_load_as_loans() -> None:
+    codes = load_config(CONFIG_DIR / "recorders" / "pa.lackawanna.recorder_index.yaml").by_desc
+    assert codes["DEED OF TRUST"].doc_type == "DEED"
+    codes = load_config(CONFIG_DIR / "recorders" / "ks.reno.recorder_index.yaml").by_desc
+    assert codes["MORTGAGE ASSIGNMENT"].doc_type == "ASSIGNMENT"
+    assert codes["SECOND MORTGAGE ASSIGNMENT"].doc_type == "ASSIGNMENT"
+
+
+def test_detail_dates_and_addresses() -> None:
+    assert detail_date("09/15/2026") == date(2026, 9, 15)
+    assert detail_date("Wed Mar 04 00:00:00 EST 2026") == date(2026, 3, 4)
+    assert detail_date("") is None and detail_date("Wed Foo 04 00:00:00 EST 2026") is None
+    assert detail_address(["1 TEST ST", "NO CITY LINE"]) is None
+    assert detail_address(["TESTVILLE NY 14513"]) is None
+
+
+def test_a_served_chain_is_completed_but_must_still_reach_a_root(tmp_path: Path) -> None:
+    ca = by_source_id(WAYNE).config.ca_intermediate  # type: ignore[attr-defined]
+    ctx = tls_context(ca)
+    assert ctx.verify_mode is ssl.CERT_REQUIRED and ctx.check_hostname
+    assert not ctx.verify_flags & ssl.VERIFY_X509_PARTIAL_CHAIN
+    src = (CONFIG_DIR / "recorders" / f"{WAYNE}.yaml").read_text()
+    bad = tmp_path / f"{WAYNE}.yaml"
+    bad.write_text(src.replace("rapidssl_tls_rsa_ca_g1.pem", "missing.pem"))
+    with pytest.raises(ConfigError, match=r"missing\.pem"):
+        load_config(bad)
+    bad.write_text(src.replace("[JUDGMENT_LIEN,", "[JUDGEMENT,"))
+    with pytest.raises(ConfigError, match="detail_doc_types"):
+        load_config(bad)
 
 
 # --- normalize ----------------------------------------------------------------------------

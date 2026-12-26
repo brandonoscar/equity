@@ -1489,6 +1489,25 @@ def test_burlington_partitions_by_month_and_refuses_other_answers() -> None:
         b.search(DAY)
 
 
+def test_burlington_reads_a_header_in_another_letter_case() -> None:
+    """The county's LSE99 grid says "indirect Party"."""
+
+    def grid(*heads: str) -> str:
+        cells = (*heads, "Town Name", "Block", "Lot", "Qualifier", "Book", "Page", "Action")
+        row = ("LEASE", "TESTOWNER ONE", "TESTOWNER TWO", "123", "4/3/2017", "", "", "", "",
+               "DB-1", "2", "")  # fmt: skip
+        body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>"
+                       for r in (("1",), cells, row))  # fmt: skip
+        return f'<table id="ctl00_ContentPlaceHolder1_dgdDeedMort">{body}</table>'
+
+    found = bp.parse_grid(grid("Type", "Direct Party", "indirect Party", "Instrument #",
+                               "Recorded"))  # fmt: skip
+    assert found is not None
+    assert [(r["grantor"], r["grantee"]) for r in found[1]] == [("TESTOWNER ONE", "TESTOWNER TWO")]
+    assert bp.parse_grid(grid("Type", "Indirect Party", "Direct Party", "Instrument #",
+                              "Recorded")) is None  # fmt: skip
+
+
 DC_BASE = "https://search.test/County-Clerk-Document-Search/"
 DC_IDS = {"DEED": "4", "TRANSCRIPT OF JUDGMENT": "19", "CLERK'S MINUTES": "5",
           "CONVICTION": "12"}  # fmt: skip

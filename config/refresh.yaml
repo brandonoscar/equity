@@ -840,6 +840,7 @@ publisher_updates:
   wv.wirt.recorder_index: null
   wv.wood.recorder_index: null
   ny.orleans.recorder_index: null
+  ny.wayne.recorder_index: null
   tx.andrews.recorder_index: null
   tx.ector.recorder_index: null
   tx.kaufman.recorder_index: null

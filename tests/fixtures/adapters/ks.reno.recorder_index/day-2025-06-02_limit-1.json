@@ -182,6 +182,12 @@
     }
    },
    "desc": "MORTGAGE",
+   "detail": {
+    "fields": {
+     "Consideration": "$152,192.00"
+    },
+    "parties": []
+   },
    "docid": "DOC423S112",
    "number": "2025002678",
    "related": null,

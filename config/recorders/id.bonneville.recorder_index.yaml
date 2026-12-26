@@ -39,6 +39,10 @@ first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
 # A day is loaded once it is this many days old (names and related documents are indexed
 # after recording; a built day is not re-read).
 index_lag_days: 14
+# The document page prints the "Amount" of a deed of trust, mortgage, judgment abstract or tax
+# lien (read 2026-12-24: 12 of 12 sampled from 2018 and 2025).
+detail_doc_types: [MORTGAGE, DEED_OF_TRUST, ABSTRACT_OF_JUDGMENT, TAX_LIEN_FEDERAL, TAX_LIEN_STATE]
+detail_amount_fields: [Amount]
 terms:
   url: https://bonnevillecountyid-web.tylerhost.net/bonnevilleweb/user/disclaimer
   summary: "Bonneville County Clerk disclaimer (read in full 2026-12-22): The Bonneville County Recorder's office provides this web site as a public service. Information available on this web site is collected, maintained and provided solely for the convenience of the public users.; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, menu or search form. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."

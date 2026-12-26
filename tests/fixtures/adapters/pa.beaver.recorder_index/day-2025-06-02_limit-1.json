@@ -36,6 +36,12 @@
     }
    },
    "desc": "DEED",
+   "detail": {
+    "fields": {
+     "Consideration": "$1.00"
+    },
+    "parties": []
+   },
    "docid": "DOC291S159",
    "number": "3713831",
    "related": null,
@@ -71,6 +77,12 @@
     }
    },
    "desc": "MORTGAGE",
+   "detail": {
+    "fields": {
+     "Consideration": "$50,000.00"
+    },
+    "parties": []
+   },
    "docid": "DOC291S158",
    "number": "3713830",
    "related": null,

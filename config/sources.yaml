@@ -248,6 +248,9 @@ mi.wexford.recorder_index:
 ny.orleans.recorder_index:
   min_interval_s: 3.0
 
+ny.wayne.recorder_index:
+  min_interval_s: 3.0
+
 wa.garfield.recorder_index:
   min_interval_s: 3.0
 

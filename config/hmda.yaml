@@ -117,6 +117,7 @@ counties:
   - "36073"   # NY Orleans (ny.orleans.recorder_index)
   - "36081"   # NY Queens (ny.nyc.acris)
   - "36085"   # NY Richmond (ny.nyc.acris)
+  - "36117"   # NY Wayne (ny.wayne.recorder_index)
   - "37011"   # NC Avery (nc.avery.recorder_index)
   - "37047"   # NC Columbus (nc.columbus.recorder_index)
   - "37067"   # NC Forsyth (nc.forsyth.recorder_index)
