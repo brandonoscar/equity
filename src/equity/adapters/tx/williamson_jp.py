@@ -354,13 +354,23 @@ class WilliamsonJpCivil(Adapter):
         cfg = self.config
         today = fetched.retrieved_at.astimezone(UTC).date()
         fips = cfg.county_fips
-        for case in json.loads(fetched.content)["cases"]:
-            if case["type"] not in cfg.case_types or not case["number"]:
-                continue
+        kept = [c for c in json.loads(fetched.content)["cases"]
+                if c["type"] in cfg.case_types and c["number"]]  # fmt: skip
+        seen = Counter(re.sub(r"\s+", "", c["number"].upper()) for c in kept)
+        for case in kept:
             number = re.sub(r"\s+", "", case["number"].upper())
-            uid = f"tx.williamson.jp:{number}"
-            ctx = RecordContext(fetched, fips, number, "jp_civil_case", case)
+            # The court has given one case number to two different cases (two CaseIDs, one
+            # filing day); both are kept, each keyed by number and the site's CaseID.
+            key = number if seen[number] == 1 else f"{number}#{case['case_id']}"
+            uid = f"tx.williamson.jp:{key}"
+            ctx = RecordContext(fetched, fips, key, "jp_civil_case", case)
             yield ctx.source_record()
+            if seen[number] > 1:
+                yield ctx.fact(
+                    "data_issue", issue_code="case_number_repeated", target_table="court_case",
+                    detail={"case_number": number, "case_id": case["case_id"],
+                            "cases_with_number": seen[number]},
+                )  # fmt: skip
             court = re.sub(r"\D", "", case.get("court") or "")
             filed = us_date(case.get("filed") or "")
             yield ctx.fact(
