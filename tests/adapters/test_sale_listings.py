@@ -5,6 +5,7 @@ list; sites with pages, row keys and the instruments they become."""
 from __future__ import annotations
 
 import json
+import urllib.parse
 import zlib
 from collections.abc import Mapping
 from pathlib import Path
@@ -14,6 +15,7 @@ import pytest
 import yaml
 
 from equity.adapters.base import FetchRequest
+from equity.adapters.http import PoliteClient
 from equity.adapters.liens import (
     LienConfigError,
     lien_adapter_for,
@@ -138,6 +140,9 @@ def test_small_helpers() -> None:
     assert first_date("2/30/26") is None and first_date("soon") is None
     assert json_rows(b'{"allSales": [{"case": "CJ-1"}, 3]}', "allSales") == [{"case": "CJ-1"}]
     assert json_rows(b'[{"a": 1}]') == [{"a": 1}]
+    # An object of objects keyed by parcel (mo.st_louis_city.vacant_buildings).
+    keyed = json_rows(b'{"0117": {"mo": 3}, "note": 1}', None, "handle")
+    assert keyed == [{"mo": 3, "handle": "0117"}]
     assert split_address("1831 Hale Ave. 40210", "street_zip") == {
         "line1": "1831 Hale Ave.", "city": None, "state": None, "zip": "40210"}  # fmt: skip
     assert split_address("No zip here", "street_zip")["line1"] == "No zip here"
@@ -256,8 +261,6 @@ def _cfg(tmp_path: Path, **over: Any) -> Path:
 
 
 def _client(routes: Mapping[str, bytes], seen: list[str] | None = None) -> Any:
-    from equity.adapters.http import PoliteClient
-
     def transport(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
         if url.endswith("robots.txt"):
             return 404, b"", ""
@@ -311,6 +314,29 @@ def test_listing_sites_pages_and_instruments(tmp_path: Path) -> None:
     assert cls(_client(quiet)).health().detail == "no rows"
     with pytest.raises(LienConfigError, match="no site"):
         a.fetch(FetchRequest({"site": "nowhere"}))
+
+
+def test_listing_reads_a_form_post() -> None:
+    """The Massachusetts DOR lists: one form POST answers with the whole list as JSON."""
+    from equity.adapters.http import PoliteClient
+    from equity.adapters.registry import by_source_id
+
+    posts: list[bytes] = []
+
+    def post(url: str, headers: Mapping[str, str], body: bytes, timeout: float) -> Any:
+        posts.append(body)
+        doc = {"typeId": "B", "businessList": [{"name": "TEST CO INC", "city": "BOSTON",
+               "state": "MA", "zip": "021110000", "amount": 25001}]}  # fmt: skip
+        return 200, json.dumps(doc).encode(), "application/json"
+
+    a = by_source_id("ma.dor.tax_delinquent_businesses")(PoliteClient(  # type: ignore[call-arg]
+        min_interval_s=0, transport=lambda u, h, t: (404, b"", ""), post_transport=post,
+        sleep=lambda s: None))  # fmt: skip
+    out = [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest({"site": "all"})))]
+    assert posts == [b"TypeId=B&Name=&CityName=&IsHomePage=false"]
+    (inst,) = [r for t, r in out if t == "instrument"]
+    assert inst["principal_amount"] == 25001
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"debtor", "creditor"}
 
 
 def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
@@ -472,3 +498,52 @@ def test_ks_tax_petition() -> None:
     # A parcel whose amount is not where it should be is an error, not a paid parcel.
     with pytest.raises(ValueError, match="parcel 3: no amount"):
         ks_tax_petition(_ks_petition(stamp, first))
+
+
+def test_county_sales_typo_amount_and_placeholder_date() -> None:
+    """Benton County IA's '$123.456.78' is not read as $123.45, and Mahaska's 12/31/2069 is no
+    date."""
+    page = b"".join(
+        b'<div class="sheriffSalesRow"><div class="salesDate">%s</div>'
+        b'<div class="salesAddress">1 Main St<br>Vinton, IA 52349</div>'
+        b'<div class="salesAmount">%s</div></div>' % (d, a)
+        for d, a in ((b"1/5/2027", b"$123.456.78"), (b"12/31/2069", b"$1,234.56"))
+    )
+    assert [(r["sale_date"], r["judgment_amount"]) for r in county_sales(page)] == [
+        ("2027-01-05", None), (None, "1234.56")]  # fmt: skip
+
+
+def test_aspnet_grid_pages(tmp_path: Path) -> None:
+    """Config gridview: page links are followed by their own form post to the last page."""
+
+    def page(rows: list[str], link: int) -> bytes:
+        body = "".join(f"<tr><td>{r}</td><td>1 Main St</td></tr>" for r in rows)
+        return (
+            '<input type="hidden" name="__VIEWSTATE" value="a&amp;b" /><table>'
+            "<tr><th>Cited</th><th>Address</th></tr>" + body + "</table>"
+            f'<a href="javascript:__doPostBack(&#39;grid&#39;,&#39;Page${link}&#39;)">{link}</a>'
+        ).encode()
+
+    # The last page links back only; asking for the page after it is an HTTP 500 there.
+    pages = {"Page$2": page(["12-20-2026"], 3), "Page$3": page(["12-19-2026"], 2)}
+    posted: list[dict[str, str]] = []
+
+    def post(url: str, hdrs: Any, body: bytes, timeout: float) -> tuple[int, bytes, str]:
+        posted.append(dict(urllib.parse.parse_qsl(body.decode())))
+        return 200, pages[posted[-1]["__EVENTARGUMENT"]], "text/html"
+
+    def get(url: str, hdrs: Any, timeout: float) -> tuple[int, bytes, str]:
+        return (404, b"", "") if url.endswith("robots.txt") else (
+            200, page(["12-21-2026", "12-21-2026"], 2), "text/html")  # fmt: skip
+
+    cls = lien_adapter_for(load_lien_config(_cfg(
+        tmp_path, api="html", parser=None, url="https://c.test/list", sites=None, site_urls=None,
+        row_key=None, county_name_field=None, county_fips="46099", uid="cited", parties=[],
+        us_dates=["cited"], date_field="cited", consideration=None, amount=None, parcel=None,
+        address_split=None, gridview="grid")))  # fmt: skip
+    a = cls(PoliteClient(min_interval_s=0, transport=get, post_transport=post))
+    rows = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert [r["cited"] for r in rows] == ["2026-12-21", "2026-12-21", "2026-12-20", "2026-12-19"]
+    assert len(posted) == 2
+    assert posted[0] == {"__VIEWSTATE": "a&b", "__EVENTTARGET": "grid",
+                         "__EVENTARGUMENT": "Page$2"}  # fmt: skip

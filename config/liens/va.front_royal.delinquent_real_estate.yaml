@@ -1,0 +1,43 @@
+source_id: va.front_royal.delinquent_real_estate
+state: VA
+county_fips: "51187"   # Warren County (Town of Front Royal)
+# Town of Front Royal, 'List of Real Estate taxes which are delinquent' under Va. Code 58.1-3924,
+# run 7/31/2026: 554 lines, $305,998.52, the list's own count and total, without penalty or
+# interest. Each line has the span of unpaid years, the owner (sometimes with a second name or a
+# care-of further along the line, kept as other_name), the map number and the tax due to the town.
+# The county's own real estate tax is a separate debt (va.warren.delinquent_real_estate). Unpaid
+# Virginia real estate tax is a lien on the parcel (Va. Code 58.1-3340). The map number is kept as
+# printed: no parcel layer of the county is loaded. Debt kind: tax_delinquency.
+api: pdf
+url: https://frontroyalva.com/DocumentCenter/View/623/Delinquent-Real-Estate-Taxes
+header: NAME
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*RE\s+[0-9]{4}-[0-9]{4}\s'
+  drop: '^(?!\s*RE [0-9]{4}-)'   # every other line is a page heading or the total
+  keep_spaces: true
+  fields:
+    years: '^ RE ([0-9]{4}-[0-9]{4})'
+    name: '^.{22}(.{35})'
+    other_name: '^.{59}(.{25})'
+    map: '^.{90}(.{16})'
+    amount_due: '([0-9,]*\.[0-9]{2})\s*$'
+  doc_fields:
+    list_as_of: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})\s+TOWN OF FRONT ROYAL'
+  require: [years, name, map, amount_due]
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: [map, years, name, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Front Royal delinquent real estate tax
+amount: amount_due
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Town of Front Royal, person_names: false}
+extra_pii: [other_name]
+terms:
+  url: https://frontroyalva.com/privacy
+  summary: "Town of Front Royal VA delinquent real estate tax list, free PDF on the town's site, no login, CAPTCHA or fee; robots.txt allows the path. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining, bulk copying or non-commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

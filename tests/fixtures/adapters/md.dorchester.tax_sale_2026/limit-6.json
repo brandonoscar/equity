@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "01-000373",
+   "assessment": "98,500.00",
+   "list_as_of": "2026-05-06",
+   "owner": "TESTOWNER FB0AF9",
+   "property": "TESTOWNER 5BFE9F",
+   "total_taxes": "1313.66"
+  },
+  {
+   "account": "01-000713",
+   "assessment": "185,233.00",
+   "list_as_of": "2026-05-06",
+   "owner": "TESTOWNER E4541C",
+   "property": "TESTOWNER CB5325",
+   "total_taxes": "2373.69"
+  },
+  {
+   "account": "01-002422",
+   "assessment": "280,233.00",
+   "list_as_of": "2026-05-06",
+   "owner": "TESTOWNER 629152",
+   "property": "TESTOWNER 1291C9",
+   "total_taxes": "3534.58"
+  },
+  {
+   "account": "01-004298",
+   "assessment": "205,933.00",
+   "list_as_of": "2026-05-06",
+   "owner": "TESTOWNER 14B2C7",
+   "property": "TESTOWNER 99D809",
+   "total_taxes": "3337.41"
+  },
+  {
+   "account": "01-004921",
+   "assessment": "61,267.00",
+   "list_as_of": "2026-05-06",
+   "owner": "TESTOWNER C3F84D",
+   "property": "TESTOWNER 41F282",
+   "total_taxes": "1019.06"
+  },
+  {
+   "account": "01-005324",
+   "assessment": "124,600.00",
+   "list_as_of": "2026-05-06",
+   "owner": "TESTOWNER 006DE6",
+   "property": "TESTOWNER AA4AAA",
+   "total_taxes": "1661.00"
+  }
+ ],
+ "url": "https://www.dorchestermd.gov/DocumentCenter/View/209"
+}

@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "certificate": "2023-00113",
+   "file": "2024-10-29",
+   "judgment_total": "$46,930.22",
+   "owner": "TESTOWNER 8B5B1C LLC",
+   "parcel_number": "14-15-151-004",
+   "sale_total": "$47,024.22"
+  },
+  {
+   "certificate": "2023-00114",
+   "file": "2024-10-29",
+   "judgment_total": "$1,947.34",
+   "owner": "TESTOWNER 2E83CE",
+   "parcel_number": "14-16-102-004",
+   "sale_total": "$2,041.34"
+  },
+  {
+   "certificate": "2023-00115",
+   "file": "2024-10-29",
+   "judgment_total": "$1,555.11",
+   "owner": "TESTOWNER D793AF",
+   "parcel_number": "14-16-177-005",
+   "sale_total": "$1,649.11"
+  },
+  {
+   "certificate": "2023-00116",
+   "file": "2024-10-29",
+   "judgment_total": "$498.13",
+   "owner": "TESTOWNER CCAF70",
+   "parcel_number": "14-16-177-008",
+   "sale_total": "$592.13"
+  },
+  {
+   "certificate": "2023-00117",
+   "file": "2024-10-29",
+   "judgment_total": "$935.13",
+   "owner": "TESTOWNER 3971CD",
+   "parcel_number": "14-16-202-003",
+   "sale_total": "$1,029.13"
+  },
+  {
+   "certificate": "2023-00118",
+   "file": "2024-10-29",
+   "judgment_total": "$1,358.80",
+   "owner": "TESTOWNER E3AAD9",
+   "parcel_number": "14-16-204-015",
+   "sale_total": "$1,452.80"
+  },
+  {
+   "certificate": "2023-00119",
+   "file": "2024-10-29",
+   "judgment_total": "$1,358.80",
+   "owner": "TESTOWNER E3AAD9",
+   "parcel_number": "14-16-204-016",
+   "sale_total": "$1,452.80"
+  },
+  {
+   "certificate": "2023-00120",
+   "file": "2024-10-29",
+   "judgment_total": "$1,358.80",
+   "owner": "TESTOWNER E3AAD9",
+   "parcel_number": "14-16-204-018",
+   "sale_total": "$1,452.80"
+  },
+  {
+   "certificate": "2023-00121",
+   "file": "2024-10-29",
+   "judgment_total": "$1,566.69",
+   "owner": "TESTOWNER D32A30",
+   "parcel_number": "14-16-211-008",
+   "sale_total": "$1,660.69"
+  },
+  {
+   "certificate": "2023-00122",
+   "file": "2024-10-29",
+   "judgment_total": "$269.80",
+   "owner": "TESTOWNER 977F4C",
+   "parcel_number": "14-16-227-008",
+   "sale_total": "$363.80"
+  },
+  {
+   "certificate": "2023-00123",
+   "file": "2024-10-29",
+   "judgment_total": "$929.32",
+   "owner": "TESTOWNER F60138",
+   "parcel_number": "14-16-231-015",
+   "sale_total": "$1,023.32"
+  },
+  {
+   "certificate": "2023-00124",
+   "file": "2024-10-29",
+   "judgment_total": "$1,671.94",
+   "owner": "TESTOWNER 6E00D9 LLC",
+   "parcel_number": "14-16-232-001",
+   "sale_total": "$1,765.94"
+  },
+  {
+   "certificate": "2023-00125",
+   "file": "2024-10-29",
+   "judgment_total": "$1,440.16",
+   "owner": "TESTOWNER 5DDFF5",
+   "parcel_number": "14-16-233-009",
+   "sale_total": "$1,534.16"
+  },
+  {
+   "certificate": "2023-00126",
+   "file": "2024-10-29",
+   "judgment_total": "$2,385.68",
+   "owner": "TESTOWNER 8C1843",
+   "parcel_number": "14-16-256-001",
+   "sale_total": "$2,479.68"
+  },
+  {
+   "certificate": "2023-00127",
+   "file": "2024-10-29",
+   "judgment_total": "$1,161.21",
+   "owner": "TESTOWNER 6440D2",
+   "parcel_number": "14-16-262-001",
+   "sale_total": "$1,255.21"
+  }
+ ],
+ "url": "https://www.oglecountyil.gov/document_center/County%20Clerk/Tax%20Redemptions/Real%20Estate%20Tax%20Redemption%20Books/2023%20Tax%20Redemption%20Book%202.pdf"
+}

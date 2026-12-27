@@ -28,6 +28,7 @@ from equity.adapters.caselook_forms import all_caselook_forms_adapters
 from equity.adapters.ccs_asp import ccs_asp_adapters
 from equity.adapters.cds_public_inquiry import cds_public_inquiry_adapters
 from equity.adapters.clatsop_records import clatsop_records_adapters
+from equity.adapters.clerktrack import clerktrack_adapters
 from equity.adapters.co_delinquent import ColoradoDelinquentTaxpayers
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
@@ -120,6 +121,13 @@ from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSale
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
 from equity.adapters.fl.volusia_or import volusia_or_adapters
 from equity.adapters.ga.richmond_civil import RichmondCivilJudgments
+from equity.adapters.ga_clayton_courts import ClaytonCourtJudgments
+from equity.adapters.ga_columbia_dockets import ColumbiaCourtJudgments
+from equity.adapters.ga_dougherty_magistrate import (
+    DoughertyMagistrateJudgments,
+    OconeeMagistrateJudgments,
+)
+from equity.adapters.ga_magistrate_judgments import GeorgiaMagistrateJudgments
 from equity.adapters.greenwood_docsearch import greenwood_docsearch_adapters
 from equity.adapters.helion_drr import helion_drr_adapters
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
@@ -127,6 +135,7 @@ from equity.adapters.hi.maui_owners import MauiOwners
 from equity.adapters.ia.polk_parcels import PolkCountyParcels
 from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
+from equity.adapters.ims_probate import ims_probate_adapters
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
@@ -214,6 +223,7 @@ from equity.adapters.tx.williamson_jp import WilliamsonJpCivil
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
 from equity.adapters.tyler_eagleweb import all_tyler_eagleweb_adapters
+from equity.adapters.tyler_research import tyler_research_adapters
 from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
 from equity.adapters.ut_judgments import UtWeeklyJudgments
@@ -350,6 +360,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *nc_nwpub_adapters(),  # Surry County NC Register of Deeds (XML search service)
     *helion_drr_adapters(),  # Helion Digital Research Room recorders (OR, NV, WA)
     *cogov_index_adapters(),  # cogov.net county clerk (Canadian OK)
+    *clerktrack_adapters(),  # ClerkTrack Web county clerks (NM)
     *edoctec_webforms_adapters(),  # eDocTec WebForms county clerk (Fayette TX)
     *computer_arts_adapters(),  # Computer Arts Recorded Documents recorders (ID)
     *bis_namepick_adapters(),  # BIS name-pick register of deeds (Forsyth NC)
@@ -360,6 +371,8 @@ _ALL: tuple[type[Adapter], ...] = (
     *burlington_press_adapters(),  # Burlington NJ County Clerk PRESS
     *dutchess_clerk_adapters(),  # Dutchess NY County Clerk Document Search
     *westchester_land_adapters(),  # Westchester NY land records index
+    *ims_probate_adapters(),  # DeKalb AL Judge of Probate records (IMS)
+    *tyler_research_adapters(),  # Dougherty GA superior court clerk (Tyler RE Search)
     *laserfiche_weblink_adapters(),  # Laserfiche WebLink recorder template (Cowlitz WA)
     *wa_digital_archives_adapters(),  # WA State Archives land records (year-dated)
     *compiled_idx_adapters(),  # Compiled Technologies IDX Search, OH and WV county clerks
@@ -445,6 +458,11 @@ _ALL: tuple[type[Adapter], ...] = (
     HamiltonJudgmentDockets,
     WestchesterJudgments,
     WestchesterPendency,  # notices of pendency (foreclosures), the same site
+    GeorgiaMagistrateJudgments,
+    ColumbiaCourtJudgments,
+    DoughertyMagistrateJudgments,
+    OconeeMagistrateJudgments,
+    ClaytonCourtJudgments,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,

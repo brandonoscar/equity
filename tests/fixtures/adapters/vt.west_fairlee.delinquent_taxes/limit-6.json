@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "tax_years": "2022-2025",
+   "taxpayer": "TESTOWNER E579E4",
+   "unpaid": "4586.71"
+  },
+  {
+   "tax_years": "2024-2025",
+   "taxpayer": "TESTOWNER E8A163",
+   "unpaid": "1801.93"
+  },
+  {
+   "tax_years": "2024-2025",
+   "taxpayer": "TESTOWNER 2B9E41",
+   "unpaid": "3855.65"
+  },
+  {
+   "tax_years": "2023/2025",
+   "taxpayer": "TESTOWNER D2BA11",
+   "unpaid": "5317.68"
+  },
+  {
+   "tax_years": "2025",
+   "taxpayer": "TESTOWNER 2FB0A9",
+   "unpaid": "2211.10"
+  },
+  {
+   "tax_years": "2025",
+   "taxpayer": "TESTOWNER 8DECED",
+   "unpaid": "987.13"
+  }
+ ],
+ "url": "https://westfairleevt.gov/vertical/sites/%7B11C05066-8FAE-4AAC-9EBF-DC9E04E9CB00%7D/uploads/WestFairleeVT_2025TownReport.pdf"
+}

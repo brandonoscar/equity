@@ -32,7 +32,7 @@ options:
   url: https://salelisting.lyco.org/PropertySales/SaleListingDetails?activeOnly=false&crierSort=true&id={option}&searchAllSales=false&searchText=
   into: sale_date
   since: "2016-12-11"
-latest_by: {key: sale_no, date: sale_date, first: first_listed}
+latest_listing: {key: sale_no, date: sale_date, first: first_listed}
 date_field: first_listed
 uid: sale_no
 doc_type: EXECUTION

@@ -1,0 +1,50 @@
+source_id: ma.gloucester.tax_takings
+state: MA
+county_fips: "25009"   # Essex County (Gloucester)
+# City of Gloucester 'Notice of tax taking' (G.L. c. 60 s. 53), fiscal 2021 to 2025: 86 parcels,
+# $627,788.82. Each block is the property, the assessors' parcel, the assessed owner, the deed's
+# book and page and the principal due for each fiscal year, added up as the amount (interest and
+# costs are not printed). A subsequent owner is kept as another party, not a debtor. The date
+# loaded is the newspaper date at the foot of the notice, July 13, 2026: a parcel may have been
+# paid since. Debt kind: tax_lien.
+api: pdf
+url: https://www.gloucester-ma.gov/DocumentCenter/View/16040/FY-21---FY-25-Tax-Takings
+header: 'TAX TAKING'
+pdf_engine: pdfminer
+pdf_blocks:
+  run_sep: ' '
+  columns: [0, 180, 365, 550]
+  start: '(?i)^\s*Property\s*Address'
+  fields:
+    owner: 'Assessed\s+Owner:\s*(\S.*?)\s+(?:Subsequent\s+Owner:|Essex\s+(?:County|South))'
+    subsequent_owner: 'Subsequent\s+Owner:\s*(\S.*?)\s+Essex\s+(?:County|South)'
+    location: '^\s*Property\s*Address:\s*(\S.*?),?\s*Gloucester\s+Parcel'
+    parcel_number: 'Parcel\s+ID:\s*([0-9]+(?:\s+[0-9]+)+)\s+Assessed'
+    deed_book: 'Book\s+([0-9]+)'
+    deed_page: 'Page\s+([0-9]+)'
+    tax_fy2021: 'FY\s*2021\s+Principal\s+Tax\s+Due:\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    tax_fy2022: 'FY\s*2022\s+Principal\s+Tax\s+Due:\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    tax_fy2023: 'FY\s*2023\s+Principal\s+Tax\s+Due:\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    tax_fy2024: 'FY\s*2024\s+Principal\s+Tax\s+Due:\s*\$([0-9][0-9,]*\.[0-9]{2})'
+    tax_fy2025: 'FY\s*2025\s+Principal\s+Tax\s+Due:\s*\$([0-9][0-9,]*\.[0-9]{2})'
+  require: [owner, parcel_number]
+listed_on: listed_on
+list_date: 2026-07-13
+date_field: listed_on
+positive_amount: true
+uid: [parcel_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Gloucester notice of tax taking (G.L. c. 60 s. 53)
+amount: [tax_fy2021, tax_fy2022, tax_fy2023, tax_fy2024, tax_fy2025]
+parties:
+  - {role: debtor, name: owner}
+  - {role: other, name: subsequent_owner}
+  - {role: creditor, const: City of Gloucester Collector of Taxes, person_names: false}
+parcel: {kind: pin, field: parcel_number, rewrite: {pattern: '^(\S+)\s+(\S+)$', replace: '107-\1-\2'}}
+extra_pii: [location, subsequent_owner]
+terms:
+  url: https://www.gloucester-ma.gov/copyright
+  summary: "City of Gloucester MA notice of tax taking, a free PDF, no login, CAPTCHA or fee. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining, bulk copying or non-commercial use; robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

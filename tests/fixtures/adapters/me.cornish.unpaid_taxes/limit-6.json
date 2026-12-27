@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "list_as_of": "2026-01-31",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER 9A0ADE",
+   "total_due": "985.10"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER A7BFE8",
+   "total_due": "1,282.10"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER AFDDC1",
+   "total_due": "550.71"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER 0A7EA6",
+   "total_due": "257.23"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER D7AB73",
+   "total_due": "1,238.62"
+  },
+  {
+   "list_as_of": "2026-01-31",
+   "tax_year": "2024",
+   "taxpayer": "TESTOWNER E53483",
+   "total_due": "2,297.96"
+  }
+ ],
+ "url": "https://www.cornishme.com/wp-content/uploads/2026/03/TOWN-REPORT-2026.pdf"
+}

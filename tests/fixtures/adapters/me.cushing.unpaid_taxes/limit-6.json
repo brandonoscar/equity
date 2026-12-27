@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-01-01",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER E6E39B",
+   "unpaid": "578.67"
+  },
+  {
+   "as_of": "2026-01-01",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER E15CDA",
+   "unpaid": "2,952.05"
+  },
+  {
+   "as_of": "2026-01-01",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 17839E",
+   "unpaid": "630.36"
+  },
+  {
+   "as_of": "2026-01-01",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 17839E",
+   "unpaid": "1,018.10"
+  },
+  {
+   "as_of": "2026-01-01",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 2199D9",
+   "unpaid": "2,658.07"
+  },
+  {
+   "as_of": "2026-01-01",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 82FD19",
+   "unpaid": "417.6"
+  }
+ ],
+ "url": "https://www.cushing.maine.gov/uploads/2026/townmeetingsandreports/2025-Annual-Report-1.pdf"
+}

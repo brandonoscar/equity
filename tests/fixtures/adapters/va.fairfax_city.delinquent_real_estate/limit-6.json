@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "amount_due": "1000.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER C918AB LLC",
+   "tax_map": "99 9 99 001"
+  },
+  {
+   "amount_due": "1001.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER 62FFCF LLC",
+   "tax_map": "99 9 99 002"
+  },
+  {
+   "amount_due": "1002.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER DFE326",
+   "tax_map": "99 9 99 003"
+  },
+  {
+   "amount_due": "1003.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER 6497A5",
+   "tax_map": "99 9 99 004"
+  },
+  {
+   "amount_due": "1004.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER C9D563 INC",
+   "tax_map": "99 9 99 005"
+  },
+  {
+   "amount_due": "1005.25",
+   "list_as_of": "2026-12-01",
+   "name": "TESTOWNER C9D563 INC",
+   "tax_map": "99 9 99 006"
+  }
+ ],
+ "url": "https://www.fairfaxva.gov/files/ff8bf075-60aa-4156-a888-3983fc82fee3/December-2026-Real-Estate-Delinquent-Accounts-List.pdf"
+}

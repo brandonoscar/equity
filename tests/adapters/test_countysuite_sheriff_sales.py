@@ -187,7 +187,7 @@ def test_a_page_without_dates_is_refused(tmp_path: Path) -> None:
         adapter.fetch(FetchRequest({"site": "all"}))
     with pytest.raises(LienConfigError, match="HTTP 404"):
         BUTLER(_client({})).fetch(FetchRequest({"site": "all"}))
-    for bad in ({"options": {"select": "x"}}, {"latest_by": {"key": "x"}}):
+    for bad in ({"options": {"select": "x"}}, {"latest_listing": {"key": "x"}}):
         with pytest.raises(LienConfigError, match="needs api listing and"):
             load_lien_config(_cfg(tmp_path, **bad))
 

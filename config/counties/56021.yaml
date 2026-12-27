@@ -1,0 +1,32 @@
+source_id: wy.laramie.parcels
+state: WY
+# Laramie County WY (Cheyenne) parcels, in the ArcGIS Online organisation of the Cheyenne and Laramie
+# County GIS Cooperative (the layer the county's property map reads, republished daily): owners,
+# mailing address, situs, tax year; 46,796 rows on 2026-12-23. No values.
+# It has the owner on parcels wy.statewide.parcels leaves blank (1,665 of its 46,071 Laramie rows
+# name no owner; of 80 tested, 78 are here and 77 are named). statepidn is the same 14 digits
+# as the state layer's parcelnb, so both give 56021-<number>.
+layer_url: https://services1.arcgis.com/e5t4ywWgRBNUuDeU/arcgis/rest/services/LaramieCountyWY_BeaconUpdated/FeatureServer/10
+order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 2.0
+county: {constant: "021"}
+fields:
+  parcel_id: statepidn      # 14 digits (= wy.statewide.parcels parcelnb)
+  owner1: name1
+  owner2: name2
+  mail_line1: address1
+  mail_city: city
+  mail_state: state
+  mail_zip: zipcode
+  situs_line1: {join: [streetno, streetdir, streetname, streetsuf]}
+  situs_state: {const: WY}
+  tax_year: taxyear
+value_basis: "No value fields on the layer, so no assessment rows are written; taxyear is the county's tax-year field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=db0c432d19fd422c9b3e958b39d25afc
+  summary: "Public hosted layer in the Cheyenne and Laramie County GIS Cooperative's ArcGIS Online organisation (urlKey CLCGISC), free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). Other items of the organisation carry only a disclaimer (display purposes, no warranty). services1.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

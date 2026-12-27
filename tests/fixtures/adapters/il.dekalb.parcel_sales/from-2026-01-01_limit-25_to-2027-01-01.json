@@ -1,0 +1,156 @@
+{
+ "layer": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/arcgis/rest/services/Recent_Parcels_Sales/FeatureServer/4",
+ "rows": [
+  {
+   "OBJECTID": 21823,
+   "date_of_sale": 1787029200000,
+   "label_sale": " $140,000",
+   "parcel_number": "0104400003"
+  },
+  {
+   "OBJECTID": 21826,
+   "date_of_sale": 1782795600000,
+   "label_sale": " $375,000",
+   "parcel_number": "0117100002"
+  },
+  {
+   "OBJECTID": 21828,
+   "date_of_sale": 1781758800000,
+   "label_sale": " $228,000",
+   "parcel_number": "0119335011"
+  },
+  {
+   "OBJECTID": 21832,
+   "date_of_sale": 1787806800000,
+   "label_sale": " $70,000",
+   "parcel_number": "0123426007"
+  },
+  {
+   "OBJECTID": 21833,
+   "date_of_sale": 1782709200000,
+   "label_sale": " $267,500",
+   "parcel_number": "0123428003"
+  },
+  {
+   "OBJECTID": 21837,
+   "date_of_sale": 1770271200000,
+   "label_sale": " $50,000",
+   "parcel_number": "0126128011"
+  },
+  {
+   "OBJECTID": 21839,
+   "date_of_sale": 1784523600000,
+   "label_sale": " $225,000",
+   "parcel_number": "0126178026"
+  },
+  {
+   "OBJECTID": 21842,
+   "date_of_sale": 1770012000000,
+   "label_sale": " $198,000",
+   "parcel_number": "0126178030"
+  },
+  {
+   "OBJECTID": 21847,
+   "date_of_sale": 1769839200000,
+   "label_sale": " $268,000",
+   "parcel_number": "0126179021"
+  },
+  {
+   "OBJECTID": 21863,
+   "date_of_sale": 1780030800000,
+   "label_sale": " $209,000",
+   "parcel_number": "0126230012"
+  },
+  {
+   "OBJECTID": 21865,
+   "date_of_sale": 1780030800000,
+   "label_sale": " $209,000",
+   "parcel_number": "0126230013"
+  },
+  {
+   "OBJECTID": 21870,
+   "date_of_sale": 1776402000000,
+   "label_sale": " $276,500",
+   "parcel_number": "0126254013"
+  },
+  {
+   "OBJECTID": 21873,
+   "date_of_sale": 1772776800000,
+   "label_sale": " $130,000",
+   "parcel_number": "0126256008"
+  },
+  {
+   "OBJECTID": 21874,
+   "date_of_sale": 1774846800000,
+   "label_sale": " $179,900",
+   "parcel_number": "0126256009"
+  },
+  {
+   "OBJECTID": 21895,
+   "date_of_sale": 1779080400000,
+   "label_sale": " $337,000",
+   "parcel_number": "0126426025"
+  },
+  {
+   "OBJECTID": 21896,
+   "date_of_sale": 1768802400000,
+   "label_sale": " $315,000",
+   "parcel_number": "0126475009"
+  },
+  {
+   "OBJECTID": 21897,
+   "date_of_sale": 1769666400000,
+   "label_sale": " $262,000",
+   "parcel_number": "0126430001"
+  },
+  {
+   "OBJECTID": 21898,
+   "date_of_sale": 1777266000000,
+   "label_sale": " $325,000",
+   "parcel_number": "0126476018"
+  },
+  {
+   "OBJECTID": 21899,
+   "date_of_sale": 1781499600000,
+   "label_sale": " $343,000",
+   "parcel_number": "0126431012"
+  },
+  {
+   "OBJECTID": 21907,
+   "date_of_sale": 1789189200000,
+   "label_sale": " $374,500",
+   "parcel_number": "0127178005"
+  },
+  {
+   "OBJECTID": 21916,
+   "date_of_sale": 1781672400000,
+   "label_sale": " $284,000",
+   "parcel_number": "0215126016"
+  },
+  {
+   "OBJECTID": 21917,
+   "date_of_sale": 1782882000000,
+   "label_sale": " $345,000",
+   "parcel_number": "0215127006"
+  },
+  {
+   "OBJECTID": 21922,
+   "date_of_sale": 1781758800000,
+   "label_sale": " $475,500",
+   "parcel_number": "0218100005"
+  },
+  {
+   "OBJECTID": 21927,
+   "date_of_sale": 1781586000000,
+   "label_sale": " $510,000",
+   "parcel_number": "0221176003"
+  },
+  {
+   "OBJECTID": 21946,
+   "date_of_sale": 1776315600000,
+   "label_sale": " $205,000",
+   "parcel_number": "0222330001"
+  }
+ ],
+ "where": "(date_of_sale >= DATE '2016-12-11') AND date_of_sale >= DATE '2026-01-01' AND date_of_sale < DATE '2027-01-01'"
+}
