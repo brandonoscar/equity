@@ -185,7 +185,7 @@ def test_restore_refuses_a_full_folder_and_a_path_outside_it(tmp_path: Path) -> 
         backup.restore(vault, "../up", tmp_path / "n")
     sha, stamp = backup._sha256(b"x"), "2026-01-10T060000Z"
     vault.put(f"{SRC}/objects/{sha}", b"x")
-    bad = backup.Manifest(SRC, stamp, (backup.Entry("../../evil", 1, backup._md5(b"x"), sha),))
+    bad = backup.Manifest(SRC, stamp, (backup.Entry("../../evil", 1, backup._md5(b"x"), sha, ""),))
     vault.put(f"{SRC}/manifests/{stamp}.json", bad.dump())
     with pytest.raises(BackupError, match="outside"):
         backup.restore(vault, SRC, tmp_path / "n")
@@ -281,3 +281,26 @@ def test_the_command_line(
     monkeypatch.delenv("BACKUP_S3_SECRET", raising=False)
     assert backup.main(["verify", "--vault", "s3://copy"]) == 1
     assert "BACKUP_S3_SECRET" in capsys.readouterr().err
+
+
+def test_a_file_sent_in_pieces_is_not_read_again(lake: Lake, tmp_path: Path) -> None:
+    """Its eTag is no md5 ('...-3'), but it changes with the content."""
+    plain = lake.__call__
+    tag = ["0123-3"]
+
+    def pieces(method: str, url: str, data: lake_sync.Body, headers: dict[str, str]) -> bytes:
+        got = plain(method, url, data, headers)
+        md5 = backup._md5(lake.objects[f"{SRC}/party/00000.parquet"])
+        return got.replace(md5.encode(), tag[0].encode()) if "/object/list/" in url else got
+
+    s = Store(transport=pieces, sleep=lambda _: None, retries=0, log=lambda _: None)
+    vault = FolderVault(tmp_path / "v")
+    assert backup.run(s, vault, DAY).saved == [SRC]
+    lake.calls.clear()
+    assert backup.run(s, vault, DAY + timedelta(days=1)).unchanged == [SRC]
+    assert not [u for m, u, _ in lake.calls if m == "GET"]
+    lake.objects[f"{SRC}/party/00000.parquet"], tag[0] = b"PAR1 TWO", "4567-3"
+    assert backup.run(s, vault, DAY + timedelta(days=2)).copied == 1
+    tag[0] = ""  # no eTag at all: read each time, and found the same
+    assert backup.run(s, vault, DAY + timedelta(days=3)).unchanged == [SRC]
+    assert [u for m, u, _ in lake.calls if m == "GET"]

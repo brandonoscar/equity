@@ -16,7 +16,7 @@ In the vault, per source (a top-level folder of the lake):
 
     <source>/objects/<sha256>          a file's bytes, named by their digest, so a copy never
                                        replaces another and one that is damaged shows
-    <source>/manifests/<UTC time>.json the source as it was then: each path, its size, md5, sha256
+    <source>/manifests/<UTC time>.json the source as it was then: each path, its size, md5, sha256, eTag
 
 A manifest is written last, after storage lists every object it names at the right size (and md5,
 where the store gives one). So a manifest that exists is a whole copy, and a run that stops half
@@ -53,16 +53,18 @@ from typing import Protocol
 from equity.lake_sync import DEFAULT_URL, Body, Store, Transport, urllib_transport
 
 KEEP_DAYS = 30
-# The search index can be rebuilt from the lake, so a run leaves it out unless it is named.
-REBUILDABLE = ("_search_index",)
+# The search index can be rebuilt from the lake and locks lapse: left out unless named.
+REBUILDABLE = ("_search_index", "_locks")
 TRIES = 3  # reads of a source that keeps changing
 WORKERS = 8
 BIG = 200_000_000  # files over this are copied one at a time: each is held in memory
 STAMP = "%Y-%m-%dT%H%M%SZ"
 MANIFEST = re.compile(r"\d{4}-\d\d-\d\dT\d{6}Z\.json")
+MD5 = re.compile(r"[0-9a-f]{32}")
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
 
 Listing = dict[str, tuple[int, str | None]]  # key: (size, md5 where the store gives one)
+Tags = dict[str, tuple[int, str]]  # key: (size, the lake's eTag, which changes with the content)
 
 
 class BackupError(RuntimeError):
@@ -228,6 +230,7 @@ class Entry:
     size: int
     md5: str
     sha256: str
+    tag: str  # the lake's eTag when it was copied: the same one means the same file
 
 
 @dataclass(frozen=True)
@@ -237,7 +240,7 @@ class Manifest:
     files: tuple[Entry, ...]
 
     def dump(self) -> bytes:
-        rows = [[f.path, f.size, f.md5, f.sha256] for f in self.files]
+        rows = [[f.path, f.size, f.md5, f.sha256, f.tag] for f in self.files]
         body = {"source": self.source, "taken_at": self.taken_at, "files": rows}
         text = json.dumps(body, sort_keys=True)
         return json.dumps({**body, "digest": _sha256(text.encode())}, sort_keys=True).encode()
@@ -266,13 +269,13 @@ class Report:
     lost_files: dict[str, int] = field(default_factory=dict)  # files gone since the last manifest
 
 
-def lake_files(store: Store, source: str) -> Listing:
+def lake_files(store: Store, source: str) -> Tags:
     """Every stored file of a source, by path inside it."""
-    out: Listing = {}
+    out: Tags = {}
     todo = [""]
     while todo:
         at = todo.pop()
-        files, dirs = store.list_files(f"{source}/{at}")
+        files, dirs = store.list_tags(f"{source}/{at}")
         out.update({at + name: meta for name, meta in files.items()})
         todo += [f"{at}{d}/" for d in dirs]
     return out
@@ -296,13 +299,12 @@ def latest(vault: Vault, source: str) -> Manifest | None:
     return read_manifest(vault, source, found[-1]) if found else None
 
 
-def _known(now: Listing, last: Manifest | None) -> dict[str, Entry]:
-    """The files the last manifest already holds as they are now. Without an md5 from the lake a
+def _known(now: Tags, last: Manifest | None) -> dict[str, Entry]:
+    """The files the last manifest already holds as they are now. Without an eTag from the lake a
     file is read again: the same size does not make it the same file."""
     old = {f.path: f for f in last.files} if last else {}
-    return {p: old[p] for p, (size, md5) in now.items()
-            if p in old and md5 is not None
-            and (old[p].size, old[p].md5) == (size, md5)}  # fmt: skip
+    return {p: old[p] for p, (size, tag) in now.items()
+            if p in old and tag and (old[p].size, old[p].tag) == (size, tag)}  # fmt: skip
 
 
 def missing(vault: Vault, source: str, files: Iterable[Entry]) -> list[Entry]:
@@ -331,9 +333,9 @@ def save_source(store: Store, vault: Vault, source: str, now: datetime, report: 
             return
         have = vault.files(f"{source}/objects/")
 
-        def copy(path: str, have: Listing = have) -> Entry:
+        def copy(path: str, have: Listing = have, listing: Tags = listing) -> Entry:
             data = store.download(f"{source}/{path}")
-            f = Entry(path, len(data), _md5(data), _sha256(data))
+            f = Entry(path, len(data), _md5(data), _sha256(data), listing[path][1])
             key = f"{source}/objects/{f.sha256}"
             if have.get(key, (-1, None))[0] != f.size or have[key][1] not in (None, f.md5):
                 vault.put(key, data)
@@ -354,8 +356,8 @@ def save_source(store: Store, vault: Vault, source: str, now: datetime, report: 
         entries |= {f.path: f for f in done}
         after = lake_files(store, source)
         steady = not gone and after == listing and all(
-            entries[p].size == size and md5 in (None, entries[p].md5)
-            for p, (size, md5) in listing.items())  # fmt: skip
+            entries[p].size == size and (entries[p].md5 == tag or not MD5.fullmatch(tag))
+            for p, (size, tag) in listing.items())  # fmt: skip
         if steady:
             files = tuple(entries[p] for p in sorted(entries))
             if bad := missing(vault, source, files):
@@ -363,7 +365,14 @@ def save_source(store: Store, vault: Vault, source: str, now: datetime, report: 
             stamp = now.strftime(STAMP)
             if last and stamp <= last.taken_at:
                 raise BackupError(f"the clock says {stamp}, the last copy {last.taken_at}")
-            if last and files == last.files:  # read again for want of an md5, and the same
+            old = {f.path: f for f in last.files} if last else {}
+            if (
+                last
+                and set(old) == set(entries)
+                and all(
+                    f.sha256 == old[f.path].sha256 and f.tag in ("", old[f.path].tag) for f in files
+                )
+            ):  # read again for want of an eTag, and the same
                 report.unchanged.append(source)
                 return
             vault.put(f"{source}/manifests/{stamp}.json", Manifest(source, stamp, files).dump())

@@ -12,7 +12,10 @@ The holder renews before it lapses (a load longer than HOURS calls renew between
 check it still holds the lock before each upload: a machine that slept past the lapse has lost it.
 A loader that dies leaves a lock that lapses by itself.
 
-Not used by equity.lake_sync yet.
+Used by `equity.lake_sync push` when LAKE_LOCKS=1. A lock covers a source's uploads, from the
+first change to the end of the push (or of the load, with --watch), not a build before its first
+push. How storage answers a refused create comes from its documentation and has not been tried on
+the real bucket: try it on one made-up source before turning LAKE_LOCKS on.
 """
 
 from __future__ import annotations
@@ -26,14 +29,11 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
-from equity.lake_sync import Store
+from equity.lake_sync import LockedError, Store
 
 HOURS = 3.0
+RECHECK = 600.0  # seconds a push goes on before it checks and renews its lock
 SOURCE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*")
-
-
-class LockedError(RuntimeError):
-    """Another loader holds the source."""
 
 
 @dataclass(frozen=True)
@@ -70,7 +70,9 @@ def create(store: Store, key: str, data: bytes) -> bool:
         store.transport("POST", url, data, store._headers(headers))
     except urllib.error.HTTPError as exc:
         # Storage answers 400 with "409"/"Duplicate" in its body, or 409, for a file that exists.
-        if exc.code == 409 or (exc.code == 400 and b"uplicate" in exc.read()):
+        if exc.code == 409 or (
+            exc.code == 400 and re.search(rb"[Dd]uplicate|already exists", exc.read())
+        ):
             return False
         raise
     return True
@@ -117,6 +119,19 @@ def renew(store: Store, lock: Lock, hours: float = HOURS,
     new = Lock(**{**lock.__dict__, "until": until})
     store.upload(new.key, new.dump())
     return new
+
+
+def keep(store: Store, source: str, holder: str, mine: Lock | None) -> Lock:
+    """The lock a loader needs to go on: its own pushed forward, or a new one when it has none or
+    its own lapsed and nobody took the source since."""
+    if mine:
+        last = current(store, source)
+        if last and last.token == mine.token and last.live(_now()):
+            return renew(store, mine)
+        if last and last.token != mine.token:  # someone loaded it since: our parts may be stale
+            raise LockedError(f"{source} was taken by {last.holder} at {last.taken_at}, after "
+                              f"this load's lock lapsed")  # fmt: skip
+    return take(store, source, holder)
 
 
 def release(store: Store, lock: Lock) -> None:
