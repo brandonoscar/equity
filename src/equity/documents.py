@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sqlite3
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -234,6 +235,50 @@ def page(document_uid: str, page_no: int, *, around: int = 0, root: Path = ROOT)
         if budget <= 0:
             break
     return "\n\n".join(out)
+
+
+# --- Utah district-court judgment papers: prepared, not enabled -------------------------------
+# The reader for these lives on branch claude/parcel-owner-layers-179800963718845
+# (src/equity/adapters/ut_judgment_documents.py, source ut.courts.judgment_documents). It reads
+# the daily zips of judgment PDFs the Utah courts post, but stores only case metadata, never the
+# papers. Piece 16 would read those PDFs page by page with pdf_text, scrub them with
+# privacy.strip_private(prose=True) and store the pages here -- but ONLY for civil cases, and ONLY
+# once the owner says yes. Until then nothing Utah is stored: UTAH_TEXT_ENABLED stays False and
+# store_utah_pages refuses.
+#
+# Civil-only mirrors the Utah reader's own rule: a Utah case number's third digit is 9 (debt
+# collection) or 0 (other civil). Domestic, criminal, juvenile, probate, tax, eviction and sealed
+# papers have another third digit (or are not posted at all) and are never stored.
+UTAH_TEXT_ENABLED = False
+UTAH_SOURCE = "ut.courts.judgment_documents"
+
+
+def utah_case_is_civil(case_number: str) -> bool:
+    """True for a Utah civil case number (third digit 0 or 9), as the Utah reader decides it."""
+    digits = re.sub(r"\D", "", case_number)
+    return len(digits) >= 3 and digits[2] in "09"
+
+
+def store_utah_pages(
+    data: bytes,
+    *,
+    case_number: str,
+    url: str | None = None,
+    retrieved_at: datetime | None = None,
+    root: Path = ROOT,
+) -> Document:
+    """The one gate for Utah court text. Refused until the owner enables it, civil cases only.
+
+    It stays closed (UTAH_TEXT_ENABLED is False) so no Utah court text is stored until the owner
+    says yes; even then only civil cases pass."""
+    if not UTAH_TEXT_ENABLED:
+        raise PermissionError("Utah court text is not enabled; the owner has not said yes")
+    if not utah_case_is_civil(case_number):
+        raise ValueError(f"case {case_number} is not civil; Utah stores civil cases only")
+    return add_pdf(
+        data, source=UTAH_SOURCE, url=url, case_uid=case_number,
+        obtained="download", retrieved_at=retrieved_at, root=root,
+    )
 
 
 def _add(args: argparse.Namespace) -> None:

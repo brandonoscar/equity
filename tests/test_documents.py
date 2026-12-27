@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from equity import documents as D
 from equity.privacy import FILTER_VERSION
 
@@ -64,6 +66,22 @@ def test_filter_version_is_stored(tmp_path: Path) -> None:
     ).fetchall()
     con.close()
     assert versions == [(FILTER_VERSION,)]
+
+
+def test_utah_is_civil_only() -> None:
+    assert D.utah_case_is_civil("269900001")  # third digit 9: debt collection
+    assert D.utah_case_is_civil("26-00-12345")  # third digit 0: other civil, punctuation ignored
+    assert not D.utah_case_is_civil("261700001")  # third digit 1: not civil
+    assert not D.utah_case_is_civil("264500001")  # third digit 4: domestic
+    assert not D.utah_case_is_civil("26")  # too short to tell
+
+
+def test_utah_text_is_gated_off(tmp_path: Path) -> None:
+    assert D.UTAH_TEXT_ENABLED is False
+    data = build_pdf(["A Utah judgment paper"])
+    with pytest.raises(PermissionError):
+        D.store_utah_pages(data, case_number="269900001", root=tmp_path)
+    assert not (tmp_path / "pages").exists()  # nothing was stored
 
 
 def test_fifty_known_phrases_each_land_on_their_page(tmp_path: Path) -> None:
