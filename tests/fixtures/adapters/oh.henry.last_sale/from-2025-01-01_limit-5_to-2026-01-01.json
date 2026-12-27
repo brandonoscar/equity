@@ -1,0 +1,46 @@
+{
+ "layer": "https://services.arcgis.com/osmyvTbXDC07yFxn/arcgis/rest/services/HenryParcels/FeatureServer/0",
+ "rows": [
+  {
+   "BOOK": 338,
+   "OBJECTID": 16,
+   "PAGE": 43,
+   "PARCEL": "011500200000",
+   "PURPRICE": "$0.00",
+   "SALEDATE": 1750132800000
+  },
+  {
+   "BOOK": 338,
+   "OBJECTID": 25,
+   "PAGE": 3481,
+   "PARCEL": "011600100100",
+   "PURPRICE": "$16,000.00",
+   "SALEDATE": 1755230400000
+  },
+  {
+   "BOOK": 339,
+   "OBJECTID": 37,
+   "PAGE": 3154,
+   "PARCEL": "011700180100",
+   "PURPRICE": "$230,000.00",
+   "SALEDATE": 1762750800000
+  },
+  {
+   "BOOK": 337,
+   "OBJECTID": 52,
+   "PAGE": 5009,
+   "PARCEL": "011700300000",
+   "PURPRICE": "$166,667.00",
+   "SALEDATE": 1749096000000
+  },
+  {
+   "BOOK": 339,
+   "OBJECTID": 83,
+   "PAGE": 3371,
+   "PARCEL": "011900200000",
+   "PURPRICE": "$65,000.00",
+   "SALEDATE": 1762923600000
+  }
+ ],
+ "where": "SALEDATE >= DATE '2025-01-01' AND SALEDATE < DATE '2026-01-01'"
+}

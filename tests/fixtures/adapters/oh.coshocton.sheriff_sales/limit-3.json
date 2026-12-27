@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "address": "8953 TEST ST",
+   "case_number": "19CI0351",
+   "city": "Warsaw",
+   "owner": "TESTOWNER 97E031",
+   "parcel": "031-00000327-04",
+   "price": "$20,100.00",
+   "purchaser": "TESTOWNER 2F6568",
+   "sale_day": "2020-06-26",
+   "second_parcel": "",
+   "second_sale_day": "7/10/2020",
+   "tax_foreclosure": "",
+   "third_parcel": ""
+  },
+  {
+   "address": "8051 TEST ST",
+   "case_number": "2019CI0359",
+   "city": "Coshocton",
+   "owner": "TESTOWNER 3905D1",
+   "parcel": "043-00004192-00",
+   "price": "",
+   "purchaser": "TESTOWNER 77ACF4",
+   "sale_day": "2020-04-10",
+   "second_parcel": "",
+   "second_sale_day": "4/24/2020",
+   "tax_foreclosure": "",
+   "third_parcel": ""
+  },
+  {
+   "address": "7005 TEST ST",
+   "case_number": "2019CI0363",
+   "city": "Coshocton",
+   "owner": "TESTOWNER 52EFD8",
+   "parcel": "035-00000262-00",
+   "price": "$4,300.00",
+   "purchaser": "TESTOWNER 782400",
+   "sale_day": "2020-06-26",
+   "second_parcel": "",
+   "second_sale_day": "7/10/2020",
+   "tax_foreclosure": "Del Tax",
+   "third_parcel": ""
+  }
+ ],
+ "url": "https://www.coshoctoncounty.net/uploads/sheriff/sales/Past%20Sales.pdf"
+}
