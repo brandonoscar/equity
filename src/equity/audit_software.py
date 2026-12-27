@@ -1249,14 +1249,16 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
     ):  # fmt: skip
         if params:
             con.executemany(sql, params)
-    # the parties named: owners of the parcels and the identity refs' own owner parcels
+    # the people the reads look up by name: the identity refs (and their own parcels), the
+    # parcels' owners, the debtors of the cases' debt records and court cases. Lenders and
+    # other parties on the parcels' documents are copied by party, never widened by name.
     con.execute("""INSERT INTO sl_p SELECT DISTINCT o.parcel_uid FROM owners o
                    JOIN sl_party USING (source_id, party_id)""")
-    # people: owners, debtors of the documents and identity refs, by exact name
     con.execute("""INSERT INTO sl_party SELECT DISTINCT o.source_id, o.party_id FROM owners o
                    JOIN sl_p USING (parcel_uid)""")
     con.execute("""INSERT INTO sl_party SELECT DISTINCT ip.source_id, ip.party_id
-                   FROM instrument_parties ip JOIN sl_i USING (instrument_uid)""")
+                   FROM instrument_parties ip JOIN sl_i USING (instrument_uid)
+                   WHERE ip.role IN ('debtor', 'borrower', 'grantor', 'defendant')""")
     con.execute("""INSERT INTO sl_party SELECT DISTINCT cp.source_id, cp.party_id
                    FROM case_parties cp JOIN sl_c USING (case_uid)""")
     con.execute("""INSERT INTO sl_k SELECT DISTINCT n.name_key FROM names n
@@ -1267,16 +1269,17 @@ def write_slice(con: duckdb.DuckDBPyConnection, cases: list[dict[str, Any]], out
                    FROM (SELECT unnest(owner_refs) AS r FROM leads JOIN sl_k USING (name_key))""")
     con.execute("""INSERT INTO sl_p SELECT DISTINCT o.parcel_uid FROM owners o
                    JOIN sl_party USING (source_id, party_id)""")
-    con.execute("""INSERT INTO sl_i SELECT DISTINCT instrument_uid FROM instrument_parcels
-                   JOIN sl_p USING (parcel_uid)""")
-    # every record under the same exact names (title report same-name reads, grade_pair)
+    # every record under those exact names (title report same-name reads, grade_pair)
     con.execute("""INSERT INTO sl_party SELECT DISTINCT n.source_id, n.party_id FROM names n
                    JOIN sl_k USING (name_key)""")
     con.execute("""INSERT INTO sl_i SELECT DISTINCT ip.instrument_uid FROM instrument_parties ip
                    JOIN sl_party USING (source_id, party_id)""")
     con.execute("""INSERT INTO sl_c SELECT DISTINCT cp.case_uid FROM case_parties cp
                    JOIN sl_party USING (source_id, party_id)""")
-    # one reference hop out of every document (payoffs, assignments, renewals)
+    # every document on the parcels, one reference hop out (payoffs, assignments, renewals),
+    # and all their parties (copied by party)
+    con.execute("""INSERT INTO sl_i SELECT DISTINCT instrument_uid FROM instrument_parcels
+                   JOIN sl_p USING (parcel_uid)""")
     con.execute("""INSERT INTO sl_i SELECT r.from_uid FROM instrument_refs r
                    JOIN sl_i i ON r.to_uid = i.instrument_uid
                    UNION SELECT r.to_uid FROM instrument_refs r
