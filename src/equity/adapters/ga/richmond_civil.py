@@ -15,8 +15,10 @@ one. No amount and no address is shown. An entry that mentions a judgment and th
 and no "not a judgment" word reads is counted and reported (judgment_entry_unread), as is an
 execution (fi. fa.) with no judgment entry before it, and a cancelled execution.
 
-An answer of more than one page is refused: the site showed 50 of the 68 cases of a three-day
-search and then no second page (checked 2026-12-24); one day and one court fit on one page.
+The list shows 50 cases a page. The next page is a postback of the form as the results page
+printed it; sent with the search fields filled in again, the site answers an empty form (checked
+2026-12-27 on 2018-04-18: 50 State Court cases, then 6 more). A page that is not the one asked
+for, a page cut short before the last and a case listed twice are refused.
 
 A partition is one filing day, read index_lag_days after it, since judgments come months
 after filing; a judgment entered after the day is read is not seen.
@@ -56,6 +58,8 @@ from equity.schema.ids import stable_id
 CONFIG = "courts_state/ga.richmond.civil_judgments.yaml"
 FIELD = "ctl00$ContentPlaceHolder1$"
 GRID = 'id="CivilPublicGrid"'
+GRID_TARGET = "ctl00$ContentPlaceHolder1$CivilPublicGrid"
+MAX_PAGES = 40  # 2,000 cases of one court in one day: not a real answer
 # The columns after the row's [+] link; a hidden cell closes the row, so a row with another
 # number of columns is not read (parse_list then refuses the page).
 COLUMNS = ("number", "style", "judge", "status", "filed", "disposed", "stage", "code", "type")
@@ -66,6 +70,8 @@ _CASE = re.compile(
     re.S,
 )
 _LINK = re.compile(r"GetChildGrid\('(\d+)'")
+_PAGE_LINK = re.compile(r"Page\$(\d+)")  # the pager's links; the page shown is plain text
+_PAGE_SHOWN = re.compile(r"<td>(?:<font[^>]*>)?(?:<b>)?<span>(\d+)</span>")
 _CELL = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
 _ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
 _INPUT = re.compile(r"<input\b[^>]*>", re.I)
@@ -146,7 +152,7 @@ def form_fields(page: str) -> dict[str, str]:
 
 
 def parse_list(page: str) -> list[dict[str, str]]:
-    """The cases of a results page. Raises when a case is not read or a page is left."""
+    """The cases of a results page. Raises when a case is not read."""
     at = page.find(GRID)
     grid = page[at:] if at >= 0 else ""
     cases = []
@@ -156,9 +162,20 @@ def parse_list(page: str) -> list[dict[str, str]]:
     links = set(_LINK.findall(grid))
     if len(cases) != len(links) or len({c["id"] for c in cases}) != len(links):
         raise RuntimeError(f"{len(links)} cases listed, {len(cases)} read")
-    if "Page$" in grid:
-        raise RuntimeError(f"more than one page of cases ({len(cases)} on the first)")
     return cases
+
+
+def pager(page: str) -> tuple[int, bool]:
+    """(the page number shown, whether a later one is linked); (1, False) with no pager."""
+    at = page.find(GRID)
+    grid = page[at:] if at >= 0 else ""
+    links = {int(n) for n in _PAGE_LINK.findall(grid)}
+    if not links:
+        return 1, False
+    shown = _PAGE_SHOWN.search(grid)
+    if shown is None:
+        raise RuntimeError("the pager does not show which page this is")
+    return int(shown[1]), max(links) > int(shown[1])
 
 
 def _table(page: str, table_id: str) -> list[list[str]]:
@@ -264,9 +281,35 @@ class RichmondCivilJudgments(Adapter):
         if FIELD + "tbFiledFrom" not in page:  # the form is on a results page and an empty one
             raise RuntimeError(f"{self.source_id}: no search answer for {court['name']} {day}")
         try:
-            return parse_list(page)
+            return self._pages(url, page)
         except RuntimeError as exc:
             raise RuntimeError(f"{self.source_id}: {court['name']} {day}: {exc}") from exc
+
+    def _pages(self, url: str, page: str) -> list[dict[str, str]]:
+        """The cases of a results page and of every page after it."""
+        cases = parse_list(page)
+        full, at = len(cases), 1
+        shown, more = pager(page)
+        while more or shown != at:
+            if shown != at:
+                raise RuntimeError(f"page {at} asked for, page {shown} shown")
+            if at >= MAX_PAGES:
+                raise RuntimeError(f"more than {MAX_PAGES} pages of cases")
+            at += 1
+            fields = {
+                **form_fields(page),
+                "__EVENTTARGET": GRID_TARGET,
+                "__EVENTARGUMENT": f"Page${at}",
+            }
+            page = self._page(url, self.client.post_form(url, fields))
+            found = parse_list(page)
+            shown, more = pager(page)
+            if not found or (more and shown == at and len(found) != full):
+                raise RuntimeError(f"page {at} lists {len(found)} cases, the first {full}")
+            cases += found
+        if len({c["id"] for c in cases}) != len(cases):
+            raise RuntimeError(f"a case is listed twice over {at} pages")
+        return cases
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: day (YYYY-MM-DD); limit (fixtures): open at most N dockets per court."""

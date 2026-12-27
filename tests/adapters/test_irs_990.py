@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import re
+import struct
 import zipfile
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
@@ -15,7 +16,8 @@ from pathlib import Path
 import pytest
 
 from equity.adapters.base import Fetched, FetchRequest
-from equity.adapters.federal.bulk_files import BulkClient, Holder, remote_zip, zip_size
+from equity.adapters.federal import irs_990
+from equity.adapters.federal.bulk_files import BulkClient, Holder, remote_zip, zip_members, zip_size
 from equity.adapters.federal.irs_990 import (
     PAGE,
     IRS990Officers,
@@ -189,6 +191,23 @@ def test_remote_zip_reads_members_over_range_requests() -> None:
     assert server.bytes_sent < len(big) / 2
 
 
+def test_zip64_records_count_even_when_the_size_fits_32_bits() -> None:
+    """The batches of more than 65,535 returns: a zip64 record is there, and the plain end record
+    still holds the real size and offset. Its 76 bytes were left out of the size."""
+    plain = _zip({"a.xml": b"<a/>", "b.xml": b"<b/>"})
+    at = plain.rindex(b"PK\x05\x06")
+    n, _, size, offset = struct.unpack("<HHII", plain[at + 8 : at + 20])
+    record = struct.pack("<4sQHHIIQQQQ", b"PK\x06\x06", 44, 45, 45, 0, 0, n, n, size, offset)
+    locator = struct.pack("<4sIQI", b"PK\x06\x07", 0, at, 1)
+    big = plain[:at] + record + locator + plain[at:]
+    assert zip_size(big) == len(big) and zip_size(plain) == len(plain)
+    assert zip_members(big) == zip_members(plain) == 2
+    client = BulkClient(transport=_RangeServer({"https://x/b.zip": big}), sleep=lambda s: None)
+    client.min_interval_s = 0
+    with remote_zip(client, "https://x/b.zip") as zf:
+        assert zf.read("b.xml") == b"<b/>"
+
+
 def test_fetch_with_limit_uses_range_and_partitions_come_from_the_page() -> None:
     url = "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_01A.zip"
     page = (
@@ -198,6 +217,7 @@ def test_fetch_with_limit_uses_range_and_partitions_come_from_the_page() -> None
     )
     server = _RangeServer({url: BATCH, PAGE: page})
     adapter = IRS990Officers(BulkClient(transport=server, sleep=lambda s: None, now=lambda: AT))
+    # The 2025 batch answers 404: it stays one partition, which fails on its own.
     assert list(adapter.partitions()) == [{"year": "2025", "batch": "11B"},
                                           {"year": "2026", "batch": "01A"}]  # fmt: skip
     fetched = adapter.fetch(FetchRequest({"year": "2026", "batch": "01a", "limit": "1"}))
@@ -226,6 +246,37 @@ def test_full_fetch_streams_the_batch_to_disk_and_deletes_it(
     fetched = IRS990Officers(client).fetch(FetchRequest({"year": "2026", "batch": "01A"}))
     assert len(json.loads(fetched.content)["filings"]) == 3
     assert seen and not any(p.exists() for p in tmp_path.rglob("*.zip"))
+
+
+def test_a_big_batch_is_read_in_slices_from_one_download(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_01A.zip"
+    downloads: list[str] = []
+
+    def stream(u: str, headers: Mapping[str, str], timeout: float, dest: Path
+               ) -> tuple[int, str]:  # fmt: skip
+        downloads.append(u)
+        dest.write_bytes(BATCH)
+        return 200, "application/zip"
+
+    monkeypatch.setattr(IRS990Officers, "cache_dir", tmp_path)
+    monkeypatch.setattr(irs_990, "SLICE", 2)
+    client = BulkClient(transport=_RangeServer({url: BATCH}), stream_transport=stream,
+                        sleep=lambda s: None, now=lambda: AT)  # fmt: skip
+    adapter = IRS990Officers(client)
+    whole = [f["object_id"] for f in iter_returns(zipfile.ZipFile(io.BytesIO(BATCH)))]
+    members = len(zipfile.ZipFile(io.BytesIO(BATCH)).infolist())
+    slices = adapter.split_partition({"year": "2026", "batch": "01A", "from": "0", "to": "9"})
+    assert len(slices) == -(-members // 2) and slices[0]["to"] == "2" and "to" not in slices[-1]
+    got, uris = [], set()
+    for params in slices:
+        assert not downloads or list(tmp_path.rglob("*.zip"))  # kept between slices
+        fetched = adapter.fetch(FetchRequest(params))
+        got += [f["object_id"] for f in json.loads(fetched.content)["filings"]]
+        uris.add(fetched.request)
+    assert got == whole and downloads == [url] and len(uris) == len(slices)
+    assert not list(tmp_path.rglob("*.zip"))
 
 
 def test_pii_fields_are_scrubbed_and_the_fixture_is_pseudonymized() -> None:

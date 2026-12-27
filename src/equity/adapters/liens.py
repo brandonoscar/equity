@@ -561,6 +561,7 @@ from equity.adapters.gsa_search import SEARCH as GSA_SEARCH
 from equity.adapters.gsa_search import export_csv, session_client
 from equity.adapters.http import USER_AGENT, PoliteClient, Response
 from equity.adapters.itax import export_delinquent
+from equity.adapters.lien_no_parcel import amendment_refs
 from equity.adapters.nd_cpt_tax import delinquent, parcel_numbers
 from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
 from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
@@ -3144,10 +3145,8 @@ class LienAdapter(Adapter):
             amount_source=None, legal_desc_raw=None,
         )  # fmt: skip
         originals = sorted({o for o in (_text(r.get(spec["original"])) for r in rows) if o})
-        for original in originals:
-            yield ctx.fact("instrument_ref", from_uid=uid,
-                           to_uid=stable_id(self.source_id, "lien", original), ref_type=ref_type,
-                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
+        filed_on = [stable_id(self.source_id, "lien", o) for o in originals]
+        yield from amendment_refs(ctx, uid, filed_on, ref_type)
         roles = {str(r) for r in spec.get("roles") or ["creditor"]}
         yield from self._parties(ctx, uid, rows, roles)
 
