@@ -1,0 +1,225 @@
+{
+ "rows": [
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 5EAA94",
+   "parcel_id": "02-002A,031A,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-09",
+   "situs": "TESTOWNER 2FF2A1",
+   "upset_price": "$7,444.23"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 5A7C15",
+   "parcel_id": "02-002A,056-,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-11",
+   "situs": "TESTOWNER 2FF2A1",
+   "upset_price": "$7,726.01"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 12C28D",
+   "parcel_id": "02-016A,144A,;001-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-24",
+   "situs": "TESTOWNER 1F5824",
+   "upset_price": "$7,047.74"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 12C28D",
+   "parcel_id": "02-016A,144A,;002-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-25",
+   "situs": "TESTOWNER A19DAB",
+   "upset_price": "$9,399.82"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 12C28D",
+   "parcel_id": "02-016A,144A,;003-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-26",
+   "situs": "TESTOWNER 2C56B0",
+   "upset_price": "$5,507.41"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER FDD592",
+   "parcel_id": "04-004-,119B,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-50",
+   "situs": "TESTOWNER 487B36",
+   "upset_price": "$7,310.15"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 21DBE9",
+   "parcel_id": "05-014-,061-,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-90",
+   "situs": "TESTOWNER AC7B2E",
+   "upset_price": "$14,833.43"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER E87321",
+   "parcel_id": "05-015-,004-,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-91",
+   "situs": "TESTOWNER BA3989",
+   "upset_price": "$18,616.18"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 45EE58",
+   "parcel_id": "05-026A,042A,;021-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-95",
+   "situs": "TESTOWNER 1C65F4",
+   "upset_price": "$7,899.00"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER E2044B",
+   "parcel_id": "05-027B,033-,;001-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-106",
+   "situs": "TESTOWNER 36EBD3",
+   "upset_price": "$49,814.61"
+  },
+  {
+   "bid": "$11,188.94",
+   "buyer": "TESTOWNER 70A973",
+   "owner": "TESTOWNER 3B3B46",
+   "parcel_id": "05-028A,010-,0000-",
+   "result": "Centre County PA upset tax sale, sold",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-113",
+   "situs": "TESTOWNER BAFBD4",
+   "upset_price": "$11,188.94"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 44B0AD",
+   "parcel_id": "05-028A,057-,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-117",
+   "situs": "TESTOWNER A86516",
+   "upset_price": "$11,184.70"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER C7BFFD",
+   "parcel_id": "05-028B,027-,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-122",
+   "situs": "TESTOWNER 78E656",
+   "upset_price": "$40,463.91"
+  },
+  {
+   "bid": "$2,024.75",
+   "buyer": "TESTOWNER 8DB139",
+   "owner": "TESTOWNER 8A7CEA",
+   "parcel_id": "05-029-,089-,0000-",
+   "result": "Centre County PA upset tax sale, sold",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-134",
+   "situs": "TESTOWNER 318962",
+   "upset_price": "$2,024.75"
+  },
+  {
+   "bid": "$5,700.00",
+   "buyer": "TESTOWNER DB24F8",
+   "owner": "TESTOWNER 786296",
+   "parcel_id": "05-030-,009-,0000-",
+   "result": "Centre County PA upset tax sale, sold",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-135",
+   "situs": "TESTOWNER 5716F2",
+   "upset_price": "$1,734.62"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 92E584",
+   "parcel_id": "05-031-,030-,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-138",
+   "situs": "TESTOWNER E83F64",
+   "upset_price": "$19,762.15"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 5458B5",
+   "parcel_id": "05-034-,151-,;002-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-153",
+   "situs": "TESTOWNER E6FB5B",
+   "upset_price": "$4,664.08"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER A72F20",
+   "parcel_id": "06-005-,001B,0000-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-160",
+   "situs": "TESTOWNER B6E23C",
+   "upset_price": "$14,606.73"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER 2AE7EB",
+   "parcel_id": "08-002A,001-,;001-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-201",
+   "situs": "TESTOWNER F01087",
+   "upset_price": "$5,001.11"
+  },
+  {
+   "bid": "",
+   "buyer": "",
+   "owner": "TESTOWNER FC6AEB",
+   "parcel_id": "09-006-,033-,;001-",
+   "result": "Centre County PA upset tax sale, no bid",
+   "sale_date": "2026-09-15",
+   "sale_no": "U26-207",
+   "situs": "TESTOWNER 8CEA9C",
+   "upset_price": "$2,666.59"
+  }
+ ],
+ "url": "https://www.centrecountypa.gov/3708/Tax-Sale-Information"
+}

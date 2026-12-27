@@ -3032,13 +3032,15 @@ STATES: dict[str, dict[str, Any]] = {
                       "ks.doniphan.parcels", "ks.labette.parcels", "ks.leavenworth.parcels",
                       "ks.republic.parcels"]},
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
-    # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
+    # past) and Kenton's unpaid bills meet owners in the Northern Kentucky layers.
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
                     "ky.jefferson.delinquent_tax_bills", "ky.jefferson.delinquent_tangible_bills",
                        "ky.county_clerks.delinquent_tax_bills",
                        "ky.dor.delinquent_tax_bills",
                        "ky.jefferson.commissioner_sale_results",
-                       "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
+                       "ky.jefferson.commissioner_sales",
+                       "ky.kenton.delinquent_tax_bills", "ky.kenton.delinquent_tangible_bills"],
+           "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.jefferson.parcels",
                       "ky.webster.parcels",
                       "ky.kenton.parcels", "ky.pendleton.parcels",
@@ -3280,8 +3282,16 @@ STATES: dict[str, dict[str, Any]] = {
                        "tn.etowah.city_delinquent_taxes",
                        "tn.lewisburg.city_delinquent_taxes",
                        "tn.loudon.city_delinquent_taxes",
-                       "tn.cookeville.city_delinquent_taxes"],
-           "courts": FEDERAL_COURTS,
+                       "tn.cookeville.city_delinquent_taxes",
+                       "tn.lawrence.delinquent_taxes", "tn.shelby.delinquent_taxes",
+                       "tn.shelby.tax_sale_parcels", "tn.hamilton.tax_sale_parcels",
+                       "tn.montgomery.tax_sale_results", "tn.chattanooga.delinquent_tax_suit_2020",
+                       "tn.chattanooga.delinquent_tax_suit_2021",
+                       "tn.chattanooga.delinquent_tax_suit_2022",
+                       "tn.chattanooga.delinquent_tax_suit_2023",
+                       "tn.chattanooga.delinquent_tax_suit_2024"],
+           "courts": ["tn.davidson.circuit_judgments",
+                      *FEDERAL_COURTS],
            "parcel_on_lien": True,
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.cama",
                       "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels",
@@ -3394,10 +3404,19 @@ STATES: dict[str, dict[str, Any]] = {
                                       "va.lynchburg.code_violations"]},
     # Ohio's statewide Name field is a placeholder: county layers carry the owner names.
     "OH-COUNTIES": {"debtors": ["oh.lorain.sheriff_sales", "oh.medina.sheriff_sales",
+                                "oh.clermont.sheriff_sale_results", "oh.harrison.sheriff_sales",
+                                "oh.hancock.sheriff_sales",
+                                "oh.hancock.sheriff_sales_archive",
+                                "oh.marion.sheriff_sales", "oh.union.sheriff_sales",
                                 "oh.allen.sheriff_sales",
                                 "oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",
                                 "oh.franklin.tax_lien_sale", "oh.franklin.delinquent_taxes",
                                 "oh.greene.delinquent_taxes", "oh.geauga.delinquent_taxes",
+                                "oh.guernsey.delinquent_taxes",
+                                "oh.coshocton.delinquent_taxes",
+                                "oh.coshocton.sheriff_sales",
+                                "oh.henry.delinquent_taxes", "oh.henry.sheriff_sales",
+                                "oh.henry.tax_sales",
                                 "oh.lorain.delinquent_taxes", "oh.lorain.forfeited_land_sale",
                                 "oh.stark.delinquent_taxes", "oh.stark.foreclosures",
                                 "oh.stark.civil_sales", "oh.summit.delinquent_taxes",
@@ -3408,11 +3427,13 @@ STATES: dict[str, dict[str, Any]] = {
                                 "oh.huron.delinquent_taxes",
                                 "oh.knox.delinquent_taxes", "oh.logan.delinquent_taxes",
                                 "oh.morgan.delinquent_taxes", "oh.ottawa.delinquent_taxes",
-                                "oh.shelby.delinquent_taxes"],
+                                "oh.shelby.delinquent_taxes",
+                                "oh.stark.forfeited_land_sale"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["oh.clermont.parcels", "oh.cuyahoga.parcels",
                                "oh.fairfield.parcels", "oh.franklin.parcels", "oh.greene.parcels",
+                               "oh.coshocton.parcels", "oh.henry.parcels",
                                "oh.holmes.parcels", "oh.lake.parcels", "oh.licking.parcels",
                                "oh.lorain.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                                "oh.medina.parcels",
@@ -3658,7 +3679,8 @@ COUNTY_LAST_SALES: dict[str, list[str]] = {
            "oh.perry.last_sale", "oh.ross.last_sale", "oh.ashtabula.last_sale"],
     "OH-COUNTIES": ["oh.fairfield.last_sale", "oh.greene.last_sale", "oh.holmes.last_sale",
                     "oh.lorain.last_sale", "oh.mahoning.last_sale", "oh.tuscarawas.last_sale",
-                    "oh.delaware.last_sale", "oh.wayne.last_sale"],
+                    "oh.delaware.last_sale", "oh.wayne.last_sale",
+                    "oh.henry.last_sale"],
     "OK": ["ok.cleveland.last_sale", "ok.tulsa.last_sale",
            "ok.kay.last_sale", "ok.mcclain.last_sale"],
     "OR": ["or.josephine.last_sale", "or.klamath.last_sale", "or.multnomah.last_sale",
@@ -3725,6 +3747,16 @@ COUNTY_SALES_HISTORY: dict[str, list[str]] = {
 for _lists in (COUNTY_LAST_SALES, COUNTY_SALES_HISTORY):
     for _run, _sales in _lists.items():
         STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
+
+# Ohio auditors' full extracts (config/issg): the delinquent manufactured home taxes. Their
+# special assessments are levies, not debts, so not here (as oh.clermont.special_assessments).
+# The 12 other counties' lists, and 12 Texas delinquent tax rolls, wait for a sample recorded
+# from the county: so far only made-up rows test their readers.
+STATES["OH-COUNTIES"]["debtors"] += [
+    "oh.fayette.manufactured_home_delinquent",
+    "oh.huron.manufactured_home_delinquent",
+    "oh.logan.manufactured_home_delinquent",
+]
 
 
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).

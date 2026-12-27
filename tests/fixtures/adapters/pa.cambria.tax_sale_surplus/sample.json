@@ -1,0 +1,1670 @@
+{
+ "rows": [
+  {
+   "control_number": "80-4731",
+   "map_number": "80-005. -305.000",
+   "owner": "TESTOWNER 1450C9",
+   "sale": "3/24/2023 Private Sale",
+   "sale_date": "2023-03-24",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "219.62"
+  },
+  {
+   "control_number": "88-6784",
+   "map_number": "88-003. -205.000",
+   "owner": "TESTOWNER A015C6",
+   "sale": "3/24/2023 Private Sale",
+   "sale_date": "2023-03-24",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "934.02"
+  },
+  {
+   "control_number": "90-11646",
+   "map_number": "90-007. -406.000",
+   "owner": "TESTOWNER 116B39",
+   "sale": "3/24/2023 Private Sale",
+   "sale_date": "2023-03-24",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "2,698.95"
+  },
+  {
+   "control_number": "8-42899",
+   "map_number": "08-047. -600.000",
+   "owner": "TESTOWNER 434BC2",
+   "sale": "6/16/2023 Private Sale",
+   "sale_date": "2023-06-16",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "5,626.72"
+  },
+  {
+   "control_number": "22-16311",
+   "map_number": "22-013. -103.000",
+   "owner": "TESTOWNER 67AEB0",
+   "sale": "6/16/2023 Private Sale",
+   "sale_date": "2023-06-16",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "642.13"
+  },
+  {
+   "control_number": "88-6536",
+   "map_number": "88-003. -216.000",
+   "owner": "TESTOWNER ED1D21",
+   "sale": "6/16/2023 Private Sale",
+   "sale_date": "2023-06-16",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "4,094.20"
+  },
+  {
+   "control_number": "2-28834",
+   "map_number": "02-019. -809.000",
+   "owner": "TESTOWNER 791A4E",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,077.55"
+  },
+  {
+   "control_number": "5-39671",
+   "map_number": "05-022.B-217.000",
+   "owner": "TESTOWNER 8EFCD2",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,178.08"
+  },
+  {
+   "control_number": "5-39676",
+   "map_number": "05-022.B-221.000",
+   "owner": "TESTOWNER 2A1EBF",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "717.40"
+  },
+  {
+   "control_number": "5-39701",
+   "map_number": "05-022.B-219.000",
+   "owner": "TESTOWNER 2A1EBF",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "717.40"
+  },
+  {
+   "control_number": "5-40506",
+   "map_number": "05-002. -103.001",
+   "owner": "TESTOWNER 45E21A",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,058.07"
+  },
+  {
+   "control_number": "14-119489",
+   "map_number": "14-006. -117.000",
+   "owner": "TESTOWNER F92EA0 CORP",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "946.58"
+  },
+  {
+   "control_number": "15-14708",
+   "map_number": "15-015. -105.000",
+   "owner": "TESTOWNER A2C69C",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,787.14"
+  },
+  {
+   "control_number": "27-56645",
+   "map_number": "27-017. -218.000",
+   "owner": "TESTOWNER ADE91F",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "832.09"
+  },
+  {
+   "control_number": "33-119062",
+   "map_number": "33-016. -602.000",
+   "owner": "TESTOWNER 759BEE",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "490.78"
+  },
+  {
+   "control_number": "47-27068",
+   "map_number": "47-010. -215.000",
+   "owner": "TESTOWNER 6E308E",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,960.10"
+  },
+  {
+   "control_number": "48-65590",
+   "map_number": "48-030. -210.000",
+   "owner": "TESTOWNER 8876FB",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "9,538.73"
+  },
+  {
+   "control_number": "49-66049",
+   "map_number": "49-028. -129.000",
+   "owner": "TESTOWNER 98D7AC",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,588.56"
+  },
+  {
+   "control_number": "56-13366",
+   "map_number": "56-086. -200.000",
+   "owner": "TESTOWNER 33AE23",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,279.00"
+  },
+  {
+   "control_number": "60-77273",
+   "map_number": "60-005. -112.000",
+   "owner": "TESTOWNER D575B4",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "651.71"
+  },
+  {
+   "control_number": "68-82641",
+   "map_number": "68-016. -116.000",
+   "owner": "TESTOWNER 239F15",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "237.97"
+  },
+  {
+   "control_number": "77-1812",
+   "map_number": "77-010. -100.000",
+   "owner": "TESTOWNER 0CFAC0 LLC",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "6,708.22"
+  },
+  {
+   "control_number": "87-10983",
+   "map_number": "87-007. -211.000",
+   "owner": "TESTOWNER 1ED5AE",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,913.54"
+  },
+  {
+   "control_number": "68-113170",
+   "map_number": "68-028. -231.001",
+   "owner": "TESTOWNER 27DE0F",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "103.80"
+  },
+  {
+   "control_number": "70-21925",
+   "map_number": "70-004. -116.000",
+   "owner": "TESTOWNER A5DFE1",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "294.92"
+  },
+  {
+   "control_number": "70-21927",
+   "map_number": "70-004. -117.000",
+   "owner": "TESTOWNER A5DFE1",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "76.38"
+  },
+  {
+   "control_number": "62-79541",
+   "map_number": "62-016. -201.000",
+   "owner": "TESTOWNER 1FECB6",
+   "sale": "9/11/2023 Upset Sale",
+   "sale_date": "2023-09-11",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,078.34"
+  },
+  {
+   "control_number": "07-008404",
+   "map_number": "07-001. -507.000",
+   "owner": "TESTOWNER F80A18",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "2,360.22"
+  },
+  {
+   "control_number": "12-119386",
+   "map_number": "12-022. -260.000",
+   "owner": "TESTOWNER 945EE6",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "3,526.63"
+  },
+  {
+   "control_number": "19-15468",
+   "map_number": "19-004. -116.000",
+   "owner": "TESTOWNER 96A081",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "1,121.82"
+  },
+  {
+   "control_number": "37-18398",
+   "map_number": "37-011. -206.000",
+   "owner": "TESTOWNER A8148B",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "12,108.09"
+  },
+  {
+   "control_number": "51-27335",
+   "map_number": "51-008. -100.000",
+   "owner": "TESTOWNER 2D9C7C",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "21,340.56"
+  },
+  {
+   "control_number": "57-74653",
+   "map_number": "57-005. -411.000",
+   "owner": "TESTOWNER EF526B",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "169.49"
+  },
+  {
+   "control_number": "77-2331",
+   "map_number": "77-006. -208.000",
+   "owner": "TESTOWNER 8B6978",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "10,889.93"
+  },
+  {
+   "control_number": "80-4710",
+   "map_number": "80-005. -200.000",
+   "owner": "TESTOWNER 5D579C",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "710.69"
+  },
+  {
+   "control_number": "81-5057",
+   "map_number": "81-018. -238.000",
+   "owner": "TESTOWNER A233D3",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "825.11"
+  },
+  {
+   "control_number": "88-6526",
+   "map_number": "88-007. -215.000",
+   "owner": "TESTOWNER A85E5D",
+   "sale": "3/7/2024 Private Sale",
+   "sale_date": "2024-03-07",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "4,006.49"
+  },
+  {
+   "control_number": "8-41676",
+   "map_number": "08-050. -108.000",
+   "owner": "TESTOWNER E2F106",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "1,388.23"
+  },
+  {
+   "control_number": "39-61563",
+   "map_number": "39-015. -230.000",
+   "owner": "TESTOWNER C23951",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "18,146.10"
+  },
+  {
+   "control_number": "49-66216",
+   "map_number": "49-028. -106.000",
+   "owner": "TESTOWNER EB19B9",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "932.52"
+  },
+  {
+   "control_number": "55-30656",
+   "map_number": "55-009. -107.000",
+   "owner": "TESTOWNER 3F35E3",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "200.00"
+  },
+  {
+   "control_number": "57-74572",
+   "map_number": "57-015. -218.000",
+   "owner": "TESTOWNER EBD4C8",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "10,327.83"
+  },
+  {
+   "control_number": "62-79343",
+   "map_number": "62-017. -900.000",
+   "owner": "TESTOWNER 2C4EF6",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "4,704.13"
+  },
+  {
+   "control_number": "65-81580",
+   "map_number": "65-012. -153.000",
+   "owner": "TESTOWNER 46D26A",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "1,033.93"
+  },
+  {
+   "control_number": "77-2095",
+   "map_number": "77-015. -316.000",
+   "owner": "TESTOWNER 81B53B",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "3,805.06"
+  },
+  {
+   "control_number": "78-2719",
+   "map_number": "78-015. -500.000",
+   "owner": "TESTOWNER F3A132",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "2,830.37"
+  },
+  {
+   "control_number": "78-3850",
+   "map_number": "78-023. -111.000",
+   "owner": "TESTOWNER A51684",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "11,589.37"
+  },
+  {
+   "control_number": "79-4206",
+   "map_number": "79-001. -301.000",
+   "owner": "TESTOWNER 9C662D",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "1,698.56"
+  },
+  {
+   "control_number": "84-5864",
+   "map_number": "84-002. -127.000",
+   "owner": "TESTOWNER 7F0DE4",
+   "sale": "6/12/2024 Private Sale",
+   "sale_date": "2024-06-12",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "12,262.38"
+  },
+  {
+   "control_number": "1-38503",
+   "map_number": "01-041. -304.000",
+   "owner": "TESTOWNER 958EB6",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "5,459.78"
+  },
+  {
+   "control_number": "1-111551",
+   "map_number": "01-044. -424.000",
+   "owner": "TESTOWNER 1C5581",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "283.58"
+  },
+  {
+   "control_number": "2-29064",
+   "map_number": "02-019. -604.000",
+   "owner": "TESTOWNER A89622",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "304.57"
+  },
+  {
+   "control_number": "10-009058",
+   "map_number": "10-003. -200.000",
+   "owner": "TESTOWNER FAE3FB",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "154.49"
+  },
+  {
+   "control_number": "12-101011",
+   "map_number": "12-016. -119.000",
+   "owner": "TESTOWNER CFF5D6",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "493.34"
+  },
+  {
+   "control_number": "14-48485",
+   "map_number": "14-009. -922.000",
+   "owner": "TESTOWNER 00DCEC",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "10,376.01"
+  },
+  {
+   "control_number": "19-15470",
+   "map_number": "19-008. -202.001",
+   "owner": "TESTOWNER 984B36",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "342.01"
+  },
+  {
+   "control_number": "19-15490",
+   "map_number": "19-008. -216.000",
+   "owner": "TESTOWNER A80EBF",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "63.33"
+  },
+  {
+   "control_number": "20-52869",
+   "map_number": "20-016. -126.000",
+   "owner": "TESTOWNER D93983",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,973.00"
+  },
+  {
+   "control_number": "27-111168",
+   "map_number": "27-027. -113.000",
+   "owner": "TESTOWNER DE5558",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "419.14"
+  },
+  {
+   "control_number": "28-19792",
+   "map_number": "28-015. -101.000",
+   "owner": "TESTOWNER 06B255",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "6,029.76"
+  },
+  {
+   "control_number": "32-119476",
+   "map_number": "32-053. -117.000",
+   "owner": "TESTOWNER EB9A63",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "249.83"
+  },
+  {
+   "control_number": "32-119477",
+   "map_number": "32-053. -118.000",
+   "owner": "TESTOWNER 805CF4",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "253.02"
+  },
+  {
+   "control_number": "33-118731",
+   "map_number": "33-018. -303.001",
+   "owner": "TESTOWNER F85FCB",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "178.16"
+  },
+  {
+   "control_number": "39-61208",
+   "map_number": "39-018. -112.001",
+   "owner": "TESTOWNER E8898C",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "639.91"
+  },
+  {
+   "control_number": "39-62262",
+   "map_number": "39-013. -209.000",
+   "owner": "TESTOWNER E4E64C",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "5,991.10"
+  },
+  {
+   "control_number": "42-21455",
+   "map_number": "42-003. -204.000",
+   "owner": "TESTOWNER DC8F87",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,952.24"
+  },
+  {
+   "control_number": "44-25238",
+   "map_number": "44-011. -105.000",
+   "owner": "TESTOWNER 2B0535",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,852.32"
+  },
+  {
+   "control_number": "46-26271",
+   "map_number": "46-001. -309.000",
+   "owner": "TESTOWNER 27820B",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "8,417.68"
+  },
+  {
+   "control_number": "47-27174",
+   "map_number": "47-007. -215.000",
+   "owner": "TESTOWNER FC629D",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "367.73"
+  },
+  {
+   "control_number": "48-63862",
+   "map_number": "48-030. -102.000",
+   "owner": "TESTOWNER 79AC85",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "10,185.39"
+  },
+  {
+   "control_number": "48-63943",
+   "map_number": "48-022. -404.000",
+   "owner": "TESTOWNER FC629D",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "5,516.23"
+  },
+  {
+   "control_number": "48-64186",
+   "map_number": "48-022. -326.000",
+   "owner": "TESTOWNER 9A4C8F",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "11,007.92"
+  },
+  {
+   "control_number": "50-67950",
+   "map_number": "50-028. -320.000",
+   "owner": "TESTOWNER D394C4",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "21,706.60"
+  },
+  {
+   "control_number": "50-70863",
+   "map_number": "50-040. -429.000",
+   "owner": "TESTOWNER F64504",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "18,233.43"
+  },
+  {
+   "control_number": "50-111560",
+   "map_number": "50-011. -102.000",
+   "owner": "TESTOWNER F3D775",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "6,800.63"
+  },
+  {
+   "control_number": "56-13182",
+   "map_number": "56-072. -402.000",
+   "owner": "TESTOWNER 74ECBA",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,493.67"
+  },
+  {
+   "control_number": "57-75289",
+   "map_number": "57-003. -118.002",
+   "owner": "TESTOWNER FBCDC3",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "573.32"
+  },
+  {
+   "control_number": "59-73758",
+   "map_number": "59-024. -723.000",
+   "owner": "TESTOWNER 32612E",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "195.52"
+  },
+  {
+   "control_number": "60-77029",
+   "map_number": "60-026. -306.000",
+   "owner": "TESTOWNER B021F2",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "114.65"
+  },
+  {
+   "control_number": "62-78284",
+   "map_number": "62-007. -155.000",
+   "owner": "TESTOWNER 8C3414",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,790.66"
+  },
+  {
+   "control_number": "62-78806",
+   "map_number": "62-018. -421.001",
+   "owner": "TESTOWNER 848FFC",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "128.53"
+  },
+  {
+   "control_number": "62-79203",
+   "map_number": "62-003. -107.000",
+   "owner": "TESTOWNER 3D52EE",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "43,972.40"
+  },
+  {
+   "control_number": "65-81749",
+   "map_number": "65-005. -119.000",
+   "owner": "TESTOWNER 19AEF3",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,105.29"
+  },
+  {
+   "control_number": "66-33047",
+   "map_number": "66-095. -303.001",
+   "owner": "TESTOWNER B11350",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "12,908.05"
+  },
+  {
+   "control_number": "66-34264",
+   "map_number": "66-031. -202.000",
+   "owner": "TESTOWNER 1D1EBF",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "18,662.14"
+  },
+  {
+   "control_number": "76-1155",
+   "map_number": "76-003. -236.000",
+   "owner": "TESTOWNER 4E84F3",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "393.76"
+  },
+  {
+   "control_number": "88-6476",
+   "map_number": "88-008. -231.000",
+   "owner": "TESTOWNER 4E84F3",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "144.45"
+  },
+  {
+   "control_number": "88-6691",
+   "map_number": "88-008. -246.000",
+   "owner": "TESTOWNER 4E84F3",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "640.12"
+  },
+  {
+   "control_number": "88-6715",
+   "map_number": "88-005. -202.000",
+   "owner": "TESTOWNER C305F3",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "487.08"
+  },
+  {
+   "control_number": "89-7012",
+   "map_number": "89-003. -406.000",
+   "owner": "TESTOWNER 39DC1B",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,033.51"
+  },
+  {
+   "control_number": "89-7117",
+   "map_number": "89-006. -301.000",
+   "owner": "TESTOWNER 5105B5",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,912.64"
+  },
+  {
+   "control_number": "90-12459",
+   "map_number": "90-013. -415.000",
+   "owner": "TESTOWNER ABF733",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,159.20"
+  },
+  {
+   "control_number": "91-7695",
+   "map_number": "91-008. -306.000",
+   "owner": "TESTOWNER 210853",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,435.17"
+  },
+  {
+   "control_number": "31-57510",
+   "map_number": "31-012. -106.000",
+   "owner": "TESTOWNER 495D87",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "13,487.70"
+  },
+  {
+   "control_number": "31-113232",
+   "map_number": "31-007. -122.000",
+   "owner": "TESTOWNER 235933",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,644.60"
+  },
+  {
+   "control_number": "48-64439",
+   "map_number": "48-022. -101.000",
+   "owner": "TESTOWNER A2B7C8",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "12,668.50"
+  },
+  {
+   "control_number": "47-27092",
+   "map_number": "47-007. -218.000",
+   "owner": "TESTOWNER FC629D",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "644.81"
+  },
+  {
+   "control_number": "47-27131",
+   "map_number": "47-002. -106.000",
+   "owner": "TESTOWNER 92D6F0",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "9,633.90"
+  },
+  {
+   "control_number": "48-64198",
+   "map_number": "48-047. -107.000",
+   "owner": "TESTOWNER CD633F",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "168.61"
+  },
+  {
+   "control_number": "60-77495",
+   "map_number": "60-010. -124.001",
+   "owner": "TESTOWNER 220ABE",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "310.30"
+  },
+  {
+   "control_number": "39-62300",
+   "map_number": "39-017. -106.000",
+   "owner": "TESTOWNER 5BACE3",
+   "sale": "9/9/2024 Upset Sale",
+   "sale_date": "2024-09-09",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "435.56"
+  },
+  {
+   "control_number": "19-15520",
+   "map_number": "19-008. -212.000",
+   "owner": "TESTOWNER CC4D71",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "9,659.44"
+  },
+  {
+   "control_number": "27-56794",
+   "map_number": "27-019. -119.000",
+   "owner": "TESTOWNER 6C67AD",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "4,947.41"
+  },
+  {
+   "control_number": "31-57672",
+   "map_number": "31-002. -130.000",
+   "owner": "TESTOWNER C82240",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "2,058.29"
+  },
+  {
+   "control_number": "39-60977",
+   "map_number": "39-020. -222.000",
+   "owner": "TESTOWNER 825D27 LLC",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "11,863.99"
+  },
+  {
+   "control_number": "42-21147",
+   "map_number": "42-002. -105.000",
+   "owner": "TESTOWNER 2AFC3D",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "2,659.75"
+  },
+  {
+   "control_number": "43-24517",
+   "map_number": "43-031. -117.001",
+   "owner": "TESTOWNER C19F31",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "1,026.99"
+  },
+  {
+   "control_number": "56-14135",
+   "map_number": "56-072. -202.000",
+   "owner": "TESTOWNER DD1DBB",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "8,679.76"
+  },
+  {
+   "control_number": "60-77218",
+   "map_number": "60-026. -120.000",
+   "owner": "TESTOWNER F23F15",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "10,707.31"
+  },
+  {
+   "control_number": "86-6226",
+   "map_number": "86-005. -300.000",
+   "owner": "TESTOWNER E42C3B",
+   "sale": "1/7/2025 Judicial Sale",
+   "sale_date": "2025-01-07",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "2,795.82"
+  },
+  {
+   "control_number": "49-67085",
+   "map_number": "49-021. -305.000",
+   "owner": "TESTOWNER 6C9C98",
+   "sale": "3/26/2025 Private Sale",
+   "sale_date": "2025-03-26",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "302.10"
+  },
+  {
+   "control_number": "77-1597",
+   "map_number": "77-006. -305.000",
+   "owner": "TESTOWNER 2004F5",
+   "sale": "3/26/2025 Private Sale",
+   "sale_date": "2025-03-26",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "120.35"
+  },
+  {
+   "control_number": "77-1704",
+   "map_number": "77-015-412.000",
+   "owner": "TESTOWNER 098353",
+   "sale": "3/26/2025 Private Sale",
+   "sale_date": "2025-03-26",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "7,517.51"
+  },
+  {
+   "control_number": "77-2566",
+   "map_number": "77-006. -609.000",
+   "owner": "TESTOWNER 4D4BA8",
+   "sale": "3/26/2025 Private Sale",
+   "sale_date": "2025-03-26",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "5,190.83"
+  },
+  {
+   "control_number": "89-7090",
+   "map_number": "89-008. -131.000",
+   "owner": "TESTOWNER EAF8A5",
+   "sale": "3/26/2025 Private Sale",
+   "sale_date": "2025-03-26",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "1,119.42"
+  },
+  {
+   "control_number": "44-25263",
+   "map_number": "44-002. -313.000",
+   "owner": "TESTOWNER 432B60",
+   "sale": "6/16/2025 Private Sale",
+   "sale_date": "2025-06-16",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "3,785.07"
+  },
+  {
+   "control_number": "49-67004",
+   "map_number": "49-002. -118.000",
+   "owner": "TESTOWNER 1D8A5B",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "47.40"
+  },
+  {
+   "control_number": "1-35920",
+   "map_number": "01-011. -113.000",
+   "owner": "TESTOWNER 397F2F",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "47,709.75"
+  },
+  {
+   "control_number": "1-37531",
+   "map_number": "01-029. -205.000",
+   "owner": "TESTOWNER A174D8",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "42,052.45"
+  },
+  {
+   "control_number": "03-07966",
+   "map_number": "03-006. -304.000",
+   "owner": "TESTOWNER 99E88B",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,616.74"
+  },
+  {
+   "control_number": "5-119581",
+   "map_number": "05-007. -108.005",
+   "owner": "TESTOWNER 9BFB1E LLC",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,371.98"
+  },
+  {
+   "control_number": "5-40542",
+   "map_number": "05-024. -119.000",
+   "owner": "TESTOWNER 430AB9",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "6,028.09"
+  },
+  {
+   "control_number": "6-119431",
+   "map_number": "06-018. -136.001",
+   "owner": "TESTOWNER 9AC834",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,345.99"
+  },
+  {
+   "control_number": "07-08211",
+   "map_number": "07-004. -306.000",
+   "owner": "TESTOWNER 95A9DA",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,069.36"
+  },
+  {
+   "control_number": "8-42430",
+   "map_number": "08-052. -400.000",
+   "owner": "TESTOWNER 2F8C14",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,195.58"
+  },
+  {
+   "control_number": "12-119442",
+   "map_number": "12-022. -156.000",
+   "owner": "TESTOWNER 5B3C1B",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,652.90"
+  },
+  {
+   "control_number": "14-49144",
+   "map_number": "14-015. -108.000",
+   "owner": "TESTOWNER 250154",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,754.89"
+  },
+  {
+   "control_number": "19-15233",
+   "map_number": "19-008. -102.000",
+   "owner": "TESTOWNER 6B075B",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,535.09"
+  },
+  {
+   "control_number": "21-52883",
+   "map_number": "21-011. -129.001",
+   "owner": "TESTOWNER A052BE",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "19,539.50"
+  },
+  {
+   "control_number": "21-53921",
+   "map_number": "21-023. -407.000",
+   "owner": "TESTOWNER 8618C2",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "751.00"
+  },
+  {
+   "control_number": "22-16050",
+   "map_number": "22-003. -213.000",
+   "owner": "TESTOWNER 855D56",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,688.39"
+  },
+  {
+   "control_number": "23-54437",
+   "map_number": "23-020. -740.000",
+   "owner": "TESTOWNER 27D37B",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "8,599.57"
+  },
+  {
+   "control_number": "23-54191",
+   "map_number": "23-027. -105.000",
+   "owner": "TESTOWNER EB556A",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "759.88"
+  },
+  {
+   "control_number": "23-54700",
+   "map_number": "23-030. -216.000",
+   "owner": "TESTOWNER 6EF4D5",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "95.10"
+  },
+  {
+   "control_number": "28-19474",
+   "map_number": "28-015. -325.000",
+   "owner": "TESTOWNER 91B994",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "5,136.99"
+  },
+  {
+   "control_number": "28-19471",
+   "map_number": "28-015. -319.000",
+   "owner": "TESTOWNER CE9411",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,699.16"
+  },
+  {
+   "control_number": "30-22020",
+   "map_number": "30-002. -306.000",
+   "owner": "TESTOWNER 13AAC7",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "198.57"
+  },
+  {
+   "control_number": "30-118034",
+   "map_number": "30-002. -305.000",
+   "owner": "TESTOWNER 13AAC7",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "347.96"
+  },
+  {
+   "control_number": "33-20636",
+   "map_number": "30-013. -101.000",
+   "owner": "TESTOWNER E7EC04",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "9,853.04"
+  },
+  {
+   "control_number": "33-101241",
+   "map_number": "30-013. -202.002",
+   "owner": "TESTOWNER E7EC04",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "498.78"
+  },
+  {
+   "control_number": "34-58012",
+   "map_number": "34-028. -108.000",
+   "owner": "TESTOWNER 98828E",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "7,640.85"
+  },
+  {
+   "control_number": "36-17847",
+   "map_number": "36-009. -200.000",
+   "owner": "TESTOWNER 8FA478",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "916.45"
+  },
+  {
+   "control_number": "37-18120",
+   "map_number": "37-002. -101.000",
+   "owner": "TESTOWNER E873AC",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,030.99"
+  },
+  {
+   "control_number": "39-61483",
+   "map_number": "39-020 . -518.000",
+   "owner": "TESTOWNER B76169",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,182.19"
+  },
+  {
+   "control_number": "42-21635",
+   "map_number": "42-009. -401.000",
+   "owner": "TESTOWNER B476A0",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "7,798.67"
+  },
+  {
+   "control_number": "42-21492",
+   "map_number": "42-017. -407.000",
+   "owner": "TESTOWNER B8EAC1",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "276.54"
+  },
+  {
+   "control_number": "45-25354",
+   "map_number": "45-010. -209.000",
+   "owner": "TESTOWNER B96966",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "517.09"
+  },
+  {
+   "control_number": "48-65872",
+   "map_number": "48-030. -101.000",
+   "owner": "TESTOWNER 8D819B",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "838.02"
+  },
+  {
+   "control_number": "49-66492",
+   "map_number": "49-022. -111.000",
+   "owner": "TESTOWNER AD47F1",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,436.03"
+  },
+  {
+   "control_number": "50-68751",
+   "map_number": "50-017. -303.000",
+   "owner": "TESTOWNER 34AC0B LLC",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "6,140.93"
+  },
+  {
+   "control_number": "57-75887",
+   "map_number": "57-015. -423.001",
+   "owner": "TESTOWNER CF2BA0",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "116.51"
+  },
+  {
+   "control_number": "57-75272",
+   "map_number": "57-005. -216.001",
+   "owner": "TESTOWNER B4A6E6",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,861.96"
+  },
+  {
+   "control_number": "66-34088",
+   "map_number": "66-007. -306.000",
+   "owner": "TESTOWNER A326BE",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "151.37"
+  },
+  {
+   "control_number": "66-34521",
+   "map_number": "66-005. -208.000",
+   "owner": "TESTOWNER 5D27BC",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "21,520.98"
+  },
+  {
+   "control_number": "69-34845",
+   "map_number": "69-004. -109.000",
+   "owner": "TESTOWNER 272F1C",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,655.70"
+  },
+  {
+   "control_number": "37-18082",
+   "map_number": "37-005. -900.000",
+   "owner": "TESTOWNER 49F1B9",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "338.93"
+  },
+  {
+   "control_number": "54-29731",
+   "map_number": "54-008. -204.000",
+   "owner": "TESTOWNER EE2A41",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,930.70"
+  },
+  {
+   "control_number": "54-29762",
+   "map_number": "54-006. -304.000",
+   "owner": "TESTOWNER 5EA207",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,728.33"
+  },
+  {
+   "control_number": "61-31972",
+   "map_number": "61-002. -110.000",
+   "owner": "TESTOWNER 7A8107",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,707.20"
+  },
+  {
+   "control_number": "61-32001",
+   "map_number": "61-007. -102.000",
+   "owner": "TESTOWNER A5CFC0",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,471.36"
+  },
+  {
+   "control_number": "78-3578",
+   "map_number": "78-031. -200.000",
+   "owner": "TESTOWNER 0F4668",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "5,296.28"
+  },
+  {
+   "control_number": "77-1828",
+   "map_number": "77-015. -403.000",
+   "owner": "TESTOWNER F081B2",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,199.83"
+  },
+  {
+   "control_number": "76-969",
+   "map_number": "76-008. -111.000",
+   "owner": "TESTOWNER A1453C",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "2,781.92"
+  },
+  {
+   "control_number": "91-108048",
+   "map_number": "91-008. -313.000",
+   "owner": "TESTOWNER A02B25",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,761.61"
+  },
+  {
+   "control_number": "89-7304",
+   "map_number": "89-004. -606.000",
+   "owner": "TESTOWNER 423FE7",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "4,645.23"
+  },
+  {
+   "control_number": "90-12098",
+   "map_number": "90-002. -126.001",
+   "owner": "TESTOWNER FE58C6",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "3,016.09"
+  },
+  {
+   "control_number": "87-10627",
+   "map_number": "87-010. -219.000",
+   "owner": "TESTOWNER B7E8BC",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "948.59"
+  },
+  {
+   "control_number": "90-11844",
+   "map_number": "90-001. -210.000",
+   "owner": "TESTOWNER C26106 INC",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,794.42"
+  },
+  {
+   "control_number": "21-117089",
+   "map_number": "21-025. -000.050",
+   "owner": "TESTOWNER 6D26A9",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "773.25"
+  },
+  {
+   "control_number": "87-9998",
+   "map_number": "87-017. -420.000",
+   "owner": "TESTOWNER 34A911",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "1,276.88"
+  },
+  {
+   "control_number": "66-33903",
+   "map_number": "66-028. -104.000",
+   "owner": "TESTOWNER 7870A7",
+   "sale": "9/8/2025 Upset Sale",
+   "sale_date": "2025-09-08",
+   "sale_kind": "Upset Sale",
+   "surplus_amount": "45,643.38"
+  },
+  {
+   "control_number": "33-20756",
+   "map_number": "33-013. -417.000",
+   "owner": "TESTOWNER 7E3AA2",
+   "sale": "12/09/2025 Judicial Sale",
+   "sale_date": "2025-12-09",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "15,764.19"
+  },
+  {
+   "control_number": "49-67024",
+   "map_number": "49-027. -151.000",
+   "owner": "TESTOWNER 508D84",
+   "sale": "12/09/2025 Judicial Sale",
+   "sale_date": "2025-12-09",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "6,612.79"
+  },
+  {
+   "control_number": "56-14119",
+   "map_number": "56-101. -408.000",
+   "owner": "TESTOWNER E87F3B",
+   "sale": "12/09/2025 Judicial Sale",
+   "sale_date": "2025-12-09",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "1,249.83"
+  },
+  {
+   "control_number": "57-75118",
+   "map_number": "57-015. -335.000",
+   "owner": "TESTOWNER 730C0A",
+   "sale": "12/09/2025 Judicial Sale",
+   "sale_date": "2025-12-09",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "9,444.09"
+  },
+  {
+   "control_number": "60-76820",
+   "map_number": "60-027. -215.000",
+   "owner": "TESTOWNER 4DCB3F",
+   "sale": "12/09/2025 Judicial Sale",
+   "sale_date": "2025-12-09",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "10,002.72"
+  },
+  {
+   "control_number": "82-5586",
+   "map_number": "82-013. -221.000",
+   "owner": "TESTOWNER 760CE6",
+   "sale": "12/09/2025 Judicial Sale",
+   "sale_date": "2025-12-09",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "1,655.53"
+  },
+  {
+   "control_number": "90-12278",
+   "map_number": "90-026. -418.000",
+   "owner": "TESTOWNER 4FBF80",
+   "sale": "12/09/2025 Judicial Sale",
+   "sale_date": "2025-12-09",
+   "sale_kind": "Judicial Sale",
+   "surplus_amount": "17,799.77"
+  },
+  {
+   "control_number": "81-5296",
+   "map_number": "81-007. -206.000",
+   "owner": "TESTOWNER EBA53C LLC",
+   "sale": "3/13/2026 Private Sale",
+   "sale_date": "2026-03-13",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "7,105.23"
+  },
+  {
+   "control_number": "16-49898",
+   "map_number": "13-016. -051.000",
+   "owner": "TESTOWNER 96504B CO",
+   "sale": "3/13/2026 Private Sale",
+   "sale_date": "2026-03-13",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "100.00"
+  },
+  {
+   "control_number": "16-49899",
+   "map_number": "13-016. -055.000",
+   "owner": "TESTOWNER 96504B CO",
+   "sale": "3/13/2026 Private Sale",
+   "sale_date": "2026-03-13",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "18.08"
+  },
+  {
+   "control_number": "16-50250",
+   "map_number": "13-016. -061.000",
+   "owner": "TESTOWNER 3864C2 LLC",
+   "sale": "3/13/2026 Private Sale",
+   "sale_date": "2026-03-13",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "100.00"
+  },
+  {
+   "control_number": "43-24768",
+   "map_number": "43-011. -101.000",
+   "owner": "TESTOWNER 5F278C",
+   "sale": "3/13/2026 Private Sale",
+   "sale_date": "2026-03-13",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "13,494.82"
+  },
+  {
+   "control_number": "77-2349",
+   "map_number": "77-009. -414.000",
+   "owner": "TESTOWNER E4B05E",
+   "sale": "3/13/2026 Private Sale",
+   "sale_date": "2026-03-13",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "6,117.12"
+  },
+  {
+   "control_number": "81-4946",
+   "map_number": "81-004. -328.000",
+   "owner": "TESTOWNER 8D0431",
+   "sale": "3/13/2026 Private Sale",
+   "sale_date": "2026-03-13",
+   "sale_kind": "Private Sale",
+   "surplus_amount": "181.98"
+  }
+ ],
+ "url": "https://www.cambriacountypa.gov/download/87/surplus-funds/14932/surplus-funds-list-as-of-6-29-26.pdf"
+}

@@ -1,0 +1,36 @@
+{
+ "file": "https://example.org/made-up-export.zip",
+ "rows": [
+  {
+   "account": "32927",
+   "addr1": "1 TEST ST",
+   "addr2": "",
+   "amount": "1046.05",
+   "city": "BOERNE",
+   "owner1": "TESTOWNER A",
+   "owner2": "TESTOWNER B",
+   "prop_type": "MH",
+   "state": "TX",
+   "years": [
+    2021,
+    2025
+   ],
+   "zip": "78006"
+  },
+  {
+   "account": "9",
+   "addr1": "1 TEST ST",
+   "addr2": "",
+   "amount": "10.00",
+   "city": "BOERNE",
+   "owner1": "TESTOWNER C",
+   "owner2": "",
+   "prop_type": "R",
+   "state": "TX",
+   "years": [
+    2025
+   ],
+   "zip": "78006"
+  }
+ ]
+}
