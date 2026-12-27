@@ -1,0 +1,30 @@
+source_id: wa.chelan.parcels
+state: WA
+# Chelan County, WA: the county's own parcel service (48,949 rows on 2026-12-23), polygons
+# joined to the assessor's PACS table: owner, mailing and site address. No value fields.
+layer_url: https://topo.co.chelan.wa.us/arcgis/rest/services/AS/Parcels/MapServer/0
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "007"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: sde_CHELAN_Property_Polygons__2
+  owner1: sde_CHELAN_PACS_TABLE_Owner_Nam
+  mail_line1: sde_CHELAN_PACS_TABLE_Address_1
+  mail_line2: sde_CHELAN_PACS_TABLE_Address_2
+  mail_city: sde_CHELAN_PACS_TABLE_City
+  mail_state: sde_CHELAN_PACS_TABLE_State
+  mail_zip: sde_CHELAN_PACS_TABLE_Zip
+  situs_line1: SG_Address
+  situs_city: sde_CHELAN_PACS_TABLE_Situs_Cit
+  situs_state: sde_CHELAN_PACS_TABLE_Situs_Sta
+  situs_zip: sde_CHELAN_PACS_TABLE_Situs_Zip
+value_basis: "The layer has no value or tax-year fields, so no assessment facts are emitted."
+terms:
+  url: https://topo.co.chelan.wa.us/arcgis/rest/services/AS/Parcels/MapServer
+  summary: "Chelan County's own ArcGIS server, public MapServer, no login, token or fee; no licence, copyright or use text on the service or layer. topo.co.chelan.wa.us/robots.txt answers HTTP 404 (no rules). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

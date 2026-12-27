@@ -1,0 +1,30 @@
+source_id: ky.laurel.last_sale
+state: KY
+county_fips: "21125"
+# Laurel County KY parcel layer (the layer ky.laurel.parcels reads; 33,020 rows, 31,931 with
+# Sale1Date on 2026-12-23): each parcel's latest sale as the layer carries it. Sale1Date is
+# M/D/YYYY text. Deed is the deed book and page; Sale1Reason (the PVA's sale test) is kept as
+# doc_type_raw. 1/1/1900 is a placeholder, not read. The second latest sale (Sale2Date) is not
+# read. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 21125-<PARCEL_ID>: the
+# ky.laurel.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services6.arcgis.com/NJ301WM8YIZ0BsTK/arcgis/rest/services/Parcels/FeatureServer/0
+where: "Sale1Date > ' ' AND Sale1Date <> '1/1/1900'"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, Sale1Date, Sale1Price, Deed, Sale1Reason]
+date_field: Sale1Date
+date_format: {Sale1Date: mdy}
+single_partition: true
+uid: [PARCEL_ID, Sale1Date]
+doc_type: DEED
+doc_type_raw: {field: Sale1Reason}
+consideration: Sale1Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "21125"}   # = ky.laurel.parcels parcel_id
+terms:
+  url: https://services6.arcgis.com/NJ301WM8YIZ0BsTK/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Laurel County ArcGIS Online account (a county GIS account: county aerials, districts, roads, London zoning), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description empty; none of the account's 8 public items carries a licence or use restriction (read 2026-12-18). services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

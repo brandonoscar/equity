@@ -1,0 +1,35 @@
+source_id: ga.walker.parcels
+state: GA
+# Walker County (GA) ArcGIS Online item 'Parcels view' (owner mapx_Walker911, the organization
+# that publishes Walker County 911 and fire-district layers; 34,945 rows on 2026-12-18, last
+# edited 2025-12-11; lastname blank on 151): the Tax Assessors' WinGAP parcel regions joined to
+# the real property and owner files: owner name, owner mailing address, current fair market
+# value, digest class.
+layer_url: https://services7.arcgis.com/tzrZqCyu9DgupjuD/arcgis/rest/services/Parcels_view/FeatureServer/2
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "295"}
+fields:
+  parcel_id: Parcel_No   # '0272     015' (whitespace removed in the key)
+  owner1: lastname       # the full owner string (firstname is blank on every row)
+  # WinGAP owner lines: address3 holds the street on 34,671 rows; address1 (5,365 rows) is
+  # mostly a second owner or c/o line and holds the street on the 31 rows where address3 is
+  # blank; address2 is nearly always blank. The street is the first of address3, address2,
+  # address1; address1 is not mapped as a second owner.
+  mail_line1: {first_of: [address3, address2, address1]}
+  mail_city: city
+  mail_state: state
+  mail_zip: zip_code
+  total_value: curr_val
+  tax_year: {as_retrieved: true}
+  land_use_code: digclass  # digest class ('R', 'A', 'C', 'E', ...)
+extra_pii: [address1, address2, address3]   # first_of street lines: pseudonymized in fixtures
+value_basis: "curr_val = current value from the Tax Assessors' WinGAP real property file (Georgia appraises at 100% of fair market value; the 40% assessed value is not in the layer); 0 or null on 221 rows. prev_val, histval1-3 (with histyr1-3) and the a_value / p_value parts are not mapped. The layer has no roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. The site address (house_no, stdirect, street_nam, sttype) is not mapped: house_no is 0 or null on 6,716 rows, which would put a false house number on the line. homeexempt (WinGAP exemption codes such as 'S0', 'S1') is not mapped: the layer does not define the codes."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=25f7a838e66244ecb2ea0d3fb56c66e3
+  summary: "ArcGIS Online item 'Parcels view' (owner mapx_Walker911; snippet 'parcels'), public hosted feature view, no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no resale, redistribution or mailing-list clause. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

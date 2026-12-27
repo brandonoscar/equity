@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "7178 TEST ST",
+   "APPRAISAL": 99000,
+   "ASSESSMENT": 24750,
+   "DEED_BOOK": "   00130",
+   "DEED_PAGE": "   00434",
+   "GISLINK": "078001    00300",
+   "IMPVAL": 9600,
+   "LANDMKTVAL": 89400,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 1643F8",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 1,
+   "OWNER": "TESTOWNER 219625",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "8822 TEST ST",
+   "APPRAISAL": 258500,
+   "ASSESSMENT": 64625,
+   "DEED_BOOK": "    6915",
+   "DEED_PAGE": "     685",
+   "GISLINK": "078005    07402",
+   "IMPVAL": 199500,
+   "LANDMKTVAL": 59000,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 6C0FE7",
+   "MAILCITY": "KODAK",
+   "OBJECTID": 2,
+   "OWNER": "TESTOWNER D6B83A",
+   "STATE": "TN",
+   "YRBLT": 1980,
+   "ZIP": "37764",
+   "ZONING": "R-1"
+  },
+  {
+   "ADDRESS": "5450 TEST ST",
+   "APPRAISAL": 253700,
+   "ASSESSMENT": 63425,
+   "DEED_BOOK": "     492",
+   "DEED_PAGE": "     147",
+   "GISLINK": "078001    00200",
+   "IMPVAL": 195400,
+   "LANDMKTVAL": 58300,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER B2E041",
+   "MAILCITY": "STRAW PLAINS",
+   "OBJECTID": 3,
+   "OWNER": "TESTOWNER 2B9FAE",
+   "STATE": "TN",
+   "YRBLT": 1950,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "7569 TEST ST",
+   "APPRAISAL": 60200,
+   "ASSESSMENT": 15050,
+   "DEED_BOOK": "    6915",
+   "DEED_PAGE": "     685",
+   "GISLINK": "078005    07412",
+   "IMPVAL": 0,
+   "LANDMKTVAL": 60200,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 6C0FE7",
+   "MAILCITY": "KODAK",
+   "OBJECTID": 4,
+   "OWNER": "TESTOWNER D6B83A",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37764",
+   "ZONING": "R-1"
+  },
+  {
+   "ADDRESS": "1791 TEST ST",
+   "APPRAISAL": 105900,
+   "ASSESSMENT": 26475,
+   "DEED_BOOK": "    5128",
+   "DEED_PAGE": "      81",
+   "GISLINK": "078002    12904",
+   "IMPVAL": 0,
+   "LANDMKTVAL": 105900,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 7E69A7",
+   "MAILCITY": "NEW MARKET",
+   "OBJECTID": 5,
+   "OWNER": "TESTOWNER F6DBAB",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37820",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "6997 TEST ST",
+   "APPRAISAL": 234100,
+   "ASSESSMENT": 58525,
+   "DEED_BOOK": "    4971",
+   "DEED_PAGE": "     181",
+   "GISLINK": "078001O A 00100",
+   "IMPVAL": 199100,
+   "LANDMKTVAL": 35000,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER B48B02",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 6,
+   "OWNER": "TESTOWNER C1CB3D",
+   "STATE": "TN",
+   "YRBLT": 1997,
+   "ZIP": "37871",
+   "ZONING": "R-1"
+  },
+  {
+   "ADDRESS": "3901 TEST ST",
+   "APPRAISAL": 305900,
+   "ASSESSMENT": 76475,
+   "DEED_BOOK": "    5972",
+   "DEED_PAGE": "     393",
+   "GISLINK": "078005M B 00100",
+   "IMPVAL": 245900,
+   "LANDMKTVAL": 60000,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 3BB40C",
+   "MAILCITY": "KODAK",
+   "OBJECTID": 7,
+   "OWNER": "TESTOWNER E1A41F",
+   "STATE": "TN",
+   "YRBLT": 2007,
+   "ZIP": "37764",
+   "ZONING": "R-1"
+  },
+  {
+   "ADDRESS": "3714 TEST ST",
+   "APPRAISAL": 371300,
+   "ASSESSMENT": 92825,
+   "DEED_BOOK": "    3217",
+   "DEED_PAGE": "     685",
+   "GISLINK": "078002    12903",
+   "IMPVAL": 262700,
+   "LANDMKTVAL": 108600,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER BB22FF",
+   "MAILCITY": "NEW MARKET",
+   "OBJECTID": 8,
+   "OWNER": "TESTOWNER 5E0D82",
+   "STATE": "TN",
+   "YRBLT": 1999,
+   "ZIP": "37820",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "2210 TEST ST",
+   "APPRAISAL": 5000,
+   "ASSESSMENT": 1250,
+   "DEED_BOOK": "     512",
+   "DEED_PAGE": "     401",
+   "GISLINK": "078004    02002",
+   "IMPVAL": 0,
+   "LANDMKTVAL": 5000,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER D9EE5C",
+   "MAILCITY": "STRAWPLAINS",
+   "OBJECTID": 9,
+   "OWNER": "TESTOWNER 3308C9",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "891 TEST ST",
+   "APPRAISAL": 166900,
+   "ASSESSMENT": 41725,
+   "DEED_BOOK": "    6167",
+   "DEED_PAGE": "     158",
+   "GISLINK": "078002    12900",
+   "IMPVAL": 94400,
+   "LANDMKTVAL": 72500,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 3947E1",
+   "MAILCITY": "NEW MARKET",
+   "OBJECTID": 10,
+   "OWNER": "TESTOWNER 1F132C",
+   "STATE": "TN",
+   "YRBLT": 1940,
+   "ZIP": "37820",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "7734 TEST ST",
+   "APPRAISAL": 370100,
+   "ASSESSMENT": 92525,
+   "DEED_BOOK": "    5875",
+   "DEED_PAGE": "     684",
+   "GISLINK": "078002    12902",
+   "IMPVAL": 316500,
+   "LANDMKTVAL": 53600,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 64E7F9",
+   "MAILCITY": "NEW MARKET",
+   "OBJECTID": 11,
+   "OWNER": "TESTOWNER 354722",
+   "STATE": "TN",
+   "YRBLT": 1985,
+   "ZIP": "37820",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "5813 TEST ST",
+   "APPRAISAL": 331900,
+   "ASSESSMENT": 82975,
+   "DEED_BOOK": "    3127",
+   "DEED_PAGE": "     527",
+   "GISLINK": "078002    12901",
+   "IMPVAL": 264400,
+   "LANDMKTVAL": 67500,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER FCCACE",
+   "MAILCITY": "NEW MARKET",
+   "OBJECTID": 12,
+   "OWNER": "TESTOWNER A70613",
+   "STATE": "TN",
+   "YRBLT": 1965,
+   "ZIP": "37820",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "6104 TEST ST",
+   "APPRAISAL": 60300,
+   "ASSESSMENT": 15075,
+   "DEED_BOOK": "    6551",
+   "DEED_PAGE": "     436",
+   "GISLINK": "078002    07618",
+   "IMPVAL": 0,
+   "LANDMKTVAL": 60300,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 45D69E",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 13,
+   "OWNER": "TESTOWNER BF01EA",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "9080 TEST ST",
+   "APPRAISAL": 70800,
+   "ASSESSMENT": 17700,
+   "DEED_BOOK": "    6905",
+   "DEED_PAGE": "      57",
+   "GISLINK": "078002    07615",
+   "IMPVAL": 7800,
+   "LANDMKTVAL": 63000,
+   "LANDUSE": " ",
+   "MAILADDR": "TESTOWNER 98B260",
+   "MAILCITY": "KNOXVILLE",
+   "OBJECTID": 14,
+   "OWNER": "TESTOWNER 980A63",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37918",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "322 TEST ST",
+   "APPRAISAL": 445100,
+   "ASSESSMENT": 111275,
+   "DEED_BOOK": "    7038",
+   "DEED_PAGE": "     653",
+   "GISLINK": "078002    03901",
+   "IMPVAL": 321600,
+   "LANDMKTVAL": 278500,
+   "LANDUSE": "11:74:81:83 - MULTIPLE LAND USES",
+   "MAILADDR": "TESTOWNER 5F9207",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 15,
+   "OWNER": "TESTOWNER D62644",
+   "STATE": "TN",
+   "YRBLT": 1997,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "7783 TEST ST",
+   "APPRAISAL": 514700,
+   "ASSESSMENT": 128675,
+   "DEED_BOOK": "    6551",
+   "DEED_PAGE": "     436",
+   "GISLINK": "078002    07600",
+   "IMPVAL": 431500,
+   "LANDMKTVAL": 83200,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 45D69E",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 16,
+   "OWNER": "TESTOWNER BF01EA",
+   "STATE": "TN",
+   "YRBLT": 1993,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "977 TEST ST",
+   "APPRAISAL": 381300,
+   "ASSESSMENT": 95325,
+   "DEED_BOOK": "    6108",
+   "DEED_PAGE": "     197",
+   "GISLINK": "078002    07501",
+   "IMPVAL": 271800,
+   "LANDMKTVAL": 109500,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 8BD3FD",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 17,
+   "OWNER": "TESTOWNER A77D0E",
+   "STATE": "TN",
+   "YRBLT": 2007,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "6229 TEST ST",
+   "APPRAISAL": 440900,
+   "ASSESSMENT": 110225,
+   "DEED_BOOK": "    6108",
+   "DEED_PAGE": "     199",
+   "GISLINK": "078002    07500",
+   "IMPVAL": 279600,
+   "LANDMKTVAL": 161300,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 8BD3FD",
+   "MAILCITY": "STRAW PLAINS",
+   "OBJECTID": 18,
+   "OWNER": "TESTOWNER A77D0E",
+   "STATE": "TN",
+   "YRBLT": 1969,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "2614 TEST ST",
+   "APPRAISAL": 475300,
+   "ASSESSMENT": 118825,
+   "DEED_BOOK": "    2201",
+   "DEED_PAGE": "     184",
+   "GISLINK": "078002    08002",
+   "IMPVAL": 327100,
+   "LANDMKTVAL": 148200,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 00A7BA",
+   "MAILCITY": "STRAW PLAINS",
+   "OBJECTID": 19,
+   "OWNER": "TESTOWNER 354967",
+   "STATE": "TN",
+   "YRBLT": 1982,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "2257 TEST ST",
+   "APPRAISAL": 110700,
+   "ASSESSMENT": 27675,
+   "DEED_BOOK": "    3185",
+   "DEED_PAGE": "      61",
+   "GISLINK": "078003    00200",
+   "IMPVAL": 82400,
+   "LANDMKTVAL": 28300,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 287373",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 20,
+   "OWNER": "TESTOWNER B635BE",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "5382 TEST ST",
+   "APPRAISAL": 445300,
+   "ASSESSMENT": 111325,
+   "DEED_BOOK": "    6817",
+   "DEED_PAGE": "      34",
+   "GISLINK": "078002L B 00300",
+   "IMPVAL": 385300,
+   "LANDMKTVAL": 60000,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 0AFFE5",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 21,
+   "OWNER": "TESTOWNER 6692A2",
+   "STATE": "TN",
+   "YRBLT": 2022,
+   "ZIP": "37871",
+   "ZONING": "R-1"
+  },
+  {
+   "ADDRESS": "8944 TEST ST",
+   "APPRAISAL": 481300,
+   "ASSESSMENT": 120325,
+   "DEED_BOOK": "     442",
+   "DEED_PAGE": "     585",
+   "GISLINK": "078003    00703",
+   "IMPVAL": 442900,
+   "LANDMKTVAL": 38400,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER BDBA2A",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 22,
+   "OWNER": "TESTOWNER 8ABA60",
+   "STATE": "TN",
+   "YRBLT": 2000,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "3192 TEST ST",
+   "APPRAISAL": 38400,
+   "ASSESSMENT": 9600,
+   "DEED_BOOK": "    5024",
+   "DEED_PAGE": "     523",
+   "GISLINK": "078003    00701",
+   "IMPVAL": 0,
+   "LANDMKTVAL": 38400,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER E7B7B3",
+   "MAILCITY": "STRAWBERRY PLAINS",
+   "OBJECTID": 23,
+   "OWNER": "TESTOWNER 2068C4",
+   "STATE": "TN",
+   "YRBLT": 0,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "8675 TEST ST",
+   "APPRAISAL": 367400,
+   "ASSESSMENT": 91850,
+   "DEED_BOOK": "    6662",
+   "DEED_PAGE": "     562",
+   "GISLINK": "078003    00700",
+   "IMPVAL": 294500,
+   "LANDMKTVAL": 72900,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER E7B7B3",
+   "MAILCITY": "STRAW PLAINS",
+   "OBJECTID": 24,
+   "OWNER": "TESTOWNER CBB6B7",
+   "STATE": "TN",
+   "YRBLT": 2006,
+   "ZIP": "37871",
+   "ZONING": "A-1"
+  },
+  {
+   "ADDRESS": "998 TEST ST",
+   "APPRAISAL": 307900,
+   "ASSESSMENT": 76975,
+   "DEED_BOOK": "    6484",
+   "DEED_PAGE": "     594",
+   "GISLINK": "078003    00500",
+   "IMPVAL": 245600,
+   "LANDMKTVAL": 62300,
+   "LANDUSE": "11 - HOUSEHOLD UNITS",
+   "MAILADDR": "TESTOWNER 9FDF66",
+   "MAILCITY": "DANDRIDGE",
+   "OBJECTID": 25,
+   "OWNER": "TESTOWNER 79E3DE",
+   "STATE": "TN",
+   "YRBLT": 1981,
+   "ZIP": "37725",
+   "ZONING": "A-1"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/Parcel_Sevier_County/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.6560645,
+    36.0419319
+   ]
+  },
+  {
+   "centroid": [
+    -83.5981494,
+    35.9960257
+   ]
+  },
+  {
+   "centroid": [
+    -83.6569915,
+    36.0419361
+   ]
+  },
+  {
+   "centroid": [
+    -83.5987416,
+    35.9958064
+   ]
+  },
+  {
+   "centroid": [
+    -83.6391609,
+    36.0297372
+   ]
+  },
+  {
+   "centroid": [
+    -83.657073,
+    36.0414972
+   ]
+  },
+  {
+   "centroid": [
+    -83.5972153,
+    35.9954356
+   ]
+  },
+  {
+   "centroid": [
+    -83.6387176,
+    36.0287734
+   ]
+  },
+  {
+   "centroid": [
+    -83.6443062,
+    36.012743
+   ]
+  },
+  {
+   "centroid": [
+    -83.6380732,
+    36.0309928
+   ]
+  },
+  {
+   "centroid": [
+    -83.637851,
+    36.0294026
+   ]
+  },
+  {
+   "centroid": [
+    -83.6374155,
+    36.0299257
+   ]
+  },
+  {
+   "centroid": [
+    -83.6536264,
+    36.0351257
+   ]
+  },
+  {
+   "centroid": [
+    -83.6545892,
+    36.0348394
+   ]
+  },
+  {
+   "centroid": [
+    -83.66036,
+    36.0261945
+   ]
+  },
+  {
+   "centroid": [
+    -83.6527869,
+    36.0353828
+   ]
+  },
+  {
+   "centroid": [
+    -83.6526519,
+    36.0343334
+   ]
+  },
+  {
+   "centroid": [
+    -83.6516134,
+    36.0339788
+   ]
+  },
+  {
+   "centroid": [
+    -83.646604,
+    36.0320801
+   ]
+  },
+  {
+   "centroid": [
+    -83.6307575,
+    36.0269516
+   ]
+  },
+  {
+   "centroid": [
+    -83.6358816,
+    36.0258447
+   ]
+  },
+  {
+   "centroid": [
+    -83.6271988,
+    36.0241026
+   ]
+  },
+  {
+   "centroid": [
+    -83.6264731,
+    36.0240779
+   ]
+  },
+  {
+   "centroid": [
+    -83.625945,
+    36.0232445
+   ]
+  },
+  {
+   "centroid": [
+    -83.6292425,
+    36.0234953
+   ]
+  }
+ ],
+ "where": "1=1"
+}

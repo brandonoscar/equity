@@ -1,0 +1,28 @@
+source_id: va.campbell.last_sale
+state: VA
+county_fips: "51031"
+# Campbell County VA parcel layer (the layer va.campbell.parcels reads; 37,742 rows, 34,886 with
+# SALE1D on 2026-12-23): each parcel's latest sale as the layer carries it. INSTRUMENT is the
+# clerk's instrument number. One DEED instrument per parcel and sale date, the seller as grantor,
+# the price as consideration (0 or blank = none), linked to 51031-<MAP_NUMBER>: the
+# va.campbell.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/6
+where: "SALE1D >= DATE '1901-01-01' AND SALE1D <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, MAP_NUMBER, SALE1D, SALE1AMT, INSTRUMENT, GRANTOR1]
+date_field: SALE1D
+single_partition: true
+uid: [MAP_NUMBER, SALE1D]
+doc_type: DEED
+doc_type_raw: Campbell County VA assessor last sale
+consideration: SALE1AMT
+parties:
+  - {role: grantor, name: GRANTOR1}
+parcel: {kind: pin, field: MAP_NUMBER, county_fips: "51031"}   # = va.campbell.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ea8855ab6b3941d5be18b16918cc28aa
+  summary: "ArcGIS Online organization 'Campbell County, Virginia' (urlKey CampbellVA, item owner GIS_Office_CampbellVA), item 'Parcel Ownership' ('Parcel data with Real Estate Records'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-18): 'Campbell County assumes no liability from use of these maps or data ... provided without warranty of any kind ... anyone using the data does so at their own risk'; no resale, redistribution, commercial-use or mailing-list clause, and none on the organization's other 79 public items. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

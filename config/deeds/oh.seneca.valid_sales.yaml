@@ -1,0 +1,28 @@
+source_id: oh.seneca.valid_sales
+state: OH
+county_fips: "39147"
+# Seneca County OH valid sales of 2025 ('2025_Valid_Sales'; 46,147 parcels on 2026-12-23, 880
+# with a sale): sale date, price and deed volume/page. The table's columns are unnamed
+# (F2025_Va_11 is the date, F2025_Va_13 the price, F2025_Val_5 the volume/page, read from their
+# contents), and the name column is not labelled seller or buyer, so no party is read.
+# F2025_Valid is the oh.seneca.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/b8eHPJ5KRnX3dHNa/arcgis/rest/services/2025_Valid_Sales/FeatureServer/0
+where: "F2025_Va_11 > ' '"
+single_partition: true
+order_by: [FID]
+select: [FID, F2025_Valid, F2025_Va_11, F2025_Va_13, F2025_Val_5]
+date_field: F2025_Va_11
+date_format: {F2025_Va_11: mdy}
+uid: [F2025_Valid, F2025_Va_11]
+doc_type: DEED
+doc_type_raw: Seneca County OH valid sale
+consideration: F2025_Va_13
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: F2025_Valid, county_fips: "39147"}   # = oh.seneca.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=82a9b902100c43698a92914a57cc1775
+  summary: "Seneca County OH - GIS ArcGIS Online organization, item 'Seneca_County_Parcels', public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-23): informational only, not a substitute for official records, no liability; no resale, redistribution, bulk or automation clause. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

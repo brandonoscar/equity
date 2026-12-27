@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "0000000000000034",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "69.41",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2023-11-10",
+   "owner": "",
+   "past_due": "203.72",
+   "penalty": "0.00",
+   "site_address": "2970 TEST ST",
+   "site_city": "LANDER",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "134.31",
+   "tax_years": "2023",
+   "type": "OT"
+  },
+  {
+   "account": "0000000000000037",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "1258.16",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "2242.97",
+   "penalty": "0.00",
+   "site_address": "2577 TEST ST",
+   "site_city": "RIVERTON",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "984.81",
+   "tax_years": "2017 2018 2019 2020 2021 2022",
+   "type": "OT"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/FremontWY"
+}

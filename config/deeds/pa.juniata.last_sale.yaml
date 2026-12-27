@@ -1,0 +1,28 @@
+source_id: pa.juniata.last_sale
+state: PA
+county_fips: "42067"
+# Juniata County PA parcel layer (the layer pa.juniata.parcels reads; 13,624 rows, 13,523 with
+# Sale_Date on 2026-12-23): each parcel's latest sale as the layer carries it. Deed_Book /
+# Deed_Page or Instrument is the deed reference. One DEED instrument per parcel and sale date,
+# the seller as grantor, the price as consideration (0 or blank = none), linked to 42067-<PIN>:
+# the pa.juniata.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/JuniataCounty/MapServer/0
+where: "Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, Sale_Date, Sale_Price, Deed_Book, Deed_Page, Instrument, Grantor]
+date_field: Sale_Date
+single_partition: true
+uid: [PIN, Sale_Date]
+doc_type: DEED
+doc_type_raw: Juniata County PA assessor last sale
+consideration: Sale_Price
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: PIN, county_fips: "42067"}   # = pa.juniata.parcels parcel_id
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/JuniataCounty/MapServer/0
+  summary: "Juniata County PA parcels (copyright 'Juniata County, Pennsylvania'; 'polygon coverage representing Juniata County properties') served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 13,624 polygons on 2026-12-18. No licence or use-restriction text on the service or layer (read 2026-12-18). mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

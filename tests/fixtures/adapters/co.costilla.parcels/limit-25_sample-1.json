@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "Address": "5927 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 1,
+   "Owner_Name": "TESTOWNER 56B04C",
+   "Parcel": 40001721,
+   "State": "CO",
+   "ZIP": "81123-0189"
+  },
+  {
+   "Address": "5605 TEST ST",
+   "City": "SAN LUIS",
+   "OBJECTID": 2,
+   "Owner_Name": "TESTOWNER 2ED88C",
+   "Parcel": 71412061,
+   "State": "CO",
+   "ZIP": "81152-0100"
+  },
+  {
+   "Address": "3310 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 3,
+   "Owner_Name": "TESTOWNER A96530",
+   "Parcel": 40001371,
+   "State": "CO",
+   "ZIP": "81123-9116"
+  },
+  {
+   "Address": "3731 TEST ST",
+   "City": "MODESTO",
+   "OBJECTID": 4,
+   "Owner_Name": "TESTOWNER 50E16B",
+   "Parcel": 71412052,
+   "State": "CA",
+   "ZIP": "953554516"
+  },
+  {
+   "Address": "1956 TEST ST",
+   "City": "COLORADO SPRINGS",
+   "OBJECTID": 5,
+   "Owner_Name": "TESTOWNER 32FC21",
+   "Parcel": 40001372,
+   "State": "CO",
+   "ZIP": "80919"
+  },
+  {
+   "Address": "3172 TEST ST",
+   "City": "PINE HAVEN",
+   "OBJECTID": 6,
+   "Owner_Name": "TESTOWNER 727383",
+   "Parcel": 71412062,
+   "State": "WY",
+   "ZIP": "82721-9214"
+  },
+  {
+   "Address": "7692 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 7,
+   "Owner_Name": "TESTOWNER EAFC5A",
+   "Parcel": 40001373,
+   "State": "CO",
+   "ZIP": "81123"
+  },
+  {
+   "Address": "1711 TEST ST",
+   "City": "WARNER ROBINS ",
+   "OBJECTID": 8,
+   "Owner_Name": "TESTOWNER CCA936",
+   "Parcel": 71410736,
+   "State": "GA ",
+   "ZIP": "31088"
+  },
+  {
+   "Address": "3633 TEST ST",
+   "City": "GRAPEVINE",
+   "OBJECTID": 9,
+   "Owner_Name": "TESTOWNER 247D45",
+   "Parcel": 40001374,
+   "State": "TX",
+   "ZIP": "76051"
+  },
+  {
+   "Address": "9024 TEST ST",
+   "City": "SALINAS",
+   "OBJECTID": 10,
+   "Owner_Name": "TESTOWNER D1EA08",
+   "Parcel": 71412065,
+   "State": "CA",
+   "ZIP": "93905-2819"
+  },
+  {
+   "Address": "7016 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 11,
+   "Owner_Name": "TESTOWNER 0E7955",
+   "Parcel": 40000890,
+   "State": "CO",
+   "ZIP": "81123-9109"
+  },
+  {
+   "Address": "6228 TEST ST",
+   "City": "FORT GARLAND",
+   "OBJECTID": 12,
+   "Owner_Name": "TESTOWNER 6B2F14",
+   "Parcel": 60000120,
+   "State": "CO",
+   "ZIP": "811330036"
+  },
+  {
+   "Address": "5605 TEST ST",
+   "City": "SAN LUIS",
+   "OBJECTID": 13,
+   "Owner_Name": "TESTOWNER 2ED88C",
+   "Parcel": 71221280,
+   "State": "CO",
+   "ZIP": "81152-0100"
+  },
+  {
+   "Address": "7016 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 14,
+   "Owner_Name": "TESTOWNER 0E7955",
+   "Parcel": 40000890,
+   "State": "CO",
+   "ZIP": "81123-9109"
+  },
+  {
+   "Address": "7016 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 15,
+   "Owner_Name": "TESTOWNER B20D03",
+   "Parcel": 40000880,
+   "State": "CO",
+   "ZIP": "81123-9109"
+  },
+  {
+   "Address": "7016 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 16,
+   "Owner_Name": "TESTOWNER B20D03",
+   "Parcel": 40000880,
+   "State": "CO",
+   "ZIP": "81123-9109"
+  },
+  {
+   "Address": "7016 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 17,
+   "Owner_Name": "TESTOWNER B20D03",
+   "Parcel": 40000880,
+   "State": "CO",
+   "ZIP": "81123-9109"
+  },
+  {
+   "Address": "6011 TEST ST",
+   "City": "SAN CLEMENTE",
+   "OBJECTID": 18,
+   "Owner_Name": "TESTOWNER 60D12C INC",
+   "Parcel": 10008290,
+   "State": "CA",
+   "ZIP": "92672-3998"
+  },
+  {
+   "Address": "4779 TEST ST",
+   "City": "HARTLEY",
+   "OBJECTID": 19,
+   "Owner_Name": "TESTOWNER CC6DA7 LLC",
+   "Parcel": 40000691,
+   "State": "TX",
+   "ZIP": "79044"
+  },
+  {
+   "Address": "4779 TEST ST",
+   "City": "HARTLEY",
+   "OBJECTID": 20,
+   "Owner_Name": "TESTOWNER CC6DA7 LLC",
+   "Parcel": 40002820,
+   "State": "TX",
+   "ZIP": "79044"
+  },
+  {
+   "Address": "5927 TEST ST",
+   "City": "BLANCA",
+   "OBJECTID": 21,
+   "Owner_Name": "TESTOWNER 56B04C",
+   "Parcel": 40002720,
+   "State": "CO",
+   "ZIP": "81123-0189"
+  },
+  {
+   "Address": "4779 TEST ST",
+   "City": "HARTLEY",
+   "OBJECTID": 22,
+   "Owner_Name": "TESTOWNER CC6DA7 LLC",
+   "Parcel": 40002040,
+   "State": "TX",
+   "ZIP": "79044"
+  },
+  {
+   "Address": "4779 TEST ST",
+   "City": "HARTLEY",
+   "OBJECTID": 23,
+   "Owner_Name": "TESTOWNER CC6DA7 LLC",
+   "Parcel": 40002041,
+   "State": "TX",
+   "ZIP": "79044"
+  },
+  {
+   "Address": "4779 TEST ST",
+   "City": "HARTLEY",
+   "OBJECTID": 24,
+   "Owner_Name": "TESTOWNER CC6DA7 LLC",
+   "Parcel": 40001510,
+   "State": "TX",
+   "ZIP": "79044"
+  },
+  {
+   "Address": "4779 TEST ST",
+   "City": "HARTLEY",
+   "OBJECTID": 25,
+   "Owner_Name": "TESTOWNER CC6DA7 LLC",
+   "Parcel": 40001510,
+   "State": "TX",
+   "ZIP": "79044"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPolygon_CostillaCO/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -105.5217094,
+    37.4279444
+   ]
+  },
+  {
+   "centroid": [
+    -105.65914,
+    37.0396899
+   ]
+  },
+  {
+   "centroid": [
+    -105.4991292,
+    37.4038015
+   ]
+  },
+  {
+   "centroid": [
+    -105.6632029,
+    37.0397332
+   ]
+  },
+  {
+   "centroid": [
+    -105.4990321,
+    37.409219
+   ]
+  },
+  {
+   "centroid": [
+    -105.6565924,
+    37.0396963
+   ]
+  },
+  {
+   "centroid": [
+    -105.4990637,
+    37.4074065
+   ]
+  },
+  {
+   "centroid": [
+    -105.6520244,
+    37.0387794
+   ]
+  },
+  {
+   "centroid": [
+    -105.4990954,
+    37.4055941
+   ]
+  },
+  {
+   "centroid": [
+    -105.6541131,
+    37.0387528
+   ]
+  },
+  {
+   "centroid": [
+    -105.4869794,
+    37.3998687
+   ]
+  },
+  {
+   "centroid": [
+    -105.4308206,
+    37.4309689
+   ]
+  },
+  {
+   "centroid": [
+    -105.4713441,
+    37.0908942
+   ]
+  },
+  {
+   "centroid": [
+    -105.5126083,
+    37.3968957
+   ]
+  },
+  {
+   "centroid": [
+    -105.4908108,
+    37.4037175
+   ]
+  },
+  {
+   "centroid": [
+    -105.4845082,
+    37.4086291
+   ]
+  },
+  {
+   "centroid": [
+    -105.5035651,
+    37.4102199
+   ]
+  },
+  {
+   "centroid": [
+    -105.3821453,
+    37.3047665
+   ]
+  },
+  {
+   "centroid": [
+    -105.7453979,
+    37.3445372
+   ]
+  },
+  {
+   "centroid": [
+    -105.6647501,
+    37.323376
+   ]
+  },
+  {
+   "centroid": [
+    -105.6022087,
+    37.3787971
+   ]
+  },
+  {
+   "centroid": [
+    -105.6421889,
+    37.3380651
+   ]
+  },
+  {
+   "centroid": [
+    -105.6423649,
+    37.3490099
+   ]
+  },
+  {
+   "centroid": [
+    -105.6264909,
+    37.3418621
+   ]
+  },
+  {
+   "centroid": [
+    -105.6419482,
+    37.3182669
+   ]
+  }
+ ],
+ "where": "1=1"
+}

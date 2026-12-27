@@ -1,0 +1,281 @@
+{
+ "layer": "https://gis.montgomerytn.gov/gisserver/rest/services/Parcels/MapServer/0",
+ "rows": [
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005    00100",
+   "Grantor": "TESTOWNER 13D9C5",
+   "InstrumentNumber": "V1617-2387",
+   "InstrumentType": "PYD",
+   "OBJECTID": 7,
+   "SalesDate": 1408014000000,
+   "SalesPrice": "$375,000"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00100",
+   "Grantor": "TESTOWNER 67033C LLC",
+   "InstrumentNumber": "1470311",
+   "InstrumentType": "ACC",
+   "OBJECTID": 8,
+   "SalesDate": 1723028400000,
+   "SalesPrice": "$315,000"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 9,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 10,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 11,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 12,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 13,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 14,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 15,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 16,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 17,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00200",
+   "Grantor": "",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "",
+   "OBJECTID": 18,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00201",
+   "Grantor": "TESTOWNER E95BC2",
+   "InstrumentNumber": "V1210-1749",
+   "InstrumentType": "QTC",
+   "OBJECTID": 19,
+   "SalesDate": 1197288000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00202",
+   "Grantor": "TESTOWNER 418A90",
+   "InstrumentNumber": "1238000",
+   "InstrumentType": "PTL",
+   "OBJECTID": 20,
+   "SalesDate": 1577448000000,
+   "SalesPrice": "$140,000"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00202",
+   "Grantor": "TESTOWNER 418A90",
+   "InstrumentNumber": "1238000",
+   "InstrumentType": "PTL",
+   "OBJECTID": 21,
+   "SalesDate": 1577448000000,
+   "SalesPrice": "$140,000"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00202",
+   "Grantor": "TESTOWNER 418A90",
+   "InstrumentNumber": "1238000",
+   "InstrumentType": "PTL",
+   "OBJECTID": 22,
+   "SalesDate": 1577448000000,
+   "SalesPrice": "$140,000"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00300",
+   "Grantor": "",
+   "InstrumentNumber": "V1103-2624",
+   "InstrumentType": "",
+   "OBJECTID": 23,
+   "SalesDate": 1149073200000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00300",
+   "Grantor": "",
+   "InstrumentNumber": "V1103-2624",
+   "InstrumentType": "",
+   "OBJECTID": 24,
+   "SalesDate": 1149073200000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00300",
+   "Grantor": "",
+   "InstrumentNumber": "V1103-2624",
+   "InstrumentType": "",
+   "OBJECTID": 25,
+   "SalesDate": 1149073200000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "",
+   "DeedPage": "",
+   "GISLINK": "063005E A 00400",
+   "Grantor": "TESTOWNER 88F43A",
+   "InstrumentNumber": "1473547",
+   "InstrumentType": "SWD",
+   "OBJECTID": 26,
+   "SalesDate": 1725879600000,
+   "SalesPrice": "$565,000"
+  },
+  {
+   "DeedBook": "    ",
+   "DeedPage": "    ",
+   "GISLINK": "063005E A 00500",
+   "Grantor": "",
+   "InstrumentNumber": "V1251-2641",
+   "InstrumentType": "NAL",
+   "OBJECTID": 27,
+   "SalesDate": 1224846000000,
+   "SalesPrice": "$55,000"
+  },
+  {
+   "DeedBook": "F   ",
+   "DeedPage": "863 ",
+   "GISLINK": "063005E A 00700",
+   "Grantor": "TESTOWNER 4BAA00",
+   "InstrumentNumber": "1157111",
+   "InstrumentType": "QTC",
+   "OBJECTID": 28,
+   "SalesDate": 1514376000000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "4",
+   "DeedPage": "19",
+   "GISLINK": "063005E A 00800",
+   "Grantor": "TESTOWNER BE8F8E",
+   "InstrumentNumber": "1159271",
+   "InstrumentType": "NAL",
+   "OBJECTID": 29,
+   "SalesDate": 1522666800000,
+   "SalesPrice": "$70,000"
+  },
+  {
+   "DeedBook": "    ",
+   "DeedPage": "    ",
+   "GISLINK": "063005E A 00900",
+   "Grantor": "",
+   "InstrumentNumber": "V322-1023",
+   "InstrumentType": "",
+   "OBJECTID": 30,
+   "SalesDate": -2177409600000,
+   "SalesPrice": "$0"
+  },
+  {
+   "DeedBook": "4",
+   "DeedPage": "19",
+   "GISLINK": "063005E A 01000",
+   "Grantor": "TESTOWNER AB8267",
+   "InstrumentNumber": "1383996",
+   "InstrumentType": "ACC",
+   "OBJECTID": 31,
+   "SalesDate": 1654686000000,
+   "SalesPrice": "$265,000"
+  }
+ ],
+ "where": "(SalesDate >= DATE '1901-01-01' AND SalesDate <= CURRENT_TIMESTAMP)"
+}

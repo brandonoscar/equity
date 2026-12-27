@@ -1,0 +1,256 @@
+{
+ "layer": "https://services.arcgis.com/LYDdxoqTV7fw9teL/arcgis/rest/services/County_Parcels_Selectable_InHouse_Test/FeatureServer/1",
+ "rows": [
+  {
+   "OBJECTID": 103,
+   "owner1_address1": "8142 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "GIRARD IL 62640",
+   "owner1_name": "TESTOWNER 13218E",
+   "parcel_number": "13-000-197-01",
+   "tax_billed": 3886.48,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 104,
+   "owner1_address1": "8231 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "GIRARD IL 62640",
+   "owner1_name": "TESTOWNER AD8448",
+   "parcel_number": "13-000-197-04",
+   "tax_billed": 3796.98,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 348,
+   "owner1_address1": "2888 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "GIRARD IL 62640",
+   "owner1_name": "TESTOWNER 3B068D",
+   "parcel_number": "13-000-140-06",
+   "tax_billed": 9042.2,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 375,
+   "owner1_address1": "260 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER CD07DB",
+   "parcel_number": "08-001-957-00",
+   "tax_billed": 207.04,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 413,
+   "owner1_address1": "260 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER CD07DB",
+   "parcel_number": "08-001-956-00",
+   "tax_billed": 207.04,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 432,
+   "owner1_address1": "8375 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "MODESTO IL 62667",
+   "owner1_name": "TESTOWNER A92ED3",
+   "parcel_number": "26-000-215-00",
+   "tax_billed": 469.46,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 754,
+   "owner1_address1": "8673 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "HETTICK IL 62649",
+   "owner1_name": "TESTOWNER EAB622",
+   "parcel_number": "19-000-366-01",
+   "tax_billed": 1378.18,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1056,
+   "owner1_address1": "1264 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "GIRARD IL 626401223",
+   "owner1_name": "TESTOWNER CBD155",
+   "parcel_number": "07-000-724-00",
+   "tax_billed": 519.8,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1094,
+   "owner1_address1": "1243 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "SPRINGFIELD IL 627051662",
+   "owner1_name": "TESTOWNER 101077",
+   "parcel_number": "08-000-977-00",
+   "tax_billed": 493.46,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1095,
+   "owner1_address1": "6080 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER 7056C8",
+   "parcel_number": "08-000-702-01",
+   "tax_billed": 489.66,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1102,
+   "owner1_address1": "5740 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "GIRARD IL 626409626",
+   "owner1_name": "TESTOWNER 5772B5",
+   "parcel_number": "08-000-978-00",
+   "tax_billed": 310.36,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1151,
+   "owner1_address1": "5886 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER 740E53",
+   "parcel_number": "08-000-148-09",
+   "tax_billed": 5736.24,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1233,
+   "owner1_address1": "8811 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER 30985B",
+   "parcel_number": "08-000-148-05",
+   "tax_billed": 2210.68,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1252,
+   "owner1_address1": "5886 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER 740E53",
+   "parcel_number": "08-001-587-00",
+   "tax_billed": 1897.12,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1255,
+   "owner1_address1": "3884 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FARMERSVILLE IL 625338034",
+   "owner1_name": "TESTOWNER 740E53",
+   "parcel_number": "08-001-585-00",
+   "tax_billed": 2311.66,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1323,
+   "owner1_address1": "4771 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "EDWARDSVILLE IL 62025",
+   "owner1_name": "TESTOWNER 21F28C",
+   "parcel_number": "08-002-218-01",
+   "tax_billed": 177.56,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1325,
+   "owner1_address1": "4771 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "EDWARDSVILLE IL 62025",
+   "owner1_name": "TESTOWNER 21F28C",
+   "parcel_number": "08-002-219-00",
+   "tax_billed": 177.56,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1338,
+   "owner1_address1": "4771 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "EDWARDSVILLE IL 62025",
+   "owner1_name": "TESTOWNER 21F28C",
+   "parcel_number": "08-002-211-00",
+   "tax_billed": 177.56,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1339,
+   "owner1_address1": "4771 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "EDWARDSVILLE IL 62025",
+   "owner1_name": "TESTOWNER 21F28C",
+   "parcel_number": "08-002-210-00",
+   "tax_billed": 236.52,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1340,
+   "owner1_address1": "4771 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "EDWARDSVILLE IL 62025",
+   "owner1_name": "TESTOWNER 21F28C",
+   "parcel_number": "08-002-209-00",
+   "tax_billed": 177.56,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1341,
+   "owner1_address1": "4771 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "EDWARDSVILLE IL 62025",
+   "owner1_name": "TESTOWNER 21F28C",
+   "parcel_number": "08-002-208-00",
+   "tax_billed": 177.56,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1342,
+   "owner1_address1": "4771 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "EDWARDSVILLE IL 62025",
+   "owner1_name": "TESTOWNER 21F28C",
+   "parcel_number": "08-002-207-00",
+   "tax_billed": 177.56,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1351,
+   "owner1_address1": "3884 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FARMERSVILLE IL 625338034",
+   "owner1_name": "TESTOWNER 740E53",
+   "parcel_number": "08-000-520-00",
+   "tax_billed": 5572.58,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1358,
+   "owner1_address1": "3884 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FARMERSVILLE IL 625338034",
+   "owner1_name": "TESTOWNER 740E53",
+   "parcel_number": "08-000-519-00",
+   "tax_billed": 790.5,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1373,
+   "owner1_address1": "5886 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER 4FC2D5",
+   "parcel_number": "08-000-513-00",
+   "tax_billed": 2715.34,
+   "taxbill_year": 2025
+  }
+ ],
+ "where": "(tax_billed > 0 AND install_1_paid_date < DATE '1901-01-01' AND install_2_paid_date = '')"
+}

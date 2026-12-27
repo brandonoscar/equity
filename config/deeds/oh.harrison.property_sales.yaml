@@ -1,0 +1,31 @@
+source_id: oh.harrison.property_sales
+state: OH
+county_fips: "39067"
+# Harrison County OH Auditor's sales table (57,952 rows on 2026-12-23): the sales history of each
+# parcel with date, price, conveyance type (1WD, 1QC ...), conveyance number, seller and buyer.
+# RESAGRANTO is the seller and RESAGRANTE the buyer. One DEED instrument per parcel, date and
+# conveyance number. RESAPARCEL is a number that lost its leading zero: 12 digits, the
+# oh.harrison.parcels key.
+api: arcgis
+layer_url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Sales/FeatureServer/0
+where: "RESASALDTE >= DATE '1901-01-01' AND RESASALDTE <= CURRENT_TIMESTAMP"
+single_partition: true
+order_by: [ObjectId]
+select: [ObjectId, RESAPARCEL, RESAREC, RESATYPE, RESASALNUM, RESAAMOUNT, RESASALDTE,
+         RESANUMPAR, RESAGRANTE, RESAGRANTO]
+date_field: RESASALDTE
+uid: [RESAPARCEL, RESASALDTE, RESASALNUM]
+doc_type: DEED
+doc_type_raw: {field: RESATYPE}
+consideration: RESAAMOUNT
+facts: {parcels_in_sale: RESANUMPAR}
+parties:
+  - {role: grantor, name: RESAGRANTO}
+  - {role: grantee, name: RESAGRANTE}
+parcel: {kind: pin, field: RESAPARCEL, zfill: 12, county_fips: "39067"}   # = oh.harrison.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0cbf09d8d31e4064b0cee3219fefa9bc
+  summary: "Harrison County (Ohio) ArcGIS Online organization, item 'Harrison_Parcels', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

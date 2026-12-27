@@ -1,0 +1,54 @@
+source_id: de.kent.sheriff_sale_results
+state: DE
+county_fips: "10001"   # Kent County (Dover)
+# Kent County DE Sheriff's Office, final results of its monthly sales, January 2023 on: sheriff
+# number, docket number, caption (plaintiff vs. defendants), foreclosure or monition (a sale for
+# unpaid taxes and city bills), parcel, address, sale date, result and price. 60 files, 510 results
+# on 457 sheriff numbers; every file's count matches the total it prints (read 2026-12-24).
+# "Buy Back" is a sale to the plaintiff; "Stayed" did not go ahead that day. The price is the bid,
+# not the debt, so it is kept as the consideration. Debt kind: foreclosure.
+api: pdf
+min_interval_s: 1.0
+url: https://www.kentcountyde.gov/files/sharedassets/public/v/1/content-publishers/sheriff/sheriff-pdf/2026-sales-pdfs/december-2026-property-status.pdf
+link_from:
+  page: https://www.kentcountyde.gov/My-Government/Departments/Sheriffs-Office/Sales-Listing-Final-Results
+  pattern: '/sheriff/sheriff-pdf/(?:[^"/]+/)?([^"/]+)\.pdf'
+  all: true
+header: (every line)
+pdf_blocks:
+  start: '^\s*[0-9]{8}(?:[^0-9]|[0-9]+(?:st|nd|rd|th) )'
+  drop: '(?i)^\s*(?:Printed:|By:|Kent County Sheri|Property\s*Status$|Current status|Sheri *ff #|Docket #|©|Page [0-9])|properties:|Total properties'
+  carry: {sale_result: 'Property\s*Status:\s*(.+?)\s*(?:\(\s*cont.*)?$'}
+  regions: {no: [0, 91], text: [91, 1000], pin: [230, 321], at: [487, 637], on: [637, 700], paid: [700, 830]}
+  fields:
+    sheriff_no: {region: no, pattern: '^([0-9]{8})'}
+    docket_no: {region: no, pattern: '^[0-9]{8} ([A-Z][0-9]{2}[A-Z] ?-[0-9 -]*[0-9])'}
+    plaintiff: {region: text, pattern: '^(.+?) ?vs ?\. '}
+    defendants: {region: text, pattern: '^.+? ?vs ?\. (.+?) (?:(?:Foreclosure|Monition(?: Sale)?|Personal Property) ?[0-9]{1,2}-|Personal Property ?[0-9])'}
+    action: {region: text, pattern: ' (Foreclosure(?= ?[0-9]{1,2}-)|Monition(?: Sale)?(?= ?[0-9]{1,2}-)|Personal Property(?= ?[0-9]))'}
+    parcel_no: {region: pin, pattern: '([0-9]{1,2}-[0-9]{2}-[0-9]{5}-[0-9]{2}-[0-9]{4}-[0-9]{5})'}
+    address: {region: at, pattern: '^(.+)$'}
+    sold_on: {region: on, pattern: '([0-9]{2}/[0-9]{2}/20[0-9]{2})'}
+    price: {region: paid, pattern: '([0-9,]+\.[0-9]{2})'}
+  require: [sheriff_no, docket_no, plaintiff, defendants, sold_on, sale_result]
+us_dates: [sold_on]
+date_field: sold_on
+uid: [sheriff_no, sold_on]
+doc_type: EXECUTION
+doc_type_raw: {field: sale_result}
+consideration: price
+forced_sale:
+  sale_type: sheriff_execution
+  date: sold_on
+  status: {field: sale_result, map: {'^Sold|^Buy Back': held, 'set aside|forfeited': set_aside, '^Stayed': cancelled, '^Scheduled': scheduled}, default: unknown}
+parties:
+  - {role: debtor, name: defendants, split: [";", " and "], cut_at: [" c/o ", " C/O "]}
+  - {role: creditor, name: plaintiff}
+parcel: {kind: pin, field: parcel_no, county_fips: "10001"}   # = de.kent.parcels Name
+extra_pii: [plaintiff, defendants, address]
+terms:
+  url: https://www.kentcountyde.gov/My-Government/Departments/Sheriffs-Office/Sales-Listing-Final-Results
+  summary: "Kent County DE Sheriff's Office sale results, free PDFs on the county's page, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the files. www.kentcountyde.gov/robots.txt disallows department directory and other pages, neither this page nor /files/."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

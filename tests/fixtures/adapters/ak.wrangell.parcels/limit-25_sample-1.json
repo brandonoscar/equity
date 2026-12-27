@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "7362 TEST ST",
+   "BUSINESS": null,
+   "CITY": "PETERSBURG",
+   "FIRST_NAME": "TESTOWNER 5C5696",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 2000,
+   "LAST_NAME": "TESTOWNER 44E9F6",
+   "OBJECTID": 1,
+   "PARCELNUM": "11-600-130",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 2000,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99833",
+   "ZONING": "RMU-F1"
+  },
+  {
+   "ADDRESS1": "1100 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER A06BAE",
+   "IMPR_VALUE": 59000,
+   "LAND_VALUE": 39600,
+   "LAST_NAME": "TESTOWNER 31C1FE",
+   "OBJECTID": 2,
+   "PARCELNUM": "11-200-090",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 98600,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "7271 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER E269DB",
+   "IMPR_VALUE": 79600,
+   "LAND_VALUE": 39800,
+   "LAST_NAME": "TESTOWNER D03789",
+   "OBJECTID": 3,
+   "PARCELNUM": "11-200-080",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 119400,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "7362 TEST ST",
+   "BUSINESS": null,
+   "CITY": "PETERSBURG",
+   "FIRST_NAME": "TESTOWNER 5C5696",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 11500,
+   "LAST_NAME": "TESTOWNER 44E9F6",
+   "OBJECTID": 4,
+   "PARCELNUM": "11-200-120",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 11500,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99833",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "4303 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 3D3381",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 39800,
+   "LAST_NAME": "TESTOWNER 09A193",
+   "OBJECTID": 5,
+   "PARCELNUM": "11-200-070",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 39800,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "4303 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 3D3381",
+   "IMPR_VALUE": 71000,
+   "LAND_VALUE": 39500,
+   "LAST_NAME": "TESTOWNER 09A193",
+   "OBJECTID": 6,
+   "PARCELNUM": "11-200-060",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 110500,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "2271 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WASILLA",
+   "FIRST_NAME": "TESTOWNER 4188C1",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 11500,
+   "LAST_NAME": "TESTOWNER A850FA",
+   "OBJECTID": 7,
+   "PARCELNUM": "11-200-130",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 11500,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99654",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "5270 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 48ECE3",
+   "IMPR_VALUE": 8000,
+   "LAND_VALUE": 39500,
+   "LAST_NAME": "TESTOWNER A850FA",
+   "OBJECTID": 8,
+   "PARCELNUM": "11-200-050",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 47500,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "7362 TEST ST",
+   "BUSINESS": null,
+   "CITY": "PETERSBURG",
+   "FIRST_NAME": "TESTOWNER 5C5696",
+   "IMPR_VALUE": 25000,
+   "LAND_VALUE": 55200,
+   "LAST_NAME": "TESTOWNER 44E9F6",
+   "OBJECTID": 9,
+   "PARCELNUM": "11-600-200",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 80200,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99833",
+   "ZONING": "RMU-F1"
+  },
+  {
+   "ADDRESS1": "2271 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WASILLA",
+   "FIRST_NAME": "TESTOWNER 4188C1",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 11500,
+   "LAST_NAME": "TESTOWNER A850FA",
+   "OBJECTID": 10,
+   "PARCELNUM": "11-200-140",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 11500,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99654",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "7060 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 1BCA5F",
+   "IMPR_VALUE": 183300,
+   "LAND_VALUE": 39700,
+   "LAST_NAME": "TESTOWNER BAD0B0",
+   "OBJECTID": 11,
+   "PARCELNUM": "11-200-040",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 223000,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "7362 TEST ST",
+   "BUSINESS": null,
+   "CITY": "PETERSBURG",
+   "FIRST_NAME": "TESTOWNER 5C5696",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 4600,
+   "LAST_NAME": "TESTOWNER 44E9F6",
+   "OBJECTID": 12,
+   "PARCELNUM": "11-200-260",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 4600,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99833",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "8380 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 70108A",
+   "IMPR_VALUE": 85200,
+   "LAND_VALUE": 40200,
+   "LAST_NAME": "TESTOWNER 88F5A3",
+   "OBJECTID": 13,
+   "PARCELNUM": "11-200-030",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 125400,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "4303 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 3D3381",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 15000,
+   "LAST_NAME": "TESTOWNER 09A193",
+   "OBJECTID": 14,
+   "PARCELNUM": "11-200-150",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 15000,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "2271 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WASILLA",
+   "FIRST_NAME": "TESTOWNER 4188C1",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 4600,
+   "LAST_NAME": "TESTOWNER A850FA",
+   "OBJECTID": 15,
+   "PARCELNUM": "11-200-250",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 4600,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99654",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "7741 TEST ST",
+   "BUSINESS": null,
+   "CITY": "Kingston",
+   "FIRST_NAME": "TESTOWNER 2A1EE0",
+   "IMPR_VALUE": 50900,
+   "LAND_VALUE": 40300,
+   "LAST_NAME": "TESTOWNER 2BEBBD",
+   "OBJECTID": 16,
+   "PARCELNUM": "11-200-020",
+   "STATE": "ID",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 91200,
+   "USE_CODE": "R - Residential",
+   "ZIP": "83839",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "1544 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER ECEB61",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 11500,
+   "LAST_NAME": "TESTOWNER BAD0B0",
+   "OBJECTID": 17,
+   "PARCELNUM": "11-200-160",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 11500,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "2271 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WASILLA",
+   "FIRST_NAME": "TESTOWNER 4188C1",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 4600,
+   "LAST_NAME": "TESTOWNER A850FA",
+   "OBJECTID": 18,
+   "PARCELNUM": "11-200-240",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 4600,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99654",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "8229 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER EBBEDB",
+   "IMPR_VALUE": 40700,
+   "LAND_VALUE": 39600,
+   "LAST_NAME": "TESTOWNER 66878E",
+   "OBJECTID": 19,
+   "PARCELNUM": "11-200-010",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 80300,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "5159 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 69C373",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 31800,
+   "LAST_NAME": "TESTOWNER C3BF92",
+   "OBJECTID": 20,
+   "PARCELNUM": "11-100-250",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 31800,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "2271 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WASILLA",
+   "FIRST_NAME": "TESTOWNER 4188C1",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 4600,
+   "LAST_NAME": "TESTOWNER A850FA",
+   "OBJECTID": 21,
+   "PARCELNUM": "11-200-230",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 4600,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99654",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "5270 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 48ECE3",
+   "IMPR_VALUE": null,
+   "LAND_VALUE": 24700,
+   "LAST_NAME": "TESTOWNER A850FA",
+   "OBJECTID": 22,
+   "PARCELNUM": "11-200-170",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 24700,
+   "USE_CODE": "V - Vacant Land",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "5159 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 69C373",
+   "IMPR_VALUE": 69900,
+   "LAND_VALUE": 36000,
+   "LAST_NAME": "TESTOWNER C3BF92",
+   "OBJECTID": 23,
+   "PARCELNUM": "11-100-240",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 105900,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "7470 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 5D63E5",
+   "IMPR_VALUE": 35000,
+   "LAND_VALUE": 29700,
+   "LAST_NAME": "TESTOWNER 15F527",
+   "OBJECTID": 24,
+   "PARCELNUM": "11-100-150",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 64700,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  },
+  {
+   "ADDRESS1": "9006 TEST ST",
+   "BUSINESS": null,
+   "CITY": "WRANGELL",
+   "FIRST_NAME": "TESTOWNER 592C6E",
+   "IMPR_VALUE": 33200,
+   "LAND_VALUE": 4600,
+   "LAST_NAME": "TESTOWNER E41F95",
+   "OBJECTID": 25,
+   "PARCELNUM": "11-200-220",
+   "STATE": "AK",
+   "ST_ADDRES": null,
+   "TAX_YEAR": "2027",
+   "TOTAL_VALUE": 37800,
+   "USE_CODE": "R - Residential",
+   "ZIP": "99929",
+   "ZONING": "RMU-F2"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/7cBSaoaaRaH5ojZy/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -132.407312,
+    56.6214453
+   ]
+  },
+  {
+   "centroid": [
+    -132.4001181,
+    56.6206356
+   ]
+  },
+  {
+   "centroid": [
+    -132.399394,
+    56.6210086
+   ]
+  },
+  {
+   "centroid": [
+    -132.4042449,
+    56.6215815
+   ]
+  },
+  {
+   "centroid": [
+    -132.3986847,
+    56.6213887
+   ]
+  },
+  {
+   "centroid": [
+    -132.3979923,
+    56.621781
+   ]
+  },
+  {
+   "centroid": [
+    -132.4031495,
+    56.6221689
+   ]
+  },
+  {
+   "centroid": [
+    -132.3972776,
+    56.6221658
+   ]
+  },
+  {
+   "centroid": [
+    -132.4048785,
+    56.6208851
+   ]
+  },
+  {
+   "centroid": [
+    -132.4020509,
+    56.6227544
+   ]
+  },
+  {
+   "centroid": [
+    -132.3965399,
+    56.6225344
+   ]
+  },
+  {
+   "centroid": [
+    -132.4068085,
+    56.6229201
+   ]
+  },
+  {
+   "centroid": [
+    -132.3958045,
+    56.6229013
+   ]
+  },
+  {
+   "centroid": [
+    -132.4009522,
+    56.6233399
+   ]
+  },
+  {
+   "centroid": [
+    -132.4058995,
+    56.6234189
+   ]
+  },
+  {
+   "centroid": [
+    -132.3950906,
+    56.6232779
+   ]
+  },
+  {
+   "centroid": [
+    -132.3998535,
+    56.6239254
+   ]
+  },
+  {
+   "centroid": [
+    -132.4049903,
+    56.6239118
+   ]
+  },
+  {
+   "centroid": [
+    -132.3944149,
+    56.6236787
+   ]
+  },
+  {
+   "centroid": [
+    -132.3916788,
+    56.6240084
+   ]
+  },
+  {
+   "centroid": [
+    -132.404086,
+    56.6244019
+   ]
+  },
+  {
+   "centroid": [
+    -132.397526,
+    56.6245086
+   ]
+  },
+  {
+   "centroid": [
+    -132.390413,
+    56.6246935
+   ]
+  },
+  {
+   "centroid": [
+    -132.3927589,
+    56.6249663
+   ]
+  },
+  {
+   "centroid": [
+    -132.4031866,
+    56.6248894
+   ]
+  }
+ ],
+ "where": "(PARCELNUM IS NOT NULL AND PARCELNUM <> '' AND PARCELNUM <> 'Unknown') AND (1=1)"
+}

@@ -1,0 +1,1592 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "addrCity": "JUSTIN",
+   "addrDeliveryLine": "TESTOWNER 39B7C0",
+   "addrState": "TX",
+   "addrZip": "76247-6924",
+   "improvementValue": 288979,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 2016.0,
+   "name": "TESTOWNER C35C14",
+   "ownerMarketValue": 449052,
+   "pid": 260954,
+   "situsCity": "JUSTIN",
+   "situsState": "TX",
+   "situsZip": "76247",
+   "situs_street_address": "3386 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 2,
+   "addrCity": "North Richland Hills",
+   "addrDeliveryLine": "TESTOWNER BF3E23",
+   "addrState": "TX",
+   "addrZip": "76180-6873",
+   "improvementValue": 209341,
+   "imprvActualYearBuilt": 1985,
+   "imprvMainArea": 2165.0,
+   "name": "TESTOWNER F94585 LLC",
+   "ownerMarketValue": 411887,
+   "pid": 260958,
+   "situsCity": "ARGYLE",
+   "situsState": "TX",
+   "situsZip": "76226-5090",
+   "situs_street_address": "7588 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 3,
+   "addrCity": "PONDER",
+   "addrDeliveryLine": "TESTOWNER CE5BE2",
+   "addrState": "TX",
+   "addrZip": "76259-8477",
+   "improvementValue": 200478,
+   "imprvActualYearBuilt": 2006,
+   "imprvMainArea": 2290.0,
+   "name": "TESTOWNER E446ED",
+   "ownerMarketValue": 261525,
+   "pid": 260959,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259",
+   "situs_street_address": "7270 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 4,
+   "addrCity": "PONDER",
+   "addrDeliveryLine": "TESTOWNER 14F9D5",
+   "addrState": "TX",
+   "addrZip": "76259-8477",
+   "improvementValue": 160651,
+   "imprvActualYearBuilt": 2006,
+   "imprvMainArea": 1543.0,
+   "name": "TESTOWNER 692BBC",
+   "ownerMarketValue": 221787,
+   "pid": 260960,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259",
+   "situs_street_address": "4310 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 5,
+   "addrCity": "Ponder",
+   "addrDeliveryLine": "TESTOWNER AEAA03",
+   "addrState": "TX",
+   "addrZip": "76259-8477",
+   "improvementValue": 259258,
+   "imprvActualYearBuilt": 2015,
+   "imprvMainArea": 1773.0,
+   "name": "TESTOWNER 9EA7D6",
+   "ownerMarketValue": 316788,
+   "pid": 260965,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259",
+   "situs_street_address": "1792 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 6,
+   "addrCity": "CARROLLTON",
+   "addrDeliveryLine": "TESTOWNER B18BC5",
+   "addrState": "TX",
+   "addrZip": "75007-1205",
+   "improvementValue": 584317,
+   "imprvActualYearBuilt": 2005,
+   "imprvMainArea": 4588.0,
+   "name": "TESTOWNER C99858",
+   "ownerMarketValue": 776783,
+   "pid": 262675,
+   "situsCity": "CARROLLTON",
+   "situsState": "TX",
+   "situsZip": "75007-1205",
+   "situs_street_address": "6107 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 7,
+   "addrCity": "CARROLLTON",
+   "addrDeliveryLine": "TESTOWNER C7CF09",
+   "addrState": "TX",
+   "addrZip": "75007-1210",
+   "improvementValue": 550987,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 4184.0,
+   "name": "TESTOWNER 2E5739",
+   "ownerMarketValue": 697021,
+   "pid": 262676,
+   "situsCity": "CARROLLTON",
+   "situsState": "TX",
+   "situsZip": "75007-1210",
+   "situs_street_address": "156 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 8,
+   "addrCity": "Frisco",
+   "addrDeliveryLine": "TESTOWNER 5CD7D5",
+   "addrState": "TX",
+   "addrZip": "75033-0205",
+   "improvementValue": 475259,
+   "imprvActualYearBuilt": 2005,
+   "imprvMainArea": 3218.0,
+   "name": "TESTOWNER B1BD11",
+   "ownerMarketValue": 705222,
+   "pid": 263758,
+   "situsCity": "FRISCO",
+   "situsState": "TX",
+   "situsZip": "75033",
+   "situs_street_address": "3322 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 9,
+   "addrCity": "FRISCO",
+   "addrDeliveryLine": "TESTOWNER BA6AFC",
+   "addrState": "TX",
+   "addrZip": "75033-1498",
+   "improvementValue": 569315,
+   "imprvActualYearBuilt": 2005,
+   "imprvMainArea": 3973.0,
+   "name": "TESTOWNER 6159CF",
+   "ownerMarketValue": 799278,
+   "pid": 263765,
+   "situsCity": "FRISCO",
+   "situsState": "TX",
+   "situsZip": "75033",
+   "situs_street_address": "911 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 10,
+   "addrCity": "AUBREY",
+   "addrDeliveryLine": "TESTOWNER 71340D",
+   "addrState": "TX",
+   "addrZip": "76227",
+   "improvementValue": 237824,
+   "imprvActualYearBuilt": 2007,
+   "imprvMainArea": 2140.0,
+   "name": "TESTOWNER 9122E7",
+   "ownerMarketValue": 325769,
+   "pid": 262201,
+   "situsCity": "PROVIDENCE VILLAGE",
+   "situsState": "TX",
+   "situsZip": "76227-7582",
+   "situs_street_address": "8863 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 11,
+   "addrCity": "PONDER",
+   "addrDeliveryLine": "TESTOWNER ABF327",
+   "addrState": "TX",
+   "addrZip": "76259-8477",
+   "improvementValue": 272732,
+   "imprvActualYearBuilt": 2015,
+   "imprvMainArea": 1996.0,
+   "name": "TESTOWNER FA51CE",
+   "ownerMarketValue": 330351,
+   "pid": 260966,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259",
+   "situs_street_address": "5629 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 12,
+   "addrCity": "PONDER",
+   "addrDeliveryLine": "TESTOWNER 4BC529",
+   "addrState": "TX",
+   "addrZip": "76259-8477",
+   "improvementValue": 235341,
+   "imprvActualYearBuilt": 2015,
+   "imprvMainArea": 1567.0,
+   "name": "TESTOWNER BF97D1",
+   "ownerMarketValue": 293136,
+   "pid": 260968,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259-8477",
+   "situs_street_address": "2349 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 13,
+   "addrCity": "Propser",
+   "addrDeliveryLine": "TESTOWNER 640122",
+   "addrState": "TX",
+   "addrZip": "75078",
+   "improvementValue": 300850,
+   "imprvActualYearBuilt": 2006,
+   "imprvMainArea": 2971.0,
+   "name": "TESTOWNER 4DC4C9",
+   "ownerMarketValue": 391600,
+   "pid": 262202,
+   "situsCity": "PROVIDENCE VILLAGE",
+   "situsState": "TX",
+   "situsZip": "76227-7582",
+   "situs_street_address": "9061 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 14,
+   "addrCity": "AUSTRALIA",
+   "addrDeliveryLine": "TESTOWNER C75483",
+   "addrState": null,
+   "addrZip": null,
+   "improvementValue": 234185,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 2067.0,
+   "name": "TESTOWNER 351252 LLC",
+   "ownerMarketValue": 306488,
+   "pid": 262210,
+   "situsCity": "PROVIDENCE VILLAGE",
+   "situsState": "TX",
+   "situsZip": "76227-7589",
+   "situs_street_address": "8225 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 15,
+   "addrCity": "LITTLE ELM",
+   "addrDeliveryLine": "TESTOWNER BA80D3",
+   "addrState": "TX",
+   "addrZip": "75068-7611",
+   "improvementValue": 299073,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 2146.0,
+   "name": "TESTOWNER B53F69",
+   "ownerMarketValue": 439237,
+   "pid": 263088,
+   "situsCity": "LITTLE ELM",
+   "situsState": "TX",
+   "situsZip": "75068-7611",
+   "situs_street_address": "5409 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 16,
+   "addrCity": "PONDER",
+   "addrDeliveryLine": "TESTOWNER 593DE2",
+   "addrState": "TX",
+   "addrZip": "76259-8477",
+   "improvementValue": 259258,
+   "imprvActualYearBuilt": 2015,
+   "imprvMainArea": 1773.0,
+   "name": "TESTOWNER C5DA5D",
+   "ownerMarketValue": 320834,
+   "pid": 260970,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259",
+   "situs_street_address": "4966 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 17,
+   "addrCity": " CONFIDENTIAL ",
+   "addrDeliveryLine": "TESTOWNER BD422D",
+   "addrState": " CONFIDENTIAL ",
+   "addrZip": " CONFIDENTIAL ",
+   "improvementValue": 169535,
+   "imprvActualYearBuilt": 2006,
+   "imprvMainArea": 1637.0,
+   "name": "TESTOWNER 79E076",
+   "ownerMarketValue": 230286,
+   "pid": 260973,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259",
+   "situs_street_address": "6570 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 18,
+   "addrCity": "FRISCO",
+   "addrDeliveryLine": "TESTOWNER 4165B9",
+   "addrState": "TX",
+   "addrZip": "75033-0207",
+   "improvementValue": 491816,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 3536.0,
+   "name": "TESTOWNER 58F828",
+   "ownerMarketValue": 677679,
+   "pid": 263760,
+   "situsCity": "FRISCO",
+   "situsState": "TX",
+   "situsZip": "75033",
+   "situs_street_address": "6925 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 19,
+   "addrCity": "FRISCO",
+   "addrDeliveryLine": "TESTOWNER FF36C3",
+   "addrState": "TX",
+   "addrZip": "75033-1498",
+   "improvementValue": 567891,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 3579.0,
+   "name": "TESTOWNER C81EF0",
+   "ownerMarketValue": 802363,
+   "pid": 263763,
+   "situsCity": "FRISCO",
+   "situsState": "TX",
+   "situsZip": "75033",
+   "situs_street_address": "4690 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 20,
+   "addrCity": "CALABASAS",
+   "addrDeliveryLine": "TESTOWNER 0406BD",
+   "addrState": "CA",
+   "addrZip": "91302-4012",
+   "improvementValue": 313511,
+   "imprvActualYearBuilt": 2005,
+   "imprvMainArea": 2304.0,
+   "name": "TESTOWNER B706FB LLC",
+   "ownerMarketValue": 436511,
+   "pid": 263091,
+   "situsCity": "LITTLE ELM",
+   "situsState": "TX",
+   "situsZip": "75068-7611",
+   "situs_street_address": "587 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 21,
+   "addrCity": "ARLINGTON",
+   "addrDeliveryLine": "TESTOWNER 2396D5",
+   "addrState": "TX",
+   "addrZip": "76011-4121",
+   "improvementValue": 0,
+   "imprvActualYearBuilt": 0,
+   "imprvMainArea": 0.0,
+   "name": "TESTOWNER 0462F5 INC",
+   "ownerMarketValue": 19445,
+   "pid": 260957,
+   "situsCity": "DENTON",
+   "situsState": "TX",
+   "situsZip": "76201",
+   "situs_street_address": "2781 TEST ST",
+   "stateCodes": "C2"
+  },
+  {
+   "OBJECTID": 22,
+   "addrCity": "PONDER",
+   "addrDeliveryLine": "TESTOWNER 79B766",
+   "addrState": "TX",
+   "addrZip": "76259-8477",
+   "improvementValue": 273298,
+   "imprvActualYearBuilt": 2015,
+   "imprvMainArea": 2002.0,
+   "name": "TESTOWNER DBD0B1",
+   "ownerMarketValue": 330740,
+   "pid": 260963,
+   "situsCity": "PONDER",
+   "situsState": "TX",
+   "situsZip": "76259",
+   "situs_street_address": "819 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 23,
+   "addrCity": "Carrollton",
+   "addrDeliveryLine": "TESTOWNER B61FA6",
+   "addrState": "TX",
+   "addrZip": "75007-1205",
+   "improvementValue": 556206,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 4275.0,
+   "name": "TESTOWNER 20561B",
+   "ownerMarketValue": 737912,
+   "pid": 262673,
+   "situsCity": "CARROLLTON",
+   "situsState": "TX",
+   "situsZip": "75007-1205",
+   "situs_street_address": "6441 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 24,
+   "addrCity": "CARROLLTON",
+   "addrDeliveryLine": "TESTOWNER A43B65",
+   "addrState": "TX",
+   "addrZip": "75007-1205",
+   "improvementValue": 559603,
+   "imprvActualYearBuilt": 2005,
+   "imprvMainArea": 4246.0,
+   "name": "TESTOWNER 52989C",
+   "ownerMarketValue": 706573,
+   "pid": 262674,
+   "situsCity": "CARROLLTON",
+   "situsState": "TX",
+   "situsZip": "75007",
+   "situs_street_address": "7649 TEST ST",
+   "stateCodes": "A1"
+  },
+  {
+   "OBJECTID": 25,
+   "addrCity": "PLANO",
+   "addrDeliveryLine": "TESTOWNER 9B8B76",
+   "addrState": "TX",
+   "addrZip": "75024-7537",
+   "improvementValue": 678733,
+   "imprvActualYearBuilt": 2004,
+   "imprvMainArea": 4116.0,
+   "name": "TESTOWNER CA8642",
+   "ownerMarketValue": 907124,
+   "pid": 261531,
+   "situsCity": "PLANO",
+   "situsState": "TX",
+   "situsZip": "75024-7537",
+   "situs_street_address": "3578 TEST ST",
+   "stateCodes": "A1"
+  }
+ ],
+ "layer": "https://gis.dentoncounty.gov/arcgis/rest/services/Parcels_FC/MapServer/0",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -97.2914398,
+      33.1328158
+     ],
+     [
+      -97.2907063,
+      33.1328051
+     ],
+     [
+      -97.2907134,
+      33.1322864
+     ],
+     [
+      -97.2916603,
+      33.1322955
+     ],
+     [
+      -97.2916531,
+      33.1328189
+     ],
+     [
+      -97.2914398,
+      33.1328158
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.1455342,
+      33.133634
+     ],
+     [
+      -97.1462164,
+      33.1336414
+     ],
+     [
+      -97.1462161,
+      33.1336631
+     ],
+     [
+      -97.1462076,
+      33.1342154
+     ],
+     [
+      -97.1455815,
+      33.1342086
+     ],
+     [
+      -97.1455254,
+      33.134208
+     ],
+     [
+      -97.1455255,
+      33.1342054
+     ],
+     [
+      -97.1455342,
+      33.133634
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2860881,
+      33.1778793
+     ],
+     [
+      -97.2861861,
+      33.1778796
+     ],
+     [
+      -97.2861829,
+      33.1780525
+     ],
+     [
+      -97.2860842,
+      33.178052
+     ],
+     [
+      -97.2855668,
+      33.1780469
+     ],
+     [
+      -97.2855677,
+      33.1778743
+     ],
+     [
+      -97.2860881,
+      33.1778793
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2860923,
+      33.1776975
+     ],
+     [
+      -97.2861894,
+      33.177698
+     ],
+     [
+      -97.2861861,
+      33.1778796
+     ],
+     [
+      -97.2860881,
+      33.1778793
+     ],
+     [
+      -97.2855677,
+      33.1778743
+     ],
+     [
+      -97.2855686,
+      33.1776924
+     ],
+     [
+      -97.2860923,
+      33.1776975
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2856302,
+      33.1767821
+     ],
+     [
+      -97.2861131,
+      33.1767868
+     ],
+     [
+      -97.2862059,
+      33.1767884
+     ],
+     [
+      -97.286203,
+      33.1769504
+     ],
+     [
+      -97.2861093,
+      33.1769501
+     ],
+     [
+      -97.2856296,
+      33.1769454
+     ],
+     [
+      -97.2856302,
+      33.1767821
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.89702,
+      33.0226757
+     ],
+     [
+      -96.8970756,
+      33.0224805
+     ],
+     [
+      -96.8971806,
+      33.0222954
+     ],
+     [
+      -96.8972369,
+      33.0223255
+     ],
+     [
+      -96.8972957,
+      33.022352
+     ],
+     [
+      -96.8973566,
+      33.0223747
+     ],
+     [
+      -96.8973607,
+      33.0223768
+     ],
+     [
+      -96.8973643,
+      33.0223795
+     ],
+     [
+      -96.8973674,
+      33.0223827
+     ],
+     [
+      -96.8973697,
+      33.0223863
+     ],
+     [
+      -96.8973713,
+      33.0223901
+     ],
+     [
+      -96.8973721,
+      33.0223941
+     ],
+     [
+      -96.8973721,
+      33.0223982
+     ],
+     [
+      -96.8973713,
+      33.0224022
+     ],
+     [
+      -96.8972032,
+      33.0227496
+     ],
+     [
+      -96.89702,
+      33.0226757
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.9017911,
+      33.0228692
+     ],
+     [
+      -96.9019948,
+      33.0228703
+     ],
+     [
+      -96.9019976,
+      33.0228706
+     ],
+     [
+      -96.9020003,
+      33.0228712
+     ],
+     [
+      -96.9020029,
+      33.0228722
+     ],
+     [
+      -96.9020052,
+      33.0228736
+     ],
+     [
+      -96.9020072,
+      33.0228753
+     ],
+     [
+      -96.9020088,
+      33.0228772
+     ],
+     [
+      -96.90201,
+      33.0228794
+     ],
+     [
+      -96.9020107,
+      33.0228816
+     ],
+     [
+      -96.902011,
+      33.022884
+     ],
+     [
+      -96.902013,
+      33.0231666
+     ],
+     [
+      -96.9020132,
+      33.0231695
+     ],
+     [
+      -96.9020129,
+      33.0231723
+     ],
+     [
+      -96.9020121,
+      33.0231751
+     ],
+     [
+      -96.9020107,
+      33.0231778
+     ],
+     [
+      -96.9020088,
+      33.0231802
+     ],
+     [
+      -96.9020065,
+      33.0231823
+     ],
+     [
+      -96.9020038,
+      33.023184
+     ],
+     [
+      -96.9020008,
+      33.0231854
+     ],
+     [
+      -96.9019976,
+      33.0231864
+     ],
+     [
+      -96.9019942,
+      33.0231868
+     ],
+     [
+      -96.9019908,
+      33.0231868
+     ],
+     [
+      -96.9019874,
+      33.0231864
+     ],
+     [
+      -96.9017854,
+      33.0231859
+     ],
+     [
+      -96.9017911,
+      33.0228692
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8804748,
+      33.1720342
+     ],
+     [
+      -96.8806983,
+      33.172034
+     ],
+     [
+      -96.8806923,
+      33.1723644
+     ],
+     [
+      -96.8804687,
+      33.1723646
+     ],
+     [
+      -96.8804748,
+      33.1720342
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8800236,
+      33.1716407
+     ],
+     [
+      -96.8802566,
+      33.1716403
+     ],
+     [
+      -96.8802504,
+      33.1719794
+     ],
+     [
+      -96.8800174,
+      33.1719796
+     ],
+     [
+      -96.8800236,
+      33.1716407
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.9552146,
+      33.2236389
+     ],
+     [
+      -96.955216,
+      33.2236155
+     ],
+     [
+      -96.9552527,
+      33.2236171
+     ],
+     [
+      -96.9552574,
+      33.2236173
+     ],
+     [
+      -96.9555548,
+      33.2236296
+     ],
+     [
+      -96.9555563,
+      33.2236432
+     ],
+     [
+      -96.9555593,
+      33.2236542
+     ],
+     [
+      -96.9555634,
+      33.2236649
+     ],
+     [
+      -96.9555696,
+      33.2236807
+     ],
+     [
+      -96.955573,
+      33.2236971
+     ],
+     [
+      -96.9555737,
+      33.2237137
+     ],
+     [
+      -96.9555707,
+      33.223759
+     ],
+     [
+      -96.9552514,
+      33.2237503
+     ],
+     [
+      -96.9552467,
+      33.2237502
+     ],
+     [
+      -96.9552081,
+      33.2237492
+     ],
+     [
+      -96.9552146,
+      33.2236389
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2856302,
+      33.1767821
+     ],
+     [
+      -97.2856309,
+      33.1766188
+     ],
+     [
+      -97.2861168,
+      33.1766235
+     ],
+     [
+      -97.286209,
+      33.176622
+     ],
+     [
+      -97.2862059,
+      33.1767884
+     ],
+     [
+      -97.2861131,
+      33.1767868
+     ],
+     [
+      -97.2856302,
+      33.1767821
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2862119,
+      33.1764621
+     ],
+     [
+      -97.2861205,
+      33.1764605
+     ],
+     [
+      -97.2856315,
+      33.1764557
+     ],
+     [
+      -97.2856322,
+      33.1762922
+     ],
+     [
+      -97.2861243,
+      33.1762933
+     ],
+     [
+      -97.2862149,
+      33.1762935
+     ],
+     [
+      -97.2862119,
+      33.1764621
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.9552076,
+      33.2237585
+     ],
+     [
+      -96.9552081,
+      33.2237492
+     ],
+     [
+      -96.9552467,
+      33.2237502
+     ],
+     [
+      -96.9552514,
+      33.2237503
+     ],
+     [
+      -96.9555707,
+      33.223759
+     ],
+     [
+      -96.9555705,
+      33.223763
+     ],
+     [
+      -96.9555618,
+      33.2238953
+     ],
+     [
+      -96.9555615,
+      33.2238996
+     ],
+     [
+      -96.9554266,
+      33.2238937
+     ],
+     [
+      -96.9552453,
+      33.2238857
+     ],
+     [
+      -96.9552407,
+      33.2238855
+     ],
+     [
+      -96.9552002,
+      33.2238837
+     ],
+     [
+      -96.9552076,
+      33.2237585
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.9559646,
+      33.2247133
+     ],
+     [
+      -96.9559698,
+      33.2244122
+     ],
+     [
+      -96.9561007,
+      33.224415
+     ],
+     [
+      -96.9560954,
+      33.2247186
+     ],
+     [
+      -96.9559646,
+      33.2247133
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8916898,
+      33.1815124
+     ],
+     [
+      -96.8917446,
+      33.1814473
+     ],
+     [
+      -96.8917971,
+      33.1813809
+     ],
+     [
+      -96.8921317,
+      33.1815625
+     ],
+     [
+      -96.8920864,
+      33.1816258
+     ],
+     [
+      -96.8920693,
+      33.1816466
+     ],
+     [
+      -96.8920136,
+      33.1817109
+     ],
+     [
+      -96.8916898,
+      33.1815124
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2861324,
+      33.1759404
+     ],
+     [
+      -97.2862214,
+      33.1759413
+     ],
+     [
+      -97.2862179,
+      33.1761314
+     ],
+     [
+      -97.286128,
+      33.1761312
+     ],
+     [
+      -97.2856328,
+      33.17613
+     ],
+     [
+      -97.2856329,
+      33.1761139
+     ],
+     [
+      -97.2856335,
+      33.1759535
+     ],
+     [
+      -97.2856336,
+      33.1759356
+     ],
+     [
+      -97.2861324,
+      33.1759404
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2802607,
+      33.1778246
+     ],
+     [
+      -97.280669,
+      33.1778286
+     ],
+     [
+      -97.2806687,
+      33.1779972
+     ],
+     [
+      -97.2802505,
+      33.1779931
+     ],
+     [
+      -97.2802485,
+      33.1779931
+     ],
+     [
+      -97.2802516,
+      33.1779377
+     ],
+     [
+      -97.2802536,
+      33.1779018
+     ],
+     [
+      -97.280258,
+      33.1778245
+     ],
+     [
+      -97.2802607,
+      33.1778246
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8800115,
+      33.1720346
+     ],
+     [
+      -96.8802421,
+      33.1720344
+     ],
+     [
+      -96.880236,
+      33.1723648
+     ],
+     [
+      -96.8800054,
+      33.172365
+     ],
+     [
+      -96.8800115,
+      33.1720346
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.879801,
+      33.171641
+     ],
+     [
+      -96.8797948,
+      33.1719798
+     ],
+     [
+      -96.8795272,
+      33.17198
+     ],
+     [
+      -96.8795278,
+      33.1716962
+     ],
+     [
+      -96.8795289,
+      33.1716867
+     ],
+     [
+      -96.8795318,
+      33.1716775
+     ],
+     [
+      -96.8795366,
+      33.1716688
+     ],
+     [
+      -96.8795431,
+      33.171661
+     ],
+     [
+      -96.8795512,
+      33.1716542
+     ],
+     [
+      -96.8795605,
+      33.1716487
+     ],
+     [
+      -96.8795708,
+      33.1716447
+     ],
+     [
+      -96.8795818,
+      33.1716422
+     ],
+     [
+      -96.8795931,
+      33.1716413
+     ],
+     [
+      -96.879801,
+      33.171641
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8919669,
+      33.1811432
+     ],
+     [
+      -96.892052,
+      33.181025
+     ],
+     [
+      -96.8923924,
+      33.1811984
+     ],
+     [
+      -96.8923329,
+      33.1812816
+     ],
+     [
+      -96.8923077,
+      33.1813168
+     ],
+     [
+      -96.8919669,
+      33.1811432
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.1655439,
+      33.2187244
+     ],
+     [
+      -97.165552,
+      33.2179054
+     ],
+     [
+      -97.1655994,
+      33.2179057
+     ],
+     [
+      -97.1655913,
+      33.2187247
+     ],
+     [
+      -97.1655439,
+      33.2187244
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -97.2856148,
+      33.1772967
+     ],
+     [
+      -97.2856248,
+      33.1772352
+     ],
+     [
+      -97.2856287,
+      33.1771733
+     ],
+     [
+      -97.2856289,
+      33.1771145
+     ],
+     [
+      -97.2861055,
+      33.1771192
+     ],
+     [
+      -97.2861999,
+      33.1771212
+     ],
+     [
+      -97.2861966,
+      33.1773027
+     ],
+     [
+      -97.2861013,
+      33.1773014
+     ],
+     [
+      -97.2856148,
+      33.1772967
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8975638,
+      33.0227881
+     ],
+     [
+      -96.8976348,
+      33.022445
+     ],
+     [
+      -96.8976898,
+      33.022452
+     ],
+     [
+      -96.897745,
+      33.0224569
+     ],
+     [
+      -96.8978339,
+      33.0224572
+     ],
+     [
+      -96.8978278,
+      33.0227912
+     ],
+     [
+      -96.8975896,
+      33.0227898
+     ],
+     [
+      -96.8975638,
+      33.0227881
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8976348,
+      33.022445
+     ],
+     [
+      -96.8975638,
+      33.0227881
+     ],
+     [
+      -96.8975055,
+      33.0227792
+     ],
+     [
+      -96.8974493,
+      33.0227637
+     ],
+     [
+      -96.8973961,
+      33.0227419
+     ],
+     [
+      -96.8973775,
+      33.0227272
+     ],
+     [
+      -96.8973621,
+      33.0227101
+     ],
+     [
+      -96.8973502,
+      33.0226911
+     ],
+     [
+      -96.8973422,
+      33.0226707
+     ],
+     [
+      -96.8973382,
+      33.0226495
+     ],
+     [
+      -96.8973384,
+      33.022628
+     ],
+     [
+      -96.8973427,
+      33.0226069
+     ],
+     [
+      -96.8974311,
+      33.0224242
+     ],
+     [
+      -96.8974339,
+      33.0224204
+     ],
+     [
+      -96.8974374,
+      33.0224171
+     ],
+     [
+      -96.8974414,
+      33.0224142
+     ],
+     [
+      -96.897446,
+      33.022412
+     ],
+     [
+      -96.8974509,
+      33.0224104
+     ],
+     [
+      -96.8974561,
+      33.0224095
+     ],
+     [
+      -96.8974614,
+      33.0224093
+     ],
+     [
+      -96.8974666,
+      33.0224098
+     ],
+     [
+      -96.8974736,
+      33.0224117
+     ],
+     [
+      -96.8975535,
+      33.0224306
+     ],
+     [
+      -96.8976348,
+      33.022445
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -96.8539892,
+      33.0704342
+     ],
+     [
+      -96.8535915,
+      33.0705759
+     ],
+     [
+      -96.8535528,
+      33.0705078
+     ],
+     [
+      -96.8535096,
+      33.0704416
+     ],
+     [
+      -96.8535048,
+      33.070432
+     ],
+     [
+      -96.8535019,
+      33.0704218
+     ],
+     [
+      -96.8535011,
+      33.0704114
+     ],
+     [
+      -96.8535023,
+      33.070401
+     ],
+     [
+      -96.8535056,
+      33.070391
+     ],
+     [
+      -96.8535107,
+      33.0703815
+     ],
+     [
+      -96.8535177,
+      33.0703728
+     ],
+     [
+      -96.8535262,
+      33.0703653
+     ],
+     [
+      -96.853813,
+      33.0701739
+     ],
+     [
+      -96.8539892,
+      33.0704342
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,156 @@
+{
+ "layer": "https://services1.arcgis.com/23PZWuLADSqYBEO7/arcgis/rest/services/Reach_Parcels/FeatureServer/2",
+ "rows": [
+  {
+   "GIS_PIN": "02-25-402-012",
+   "LastSaleDate": 1233446400000,
+   "LastSalePrice": 10000,
+   "OBJECTID": 2
+  },
+  {
+   "GIS_PIN": "02-25-404-008",
+   "LastSaleDate": 1729468800000,
+   "LastSalePrice": 13370,
+   "OBJECTID": 3
+  },
+  {
+   "GIS_PIN": "02-25-404-014",
+   "LastSaleDate": 1724025600000,
+   "LastSalePrice": 75000,
+   "OBJECTID": 5
+  },
+  {
+   "GIS_PIN": "02-25-428-008",
+   "LastSaleDate": 1430438400000,
+   "LastSalePrice": 84000,
+   "OBJECTID": 9
+  },
+  {
+   "GIS_PIN": "02-25-429-005",
+   "LastSaleDate": 1277942400000,
+   "LastSalePrice": 30000,
+   "OBJECTID": 10
+  },
+  {
+   "GIS_PIN": "02-25-430-009",
+   "LastSaleDate": 1412121600000,
+   "LastSalePrice": 25000,
+   "OBJECTID": 12
+  },
+  {
+   "GIS_PIN": "02-25-430-011",
+   "LastSaleDate": 1717113600000,
+   "LastSalePrice": 105000,
+   "OBJECTID": 13
+  },
+  {
+   "GIS_PIN": "02-25-455-013",
+   "LastSaleDate": 1477958400000,
+   "LastSalePrice": 142000,
+   "OBJECTID": 15
+  },
+  {
+   "GIS_PIN": "02-26-277-008",
+   "LastSaleDate": 1433116800000,
+   "LastSalePrice": 8700,
+   "OBJECTID": 19
+  },
+  {
+   "GIS_PIN": "02-28-100-001",
+   "LastSaleDate": 1368403200000,
+   "LastSalePrice": 275000,
+   "OBJECTID": 26
+  },
+  {
+   "GIS_PIN": "02-28-100-005",
+   "LastSaleDate": 1556582400000,
+   "LastSalePrice": 450000,
+   "OBJECTID": 27
+  },
+  {
+   "GIS_PIN": "02-28-100-006",
+   "LastSaleDate": 1368403200000,
+   "LastSalePrice": 275000,
+   "OBJECTID": 28
+  },
+  {
+   "GIS_PIN": "02-29-300-001",
+   "LastSaleDate": 1619740800000,
+   "LastSalePrice": 926000,
+   "OBJECTID": 30
+  },
+  {
+   "GIS_PIN": "02-32-200-009",
+   "LastSaleDate": 1516320000000,
+   "LastSalePrice": 135000,
+   "OBJECTID": 37
+  },
+  {
+   "GIS_PIN": "02-33-100-004",
+   "LastSaleDate": 1557878400000,
+   "LastSalePrice": 545000,
+   "OBJECTID": 38
+  },
+  {
+   "GIS_PIN": "02-32-400-007",
+   "LastSaleDate": 1385856000000,
+   "LastSalePrice": 100000,
+   "OBJECTID": 40
+  },
+  {
+   "GIS_PIN": "02-36-200-009",
+   "LastSaleDate": 1475280000000,
+   "LastSalePrice": 165000,
+   "OBJECTID": 44
+  },
+  {
+   "GIS_PIN": "03-01-100-004",
+   "LastSaleDate": 1193875200000,
+   "LastSalePrice": 177000,
+   "OBJECTID": 47
+  },
+  {
+   "GIS_PIN": "03-01-400-005",
+   "LastSaleDate": 1593388800000,
+   "LastSalePrice": 725000,
+   "OBJECTID": 51
+  },
+  {
+   "GIS_PIN": "03-04-100-006",
+   "LastSaleDate": 1082246400000,
+   "LastSalePrice": 62655,
+   "OBJECTID": 53
+  },
+  {
+   "GIS_PIN": "03-04-300-002",
+   "LastSaleDate": 1085270400000,
+   "LastSalePrice": 64000,
+   "OBJECTID": 55
+  },
+  {
+   "GIS_PIN": "03-05-400-008",
+   "LastSaleDate": 1711584000000,
+   "LastSalePrice": 220000,
+   "OBJECTID": 57
+  },
+  {
+   "GIS_PIN": "03-06-100-003",
+   "LastSaleDate": 1435708800000,
+   "LastSalePrice": 237000,
+   "OBJECTID": 58
+  },
+  {
+   "GIS_PIN": "03-06-200-003",
+   "LastSaleDate": 1752192000000,
+   "LastSalePrice": 570000,
+   "OBJECTID": 59
+  },
+  {
+   "GIS_PIN": "03-13-100-004",
+   "LastSaleDate": 1314835200000,
+   "LastSalePrice": 2133540,
+   "OBJECTID": 68
+  }
+ ],
+ "where": "(LastSaleDate > DATE '1900-01-02' AND LastSaleDate <= CURRENT_TIMESTAMP)"
+}

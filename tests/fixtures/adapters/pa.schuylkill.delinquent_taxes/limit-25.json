@@ -1,0 +1,156 @@
+{
+ "layer": "https://services.co.schuylkill.pa.us/arcgis/rest/services/Tax_Delinquent_Parcels/MapServer/2",
+ "rows": [
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 1,
+   "Parcel_Number": "03-13-0009.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 2,
+   "Parcel_Number": "03-13-0035.000",
+   "Status": "PEND PMT-PS"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 3,
+   "Parcel_Number": "03-13-0039.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 6,
+   "Parcel_Number": "03-13-0046.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 7,
+   "Parcel_Number": "03-13-0045.002",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 8,
+   "Parcel_Number": "03-13-0045.001",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 11,
+   "Parcel_Number": "03-13-0082.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 14,
+   "Parcel_Number": "03-13-0129.000",
+   "Status": "PEND PMT-JS"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 19,
+   "Parcel_Number": "03-13-0137.001",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 20,
+   "Parcel_Number": "03-03-0003.001",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 21,
+   "Parcel_Number": "03-03-0022.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 22,
+   "Parcel_Number": "03-03-0045.002",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 23,
+   "Parcel_Number": "03-04-0003.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 24,
+   "Parcel_Number": "03-04-0004.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 30,
+   "Parcel_Number": "03-04-0027.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 31,
+   "Parcel_Number": "03-04-0002.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 36,
+   "Parcel_Number": "03-08-0003.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 37,
+   "Parcel_Number": "03-08-0010.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 38,
+   "Parcel_Number": "03-08-0007.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 41,
+   "Parcel_Number": "03-08-0026.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 42,
+   "Parcel_Number": "03-08-0025.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 43,
+   "Parcel_Number": "03-09-0002.000",
+   "Status": "AGREEMENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 44,
+   "Parcel_Number": "03-09-0031.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 46,
+   "Parcel_Number": "03-09-0004.000",
+   "Status": "DELINQUENT"
+  },
+  {
+   "F2023_Delinquency": 2023,
+   "OBJECTID": 48,
+   "Parcel_Number": "03-09-0017.000",
+   "Status": "AGREEMENT"
+  }
+ ],
+ "where": "(F2023_Delinquency = 2023 AND (Status IN ('DELINQUENT','AGREEMENT','BANKRUPT','COURT ORDER','JUDICIAL','JUDICIAL HOLD','LEGAL') OR Status LIKE 'PEND PMT%'))"
+}

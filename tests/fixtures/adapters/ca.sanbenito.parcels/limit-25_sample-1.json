@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "APN": "0222100470",
+   "CountyZone": "Single Family Residential",
+   "FID": 1,
+   "Situs1": "TESTOWNER 2E17A8",
+   "UseCode": "SS01"
+  },
+  {
+   "APN": "0232900050",
+   "CountyZone": "Rural",
+   "FID": 2,
+   "Situs1": "TESTOWNER 4468B1",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0254300130",
+   "CountyZone": "Agricultural Productive",
+   "FID": 3,
+   "Situs1": "TESTOWNER C51AD4",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0222000130",
+   "CountyZone": "Single Family Residential",
+   "FID": 4,
+   "Situs1": "TESTOWNER B2B851",
+   "UseCode": "SS01"
+  },
+  {
+   "APN": "0223100230",
+   "CountyZone": "Agricultural Productive/Planned Unit Development",
+   "FID": 5,
+   "Situs1": "TESTOWNER 6C5CE8",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0252000570",
+   "CountyZone": "Agricultural Productive",
+   "FID": 6,
+   "Situs1": "TESTOWNER D8E25C",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0255000170",
+   "CountyZone": "Agricultural Productive",
+   "FID": 7,
+   "Situs1": "TESTOWNER F14F4E",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0255000160",
+   "CountyZone": "Agricultural Productive",
+   "FID": 8,
+   "Situs1": "TESTOWNER 8E2B4E",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0254300100",
+   "CountyZone": "Agricultural Productive",
+   "FID": 9,
+   "Situs1": "TESTOWNER D75B66",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0231100340",
+   "CountyZone": "Agricultural Rangeland",
+   "FID": 10,
+   "Situs1": "TESTOWNER 0B8203",
+   "UseCode": "WGRA"
+  },
+  {
+   "APN": "0240700060",
+   "CountyZone": "Agricultural Rangeland",
+   "FID": 11,
+   "Situs1": "TESTOWNER 0DF975",
+   "UseCode": "WGRA"
+  },
+  {
+   "APN": "0240700050",
+   "CountyZone": "Agricultural Rangeland",
+   "FID": 12,
+   "Situs1": "TESTOWNER 0DF975",
+   "UseCode": "WGRA"
+  },
+  {
+   "APN": "0240700040",
+   "CountyZone": "Agricultural Rangeland",
+   "FID": 13,
+   "Situs1": "TESTOWNER 0DF975",
+   "UseCode": "WGRA"
+  },
+  {
+   "APN": "0212300130",
+   "CountyZone": "Agricultural Productive",
+   "FID": 14,
+   "Situs1": "TESTOWNER 3CFE49",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0204900290",
+   "CountyZone": "Residential Multiple",
+   "FID": 15,
+   "Situs1": "TESTOWNER D2DD13",
+   "UseCode": "ST01"
+  },
+  {
+   "APN": "0203900140",
+   "CountyZone": "Single Family Residential",
+   "FID": 16,
+   "Situs1": "TESTOWNER F96DBE",
+   "UseCode": "SS01"
+  },
+  {
+   "APN": "0204900140",
+   "CountyZone": "Residential Multiple",
+   "FID": 17,
+   "Situs1": "TESTOWNER 2FDE1C",
+   "UseCode": "ST01"
+  },
+  {
+   "APN": "0208500040",
+   "CountyZone": "Residential Multiple",
+   "FID": 18,
+   "Situs1": "TESTOWNER 044969",
+   "UseCode": "SS01"
+  },
+  {
+   "APN": "0203900150",
+   "CountyZone": "Single Family Residential",
+   "FID": 19,
+   "Situs1": "TESTOWNER 3075E4",
+   "UseCode": "SS01"
+  },
+  {
+   "APN": "0204900130",
+   "CountyZone": "Residential Multiple",
+   "FID": 20,
+   "Situs1": "TESTOWNER C89638",
+   "UseCode": "ST01"
+  },
+  {
+   "APN": "0232000020",
+   "CountyZone": "Rural",
+   "FID": 21,
+   "Situs1": "TESTOWNER DD1F1D",
+   "UseCode": "RS03"
+  },
+  {
+   "APN": "0212300150",
+   "CountyZone": "Agricultural Productive",
+   "FID": 22,
+   "Situs1": "TESTOWNER 663F1F",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0203900260",
+   "CountyZone": "Single Family Residential",
+   "FID": 23,
+   "Situs1": "TESTOWNER 942CC2",
+   "UseCode": "SS01"
+  },
+  {
+   "APN": "0223100210",
+   "CountyZone": "Agricultural Productive/Planned Unit Development",
+   "FID": 24,
+   "Situs1": "TESTOWNER E4647A",
+   "UseCode": "RS01"
+  },
+  {
+   "APN": "0255000260",
+   "CountyZone": "Agricultural Productive",
+   "FID": 25,
+   "Situs1": "TESTOWNER C9ADA3",
+   "UseCode": "RS01"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/ArcGIS/rest/services/Open_Data_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.3216333,
+    36.7915133
+   ]
+  },
+  {
+   "centroid": [
+    -121.4565232,
+    36.7888221
+   ]
+  },
+  {
+   "centroid": [
+    -121.3665283,
+    36.7904901
+   ]
+  },
+  {
+   "centroid": [
+    -121.32513,
+    36.7914415
+   ]
+  },
+  {
+   "centroid": [
+    -121.3182498,
+    36.7914465
+   ]
+  },
+  {
+   "centroid": [
+    -121.3268777,
+    36.7915978
+   ]
+  },
+  {
+   "centroid": [
+    -121.3613976,
+    36.7907799
+   ]
+  },
+  {
+   "centroid": [
+    -121.3628108,
+    36.7905478
+   ]
+  },
+  {
+   "centroid": [
+    -121.3689094,
+    36.7909414
+   ]
+  },
+  {
+   "centroid": [
+    -121.2925012,
+    36.6987812
+   ]
+  },
+  {
+   "centroid": [
+    -121.049817,
+    36.7017836
+   ]
+  },
+  {
+   "centroid": [
+    -121.0655644,
+    36.7014625
+   ]
+  },
+  {
+   "centroid": [
+    -121.0827253,
+    36.7015339
+   ]
+  },
+  {
+   "centroid": [
+    -121.42515,
+    36.8108512
+   ]
+  },
+  {
+   "centroid": [
+    -121.3665372,
+    36.812969
+   ]
+  },
+  {
+   "centroid": [
+    -121.3708056,
+    36.8128023
+   ]
+  },
+  {
+   "centroid": [
+    -121.3656326,
+    36.8129878
+   ]
+  },
+  {
+   "centroid": [
+    -121.3589651,
+    36.8130842
+   ]
+  },
+  {
+   "centroid": [
+    -121.3711429,
+    36.8128454
+   ]
+  },
+  {
+   "centroid": [
+    -121.3656815,
+    36.8130405
+   ]
+  },
+  {
+   "centroid": [
+    -121.5092961,
+    36.8088899
+   ]
+  },
+  {
+   "centroid": [
+    -121.4212328,
+    36.811297
+   ]
+  },
+  {
+   "centroid": [
+    -121.3683575,
+    36.8129369
+   ]
+  },
+  {
+   "centroid": [
+    -121.3195403,
+    36.7923458
+   ]
+  },
+  {
+   "centroid": [
+    -121.3599773,
+    36.7918471
+   ]
+  }
+ ],
+ "where": "1=1"
+}

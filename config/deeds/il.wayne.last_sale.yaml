@@ -1,0 +1,28 @@
+source_id: il.wayne.last_sale
+state: IL
+county_fips: "17191"
+# Wayne County IL parcel layer (the layer il.wayne.parcels reads;
+# 20,542 rows, 13,545 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its net consideration and document number.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 17191-<ParcelNumber>: the il.wayne.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services3.arcgis.com/uPUVi2srVxNIkSU7/arcgis/rest/services/Parcel_WayneIL/FeatureServer/0
+where: "(Name1 IS NOT NULL AND Name1 <> '' AND Name1 <> ' ') AND SaleDate IS NOT NULL AND SaleDate <> ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumber, SaleDate, NetConsideration, DocumentNumber]
+date_field: SaleDate
+single_partition: true
+date_format: {SaleDate: us text}
+uid: [ParcelNumber, SaleDate]
+doc_type: DEED
+doc_type_raw: Wayne County IL assessor last sale
+consideration: NetConsideration
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumber, county_fips: "17191"}   # = il.wayne.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f1a3308b885c45c4989a9f79863c7b63
+  summary: 'The il.wayne.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

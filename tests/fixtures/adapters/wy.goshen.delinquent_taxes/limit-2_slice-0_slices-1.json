@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "000000M0024681",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "26.24",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-11-10",
+   "owner": "",
+   "past_due": "41.00",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "14.76",
+   "tax_years": "2016",
+   "type": "MH"
+  },
+  {
+   "account": "000000M0024801",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "28.91",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2023-11-10",
+   "owner": "",
+   "past_due": "96.96",
+   "penalty": "0.00",
+   "site_address": "7768 TEST ST",
+   "site_city": "TORRINGTON",
+   "site_zip": "82240",
+   "status": "Delinquent",
+   "tax": "68.05",
+   "tax_years": "2023 2024",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/GoshenWY"
+}

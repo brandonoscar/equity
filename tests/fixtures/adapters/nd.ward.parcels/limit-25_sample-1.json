@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "7301 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 2C8414",
+   "OBJECTID": 1,
+   "PIN": "MI27A340000030"
+  },
+  {
+   "ADDRESS": "6400 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER F52CB1",
+   "OBJECTID": 2,
+   "PIN": "MI130160000160"
+  },
+  {
+   "ADDRESS": "6055 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER C906BA",
+   "OBJECTID": 3,
+   "PIN": "MI158250000060"
+  },
+  {
+   "ADDRESS": "8690 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 71D728",
+   "OBJECTID": 4,
+   "PIN": "MI112510600270"
+  },
+  {
+   "ADDRESS": "1663 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 48C79E",
+   "OBJECTID": 5,
+   "PIN": "MI15C470200470"
+  },
+  {
+   "ADDRESS": "6128 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 238F56",
+   "OBJECTID": 6,
+   "PIN": "MI263700100100"
+  },
+  {
+   "ADDRESS": "1937 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 181BE0",
+   "OBJECTID": 7,
+   "PIN": "MI262430500030"
+  },
+  {
+   "ADDRESS": "6281 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER E62637",
+   "OBJECTID": 8,
+   "PIN": "MI250190200070"
+  },
+  {
+   "ADDRESS": "1937 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER E73572",
+   "OBJECTID": 9,
+   "PIN": "MI263800300130"
+  },
+  {
+   "ADDRESS": "5619 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 942153",
+   "OBJECTID": 10,
+   "PIN": "MI190900100010"
+  },
+  {
+   "ADDRESS": "1734 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER CE800A",
+   "OBJECTID": 11,
+   "PIN": "MI150181000200"
+  },
+  {
+   "ADDRESS": "1937 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 3AD004",
+   "OBJECTID": 12,
+   "PIN": "MI232870100170"
+  },
+  {
+   "ADDRESS": "5008 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 48C200",
+   "OBJECTID": 13,
+   "PIN": "MI230970200180"
+  },
+  {
+   "ADDRESS": "3665 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER AAB3CF",
+   "OBJECTID": 14,
+   "PIN": "MI31D910100190"
+  },
+  {
+   "ADDRESS": "4077 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 780764",
+   "OBJECTID": 15,
+   "PIN": "MI261570000026"
+  },
+  {
+   "ADDRESS": "1937 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER C0EAB0",
+   "OBJECTID": 16,
+   "PIN": "MI357170100130"
+  },
+  {
+   "ADDRESS": "1937 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER C65E31",
+   "OBJECTID": 17,
+   "PIN": "MI11C880000032"
+  },
+  {
+   "ADDRESS": "591 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 21C503",
+   "OBJECTID": 18,
+   "PIN": "MI190880001111"
+  },
+  {
+   "ADDRESS": "8231 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 1CAAE9",
+   "OBJECTID": 19,
+   "PIN": "MI265430000010"
+  },
+  {
+   "ADDRESS": "506 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 6B6AD5",
+   "OBJECTID": 20,
+   "PIN": "MI260750000060"
+  },
+  {
+   "ADDRESS": "7251 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER E17116",
+   "OBJECTID": 21,
+   "PIN": "MI230217800150"
+  },
+  {
+   "ADDRESS": "7285 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 83D066",
+   "OBJECTID": 22,
+   "PIN": "MI279950000010"
+  },
+  {
+   "ADDRESS": "1937 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 7096D7",
+   "OBJECTID": 23,
+   "PIN": "MI279210000040"
+  },
+  {
+   "ADDRESS": "8928 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 2786CB",
+   "OBJECTID": 24,
+   "PIN": "MI266420000052"
+  },
+  {
+   "ADDRESS": "9033 TEST ST",
+   "LEGAL_OWNER_NAME": "TESTOWNER 02D8EC",
+   "OBJECTID": 25,
+   "PIN": "MI132881530221"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/tvgNL3LD8EYwagwG/arcgis/rest/services/Ward_County_ND_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -101.3205889,
+    48.2165143
+   ]
+  },
+  {
+   "centroid": [
+    -101.2754427,
+    48.2434192
+   ]
+  },
+  {
+   "centroid": [
+    -101.3354317,
+    48.2427103
+   ]
+  },
+  {
+   "centroid": [
+    -101.3010878,
+    48.2653868
+   ]
+  },
+  {
+   "centroid": [
+    -101.3346049,
+    48.2527092
+   ]
+  },
+  {
+   "centroid": [
+    -101.3018759,
+    48.2205208
+   ]
+  },
+  {
+   "centroid": [
+    -101.3065467,
+    48.2188752
+   ]
+  },
+  {
+   "centroid": [
+    -101.2893555,
+    48.2243433
+   ]
+  },
+  {
+   "centroid": [
+    -101.3025334,
+    48.222681
+   ]
+  },
+  {
+   "centroid": [
+    -101.2668597,
+    48.2347061
+   ]
+  },
+  {
+   "centroid": [
+    -101.3186964,
+    48.2429012
+   ]
+  },
+  {
+   "centroid": [
+    -101.3071426,
+    48.2391987
+   ]
+  },
+  {
+   "centroid": [
+    -101.3172848,
+    48.2320926
+   ]
+  },
+  {
+   "centroid": [
+    -101.2620321,
+    48.1991369
+   ]
+  },
+  {
+   "centroid": [
+    -101.3034132,
+    48.219058
+   ]
+  },
+  {
+   "centroid": [
+    -101.3091674,
+    48.2008665
+   ]
+  },
+  {
+   "centroid": [
+    -101.3175502,
+    48.2614306
+   ]
+  },
+  {
+   "centroid": [
+    -101.2686774,
+    48.2357963
+   ]
+  },
+  {
+   "centroid": [
+    -101.3094597,
+    48.2168865
+   ]
+  },
+  {
+   "centroid": [
+    -101.3077836,
+    48.2170768
+   ]
+  },
+  {
+   "centroid": [
+    -101.2990197,
+    48.2277104
+   ]
+  },
+  {
+   "centroid": [
+    -101.3286987,
+    48.2122328
+   ]
+  },
+  {
+   "centroid": [
+    -101.3286969,
+    48.2118215
+   ]
+  },
+  {
+   "centroid": [
+    -101.3159214,
+    48.2152641
+   ]
+  },
+  {
+   "centroid": [
+    -101.2893116,
+    48.2494962
+   ]
+  }
+ ],
+ "where": "1=1"
+}

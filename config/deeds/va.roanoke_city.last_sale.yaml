@@ -1,0 +1,29 @@
+source_id: va.roanoke_city.last_sale
+state: VA
+county_fips: "51770"
+# City of Roanoke VA parcel layer (the layer va.roanoke_city.parcels reads; 44,522 rows, 44,517
+# with SALEDATE1 on 2026-12-23): each parcel's latest sale as the layer carries it. DOCNUM1 is
+# the clerk's instrument number. The layer's second latest sale (SALEDATE2) is not read. One DEED
+# instrument per parcel and sale date, the seller as grantor, the price as consideration (0 or
+# blank = none), linked to 51770-<TAXID>: the va.roanoke_city.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://gis03.roanokeva.gov/arcgis/rest/services/Public/Parcels/MapServer/0
+where: "SALEDATE1 >= DATE '1901-01-01' AND SALEDATE1 <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, TAXID, SALEDATE1, SALEAMT1, DOCNUM1, GRANTOR1]
+date_field: SALEDATE1
+single_partition: true
+uid: [TAXID, SALEDATE1]
+doc_type: DEED
+doc_type_raw: City of Roanoke VA assessor last sale
+consideration: SALEAMT1
+parties:
+  - {role: grantor, name: GRANTOR1}
+parcel: {kind: pin, field: TAXID, county_fips: "51770"}   # = va.roanoke_city.parcels parcel_id
+terms:
+  url: https://gis03.roanokeva.gov/arcgis/rest/services/Public/Parcels/MapServer
+  summary: "City of Roanoke, Virginia (Department of Technology GIS) public ArcGIS Server map service Public/Parcels, free, no login, token or fee. No license, use-constraint or resale text on the service or layer (the copyright field is a staff contact block; read 2026-12-14). The city's 'How to download data' guide (gis03.roanokeva.gov/GISDocs, 'Download GIS Data.pdf') sends users to the free City of Roanoke Open Data Portal, where 'The latest & most current parcel data is available as well - Parcels' as CSV, KML and GeoJSON; no sale or redistribution wording found. gis03.roanokeva.gov/robots.txt answers 404 (no rules); www.roanokeva.gov/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,206 @@
+{
+ "layer": "https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Parcel/FeatureServer/0",
+ "rows": [
+  {
+   "Considerat": 0,
+   "DateConvey": "12/19/2024 12:00:00 AM",
+   "DeedPage": "237",
+   "DeedVolume": "3243",
+   "FID": 87,
+   "PARCELNUM": "51-80-03-02-023"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "4/3/2024 12:00:00 AM",
+   "DeedPage": "908",
+   "DeedVolume": "3197",
+   "FID": 114,
+   "PARCELNUM": "08-40-28-03-000"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "5/31/2024 12:00:00 AM",
+   "DeedPage": "252",
+   "DeedVolume": "3207",
+   "FID": 123,
+   "PARCELNUM": "86-32-01-05-003"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "10/9/2024 12:00:00 AM",
+   "DeedPage": "310",
+   "DeedVolume": "3230",
+   "FID": 153,
+   "PARCELNUM": "73-84-01-20-000"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "9/6/2024 12:00:00 AM",
+   "DeedPage": "691",
+   "DeedVolume": "3224",
+   "FID": 168,
+   "PARCELNUM": "06-50-21-26-002"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "12/4/2024 12:00:00 AM",
+   "DeedPage": "542",
+   "DeedVolume": "3240",
+   "FID": 174,
+   "PARCELNUM": "60-60-13-30-000"
+  },
+  {
+   "Considerat": 153500,
+   "DateConvey": "12/3/2024 12:00:00 AM",
+   "DeedPage": "225",
+   "DeedVolume": "3240",
+   "FID": 194,
+   "PARCELNUM": "13-20-12-01-000"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "6/26/2024 12:00:00 AM",
+   "DeedPage": "780-782",
+   "DeedVolume": "3226",
+   "FID": 207,
+   "PARCELNUM": "47-50-15-08-011"
+  },
+  {
+   "Considerat": 33000,
+   "DateConvey": "8/14/2024 12:00:00 AM",
+   "DeedPage": "6",
+   "DeedVolume": "3221",
+   "FID": 208,
+   "PARCELNUM": "06-44-03-28-003"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "7/9/2024 12:00:00 AM",
+   "DeedPage": "481",
+   "DeedVolume": "3213",
+   "FID": 224,
+   "PARCELNUM": "10-39-01-02-001"
+  },
+  {
+   "Considerat": 289900,
+   "DateConvey": "9/24/2024 12:00:00 AM",
+   "DeedPage": "273",
+   "DeedVolume": "3227",
+   "FID": 250,
+   "PARCELNUM": "85-27-01-22-000"
+  },
+  {
+   "Considerat": 1525000,
+   "DateConvey": "10/25/2024 12:00:00 AM",
+   "DeedPage": "431",
+   "DeedVolume": "3233",
+   "FID": 253,
+   "PARCELNUM": "83-37-01-13-000"
+  },
+  {
+   "Considerat": 725000,
+   "DateConvey": "4/15/2024 12:00:00 AM",
+   "DeedPage": "409",
+   "DeedVolume": "3198",
+   "FID": 261,
+   "PARCELNUM": "73-52-04-20-000"
+  },
+  {
+   "Considerat": 176000,
+   "DateConvey": "8/23/2024 12:00:00 AM",
+   "DeedPage": "620",
+   "DeedVolume": "3222",
+   "FID": 312,
+   "PARCELNUM": "32-40-01-15-001"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "10/4/2024 12:00:00 AM",
+   "DeedPage": "203",
+   "DeedVolume": "3229",
+   "FID": 344,
+   "PARCELNUM": "10-30-51-05-000"
+  },
+  {
+   "Considerat": 189000,
+   "DateConvey": "3/1/2024 12:00:00 AM",
+   "DeedPage": "686",
+   "DeedVolume": "3191",
+   "FID": 377,
+   "PARCELNUM": "86-32-01-04-003"
+  },
+  {
+   "Considerat": 135500,
+   "DateConvey": "11/19/2024 12:00:00 AM",
+   "DeedPage": "170",
+   "DeedVolume": "3238",
+   "FID": 378,
+   "PARCELNUM": "84-23-02-04-000"
+  },
+  {
+   "Considerat": 245000,
+   "DateConvey": "2/14/2024 12:00:00 AM",
+   "DeedPage": "14",
+   "DeedVolume": "3189",
+   "FID": 390,
+   "PARCELNUM": "44-06-41-05-002"
+  },
+  {
+   "Considerat": 200000,
+   "DateConvey": "2/1/2024 12:00:00 AM",
+   "DeedPage": "498",
+   "DeedVolume": "3187",
+   "FID": 395,
+   "PARCELNUM": "82-35-05-19-000"
+  },
+  {
+   "Considerat": 5300,
+   "DateConvey": "11/6/2024 12:00:00 AM",
+   "DeedPage": "641",
+   "DeedVolume": "3235",
+   "FID": 417,
+   "PARCELNUM": "82-04-03-21-000"
+  },
+  {
+   "Considerat": 444000,
+   "DateConvey": "6/17/2024 12:00:00 AM",
+   "DeedPage": "807",
+   "DeedVolume": "3209",
+   "FID": 424,
+   "PARCELNUM": "62-26-02-27-001"
+  },
+  {
+   "Considerat": 65000,
+   "DateConvey": "3/6/2024 12:00:00 AM",
+   "DeedPage": "414",
+   "DeedVolume": "3192",
+   "FID": 433,
+   "PARCELNUM": "82-29-03-23-000"
+  },
+  {
+   "Considerat": 500000,
+   "DateConvey": "12/20/2024 12:00:00 AM",
+   "DeedPage": "516",
+   "DeedVolume": "3243",
+   "FID": 438,
+   "PARCELNUM": "51-50-11-19-000"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "5/2/2024 12:00:00 AM",
+   "DeedPage": "773",
+   "DeedVolume": "3201",
+   "FID": 470,
+   "PARCELNUM": "73-27-01-25-000"
+  },
+  {
+   "Considerat": 0,
+   "DateConvey": "4/26/2024 12:00:00 AM",
+   "DeedPage": "755",
+   "DeedVolume": "3200",
+   "FID": 490,
+   "PARCELNUM": "86-32-02-18-000"
+  }
+ ],
+ "where": "(DateConvey LIKE '%/2024 %' OR DateConvey LIKE '%/2024')"
+}

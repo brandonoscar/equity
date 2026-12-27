@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "KSPID": "0840110100000001000",
+   "OBJECTID": 199494,
+   "OwnerName": "TESTOWNER 13A105",
+   "SitusAddr": "TESTOWNER 00E316"
+  },
+  {
+   "KSPID": "0840110100000001010",
+   "OBJECTID": 199495,
+   "OwnerName": "TESTOWNER 80B938",
+   "SitusAddr": "TESTOWNER B6AB74"
+  },
+  {
+   "KSPID": "0840110100000002000",
+   "OBJECTID": 199496,
+   "OwnerName": "TESTOWNER 4F5262",
+   "SitusAddr": "TESTOWNER 2D030C"
+  },
+  {
+   "KSPID": "0840110100000003000",
+   "OBJECTID": 199497,
+   "OwnerName": "TESTOWNER 4F5262",
+   "SitusAddr": "TESTOWNER 2D030C"
+  },
+  {
+   "KSPID": "0840110100000004000",
+   "OBJECTID": 199498,
+   "OwnerName": "TESTOWNER 13A105",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840110200000001000",
+   "OBJECTID": 199499,
+   "OwnerName": "TESTOWNER 1DFAFA",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840110200000001010",
+   "OBJECTID": 199500,
+   "OwnerName": "TESTOWNER B17423",
+   "SitusAddr": "TESTOWNER 0066A0"
+  },
+  {
+   "KSPID": "0840111100000001000",
+   "OBJECTID": 199501,
+   "OwnerName": "TESTOWNER EE19D6 LLC",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840111100000001010",
+   "OBJECTID": 199502,
+   "OwnerName": "TESTOWNER 031EC5",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840111200000001000",
+   "OBJECTID": 199503,
+   "OwnerName": "TESTOWNER 03E691",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840111200000002000",
+   "OBJECTID": 199504,
+   "OwnerName": "TESTOWNER 03E691",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840111200000003000",
+   "OBJECTID": 199505,
+   "OwnerName": "TESTOWNER 26742E LLC",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840111200000004000",
+   "OBJECTID": 199506,
+   "OwnerName": "TESTOWNER 26742E LLC",
+   "SitusAddr": "TESTOWNER 46D855"
+  },
+  {
+   "KSPID": "0840111200000005000",
+   "OBJECTID": 199507,
+   "OwnerName": "TESTOWNER 13A105",
+   "SitusAddr": "TESTOWNER A99358"
+  },
+  {
+   "KSPID": "0840111200000006000",
+   "OBJECTID": 199508,
+   "OwnerName": "TESTOWNER 13A105",
+   "SitusAddr": "TESTOWNER A99358"
+  },
+  {
+   "KSPID": "0840120300000001000",
+   "OBJECTID": 199509,
+   "OwnerName": "TESTOWNER C9D025",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840120300000002000",
+   "OBJECTID": 199510,
+   "OwnerName": "TESTOWNER DD6B47 LLC",
+   "SitusAddr": "TESTOWNER CF3FB3"
+  },
+  {
+   "KSPID": "0840120300000003000",
+   "OBJECTID": 199511,
+   "OwnerName": "TESTOWNER B17423",
+   "SitusAddr": "TESTOWNER BF0A17"
+  },
+  {
+   "KSPID": "0840120400000001000",
+   "OBJECTID": 199512,
+   "OwnerName": "TESTOWNER DD6B47 LLC",
+   "SitusAddr": "TESTOWNER 90C788"
+  },
+  {
+   "KSPID": "0840120400000002000",
+   "OBJECTID": 199513,
+   "OwnerName": "TESTOWNER 13A105",
+   "SitusAddr": "TESTOWNER A0929F"
+  },
+  {
+   "KSPID": "0840120400000003000",
+   "OBJECTID": 199514,
+   "OwnerName": "TESTOWNER DD6B47 LLC",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840120400000004000",
+   "OBJECTID": 199515,
+   "OwnerName": "TESTOWNER 9E4776",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  },
+  {
+   "KSPID": "0840120900000001000",
+   "OBJECTID": 199516,
+   "OwnerName": "TESTOWNER 559426",
+   "SitusAddr": "TESTOWNER 64A12D"
+  },
+  {
+   "KSPID": "0840120900000001010",
+   "OBJECTID": 199517,
+   "OwnerName": "TESTOWNER 9E4776",
+   "SitusAddr": "TESTOWNER 39098F"
+  },
+  {
+   "KSPID": "0840120900000002000",
+   "OBJECTID": 199518,
+   "OwnerName": "TESTOWNER DD6B47 LLC",
+   "SitusAddr": "TESTOWNER F7CD0B"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/RussellCountyGIS/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -98.4876668,
+    39.1264986
+   ]
+  },
+  {
+   "centroid": [
+    -98.484271,
+    39.1315311
+   ]
+  },
+  {
+   "centroid": [
+    -98.4954478,
+    39.1308251
+   ]
+  },
+  {
+   "centroid": [
+    -98.4985592,
+    39.128378
+   ]
+  },
+  {
+   "centroid": [
+    -98.4955057,
+    39.1216855
+   ]
+  },
+  {
+   "centroid": [
+    -98.5111008,
+    39.1255886
+   ]
+  },
+  {
+   "centroid": [
+    -98.5204012,
+    39.1257689
+   ]
+  },
+  {
+   "centroid": [
+    -98.5072682,
+    39.1107662
+   ]
+  },
+  {
+   "centroid": [
+    -98.5165094,
+    39.1109037
+   ]
+  },
+  {
+   "centroid": [
+    -98.4862159,
+    39.1160436
+   ]
+  },
+  {
+   "centroid": [
+    -98.4893641,
+    39.113678
+   ]
+  },
+  {
+   "centroid": [
+    -98.4987816,
+    39.1119128
+   ]
+  },
+  {
+   "centroid": [
+    -98.4957882,
+    39.107052
+   ]
+  },
+  {
+   "centroid": [
+    -98.489483,
+    39.1076251
+   ]
+  },
+  {
+   "centroid": [
+    -98.4864466,
+    39.1052235
+   ]
+  },
+  {
+   "centroid": [
+    -98.5304479,
+    39.12931
+   ]
+  },
+  {
+   "centroid": [
+    -98.5320572,
+    39.1224339
+   ]
+  },
+  {
+   "centroid": [
+    -98.5259604,
+    39.1200639
+   ]
+  },
+  {
+   "centroid": [
+    -98.5438093,
+    39.1269151
+   ]
+  },
+  {
+   "centroid": [
+    -98.553814,
+    39.1293075
+   ]
+  },
+  {
+   "centroid": [
+    -98.5562427,
+    39.1218212
+   ]
+  },
+  {
+   "centroid": [
+    -98.5492101,
+    39.1217926
+   ]
+  },
+  {
+   "centroid": [
+    -98.540589,
+    39.1119457
+   ]
+  },
+  {
+   "centroid": [
+    -98.5448534,
+    39.114413
+   ]
+  },
+  {
+   "centroid": [
+    -98.5539996,
+    39.1144349
+   ]
+  }
+ ],
+ "where": "1=1"
+}

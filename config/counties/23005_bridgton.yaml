@@ -1,0 +1,28 @@
+source_id: me.bridgton.parcels
+state: ME
+# Town of Bridgton (ME, Cumberland County) parcels with the assessor's records (5,814 rows with
+# an owner on 2026-12-23, data edited 2026-10-28): owner, property address. me.statewide.parcels
+# also names owners, but as each town last sent them in, years ago for most towns; this is the
+# town's own current list. No mailing address is published.
+layer_url: https://services8.arcgis.com/u6ji7FwySp1Vr9ra/arcgis/rest/services/Parcels_2026_External/FeatureServer/0
+filter: "MapLot IS NOT NULL AND Owner > ' '"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "005"}
+# The state's id is the town geocode, '_' and the map-lot. The town writes its map-lots
+# differently from the state table, so the two do not meet on one parcel id.
+parcel_id_prefix: "05020_"
+fields:
+  parcel_id: MapLot
+  owner1: Owner
+  situs_line1: [StreetNum, StreetName]
+  situs_state: {const: ME}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=85d75826beb745b2bdd8a479e4b61107
+  summary: "Town of Bridgton, ME ArcGIS Online item 'Parcels_2026_External', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

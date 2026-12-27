@@ -1,0 +1,38 @@
+source_id: ms.jackson.tax_sale
+state: MS
+county_fips: "28059"   # Jackson County (Pascagoula)
+# Jackson County MS Tax Collector, "Tax Sale List for 2025 Real Property Taxes - Preliminary List": a
+# spreadsheet made on July 23, 2026 for the online sale that began on August 31, 2026 (Miss. Code
+# 27-41-59). 7,028 rows, one per sale number: owner, parcel, PPIN, legal description, tax, interest,
+# fee and total. Tax $7,873,347.12; total $8,130,631.25, and in every row the parts add up to the total
+# (the file prints no total of its own; read 2026-12-24). It is the preliminary list: taxes paid before
+# the sale, or redeemed since, are still on it, and it does not say what was sold, so no sale event is
+# written. The parcel number ('00010640.075') is what the state's parcel layer holds in its PPIN column,
+# not the PARNO that ms.statewide.parcels keeps ('443.06-00-0001.00'), so rows match by owner name.
+# Debt kind: tax_delinquency.
+api: xlsx
+url: https://www.co.jackson.ms.us/DocumentCenter/View/1618
+link_from:
+  page: https://www.co.jackson.ms.us/376/Annual-Sale-of-Delinquent-Taxes
+  pattern: '/DocumentCenter/View/[0-9]+'
+  text: '^Tax Sale List for 20[0-9]{2} Real Property'
+header_row: 0
+listed_on: listed_on
+list_date: "2026-07-23"
+date_field: listed_on
+uid: [tax_year, sale_sequence]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Jackson County MS tax sale preliminary list
+amount: total_tax_cost
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Jackson County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "28059"}
+extra_pii: [name, lgd1, lgd2, lgd3, lgd4, lgd5, lgd6, lgd7, lgd8, lgd9]
+min_interval_s: 20.0
+terms:
+  url: https://www.co.jackson.ms.us/376/Annual-Sale-of-Delinquent-Taxes
+  summary: "Jackson County MS Tax Collector's preliminary tax sale list, a free spreadsheet linked from the county's 'Annual Sale of Delinquent Taxes' page, no login, CAPTCHA or fee; no license or reuse restriction stated on the page (the auction itself is on another site and is not used). www.co.jackson.ms.us/robots.txt bars admin, search, map and event paths for every crawler, ClaudeBot by name included, not /DocumentCenter/; crawl-delay kept."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

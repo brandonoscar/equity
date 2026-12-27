@@ -1,0 +1,29 @@
+source_id: il.washington.parcels
+state: IL
+# Washington County (IL) tax parcels with the tax roll joined, as published for the county's
+# Sidwell-hosted parcel site (Sidwell Company ArcGIS Online org, service Parcel_WashingtonIL,
+# layer 'Parcel_Taxroll_WashingtonIL'; 20,518 rows on 2026-12-18, synced 2026-12-16; Owner_Name_1
+# on 20,492): owner name, owner mailing address, property street address. Billing_* (the tax-bill
+# party, sometimes a lender or agent) and Owner_Name_2 (blank on sampled rows) are not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_WashingtonIL/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "189"}
+fields:
+  parcel_id: PIN        # 10-digit PIN (Parcel_Number, the numeric 12-digit form, drops leading zeros)
+  owner1: Owner_Name_1
+  mail_line1: Address
+  mail_line2: Address_2
+  mail_city_state_zip: {join: [City_State, Zip_Code]}   # 'NASHVILLE, IL' + 62263 (0 on 2,465 rows: no city kept there)
+  situs_line1: Site_Address_1   # street only (on 8,512 rows); Site_Address_2 is 'CITY, IL ZIP-'
+  situs_state: {const: IL}
+  land_use_code: Property_Class
+value_basis: "No value field with a roll year: Non_Farm_Land, Non_Farm_Building, Farm_Land and the other farm columns (assessed values) are present, with no total column and no year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3394bf5fc42943a79b0f3546c9b3f693
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_WashingtonIL', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 1f68f9d4326443bbac1e2f22e7674c72) shows only 'Disclaimer (Washington County, IL)'; the Sidwell sites' disclaimer (Henry County text: 'This site was created and is hosted by Sidwell on behalf of ... County, IL. Disclaimer: The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell-hosted Illinois county sites' configurations contains one. (A DEVNET-hosted 'WashingtonIL_wEdgeParcels' layer, last updated 2017, is not used.) services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

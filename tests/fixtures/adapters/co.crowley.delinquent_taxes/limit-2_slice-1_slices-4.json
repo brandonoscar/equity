@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "N000535",
+   "interest_due": "0.00",
+   "legal": "ALL MINERAL RIGHTS Section: 2 Township: 20 Range: 59 E\u00bd, (320 A) \u00bd MINERAL RIGHTS Section: 25 Township: 19 Range: 59 N\u00bd, SE\u00bc, (240 A) \u00bc MINERAL RIGHTS Section: 25 Township: 19 Range: 59 SW\u00bc, (40 A)",
+   "lien_due": "540.91",
+   "lien_interest_due": "158.73",
+   "mail_city": "OLNEY SPRINGS",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER A5A6F5",
+   "mail_zip": "81062",
+   "misc_due": "7.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2020",
+   "owner": "TESTOWNER 87B359",
+   "parcel_number": "10900296",
+   "past_due": "706.64",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2020 2021 2022 2023 2024 2025"
+  },
+  {
+   "account": "N000555",
+   "interest_due": "0.00",
+   "legal": "\u00bd MINERAL RIGHTS Section: 28 Township: 20 Range: 57 SE\u00bcNW\u00bc, SW\u00bc, W\u00bdSE\u00bc, SW\u00bcNE\u00bc, (160 A) Section: 35 Township: 20 Range: 57 NW\u00bc, NE\u00bcSW\u00bc, S\u00bdSW\u00bc, (140 A) Section: 13 Township: 20 Range: 58 E\u00bdSW\u00bc, (40 A) Section: 24 Township: 20 Range: 58 E\u00bdW\u00bd, SW\u00bcSW\u00bc, (120 A)",
+   "lien_due": "409.50",
+   "lien_interest_due": "121.43",
+   "mail_city": "OLNEY SPRINGS",
+   "mail_state": "CO",
+   "mail_street": "TESTOWNER A5A6F5",
+   "mail_zip": "81062",
+   "misc_due": "7.00",
+   "not_yet_late": "",
+   "oldest_tax_year": "2020",
+   "owner": "TESTOWNER E08AF4",
+   "parcel_number": "10900343",
+   "past_due": "537.93",
+   "penalty_due": "0.00",
+   "site_address": "",
+   "tax_due": "0.00",
+   "tax_years": "2020 2021 2022 2023 2024 2025"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "1",
+  "slices": "4"
+ },
+ "url": "https://crowleycountyco-treasurer.tylerhost.net/treasurer"
+}

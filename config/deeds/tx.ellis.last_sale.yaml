@@ -1,0 +1,26 @@
+source_id: tx.ellis.last_sale
+state: TX
+county_fips: "48139"
+# Ellis County TX parcel layer (the layer tx.ellis.parcels reads;
+# 101,505 rows, 98,242 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with the volume, page and instrument number.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 48139-<pid>: the tx.ellis.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services7.arcgis.com/URKkSE6MsjA926qB/arcgis/rest/services/Ellis_County_Parcel_Ownership/FeatureServer/0
+where: "deeddt > DATE '1900-01-02' AND deeddt <= CURRENT_TIMESTAMP"
+order_by: [FID]
+select: [FID, pid, deeddt, volume, page, instrument]
+date_field: deeddt
+single_partition: true
+uid: [pid, deeddt]
+doc_type: DEED
+doc_type_raw: Ellis County TX assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: pid, county_fips: "48139"}   # = tx.ellis.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c1e5dcd1f0824013b19d0a3c8366669f
+  summary: 'The tx.ellis.parcels layer: public ArcGIS REST, no login, token or fee; item licence is an informational-purposes, not-a-survey disclaimer (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

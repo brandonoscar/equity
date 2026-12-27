@@ -1,0 +1,28 @@
+source_id: ca.marin.parcels
+state: CA
+# Marin County (CA) 'Parcel' layer of the county GIS BaseMap map service (gis.marinpublic.com,
+# MarinMap; 96,226 rows on 2026-12-22): Assessor parcel id, situs address, use code and the
+# tax rate area. NO owner names or values (only public-agency owners are named, in
+# PublicOwnerNameStandard, 4,187 rows; not mapped). Found through the ArcGIS Online pointer item
+# 'Parcels - CA - Marin County' (owner GDITAdmin), which links this layer.
+layer_url: https://gis.marinpublic.com/arcgis/rest/services/BaseMap/Basemap/MapServer/13
+order_by: OBJECTID
+location: rings             # MapServer: parcel point from the rings (docs/sources/parcel-geometry.md)
+page_size: 2000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "041"}
+fields:
+  parcel_id: Prop_ID     # '024-261-01' Assessor parcel number
+  situs_line1: SitusFormatted   # '19 <street> <unit>' (filled on 86,704 rows); no situs city
+                                # field (Jurisdiction is the city or 'Unincorporated')
+  situs_state: {const: CA}
+  situs_zip: ZipCode
+  land_use_code: UseCd
+  land_use_desc: UseDescription
+value_basis: "The layer has no owner, value or roll-year fields, so no owner or assessment facts are emitted. LivingUnits, TRA, AvgSlope, Jurisdiction and PublicOwnerNameStandard (public-agency owner names only) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5c294a850d28433a9ebb830ea9514c53
+  summary: "County of Marin GIS (MarinMap) ArcGIS Server gis.marinpublic.com, public map service BaseMap/Basemap (item owner maringis_admin), free, no login, token or fee; the service and layer carry no licence text (read 2026-12-22). Marin County GIS's licence on its parcel items (ArcGIS Online 'PARCEL', accessInformation 'Marin County GIS, Marin County Assessor Office'; open-data 'Parcels') is a disclaimer only: provided 'as is' without warranty, not survey precise, 'Use of the Marin County GIS data is at your own risk'. No resale, redistribution, commercial-use or mailing-list clause. gis.marinpublic.com/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

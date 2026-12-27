@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "ACCOUNT": "78315",
+   "ADDRESS": "2671 TEST ST",
+   "BOOK": "D 23",
+   "FID": 1,
+   "MAILING2": "TESTOWNER C2FD03",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER C31545 LLC",
+   "PAGE": "2358",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": "1967"
+  },
+  {
+   "ACCOUNT": "77397",
+   "ADDRESS": "3640 TEST ST",
+   "BOOK": "DP800",
+   "FID": 2,
+   "MAILING2": "TESTOWNER A228CB",
+   "MAILING4": "CHATHAM VA 24531",
+   "OWNER1": "TESTOWNER F75A9D",
+   "PAGE": "698",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": "0"
+  },
+  {
+   "ACCOUNT": "77360",
+   "ADDRESS": "3177 TEST ST",
+   "BOOK": "D 915",
+   "FID": 3,
+   "MAILING2": "TESTOWNER 1CAE11",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER ADA88F",
+   "PAGE": "703",
+   "PROPCLASS": "4861",
+   "USECODE": "Commercial",
+   "YEARBUILT": "1955"
+  },
+  {
+   "ACCOUNT": "75914",
+   "ADDRESS": "5469 TEST ST",
+   "BOOK": "D 23",
+   "FID": 4,
+   "MAILING2": "TESTOWNER A8904B",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER 3C6E0E",
+   "PAGE": "833",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75913",
+   "ADDRESS": "1525 TEST ST",
+   "BOOK": "D 798",
+   "FID": 5,
+   "MAILING2": "TESTOWNER 872105",
+   "MAILING4": "RICHMOND VA 23227",
+   "OWNER1": "TESTOWNER 1881F8 INC",
+   "PAGE": "36",
+   "PROPCLASS": "4101",
+   "USECODE": "Commercial",
+   "YEARBUILT": "1981"
+  },
+  {
+   "ACCOUNT": "75453",
+   "ADDRESS": "6460 TEST ST",
+   "BOOK": "D 13",
+   "FID": 6,
+   "MAILING2": "TESTOWNER CD0720",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER 08F90F",
+   "PAGE": "2223",
+   "PROPCLASS": "1091",
+   "USECODE": "Residential",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75928",
+   "ADDRESS": "2446 TEST ST",
+   "BOOK": "D 97",
+   "FID": 7,
+   "MAILING2": "TESTOWNER 8BB78D",
+   "MAILING4": "DANVILLE VA 24540",
+   "OWNER1": "TESTOWNER FB95FD",
+   "PAGE": "3983",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": "0"
+  },
+  {
+   "ACCOUNT": "78089",
+   "ADDRESS": "3177 TEST ST",
+   "BOOK": " ",
+   "FID": 8,
+   "MAILING2": "TESTOWNER 9A34BA",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER E94E60",
+   "PAGE": " ",
+   "PROPCLASS": "7989",
+   "USECODE": "Exempt",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75929",
+   "ADDRESS": "2446 TEST ST",
+   "BOOK": "D 19",
+   "FID": 9,
+   "MAILING2": "TESTOWNER D9D1A3",
+   "MAILING4": "PROVIDENCE NC 27315",
+   "OWNER1": "TESTOWNER F0165B",
+   "PAGE": "2970",
+   "PROPCLASS": "1091",
+   "USECODE": "Residential",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75930",
+   "ADDRESS": "1082 TEST ST",
+   "BOOK": "D 19",
+   "FID": 10,
+   "MAILING2": "TESTOWNER D9D1A3",
+   "MAILING4": "PROVIDENCE NC 27315",
+   "OWNER1": "TESTOWNER F0165B",
+   "PAGE": "2970",
+   "PROPCLASS": "1101",
+   "USECODE": "Residential",
+   "YEARBUILT": "2012"
+  },
+  {
+   "ACCOUNT": "75884",
+   "ADDRESS": "2671 TEST ST",
+   "BOOK": "W 14",
+   "FID": 11,
+   "MAILING2": "TESTOWNER 46AC78",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER 5C5FB6",
+   "PAGE": "77",
+   "PROPCLASS": "1091",
+   "USECODE": "Residential",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75888",
+   "ADDRESS": "2671 TEST ST",
+   "BOOK": "D 19",
+   "FID": 12,
+   "MAILING2": "TESTOWNER D9D1A3",
+   "MAILING4": "PROVIDENCE NC 27315",
+   "OWNER1": "TESTOWNER F0165B",
+   "PAGE": "2970",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75883",
+   "ADDRESS": "2671 TEST ST",
+   "BOOK": " ",
+   "FID": 13,
+   "MAILING2": "TESTOWNER 68BAC9",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER 009E8C",
+   "PAGE": " ",
+   "PROPCLASS": "1091",
+   "USECODE": "Residential",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75898",
+   "ADDRESS": "2671 TEST ST",
+   "BOOK": "D 20",
+   "FID": 14,
+   "MAILING2": "TESTOWNER 84C3E9",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER 03E921",
+   "PAGE": "2869",
+   "PROPCLASS": "1091",
+   "USECODE": "Residential",
+   "YEARBUILT": "1930"
+  },
+  {
+   "ACCOUNT": "75881",
+   "ADDRESS": "2671 TEST ST",
+   "BOOK": "D 23",
+   "FID": 15,
+   "MAILING2": "TESTOWNER C2FD03",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER C31545 LLC",
+   "PAGE": "2358",
+   "PROPCLASS": "4461",
+   "USECODE": "Commercial",
+   "YEARBUILT": "2021"
+  },
+  {
+   "ACCOUNT": "75372",
+   "ADDRESS": "353 TEST ST",
+   "BOOK": "DP110",
+   "FID": 16,
+   "MAILING2": "TESTOWNER 59F008",
+   "MAILING4": "DANVILLE VA 24543",
+   "OWNER1": "TESTOWNER F29E72",
+   "PAGE": "523",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": "0"
+  },
+  {
+   "ACCOUNT": "75362",
+   "ADDRESS": "3028 TEST ST",
+   "BOOK": "D 00",
+   "FID": 17,
+   "MAILING2": "TESTOWNER EF9FFA",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER AF8DAC",
+   "PAGE": "4514",
+   "PROPCLASS": "4631",
+   "USECODE": "Commercial",
+   "YEARBUILT": "0"
+  },
+  {
+   "ACCOUNT": "77359",
+   "ADDRESS": "8764 TEST ST",
+   "BOOK": "W 21",
+   "FID": 18,
+   "MAILING2": "TESTOWNER 396635",
+   "MAILING4": "ASHBURN VA 20147",
+   "OWNER1": "TESTOWNER 8AB9BC",
+   "PAGE": "72",
+   "PROPCLASS": "1101",
+   "USECODE": "Residential",
+   "YEARBUILT": "1950"
+  },
+  {
+   "ACCOUNT": "75375",
+   "ADDRESS": "5121 TEST ST",
+   "BOOK": "D 10",
+   "FID": 19,
+   "MAILING2": "TESTOWNER 1E0F96",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER 10FBEB",
+   "PAGE": "435",
+   "PROPCLASS": "1101",
+   "USECODE": "Residential",
+   "YEARBUILT": "0"
+  },
+  {
+   "ACCOUNT": "77520",
+   "ADDRESS": "555 TEST ST",
+   "BOOK": "D 21",
+   "FID": 20,
+   "MAILING2": "TESTOWNER 243A0B",
+   "MAILING4": "ELKHART IN 46516",
+   "OWNER1": "TESTOWNER F928E6 LLC",
+   "PAGE": "2284",
+   "PROPCLASS": "4421",
+   "USECODE": "Commercial",
+   "YEARBUILT": "1988"
+  },
+  {
+   "ACCOUNT": "78086",
+   "ADDRESS": "5889 TEST ST",
+   "BOOK": " ",
+   "FID": 21,
+   "MAILING2": "TESTOWNER CD4AD9",
+   "MAILING4": "MOUNTAIN BRK AL 35213",
+   "OWNER1": "TESTOWNER 74153B",
+   "PAGE": " ",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": " "
+  },
+  {
+   "ACCOUNT": "75877",
+   "ADDRESS": "7729 TEST ST",
+   "BOOK": "D 21",
+   "FID": 23,
+   "MAILING2": "TESTOWNER 243A0B",
+   "MAILING4": "ELKHART IN 46516",
+   "OWNER1": "TESTOWNER F928E6 LLC",
+   "PAGE": "2284",
+   "PROPCLASS": "4421",
+   "USECODE": "Commercial",
+   "YEARBUILT": "1989"
+  },
+  {
+   "ACCOUNT": "75370",
+   "ADDRESS": "8612 TEST ST",
+   "BOOK": "D 08",
+   "FID": 24,
+   "MAILING2": "TESTOWNER 146F0C",
+   "MAILING4": "DANVILLE VA 24541",
+   "OWNER1": "TESTOWNER 89198B",
+   "PAGE": "2679",
+   "PROPCLASS": "1101",
+   "USECODE": "Residential",
+   "YEARBUILT": "1940"
+  },
+  {
+   "ACCOUNT": "78113",
+   "ADDRESS": "743 TEST ST",
+   "BOOK": "D 99",
+   "FID": 25,
+   "MAILING2": "TESTOWNER 8C6CBE",
+   "MAILING4": "PROVIDENCE NC 27315",
+   "OWNER1": "TESTOWNER F5F3B6",
+   "PAGE": "3134",
+   "PROPCLASS": "4091",
+   "USECODE": "Commercial",
+   "YEARBUILT": "0"
+  },
+  {
+   "ACCOUNT": "75478",
+   "ADDRESS": "6460 TEST ST",
+   "BOOK": "D 15",
+   "FID": 26,
+   "MAILING2": "TESTOWNER CF0AB6",
+   "MAILING4": "SPOUT SPRING VA 24593",
+   "OWNER1": "TESTOWNER FBF514 LLC",
+   "PAGE": "2206",
+   "PROPCLASS": "1091",
+   "USECODE": "Residential",
+   "YEARBUILT": " "
+  }
+ ],
+ "layer": "https://services3.arcgis.com/b7ay1OgWNo9QMMMz/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.3939924,
+    36.541819
+   ]
+  },
+  {
+   "centroid": [
+    -79.400391,
+    36.5418533
+   ]
+  },
+  {
+   "centroid": [
+    -79.4398104,
+    36.5415683
+   ]
+  },
+  {
+   "centroid": [
+    -79.3990863,
+    36.5418383
+   ]
+  },
+  {
+   "centroid": [
+    -79.4011889,
+    36.5418919
+   ]
+  },
+  {
+   "centroid": [
+    -79.4249749,
+    36.541798
+   ]
+  },
+  {
+   "centroid": [
+    -79.3865635,
+    36.5419553
+   ]
+  },
+  {
+   "centroid": [
+    -79.4396285,
+    36.5417791
+   ]
+  },
+  {
+   "centroid": [
+    -79.3883184,
+    36.5420418
+   ]
+  },
+  {
+   "centroid": [
+    -79.3892908,
+    36.5420461
+   ]
+  },
+  {
+   "centroid": [
+    -79.3950731,
+    36.5423501
+   ]
+  },
+  {
+   "centroid": [
+    -79.3899213,
+    36.5421319
+   ]
+  },
+  {
+   "centroid": [
+    -79.3947535,
+    36.542204
+   ]
+  },
+  {
+   "centroid": [
+    -79.3937852,
+    36.5422388
+   ]
+  },
+  {
+   "centroid": [
+    -79.3929993,
+    36.5422501
+   ]
+  },
+  {
+   "centroid": [
+    -79.4498771,
+    36.5415791
+   ]
+  },
+  {
+   "centroid": [
+    -79.461478,
+    36.5412743
+   ]
+  },
+  {
+   "centroid": [
+    -79.4405152,
+    36.5417667
+   ]
+  },
+  {
+   "centroid": [
+    -79.4390799,
+    36.5418529
+   ]
+  },
+  {
+   "centroid": [
+    -79.3830325,
+    36.5421229
+   ]
+  },
+  {
+   "centroid": [
+    -79.4611464,
+    36.5419525
+   ]
+  },
+  {
+   "centroid": [
+    -79.3838784,
+    36.5422219
+   ]
+  },
+  {
+   "centroid": [
+    -79.4508004,
+    36.5419189
+   ]
+  },
+  {
+   "centroid": [
+    -79.3639348,
+    36.5423063
+   ]
+  },
+  {
+   "centroid": [
+    -79.4249892,
+    36.5424117
+   ]
+  }
+ ],
+ "where": "(ACCOUNT IS NOT NULL AND ACCOUNT NOT IN ('', ' ')) AND (1=1)"
+}

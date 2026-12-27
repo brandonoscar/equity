@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "City": "VANDALIA",
+   "CurrClass": 401,
+   "FID": 1,
+   "Number": 62521,
+   "Owner1": "TESTOWNER E6B901",
+   "OwnerAdd": "TESTOWNER EEBDC7",
+   "OwnerCity": "VANDALIA",
+   "OwnerState": "MI",
+   "OwnerZip": "49095",
+   "Parcel_Num": "14-010-002-024-06",
+   "State": "MI",
+   "Street": "TESTOWNER AB84E5",
+   "Zip": "49095"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 2,
+   "Number": 0,
+   "Owner1": "TESTOWNER 5ECEFA",
+   "OwnerAdd": "TESTOWNER DE97F2",
+   "OwnerCity": "HOMEWOOD",
+   "OwnerState": "IL",
+   "OwnerZip": "60430",
+   "Parcel_Num": "14-010-006-079-00",
+   "State": "MI",
+   "Street": "TESTOWNER 64E3BC",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 3,
+   "Number": 62108,
+   "Owner1": "TESTOWNER 41D796",
+   "OwnerAdd": "TESTOWNER 06701F",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-081-00",
+   "State": "MI",
+   "Street": "TESTOWNER 64E3BC",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 4,
+   "Number": 62126,
+   "Owner1": "TESTOWNER 9A8355",
+   "OwnerAdd": "TESTOWNER 96E3C6",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-082-00",
+   "State": "MI",
+   "Street": "TESTOWNER 64E3BC",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 5,
+   "Number": 62136,
+   "Owner1": "TESTOWNER C1AE4F",
+   "OwnerAdd": "TESTOWNER 79C8D3",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-083-00",
+   "State": "MI",
+   "Street": "TESTOWNER 64E3BC",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 6,
+   "Number": 62140,
+   "Owner1": "TESTOWNER 555CDB",
+   "OwnerAdd": "TESTOWNER BEE8C4",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-084-00",
+   "State": "MI",
+   "Street": "TESTOWNER 8DEDF9",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 402,
+   "FID": 7,
+   "Number": 0,
+   "Owner1": "TESTOWNER 06A250",
+   "OwnerAdd": "TESTOWNER 4C3B4F",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-069-00",
+   "State": "MI",
+   "Street": "TESTOWNER 8DEDF9",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 402,
+   "FID": 8,
+   "Number": 0,
+   "Owner1": "TESTOWNER F449CF",
+   "OwnerAdd": "TESTOWNER 0FFD20",
+   "OwnerCity": "NAPLES",
+   "OwnerState": "FL",
+   "OwnerZip": "34108",
+   "Parcel_Num": "14-010-006-069-10",
+   "State": "MI",
+   "Street": "TESTOWNER 9BFE5B",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 9,
+   "Number": 62470,
+   "Owner1": "TESTOWNER F42917",
+   "OwnerAdd": "TESTOWNER 9B642B",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-089-00",
+   "State": "MI",
+   "Street": "TESTOWNER D757E4",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 10,
+   "Number": 0,
+   "Owner1": "TESTOWNER 84E571",
+   "OwnerAdd": "TESTOWNER 358A0C",
+   "OwnerCity": "SOUTH BEND",
+   "OwnerState": "IN",
+   "OwnerZip": "46637",
+   "Parcel_Num": "14-010-006-091-10",
+   "State": "MI",
+   "Street": "TESTOWNER 8EFBA2",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 402,
+   "FID": 11,
+   "Number": 0,
+   "Owner1": "TESTOWNER 84E571",
+   "OwnerAdd": "TESTOWNER 358A0C",
+   "OwnerCity": "SOUTH BEND",
+   "OwnerState": "IN",
+   "OwnerZip": "46637",
+   "Parcel_Num": "14-010-006-091-20",
+   "State": "MI",
+   "Street": "TESTOWNER 8EFBA2",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 12,
+   "Number": 21660,
+   "Owner1": "TESTOWNER 273E80",
+   "OwnerAdd": "TESTOWNER 276DBD",
+   "OwnerCity": "CHESTERFIELD",
+   "OwnerState": "MO",
+   "OwnerZip": "63017",
+   "Parcel_Num": "14-010-006-092-75",
+   "State": "MI",
+   "Street": "TESTOWNER C14A58",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 13,
+   "Number": 21674,
+   "Owner1": "TESTOWNER 445B25",
+   "OwnerAdd": "TESTOWNER DB1A58",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-092-60",
+   "State": "MI",
+   "Street": "TESTOWNER C14A58",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 14,
+   "Number": 21690,
+   "Owner1": "TESTOWNER 150474",
+   "OwnerAdd": "TESTOWNER 586A78",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-092-54",
+   "State": "MI",
+   "Street": "TESTOWNER C14A58",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 15,
+   "Number": 21736,
+   "Owner1": "TESTOWNER 16DE7E",
+   "OwnerAdd": "TESTOWNER 05239C",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-092-45",
+   "State": "MI",
+   "Street": "TESTOWNER C14A58",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 16,
+   "Number": 21750,
+   "Owner1": "TESTOWNER 999DC1",
+   "OwnerAdd": "TESTOWNER AAB51D",
+   "OwnerCity": "GRANGER",
+   "OwnerState": "IN",
+   "OwnerZip": "46530",
+   "Parcel_Num": "14-010-006-092-24",
+   "State": "MI",
+   "Street": "TESTOWNER C14A58",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 17,
+   "Number": 0,
+   "Owner1": "TESTOWNER 41A17B",
+   "OwnerAdd": "TESTOWNER 439629",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-006-092-06",
+   "State": "MI",
+   "Street": "TESTOWNER C14A58",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 102,
+   "FID": 18,
+   "Number": 0,
+   "Owner1": "TESTOWNER B789B4",
+   "OwnerAdd": "TESTOWNER 96CC6A",
+   "OwnerCity": "LANSING",
+   "OwnerState": "MI",
+   "OwnerZip": "48909",
+   "Parcel_Num": "14-010-006-092-03",
+   "State": "MI",
+   "Street": "TESTOWNER C14A58",
+   "Zip": "49031"
+  },
+  {
+   "City": "VANDALIA",
+   "CurrClass": 401,
+   "FID": 19,
+   "Number": 17012,
+   "Owner1": "TESTOWNER 9D38A8",
+   "OwnerAdd": "TESTOWNER 4A61FE",
+   "OwnerCity": "VANDALIA",
+   "OwnerState": "MI",
+   "OwnerZip": "49095",
+   "Parcel_Num": "14-010-001-004-10",
+   "State": "MI",
+   "Street": "TESTOWNER 51D348",
+   "Zip": "49095"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 102,
+   "FID": 20,
+   "Number": 0,
+   "Owner1": "TESTOWNER 4190B8",
+   "OwnerAdd": "TESTOWNER 020404",
+   "OwnerCity": "ELKHART",
+   "OwnerState": "IN",
+   "OwnerZip": "46517",
+   "Parcel_Num": "14-010-015-251-00",
+   "State": "MI",
+   "Street": "TESTOWNER 08E87C",
+   "Zip": "49031"
+  },
+  {
+   "City": "VANDALIA",
+   "CurrClass": 101,
+   "FID": 21,
+   "Number": 63960,
+   "Owner1": "TESTOWNER FF768E",
+   "OwnerAdd": "TESTOWNER 0947B7",
+   "OwnerCity": "VANDALIA",
+   "OwnerState": "MI",
+   "OwnerZip": "49095",
+   "Parcel_Num": "14-010-012-209-00",
+   "State": "MI",
+   "Street": "TESTOWNER 31B1CF",
+   "Zip": "49095"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 702,
+   "FID": 22,
+   "Number": 15406,
+   "Owner1": "TESTOWNER 00FA52 INC",
+   "OwnerAdd": "TESTOWNER 661378",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-013-222-00",
+   "State": "MI",
+   "Street": "TESTOWNER F8F257",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 401,
+   "FID": 23,
+   "Number": 16967,
+   "Owner1": "TESTOWNER DD8D6F",
+   "OwnerAdd": "TESTOWNER 3EABCC",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-013-216-00",
+   "State": "MI",
+   "Street": "TESTOWNER 08E87C",
+   "Zip": "49031"
+  },
+  {
+   "City": "CASSOPOLIS",
+   "CurrClass": 402,
+   "FID": 24,
+   "Number": 16967,
+   "Owner1": "TESTOWNER DD8D6F",
+   "OwnerAdd": "TESTOWNER 3EABCC",
+   "OwnerCity": "CASSOPOLIS",
+   "OwnerState": "MI",
+   "OwnerZip": "49031",
+   "Parcel_Num": "14-010-013-216-10",
+   "State": "MI",
+   "Street": "TESTOWNER 08E87C",
+   "Zip": "49031"
+  },
+  {
+   "City": "VANDALIA",
+   "CurrClass": 702,
+   "FID": 25,
+   "Number": 16735,
+   "Owner1": "TESTOWNER 08B848",
+   "OwnerAdd": " ",
+   "OwnerCity": "VANDALIA",
+   "OwnerState": "MI",
+   "OwnerZip": "49095",
+   "Parcel_Num": "14-010-013-217-00",
+   "State": "MI",
+   "Street": "TESTOWNER 5924C7",
+   "Zip": "49095"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/RCWJhRS7e7htdepo/arcgis/rest/services/county_parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.9141058,
+    41.8895974
+   ]
+  },
+  {
+   "centroid": [
+    -85.9828409,
+    41.8961892
+   ]
+  },
+  {
+   "centroid": [
+    -85.9831579,
+    41.8958607
+   ]
+  },
+  {
+   "centroid": [
+    -85.9834799,
+    41.8956437
+   ]
+  },
+  {
+   "centroid": [
+    -85.9836853,
+    41.8954887
+   ]
+  },
+  {
+   "centroid": [
+    -85.9838483,
+    41.8954
+   ]
+  },
+  {
+   "centroid": [
+    -85.9768259,
+    41.8942049
+   ]
+  },
+  {
+   "centroid": [
+    -85.9787663,
+    41.8908492
+   ]
+  },
+  {
+   "centroid": [
+    -85.9816751,
+    41.8907085
+   ]
+  },
+  {
+   "centroid": [
+    -85.9822049,
+    41.8905958
+   ]
+  },
+  {
+   "centroid": [
+    -85.9822614,
+    41.890208
+   ]
+  },
+  {
+   "centroid": [
+    -85.9848937,
+    41.8903797
+   ]
+  },
+  {
+   "centroid": [
+    -85.9850391,
+    41.8904419
+   ]
+  },
+  {
+   "centroid": [
+    -85.9852016,
+    41.8905077
+   ]
+  },
+  {
+   "centroid": [
+    -85.9860821,
+    41.890655
+   ]
+  },
+  {
+   "centroid": [
+    -85.9865209,
+    41.8907481
+   ]
+  },
+  {
+   "centroid": [
+    -85.9870258,
+    41.8908272
+   ]
+  },
+  {
+   "centroid": [
+    -85.9874686,
+    41.890921
+   ]
+  },
+  {
+   "centroid": [
+    -85.8941357,
+    41.8960821
+   ]
+  },
+  {
+   "centroid": [
+    -85.9268837,
+    41.8648768
+   ]
+  },
+  {
+   "centroid": [
+    -85.8806416,
+    41.8692207
+   ]
+  },
+  {
+   "centroid": [
+    -85.8818923,
+    41.8574714
+   ]
+  },
+  {
+   "centroid": [
+    -85.8938534,
+    41.8588989
+   ]
+  },
+  {
+   "centroid": [
+    -85.8944461,
+    41.8599449
+   ]
+  },
+  {
+   "centroid": [
+    -85.8878083,
+    41.8598083
+   ]
+  }
+ ],
+ "where": "1=1"
+}

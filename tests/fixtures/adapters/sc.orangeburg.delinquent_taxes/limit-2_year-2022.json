@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "655.68",
+   "bill": "2022-005546225",
+   "cost": "0.00",
+   "description": "TESTOWNER 018E13",
+   "issue_date": "2023-05-11",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "01110013017002",
+   "market_value": "26600",
+   "notice": "005546225",
+   "owner": "TESTOWNER 652740",
+   "penalty": "0.00",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "970104",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "32.99",
+   "bill": "2022-005635225",
+   "cost": "0.00",
+   "description": "TESTOWNER 80CF4F",
+   "issue_date": "2023-06-01",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "01150010004003",
+   "market_value": "1100",
+   "notice": "005635225",
+   "owner": "TESTOWNER D4BDFF",
+   "penalty": "4.30",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "2050049",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://orangeburgtreasurer.qpaybill.com"
+}

@@ -1,0 +1,181 @@
+{
+ "layer": "https://mapviewer.lynchburgva.gov/ArcGIS/rest/services/OpenData/ODPDynamic/MapServer/41",
+ "rows": [
+  {
+   "Grantor1": "TESTOWNER 558009",
+   "OBJECTID": 1,
+   "Parcel_ID": "26606003",
+   "Sale1Amt": 0,
+   "Sale1dt": 823046400000
+  },
+  {
+   "Grantor1": "TESTOWNER 558009",
+   "OBJECTID": 2,
+   "Parcel_ID": "26606005",
+   "Sale1Amt": 0,
+   "Sale1dt": 823046400000
+  },
+  {
+   "Grantor1": "TESTOWNER 205574",
+   "OBJECTID": 3,
+   "Parcel_ID": "26606006",
+   "Sale1Amt": 0,
+   "Sale1dt": 823046400000
+  },
+  {
+   "Grantor1": "TESTOWNER 9EEB1C",
+   "OBJECTID": 4,
+   "Parcel_ID": "26606007",
+   "Sale1Amt": 0,
+   "Sale1dt": 1370217600000
+  },
+  {
+   "Grantor1": "TESTOWNER 45C4DC",
+   "OBJECTID": 5,
+   "Parcel_ID": "26606008",
+   "Sale1Amt": 200000,
+   "Sale1dt": 1349827200000
+  },
+  {
+   "Grantor1": "TESTOWNER EFFC92",
+   "OBJECTID": 6,
+   "Parcel_ID": "26605001",
+   "Sale1Amt": 10,
+   "Sale1dt": 1706659200000
+  },
+  {
+   "Grantor1": "TESTOWNER 72273B",
+   "OBJECTID": 7,
+   "Parcel_ID": "26606010",
+   "Sale1Amt": 0,
+   "Sale1dt": 1539734400000
+  },
+  {
+   "Grantor1": "TESTOWNER 20441C",
+   "OBJECTID": 8,
+   "Parcel_ID": "26606011",
+   "Sale1Amt": 5,
+   "Sale1dt": 1674604800000
+  },
+  {
+   "Grantor1": "TESTOWNER DF565E",
+   "OBJECTID": 9,
+   "Parcel_ID": "26606014",
+   "Sale1Amt": 7400,
+   "Sale1dt": 819417600000
+  },
+  {
+   "Grantor1": "TESTOWNER 1DB28B LLC",
+   "OBJECTID": 10,
+   "Parcel_ID": "26601006",
+   "Sale1Amt": 390000,
+   "Sale1dt": 1753833600000
+  },
+  {
+   "Grantor1": "TESTOWNER 90A1E3",
+   "OBJECTID": 11,
+   "Parcel_ID": "26601011",
+   "Sale1Amt": 68000,
+   "Sale1dt": 1678147200000
+  },
+  {
+   "Grantor1": "TESTOWNER EA8E3A",
+   "OBJECTID": 13,
+   "Parcel_ID": "26601001",
+   "Sale1Amt": 70000,
+   "Sale1dt": 1366934400000
+  },
+  {
+   "Grantor1": "TESTOWNER B499B7",
+   "OBJECTID": 14,
+   "Parcel_ID": "26607009",
+   "Sale1Amt": 235000,
+   "Sale1dt": 1681776000000
+  },
+  {
+   "Grantor1": "TESTOWNER FC4F48",
+   "OBJECTID": 15,
+   "Parcel_ID": "26607010",
+   "Sale1Amt": 0,
+   "Sale1dt": 1773014400000
+  },
+  {
+   "Grantor1": "TESTOWNER 3B9FA6",
+   "OBJECTID": 16,
+   "Parcel_ID": "26607001",
+   "Sale1Amt": 218000,
+   "Sale1dt": 1729728000000
+  },
+  {
+   "Grantor1": "TESTOWNER 89A420",
+   "OBJECTID": 17,
+   "Parcel_ID": "26607002",
+   "Sale1Amt": 116000,
+   "Sale1dt": 1537228800000
+  },
+  {
+   "Grantor1": "TESTOWNER 9CB9D2",
+   "OBJECTID": 18,
+   "Parcel_ID": "26607003",
+   "Sale1Amt": 110000,
+   "Sale1dt": 1534377600000
+  },
+  {
+   "Grantor1": "TESTOWNER D50F6C",
+   "OBJECTID": 19,
+   "Parcel_ID": "26607011",
+   "Sale1Amt": 150000,
+   "Sale1dt": 1651190400000
+  },
+  {
+   "Grantor1": "TESTOWNER AFE0F5",
+   "OBJECTID": 20,
+   "Parcel_ID": "26607004",
+   "Sale1Amt": 0,
+   "Sale1dt": 1232928000000
+  },
+  {
+   "Grantor1": "TESTOWNER 5ED9AD",
+   "OBJECTID": 21,
+   "Parcel_ID": "26607012",
+   "Sale1Amt": 0,
+   "Sale1dt": 1368057600000
+  },
+  {
+   "Grantor1": "TESTOWNER 059DC3",
+   "OBJECTID": 22,
+   "Parcel_ID": "26610013",
+   "Sale1Amt": 110500,
+   "Sale1dt": 1447286400000
+  },
+  {
+   "Grantor1": "TESTOWNER 26563F LTD",
+   "OBJECTID": 23,
+   "Parcel_ID": "26607013",
+   "Sale1Amt": 89900,
+   "Sale1dt": 876441600000
+  },
+  {
+   "Grantor1": "TESTOWNER 8BE670",
+   "OBJECTID": 24,
+   "Parcel_ID": "26610012",
+   "Sale1Amt": 106000,
+   "Sale1dt": 1406851200000
+  },
+  {
+   "Grantor1": "TESTOWNER 70FEB0",
+   "OBJECTID": 25,
+   "Parcel_ID": "26607005",
+   "Sale1Amt": 0,
+   "Sale1dt": 1789084800000
+  },
+  {
+   "Grantor1": "TESTOWNER C2A07E",
+   "OBJECTID": 26,
+   "Parcel_ID": "26610011",
+   "Sale1Amt": 200000,
+   "Sale1dt": 1721347200000
+  }
+ ],
+ "where": "(Sale1dt >= DATE '1901-01-01' AND Sale1dt <= CURRENT_TIMESTAMP)"
+}

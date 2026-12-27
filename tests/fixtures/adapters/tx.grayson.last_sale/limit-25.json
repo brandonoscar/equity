@@ -1,0 +1,206 @@
+{
+ "layer": "https://services1.arcgis.com/EVxyUkKpll765a5X/arcgis/rest/services/GraysonWebService/FeatureServer/0",
+ "rows": [
+  {
+   "DeedDate": "11/05/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 1,
+   "PropertyId": 484545
+  },
+  {
+   "DeedDate": "05/30/2024",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 2,
+   "PropertyId": 385281
+  },
+  {
+   "DeedDate": "11/05/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 3,
+   "PropertyId": 484544
+  },
+  {
+   "DeedDate": "10/07/2015",
+   "DeedNumber": "",
+   "DeedPage": "176                 ",
+   "DeedVolume": "5709                ",
+   "ObjectID_1": 4,
+   "PropertyId": 379927
+  },
+  {
+   "DeedDate": "12/29/1989",
+   "DeedNumber": "",
+   "DeedPage": "109                 ",
+   "DeedVolume": "472                 ",
+   "ObjectID_1": 5,
+   "PropertyId": 124471
+  },
+  {
+   "DeedDate": "11/05/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 6,
+   "PropertyId": 484551
+  },
+  {
+   "DeedDate": "12/29/1989",
+   "DeedNumber": "",
+   "DeedPage": "109                 ",
+   "DeedVolume": "472                 ",
+   "ObjectID_1": 7,
+   "PropertyId": 124471
+  },
+  {
+   "DeedDate": "11/05/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 8,
+   "PropertyId": 484543
+  },
+  {
+   "DeedDate": "05/02/2025",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 9,
+   "PropertyId": 458700
+  },
+  {
+   "DeedDate": "11/20/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 10,
+   "PropertyId": 484550
+  },
+  {
+   "DeedDate": "11/24/1998",
+   "DeedNumber": "",
+   "DeedPage": "419                 ",
+   "DeedVolume": "2744                ",
+   "ObjectID_1": 11,
+   "PropertyId": 112842
+  },
+  {
+   "DeedDate": "11/24/1998",
+   "DeedNumber": "",
+   "DeedPage": "419                 ",
+   "DeedVolume": "2744                ",
+   "ObjectID_1": 12,
+   "PropertyId": 112842
+  },
+  {
+   "DeedDate": "06/21/2022",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 13,
+   "PropertyId": 484549
+  },
+  {
+   "DeedDate": "11/24/1998",
+   "DeedNumber": "",
+   "DeedPage": "419                 ",
+   "DeedVolume": "2744                ",
+   "ObjectID_1": 14,
+   "PropertyId": 112845
+  },
+  {
+   "DeedDate": "06/18/2019",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 15,
+   "PropertyId": 111807
+  },
+  {
+   "DeedDate": "11/17/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 16,
+   "PropertyId": 484548
+  },
+  {
+   "DeedDate": "11/05/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 17,
+   "PropertyId": 484542
+  },
+  {
+   "DeedDate": "12/27/2018",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 18,
+   "PropertyId": 395080
+  },
+  {
+   "DeedDate": "05/05/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 19,
+   "PropertyId": 484541
+  },
+  {
+   "DeedDate": "10/22/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 20,
+   "PropertyId": 484539
+  },
+  {
+   "DeedDate": "10/19/2018",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 21,
+   "PropertyId": 130020
+  },
+  {
+   "DeedDate": "10/19/2018",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 22,
+   "PropertyId": 130020
+  },
+  {
+   "DeedDate": "10/15/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 23,
+   "PropertyId": 484536
+  },
+  {
+   "DeedDate": "10/15/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 24,
+   "PropertyId": 484535
+  },
+  {
+   "DeedDate": "10/13/2026",
+   "DeedNumber": "",
+   "DeedPage": null,
+   "DeedVolume": null,
+   "ObjectID_1": 25,
+   "PropertyId": 484538
+  }
+ ],
+ "where": "(DeedDate > ' ')"
+}

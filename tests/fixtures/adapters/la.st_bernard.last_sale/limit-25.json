@@ -1,0 +1,256 @@
+{
+ "layer": "https://lucity.sbpg.net/arcgis/rest/services/ComDev/Parcels3/FeatureServer/0",
+ "rows": [
+  {
+   "AssID02": "100100100005",
+   "Book": "625       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 4,
+   "Page": "422       ",
+   "Qualified": 1,
+   "SaleDate": 862963200000,
+   "SalesPrice": 55000.0
+  },
+  {
+   "AssID02": "100100100007",
+   "Book": "1147      ",
+   "DeedNumber": "608898              ",
+   "OBJECTID": 5,
+   "Page": "464       ",
+   "Qualified": 1,
+   "SaleDate": 1494288000000,
+   "SalesPrice": 100000.0
+  },
+  {
+   "AssID02": "100100100008",
+   "Book": "1241      ",
+   "DeedNumber": "655258              ",
+   "OBJECTID": 6,
+   "Page": "275       ",
+   "Qualified": 0,
+   "SaleDate": 1670284800000,
+   "SalesPrice": 10.0
+  },
+  {
+   "AssID02": "100100100009",
+   "Book": "803       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 7,
+   "Page": "372       ",
+   "Qualified": 1,
+   "SaleDate": 1155686400000,
+   "SalesPrice": 11000.0
+  },
+  {
+   "AssID02": "10010010000A",
+   "Book": "926       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 8,
+   "Page": "758       ",
+   "Qualified": 0,
+   "SaleDate": 1207872000000,
+   "SalesPrice": 0.0
+  },
+  {
+   "AssID02": "100100100010",
+   "Book": "659       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 9,
+   "Page": "540       ",
+   "Qualified": 0,
+   "SaleDate": 923270400000,
+   "SalesPrice": 0.0
+  },
+  {
+   "AssID02": "1001001000A1",
+   "Book": "585       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 10,
+   "Page": "128       ",
+   "Qualified": 0,
+   "SaleDate": 801187200000,
+   "SalesPrice": 0.0
+  },
+  {
+   "AssID02": "100100200000",
+   "Book": "351       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 11,
+   "Page": "102       ",
+   "Qualified": 1,
+   "SaleDate": 528940800000,
+   "SalesPrice": 52800.0
+  },
+  {
+   "AssID02": "100100200003",
+   "Book": "977       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 12,
+   "Page": "759       ",
+   "Qualified": 1,
+   "SaleDate": 1262131200000,
+   "SalesPrice": 189000.0
+  },
+  {
+   "AssID02": "100100200005",
+   "Book": "667       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 13,
+   "Page": "15        ",
+   "Qualified": 1,
+   "SaleDate": 938044800000,
+   "SalesPrice": 64500.0
+  },
+  {
+   "AssID02": "100100200007",
+   "Book": "1056      ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 14,
+   "Page": "501       ",
+   "Qualified": 0,
+   "SaleDate": 1352073600000,
+   "SalesPrice": 0.0
+  },
+  {
+   "AssID02": "100100200009",
+   "Book": "1224      ",
+   "DeedNumber": "647049              ",
+   "OBJECTID": 15,
+   "Page": "795       ",
+   "Qualified": 1,
+   "SaleDate": 1640649600000,
+   "SalesPrice": 160000.0
+  },
+  {
+   "AssID02": "10010020000C",
+   "Book": "1159      ",
+   "DeedNumber": "614498              ",
+   "OBJECTID": 16,
+   "Page": "726       ",
+   "Qualified": 1,
+   "SaleDate": 1518739200000,
+   "SalesPrice": 299000.0
+  },
+  {
+   "AssID02": "10010030000A",
+   "Book": "1090      ",
+   "DeedNumber": "580808              ",
+   "OBJECTID": 17,
+   "Page": "108       ",
+   "Qualified": 1,
+   "SaleDate": 1397520000000,
+   "SalesPrice": 141000.0
+  },
+  {
+   "AssID02": "10010030000B",
+   "Book": "693       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 18,
+   "Page": "180       ",
+   "Qualified": 1,
+   "SaleDate": 983491200000,
+   "SalesPrice": 47000.0
+  },
+  {
+   "AssID02": "10010030000D",
+   "Book": "763       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 19,
+   "Page": "431       ",
+   "Qualified": 1,
+   "SaleDate": 1094083200000,
+   "SalesPrice": 88700.0
+  },
+  {
+   "AssID02": "10010030000E",
+   "Book": "1251      ",
+   "DeedNumber": "659796              ",
+   "OBJECTID": 20,
+   "Page": "476       ",
+   "Qualified": 1,
+   "SaleDate": 1691020800000,
+   "SalesPrice": 290000.0
+  },
+  {
+   "AssID02": "10010030000F",
+   "Book": "660       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 21,
+   "Page": "363       ",
+   "Qualified": 0,
+   "SaleDate": 925257600000,
+   "SalesPrice": 0.0
+  },
+  {
+   "AssID02": "10010030005A",
+   "Book": "452       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 22,
+   "Page": "20        ",
+   "Qualified": 1,
+   "SaleDate": 599875200000,
+   "SalesPrice": 31000.0
+  },
+  {
+   "AssID02": "100100400008",
+   "Book": "591       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 24,
+   "Page": "509       ",
+   "Qualified": 1,
+   "SaleDate": 812073600000,
+   "SalesPrice": 49000.0
+  },
+  {
+   "AssID02": "10010040000F",
+   "Book": "238       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 25,
+   "Page": "428       ",
+   "Qualified": 1,
+   "SaleDate": 445478400000,
+   "SalesPrice": 66000.0
+  },
+  {
+   "AssID02": "10010040003A",
+   "Book": "787       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 27,
+   "Page": "828       ",
+   "Qualified": 1,
+   "SaleDate": 1163203200000,
+   "SalesPrice": 45000.0
+  },
+  {
+   "AssID02": "10010040004A",
+   "Book": "99        ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 28,
+   "Page": "308       ",
+   "Qualified": 1,
+   "SaleDate": -69033600000,
+   "SalesPrice": 19500.0
+  },
+  {
+   "AssID02": "1001004001A1",
+   "Book": "1189      ",
+   "DeedNumber": "629955              ",
+   "OBJECTID": 29,
+   "Page": "452       ",
+   "Qualified": 1,
+   "SaleDate": 1581984000000,
+   "SalesPrice": 45000.0
+  },
+  {
+   "AssID02": "1001004001A2",
+   "Book": "489       ",
+   "DeedNumber": "                    ",
+   "OBJECTID": 30,
+   "Page": "470       ",
+   "Qualified": 1,
+   "SaleDate": 655084800000,
+   "SalesPrice": 45500.0
+  }
+ ],
+ "where": "(SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP)"
+}

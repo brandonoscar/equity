@@ -1,0 +1,31 @@
+source_id: sc.greenwood.parcels
+state: SC
+# Greenwood County (SC) parcels as published by the South Carolina Revenue and Fiscal Affairs Office
+# (item 'Greenwood McCormick Web Map', layer 7; 39,094 rows on 2026-12-23, data last edited 2025-11):
+# owner, mailing address, site address, market, taxable and assessed values and deed reference.
+# The filter leaves out the shapes with no PIN (728) and the placeholder PIN 777 (20).
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Greenwood_McCormick_Web_Map_WFL1/FeatureServer/7
+filter: "PIN IS NOT NULL AND PIN NOT IN ('', ' ', '777')"
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "047"}
+fields:
+  parcel_id: PIN             # '6846-904-842'
+  owner1: Owner
+  mail_line1: MailAddres
+  mail_city_state_zip: MailCitySt   # 'GREENWOOD, SC 29649-0000'
+  situs_line1: SiteAddres
+  situs_state: {const: SC}
+  deed_ref: Deed             # '1634-2665'
+  land_use_code: PropUseCod
+  year_built: YearBuilt
+deed_ref_pattern: '^\s*(?P<book>\d+)-(?P<page>\d+)\s*$'
+value_basis: "MarketVa_2, TaxValue_T and AssessedVa (market, taxable, assessed totals) are present, but the copy is a year old (edited 2025-11) and states no tax year, so no values are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=38c7227554a84491b9faedf4ac55b807
+  summary: "South Carolina Revenue and Fiscal Affairs Office (state agency) ArcGIS Online organization, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

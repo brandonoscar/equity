@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "ActualValu": 196895,
+   "CAREOF": " ",
+   "IMPACT": 170672,
+   "LANDACT": 26223,
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 71748B",
+   "OwnerAddre": "TESTOWNER A23D2A",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 65632,
+   "Situs": "TESTOWNER 530455",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008040359007000000"
+  },
+  {
+   "ActualValu": 309521,
+   "CAREOF": " ",
+   "IMPACT": 281382,
+   "LANDACT": 28139,
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 6BBBCF",
+   "OwnerAddre": "TESTOWNER 9643B7",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 103174,
+   "Situs": "TESTOWNER E247C0",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008039322431000000"
+  },
+  {
+   "ActualValu": 197,
+   "CAREOF": " ",
+   "IMPACT": 0,
+   "LANDACT": 197,
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 390203 INC",
+   "OwnerAddre": "TESTOWNER FE6161",
+   "OwnerCity": "ALBUQUERQUE",
+   "OwnerState": "NM",
+   "OwnerZip": "87193",
+   "PrimaryTax": 66,
+   "Situs": " ",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008039330290000000"
+  },
+  {
+   "ActualValu": 212641,
+   "CAREOF": " ",
+   "IMPACT": 178811,
+   "LANDACT": 33830,
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 3A4AEF",
+   "OwnerAddre": "TESTOWNER 3A3336",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 70881,
+   "Situs": "TESTOWNER 446A63",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008039354396000000"
+  },
+  {
+   "ActualValu": 60000,
+   "CAREOF": " ",
+   "IMPACT": 0,
+   "LANDACT": 60000,
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 8AC762",
+   "OwnerAddre": "TESTOWNER 39C6A0",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 20000,
+   "Situs": " ",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008039370062000000"
+  },
+  {
+   "ActualValu": 319958,
+   "CAREOF": " ",
+   "IMPACT": 290176,
+   "LANDACT": 29782,
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 32F988",
+   "OwnerAddre": "TESTOWNER F54C1C",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 106652,
+   "Situs": "TESTOWNER EDCE19",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008040323038000000"
+  },
+  {
+   "ActualValu": 174752,
+   "CAREOF": " ",
+   "IMPACT": 144130,
+   "LANDACT": 30622,
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 204DEC",
+   "OwnerAddre": "TESTOWNER 2D05D6",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 58250,
+   "Situs": "TESTOWNER 6686B5",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038500251000000"
+  },
+  {
+   "ActualValu": 154408,
+   "CAREOF": " ",
+   "IMPACT": 123506,
+   "LANDACT": 30902,
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 3840E9",
+   "OwnerAddre": "TESTOWNER C1648B",
+   "OwnerCity": "BOSQUE FARMS",
+   "OwnerState": "NM",
+   "OwnerZip": "87068",
+   "PrimaryTax": 51470,
+   "Situs": "TESTOWNER 6E258F",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038501214000000"
+  },
+  {
+   "ActualValu": 134522,
+   "CAREOF": "TESTOWNER B8CEEC",
+   "IMPACT": 108839,
+   "LANDACT": 25683,
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 5E7208",
+   "OwnerAddre": "TESTOWNER C8D9F1",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 44841,
+   "Situs": "TESTOWNER D866C0",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038502229000000"
+  },
+  {
+   "ActualValu": 182094,
+   "CAREOF": " ",
+   "IMPACT": 158928,
+   "LANDACT": 23166,
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER E8FC71",
+   "OwnerAddre": "TESTOWNER EF485B",
+   "OwnerCity": "ALBUQUERQUE",
+   "OwnerState": "NM",
+   "OwnerZip": "87181",
+   "PrimaryTax": 60698,
+   "Situs": "TESTOWNER 9EBC37",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038503115000000"
+  },
+  {
+   "ActualValu": 203598,
+   "CAREOF": " ",
+   "IMPACT": 186897,
+   "LANDACT": 16701,
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 33DAD9",
+   "OwnerAddre": "TESTOWNER BDB506",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 67866,
+   "Situs": "TESTOWNER C6195C",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038503156000000"
+  },
+  {
+   "ActualValu": 150000,
+   "CAREOF": " ",
+   "IMPACT": 120000,
+   "LANDACT": 30000,
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER C144F8",
+   "OwnerAddre": "TESTOWNER EBB6DF",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 50000,
+   "Situs": "TESTOWNER DB6FA4",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038503254000000"
+  },
+  {
+   "ActualValu": 218255,
+   "CAREOF": " ",
+   "IMPACT": 168255,
+   "LANDACT": 50000,
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 364499",
+   "OwnerAddre": "TESTOWNER FFBBF5",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031-6715",
+   "PrimaryTax": 72752,
+   "Situs": "TESTOWNER A2B49A",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038503282000000"
+  },
+  {
+   "ActualValu": 148824,
+   "CAREOF": " ",
+   "IMPACT": 135051,
+   "LANDACT": 13773,
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER EE5F0E",
+   "OwnerAddre": "TESTOWNER 2FD58E",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 49608,
+   "Situs": "TESTOWNER A4FBA7",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038504259000000"
+  },
+  {
+   "ActualValu": 247157,
+   "CAREOF": " ",
+   "IMPACT": 202162,
+   "LANDACT": 44995,
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 2966BF",
+   "OwnerAddre": "TESTOWNER 4C4078",
+   "OwnerCity": "BELEN",
+   "OwnerState": "NM",
+   "OwnerZip": "87002",
+   "PrimaryTax": 82385,
+   "Situs": "TESTOWNER 99DB84",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1007038505124000000"
+  },
+  {
+   "ActualValu": 417504,
+   "CAREOF": " ",
+   "IMPACT": 284208,
+   "LANDACT": 133296,
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 0A91E1 LLC",
+   "OwnerAddre": "TESTOWNER ED863B",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 139168,
+   "Situs": "TESTOWNER D95A56",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008039346075000000"
+  },
+  {
+   "ActualValu": 106905,
+   "CAREOF": " ",
+   "IMPACT": 89531,
+   "LANDACT": 17374,
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 61ECF6",
+   "OwnerAddre": "TESTOWNER D0D8EF",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 35635,
+   "Situs": "TESTOWNER 4D2C47",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038082424000000"
+  },
+  {
+   "ActualValu": 333984,
+   "CAREOF": " ",
+   "IMPACT": 274984,
+   "LANDACT": 59000,
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 4408C5",
+   "OwnerAddre": "TESTOWNER 2E4569",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 111328,
+   "Situs": "TESTOWNER D370F3",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038083290000000"
+  },
+  {
+   "ActualValu": 132064,
+   "CAREOF": " ",
+   "IMPACT": 119397,
+   "LANDACT": 12667,
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 35576C",
+   "OwnerAddre": "TESTOWNER E4AF7B",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 44021,
+   "Situs": "TESTOWNER BB7F0D",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038083411000000"
+  },
+  {
+   "ActualValu": 116494,
+   "CAREOF": " ",
+   "IMPACT": 106597,
+   "LANDACT": 9897,
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER F1020B",
+   "OwnerAddre": "TESTOWNER 709EEA",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 38831,
+   "Situs": "TESTOWNER 8E8A5F",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038083472000000"
+  },
+  {
+   "ActualValu": 189438,
+   "CAREOF": " ",
+   "IMPACT": 145550,
+   "LANDACT": 43888,
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER E7959C",
+   "OwnerAddre": "TESTOWNER B47229",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 63146,
+   "Situs": "TESTOWNER FC1D9B",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038083498000000"
+  },
+  {
+   "ActualValu": 213174,
+   "CAREOF": " ",
+   "IMPACT": 191612,
+   "LANDACT": 21562,
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 35B97C",
+   "OwnerAddre": "TESTOWNER 198DA2",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 71058,
+   "Situs": "TESTOWNER 6289EE",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038084305000000"
+  },
+  {
+   "ActualValu": 108121,
+   "CAREOF": "TESTOWNER 7BF1A7",
+   "IMPACT": 90747,
+   "LANDACT": 17374,
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 3B5183",
+   "OwnerAddre": "TESTOWNER AECE3E",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 36040,
+   "Situs": "TESTOWNER 706113",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038084453000000"
+  },
+  {
+   "ActualValu": 120658,
+   "CAREOF": " ",
+   "IMPACT": 96545,
+   "LANDACT": 24113,
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 9872D2",
+   "OwnerAddre": "TESTOWNER F81FFD",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 40220,
+   "Situs": "TESTOWNER B78B63",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038084502000000"
+  },
+  {
+   "ActualValu": 463294,
+   "CAREOF": " ",
+   "IMPACT": 410587,
+   "LANDACT": 52707,
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 576205",
+   "OwnerAddre": "TESTOWNER F3752A",
+   "OwnerCity": "LOS LUNAS",
+   "OwnerState": "NM",
+   "OwnerZip": "87031",
+   "PrimaryTax": 154431,
+   "Situs": "TESTOWNER 6FC271",
+   "SitusCity": "LOS LUNAS",
+   "SitusState": "NM",
+   "SitusZip": "87031",
+   "UPC": "1008038085100000000"
+  }
+ ],
+ "layer": "https://services.arcgis.com/wQmwBTDjgFbdIrkt/arcgis/rest/services/LL_Parcels/FeatureServer/25",
+ "shapes": [
+  {
+   "centroid": [
+    -106.751276,
+    34.8267786
+   ]
+  },
+  {
+   "centroid": [
+    -106.7525749,
+    34.8238937
+   ]
+  },
+  {
+   "centroid": [
+    -106.7519627,
+    34.820124
+   ]
+  },
+  {
+   "centroid": [
+    -106.7514369,
+    34.8228584
+   ]
+  },
+  {
+   "centroid": [
+    -106.7501911,
+    34.8135017
+   ]
+  },
+  {
+   "centroid": [
+    -106.7524196,
+    34.8276115
+   ]
+  },
+  {
+   "centroid": [
+    -106.7642758,
+    34.8040271
+   ]
+  },
+  {
+   "centroid": [
+    -106.7642363,
+    34.8031515
+   ]
+  },
+  {
+   "centroid": [
+    -106.7642351,
+    34.8034852
+   ]
+  },
+  {
+   "centroid": [
+    -106.7640905,
+    34.8002883
+   ]
+  },
+  {
+   "centroid": [
+    -106.7641024,
+    34.8014301
+   ]
+  },
+  {
+   "centroid": [
+    -106.7642221,
+    34.8041375
+   ]
+  },
+  {
+   "centroid": [
+    -106.7640255,
+    34.804883
+   ]
+  },
+  {
+   "centroid": [
+    -106.764173,
+    34.8042533
+   ]
+  },
+  {
+   "centroid": [
+    -106.7639918,
+    34.8005512
+   ]
+  },
+  {
+   "centroid": [
+    -106.7517352,
+    34.8139137
+   ]
+  },
+  {
+   "centroid": [
+    -106.7605815,
+    34.8088538
+   ]
+  },
+  {
+   "centroid": [
+    -106.7604335,
+    34.8053446
+   ]
+  },
+  {
+   "centroid": [
+    -106.7605435,
+    34.8085117
+   ]
+  },
+  {
+   "centroid": [
+    -106.760604,
+    34.8101593
+   ]
+  },
+  {
+   "centroid": [
+    -106.7605996,
+    34.8108495
+   ]
+  },
+  {
+   "centroid": [
+    -106.7604193,
+    34.8057316
+   ]
+  },
+  {
+   "centroid": [
+    -106.7605353,
+    34.8096482
+   ]
+  },
+  {
+   "centroid": [
+    -106.7605495,
+    34.8109611
+   ]
+  },
+  {
+   "centroid": [
+    -106.7603432,
+    34.8001717
+   ]
+  }
+ ],
+ "where": "(UPC >= '0' AND UPC < 'A' AND Owner > ' ') AND (1=1)"
+}

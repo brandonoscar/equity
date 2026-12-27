@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "Address": "1347 TEST ST",
+   "Apr_Imps1": 0,
+   "Apr_Land1": 0,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 320DFD",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 1,
+   "Owner_2": "TESTOWNER 0156BB",
+   "Owner_Name": "TESTOWNER B89579 CORP",
+   "Parcel_Num": "011442000200REF1",
+   "PropUse": "COMM VACANT",
+   "STATE": "AK",
+   "Total_Apr1": 0,
+   "ZIP": "99901",
+   "Zoning_Typ": "CC"
+  },
+  {
+   "Address": "2727 TEST ST",
+   "Apr_Imps1": 341200,
+   "Apr_Land1": 88300,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER B62A20",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 2,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 52F4AB",
+   "Parcel_Num": "313430121000",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 429500,
+   "ZIP": "99901",
+   "Zoning_Typ": "RL"
+  },
+  {
+   "Address": "3052 TEST ST",
+   "Apr_Imps1": 353300,
+   "Apr_Land1": 187100,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 39CAAD",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 3,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER AF62A2",
+   "Parcel_Num": "702230119000",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 540400,
+   "ZIP": "99901",
+   "Zoning_Typ": "RL"
+  },
+  {
+   "Address": "6928 TEST ST",
+   "Apr_Imps1": 37100,
+   "Apr_Land1": 127200,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER DEBE19",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 4,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 7E4E9F",
+   "Parcel_Num": "313440082000",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 164300,
+   "ZIP": "99901",
+   "Zoning_Typ": "RL"
+  },
+  {
+   "Address": "639 TEST ST",
+   "Apr_Imps1": 204100,
+   "Apr_Land1": 69500,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 8BBC9B",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 5,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 35FFE1",
+   "Parcel_Num": "011523006120",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 273600,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "2638 TEST ST",
+   "Apr_Imps1": 0,
+   "Apr_Land1": 94200,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 3ACA27",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 6,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER B4C8BA",
+   "Parcel_Num": "011334000400",
+   "PropUse": "VACANT",
+   "STATE": "AK",
+   "Total_Apr1": 94200,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "6526 TEST ST",
+   "Apr_Imps1": 0,
+   "Apr_Land1": 360400,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 87673B",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 7,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER DD5390",
+   "Parcel_Num": "305220008000",
+   "PropUse": "REMOTE VACANT",
+   "STATE": "AK",
+   "Total_Apr1": 360400,
+   "ZIP": "99901",
+   "Zoning_Typ": "FD"
+  },
+  {
+   "Address": "6838 TEST ST",
+   "Apr_Imps1": 234300,
+   "Apr_Land1": 96000,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 86BD56",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 8,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER FEEC9D",
+   "Parcel_Num": "011223013100",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 330300,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "3910 TEST ST",
+   "Apr_Imps1": 212500,
+   "Apr_Land1": 93400,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER DA84F3",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 9,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 2393C8",
+   "Parcel_Num": "011223013150",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 305900,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "2638 TEST ST",
+   "Apr_Imps1": 531800,
+   "Apr_Land1": 95200,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER E0CCCC",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 10,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER B4C8BA",
+   "Parcel_Num": "011334000300",
+   "PropUse": "RES 2-3",
+   "STATE": "AK",
+   "Total_Apr1": 627000,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "5060 TEST ST",
+   "Apr_Imps1": 111100,
+   "Apr_Land1": 0,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 2D767F",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 11,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER D0DA4D",
+   "Parcel_Num": "0112240002000040",
+   "PropUse": "CONDO",
+   "STATE": "AK",
+   "Total_Apr1": 111100,
+   "ZIP": "99901",
+   "Zoning_Typ": "RH"
+  },
+  {
+   "Address": "8434 TEST ST",
+   "Apr_Imps1": 405800,
+   "Apr_Land1": 122800,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER E5C2D9",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 12,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER CBE90F",
+   "Parcel_Num": "013240057000",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 528600,
+   "ZIP": "99901",
+   "Zoning_Typ": "RL"
+  },
+  {
+   "Address": "6610 TEST ST",
+   "Apr_Imps1": 189800,
+   "Apr_Land1": 68300,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 041819",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 13,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 6A0373",
+   "Parcel_Num": "011341003700",
+   "PropUse": "RES 2-3",
+   "STATE": "AK",
+   "Total_Apr1": 258100,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "3919 TEST ST",
+   "Apr_Imps1": 274100,
+   "Apr_Land1": 89100,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 42DB95",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 14,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 8E16E9 LLC",
+   "Parcel_Num": "011424003500",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 363200,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "1473 TEST ST",
+   "Apr_Imps1": 256600,
+   "Apr_Land1": 112600,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 5C4F4B",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 15,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 263359",
+   "Parcel_Num": "011341010200",
+   "PropUse": "RES 2-3",
+   "STATE": "AK",
+   "Total_Apr1": 369200,
+   "ZIP": "99901",
+   "Zoning_Typ": "CG"
+  },
+  {
+   "Address": "3419 TEST ST",
+   "Apr_Imps1": 294300,
+   "Apr_Land1": 72700,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 5D536B",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 16,
+   "Owner_2": "TESTOWNER 57A0DA",
+   "Owner_Name": "TESTOWNER 48C668",
+   "Parcel_Num": "011114001400",
+   "PropUse": "RES 2-3",
+   "STATE": "AK",
+   "Total_Apr1": 367000,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "5729 TEST ST",
+   "Apr_Imps1": 40100,
+   "Apr_Land1": 88600,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 0F6818",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 17,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 1137A7",
+   "Parcel_Num": "011114000800",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 128700,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "8038 TEST ST",
+   "Apr_Imps1": 219100,
+   "Apr_Land1": 88400,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER A58DEF",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 18,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER ABB330",
+   "Parcel_Num": "011223001000",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 307500,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "748 TEST ST",
+   "Apr_Imps1": 239200,
+   "Apr_Land1": 99200,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 1084A4",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 19,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER F78B31",
+   "Parcel_Num": "011223000900",
+   "PropUse": "RES 2-3",
+   "STATE": "AK",
+   "Total_Apr1": 338400,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "945 TEST ST",
+   "Apr_Imps1": 221100,
+   "Apr_Land1": 64300,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER B00829",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 20,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER EF0E4E",
+   "Parcel_Num": "011341007100",
+   "PropUse": "RES 2-3",
+   "STATE": "AK",
+   "Total_Apr1": 285400,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "7709 TEST ST",
+   "Apr_Imps1": 712000,
+   "Apr_Land1": 450000,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 570B99",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 21,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 87D654 LLC",
+   "Parcel_Num": "011223008400",
+   "PropUse": "COMM",
+   "STATE": "AK",
+   "Total_Apr1": 1162000,
+   "ZIP": "99901",
+   "Zoning_Typ": "CG"
+  },
+  {
+   "Address": "2602 TEST ST",
+   "Apr_Imps1": 0,
+   "Apr_Land1": 219200,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER DC1022",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 22,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 3BCF52 INC",
+   "Parcel_Num": "011223010000",
+   "PropUse": "COMM",
+   "STATE": "AK",
+   "Total_Apr1": 219200,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "1002 TEST ST",
+   "Apr_Imps1": 228400,
+   "Apr_Land1": 66800,
+   "Asse_Year1": 2026,
+   "CITY": "WARD COVE",
+   "LOC_ADDRI": "TESTOWNER 2FBB28",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 23,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER 51FE52",
+   "Parcel_Num": "011412000600",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 295200,
+   "ZIP": "99928",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "2201 TEST ST",
+   "Apr_Imps1": 226900,
+   "Apr_Land1": 74500,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER A1A22F",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 24,
+   "Owner_2": "TESTOWNER 8D85DD",
+   "Owner_Name": "TESTOWNER 1F3B20",
+   "Parcel_Num": "011342001400",
+   "PropUse": "RES SFR",
+   "STATE": "AK",
+   "Total_Apr1": 301400,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  },
+  {
+   "Address": "3959 TEST ST",
+   "Apr_Imps1": 0,
+   "Apr_Land1": 108200,
+   "Asse_Year1": 2026,
+   "CITY": "KETCHIKAN",
+   "LOC_ADDRI": "TESTOWNER 726A0E",
+   "LOC_CITY": "KETCHIKAN",
+   "LOC_ZIP": 99901,
+   "OBJECTID": 25,
+   "Owner_2": "",
+   "Owner_Name": "TESTOWNER D9D960",
+   "Parcel_Num": "011424000500",
+   "PropUse": "VACANT",
+   "STATE": "AK",
+   "Total_Apr1": 108200,
+   "ZIP": "99901",
+   "Zoning_Typ": "RM"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/65jtiGuzdaRB5FxF/arcgis/rest/services/Parcel_Ketchikan/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -131.6402846,
+    55.3421224
+   ]
+  },
+  {
+   "centroid": [
+    -131.7883715,
+    55.4276876
+   ]
+  },
+  {
+   "centroid": [
+    -131.5887325,
+    55.3126353
+   ]
+  },
+  {
+   "centroid": [
+    -131.7621304,
+    55.415932
+   ]
+  },
+  {
+   "centroid": [
+    -131.6282308,
+    55.3413027
+   ]
+  },
+  {
+   "centroid": [
+    -131.6630756,
+    55.3485744
+   ]
+  },
+  {
+   "centroid": [
+    -131.8220063,
+    55.4155109
+   ]
+  },
+  {
+   "centroid": [
+    -131.6883024,
+    55.3575463
+   ]
+  },
+  {
+   "centroid": [
+    -131.6880791,
+    55.3574424
+   ]
+  },
+  {
+   "centroid": [
+    -131.6628207,
+    55.3484299
+   ]
+  },
+  {
+   "centroid": [
+    -131.6823145,
+    55.3585012
+   ]
+  },
+  {
+   "centroid": [
+    -131.7277728,
+    55.3770317
+   ]
+  },
+  {
+   "centroid": [
+    -131.6537675,
+    55.3454832
+   ]
+  },
+  {
+   "centroid": [
+    -131.6451174,
+    55.3452868
+   ]
+  },
+  {
+   "centroid": [
+    -131.6582622,
+    55.345398
+   ]
+  },
+  {
+   "centroid": [
+    -131.6943394,
+    55.3596361
+   ]
+  },
+  {
+   "centroid": [
+    -131.6925301,
+    55.358908
+   ]
+  },
+  {
+   "centroid": [
+    -131.6878226,
+    55.3590783
+   ]
+  },
+  {
+   "centroid": [
+    -131.6880263,
+    55.3589387
+   ]
+  },
+  {
+   "centroid": [
+    -131.6578292,
+    55.3458383
+   ]
+  },
+  {
+   "centroid": [
+    -131.692602,
+    55.3559798
+   ]
+  },
+  {
+   "centroid": [
+    -131.6877297,
+    55.3555426
+   ]
+  },
+  {
+   "centroid": [
+    -131.6377874,
+    55.3475765
+   ]
+  },
+  {
+   "centroid": [
+    -131.6583927,
+    55.3471945
+   ]
+  },
+  {
+   "centroid": [
+    -131.6417413,
+    55.3463655
+   ]
+  }
+ ],
+ "where": "(Parcel_Num IS NOT NULL AND Parcel_Num <> '') AND (1=1)"
+}

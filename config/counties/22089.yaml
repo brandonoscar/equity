@@ -1,0 +1,36 @@
+source_id: la.st_charles.parcels
+state: LA
+# St. Charles Parish Government 'Public/Planning' service, layer 0 'parcels', on the parish's own
+# ArcGIS Server (maps.scpgis.com; 'St Charles Parish Planning Map Service'; 40,431 rows on
+# 2026-12-18, 39,306 with a pi_code, 37,955 with an owner, every row last edited 2026-10-13):
+# assessor owner names, mailing street and 'CITY ST ZIP', physical address, assessed value,
+# zoning, parcel point (latitude / longitude columns).
+# owner_2 holds a second owner or a care-of line ('..., C/O') and is not mapped; owners (both
+# joined) and owner_address (name + street) are not mapped. city_zip is the physical
+# community and ZIP ('ST. ROSE LA 70087') and is not mapped. date_ / salesprice (last sale, text
+# 'M/D/YYYY') are not mapped.
+layer_url: https://maps.scpgis.com/geoserver/rest/services/Public/Planning/FeatureServer/0
+order_by: objectid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "089"}
+filter: "pi_code IS NOT NULL AND pi_code <> ' '"   # 1,125 polygons carry no parcel code
+fields:
+  parcel_id: pi_code     # '505500000060'
+  lat: latitude          # decimal degrees: the parcel point the source publishes
+  lon: longitude
+  owner1: owner
+  mail_line1: owner_mail
+  mail_city_state_zip: owner_city   # 'ST. ROSE LA 70087-0000'
+  situs_line1: address   # street only
+  situs_state: {const: LA}
+  zoning: zoning
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: assessed_v
+value_basis: "assessed_v = the Assessor's total assessed value (Louisiana: 10% of fair market value for land and residences, 15% for commercial improvements); 0 on 11,845 rows. No tax-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (every row last edited 2026-10-13), not a guessed roll year."
+terms:
+  url: https://maps.scpgis.com/geoserver/rest/services/Public/Planning/FeatureServer
+  summary: "St. Charles Parish Government public ArcGIS Server (maps.scpgis.com, folder Public), no login, token or fee. Service and item info carry no description, copyright, licence or use-constraint text (read 2026-12-18). maps.scpgis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

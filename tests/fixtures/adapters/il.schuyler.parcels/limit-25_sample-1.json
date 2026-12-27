@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": 40,
+   "mailto_address1": "7739 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 2C890A",
+   "owner2_name": "TESTOWNER 336DBB",
+   "parcel_number": "08-30-407-004",
+   "site_address": "8938 TEST ST"
+  },
+  {
+   "OBJECTID": 2,
+   "class": 21,
+   "mailto_address1": "7650 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSSIAVILLE IN 46979    ",
+   "owner1_name": "",
+   "owner2_name": "",
+   "parcel_number": "13-33-200-001",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 3,
+   "class": 40,
+   "mailto_address1": "5700 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BROWNING IL 62624    ",
+   "owner1_name": "TESTOWNER 92E99B",
+   "owner2_name": "",
+   "parcel_number": "15-04-200-002",
+   "site_address": "286 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "class": 11,
+   "mailto_address1": "8405 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 59C25E LLLP",
+   "owner2_name": "",
+   "parcel_number": "14-31-100-003",
+   "site_address": "7266 TEST ST"
+  },
+  {
+   "OBJECTID": 5,
+   "class": 40,
+   "mailto_address1": "6767 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "VERMONT IL 61484    ",
+   "owner1_name": "TESTOWNER 7B7361",
+   "owner2_name": "",
+   "parcel_number": "15-04-200-006",
+   "site_address": "5049 TEST ST"
+  },
+  {
+   "OBJECTID": 6,
+   "class": 21,
+   "mailto_address1": "8366 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 2EE2D6",
+   "owner2_name": "",
+   "parcel_number": "14-25-400-003",
+   "site_address": "2638 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "class": 40,
+   "mailto_address1": "1424 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER CBCE58",
+   "owner2_name": "",
+   "parcel_number": "08-30-305-004",
+   "site_address": "1622 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "class": 21,
+   "mailto_address1": "4580 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 4A3358",
+   "owner2_name": "",
+   "parcel_number": "15-30-300-002",
+   "site_address": "4323 TEST ST"
+  },
+  {
+   "OBJECTID": 9,
+   "class": 11,
+   "mailto_address1": "5236 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER CABBFC",
+   "owner2_name": "",
+   "parcel_number": "14-02-100-002",
+   "site_address": "4969 TEST ST"
+  },
+  {
+   "OBJECTID": 10,
+   "class": 40,
+   "mailto_address1": "4392 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER DF010E",
+   "owner2_name": "",
+   "parcel_number": "08-30-331-002",
+   "site_address": "5745 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "class": 21,
+   "mailto_address1": "6329 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "CHARITON IA 50049    ",
+   "owner1_name": "TESTOWNER 4B5B88 LLC",
+   "owner2_name": "",
+   "parcel_number": "14-29-200-002",
+   "site_address": "1583 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "class": 21,
+   "mailto_address1": "258 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 7A11C4",
+   "owner2_name": "TESTOWNER 622BE8",
+   "parcel_number": "15-30-100-002",
+   "site_address": "3424 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "class": 21,
+   "mailto_address1": "8405 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 59C25E LLLP",
+   "owner2_name": "",
+   "parcel_number": "16-15-200-001",
+   "site_address": "5671 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "class": 21,
+   "mailto_address1": "8405 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 59C25E LLLP",
+   "owner2_name": "",
+   "parcel_number": "16-11-400-001",
+   "site_address": "8579 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "class": 40,
+   "mailto_address1": "628 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER B48B59",
+   "owner2_name": "",
+   "parcel_number": "16-01-100-004",
+   "site_address": "8841 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "class": 40,
+   "mailto_address1": "2834 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 638C13",
+   "owner2_name": "TESTOWNER 9A3D72",
+   "parcel_number": "13-35-300-003",
+   "site_address": "7411 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "class": 11,
+   "mailto_address1": "8366 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 96925E",
+   "owner2_name": "",
+   "parcel_number": "15-31-200-001",
+   "site_address": "2546 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "class": 40,
+   "mailto_address1": "6771 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER D213C2",
+   "owner2_name": "",
+   "parcel_number": "14-19-200-005",
+   "site_address": "6473 TEST ST"
+  },
+  {
+   "OBJECTID": 19,
+   "class": 11,
+   "mailto_address1": "4264 TEST ST",
+   "mailto_address2": "8045 TEST ST",
+   "mailto_csz": "POMONA CA 91768    ",
+   "owner1_name": "TESTOWNER A6FE37",
+   "owner2_name": "",
+   "parcel_number": "13-21-300-001",
+   "site_address": "8567 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "class": 21,
+   "mailto_address1": "1599 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 86CCDD",
+   "owner2_name": "",
+   "parcel_number": "15-19-100-002",
+   "site_address": "7917 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "class": 21,
+   "mailto_address1": "6291 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 53A443",
+   "owner2_name": "TESTOWNER 47F985",
+   "parcel_number": "13-22-100-002",
+   "site_address": "3052 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "class": 40,
+   "mailto_address1": "6154 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 163F82",
+   "owner2_name": "TESTOWNER 09A8C3",
+   "parcel_number": "07-25-477-023",
+   "site_address": "9034 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "class": 40,
+   "mailto_address1": "5307 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER F7C824",
+   "owner2_name": "",
+   "parcel_number": "14-16-400-009",
+   "site_address": "8171 TEST ST"
+  },
+  {
+   "OBJECTID": 24,
+   "class": 40,
+   "mailto_address1": "4989 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER BBD5BF",
+   "owner2_name": "TESTOWNER 6F0994",
+   "parcel_number": "13-21-100-002",
+   "site_address": "7797 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "class": 21,
+   "mailto_address1": "3321 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 0AAFEA",
+   "owner2_name": "TESTOWNER 0A5047",
+   "parcel_number": "15-18-400-003",
+   "site_address": "5392 TEST ST"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -90.5553482,
+    40.1226089
+   ]
+  },
+  {
+   "centroid": [
+    -90.6336524,
+    40.0296331
+   ]
+  },
+  {
+   "centroid": [
+    -90.4024128,
+    40.0999003
+   ]
+  },
+  {
+   "centroid": [
+    -90.5606071,
+    40.0267073
+   ]
+  },
+  {
+   "centroid": [
+    -90.4024803,
+    40.098628
+   ]
+  },
+  {
+   "centroid": [
+    -90.4623354,
+    40.0308083
+   ]
+  },
+  {
+   "centroid": [
+    -90.5664263,
+    40.122708
+   ]
+  },
+  {
+   "centroid": [
+    -90.4509763,
+    40.0295304
+   ]
+  },
+  {
+   "centroid": [
+    -90.4832559,
+    40.1013113
+   ]
+  },
+  {
+   "centroid": [
+    -90.5607151,
+    40.1227684
+   ]
+  },
+  {
+   "centroid": [
+    -90.5374494,
+    40.0351186
+   ]
+  },
+  {
+   "centroid": [
+    -90.4512528,
+    40.0373657
+   ]
+  },
+  {
+   "centroid": [
+    -90.6069066,
+    39.9828367
+   ]
+  },
+  {
+   "centroid": [
+    -90.5920406,
+    39.9886825
+   ]
+  },
+  {
+   "centroid": [
+    -90.585609,
+    40.0105228
+   ]
+  },
+  {
+   "centroid": [
+    -90.5984776,
+    40.0156078
+   ]
+  },
+  {
+   "centroid": [
+    -90.4418067,
+    40.0267229
+   ]
+  },
+  {
+   "centroid": [
+    -90.5535945,
+    40.0503968
+   ]
+  },
+  {
+   "centroid": [
+    -90.6430125,
+    40.0505097
+   ]
+  },
+  {
+   "centroid": [
+    -90.4511343,
+    40.0519467
+   ]
+  },
+  {
+   "centroid": [
+    -90.6180459,
+    40.0550853
+   ]
+  },
+  {
+   "centroid": [
+    -90.5675622,
+    40.1197576
+   ]
+  },
+  {
+   "centroid": [
+    -90.5158678,
+    40.0574109
+   ]
+  },
+  {
+   "centroid": [
+    -90.6374304,
+    40.0573006
+   ]
+  },
+  {
+   "centroid": [
+    -90.4379489,
+    40.0602487
+   ]
+  }
+ ],
+ "where": "1=1"
+}

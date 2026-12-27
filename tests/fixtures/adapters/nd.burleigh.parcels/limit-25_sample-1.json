@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Mail_Address_1": "7309 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-3102",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 1B5E03",
+   "PID": "38-138-80-74-01-050",
+   "Property_Address": "3880 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "4127 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58501",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 41F561",
+   "PID": "32-139-79-13-01-040",
+   "Property_Address": "2616 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58501"
+  },
+  {
+   "Mail_Address_1": "1584 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58503-6879",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER D9D315",
+   "PID": "31-139-80-0L-02-020",
+   "Property_Address": "1462 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58503"
+  },
+  {
+   "Mail_Address_1": "6396 TEST ST",
+   "Mail_City": "WING",
+   "Mail_State": "ND",
+   "Mail_Zip": "58494-9575",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER B18C54",
+   "PID": "04-144-75-00-08-800",
+   "Property_Address": "3479 TEST ST",
+   "Property_City": "WING",
+   "Property_Zip": "58494"
+  },
+  {
+   "Mail_Address_1": "2220 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-3105",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER DD922D",
+   "PID": "38-138-80-74-01-060",
+   "Property_Address": "8118 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "2368 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58503-6900",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 75B7F3",
+   "PID": "31-139-80-09-01-020",
+   "Property_Address": "3580 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58503"
+  },
+  {
+   "Mail_Address_1": "1786 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58701",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 664D3B",
+   "PID": "38-138-80-66-01-030",
+   "Property_Address": "6811 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "6763 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-3119",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER C915B7",
+   "PID": "38-138-80-38-02-170",
+   "Property_Address": "2369 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "1388 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58503",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER BD8E35",
+   "PID": "31-139-80-09-02-060",
+   "Property_Address": "7828 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58503"
+  },
+  {
+   "Mail_Address_1": "5865 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8988",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 5B61AB",
+   "PID": "38-138-80-66-03-020",
+   "Property_Address": "1242 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "8729 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-3102",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 5FACEF",
+   "PID": "38-138-80-74-01-040",
+   "Property_Address": "7746 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "7243 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8988",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER BDB017",
+   "PID": "38-138-80-66-03-021",
+   "Property_Address": "7325 TEST ST",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "4745 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58503",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 31CFCA",
+   "PID": "31-139-80-09-01-050",
+   "Property_Address": "689 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58503"
+  },
+  {
+   "Mail_Address_1": "2535 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8955",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER AC4C11",
+   "PID": "38-138-80-87-03-015",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "2389 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8927",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 9F15B9",
+   "PID": "38-138-80-63-00-081",
+   "Property_Address": "7492 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "2389 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8927",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 9F15B9",
+   "PID": "38-138-80-63-00-080",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "3679 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8904",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 6E8233",
+   "PID": "38-138-80-58-01-011",
+   "Property_Address": "8511 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "5316 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 0C23A5",
+   "PID": "38-138-80-60-01-010",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "7222 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 43FDC0",
+   "PID": "38-138-80-60-01-011",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "535 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58501-4028",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 6BC137",
+   "PID": "38-138-80-60-01-013",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "535 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58501-4028",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 6BC137",
+   "PID": "38-138-80-60-01-012",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "8021 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8937",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 6A9D0F",
+   "PID": "38-138-80-87-03-031",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  },
+  {
+   "Mail_Address_1": "1590 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58503-9223",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 20835C",
+   "PID": "23-140-81-50-10-200",
+   "Property_Address": "",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58503"
+  },
+  {
+   "Mail_Address_1": "4968 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58504-8933",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER EE0427",
+   "PID": "38-138-80-87-03-030",
+   "Property_Address": "6524 TEST ST",
+   "Property_City": "BISMARCK",
+   "Property_Zip": "58504"
+  },
+  {
+   "Mail_Address_1": "7514 TEST ST",
+   "Mail_City": "BISMARCK",
+   "Mail_State": "ND",
+   "Mail_Zip": "58506-5518",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 6BC137",
+   "PID": "38-138-80-63-00-051",
+   "Property_Address": "",
+   "Property_City": "",
+   "Property_Zip": ""
+  }
+ ],
+ "layer": "https://services2.arcgis.com/8r0lsT7QHelkANsD/arcgis/rest/services/Tax_Parcels_Burleigh_County_ND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -100.7593368,
+    46.7401589
+   ]
+  },
+  {
+   "centroid": [
+    -100.6473955,
+    46.8092816
+   ]
+  },
+  {
+   "centroid": [
+    -100.7249965,
+    46.8805235
+   ]
+  },
+  {
+   "centroid": [
+    -100.2065118,
+    47.3061133
+   ]
+  },
+  {
+   "centroid": [
+    -100.7587417,
+    46.7397586
+   ]
+  },
+  {
+   "centroid": [
+    -100.7235704,
+    46.8803553
+   ]
+  },
+  {
+   "centroid": [
+    -100.8245574,
+    46.7779107
+   ]
+  },
+  {
+   "centroid": [
+    -100.7577164,
+    46.7402075
+   ]
+  },
+  {
+   "centroid": [
+    -100.7212549,
+    46.8784753
+   ]
+  },
+  {
+   "centroid": [
+    -100.8193192,
+    46.7772638
+   ]
+  },
+  {
+   "centroid": [
+    -100.7603444,
+    46.7401327
+   ]
+  },
+  {
+   "centroid": [
+    -100.8189173,
+    46.7774514
+   ]
+  },
+  {
+   "centroid": [
+    -100.7228105,
+    46.8785711
+   ]
+  },
+  {
+   "centroid": [
+    -100.8162121,
+    46.7755623
+   ]
+  },
+  {
+   "centroid": [
+    -100.8214195,
+    46.7700451
+   ]
+  },
+  {
+   "centroid": [
+    -100.8224071,
+    46.7700562
+   ]
+  },
+  {
+   "centroid": [
+    -100.8236027,
+    46.7664094
+   ]
+  },
+  {
+   "centroid": [
+    -100.8165461,
+    46.7682525
+   ]
+  },
+  {
+   "centroid": [
+    -100.8165417,
+    46.7685709
+   ]
+  },
+  {
+   "centroid": [
+    -100.8172719,
+    46.7685791
+   ]
+  },
+  {
+   "centroid": [
+    -100.8172761,
+    46.7682613
+   ]
+  },
+  {
+   "centroid": [
+    -100.8168038,
+    46.7730476
+   ]
+  },
+  {
+   "centroid": [
+    -100.8962294,
+    46.8965948
+   ]
+  },
+  {
+   "centroid": [
+    -100.8167727,
+    46.7735015
+   ]
+  },
+  {
+   "centroid": [
+    -100.8176414,
+    46.7694444
+   ]
+  }
+ ],
+ "where": "1=1"
+}

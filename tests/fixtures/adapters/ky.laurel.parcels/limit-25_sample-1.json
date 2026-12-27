@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Deed": "634-497",
+   "ImprValue": 0,
+   "LandValue": 56000,
+   "Location": "TESTOWNER 8108E1",
+   "MailAddr1": "TESTOWNER BDE03F",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 3C3D50",
+   "PARCEL_ID": "063-00-00-009.25",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "781-690",
+   "ImprValue": 0,
+   "LandValue": 125000,
+   "Location": "TESTOWNER 72E366",
+   "MailAddr1": "TESTOWNER 7C9860",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40744",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 62C7DA",
+   "PARCEL_ID": "063-00-00-010.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "308-229",
+   "ImprValue": 241800,
+   "LandValue": 200000,
+   "Location": "TESTOWNER 38C45F",
+   "MailAddr1": "TESTOWNER 46D555",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40743",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER DDF92A",
+   "PARCEL_ID": "063-30-00-003.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "767-104",
+   "ImprValue": 310800,
+   "LandValue": 200000,
+   "Location": "TESTOWNER 0DD7EC",
+   "MailAddr1": "TESTOWNER C526CB",
+   "MailAddr2": null,
+   "MailCity": "METAIRIE",
+   "MailState": "LA",
+   "MailZip": "70005",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 09453B LLC",
+   "PARCEL_ID": "063-30-00-004.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "394-544",
+   "ImprValue": 150000,
+   "LandValue": 50000,
+   "Location": "TESTOWNER F00FE3",
+   "MailAddr1": "TESTOWNER A72185",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40743",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 4E6F74 INC",
+   "PARCEL_ID": "063-30-00-009.25",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "839-102",
+   "ImprValue": 872400,
+   "LandValue": 275000,
+   "Location": "TESTOWNER 5DE32B",
+   "MailAddr1": "TESTOWNER 2E6378",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER C45F08 LLC",
+   "PARCEL_ID": "063-30-00-002.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "635-279",
+   "ImprValue": 600000,
+   "LandValue": 265000,
+   "Location": "TESTOWNER 200996",
+   "MailAddr1": "TESTOWNER A720B4",
+   "MailAddr2": null,
+   "MailCity": "CRESCENT SPRINGS",
+   "MailState": "KY",
+   "MailZip": "41017-1318",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 04A9DE LLC",
+   "PARCEL_ID": "063-30-00-078.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "840-363",
+   "ImprValue": 0,
+   "LandValue": 165000,
+   "Location": "TESTOWNER 8080BF",
+   "MailAddr1": "TESTOWNER 3CD3FE",
+   "MailAddr2": null,
+   "MailCity": "MANCHESTER",
+   "MailState": "KY",
+   "MailZip": "40962",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER DF083E",
+   "PARCEL_ID": "063-30-00-001.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "714-088",
+   "ImprValue": 280000,
+   "LandValue": 150000,
+   "Location": "TESTOWNER AD325D",
+   "MailAddr1": "TESTOWNER FFD2CA",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER E7A7F0 INC",
+   "PARCEL_ID": "063-30-00-006.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "714-084",
+   "ImprValue": 210000,
+   "LandValue": 30000,
+   "Location": "TESTOWNER 6D583E",
+   "MailAddr1": "TESTOWNER F63560",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40743",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER BD5DD5 INC",
+   "PARCEL_ID": "063-30-00-081.00",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "458-229",
+   "ImprValue": 54700,
+   "LandValue": 18000,
+   "Location": "TESTOWNER 5AC2AE",
+   "MailAddr1": "TESTOWNER F0C6F9",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40744",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER E1D149",
+   "PARCEL_ID": "063-30-00-080.00",
+   "PropClass": "RESIDENTIAL (10)"
+  },
+  {
+   "Deed": "563-370",
+   "ImprValue": 0,
+   "LandValue": 70000,
+   "Location": "TESTOWNER DB2714",
+   "MailAddr1": "TESTOWNER 424626",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER BA24F2",
+   "PARCEL_ID": "063-30-00-002.02",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "563-367",
+   "ImprValue": 384000,
+   "LandValue": 64000,
+   "Location": "TESTOWNER 8A28F4",
+   "MailAddr1": "TESTOWNER 424626",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER BA24F2",
+   "PARCEL_ID": "063-30-00-002.03",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "617-616",
+   "ImprValue": 0,
+   "LandValue": 53200,
+   "Location": "TESTOWNER DB2714",
+   "MailAddr1": "TESTOWNER BDE03F",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER F9D905 INC",
+   "PARCEL_ID": "063-00-00-009.33",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "599-382",
+   "ImprValue": 126000,
+   "LandValue": 58000,
+   "Location": "TESTOWNER F9C8F8",
+   "MailAddr1": "TESTOWNER FDCE95",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40744",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER AFCCB6",
+   "PARCEL_ID": "063-00-00-009.32",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "460-134",
+   "ImprValue": 0,
+   "LandValue": 18000,
+   "Location": "TESTOWNER F26C9F",
+   "MailAddr1": "TESTOWNER 74A1B7",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 44C174 LTD",
+   "PARCEL_ID": "063-00-00-009.30",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "617-612",
+   "ImprValue": 0,
+   "LandValue": 49500,
+   "Location": "TESTOWNER DB2714",
+   "MailAddr1": "TESTOWNER BDE03F",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 91A16D",
+   "PARCEL_ID": "063-00-00-009.31",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "565-491",
+   "ImprValue": 1000000,
+   "LandValue": 106400,
+   "Location": "TESTOWNER 9C0ED6",
+   "MailAddr1": "TESTOWNER 86F12B",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40745",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 622776 INC",
+   "PARCEL_ID": "063-00-00-009.38",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "600-409",
+   "ImprValue": 0,
+   "LandValue": 56000,
+   "Location": "TESTOWNER 6F44F6",
+   "MailAddr1": "TESTOWNER 86F12B",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40745",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 622776 INC",
+   "PARCEL_ID": "063-00-00-009.40",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "814-739",
+   "ImprValue": 249000,
+   "LandValue": 50000,
+   "Location": "TESTOWNER CA4B3F",
+   "MailAddr1": "TESTOWNER 004948",
+   "MailAddr2": null,
+   "MailCity": "LILY",
+   "MailState": "KY",
+   "MailZip": "40740",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 704EC1",
+   "PARCEL_ID": "063-00-00-009.42",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "460-134",
+   "ImprValue": 0,
+   "LandValue": 18000,
+   "Location": "TESTOWNER DB2714",
+   "MailAddr1": "TESTOWNER 74A1B7",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 44C174 LTD",
+   "PARCEL_ID": "063-00-00-009.41",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "460-134",
+   "ImprValue": 0,
+   "LandValue": 18000,
+   "Location": "TESTOWNER DB2714",
+   "MailAddr1": "TESTOWNER 74A1B7",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 44C174 LTD",
+   "PARCEL_ID": "063-00-00-009.44",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "460-134",
+   "ImprValue": 0,
+   "LandValue": 18000,
+   "Location": "TESTOWNER DB2714",
+   "MailAddr1": "TESTOWNER 74A1B7",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 44C174 LTD",
+   "PARCEL_ID": "063-00-00-009.43",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "460-134",
+   "ImprValue": 0,
+   "LandValue": 18000,
+   "Location": "TESTOWNER DB2714",
+   "MailAddr1": "TESTOWNER 74A1B7",
+   "MailAddr2": null,
+   "MailCity": "LONDON",
+   "MailState": "KY",
+   "MailZip": "40741",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 44C174 LTD",
+   "PARCEL_ID": "063-00-00-009.36",
+   "PropClass": "COMMERCIAL (40)"
+  },
+  {
+   "Deed": "791-345",
+   "ImprValue": 472500,
+   "LandValue": 100000,
+   "Location": "TESTOWNER 714769",
+   "MailAddr1": "TESTOWNER 174C12",
+   "MailAddr2": null,
+   "MailCity": "CINCINNATI",
+   "MailState": "OH",
+   "MailZip": "45203",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 7EAE23 LLC",
+   "PARCEL_ID": "063-00-00-009.35",
+   "PropClass": "COMMERCIAL (40)"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/NJ301WM8YIZ0BsTK/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.0649739,
+    37.1044393
+   ]
+  },
+  {
+   "centroid": [
+    -84.0633743,
+    37.105029
+   ]
+  },
+  {
+   "centroid": [
+    -84.0692612,
+    37.1020384
+   ]
+  },
+  {
+   "centroid": [
+    -84.069053,
+    37.1016091
+   ]
+  },
+  {
+   "centroid": [
+    -84.0676099,
+    37.1011323
+   ]
+  },
+  {
+   "centroid": [
+    -84.0683169,
+    37.1021162
+   ]
+  },
+  {
+   "centroid": [
+    -84.069655,
+    37.1028995
+   ]
+  },
+  {
+   "centroid": [
+    -84.0694819,
+    37.1025256
+   ]
+  },
+  {
+   "centroid": [
+    -84.068675,
+    37.1012854
+   ]
+  },
+  {
+   "centroid": [
+    -84.0678446,
+    37.1015019
+   ]
+  },
+  {
+   "centroid": [
+    -84.0659918,
+    37.101383
+   ]
+  },
+  {
+   "centroid": [
+    -84.0684193,
+    37.1030154
+   ]
+  },
+  {
+   "centroid": [
+    -84.0689216,
+    37.1028787
+   ]
+  },
+  {
+   "centroid": [
+    -84.0655913,
+    37.1041067
+   ]
+  },
+  {
+   "centroid": [
+    -84.0659352,
+    37.1043012
+   ]
+  },
+  {
+   "centroid": [
+    -84.0666532,
+    37.104735
+   ]
+  },
+  {
+   "centroid": [
+    -84.0662535,
+    37.1044893
+   ]
+  },
+  {
+   "centroid": [
+    -84.0670005,
+    37.1041352
+   ]
+  },
+  {
+   "centroid": [
+    -84.0669817,
+    37.1035482
+   ]
+  },
+  {
+   "centroid": [
+    -84.067035,
+    37.1031263
+   ]
+  },
+  {
+   "centroid": [
+    -84.0666297,
+    37.1032254
+   ]
+  },
+  {
+   "centroid": [
+    -84.0679925,
+    37.1031644
+   ]
+  },
+  {
+   "centroid": [
+    -84.0675469,
+    37.1033091
+   ]
+  },
+  {
+   "centroid": [
+    -84.0660284,
+    37.103421
+   ]
+  },
+  {
+   "centroid": [
+    -84.0655451,
+    37.1035597
+   ]
+  }
+ ],
+ "where": "1=1"
+}

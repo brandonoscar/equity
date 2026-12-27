@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "amount": "26,526.00",
+   "apn": "108-292-05-00",
+   "assessee": "TESTOWNER A1D251",
+   "defaulted_on": "June 30, 2018"
+  },
+  {
+   "amount": "11,177.60",
+   "apn": "231-022-37-00",
+   "assessee": "TESTOWNER 755ADD",
+   "defaulted_on": "June 30, 2018"
+  },
+  {
+   "amount": "5,699.65",
+   "apn": "174-260-17-00",
+   "assessee": "TESTOWNER 25473D",
+   "defaulted_on": "June 30, 2019"
+  },
+  {
+   "amount": "21,925.52",
+   "apn": "187-540-52-27",
+   "assessee": "TESTOWNER FB00A0",
+   "defaulted_on": "June 30, 2019"
+  },
+  {
+   "amount": "10,653.10",
+   "apn": "396-042-50-26",
+   "assessee": "TESTOWNER ACF234",
+   "defaulted_on": "June 30, 2019"
+  },
+  {
+   "amount": "54,819.90",
+   "apn": "597-241-11-00",
+   "assessee": "TESTOWNER B07D20",
+   "defaulted_on": "June 30, 2019"
+  },
+  {
+   "amount": "29,963.98",
+   "apn": "278-080-16-00",
+   "assessee": "TESTOWNER 51AAC0",
+   "defaulted_on": "June 30, 2020"
+  },
+  {
+   "amount": "3,716.72",
+   "apn": "105-093-26-00",
+   "assessee": "TESTOWNER 874C0B",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "871.68",
+   "apn": "105-200-15-00",
+   "assessee": "TESTOWNER 666C79",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "7,036.72",
+   "apn": "105-351-29-00",
+   "assessee": "TESTOWNER 7CF0BB",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "662.66",
+   "apn": "105-870-09-00",
+   "assessee": "TESTOWNER FC7343",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "4,503.64",
+   "apn": "107-150-43-00",
+   "assessee": "TESTOWNER 85DD07",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "13,884.09",
+   "apn": "107-360-10-00",
+   "assessee": "TESTOWNER 79EE6A",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "351,108.14",
+   "apn": "108-020-55-00",
+   "assessee": "TESTOWNER 38DDBC",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "6,598.34",
+   "apn": "108-431-13-00",
+   "assessee": "TESTOWNER BA37C3",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "1,543.06",
+   "apn": "109-270-41-00",
+   "assessee": "TESTOWNER 62063C",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "288.68",
+   "apn": "110-040-04-02",
+   "assessee": "TESTOWNER 0B5691 LLC",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "307.86",
+   "apn": "110-040-04-06",
+   "assessee": "TESTOWNER 0B5691 LLC",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "5,795.07",
+   "apn": "110-072-03-00",
+   "assessee": "TESTOWNER CE572F LLC",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "15,717.04",
+   "apn": "114-150-48-36",
+   "assessee": "TESTOWNER 921DAC CORP",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "6,540.10",
+   "apn": "115-201-36-00",
+   "assessee": "TESTOWNER 970208",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "37,418.39",
+   "apn": "121-322-31-00",
+   "assessee": "TESTOWNER 5CC70A",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "3,983.66",
+   "apn": "125-271-28-00",
+   "assessee": "TESTOWNER AD7D31",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "764.13",
+   "apn": "126-460-01-00",
+   "assessee": "TESTOWNER 15FECE",
+   "defaulted_on": "June 30, 2021"
+  },
+  {
+   "amount": "675.18",
+   "apn": "126-460-02-00",
+   "assessee": "TESTOWNER 15FECE",
+   "defaulted_on": "June 30, 2021"
+  }
+ ],
+ "url": "https://www.sdttc.com/content/dam/ttc/docs/taxcollection/Notice-of-Impending-Power-to-Sell-Tax-Defaulted-Property-June-5-12-19-2026.pdf"
+}

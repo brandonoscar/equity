@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "46-0505-02545.001",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "FAIRMOUNT",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 19DE9F",
+   "mail_zip": "58030",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER 1E6A44",
+   "past_due": "2391.74",
+   "penalty": "212.38",
+   "real_account": "46-0505-02545.001",
+   "site_address": "2331 TEST ST",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2179.36",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "48-2310-04599.000",
+   "as_of": "2026-12-23",
+   "interest": "81.19",
+   "mail_city": "HANKINSON",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 6F28DA",
+   "mail_zip": "58041",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER A07166",
+   "past_due": "1631.68",
+   "penalty": "130.37",
+   "real_account": "48-2310-04599.000",
+   "site_address": "8942 TEST ST",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "1420.12",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/RichlandND"
+}

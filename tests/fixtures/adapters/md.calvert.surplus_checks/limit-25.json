@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "check": "2412",
+   "check_amt": "1502.07",
+   "date_of_check": "1997-09-01",
+   "issued_to": "TESTOWNER F03D46",
+   "parcel_id": "01-070398",
+   "property_address": "4655 TEST ST"
+  },
+  {
+   "check": "2440",
+   "check_amt": "292.74",
+   "date_of_check": "1998-01-01",
+   "issued_to": "TESTOWNER C2A47F",
+   "parcel_id": "01-030043",
+   "property_address": "506 TEST ST"
+  },
+  {
+   "check": "2505",
+   "check_amt": "4814.24",
+   "date_of_check": "1998-11-01",
+   "issued_to": "TESTOWNER EE9563",
+   "parcel_id": "01-125893",
+   "property_address": "7038 TEST ST"
+  },
+  {
+   "check": "2532",
+   "check_amt": "217.04",
+   "date_of_check": "1999-04-01",
+   "issued_to": "TESTOWNER 88736F",
+   "parcel_id": "",
+   "property_address": "6999 TEST ST"
+  },
+  {
+   "check": "2575",
+   "check_amt": "21.79",
+   "date_of_check": "1999-07-01",
+   "issued_to": "TESTOWNER BB0DA6",
+   "parcel_id": "01-030809",
+   "property_address": "6813 TEST ST"
+  },
+  {
+   "check": "2599",
+   "check_amt": "211.16",
+   "date_of_check": "1999-09-01",
+   "issued_to": "TESTOWNER 1E85A3",
+   "parcel_id": "01-158074",
+   "property_address": "1866 TEST ST"
+  },
+  {
+   "check": "2602",
+   "check_amt": "2000.31",
+   "date_of_check": "1999-09-01",
+   "issued_to": "TESTOWNER 7C2415",
+   "parcel_id": "",
+   "property_address": ""
+  },
+  {
+   "check": "2654",
+   "check_amt": "3724.06",
+   "date_of_check": "2000-04-01",
+   "issued_to": "TESTOWNER 7689F1",
+   "parcel_id": "01-131664",
+   "property_address": "3703 TEST ST"
+  },
+  {
+   "check": "2655",
+   "check_amt": "4814.22",
+   "date_of_check": "2000-04-01",
+   "issued_to": "TESTOWNER 393492",
+   "parcel_id": "01-092545",
+   "property_address": "3537 TEST ST"
+  },
+  {
+   "check": "2656",
+   "check_amt": "4814.24",
+   "date_of_check": "2000-04-01",
+   "issued_to": "TESTOWNER 8F03B9",
+   "parcel_id": "01-081098",
+   "property_address": "3632 TEST ST"
+  },
+  {
+   "check": "2657",
+   "check_amt": "3814.22",
+   "date_of_check": "2000-04-01",
+   "issued_to": "TESTOWNER 935E6B",
+   "parcel_id": "01-177338",
+   "property_address": "7773 TEST ST"
+  },
+  {
+   "check": "2771",
+   "check_amt": "625.9",
+   "date_of_check": "2001-05-01",
+   "issued_to": "TESTOWNER B7C53B",
+   "parcel_id": "01-112058",
+   "property_address": "123 TEST ST"
+  },
+  {
+   "check": "2797",
+   "check_amt": "2765.75",
+   "date_of_check": "2001-08-01",
+   "issued_to": "TESTOWNER AFC1DB",
+   "parcel_id": "01-182498",
+   "property_address": "5000 TEST ST"
+  },
+  {
+   "check": "2823",
+   "check_amt": "1472.45",
+   "date_of_check": "2002-02-02",
+   "issued_to": "TESTOWNER C3F40A",
+   "parcel_id": "01-110365",
+   "property_address": "4489 TEST ST"
+  },
+  {
+   "check": "2824",
+   "check_amt": "4100.89",
+   "date_of_check": "2002-02-02",
+   "issued_to": "TESTOWNER 841779",
+   "parcel_id": "01-179098",
+   "property_address": "5952 TEST ST"
+  },
+  {
+   "check": "2834",
+   "check_amt": "9353.16",
+   "date_of_check": "2002-03-02",
+   "issued_to": "TESTOWNER 4923D1",
+   "parcel_id": "01-131001",
+   "property_address": "7230 TEST ST"
+  },
+  {
+   "check": "2940",
+   "check_amt": "4036.38",
+   "date_of_check": "2003-06-03",
+   "issued_to": "TESTOWNER 963E5D",
+   "parcel_id": "01-183834",
+   "property_address": "898 TEST ST"
+  },
+  {
+   "check": "2972",
+   "check_amt": "2872.8",
+   "date_of_check": "2003-11-03",
+   "issued_to": "TESTOWNER 59A1D0",
+   "parcel_id": "01-118064",
+   "property_address": "8603 TEST ST"
+  },
+  {
+   "check": "2986",
+   "check_amt": "542.01",
+   "date_of_check": "2004-01-04",
+   "issued_to": "TESTOWNER 80E9DF",
+   "parcel_id": "03-048586",
+   "property_address": "3734 TEST ST"
+  },
+  {
+   "check": "3037",
+   "check_amt": "313.19",
+   "date_of_check": "2004-09-04",
+   "issued_to": "TESTOWNER 5AF0BE",
+   "parcel_id": "01-116584",
+   "property_address": "1688 TEST ST"
+  },
+  {
+   "check": "3043",
+   "check_amt": "354.7",
+   "date_of_check": "2005-03-05",
+   "issued_to": "TESTOWNER 83B146",
+   "parcel_id": "01-159291",
+   "property_address": "2430 TEST ST"
+  },
+  {
+   "check": "3044",
+   "check_amt": "4475.79",
+   "date_of_check": "2005-03-05",
+   "issued_to": "TESTOWNER 5B9D5C",
+   "parcel_id": "01-178652",
+   "property_address": "6072 TEST ST"
+  },
+  {
+   "check": "3060",
+   "check_amt": "2944.64",
+   "date_of_check": "2005-08-05",
+   "issued_to": "TESTOWNER BAFA21",
+   "parcel_id": "01-104799",
+   "property_address": "2989 TEST ST"
+  },
+  {
+   "check": "3067",
+   "check_amt": "2952.63",
+   "date_of_check": "2006-12-06",
+   "issued_to": "TESTOWNER 75CB66",
+   "parcel_id": "01-008943",
+   "property_address": "4319 TEST ST"
+  },
+  {
+   "check": "3078",
+   "check_amt": "6356.21",
+   "date_of_check": "2006-02-06",
+   "issued_to": "TESTOWNER D4ABBD",
+   "parcel_id": "01-093177",
+   "property_address": "594 TEST ST"
+  }
+ ],
+ "url": "https://www.calvertcountymd.gov/DocumentCenter/View/56976"
+}

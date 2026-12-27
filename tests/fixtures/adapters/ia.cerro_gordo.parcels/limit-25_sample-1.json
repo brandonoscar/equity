@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PARCELID": "010110000100",
+   "Tyler_AssessedLandValue": "0",
+   "Tyler_AssessedTotalValue": "0",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "NORTHWOOD",
+   "Tyler_MailLine1": "TESTOWNER FD611E",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50459",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 7CD8CF",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 2,
+   "PARCELID": "010110000900",
+   "Tyler_AssessedLandValue": "82740",
+   "Tyler_AssessedTotalValue": "152670",
+   "Tyler_FullSitus": "TESTOWNER DF2FFF",
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER A35F69",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 5FE323",
+   "Tyler_SitusCityName": "CLEAR LAKE",
+   "Tyler_SitusPostalCode": "50428"
+  },
+  {
+   "OBJECTID": 3,
+   "PARCELID": "010120000100",
+   "Tyler_AssessedLandValue": "79280",
+   "Tyler_AssessedTotalValue": "79280",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "WINONA",
+   "Tyler_MailLine1": "TESTOWNER A39104",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "55987",
+   "Tyler_MailState": "MN",
+   "Tyler_OwnerName": "TESTOWNER F5DE34",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 4,
+   "PARCELID": "010120000200",
+   "Tyler_AssessedLandValue": "81390",
+   "Tyler_AssessedTotalValue": "81390",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "HANLONTOWN",
+   "Tyler_MailLine1": "TESTOWNER DC2100",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50444",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 8FCC18",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 5,
+   "PARCELID": "010120000300",
+   "Tyler_AssessedLandValue": "5600",
+   "Tyler_AssessedTotalValue": "5600",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "HANLONTOWN",
+   "Tyler_MailLine1": "TESTOWNER 2608B2",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50444",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 11D69D",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 6,
+   "PARCELID": "010120000400",
+   "Tyler_AssessedLandValue": "38410",
+   "Tyler_AssessedTotalValue": "38410",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "WINONA",
+   "Tyler_MailLine1": "TESTOWNER A39104",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "55987",
+   "Tyler_MailState": "MN",
+   "Tyler_OwnerName": "TESTOWNER F5DE34",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 7,
+   "PARCELID": "010120000800",
+   "Tyler_AssessedLandValue": "49060",
+   "Tyler_AssessedTotalValue": "49060",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "WINONA",
+   "Tyler_MailLine1": "TESTOWNER A39104",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "55987",
+   "Tyler_MailState": "MN",
+   "Tyler_OwnerName": "TESTOWNER F5DE34",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 8,
+   "PARCELID": "010120000900",
+   "Tyler_AssessedLandValue": "7030",
+   "Tyler_AssessedTotalValue": "13520",
+   "Tyler_FullSitus": "TESTOWNER 4B0E81",
+   "Tyler_MailCity": "WINONA",
+   "Tyler_MailLine1": "TESTOWNER A39104",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "55987",
+   "Tyler_MailState": "MN",
+   "Tyler_OwnerName": "TESTOWNER F5DE34",
+   "Tyler_SitusCityName": "HANLONTOWN",
+   "Tyler_SitusPostalCode": "50444"
+  },
+  {
+   "OBJECTID": 9,
+   "PARCELID": "010130000200",
+   "Tyler_AssessedLandValue": "85310",
+   "Tyler_AssessedTotalValue": "85310",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "HANLONTOWN",
+   "Tyler_MailLine1": "TESTOWNER DC2100",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50444",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 8FCC18",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 10,
+   "PARCELID": "010130000400",
+   "Tyler_AssessedLandValue": "95720",
+   "Tyler_AssessedTotalValue": "95720",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "WEST DES MOINES",
+   "Tyler_MailLine1": "TESTOWNER 7E13DD",
+   "Tyler_MailLine2": "TESTOWNER C4D00A",
+   "Tyler_MailPostalCode": "50266",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER D146C1",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 11,
+   "PARCELID": "010140000200",
+   "Tyler_AssessedLandValue": "105240",
+   "Tyler_AssessedTotalValue": "333530",
+   "Tyler_FullSitus": "TESTOWNER 3881E3",
+   "Tyler_MailCity": "HANLONTOWN",
+   "Tyler_MailLine1": "TESTOWNER DC2100",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50444",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 8FCC18",
+   "Tyler_SitusCityName": "HANLONTOWN",
+   "Tyler_SitusPostalCode": "50444"
+  },
+  {
+   "OBJECTID": 12,
+   "PARCELID": "010140000300",
+   "Tyler_AssessedLandValue": "97510",
+   "Tyler_AssessedTotalValue": "97510",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "FERTILE",
+   "Tyler_MailLine1": "TESTOWNER 8CA8EA",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50434",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER D928BD LLC",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 13,
+   "PARCELID": "010210000500",
+   "Tyler_AssessedLandValue": "53160",
+   "Tyler_AssessedTotalValue": "244270",
+   "Tyler_FullSitus": "TESTOWNER E6319B",
+   "Tyler_MailCity": "FERTILE",
+   "Tyler_MailLine1": "TESTOWNER A53029",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50434",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER C0A401",
+   "Tyler_SitusCityName": "FERTILE",
+   "Tyler_SitusPostalCode": "50434"
+  },
+  {
+   "OBJECTID": 14,
+   "PARCELID": "010210000600",
+   "Tyler_AssessedLandValue": "77490",
+   "Tyler_AssessedTotalValue": "77490",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER BB7038",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 42494B",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 15,
+   "PARCELID": "010220000300",
+   "Tyler_AssessedLandValue": "8010",
+   "Tyler_AssessedTotalValue": "120060",
+   "Tyler_FullSitus": "TESTOWNER 0C291C",
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER 45DBBA",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 2EAA66",
+   "Tyler_SitusCityName": "CLEAR LAKE",
+   "Tyler_SitusPostalCode": "50428"
+  },
+  {
+   "OBJECTID": 16,
+   "PARCELID": "010220000600",
+   "Tyler_AssessedLandValue": "19410",
+   "Tyler_AssessedTotalValue": "19410",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "KANAWHA",
+   "Tyler_MailLine1": "TESTOWNER 384F2C",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50447",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 62B4AC LLC",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 17,
+   "PARCELID": "010220000800",
+   "Tyler_AssessedLandValue": "118780",
+   "Tyler_AssessedTotalValue": "118780",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "WEST DES MOINES",
+   "Tyler_MailLine1": "TESTOWNER 7E13DD",
+   "Tyler_MailLine2": "TESTOWNER C4D00A",
+   "Tyler_MailPostalCode": "50266",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 45ED6B",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 18,
+   "PARCELID": "010230001100",
+   "Tyler_AssessedLandValue": "142110",
+   "Tyler_AssessedTotalValue": "142110",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER BB7038",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 42494B",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 19,
+   "PARCELID": "010230001500",
+   "Tyler_AssessedLandValue": "102840",
+   "Tyler_AssessedTotalValue": "102840",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER BB7038",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 42494B",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 20,
+   "PARCELID": "010240000500",
+   "Tyler_AssessedLandValue": "260980",
+   "Tyler_AssessedTotalValue": "260980",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER BB7038",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 42494B",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 21,
+   "PARCELID": "010310000300",
+   "Tyler_AssessedLandValue": "59680",
+   "Tyler_AssessedTotalValue": "246380",
+   "Tyler_FullSitus": "TESTOWNER 5D704D",
+   "Tyler_MailCity": "FERTILE",
+   "Tyler_MailLine1": "TESTOWNER 044C6F",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50434",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 9B2CC2",
+   "Tyler_SitusCityName": "FERTILE",
+   "Tyler_SitusPostalCode": "50434"
+  },
+  {
+   "OBJECTID": 22,
+   "PARCELID": "010310000400",
+   "Tyler_AssessedLandValue": "62170",
+   "Tyler_AssessedTotalValue": "62170",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "FERTILE",
+   "Tyler_MailLine1": "TESTOWNER 044C6F",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50434",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 9B2CC2",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 23,
+   "PARCELID": "010320000100",
+   "Tyler_AssessedLandValue": "28870",
+   "Tyler_AssessedTotalValue": "28870",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "FERTILE",
+   "Tyler_MailLine1": "TESTOWNER C3C0BB",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50434",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER F5DDB5",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 24,
+   "PARCELID": "010320000200",
+   "Tyler_AssessedLandValue": "70970",
+   "Tyler_AssessedTotalValue": "70970",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER BC7C08",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 7D00B3",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  },
+  {
+   "OBJECTID": 25,
+   "PARCELID": "010320000400",
+   "Tyler_AssessedLandValue": "93030",
+   "Tyler_AssessedTotalValue": "93030",
+   "Tyler_FullSitus": null,
+   "Tyler_MailCity": "CLEAR LAKE",
+   "Tyler_MailLine1": "TESTOWNER BC7C08",
+   "Tyler_MailLine2": null,
+   "Tyler_MailPostalCode": "50428",
+   "Tyler_MailState": "IA",
+   "Tyler_OwnerName": "TESTOWNER 7D00B3",
+   "Tyler_SitusCityName": null,
+   "Tyler_SitusPostalCode": null
+  }
+ ],
+ "layer": "https://services7.arcgis.com/qyyoWTywHfayX67L/arcgis/rest/services/Tax_Parcels_Feature_Service/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -93.3958138,
+    43.2543228
+   ]
+  },
+  {
+   "centroid": [
+    -93.3965443,
+    43.2500684
+   ]
+  },
+  {
+   "centroid": [
+    -93.3860534,
+    43.2543197
+   ]
+  },
+  {
+   "centroid": [
+    -93.3860429,
+    43.2511845
+   ]
+  },
+  {
+   "centroid": [
+    -93.3793626,
+    43.2552805
+   ]
+  },
+  {
+   "centroid": [
+    -93.3813826,
+    43.2541827
+   ]
+  },
+  {
+   "centroid": [
+    -93.3818232,
+    43.2513465
+   ]
+  },
+  {
+   "centroid": [
+    -93.3796237,
+    43.2498833
+   ]
+  },
+  {
+   "centroid": [
+    -93.3909642,
+    43.2475876
+   ]
+  },
+  {
+   "centroid": [
+    -93.3909543,
+    43.2440371
+   ]
+  },
+  {
+   "centroid": [
+    -93.3810934,
+    43.2475354
+   ]
+  },
+  {
+   "centroid": [
+    -93.3860264,
+    43.2440099
+   ]
+  },
+  {
+   "centroid": [
+    -93.4131646,
+    43.2549826
+   ]
+  },
+  {
+   "centroid": [
+    -93.4131306,
+    43.2537889
+   ]
+  },
+  {
+   "centroid": [
+    -93.3999478,
+    43.2546925
+   ]
+  },
+  {
+   "centroid": [
+    -93.4022062,
+    43.2545712
+   ]
+  },
+  {
+   "centroid": [
+    -93.4013678,
+    43.2514092
+   ]
+  },
+  {
+   "centroid": [
+    -93.4154178,
+    43.245391
+   ]
+  },
+  {
+   "centroid": [
+    -93.41116,
+    43.2479386
+   ]
+  },
+  {
+   "centroid": [
+    -93.4069377,
+    43.2460301
+   ]
+  },
+  {
+   "centroid": [
+    -93.4354426,
+    43.2512459
+   ]
+  },
+  {
+   "centroid": [
+    -93.4305757,
+    43.2512674
+   ]
+  },
+  {
+   "centroid": [
+    -93.4256311,
+    43.2542109
+   ]
+  },
+  {
+   "centroid": [
+    -93.420758,
+    43.2542281
+   ]
+  },
+  {
+   "centroid": [
+    -93.4210332,
+    43.2511412
+   ]
+  }
+ ],
+ "where": "1=1"
+}

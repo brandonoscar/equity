@@ -1,0 +1,27 @@
+source_id: mn.wadena.parcels
+state: MN
+# Wadena County (MN) parcels as published by the Wadena Soil and Water Conservation District (item
+# 'Wadena_parcels_2024'; 11,332 rows on 2026-12-23, data last edited 2024-06): taxpayer name and address, class.
+# Names are as of mid-2024, not today. Not in mn.statewide.parcels on 2026-12-23.
+layer_url: https://services6.arcgis.com/fbOMVwWaZHqpuVaR/arcgis/rest/services/Wadena_parcels_2024/FeatureServer/0
+filter: "PARCEL_NUM IS NOT NULL"
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "159"}
+fields:
+  parcel_id: PARCEL_NUM      # 'R223700870'
+  owner1: TAXPAYER_N         # 'LAST/FIRST'
+  mail_line1: {join: [TAXPAYER_A, TAXPAYER_1, TAXPAYER_2]}
+  mail_city: TAXPAYER_C
+  mail_state: TAXPAYER_S
+  mail_zip: TAXPAYER_Z
+  land_use_desc: Tax_Class_Code
+value_basis: "No values are mapped: the value columns are empty. PHYSICAL_A runs the street and ZIP together without a city and is not mapped. owner1 is the taxpayer of record; the county leaves the separate OWNER_* (fee owner, mostly contracts for deed) block blank on most rows, and it is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fc50dbd799e847368db6a20052f9e700
+  summary: "Wadena Soil and Water Conservation District (public district) ArcGIS Online organization, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

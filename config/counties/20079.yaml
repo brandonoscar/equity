@@ -1,0 +1,36 @@
+source_id: ks.harvey.parcels
+state: KS
+# Harvey County (KS) GIS ArcGIS Online organization (item owner HarveyGIS), hosted view
+# 'HV_Parcels_CRS2_view' layer 0 (19,369 rows on 2026-12-18, data last edited 2026-12-10, CAMA
+# extract date ThisExtrac 2026-12-11 on sampled rows), the 'Property Boundary' layer of the
+# county's public web map: parcel polygons joined to the Appraiser's roll: owner, owner mailing
+# address, situs, property type and final appraised land, building and total values.
+# SitusAddre is one string 'LINE, CITY, KS  ZIP' (split by the adapter); MailCitySt is
+# 'CITY, ST ZIP'. MailAddr3 (blank on sampled rows), PRIOR_FV (the prior year's total), the
+# agricultural acre columns and the legal description are not mapped.
+layer_url: https://services2.arcgis.com/NYSVwQ7Ci1T1U8La/arcgis/rest/services/HV_Parcels_CRS2_view/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "079"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PropertyNu  # '040-094-18-0-20-24-003.00-0'; PIDNO is the 16-digit form
+  owner1: PriOwnerNa
+  mail_line1: MailAddr1
+  mail_line2: MailAddr2
+  mail_city_state_zip: MailCitySt
+  situs_full: SitusAddre
+  land_use_desc: PropertyTy   # 'Residential', 'Agricultural Use', 'Exempt' ...
+  land_value: FLV
+  bldg_value: FBV
+  total_value: FTV
+value_basis: "FLV / FBV / FTV = final land, building and total values of the Appraiser's CAMA (appraised: market value, agricultural land at use value); residential rows above 0 average 194,576 on 2026-12-18, so these are appraised, not assessed (Kansas assesses residential at 11.5%). 19,294 of 19,369 rows carry a total above 0. PRIOR_FV (the prior year's final total) is not mapped. No roll-year field (ThisExtrac is the extract date, not the roll year): tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c2a2baa849fb4a71b2fedb99bac06a3f
+  summary: "Harvey County (KS) GIS ArcGIS Online organization (HarveyGIS), public hosted feature layer view, no login, token or fee. Item licenseInfo (read 2026-12-18): 'Data subject to Harvey County GIS data disclaimer. Harvey County makes every effort to publish the most current and accurate information possible; any conclusions drawn from such information are the sole responsibility of the user.' A sibling item (Zoning view) adds: 'The use of the data contained herein, and any products derived therefrom, for the purpose of solicitation to buy or sell any product, property or service is strictly prohibited' (the K.S.A. 45-230 rule): recorded as no_mailing_list and no_resale. No item in the org's 302 public items states a no-reproduction, redistribution or consent-required licence. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

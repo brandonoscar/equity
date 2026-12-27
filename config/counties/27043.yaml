@@ -1,0 +1,25 @@
+source_id: mn.faribault.parcels
+state: MN
+# Faribault County (MN) tax parcels in the state parcel standard, the county's ArcGIS Online org (service
+# TaxParcelsGAC, data last edited 2026-12): taxpayer name and address, property address. Not in mn.statewide.parcels on 2026-12-23.
+layer_url: https://services2.arcgis.com/fxB2C8mQfjMb1848/arcgis/rest/services/TaxParcelsGAC/FeatureServer/0
+filter: "COUNTY_PIN IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "043"}
+fields:
+  parcel_id: COUNTY_PIN      # '120040601'
+  owner1: {first_of: [OWNER_NAME, TAX_NAME]}   # OWNER_NAME is blank on the rows sampled
+  mail_full: {lines: [TAX_ADD_L1, TAX_ADD_L2, TAX_ADD_L3, TAX_ADD_L4]}
+  situs_line1: PropAddr
+  situs_city: POSTCOMM
+  situs_state: {const: MN}
+value_basis: "No values are mapped: the layer has none. owner1 is the taxpayer of record where OWNER_NAME is blank."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a558606a78d946549f302da667290576
+  summary: "Faribault County (MN) ArcGIS Online organization, public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

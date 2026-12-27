@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "PARCEL_NUM": "R020012080",
+   "TAXPAYER_1": "TESTOWNER EAC105",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "AUSTIN",
+   "TAXPAYER_N": "TESTOWNER ACD445 INC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55912,
+   "Tax_Class_Code": "Agriculture"
+  },
+  {
+   "OBJECTID_1": 2,
+   "PARCEL_NUM": "R020012090",
+   "TAXPAYER_1": "TESTOWNER 317837",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "MENAHGA",
+   "TAXPAYER_N": "TESTOWNER AD7C68",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 56464,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 3,
+   "PARCEL_NUM": "R020013010",
+   "TAXPAYER_1": "TESTOWNER 8DAEA0",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "LONG LAKE",
+   "TAXPAYER_N": "TESTOWNER B3EC07 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55356,
+   "Tax_Class_Code": "Managed Forest (2c)"
+  },
+  {
+   "OBJECTID_1": 4,
+   "PARCEL_NUM": "R020013015",
+   "TAXPAYER_1": "TESTOWNER 5D57CD",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "MENAHGA",
+   "TAXPAYER_N": "TESTOWNER 1B13EA LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 56464,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 5,
+   "PARCEL_NUM": "R020013018",
+   "TAXPAYER_1": "TESTOWNER 5D57CD",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "MENAHGA",
+   "TAXPAYER_N": "TESTOWNER 1B13EA LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 56464,
+   "Tax_Class_Code": "Comm Seas Res Rec (Old Ma & Pa Resorts)"
+  },
+  {
+   "OBJECTID_1": 6,
+   "PARCEL_NUM": "R020012010",
+   "TAXPAYER_1": "TESTOWNER 4FF8D0",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER 4B7131",
+   "TAXPAYER_C": "MENAHGA",
+   "TAXPAYER_N": "TESTOWNER BA999C",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 56464,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 7,
+   "PARCEL_NUM": "R020021015",
+   "TAXPAYER_1": "TESTOWNER 262F2C",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER 8760AE LLC",
+   "TAXPAYER_C": "FAYETTEVILLE",
+   "TAXPAYER_N": "TESTOWNER A8D1F7",
+   "TAXPAYER_S": "AR",
+   "TAXPAYER_Z": 72703,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 8,
+   "PARCEL_NUM": "R020022010",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 9,
+   "PARCEL_NUM": "R020022020",
+   "TAXPAYER_1": "TESTOWNER 535E32",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "MENAHGA",
+   "TAXPAYER_N": "TESTOWNER 49E5C1",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 56464,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 10,
+   "PARCEL_NUM": "R020022030",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 11,
+   "PARCEL_NUM": "R020022040",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 12,
+   "PARCEL_NUM": "R020024020",
+   "TAXPAYER_1": "TESTOWNER 73D31E",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "MENAHGA",
+   "TAXPAYER_N": "TESTOWNER 4FE0A5",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 56464,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 13,
+   "PARCEL_NUM": "R020024040",
+   "TAXPAYER_1": "TESTOWNER 647A78",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "PRIOR LAKE",
+   "TAXPAYER_N": "TESTOWNER D7A1D1",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55372,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 14,
+   "PARCEL_NUM": "R020031010",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 15,
+   "PARCEL_NUM": "R020031020",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 16,
+   "PARCEL_NUM": "R020032030",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 17,
+   "PARCEL_NUM": "R020032040",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 18,
+   "PARCEL_NUM": "R020032020",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 19,
+   "PARCEL_NUM": "R020032010",
+   "TAXPAYER_1": "TESTOWNER 7F2400",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER 9DFA3B",
+   "TAXPAYER_C": "MENAHGA",
+   "TAXPAYER_N": "TESTOWNER AFD8B4",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 56464,
+   "Tax_Class_Code": "Residential Single Unit Dwelling"
+  },
+  {
+   "OBJECTID_1": 20,
+   "PARCEL_NUM": "R020033010",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 21,
+   "PARCEL_NUM": "R020033020",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 22,
+   "PARCEL_NUM": "R020034010",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 23,
+   "PARCEL_NUM": "R020034020",
+   "TAXPAYER_1": "TESTOWNER DDB508",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER FC132C",
+   "TAXPAYER_C": "STILLWATER",
+   "TAXPAYER_N": "TESTOWNER CA6C01 LLC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55082,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  },
+  {
+   "OBJECTID_1": 24,
+   "PARCEL_NUM": "R020361010",
+   "TAXPAYER_1": "TESTOWNER 1C6A71",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": "TESTOWNER 8D6455",
+   "TAXPAYER_C": "ST PAUL",
+   "TAXPAYER_N": "TESTOWNER 00EDB5",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55155,
+   "Tax_Class_Code": "State Administered: DNR PILT"
+  },
+  {
+   "OBJECTID_1": 25,
+   "PARCEL_NUM": "R020362020",
+   "TAXPAYER_1": "TESTOWNER E27397",
+   "TAXPAYER_2": " ",
+   "TAXPAYER_A": " ",
+   "TAXPAYER_C": "ROCKFORD",
+   "TAXPAYER_N": "TESTOWNER 826815 INC",
+   "TAXPAYER_S": "MN",
+   "TAXPAYER_Z": 55373,
+   "Tax_Class_Code": "Rural Vacant Land - Non Contiguous"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/fbOMVwWaZHqpuVaR/arcgis/rest/services/Wadena_parcels_2024/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.0561561,
+    46.8026284
+   ]
+  },
+  {
+   "centroid": [
+    -95.056222,
+    46.7988974
+   ]
+  },
+  {
+   "centroid": [
+    -95.0563678,
+    46.7911366
+   ]
+  },
+  {
+   "centroid": [
+    -95.0520635,
+    46.7962003
+   ]
+  },
+  {
+   "centroid": [
+    -95.0494922,
+    46.7962343
+   ]
+  },
+  {
+   "centroid": [
+    -95.0456082,
+    46.8036274
+   ]
+  },
+  {
+   "centroid": [
+    -95.0650839,
+    46.8018709
+   ]
+  },
+  {
+   "centroid": [
+    -95.0722659,
+    46.800305
+   ]
+  },
+  {
+   "centroid": [
+    -95.0615724,
+    46.7943075
+   ]
+  },
+  {
+   "centroid": [
+    -95.0752455,
+    46.7984974
+   ]
+  },
+  {
+   "centroid": [
+    -95.0770189,
+    46.8017671
+   ]
+  },
+  {
+   "centroid": [
+    -95.0692082,
+    46.7909394
+   ]
+  },
+  {
+   "centroid": [
+    -95.0649639,
+    46.794315
+   ]
+  },
+  {
+   "centroid": [
+    -95.0821419,
+    46.801599
+   ]
+  },
+  {
+   "centroid": [
+    -95.0866694,
+    46.7997897
+   ]
+  },
+  {
+   "centroid": [
+    -95.0978481,
+    46.8034105
+   ]
+  },
+  {
+   "centroid": [
+    -95.0979323,
+    46.799724
+   ]
+  },
+  {
+   "centroid": [
+    -95.0924237,
+    46.8013725
+   ]
+  },
+  {
+   "centroid": [
+    -95.0946158,
+    46.8036918
+   ]
+  },
+  {
+   "centroid": [
+    -95.0945432,
+    46.7949042
+   ]
+  },
+  {
+   "centroid": [
+    -95.0981039,
+    46.7924936
+   ]
+  },
+  {
+   "centroid": [
+    -95.0878145,
+    46.7948014
+   ]
+  },
+  {
+   "centroid": [
+    -95.0869679,
+    46.7922929
+   ]
+  },
+  {
+   "centroid": [
+    -95.0442662,
+    46.7246879
+   ]
+  },
+  {
+   "centroid": [
+    -95.0565465,
+    46.7271223
+   ]
+  }
+ ],
+ "where": "(PARCEL_NUM IS NOT NULL) AND (1=1)"
+}

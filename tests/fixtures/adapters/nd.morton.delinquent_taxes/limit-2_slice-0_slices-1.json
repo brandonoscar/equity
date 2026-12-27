@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "65-0182940",
+   "as_of": "2026-12-23",
+   "interest": "501.07",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2025-03-01",
+   "owner": "",
+   "past_due": "5101.58",
+   "penalty": "424.84",
+   "real_account": "65-0182940",
+   "site_address": "7176 TEST ST",
+   "site_city": "MANDAN",
+   "site_zip": "58554",
+   "status": "Delinquent",
+   "tax": "4175.67",
+   "tax_years": "2024",
+   "type": "RE"
+  },
+  {
+   "account": "65-2511000",
+   "as_of": "2026-12-23",
+   "interest": "454.38",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2025-03-01",
+   "owner": "TESTOWNER CC2666 LLC",
+   "past_due": "9156.65",
+   "penalty": "768.61",
+   "real_account": "65-2511000",
+   "site_address": "7239 TEST ST",
+   "site_city": "MANDAN",
+   "site_zip": "58554",
+   "status": "Delinquent",
+   "tax": "7933.66",
+   "tax_years": "2024 2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/MortonND"
+}

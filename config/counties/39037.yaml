@@ -1,0 +1,30 @@
+source_id: oh.darke.parcels
+state: OH
+# Darke County (OH) parcels joined to the Auditor's property records (31,712 rows with an owner on 2026-12-23, sales
+# up to December 2026): owner and address, site address, class, appraised values.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services8.arcgis.com/7y4HUzu9j7NevHP9/arcgis/rest/services/parcel_joinedDarkeOH/FeatureServer/0
+filter: "PPOwner IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+mail_form: line_city_state_zip
+min_interval_s: 1.0
+county: {constant: "037"}
+fields:
+  parcel_id: Parcel          # 'G28-0-110-16-00-00-40200'
+  owner1: PPOwner
+  mail_full: PPOwnerAddress  # '1858 HARRISON RD NEW MADISON OH 45346': see mail_form
+  situs_line1: PPAddress     # '1858 HARRISON'
+  land_use_code: PPClassCode
+  land_value: PPLandValue
+  bldg_value: PPImprValue
+  total_value: PPTotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "PPLandValue / PPImprValue / PPTotalValue = Auditor appraised (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date (sales on the layer run to December 2026). "
+terms:
+  url: https://www.arcgis.com/home/item.html?id=98968c253f924c12a1f1a1cf1d61b1ce
+  summary: "Darke County (OH) GIS ArcGIS Online account, item 'parcel_joinedDarkeOH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

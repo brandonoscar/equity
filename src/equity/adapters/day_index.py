@@ -431,17 +431,19 @@ class DayIndexAdapter(Adapter):
                                    detail=counts)  # fmt: skip
         # A document once: by its key (the instrument uid's), which is its number unless the
         # site numbers per type or keys by book and page.
-        day = date.fromisoformat(data["day"])
+        first_day, last_day = self.searched(data)
         done: dict[str, Mapping[str, Any]] = {}
         for n, d in enumerate(data["docs"]):
             ident = str(d.get("key") or d["number"])
             filed = us_date(str(d["filed"] or ""))
-            if self.config.drops(d) or (self.end_day_included and filed == day + timedelta(days=1)):
+            after = last_day + timedelta(days=1)
+            if self.config.drops(d) or (self.end_day_included and filed == after):
                 continue
             first = done.setdefault(ident, d)
             repeated = first is not d and adds_to(first, d)
             others = list(d.get("conflicts") or ()) if first is d else []
-            wrong_day = first is d and filed is not None and filed != day and filed <= today
+            wrong_day = (first is d and filed is not None and filed <= today
+                         and not first_day <= filed <= last_day)  # fmt: skip
             if repeated or others or wrong_day:
                 ctx = RecordContext(fetched, county, f"odd-{data['day']}-{n}", "recorder_document",
                                     dict(d))  # fmt: skip
@@ -457,6 +459,11 @@ class DayIndexAdapter(Adapter):
                                    detail={**detail, "kept": kept, "not_loaded": lost})  # fmt: skip
             if first is d:
                 yield from self._document(fetched, today, d)
+
+    def searched(self, data: Mapping[str, Any]) -> tuple[date, date]:
+        """The first and last recording day the fetched body covers: its `day`, to its `last`
+        where the vendor reads a span at a time."""
+        return date.fromisoformat(data["day"]), date.fromisoformat(data.get("last", data["day"]))
 
     @classmethod
     def record_id(cls, d: Mapping[str, Any]) -> str:

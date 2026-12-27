@@ -1,0 +1,22 @@
+source_id: ia.lee.parcels
+state: IA
+# Lee County (IA) Auditor's public view "Auditor_Data_Public_View", layer 32 TaxParcel (tax
+# parcel polygons; 30,783 rows on 2026-12-18, data last edited 2026-12-18; Name, the parcel
+# number, on every row, 1,049 numbers on more than one polygon, the lowest OBJECTID wins):
+# parcel number and owner name. No mailing address, property address or values in this layer.
+layer_url: https://services7.arcgis.com/zeL4k07rMtB4v9Yi/arcgis/rest/services/Auditor_Data_Public_View/FeatureServer/32
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "111"}
+fields:
+  parcel_id: Name        # '2304000001' style 10-digit parcel number
+  owner1: Owner1         # filled on 29,493 rows
+value_basis: "No value, roll-year, mailing or property-address fields in this layer: only the parcel number (Name) and owner (Owner1) are mapped. Owner2 equals Owner1 on every row (0 rows differ on 2026-12-18), so it is not mapped. ALTPin (alternate parcel number) and StatedArea are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5ba6607b3c5b4d29ad0c2a3f251b2988
+  summary: "Lee County (Iowa) ArcGIS Online item 'Parcel Data Public View' (owner lbishop_leecoia, snippet 'real estate and related data for Lee county Iowa'), public, no login, token or fee. licenseInfo is a no-warranty disclaimer only: 'compiled from official records ... only contain information required for government purposes ... No warranties, expressed or implied ... Any person that relies on any information obtained from this site does so at his or her own risk.' No commercial, resale, redistribution or consent clause. The org's other 7 public items carry no restrictive licence (two Esri app templates carry the Apache 2.0 licence) (read 2026-12-18). services*.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules, allowed; PoliteClient allows it, docs/ops/robots_policy.md)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

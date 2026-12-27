@@ -1,0 +1,758 @@
+{
+ "attributes": [
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 1,
+   "OWN_CITY": "RAMSEY",
+   "OWN_NAME": "TESTOWNER F650DE",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 02A15C",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "55303",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 15891,
+   "Own_St": "TESTOWNER B533CA",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.002.03.090",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0042",
+   "LAND_USE_DESC": "AG 2A 10.01-34.49 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 2,
+   "OWN_CITY": "RAMSEY",
+   "OWN_NAME": "TESTOWNER F650DE",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 02A15C",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "55303",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 15891,
+   "Own_St": "TESTOWNER B533CA",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.001.02.030",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0015",
+   "LAND_USE_DESC": "RVL <34.5 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 3,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 33BE6A",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 13965,
+   "Own_St": "TESTOWNER 2B418B",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.002.04.150",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0015",
+   "LAND_USE_DESC": "RVL <34.5 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 4,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 33BE6A",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 13965,
+   "Own_St": "TESTOWNER 2B418B",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.002.04.160",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0015",
+   "LAND_USE_DESC": "RVL <34.5 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 5,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 33BE6A",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 13965,
+   "Own_St": "TESTOWNER 2B418B",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.002.04.170",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0015",
+   "LAND_USE_DESC": "RVL <34.5 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 6,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 33BE6A",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 13965,
+   "Own_St": "TESTOWNER 2B418B",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.002.04.180",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0042",
+   "LAND_USE_DESC": "AG 2A 10.01-34.49 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 7,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER F85FE8",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": "TESTOWNER 4E8E69",
+   "OWN_UNIT_NUM": "TESTOWNER 0CCA5C",
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 82955,
+   "Own_St": "TESTOWNER 0E2A6D",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.001.02.020",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 8,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER F85FE8",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": "TESTOWNER 4E8E69",
+   "OWN_UNIT_NUM": "TESTOWNER 0CCA5C",
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 82955,
+   "Own_St": "TESTOWNER 0E2A6D",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.001.01.010",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0015",
+   "LAND_USE_DESC": "RVL <34.5 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 9,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 50C722",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": null,
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 10465,
+   "Own_St": "TESTOWNER 4B2DED",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.001.07.070",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0015",
+   "LAND_USE_DESC": "RVL <34.5 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 10,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 50C722",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": null,
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 10465,
+   "Own_St": "TESTOWNER 4B2DED",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.001.07.050",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 11,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER F85FE8",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": "TESTOWNER 4E8E69",
+   "OWN_UNIT_NUM": "TESTOWNER 0CCA5C",
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 82955,
+   "Own_St": "TESTOWNER 0E2A6D",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.004.09.280",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0041",
+   "LAND_USE_DESC": "AG 2A </= 10 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 12,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER F85FE8",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": "TESTOWNER 4E8E69",
+   "OWN_UNIT_NUM": "TESTOWNER 0CCA5C",
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 82955,
+   "Own_St": "TESTOWNER 0E2A6D",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.002.04.210",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0042",
+   "LAND_USE_DESC": "AG 2A 10.01-34.49 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 13,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER 164768",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 77587,
+   "Own_St": "TESTOWNER 374A27",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.002.04.110",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0044",
+   "LAND_USE_DESC": "AG 2A 80+ ACRES",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 14,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER 96A5E7",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 30E7CE",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 81162,
+   "Own_St": "TESTOWNER 150F74",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.033.001.07.060",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": "HANSKA",
+   "LOC_HSE_NUM": 14992,
+   "LOC_STR": "TESTOWNER DA2248",
+   "LOC_SUF": "TESTOWNER 98D09E",
+   "LOC_SUF2": null,
+   "OBJECTID": 15,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER 164768",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 77587,
+   "Own_St": "TESTOWNER 374A27",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.004.16.110",
+   "ZIP": "56041"
+  },
+  {
+   "LAND_USE_CODE": "0044",
+   "LAND_USE_DESC": "AG 2A 80+ ACRES",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 16,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER 2AF2AC",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 30E7CE",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 80997,
+   "Own_St": "TESTOWNER 150F74",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.004.16.120",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "1503",
+   "LAND_USE_DESC": "AG&BLDG 34.50-79.99",
+   "LOC_CITY": "HANSKA",
+   "LOC_HSE_NUM": 14791,
+   "LOC_STR": "TESTOWNER F0C4B9",
+   "LOC_SUF": "TESTOWNER 98D09E",
+   "LOC_SUF2": null,
+   "OBJECTID": 17,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER B6F4F1",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 753DE5",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 32925,
+   "Own_St": "TESTOWNER 66E262",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.004.09.100",
+   "ZIP": "56041"
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 18,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 495CCE",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 14473,
+   "Own_St": "TESTOWNER 2B418B",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.002.05.070",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 19,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER 991B1B",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 753DE5",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 32925,
+   "Own_St": "TESTOWNER 66E262",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.003.13.090",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 20,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 495CCE",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 5C44EF",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 14473,
+   "Own_St": "TESTOWNER 2B418B",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.002.06.075",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 21,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 05B793",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 30E7CE",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 19466,
+   "Own_St": "TESTOWNER 8312CF",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.001.02.030",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0043",
+   "LAND_USE_DESC": "AG 2A 34.50-79.99 AC",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 22,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER 96A5E7",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 30E7CE",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 81162,
+   "Own_St": "TESTOWNER 150F74",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.032.001.08.040",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0044",
+   "LAND_USE_DESC": "AG 2A 80+ ACRES",
+   "LOC_CITY": null,
+   "LOC_HSE_NUM": null,
+   "LOC_STR": null,
+   "LOC_SUF": null,
+   "LOC_SUF2": null,
+   "OBJECTID": 23,
+   "OWN_CITY": "MADELIA",
+   "OWN_NAME": "TESTOWNER 991B1B",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 753DE5",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56062",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 32925,
+   "Own_St": "TESTOWNER 66E262",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.031.004.16.080",
+   "ZIP": null
+  },
+  {
+   "LAND_USE_CODE": "0101",
+   "LAND_USE_DESC": "R RES </= 10 AC",
+   "LOC_CITY": "HANSKA",
+   "LOC_HSE_NUM": 10247,
+   "LOC_STR": "TESTOWNER 7C9932",
+   "LOC_SUF": "TESTOWNER D94FD3",
+   "LOC_SUF2": null,
+   "OBJECTID": 24,
+   "OWN_CITY": "HANSKA",
+   "OWN_NAME": "TESTOWNER 068C43",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": "TESTOWNER 753DE5",
+   "OWN_UNIT_DESC": null,
+   "OWN_UNIT_NUM": null,
+   "OWN_ZIP": "56041",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": 10247,
+   "Own_St": "TESTOWNER 08CF29",
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "180.031.003.14.090",
+   "ZIP": "56041"
+  },
+  {
+   "LAND_USE_CODE": "0900",
+   "LAND_USE_DESC": "COMMERCIAL MISC",
+   "LOC_CITY": "NEW ULM",
+   "LOC_HSE_NUM": 20513,
+   "LOC_STR": "TESTOWNER F0C4B9",
+   "LOC_SUF": "TESTOWNER D94FD3",
+   "LOC_SUF2": null,
+   "OBJECTID": 25,
+   "OWN_CITY": "NEW ULM",
+   "OWN_NAME": "TESTOWNER 81F949 INC",
+   "OWN_NAME2": null,
+   "OWN_STA": "MN",
+   "OWN_ST_TYPE": null,
+   "OWN_UNIT_DESC": "TESTOWNER 4E8E69",
+   "OWN_UNIT_NUM": "TESTOWNER F03E20",
+   "OWN_ZIP": "56073",
+   "OW_ST_SUF": null,
+   "Own_Hse_Num": null,
+   "Own_St": null,
+   "Own_St_Pre": null,
+   "PARCEL_NUM": "130.011.004.09.330",
+   "ZIP": "56073"
+  }
+ ],
+ "layer": "https://services.arcgis.com/xwhZolRETyWmgB03/arcgis/rest/services/BrownCountyTaxParcel/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -94.441851,
+    44.1216451
+   ]
+  },
+  {
+   "centroid": [
+    -94.4375285,
+    44.1216632
+   ]
+  },
+  {
+   "centroid": [
+    -94.445598,
+    44.1230236
+   ]
+  },
+  {
+   "centroid": [
+    -94.4455858,
+    44.1221183
+   ]
+  },
+  {
+   "centroid": [
+    -94.4455731,
+    44.1212131
+   ]
+  },
+  {
+   "centroid": [
+    -94.4455607,
+    44.1203082
+   ]
+  },
+  {
+   "centroid": [
+    -94.4350158,
+    44.121672
+   ]
+  },
+  {
+   "centroid": [
+    -94.4318586,
+    44.1218539
+   ]
+  },
+  {
+   "centroid": [
+    -94.437518,
+    44.1156698
+   ]
+  },
+  {
+   "centroid": [
+    -94.4372959,
+    44.1148747
+   ]
+  },
+  {
+   "centroid": [
+    -94.4316095,
+    44.1181749
+   ]
+  },
+  {
+   "centroid": [
+    -94.4340649,
+    44.1183705
+   ]
+  },
+  {
+   "centroid": [
+    -94.4465874,
+    44.1093382
+   ]
+  },
+  {
+   "centroid": [
+    -94.4390309,
+    44.1146726
+   ]
+  },
+  {
+   "centroid": [
+    -94.4567365,
+    44.1095441
+   ]
+  },
+  {
+   "centroid": [
+    -94.4509431,
+    44.1127695
+   ]
+  },
+  {
+   "centroid": [
+    -94.4607526,
+    44.1138058
+   ]
+  },
+  {
+   "centroid": [
+    -94.4669382,
+    44.1179239
+   ]
+  },
+  {
+   "centroid": [
+    -94.4669182,
+    44.1106128
+   ]
+  },
+  {
+   "centroid": [
+    -94.4618488,
+    44.1179244
+   ]
+  },
+  {
+   "centroid": [
+    -94.4526832,
+    44.1216084
+   ]
+  },
+  {
+   "centroid": [
+    -94.4513492,
+    44.1186042
+   ]
+  },
+  {
+   "centroid": [
+    -94.4744951,
+    44.1106367
+   ]
+  },
+  {
+   "centroid": [
+    -94.4806089,
+    44.1128092
+   ]
+  },
+  {
+   "centroid": [
+    -94.3941088,
+    44.2598719
+   ]
+  }
+ ],
+ "where": "(PARCEL_NUM IS NOT NULL) AND (1=1)"
+}

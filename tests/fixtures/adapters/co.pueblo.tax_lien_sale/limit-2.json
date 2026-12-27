@@ -1,0 +1,25 @@
+{
+ "rows": [
+  {
+   "amount_due": "113.20",
+   "city": "BOONE",
+   "item_no": "1",
+   "owner": "TESTOWNER 02F16B",
+   "sale_on": "2026-11-09",
+   "schedule_no": "0100000109",
+   "street": "TESTOWNER D44A16",
+   "zip": "81025"
+  },
+  {
+   "amount_due": "28.83",
+   "city": "",
+   "item_no": "2",
+   "owner": "TESTOWNER 6200F7",
+   "sale_on": "2026-11-09",
+   "schedule_no": "0100098070",
+   "street": "",
+   "zip": ""
+  }
+ ],
+ "url": "https://pueblocounty.gov/sites/default/files/2026-10/FINAL%202026%20Chieftain%20-%20Real%20Estate_0.pdf"
+}

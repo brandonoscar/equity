@@ -1,0 +1,45 @@
+source_id: ca.richmond.parcels
+state: CA
+# City of Richmond (CA, Contra Costa County) 'City of Richmond Parcels': the county assessor's
+# 2025-26 roll as the city publishes it (32,907 rows, 32,767 with an owner on 2026-12-23; taken
+# from the assessor on 2025-09-05, layer last edited 2025-11-24): owner, mailing address,
+# property address, land and improvement values, homeowners' exemption, and the last recorded
+# deed. The rest of Contra Costa County is not covered: the county publishes no owner names.
+layer_url: https://services6.arcgis.com/il6vO1TutlF580Ku/arcgis/rest/services/COR_Parcel_Ownership_WFL1/FeatureServer/1
+filter: "P_OWNER_NM IS NOT NULL"   # the other 140 shapes have no assessor record
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "013"}
+fields:
+  parcel_id: APN   # '405690091', printed 405-690-091 by the assessor
+  owner1: P_OWNER_NM
+  owner2: OWN_NM_2ND
+  mail_line1: {join: [full_n_address, N_APT_NBR]}
+  mail_city_state_zip: {join: [N_CTY_ST, N_ZIP]}
+  situs_line1: {join: [full_address_search, S_APT_NBR]}
+  situs_city: s_city
+  situs_state: {const: CA}
+  situs_zip: S_ZIP
+  land_value: LAND_VALUE
+  bldg_value: IMP_VAL
+  tax_year: {const: 2025}
+  # HO = homeowners' exemption (principal residence): $7,000 on 12,066 of its 12,107 rows, the
+  # amount California law sets. The other codes (DV, RE, WE...) are not read.
+  homestead: {lookup: [XMP_CODE1, XMP_CODE2, XMP_CODE3], codes: {HO: "Y"}}
+  land_use_code: USE_CODE
+  land_use_desc: USE_DESC
+  # Current deed: the recorder's number (two-digit year and six digits; book and page before
+  # 1988 or so) and its recording date.
+  deed_number: C_DED_NBR
+  deed_date: {ymd: C_DED_DT}
+deed_date_min: "1900-01-02"   # 1900-01-01 is the placeholder
+extra_pii: [full_address_display, N_STR_NM, N_STR_NBR, S_STR_NM, S_STR_NBR]
+value_basis: "LAND_VALUE / IMP_VAL = assessed land and improvement values (Prop 13 factored base-year value, not market value). LIEN_YEAR is 2026 on every row and the roll was taken on 2025-09-05, so it is fiscal year 2025-26: tax_year is the const 2025, the lien-date year, as for the other California sources. Bump it when the city publishes the next roll. The amounts beside the two earlier deeds (DDRA2, DDRA3) are undocumented and not read."
+terms:
+  url: https://services6.arcgis.com/il6vO1TutlF580Ku/arcgis/rest/services/COR_Parcel_Ownership_WFL1/FeatureServer
+  summary: "City of Richmond (CA) ArcGIS Online item 'Parcel Ownership', public hosted feature service, no login, token or fee. The item and service carry no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

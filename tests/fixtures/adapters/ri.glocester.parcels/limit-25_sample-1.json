@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "Add_1": "TESTOWNER 44CAF4",
+   "Add_2": " ",
+   "Book": "738",
+   "City": "CHEPACHET",
+   "Co_Owner": " ",
+   "FID": 1,
+   "LUC": "101",
+   "Loc": "TESTOWNER FA1CD6",
+   "Owner_1": "TESTOWNER 362636",
+   "PIN": "013-065-000",
+   "Page": "174",
+   "State": "RI",
+   "TAI": 342400,
+   "TAL": 153900,
+   "TAPV": 496300,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER C2AB0F",
+   "Add_2": "TESTOWNER 354434",
+   "Book": "532",
+   "City": "CHEPACHET",
+   "Co_Owner": " ",
+   "FID": 2,
+   "LUC": "100",
+   "Loc": "TESTOWNER C52087",
+   "Owner_1": "TESTOWNER 4D62C2",
+   "PIN": "010-069-000",
+   "Page": "253",
+   "State": "RI",
+   "TAI": 0,
+   "TAL": 21500,
+   "TAPV": 21500,
+   "UCD": "Vac Res Land",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER 3004F0",
+   "Add_2": " ",
+   "Book": "851",
+   "City": " ",
+   "Co_Owner": " ",
+   "FID": 3,
+   "LUC": "958",
+   "Loc": "TESTOWNER 9B6E9B",
+   "Owner_1": "TESTOWNER 728355 INC",
+   "PIN": "010-044-000",
+   "Page": "160",
+   "State": " ",
+   "TAI": 416100,
+   "TAL": 226500,
+   "TAPV": 642600,
+   "UCD": "Religious Mdl 94",
+   "Zip": " "
+  },
+  {
+   "Add_1": "TESTOWNER 599AFE",
+   "Add_2": " ",
+   "Book": "000",
+   "City": "PASCOAG",
+   "Co_Owner": " ",
+   "FID": 4,
+   "LUC": "958",
+   "Loc": "TESTOWNER C52087",
+   "Owner_1": "TESTOWNER 06A729 INC",
+   "PIN": "007-001-000",
+   "Page": "000",
+   "State": "RI",
+   "TAI": 44900,
+   "TAL": 577600,
+   "TAPV": 622500,
+   "UCD": "Religious Mdl 94",
+   "Zip": "02859"
+  },
+  {
+   "Add_1": "TESTOWNER 7E08A9",
+   "Add_2": " ",
+   "Book": "833",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER 016779",
+   "FID": 5,
+   "LUC": "700M",
+   "Loc": "TESTOWNER 6FB8A9",
+   "Owner_1": "TESTOWNER C0CB84",
+   "PIN": "010-047-000",
+   "Page": "253",
+   "State": "RI",
+   "TAI": 820600,
+   "TAL": 152400,
+   "TAPV": 973000,
+   "UCD": "Farm/Forest Mix Use",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER 07DFD6",
+   "Add_2": " ",
+   "Book": "241",
+   "City": "PASCOAG",
+   "Co_Owner": "TESTOWNER A26093",
+   "FID": 6,
+   "LUC": "101",
+   "Loc": "TESTOWNER 1DD220",
+   "Owner_1": "TESTOWNER F41C35",
+   "PIN": "010-100-000",
+   "Page": "169",
+   "State": "RI",
+   "TAI": 199500,
+   "TAL": 130900,
+   "TAPV": 330400,
+   "UCD": "Single Family",
+   "Zip": "02859"
+  },
+  {
+   "Add_1": "TESTOWNER 08F189",
+   "Add_2": " ",
+   "Book": "829",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER C18862",
+   "FID": 7,
+   "LUC": "700R",
+   "Loc": "TESTOWNER 5C4830",
+   "Owner_1": "TESTOWNER 41679C",
+   "PIN": "016-012-000",
+   "Page": "31",
+   "State": "RI",
+   "TAI": 299700,
+   "TAL": 140900,
+   "TAPV": 440600,
+   "UCD": "Farm/Forest Mdl 01",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER A8BE02",
+   "Add_2": " ",
+   "Book": "179",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER 6718A8",
+   "FID": 8,
+   "LUC": "101",
+   "Loc": "TESTOWNER 71C68B",
+   "Owner_1": "TESTOWNER D64743",
+   "PIN": "0PE-00C-005",
+   "Page": "905",
+   "State": "RI",
+   "TAI": 478100,
+   "TAL": 135400,
+   "TAPV": 613500,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER A9E0AA",
+   "Add_2": " ",
+   "Book": "858",
+   "City": "CHEPACHET",
+   "Co_Owner": " ",
+   "FID": 9,
+   "LUC": "700",
+   "Loc": "TESTOWNER E2BF9C",
+   "Owner_1": "TESTOWNER 5AC184",
+   "PIN": "016-070-000",
+   "Page": "274",
+   "State": "RI",
+   "TAI": 0,
+   "TAL": 13600,
+   "TAPV": 13600,
+   "UCD": "Farm/Forest Mdl 00",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER 2E1967",
+   "Add_2": " ",
+   "Book": "825",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER 326AC3",
+   "FID": 10,
+   "LUC": "101",
+   "Loc": "TESTOWNER 13CC79",
+   "Owner_1": "TESTOWNER 7A54E7",
+   "PIN": "016-069-000",
+   "Page": "252",
+   "State": "RI",
+   "TAI": 160800,
+   "TAL": 161800,
+   "TAPV": 322600,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER C729B2",
+   "Add_2": " ",
+   "Book": "947",
+   "City": "CHEPACHET",
+   "Co_Owner": " ",
+   "FID": 11,
+   "LUC": "044",
+   "Loc": "TESTOWNER FAABAE",
+   "Owner_1": "TESTOWNER CF4416 LLC",
+   "PIN": "016-004-000",
+   "Page": "239",
+   "State": "RI",
+   "TAI": 358000,
+   "TAL": 328600,
+   "TAPV": 686600,
+   "UCD": "Mixed Use  Mdl-94",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER B211B6",
+   "Add_2": " ",
+   "Book": "841",
+   "City": "CRANSTON",
+   "Co_Owner": " ",
+   "FID": 12,
+   "LUC": "100",
+   "Loc": "TESTOWNER E2BF9C",
+   "Owner_1": "TESTOWNER 9CE35B",
+   "PIN": "016-072-000",
+   "Page": "214",
+   "State": "RI",
+   "TAI": 0,
+   "TAL": 1000,
+   "TAPV": 1000,
+   "UCD": "Vac Res Land",
+   "Zip": "02920"
+  },
+  {
+   "Add_1": "TESTOWNER 38C4EB",
+   "Add_2": " ",
+   "Book": "785",
+   "City": "MAPLEVILLE",
+   "Co_Owner": "TESTOWNER 365594",
+   "FID": 13,
+   "LUC": "700",
+   "Loc": "TESTOWNER E422AA",
+   "Owner_1": "TESTOWNER 27A974",
+   "PIN": "016-003-000",
+   "Page": "143",
+   "State": "RI",
+   "TAI": 0,
+   "TAL": 4100,
+   "TAPV": 4100,
+   "UCD": "Farm/Forest Mdl 00",
+   "Zip": "02839"
+  },
+  {
+   "Add_1": "TESTOWNER 38C4EB",
+   "Add_2": " ",
+   "Book": "785",
+   "City": "MAPLEVILLE",
+   "Co_Owner": "TESTOWNER 365594",
+   "FID": 14,
+   "LUC": "700",
+   "Loc": "TESTOWNER CD7327",
+   "Owner_1": "TESTOWNER 27A974",
+   "PIN": "0PE-00C-006",
+   "Page": "143",
+   "State": "RI",
+   "TAI": 0,
+   "TAL": 2300,
+   "TAPV": 2300,
+   "UCD": "Farm/Forest Mdl 00",
+   "Zip": "02839"
+  },
+  {
+   "Add_1": "TESTOWNER A8BE02",
+   "Add_2": " ",
+   "Book": "179",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER 6718A8",
+   "FID": 15,
+   "LUC": "101",
+   "Loc": "TESTOWNER 71C68B",
+   "Owner_1": "TESTOWNER D64743",
+   "PIN": "0PE-00C-005",
+   "Page": "905",
+   "State": "RI",
+   "TAI": 478100,
+   "TAL": 135400,
+   "TAPV": 613500,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER E0DE42",
+   "Add_2": " ",
+   "Book": "234",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER DA0202",
+   "FID": 16,
+   "LUC": "700R",
+   "Loc": "TESTOWNER 30FC3D",
+   "Owner_1": "TESTOWNER B66AC6",
+   "PIN": "013-119-000",
+   "Page": "707",
+   "State": "RI",
+   "TAI": 522900,
+   "TAL": 138200,
+   "TAPV": 661100,
+   "UCD": "Farm/Forest Mdl 01",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER D1B4B2",
+   "Add_2": " ",
+   "Book": "275",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER A42674",
+   "FID": 17,
+   "LUC": "700",
+   "Loc": "TESTOWNER 9BD9F1",
+   "Owner_1": "TESTOWNER 996ECD",
+   "PIN": "013-008-000",
+   "Page": "496",
+   "State": "RI",
+   "TAI": 0,
+   "TAL": 8400,
+   "TAPV": 8400,
+   "UCD": "Farm/Forest Mdl 00",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER E37671",
+   "Add_2": " ",
+   "Book": "752",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER E8D96A",
+   "FID": 18,
+   "LUC": "101",
+   "Loc": "TESTOWNER 3D0CA9",
+   "Owner_1": "TESTOWNER 293614",
+   "PIN": "010-102-000",
+   "Page": "268",
+   "State": "RI",
+   "TAI": 177400,
+   "TAL": 133900,
+   "TAPV": 311300,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER E77BE2",
+   "Add_2": " ",
+   "Book": "793",
+   "City": "CHEPACHET",
+   "Co_Owner": " ",
+   "FID": 19,
+   "LUC": "101",
+   "Loc": "TESTOWNER 0B08D1",
+   "Owner_1": "TESTOWNER 6C6AB2",
+   "PIN": "010-076-000",
+   "Page": "27",
+   "State": "RI",
+   "TAI": 99000,
+   "TAL": 150600,
+   "TAPV": 249600,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER 8E8E66",
+   "Add_2": " ",
+   "Book": "564",
+   "City": "NORTH SCITUATE",
+   "Co_Owner": " ",
+   "FID": 20,
+   "LUC": "114V",
+   "Loc": "TESTOWNER CF4510",
+   "Owner_1": "TESTOWNER 7CCD63",
+   "PIN": "007-111-000",
+   "Page": "314",
+   "State": "RI",
+   "TAI": 3800,
+   "TAL": 40400,
+   "TAPV": 44200,
+   "UCD": "Other Imp Res Mdl 00",
+   "Zip": "02857"
+  },
+  {
+   "Add_1": "TESTOWNER 6676EF",
+   "Add_2": " ",
+   "Book": "243",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER 067703",
+   "FID": 21,
+   "LUC": "700R",
+   "Loc": "TESTOWNER DD7F3A",
+   "Owner_1": "TESTOWNER 76AD76",
+   "PIN": "007-065-000",
+   "Page": "978",
+   "State": "RI",
+   "TAI": 382700,
+   "TAL": 147800,
+   "TAPV": 530500,
+   "UCD": "Farm/Forest Mdl 01",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER FCA7B7",
+   "Add_2": " ",
+   "Book": "842",
+   "City": "CHEPACHET",
+   "Co_Owner": " ",
+   "FID": 22,
+   "LUC": "101",
+   "Loc": "TESTOWNER 6C9A41",
+   "Owner_1": "TESTOWNER D7C76B",
+   "PIN": "010-107-000",
+   "Page": "314",
+   "State": "RI",
+   "TAI": 128700,
+   "TAL": 129800,
+   "TAPV": 258500,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER D4D5B6",
+   "Add_2": " ",
+   "Book": "737",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER 52184D",
+   "FID": 23,
+   "LUC": "700R",
+   "Loc": "TESTOWNER 67DB3C",
+   "Owner_1": "TESTOWNER E91ED5",
+   "PIN": "007-063-000",
+   "Page": "17",
+   "State": "RI",
+   "TAI": 437700,
+   "TAL": 143600,
+   "TAPV": 581300,
+   "UCD": "Farm/Forest Mdl 01",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER 309EBB",
+   "Add_2": " ",
+   "Book": "187",
+   "City": "CHEPACHET",
+   "Co_Owner": "TESTOWNER 8BE09A",
+   "FID": 24,
+   "LUC": "101",
+   "Loc": "TESTOWNER D07CC5",
+   "Owner_1": "TESTOWNER A120A8",
+   "PIN": "007-137-000",
+   "Page": "825",
+   "State": "RI",
+   "TAI": 342300,
+   "TAL": 154000,
+   "TAPV": 496300,
+   "UCD": "Single Family",
+   "Zip": "02814"
+  },
+  {
+   "Add_1": "TESTOWNER 5986FC",
+   "Add_2": " ",
+   "Book": "551",
+   "City": "CHEPACHET",
+   "Co_Owner": " ",
+   "FID": 25,
+   "LUC": "700R",
+   "Loc": "TESTOWNER 4AE8B4",
+   "Owner_1": "TESTOWNER 82C0A8",
+   "PIN": "016-161-000",
+   "Page": "232",
+   "State": "RI",
+   "TAI": 442500,
+   "TAL": 140800,
+   "TAPV": 583300,
+   "UCD": "Farm/Forest Mdl 01",
+   "Zip": "02814"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/nSuGIoEWPiLSutd5/arcgis/rest/services/GlocesterParcels_Link/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.6262275,
+    41.9301534
+   ]
+  },
+  {
+   "centroid": [
+    -71.6895821,
+    41.92938
+   ]
+  },
+  {
+   "centroid": [
+    -71.6968234,
+    41.9299476
+   ]
+  },
+  {
+   "centroid": [
+    -71.7042867,
+    41.929078
+   ]
+  },
+  {
+   "centroid": [
+    -71.6943848,
+    41.9285742
+   ]
+  },
+  {
+   "centroid": [
+    -71.6755141,
+    41.9306661
+   ]
+  },
+  {
+   "centroid": [
+    -71.5994219,
+    41.9329929
+   ]
+  },
+  {
+   "centroid": [
+    -71.6223816,
+    41.9331387
+   ]
+  },
+  {
+   "centroid": [
+    -71.5915899,
+    41.9320291
+   ]
+  },
+  {
+   "centroid": [
+    -71.5965853,
+    41.932264
+   ]
+  },
+  {
+   "centroid": [
+    -71.6130491,
+    41.9298544
+   ]
+  },
+  {
+   "centroid": [
+    -71.5902602,
+    41.9326844
+   ]
+  },
+  {
+   "centroid": [
+    -71.6177999,
+    41.9313853
+   ]
+  },
+  {
+   "centroid": [
+    -71.6216984,
+    41.9320051
+   ]
+  },
+  {
+   "centroid": [
+    -71.6223181,
+    41.9327056
+   ]
+  },
+  {
+   "centroid": [
+    -71.6388207,
+    41.9283399
+   ]
+  },
+  {
+   "centroid": [
+    -71.6677129,
+    41.9276136
+   ]
+  },
+  {
+   "centroid": [
+    -71.6767167,
+    41.9299068
+   ]
+  },
+  {
+   "centroid": [
+    -71.6780979,
+    41.9295592
+   ]
+  },
+  {
+   "centroid": [
+    -71.7144293,
+    41.9301905
+   ]
+  },
+  {
+   "centroid": [
+    -71.7471697,
+    41.9292497
+   ]
+  },
+  {
+   "centroid": [
+    -71.674967,
+    41.9297674
+   ]
+  },
+  {
+   "centroid": [
+    -71.7364461,
+    41.9290906
+   ]
+  },
+  {
+   "centroid": [
+    -71.7214313,
+    41.9295179
+   ]
+  },
+  {
+   "centroid": [
+    -71.6059937,
+    41.9278237
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND Owner_1 > ' ') AND (1=1)"
+}

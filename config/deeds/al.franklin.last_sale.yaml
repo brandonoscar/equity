@@ -1,0 +1,26 @@
+source_id: al.franklin.last_sale
+state: AL
+county_fips: "01059"
+# Franklin County AL parcel layer (the layer al.franklin.parcels reads; 23,536 rows, 23,063 with
+# DeedRecorded on 2026-12-23): each parcel's latest sale as the layer carries it. DeedBook /
+# DeedPage are the deed book and page. No price is published. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, linked to 01059-<PARCELID>: the
+# al.franklin.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://web6.kcsgis.com/kcsgis/rest/services/Franklin/Franklin_Public_ISV/MapServer/105
+where: "DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, DeedRecorded, DeedBook, DeedPage]
+date_field: DeedRecorded
+single_partition: true
+uid: [PARCELID, DeedRecorded]
+doc_type: DEED
+doc_type_raw: Franklin County AL assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "01059"}   # = al.franklin.parcels parcel_id
+terms:
+  url: https://web6.kcsgis.com/kcsgis/rest/services/Franklin/Franklin_Public_ISV/MapServer
+  summary: "Layer 105 'Parcels' of the Revenue Commission's public interactive viewer service (Franklin_Public_ISV, document title 'Franklin County Revenue GIS (Public)'). Franklin County (AL) Revenue Commission tax-parcel map service on the public ArcGIS Server of its mapping contractor KCS (web6.kcsgis.com; copyrightText 'KCS'; keywords 'Franklin,County,Alabama,Revenue,GIS'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); no resale, redistribution or mailing-list clause found. No other service in the county's KCS folders carries licence, use-restriction or redistribution text (read 2026-12-18). web6.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

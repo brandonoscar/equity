@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "AMACT_": "7276",
+   "AMNAME": "TESTOWNER 280687",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 2,
+   "OwnerAddress1": "8563 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "8613 TEST ST",
+   "SumLandValue": 220000,
+   "SumTotalValue": 343500
+  },
+  {
+   "AMACT_": "6498",
+   "AMNAME": "TESTOWNER 437790",
+   "AMZONE": "RESIDENTIAL SINGLE FAMILY",
+   "OBJECTID": 3,
+   "OwnerAddress1": "7779 TEST ST",
+   "OwnerAddress2": "MECHANICSVILLE VA 23111",
+   "ParcelAddress1": "4351 TEST ST",
+   "SumLandValue": 191900,
+   "SumTotalValue": 486800
+  },
+  {
+   "AMACT_": "3053",
+   "AMNAME": "TESTOWNER 1A5E98",
+   "AMZONE": "AGRICULTURE/RESIDENTIAL SINGLE FAMILY",
+   "OBJECTID": 4,
+   "OwnerAddress1": "5481 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": " ",
+   "SumLandValue": 207500,
+   "SumTotalValue": 207500
+  },
+  {
+   "AMACT_": "578",
+   "AMNAME": "TESTOWNER 74F747",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 5,
+   "OwnerAddress1": "7442 TEST ST",
+   "OwnerAddress2": "RICHMOND VA 23235",
+   "ParcelAddress1": " ",
+   "SumLandValue": 56800,
+   "SumTotalValue": 56800
+  },
+  {
+   "AMACT_": "4064",
+   "AMNAME": "TESTOWNER DE1D53",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 6,
+   "OwnerAddress1": "7173 TEST ST",
+   "OwnerAddress2": "PHILADELPHIA PA 19131",
+   "ParcelAddress1": "4572 TEST ST",
+   "SumLandValue": 40900,
+   "SumTotalValue": 200500
+  },
+  {
+   "AMACT_": "2046",
+   "AMNAME": "TESTOWNER 2D4239",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 7,
+   "OwnerAddress1": "5045 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "4144 TEST ST",
+   "SumLandValue": 22200,
+   "SumTotalValue": 218000
+  },
+  {
+   "AMACT_": "7416",
+   "AMNAME": "TESTOWNER DE1D53",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 8,
+   "OwnerAddress1": "7173 TEST ST",
+   "OwnerAddress2": "PHILADELPHIA PA 19131",
+   "ParcelAddress1": " ",
+   "SumLandValue": 18300,
+   "SumTotalValue": 18300
+  },
+  {
+   "AMACT_": "3863",
+   "AMNAME": "TESTOWNER 798AAB",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 9,
+   "OwnerAddress1": "2062 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "2254 TEST ST",
+   "SumLandValue": 39300,
+   "SumTotalValue": 400100
+  },
+  {
+   "AMACT_": "579",
+   "AMNAME": "TESTOWNER 7932CA",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 10,
+   "OwnerAddress1": "1686 TEST ST",
+   "OwnerAddress2": "VIRGINIA BEACH VA 23456",
+   "ParcelAddress1": "8796 TEST ST",
+   "SumLandValue": 25600,
+   "SumTotalValue": 142400
+  },
+  {
+   "AMACT_": "7528",
+   "AMNAME": "TESTOWNER A6FBFD",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 11,
+   "OwnerAddress1": "1686 TEST ST",
+   "OwnerAddress2": "VIRGINIA BEACH VA 23456",
+   "ParcelAddress1": " ",
+   "SumLandValue": 25600,
+   "SumTotalValue": 25600
+  },
+  {
+   "AMACT_": "7529",
+   "AMNAME": "TESTOWNER B723DD",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 12,
+   "OwnerAddress1": "2449 TEST ST",
+   "OwnerAddress2": "ROANOKE VA 24012",
+   "ParcelAddress1": " ",
+   "SumLandValue": 25600,
+   "SumTotalValue": 25600
+  },
+  {
+   "AMACT_": "7530",
+   "AMNAME": "TESTOWNER EE5444",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 13,
+   "OwnerAddress1": "763 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "1092 TEST ST",
+   "SumLandValue": 25600,
+   "SumTotalValue": 25600
+  },
+  {
+   "AMACT_": "7531",
+   "AMNAME": "TESTOWNER 4ED2CC",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 14,
+   "OwnerAddress1": "5890 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "6922 TEST ST",
+   "SumLandValue": 24500,
+   "SumTotalValue": 187600
+  },
+  {
+   "AMACT_": "7532",
+   "AMNAME": "TESTOWNER 85F840",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 15,
+   "OwnerAddress1": "8743 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "6423 TEST ST",
+   "SumLandValue": 24500,
+   "SumTotalValue": 24500
+  },
+  {
+   "AMACT_": "7417",
+   "AMNAME": "TESTOWNER 86FEB9",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 16,
+   "OwnerAddress1": "3910 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "5914 TEST ST",
+   "SumLandValue": 25400,
+   "SumTotalValue": 265600
+  },
+  {
+   "AMACT_": "7747",
+   "AMNAME": "TESTOWNER D5672E",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 17,
+   "OwnerAddress1": "8786 TEST ST",
+   "OwnerAddress2": "ARK VA 23003",
+   "ParcelAddress1": "8476 TEST ST",
+   "SumLandValue": 22000,
+   "SumTotalValue": 214200
+  },
+  {
+   "AMACT_": "7748",
+   "AMNAME": "TESTOWNER D5672E",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 18,
+   "OwnerAddress1": "5629 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": " ",
+   "SumLandValue": 6900,
+   "SumTotalValue": 6900
+  },
+  {
+   "AMACT_": "6783",
+   "AMNAME": "TESTOWNER F895B5",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 19,
+   "OwnerAddress1": "5011 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "6773 TEST ST",
+   "SumLandValue": 30700,
+   "SumTotalValue": 232300
+  },
+  {
+   "AMACT_": "7418",
+   "AMNAME": "TESTOWNER 4D11F4",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 20,
+   "OwnerAddress1": "721 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "6612 TEST ST",
+   "SumLandValue": 25400,
+   "SumTotalValue": 230700
+  },
+  {
+   "AMACT_": "4205",
+   "AMNAME": "TESTOWNER 6B228A",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 21,
+   "OwnerAddress1": "4672 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "2527 TEST ST",
+   "SumLandValue": 107900,
+   "SumTotalValue": 370400
+  },
+  {
+   "AMACT_": "7708",
+   "AMNAME": "TESTOWNER 635B1B",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 22,
+   "OwnerAddress1": "2941 TEST ST",
+   "OwnerAddress2": "VIRGINIA BEACH VA 23456",
+   "ParcelAddress1": " ",
+   "SumLandValue": 77000,
+   "SumTotalValue": 128700
+  },
+  {
+   "AMACT_": "6133",
+   "AMNAME": "TESTOWNER E4FD1B",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 23,
+   "OwnerAddress1": "2444 TEST ST",
+   "OwnerAddress2": "SHACKLEFORDS VA 23156",
+   "ParcelAddress1": "839 TEST ST",
+   "SumLandValue": 24500,
+   "SumTotalValue": 265500
+  },
+  {
+   "AMACT_": "1482",
+   "AMNAME": "TESTOWNER C4F859",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 24,
+   "OwnerAddress1": "1470 TEST ST",
+   "OwnerAddress2": "RICHMOND VA 23223",
+   "ParcelAddress1": " ",
+   "SumLandValue": 108400,
+   "SumTotalValue": 108400
+  },
+  {
+   "AMACT_": "7801",
+   "AMNAME": "TESTOWNER C9A5D8 LLC",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 25,
+   "OwnerAddress1": "8323 TEST ST",
+   "OwnerAddress2": "RICHMOND VA 23225",
+   "ParcelAddress1": "7030 TEST ST",
+   "SumLandValue": 426400,
+   "SumTotalValue": 632100
+  },
+  {
+   "AMACT_": "6127",
+   "AMNAME": "TESTOWNER 2BEADD",
+   "AMZONE": "AGRICULTURE",
+   "OBJECTID": 26,
+   "OwnerAddress1": "8042 TEST ST",
+   "OwnerAddress2": "GLOUCESTER VA 23061",
+   "ParcelAddress1": "3110 TEST ST",
+   "SumLandValue": 20000,
+   "SumTotalValue": 207100
+  }
+ ],
+ "layer": "https://services5.arcgis.com/3nxbJkEr3Ec1aN0g/arcgis/rest/services/KingAndQueen_WL_P/FeatureServer/11",
+ "shapes": [
+  {
+   "centroid": [
+    -76.7278734,
+    37.4721642
+   ]
+  },
+  {
+   "centroid": [
+    -76.7278848,
+    37.4736578
+   ]
+  },
+  {
+   "centroid": [
+    -76.7277945,
+    37.4761832
+   ]
+  },
+  {
+   "centroid": [
+    -76.6890084,
+    37.4794919
+   ]
+  },
+  {
+   "centroid": [
+    -76.691695,
+    37.4802132
+   ]
+  },
+  {
+   "centroid": [
+    -76.6908252,
+    37.4791212
+   ]
+  },
+  {
+   "centroid": [
+    -76.6926634,
+    37.4807565
+   ]
+  },
+  {
+   "centroid": [
+    -76.6885045,
+    37.4773372
+   ]
+  },
+  {
+   "centroid": [
+    -76.6934387,
+    37.4803853
+   ]
+  },
+  {
+   "centroid": [
+    -76.6931378,
+    37.4797561
+   ]
+  },
+  {
+   "centroid": [
+    -76.6929407,
+    37.4792554
+   ]
+  },
+  {
+   "centroid": [
+    -76.6928159,
+    37.4788243
+   ]
+  },
+  {
+   "centroid": [
+    -76.6927258,
+    37.4784039
+   ]
+  },
+  {
+   "centroid": [
+    -76.6926404,
+    37.4780079
+   ]
+  },
+  {
+   "centroid": [
+    -76.6917664,
+    37.4769906
+   ]
+  },
+  {
+   "centroid": [
+    -76.6919164,
+    37.4750617
+   ]
+  },
+  {
+   "centroid": [
+    -76.6905026,
+    37.4756657
+   ]
+  },
+  {
+   "centroid": [
+    -76.690938,
+    37.476027
+   ]
+  },
+  {
+   "centroid": [
+    -76.6915358,
+    37.4764872
+   ]
+  },
+  {
+   "centroid": [
+    -76.7014789,
+    37.4604996
+   ]
+  },
+  {
+   "centroid": [
+    -76.7029191,
+    37.4598227
+   ]
+  },
+  {
+   "centroid": [
+    -76.7133993,
+    37.4564743
+   ]
+  },
+  {
+   "centroid": [
+    -76.718363,
+    37.465796
+   ]
+  },
+  {
+   "centroid": [
+    -76.7174933,
+    37.461041
+   ]
+  },
+  {
+   "centroid": [
+    -76.7098908,
+    37.4842842
+   ]
+  }
+ ],
+ "where": "(AMACT_ IS NOT NULL AND AMACT_ <> '' AND AMACT_ <> '0') AND (1=1)"
+}

@@ -1,0 +1,39 @@
+source_id: co.saguache.delinquent_taxes
+state: CO
+county_fips: "08109"   # Saguache County
+# Saguache County tax accounts that owe tax of past years, from the treasurer's Tyler EagleWeb site.
+# past_due counts the tax years whose last day to pay (15 June of the next year) has gone by, with
+# interest and charges as the site shows them on the day read; not_yet_late is a newer unpaid bill.
+# lien_due and lien_interest_due: a tax lien already sold at the county's sale; the holder is not
+# named.
+# parcel_number is the id of co.statewide.parcels; mineral, personal property and mobile home accounts
+# may name a parcel the layer does not hold.
+# A current list: dated the day read.
+# Debt kind: tax_delinquency.
+api: eagle_treasurer
+url: https://saguachecountyco-treasurer.tylerhost.net/treasurer
+prefixes: [M, N, P, R, U]   # how account numbers begin (every letter and digit tried 2026-12-23)
+slices: 4
+select: [account, parcel_number, owner, mail_street, mail_city, mail_state, mail_zip, site_address,
+         legal, past_due, tax_due, interest_due, penalty_due, misc_due, lien_due,
+         lien_interest_due, tax_years, oldest_tax_year, not_yet_late]
+listed_on: listed_on
+date_field: listed_on
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Saguache County delinquent property tax
+amount: past_due
+property_address: {line1: site_address, state_const: CO}
+parties:
+  - role: debtor
+    name: owner
+    split: " | "
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: Saguache County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "08109"}
+terms:
+  url: https://saguachecountyco-treasurer.tylerhost.net/treasurer/web/login.jsp
+  summary: "Saguache County CO treasurer's tax account search (Tyler EagleWeb); free, a public button that asks for no user name or password, no CAPTCHA, robots.txt answers 404 (no rules). The notices carry no limit on use or on automation."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -382,19 +382,21 @@ def pull_parts(
     store: Store, lake: Path, sources: list[str], tables: list[str] | None = None
 ) -> int:
     """Download a source's stored Parquet parts that are missing locally (or differ in size),
-    for analysis on a machine that did not build them. Returns files written."""
+    for analysis on a machine that did not build them. Returns files written.
+
+    Every stored file is taken, whatever its part's marker counts: a marker can be of an older
+    build and count no rows in a table whose files are current (the addresses of az.pima,
+    az.pinal and nh.statewide parcels, 2026-12-25). The price: a part made again with no rows
+    in a table still brings its old file, which storage keeps."""
     jobs: list[tuple[str, Path]] = []
     for src in sources:
         top, folders = store.list_dir(f"{src}/")
         counts = lake / src / "_counts.json"
-        made: dict[str, dict[str, int]] = {}  # rows per table of each finished part
-        if BUNDLE in top:
-            bundle: dict[str, str] = json.loads(store.download(f"{src}/{BUNDLE}"))
-            made = {Path(rel).stem: json.loads(text).get("counts", {})
-                    for rel, text in bundle.items() if rel.startswith("_parts/")}  # fmt: skip
+        if BUNDLE in top and not counts.exists():
             # The finished-build marker, from the state bundle: a match run counts a source
             # without it as missing (a build that did not finish).
-            if "_counts.json" in bundle and not counts.exists():
+            bundle: dict[str, str] = json.loads(store.download(f"{src}/{BUNDLE}"))
+            if "_counts.json" in bundle:
                 counts.parent.mkdir(parents=True, exist_ok=True)
                 counts.write_text(bundle["_counts.json"])
         if folders:
@@ -406,10 +408,6 @@ def pull_parts(
             remote, _ = store.list_dir(f"{src}/{table}/")
             for name, size in sorted(remote.items()):
                 dest = lake / src / table / name
-                # A part re-made with no rows in this table leaves its old file in storage.
-                part = re.split(r"[_.]", name)[0]
-                if part in made and not made[part].get(table):
-                    continue
                 if not name.endswith(".parquet") or (dest.exists() and dest.stat().st_size == size):
                     continue
                 jobs.append((f"{src}/{table}/{name}", dest))

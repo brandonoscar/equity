@@ -1,0 +1,29 @@
+source_id: nc.burke.property_sales
+state: NC
+county_fips: "37023"
+# Burke County NC tax office: single-parcel transfers of June 2023 to May 2024, by week, with the price
+# (from the deed's excise stamps), deed book and page, seller and buyer. The county has not added to the
+# layer since. One DEED instrument per book and page, linked to 37023-<PIN>: the nc.statewide.parcels key.
+# Several people in one name field are kept as the county wrote them.
+api: arcgis
+layer_url: https://services3.arcgis.com/axQ4OCSpcxALIQsV/arcgis/rest/services/Tax_Sales_FS/FeatureServer/158
+where: "DATE IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, DATE, BK_PG, TYPE, Sale_Price, GRANTOR, GRANTEE]
+date_field: DATE
+single_partition: true
+date_format: {DATE: us text}
+uid: [BK_PG]
+doc_type: DEED
+doc_type_raw: {field: TYPE}
+consideration: Sale_Price
+parties:
+  - {role: grantor, name: GRANTOR}
+  - {role: grantee, name: GRANTEE}
+parcel: {kind: pin, field: PIN, county_fips: "37023"}   # = nc.statewide.parcels parcel_id (parno)
+terms:
+  url: https://services3.arcgis.com/axQ4OCSpcxALIQsV/arcgis/rest/services/Tax_Sales_FS/FeatureServer
+  summary: "Burke County, NC (ArcGIS organization burkenc) public hosted layer, no login, token or fee; the item and service carry no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). Reads each transfer's PIN, date, book and page, price, seller and buyer; owner mailing addresses are not fetched."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

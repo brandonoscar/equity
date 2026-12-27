@@ -1,0 +1,34 @@
+source_id: mo.st_clair.parcels
+state: MO
+# St. Clair County (MO) Assessor parcels as published on the county's public IntegrityGIS web
+# map (Geocortex Essentials site St_Clair_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (10,990 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address, values. Owner_Care_Of is not mapped.
+layer_url: https://sites5.integritygis.com/Geocortex/Essentials/REST/sites/St_Clair_County_MO/map/mapservices/0/rest/services/x/MapServer/26
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "185"}
+fields:
+  parcel_id: PID
+  owner1: Owner_1
+  owner2: Owner_2
+  mail_line1: Owner_Mailing_1
+  mail_city: Owner_City
+  mail_state: Owner_State
+  mail_zip: Owner_Zip_1
+  situs_line1: Situs_Street
+  situs_state: {const: MO}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  total_value: Total_Appr
+  assessed_value: Total_Assd
+value_basis: "Total_Appr = the Assessor's total appraised value (market value; agricultural land at its productive value); Total_Assd = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised). No roll-year field, so values are recorded as observed on retrieval (tax_year: as_retrieved). Class splits are not mapped."
+terms:
+  url: https://sites5.integritygis.com/Geocortex/Essentials/REST/sites/St_Clair_County_MO
+  summary: "St. Clair County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site St_Clair_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. sites5.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

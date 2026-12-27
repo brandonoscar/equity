@@ -1,0 +1,28 @@
+source_id: il.morgan.parcels
+state: IL
+# Morgan County (IL) tax parcels with the roll joined (county ArcGIS Online org 'Morgan County,
+# Illinois Maps & Applications Portal', item 'Tax Parcels'; 22,503 rows on 2026-12-18, 'Updated on
+# 12/16/2026'; owner1_nam on 22,472): owner name, owner mailing address, property street address
+# (15,276 rows), total assessed value.
+layer_url: https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/TaxParcels/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "137"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: pin        # '07-07-300-003' (Link7 is the undashed form)
+  owner1: owner1_nam
+  mail_line1: owner1_add
+  mail_city_state_zip: owner1_csz   # 'JACKSONVILLE IL 62650'
+  situs_line1: site_addre   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  assessed_value: total_asse
+value_basis: "total_asse = total assessed value (farm_land + farm_build + non_farm_l + non_farm_b; Illinois assesses non-farm property at one third of market value, farmland on its farmland assessment), 21,718 rows above 0 on 2026-12-18. The layer has no roll-year field and is refreshed with the current roll (item 'Updated on 12/16/2026'), so tax_year is {as_retrieved: true}: values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. tax_billed and the split columns are not mapped. Values are as published, not adjusted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a4b77333978b44359dc1065a1e72c8c0
+  summary: "Morgan County, Illinois ArcGIS Online organization (urlKey Morganmaps), item 'Tax Parcels' (owner sla100, accessInformation 'Morgan County GIS'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-18) is a disclaimer only: 'The information provided in this data set is for convenience only ... Users are advised that their use of any of this information is at their own risk. Morgan County, Illinois assumes no legal responsibility ... provided as is with no warranties of any kind'; no redistribution, commercial-use or consent clause. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

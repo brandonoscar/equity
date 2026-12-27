@@ -25,7 +25,16 @@ fields:
   land_use_code: YLDUSE
   assessed_value: YNETV
   tax_year: YYEAR
-value_basis: "YNETV = 'Net Assessed Value' (Nevada assessed value is 35% of taxable value, NRS 361.225; YLANDV 'Land Value' + YIMPRV 'Improvements Value' = YNETV on sampled rows, so those components are assessed values too and are not mapped as appraised). YYEAR is the roll year, aliased 'Tax Year (2016 = 2016-17)', 2027 on sampled rows; valid_from follows the project default (Jan 1 of that year), as for Washoe. Exemption, personal-property and deed columns are not mapped."
+  # The vesting (last) deed: the Recorder's document number PDEEDNUM ('569011') and its
+  # document date PDOCDT (ISO text). Written as an instrument (DEED, no parties, no price)
+  # linked to the parcel: 34,510 rows (1972-11-10 to 2026-12-18, read 2026-12-23). Numbers
+  # that are not 5-8 digits ('GBS' and 'NN-NNN' style, 10 rows) and dates after the day read
+  # (one 2206 date) are left out. PDBOOK / PDPAGE are 0 on sampled rows and not mapped.
+  deed_number: PDEEDNUM
+  deed_date: PDOCDT
+deed_number_pattern: '[0-9]{5,8}'
+deed_label: "last deed of record (PDEEDNUM; dated by PDOCDT)"
+value_basis: "YNETV = 'Net Assessed Value' (Nevada assessed value is 35% of taxable value, NRS 361.225; YLANDV 'Land Value' + YIMPRV 'Improvements Value' = YNETV on sampled rows, so those components are assessed values too and are not mapped as appraised). YYEAR is the roll year, aliased 'Tax Year (2016 = 2016-17)', 2027 on sampled rows; valid_from follows the project default (Jan 1 of that year), as for Washoe. PDEEDNUM / PDOCDT (the last deed's document number and date) are written as an instrument; exemption and personal-property columns are not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=742b48acf5804dca9e58bcd318833116
   summary: "Lyon County, NV public ArcGIS Server MapServer on gis.lyon-county.org (item 'Lyon County NV Parcels', accessInformation \"Lyon County, NV Assessor's office\"), no login, token or fee. No licenseInfo or use-constraint text on the item or service (read 2026-11-25). gis.lyon-county.org/robots.txt answers HTTP 404 (no rules)."

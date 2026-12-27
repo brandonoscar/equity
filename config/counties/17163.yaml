@@ -1,0 +1,35 @@
+source_id: il.stclair.parcels
+state: IL
+# St. Clair County (IL) parcels with the assessment roll joined, as published for the county
+# GIS department's public 'St Clair County Parcel Map Viewer' (county ArcGIS Server
+# arcgispublicmap.co.st-clair.il.us, SCC_parcel_map_data layer 29; 148,039 rows on 2026-12-18,
+# paryear 2026 on 147,294 and 2027 on 460; owner filled on 147,750): owner name, owner mailing
+# address, property address, total assessed value with its roll year.
+# alt_name / alt_address (a second mailing party: mortgagee, mail-to, contract buyer) are not
+# mapped: the relationship field says they are not owners on most rows.
+layer_url: https://arcgispublicmap.co.st-clair.il.us/server/rest/services/SCC_parcel_map_data/MapServer/29
+order_by: objectid
+location: rings             # MapServer without returnCentroid: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "163"}
+fields:
+  parcel_id: parcel_number   # 11 digits, e.g. '21350300010' (parcelid is the dashed form)
+  owner1: owner          # 'LAST, FIRST M & FIRST'
+  mail_line1: address
+  mail_line2: address2
+  mail_city_state_zip: {join: [cityst, zipcode]}   # 'BELLEVILLE IL' + '622572114'
+  situs_line1: siteadr1  # street line; siteadr2 repeats 'CITY, IL ZIP'
+  situs_city: sitecity
+  situs_state: sitest
+  situs_zip: sitezip
+  land_use_code: landuse
+  assessed_value: totamt
+  tax_year: paryear
+value_basis: "landval / bldgval = non-farm land and building assessed values; totamt = total assessed value (non-farm plus the farm homesite, farmland, farm dwelling and farm building columns; Illinois assesses non-farm property at one third of market value, farmland on its farmland assessment) for the roll year in paryear (2026 on 147,294 rows on 2026-12-18; 460 new parcels carry 2027; 285 rows have no year and no assessment is written for them). landval / bldgval (the non-farm split) are not mapped: the adapter's land and building columns hold appraised values, and these are assessed. Values are as published, not adjusted."
+terms:
+  url: https://www.co.st-clair.il.us/departments/gis
+  summary: "St. Clair County GIS department's public ArcGIS Server (arcgispublicmap.co.st-clair.il.us), the data service of its 'Parcel Map Viewer' (ArcGIS Experience 4f013402a21741cea22c0bc80b676d96, owner lzou_stclairco); no login, token or fee. No copyright, licence or use-constraint text on the service or layer (read 2026-12-18). The viewer's disclaimer: 'St. Clair County does not guarantee the spatial or content accuracy of this map, its precision or merchantability ... Data are subject to change without notice'; no reuse, redistribution or commercial-use clause. The GIS department also sells parcel shapefiles ($1.00 a parcel, 'GIS Data & Pricing' page); that page states prices only, no licence or reuse terms. arcgispublicmap.co.st-clair.il.us/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

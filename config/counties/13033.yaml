@@ -1,0 +1,30 @@
+source_id: ga.burke.parcels
+state: GA
+# Burke County (GA) parcels joined to the Tax Assessors' WinGAP file, ArcGIS Online item
+# 'Parcel_Regions_w_WinGAP_2026_05_20' in the ArcGIS Online organization (smallmaps) that hosts
+# Burke County's zoning, addressing and parcel web maps (17,416 rows on 2026-12-18; the name
+# dates the WinGAP extract 2026-05-20, last edited 2026-07-13; lastname blank on 29): owner name, owner mailing city /
+# state / ZIP, digest class, current fair market value. Each row links to the county's qPublic
+# record (App=burkeCountyGA).
+layer_url: https://services1.arcgis.com/YwCV9A7cLN6cgxhP/arcgis/rest/services/Parcel_Regions_w_WinGAP_2026_05_20/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  parcel_id: Parcel_No   # '001    001x' (whitespace removed in the key)
+  owner1: lastname       # the full owner string despite the name (firstname is blank on every row)
+  mail_city: city
+  mail_state: state
+  mail_zip: zip_code
+  total_value: curr_val
+  tax_year: {as_retrieved: true}
+  land_use_code: digclass  # WinGAP digest class ('R', 'A', 'C', 'V', ...)
+value_basis: "curr_val = current value from the county's WinGAP appraisal file (Georgia appraises at 100% of fair market value; the 40% assessed value is not in the layer); 0 or null on 62 rows. No land/building split the layer defines (flbaseval, fmvres, fmvacc and the mav* columns are not mapped). prev_val (prior value; differs from curr_val on 1,343 rows) and histval1-3 (the 2024, 2023 and 2022 values, histyr1-3) are not mapped: the adapter records one value set per row. The layer has no roll-year field for curr_val (extract dated 2026-05-20 in the item name): tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. Mailing street lines are not mapped: address1 holds the street on most rows but a care-of or second-owner name on the 4,975 rows that fill address2 (571 address1 values start 'C/O'), and joining them would put names in the street line; only city, state and ZIP (blank on 239 / 108 rows) are mapped. The site address (house_no, street_nam, sttype) is not mapped: house_no is 0 or null on 7,605 rows, which would put a false house number on the line. Homestead (homeexempt, WinGAP codes such as 'S0', 'S1', 'L1') is not mapped: the layer does not define the codes."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9a10923a8eb8487a9c9572b313fa5b6a
+  summary: "ArcGIS Online item 'Parcel_Regions_w_WinGAP_2026_05_20' (owner mbickley, organization 'smallmaps', which publishes Burke County's zoning, addressing, cemetery and parcel web maps and apps), public hosted feature service; no login, token or fee. Item description, licenseInfo and accessInformation are empty on this item and on every other public item of the organization (91 items), and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

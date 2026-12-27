@@ -1,0 +1,28 @@
+source_id: oh.monroe.last_sale
+state: OH
+county_fips: "39111"
+# Monroe County OH parcel layer (the layer oh.monroe.parcels reads; 17,575 rows, 1,194 with
+# PPSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Only sales since
+# late December 2023 are published (the auditor's recent-sales columns), each with its price. No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 39111-<Parcel2>: the oh.monroe.parcels
+# key.
+api: arcgis
+layer_url: https://services8.arcgis.com/ToWOUVqNUhbTXzVc/arcgis/rest/services/parcel_joinedMonroeOH/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel2, PPSaleDate, PPAmount]
+date_field: PPSaleDate
+partition: year
+first_year: 2023
+uid: [Parcel2, PPSaleDate]
+doc_type: DEED
+doc_type_raw: Monroe County OH assessor last sale
+consideration: PPAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel2, county_fips: "39111"}   # = oh.monroe.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8eb9a15b486e4a6094b62fbb56d885df
+  summary: "Monroe County, Ohio GIS ArcGIS Online organization, item 'parcel_joinedMonroeOH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,35 @@
+source_id: ca.monterey.parcels
+state: CA
+# Monterey County (CA) 'Parcels' (ArcGIS Online org 'County of Monterey', item owner
+# GISAdmin_MontereyCo, accessInformation "County of Monterey Assessor's Office"; 124,455 rows
+# on 2026-12-18, data edited 2026-12-17): APN, use code, zoning, the Assessor's land and
+# improvement values and the current recorded document number and date, with many planning
+# overlays. NO owner names, mailing or site addresses. Data_Status 'I' (491 rows, inactive
+# parcels) is left out by the filter; 123,515 rows are 'A'. The layer has no total value and
+# none is computed. Creating / terminating documents, legal description and the planning,
+# hazard and district columns are not mapped.
+layer_url: https://services2.arcgis.com/nOGTdfb4kF4dZljH/arcgis/rest/services/Parcels/FeatureServer/0
+filter: "Data_Status = 'A'"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "053"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: APN_FORMAT  # '239-041-020-000' (APN '239041020000')
+  situs_state: {const: CA}
+  land_value: Land_Value
+  bldg_value: Improved_Value
+  land_use_code: Land_Use_Code
+  zoning: Zoning
+  deed_number: Current_Document_Number   # '2023023950' (trailing blanks trimmed)
+  deed_date: {date_of: Current_Document_Date}
+deed_label: "Assessor's current document"
+value_basis: "Land_Value / Improved_Value = the Assessor's land and improvement values (item: 'assessed values'; 117,308 of 124,455 rows above 0 on 2026-12-18). On California's secured roll these are Proposition 13 assessed values (base-year value plus at most 2% a year, or a lower Prop 8 value), not market value; no total is published or computed. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (the item's licence: 'Since the GIS data is dynamic, it will by its nature be inconsistent with the official COUNTY assessment roll file'). Current_Document_Number / Current_Document_Date = the parcel's current recorded document, written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=187377b392e742208dc7dfeebc6bdc42
+  summary: "County of Monterey ArcGIS Online organization (item 'Parcels', owner GISAdmin_MontereyCo), public hosted feature service, no login, token or fee. Item licence (read 2026-12-18): GIS data provided 'AS IS', no warranty; 'Users of COUNTY's GIS data are hereby notified that current public primary information sources should be consulted for verification'; 'Any use of COUNTY's GIS data is done exclusively at the risk of the party making such use.' No resale, redistribution, commercial-use or automated-access clause. No owner names are in this layer. services2.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

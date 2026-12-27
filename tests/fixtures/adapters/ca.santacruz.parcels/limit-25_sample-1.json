@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "APN": "001-141-35",
+   "OBJECTID": 1,
+   "SITEADD": "TESTOWNER 3EAB1F",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-47",
+   "OBJECTID": 2,
+   "SITEADD": "TESTOWNER B30A54",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-37",
+   "OBJECTID": 3,
+   "SITEADD": "TESTOWNER E64639",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-20",
+   "OBJECTID": 4,
+   "SITEADD": "TESTOWNER 7022C6",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-133-34",
+   "OBJECTID": 5,
+   "SITEADD": "TESTOWNER BC5343",
+   "USECDDESC": "051-1-4.9 ACRE/RURAL"
+  },
+  {
+   "APN": "001-141-19",
+   "OBJECTID": 6,
+   "SITEADD": "TESTOWNER C52D52",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-18",
+   "OBJECTID": 7,
+   "SITEADD": "TESTOWNER 6EE895",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-04",
+   "OBJECTID": 8,
+   "SITEADD": "TESTOWNER 9B15AE",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-181-11",
+   "OBJECTID": 9,
+   "SITEADD": "TESTOWNER F0E777",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-07",
+   "OBJECTID": 10,
+   "SITEADD": " ",
+   "USECDDESC": "010-LOT/RESIDENTIAL ZONE"
+  },
+  {
+   "APN": "001-181-12",
+   "OBJECTID": 11,
+   "SITEADD": "TESTOWNER 046418",
+   "USECDDESC": "028-SFR + SECOND UNIT"
+  },
+  {
+   "APN": "001-141-17",
+   "OBJECTID": 12,
+   "SITEADD": "TESTOWNER A94A2E",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-32",
+   "OBJECTID": 13,
+   "SITEADD": " ",
+   "USECDDESC": "830-TOKEN VALUE PROPERTY"
+  },
+  {
+   "APN": "001-141-21",
+   "OBJECTID": 14,
+   "SITEADD": "TESTOWNER C68FE7",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-181-10",
+   "OBJECTID": 15,
+   "SITEADD": "TESTOWNER 4A91FF",
+   "USECDDESC": "090-COMMON AREA/NO IMPS"
+  },
+  {
+   "APN": "001-133-11",
+   "OBJECTID": 16,
+   "SITEADD": "TESTOWNER 0E5E6E",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-181-19",
+   "OBJECTID": 17,
+   "SITEADD": "TESTOWNER 11843B",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-133-12",
+   "OBJECTID": 18,
+   "SITEADD": "TESTOWNER 9D8CA4",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-16",
+   "OBJECTID": 19,
+   "SITEADD": "TESTOWNER A471B4",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-141-22",
+   "OBJECTID": 20,
+   "SITEADD": "TESTOWNER AA2022",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-133-13",
+   "OBJECTID": 21,
+   "SITEADD": "TESTOWNER E2CF6E",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-181-14",
+   "OBJECTID": 22,
+   "SITEADD": "TESTOWNER 9938C0",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-142-08",
+   "OBJECTID": 23,
+   "SITEADD": "TESTOWNER 0DE491",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-181-06",
+   "OBJECTID": 24,
+   "SITEADD": "TESTOWNER 9EB44F",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  },
+  {
+   "APN": "001-131-34",
+   "OBJECTID": 25,
+   "SITEADD": "TESTOWNER 59824F",
+   "USECDDESC": "020-SINGLE RESIDENCE"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Assessor_Parcels/FeatureServer/10",
+ "shapes": [
+  {
+   "centroid": [
+    -122.03855,
+    36.9772979
+   ]
+  },
+  {
+   "centroid": [
+    -122.0379697,
+    36.9773385
+   ]
+  },
+  {
+   "centroid": [
+    -122.0373264,
+    36.9774095
+   ]
+  },
+  {
+   "centroid": [
+    -122.0387606,
+    36.9775462
+   ]
+  },
+  {
+   "centroid": [
+    -122.0393587,
+    36.9777601
+   ]
+  },
+  {
+   "centroid": [
+    -122.0383804,
+    36.9776198
+   ]
+  },
+  {
+   "centroid": [
+    -122.038054,
+    36.9776971
+   ]
+  },
+  {
+   "centroid": [
+    -122.0359645,
+    36.9776507
+   ]
+  },
+  {
+   "centroid": [
+    -122.0351491,
+    36.9777911
+   ]
+  },
+  {
+   "centroid": [
+    -122.0366789,
+    36.9775676
+   ]
+  },
+  {
+   "centroid": [
+    -122.0353315,
+    36.9777717
+   ]
+  },
+  {
+   "centroid": [
+    -122.037728,
+    36.9777681
+   ]
+  },
+  {
+   "centroid": [
+    -122.0364063,
+    36.9777197
+   ]
+  },
+  {
+   "centroid": [
+    -122.0389083,
+    36.9778004
+   ]
+  },
+  {
+   "centroid": [
+    -122.0348716,
+    36.9778465
+   ]
+  },
+  {
+   "centroid": [
+    -122.0417539,
+    36.9777966
+   ]
+  },
+  {
+   "centroid": [
+    -122.0341639,
+    36.9779499
+   ]
+  },
+  {
+   "centroid": [
+    -122.0420159,
+    36.9778554
+   ]
+  },
+  {
+   "centroid": [
+    -122.0373613,
+    36.9779024
+   ]
+  },
+  {
+   "centroid": [
+    -122.0389656,
+    36.9779995
+   ]
+  },
+  {
+   "centroid": [
+    -122.0422647,
+    36.9779
+   ]
+  },
+  {
+   "centroid": [
+    -122.0353433,
+    36.9780566
+   ]
+  },
+  {
+   "centroid": [
+    -122.0384516,
+    36.9780655
+   ]
+  },
+  {
+   "centroid": [
+    -122.03459,
+    36.9779746
+   ]
+  },
+  {
+   "centroid": [
+    -122.0427346,
+    36.9779804
+   ]
+  }
+ ],
+ "where": "1=1"
+}

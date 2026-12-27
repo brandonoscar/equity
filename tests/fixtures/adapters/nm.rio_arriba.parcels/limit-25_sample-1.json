@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "3420 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": "EL VADO",
+   "NAME": "TESTOWNER EBD1C8",
+   "OBJECTID": 1,
+   "PARCELNB": "1008164384296",
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER 2924C6",
+   "STREETNO": "TESTOWNER F19F58",
+   "UNITNUMBER": null,
+   "ZIPCODE": 87103,
+   "ZIPCODE1": "87575"
+  },
+  {
+   "ADDRESS1": "1659 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CORRALES",
+   "DESIGNATION": "TESTOWNER F5B4BD",
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER CFFDA2",
+   "OBJECTID": 2,
+   "PARCELNB": "1003121041280",
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER D9A1A1",
+   "STREETNO": "TESTOWNER 7D9F38",
+   "UNITNUMBER": null,
+   "ZIPCODE": 87048,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "3703 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CORRALES",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 4C3F72",
+   "OBJECTID": 3,
+   "PARCELNB": "1003121055200",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87048,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "4534 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "EL PASO",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER D55E4B",
+   "OBJECTID": 4,
+   "PARCELNB": "1003121048061",
+   "STATE": "TX",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 79904,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "8312 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CORRALES",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 45485F",
+   "OBJECTID": 5,
+   "PARCELNB": "1010121462165",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87048,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "870 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "SIOUX FALLS",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 5D4A68",
+   "OBJECTID": 6,
+   "PARCELNB": "1010121400231",
+   "STATE": "SD",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 57104,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "6715 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "PERALTA",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 444798",
+   "OBJECTID": 7,
+   "PARCELNB": "1010121462231",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87042,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "4772 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 84FE29",
+   "OBJECTID": 8,
+   "PARCELNB": "1010121498203",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87120,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "5607 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "CUBA",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 39DB90",
+   "OBJECTID": 9,
+   "PARCELNB": "1010121297334",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87013,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "7590 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 11A835",
+   "OBJECTID": 10,
+   "PARCELNB": "1010121363334",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87122,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": null,
+   "ADDRESS2": "5321 TEST ST",
+   "CITY": "DENVER",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER A838F0",
+   "OBJECTID": 11,
+   "PARCELNB": "1010122462066",
+   "STATE": "CO",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 80235,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "7395 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": "GALLINA",
+   "NAME": "TESTOWNER A6588E",
+   "OBJECTID": 12,
+   "PARCELNB": "1010122434033",
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER 00C8A8",
+   "STREETNO": "TESTOWNER 4A8B3E",
+   "UNITNUMBER": null,
+   "ZIPCODE": 87114,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "7395 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER A6588E",
+   "OBJECTID": 13,
+   "PARCELNB": "1010122453105",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87114,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "3699 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER F92253",
+   "OBJECTID": 14,
+   "PARCELNB": "1011122492330",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87114,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "8006 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "JEMEZ SPRINGS",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 9D1D42",
+   "OBJECTID": 15,
+   "PARCELNB": "1013122080114",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87025,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "4980 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "SANDIA PEAK",
+   "DESIGNATION": "TESTOWNER F5B4BD",
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": "YOUNGSVILLE",
+   "NAME": "TESTOWNER C2D920",
+   "OBJECTID": 16,
+   "PARCELNB": "1010122272426",
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER 94B9CE",
+   "STREETNO": "TESTOWNER 581600",
+   "UNITNUMBER": null,
+   "ZIPCODE": 87047,
+   "ZIPCODE1": "87064"
+  },
+  {
+   "ADDRESS1": "5881 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "RIO RANCHO",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 711A61 INC",
+   "OBJECTID": 17,
+   "PARCELNB": "1010122298430",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87144,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "3119 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": "TESTOWNER F5B4BD",
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": "YOUNGSVILLE",
+   "NAME": "TESTOWNER BD6AB3",
+   "OBJECTID": 18,
+   "PARCELNB": "1010122264457",
+   "STATE": "NM",
+   "STREETNAME": "TESTOWNER 94B9CE",
+   "STREETNO": "TESTOWNER A7C41F",
+   "UNITNUMBER": null,
+   "ZIPCODE": 87104,
+   "ZIPCODE1": "87064"
+  },
+  {
+   "ADDRESS1": "7942 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "RIO RANCHO",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 37294C",
+   "OBJECTID": 19,
+   "PARCELNB": "1010122283459",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87144,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "3977 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "TOW",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 6B1912",
+   "OBJECTID": 20,
+   "PARCELNB": "1010122359426",
+   "STATE": "TX",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 786725103,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "6974 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 101936",
+   "OBJECTID": 21,
+   "PARCELNB": "1010122365427",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87120,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "2077 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER FF1B78",
+   "OBJECTID": 22,
+   "PARCELNB": "1010122365435",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87110,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "4367 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "STAFFORD SPRINGS",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 0B3EFE",
+   "OBJECTID": 23,
+   "PARCELNB": "1010122389435",
+   "STATE": "CT",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 6076,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "7513 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER E25B5D",
+   "OBJECTID": 24,
+   "PARCELNB": "1010122361459",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87114,
+   "ZIPCODE1": null
+  },
+  {
+   "ADDRESS1": "3391 TEST ST",
+   "ADDRESS2": null,
+   "CITY": "ALBUQUERQUE",
+   "DESIGNATION": null,
+   "DIRECTION": null,
+   "DIRECTIONSUFFIX": null,
+   "LOCCITY": null,
+   "NAME": "TESTOWNER 863752",
+   "OBJECTID": 25,
+   "PARCELNB": "1010122389462",
+   "STATE": "NM",
+   "STREETNAME": null,
+   "STREETNO": null,
+   "UNITNUMBER": null,
+   "ZIPCODE": 87114,
+   "ZIPCODE1": null
+  }
+ ],
+ "layer": "https://services6.arcgis.com/6gDz3aQl2Pya7uIo/arcgis/rest/services/RAC_Parcels_2026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -106.749417,
+    36.6255082
+   ]
+  },
+  {
+   "centroid": [
+    -106.8480887,
+    35.9998181
+   ]
+  },
+  {
+   "centroid": [
+    -106.8475643,
+    35.9998324
+   ]
+  },
+  {
+   "centroid": [
+    -106.8479581,
+    36.0003671
+   ]
+  },
+  {
+   "centroid": [
+    -106.7076803,
+    36.0045674
+   ]
+  },
+  {
+   "centroid": [
+    -106.7090665,
+    36.0064319
+   ]
+  },
+  {
+   "centroid": [
+    -106.7073286,
+    36.0064596
+   ]
+  },
+  {
+   "centroid": [
+    -106.7058214,
+    36.0060326
+   ]
+  },
+  {
+   "centroid": [
+    -106.7131723,
+    36.0102663
+   ]
+  },
+  {
+   "centroid": [
+    -106.7109407,
+    36.0102692
+   ]
+  },
+  {
+   "centroid": [
+    -106.7066365,
+    36.0150465
+   ]
+  },
+  {
+   "centroid": [
+    -106.7082723,
+    36.0150004
+   ]
+  },
+  {
+   "centroid": [
+    -106.7085013,
+    36.0168036
+   ]
+  },
+  {
+   "centroid": [
+    -106.6885898,
+    36.0206348
+   ]
+  },
+  {
+   "centroid": [
+    -106.6657483,
+    36.0182228
+   ]
+  },
+  {
+   "centroid": [
+    -106.7150117,
+    36.0259936
+   ]
+  },
+  {
+   "centroid": [
+    -106.713858,
+    36.0265157
+   ]
+  },
+  {
+   "centroid": [
+    -106.7153866,
+    36.0269802
+   ]
+  },
+  {
+   "centroid": [
+    -106.7147832,
+    36.0272181
+   ]
+  },
+  {
+   "centroid": [
+    -106.7122346,
+    36.0260245
+   ]
+  },
+  {
+   "centroid": [
+    -106.7127956,
+    36.0260552
+   ]
+  },
+  {
+   "centroid": [
+    -106.7116716,
+    36.026036
+   ]
+  },
+  {
+   "centroid": [
+    -106.7111122,
+    36.0260469
+   ]
+  },
+  {
+   "centroid": [
+    -106.7119904,
+    36.0269146
+   ]
+  },
+  {
+   "centroid": [
+    -106.7111385,
+    36.0269284
+   ]
+  }
+ ],
+ "where": "1=1"
+}

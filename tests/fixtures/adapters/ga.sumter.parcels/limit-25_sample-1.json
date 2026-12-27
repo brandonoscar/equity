@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "CNTASSDVAL": 2200,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 1,
+   "FULLOWNERN": "TESTOWNER AABE33",
+   "LNDVALUE": 2200,
+   "PARCELID": "1531   233A 33",
+   "PSTLADDRES": "TESTOWNER FB4876",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "PRATTVILLE",
+   "PSTLSTATE": "AL",
+   "PSTLZIP5": "36067",
+   "SITEADDRES": "TESTOWNER AE03CE",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 340000,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 2,
+   "FULLOWNERN": "TESTOWNER 4CE378",
+   "LNDVALUE": 142300,
+   "PARCELID": "1527   151A 22",
+   "PSTLADDRES": "TESTOWNER FE049D",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "CORDELE",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31015",
+   "SITEADDRES": "TESTOWNER 048E08",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 202500,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 3,
+   "FULLOWNERN": "TESTOWNER 87FB52 LLC",
+   "LNDVALUE": 202500,
+   "PARCELID": "1501    87   2",
+   "PSTLADDRES": "TESTOWNER F4BA50",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "ALBANY",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31707",
+   "SITEADDRES": "TESTOWNER F1E002",
+   "ZIP": "31764"
+  },
+  {
+   "CNTASSDVAL": 335440,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 4,
+   "FULLOWNERN": "TESTOWNER 75C498",
+   "LNDVALUE": 249700,
+   "PARCELID": "1529    12A 79",
+   "PSTLADDRES": "TESTOWNER AF2A24",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "COBB",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31735",
+   "SITEADDRES": "TESTOWNER A8BC5C",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 43500,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 5,
+   "FULLOWNERN": "TESTOWNER 0CB684 LLC",
+   "LNDVALUE": 0,
+   "PARCELID": "1518   159   3",
+   "PSTLADDRES": "TESTOWNER 05F076",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "LESLIE",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31764",
+   "SITEADDRES": " ",
+   "ZIP": "31743"
+  },
+  {
+   "CNTASSDVAL": 14100,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 6,
+   "FULLOWNERN": "TESTOWNER 447E4A",
+   "LNDVALUE": 8000,
+   "PARCELID": "1520A  307A 84",
+   "PSTLADDRES": "TESTOWNER 568869",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "COBB",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31735",
+   "SITEADDRES": "TESTOWNER 27BB9D",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 340900,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 7,
+   "FULLOWNERN": "TESTOWNER 92A247",
+   "LNDVALUE": 123700,
+   "PARCELID": "1525   109A 14",
+   "PSTLADDRES": "TESTOWNER ABD0C8",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "ADEL",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31620",
+   "SITEADDRES": "TESTOWNER A89BD4",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 218020,
+   "CVTTXDSCRP": "AMERICUS",
+   "FID": 8,
+   "FULLOWNERN": "TESTOWNER BFB284",
+   "LNDVALUE": 18700,
+   "PARCELID": " 18  1  11A",
+   "PSTLADDRES": "TESTOWNER 9D46B4",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "AMERICUS",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31709",
+   "SITEADDRES": "TESTOWNER 9BEE18",
+   "ZIP": "31709"
+  },
+  {
+   "CNTASSDVAL": 307300,
+   "CVTTXDSCRP": "AMERICUS",
+   "FID": 9,
+   "FULLOWNERN": "TESTOWNER 79B8A8",
+   "LNDVALUE": 15300,
+   "PARCELID": " 18  1   8",
+   "PSTLADDRES": "TESTOWNER C3BEAC",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "AMERICUS",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31709",
+   "SITEADDRES": "TESTOWNER 1A7153",
+   "ZIP": "31709"
+  },
+  {
+   "CNTASSDVAL": 89200,
+   "CVTTXDSCRP": "AMERICUS",
+   "FID": 10,
+   "FULLOWNERN": "TESTOWNER AAAEF5",
+   "LNDVALUE": 7200,
+   "PARCELID": " 18 11  10",
+   "PSTLADDRES": "TESTOWNER 985AFF",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "AMERICUS",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31709",
+   "SITEADDRES": "TESTOWNER 112D99",
+   "ZIP": "31709"
+  },
+  {
+   "CNTASSDVAL": 25200,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 11,
+   "FULLOWNERN": "TESTOWNER 2ECB06",
+   "LNDVALUE": 20200,
+   "PARCELID": "1522    69   3",
+   "PSTLADDRES": "TESTOWNER 2C43FF",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "FAYETTEVILLE",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "30214",
+   "SITEADDRES": " ",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 12000,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 12,
+   "FULLOWNERN": "TESTOWNER 1DE12B",
+   "LNDVALUE": 12000,
+   "PARCELID": "1522A  149   3",
+   "PSTLADDRES": "TESTOWNER 0BFAA4",
+   "PSTLADDR_1": "TESTOWNER E3C5C2",
+   "PSTLCITY": "WEST PALM BEACH",
+   "PSTLSTATE": "FL",
+   "PSTLZIP5": "33409",
+   "SITEADDRES": "TESTOWNER 4F4E9F",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 2092310,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 13,
+   "FULLOWNERN": "TESTOWNER 91DEF9 LLC",
+   "LNDVALUE": 7900,
+   "PARCELID": "1522   148   1",
+   "PSTLADDRES": "TESTOWNER EDBC71",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "ENGLEWOOD",
+   "PSTLSTATE": "CO",
+   "PSTLZIP5": "80112",
+   "SITEADDRES": "TESTOWNER 39FA01",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 1500,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 14,
+   "FULLOWNERN": "TESTOWNER 6E5984",
+   "LNDVALUE": 1500,
+   "PARCELID": "1531   233A 53",
+   "PSTLADDRES": "TESTOWNER DEC719",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "DOERUN",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31744",
+   "SITEADDRES": "TESTOWNER AE03CE",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 128580,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 15,
+   "FULLOWNERN": "TESTOWNER 9E32BD",
+   "LNDVALUE": 12000,
+   "PARCELID": "1514    50   1",
+   "PSTLADDRES": "TESTOWNER FEC553",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "LESLIE",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31764",
+   "SITEADDRES": "TESTOWNER 69FA73",
+   "ZIP": "31743"
+  },
+  {
+   "CNTASSDVAL": 15000,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 16,
+   "FULLOWNERN": "TESTOWNER 9C408A",
+   "LNDVALUE": 15000,
+   "PARCELID": "1506   177  20",
+   "PSTLADDRES": "TESTOWNER 41AECA",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "SPRING HILL",
+   "PSTLSTATE": "FL",
+   "PSTLZIP5": "34609",
+   "SITEADDRES": " ",
+   "ZIP": "31764"
+  },
+  {
+   "CNTASSDVAL": 77790,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 17,
+   "FULLOWNERN": "TESTOWNER 06F5E2 LLC",
+   "LNDVALUE": 74500,
+   "PARCELID": "1520A  308   3",
+   "PSTLADDRES": "TESTOWNER D8B338",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "FORT VALLEY",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31030",
+   "SITEADDRES": "TESTOWNER 6AF105",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 28400,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 18,
+   "FULLOWNERN": "TESTOWNER 86D88B",
+   "LNDVALUE": 28400,
+   "PARCELID": "1522    65   2",
+   "PSTLADDRES": " ",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "COBB",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31735",
+   "SITEADDRES": "TESTOWNER 7BAA0F",
+   "ZIP": "31735"
+  },
+  {
+   "CNTASSDVAL": 596190,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 19,
+   "FULLOWNERN": "TESTOWNER 1D523B LLC",
+   "LNDVALUE": 1400,
+   "PARCELID": "1520   309   1",
+   "PSTLADDRES": "TESTOWNER F85804",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "ORLANDO",
+   "PSTLSTATE": "FL",
+   "PSTLZIP5": "32832",
+   "SITEADDRES": " ",
+   "ZIP": "31743"
+  },
+  {
+   "CNTASSDVAL": 59800,
+   "CVTTXDSCRP": "AMERICUS",
+   "FID": 20,
+   "FULLOWNERN": "TESTOWNER 9F38A9",
+   "LNDVALUE": 4200,
+   "PARCELID": " 19  4   9A",
+   "PSTLADDRES": "TESTOWNER F72910",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "AMERICUS",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31709",
+   "SITEADDRES": "TESTOWNER 1DD164",
+   "ZIP": "31709"
+  },
+  {
+   "CNTASSDVAL": 277200,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 21,
+   "FULLOWNERN": "TESTOWNER C49D40",
+   "LNDVALUE": 28000,
+   "PARCELID": "1505   283  14",
+   "PSTLADDRES": "TESTOWNER D9D7FE",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "LESLIE",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31764",
+   "SITEADDRES": "TESTOWNER 12F07A",
+   "ZIP": "31764"
+  },
+  {
+   "CNTASSDVAL": 49740,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 22,
+   "FULLOWNERN": "TESTOWNER 1C4AD0",
+   "LNDVALUE": 8200,
+   "PARCELID": "1502   131  12",
+   "PSTLADDRES": "TESTOWNER 10CDCD",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "LESLIE",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31764",
+   "SITEADDRES": " ",
+   "ZIP": "31764"
+  },
+  {
+   "CNTASSDVAL": 15050,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 23,
+   "FULLOWNERN": "TESTOWNER 6908A7",
+   "LNDVALUE": 4600,
+   "PARCELID": "1511   137  60",
+   "PSTLADDRES": "TESTOWNER CEFA7D",
+   "PSTLADDR_1": "TESTOWNER 672960",
+   "PSTLCITY": "AMERICUS",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31709",
+   "SITEADDRES": "TESTOWNER 4C7C02",
+   "ZIP": "31764"
+  },
+  {
+   "CNTASSDVAL": 67200,
+   "CVTTXDSCRP": "AMERICUS",
+   "FID": 24,
+   "FULLOWNERN": "TESTOWNER 7C1212 CO",
+   "LNDVALUE": 2900,
+   "PARCELID": " 18 11   6",
+   "PSTLADDRES": "TESTOWNER 6B96E8",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "AMERICUS",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31709",
+   "SITEADDRES": "TESTOWNER 8F81B0",
+   "ZIP": "31709"
+  },
+  {
+   "CNTASSDVAL": 25100,
+   "CVTTXDSCRP": "UNINCORPORATED COUNTY",
+   "FID": 25,
+   "FULLOWNERN": "TESTOWNER FD1A9D",
+   "LNDVALUE": 8100,
+   "PARCELID": "1501    47   7",
+   "PSTLADDRES": "TESTOWNER 08D1D9",
+   "PSTLADDR_1": " ",
+   "PSTLCITY": "CORDELE",
+   "PSTLSTATE": "GA",
+   "PSTLZIP5": "31015",
+   "SITEADDRES": "TESTOWNER 7052F0",
+   "ZIP": "31764"
+  }
+ ],
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Sumter_Web_Map_WFL1/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -83.9583213,
+    31.9928409
+   ]
+  },
+  {
+   "centroid": [
+    -83.9399483,
+    31.951343
+   ]
+  },
+  {
+   "centroid": [
+    -84.1354578,
+    31.9238729
+   ]
+  },
+  {
+   "centroid": [
+    -83.9462218,
+    31.9802764
+   ]
+  },
+  {
+   "centroid": [
+    -84.0102715,
+    31.955135
+   ]
+  },
+  {
+   "centroid": [
+    -83.9652212,
+    32.0142702
+   ]
+  },
+  {
+   "centroid": [
+    -83.9318001,
+    31.9319553
+   ]
+  },
+  {
+   "centroid": [
+    -84.2277094,
+    32.0686341
+   ]
+  },
+  {
+   "centroid": [
+    -84.2274769,
+    32.0697434
+   ]
+  },
+  {
+   "centroid": [
+    -84.2254721,
+    32.0662037
+   ]
+  },
+  {
+   "centroid": [
+    -83.9576536,
+    31.9284683
+   ]
+  },
+  {
+   "centroid": [
+    -83.9650769,
+    31.9481088
+   ]
+  },
+  {
+   "centroid": [
+    -83.9580782,
+    31.954774
+   ]
+  },
+  {
+   "centroid": [
+    -83.9570207,
+    31.9921019
+   ]
+  },
+  {
+   "centroid": [
+    -84.0806831,
+    31.921681
+   ]
+  },
+  {
+   "centroid": [
+    -84.0920348,
+    31.967785
+   ]
+  },
+  {
+   "centroid": [
+    -83.959831,
+    32.0145784
+   ]
+  },
+  {
+   "centroid": [
+    -83.9346446,
+    31.9194491
+   ]
+  },
+  {
+   "centroid": [
+    -83.9702171,
+    32.0257959
+   ]
+  },
+  {
+   "centroid": [
+    -84.2266125,
+    32.0647297
+   ]
+  },
+  {
+   "centroid": [
+    -84.0758067,
+    32.0076892
+   ]
+  },
+  {
+   "centroid": [
+    -84.1304342,
+    31.9492897
+   ]
+  },
+  {
+   "centroid": [
+    -84.0728025,
+    31.9483943
+   ]
+  },
+  {
+   "centroid": [
+    -84.2267611,
+    32.0669566
+   ]
+  },
+  {
+   "centroid": [
+    -84.1074932,
+    31.9170521
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "Improv_Val": "1271600   ",
+   "Land_Val": "168000    ",
+   "Mailing_Addr": "TESTOWNER C0CAD3",
+   "Mailing_City": "COLONIAL HEIGHTS",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23834",
+   "OBJECTID": 861385,
+   "OwnerName": "TESTOWNER 86C516 LLC",
+   "OwnerName2": "",
+   "SUBPAR": "0010130",
+   "Situs_Addr": "TESTOWNER EE658D",
+   "Tot_Assem": "1439600   ",
+   "YrBuilt": "1920"
+  },
+  {
+   "Improv_Val": "85100     ",
+   "Land_Val": "118800    ",
+   "Mailing_Addr": "TESTOWNER E0FCBA",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861386,
+   "OwnerName": "TESTOWNER D5FC09",
+   "OwnerName2": "",
+   "SUBPAR": "0010135",
+   "Situs_Addr": "TESTOWNER 57F0A7",
+   "Tot_Assem": "203900    ",
+   "YrBuilt": "    "
+  },
+  {
+   "Improv_Val": "75000     ",
+   "Land_Val": "11900     ",
+   "Mailing_Addr": "TESTOWNER F9C531",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861387,
+   "OwnerName": "TESTOWNER 878D13",
+   "OwnerName2": "",
+   "SUBPAR": "0010320",
+   "Situs_Addr": "TESTOWNER E7E42C",
+   "Tot_Assem": "86900     ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "111100    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER FE1287",
+   "Mailing_City": "N DINWIDDIE",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23803",
+   "OBJECTID": 861388,
+   "OwnerName": "TESTOWNER 0972E5",
+   "OwnerName2": "",
+   "SUBPAR": "0010085",
+   "Situs_Addr": "TESTOWNER 81D8B8",
+   "Tot_Assem": "126900    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "147600    ",
+   "Land_Val": "11900     ",
+   "Mailing_Addr": "TESTOWNER 97505B",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861389,
+   "OwnerName": "TESTOWNER 779965",
+   "OwnerName2": "",
+   "SUBPAR": "0010370",
+   "Situs_Addr": "TESTOWNER 5DAB1E",
+   "Tot_Assem": "159500    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "96400     ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 263A12",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861390,
+   "OwnerName": "TESTOWNER F39CEC",
+   "OwnerName2": "",
+   "SUBPAR": "0010330",
+   "Situs_Addr": "TESTOWNER 43779E",
+   "Tot_Assem": "112200    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "100800    ",
+   "Land_Val": "11900     ",
+   "Mailing_Addr": "TESTOWNER BDC271",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861391,
+   "OwnerName": "TESTOWNER 16DA84",
+   "OwnerName2": "",
+   "SUBPAR": "0010360",
+   "Situs_Addr": "TESTOWNER 9256C7",
+   "Tot_Assem": "112700    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "60700     ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER F51276",
+   "Mailing_City": "ASHLAND",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23005",
+   "OBJECTID": 861392,
+   "OwnerName": "TESTOWNER 74C946",
+   "OwnerName2": "",
+   "SUBPAR": "0010195",
+   "Situs_Addr": "TESTOWNER D399BA",
+   "Tot_Assem": "76500     ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "65800     ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 679F34",
+   "Mailing_City": "RICHMOND",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23223",
+   "OBJECTID": 861393,
+   "OwnerName": "TESTOWNER 74922A",
+   "OwnerName2": "",
+   "SUBPAR": "0010290",
+   "Situs_Addr": "TESTOWNER 170574",
+   "Tot_Assem": "81600     ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "97400     ",
+   "Land_Val": "11900     ",
+   "Mailing_Addr": "TESTOWNER 6CD6BC",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861394,
+   "OwnerName": "TESTOWNER 3A59E1",
+   "OwnerName2": "",
+   "SUBPAR": "0010390",
+   "Situs_Addr": "TESTOWNER 3A6993",
+   "Tot_Assem": "109300    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "120800    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 40E523",
+   "Mailing_City": "PRINCE GEORGE",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23875",
+   "OBJECTID": 861395,
+   "OwnerName": "TESTOWNER DC1F55 LLC",
+   "OwnerName2": "",
+   "SUBPAR": "0010155",
+   "Situs_Addr": "TESTOWNER 3F8832",
+   "Tot_Assem": "136600    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "54500     ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER F26D85",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861396,
+   "OwnerName": "TESTOWNER CB6D5D",
+   "OwnerName2": "",
+   "SUBPAR": "0010295",
+   "Situs_Addr": "TESTOWNER 37DD43",
+   "Tot_Assem": "70300     ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "51600     ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 7D27DB",
+   "Mailing_City": "CHESTERFIELD",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23838",
+   "OBJECTID": 861397,
+   "OwnerName": "TESTOWNER DC32A7 LLC",
+   "OwnerName2": "",
+   "SUBPAR": "0010325",
+   "Situs_Addr": "TESTOWNER D06C1B",
+   "Tot_Assem": "67400     ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "198000    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 606C5C",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861398,
+   "OwnerName": "TESTOWNER F49E83",
+   "OwnerName2": "",
+   "SUBPAR": "0010245",
+   "Situs_Addr": "TESTOWNER 53E44E",
+   "Tot_Assem": "213800    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "100100    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 96956E",
+   "Mailing_City": "MIDLOTHIAN",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23112",
+   "OBJECTID": 861399,
+   "OwnerName": "TESTOWNER 250665",
+   "OwnerName2": "",
+   "SUBPAR": "0010235",
+   "Situs_Addr": "TESTOWNER E2812A",
+   "Tot_Assem": "115900    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "115200    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER C7BBCB",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861400,
+   "OwnerName": "TESTOWNER 38BE18",
+   "OwnerName2": "",
+   "SUBPAR": "0010165",
+   "Situs_Addr": "TESTOWNER D172C5",
+   "Tot_Assem": "131000    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "63100     ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER C4FFF2",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861401,
+   "OwnerName": "TESTOWNER D95670",
+   "OwnerName2": "",
+   "SUBPAR": "0010340",
+   "Situs_Addr": "TESTOWNER CEE4FC",
+   "Tot_Assem": "78900     ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "139300    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 849AB6",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861402,
+   "OwnerName": "TESTOWNER BB879E",
+   "OwnerName2": "",
+   "SUBPAR": "0010355",
+   "Situs_Addr": "TESTOWNER ED40F5",
+   "Tot_Assem": "155100    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "150800    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER C3149C",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861403,
+   "OwnerName": "TESTOWNER CBB713",
+   "OwnerName2": "",
+   "SUBPAR": "0010025",
+   "Situs_Addr": "TESTOWNER 59633E",
+   "Tot_Assem": "166600    ",
+   "YrBuilt": "1913"
+  },
+  {
+   "Improv_Val": "90500     ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER B9F472",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861404,
+   "OwnerName": "TESTOWNER 29ED89",
+   "OwnerName2": "",
+   "SUBPAR": "0010240",
+   "Situs_Addr": "TESTOWNER 8B4C8E",
+   "Tot_Assem": "106300    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "115700    ",
+   "Land_Val": "17800     ",
+   "Mailing_Addr": "TESTOWNER AF0EE9",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861405,
+   "OwnerName": "TESTOWNER 712268",
+   "OwnerName2": "",
+   "SUBPAR": "0010120",
+   "Situs_Addr": "TESTOWNER 73C5F8",
+   "Tot_Assem": "133500    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "105400    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 3D6D0A",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861406,
+   "OwnerName": "TESTOWNER 4EC843",
+   "OwnerName2": "",
+   "SUBPAR": "0010230",
+   "Situs_Addr": "TESTOWNER 01ED77",
+   "Tot_Assem": "121200    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "135200    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 34F174",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861407,
+   "OwnerName": "TESTOWNER 2910F6",
+   "OwnerName2": "",
+   "SUBPAR": "0010225",
+   "Situs_Addr": "TESTOWNER 25120D",
+   "Tot_Assem": "151000    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "120500    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER C0CAD3",
+   "Mailing_City": "COLONIAL HEIGHTS",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23834",
+   "OBJECTID": 861408,
+   "OwnerName": "TESTOWNER FD051D",
+   "OwnerName2": "",
+   "SUBPAR": "0010265",
+   "Situs_Addr": "TESTOWNER 49F8E9",
+   "Tot_Assem": "136300    ",
+   "YrBuilt": "1916"
+  },
+  {
+   "Improv_Val": "223500    ",
+   "Land_Val": "15800     ",
+   "Mailing_Addr": "TESTOWNER 930DD1",
+   "Mailing_City": "HOPEWELL",
+   "Mailing_State": "VA  ",
+   "Mailing_Zip": "23860",
+   "OBJECTID": 861409,
+   "OwnerName": "TESTOWNER 0298E4",
+   "OwnerName2": "",
+   "SUBPAR": "0010185",
+   "Situs_Addr": "TESTOWNER 818B35",
+   "Tot_Assem": "239300    ",
+   "YrBuilt": "1916"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/qoizQNHtOUcG4soU/arcgis/rest/services/Hopewell_Landmarks_and_Historic_Places_Register_WFL1/FeatureServer/4",
+ "shapes": [
+  {
+   "centroid": [
+    -77.2755334,
+    37.3092342
+   ]
+  },
+  {
+   "centroid": [
+    -77.2758128,
+    37.3084999
+   ]
+  },
+  {
+   "centroid": [
+    -77.2755773,
+    37.3129658
+   ]
+  },
+  {
+   "centroid": [
+    -77.2740185,
+    37.3115067
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761356,
+    37.3126909
+   ]
+  },
+  {
+   "centroid": [
+    -77.2755763,
+    37.3130962
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761353,
+    37.3124168
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761319,
+    37.3100803
+   ]
+  },
+  {
+   "centroid": [
+    -77.2755784,
+    37.3124048
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761358,
+    37.3132432
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761321,
+    37.3095361
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761342,
+    37.3115932
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761348,
+    37.3120036
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761323,
+    37.3107661
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761322,
+    37.3106317
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761319,
+    37.309669
+   ]
+  },
+  {
+   "centroid": [
+    -77.2755767,
+    37.3132377
+   ]
+  },
+  {
+   "centroid": [
+    -77.2755702,
+    37.313539
+   ]
+  },
+  {
+   "centroid": [
+    -77.2748399,
+    37.3094288
+   ]
+  },
+  {
+   "centroid": [
+    -77.275577,
+    37.3114667
+   ]
+  },
+  {
+   "centroid": [
+    -77.2740219,
+    37.3123824
+   ]
+  },
+  {
+   "centroid": [
+    -77.2755772,
+    37.3113164
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761323,
+    37.3104959
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761319,
+    37.3110449
+   ]
+  },
+  {
+   "centroid": [
+    -77.2761318,
+    37.3099471
+   ]
+  }
+ ],
+ "where": "(OwnerName IS NOT NULL AND SUBPAR IS NOT NULL) AND (1=1)"
+}

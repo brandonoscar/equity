@@ -75,7 +75,22 @@ def test_read_whole_text_dates() -> None:
     assert text_date("31-MAY-2007", "dd-mon-yy") is None
     assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
     assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
+    assert text_date("08-02-2019", "mm-dd-yyyy") == "2019-08-02"
+    assert text_date("13-02-2019", "mm-dd-yyyy") is None
     assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None
+
+
+def test_two_digit_years_follow_the_configs_fixed_pivot(tmp_path: Path) -> None:
+    assert text_date("30-SEP-26", "dd-mon-yy", 30) == "2026-09-30"
+    assert text_date("30-JUN-94", "dd-mon-yy", 30) == "1994-06-30"
+    assert text_date("01-JAN-30", "dd-mon-yy", 30) == "1930-01-01"
+    assert text_date("30-SEP-2026", "dd-mon-yy", 30) is None
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={"rec": "dd-mon-yy"}, century_pivot=30, partition="oid",
+        rewrite={})))  # fmt: skip
+    rows = [{"doc": "D1", "rec": "01-AUG-17", "span": "1", "price": 250000}]
+    (inst,) = [r for t, r in _facts(cls, rows) if t == "instrument"]
+    assert inst["recorded_on"] == date(2017, 8, 1)
 
 
 def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
@@ -131,6 +146,7 @@ def test_first_filled_date_and_rewrites_in_order(tmp_path: Path) -> None:
         ({"date_format": {"rec": "dmy"}}, "date_format"),
         ({"date_format": {"rec": "mdy"}, "partition": "month"}, "mdy date windows"),
         ({"date_format": {"rec": "mmddyyyy"}}, "read the source whole"),
+        ({"century_pivot": 0}, "century_pivot"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
         (
             {"rewrite": {"span": [{"pattern": "x", "replace": "y"}, {"pattern": "x"}]}},
@@ -192,6 +208,17 @@ def test_rows_get_iso_dates_and_rewritten_parcel_ids(tmp_path: Path) -> None:
     (link,) = [r for t, r in out if t == "instrument_parcel"]
     assert link["parcel_uid"] == "50027-786-250-10932"
     assert sorted(r["role"] for t, r in out if t == "instrument_party") == ["grantee", "grantor"]
+
+
+def test_a_deed_dated_after_the_day_it_was_read_is_no_deed(tmp_path: Path) -> None:
+    rows = [{"doc": "D1", "rec": int(f"{AT:%Y%m%d}"), "span": "78625010932"},
+            {"doc": "D2", "rec": 20990212, "span": "78625010932"}]  # fmt: skip
+    kept = lambda cls: sorted(  # noqa: E731
+        r["instrument_number"] for t, r in _facts(cls, rows) if t == "instrument")  # fmt: skip
+    assert kept(deed_adapter_for(load_deed_config(_cfg(tmp_path)))) == ["D1"]
+    # Another list may date its rows ahead: an auction, a hearing.
+    ahead = deed_adapter_for(load_deed_config(_cfg(tmp_path, doc_type="LIS_PENDENS")))
+    assert kept(ahead) == ["D1", "D2"]
 
 
 def test_real_deed_configs_load() -> None:
@@ -323,3 +350,39 @@ def test_cleveland_blanks_the_placeholder_seller() -> None:
     assert sorted({r["raw_name"] for t, r in facts if t == "party"}) == [
         "TESTOWNER B", "TESTOWNER SELLER"]  # fmt: skip
     assert {r["doc_type"] for t, r in facts if t == "instrument"} == {"AFFIDAVIT"}
+
+
+def test_us_text_reads_each_countys_spelling() -> None:
+    """NC OneMap: one date column, spelled a different way by each county."""
+    for text in ("20210713", "7/13/2021 12:00:00 AM", "07/13/2021", "2021-7-13",
+                 "2021-07-13T00:00:00Z", "2021/07/13", "2021-07-13 15:21:27.000",
+                 "07-13-2021"):  # fmt: skip
+        assert text_date(text, "us text") == "2021-07-13", text
+    assert text_date("13-JUL-21", "us text") is None  # no pivot, no century
+    assert text_date("13-JUL-21", "us text", 27) == "2021-07-13"
+    assert text_date("28-NOV-61", "us text", 27) == "1961-11-28"
+    for text in ("0", "00000000", "0-0-0", "00/00/1989", "2015", "4/2016", "201701", "", None):
+        assert text_date(text, "us text", 27) is None, text
+
+
+@pytest.mark.parametrize(
+    ("text", "pivot", "want"),
+    [
+        ("11-05-15", 27, "2015-11-05"),
+        ("9/27/21", 27, "2021-09-27"),
+        ("03-14-78", 27, "1978-03-14"),
+        ("11-05-15", 0, None),  # no pivot: the century is not guessed
+        ("04-31-92", 27, None),
+        ("0-0-0", 27, None),
+        ("00080422", 27, None),  # year 8
+        ("12/1/0072", 27, None),
+        ("10221021", 0, None),
+        ("18570826", 0, "1857-08-26"),
+        ("12/30/1999", 0, "1999-12-30"),
+        ("15-JUN-21", 27, "2021-06-15"),
+    ],
+)
+def test_us_text_short_years_need_a_pivot_and_old_years_are_no_date(
+    text: str, pivot: int, want: str | None
+) -> None:
+    assert text_date(text, "us text", pivot) == want
