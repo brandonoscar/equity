@@ -1,0 +1,300 @@
+{
+ "cap": null,
+ "day": "2019-10-21",
+ "docs": [
+  {
+   "amount": null,
+   "book": null,
+   "code": "MORTGAGE SATISFACTION",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER 8EEB57",
+    "TESTOWNER 9F457F"
+   ],
+   "grantors": [
+    "TESTOWNER 593D98 CORP"
+   ],
+   "legal": [],
+   "number": "201910210019526",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "201506160010790"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "DEED",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER BF82B4"
+   ],
+   "grantors": [
+    "TESTOWNER CC91A0",
+    "TESTOWNER F989F9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "201910210019527",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$146,735.00",
+   "book": null,
+   "code": "MORTGAGE",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER BEB58A",
+    "TESTOWNER 86833A CO"
+   ],
+   "grantors": [
+    "TESTOWNER 19AF9F",
+    "TESTOWNER E8EA8A",
+    "TESTOWNER E4BDDE",
+    "TESTOWNER 429D31"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "201910210019528",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "POWER OF ATTORNEY",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER 3D9247"
+   ],
+   "grantors": [
+    "TESTOWNER 63B952 INC"
+   ],
+   "legal": [],
+   "number": "201910210019533",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "LEASE AMENDMENT",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER B2DA10"
+   ],
+   "grantors": [
+    "TESTOWNER 619C78 LTD"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "201910210019541",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "AFFIDAVIT",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER 6BF23C"
+   ],
+   "grantors": [
+    "TESTOWNER 6127DA"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "201910210019559",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$147,163.78",
+   "book": null,
+   "code": "ABSTRACT OF JUDGMENT/NOTICE OF LIEN/FINE",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER 199758"
+   ],
+   "grantors": [
+    "TESTOWNER B327B0"
+   ],
+   "legal": [],
+   "number": "201910210019561",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$186.56",
+   "book": null,
+   "code": "EMPLOYMENT LIEN",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER B4B71B"
+   ],
+   "grantors": [
+    "TESTOWNER AE7C3A LLC"
+   ],
+   "legal": [],
+   "number": "201910210019563",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$10,595.17",
+   "book": null,
+   "code": "BUREAU OF WORKERS COMP LIEN",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER 14B16E"
+   ],
+   "grantors": [
+    "TESTOWNER 5BF4CF"
+   ],
+   "legal": [],
+   "number": "201910210019564",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "FS FIXTURE FILING",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER 1E3321 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 4C4CAE",
+    "TESTOWNER 0C53BE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "201910210019567",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "TRUST",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER CC29AF"
+   ],
+   "grantors": [
+    "TESTOWNER 7DD5B6",
+    "TESTOWNER A0CAF2",
+    "TESTOWNER 977223"
+   ],
+   "legal": [],
+   "number": "201910210019571",
+   "page": null,
+   "parcels": [],
+   "refs": [],
+   "status": "Verified"
+  },
+  {
+   "amount": "$58,374.46",
+   "book": null,
+   "code": "MORTGAGE ASSIGNMENT",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER 63CD0E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER F171A6",
+    "TESTOWNER AB90E2 LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "201910210019577",
+   "page": null,
+   "parcels": [],
+   "refs": [
+    "200208010028770"
+   ],
+   "status": "Verified"
+  },
+  {
+   "amount": "$25,000.00",
+   "book": null,
+   "code": "LAND CONTRACT",
+   "executed": "",
+   "filed": "10/21/2019",
+   "grantees": [
+    "TESTOWNER F436DE"
+   ],
+   "grantors": [
+    "TESTOWNER 003B27"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "201910210019597",
+   "page": null,
+   "parcels": [
+    "0000000000"
+   ],
+   "refs": [],
+   "status": "Verified"
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 90,
+ "total": 90,
+ "unit": "documents"
+}

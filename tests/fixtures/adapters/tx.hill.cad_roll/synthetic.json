@@ -1,0 +1,214 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": "2026-07-17",
+ "rows": [
+  {
+   "account": "1",
+   "assessed": "0",
+   "deeds": [
+    {
+     "book": "4994",
+     "date": "2016-03-14",
+     "number": "4713",
+     "page": "599"
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TERRELL",
+   "mail_state": "TX",
+   "mail_zip": "75160",
+   "market": "300000",
+   "owners": [
+    {
+     "mail_address1": "1 TEST ST",
+     "mail_address2": "",
+     "mail_city": "TERRELL",
+     "mail_state": "TX",
+     "mail_zip": "75160",
+     "name": "TESTOWNER ONE",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "",
+   "situs_zip": "",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "2",
+   "assessed": "0",
+   "deeds": [
+    {
+     "book": "1232",
+     "date": "1996-10-31",
+     "number": null,
+     "page": "481"
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TERRELL",
+   "mail_state": "TX",
+   "mail_zip": "75160",
+   "market": "300000",
+   "owners": [
+    {
+     "mail_address1": "1 TEST ST",
+     "mail_address2": "",
+     "mail_city": "TERRELL",
+     "mail_state": "TX",
+     "mail_zip": "75160",
+     "name": "TESTOWNER TWO",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "",
+   "situs_zip": "",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "3",
+   "assessed": "0",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2020-01-02",
+     "number": "2020000001",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TERRELL",
+   "mail_state": "TX",
+   "mail_zip": "75160",
+   "market": "300000",
+   "owners": [
+    {
+     "mail_address1": "1 TEST ST",
+     "mail_address2": "",
+     "mail_city": "TERRELL",
+     "mail_state": "TX",
+     "mail_zip": "75160",
+     "name": "TESTOWNER THREE",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "",
+   "situs_zip": "",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "4",
+   "assessed": "0",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2020-01-02",
+     "number": null,
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TERRELL",
+   "mail_state": "TX",
+   "mail_zip": "75160",
+   "market": "300000",
+   "owners": [
+    {
+     "mail_address1": "1 TEST ST",
+     "mail_address2": "",
+     "mail_city": "TERRELL",
+     "mail_state": "TX",
+     "mail_zip": "75160",
+     "name": "TESTOWNER FOUR",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "",
+   "situs_zip": "",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "5",
+   "assessed": "0",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TERRELL",
+   "mail_state": "TX",
+   "mail_zip": "75160",
+   "market": "300000",
+   "owners": [],
+   "situs_address": "",
+   "situs_city": "",
+   "situs_zip": "",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": true
+  },
+  {
+   "account": "6",
+   "assessed": "0",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TERRELL",
+   "mail_state": "TX",
+   "mail_zip": "75160",
+   "market": "300000",
+   "owners": [
+    {
+     "mail_address1": "1 TEST ST",
+     "mail_address2": "",
+     "mail_city": "TERRELL",
+     "mail_state": "TX",
+     "mail_zip": "75160",
+     "name": "TESTOWNER Not Available",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "",
+   "situs_zip": "",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}
