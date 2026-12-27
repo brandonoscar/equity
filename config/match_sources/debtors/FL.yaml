@@ -1,13 +1,15 @@
 # Clerks' official-records indexes. No address on any party, so only a business can match: same
 # name, parcel in the county that recorded the debt (org_name_county, review).
-# The debtor is the reverse party (party 2) in each, read on stored rows 2026-12-27: creditors
-# are mostly organizations, debtors mostly people.
-# LIS_PENDENS is left out: these indexes store both sides as "other", with no debtor.
-# STATUTORY_LIEN is left out: one code covers state tax, association, city and construction liens.
+# The debtor is party 2, read on stored rows 2026-12-27: creditors are mostly organizations,
+# debtors mostly people. Each judgment names one debtor.
+#
+# Left out:
+# - LIS_PENDENS: both sides are stored as "other", with no debtor.
+# - STATUTORY_LIEN: one code covers state tax, association, city and construction liens.
+# - fl.volusia, fl.indian_river and fl.osceola .recorder_index: these list every defendant as a
+#   debtor. Of the judgments there with a company debtor, 78% to 82% also name a person, and the
+#   company is often a garnished employer or bank, or a lienholder or agency in a foreclosure.
 sources:
   fl.duval.recorder_index: &recorded [JUDGMENT_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
   fl.santa_rosa.recorder_index: *recorded
   fl.brevard.recorder_index: *recorded
-  fl.volusia.recorder_index: *recorded
-  fl.indian_river.recorder_index: *recorded
-  fl.osceola.recorder_index: *recorded  # still loading: stored through 2020-06 on 2026-12-27
