@@ -15,10 +15,11 @@ ca.san_mateo.recorder_index). No login; the site keeps a session cookie:
                                          the total; PageNum=2... reads the next pages.
 
 A search the server finds too large ("System may timeout due to the large range of
-documents") is split code by code; a single code still too large is recorded as a
-search_too_large issue. The fetched body is the parsed rows (document number, internal doc
-id, recording date, type names, grantors, grantees, the codes of the search that found it)
-and the searches made, as JSON.
+documents", or Modoc's "Your search results have exceeded 388 records. Only the top 388
+records will be displayed", a capped answer) is split code by code; a single code still too
+large is recorded as a search_too_large issue. The fetched body is the parsed rows (document
+number, internal doc id, recording date, type names, grantors, grantees, the codes of the
+search that found it) and the searches made, as JSON.
 
 A document can carry several types while its result row shows one (a commercial deed of
 trust indexed DEED OF TRUST, ASSIGNMENT, AGREEMENT and FINANCING STATEMENT shows AGREEMENT,
@@ -73,6 +74,8 @@ AJAX = "Presentors/AjaxPresentor.aspx"
 # CAPTCHAs sit on the paid order and download pages, which are never requested).
 _CAPTCHA_WORD = re.compile(r"captcha", re.I)
 _TOO_LARGE = re.compile(r"large range of documents|narrow down the search", re.I)
+# A capped answer: only the first N rows of the search are shown, so it is read as too large.
+_CAPPED = re.compile(r"search results have exceeded \d+ records", re.I)
 _EXPIRED = re.compile(r"session has expired", re.I)
 _ROW_SPLIT = 'class="searchResultRow"'
 _TOTAL = re.compile(r'id="SearchResultsTitle1_resultCount"[^>]*>\s*(\d+)\s*<')
@@ -279,6 +282,8 @@ class RecorderWorks(Adapter):
             return 0, []
         if head.strip():
             message = _text(head)[:200]
+            if _CAPPED.search(message):
+                raise SearchTooLarge(message)
             if _EXPIRED.search(message):
                 raise SessionExpired(f"{self.source_id}: server message: {message}")
             raise RuntimeError(f"{self.source_id}: server message: {message}")

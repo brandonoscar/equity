@@ -88,6 +88,10 @@ TOO_LARGE = (
     "System may timeout due to the large range of documents. Please narrow down the "
     "search criteria and try again.ServerMessage"
 )
+CAPPED = (
+    "CustomeMessage:Your search results have exceeded 388 records. Only the top 388 records "
+    "will be displayed in your search list.EndMessage:" + _answer(0, [])[len("EndMessage:") :]
+)
 
 # San Mateo codes -> the rows a search of that code returns on 2026-12-01.
 ROWS = {
@@ -119,10 +123,13 @@ ROWS = {
 class FakeSite:
     """A RecorderWorks site: landing page, options post, searches with paging."""
 
-    def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99) -> None:
+    def __init__(
+        self, landing: str = LANDING, per_page: int = 100, too_large: int = 99, capped: bool = False
+    ) -> None:
         self.landing = landing
         self.per_page = per_page
         self.too_large = too_large  # a search of more codes than this is refused
+        self.capped = capped  # refuse with the row-cap message instead
         self.posts: list[dict[str, str]] = []
         self.headers: list[Mapping[str, str]] = []
 
@@ -141,7 +148,7 @@ class FakeSite:
             return 200, b"", "text/html"
         codes = [c for c in f["DocumentTypes"].split(",") if c]
         if len(codes) > self.too_large:
-            return 200, TOO_LARGE.encode(), "text/html"
+            return 200, (CAPPED if self.capped else TOO_LARGE).encode(), "text/html"
         rows = [r for c in codes for r in ROWS.get(c, [])]
         if not rows:
             return 200, EMPTY.encode(), "text/html"
@@ -434,6 +441,15 @@ def test_too_large_search_is_split_code_by_code() -> None:
     body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
     assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
     assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]
+
+
+def test_capped_search_is_split_code_by_code() -> None:
+    a, _ = _adapter(FakeSite(too_large=1, capped=True), search_groups=(("AJ", "SX"),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [s["status"] for s in body["searches"]] == ["split", "ok", "ok"]
+    a, _ = _adapter(FakeSite(too_large=0, capped=True), search_groups=(("AJ",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
 
 
 def test_normalize_roles_and_types() -> None:
