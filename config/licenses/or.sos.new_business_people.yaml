@@ -1,0 +1,26 @@
+# Oregon Secretary of State "New Businesses Registered Last Month" (data.oregon.gov esjy-u4fc):
+# 31,724 rows for 6,839 businesses on 2026-12-27. or.sos.business has no members or managers;
+# this file does, but only for last month's registrations: each month replaces the one before.
+source_id: or.sos.new_business_people
+state: OR
+jurisdiction: "41"
+portal: https://data.oregon.gov
+dataset: esjy-u4fc
+key: registry_number
+id_prefix: ""
+roles_for: or.sos.business
+terms_url: https://data.oregon.gov/d/esjy-u4fc
+terms_summary: "Oregon Open Data, Secretary of State Corporation Division; licence field: Public Domain U.S. Government."
+checked_on: 2026-12-27
+holders:
+  - &who
+    role: officer
+    title_field: associated_name_type
+    with_type: false
+    parts: {first: first_name, middle: middle_name, last: last_name, suffix: suffix}
+    address: {street: [address_, address_continued], city: city, state: state, zip: zip_code}
+    when: {associated_name_type: [PRESIDENT, SECRETARY]}
+  - {<<: *who, role: member, when: {associated_name_type: [MEMBER, PARTNER, GENERAL PARTNER]}}
+  - {<<: *who, role: manager, when: {associated_name_type: MANAGER}}
+  - {<<: *who, role: other, when: {associated_name_type: [REGISTRANT, TRUSTEE, INDIVIDUAL WITH DIRECT KNOWLEDGE]}}
+pii_fields: [business_name, first_name, middle_name, last_name, entity_of_record_name, address_, address_continued]

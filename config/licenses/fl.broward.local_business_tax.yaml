@@ -1,0 +1,28 @@
+# Broward County business tax receipts, both layers of ArcGIS item
+# 269d9de41bee45b6bb71cdc054579e97 (updated yearly): 115,273 businesses in the county and 8,400
+# with an address outside it, on 2026-12-27. 1,833 rows have no receipt number yet, so a record is
+# an account; an account with several rows takes the latest year.
+source_id: fl.broward.local_business_tax
+state: FL
+jurisdiction: "12011"
+fetch: arcgis
+urls:
+  - https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/TaxDatabase2021/FeatureServer/12
+  - https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/TaxDatabase2021/FeatureServer/13
+columns: [Account__, Receipt_Num, Year, Business_Name, DBA_Name, Owner_Name, Business_Address_Line_1, Business_Address_Line_2, Business_City, Business_State, Business_Zip, Mailing_Address_Line_1, Mailing_Address_Line_2, Mailing_Address_City, Mailing_Address_State, Mailing_Address_ZIP, Category_Name, Business_Start_Date]
+key: Account__
+key_is_number: true
+id_prefix: "BC-LBT:"
+terms_url: https://www.arcgis.com/home/item.html?id=269d9de41bee45b6bb71cdc054579e97
+terms_summary: "Broward County public ArcGIS item; no terms or licence text is printed on it."
+checked_on: 2026-12-27
+license:
+  name: [DBA_Name, Business_Name, Owner_Name]
+  type: Category_Name
+  issued_on: Business_Start_Date
+  latest_by: Year
+  address: {street: [Business_Address_Line_1, Business_Address_Line_2], city: Business_City, state: Business_State, zip: Business_Zip}
+  mailing: {street: [Mailing_Address_Line_1, Mailing_Address_Line_2], city: Mailing_Address_City, state: Mailing_Address_State, zip: Mailing_Address_ZIP}
+holders:
+  - {role: other, title: OWNER, name: Owner_Name, address: {street: [Mailing_Address_Line_1, Mailing_Address_Line_2], city: Mailing_Address_City, state: Mailing_Address_State, zip: Mailing_Address_ZIP}}
+pii_fields: [Business_Name, DBA_Name, Owner_Name, Business_Address_Line_1, Business_Address_Line_2, Mailing_Address_Line_1, Mailing_Address_Line_2]

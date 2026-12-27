@@ -1,0 +1,23 @@
+# Oregon Secretary of State "Active Nonprofit Corporations" (data.oregon.gov 8kyv-b2kw, monthly):
+# 184,503 rows for 36,847 nonprofits on 2026-12-27. Only the officers are read (36,558 presidents,
+# 36,412 secretaries); the corporation, its agent and its addresses are in or.sos.business.
+source_id: or.sos.nonprofit_officers
+state: OR
+jurisdiction: "41"
+portal: https://data.oregon.gov
+dataset: 8kyv-b2kw
+key: registry_number
+id_prefix: ""
+roles_for: or.sos.business
+terms_url: https://data.oregon.gov/d/8kyv-b2kw
+terms_summary: "Oregon Open Data, Secretary of State Corporation Division; no licence text on the dataset."
+checked_on: 2026-12-27
+holders:
+  - &who
+    role: officer
+    title_field: associated_name_type
+    with_type: false
+    parts: {first: first_name, middle: middle_name, last: last_name, suffix: suffix}
+    address: {street: [address, address_continued], city: city, state: state, zip: zip_code}
+    when: {associated_name_type: [PRESIDENT, SECRETARY]}
+pii_fields: [business_name, first_name, middle_name, last_name, entity_of_record_name, address, address_continued]

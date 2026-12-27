@@ -6,7 +6,7 @@ A source's county is its `source` row's jurisdiction (5-digit FIPS). A row that 
 
 Refresh: the `config/refresh.yaml` rule (every N hours, mode), or `by hand` when no rule matches. Publisher: how often the publisher adds to the source (`publisher_updates` in the same file: every N hours, a fixed extract, or not stated), blank when not listed. First / last record, last fetch and last refresh come from a local lake (`--lake data/lake`) and are blank in this committed copy, which is built from config alone.
 
-Cost model as the source rows state it: free (3204). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
+Cost model as the source rows state it: free (3216). Adapters never log in or pay (src/equity/adapters/base.py); paid and login routes are researched in `docs/sources/`, not registered.
 
 ## Summary by state
 
@@ -16,12 +16,12 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | AL | 67 | 31 | 56 | 1 | parcels (28), recorder (2), sales (16), tax (9), liens (1) | tax (1) |
 | AR | 75 | 3 | 7 | 2 | parcels (2), tax (5) | parcels (1), tax (1) |
 | AZ | 15 | 15 | 40 | 0 | parcels (15), recorder (2), sales (2), court (3), tax (7), liens (1), other (10) | — |
-| CA | 58 | 43 | 102 | 12 | parcels (30), recorder (14), sales (1), court (5), tax (15), other (37) | parcels (3), tax (3), other (6) |
+| CA | 58 | 43 | 106 | 13 | parcels (30), recorder (14), sales (1), court (5), tax (16), other (40) | parcels (3), tax (3), other (7) |
 | CO | 64 | 34 | 58 | 12 | parcels (13), recorder (7), sales (10), court (2), tax (16), other (10) | parcels (1), sales (1), tax (1), liens (1), business (1), other (7) |
 | CT | 8 | 1 | 1 | 9 | tax (1) | parcels (1), sales (1), liens (1), business (1), other (5) |
 | DC | 1 | 1 | 5 | 2 | sales (1), tax (2), other (2) | parcels (1), business (1) |
 | DE | 3 | 3 | 7 | 11 | parcels (3), recorder (1), court (3) | parcels (1), tax (2), other (8) |
-| FL | 67 | 28 | 51 | 11 | recorder (15), sales (5), court (7), tax (7), liens (6), other (11) | parcels (3), sales (1), tax (1), other (6) |
+| FL | 67 | 28 | 53 | 11 | recorder (15), sales (5), court (7), tax (9), liens (6), other (11) | parcels (3), sales (1), tax (1), other (6) |
 | GA | 159 | 72 | 113 | 1 | parcels (69), recorder (3), sales (12), court (5), tax (13), other (11) | court (1) |
 | HI | 5 | 4 | 7 | 1 | parcels (6), other (1) | parcels (1) |
 | IA | 99 | 37 | 64 | 4 | parcels (30), recorder (2), sales (9), court (4), tax (18), other (1) | court (2), liens (1), business (1) |
@@ -45,11 +45,11 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | NH | 10 | 5 | 6 | 20 | recorder (1), sales (5) | parcels (19), other (1) |
 | NJ | 21 | 16 | 29 | 8 | parcels (1), recorder (3), court (16), tax (9) | parcels (2), sales (1), liens (2), other (3) |
 | NM | 33 | 18 | 27 | 1 | parcels (17), recorder (4), sales (3), tax (1), other (2) | tax (1) |
-| NV | 17 | 16 | 36 | 0 | parcels (11), recorder (4), sales (7), court (2), tax (6), other (6) | — |
-| NY | 62 | 14 | 43 | 51 | recorder (3), sales (2), court (2), tax (12), liens (5), other (19) | parcels (5), recorder (2), tax (1), business (1), other (42) |
+| NV | 17 | 16 | 37 | 0 | parcels (11), recorder (4), sales (7), court (2), tax (6), other (7) | — |
+| NY | 62 | 14 | 44 | 51 | recorder (3), sales (2), court (2), tax (12), liens (5), other (20) | parcels (5), recorder (2), tax (1), business (1), other (42) |
 | OH | 88 | 71 | 206 | 3 | parcels (70), recorder (5), sales (53), court (10), tax (35), liens (3), other (30) | parcels (1), other (2) |
 | OK | 77 | 11 | 19 | 5 | parcels (10), recorder (3), sales (4), court (1), other (1) | court (1), tax (1), other (3) |
-| OR | 36 | 28 | 44 | 11 | parcels (18), recorder (12), sales (11), court (2), other (1) | court (1), tax (1), liens (2), business (1), other (6) |
+| OR | 36 | 28 | 44 | 13 | parcels (18), recorder (12), sales (11), court (2), other (1) | court (1), tax (1), liens (2), business (1), other (8) |
 | PA | 67 | 54 | 140 | 6 | parcels (50), recorder (9), sales (32), court (21), tax (16), liens (1), other (11) | tax (1), liens (2), business (1), other (2) |
 | PR | 78 | 1 | 1 | 2 | sales (1) | parcels (2) |
 | RI | 5 | 2 | 9 | 14 | parcels (1), recorder (1), sales (4), tax (2), other (1) | parcels (10), tax (2), business (1), other (1) |
@@ -58,7 +58,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | TN | 95 | 26 | 43 | 2 | parcels (9), recorder (1), sales (8), tax (20), other (5) | parcels (2) |
 | TX | 254 | 72 | 139 | 23 | parcels (41), recorder (37), sales (7), court (12), tax (16), other (26) | parcels (2), court (1), tax (2), liens (1), other (17) |
 | UT | 29 | 11 | 17 | 5 | parcels (5), recorder (7), tax (5) | parcels (2), court (1), tax (1), other (1) |
-| VA | 133 | 87 | 161 | 4 | parcels (65), sales (49), tax (37), other (10) | other (4) |
+| VA | 133 | 87 | 162 | 4 | parcels (65), sales (49), tax (37), other (11) | other (4) |
 | VT | 14 | 8 | 13 | 9 | tax (13) | parcels (1), sales (1), court (1), tax (2), other (4) |
 | WA | 39 | 33 | 90 | 12 | parcels (17), recorder (40), sales (16), court (2), tax (2), other (13) | parcels (1), court (1), tax (1), other (9) |
 | WI | 72 | 10 | 13 | 2 | sales (1), court (6), tax (4), other (2) | parcels (1), other (1) |
@@ -231,6 +231,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | (state) | 06 | Tax | `ca.cdtfa.top500` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 06 | Tax | `ca.ftb.top500_corporate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 06 | Tax | `ca.ftb.top500_personal` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
+| (state) | 06 | Other | `ca.abc.licenses` | bulk | free | by hand |  |  |  |  |  |
 | (state) | 06 | Other | `ca.calgem.wells` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 06 | Other | `ca.cslb.license_master` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | (state) | 06 | Other | `ca.cslb.personnel` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
@@ -266,6 +267,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | Los Angeles County | 06037 | Court cases | `ca.los_angeles.registered_foreclosures` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Los Angeles County | 06037 | Tax | `ca.los_angeles.defaulted_tax` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Los Angeles County | 06037 | Tax | `ca.los_angeles.special_assessment_liens` | arcgis | free | every 720 h, rebuild |  |  |  |  |  |
+| Los Angeles County | 06037 | Other | `ca.long_beach.business_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.building_permits` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.building_permits_2010s` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.building_permits_pre2010` | api | free | by hand |  |  |  |  |  |
@@ -273,6 +275,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | Los Angeles County | 06037 | Other | `ca.los_angeles.checkbook` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.code_cases_closed` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.code_cases_open` | api | free | by hand |  |  |  |  |  |
+| Los Angeles County | 06037 | Other | `ca.los_angeles.fictitious_names` | arcgis | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_enforcement_cases` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_landlord_declarations` | api | free | by hand |  |  |  |  |  |
 | Los Angeles County | 06037 | Other | `ca.los_angeles.lahd_tenant_buyouts` | api | free | by hand |  |  |  |  |  |
@@ -292,12 +295,14 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | Nevada County | 06057 | Other | `ca.nevada.excess_proceeds` | bulk | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Parcels / owners | `ca.orange.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Recorder index | `ca.orange.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Orange County | 06059 | Other | `ca.anaheim.business_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Orange County | 06059 | Other | `ca.orange_county.unclaimed_property` | arcgis | free | by hand |  |  |  |  |  |
 | Placer County | 06061 | Parcels / owners | `ca.placer.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Parcels / owners | `ca.riverside.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Riverside County | 06065 | Other | `ca.corona.business_licenses` | api | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Parcels / owners | `ca.sacramento.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Court cases | `ca.sacramento.writs_of_possession` | arcgis | free | by hand |  |  |  |  |  |
+| Sacramento County | 06067 | Tax | `ca.sacramento.business_operation_tax` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Other | `ca.sacramento.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Other | `ca.sacramento.building_permits_archive` | arcgis | free | by hand |  |  |  |  |  |
 | Sacramento County | 06067 | Other | `ca.sacramento.excess_proceeds` | bulk | free | every 168 h, append |  |  |  |  |  |
@@ -482,6 +487,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | (state) | 12 | Other | `fl.fwc.recreational_licenses` | bulk | free | by hand |  |  |  |  |  |
 | Alachua County | 12001 | Tax | `fl.gainesville.business_tax_receipts` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | Brevard County | 12009 | Recorder index | `fl.brevard.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Broward County | 12011 | Tax | `fl.broward.local_business_tax` | arcgis | free | by hand |  |  |  |  |  |
 | Broward County | 12011 | Tax | `fl.broward.tax_certificates` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Citrus County | 12017 | Court cases | `fl.citrus.civil` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Duval County | 12031 | Recorder index | `fl.duval.recorder_index` | html | free | by hand | not stated |  |  |  |  |
@@ -503,6 +509,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | Lee County | 12071 | Other | `fl.cape_coral.building_permits` | arcgis | free | by hand |  |  |  |  |  |
 | Lee County | 12071 | Other | `fl.lee.surplus_lands` | arcgis | free | every 24 h, listing |  |  |  |  |  |
 | Martin County | 12085 | Recorder index | `fl.martin.recorder_index` | html | free | by hand | not stated |  |  |  |  |
+| Miami-Dade County | 12086 | Tax | `fl.miami_dade.local_business_tax` | arcgis | free | by hand |  |  |  |  |  |
 | Miami-Dade County | 12086 | Liens / other debts | `fl.miami_dade.building_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Miami-Dade County | 12086 | Liens / other debts | `fl.miami_dade.code_collections` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Miami-Dade County | 12086 | Liens / other debts | `fl.miami_dade.code_liens` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
@@ -1937,6 +1944,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | Clark County | 32003 | Other | `nv.henderson.short_term_rentals` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.abandoned_property_registry` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.building_permits_archive` | arcgis | free | by hand |  |  |  |  |  |
+| Clark County | 32003 | Other | `nv.las_vegas.business_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.code_enforcement` | arcgis | free | by hand |  |  |  |  |  |
 | Clark County | 32003 | Other | `nv.las_vegas.short_term_rentals` | arcgis | free | by hand |  |  |  |  |  |
 | Douglas County | 32005 | Parcels / owners | `nv.douglas.assessor_roll` | bulk | free | every 720 h, rebuild |  |  |  |  |  |
@@ -2052,6 +2060,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | New York County | 36061 | Other | `ny.nyc.hpd_vacate_orders` | api | free | every 168 h, rebuild |  |  |  |  |  |
 | New York County | 36061 | Other | `ny.nyc.hpd_violations` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | New York County | 36061 | Other | `ny.nyc.lpc_permits` | api | free | by hand |  |  |  |  |  |
+| New York County | 36061 | Other | `ny.nyc.mocs_people` | api | free | by hand |  |  |  |  |  |
 | Niagara County | 36063 | Sales / transfers | `ny.niagara.last_sale` | arcgis | free | by hand |  |  |  |  |  |
 | Onondaga County | 36067 | Other | `ny.syracuse.code_violations` | arcgis | free | by hand |  |  |  |  |  |
 | Onondaga County | 36067 | Other | `ny.syracuse.rental_registry` | arcgis | free | every 24 h, listing |  |  |  |  |  |
@@ -2320,6 +2329,8 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | (state) | 41 | Other | `or.das.agency_expenditures` | api | free | every 720 h, rebuild |  |  |  |  |  |
 | (state) | 41 | Other | `or.olcc.cannabis` | api | free | by hand |  |  |  |  |  |
 | (state) | 41 | Other | `or.olcc.liquor` | api | free | by hand |  |  |  |  |  |
+| (state) | 41 | Other | `or.sos.new_business_people` | api | free | by hand |  |  |  |  |  |
+| (state) | 41 | Other | `or.sos.nonprofit_officers` | api | free | by hand |  |  |  |  |  |
 | (state) | 41 | Other | `or.sos.notaries` | api | free | by hand |  |  |  |  |  |
 | Baker County | 41001 | Parcels / owners | `or.baker.parcels` | arcgis | free | by hand |  |  |  |  |  |
 | Baker County | 41001 | Sales / transfers | `or.baker.last_sale` | arcgis | free | by hand |  |  |  |  |  |
@@ -3083,6 +3094,7 @@ Cost model as the source rows state it: free (3204). Adapters never log in or pa
 | Virginia Beach city | 51810 | Sales / transfers | `va.virginia_beach.property_sales` | arcgis | free | by hand |  |  |  |  |  |
 | Virginia Beach city | 51810 | Tax | `va.virginia_beach.delinquent_taxes` | arcgis | free | every 168 h, rebuild |  |  |  |  |  |
 | Virginia Beach city | 51810 | Other | `va.virginia_beach.building_permit_applications` | arcgis | free | by hand |  |  |  |  |  |
+| Virginia Beach city | 51810 | Other | `va.virginia_beach.business_licenses` | arcgis | free | by hand |  |  |  |  |  |
 | Warren County | 51187 | Tax | `va.front_royal.delinquent_real_estate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Warren County | 51187 | Tax | `va.warren.delinquent_real_estate` | bulk | free | every 168 h, rebuild |  |  |  |  |  |
 | Westmoreland County | 51193 | Parcels / owners | `va.westmoreland.parcels` | arcgis | free | by hand |  |  |  |  |  |

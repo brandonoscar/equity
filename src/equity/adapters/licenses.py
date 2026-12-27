@@ -42,9 +42,17 @@ text in every dataset so ranges agree.
            whose last row has fewer cells than the header: a download cut off mid-row (a
            server that ends the response after a time limit, as CSLB's did at 150 s) fails
            the partition instead of loading part of the file.
+           `skip_lines: n` drops the first n lines, printed before the header.
+
+  arcgis   `urls` are ArcGIS layers and `columns` the only fields asked for: leave out phone
+           numbers and e-mail addresses, and they are never downloaded. A partition is a range
+           of the partition `key` as the server orders it (its value at every `chunk_rows`-th
+           row), so the rows of one record always land in one partition. Dates arrive as
+           milliseconds and are stored as ISO dates. Rows with no key cannot be stored: more
+           than `keyless_max` of them (default 0) stops the load instead of losing them.
 
 Every row becomes a dict of text keyed by column name, so the license mapping is the same
-for both. `derived: {column: {join: [columns], sep, when, unless}}` adds columns to each row
+for all. `derived: {column: {join: [columns], sep, when, unless}}` adds columns to each row
 before it is mapped: the non-empty `join` values joined with `sep` (default ' '), only on rows
 where every `when` column holds one of its values and no `unless` column does (values
 compared case-insensitively), else empty. E.g. a corporation's name printed over two
@@ -58,13 +66,21 @@ retrieval date when none is published); a role runs from the same day unless the
 dataset, or the holder's `valid_from` / `valid_to` columns, publish its own start and end.
 Expiration dates stay in the raw record: the business table has no column for them.
 
+Some lists print several facts in one name cell. A holder may name:
+  cut: {at: "C/O", keep: before | after}   the part of the cell on one side of a mark. "ACME
+           INC C/O JANE ROE" names a company and the person who answers for it: two holders.
+  titles: {sep: " - ", words: {OWNER: member, ...}}   a title printed after the name, split
+           off (into the role's title, and its role) only when every comma-separated word of
+           it is in `words`; anything else stays part of the name, as printed. Several titles
+           in a row all come off; the first one gives the role.
+
 `roles_for: <source_id>` makes a file of the people on another license source's records
 (CSLB's personnel file names the officers and qualifiers of the License Master's licenses):
 no business row and no license address is written, and every role points at that source's
-business, `id_prefix` + the record key (the same prefix as that source's). Such a file's
-holders may print several entries in one cell: `each` lists groups of columns split on
-`each_sep` (default '|'), pieces taken in parallel within a group (the i-th title with the
-i-th date) and every combination across groups; `when` / `unless` keep or drop the pieces as
+business, `id_prefix` + the record key (the same prefix as that source's, which may be none).
+Such a file's holders may print several entries in one cell: `each` lists groups of columns
+split on `each_sep` (default '|'), pieces taken in parallel within a group (the i-th title with
+the i-th date) and every combination across groups; `when` / `unless` keep or drop the pieces as
 in `derived`; `widths` reads a fixed-width name cell ([[last, 35], [first, 15], [middle,
 null]]: parts in order, null = the rest) into its parts.
 """
@@ -79,13 +95,15 @@ import zipfile
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field, replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from functools import cache
 from pathlib import Path
 from typing import Any, ClassVar
 
 import yaml
 
+from equity.adapters.arcgis import ArcGISQuery, get_json
+from equity.adapters.arcgis import fetch_all as arcgis_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import OVERLAP, PoliteClient, RangeClient, Response, window_lines
 from equity.adapters.rows import RecordContext, canonical_json
@@ -129,6 +147,9 @@ _MONTHS = {m: i for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN",
 _YMD8 = re.compile(r"^(\d{4})(\d{2})(\d{2})$")
 
 
+_CONTACT = re.compile(r"phone|e_?mail(?!ing)|(^|_)(fax|cell|mobile)(_|$)", re.I)
+
+
 class LicenseConfigError(ValueError):
     pass
 
@@ -167,6 +188,16 @@ def _cols(value: Any) -> tuple[str, ...]:
     if value is None:
         return ()
     return (value,) if isinstance(value, str) else tuple(value)
+
+
+def _iso(value: Any) -> str | None:
+    """An ArcGIS date (milliseconds since 1970, UTC; before 1970 is negative) as an ISO date."""
+    if not isinstance(value, (int, float)):
+        return _text(value)
+    try:
+        return (datetime(1970, 1, 1, tzinfo=UTC) + timedelta(milliseconds=value)).date().isoformat()
+    except OverflowError:
+        return None
 
 
 @dataclass(frozen=True)
@@ -259,6 +290,9 @@ class HolderSpec:
     each_sep: str = "|"
     when: Mapping[str, frozenset[str]] = field(default_factory=dict)
     unless: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    cut: tuple[str, str] | None = None  # (mark, before | after)
+    title_sep: str | None = None
+    title_words: Mapping[str, str] = field(default_factory=dict)  # listed title -> role
 
     @staticmethod
     def parse(data: Mapping[str, Any]) -> HolderSpec:
@@ -275,6 +309,15 @@ class HolderSpec:
         widths = _widths(data.get("widths"))
         if widths and (parts or data.get("last_first") or data.get("split")):
             raise LicenseConfigError("widths works on name columns, without last_first or split")
+        cut = data.get("cut") or {}
+        if cut and (set(cut) != {"at", "keep"} or cut["keep"] not in ("before", "after")):
+            raise LicenseConfigError(f"cut is {{at: text, keep: before | after}}: {cut}")
+        titles = data.get("titles") or {}
+        words = {str(k).upper(): str(v) for k, v in (titles.get("words") or {}).items()}
+        if titles and (set(titles) != {"sep", "words"} or not words or set(words.values()) - ROLES):
+            raise LicenseConfigError(f"titles is {{sep: text, words: {{TITLE: role}}}}: {titles}")
+        if (cut or titles) and (parts or widths or not data.get("name")):
+            raise LicenseConfigError("cut and titles work on name columns")
         return HolderSpec(
             role=role, title=data.get("title"), name=_cols(data.get("name")),
             parts=dict(parts) if parts else None, last_first=bool(data.get("last_first")),
@@ -285,7 +328,39 @@ class HolderSpec:
             each=tuple(_cols(g) for g in data.get("each") or ()),
             each_sep=str(data.get("each_sep", "|")), when=_values(data.get("when")),
             unless=_values(data.get("unless")),
+            cut=(str(cut["at"]).upper(), str(cut["keep"])) if cut else None,
+            title_sep=str(titles["sep"]) if titles else None, title_words=words,
         )  # fmt: skip
+
+    def titled(self, row: Mapping[str, Any]) -> tuple[HolderSpec, Mapping[str, Any]]:
+        """This spec and the row with `cut` and `titles` applied to the name cell: the cell
+        holds the name alone, and the spec carries the title and role printed after it."""
+        if self.cut is None and self.title_sep is None:
+            return self, row
+        col = next((c for c in self.name if _text(row.get(c))), None)
+        if col is None:
+            return self, row
+        who, spec = _text(row.get(col)) or "", self
+        if self.cut is not None:
+            at, keep = self.cut
+            i = who.upper().find(at)
+            if keep == "before":
+                who = who if i < 0 else who[:i]
+            else:
+                who = "" if i < 0 else who[i + len(at) :]
+            who = who.strip(" ,;")
+        if self.title_sep is not None:
+            said: list[str] = []
+            while self.title_sep in who:  # several titles in a row are taken off one by one
+                name, _, title = who.rpartition(self.title_sep)
+                words = [_text(x) or "" for x in title.upper().split(",")]
+                if not _text(name) or any(x not in self.title_words for x in words):
+                    break
+                who, said = name.strip(" ,;"), words + said
+            if said:
+                spec = replace(self, title=", ".join(dict.fromkeys(said)), title_field=(),
+                               role=self.title_words[said[0]])  # fmt: skip
+        return spec, {**row, col: who}
 
     def pieces(self, row: Mapping[str, Any]) -> list[dict[str, Any]]:
         """The row cut by `each` (one piece when there is none), kept by `when` / `unless`."""
@@ -388,8 +463,8 @@ def holder_of(row: Mapping[str, Any], spec: HolderSpec) -> tuple[str, dict[str, 
         who = " ".join(v for k in PART_NAMES if (v := vals.get(k))) or None
         if who is None or not names_someone(who):
             return None
-        if not vals.get("last"):
-            return who, none
+        if not vals.get("last") or (not vals.get("first") and classify(who).party_kind == "org"):
+            return who, none  # a company printed in the last-name column has no name parts
         return who, {"first_name": vals.get("first"), "middle": vals.get("middle"),
                      "last_name": vals.get("last"), "suffix": vals.get("suffix")}  # fmt: skip
     return None
@@ -479,6 +554,9 @@ class LicenseConfig:
     overflow_into: str | None = None
     overflow_sep: str = " "
     complete_rows: bool = False
+    chunk_rows: int = 20_000
+    keyless_max: int = 0
+    skip_lines: int = 0
     derived: Mapping[str, Derived] = field(default_factory=dict)
     cost_model: str = "free"
     use_restrictions: tuple[str, ...] = ()
@@ -503,8 +581,9 @@ _TOP = {"source_id", "state", "jurisdiction", "portal", "dataset", "key", "key_i
         "record_key", "id_prefix", "terms_url", "terms_summary", "checked_on", "license",
         "holders", "related", "pii_fields", "fetch", "urls", "columns", "delimiter",
         "encoding", "chunk_bytes", "zip_member", "overflow", "derived", "cost_model",
-        "use_restrictions", "robots_checked_on", "complete_rows", "roles_for"}  # fmt: skip
-FETCHES = {"socrata": "api", "csv": "bulk"}  # fetch -> access_method
+        "use_restrictions", "robots_checked_on", "complete_rows", "roles_for",
+        "chunk_rows", "keyless_max", "skip_lines"}  # fmt: skip
+FETCHES = {"socrata": "api", "csv": "bulk", "arcgis": "arcgis"}  # fetch -> access_method
 COST_MODELS = frozenset({"free", "fee", "paid"})
 _LICENSE = {"name", "number", "type", "type_value", "status", "status_value", "issued_on",
             "expires_on", "latest_by", "address", "mailing"}  # fmt: skip
@@ -519,7 +598,7 @@ def load_license(path: Path) -> LicenseConfig:
         raise LicenseConfigError(f"{path.name}: unknown license keys {sorted(unknown)}")
     if path.stem != d["source_id"]:
         raise LicenseConfigError(f"{path.name}: file must be named <source_id>.yaml")
-    if not str(d.get("id_prefix") or "").strip():
+    if not str(d.get("id_prefix") or "").strip() and not d.get("roles_for"):
         raise LicenseConfigError(f"{path.name}: id_prefix is required (keeps ids apart)")
     related = []
     for r in d.get("related") or ():
@@ -543,6 +622,15 @@ def load_license(path: Path) -> LicenseConfig:
         raise LicenseConfigError(f"{path.name}: a socrata source needs portal and dataset")
     if fetch != "socrata" and (not urls or related):
         raise LicenseConfigError(f"{path.name}: a {fetch} source needs urls and no related")
+    if fetch == "arcgis":
+        asked = _cols(d.get("columns"))
+        if not {d["key"], *_cols(d.get("record_key"))} <= set(asked):
+            raise LicenseConfigError(f"{path.name}: an arcgis source needs columns (the fields "
+                                     "asked for), the key among them")  # fmt: skip
+        if private := [c for c in asked if _CONTACT.search(c)]:
+            raise LicenseConfigError(f"{path.name}: never ask for phone or e-mail: {private}")
+    if d.get("skip_lines") and (fetch != "csv" or d.get("chunk_bytes")):
+        raise LicenseConfigError(f"{path.name}: skip_lines needs fetch csv, read whole")
     if d.get("zip_member") and fetch != "csv":
         raise LicenseConfigError(f"{path.name}: zip_member needs fetch csv")
     overflow = d.get("overflow") or {}
@@ -557,7 +645,8 @@ def load_license(path: Path) -> LicenseConfig:
         source_id=d["source_id"], state=d["state"], jurisdiction=str(d["jurisdiction"]),
         portal=str(d.get("portal") or ""), dataset=str(d.get("dataset") or ""), key=d["key"],
         key_is_number=bool(d.get("key_is_number", False)),
-        record_key=_cols(d.get("record_key")) or (d["key"],), id_prefix=str(d["id_prefix"]),
+        record_key=_cols(d.get("record_key")) or (d["key"],),
+        id_prefix=str(d.get("id_prefix") or ""),
         terms_url=d["terms_url"], terms_summary=d["terms_summary"],
         checked_on=d["checked_on"], name=_cols(lic.get("name")), number=lic.get("number"),
         type=lic.get("type"), type_value=lic.get("type_value"), status=lic.get("status"),
@@ -572,6 +661,8 @@ def load_license(path: Path) -> LicenseConfig:
         overflow_into=str(overflow["into"]) if overflow else None,
         overflow_sep=str(overflow.get("sep", " ")) if overflow else " ",
         complete_rows=bool(d.get("complete_rows", False)),
+        chunk_rows=int(d.get("chunk_rows", 20_000)), keyless_max=int(d.get("keyless_max", 0)),
+        skip_lines=int(d.get("skip_lines", 0)),
         derived={str(k): Derived.parse(path.name, str(k), v)
                  for k, v in (d.get("derived") or {}).items()},
         cost_model=str(d.get("cost_model", "free")),
@@ -613,8 +704,12 @@ class LicenseAdapter(Adapter):
 
     def partitions(self) -> Iterator[dict[str, str]]:
         """Socrata: keyset paging over sorted distinct keys, each page of PLAN_KEYS keys one
-        range. csv: one partition per file."""
+        range. arcgis: key ranges of about chunk_rows rows. csv: one partition per file."""
         c = self.config
+        if c.fetch == "arcgis":
+            for u in c.urls:
+                yield from self._layer_ranges(u)
+            return
         if c.fetch != "socrata":
             for u in c.urls:
                 yield from self._file_windows(u)
@@ -636,6 +731,103 @@ class LicenseAdapter(Adapter):
                 break
         for i, lo in enumerate(firsts):
             yield {"lo": lo, "hi": firsts[i + 1] if i + 1 < len(firsts) else ""}
+
+    @classmethod
+    def scrub_fixture(cls, content: bytes) -> bytes:
+        """The recorder's usual pseudonyms, but in a name cell read with `cut` or `titles` the
+        mark and the listed title stay, so that a fixture still shows how the cell is read."""
+        from equity.adapters.record import pseudonym, scrub
+
+        data = json.loads(content)
+        specs = [h for h in cls.config.holders if h.cut or h.title_sep]
+
+        def hide(col: str, cell: str) -> str:
+            mark = next((h.cut[0] for h in specs if h.cut and col in h.name), None)
+            i = cell.upper().find(mark) if mark else -1
+            if mark and i >= 0:
+                left, right = cell[:i].strip(), cell[i + len(mark) :].strip()
+                return f"{hide(col, left) if left else ''} {mark} {hide(col, right)}".strip()
+            for h in specs:
+                if h.title_sep and col in h.name and h.title_sep in cell:
+                    name, _, title = cell.rpartition(h.title_sep)
+                    if all(w.strip().upper() in h.title_words for w in title.split(",")):
+                        return pseudonym(col, name) + h.title_sep + title
+            return pseudonym(col, cell)
+
+        kept = [{c: hide(c, r[c]) for h in specs for c in h.name
+                 if isinstance(r.get(c), str) and r[c].strip()} for r in data["rows"]]  # fmt: skip
+        out = scrub(data, cls.pii_fields)
+        out["rows"] = [{**r, **k} for r, k in zip(out["rows"], kept, strict=True)]
+        return canonical_json(out)
+
+    def _layer(self, url: str) -> tuple[str, frozenset[str], int]:
+        """(object id field, date fields, page size) of a layer."""
+        meta = get_json(self.client, url, {"f": "json"})
+        if not isinstance(meta, dict) or not meta.get("fields"):
+            raise RuntimeError(f"{url}: not a layer")
+        known = {str(f["name"]) for f in meta["fields"]}
+        if gone := [c for c in self.config.columns if c not in known]:
+            raise RuntimeError(f"{url}: the layer has no field {gone}")
+        oid = meta.get("objectIdField") or next(
+            f["name"] for f in meta["fields"] if f["type"] == "esriFieldTypeOID")  # fmt: skip
+        dates = frozenset(str(f["name"]) for f in meta["fields"]
+                          if f["type"] == "esriFieldTypeDate")  # fmt: skip
+        return str(oid), dates, min(int(meta.get("maxRecordCount") or 1000), 2000)
+
+    def _literal(self, value: str) -> str:
+        return value if self.config.key_is_number else quote(value)
+
+    def _layer_ranges(self, url: str) -> Iterator[dict[str, str]]:
+        """Ranges of the key with about chunk_rows rows each. Rows are counted by the server,
+        whose own ordering compares the keys, both here and in fetch."""
+        c = self.config
+        oid, _, _ = self._layer(url)
+        some = f"{c.key} IS NOT NULL"
+
+        def count(where: str) -> int:
+            asked = {"where": where, "returnCountOnly": "true", "f": "json"}
+            got = get_json(self.client, url + "/query", asked)
+            if "count" not in got:
+                raise RuntimeError(f"{url}: no row count: {got}")
+            return int(got["count"])
+
+        rows = count(some)
+        lost = count("1=1") - rows
+        if lost > c.keyless_max:
+            raise RuntimeError(f"{url}: {lost} rows have no {c.key}: choose another key")
+        firsts: list[str] = []
+        for at in range(0, rows, c.chunk_rows):
+            q = ArcGISQuery(url, some, (c.key,), tuple(dict.fromkeys((c.key, oid))), 1).params(at)
+            feats = get_json(self.client, url + "/query", q).get("features") or []
+            if not feats:
+                raise RuntimeError(f"{url}: no row at {at} of {rows}")
+            value = str(feats[0]["attributes"][c.key])
+            if value not in firsts[-1:]:
+                firsts.append(value)
+        for i, lo in enumerate(firsts):
+            yield {"url": url, "lo": lo, "hi": firsts[i + 1] if i + 1 < len(firsts) else ""}
+
+    def _fetch_layer(self, request: FetchRequest) -> Fetched:
+        c, p = self.config, request.params
+        url = p.get("url") or c.urls[0]
+        limit = int(p["limit"]) if "limit" in p else None
+        oid, dates, page = self._layer(url)
+        where = f"{c.key} IS NOT NULL"
+        if p.get("lo"):
+            where = f"{c.key} >= {self._literal(p['lo'])}"
+            where += f" AND {c.key} < {self._literal(p['hi'])}" if p.get("hi") else ""
+        q = ArcGISQuery(
+            url, where, c.columns, tuple(dict.fromkeys((c.key, oid))), min(limit or page, page)
+        )
+        feats, _ = arcgis_all(self.client, q, max_pages=1 if limit else 10_000, sample=bool(limit))
+        rows = [{k: _iso(v) if k in dates else v for k, v in f["attributes"].items()}
+                for f in feats]  # fmt: skip
+        return Fetched(
+            source_id=c.source_id, request=f"{url}/query?where={where}",
+            retrieved_at=datetime.now(UTC), http_status=200,
+            content=canonical_json({"url": url, "where": where, "rows": rows}),
+            content_type="application/json",
+        )  # fmt: skip
 
     def _range(self, column: str, lo: str, hi: str) -> str:
         expr = self.config.key_expr(column)
@@ -742,6 +934,8 @@ class LicenseAdapter(Adapter):
                 data = data[: data.rindex(b"\n")]  # the last line may be cut off
             header = []
         text = data.decode(c.encoding, "replace")
+        for _ in range(c.skip_lines):
+            text = text.partition("\n")[2]
         reader = csv.reader(io.StringIO(text, newline=""), delimiter=c.delimiter)
         if window is None:
             header = list(c.columns) or [h.strip() for h in next(reader, [])]
@@ -785,6 +979,8 @@ class LicenseAdapter(Adapter):
         csv params: url (one of `urls`; default the first); lo, hi (byte window, with
         `chunk_bytes`); limit (fixtures: the file's first rows)."""
         c = self.config
+        if c.fetch == "arcgis":
+            return self._fetch_layer(request)
         if c.fetch != "socrata":
             return self._fetch_file(request)
         p = request.params
@@ -864,8 +1060,9 @@ class LicenseAdapter(Adapter):
             for r in (piece for row in rows for piece in spec.pieces(row)):
                 start = parse_date(r.get(spec.valid_from)) if spec.valid_from else None
                 end = parse_date(r.get(spec.valid_to)) if spec.valid_to else None
-                for got in holders_of(r, spec):
-                    holders.append(self._holder(r, spec, got, ltype, start, end))
+                as_said, cell = spec.titled(r)
+                for got in holders_of(cell, as_said):
+                    holders.append(self._holder(r, as_said, got, ltype, start, end))
         for rd in c.related:
             for r in related.get(rd.dataset, []):
                 for got in holders_of(r, rd.holder):
@@ -969,7 +1166,11 @@ class LicenseAdapter(Adapter):
     def _file_health(self) -> HealthReport:
         c = self.config
         try:
-            rows = self._csv_rows(c.urls[0], 5)
+            if c.fetch == "arcgis":
+                got = self._fetch_layer(FetchRequest({"limit": "5"}))
+                rows = json.loads(got.content)["rows"]
+            else:
+                rows = self._csv_rows(c.urls[0], 5)
         except (RuntimeError, ValueError, OSError) as e:
             return HealthReport(c.source_id, False, datetime.now(UTC), str(e)[:200], ())
         ok = bool(rows) and c.key in rows[0]
