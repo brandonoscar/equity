@@ -1,0 +1,38 @@
+source_id: ks.saline.parcels
+state: KS
+# Saline County (KS) ArcGIS Online organization (org 'Saline County Kansas', item owner
+# marina.king_sacoks), hosted feature service 'Parcels_1' layer 0 (item 'Parcels'; 27,041 rows on
+# 2026-12-18, data last edited 2026-10-28), the parcel layer of the county's public web map:
+# parcel polygons joined to the Appraiser's roll: owner name, owner mailing address, situs,
+# property class and appraised land, building and total values.
+# PID (19-digit Kansas PIN) is filled on all but 1 row; 26,964 distinct (a parcel drawn as
+# several polygons repeats; the lowest FID row is used). CAREOF is the text 'NULL' on 25,978
+# rows (a placeholder) and is not mapped; 75 rows carry no owner, class or situs.
+layer_url: https://services2.arcgis.com/cuBVqVP04yYSBGZ9/arcgis/rest/services/Parcels_1/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "169"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PID         # '0850273501003004000'
+  owner1: OWNERNAME
+  mail_line1: OWNERADD
+  mail_city_state_zip: OWNERCITYS
+  situs_line1: SITUSADDRE
+  situs_city: SITUSCITY
+  situs_state: SITUSSTATE
+  situs_zip: SITUSZIP
+  land_use_code: PROPCL  # 'R', 'A', 'C', 'F', 'V', 'E' ...
+  land_value: LANDVAL
+  bldg_value: BUILDVAL
+  total_value: TOTALVAL
+value_basis: "LANDVAL / BUILDVAL / TOTALVAL = the Appraiser's appraised (market; agricultural land at use value) land, building and total values; the layer does not label them, but they read as appraised, not assessed: residential rows above 0 average 186,683 on 2026-12-18 (Kansas assesses residential at 11.5% of appraised). 26,798 of 27,041 rows carry a total above 0. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. AGUSE, CLACRE and the stated / calculated areas are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=30bffa65374a4901a87c2fd8fb659655
+  summary: "Saline County, Kansas ArcGIS Online organization (urlKey sacoks), public hosted feature service used by the county's public parcel web map (sacoks.maps.arcgis.com), no login, token or fee. Item description, licenseInfo and accessInformation empty (read 2026-12-18); none of the org's 287 public items states a no-reproduction, redistribution or commercial-use licence (only Esri template Apache notices and a third party's disclaimer on an unrelated Idaho item). Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

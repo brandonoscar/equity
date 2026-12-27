@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "C19451401001",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "3693.39",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-11-10",
+   "owner": "",
+   "past_due": "5771.46",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2078.07",
+   "tax_years": "2016",
+   "type": "ST"
+  },
+  {
+   "account": "C21051401001",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "1116.65",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "1815.62",
+   "penalty": "0.00",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "698.97",
+   "tax_years": "2017",
+   "type": "ST"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/NiobraraWY"
+}

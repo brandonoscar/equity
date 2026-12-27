@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "Bllng_Bldg": 0,
+   "Bllng_Land": 60900,
+   "Bllng_TOTAL": 60900,
+   "MapLot": "R08-080",
+   "OBJECTID": 1,
+   "OwnrName": "TESTOWNER C1228A",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 160100,
+   "Bllng_Land": 94900,
+   "Bllng_TOTAL": 255000,
+   "MapLot": "R01-075",
+   "OBJECTID": 2,
+   "OwnrName": "TESTOWNER E6FD3A",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 413400,
+   "Bllng_Land": 102300,
+   "Bllng_TOTAL": 515700,
+   "MapLot": "R01-045",
+   "OBJECTID": 3,
+   "OwnrName": "TESTOWNER 9D669A LLC",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 53300,
+   "Bllng_Land": 100700,
+   "Bllng_TOTAL": 154000,
+   "MapLot": "R01-100",
+   "OBJECTID": 4,
+   "OwnrName": "TESTOWNER 22463B",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 227473700,
+   "Bllng_Land": 3713100,
+   "Bllng_TOTAL": 231186800,
+   "MapLot": "R01-089",
+   "OBJECTID": 5,
+   "OwnrName": "TESTOWNER BEFC28",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 194100,
+   "Bllng_Land": 132700,
+   "Bllng_TOTAL": 326800,
+   "MapLot": "R12-060",
+   "OBJECTID": 6,
+   "OwnrName": "TESTOWNER 30A159",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 0,
+   "Bllng_Land": 73700,
+   "Bllng_TOTAL": 73700,
+   "MapLot": "U01-016",
+   "OBJECTID": 7,
+   "OwnrName": "TESTOWNER C2FB80 LLC",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 44600,
+   "Bllng_Land": 104500,
+   "Bllng_TOTAL": 149100,
+   "MapLot": "R01-093",
+   "OBJECTID": 8,
+   "OwnrName": "TESTOWNER 64FFD9",
+   "ScndOwner": "TESTOWNER 6DAB05"
+  },
+  {
+   "Bllng_Bldg": 220200,
+   "Bllng_Land": 100200,
+   "Bllng_TOTAL": 320400,
+   "MapLot": "R01-091",
+   "OBJECTID": 9,
+   "OwnrName": "TESTOWNER E95225",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 307700,
+   "Bllng_Land": 97600,
+   "Bllng_TOTAL": 405300,
+   "MapLot": "R01-074",
+   "OBJECTID": 10,
+   "OwnrName": "TESTOWNER CD3E57",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 142300,
+   "Bllng_Land": 95400,
+   "Bllng_TOTAL": 237700,
+   "MapLot": "R01-012",
+   "OBJECTID": 11,
+   "OwnrName": "TESTOWNER 1CF86B",
+   "ScndOwner": "TESTOWNER 3A650A"
+  },
+  {
+   "Bllng_Bldg": 0,
+   "Bllng_Land": 71500,
+   "Bllng_TOTAL": 71500,
+   "MapLot": "R14-048",
+   "OBJECTID": 12,
+   "OwnrName": "TESTOWNER 14AF38 INC",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 2400,
+   "Bllng_Land": 228500,
+   "Bllng_TOTAL": 230900,
+   "MapLot": "R14-050",
+   "OBJECTID": 13,
+   "OwnrName": "TESTOWNER A6C514 LLC",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 225400,
+   "Bllng_Land": 100800,
+   "Bllng_TOTAL": 326200,
+   "MapLot": "R01-096-001",
+   "OBJECTID": 14,
+   "OwnrName": "TESTOWNER 337F9D",
+   "ScndOwner": "TESTOWNER B89DE8"
+  },
+  {
+   "Bllng_Bldg": 157300,
+   "Bllng_Land": 107000,
+   "Bllng_TOTAL": 264300,
+   "MapLot": "R01-072",
+   "OBJECTID": 15,
+   "OwnrName": "TESTOWNER E723E2",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 173400,
+   "Bllng_Land": 94200,
+   "Bllng_TOTAL": 267600,
+   "MapLot": "R01-071",
+   "OBJECTID": 16,
+   "OwnrName": "TESTOWNER C32553",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 278800,
+   "Bllng_Land": 125600,
+   "Bllng_TOTAL": 404400,
+   "MapLot": "R01-023-001",
+   "OBJECTID": 17,
+   "OwnrName": "TESTOWNER 63BB3C",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 133800,
+   "Bllng_Land": 109500,
+   "Bllng_TOTAL": 243300,
+   "MapLot": "R01-031",
+   "OBJECTID": 18,
+   "OwnrName": "TESTOWNER 6F4D54",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 429500,
+   "Bllng_Land": 117000,
+   "Bllng_TOTAL": 546500,
+   "MapLot": "R01-035-001",
+   "OBJECTID": 19,
+   "OwnrName": "TESTOWNER 7A9D6F",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 231300,
+   "Bllng_Land": 93700,
+   "Bllng_TOTAL": 325000,
+   "MapLot": "R01-098",
+   "OBJECTID": 20,
+   "OwnrName": "TESTOWNER 802565",
+   "ScndOwner": "TESTOWNER F17AA0"
+  },
+  {
+   "Bllng_Bldg": 0,
+   "Bllng_Land": 13400,
+   "Bllng_TOTAL": 13400,
+   "MapLot": "R15-098-002",
+   "OBJECTID": 21,
+   "OwnrName": "TESTOWNER 744330",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 253600,
+   "Bllng_Land": 178900,
+   "Bllng_TOTAL": 432500,
+   "MapLot": "R07-016",
+   "OBJECTID": 22,
+   "OwnrName": "TESTOWNER 8E88CC",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 11396600,
+   "Bllng_Land": 119100,
+   "Bllng_TOTAL": 11515700,
+   "MapLot": "R01-088-001",
+   "OBJECTID": 23,
+   "OwnrName": "TESTOWNER 179B5F",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 500100,
+   "Bllng_Land": 92800,
+   "Bllng_TOTAL": 592900,
+   "MapLot": "R01-045-001",
+   "OBJECTID": 24,
+   "OwnrName": "TESTOWNER 2C7E69 LLC",
+   "ScndOwner": ""
+  },
+  {
+   "Bllng_Bldg": 151400,
+   "Bllng_Land": 141500,
+   "Bllng_TOTAL": 292900,
+   "MapLot": "R01-001",
+   "OBJECTID": 25,
+   "OwnrName": "TESTOWNER 8FDAF8",
+   "ScndOwner": "TESTOWNER D573BA"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/EvllkkFm8v8CygAm/arcgis/rest/services/Warren_Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -69.2925833,
+    44.1168441
+   ]
+  },
+  {
+   "centroid": [
+    -69.2172997,
+    44.0752992
+   ]
+  },
+  {
+   "centroid": [
+    -69.2242572,
+    44.0792052
+   ]
+  },
+  {
+   "centroid": [
+    -69.2154135,
+    44.0892304
+   ]
+  },
+  {
+   "centroid": [
+    -69.2408711,
+    44.0641933
+   ]
+  },
+  {
+   "centroid": [
+    -69.1721517,
+    44.171644
+   ]
+  },
+  {
+   "centroid": [
+    -69.2569279,
+    44.1175237
+   ]
+  },
+  {
+   "centroid": [
+    -69.2196048,
+    44.0647619
+   ]
+  },
+  {
+   "centroid": [
+    -69.2208153,
+    44.0639951
+   ]
+  },
+  {
+   "centroid": [
+    -69.2171616,
+    44.0756044
+   ]
+  },
+  {
+   "centroid": [
+    -69.2266572,
+    44.0835081
+   ]
+  },
+  {
+   "centroid": [
+    -69.2480615,
+    44.1772509
+   ]
+  },
+  {
+   "centroid": [
+    -69.2624702,
+    44.1693825
+   ]
+  },
+  {
+   "centroid": [
+    -69.2167517,
+    44.0647834
+   ]
+  },
+  {
+   "centroid": [
+    -69.2193619,
+    44.076992
+   ]
+  },
+  {
+   "centroid": [
+    -69.2204628,
+    44.0765589
+   ]
+  },
+  {
+   "centroid": [
+    -69.2206266,
+    44.0797276
+   ]
+  },
+  {
+   "centroid": [
+    -69.2128371,
+    44.0861848
+   ]
+  },
+  {
+   "centroid": [
+    -69.2179029,
+    44.0842142
+   ]
+  },
+  {
+   "centroid": [
+    -69.2137698,
+    44.0882465
+   ]
+  },
+  {
+   "centroid": [
+    -69.3067977,
+    44.1516383
+   ]
+  },
+  {
+   "centroid": [
+    -69.2713712,
+    44.1151969
+   ]
+  },
+  {
+   "centroid": [
+    -69.215947,
+    44.0694895
+   ]
+  },
+  {
+   "centroid": [
+    -69.2222354,
+    44.0787714
+   ]
+  },
+  {
+   "centroid": [
+    -69.2279645,
+    44.0891699
+   ]
+  }
+ ],
+ "where": "(MapLot IS NOT NULL AND OwnrName > ' ') AND (1=1)"
+}

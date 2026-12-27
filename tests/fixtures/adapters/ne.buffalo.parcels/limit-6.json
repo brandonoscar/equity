@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER EF15D6",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 917C7F",
+   "Owner 2": "",
+   "Parcel": "040098000",
+   "Site Address": "5764 TEST ST",
+   "Site City": "RAVENNA",
+   "Site Zip": "68869",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 6607C7",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER BCE805",
+   "Owner 2": "",
+   "Parcel": "040722000",
+   "Site Address": "2476 TEST ST",
+   "Site City": "RAVENNA",
+   "Site Zip": "68869",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 3C3AAB",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 4B3936",
+   "Owner 2": "",
+   "Parcel": "080206012",
+   "Site Address": "",
+   "Site City": "HAZARD",
+   "Site Zip": "68844",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 3C3AAB",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 8A0E4B",
+   "Owner 2": "",
+   "Parcel": "080206015",
+   "Site Address": "6004 TEST ST",
+   "Site City": "HAZARD",
+   "Site Zip": "68844",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER EF096A",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 1E0CA1",
+   "Owner 2": "",
+   "Parcel": "100209060",
+   "Site Address": "1815 TEST ST",
+   "Site City": "PLEASANTON",
+   "Site Zip": "68866",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 48D719",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER EFACF0",
+   "Owner 2": "",
+   "Parcel": "240173390",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "customer": "TESTOWNER D537D0",
+   "due": "400",
+   "house_no": "TESTOWNER 6C47B0",
+   "list_as_of": "2023-12-31",
+   "name": "TESTOWNER 42EFB9",
+   "street": "TESTOWNER 502217",
+   "total_due": "400.00"
+  },
+  {
+   "customer": "TESTOWNER 1CB611",
+   "due": "100",
+   "house_no": "TESTOWNER 95A3B8",
+   "list_as_of": "2023-12-31",
+   "name": "TESTOWNER 1E1631",
+   "street": "TESTOWNER 56323B",
+   "total_due": "100.00"
+  }
+ ],
+ "url": "https://www.lauderdalecounty.org/wp-content/uploads/2025/09/Del-Gar-9-5-25.xlsx"
+}

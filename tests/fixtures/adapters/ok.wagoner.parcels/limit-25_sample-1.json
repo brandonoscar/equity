@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "ADD1": "TESTOWNER 8DAC94",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RC",
+   "IMPRV": 175373,
+   "LANDV": 68990,
+   "OBJECTID_1": 1,
+   "OWNERS": "TESTOWNER 5483F6",
+   "PARCELID": "301021-000009-001000",
+   "SITUS": " ",
+   "STATE": "OK",
+   "TOTALV": 244363,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 846744",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 78862,
+   "LANDV": 11270,
+   "OBJECTID_1": 2,
+   "OWNERS": "TESTOWNER A15643",
+   "PARCELID": "301012-000011-000000",
+   "SITUS": "TESTOWNER 4DF5DB",
+   "STATE": "OK",
+   "TOTALV": 90132,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 1F88BA",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 177698,
+   "LANDV": 22057,
+   "OBJECTID_1": 3,
+   "OWNERS": "TESTOWNER B126B4",
+   "PARCELID": "301022-000007-000000",
+   "SITUS": "TESTOWNER 818511",
+   "STATE": "OK",
+   "TOTALV": 199755,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER E675BD",
+   "ADD2": " ",
+   "CITY": "INOLA",
+   "CLASS": "RR",
+   "IMPRV": 297280,
+   "LANDV": 30757,
+   "OBJECTID_1": 4,
+   "OWNERS": "TESTOWNER 6DAB1C",
+   "PARCELID": "311052-000005-000000",
+   "SITUS": "TESTOWNER D88D97",
+   "STATE": "OK",
+   "TOTALV": 328037,
+   "ZIPCODE": "74036-"
+  },
+  {
+   "ADD1": "TESTOWNER 17657D",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 261484,
+   "LANDV": 20000,
+   "OBJECTID_1": 5,
+   "OWNERS": "TESTOWNER 60EEB8",
+   "PARCELID": "301011-000005-001000",
+   "SITUS": "TESTOWNER 0C0BDF",
+   "STATE": "OK",
+   "TOTALV": 281484,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 48C8D2",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 0,
+   "LANDV": 15000,
+   "OBJECTID_1": 6,
+   "OWNERS": "TESTOWNER CC0779",
+   "PARCELID": "311062-000005-000000",
+   "SITUS": "TESTOWNER EA05A3",
+   "STATE": "OK",
+   "TOTALV": 83308,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 683106",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RA",
+   "IMPRV": 0,
+   "LANDV": 404,
+   "OBJECTID_1": 7,
+   "OWNERS": "TESTOWNER 521D93 LLC",
+   "PARCELID": "301052-000005-000000",
+   "SITUS": " ",
+   "STATE": "OK",
+   "TOTALV": 404,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 746686",
+   "ADD2": " ",
+   "CITY": "TULSA",
+   "CLASS": "RR",
+   "IMPRV": 0,
+   "LANDV": 22770,
+   "OBJECTID_1": 8,
+   "OWNERS": "TESTOWNER D19CB6",
+   "PARCELID": "301012-000020-000000",
+   "SITUS": "TESTOWNER 492D13",
+   "STATE": "OK",
+   "TOTALV": 127264,
+   "ZIPCODE": "74128-"
+  },
+  {
+   "ADD1": "TESTOWNER AF6216",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 1158500,
+   "LANDV": 69265,
+   "OBJECTID_1": 9,
+   "OWNERS": "TESTOWNER 521D93 LLC",
+   "PARCELID": "301052-000002-000000",
+   "SITUS": "TESTOWNER 9D85FE",
+   "STATE": "OK",
+   "TOTALV": 1227765,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 216018",
+   "ADD2": " ",
+   "CITY": "BROKEN ARROW",
+   "CLASS": "UR",
+   "IMPRV": 211574,
+   "LANDV": 45000,
+   "OBJECTID_1": 10,
+   "OWNERS": "TESTOWNER 8CF303",
+   "PARCELID": "001423-005019-000000",
+   "SITUS": "TESTOWNER 647489",
+   "STATE": "OK",
+   "TOTALV": 256574,
+   "ZIPCODE": "74014-0000"
+  },
+  {
+   "ADD1": "TESTOWNER A23911",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 0,
+   "LANDV": 23000,
+   "OBJECTID_1": 11,
+   "OWNERS": "TESTOWNER 666FF5",
+   "PARCELID": "301012-000018-000000",
+   "SITUS": "TESTOWNER F3D2F2",
+   "STATE": "OK",
+   "TOTALV": 23000,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER FBBE54",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 125608,
+   "LANDV": 25070,
+   "OBJECTID_1": 12,
+   "OWNERS": "TESTOWNER DF97C2",
+   "PARCELID": "301012-000012-000000",
+   "SITUS": "TESTOWNER 659B9C",
+   "STATE": "OK",
+   "TOTALV": 150678,
+   "ZIPCODE": "74015-0000"
+  },
+  {
+   "ADD1": "TESTOWNER 7C7172",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 216727,
+   "LANDV": 23000,
+   "OBJECTID_1": 13,
+   "OWNERS": "TESTOWNER 70116F",
+   "PARCELID": "301012-000005-000000",
+   "SITUS": "TESTOWNER 9DEF52",
+   "STATE": "OK",
+   "TOTALV": 239727,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 4B97E1",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RA",
+   "IMPRV": 260540,
+   "LANDV": 16671,
+   "OBJECTID_1": 14,
+   "OWNERS": "TESTOWNER 58F296",
+   "PARCELID": "311061-000011-001000",
+   "SITUS": "TESTOWNER 040C6E",
+   "STATE": "OK",
+   "TOTALV": 277211,
+   "ZIPCODE": "74015-0000"
+  },
+  {
+   "ADD1": "TESTOWNER CD8414",
+   "ADD2": "TESTOWNER 587000",
+   "CITY": "CHINO",
+   "CLASS": "UC",
+   "IMPRV": 6394214,
+   "LANDV": 357297,
+   "OBJECTID_1": 15,
+   "OWNERS": "TESTOWNER CCB90A LLC",
+   "PARCELID": "301062-000001-000000",
+   "SITUS": "TESTOWNER 11942D",
+   "STATE": "CA",
+   "TOTALV": 6751511,
+   "ZIPCODE": "95926-"
+  },
+  {
+   "ADD1": "TESTOWNER 3E8AA2",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "EX2",
+   "IMPRV": 674645,
+   "LANDV": 440000,
+   "OBJECTID_1": 16,
+   "OWNERS": "TESTOWNER FEF4F8",
+   "PARCELID": "301062-000002-000000",
+   "SITUS": "TESTOWNER F4D5A5",
+   "STATE": "OK",
+   "TOTALV": 1114645,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER FBB5DC",
+   "ADD2": " ",
+   "CITY": "BROKEN ARROW",
+   "CLASS": "UC",
+   "IMPRV": 744002,
+   "LANDV": 179454,
+   "OBJECTID_1": 17,
+   "OWNERS": "TESTOWNER 89743B",
+   "PARCELID": "008017-001001-000000",
+   "SITUS": "TESTOWNER 2FE996",
+   "STATE": "OK",
+   "TOTALV": 923456,
+   "ZIPCODE": "74012-"
+  },
+  {
+   "ADD1": "TESTOWNER 47F684",
+   "ADD2": " ",
+   "CITY": "PORTER",
+   "CLASS": "RA",
+   "IMPRV": 35780,
+   "LANDV": 7863,
+   "OBJECTID_1": 18,
+   "OWNERS": "TESTOWNER D9D2A2",
+   "PARCELID": "181282-000010-000000",
+   "SITUS": " ",
+   "STATE": "OK",
+   "TOTALV": 43643,
+   "ZIPCODE": "74454-"
+  },
+  {
+   "ADD1": "TESTOWNER 0FEA43",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 127881,
+   "LANDV": 115000,
+   "OBJECTID_1": 19,
+   "OWNERS": "TESTOWNER B2E0E3",
+   "PARCELID": "301014-000004-000000",
+   "SITUS": "TESTOWNER E7C6F0",
+   "STATE": "OK",
+   "TOTALV": 242881,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER F2097C",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 604775,
+   "LANDV": 107997,
+   "OBJECTID_1": 20,
+   "OWNERS": "TESTOWNER 9575F5",
+   "PARCELID": "301014-000006-000000",
+   "SITUS": "TESTOWNER 0CC197",
+   "STATE": "OK",
+   "TOTALV": 712772,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER B25344",
+   "ADD2": " ",
+   "CITY": "PRYOR",
+   "CLASS": "RA",
+   "IMPRV": 0,
+   "LANDV": 2793,
+   "OBJECTID_1": 21,
+   "OWNERS": "TESTOWNER 01C5FD INC",
+   "PARCELID": "131051-000003-000000",
+   "SITUS": " ",
+   "STATE": "OK",
+   "TOTALV": 2793,
+   "ZIPCODE": "74362-0000"
+  },
+  {
+   "ADD1": "TESTOWNER A0B80F",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 33166,
+   "LANDV": 45860,
+   "OBJECTID_1": 22,
+   "OWNERS": "TESTOWNER 1EDC23",
+   "PARCELID": "301011-000047-000000",
+   "SITUS": "TESTOWNER FDA44F",
+   "STATE": "OK",
+   "TOTALV": 79026,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER ACE192",
+   "ADD2": " ",
+   "CITY": "CATOOSA",
+   "CLASS": "RR",
+   "IMPRV": 136215,
+   "LANDV": 28770,
+   "OBJECTID_1": 23,
+   "OWNERS": "TESTOWNER 852F95",
+   "PARCELID": "001682-001006-000000",
+   "SITUS": "TESTOWNER DE1F89",
+   "STATE": "OK",
+   "TOTALV": 164985,
+   "ZIPCODE": "74015-"
+  },
+  {
+   "ADD1": "TESTOWNER 742F51",
+   "ADD2": " ",
+   "CITY": "CLAREMORE",
+   "CLASS": "RR",
+   "IMPRV": 131570,
+   "LANDV": 25144,
+   "OBJECTID_1": 24,
+   "OWNERS": "TESTOWNER AFB3FD",
+   "PARCELID": "001682-001007-000000",
+   "SITUS": "TESTOWNER 41C1B8",
+   "STATE": "OK",
+   "TOTALV": 156714,
+   "ZIPCODE": "74019-"
+  },
+  {
+   "ADD1": "TESTOWNER 438814",
+   "ADD2": " ",
+   "CITY": "BROKEN ARROW",
+   "CLASS": "RR",
+   "IMPRV": 153536,
+   "LANDV": 31050,
+   "OBJECTID_1": 25,
+   "OWNERS": "TESTOWNER 60B8EE",
+   "PARCELID": "311073-000013-002000",
+   "SITUS": "TESTOWNER 028AF1",
+   "STATE": "OK",
+   "TOTALV": 184586,
+   "ZIPCODE": "74014-"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/isyssYY3DsxBggm1/arcgis/rest/services/ENERGOV_FS/FeatureServer/6",
+ "shapes": [
+  {
+   "centroid": [
+    -95.6733246,
+    36.1613254
+   ]
+  },
+  {
+   "centroid": [
+    -95.6722628,
+    36.1613129
+   ]
+  },
+  {
+   "centroid": [
+    -95.6855407,
+    36.1614199
+   ]
+  },
+  {
+   "centroid": [
+    -95.6356838,
+    36.1611759
+   ]
+  },
+  {
+   "centroid": [
+    -95.663366,
+    36.1608052
+   ]
+  },
+  {
+   "centroid": [
+    -95.6519885,
+    36.1606254
+   ]
+  },
+  {
+   "centroid": [
+    -95.7435409,
+    36.1615663
+   ]
+  },
+  {
+   "centroid": [
+    -95.6642224,
+    36.1607971
+   ]
+  },
+  {
+   "centroid": [
+    -95.7389616,
+    36.1615142
+   ]
+  },
+  {
+   "centroid": [
+    -95.7546772,
+    36.1035581
+   ]
+  },
+  {
+   "centroid": [
+    -95.6656209,
+    36.1608142
+   ]
+  },
+  {
+   "centroid": [
+    -95.6723076,
+    36.1608778
+   ]
+  },
+  {
+   "centroid": [
+    -95.6684949,
+    36.1608436
+   ]
+  },
+  {
+   "centroid": [
+    -95.6423868,
+    36.1592703
+   ]
+  },
+  {
+   "centroid": [
+    -95.7558453,
+    36.1613738
+   ]
+  },
+  {
+   "centroid": [
+    -95.7571858,
+    36.1612834
+   ]
+  },
+  {
+   "centroid": [
+    -95.6910045,
+    36.0612025
+   ]
+  },
+  {
+   "centroid": [
+    -95.4080992,
+    35.8370975
+   ]
+  },
+  {
+   "centroid": [
+    -95.6600174,
+    36.1484723
+   ]
+  },
+  {
+   "centroid": [
+    -95.6596391,
+    36.1502696
+   ]
+  },
+  {
+   "centroid": [
+    -95.417291,
+    35.8081293
+   ]
+  },
+  {
+   "centroid": [
+    -95.6616612,
+    36.1593925
+   ]
+  },
+  {
+   "centroid": [
+    -95.6608405,
+    36.1603469
+   ]
+  },
+  {
+   "centroid": [
+    -95.6600297,
+    36.1604169
+   ]
+  },
+  {
+   "centroid": [
+    -95.6484901,
+    36.1357496
+   ]
+  }
+ ],
+ "where": "1=1"
+}

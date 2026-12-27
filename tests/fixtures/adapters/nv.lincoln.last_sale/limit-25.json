@@ -1,0 +1,181 @@
+{
+ "layer": "https://services7.arcgis.com/zEd0UM6DWpfqnURg/arcgis/rest/services/Tax_Parcels_Viewer/FeatureServer/0",
+ "rows": [
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 2,
+   "dos": "11-09-2022",
+   "dsp_strap": "005-031-03",
+   "price": 0
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 5,
+   "dos": "06-04-2024",
+   "dsp_strap": "005-121-08",
+   "price": 0
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 6,
+   "dos": "12-29-2004",
+   "dsp_strap": "005-121-02",
+   "price": 33660000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 7,
+   "dos": "12-29-2004",
+   "dsp_strap": "005-121-04",
+   "price": 33660000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 9,
+   "dos": "12-29-2004",
+   "dsp_strap": "005-121-06",
+   "price": 33660000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 10,
+   "dos": "12-29-2004",
+   "dsp_strap": "005-121-12",
+   "price": 33660000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 11,
+   "dos": "09-17-2004",
+   "dsp_strap": "005-131-14",
+   "price": 4500000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 12,
+   "dos": "09-17-2004",
+   "dsp_strap": "005-161-03",
+   "price": 4500000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 18,
+   "dos": "12-29-2004",
+   "dsp_strap": "005-171-13",
+   "price": 33660000
+  },
+  {
+   "DOCNUM": "121195",
+   "OBJECTID_12": 23,
+   "dos": "01-11-2005",
+   "dsp_strap": "005-251-17",
+   "price": 31000
+  },
+  {
+   "DOCNUM": "128555",
+   "OBJECTID_12": 24,
+   "dos": "09-11-2025",
+   "dsp_strap": "005-231-36",
+   "price": 385000
+  },
+  {
+   "DOCNUM": "118582",
+   "OBJECTID_12": 25,
+   "dos": "09-24-2021",
+   "dsp_strap": "005-251-11",
+   "price": 85000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 28,
+   "dos": "08-03-1994",
+   "dsp_strap": "006-041-56",
+   "price": 6000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 29,
+   "dos": "01-08-2025",
+   "dsp_strap": "006-041-02",
+   "price": 44000
+  },
+  {
+   "DOCNUM": "149131",
+   "OBJECTID_12": 30,
+   "dos": "04-30-2021",
+   "dsp_strap": "011-191-18",
+   "price": 260000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 32,
+   "dos": "02-15-2005",
+   "dsp_strap": "006-041-01",
+   "price": 9900
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 34,
+   "dos": "08-14-2020",
+   "dsp_strap": "006-041-17",
+   "price": 320000
+  },
+  {
+   "DOCNUM": "120127",
+   "OBJECTID_12": 35,
+   "dos": "03-05-2019",
+   "dsp_strap": "006-041-62",
+   "price": 45000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 36,
+   "dos": "11-13-2012",
+   "dsp_strap": "006-041-72",
+   "price": 40000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 37,
+   "dos": "10-22-2013",
+   "dsp_strap": "006-041-35",
+   "price": 152000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 38,
+   "dos": "06-24-2025",
+   "dsp_strap": "006-041-32",
+   "price": 45000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 39,
+   "dos": "09-26-2003",
+   "dsp_strap": "006-041-50",
+   "price": 40000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 41,
+   "dos": "12-26-2000",
+   "dsp_strap": "006-031-07",
+   "price": 100000
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 44,
+   "dos": "10-15-2009",
+   "dsp_strap": "006-071-02",
+   "price": 0
+  },
+  {
+   "DOCNUM": " ",
+   "OBJECTID_12": 49,
+   "dos": "05-16-2007",
+   "dsp_strap": "006-181-02",
+   "price": 34925200
+  }
+ ],
+ "where": "(dos > ' ')"
+}

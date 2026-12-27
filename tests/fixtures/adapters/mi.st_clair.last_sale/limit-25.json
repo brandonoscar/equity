@@ -1,0 +1,181 @@
+{
+ "layer": "https://maps.stclaircounty.org/GeoCortex_wa/rest/services/Public_GISweb/TaxParcels_History/MapServer/17",
+ "rows": [
+  {
+   "OBJECTID": 6,
+   "PARCEL_NUMBER": "74-26-020-1002-000",
+   "lastSaleDate": 966916800000,
+   "lastSalePrice": 960000.0,
+   "liberpage": "4423/799"
+  },
+  {
+   "OBJECTID": 10,
+   "PARCEL_NUMBER": "74-14-928-0006-000",
+   "lastSaleDate": 1078117200000,
+   "lastSalePrice": 0.0,
+   "liberpage": null
+  },
+  {
+   "OBJECTID": 11,
+   "PARCEL_NUMBER": "74-15-008-1001-000",
+   "lastSaleDate": 784875600000,
+   "lastSalePrice": 2125000.0,
+   "liberpage": "1758/795"
+  },
+  {
+   "OBJECTID": 14,
+   "PARCEL_NUMBER": "74-14-056-0001-000",
+   "lastSaleDate": 563000400000,
+   "lastSalePrice": 190000.0,
+   "liberpage": "1195/0297"
+  },
+  {
+   "OBJECTID": 15,
+   "PARCEL_NUMBER": "74-22-033-3002-000",
+   "lastSaleDate": 1709182800000,
+   "lastSalePrice": 3742705.0,
+   "liberpage": null
+  },
+  {
+   "OBJECTID": 28,
+   "PARCEL_NUMBER": "74-31-002-2001-000",
+   "lastSaleDate": 906091200000,
+   "lastSalePrice": 155000.0,
+   "liberpage": "1797/172"
+  },
+  {
+   "OBJECTID": 33,
+   "PARCEL_NUMBER": "74-17-045-0001-000",
+   "lastSaleDate": 882075600000,
+   "lastSalePrice": 2500.0,
+   "liberpage": "1696/829"
+  },
+  {
+   "OBJECTID": 35,
+   "PARCEL_NUMBER": "74-16-020-1002-000",
+   "lastSaleDate": 1198818000000,
+   "lastSalePrice": 2200000.0,
+   "liberpage": "3809/415"
+  },
+  {
+   "OBJECTID": 36,
+   "PARCEL_NUMBER": "74-21-008-1001-001",
+   "lastSaleDate": 1480482000000,
+   "lastSalePrice": 1848000.0,
+   "liberpage": "4784/954"
+  },
+  {
+   "OBJECTID": 43,
+   "PARCEL_NUMBER": "74-09-005-1001-000",
+   "lastSaleDate": 1736226000000,
+   "lastSalePrice": 1760525.0,
+   "liberpage": null
+  },
+  {
+   "OBJECTID": 46,
+   "PARCEL_NUMBER": "74-22-034-1001-000",
+   "lastSaleDate": 1071464400000,
+   "lastSalePrice": 500000.0,
+   "liberpage": null
+  },
+  {
+   "OBJECTID": 48,
+   "PARCEL_NUMBER": "74-27-003-1002-000",
+   "lastSaleDate": 1273464000000,
+   "lastSalePrice": 0.0,
+   "liberpage": "4045/297"
+  },
+  {
+   "OBJECTID": 51,
+   "PARCEL_NUMBER": "74-21-014-3001-000",
+   "lastSaleDate": 1007355600000,
+   "lastSalePrice": 2071000.0,
+   "liberpage": "4497/027"
+  },
+  {
+   "OBJECTID": 53,
+   "PARCEL_NUMBER": "74-26-032-3001-000",
+   "lastSaleDate": 914216400000,
+   "lastSalePrice": 400000.0,
+   "liberpage": "3836/711"
+  },
+  {
+   "OBJECTID": 56,
+   "PARCEL_NUMBER": "74-26-033-2001-000",
+   "lastSaleDate": 1426478400000,
+   "lastSalePrice": 700000.0,
+   "liberpage": "4713/396"
+  },
+  {
+   "OBJECTID": 60,
+   "PARCEL_NUMBER": "74-14-618-0061-000",
+   "lastSaleDate": 842328000000,
+   "lastSalePrice": 600000.0,
+   "liberpage": "4342/791"
+  },
+  {
+   "OBJECTID": 61,
+   "PARCEL_NUMBER": "74-29-022-2002-000",
+   "lastSaleDate": 692254800000,
+   "lastSalePrice": 65000.0,
+   "liberpage": "3730 P 1"
+  },
+  {
+   "OBJECTID": 62,
+   "PARCEL_NUMBER": "74-20-019-1007-001",
+   "lastSaleDate": 1356670800000,
+   "lastSalePrice": 1000000.0,
+   "liberpage": "4352/0440"
+  },
+  {
+   "OBJECTID": 63,
+   "PARCEL_NUMBER": "74-26-034-1001-000",
+   "lastSaleDate": 1253678400000,
+   "lastSalePrice": 500000.0,
+   "liberpage": "5365/067"
+  },
+  {
+   "OBJECTID": 64,
+   "PARCEL_NUMBER": "74-11-024-1001-000",
+   "lastSaleDate": 1042779600000,
+   "lastSalePrice": 0.0,
+   "liberpage": "2627/733"
+  },
+  {
+   "OBJECTID": 65,
+   "PARCEL_NUMBER": "74-29-033-2001-000",
+   "lastSaleDate": 897192000000,
+   "lastSalePrice": 70000.0,
+   "liberpage": null
+  },
+  {
+   "OBJECTID": 66,
+   "PARCEL_NUMBER": "74-09-008-2002-000",
+   "lastSaleDate": 1490155200000,
+   "lastSalePrice": 880000.0,
+   "liberpage": "4815/213 4815/213"
+  },
+  {
+   "OBJECTID": 68,
+   "PARCEL_NUMBER": "74-03-053-0004-000",
+   "lastSaleDate": 1641531600000,
+   "lastSalePrice": 28600000.0,
+   "liberpage": "5485/754"
+  },
+  {
+   "OBJECTID": 69,
+   "PARCEL_NUMBER": "74-21-014-2001-200",
+   "lastSaleDate": 1007355600000,
+   "lastSalePrice": 1710721.0,
+   "liberpage": "4497/027"
+  },
+  {
+   "OBJECTID": 72,
+   "PARCEL_NUMBER": "74-14-618-0007-000",
+   "lastSaleDate": 1521777600000,
+   "lastSalePrice": 2000000.0,
+   "liberpage": "4941/466"
+  }
+ ],
+ "where": "(lastSaleDate >= DATE '1901-01-01' AND lastSaleDate <= CURRENT_TIMESTAMP)"
+}

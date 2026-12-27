@@ -1,0 +1,28 @@
+source_id: mi.mason.last_sale
+state: MI
+county_fips: "26105"
+# Mason County MI parcel layer (the layer mi.mason.parcels reads; 24,760 rows, 18,503 with
+# LatestSale on 2026-12-23): each parcel's latest sale as the layer carries it. Liberpage is the
+# deed's liber and page or document number. One DEED instrument per parcel and sale date, the
+# seller as grantor, the price as consideration (0 or blank = none), linked to 26105-<pnum>: the
+# mi.mason.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services6.arcgis.com/eojfSqF7rM94Z7MZ/arcgis/rest/services/Parcels_2026/FeatureServer/3
+where: "LatestSale >= DATE '1901-01-01' AND LatestSale <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, pnum, LatestSale, SalePrice, Liberpage, Grantor]
+date_field: LatestSale
+single_partition: true
+uid: [pnum, LatestSale]
+doc_type: DEED
+doc_type_raw: Mason County MI assessor last sale
+consideration: SalePrice
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: pnum, county_fips: "26105"}   # = mi.mason.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=181a7b95f05642f5b18d63169810aead
+  summary: "Mason County Equalization's ArcGIS Online org (item owner masoncounty_equalization; its public items are the county's Property, Owner and Parcels 2026 layers) item 'Parcels 2026', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

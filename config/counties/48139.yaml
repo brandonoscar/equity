@@ -1,0 +1,44 @@
+source_id: tx.ellis.parcels
+state: TX
+# 'Ellis County Parcel Ownership Data' (hosted feature layer Ellis_County_Parcel_Ownership in
+# the City of Red Oak's ArcGIS Online org, item owner jbinford1; whole-county Ellis Appraisal
+# District parcels and roll as the district publishes them on its GIS data page; 101,505 rows
+# for 100,802 property ids on 2026-12-22, item modified 2026-08): owner, owner mailing
+# address, situs, 2026 land / improvement / market value, last deed (instrument number, date).
+# tx.statewide.parcels (StratMap, annual) covers the same county once a year.
+# The county's own server (ecgis.co.ellis.tx.us) does not answer from here.
+# secondname mixes second owners and care-of lines ('C/O ...' on 1,435 of 6,999 filled rows),
+# so it is kept as personal data only. volume / page hold a date ('20240808') and clerk codes
+# ('DG', 'IG', 'MV' ...), not a book and page, so they are not mapped.
+layer_url: https://services7.arcgis.com/URKkSE6MsjA926qB/arcgis/rest/services/Ellis_County_Parcel_Ownership/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "139"}
+fields:
+  parcel_id: pid           # ECAD property id, e.g. 139519 (refid2 'R000172996', geoid is the map id)
+  owner1: fileasname       # blank on 1,185 rows
+  mail_line1: owneraddr
+  mail_line2: ownersuite   # filled on 20 rows
+  mail_city: ownercity
+  mail_state: ownerstate
+  mail_zip: ownerzip       # ZIP+4 as '75154-3328'
+  situs_line1: {join: [streetnum, streetpre, streetnam, streetsuf]}
+  situs_city: streetcity
+  situs_state: {const: TX}
+  situs_zip: streetzip
+  tax_year: valueyear      # 2026 on every row on 2026-12-22
+  land_value: ownerland
+  bldg_value: ownerimpro
+  total_value: ownermarke
+  deed_number: instrument  # county clerk instrument number, e.g. '2424955'; '0' / blank on 17,982 rows
+  deed_date: {date_of: deeddt}
+extra_pii: [secondname, streetnum, streetnam, volume]
+value_basis: "ownerland / ownerimpro / ownermarke = the owner's land, improvement and market value as the Ellis Appraisal District roll gives them for valueyear (2026 on every row on 2026-12-22; ownermarke is 0 on 1 row). No exemption field, so homestead is not mapped. instrument with deeddt = the district's last deed of record (deedorder 1 on 94,727 rows, 2 or more on 5,309, 0 on 1,469), written as an instrument linked to the account (no parties, no price, no document type); volume / page are not a book and page and are not used."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c1e5dcd1f0824013b19d0a3c8366669f
+  summary: "Public hosted feature service in the City of Red Oak's ArcGIS Online org (item 'Ellis County Parcel Ownership Data', owner jbinford1, who also publishes the city's utility, boundary and road-closure layers; accessInformation 'Ellis County, Texas Appraisal District. https://www.elliscad.com/gis-data'), no login, token or fee. Item licenseInfo is a disclaimer only: 'This product is for informational purposes and may not have been prepared for or be suitable for legal, engineering, or surveying purposes ... The requester acknowledges and accepts all limitations'; the description says the data 'is provided by the Ellis County Appraisal District and is intended for informational purposes' (read 2026-12-22). No licence, redistribution, commercial-use or consent clause. The district's site (elliscad.com) is a script-only property portal with no readable terms page. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

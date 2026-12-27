@@ -1,0 +1,32 @@
+source_id: ia.monroe.tax_sale
+state: IA
+county_fips: "19135"
+# Monroe County IA parcel layer (edited 2026-12-21): the parcels the county flags TAXSALE = 'Y'
+# (190 of 16,602 rows on 2026-12-23), with the owner. No certificate, amount or sale date is
+# published. An Iowa tax sale certificate is a lien on the parcel (Iowa Code ch. 446-447); senior,
+# not a judgment. The date is the day the list was read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services3.arcgis.com/rPGIngGsuNJl5jbk/arcgis/rest/services/Monroe_Features/FeatureServer/0
+where: "TAXSALE = 'Y'"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, PRIMARY_NAME1, PRIMARY_ADDR1, PRIMARY_CTYSTZP, TAXSALE]
+address_split: {field: PRIMARY_CTYSTZP, prefix: m_, form: city_state_zip}
+extra_pii: [PRIMARY_CTYSTZP]
+listed_on: listed_on
+date_field: listed_on
+uid: PIN
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Monroe County parcel flagged at tax sale
+parties:
+  - role: debtor
+    name: PRIMARY_NAME1
+    address: {line1: PRIMARY_ADDR1, city: m_city, state: m_state, zip: m_zip}
+  - {role: creditor, const: Monroe County Treasurer}
+parcel: {kind: pin, field: PIN, county_fips: "19135"}   # = ia.monroe.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=db817f481d7847e697aa48cb58624fb4
+  summary: "Public item 'Monroe_Features' (Monroe County, Iowa parcels, owner pfreshwater), no login, token or fee; no licenseInfo (read 2026-12-23). services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

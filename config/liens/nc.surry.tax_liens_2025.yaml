@@ -1,0 +1,43 @@
+source_id: nc.surry.tax_liens_2025
+state: NC
+county_fips: "37171"   # Surry County (Dobson)
+# Surry County Tax Collector, 'Advertisement of Unpaid 2025 Real Estate Taxes': the yearly
+# notice of tax liens on real estate (G.S. 105-369), dated March 25, 2026, payments through March
+# 13, for the county and the towns of Dobson and Pilot Mountain. 2,165 lines, $1,041,619.20 as
+# added from the file; it prints no total. Three columns a page, one line a parcel: the owner of
+# record on January 6, 2026, the size, the amount due (no interest) and the 12-digit parcel
+# number, the same id as in nc.statewide.parcels, so a lien links to its parcel. Three lines
+# repeat another in full and are read once; two print no acreage. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.co.surry.nc.us/document_center/Tax/Delinquent%20List/Advertisement%20of%20Unpaid%202025%20Real%20Estate%20Taxes.pdf
+header: (every line)
+pdf_blocks:
+  start: '\$ ?[0-9,]+\.[0-9]{2} *[0-9]{12}\s*$'
+  drop: '^(?!.*\$ ?[0-9,]+\.[0-9]{2} *[0-9]{12}\s*$)'   # every other line is prose or a heading
+  columns: '^\s*OWNER'
+  run_sep: ' '
+  fields:
+    owner: '^(.*?) +(?:[0-9,.]+ *)?(?:AC|LT) *\$'
+    description: ' ([0-9,.]+ *(?:AC|LT)) *\$'
+    amount_due: '\$ ?([0-9,]+\.[0-9]{2})'
+    parcel_number: '([0-9]{12})$'
+  doc_fields:
+    advertised_on: 'COLLECTOR, +[A-Z]+DAY, +([A-Z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [owner, amount_due, parcel_number]
+text_dates: [advertised_on]
+date_field: advertised_on
+uid: [parcel_number, description, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Surry County 2025 real estate tax lien (advertised March 2026)
+amount: amount_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Surry County Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "37171"}
+extra_pii: [owner]
+terms:
+  url: https://www.co.surry.nc.us/document_center/Tax/Delinquent%20List/Advertisement%20of%20Unpaid%202025%20Real%20Estate%20Taxes.pdf
+  summary: "Surry County NC Tax Collector's statutory advertisement of unpaid real estate taxes, a free PDF on the county site; no login, CAPTCHA or fee; no reuse restriction stated in the file; robots.txt is empty."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

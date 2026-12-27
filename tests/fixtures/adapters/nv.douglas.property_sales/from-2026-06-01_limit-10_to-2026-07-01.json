@@ -1,0 +1,139 @@
+{
+ "rows": [
+  {
+   "adj_sale_price": "85000",
+   "book": "",
+   "buyer_name": "TESTOWNER 659FE6",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "1035089",
+   "page": "",
+   "property_id": "0923-07-000-015",
+   "sale_date": "2026-06-30",
+   "seller_name": "TESTOWNER CBA1C9",
+   "transaction_description": "VALID SALE"
+  },
+  {
+   "adj_sale_price": "0",
+   "book": "",
+   "buyer_name": "TESTOWNER 20519E",
+   "instrument_code": "AFF",
+   "instrument_description": "AFFIDAVIT TERM JOINT TENANCY",
+   "instrument_number": "1034574",
+   "page": "",
+   "property_id": "0923-08-000-006",
+   "sale_date": "2026-06-17",
+   "seller_name": "TESTOWNER 4346D9",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "adj_sale_price": "85000",
+   "book": "",
+   "buyer_name": "TESTOWNER 06386D",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "1034475",
+   "page": "",
+   "property_id": "0923-17-000-016",
+   "sale_date": "2026-06-15",
+   "seller_name": "TESTOWNER B6DA6C",
+   "transaction_description": "VALID SALE"
+  },
+  {
+   "adj_sale_price": "165000",
+   "book": "",
+   "buyer_name": "TESTOWNER 60C941",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "1034658",
+   "page": "",
+   "property_id": "0923-18-000-011",
+   "sale_date": "2026-06-22",
+   "seller_name": "TESTOWNER 2DACCB",
+   "transaction_description": "VALID SALE"
+  },
+  {
+   "adj_sale_price": "0",
+   "book": "",
+   "buyer_name": "TESTOWNER 0D2724",
+   "instrument_code": "MIS",
+   "instrument_description": "MISC DOC/OTHER",
+   "instrument_number": "1034240",
+   "page": "",
+   "property_id": "1021-00-001-057",
+   "sale_date": "2026-06-08",
+   "seller_name": "TESTOWNER FBF1EB",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "adj_sale_price": "199000",
+   "book": "",
+   "buyer_name": "TESTOWNER 59C3A6",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "1033955",
+   "page": "",
+   "property_id": "1021-00-001-065",
+   "sale_date": "2026-06-02",
+   "seller_name": "TESTOWNER 31440B",
+   "transaction_description": "VALID SALE"
+  },
+  {
+   "adj_sale_price": "0",
+   "book": "",
+   "buyer_name": "TESTOWNER 6046DD",
+   "instrument_code": "CTO",
+   "instrument_description": "COURT ORDER",
+   "instrument_number": "1034298",
+   "page": "",
+   "property_id": "1022-09-002-001",
+   "sale_date": "2026-06-09",
+   "seller_name": "TESTOWNER DF08F8",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "adj_sale_price": "334900",
+   "book": "",
+   "buyer_name": "TESTOWNER 560DC0",
+   "instrument_code": "GBS",
+   "instrument_description": "GRANT BARGAIN SALE DEED",
+   "instrument_number": "1034291",
+   "page": "",
+   "property_id": "1022-09-002-015",
+   "sale_date": "2026-06-09",
+   "seller_name": "TESTOWNER C20B1C",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "adj_sale_price": "0",
+   "book": "",
+   "buyer_name": "TESTOWNER 4DBEAB",
+   "instrument_code": "AFF",
+   "instrument_description": "AFFIDAVIT TERM JOINT TENANCY",
+   "instrument_number": "1034612",
+   "page": "",
+   "property_id": "1022-09-002-026",
+   "sale_date": "2026-06-18",
+   "seller_name": "TESTOWNER AFEB47",
+   "transaction_description": "NON SALE"
+  },
+  {
+   "adj_sale_price": "0",
+   "book": "",
+   "buyer_name": "TESTOWNER 2BAC7A",
+   "instrument_code": "MIS",
+   "instrument_description": "MISC DOC/OTHER",
+   "instrument_number": "1034045",
+   "page": "",
+   "property_id": "1022-09-002-047",
+   "sale_date": "2026-06-02",
+   "seller_name": "TESTOWNER A02A20",
+   "transaction_description": "NON SALE"
+  }
+ ],
+ "search": {
+  "query[sale][dos_max]": "2026-06-30",
+  "query[sale][dos_min]": "2026-06-01"
+ },
+ "url": "https://douglasnv-search.gsacorp.io"
+}

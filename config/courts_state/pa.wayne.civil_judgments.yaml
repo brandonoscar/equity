@@ -1,0 +1,90 @@
+# Wayne County (PA): the prothonotary's weekly judgment docket and civil actions, as printed in the
+# county's official legal journal, the Wayne County Legal Journal
+# (https://www.palegalads.org/legal-ads/wayne-county). Read by
+# src/equity/adapters/pa/wayne_journal.py (see its docstring).
+platform: pa_wayne_journal
+source_id: pa.wayne.civil_judgments
+county: Wayne
+fips: "42127"
+slug: wayne-county
+# The site's archive starts in April 2019 (volume 9), inside the 10-year window.
+oldest_issue: [6, 40]
+# What a description on the judgment docket is: the first pattern that fits its letters (capitals,
+# spaces and marks dropped, since the press drops and mixes them). `event`: an event on the
+# judgment of that number; `ignore`: a docket entry only; else a judgment. judgment_type is 'other'
+# for tax and municipal liens, as in the other Pennsylvania counties.
+entries:
+  "GARNISHEE|GARN/|ATTACHMT|ATTCH|ATTACHMENT": {ignore: true}
+  "^PARTIAL|^PART/": {ignore: true}
+  "SAT?[A-Z]{0,2}S?FA?S?[CS]?T|SATISF|SATSF|SAISF|SATIF|SATISTAC": {event: satisfied}
+  "^RELEASEOF(JUDG|LIENS?$)": {event: satisfied}   # released: nothing left to collect on it
+  "^SAT/JUDGFILED": {event: vacated}
+  "LISPENDENS|MECH|WAIV|STIPVS|CONTRACTOR|NONPROS|QUIETTITLE": {ignore: true}
+  "OPENED|WITHDRAW|DISCONT|DISSOLV|REMOV|^STATUARYLIENTEXAS": {ignore: true}
+  "(VACATE|STRICKEN|STRIKE|VAC).*VERDICT": {ignore: true}
+  "^VACATE|JUDG[A-Z]*STRICKEN|^STRICKEN|STRIKEJUDG|FILEDINERROR|CTORDERSTRICKEN": {event: vacated}
+  "^(WRITOFREVIVI?AL|JUDGMENT(ON|OF)REVIVAL)": {event: revived}
+  "REVIVAL|SCIREFAC|SUGGESTION": {ignore: true}
+  "^(CONSOLIDATED|AMENDED|AMEND)?WRIT(OF)?EX(EC|ECUTION)?(UTION)?$": {event: execution_issued}
+  "WRIT": {ignore: true}
+  "ASSIGN": {event: assigned}
+  "EJECTM|POSSESS|DECLARATORY|PRELIMINARY|VERDICT|REASS|^AMEND|REDEMPTION|ESTATECLAIM": {ignore: true}
+  "^FEDERALTAXLIEN": {filing_kind: certified_copy, judgment_type: other}
+  "^\\.?(STATE|STATUTORY)?TAXLIEN": {filing_kind: certified_copy, judgment_type: other}
+  "^DEFICIENCYJUDG": {judgment_type: deficiency}
+  "^MU?I?N[A-Z]{0,3}[IT]P[A-Z]*L*(LIEN|CLAIM)": {judgment_type: other}
+  "^(STATEMENTOFLIEN|STATUTORYLIEN)": {judgment_type: other}
+  "^JPTR": {court_level: justice, filing_kind: transcript}
+  "INREM|REM$": {entry_method: default, in_rem: true}
+  "^(DEFAULT|DEFJ|FINALDEFAULT|COURTORDDEFJUDG)": {entry_method: default}
+  "^CONFESSION|^JUDGMENTNOTE": {entry_method: confession}
+  "CONSENT|STIPULATION|AGREEM": {entry_method: agreed}
+  "SUMMARY": {entry_method: summary}
+  "ARBITRAT|ARBTRS": {entry_method: arbitration_award}
+  "^JUDG(MENT)?/": {filing_kind: certified_copy}   # a judgment of another county's court
+  "^(ABSTRACTJUDGMENT)": {filing_kind: certified_copy}
+  "^(FINALJUDG|JUDGMENT$|JDGMTBY|JDGMTON|JGMTBY|MONEYJUDG|COURTORDERJUDG|CONSOLIDATEDJUDG|MOTORVEHICLEJ)": {}
+# The headings over the civil actions, as spelled (the press drops spaces).
+natures:
+  - "CONTRACT \u2014 DEBT COLLECTION: OTHER"
+  - "CONTRACT \u2014 DEBT COLLECTION: CREDIT CARD"
+  - "CONTRACT \u2014 OTHER"
+  - "CONTRACT \u2014 BUYER PLAINTIFF"
+  - "CONTRACT \u2014 EMPLOYMENT DISPUTE: OTHER"
+  - "CONTRACT \u2014 EMPLOYMENT DISPUTE: DISCRIMINATION"
+  - "REAL PROPERTY \u2014 MORTGAGE FORECLOSURE RESIDENTIAL"
+  - "REAL PROPERTY \u2014 MORTGAGE FORECLOSURE COMMERCIAL"
+  - "REAL PROPERTY \u2014 QUIET TITLE"
+  - "REAL PROPERTY \u2014 EJECTMENT"
+  - "REAL PROPERTY \u2014 LANDLORD/TENANT DISPUTE"
+  - "REAL PROPERTY \u2014 PARTITION"
+  - "REAL PROPERTY \u2014 OTHER"
+  - "COMPLAINT \u2014 CONFESSION"
+  - "CIVIL APPEALS \u2014 JUDICIAL: MDJ (MONEY JUDGMENT)"
+  - "CIVIL APPEALS \u2014 JUDICIAL: OTHER"
+  - "CIVIL APPEALS \u2014 AGENCIES: DEPT. OF TRANSPORTATION"
+  - "CIVIL APPEALS \u2014 AGENCIES: BOARD OF ASSESSMENT"
+  - "CIVIL APPEALS \u2014 AGENCIES: OTHER"
+  - "CIVIL APPEALS \u2014 AGENCIES: STATUTORY APPEAL \u2013 OTHER"
+  - "MISCELLANEOUS \u2014 DECLARATORY JUDGMENT"
+  - "MISCELLANEOUS \u2014 REPLEVIN"
+  - "MISCELLANEOUS \u2014 MANDAMUS"
+  - "MISCELLANEOUS \u2014 COMMON LAW/STATUTORY ARBITRATION"
+  - "MISCELLANEOUS \u2014 OTHER"
+  - "PROFESSIONAL LIABILITY \u2014 MEDICAL"
+  - "PROFESSIONAL LIABILITY \u2014 LEGAL"
+  - "PROFESSIONAL LIABILITY \u2014 DENTAL"
+  - "PROFESSIONAL LIABILITY \u2014 OTHER"
+  - "TORT \u2014 MOTOR VEHICLE"
+  - "TORT \u2014 PREMISES LIABILITY"
+  - "TORT \u2014 INTENTIONAL"
+  - "TORT \u2014 NUISANCE"
+  - "TORT \u2014 PRODUCT LIABILITY"
+  - "TORT \u2014 SLANDER/LIBEL/DEFAMATION"
+  - "TORT \u2014 OTHER"
+terms:
+  url: https://www.palegalads.org/privacy-policy
+  summary: "Conference of County Legal Journals, PA Legal Ads: 'provides the information on this site as a service to its members and the public'; 'All uploaded legal journals are easily searched - free of charge'. No login, key, CAPTCHA or fee, and no term about automated reading or reuse; liability disclaimer only. robots.txt closes /admin/ and three index.php pages for every agent and nothing else. The issues are copyright of the Legal Journal of Wayne County: only the docket facts are stored, no text of the journal."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

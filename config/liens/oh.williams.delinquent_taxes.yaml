@@ -1,0 +1,33 @@
+source_id: oh.williams.delinquent_taxes
+state: OH
+county_fips: "39171"
+# Williams County OH parcel layer: parcels whose delinquent balance is still unpaid
+# (PPDelqDue > 0; 513 rows on 2026-12-23), with the owner and mailing address. PPDelqOwed
+# (2,226 rows) is the amount charged; 1,713 of those have since been paid, so PPDelqDue is the
+# amount. Delinquent taxes are a lien on the parcel (ORC 5721.10); a senior lien, not a
+# judgment. No delinquency date is published, so the date is the day the list was read.
+# Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services8.arcgis.com/KG1citvUsI75VegT/arcgis/rest/services/parcel_joined/FeatureServer/0
+where: "PPDelqDue > 0"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, Text, PPOwner, OwnerAddr, OwnerCity, OwnerState, OwnerZip, PPDelqDue]
+listed_on: listed_on
+date_field: listed_on
+uid: Text
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Williams County delinquent real estate tax
+amount: PPDelqDue
+parties:
+  - role: debtor
+    name: PPOwner
+    address: {line1: OwnerAddr, city: OwnerCity, state: OwnerState, zip: OwnerZip}
+  - {role: creditor, const: Williams County Treasurer}
+parcel: {kind: pin, field: Text, county_fips: "39171"}   # = oh.williams.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=699edd73335a4c5ea819e46e6da16dcb
+  summary: "Williams County (OH) ArcGIS Online organization, service 'parcel_joined', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

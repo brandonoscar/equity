@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 393200,
+   "LINK_JOIN": "43-18-9",
+   "LandValue": 212000,
+   "Location": "TESTOWNER 599697",
+   "MAD_Address": "4954 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336534,
+   "OwnerName": "TESTOWNER 9B3215",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 605200,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "315-693"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 74900,
+   "LINK_JOIN": "43-8-1",
+   "LandValue": 314000,
+   "Location": "TESTOWNER 36453D",
+   "MAD_Address": "8733 TEST ST",
+   "MAD_City": "HUTTO",
+   "MAD_State": "TX",
+   "MAD_Zip": "78634",
+   "OBJECTID": 336535,
+   "OwnerName": "TESTOWNER 7760F3",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 388900,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "297-201"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 174700,
+   "LINK_JOIN": "43-6-3",
+   "LandValue": 390000,
+   "Location": "TESTOWNER 7685CB",
+   "MAD_Address": "7567 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336536,
+   "OwnerName": "TESTOWNER E1460E",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 564700,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "386-560"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 135400,
+   "LINK_JOIN": "43-6-4",
+   "LandValue": 399500,
+   "Location": "TESTOWNER 14969D",
+   "MAD_Address": "4710 TEST ST",
+   "MAD_City": "HENRICO",
+   "MAD_State": "VA",
+   "MAD_Zip": "23229",
+   "OBJECTID": 336537,
+   "OwnerName": "TESTOWNER 67B12F",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 534900,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "2024-1524"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 258500,
+   "LINK_JOIN": "43-6-3-A",
+   "LandValue": 414500,
+   "Location": "TESTOWNER 9AC573",
+   "MAD_Address": "395 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336538,
+   "OwnerName": "TESTOWNER 36B2C8",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 673000,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "272-272"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 216200,
+   "LINK_JOIN": "43-29",
+   "LandValue": 362000,
+   "Location": "TESTOWNER 0786FE",
+   "MAD_Address": "6128 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336539,
+   "OwnerName": "TESTOWNER 38B2C7",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 578200,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "310-546"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 412300,
+   "LINK_JOIN": "43-8-3",
+   "LandValue": 376500,
+   "Location": "TESTOWNER EE3B88",
+   "MAD_Address": "5453 TEST ST",
+   "MAD_City": "COBBS CREEK",
+   "MAD_State": "VA",
+   "MAD_Zip": "23035",
+   "OBJECTID": 336540,
+   "OwnerName": "TESTOWNER 128C59",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 788800,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "231-121"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 91800,
+   "LINK_JOIN": "43-7--A",
+   "LandValue": 409900,
+   "Location": "TESTOWNER E992D0",
+   "MAD_Address": "3582 TEST ST",
+   "MAD_City": "SALISBURY",
+   "MAD_State": "MD",
+   "MAD_Zip": "21804",
+   "OBJECTID": 336541,
+   "OwnerName": "TESTOWNER 7D5001",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 501700,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "368-268"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 311500,
+   "LINK_JOIN": "43-9-2",
+   "LandValue": 362000,
+   "Location": "TESTOWNER 7596E4",
+   "MAD_Address": "3895 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336542,
+   "OwnerName": "TESTOWNER EC2033",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 673500,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "608-608"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 188200,
+   "LINK_JOIN": "43-7--B",
+   "LandValue": 402000,
+   "Location": "TESTOWNER 042D26",
+   "MAD_Address": "8201 TEST ST",
+   "MAD_City": "COBBS CREEK",
+   "MAD_State": "VA",
+   "MAD_Zip": "23035",
+   "OBJECTID": 336543,
+   "OwnerName": "TESTOWNER CCB4DC",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 590200,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "907-907"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 284900,
+   "LINK_JOIN": "43-9-3",
+   "LandValue": 362000,
+   "Location": "TESTOWNER B1122E",
+   "MAD_Address": "252 TEST ST",
+   "MAD_City": "MONTPELIER",
+   "MAD_State": "VA",
+   "MAD_Zip": "23192-2058",
+   "OBJECTID": 336544,
+   "OwnerName": "TESTOWNER 9BEF24",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 646900,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "236-156"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 382900,
+   "LINK_JOIN": "43-6-6",
+   "LandValue": 397000,
+   "Location": "TESTOWNER 754CCF",
+   "MAD_Address": "8201 TEST ST",
+   "MAD_City": "COBBS CREEK",
+   "MAD_State": "VA",
+   "MAD_Zip": "23035",
+   "OBJECTID": 336545,
+   "OwnerName": "TESTOWNER CCB4DC",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 779900,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "737-737"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 143800,
+   "LINK_JOIN": "43-9-4",
+   "LandValue": 362000,
+   "Location": "TESTOWNER B28E15",
+   "MAD_Address": "4713 TEST ST",
+   "MAD_City": "MOSELEY",
+   "MAD_State": "VA",
+   "MAD_Zip": "23120",
+   "OBJECTID": 336546,
+   "OwnerName": "TESTOWNER 093D3F",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 505800,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "190-473"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 579600,
+   "LINK_JOIN": "44-8",
+   "LandValue": 430000,
+   "Location": "TESTOWNER 013563",
+   "MAD_Address": "4322 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336547,
+   "OwnerName": "TESTOWNER 52D830",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 1009600,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "3219-3219"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 729500,
+   "LINK_JOIN": "43-17-5",
+   "LandValue": 294800,
+   "Location": "TESTOWNER F29F63",
+   "MAD_Address": "2188 TEST ST",
+   "MAD_City": "GLEN ALLEN",
+   "MAD_State": "VA",
+   "MAD_Zip": "23060",
+   "OBJECTID": 336548,
+   "OwnerName": "TESTOWNER C256F4",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 1024300,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "270-707"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 428700,
+   "LINK_JOIN": "43-17-4",
+   "LandValue": 296800,
+   "Location": "TESTOWNER 9789C3",
+   "MAD_Address": "1085 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336549,
+   "OwnerName": "TESTOWNER AB84FF",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 725500,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "401-814"
+  },
+  {
+   "City_1": "",
+   "ImprovementVal": 0,
+   "LINK_JOIN": "43-17-6",
+   "LandValue": 198400,
+   "Location": "TESTOWNER F3BECA",
+   "MAD_Address": "2188 TEST ST",
+   "MAD_City": "GLEN ALLEN",
+   "MAD_State": "VA",
+   "MAD_Zip": "23060",
+   "OBJECTID": 336550,
+   "OwnerName": "TESTOWNER C256F4",
+   "PrimaryUse": "200V",
+   "STATE3": "",
+   "TotalValue": 198400,
+   "Zip_1": "",
+   "Zone": "R",
+   "book_page": "9-318"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 182900,
+   "LINK_JOIN": "43-15-1",
+   "LandValue": 262000,
+   "Location": "TESTOWNER E804FF",
+   "MAD_Address": "8444 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336551,
+   "OwnerName": "TESTOWNER 2A0F51",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 444900,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "9-23"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 357000,
+   "LINK_JOIN": "43-17-3",
+   "LandValue": 330300,
+   "Location": "TESTOWNER EF2318",
+   "MAD_Address": "8653 TEST ST",
+   "MAD_City": "MIDLOTHIAN",
+   "MAD_State": "VA",
+   "MAD_Zip": "23113",
+   "OBJECTID": 336552,
+   "OwnerName": "TESTOWNER 02A2FF",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 687300,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "704-704"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 182900,
+   "LINK_JOIN": "43-15-1",
+   "LandValue": 262000,
+   "Location": "TESTOWNER E804FF",
+   "MAD_Address": "8444 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336553,
+   "OwnerName": "TESTOWNER 2A0F51",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 444900,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "9-23"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 436000,
+   "LINK_JOIN": "43-17-1",
+   "LandValue": 312000,
+   "Location": "TESTOWNER 1CF468",
+   "MAD_Address": "7087 TEST ST",
+   "MAD_City": "HENRICO",
+   "MAD_State": "VA",
+   "MAD_Zip": "23242",
+   "OBJECTID": 336554,
+   "OwnerName": "TESTOWNER B7353F",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 748000,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "376-237"
+  },
+  {
+   "City_1": "HARTFIELD",
+   "ImprovementVal": 278800,
+   "LINK_JOIN": "43-17-2",
+   "LandValue": 367200,
+   "Location": "TESTOWNER 2B45A0",
+   "MAD_Address": "1593 TEST ST",
+   "MAD_City": "MIDLOTHIAN",
+   "MAD_State": "VA",
+   "MAD_Zip": "23113",
+   "OBJECTID": 336555,
+   "OwnerName": "TESTOWNER 3D243F",
+   "PrimaryUse": "200R",
+   "STATE3": "VA",
+   "TotalValue": 646000,
+   "Zip_1": "23071",
+   "Zone": "R",
+   "book_page": "299-875"
+  },
+  {
+   "City_1": "",
+   "ImprovementVal": 0,
+   "LINK_JOIN": "43-15-5",
+   "LandValue": 44300,
+   "Location": "TESTOWNER F3BECA",
+   "MAD_Address": "8444 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336556,
+   "OwnerName": "TESTOWNER 2A0F51",
+   "PrimaryUse": "200V",
+   "STATE3": "",
+   "TotalValue": 44300,
+   "Zip_1": "",
+   "Zone": "R",
+   "book_page": "207-837"
+  },
+  {
+   "City_1": "",
+   "ImprovementVal": 0,
+   "LINK_JOIN": "43-15-3",
+   "LandValue": 269100,
+   "Location": "TESTOWNER F3BECA",
+   "MAD_Address": "633 TEST ST",
+   "MAD_City": "SEWICKLEY",
+   "MAD_State": "PA",
+   "MAD_Zip": "15143",
+   "OBJECTID": 336557,
+   "OwnerName": "TESTOWNER A3C516",
+   "PrimaryUse": "200V",
+   "STATE3": "",
+   "TotalValue": 269100,
+   "Zip_1": "",
+   "Zone": "R",
+   "book_page": "288-274"
+  },
+  {
+   "City_1": "",
+   "ImprovementVal": 0,
+   "LINK_JOIN": "43-15-2",
+   "LandValue": 277300,
+   "Location": "TESTOWNER F3BECA",
+   "MAD_Address": "6652 TEST ST",
+   "MAD_City": "HARTFIELD",
+   "MAD_State": "VA",
+   "MAD_Zip": "23071",
+   "OBJECTID": 336558,
+   "OwnerName": "TESTOWNER 467341",
+   "PrimaryUse": "200V",
+   "STATE3": "",
+   "TotalValue": 277300,
+   "Zip_1": "",
+   "Zone": "R",
+   "book_page": "7-1083"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/UrElc2PRESEUr5jw/arcgis/rest/services/Parcels/FeatureServer/14",
+ "shapes": [
+  {
+   "centroid": [
+    -76.4192003,
+    37.5135368
+   ]
+  },
+  {
+   "centroid": [
+    -76.4185637,
+    37.5140705
+   ]
+  },
+  {
+   "centroid": [
+    -76.4208431,
+    37.5139053
+   ]
+  },
+  {
+   "centroid": [
+    -76.4221752,
+    37.5140266
+   ]
+  },
+  {
+   "centroid": [
+    -76.4228796,
+    37.5133423
+   ]
+  },
+  {
+   "centroid": [
+    -76.4178841,
+    37.51431
+   ]
+  },
+  {
+   "centroid": [
+    -76.4169788,
+    37.514676
+   ]
+  },
+  {
+   "centroid": [
+    -76.4217044,
+    37.5149407
+   ]
+  },
+  {
+   "centroid": [
+    -76.4167536,
+    37.5154767
+   ]
+  },
+  {
+   "centroid": [
+    -76.4219017,
+    37.5156357
+   ]
+  },
+  {
+   "centroid": [
+    -76.4165114,
+    37.5158984
+   ]
+  },
+  {
+   "centroid": [
+    -76.4219396,
+    37.5161733
+   ]
+  },
+  {
+   "centroid": [
+    -76.4160792,
+    37.5162189
+   ]
+  },
+  {
+   "centroid": [
+    -76.4153555,
+    37.516329
+   ]
+  },
+  {
+   "centroid": [
+    -76.4187082,
+    37.5163157
+   ]
+  },
+  {
+   "centroid": [
+    -76.4175099,
+    37.5163328
+   ]
+  },
+  {
+   "centroid": [
+    -76.4194384,
+    37.5165468
+   ]
+  },
+  {
+   "centroid": [
+    -76.4195799,
+    37.5170407
+   ]
+  },
+  {
+   "centroid": [
+    -76.4168533,
+    37.5168391
+   ]
+  },
+  {
+   "centroid": [
+    -76.4186671,
+    37.5170296
+   ]
+  },
+  {
+   "centroid": [
+    -76.4158736,
+    37.5168614
+   ]
+  },
+  {
+   "centroid": [
+    -76.4164397,
+    37.5171847
+   ]
+  },
+  {
+   "centroid": [
+    -76.419897,
+    37.5173772
+   ]
+  },
+  {
+   "centroid": [
+    -76.419104,
+    37.5175691
+   ]
+  },
+  {
+   "centroid": [
+    -76.4185914,
+    37.5179702
+   ]
+  }
+ ],
+ "where": "1=1"
+}

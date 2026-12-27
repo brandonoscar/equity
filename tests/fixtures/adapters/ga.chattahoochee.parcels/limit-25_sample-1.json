@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Owner_name": "TESTOWNER 7BCDAA",
+   "Parcel_num": "001    0001"
+  },
+  {
+   "FID": 2,
+   "Owner_name": "TESTOWNER F5ED1C",
+   "Parcel_num": "001    0002"
+  },
+  {
+   "FID": 3,
+   "Owner_name": "TESTOWNER 7BCDAA",
+   "Parcel_num": "001    0003"
+  },
+  {
+   "FID": 4,
+   "Owner_name": "TESTOWNER F5ED1C",
+   "Parcel_num": "001    0004"
+  },
+  {
+   "FID": 5,
+   "Owner_name": "TESTOWNER FC2B4F",
+   "Parcel_num": "013A   0037"
+  },
+  {
+   "FID": 6,
+   "Owner_name": "TESTOWNER FC2B4F",
+   "Parcel_num": "013A   0038"
+  },
+  {
+   "FID": 7,
+   "Owner_name": "TESTOWNER FC2B4F",
+   "Parcel_num": "013A   0039"
+  },
+  {
+   "FID": 8,
+   "Owner_name": "TESTOWNER FC2B4F",
+   "Parcel_num": "013A   0040"
+  },
+  {
+   "FID": 9,
+   "Owner_name": "TESTOWNER 7BCDAA",
+   "Parcel_num": "001    0005"
+  },
+  {
+   "FID": 10,
+   "Owner_name": "TESTOWNER A568C3",
+   "Parcel_num": "013A   0041"
+  },
+  {
+   "FID": 11,
+   "Owner_name": "TESTOWNER FC2C85 LLC",
+   "Parcel_num": "002    0001"
+  },
+  {
+   "FID": 12,
+   "Owner_name": "TESTOWNER A568C3",
+   "Parcel_num": "013A   0042"
+  },
+  {
+   "FID": 13,
+   "Owner_name": "TESTOWNER A568C3",
+   "Parcel_num": "013A   0043"
+  },
+  {
+   "FID": 14,
+   "Owner_name": "TESTOWNER 9DC157",
+   "Parcel_num": "013A   0044"
+  },
+  {
+   "FID": 15,
+   "Owner_name": "TESTOWNER 61B811",
+   "Parcel_num": "002    0002"
+  },
+  {
+   "FID": 16,
+   "Owner_name": "TESTOWNER 9DC157",
+   "Parcel_num": "013A   0045"
+  },
+  {
+   "FID": 17,
+   "Owner_name": "TESTOWNER 8472BB LLC",
+   "Parcel_num": "002    0003"
+  },
+  {
+   "FID": 18,
+   "Owner_name": "TESTOWNER 9DC157",
+   "Parcel_num": "013A   0047"
+  },
+  {
+   "FID": 19,
+   "Owner_name": "TESTOWNER 8472BB LLC",
+   "Parcel_num": "002    0004"
+  },
+  {
+   "FID": 20,
+   "Owner_name": "TESTOWNER 90B890",
+   "Parcel_num": "013A   0048"
+  },
+  {
+   "FID": 21,
+   "Owner_name": "TESTOWNER 808980 CO",
+   "Parcel_num": "003    0001"
+  },
+  {
+   "FID": 22,
+   "Owner_name": "TESTOWNER 3EE3FB",
+   "Parcel_num": "013A   0051"
+  },
+  {
+   "FID": 23,
+   "Owner_name": "TESTOWNER C634F2",
+   "Parcel_num": "013A   0052"
+  },
+  {
+   "FID": 24,
+   "Owner_name": "TESTOWNER E51B8F",
+   "Parcel_num": "003    0002"
+  },
+  {
+   "FID": 25,
+   "Owner_name": "TESTOWNER 71BF90",
+   "Parcel_num": "013A   0053"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/ParcelsChattCo/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.8919203,
+    32.2535153
+   ]
+  },
+  {
+   "centroid": [
+    -84.8955306,
+    32.245695
+   ]
+  },
+  {
+   "centroid": [
+    -84.8986994,
+    32.2469271
+   ]
+  },
+  {
+   "centroid": [
+    -84.9030592,
+    32.2477743
+   ]
+  },
+  {
+   "centroid": [
+    -84.7210758,
+    32.2956241
+   ]
+  },
+  {
+   "centroid": [
+    -84.7212845,
+    32.2958365
+   ]
+  },
+  {
+   "centroid": [
+    -84.7214886,
+    32.2960473
+   ]
+  },
+  {
+   "centroid": [
+    -84.7216802,
+    32.2962627
+   ]
+  },
+  {
+   "centroid": [
+    -84.9109387,
+    32.2380278
+   ]
+  },
+  {
+   "centroid": [
+    -84.7218838,
+    32.2964886
+   ]
+  },
+  {
+   "centroid": [
+    -84.8253365,
+    32.2404678
+   ]
+  },
+  {
+   "centroid": [
+    -84.7220726,
+    32.2967085
+   ]
+  },
+  {
+   "centroid": [
+    -84.7222702,
+    32.2969163
+   ]
+  },
+  {
+   "centroid": [
+    -84.7224654,
+    32.2971392
+   ]
+  },
+  {
+   "centroid": [
+    -84.8843475,
+    32.2497309
+   ]
+  },
+  {
+   "centroid": [
+    -84.7226661,
+    32.2973593
+   ]
+  },
+  {
+   "centroid": [
+    -84.8805491,
+    32.2380792
+   ]
+  },
+  {
+   "centroid": [
+    -84.7229409,
+    32.297705
+   ]
+  },
+  {
+   "centroid": [
+    -84.8972592,
+    32.2407482
+   ]
+  },
+  {
+   "centroid": [
+    -84.7234212,
+    32.2984772
+   ]
+  },
+  {
+   "centroid": [
+    -84.7857129,
+    32.336107
+   ]
+  },
+  {
+   "centroid": [
+    -84.7194339,
+    32.293735
+   ]
+  },
+  {
+   "centroid": [
+    -84.7190948,
+    32.2939256
+   ]
+  },
+  {
+   "centroid": [
+    -84.7812238,
+    32.335634
+   ]
+  },
+  {
+   "centroid": [
+    -84.7186939,
+    32.2941423
+   ]
+  }
+ ],
+ "where": "1=1"
+}

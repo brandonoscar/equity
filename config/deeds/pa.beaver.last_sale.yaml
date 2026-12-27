@@ -1,0 +1,25 @@
+source_id: pa.beaver.last_sale
+state: PA
+county_fips: "42007"
+# Beaver County PA parcel layer (the layer pa.beaver.parcels reads; 90,313 rows, 89,905 with
+# Sale_Date on 2026-12-23, newest 2023-12-20): each parcel's latest sale with its price (0 or
+# blank = none) and deed book and page. No seller or buyer is published.
+api: arcgis
+layer_url: https://services7.arcgis.com/l2BIXyqwNP1AZou5/arcgis/rest/services/Parcels_Tyler/FeatureServer/0
+where: "Parcel_ID > ' ' AND Sale_Date IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_ID, Sale_Date, Sale_Amount, Book, Page]
+date_field: Sale_Date
+single_partition: true
+uid: [Parcel_ID, Sale_Date]
+doc_type: DEED
+doc_type_raw: Beaver County PA assessor last sale
+consideration: Sale_Amount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_ID, county_fips: "42007"}   # = pa.beaver.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=26e83ddfbcfd42d399ee117ac7583a10
+  summary: "The pa.beaver.parcels layer: Beaver County, PA (Planning Commission) ArcGIS Online account, public hosted feature service, no login, token or fee, no licence text or use restriction (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). No names are read here."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

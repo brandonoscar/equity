@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "account_no": "01-038036",
+   "own_city": "JOPPA",
+   "own_line1": "TESTOWNER 8E3903",
+   "own_state": "MD",
+   "own_zip": "21085",
+   "owner_at_sale": "TESTOWNER 8D56B8",
+   "received_on": "2014-01-08",
+   "surplus": "491.33",
+   "tax_sale_year": "2011"
+  },
+  {
+   "account_no": "06-037917",
+   "own_city": "HAVRE DE GRACE",
+   "own_line1": "TESTOWNER 570F1C",
+   "own_state": "MD",
+   "own_zip": "21078",
+   "owner_at_sale": "TESTOWNER CF6CB2",
+   "received_on": "2014-11-25",
+   "surplus": "47.15",
+   "tax_sale_year": "2011"
+  },
+  {
+   "account_no": "02-082209",
+   "own_city": "JOPPA",
+   "own_line1": "TESTOWNER FEE2B2",
+   "own_state": "MD",
+   "own_zip": "21085-3318",
+   "owner_at_sale": "TESTOWNER 28F2C1",
+   "received_on": "2015-05-29",
+   "surplus": "403.50",
+   "tax_sale_year": "2013"
+  },
+  {
+   "account_no": "01-061216",
+   "own_city": "CLINTON",
+   "own_line1": "TESTOWNER 889B9D",
+   "own_state": "MD",
+   "own_zip": "20735-1454",
+   "owner_at_sale": "TESTOWNER 460D4C",
+   "received_on": "2016-02-17",
+   "surplus": "13.96",
+   "tax_sale_year": "2015"
+  },
+  {
+   "account_no": "05-043638",
+   "own_city": "PLAINFIELD",
+   "own_line1": "TESTOWNER 80BAE4",
+   "own_state": "NJ",
+   "own_zip": "07062-1743",
+   "owner_at_sale": "TESTOWNER B9BC3F",
+   "received_on": "2017-03-07",
+   "surplus": "584.14",
+   "tax_sale_year": "2014"
+  },
+  {
+   "account_no": "01-396628",
+   "own_city": "CHESTERTOWN",
+   "own_line1": "TESTOWNER 093A31",
+   "own_state": "MD",
+   "own_zip": "21620-4151",
+   "owner_at_sale": "TESTOWNER 1E6680",
+   "received_on": "2019-01-16",
+   "surplus": "69.07",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "05-029376",
+   "own_city": "STREET",
+   "own_line1": "TESTOWNER 1E7DEC",
+   "own_state": "MD",
+   "own_zip": "21154",
+   "owner_at_sale": "TESTOWNER 669FC5",
+   "received_on": "2019-05-13",
+   "surplus": "379.78",
+   "tax_sale_year": "2017"
+  },
+  {
+   "account_no": "04-106113",
+   "own_city": "WHITE HALL",
+   "own_line1": "TESTOWNER 324805",
+   "own_state": "MD",
+   "own_zip": "21161-8948",
+   "owner_at_sale": "TESTOWNER 65EC0A",
+   "received_on": "2019-10-29",
+   "surplus": "221.51",
+   "tax_sale_year": "2021"
+  },
+  {
+   "account_no": "02-087162",
+   "own_city": "BALTIMORE",
+   "own_line1": "TESTOWNER 33E296",
+   "own_state": "MD",
+   "own_zip": "21221",
+   "owner_at_sale": "TESTOWNER AD758B LLC",
+   "received_on": "2019-11-21",
+   "surplus": "225.91",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "02-087154",
+   "own_city": "BALTIMORE",
+   "own_line1": "TESTOWNER 33E296",
+   "own_state": "MD",
+   "own_zip": "21221",
+   "owner_at_sale": "TESTOWNER AD758B LLC",
+   "received_on": "2019-11-21",
+   "surplus": "225.91",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "02-087111",
+   "own_city": "BALTIMORE",
+   "own_line1": "TESTOWNER 33E296",
+   "own_state": "MD",
+   "own_zip": "21221",
+   "owner_at_sale": "TESTOWNER AD758B LLC",
+   "received_on": "2019-11-21",
+   "surplus": "225.91",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "02-087103",
+   "own_city": "BALTIMORE",
+   "own_line1": "TESTOWNER 33E296",
+   "own_state": "MD",
+   "own_zip": "21221",
+   "owner_at_sale": "TESTOWNER AD758B LLC",
+   "received_on": "2019-11-21",
+   "surplus": "225.91",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "02-087138",
+   "own_city": "BALTIMORE",
+   "own_line1": "TESTOWNER 33E296",
+   "own_state": "MD",
+   "own_zip": "21221",
+   "owner_at_sale": "TESTOWNER AD758B LLC",
+   "received_on": "2019-11-21",
+   "surplus": "225.91",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "06-012566",
+   "own_city": "YORKTOWN",
+   "own_line1": "TESTOWNER 4C286B",
+   "own_state": "VA",
+   "own_zip": "23693-2107",
+   "owner_at_sale": "TESTOWNER 1E9C76",
+   "received_on": "2019-12-10",
+   "surplus": "37.51",
+   "tax_sale_year": "2017"
+  },
+  {
+   "account_no": "01-095803",
+   "own_city": "BEL AIR",
+   "own_line1": "TESTOWNER D3867A",
+   "own_state": "MD",
+   "own_zip": "21014-2902",
+   "owner_at_sale": "TESTOWNER F93612",
+   "received_on": "2020-03-02",
+   "surplus": "0.32",
+   "tax_sale_year": "2012"
+  },
+  {
+   "account_no": "02-087146",
+   "own_city": "BALTIMORE",
+   "own_line1": "TESTOWNER 33E296",
+   "own_state": "MD",
+   "own_zip": "21221",
+   "owner_at_sale": "TESTOWNER AD758B LLC",
+   "received_on": "2020-03-13",
+   "surplus": "225.91",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "01-171658",
+   "own_city": "BETHESDA",
+   "own_line1": "TESTOWNER CA2B4F",
+   "own_state": "MD",
+   "own_zip": "20814-6512",
+   "owner_at_sale": "TESTOWNER 4E8587 LLC",
+   "received_on": "2020-07-27",
+   "surplus": "1,544.05",
+   "tax_sale_year": "2017"
+  },
+  {
+   "account_no": "01-066528",
+   "own_city": "BEL AIR",
+   "own_line1": "TESTOWNER 5E07DF",
+   "own_state": "MD",
+   "own_zip": "21014-0460",
+   "owner_at_sale": "TESTOWNER 01BCB3",
+   "received_on": "2021-03-30",
+   "surplus": "1,250.92",
+   "tax_sale_year": "2019"
+  },
+  {
+   "account_no": "05-006856",
+   "own_city": "STREET",
+   "own_line1": "TESTOWNER 347EB0",
+   "own_state": "MD",
+   "own_zip": "21154",
+   "owner_at_sale": "TESTOWNER CF8FF7",
+   "received_on": "2022-03-02",
+   "surplus": "26,238.03",
+   "tax_sale_year": "2016"
+  },
+  {
+   "account_no": "02-051796",
+   "own_city": "HAVRE DE GRACE",
+   "own_line1": "TESTOWNER 582569",
+   "own_state": "MD",
+   "own_zip": "21078-0132",
+   "owner_at_sale": "TESTOWNER 67E2C6",
+   "received_on": "2022-03-15",
+   "surplus": "15.30",
+   "tax_sale_year": "2020"
+  },
+  {
+   "account_no": "01-093703",
+   "own_city": "JOPPA",
+   "own_line1": "TESTOWNER EEE7A4",
+   "own_state": "MD",
+   "own_zip": "21085-3302",
+   "owner_at_sale": "TESTOWNER 082F12",
+   "received_on": "2022-03-16",
+   "surplus": "2,295.84",
+   "tax_sale_year": "2020"
+  },
+  {
+   "account_no": "01-303341",
+   "own_city": "BEL AIR",
+   "own_line1": "TESTOWNER D33939",
+   "own_state": "MD",
+   "own_zip": "21015-5200",
+   "owner_at_sale": "TESTOWNER 36BF28 LLC",
+   "received_on": "2022-03-24",
+   "surplus": "42.52",
+   "tax_sale_year": "2020"
+  },
+  {
+   "account_no": "02-009951",
+   "own_city": "ABERDEEN",
+   "own_line1": "TESTOWNER ABD776",
+   "own_state": "MD",
+   "own_zip": "21001",
+   "owner_at_sale": "TESTOWNER 3FEE01",
+   "received_on": "2022-03-31",
+   "surplus": "59.11",
+   "tax_sale_year": "2020"
+  },
+  {
+   "account_no": "01-106937",
+   "own_city": "ESCONDIDO",
+   "own_line1": "TESTOWNER 867987",
+   "own_state": "CA",
+   "own_zip": "92027",
+   "owner_at_sale": "TESTOWNER D09F27",
+   "received_on": "2022-05-31",
+   "surplus": "514.07",
+   "tax_sale_year": "2020"
+  },
+  {
+   "account_no": "02-009978",
+   "own_city": "ABERDEEN",
+   "own_line1": "TESTOWNER ABD776",
+   "own_state": "MD",
+   "own_zip": "21001",
+   "owner_at_sale": "TESTOWNER 3FEE01",
+   "received_on": "2022-06-09",
+   "surplus": "6,992.24",
+   "tax_sale_year": "2021"
+  }
+ ],
+ "url": "https://www.harfordcountymd.gov/DocumentCenter/View/39733/Tax-Sale-Surplus-12126"
+}

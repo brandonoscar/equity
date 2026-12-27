@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "00069024",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "58.59",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2017-11-10",
+   "owner": "",
+   "past_due": "95.26",
+   "penalty": "0.00",
+   "site_address": "3325 TEST ST",
+   "site_city": "DOUGLAS",
+   "site_zip": "82633",
+   "status": "Delinquent",
+   "tax": "36.67",
+   "tax_years": "2017",
+   "type": "MH"
+  },
+  {
+   "account": "00070394",
+   "as_of": "2026-12-23",
+   "geocodes": "",
+   "interest": "266.48",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2016-11-10",
+   "owner": "",
+   "past_due": "546.75",
+   "penalty": "0.00",
+   "site_address": "2152 TEST ST",
+   "site_city": "DOUGLAS",
+   "site_zip": "82633",
+   "status": "Delinquent",
+   "tax": "280.27",
+   "tax_years": "2016 2017 2018 2019 2020 2021 2022 2023 2024",
+   "type": "PC"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/ConverseWY"
+}

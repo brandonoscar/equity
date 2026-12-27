@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "as_of": "2025-06-30",
+   "parcel_no": "000326",
+   "taxpayer": "TESTOWNER 80D07C",
+   "unpaid": "5,771.57"
+  },
+  {
+   "as_of": "2025-06-30",
+   "parcel_no": "000328",
+   "taxpayer": "TESTOWNER D9E532",
+   "unpaid": "834.57"
+  },
+  {
+   "as_of": "2025-06-30",
+   "parcel_no": "000453",
+   "taxpayer": "TESTOWNER 06B3BD",
+   "unpaid": "2,288.38"
+  },
+  {
+   "as_of": "2025-06-30",
+   "parcel_no": "000589",
+   "taxpayer": "TESTOWNER A91E5B",
+   "unpaid": "1,650.99"
+  },
+  {
+   "as_of": "2025-06-30",
+   "parcel_no": "000640",
+   "taxpayer": "TESTOWNER 3B72C7",
+   "unpaid": "12,567.37"
+  },
+  {
+   "as_of": "2025-06-30",
+   "parcel_no": "000652",
+   "taxpayer": "TESTOWNER 2F8090",
+   "unpaid": "4,681.13"
+  }
+ ],
+ "url": "https://www.plymouthvt.org/wp-content/uploads/2026/03/BOSS-OFFICE-WORKS-FINAL-TOWN-REPORT.pdf"
+}

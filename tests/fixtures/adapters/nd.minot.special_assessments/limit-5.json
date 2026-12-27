@@ -1,0 +1,51 @@
+{
+ "layer": "https://maps.minotnd.org/server/rest/services/Special_Assessment_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "Account": "SA-22446",
+   "District": "S123",
+   "Interest_percent": 2.26,
+   "OBJECTID": 1,
+   "PARCELID": "MI35.717.010.0130",
+   "Remaining_Number_Bills": 4.0,
+   "Unbilled_Principal_Balance": 1285.24
+  },
+  {
+   "Account": "SA-10132",
+   "District": "K024",
+   "Interest_percent": 0.0,
+   "OBJECTID": 2,
+   "PARCELID": "MI13.F21.000.0020",
+   "Remaining_Number_Bills": 8.0,
+   "Unbilled_Principal_Balance": 1839.2
+  },
+  {
+   "Account": "SA-82830",
+   "District": "P493",
+   "Interest_percent": 4.485,
+   "OBJECTID": 3,
+   "PARCELID": "MI31.C61.000.0010",
+   "Remaining_Number_Bills": 9.0,
+   "Unbilled_Principal_Balance": 799.95
+  },
+  {
+   "Account": "SA-82832",
+   "District": "P493",
+   "Interest_percent": 4.485,
+   "OBJECTID": 4,
+   "PARCELID": "MI31.C61.000.0020",
+   "Remaining_Number_Bills": 9.0,
+   "Unbilled_Principal_Balance": 799.95
+  },
+  {
+   "Account": "SA-82834",
+   "District": "P493",
+   "Interest_percent": 4.485,
+   "OBJECTID": 5,
+   "PARCELID": "MI31.C61.000.0030",
+   "Remaining_Number_Bills": 9.0,
+   "Unbilled_Principal_Balance": 799.95
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,41 @@
+source_id: sc.saluda.parcels
+state: SC
+# Saluda County (SC) tax parcels joined to the Assessor's table, on the County's own public
+# ArcGIS Server (saludacountysc.net, service ParcelViewers/PublicWebsite_Pro, layer 4
+# 'Parcels', a join of SDE.DBO.Parcels and SDE.DBO.AssessorData; 15,621 rows on 2026-12-18,
+# Name on 15,603; 889 instrument dates in 2026, the latest 2026-12): owner, owner mailing
+# address, site address, assessed value, owner-occupied flag, deed book/page.
+# Mailing block: Address_1 = street, Address_2 = 'City ST' without ZIP, Zip_Code = ZIP+4 as a
+# 9-digit integer (290723914). Address_2 and Zip_Code are joined into one city/state/ZIP string;
+# an integer ZIP that lost a leading zero (a few New England owners) does not parse and leaves
+# city, state and ZIP empty rather than guessed.
+# Name_2 is filled on 2,373 rows, mixing care-of lines ('% ...', 'C/O ...') with co-owners
+# ('& ...'), so it is not mapped as owner2.
+layer_url: https://saludacountysc.net/arcgis/rest/services/ParcelViewers/PublicWebsite_Pro/MapServer/4
+order_by: SDE.DBO.Parcels.OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "081"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: SDE.DBO.Parcels.TaxMapNumber   # tax map number, '009-00-00-004'
+  owner1: SDE.DBO.AssessorData.Name
+  mail_line1: SDE.DBO.AssessorData.Address_1
+  mail_city_state_zip: {join: [SDE.DBO.AssessorData.Address_2, SDE.DBO.AssessorData.Zip_Code]}
+  situs_line1: SDE.DBO.AssessorData.PhysicalAddress   # filled on 9,986 rows
+  situs_state: {const: SC}
+  assessed_value: SDE.DBO.AssessorData.Tot_Assesd_Value
+  # Owner_Occupied 'Y' (5,565 rows) is the Assessor's owner-occupied flag (South Carolina's 4%
+  # legal-residence class); blank is unknown, never 'not homestead'.
+  homestead: {lookup: [SDE.DBO.AssessorData.Owner_Occupied], codes: {Y: "Y"}}
+  deed_book: SDE.DBO.AssessorData.Deed_Book
+  deed_page: SDE.DBO.AssessorData.Deed_Page
+extra_pii: [SDE.DBO.AssessorData.Name_2, SDE.DBO.AssessorData.Prev_Owner]
+value_basis: "Tot_Assesd_Value = the Assessor's total assessed value (South Carolina assessment ratios: 4% legal residence and agricultural use, 6% other; e.g. 57,670 x 4% = 2,310 on a sampled row). The market fields (Tot_Market_Lots / Tot_Market_Acres / Tot_Market_Bldgs) are undocumented components with no total, and Tot_Tax_Cap_Appr (the capped taxable appraisal, equal to the agricultural-use value on use-valued land) is not market value, so no appraised value is mapped. The layer has no roll-year field (Curr_Next is 'C' on 14,225 rows and 'N' on 1,378, not a year), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. Deed_Book / Deed_Page are mapped as published; no instrument is written: the layer has three dates (Instrmnt_Dt, Deed_Ref_Dt, F2Deed_Ref) and a sampled row's Deed_Ref_Dt (2026-03-03) and Instrmnt_Dt (2026-12-02) disagree, so which one is the recording date of that book and page is not documented. Consideration, Prev_Owner, Prev_Deed_Ref, the legal description, mobile-home and building fields are not mapped."
+terms:
+  url: https://saludacountysc.net/arcgis/rest/services/ParcelViewers/PublicWebsite_Pro/MapServer
+  summary: "Saluda County (SC) public ArcGIS Server behind the County's parcel viewer (saludacountysc.net/SaludaCountyViewer, listed by SC DNR as the county's parcel viewer, no login), service ParcelViewers/PublicWebsite_Pro; public, no token or fee. No license or use-constraint text in the service metadata. The County's GIS disclaimer (saludacounty.sc.gov/departments/gis-and-e911-addressing/disclaimer, read 2026-12-18): 'The data provided on this site are prepared for the inventory of real property found within Saluda County and are compiled from recorded plats, deeds, and other public records and data. This data is for informational purposes only and should not be substituted for a true title search, property appraisal, survey, or for zoning verification. Saluda County assumes no legal responsibility for the information contained in the data.' No resale, redistribution, commercial-use or automated-access clause. No public service on the server carries licence or use-restriction text. saludacountysc.net/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

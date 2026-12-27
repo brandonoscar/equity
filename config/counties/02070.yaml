@@ -1,0 +1,40 @@
+source_id: ak.dillingham.parcels
+state: AK
+# City of Dillingham 'ParcelsOnline' (ArcGIS Online item owner GISManager_Dillingham, 'City of
+# Dillingham Parcels'; tax parcel numbers 'assigned based on the hard copy legacy assessors tax
+# map book'; layer 0 'Parcels', 1,540 rows on 2026-12-18, data edited 2026-03-31). Covers the
+# City of Dillingham only: the Dillingham Census Area has no borough, and the city is its taxing
+# body; the rest of the census area is not in this layer. Owners, mailing address, street
+# address, land use, city assessed land/improvement/total value.
+# Owner names come in parts (LastName/FirstName, joined last-first) for people; Company holds the
+# name for entities (506 rows with no LastName) and is mapped as the second owner name, so an
+# entity-only row gets it as its only owner. 54 rows have neither (public land).
+# MailingAddress and StreetAddress are one string each laid out 'LINE CITY, ST ZIP' (one comma);
+# without the 'LINE, CITY, ST ZIP' commas they stay whole as the street line (no city/ZIP split
+# is guessed). City/State/Zip repeat the mailing address's city, state and ZIP and are not mapped
+# separately. PlatLink is the recorded plat, not a deed.
+layer_url: https://services3.arcgis.com/gdLTz4xpy5IxwbSz/arcgis/rest/services/ParcelsOnline/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "070"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: ParcelID    # '1-020-140'
+  owner1: {join: [LastName, FirstName]}
+  owner2: Company
+  mail_full: MailingAddress
+  situs_full: StreetAddress
+  situs_state: {const: AK}
+  land_value: LandValue
+  bldg_value: ImprovedValue
+  total_value: TotalValue
+  land_use_desc: LandUse
+value_basis: "LandValue / ImprovedValue / TotalValue = City of Dillingham assessed land, improvement and total value (land + improvement = total on sampled rows); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). TotalValue is above 0 on 1,010 of 1,540 rows. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. ExemptValue and Taxes are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3fc756e4947c43d289a4e42aef053950
+  summary: "City of Dillingham Planning Department public hosted feature service on ArcGIS Online (built with Alaska Map Company, LLC), no login, token or fee. Item licenseInfo is a disclaimer only ('for informational purposes only ... makes no warranty'; read 2026-12-18), no use or redistribution restriction. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx, no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

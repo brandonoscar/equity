@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "ADDRESS2": "2973 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "GALVESTON",
+   "EXEMPT": " ",
+   "FID": 1,
+   "LANDUSE": "RF",
+   "NAME": "TESTOWNER 8B4B75",
+   "PID": "185950",
+   "SITUS": " ",
+   "ST": "TX",
+   "VAL26IMP": "0",
+   "VAL26LAND": "178870",
+   "VAL26TOT": "178870",
+   "ZIP": "77553-1139"
+  },
+  {
+   "ADDRESS2": "206 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "HOUSTON",
+   "EXEMPT": " ",
+   "FID": 2,
+   "LANDUSE": "RF",
+   "NAME": "TESTOWNER 39C8D4 INC",
+   "PID": "410352",
+   "SITUS": "TESTOWNER 7F8A9A",
+   "ST": "TX",
+   "VAL26IMP": "469400",
+   "VAL26LAND": "165010",
+   "VAL26TOT": "634410",
+   "ZIP": "77098"
+  },
+  {
+   "ADDRESS2": "705 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "SPRING",
+   "EXEMPT": " ",
+   "FID": 3,
+   "LANDUSE": "RF",
+   "NAME": "TESTOWNER D473C3 LTD",
+   "PID": "185944",
+   "SITUS": " ",
+   "ST": "TX",
+   "VAL26IMP": "0",
+   "VAL26LAND": "215880",
+   "VAL26TOT": "215880",
+   "ZIP": "77380"
+  },
+  {
+   "ADDRESS2": "1054 TEST ST",
+   "ADDRESS3": "1176 TEST ST",
+   "CITY": "PHOENIX",
+   "EXEMPT": " ",
+   "FID": 4,
+   "LANDUSE": "E1",
+   "NAME": "TESTOWNER 9C9BE1 LP",
+   "PID": "185947",
+   "SITUS": " ",
+   "ST": "AZ",
+   "VAL26IMP": "0",
+   "VAL26LAND": "158650",
+   "VAL26TOT": "158650",
+   "ZIP": "85028"
+  },
+  {
+   "ADDRESS2": " ",
+   "ADDRESS3": " ",
+   "CITY": " ",
+   "EXEMPT": " ",
+   "FID": 5,
+   "LANDUSE": " ",
+   "NAME": " ",
+   "PID": "N/A",
+   "SITUS": " ",
+   "ST": " ",
+   "VAL26IMP": " ",
+   "VAL26LAND": " ",
+   "VAL26TOT": " ",
+   "ZIP": " "
+  },
+  {
+   "ADDRESS2": "4587 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS",
+   "FID": 7,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 5D1AA1",
+   "PID": "219473",
+   "SITUS": "TESTOWNER 6338C7",
+   "ST": "TX",
+   "VAL26IMP": "191636",
+   "VAL26LAND": "27860",
+   "VAL26TOT": "219496",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "9089 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS, OTHER",
+   "FID": 8,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 4DDEF8",
+   "PID": "219862",
+   "SITUS": "TESTOWNER 2E8842",
+   "ST": "TX",
+   "VAL26IMP": "218740",
+   "VAL26LAND": "36510",
+   "VAL26TOT": "255250",
+   "ZIP": "77591-2208"
+  },
+  {
+   "ADDRESS2": "1663 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS, OTHER",
+   "FID": 9,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER E872C0",
+   "PID": "219863",
+   "SITUS": "TESTOWNER D1EF32",
+   "ST": "TX",
+   "VAL26IMP": "188850",
+   "VAL26LAND": "39290",
+   "VAL26TOT": "228140",
+   "ZIP": "77591-2208"
+  },
+  {
+   "ADDRESS2": "681 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS, OTHER",
+   "FID": 10,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER B88767",
+   "PID": "219471",
+   "SITUS": "TESTOWNER 57DBD1",
+   "ST": "TX",
+   "VAL26IMP": "197250",
+   "VAL26LAND": "62750",
+   "VAL26TOT": "260000",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "1078 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": " ",
+   "FID": 11,
+   "LANDUSE": "CR",
+   "NAME": "TESTOWNER 2C372D",
+   "PID": "219911",
+   "SITUS": "TESTOWNER BD5507",
+   "ST": "TX",
+   "VAL26IMP": "413570",
+   "VAL26LAND": "96430",
+   "VAL26TOT": "510000",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "8398 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS",
+   "FID": 12,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 74FF8A",
+   "PID": "219830",
+   "SITUS": "TESTOWNER 7EE332",
+   "ST": "TX",
+   "VAL26IMP": "184817",
+   "VAL26LAND": "40050",
+   "VAL26TOT": "224867",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "1262 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS",
+   "FID": 13,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER AAB4B4",
+   "PID": "219829",
+   "SITUS": "TESTOWNER D314DB",
+   "ST": "TX",
+   "VAL26IMP": "252010",
+   "VAL26LAND": "40680",
+   "VAL26TOT": "292690",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "6055 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": " ",
+   "FID": 14,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 9F7C87",
+   "PID": "219431",
+   "SITUS": "TESTOWNER 1D2B2C",
+   "ST": "TX",
+   "VAL26IMP": "148110",
+   "VAL26LAND": "31890",
+   "VAL26TOT": "180000",
+   "ZIP": "77591-2224"
+  },
+  {
+   "ADDRESS2": "4312 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS",
+   "FID": 15,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER D08095",
+   "PID": "219470",
+   "SITUS": "TESTOWNER ECCFC0",
+   "ST": "TX",
+   "VAL26IMP": "233320",
+   "VAL26LAND": "63620",
+   "VAL26TOT": "296940",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "9063 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS",
+   "FID": 16,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 788BF0",
+   "PID": "219831",
+   "SITUS": "TESTOWNER 2CFF19",
+   "ST": "TX",
+   "VAL26IMP": "223100",
+   "VAL26LAND": "40200",
+   "VAL26TOT": "263300",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "6598 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "GALVESTON",
+   "EXEMPT": " ",
+   "FID": 17,
+   "LANDUSE": " ",
+   "NAME": "TESTOWNER 948B99",
+   "PID": "302997",
+   "SITUS": " ",
+   "ST": "TX",
+   "VAL26IMP": "0",
+   "VAL26LAND": "26150",
+   "VAL26TOT": "26150",
+   "ZIP": "77552"
+  },
+  {
+   "ADDRESS2": "726 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "LADERA RANCH",
+   "EXEMPT": " ",
+   "FID": 18,
+   "LANDUSE": "CO, UN",
+   "NAME": "TESTOWNER 5472DD LLC",
+   "PID": "518591",
+   "SITUS": "TESTOWNER 0B3B53",
+   "ST": "CA",
+   "VAL26IMP": "5003120",
+   "VAL26LAND": "336880",
+   "VAL26TOT": "5340000",
+   "ZIP": "92694"
+  },
+  {
+   "ADDRESS2": "2973 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "GALVESTON",
+   "EXEMPT": " ",
+   "FID": 19,
+   "LANDUSE": "PF",
+   "NAME": "TESTOWNER 049CC3",
+   "PID": "311201",
+   "SITUS": "TESTOWNER 8C0510",
+   "ST": "TX",
+   "VAL26IMP": "648450",
+   "VAL26LAND": "252400",
+   "VAL26TOT": "900850",
+   "ZIP": "77553-1139"
+  },
+  {
+   "ADDRESS2": "4676 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS, OTHER",
+   "FID": 20,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 7318EB",
+   "PID": "219832",
+   "SITUS": "TESTOWNER 0C7416",
+   "ST": "TX",
+   "VAL26IMP": "231370",
+   "VAL26LAND": "39780",
+   "VAL26TOT": "271150",
+   "ZIP": "77591-2204"
+  },
+  {
+   "ADDRESS2": "7602 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS, OTHER",
+   "FID": 21,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER C25041",
+   "PID": "219833",
+   "SITUS": "TESTOWNER D3B417",
+   "ST": "TX",
+   "VAL26IMP": "204220",
+   "VAL26LAND": "39780",
+   "VAL26TOT": "244000",
+   "ZIP": "77591-2204"
+  },
+  {
+   "ADDRESS2": "4583 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "ALBUQUERQUE",
+   "EXEMPT": " ",
+   "FID": 22,
+   "LANDUSE": "PF",
+   "NAME": "TESTOWNER C629CB CO",
+   "PID": "219561",
+   "SITUS": " ",
+   "ST": "NM",
+   "VAL26IMP": "0",
+   "VAL26LAND": "378500",
+   "VAL26TOT": "378500",
+   "ZIP": "87102"
+  },
+  {
+   "ADDRESS2": "6504 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS, OTHER",
+   "FID": 23,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 192DB6",
+   "PID": "219469",
+   "SITUS": "TESTOWNER D37D4C",
+   "ST": "TX",
+   "VAL26IMP": "252740",
+   "VAL26LAND": "30740",
+   "VAL26TOT": "283480",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "105 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS",
+   "FID": 24,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 00EC0C",
+   "PID": "219834",
+   "SITUS": "TESTOWNER 707F6B",
+   "ST": "TX",
+   "VAL26IMP": "233090",
+   "VAL26LAND": "43970",
+   "VAL26TOT": "277060",
+   "ZIP": "77591"
+  },
+  {
+   "ADDRESS2": "1054 TEST ST",
+   "ADDRESS3": "1176 TEST ST",
+   "CITY": "PHOENIX",
+   "EXEMPT": " ",
+   "FID": 25,
+   "LANDUSE": "E1",
+   "NAME": "TESTOWNER 9C9BE1 LP",
+   "PID": "289812",
+   "SITUS": " ",
+   "ST": "AZ",
+   "VAL26IMP": "0",
+   "VAL26LAND": "50410",
+   "VAL26TOT": "50410",
+   "ZIP": "85028"
+  },
+  {
+   "ADDRESS2": "454 TEST ST",
+   "ADDRESS3": " ",
+   "CITY": "TEXAS CITY",
+   "EXEMPT": "HS, OTHER",
+   "FID": 26,
+   "LANDUSE": "RL",
+   "NAME": "TESTOWNER 8F694E",
+   "PID": "219835",
+   "SITUS": "TESTOWNER 69681C",
+   "ST": "TX",
+   "VAL26IMP": "263830",
+   "VAL26LAND": "43970",
+   "VAL26TOT": "307800",
+   "ZIP": "77591"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/7Zo7vX4Yxo9Z7Vw3/arcgis/rest/services/MyMapService/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -94.9724827,
+    29.3965459
+   ]
+  },
+  {
+   "centroid": [
+    -94.9703606,
+    29.3965106
+   ]
+  },
+  {
+   "centroid": [
+    -94.976536,
+    29.3967403
+   ]
+  },
+  {
+   "centroid": [
+    -94.9745494,
+    29.3966412
+   ]
+  },
+  {
+   "centroid": [
+    -94.9651523,
+    29.3964474
+   ]
+  },
+  {
+   "centroid": [
+    -95.0049655,
+    29.398539
+   ]
+  },
+  {
+   "centroid": [
+    -95.0060804,
+    29.3985676
+   ]
+  },
+  {
+   "centroid": [
+    -95.0057613,
+    29.3985725
+   ]
+  },
+  {
+   "centroid": [
+    -95.004211,
+    29.3985272
+   ]
+  },
+  {
+   "centroid": [
+    -95.0028663,
+    29.3985605
+   ]
+  },
+  {
+   "centroid": [
+    -95.0066781,
+    29.3986665
+   ]
+  },
+  {
+   "centroid": [
+    -95.0069983,
+    29.3987281
+   ]
+  },
+  {
+   "centroid": [
+    -95.0054581,
+    29.398718
+   ]
+  },
+  {
+   "centroid": [
+    -95.0040134,
+    29.3986977
+   ]
+  },
+  {
+   "centroid": [
+    -95.0072871,
+    29.3987944
+   ]
+  },
+  {
+   "centroid": [
+    -94.9972281,
+    29.3985026
+   ]
+  },
+  {
+   "centroid": [
+    -94.9551633,
+    29.3967305
+   ]
+  },
+  {
+   "centroid": [
+    -95.0022032,
+    29.3986476
+   ]
+  },
+  {
+   "centroid": [
+    -95.0075732,
+    29.3988679
+   ]
+  },
+  {
+   "centroid": [
+    -95.0078589,
+    29.3989414
+   ]
+  },
+  {
+   "centroid": [
+    -94.9893422,
+    29.3978122
+   ]
+  },
+  {
+   "centroid": [
+    -95.0040274,
+    29.3989759
+   ]
+  },
+  {
+   "centroid": [
+    -95.0081595,
+    29.3990183
+   ]
+  },
+  {
+   "centroid": [
+    -94.9642073,
+    29.3976133
+   ]
+  },
+  {
+   "centroid": [
+    -95.0084753,
+    29.3990996
+   ]
+  }
+ ],
+ "where": "(SECURE <> 'T') AND (1=1)"
+}

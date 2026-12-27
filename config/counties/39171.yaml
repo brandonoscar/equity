@@ -1,0 +1,33 @@
+source_id: oh.williams.parcels
+state: OH
+# Williams County (OH) parcels joined to the Auditor's property records (26,007 rows with an owner on 2026-12-23, sales
+# up to December 2026): owner and address, site address, class, appraised values, owner-occupancy credit.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services8.arcgis.com/KG1citvUsI75VegT/arcgis/rest/services/parcel_joined/FeatureServer/0
+filter: "PPOwner IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "171"}
+fields:
+  parcel_id: Text            # '062-240-02-012.000'
+  owner1: PPOwner
+  mail_line1: OwnerAddr
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PPAddress
+  land_use_code: PPClassNumber
+  land_value: PPLandValue
+  bldg_value: PPImprValue
+  total_value: PPTotalValue
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  homestead: {positive: PPOwnerOcc}   # Ohio 2.5% owner-occupancy credit (ORC 323.152(B)); 0 = unknown
+value_basis: "PPLandValue / PPImprValue / PPTotalValue = Auditor appraised (100%) values. The layer has no tax-year field and publishes current values, so they are recorded as observed on the retrieval date (sales on the layer run to December 2026). PPOwnerOcc is the owner-occupancy tax credit in dollars."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=699edd73335a4c5ea819e46e6da16dcb
+  summary: "Williams County (OH) ArcGIS Online organization, service 'parcel_joined', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

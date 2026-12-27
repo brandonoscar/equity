@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "189.46",
+   "bill": "2022-000070223",
+   "cost": "160.00",
+   "description": "TESTOWNER 173CED",
+   "issue_date": "2022-09-28",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "530-7-MH4285",
+   "market_value": "1100",
+   "notice": "000070223",
+   "owner": "TESTOWNER 009D0E",
+   "penalty": "3.84",
+   "property_address": "8628 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "197.75",
+   "bill": "2022-000947223",
+   "cost": "160.00",
+   "description": "TESTOWNER E5A745",
+   "issue_date": "2022-09-28",
+   "lien_date": "2021-12-31",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "map_number": "314-1-2-67",
+   "market_value": "1200",
+   "notice": "000947223",
+   "owner": "TESTOWNER CBA0FB LLC",
+   "penalty": "4.92",
+   "property_address": "3560 TEST ST",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://newberrytreasurer.qpaybill.com"
+}

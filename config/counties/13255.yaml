@@ -1,0 +1,23 @@
+source_id: ga.spalding.parcels
+state: GA
+# Spalding County (GA) ArcGIS Online item 'Spalding County Parcels' (Parcels_Public_View,
+# owner creagan_spalding; 33,889 rows on 2026-12-18, edited daily): parcel id and site address
+# only. NO owner names, mailing addresses or values are published in this view; it is added for
+# the parcel id, location and site address, so recorded documents can be tied to a parcel.
+layer_url: https://services5.arcgis.com/IBG8fFojdkoiHAvQ/arcgis/rest/services/Parcels_Public_View/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "255"}
+fields:
+  parcel_id: PARCEL_ID   # '254 03025' (whitespace removed in the key)
+  situs_line1: ADDRESS   # '1218 MAIN DR'; blank on 10,337 rows (nearly all of JURISDICTION 'CITY')
+  situs_state: {const: GA}
+value_basis: "No value, owner or deed fields are published in this view, so no assessment facts or owner snapshots are emitted. ADDRESS starts with house number 0 on 1,077 rows (3%); kept as published. JURISDICTION (COUNTY / CITY) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=502614321301421dbb1af81ab5b36a07
+  summary: "Spalding County (GA) ArcGIS Online item 'Spalding County Parcels' (owner creagan_spalding; 'Parcel boundary layer for Spalding County, Georgia, supporting property reference, cadastral mapping, and land records workflows'), public hosted feature view, no login, token or fee. licenseInfo and accessInformation are empty (read 2026-12-18); no resale, redistribution or mailing-list clause. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

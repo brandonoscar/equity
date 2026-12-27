@@ -1,0 +1,30 @@
+source_id: nc.statewide.last_sale
+state: NC
+# NC OneMap statewide parcels (the layer nc.statewide.parcels reads; 2,275,179 rows with a
+# saledate on 2026-12-23, in 28 counties: Mecklenburg, Wake, New Hanover, Johnston and Gaston are
+# the largest): each parcel's latest sale as its county reports it, with the deed book and page in
+# sourceref. No price, seller or buyer is published. The 149,282 rows dated January 1 are left out:
+# registers of deeds are closed that day, and the counties use it where only the year, or nothing,
+# is known (2001-01-01 on 80,729 Wake rows). One DEED instrument per parcel and sale date, linked
+# to <stcntyfips>-<parno>: the nc.statewide.parcels key (county_from). Counties that send the date
+# as text only are in nc.statewide.last_sale_text.
+api: arcgis
+layer_url: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
+where: "NOT (EXTRACT(MONTH FROM saledate) = 1 AND EXTRACT(DAY FROM saledate) = 1)"
+order_by: [objectid]
+select: [objectid, stcntyfips, parno, saledate, sourceref]
+date_field: saledate
+partition: year
+first_year: 1901
+uid: [stcntyfips, parno, saledate]
+doc_type: DEED
+doc_type_raw: North Carolina county last sale (NC OneMap)
+county_from: nc.statewide.parcels
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parno}   # = nc.statewide.parcels parcel_id
+terms:
+  url: https://www.nconemap.gov/pages/terms
+  summary: "NC OneMap / NC CGIA aggregated parcels (the nc.statewide.parcels layer), free REST, no login, token or fee; terms page: content is shared under a 'free and unrestricted use policy', no warranty (read for nc.statewide.parcels on 2026-11-16, not reread for this source). No names are read here. services.nconemap.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-15
+  robots_checked_on: 2026-12-23
+  cost_model: free

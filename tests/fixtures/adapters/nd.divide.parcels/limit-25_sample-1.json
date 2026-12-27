@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "Address_1": "3420 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "NOONAN",
+   "Class": "Agricultural",
+   "ObjectID": 1,
+   "PIN": "05000015520000",
+   "State": "ND",
+   "TL": "92900",
+   "Tax_List_Name": "TESTOWNER 087775",
+   "Year": 2026,
+   "Zip": "58765"
+  },
+  {
+   "Address_1": "684 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "LYME",
+   "Class": "Agricultural",
+   "ObjectID": 2,
+   "PIN": "26000008640000",
+   "State": "NH",
+   "TL": "35400",
+   "Tax_List_Name": "TESTOWNER 2914C4 LLLP",
+   "Year": 2026,
+   "Zip": "03768"
+  },
+  {
+   "Address_1": "2706 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "MCGREGOR",
+   "Class": "Agricultural",
+   "ObjectID": 3,
+   "PIN": "27000000460002",
+   "State": "ND",
+   "TL": "42100",
+   "Tax_List_Name": "TESTOWNER 467AF3",
+   "Year": 2026,
+   "Zip": "58755"
+  },
+  {
+   "Address_1": "2166 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "MCGREGOR",
+   "Class": "Agricultural",
+   "ObjectID": 4,
+   "PIN": "27000001370000",
+   "State": "ND",
+   "TL": "33600",
+   "Tax_List_Name": "TESTOWNER 03EEEE",
+   "Year": 2026,
+   "Zip": "58755"
+  },
+  {
+   "Address_1": "4855 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "WILLISTON",
+   "Class": "Agricultural",
+   "ObjectID": 5,
+   "PIN": "14000018860000",
+   "State": "ND",
+   "TL": "89400",
+   "Tax_List_Name": "TESTOWNER A84F71",
+   "Year": 2026,
+   "Zip": "58802"
+  },
+  {
+   "Address_1": "6973 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "RAY",
+   "Class": "Agricultural",
+   "ObjectID": 6,
+   "PIN": "19000001930000",
+   "State": "ND",
+   "TL": "15100",
+   "Tax_List_Name": "TESTOWNER AEAF13",
+   "Year": 2026,
+   "Zip": "58849"
+  },
+  {
+   "Address_1": "8331 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "BISMARCK",
+   "Class": "Agricultural",
+   "ObjectID": 7,
+   "PIN": "27000001571000",
+   "State": "ND",
+   "TL": "0",
+   "Tax_List_Name": "TESTOWNER 4368ED",
+   "Year": 2026,
+   "Zip": "58501"
+  },
+  {
+   "Address_1": "4876 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "CROSBY",
+   "Class": "Agricultural",
+   "ObjectID": 8,
+   "PIN": "15000005460000",
+   "State": "ND",
+   "TL": "46900",
+   "Tax_List_Name": "TESTOWNER 64C4BD",
+   "Year": 2026,
+   "Zip": "58730"
+  },
+  {
+   "Address_1": "8331 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "BISMARCK",
+   "Class": "Agricultural",
+   "ObjectID": 9,
+   "PIN": "09000027074000",
+   "State": "ND",
+   "TL": "0",
+   "Tax_List_Name": "TESTOWNER 4368ED",
+   "Year": 2026,
+   "Zip": "58501"
+  },
+  {
+   "Address_1": "5971 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "RED LODGE",
+   "Class": "Agricultural",
+   "ObjectID": 10,
+   "PIN": "27000001570000",
+   "State": "MT",
+   "TL": "106000",
+   "Tax_List_Name": "TESTOWNER 72BCA9",
+   "Year": 2026,
+   "Zip": "59068"
+  },
+  {
+   "Address_1": "1441 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "FARGO",
+   "Class": "Agricultural",
+   "ObjectID": 11,
+   "PIN": "19000001931000",
+   "State": "ND",
+   "TL": "17400",
+   "Tax_List_Name": "TESTOWNER E4C9D1",
+   "Year": 2026,
+   "Zip": "58103"
+  },
+  {
+   "Address_1": "1012 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "ZAHL",
+   "Class": "Agricultural",
+   "ObjectID": 12,
+   "PIN": "25000010491000",
+   "State": "ND",
+   "TL": "1700",
+   "Tax_List_Name": "TESTOWNER 2353D2",
+   "Year": 2026,
+   "Zip": "58856"
+  },
+  {
+   "Address_1": "172 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "WATFORD CITY",
+   "Class": "Agricultural",
+   "ObjectID": 13,
+   "PIN": "27000000480000",
+   "State": "ND",
+   "TL": "58800",
+   "Tax_List_Name": "TESTOWNER 0E48C8",
+   "Year": 2026,
+   "Zip": "58854"
+  },
+  {
+   "Address_1": "7006 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "BOISE",
+   "Class": "Agricultural",
+   "ObjectID": 14,
+   "PIN": "12000012340000",
+   "State": "ID",
+   "TL": "97400",
+   "Tax_List_Name": "TESTOWNER AB7F4D",
+   "Year": 2026,
+   "Zip": "83705"
+  },
+  {
+   "Address_1": "1727 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "WILLISTON",
+   "Class": "Agricultural",
+   "ObjectID": 15,
+   "PIN": "26000008630000",
+   "State": "ND",
+   "TL": "31200",
+   "Tax_List_Name": "TESTOWNER 8E7662",
+   "Year": 2026,
+   "Zip": "58801"
+  },
+  {
+   "Address_1": "6092 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "ALAMO",
+   "Class": "Agricultural",
+   "ObjectID": 16,
+   "PIN": "25000010410000",
+   "State": "ND",
+   "TL": "13400",
+   "Tax_List_Name": "TESTOWNER 3DD04A",
+   "Year": 2026,
+   "Zip": "58830"
+  },
+  {
+   "Address_1": "2807 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "KALISPELL",
+   "Class": "Agricultural",
+   "ObjectID": 17,
+   "PIN": "15000005480000",
+   "State": "MT",
+   "TL": "83400",
+   "Tax_List_Name": "TESTOWNER 4D63E6",
+   "Year": 2026,
+   "Zip": "59903"
+  },
+  {
+   "Address_1": "1669 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "MAYVILLE",
+   "Class": "Agricultural",
+   "ObjectID": 18,
+   "PIN": "27000000440000",
+   "State": "ND",
+   "TL": "42700",
+   "Tax_List_Name": "TESTOWNER DEFBAD",
+   "Year": 2026,
+   "Zip": "58257"
+  },
+  {
+   "Address_1": "1727 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "WILLISTON",
+   "Class": "Agricultural",
+   "ObjectID": 19,
+   "PIN": "26000008660000",
+   "State": "ND",
+   "TL": "33700",
+   "Tax_List_Name": "TESTOWNER 8E7662",
+   "Year": 2026,
+   "Zip": "58801"
+  },
+  {
+   "Address_1": "6264 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "WEST FARGO",
+   "Class": "Agricultural",
+   "ObjectID": 20,
+   "PIN": "12000012330000",
+   "State": "ND",
+   "TL": "90000",
+   "Tax_List_Name": "TESTOWNER 246D46",
+   "Year": 2026,
+   "Zip": "58102"
+  },
+  {
+   "Address_1": "4942 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "ALAMO",
+   "Class": "Agricultural",
+   "ObjectID": 21,
+   "PIN": "15000005510000",
+   "State": "ND",
+   "TL": "104300",
+   "Tax_List_Name": "TESTOWNER D940B2",
+   "Year": 2026,
+   "Zip": "58830"
+  },
+  {
+   "Address_1": "715 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "MCGREGOR",
+   "Class": "Agricultural",
+   "ObjectID": 22,
+   "PIN": "27000000431000",
+   "State": "ND",
+   "TL": "43300",
+   "Tax_List_Name": "TESTOWNER 2314F2",
+   "Year": 2026,
+   "Zip": "58755"
+  },
+  {
+   "Address_1": "473 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "MCGREGOR",
+   "Class": "Agricultural",
+   "ObjectID": 23,
+   "PIN": "27000000390001",
+   "State": "ND",
+   "TL": "46300",
+   "Tax_List_Name": "TESTOWNER 6BCECE",
+   "Year": 2026,
+   "Zip": "58755"
+  },
+  {
+   "Address_1": "1133 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "MINOT",
+   "Class": "Agricultural",
+   "ObjectID": 24,
+   "PIN": "26000008680000",
+   "State": "ND",
+   "TL": "49300",
+   "Tax_List_Name": "TESTOWNER 0713C8",
+   "Year": 2026,
+   "Zip": "58701"
+  },
+  {
+   "Address_1": "4942 TEST ST",
+   "Address_2": "",
+   "City_Mailing": "ALAMO",
+   "Class": "Agricultural",
+   "ObjectID": 25,
+   "PIN": "15000005500000",
+   "State": "ND",
+   "TL": "84900",
+   "Tax_List_Name": "TESTOWNER D940B2",
+   "Year": 2026,
+   "Zip": "58830"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Divide/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -103.0110784,
+    48.7458352
+   ]
+  },
+  {
+   "centroid": [
+    -103.5421018,
+    48.6809433
+   ]
+  },
+  {
+   "centroid": [
+    -102.9569372,
+    48.6966582
+   ]
+  },
+  {
+   "centroid": [
+    -103.0106799,
+    48.6348412
+   ]
+  },
+  {
+   "centroid": [
+    -103.3283731,
+    48.7385847
+   ]
+  },
+  {
+   "centroid": [
+    -103.1275663,
+    48.6930249
+   ]
+  },
+  {
+   "centroid": [
+    -102.891211,
+    48.6369147
+   ]
+  },
+  {
+   "centroid": [
+    -103.2818257,
+    48.6875602
+   ]
+  },
+  {
+   "centroid": [
+    -103.8650658,
+    48.7243152
+   ]
+  },
+  {
+   "centroid": [
+    -102.9021399,
+    48.6369076
+   ]
+  },
+  {
+   "centroid": [
+    -103.1330423,
+    48.69302
+   ]
+  },
+  {
+   "centroid": [
+    -103.7645635,
+    48.6779701
+   ]
+  },
+  {
+   "centroid": [
+    -102.9677133,
+    48.6948495
+   ]
+  },
+  {
+   "centroid": [
+    -103.82496,
+    48.6734457
+   ]
+  },
+  {
+   "centroid": [
+    -103.5531119,
+    48.6809445
+   ]
+  },
+  {
+   "centroid": [
+    -103.6948135,
+    48.678988
+   ]
+  },
+  {
+   "centroid": [
+    -103.2927569,
+    48.68758
+   ]
+  },
+  {
+   "centroid": [
+    -102.9786472,
+    48.6948445
+   ]
+  },
+  {
+   "centroid": [
+    -103.5640729,
+    48.6809419
+   ]
+  },
+  {
+   "centroid": [
+    -103.8358877,
+    48.6734623
+   ]
+  },
+  {
+   "centroid": [
+    -103.3036945,
+    48.6875946
+   ]
+  },
+  {
+   "centroid": [
+    -102.9897007,
+    48.6950449
+   ]
+  },
+  {
+   "centroid": [
+    -102.9996112,
+    48.694235
+   ]
+  },
+  {
+   "centroid": [
+    -103.5749884,
+    48.6809344
+   ]
+  },
+  {
+   "centroid": [
+    -103.3145381,
+    48.6876069
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,55 @@
+source_id: ok.creek.parcels
+state: OK
+# Creek County (OK) Assessor's own ArcGIS Online organization (item owner mapping_creekassessor,
+# org key CreekAssessor), hosted feature service view 'CAMAData_View' layer 0 'Parcels' (item
+# f7e9760084184b9aa97c65e2e3f9763a, 'County CAMA data - parcels with related buildings,
+# commercial appraisals, improvements, and sales'; 46,408 rows on 2026-12-18, data last edited
+# 2026-09-25): parcel polygons joined to the Assessor's CAMA roll, the layer behind the
+# Assessor's public 'Property Search' map. Owner name, owner mailing address, situs, property
+# class, market land / improvement / total values, homestead exemption flag and the last sale's
+# book and page. (INCOG's Parcels_CreekCo, last updated July 2023, is an older copy of the same
+# Assessor data and is not used.)
+# parcelid is filled on every row; ownername is blank on 135 rows and situs on 15,067 (rural
+# parcels without an E-911 address). The view has no street line 1: address2 is the only
+# mailing street field. citystate ('BRISTOW OK') and zipcode ('74010-1257') are joined into
+# one city/state/ZIP string. bookpage '0000-0000' is a placeholder; the Sale_* columns are
+# null where there is no sale (35,114 rows carry a sale book).
+layer_url: https://services9.arcgis.com/VmD080l0BEMle6aa/arcgis/rest/services/CAMAData_View/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "037"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: parcelid    # '0000-08-016-008-0-002-00'; account (Assessor account no.) not mapped
+  owner1: ownername
+  mail_line1: address2
+  mail_city_state_zip: {join: [citystate, zipcode]}   # 'BRISTOW OK 74010-1257'
+  situs_line1: situs
+  situs_state: {const: OK}
+  land_use_code: propclass   # 'UR', 'RR', 'RA', 'E', 'UC' ...
+  land_value: landvalue
+  bldg_value: imprvalue
+  total_value: totalvalue
+  homestead: HasHomestead    # 'Yes' / 'No' (13,379 / 33,029 rows)
+  # Sale_BookNumber / Sale_PageNumber = the County Clerk book and page of the last sale on the
+  # roll, dated by Sale_SaleDate (MM/DD/YYYY text, the sale date), written as an instrument
+  # (DEED, no parties, no price) linked to the parcel. Book numbers track that date (median
+  # book 267 in 1990, 727 in 2010, 1632 in 2026; 2.2% of rows sit more than 40 books off their
+  # year's median). The highest book on the roll is 1657, so a book of 1700 or more is not a
+  # deed book (22 rows: plat references 'PB-2009-19', instrument numbers run into one field
+  # '1076668') and is not read. Before 1989 the roll has 20 scattered sales whose books do not
+  # track their dates (book 1376 in 1922): deed_date_min leaves them out.
+  deed_book: {match: Sale_BookNumber, pattern: '0*([1-9][0-9]{0,2}|1[0-6][0-9][0-9])'}
+  deed_page: Sale_PageNumber
+  deed_date: {mdyyyy: Sale_SaleDate}
+deed_date_min: "1989-01-01"
+deed_label: "last sale deed of record (Sale_BookNumber / Sale_PageNumber; dated by Sale_SaleDate)"
+value_basis: "landvalue + imprvalue + mobhvalue = totalvalue, the Assessor's fair cash (market) values; mobhvalue (manufactured home) is not mapped on its own. totalcap = capped taxable market value (Oklahoma's 3%/5% cap) and taxable = assessed value; neither is mapped (taxable's ratio to totalcap varies, 11.3% and 12.0% on two sampled rows, so its basis is not certain). 551 of 46,408 rows have totalvalue 0. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. HasHomestead = the roll's homestead exemption (Yes/No); HasSeniorFreeze, HasDoubleHomestead and HasVeteranExemption are not mapped. Sale_BookNumber / Sale_PageNumber = book and page of the last sale on the roll, written as the last deed dated by Sale_SaleDate (MM/DD/YYYY; the sale date, not a recording date); books of 1700 or more and sales before 1989 write nothing. Sale_InstrumentNumber (mixed: 'I-2023-008588', '902-50', plat 'PB-2009-19') is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f7e9760084184b9aa97c65e2e3f9763a
+  summary: "Creek County Assessor's Office ArcGIS Online organization (CreekAssessor), public hosted feature service view, no login, token or fee; 46,408 rows on 2026-12-18. Item licenseInfo and accessInformation empty; none of the owner's 46 public items states a licence. The Assessor's public Property Search app (experience 8ce6d38f76f544fb895dca3a2741fa8b) carries only a disclaimer: 'This GIS tool provides information for general reference only and should not be considered a legal document ... Creek County assumes no liability for errors or omissions within the GIS data and provides it as is without warranty'; no ban on reproduction, redistribution, commercial or automated use. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

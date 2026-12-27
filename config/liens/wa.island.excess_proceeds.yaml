@@ -1,0 +1,57 @@
+source_id: wa.island.excess_proceeds
+state: WA
+county_fips: "53029"   # Island County (Coupeville)
+# Island County Treasurer, 'Foreclosure Surplus List': money left over from the county's tax
+# foreclosure auctions and not yet claimed, for the record owner at the time the certificate of
+# delinquency was filed (RCW 84.64.080: three years from the sale to claim). Each row has the sale's
+# item number, the property id, the auction date, the record owner(s) and the surplus. SURPLUS
+# FUNDS: no doc type holds money owed back to an owner, so each row is OTHER with the surplus as
+# amount and the record owner, as printed, in role 'other' (a possible claimant, not a debtor);
+# several are 'the heirs and devisees of' someone. The county's parcel
+# layer turns the property id (PID) into the parcel number, the key of wa.island.parcels.
+api: pdf
+url: https://islandcountywa.gov/DocumentCenter/View/16542
+link_from:
+  page: https://islandcountywa.gov/634/Foreclosure-Surplus-Funds
+  pattern: '/DocumentCenter/View/[0-9]+[^"]*'
+  text: 'Foreclosure Surplus List'
+header: (every line)
+min_interval_s: 20.0   # robots.txt Crawl-delay: 20
+pdf_blocks:
+  end: '\$[0-9,]+\.[0-9]{2}\s*$'
+  drop: 'AS OF|^\s*(?:AUCTION|DATE|ITEM)'
+  run_sep: ' '
+  line_sep: ' '
+  regions: {item: [0, 60], pid_c: [60, 125], day: [125, 185], who: [185, 520], sur: [520, 700]}
+  fields:
+    item_no: {region: item, pattern: '([0-9]+)'}
+    pid: {region: pid_c, pattern: '([0-9]+)'}
+    auction_date: {region: day, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    record_owner: {region: who, pattern: '^\s*(.+?)\s*$'}
+    surplus: {region: sur, pattern: '\$([0-9,]+\.[0-9]{2})'}
+  require: [item_no, pid, auction_date, surplus]
+us_dates: [auction_date]
+enrich:
+  arcgis: https://services6.arcgis.com/Q2crTJYujvn27IJC/arcgis/rest/services/Parcels/FeatureServer/0
+  key: PID
+  field: pid
+  columns: [ParcelNo]
+date_field: auction_date
+uid: [pid, auction_date]
+doc_type: OTHER
+doc_type_raw: Island County tax foreclosure surplus
+amount: surplus
+positive_amount: true
+# Each row is also a forced_sale (tax foreclosure auction, surplus held for claimants).
+surplus: {sale_type: tax_deed, holder: county, held_on: auction_date}
+parties:
+  - {role: other, name: record_owner}
+  - {role: other, const: Island County Treasurer, person_names: false}
+parcel: {kind: pin, field: ParcelNo, county_fips: "53029"}
+extra_pii: [record_owner]
+terms:
+  url: https://islandcountywa.gov/634/Foreclosure-Surplus-Funds
+  summary: "Island County WA's foreclosure surplus list, a free PDF on the Treasurer's page; no login, CAPTCHA or fee. The county gives surplus to a third party only with the owner's notarized permission. islandcountywa.gov/robots.txt allows /DocumentCenter/View/ and asks 20 seconds between requests, which is kept."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

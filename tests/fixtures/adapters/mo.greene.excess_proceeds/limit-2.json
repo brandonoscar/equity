@@ -1,0 +1,27 @@
+{
+ "rows": [
+  {
+   "action_date": null,
+   "certificate_no": "26001",
+   "owner": "TESTOWNER 3327A2",
+   "parcel_no": "88-02-29-400-010",
+   "post_sale_action": "",
+   "sale_date": "2026-08-24",
+   "surplus": "1,967.81",
+   "tax_and_cost": "1,032.19",
+   "winning_bid": "3,000.00"
+  },
+  {
+   "action_date": null,
+   "certificate_no": "26002",
+   "owner": "TESTOWNER 38F312",
+   "parcel_no": "88-02-29-400-019",
+   "post_sale_action": "",
+   "sale_date": "2026-08-24",
+   "surplus": "10,101.97",
+   "tax_and_cost": "898.03",
+   "winning_bid": "11,000.00"
+  }
+ ],
+ "url": "https://greenecountymo.gov/files/file.php?id=46642"
+}

@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "CITY": " ",
+   "CLASS_DESC": "TRIBAL OWNED LAND ON RES/OFF RES IN TRUST",
+   "FID": 1,
+   "M_ADDRESS": "1902 TEST ST",
+   "M_CITY": "WARM SPRINGS",
+   "M_STATE": "OR",
+   "M_ZIP": "97761-3001",
+   "MapTaxlot": "91100  200",
+   "OWNER": "TESTOWNER 8134BD",
+   "PLAN_ZONE": "WSR",
+   "PROPERTY_C": 976,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "TRIBAL OWNED LAND ON RES/OFF RES IN TRUST",
+   "FID": 2,
+   "M_ADDRESS": "2851 TEST ST",
+   "M_CITY": "WARM SPRINGS",
+   "M_STATE": "OR",
+   "M_ZIP": "97761-1188",
+   "MapTaxlot": "91300  100",
+   "OWNER": "TESTOWNER E5F527",
+   "PLAN_ZONE": "WSR",
+   "PROPERTY_C": 976,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "FEDERALLY OWNED - IMPROVED",
+   "FID": 3,
+   "M_ADDRESS": " ",
+   "M_CITY": " ",
+   "M_STATE": " ",
+   "M_ZIP": " ",
+   "MapTaxlot": "90800  200",
+   "OWNER": "TESTOWNER FFF261",
+   "PLAN_ZONE": "FM",
+   "PROPERTY_C": 971,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "FEDERALLY OWNED LAND",
+   "FID": 4,
+   "M_ADDRESS": " ",
+   "M_CITY": " ",
+   "M_STATE": " ",
+   "M_ZIP": " ",
+   "MapTaxlot": "914 500  100",
+   "OWNER": "TESTOWNER FFF261",
+   "PLAN_ZONE": "RL",
+   "PROPERTY_C": 970,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "FARM USE LAND - EFU",
+   "FID": 5,
+   "M_ADDRESS": "2537 TEST ST",
+   "M_CITY": "MINNEAPOLIS",
+   "M_STATE": "MN",
+   "M_ZIP": "55458-3199",
+   "MapTaxlot": "914 500  200",
+   "OWNER": "TESTOWNER 5088A6",
+   "PLAN_ZONE": "RL",
+   "PROPERTY_C": 550,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "FEDERALLY OWNED LAND",
+   "FID": 6,
+   "M_ADDRESS": " ",
+   "M_CITY": " ",
+   "M_STATE": " ",
+   "M_ZIP": " ",
+   "MapTaxlot": "13131900  200",
+   "OWNER": "TESTOWNER FFF261",
+   "PLAN_ZONE": "RL",
+   "PROPERTY_C": 970,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RURAL TRACT  IMPROVED",
+   "FID": 7,
+   "M_ADDRESS": "2914 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-9127",
+   "MapTaxlot": "1114 600 1301",
+   "OWNER": "TESTOWNER 32464E",
+   "PLAN_ZONE": "RL",
+   "PROPERTY_C": 401,
+   "SITUS": "TESTOWNER B21659",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "SCHOOL  IMPROVED",
+   "FID": 8,
+   "M_ADDRESS": "2429 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741",
+   "MapTaxlot": "111311AD 2400",
+   "OWNER": "TESTOWNER 2F1C26",
+   "PLAN_ZONE": "OS",
+   "PROPERTY_C": 921,
+   "SITUS": "TESTOWNER 5FD57D",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "COUNTY - IMPROVED",
+   "FID": 9,
+   "M_ADDRESS": "884 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1621",
+   "MapTaxlot": "111311AD 5701",
+   "OWNER": "TESTOWNER E6A526",
+   "PLAN_ZONE": "OS",
+   "PROPERTY_C": 951,
+   "SITUS": "TESTOWNER 169CAE",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "NON FARM DWELLING-PERM. FU DISQ.",
+   "FID": 10,
+   "M_ADDRESS": "2277 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-9127",
+   "MapTaxlot": "1114 600 1300",
+   "OWNER": "TESTOWNER 72EB78",
+   "PLAN_ZONE": "RL",
+   "PROPERTY_C": 579,
+   "SITUS": "TESTOWNER F8ED1F",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "CITY LAND",
+   "FID": 11,
+   "M_ADDRESS": "4630 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1346",
+   "MapTaxlot": "1113 1DB 5900",
+   "OWNER": "TESTOWNER 594CA2",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 940,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 12,
+   "M_ADDRESS": "3596 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1023",
+   "MapTaxlot": "1113 1DB 5600",
+   "OWNER": "TESTOWNER A0945C",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER DAB5E6",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 13,
+   "M_ADDRESS": "7133 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1023",
+   "MapTaxlot": "1113 1DB 5500",
+   "OWNER": "TESTOWNER 092713",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER D446D0",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 14,
+   "M_ADDRESS": "7870 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1023",
+   "MapTaxlot": "1113 1DB 5400",
+   "OWNER": "TESTOWNER A28783",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER 15641D",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 15,
+   "M_ADDRESS": "7083 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1023",
+   "MapTaxlot": "1113 1DB 5300",
+   "OWNER": "TESTOWNER 8BBF77",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER 66B1CE",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 16,
+   "M_ADDRESS": "8819 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1009",
+   "MapTaxlot": "1113 1DB 5200",
+   "OWNER": "TESTOWNER 618739",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER DF9377",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 17,
+   "M_ADDRESS": "1425 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1018",
+   "MapTaxlot": "1113 1DB 7000",
+   "OWNER": "TESTOWNER 2732BB",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER 5E1685",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 18,
+   "M_ADDRESS": "2230 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1009",
+   "MapTaxlot": "1113 1DB 4900",
+   "OWNER": "TESTOWNER 9EB50A",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER 94FF5B",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 19,
+   "M_ADDRESS": "4533 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1018",
+   "MapTaxlot": "1113 1DB 6900",
+   "OWNER": "TESTOWNER D00124",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER 71AA6B",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "RESIDENTIAL LAND",
+   "FID": 20,
+   "M_ADDRESS": "3763 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1018",
+   "MapTaxlot": "1113 1DB 5000",
+   "OWNER": "TESTOWNER 565370",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 100,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "DOR - UTILITY",
+   "FID": 21,
+   "M_ADDRESS": "6725 TEST ST",
+   "M_CITY": "PORTLAND",
+   "M_STATE": "OR",
+   "M_ZIP": "97204-9951",
+   "MapTaxlot": "101200 1000",
+   "OWNER": "TESTOWNER 93127A",
+   "PLAN_ZONE": "A-1",
+   "PROPERTY_C": 3,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 22,
+   "M_ADDRESS": "6425 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-0126",
+   "MapTaxlot": "1113 1DB 6300",
+   "OWNER": "TESTOWNER E0E12B",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER 302CBB",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 23,
+   "M_ADDRESS": "5193 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1023",
+   "MapTaxlot": "1113 1DB 6600",
+   "OWNER": "TESTOWNER 87C568",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER E683ED",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": "MADRAS",
+   "CLASS_DESC": "RESIDENTIAL IMP",
+   "FID": 24,
+   "M_ADDRESS": "560 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1023",
+   "MapTaxlot": "1113 1DB 6700",
+   "OWNER": "TESTOWNER 105A36",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 101,
+   "SITUS": "TESTOWNER 185ED4",
+   "STATE": "OR",
+   "ZIP": "97741"
+  },
+  {
+   "CITY": " ",
+   "CLASS_DESC": "RESIDENTIAL LAND",
+   "FID": 25,
+   "M_ADDRESS": "560 TEST ST",
+   "M_CITY": "MADRAS",
+   "M_STATE": "OR",
+   "M_ZIP": "97741-1023",
+   "MapTaxlot": "1113 1DB 6800",
+   "OWNER": "TESTOWNER 105A36",
+   "PLAN_ZONE": "R3",
+   "PROPERTY_C": 100,
+   "SITUS": " ",
+   "STATE": " ",
+   "ZIP": " "
+  }
+ ],
+ "layer": "https://services9.arcgis.com/dIA9AjOhvJOMDUJZ/arcgis/rest/services/Jefferson_County_Taxlots/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.3826922,
+    44.8231631
+   ]
+  },
+  {
+   "centroid": [
+    -121.1847953,
+    44.805156
+   ]
+  },
+  {
+   "centroid": [
+    -121.796105,
+    44.7960846
+   ]
+  },
+  {
+   "centroid": [
+    -121.073816,
+    44.8215915
+   ]
+  },
+  {
+   "centroid": [
+    -121.0825557,
+    44.8214597
+   ]
+  },
+  {
+   "centroid": [
+    -121.2229952,
+    44.4285887
+   ]
+  },
+  {
+   "centroid": [
+    -121.0978013,
+    44.6426153
+   ]
+  },
+  {
+   "centroid": [
+    -121.131832,
+    44.6298428
+   ]
+  },
+  {
+   "centroid": [
+    -121.1325165,
+    44.6310295
+   ]
+  },
+  {
+   "centroid": [
+    -121.0975933,
+    44.6409883
+   ]
+  },
+  {
+   "centroid": [
+    -121.1146596,
+    44.6405049
+   ]
+  },
+  {
+   "centroid": [
+    -121.115432,
+    44.6404259
+   ]
+  },
+  {
+   "centroid": [
+    -121.1156625,
+    44.6404249
+   ]
+  },
+  {
+   "centroid": [
+    -121.1159153,
+    44.6404394
+   ]
+  },
+  {
+   "centroid": [
+    -121.1162152,
+    44.64043
+   ]
+  },
+  {
+   "centroid": [
+    -121.1164128,
+    44.6403265
+   ]
+  },
+  {
+   "centroid": [
+    -121.1157181,
+    44.6396843
+   ]
+  },
+  {
+   "centroid": [
+    -121.1163973,
+    44.6397107
+   ]
+  },
+  {
+   "centroid": [
+    -121.1157795,
+    44.6398739
+   ]
+  },
+  {
+   "centroid": [
+    -121.1164069,
+    44.6399224
+   ]
+  },
+  {
+   "centroid": [
+    -121.2369016,
+    44.680914
+   ]
+  },
+  {
+   "centroid": [
+    -121.1146149,
+    44.6399459
+   ]
+  },
+  {
+   "centroid": [
+    -121.1152312,
+    44.6399919
+   ]
+  },
+  {
+   "centroid": [
+    -121.1154562,
+    44.639964
+   ]
+  },
+  {
+   "centroid": [
+    -121.1157869,
+    44.6400511
+   ]
+  }
+ ],
+ "where": "(MapTaxlot > ' ' AND OWNER > ' ') AND (1=1)"
+}

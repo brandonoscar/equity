@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "PIN": "1404430021",
+   "class": "0050",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 5CDF91",
+   "mailto_csz": "CADWELL IL 61911",
+   "owner1_nam": "TESTOWNER 0D420E INC",
+   "site_addre": "TESTOWNER D455ED"
+  },
+  {
+   "FID": 2,
+   "PIN": "0417100004",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER A7D535",
+   "mailto_csz": "CHAMPAIGN IL 61821",
+   "owner1_nam": "TESTOWNER 003BDD",
+   "site_addre": " "
+  },
+  {
+   "FID": 3,
+   "PIN": "1404430022",
+   "class": "0050",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 94EB7D",
+   "mailto_csz": "EFFINGHAM IL 62401",
+   "owner1_nam": "TESTOWNER F82E2D LLC",
+   "site_addre": " "
+  },
+  {
+   "FID": 4,
+   "PIN": "0418200006",
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER 660E29",
+   "mailto_add": "TESTOWNER E5550A",
+   "mailto_csz": "MARQUETTE MI 49855",
+   "owner1_nam": "TESTOWNER 53EC65",
+   "site_addre": " "
+  },
+  {
+   "FID": 5,
+   "PIN": "1404433008",
+   "class": "0040",
+   "mailto_a_1": "TESTOWNER 899B74",
+   "mailto_add": "TESTOWNER 78E6C7",
+   "mailto_csz": "CARTERVILLE IL 62918",
+   "owner1_nam": "TESTOWNER 02EA50",
+   "site_addre": "TESTOWNER A92501"
+  },
+  {
+   "FID": 6,
+   "PIN": "0417100003",
+   "class": "0021",
+   "mailto_a_1": "TESTOWNER 013102",
+   "mailto_add": "TESTOWNER B342CC",
+   "mailto_csz": "ARCOLA IL 61910",
+   "owner1_nam": "TESTOWNER CB3358",
+   "site_addre": " "
+  },
+  {
+   "FID": 7,
+   "PIN": "1303400014",
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 744787",
+   "mailto_csz": "ARCOLA IL 61910",
+   "owner1_nam": "TESTOWNER 6C87C8",
+   "site_addre": "TESTOWNER 6F78BE"
+  },
+  {
+   "FID": 8,
+   "PIN": "0215100004",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER C53B33",
+   "mailto_csz": "TUSCOLA IL 61953",
+   "owner1_nam": "TESTOWNER 2F033D",
+   "site_addre": " "
+  },
+  {
+   "FID": 9,
+   "PIN": "1406400003",
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER E6013E",
+   "mailto_csz": "ARCOLA IL 61910",
+   "owner1_nam": "TESTOWNER 5CD37E INC",
+   "site_addre": "TESTOWNER 42BD6C"
+  },
+  {
+   "FID": 10,
+   "PIN": "0313200003",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER B13249",
+   "mailto_csz": "VILLA GROVE IL 61956",
+   "owner1_nam": "TESTOWNER FC9075",
+   "site_addre": " "
+  },
+  {
+   "FID": 11,
+   "PIN": "0415200009",
+   "class": "0027",
+   "mailto_a_1": "TESTOWNER 327658",
+   "mailto_add": "TESTOWNER AEF9DF",
+   "mailto_csz": "HOUSTON TX 77253",
+   "owner1_nam": "TESTOWNER EC0616",
+   "site_addre": " "
+  },
+  {
+   "FID": 12,
+   "PIN": "0414100004",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 2A3AD4",
+   "mailto_csz": "BROADLANDS IL 61816",
+   "owner1_nam": "TESTOWNER BEFE4B",
+   "site_addre": " "
+  },
+  {
+   "FID": 13,
+   "PIN": "0414100003",
+   "class": "0011",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER F47521",
+   "mailto_csz": "LONGVIEW IL 61852",
+   "owner1_nam": "TESTOWNER 50AE70",
+   "site_addre": " "
+  },
+  {
+   "FID": 14,
+   "PIN": "0413200008",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 128934",
+   "mailto_csz": "NEWMAN IL 61942",
+   "owner1_nam": "TESTOWNER D2900B",
+   "site_addre": " "
+  },
+  {
+   "FID": 15,
+   "PIN": "0413200007",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER B61B12",
+   "mailto_csz": "PHILADELPHIA PA 19147",
+   "owner1_nam": "TESTOWNER 837D39",
+   "site_addre": " "
+  },
+  {
+   "FID": 16,
+   "PIN": "0618200003",
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 2D8B40",
+   "mailto_csz": "NEWMAN IL 61942",
+   "owner1_nam": "TESTOWNER D31BB2",
+   "site_addre": "TESTOWNER 71DAD9"
+  },
+  {
+   "FID": 17,
+   "PIN": "0317100005",
+   "class": "0011",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 4C5223",
+   "mailto_csz": "TUSCOLA IL 61953",
+   "owner1_nam": "TESTOWNER E244BB",
+   "site_addre": "TESTOWNER FEC8A7"
+  },
+  {
+   "FID": 18,
+   "PIN": "0618200004",
+   "class": "0011",
+   "mailto_a_1": "TESTOWNER 76335E",
+   "mailto_add": "TESTOWNER 71FE2E",
+   "mailto_csz": "NEWMAN IL 61942",
+   "owner1_nam": "TESTOWNER B36668 INC",
+   "site_addre": " "
+  },
+  {
+   "FID": 19,
+   "PIN": "0617200003",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 7E7A5F",
+   "mailto_csz": "DUBLIN OH 43017",
+   "owner1_nam": "TESTOWNER 92E314",
+   "site_addre": " "
+  },
+  {
+   "FID": 20,
+   "PIN": "0215100005",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 81BA0B",
+   "mailto_csz": "TUSCOLA IL 61953",
+   "owner1_nam": "TESTOWNER E23828",
+   "site_addre": " "
+  },
+  {
+   "FID": 21,
+   "PIN": "0216200005",
+   "class": "0021",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 4A4FCD",
+   "mailto_csz": "TUSCOLA IL 61953",
+   "owner1_nam": "TESTOWNER 9F49BF",
+   "site_addre": " "
+  },
+  {
+   "FID": 22,
+   "PIN": "1403307009",
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 4CEFAA",
+   "mailto_csz": "ARCOLA IL 61910",
+   "owner1_nam": "TESTOWNER EE6210",
+   "site_addre": "TESTOWNER 08DBF0"
+  },
+  {
+   "FID": 23,
+   "PIN": "1403405030",
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 25D0C6",
+   "mailto_csz": "ARCOLA IL 61910",
+   "owner1_nam": "TESTOWNER 19EADC",
+   "site_addre": "TESTOWNER 5CFFB2"
+  },
+  {
+   "FID": 24,
+   "PIN": "1403306014",
+   "class": "0040",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER FD6A82",
+   "mailto_csz": "ARCOLA IL 61910",
+   "owner1_nam": "TESTOWNER 3F63C6",
+   "site_addre": "TESTOWNER 32AFCE"
+  },
+  {
+   "FID": 25,
+   "PIN": "1403405029",
+   "class": "0030",
+   "mailto_a_1": " ",
+   "mailto_add": "TESTOWNER 25D0C6",
+   "mailto_csz": "ARCOLA IL 61910",
+   "owner1_nam": "TESTOWNER 19EADC",
+   "site_addre": "TESTOWNER 6835A3"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/HXjsHxkFFcZquC8P/ArcGIS/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -88.3101864,
+    39.6812088
+   ]
+  },
+  {
+   "centroid": [
+    -88.0941298,
+    39.8413705
+   ]
+  },
+  {
+   "centroid": [
+    -88.3098695,
+    39.6813446
+   ]
+  },
+  {
+   "centroid": [
+    -88.1060402,
+    39.8451469
+   ]
+  },
+  {
+   "centroid": [
+    -88.3059771,
+    39.6814206
+   ]
+  },
+  {
+   "centroid": [
+    -88.10125,
+    39.8450673
+   ]
+  },
+  {
+   "centroid": [
+    -88.3986469,
+    39.6812581
+   ]
+  },
+  {
+   "centroid": [
+    -88.2881699,
+    39.8464726
+   ]
+  },
+  {
+   "centroid": [
+    -88.3398903,
+    39.6811963
+   ]
+  },
+  {
+   "centroid": [
+    -88.1248324,
+    39.8450844
+   ]
+  },
+  {
+   "centroid": [
+    -88.054009,
+    39.8455855
+   ]
+  },
+  {
+   "centroid": [
+    -88.039135,
+    39.8449824
+   ]
+  },
+  {
+   "centroid": [
+    -88.0437335,
+    39.8450985
+   ]
+  },
+  {
+   "centroid": [
+    -88.0168998,
+    39.8449371
+   ]
+  },
+  {
+   "centroid": [
+    -88.0145437,
+    39.844937
+   ]
+  },
+  {
+   "centroid": [
+    -87.9842653,
+    39.8462972
+   ]
+  },
+  {
+   "centroid": [
+    -88.2157918,
+    39.8468093
+   ]
+  },
+  {
+   "centroid": [
+    -87.9796918,
+    39.8450379
+   ]
+  },
+  {
+   "centroid": [
+    -87.9609514,
+    39.8460379
+   ]
+  },
+  {
+   "centroid": [
+    -88.2881235,
+    39.8473746
+   ]
+  },
+  {
+   "centroid": [
+    -88.2947282,
+    39.8467154
+   ]
+  },
+  {
+   "centroid": [
+    -88.2990585,
+    39.6829902
+   ]
+  },
+  {
+   "centroid": [
+    -88.2857353,
+    39.6830705
+   ]
+  },
+  {
+   "centroid": [
+    -88.3004397,
+    39.6829848
+   ]
+  },
+  {
+   "centroid": [
+    -88.2855932,
+    39.6830712
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,41 @@
+source_id: me.bar_harbor.unpaid_real_estate
+state: ME
+county_fips: "23009"   # Hancock County (Bar Harbor)
+# Town of Bar Harbor 2025 annual report, 'Unpaid real estate taxes as of June 30, 2025': name, tax
+# year (2021 to 2024) and amount due. The list marks a name * when it was paid after that date and
+# ** when part was paid; the paid rows are left out and the rest keep the June 30 balance, 46 rows,
+# $202,962.32. No total is printed. The list is a snapshot: a debt on it may have been paid since.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://www.barharbormaine.gov/DocumentCenter/View/8897
+header: 'Unpaid Real Estate'
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: 'Unpaid Real Estate Taxes as of June 30'
+  run_sep: ' | '
+  columns: '^(?!BAR HARBOR 2025|TOWN)[A-Z]{2,}[A-Z,.& -]'
+  drop: 'PAID AFTER|PARTIAL PAYMENT|ANNUAL REPORT|\.[0-9]{2}\s*\*\s*$'
+  start: '[0-9]\.[0-9]{2}'
+  carry:
+    tax_year: '^\s*(20[12][0-9])\s*$'
+  fields:
+    taxpayer: '^\s*(\S.*?)\s*\|\s*\$'
+    amount: '\$[\s|]*([0-9][0-9,]*\.[0-9]{2})'
+  doc_fields:
+    list_as_of: 'Taxes as of (June 30, 2025)'
+text_dates: [list_as_of]
+date_field: list_as_of
+positive_amount: true
+uid: [taxpayer, tax_year, amount]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Bar Harbor unpaid real estate tax
+amount: amount
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Bar Harbor, person_names: false}
+terms:
+  url: https://www.barharbormaine.gov/site/copyright
+  summary: "Town of Bar Harbor ME annual report, a free PDF, no login, CAPTCHA or fee. The site's copyright and privacy pages (read 2026-12-23) have no clause on automated access, scraping, data mining, bulk copying or non-commercial use; robots.txt allows the path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

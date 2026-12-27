@@ -1,0 +1,30 @@
+source_id: ga.columbia.last_sale
+state: GA
+county_fips: "13073"
+# Columbia County GA parcel layer (the layer ga.columbia.parcels reads; 69,013 rows, 68,743 with
+# Tax_Last_Sale_Date on 2026-12-23): each parcel's latest sale as the layer carries it.
+# Tax_Last_Sale_Date is M/D/YYYY text. Tax_SaleInstrument (the assessor's sale reason: GIFT, FMV
+# ...) is kept as doc_type_raw. No seller or buyer is published. One DEED instrument per parcel
+# and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 13073-<ParcelNum>: the ga.columbia.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://gis.columbiacountyga.gov/host/rest/services/MapsOnline/Parcels_Snapshot/FeatureServer/1003
+where: "Tax_Last_Sale_Date > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNum, Tax_Last_Sale_Date, Tax_SaleAmount, Tax_Deed_Book, Tax_Deed_Page,
+         Tax_SaleInstrument]
+date_field: Tax_Last_Sale_Date
+date_format: {Tax_Last_Sale_Date: mdy}
+single_partition: true
+uid: [ParcelNum, Tax_Last_Sale_Date]
+doc_type: DEED
+doc_type_raw: {field: Tax_SaleInstrument}
+consideration: Tax_SaleAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNum, county_fips: "13073"}   # = ga.columbia.parcels parcel_id
+terms:
+  url: https://gis.columbiacountyga.gov/portal/home/item.html?id=a6a487ae33724041a40787d9c3ff3dcd
+  summary: "Columbia County (GA) GIS ArcGIS Enterprise portal item 'Parcels_Snapshot' (owner ColumbiaCountyGA_Publisher), access public, no login, token or fee; the same data backs the county's public Maps Online viewer (maps.columbiacountyga.gov), whose FAQ describes exporting search results to CSV. The item's licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-22); the county's Maps Online page carries no terms, licence or data-sale text; no resale, redistribution, commercial-use or mailing-list clause found. gis.columbiacountyga.gov/robots.txt redirects (302) to the portal home page, an HTML page and not a robots file (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

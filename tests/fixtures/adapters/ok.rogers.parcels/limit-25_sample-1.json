@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "CADASTRAL": "01-19-16-01800",
+   "OBJECTID": 1,
+   "OWNERSNAM": "TESTOWNER 1904C3",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 28A776"
+  },
+  {
+   "CADASTRAL": "01-19-16-01830",
+   "OBJECTID": 2,
+   "OWNERSNAM": "TESTOWNER AFF96F",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 064B2C"
+  },
+  {
+   "CADASTRAL": "01-19-16-01810",
+   "OBJECTID": 3,
+   "OWNERSNAM": "TESTOWNER A11922",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 841F5B"
+  },
+  {
+   "CADASTRAL": "01-19-16-01820",
+   "OBJECTID": 4,
+   "OWNERSNAM": "TESTOWNER F1352F LLC",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 9BD86B"
+  },
+  {
+   "CADASTRAL": "01-19-16-01000",
+   "OBJECTID": 5,
+   "OWNERSNAM": "TESTOWNER 6B920F",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 30A033"
+  },
+  {
+   "CADASTRAL": "01-19-16-02900",
+   "OBJECTID": 6,
+   "OWNERSNAM": "TESTOWNER 2951F2",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER C7742E"
+  },
+  {
+   "CADASTRAL": "01-19-16-01510",
+   "OBJECTID": 7,
+   "OWNERSNAM": "TESTOWNER 76B35D",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 39F0A0"
+  },
+  {
+   "CADASTRAL": "01-19-16-01500",
+   "OBJECTID": 8,
+   "OWNERSNAM": "TESTOWNER 239675",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER C3A883"
+  },
+  {
+   "CADASTRAL": "01-19-16-04370",
+   "OBJECTID": 9,
+   "OWNERSNAM": "TESTOWNER C24A1F",
+   "PROPERTYC": "RRP",
+   "SITUS": "TESTOWNER B1BECC"
+  },
+  {
+   "CADASTRAL": " ",
+   "OBJECTID": 10,
+   "OWNERSNAM": " ",
+   "PROPERTYC": " ",
+   "SITUS": " "
+  },
+  {
+   "CADASTRAL": "01-19-16-04200",
+   "OBJECTID": 11,
+   "OWNERSNAM": "TESTOWNER AE087F",
+   "PROPERTYC": "RRP",
+   "SITUS": "TESTOWNER CAA2A1"
+  },
+  {
+   "CADASTRAL": "01-19-16-02800",
+   "OBJECTID": 12,
+   "OWNERSNAM": "TESTOWNER AF72BA",
+   "PROPERTYC": "RA",
+   "SITUS": "TESTOWNER D8E6C2"
+  },
+  {
+   "CADASTRAL": "01-19-16-03000",
+   "OBJECTID": 13,
+   "OWNERSNAM": "TESTOWNER 5FB3EE",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 7CAF1D"
+  },
+  {
+   "CADASTRAL": "01-19-16-02100",
+   "OBJECTID": 14,
+   "OWNERSNAM": "TESTOWNER BE2BE0",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 3A8495"
+  },
+  {
+   "CADASTRAL": "01-19-16-01600",
+   "OBJECTID": 15,
+   "OWNERSNAM": "TESTOWNER BE2BE0",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER 3A8495"
+  },
+  {
+   "CADASTRAL": "01-19-16-01900",
+   "OBJECTID": 16,
+   "OWNERSNAM": "TESTOWNER B00D03",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER BB02A3"
+  },
+  {
+   "CADASTRAL": "01-19-16-00300",
+   "OBJECTID": 17,
+   "OWNERSNAM": "TESTOWNER AA464A",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER B700CF"
+  },
+  {
+   "CADASTRAL": "01-19-16-02600",
+   "OBJECTID": 18,
+   "OWNERSNAM": "TESTOWNER 7EAB09",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER DD68E2"
+  },
+  {
+   "CADASTRAL": "01-19-16-02620",
+   "OBJECTID": 19,
+   "OWNERSNAM": "TESTOWNER 7EAB09",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER DD68E2"
+  },
+  {
+   "CADASTRAL": "01-19-16-02610",
+   "OBJECTID": 20,
+   "OWNERSNAM": "TESTOWNER 2E98A9",
+   "PROPERTYC": "RR",
+   "SITUS": "TESTOWNER FD14E9"
+  },
+  {
+   "CADASTRAL": "01-19-16-04220",
+   "OBJECTID": 21,
+   "OWNERSNAM": "TESTOWNER AF72BA",
+   "PROPERTYC": "RAP",
+   "SITUS": " "
+  },
+  {
+   "CADASTRAL": "01-19-16-04210",
+   "OBJECTID": 22,
+   "OWNERSNAM": "TESTOWNER 89C739",
+   "PROPERTYC": "RRP",
+   "SITUS": "TESTOWNER A8D474"
+  },
+  {
+   "CADASTRAL": "01-19-16-04360",
+   "OBJECTID": 23,
+   "OWNERSNAM": "TESTOWNER 054EC8",
+   "PROPERTYC": "RRP",
+   "SITUS": "TESTOWNER 015254"
+  },
+  {
+   "CADASTRAL": "01-19-16-04250",
+   "OBJECTID": 24,
+   "OWNERSNAM": "TESTOWNER 1F0169",
+   "PROPERTYC": "RRP",
+   "SITUS": "TESTOWNER CA20C3"
+  },
+  {
+   "CADASTRAL": "01-19-16-04240",
+   "OBJECTID": 25,
+   "OWNERSNAM": "TESTOWNER 78E25A",
+   "PROPERTYC": "RRP",
+   "SITUS": "TESTOWNER 126E43"
+  }
+ ],
+ "layer": "https://map11.incog.org/arcgis11wa/rest/services/Parcels_RogersCo/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -95.5484739,
+    36.1614328
+   ]
+  },
+  {
+   "centroid": [
+    -95.5494818,
+    36.1621209
+   ]
+  },
+  {
+   "centroid": [
+    -95.550358,
+    36.1615308
+   ]
+  },
+  {
+   "centroid": [
+    -95.5511939,
+    36.1615402
+   ]
+  },
+  {
+   "centroid": [
+    -95.5520615,
+    36.1621456
+   ]
+  },
+  {
+   "centroid": [
+    -95.5522868,
+    36.160472
+   ]
+  },
+  {
+   "centroid": [
+    -95.5530911,
+    36.1619204
+   ]
+  },
+  {
+   "centroid": [
+    -95.5536449,
+    36.1618551
+   ]
+  },
+  {
+   "centroid": [
+    -95.5541844,
+    36.1618728
+   ]
+  },
+  {
+   "centroid": [
+    -95.554718,
+    36.1603163
+   ]
+  },
+  {
+   "centroid": [
+    -95.5550319,
+    36.1621649
+   ]
+  },
+  {
+   "centroid": [
+    -95.5563431,
+    36.1617034
+   ]
+  },
+  {
+   "centroid": [
+    -95.557294,
+    36.1615411
+   ]
+  },
+  {
+   "centroid": [
+    -95.5580822,
+    36.1615414
+   ]
+  },
+  {
+   "centroid": [
+    -95.5588991,
+    36.1615441
+   ]
+  },
+  {
+   "centroid": [
+    -95.5605093,
+    36.1615424
+   ]
+  },
+  {
+   "centroid": [
+    -95.5621753,
+    36.1615407
+   ]
+  },
+  {
+   "centroid": [
+    -95.5630083,
+    36.1615433
+   ]
+  },
+  {
+   "centroid": [
+    -95.5636282,
+    36.1615435
+   ]
+  },
+  {
+   "centroid": [
+    -95.564542,
+    36.1615438
+   ]
+  },
+  {
+   "centroid": [
+    -95.5558115,
+    36.1616196
+   ]
+  },
+  {
+   "centroid": [
+    -95.5550395,
+    36.1615603
+   ]
+  },
+  {
+   "centroid": [
+    -95.5533881,
+    36.1608242
+   ]
+  },
+  {
+   "centroid": [
+    -95.5544439,
+    36.1608196
+   ]
+  },
+  {
+   "centroid": [
+    -95.5551354,
+    36.1608213
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,256 @@
+{
+ "layer": "https://services6.arcgis.com/dpVElcy1ZsZ6el3f/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "Account_1": "149160",
+   "Deed_Book": "299",
+   "Deed_Page": "45",
+   "Grantor": "TESTOWNER A704E5",
+   "INSTRUMENT": null,
+   "OBJECTID": 1,
+   "Sale_Date": 1342656000000,
+   "Sale_Price": 0
+  },
+  {
+   "Account_1": "34771",
+   "Deed_Book": "1109",
+   "Deed_Page": "730",
+   "Grantor": "TESTOWNER 23C981",
+   "INSTRUMENT": 220000202,
+   "OBJECTID": 2,
+   "Sale_Date": 1704672000000,
+   "Sale_Price": 34800
+  },
+  {
+   "Account_1": "121207",
+   "Deed_Book": "49",
+   "Deed_Page": "342",
+   "Grantor": null,
+   "INSTRUMENT": null,
+   "OBJECTID": 3,
+   "Sale_Date": 946684800000,
+   "Sale_Price": 0
+  },
+  {
+   "Account_1": "54235",
+   "Deed_Book": "694",
+   "Deed_Page": "20",
+   "Grantor": "TESTOWNER 44A90A",
+   "INSTRUMENT": 50004431,
+   "OBJECTID": 4,
+   "Sale_Date": 1133136000000,
+   "Sale_Price": 19700
+  },
+  {
+   "Account_1": "38067",
+   "Deed_Book": "867",
+   "Deed_Page": "902",
+   "Grantor": "TESTOWNER F3025E",
+   "INSTRUMENT": 140001576,
+   "OBJECTID": 5,
+   "Sale_Date": 1406764800000,
+   "Sale_Price": 0
+  },
+  {
+   "Account_1": "54233",
+   "Deed_Book": "1105",
+   "Deed_Page": "141",
+   "Grantor": "TESTOWNER 1E17A4",
+   "INSTRUMENT": 2300002028,
+   "OBJECTID": 6,
+   "Sale_Date": 1694736000000,
+   "Sale_Price": 1
+  },
+  {
+   "Account_1": "39764",
+   "Deed_Book": "823",
+   "Deed_Page": "483",
+   "Grantor": "TESTOWNER D35449",
+   "INSTRUMENT": 120000184,
+   "OBJECTID": 7,
+   "Sale_Date": 1327276800000,
+   "Sale_Price": 11000
+  },
+  {
+   "Account_1": "131270",
+   "Deed_Book": "1105",
+   "Deed_Page": "141",
+   "Grantor": "TESTOWNER 1E17A4",
+   "INSTRUMENT": 230002028,
+   "OBJECTID": 8,
+   "Sale_Date": 1694736000000,
+   "Sale_Price": 1
+  },
+  {
+   "Account_1": "34550",
+   "Deed_Book": "1062",
+   "Deed_Page": "951",
+   "Grantor": "TESTOWNER 35B2D4",
+   "INSTRUMENT": 210000327,
+   "OBJECTID": 9,
+   "Sale_Date": 1613001600000,
+   "Sale_Price": 25000
+  },
+  {
+   "Account_1": "14443",
+   "Deed_Book": "1084",
+   "Deed_Page": "443",
+   "Grantor": "TESTOWNER F072A0",
+   "INSTRUMENT": 220001082,
+   "OBJECTID": 10,
+   "Sale_Date": 1651795200000,
+   "Sale_Price": 169400
+  },
+  {
+   "Account_1": "54232",
+   "Deed_Book": "492",
+   "Deed_Page": "590",
+   "Grantor": null,
+   "INSTRUMENT": null,
+   "OBJECTID": 11,
+   "Sale_Date": 861926400000,
+   "Sale_Price": 136000
+  },
+  {
+   "Account_1": "35220",
+   "Deed_Book": "1100",
+   "Deed_Page": "813",
+   "Grantor": "TESTOWNER 58C4DC",
+   "INSTRUMENT": 230001152,
+   "OBJECTID": 12,
+   "Sale_Date": 1685664000000,
+   "Sale_Price": 90300
+  },
+  {
+   "Account_1": "34029",
+   "Deed_Book": "768",
+   "Deed_Page": "57",
+   "Grantor": null,
+   "INSTRUMENT": 80003360,
+   "OBJECTID": 13,
+   "Sale_Date": 1224547200000,
+   "Sale_Price": 18900
+  },
+  {
+   "Account_1": "157600",
+   "Deed_Book": "402",
+   "Deed_Page": "595",
+   "Grantor": "TESTOWNER 6F1DF2",
+   "INSTRUMENT": null,
+   "OBJECTID": 14,
+   "Sale_Date": 640569600000,
+   "Sale_Price": 37500
+  },
+  {
+   "Account_1": "32948",
+   "Deed_Book": "891",
+   "Deed_Page": "540",
+   "Grantor": "TESTOWNER AE05C3",
+   "INSTRUMENT": 160000435,
+   "OBJECTID": 15,
+   "Sale_Date": 1456963200000,
+   "Sale_Price": 0
+  },
+  {
+   "Account_1": "157602",
+   "Deed_Book": "1067",
+   "Deed_Page": "273",
+   "Grantor": "TESTOWNER 8966D5",
+   "INSTRUMENT": 210001152,
+   "OBJECTID": 16,
+   "Sale_Date": 1620604800000,
+   "Sale_Price": 87000
+  },
+  {
+   "Account_1": "39616",
+   "Deed_Book": "0",
+   "Deed_Page": "0",
+   "Grantor": null,
+   "INSTRUMENT": 230000984,
+   "OBJECTID": 17,
+   "Sale_Date": 1783296000000,
+   "Sale_Price": 0
+  },
+  {
+   "Account_1": "40126",
+   "Deed_Book": "1055",
+   "Deed_Page": "15",
+   "Grantor": "TESTOWNER 948E35",
+   "INSTRUMENT": 200001856,
+   "OBJECTID": 18,
+   "Sale_Date": 1597017600000,
+   "Sale_Price": 69000
+  },
+  {
+   "Account_1": "36803",
+   "Deed_Book": "295",
+   "Deed_Page": "644",
+   "Grantor": "TESTOWNER 286829",
+   "INSTRUMENT": null,
+   "OBJECTID": 19,
+   "Sale_Date": 269568000000,
+   "Sale_Price": 11688
+  },
+  {
+   "Account_1": "38105",
+   "Deed_Book": "283",
+   "Deed_Page": "271",
+   "Grantor": "TESTOWNER 1AB24A",
+   "INSTRUMENT": null,
+   "OBJECTID": 20,
+   "Sale_Date": 227750400000,
+   "Sale_Price": 18791
+  },
+  {
+   "Account_1": "34266",
+   "Deed_Book": "814",
+   "Deed_Page": "367",
+   "Grantor": "TESTOWNER 244AEC",
+   "INSTRUMENT": 160000173,
+   "OBJECTID": 21,
+   "Sale_Date": 1471824000000,
+   "Sale_Price": 0
+  },
+  {
+   "Account_1": "35203",
+   "Deed_Book": "823",
+   "Deed_Page": "239",
+   "Grantor": "TESTOWNER 730C63 INC",
+   "INSTRUMENT": 120000145,
+   "OBJECTID": 22,
+   "Sale_Date": 1326844800000,
+   "Sale_Price": 15500
+  },
+  {
+   "Account_1": "90204",
+   "Deed_Book": "496",
+   "Deed_Page": "651",
+   "Grantor": "TESTOWNER 35134B",
+   "INSTRUMENT": 970002603,
+   "OBJECTID": 23,
+   "Sale_Date": 869011200000,
+   "Sale_Price": 62000
+  },
+  {
+   "Account_1": "90204",
+   "Deed_Book": "496",
+   "Deed_Page": "651",
+   "Grantor": "TESTOWNER 35134B",
+   "INSTRUMENT": 970002603,
+   "OBJECTID": 24,
+   "Sale_Date": 869011200000,
+   "Sale_Price": 62000
+  },
+  {
+   "Account_1": "90204",
+   "Deed_Book": "496",
+   "Deed_Page": "651",
+   "Grantor": "TESTOWNER 35134B",
+   "INSTRUMENT": 970002603,
+   "OBJECTID": 25,
+   "Sale_Date": 869011200000,
+   "Sale_Price": 62000
+  }
+ ],
+ "where": "(Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP)"
+}

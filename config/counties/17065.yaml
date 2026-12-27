@@ -1,0 +1,34 @@
+source_id: il.hamilton.parcels
+state: IL
+# Hamilton County (IL) tax parcels with the assessment roll joined, as published for the county's
+# Sidwell-hosted parcel site (Sidwell Company ArcGIS Online org, service Parcels_Hamilton2; 10,507
+# rows on 2026-12-18, data last edited 2026-03-19; TaxYear 2024 on 10,273): owner name, mailing
+# address, property address, total assessed value with its tax year.
+# Name2 (a second owner or a 'C/O' line) and CareOf are not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Hamilton2/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "065"}
+fields:
+  parcel_id: ParcelNumber   # '04-21-100-007' style
+  owner1: Name1
+  mail_line1: MailingAddress1
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingComnbinedPostalCode   # '62859-1234' (field name spelled so by the publisher)
+  situs_line1: SitusAddress1
+  situs_city: SitusCity
+  situs_state: SitusState
+  situs_zip: SitusComnbinedPostalCode
+  land_use_code: StateCodeClass
+  assessed_value: TotalAssessedValue
+  tax_year: TaxYear
+value_basis: "TotalAssessedValue = total assessed value (non-farm land and improvements, farmland, farm improvements and mineral; Illinois assesses non-farm property at one third of market value, farmland on its farmland assessment) for the tax year in TaxYear (2024 on every row with a value on 2026-12-18: the layer was last refreshed 2026-03-19). The split columns are not mapped. Values are as published, not adjusted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=289aa2c327204112be21f04dfadb5246
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcels_Hamilton2', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 1cc65645ea244c7097337d9c350fffcc) shows only 'Disclaimer (Hamilton County, IL)'; the Sidwell sites' disclaimer (Henry County text: 'This site was created and is hosted by Sidwell on behalf of ... County, IL. Disclaimer: The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell-hosted Illinois county sites' configurations contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

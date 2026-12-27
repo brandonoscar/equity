@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "01-0-007-C",
+   "CoOwnerName": "",
+   "OBJECTID": 1,
+   "OwnerAddress": "7219 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 44DDA7",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "1993 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-024",
+   "CoOwnerName": "",
+   "OBJECTID": 2,
+   "OwnerAddress": "8689 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 48072C",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "6160 TEST ST"
+  },
+  {
+   "CamaFullNumber": "06-0-041-DG",
+   "CoOwnerName": "",
+   "OBJECTID": 3,
+   "OwnerAddress": "7142 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER AE94C2",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "2771 TEST ST"
+  },
+  {
+   "CamaFullNumber": "01-0-007-A",
+   "CoOwnerName": "",
+   "OBJECTID": 4,
+   "OwnerAddress": "751 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 409033",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "6969 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-023",
+   "CoOwnerName": "",
+   "OBJECTID": 5,
+   "OwnerAddress": "7891 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 019A46",
+   "OwnerState": "ME",
+   "OwnerZip": "04444 0181",
+   "PropertyAddress": "8714 TEST ST"
+  },
+  {
+   "CamaFullNumber": "06-0-041-DE",
+   "CoOwnerName": "",
+   "OBJECTID": 6,
+   "OwnerAddress": "1227 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 2AB20F",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "6602 TEST ST"
+  },
+  {
+   "CamaFullNumber": "01-0-007-B",
+   "CoOwnerName": "",
+   "OBJECTID": 7,
+   "OwnerAddress": "751 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 409033",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "6969 TEST ST"
+  },
+  {
+   "CamaFullNumber": "44-0-036",
+   "CoOwnerName": "TESTOWNER B27E10",
+   "OBJECTID": 8,
+   "OwnerAddress": "1072 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 02DB48",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "1809 TEST ST"
+  },
+  {
+   "CamaFullNumber": "06-0-041-DF",
+   "CoOwnerName": "",
+   "OBJECTID": 9,
+   "OwnerAddress": "7536 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 3F2410",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "5386 TEST ST"
+  },
+  {
+   "CamaFullNumber": "01-0-007",
+   "CoOwnerName": "",
+   "OBJECTID": 10,
+   "OwnerAddress": "4767 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 0D3058",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "1861 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-022",
+   "CoOwnerName": "TESTOWNER 07F738",
+   "OBJECTID": 11,
+   "OwnerAddress": "7078 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER EB692E",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "6944 TEST ST"
+  },
+  {
+   "CamaFullNumber": "06-0-041-DJ",
+   "CoOwnerName": "",
+   "OBJECTID": 12,
+   "OwnerAddress": "5639 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER FE85DD",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "1312 TEST ST"
+  },
+  {
+   "CamaFullNumber": "01-0-008",
+   "CoOwnerName": "",
+   "OBJECTID": 13,
+   "OwnerAddress": "5346 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 6EBCFF",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "7272 TEST ST"
+  },
+  {
+   "CamaFullNumber": "44-0-080",
+   "CoOwnerName": "",
+   "OBJECTID": 14,
+   "OwnerAddress": "7460 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 9D68D7 INC",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "1387 TEST ST"
+  },
+  {
+   "CamaFullNumber": "06-0-041-DK",
+   "CoOwnerName": "",
+   "OBJECTID": 15,
+   "OwnerAddress": "7931 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 2CDE20",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "1256 TEST ST"
+  },
+  {
+   "CamaFullNumber": "01-0-034-G",
+   "CoOwnerName": "",
+   "OBJECTID": 16,
+   "OwnerAddress": "7219 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 44DDA7",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "1993 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-021",
+   "CoOwnerName": "TESTOWNER 07F738",
+   "OBJECTID": 17,
+   "OwnerAddress": "7078 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER EB692E",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "6882 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-020",
+   "CoOwnerName": "TESTOWNER CE3B51",
+   "OBJECTID": 18,
+   "OwnerAddress": "1117 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER D85921",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "5783 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-019",
+   "CoOwnerName": "TESTOWNER EFC876",
+   "OBJECTID": 19,
+   "OwnerAddress": "2382 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER C7CC0E",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "8907 TEST ST"
+  },
+  {
+   "CamaFullNumber": "39-0-023",
+   "CoOwnerName": "TESTOWNER C96DAA",
+   "OBJECTID": 20,
+   "OwnerAddress": "5694 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 9FFE62",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "6023 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-018",
+   "CoOwnerName": "TESTOWNER B65364",
+   "OBJECTID": 21,
+   "OwnerAddress": "8576 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 729314",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "5824 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-017",
+   "CoOwnerName": "TESTOWNER 1F0DF3",
+   "OBJECTID": 22,
+   "OwnerAddress": "9099 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 06E88F",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "3668 TEST ST"
+  },
+  {
+   "CamaFullNumber": "04-0-066",
+   "CoOwnerName": "",
+   "OBJECTID": 23,
+   "OwnerAddress": "1716 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 9457E3 INC",
+   "OwnerState": "ME",
+   "OwnerZip": "04444 0307",
+   "PropertyAddress": "4584 TEST ST"
+  },
+  {
+   "CamaFullNumber": "04-0-053-A",
+   "CoOwnerName": "TESTOWNER F42698",
+   "OBJECTID": 24,
+   "OwnerAddress": "3853 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 7C2310",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "967 TEST ST"
+  },
+  {
+   "CamaFullNumber": "43-0-016",
+   "CoOwnerName": "TESTOWNER 1C7830",
+   "OBJECTID": 25,
+   "OwnerAddress": "3498 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "HAMPDEN",
+   "OwnerName": "TESTOWNER 925090",
+   "OwnerState": "ME",
+   "OwnerZip": "04444",
+   "PropertyAddress": "5839 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/LPbn007C4SUI0Z1s/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -68.9578906,
+    44.6823273
+   ]
+  },
+  {
+   "centroid": [
+    -68.8480788,
+    44.7315164
+   ]
+  },
+  {
+   "centroid": [
+    -68.8607006,
+    44.7406023
+   ]
+  },
+  {
+   "centroid": [
+    -68.9572389,
+    44.683938
+   ]
+  },
+  {
+   "centroid": [
+    -68.8476283,
+    44.7317048
+   ]
+  },
+  {
+   "centroid": [
+    -68.8607006,
+    44.7406023
+   ]
+  },
+  {
+   "centroid": [
+    -68.9573987,
+    44.6848796
+   ]
+  },
+  {
+   "centroid": [
+    -68.8366387,
+    44.7319322
+   ]
+  },
+  {
+   "centroid": [
+    -68.8607006,
+    44.7406023
+   ]
+  },
+  {
+   "centroid": [
+    -68.9591635,
+    44.6841796
+   ]
+  },
+  {
+   "centroid": [
+    -68.8473146,
+    44.7319779
+   ]
+  },
+  {
+   "centroid": [
+    -68.8607006,
+    44.7406023
+   ]
+  },
+  {
+   "centroid": [
+    -68.9533931,
+    44.6841731
+   ]
+  },
+  {
+   "centroid": [
+    -68.8414154,
+    44.7320945
+   ]
+  },
+  {
+   "centroid": [
+    -68.8607006,
+    44.7406023
+   ]
+  },
+  {
+   "centroid": [
+    -68.9561258,
+    44.6862477
+   ]
+  },
+  {
+   "centroid": [
+    -68.8479808,
+    44.7305417
+   ]
+  },
+  {
+   "centroid": [
+    -68.8458162,
+    44.7316866
+   ]
+  },
+  {
+   "centroid": [
+    -68.8454895,
+    44.7319881
+   ]
+  },
+  {
+   "centroid": [
+    -68.8575005,
+    44.7321155
+   ]
+  },
+  {
+   "centroid": [
+    -68.8452171,
+    44.7320085
+   ]
+  },
+  {
+   "centroid": [
+    -68.8449831,
+    44.7320124
+   ]
+  },
+  {
+   "centroid": [
+    -68.9306438,
+    44.7295986
+   ]
+  },
+  {
+   "centroid": [
+    -68.9440693,
+    44.7315839
+   ]
+  },
+  {
+   "centroid": [
+    -68.8447379,
+    44.732032
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

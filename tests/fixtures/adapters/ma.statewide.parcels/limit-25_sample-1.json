@@ -1,145 +1,14 @@
 {
  "attributes": [
   {
-   "BLDG_VAL": 324100,
-   "CITY": "YARMOUTH",
-   "FY": 2026,
-   "LAND_VAL": 217000,
-   "LS_BOOK": "31086",
-   "LS_PAGE": "0288",
-   "OBJECTID": 1,
-   "OWNER1": "TESTOWNER 81F62C",
-   "OWN_ADDR": "TESTOWNER C4DCC1",
-   "OWN_CITY": "SOUTH YARMOUTH",
-   "OWN_STATE": "MA",
-   "OWN_ZIP": "02664",
-   "PROP_ID": "79_17",
-   "SITE_ADDR": "TESTOWNER 01EE46",
-   "TOTAL_VAL": 544900,
-   "TOWN_ID": 351,
-   "USE_CODE": "1010",
-   "USE_DESC": "Single Family Residential",
-   "ZIP": "02664",
-   "ZONING": null
-  },
-  {
-   "BLDG_VAL": 750500,
-   "CITY": "YARMOUTH",
-   "FY": 2026,
-   "LAND_VAL": 215500,
-   "LS_BOOK": "D1259773",
-   "LS_PAGE": "0",
-   "OBJECTID": 2,
-   "OWNER1": "TESTOWNER F2E159",
-   "OWN_ADDR": "TESTOWNER 9BD7B2",
-   "OWN_CITY": "WEST YARMOUTH",
-   "OWN_STATE": "MA",
-   "OWN_ZIP": "02673",
-   "PROP_ID": "66_36",
-   "SITE_ADDR": "TESTOWNER 9A1A90",
-   "TOTAL_VAL": 971800,
-   "TOWN_ID": 351,
-   "USE_CODE": "1010",
-   "USE_DESC": "Single Family Residential",
-   "ZIP": "02673",
-   "ZONING": null
-  },
-  {
-   "BLDG_VAL": 235100,
-   "CITY": "ATTLEBORO",
-   "FY": 2026,
-   "LAND_VAL": 148600,
-   "LS_BOOK": "1906",
-   "LS_PAGE": "344",
-   "OBJECTID": 3,
-   "OWNER1": "TESTOWNER C24FEA",
-   "OWN_ADDR": "TESTOWNER ACD344",
-   "OWN_CITY": "ATTLEBORO",
-   "OWN_STATE": "MA",
-   "OWN_ZIP": "02703",
-   "PROP_ID": "60_215",
-   "SITE_ADDR": "TESTOWNER 2781AE",
-   "TOTAL_VAL": 385700,
-   "TOWN_ID": 16,
-   "USE_CODE": "1010",
-   "USE_DESC": "Single Family Residential",
-   "ZIP": "02703",
-   "ZONING": "R1"
-  },
-  {
-   "BLDG_VAL": 208600,
-   "CITY": "ATTLEBORO",
-   "FY": 2026,
-   "LAND_VAL": 161500,
-   "LS_BOOK": "23699",
-   "LS_PAGE": "218",
-   "OBJECTID": 4,
-   "OWNER1": "TESTOWNER 3E3321",
-   "OWN_ADDR": "TESTOWNER B0FFB9",
-   "OWN_CITY": "ATTLEBORO",
-   "OWN_STATE": "MA",
-   "OWN_ZIP": "02703",
-   "PROP_ID": "60_216",
-   "SITE_ADDR": "TESTOWNER 55FF8B",
-   "TOTAL_VAL": 385300,
-   "TOWN_ID": 16,
-   "USE_CODE": "1010",
-   "USE_DESC": "Single Family Residential",
-   "ZIP": "02703",
-   "ZONING": "R1"
-  },
-  {
-   "BLDG_VAL": 827500,
-   "CITY": "NATICK",
-   "FY": 2027,
-   "LAND_VAL": 0,
-   "LS_BOOK": "85862",
-   "LS_PAGE": "569",
-   "OBJECTID": 5,
-   "OWNER1": "TESTOWNER 2FCEFC",
-   "OWN_ADDR": "TESTOWNER FEAD42",
-   "OWN_CITY": "NATICK",
-   "OWN_STATE": "MA",
-   "OWN_ZIP": "01760",
-   "PROP_ID": "26-0000191B",
-   "SITE_ADDR": "TESTOWNER 7E94F8",
-   "TOTAL_VAL": 827500,
-   "TOWN_ID": 198,
-   "USE_CODE": "102",
-   "USE_DESC": "Residential Condominium",
-   "ZIP": "01760",
-   "ZONING": "RG"
-  },
-  {
-   "BLDG_VAL": 109600,
-   "CITY": "NATICK",
-   "FY": 2027,
-   "LAND_VAL": 432900,
-   "LS_BOOK": "85852",
-   "LS_PAGE": "120",
-   "OBJECTID": 6,
-   "OWNER1": "TESTOWNER 121BA7",
-   "OWN_ADDR": "TESTOWNER D785D9",
-   "OWN_CITY": "NATICK",
-   "OWN_STATE": "MA",
-   "OWN_ZIP": "01760",
-   "PROP_ID": "25-00000045",
-   "SITE_ADDR": "TESTOWNER FC3485",
-   "TOTAL_VAL": 542500,
-   "TOWN_ID": 198,
-   "USE_CODE": "101",
-   "USE_DESC": "Single Family Residential",
-   "ZIP": "01760",
-   "ZONING": "RSA"
-  },
-  {
    "BLDG_VAL": 1073500,
    "CITY": "NATICK",
    "FY": 2027,
    "LAND_VAL": 469500,
    "LS_BOOK": "85658",
+   "LS_DATE": "20260528",
    "LS_PAGE": "567",
-   "OBJECTID": 7,
+   "OBJECTID": 1,
    "OWNER1": "TESTOWNER 21E75A",
    "OWN_ADDR": "TESTOWNER 38A949",
    "OWN_CITY": "NATICK",
@@ -160,8 +29,9 @@
    "FY": 2027,
    "LAND_VAL": 413800,
    "LS_BOOK": "85650",
+   "LS_DATE": "20260527",
    "LS_PAGE": "164",
-   "OBJECTID": 8,
+   "OBJECTID": 2,
    "OWNER1": "TESTOWNER 120AD6",
    "OWN_ADDR": "TESTOWNER 118182",
    "OWN_CITY": "NATICK",
@@ -182,8 +52,9 @@
    "FY": 2027,
    "LAND_VAL": 544000,
    "LS_BOOK": "85647",
+   "LS_DATE": "20260527",
    "LS_PAGE": "229",
-   "OBJECTID": 9,
+   "OBJECTID": 3,
    "OWNER1": "TESTOWNER 10CED6",
    "OWN_ADDR": "TESTOWNER 74B93A",
    "OWN_CITY": "NATICK",
@@ -204,8 +75,9 @@
    "FY": 2027,
    "LAND_VAL": 504500,
    "LS_BOOK": "85641",
+   "LS_DATE": "20260526",
    "LS_PAGE": "73",
-   "OBJECTID": 10,
+   "OBJECTID": 4,
    "OWNER1": "TESTOWNER 1CDC07",
    "OWN_ADDR": "TESTOWNER C32B43",
    "OWN_CITY": "NATICK",
@@ -226,8 +98,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85637",
+   "LS_DATE": "20260522",
    "LS_PAGE": "488",
-   "OBJECTID": 11,
+   "OBJECTID": 5,
    "OWNER1": "TESTOWNER 766E5F",
    "OWN_ADDR": "TESTOWNER BB17F1",
    "OWN_CITY": "NATICK",
@@ -248,8 +121,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85610",
+   "LS_DATE": "20260518",
    "LS_PAGE": "226",
-   "OBJECTID": 12,
+   "OBJECTID": 6,
    "OWNER1": "TESTOWNER 2E83ED",
    "OWN_ADDR": "TESTOWNER FFE206",
    "OWN_CITY": "NATICK",
@@ -270,8 +144,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85610",
+   "LS_DATE": "20260518",
    "LS_PAGE": "226",
-   "OBJECTID": 13,
+   "OBJECTID": 7,
    "OWNER1": "TESTOWNER 2E83ED",
    "OWN_ADDR": "TESTOWNER FFE206",
    "OWN_CITY": "NATICK",
@@ -292,8 +167,9 @@
    "FY": 2027,
    "LAND_VAL": 610900,
    "LS_BOOK": "85609",
+   "LS_DATE": "20260518",
    "LS_PAGE": "509",
-   "OBJECTID": 14,
+   "OBJECTID": 8,
    "OWNER1": "TESTOWNER EA3283",
    "OWN_ADDR": "TESTOWNER ADC4F4",
    "OWN_CITY": "NATICK",
@@ -314,8 +190,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85605",
+   "LS_DATE": "20260515",
    "LS_PAGE": "542",
-   "OBJECTID": 15,
+   "OBJECTID": 9,
    "OWNER1": "TESTOWNER 17D145",
    "OWN_ADDR": "TESTOWNER 1C7421",
    "OWN_CITY": "NATICK",
@@ -336,8 +213,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85599",
+   "LS_DATE": "20260515",
    "LS_PAGE": "185",
-   "OBJECTID": 16,
+   "OBJECTID": 10,
    "OWNER1": "TESTOWNER BCF725",
    "OWN_ADDR": "TESTOWNER 4870BA",
    "OWN_CITY": "NATICK",
@@ -353,70 +231,73 @@
    "ZONING": "RG"
   },
   {
-   "BLDG_VAL": 295200,
-   "CITY": "SEEKONK",
+   "BLDG_VAL": 251700,
+   "CITY": "NATICK",
    "FY": 2027,
-   "LAND_VAL": 156400,
-   "LS_BOOK": "29774",
-   "LS_PAGE": "133",
-   "OBJECTID": 17,
-   "OWNER1": "TESTOWNER D93842",
-   "OWN_ADDR": "TESTOWNER 9A6B31",
-   "OWN_CITY": "SEEKONK",
+   "LAND_VAL": 411800,
+   "LS_BOOK": "85603",
+   "LS_DATE": "20260515",
+   "LS_PAGE": "327",
+   "OBJECTID": 11,
+   "OWNER1": "TESTOWNER 45E63A",
+   "OWN_ADDR": "TESTOWNER CC95DB",
+   "OWN_CITY": "NATICK",
    "OWN_STATE": "MA",
-   "OWN_ZIP": "02771",
-   "PROP_ID": "265/006.0-0000-0114.0",
-   "SITE_ADDR": "TESTOWNER 8178A3",
-   "TOTAL_VAL": 451600,
-   "TOWN_ID": 265,
+   "OWN_ZIP": "01760",
+   "PROP_ID": "50-00000022",
+   "SITE_ADDR": "TESTOWNER 7B05F7",
+   "TOTAL_VAL": 663500,
+   "TOWN_ID": 198,
    "USE_CODE": "101",
    "USE_DESC": "Single Family Residential",
-   "ZIP": null,
-   "ZONING": "R1"
+   "ZIP": "01760",
+   "ZONING": "RSA"
   },
   {
-   "BLDG_VAL": 300400,
-   "CITY": "SEEKONK",
-   "FY": 2027,
-   "LAND_VAL": 160000,
-   "LS_BOOK": "28911",
-   "LS_PAGE": "134",
-   "OBJECTID": 18,
-   "OWNER1": "TESTOWNER A80A05",
-   "OWN_ADDR": "TESTOWNER C94C41",
-   "OWN_CITY": "REHOBOTH",
+   "BLDG_VAL": 203100,
+   "CITY": "EASTON",
+   "FY": 2026,
+   "LAND_VAL": 409500,
+   "LS_BOOK": "28448",
+   "LS_DATE": "20230615",
+   "LS_PAGE": "211",
+   "OBJECTID": 12,
+   "OWNER1": "TESTOWNER 12FC75",
+   "OWN_ADDR": "TESTOWNER DC1C58",
+   "OWN_CITY": "NORTH EASTON",
    "OWN_STATE": "MA",
-   "OWN_ZIP": "02769",
-   "PROP_ID": "265/006.0-0000-0116.0",
-   "SITE_ADDR": "TESTOWNER B7BDA0",
-   "TOTAL_VAL": 460400,
-   "TOWN_ID": 265,
-   "USE_CODE": "101",
+   "OWN_ZIP": "02356",
+   "PROP_ID": "5_R_201",
+   "SITE_ADDR": "TESTOWNER EB3AEA",
+   "TOTAL_VAL": 615600,
+   "TOWN_ID": 88,
+   "USE_CODE": "1010",
    "USE_DESC": "Single Family Residential",
    "ZIP": null,
-   "ZONING": "R1"
+   "ZONING": "RES"
   },
   {
-   "BLDG_VAL": 264400,
-   "CITY": "SEEKONK",
-   "FY": 2027,
-   "LAND_VAL": 154500,
-   "LS_BOOK": "28214",
-   "LS_PAGE": "183",
-   "OBJECTID": 19,
-   "OWNER1": "TESTOWNER 2C1D2C",
-   "OWN_ADDR": "TESTOWNER 69D0FA",
-   "OWN_CITY": "SEEKONK",
+   "BLDG_VAL": 286800,
+   "CITY": "EASTON",
+   "FY": 2026,
+   "LAND_VAL": 368300,
+   "LS_BOOK": "22947",
+   "LS_DATE": "20160502",
+   "LS_PAGE": "0028",
+   "OBJECTID": 13,
+   "OWNER1": "TESTOWNER 2B0327",
+   "OWN_ADDR": "TESTOWNER 3E4F41",
+   "OWN_CITY": "NORTH EASTON",
    "OWN_STATE": "MA",
-   "OWN_ZIP": "02771",
-   "PROP_ID": "265/006.0-0000-0119.0",
-   "SITE_ADDR": "TESTOWNER C80653",
-   "TOTAL_VAL": 418900,
-   "TOWN_ID": 265,
-   "USE_CODE": "101",
+   "OWN_ZIP": "02356",
+   "PROP_ID": "5_R_21",
+   "SITE_ADDR": "TESTOWNER 4E12BA",
+   "TOTAL_VAL": 661200,
+   "TOWN_ID": 88,
+   "USE_CODE": "1010",
    "USE_DESC": "Single Family Residential",
    "ZIP": null,
-   "ZONING": "R1"
+   "ZONING": "RES"
   },
   {
    "BLDG_VAL": 632500,
@@ -424,8 +305,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85601",
+   "LS_DATE": "20260515",
    "LS_PAGE": "254",
-   "OBJECTID": 20,
+   "OBJECTID": 14,
    "OWNER1": "TESTOWNER 02304C",
    "OWN_ADDR": "TESTOWNER 25D78E",
    "OWN_CITY": "NATICK",
@@ -446,8 +328,9 @@
    "FY": 2027,
    "LAND_VAL": 475700,
    "LS_BOOK": "85590",
+   "LS_DATE": "20260513",
    "LS_PAGE": "428",
-   "OBJECTID": 21,
+   "OBJECTID": 15,
    "OWNER1": "TESTOWNER 10FEA8",
    "OWN_ADDR": "TESTOWNER 4FF08F",
    "OWN_CITY": "NATICK",
@@ -468,8 +351,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85590",
+   "LS_DATE": "20260513",
    "LS_PAGE": "377",
-   "OBJECTID": 22,
+   "OBJECTID": 16,
    "OWNER1": "TESTOWNER 357A85",
    "OWN_ADDR": "TESTOWNER 816CED",
    "OWN_CITY": "NATICK",
@@ -490,8 +374,9 @@
    "FY": 2027,
    "LAND_VAL": 443800,
    "LS_BOOK": "85558",
+   "LS_DATE": "20260505",
    "LS_PAGE": "25",
-   "OBJECTID": 23,
+   "OBJECTID": 17,
    "OWNER1": "TESTOWNER A39A30 INC",
    "OWN_ADDR": "TESTOWNER A7DB25",
    "OWN_CITY": "WEST ROXBURY",
@@ -512,8 +397,9 @@
    "FY": 2027,
    "LAND_VAL": 0,
    "LS_BOOK": "85540",
+   "LS_DATE": "20260501",
    "LS_PAGE": "537",
-   "OBJECTID": 24,
+   "OBJECTID": 18,
    "OWNER1": "TESTOWNER 7207E2",
    "OWN_ADDR": "TESTOWNER 045828",
    "OWN_CITY": "NATICK",
@@ -529,28 +415,319 @@
    "ZONING": "PCD"
   },
   {
-   "BLDG_VAL": 218900,
+   "BLDG_VAL": 803900,
    "CITY": "NATICK",
    "FY": 2027,
-   "LAND_VAL": 525100,
-   "LS_BOOK": "L1641",
-   "LS_PAGE": "60",
-   "OBJECTID": 25,
-   "OWNER1": "TESTOWNER 2947DB",
-   "OWN_ADDR": "TESTOWNER 0C3663",
+   "LAND_VAL": 0,
+   "LS_BOOK": "85545",
+   "LS_DATE": "20260501",
+   "LS_PAGE": "506",
+   "OBJECTID": 19,
+   "OWNER1": "TESTOWNER 83D738",
+   "OWN_ADDR": "TESTOWNER 7FA3A0",
    "OWN_CITY": "NATICK",
    "OWN_STATE": "MA",
    "OWN_ZIP": "01760",
-   "PROP_ID": "13-00000052",
-   "SITE_ADDR": "TESTOWNER DA4B23",
-   "TOTAL_VAL": 744000,
+   "PROP_ID": "44-000180AA",
+   "SITE_ADDR": "TESTOWNER A5EBC2",
+   "TOTAL_VAL": 803900,
+   "TOWN_ID": 198,
+   "USE_CODE": "102",
+   "USE_DESC": "Residential Condominium",
+   "ZIP": "01760",
+   "ZONING": "RG"
+  },
+  {
+   "BLDG_VAL": 591200,
+   "CITY": "NATICK",
+   "FY": 2027,
+   "LAND_VAL": 551300,
+   "LS_BOOK": "85538",
+   "LS_DATE": "20260430",
+   "LS_PAGE": "268",
+   "OBJECTID": 20,
+   "OWNER1": "TESTOWNER 1834E5",
+   "OWN_ADDR": "TESTOWNER E344EA",
+   "OWN_CITY": "NATICK",
+   "OWN_STATE": "MA",
+   "OWN_ZIP": "01760",
+   "PROP_ID": "27-0000232C",
+   "SITE_ADDR": "TESTOWNER 805101",
+   "TOTAL_VAL": 1142500,
    "TOWN_ID": 198,
    "USE_CODE": "101",
    "USE_DESC": "Single Family Residential",
    "ZIP": "01760",
    "ZONING": "RSC"
+  },
+  {
+   "BLDG_VAL": 201300,
+   "CITY": "ATTLEBORO",
+   "FY": 2026,
+   "LAND_VAL": 156800,
+   "LS_BOOK": "17828",
+   "LS_DATE": "20090109",
+   "LS_PAGE": "335",
+   "OBJECTID": 21,
+   "OWNER1": "TESTOWNER BD1D46",
+   "OWN_ADDR": "TESTOWNER 977857",
+   "OWN_CITY": "ATTLEBORO",
+   "OWN_STATE": "MA",
+   "OWN_ZIP": "02703",
+   "PROP_ID": "60_198",
+   "SITE_ADDR": "TESTOWNER 2201ED",
+   "TOTAL_VAL": 359900,
+   "TOWN_ID": 16,
+   "USE_CODE": "1010",
+   "USE_DESC": "Single Family Residential",
+   "ZIP": "02703",
+   "ZONING": "R1"
+  },
+  {
+   "BLDG_VAL": 120500,
+   "CITY": "NATICK",
+   "FY": 2027,
+   "LAND_VAL": 498000,
+   "LS_BOOK": "85538",
+   "LS_DATE": "20260430",
+   "LS_PAGE": "593",
+   "OBJECTID": 22,
+   "OWNER1": "TESTOWNER 1E56B1",
+   "OWN_ADDR": "TESTOWNER 6FFF0B",
+   "OWN_CITY": "NATICK",
+   "OWN_STATE": "MA",
+   "OWN_ZIP": "01760",
+   "PROP_ID": "43-00000208",
+   "SITE_ADDR": "TESTOWNER C33DCA",
+   "TOTAL_VAL": 618500,
+   "TOWN_ID": 198,
+   "USE_CODE": "101",
+   "USE_DESC": "Single Family Residential",
+   "ZIP": "01760",
+   "ZONING": "RSA"
+  },
+  {
+   "BLDG_VAL": 93200,
+   "CITY": "CHICOPEE",
+   "FY": 2026,
+   "LAND_VAL": 83500,
+   "LS_BOOK": "18082",
+   "LS_DATE": "20091120",
+   "LS_PAGE": "0178",
+   "OBJECTID": 23,
+   "OWNER1": "TESTOWNER B714BE",
+   "OWN_ADDR": "TESTOWNER 3B34F2",
+   "OWN_CITY": "CHICOPEE",
+   "OWN_STATE": "MA",
+   "OWN_ZIP": "01020 2817",
+   "PROP_ID": "0023_00038",
+   "SITE_ADDR": "TESTOWNER D644A8",
+   "TOTAL_VAL": 184300,
+   "TOWN_ID": 61,
+   "USE_CODE": "1010",
+   "USE_DESC": "Single Family Residential",
+   "ZIP": null,
+   "ZONING": "0"
+  },
+  {
+   "BLDG_VAL": 146600,
+   "CITY": "YARMOUTH",
+   "FY": 2026,
+   "LAND_VAL": 429700,
+   "LS_BOOK": "C21668",
+   "LS_DATE": "20180629",
+   "LS_PAGE": "0",
+   "OBJECTID": 24,
+   "OWNER1": "TESTOWNER A82885 LLC",
+   "OWN_ADDR": "TESTOWNER D8BB1A",
+   "OWN_CITY": "WESTFIELD",
+   "OWN_STATE": "MA",
+   "OWN_ZIP": "01086",
+   "PROP_ID": "98_91.1",
+   "SITE_ADDR": "TESTOWNER 9AFB1E",
+   "TOTAL_VAL": 595300,
+   "TOWN_ID": 351,
+   "USE_CODE": "332I",
+   "USE_DESC": "AUTO REPR M96",
+   "ZIP": "02664",
+   "ZONING": null
+  },
+  {
+   "BLDG_VAL": 251400,
+   "CITY": "EASTON",
+   "FY": 2026,
+   "LAND_VAL": 365200,
+   "LS_BOOK": "16758",
+   "LS_DATE": "20070430",
+   "LS_PAGE": "0210",
+   "OBJECTID": 25,
+   "OWNER1": "TESTOWNER 5013B5",
+   "OWN_ADDR": "TESTOWNER A93D10",
+   "OWN_CITY": "NORTH EASTON",
+   "OWN_STATE": "MA",
+   "OWN_ZIP": "02356",
+   "PROP_ID": "5_R_212",
+   "SITE_ADDR": "TESTOWNER 4EF5C5",
+   "TOTAL_VAL": 620300,
+   "TOWN_ID": 88,
+   "USE_CODE": "1010",
+   "USE_DESC": "Single Family Residential",
+   "ZIP": null,
+   "ZONING": "RES"
   }
  ],
  "layer": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -71.3967148,
+    42.2852465
+   ]
+  },
+  {
+   "centroid": [
+    -71.3814162,
+    42.2760492
+   ]
+  },
+  {
+   "centroid": [
+    -71.3206319,
+    42.2679815
+   ]
+  },
+  {
+   "centroid": [
+    -71.3522469,
+    42.2921729
+   ]
+  },
+  {
+   "centroid": [
+    -71.3913461,
+    42.2782122
+   ]
+  },
+  {
+   "centroid": [
+    -71.3551515,
+    42.2655365
+   ]
+  },
+  {
+   "centroid": [
+    -71.3551515,
+    42.2655365
+   ]
+  },
+  {
+   "centroid": [
+    -71.3306981,
+    42.260352
+   ]
+  },
+  {
+   "centroid": [
+    -71.3403998,
+    42.2879221
+   ]
+  },
+  {
+   "centroid": [
+    -71.3434225,
+    42.2832174
+   ]
+  },
+  {
+   "centroid": [
+    -71.3585222,
+    42.2797312
+   ]
+  },
+  {
+   "centroid": [
+    -71.1316344,
+    42.0485519
+   ]
+  },
+  {
+   "centroid": [
+    -71.1462357,
+    42.0508857
+   ]
+  },
+  {
+   "centroid": [
+    -71.3551515,
+    42.2655365
+   ]
+  },
+  {
+   "centroid": [
+    -71.3575953,
+    42.3122443
+   ]
+  },
+  {
+   "centroid": [
+    -71.3551515,
+    42.2655365
+   ]
+  },
+  {
+   "centroid": [
+    -71.3474331,
+    42.2783869
+   ]
+  },
+  {
+   "centroid": [
+    -71.3913461,
+    42.2782122
+   ]
+  },
+  {
+   "centroid": [
+    -71.3431724,
+    42.2839791
+   ]
+  },
+  {
+   "centroid": [
+    -71.3532301,
+    42.2977195
+   ]
+  },
+  {
+   "centroid": [
+    -71.2963086,
+    41.9294937
+   ]
+  },
+  {
+   "centroid": [
+    -71.3550412,
+    42.2821002
+   ]
+  },
+  {
+   "centroid": [
+    -72.5976375,
+    42.1366148
+   ]
+  },
+  {
+   "centroid": [
+    -70.2058143,
+    41.6894011
+   ]
+  },
+  {
+   "centroid": [
+    -71.1313401,
+    42.0512473
+   ]
+  }
+ ],
  "where": "1=1"
 }

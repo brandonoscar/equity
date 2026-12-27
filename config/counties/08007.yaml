@@ -1,0 +1,29 @@
+source_id: co.archuleta.parcels
+state: CO
+# Archuleta County (CO) item 'Parcels Current' (county ArcGIS Online org, layer Parcels_ACT;
+# 'Archuleta County Parcel Data Updated: Thu Dec 10, 2026', last edited 2026-12-16): parcel
+# polygons joined to the Assessor's accounts. 18,741 rows on 2026-12-18 (859 polygons have no
+# account join: blank parcelnumber, skipped; 17,449 distinct parcel numbers). Owner name, situs,
+# actual (market) land / improvement / total value with tax year 2026.
+layer_url: https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/Parcels_Current/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "007"}
+fields:
+  parcel_id: parcelnumber   # 12-digit assessor parcel number (pid differs on 761 rows: not used)
+  owner1: ownername
+  situs_line1: situs        # street line only, no city or ZIP
+  situs_state: {const: CO}
+  land_value: landactual
+  bldg_value: improvementsactual
+  total_value: schoolactual
+  tax_year: taxyear         # 2026 on every joined row
+value_basis: "landactual / improvementsactual = Assessor actual (market) value of land and improvements; schoolactual = total actual value as used for school-district levies (land + improvements on 4,828 of 5,000 sampled rows; the rest carry 0 land and improvement with a positive total). nonschoolactual (actual value after Colorado's local-government residential value reduction) and the school / non-school assessed values are not mapped. taxyear = the roll year field (2026). owneraddress is the mailing address as two lines separated by a newline ('STREET\\nCITY, ST ZIP', no comma between street and city), which the adapter cannot split, so it is not mapped (as in the Kansas OwnerAddr configs). The last sale (saledocumentnumber, saledate, saledocumenttype, saleprice, grantor, grantee) is not mapped: the layer documents none of its ~70 document-type codes."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=bcb24fc76f08467bac4ad1a9e7e63d8e
+  summary: "Archuleta County, Colorado ArcGIS Online item 'Parcels Current' (owner sammontoia, credit 'Archuleta County Dept of Info Systems'), public hosted feature service, no login, token or fee. Item licenseInfo is a disclaimer only: maps and data 'provided as is without warranty or any representation of accuracy, timeliness or completeness ... The Sidwell Company and Archuleta County make no warranties ... do not represent a survey. No liability is assumed'; no licence, redistribution, commercial-use or consent clause (read 2026-12-18). services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

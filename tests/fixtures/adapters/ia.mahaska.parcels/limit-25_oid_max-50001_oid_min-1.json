@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER DFBB28 LLC",
+   "Deedaddr": "TESTOWNER 646137",
+   "Deedhold2": " ",
+   "FID": 1,
+   "LOCATION": " ",
+   "PARCELID": "1232200002",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER CA844B",
+   "Deedaddr": "TESTOWNER B7F782",
+   "Deedhold2": " ",
+   "FID": 2,
+   "LOCATION": " ",
+   "PARCELID": "1229400001",
+   "deedaddr1": " ",
+   "deedcity": "Cedar",
+   "deedstate": "IA",
+   "deedzip": "52543-9759"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 8DB0A8",
+   "Deedaddr": "TESTOWNER 08DEC8",
+   "Deedhold2": " ",
+   "FID": 3,
+   "LOCATION": " ",
+   "PARCELID": "1229400003",
+   "deedaddr1": " ",
+   "deedcity": "Cedar",
+   "deedstate": "IA",
+   "deedzip": "52543-9759"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 673919",
+   "Deedaddr": "TESTOWNER 16C37B",
+   "Deedhold2": " ",
+   "FID": 4,
+   "LOCATION": " ",
+   "PARCELID": "1228300005",
+   "deedaddr1": " ",
+   "deedcity": "Cedar",
+   "deedstate": "IA",
+   "deedzip": "52543-9756"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 8DB0A8",
+   "Deedaddr": "TESTOWNER 08DEC8",
+   "Deedhold2": " ",
+   "FID": 5,
+   "LOCATION": " ",
+   "PARCELID": "1229400005",
+   "deedaddr1": " ",
+   "deedcity": "Cedar",
+   "deedstate": "IA",
+   "deedzip": "52543-9759"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER DFBB28 LLC",
+   "Deedaddr": "TESTOWNER 646137",
+   "Deedhold2": " ",
+   "FID": 6,
+   "LOCATION": " ",
+   "PARCELID": "1232200003",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 8DB0A8",
+   "Deedaddr": "TESTOWNER 08DEC8",
+   "Deedhold2": " ",
+   "FID": 7,
+   "LOCATION": " ",
+   "PARCELID": "1229400002",
+   "deedaddr1": " ",
+   "deedcity": "Cedar",
+   "deedstate": "IA",
+   "deedzip": "52543-9759"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 52FB38",
+   "Deedaddr": "TESTOWNER 818D73",
+   "Deedhold2": " ",
+   "FID": 8,
+   "LOCATION": " ",
+   "PARCELID": "1228300001",
+   "deedaddr1": " ",
+   "deedcity": "Fremont",
+   "deedstate": "IA",
+   "deedzip": "52561-9424"
+  },
+  {
+   "CITY": "CEDAR",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER BC5B12",
+   "Deedaddr": "TESTOWNER 0AE722",
+   "Deedhold2": " ",
+   "FID": 9,
+   "LOCATION": "TESTOWNER E20921",
+   "PARCELID": "1233300002",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER BC5B12",
+   "Deedaddr": "TESTOWNER 0AE722",
+   "Deedhold2": " ",
+   "FID": 10,
+   "LOCATION": " ",
+   "PARCELID": "1233300004",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER BC5B12",
+   "Deedaddr": "TESTOWNER 0AE722",
+   "Deedhold2": " ",
+   "FID": 11,
+   "LOCATION": " ",
+   "PARCELID": "1233100004",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER DFBB28 LLC",
+   "Deedaddr": "TESTOWNER 646137",
+   "Deedhold2": " ",
+   "FID": 12,
+   "LOCATION": " ",
+   "PARCELID": "1233400004",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 957C00",
+   "Deedaddr": "TESTOWNER 5FEBA5",
+   "Deedhold2": " ",
+   "FID": 13,
+   "LOCATION": " ",
+   "PARCELID": "0810300001",
+   "deedaddr1": " ",
+   "deedcity": "Rose Hill",
+   "deedstate": "IA",
+   "deedzip": "52586-9782"
+  },
+  {
+   "CITY": "WHAT CHEER",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 5EEC21 LTD",
+   "Deedaddr": "TESTOWNER 133635",
+   "Deedhold2": " ",
+   "FID": 14,
+   "LOCATION": " ",
+   "PARCELID": "0810100009",
+   "deedaddr1": " ",
+   "deedcity": "Columbia",
+   "deedstate": "MO",
+   "deedzip": "65203-6628"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 5EEC21 LTD",
+   "Deedaddr": "TESTOWNER 133635",
+   "Deedhold2": " ",
+   "FID": 15,
+   "LOCATION": " ",
+   "PARCELID": "0810100011",
+   "deedaddr1": " ",
+   "deedcity": "Columbia",
+   "deedstate": "MO",
+   "deedzip": "65203-6628"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 4A5E75 INC",
+   "Deedaddr": "TESTOWNER 2AF1C6",
+   "Deedhold2": " ",
+   "FID": 16,
+   "LOCATION": " ",
+   "PARCELID": "0804400004",
+   "deedaddr1": " ",
+   "deedcity": "Rose Hill",
+   "deedstate": "IA",
+   "deedzip": "52586-9768"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 3366CD",
+   "Deedaddr": "TESTOWNER A896BA",
+   "Deedhold2": " ",
+   "FID": 17,
+   "LOCATION": " ",
+   "PARCELID": "1021200019",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577-8884"
+  },
+  {
+   "CITY": "OSKALOOSA",
+   "CLASS": "R",
+   "DEEDHOLD": "TESTOWNER 9E32FF",
+   "Deedaddr": "TESTOWNER 02AD87",
+   "Deedhold2": " ",
+   "FID": 18,
+   "LOCATION": "TESTOWNER 2848C5",
+   "PARCELID": "1021200020",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577-8884"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 72150A",
+   "Deedaddr": "TESTOWNER 4634C7",
+   "Deedhold2": " ",
+   "FID": 19,
+   "LOCATION": " ",
+   "PARCELID": "1218100005",
+   "deedaddr1": " ",
+   "deedcity": "Delta",
+   "deedstate": "IA",
+   "deedzip": "52550-8593"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 72150A",
+   "Deedaddr": "TESTOWNER 4634C7",
+   "Deedhold2": " ",
+   "FID": 20,
+   "LOCATION": " ",
+   "PARCELID": "1207300008",
+   "deedaddr1": " ",
+   "deedcity": "Delta",
+   "deedstate": "IA",
+   "deedzip": "52550-8593"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER 3C29A8",
+   "Deedaddr": "TESTOWNER F4F691",
+   "Deedhold2": " ",
+   "FID": 21,
+   "LOCATION": " ",
+   "PARCELID": "1207300005",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER CDC6A7",
+   "Deedaddr": "TESTOWNER F07598",
+   "Deedhold2": " ",
+   "FID": 22,
+   "LOCATION": " ",
+   "PARCELID": "1207300007",
+   "deedaddr1": " ",
+   "deedcity": "Bussey",
+   "deedstate": "IA",
+   "deedzip": "50044-8029"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER DFBB28 LLC",
+   "Deedaddr": "TESTOWNER 646137",
+   "Deedhold2": " ",
+   "FID": 23,
+   "LOCATION": " ",
+   "PARCELID": "1233400003",
+   "deedaddr1": " ",
+   "deedcity": "Oskaloosa",
+   "deedstate": "IA",
+   "deedzip": "52577"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "A",
+   "DEEDHOLD": "TESTOWNER DF90D0",
+   "Deedaddr": "TESTOWNER 6E3D93",
+   "Deedhold2": " ",
+   "FID": 24,
+   "LOCATION": " ",
+   "PARCELID": "0134400016",
+   "deedaddr1": " ",
+   "deedcity": "New Sharon",
+   "deedstate": "IA",
+   "deedzip": "50207-8245"
+  },
+  {
+   "CITY": " ",
+   "CLASS": "C",
+   "DEEDHOLD": "TESTOWNER FB1834",
+   "Deedaddr": "TESTOWNER C08D28",
+   "Deedhold2": " ",
+   "FID": 25,
+   "LOCATION": " ",
+   "PARCELID": "1001300011",
+   "deedaddr1": " ",
+   "deedcity": "New Sharon",
+   "deedstate": "IA",
+   "deedzip": "50207-8205"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/zJyxPPclxiaGtLK4/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.4945613,
+    41.2622567
+   ]
+  },
+  {
+   "centroid": [
+    -92.494718,
+    41.2694805
+   ]
+  },
+  {
+   "centroid": [
+    -92.4969644,
+    41.2658657
+   ]
+  },
+  {
+   "centroid": [
+    -92.4850796,
+    41.2658776
+   ]
+  },
+  {
+   "centroid": [
+    -92.4898873,
+    41.2658591
+   ]
+  },
+  {
+   "centroid": [
+    -92.4898498,
+    41.2622481
+   ]
+  },
+  {
+   "centroid": [
+    -92.4899497,
+    41.269482
+   ]
+  },
+  {
+   "centroid": [
+    -92.4851505,
+    41.2694992
+   ]
+  },
+  {
+   "centroid": [
+    -92.4802752,
+    41.2550893
+   ]
+  },
+  {
+   "centroid": [
+    -92.4803424,
+    41.2514539
+   ]
+  },
+  {
+   "centroid": [
+    -92.4802412,
+    41.2587098
+   ]
+  },
+  {
+   "centroid": [
+    -92.4708827,
+    41.2514715
+   ]
+  },
+  {
+   "centroid": [
+    -92.4668607,
+    41.4002262
+   ]
+  },
+  {
+   "centroid": [
+    -92.4668541,
+    41.4066313
+   ]
+  },
+  {
+   "centroid": [
+    -92.4668999,
+    41.402933
+   ]
+  },
+  {
+   "centroid": [
+    -92.4765432,
+    41.4102988
+   ]
+  },
+  {
+   "centroid": [
+    -92.7055709,
+    41.2871914
+   ]
+  },
+  {
+   "centroid": [
+    -92.7073766,
+    41.2856591
+   ]
+  },
+  {
+   "centroid": [
+    -92.5179679,
+    41.3056507
+   ]
+  },
+  {
+   "centroid": [
+    -92.5190711,
+    41.3091018
+   ]
+  },
+  {
+   "centroid": [
+    -92.5209555,
+    41.311821
+   ]
+  },
+  {
+   "centroid": [
+    -92.5175594,
+    41.312017
+   ]
+  },
+  {
+   "centroid": [
+    -92.475578,
+    41.2514679
+   ]
+  },
+  {
+   "centroid": [
+    -92.7978904,
+    41.4232442
+   ]
+  },
+  {
+   "centroid": [
+    -92.651058,
+    41.322439
+   ]
+  }
+ ],
+ "where": "(DEEDHOLD IS NOT NULL AND DEEDHOLD <> '') AND (FID>=1 AND FID<50001)"
+}

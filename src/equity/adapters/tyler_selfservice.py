@@ -214,6 +214,8 @@ class TylerConfig:
     by_desc: Mapping[str, CodeSpec]
     excluded_desc: frozenset[str]
     row_layout: str = "columns"
+    # EagleWeb only: before this recording day every ", " in a name list separates two parties.
+    plain_names_before: date | None = None
 
     def key(self, desc: str) -> str:
         """The normalized description a row's type is looked up by. Some counties (Andrews)
@@ -247,7 +249,9 @@ def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
     if path.name != f"{sid}.yaml":
         raise ConfigError(f"{path.name}: file name must be {sid}.yaml")
     base = str(d["base_url"])
-    if not (base.startswith("https://") and base.endswith("/")):
+    # A county-run EagleWeb server may have no https (Muscogee GA).
+    schemes = ("https://", "http://") if platform == "tyler_eagleweb" else ("https://",)
+    if not (base.startswith(schemes) and base.endswith("/")):
         raise ConfigError(f"{path.name}: base_url must be https and end with /")
     if not re.fullmatch(r"\w+", str(d["date_field"])) or not re.fullmatch(
         r"\w+", str(d["search_id"])
@@ -281,6 +285,7 @@ def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
             raise ConfigError(f"{path.name}: code {code!r} has an unknown value: {v}")
         codes[spec.code] = spec
     first = d.get("first_day")
+    plain = d.get("plain_names_before")
     excluded = {str(k): str(v) for k, v in (d.get("exclude_codes") or {}).items()}
     by_desc: dict[str, CodeSpec] = {}
     for spec in codes.values():
@@ -311,6 +316,7 @@ def load_config(path: Path, platform: str = PLATFORM) -> TylerConfig:
         by_desc=by_desc,
         excluded_desc=frozenset(norm_desc(v) for v in excluded.values()),
         row_layout=layout,
+        plain_names_before=None if plain is None else date.fromisoformat(str(plain)),
     )
 
 

@@ -1,0 +1,33 @@
+source_id: ks.cowley.parcels
+state: KS
+# Cowley County KS parcels as the City of Arkansas City (the county's largest city) publishes
+# them on its ArcGIS Online site, credited to Cowley County: owner, mailing address, class and
+# appraised value (21,144 rows on 2026-12-23, data last edited 2026-12).
+layer_url: https://services2.arcgis.com/duYcbdxVVOdnGdbq/arcgis/rest/services/Parcels/FeatureServer/0
+filter: "PIN IS NOT NULL AND PIN <> ''"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "035"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN         # Kansas PIN, '0351503003001010'
+  owner1: OwnerName
+  mail_line1: OwnerAddr1
+  mail_line2: OwnerAddr2
+  mail_city_state_zip: OwnerCSZ   # 'ATLANTA, KS 67008'
+  situs_line1: Situs
+  situs_city: SitusCity
+  situs_state: {const: KS}
+  total_value: Value
+  year_built: YearBuilt
+  land_use_code: Class
+value_basis: "Value is the county appraiser's appraised value (Kansas assesses a class share of it; that share is not published here). The layer states no roll year, so it is dated by retrieval. PartyName and Address1 (the farm records only) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=126ed7c6a2444d03838cefa6f98476c0
+  summary: "City of Arkansas City (KS) ArcGIS Online organization (urlKey arkcity), item 'Parcels' ('Cowley County Parcels', credit 'Cowley County'), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or solicit: no mailing lists and no resale. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: [no_mailing_list, no_resale]

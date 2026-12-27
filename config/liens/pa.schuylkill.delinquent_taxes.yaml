@@ -1,0 +1,32 @@
+source_id: pa.schuylkill.delinquent_taxes
+state: PA
+county_fips: "42107"
+# Schuylkill County PA Tax Claim Bureau's 2023 delinquent real estate taxes by parcel
+# ('Tax_Delinquent_Parcels' of the county's GIS server; 12,179 rows on 2026-12-23), with the
+# Bureau's status. Only parcels whose 2023 tax is still owed are read: DELINQUENT, AGREEMENT
+# (payment plan), BANKRUPT, COURT ORDER, JUDICIAL, JUDICIAL HOLD, LEGAL and PEND PMT-* (listed
+# for a sale, payment pending). Left out: PAID, EXEMPT, ENTRY ERROR, WRITTEN OFF, STRIKE OFF,
+# COAL LAND, and parcels the county already took (COMMISSIONERS, REPOSITORY). No amount and no
+# owner are published. One TAX_LIEN_STATE per parcel, dated January 1 of the tax year; the status
+# is doc_type_raw. A senior lien on the parcel (53 P.S. 7103), not a judgment. Parcel_Number is
+# the pa.schuylkill.parcels key. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services.co.schuylkill.pa.us/arcgis/rest/services/Tax_Delinquent_Parcels/MapServer/2
+single_partition: true
+where: "F2023_Delinquency = 2023 AND (Status IN ('DELINQUENT','AGREEMENT','BANKRUPT','COURT ORDER','JUDICIAL','JUDICIAL HOLD','LEGAL') OR Status LIKE 'PEND PMT%')"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_Number, F2023_Delinquency, Status]
+date_field: F2023_Delinquency
+year_dates: [F2023_Delinquency]
+uid: [Parcel_Number, F2023_Delinquency]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: Status}
+parties:
+  - {role: creditor, const: Schuylkill County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: Parcel_Number, county_fips: "42107"}   # = pa.schuylkill.parcels parcel_id
+terms:
+  url: https://services.co.schuylkill.pa.us/arcgis/rest/services/ParcelLocator/Parcel_CAMA_View/MapServer
+  summary: "Schuylkill County's own ArcGIS Enterprise server (portal services.co.schuylkill.pa.us/portal); this map service answers anonymously, no login, token or fee (the server supports tokens for other services). The service and layer copyright and description are empty, and no county GIS terms page was found (co.schuylkill.pa.us/offices/gis answered 404 on 2026-12-22): no resale, redistribution, commercial-use or mailing-list clause found. services.co.schuylkill.pa.us/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": "0011",
+   "owner1_address1": "7531 TEST ST",
+   "owner1_csz": "HETTICK IL 626494130",
+   "owner1_name": "TESTOWNER 28122C",
+   "parcel_number": "18-000-253-01",
+   "site_address": "4269 TEST ST"
+  },
+  {
+   "OBJECTID": 2,
+   "class": "0011",
+   "owner1_address1": "7330 TEST ST",
+   "owner1_csz": "PALMYRA IL 62674",
+   "owner1_name": "TESTOWNER BC3C7A",
+   "parcel_number": "19-000-218-00",
+   "site_address": "7489 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "class": "0011",
+   "owner1_address1": "6913 TEST ST",
+   "owner1_csz": "CARLINVILLE IL 62626",
+   "owner1_name": "TESTOWNER 937A69",
+   "parcel_number": "19-000-458-00",
+   "site_address": "1269 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "class": "0021",
+   "owner1_address1": "8777 TEST ST",
+   "owner1_csz": "INDIANAPOLIS IN 46226",
+   "owner1_name": "TESTOWNER D38C57 LLC",
+   "parcel_number": "18-000-198-00",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 5,
+   "class": "0021",
+   "owner1_address1": "840 TEST ST",
+   "owner1_csz": "HETTICK IL 62649",
+   "owner1_name": "TESTOWNER 086B8C",
+   "parcel_number": "19-000-539-00",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 6,
+   "class": "0040",
+   "owner1_address1": "6411 TEST ST",
+   "owner1_csz": "PALMYRA IL 62674",
+   "owner1_name": "TESTOWNER 2C23C9",
+   "parcel_number": "19-000-218-01",
+   "site_address": "5676 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "class": "0011",
+   "owner1_address1": "893 TEST ST",
+   "owner1_csz": "HETTICK IL 626494130",
+   "owner1_name": "TESTOWNER 6581A2",
+   "parcel_number": "18-000-256-01",
+   "site_address": "8983 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "class": "0090",
+   "owner1_address1": "",
+   "owner1_csz": "HETTICK IL 62649",
+   "owner1_name": "TESTOWNER AB6FE4",
+   "parcel_number": "25-000-367-00",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 9,
+   "class": "0021",
+   "owner1_address1": "1315 TEST ST",
+   "owner1_csz": "PALMYRA IL 62674",
+   "owner1_name": "TESTOWNER 2A722E",
+   "parcel_number": "19-000-246-00",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 10,
+   "class": "0021",
+   "owner1_address1": "3519 TEST ST",
+   "owner1_csz": "GIRARD IL 626407171",
+   "owner1_name": "TESTOWNER 087C3A LLC",
+   "parcel_number": "06-000-767-00",
+   "site_address": "3870 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "class": "0021",
+   "owner1_address1": "1315 TEST ST",
+   "owner1_csz": "PALMYRA IL 62674",
+   "owner1_name": "TESTOWNER 2A722E",
+   "parcel_number": "19-000-243-00",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 12,
+   "class": "0021",
+   "owner1_address1": "8034 TEST ST",
+   "owner1_csz": "LONDON AR 728478308",
+   "owner1_name": "TESTOWNER FECBAA",
+   "parcel_number": "19-000-242-00",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 13,
+   "class": "0021",
+   "owner1_address1": "8095 TEST ST",
+   "owner1_csz": "GIRARD IL 62640",
+   "owner1_name": "TESTOWNER 65AC09",
+   "parcel_number": "13-000-271-00",
+   "site_address": "4443 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "class": "0030",
+   "owner1_address1": "1567 TEST ST",
+   "owner1_csz": "CARLINVILLE IL 62626",
+   "owner1_name": "TESTOWNER ACAA45 CO",
+   "parcel_number": "19-000-184-01",
+   "site_address": "1628 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "class": "0021",
+   "owner1_address1": "2851 TEST ST",
+   "owner1_csz": "FARMERSVILLE IL 62533",
+   "owner1_name": "TESTOWNER A574FE",
+   "parcel_number": "13-000-263-05",
+   "site_address": "1953 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "class": "0011",
+   "owner1_address1": "8517 TEST ST",
+   "owner1_csz": "SPRINGFIELD IL 62704",
+   "owner1_name": "TESTOWNER B148E7",
+   "parcel_number": "13-000-263-04",
+   "site_address": "5349 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "class": "0021",
+   "owner1_address1": "8517 TEST ST",
+   "owner1_csz": "SPRINGFIELD IL 62704",
+   "owner1_name": "TESTOWNER B148E7",
+   "parcel_number": "13-000-263-03",
+   "site_address": "5349 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "class": "0011",
+   "owner1_address1": "278 TEST ST",
+   "owner1_csz": "GIRARD IL 626407072",
+   "owner1_name": "TESTOWNER 743FC6",
+   "parcel_number": "13-000-263-01",
+   "site_address": "6333 TEST ST"
+  },
+  {
+   "OBJECTID": 19,
+   "class": "0011",
+   "owner1_address1": "1402 TEST ST",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER F2C810",
+   "parcel_number": "13-000-270-01",
+   "site_address": "5961 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "class": "0021",
+   "owner1_address1": "8517 TEST ST",
+   "owner1_csz": "SPRINGFIELD IL 62704",
+   "owner1_name": "TESTOWNER B148E7",
+   "parcel_number": "13-000-263-02",
+   "site_address": "4443 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "class": "0021",
+   "owner1_address1": "1402 TEST ST",
+   "owner1_csz": "VIRDEN IL 62690",
+   "owner1_name": "TESTOWNER F2C810",
+   "parcel_number": "13-000-263-00",
+   "site_address": "279 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "class": "0030",
+   "owner1_address1": "2695 TEST ST",
+   "owner1_csz": "PALMYRA IL 62674",
+   "owner1_name": "TESTOWNER C3E0CE",
+   "parcel_number": "13-000-123-01",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 23,
+   "class": "0090",
+   "owner1_address1": "4198 TEST ST",
+   "owner1_csz": "GIRARD IL 62640",
+   "owner1_name": "TESTOWNER 61E981",
+   "parcel_number": "13-000-124-00",
+   "site_address": ""
+  },
+  {
+   "OBJECTID": 24,
+   "class": "0040",
+   "owner1_address1": "9027 TEST ST",
+   "owner1_csz": "GIRARD IL 62640",
+   "owner1_name": "TESTOWNER A9E20A",
+   "parcel_number": "13-000-127-00",
+   "site_address": "3135 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "class": "0040",
+   "owner1_address1": "2472 TEST ST",
+   "owner1_csz": "PALMYRA IL 62674",
+   "owner1_name": "TESTOWNER D2D58D",
+   "parcel_number": "13-000-132-00",
+   "site_address": "2658 TEST ST"
+  }
+ ],
+ "layer": "https://services.arcgis.com/LYDdxoqTV7fw9teL/arcgis/rest/services/County_Parcels_Selectable_InHouse_Test/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -90.0284385,
+    39.3103133
+   ]
+  },
+  {
+   "centroid": [
+    -89.9593841,
+    39.4097793
+   ]
+  },
+  {
+   "centroid": [
+    -89.9346181,
+    39.3659446
+   ]
+  },
+  {
+   "centroid": [
+    -89.9744088,
+    39.3091243
+   ]
+  },
+  {
+   "centroid": [
+    -90.0206182,
+    39.3652855
+   ]
+  },
+  {
+   "centroid": [
+    -89.9588671,
+    39.4063685
+   ]
+  },
+  {
+   "centroid": [
+    -90.0285775,
+    39.3086751
+   ]
+  },
+  {
+   "centroid": [
+    -90.0571836,
+    39.3667238
+   ]
+  },
+  {
+   "centroid": [
+    -89.9356297,
+    39.404867
+   ]
+  },
+  {
+   "centroid": [
+    -89.805524,
+    39.4051048
+   ]
+  },
+  {
+   "centroid": [
+    -89.9321329,
+    39.4048755
+   ]
+  },
+  {
+   "centroid": [
+    -89.9274402,
+    39.4039884
+   ]
+  },
+  {
+   "centroid": [
+    -89.9039861,
+    39.4049535
+   ]
+  },
+  {
+   "centroid": [
+    -89.9959628,
+    39.4057127
+   ]
+  },
+  {
+   "centroid": [
+    -89.8915844,
+    39.4050477
+   ]
+  },
+  {
+   "centroid": [
+    -89.8922092,
+    39.4045778
+   ]
+  },
+  {
+   "centroid": [
+    -89.8929594,
+    39.404344
+   ]
+  },
+  {
+   "centroid": [
+    -89.8921092,
+    39.4030163
+   ]
+  },
+  {
+   "centroid": [
+    -89.897462,
+    39.4049987
+   ]
+  },
+  {
+   "centroid": [
+    -89.8902788,
+    39.4047748
+   ]
+  },
+  {
+   "centroid": [
+    -89.8951593,
+    39.404939
+   ]
+  },
+  {
+   "centroid": [
+    -89.9168773,
+    39.4058694
+   ]
+  },
+  {
+   "centroid": [
+    -89.9106331,
+    39.4097363
+   ]
+  },
+  {
+   "centroid": [
+    -89.9067631,
+    39.4062125
+   ]
+  },
+  {
+   "centroid": [
+    -89.9142695,
+    39.4062625
+   ]
+  }
+ ],
+ "where": "(parcel_number IS NOT NULL) AND (1=1)"
+}

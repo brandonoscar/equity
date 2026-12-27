@@ -51,9 +51,9 @@ the Arkansas sample below.
 | Statewide ArcGIS, `server_centroid` | 19: AR, CT, DE, FL, ID, IN, MA, MN metro, MT, NC, NE, NJ, NY, TN owners, UT, UT LIR, VT, WA, WI | server centroid |
 | Statewide ArcGIS, `rings` | 8: CO, HI, MN, MS, NH, RI, TN, WY | computed centroid |
 | Statewide ArcGIS, `point` | MD (a point layer) | source point |
-| County ArcGIS, `server_centroid` | 139 | server centroid |
-| County ArcGIS, `rings` | 111 | computed centroid |
-| County ArcGIS, `point` | pa.philadelphia.parcels | source point |
+| County ArcGIS, `server_centroid` | 276 | server centroid |
+| County ArcGIS, `rings` | 118 | computed centroid |
+| County ArcGIS, `point` | pa.philadelphia.parcels, ri.south_kingstown.parcels, me.wells.parcels | source point |
 | County ArcGIS tables with coordinate columns | ca.losangeles (`CENTER_LAT`/`CENTER_LON`), la.livingston (`SV_LAT`/`SV_LON`), nh.nrpc (`ParLat_DD`/`ParLon_DD`) | source point |
 | Socrata | ca.san_jose (`latitude`/`longitude`), tx.dallas_city (`the_geom` point) | source point |
 
@@ -72,7 +72,7 @@ capability.
 | de.sussex, or.deschutes, sc.georgetown, sd.lincoln, wa.kitsap | table layers, no coordinate columns | the county's polygon layer |
 | wv.statewide.parcels | `ParcelSummary` is a table | the polygon layers of the same WV_Parcels service, by CleanParcelID |
 | ny.nyc.parcels, ny.local_rolls.parcels, tx.collin.parcels | Socrata tables without coordinate columns | NYC PLUTO (lat/lon per BBL); the counties' parcel layers |
-| mo.st_louis_city.parcels, tx.navarro.parcels | CSV rolls without coordinate columns (headers read 2026-12-11) | the City's PARCELS shapefile; StratMap polygons |
+| mo.st_louis_city.parcels, tx.navarro.parcels, tx.archer.parcels, tx.dawson.parcels, tx.eastland.parcels, tx.houston.parcels, tx.winkler.parcels, tx.smith.parcels, tx.johnson.parcels, tx.guadalupe.parcels, tx.liberty.parcels, tx.wichita.cad_roll, tx.atascosa.parcels, tx.brown.parcels, tx.midland.parcels, tx.hood.parcels, tx.galveston.cad_roll, tx.cameron.cad_roll, tx.jefferson.cad_roll, tx.orange.parcels | CSV rolls without coordinate columns (headers read 2026-12-11) | the City's PARCELS shapefile; StratMap polygons |
 | tx.statewide.parcels | county shapefile zips: geometry is in the `.shp`, not read yet | a plain-Python `.shp` reader (record i of the `.shp` is row i of the `.dbf`) |
 | il.cook.parcels, ia.polk.parcels, in.dlgf.parcels, CAD rolls (Dallas, Harris, Travis), hi.honolulu/maui owners, pa.allegheny, ri.providence, md.prince_georges, wv.monongalia | their own adapters (tables, text files, pages): not wired | Cook's parcel universe (lat/lon), Polk's parcel layer, the statewide polygon layers (HI, MD) by parcel id |
 

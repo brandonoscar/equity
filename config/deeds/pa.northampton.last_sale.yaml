@@ -1,0 +1,28 @@
+source_id: pa.northampton.last_sale
+state: PA
+county_fips: "42095"
+# Northampton County PA parcel layer (the layer pa.northampton.parcels reads; 123,453 rows,
+# 122,958 with SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it.
+# SALE_VALIDITY_CODE (the county's sale test) is kept as doc_type_raw; DEED is the deed
+# reference. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 42095-<PARCEL_ID>: the
+# pa.northampton.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://gis.northamptoncounty.org/arcgisweb/rest/services/Addressing/ParcelCAMA/MapServer/0
+where: "SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, SALE_DATE, SALE_PRICE, DEED, SALE_VALIDITY_CODE]
+date_field: SALE_DATE
+single_partition: true
+uid: [PARCEL_ID, SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: SALE_VALIDITY_CODE}
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "42095"}   # = pa.northampton.parcels parcel_id
+terms:
+  url: https://gis.northamptoncounty.org/arcgisweb/rest/services/Addressing/ParcelCAMA/MapServer/0
+  summary: "Northampton County (PA) GIS Division ArcGIS Server (copyright text 'Northampton County GIS Division'; layer description: 'The parcel polygon sde parcel feature class is joined to the parcel's assessment information based on the CAMA_ID field'). Public REST, no login, token or fee; 123,453 rows on 2026-12-18. No licence, use restriction, resale, commercial-use or mailing-list clause on the service or layer (read 2026-12-18). The 171 rows the county flags OWNERS_HIDENAME are filtered out. gis.northamptoncounty.org/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

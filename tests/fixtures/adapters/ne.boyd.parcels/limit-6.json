@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER F7BB20",
+   "Mail Street 2": "TESTOWNER 3961AD",
+   "Owner": "TESTOWNER A3F292",
+   "Owner 2": "",
+   "Parcel": "100045601",
+   "Site Address": "",
+   "Site City": "BUTTE",
+   "Site Zip": "68722",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER F7BB20",
+   "Mail Street 2": "TESTOWNER 3961AD",
+   "Owner": "TESTOWNER A3F292",
+   "Owner 2": "",
+   "Parcel": "100045700",
+   "Site Address": "1116 TEST ST",
+   "Site City": "BUTTE",
+   "Site Zip": "68722",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 1F3BD5",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 179B55",
+   "Owner 2": "TESTOWNER 7B5C1C",
+   "Parcel": "100066100",
+   "Site Address": "8322 TEST ST",
+   "Site City": "LYNCH",
+   "Site Zip": "68746",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER DFBEE4",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 9FEA3C",
+   "Owner 2": "",
+   "Parcel": "100110800",
+   "Site Address": "8721 TEST ST",
+   "Site City": "SPENCER",
+   "Site Zip": "68777",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 6014A7",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER A7708E",
+   "Owner 2": "",
+   "Parcel": "100123400",
+   "Site Address": "8560 TEST ST",
+   "Site City": "SPENCER",
+   "Site Zip": "68777",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER FF1027",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 0B086D",
+   "Owner 2": "TESTOWNER 3D42FA",
+   "Parcel": "100131800",
+   "Site Address": "1409 TEST ST",
+   "Site City": "SPENCER",
+   "Site Zip": "68777",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

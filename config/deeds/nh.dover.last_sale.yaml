@@ -1,0 +1,29 @@
+source_id: nh.dover.last_sale
+state: NH
+county_fips: "33017"
+# Dover NH parcel layer (the layer nh.dover.parcels reads; 8,755 rows, 8,235 with DEED_DATE on
+# 2026-12-23): each parcel's latest sale as the assessor carries it; no price is published. No
+# seller is published. One DEED instrument per parcel and sale date, linked to 33017-DOVER <PID>:
+# the nh.dover.parcels key. Placeholder dates (1776 or 1900) are not read.
+api: arcgis
+layer_url: https://services7.arcgis.com/TU3PYSEKN2lZWCyH/arcgis/rest/services/EnerGov_CSS/FeatureServer/6
+where: "DEED_DATE > 19010101"
+order_by: [ESRI_OID]
+select: [ESRI_OID, PID, DEED_DATE, DEED_BOOK, DEED_PAGE]
+date_field: DEED_DATE
+date_format: {DEED_DATE: ymd}
+partition: year
+first_year: 1901
+rewrite:   # nh.dover.parcels parcel_id_prefix
+  PID: {pattern: "^", replace: "DOVER "}
+uid: [PID, DEED_DATE]
+doc_type: DEED
+doc_type_raw: Dover NH assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PID, county_fips: "33017"}   # = nh.dover.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=85fc48998bc343b3a7688c375896282e
+  summary: "City of Dover, NH ArcGIS Online account, item 'EnerGov_CSS', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Sumter_Web_Map_WFL1/FeatureServer/2",
+ "rows": [
+  {
+   "FID": 1,
+   "GRANTOR": "TESTOWNER 53EB09",
+   "PARCELID": "1531   233A 33",
+   "SALEDATE": "8/27/1998",
+   "SALEPRICE": 400
+  },
+  {
+   "FID": 2,
+   "GRANTOR": "TESTOWNER 441C44",
+   "PARCELID": "1527   151A 22",
+   "SALEDATE": "4/7/2016",
+   "SALEPRICE": 10
+  },
+  {
+   "FID": 3,
+   "GRANTOR": "TESTOWNER A81774 LLC",
+   "PARCELID": "1501    87   2",
+   "SALEDATE": "6/30/2017",
+   "SALEPRICE": 335000
+  },
+  {
+   "FID": 4,
+   "GRANTOR": "TESTOWNER 6EE4E4",
+   "PARCELID": "1529    12A 79",
+   "SALEDATE": "2/26/2016",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 5,
+   "GRANTOR": "TESTOWNER B55E93",
+   "PARCELID": "1518   159   3",
+   "SALEDATE": "9/1/2021",
+   "SALEPRICE": 43576
+  },
+  {
+   "FID": 6,
+   "GRANTOR": "TESTOWNER 07A495",
+   "PARCELID": "1520A  307A 84",
+   "SALEDATE": "1/26/2004",
+   "SALEPRICE": 5500
+  },
+  {
+   "FID": 7,
+   "GRANTOR": "TESTOWNER AFAA59",
+   "PARCELID": "1525   109A 14",
+   "SALEDATE": "7/10/2020",
+   "SALEPRICE": 344500
+  },
+  {
+   "FID": 8,
+   "GRANTOR": "TESTOWNER 1B0DA3",
+   "PARCELID": " 18  1  11A",
+   "SALEDATE": "10/4/2019",
+   "SALEPRICE": 82500
+  },
+  {
+   "FID": 9,
+   "GRANTOR": "TESTOWNER 5BEE60",
+   "PARCELID": " 18  1   8",
+   "SALEDATE": "5/24/2001",
+   "SALEPRICE": 70000
+  },
+  {
+   "FID": 10,
+   "GRANTOR": "TESTOWNER B21B69",
+   "PARCELID": " 18 11  10",
+   "SALEDATE": "11/7/2011",
+   "SALEPRICE": 20000
+  },
+  {
+   "FID": 11,
+   "GRANTOR": "TESTOWNER D7D4BD",
+   "PARCELID": "1522    69   3",
+   "SALEDATE": "2/18/2005",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 12,
+   "GRANTOR": "TESTOWNER 4B93E3",
+   "PARCELID": "1522A  149   3",
+   "SALEDATE": "2/16/1973",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 13,
+   "GRANTOR": "TESTOWNER CD9671 LLC",
+   "PARCELID": "1522   148   1",
+   "SALEDATE": "6/7/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 14,
+   "GRANTOR": "TESTOWNER 6B85D3",
+   "PARCELID": "1531   233A 53",
+   "SALEDATE": "9/28/1979",
+   "SALEPRICE": 1000
+  },
+  {
+   "FID": 15,
+   "GRANTOR": "TESTOWNER ADBE5C",
+   "PARCELID": "1514    50   1",
+   "SALEDATE": "6/10/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 16,
+   "GRANTOR": "TESTOWNER 5AE2CE",
+   "PARCELID": "1506   177  20",
+   "SALEDATE": "6/28/2011",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 17,
+   "GRANTOR": "TESTOWNER E205EE",
+   "PARCELID": "1520A  308   3",
+   "SALEDATE": "9/10/2021",
+   "SALEPRICE": 104000
+  },
+  {
+   "FID": 18,
+   "GRANTOR": "TESTOWNER C2B887",
+   "PARCELID": "1522    65   2",
+   "SALEDATE": "9/25/2024",
+   "SALEPRICE": 71500
+  },
+  {
+   "FID": 19,
+   "GRANTOR": "TESTOWNER C87046",
+   "PARCELID": "1520   309   1",
+   "SALEDATE": "4/2/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 20,
+   "GRANTOR": " ",
+   "PARCELID": " 19  4   9A",
+   "SALEDATE": "6/10/1983",
+   "SALEPRICE": 10000
+  },
+  {
+   "FID": 21,
+   "GRANTOR": "TESTOWNER 062F35",
+   "PARCELID": "1505   283  14",
+   "SALEDATE": "3/23/1998",
+   "SALEPRICE": 15750
+  },
+  {
+   "FID": 22,
+   "GRANTOR": "TESTOWNER D4BB5F",
+   "PARCELID": "1502   131  12",
+   "SALEDATE": "11/1/2018",
+   "SALEPRICE": 44000
+  },
+  {
+   "FID": 23,
+   "GRANTOR": "TESTOWNER 845B70",
+   "PARCELID": "1511   137  60",
+   "SALEDATE": "8/20/2020",
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 24,
+   "GRANTOR": "TESTOWNER E93DE6",
+   "PARCELID": " 18 11   6",
+   "SALEDATE": "12/29/2010",
+   "SALEPRICE": 34800
+  },
+  {
+   "FID": 25,
+   "GRANTOR": "TESTOWNER 1CD50C",
+   "PARCELID": "1501    47   7",
+   "SALEDATE": "10/7/2025",
+   "SALEPRICE": 8876
+  }
+ ],
+ "where": "(SALEDATE > ' ')"
+}

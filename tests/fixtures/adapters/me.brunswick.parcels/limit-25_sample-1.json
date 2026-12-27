@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "40-660A",
+   "LND_USE_CODE": "3900",
+   "LND_USE_DESC": "Com Develop Land",
+   "MAD_MAIL_ADDR1": "TESTOWNER C59EB3",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 2,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 417000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 0,
+   "PRC_TTL_ASSESS_LND": 417000,
+   "REM_OWN_NAME": "TESTOWNER A73248 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 3CD3D2",
+   "SLH_BOOK": "41833",
+   "SLH_PAGE": "283"
+  },
+  {
+   "CamaFullNumber": "27-2",
+   "LND_USE_CODE": "1300",
+   "LND_USE_DESC": "Res Land Buildable",
+   "MAD_MAIL_ADDR1": "TESTOWNER 93E14D",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "PORTLAND",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04103",
+   "OBJECTID": 3,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 547000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 0,
+   "PRC_TTL_ASSESS_LND": 547000,
+   "REM_OWN_NAME": "TESTOWNER 79F1AD LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 514C0F",
+   "SLH_BOOK": "41618",
+   "SLH_PAGE": "185"
+  },
+  {
+   "CamaFullNumber": "U14-44",
+   "LND_USE_CODE": "1110",
+   "LND_USE_DESC": "4-7 Units MDL-03",
+   "MAD_MAIL_ADDR1": "TESTOWNER D2F9C0",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 4,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 956000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 866000,
+   "PRC_TTL_ASSESS_LND": 90000,
+   "REM_OWN_NAME": "TESTOWNER C48C3E LLC",
+   "REM_PRCL_LOCN": "TESTOWNER FED5A4",
+   "SLH_BOOK": "41946",
+   "SLH_PAGE": "228"
+  },
+  {
+   "CamaFullNumber": "U22-8",
+   "LND_USE_CODE": "3900",
+   "LND_USE_DESC": "Com Develop Land",
+   "MAD_MAIL_ADDR1": "TESTOWNER ECDC49",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 5,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 274000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 160000,
+   "PRC_TTL_ASSESS_LND": 114000,
+   "REM_OWN_NAME": "TESTOWNER 5D51C0 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 45B6B6",
+   "SLH_BOOK": "31443",
+   "SLH_PAGE": "10"
+  },
+  {
+   "CamaFullNumber": "U13-13",
+   "LND_USE_CODE": "1110",
+   "LND_USE_DESC": "4-7 Units MDL-03",
+   "MAD_MAIL_ADDR1": "TESTOWNER A04E05",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "NORTH YARMOUTH",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04097",
+   "OBJECTID": 6,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 736000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 647000,
+   "PRC_TTL_ASSESS_LND": 89000,
+   "REM_OWN_NAME": "TESTOWNER 0E68A7 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 325E5A",
+   "SLH_BOOK": "39144",
+   "SLH_PAGE": "54"
+  },
+  {
+   "CamaFullNumber": "CC2-16",
+   "LND_USE_CODE": "3400",
+   "LND_USE_DESC": "Office Building",
+   "MAD_MAIL_ADDR1": "TESTOWNER 61C45A",
+   "MAD_MAIL_ADDR2": "TESTOWNER CEBBDF",
+   "MAD_MAIL_CITY": "PORTLAND",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04101",
+   "OBJECTID": 7,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 6111000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 4981000,
+   "PRC_TTL_ASSESS_LND": 1130000,
+   "REM_OWN_NAME": "TESTOWNER B050C5 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 0FF364",
+   "SLH_BOOK": "40241",
+   "SLH_PAGE": "139"
+  },
+  {
+   "CamaFullNumber": "MP3-1",
+   "LND_USE_CODE": "1300",
+   "LND_USE_DESC": "Res Land Buildable",
+   "MAD_MAIL_ADDR1": "TESTOWNER BE6A18",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 8,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 813000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 19000,
+   "PRC_TTL_ASSESS_LND": 794000,
+   "REM_OWN_NAME": "TESTOWNER A082B2 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 59EC33",
+   "SLH_BOOK": "38836",
+   "SLH_PAGE": "331"
+  },
+  {
+   "CamaFullNumber": "U29-85",
+   "LND_USE_CODE": "1010",
+   "LND_USE_DESC": "Single Family",
+   "MAD_MAIL_ADDR1": "TESTOWNER BCBD5A",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 9,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 338000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 243000,
+   "PRC_TTL_ASSESS_LND": 95000,
+   "REM_OWN_NAME": "TESTOWNER 78C0DE LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 20DB3D",
+   "SLH_BOOK": "33210",
+   "SLH_PAGE": "103"
+  },
+  {
+   "CamaFullNumber": "U29-84",
+   "LND_USE_CODE": "1010",
+   "LND_USE_DESC": "Single Family",
+   "MAD_MAIL_ADDR1": "TESTOWNER BCBD5A",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 10,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 341000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 243000,
+   "PRC_TTL_ASSESS_LND": 98000,
+   "REM_OWN_NAME": "TESTOWNER F4A59E LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 0F628B",
+   "SLH_BOOK": "33210",
+   "SLH_PAGE": "106"
+  },
+  {
+   "CamaFullNumber": "U17-121",
+   "LND_USE_CODE": "1010",
+   "LND_USE_DESC": "Single Family",
+   "MAD_MAIL_ADDR1": "TESTOWNER 430BCA",
+   "MAD_MAIL_ADDR2": "TESTOWNER D05E4F",
+   "MAD_MAIL_CITY": "FRYEBURG",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04037",
+   "OBJECTID": 11,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 509000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 369000,
+   "PRC_TTL_ASSESS_LND": 140000,
+   "REM_OWN_NAME": "TESTOWNER ADEE76 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER D944AA",
+   "SLH_BOOK": "41975",
+   "SLH_PAGE": "324"
+  },
+  {
+   "CamaFullNumber": "U08-39",
+   "LND_USE_CODE": "1050",
+   "LND_USE_DESC": "3 Unit",
+   "MAD_MAIL_ADDR1": "TESTOWNER 67EB88",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "HARPSWELL",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04079",
+   "OBJECTID": 12,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 448000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 350000,
+   "PRC_TTL_ASSESS_LND": 98000,
+   "REM_OWN_NAME": "TESTOWNER F79B0B LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 71CC55",
+   "SLH_BOOK": "38672",
+   "SLH_PAGE": "155"
+  },
+  {
+   "CamaFullNumber": "U16-26",
+   "LND_USE_CODE": "1040",
+   "LND_USE_DESC": "Two Unit",
+   "MAD_MAIL_ADDR1": "TESTOWNER 86CDC3",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 13,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 449000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 391000,
+   "PRC_TTL_ASSESS_LND": 58000,
+   "REM_OWN_NAME": "TESTOWNER 7DBC77 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER ECF2E6",
+   "SLH_BOOK": "35735",
+   "SLH_PAGE": "1"
+  },
+  {
+   "CamaFullNumber": "U13-71",
+   "LND_USE_CODE": "0322",
+   "LND_USE_DESC": "Store/Shop",
+   "MAD_MAIL_ADDR1": "TESTOWNER FEB1C3",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 14,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 1478000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 1255000,
+   "PRC_TTL_ASSESS_LND": 223000,
+   "REM_OWN_NAME": "TESTOWNER 4899DE LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 5F7F9D",
+   "SLH_BOOK": "38300",
+   "SLH_PAGE": "19"
+  },
+  {
+   "CamaFullNumber": "U13-157",
+   "LND_USE_CODE": "0322",
+   "LND_USE_DESC": "Store/Shop",
+   "MAD_MAIL_ADDR1": "TESTOWNER FEB1C3",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 15,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 1285000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 959000,
+   "PRC_TTL_ASSESS_LND": 326000,
+   "REM_OWN_NAME": "TESTOWNER 927ED6 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 595A5C",
+   "SLH_BOOK": "38875",
+   "SLH_PAGE": "259"
+  },
+  {
+   "CamaFullNumber": "U22-7",
+   "LND_USE_CODE": "1010",
+   "LND_USE_DESC": "Single Family",
+   "MAD_MAIL_ADDR1": "TESTOWNER 245106",
+   "MAD_MAIL_ADDR2": "TESTOWNER 4A55CC",
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 16,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 424000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 323000,
+   "PRC_TTL_ASSESS_LND": 101000,
+   "REM_OWN_NAME": "TESTOWNER 9DFABD LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 3A185A",
+   "SLH_BOOK": "33253",
+   "SLH_PAGE": "43"
+  },
+  {
+   "CamaFullNumber": "17-52",
+   "LND_USE_CODE": "3400",
+   "LND_USE_DESC": "Office Building",
+   "MAD_MAIL_ADDR1": "TESTOWNER F16C4C",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 17,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 1094000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 947000,
+   "PRC_TTL_ASSESS_LND": 147000,
+   "REM_OWN_NAME": "TESTOWNER F5BCA2 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 649529",
+   "SLH_BOOK": "41374",
+   "SLH_PAGE": "193"
+  },
+  {
+   "CamaFullNumber": "U08-77A",
+   "LND_USE_CODE": "1050",
+   "LND_USE_DESC": "3 Unit",
+   "MAD_MAIL_ADDR1": "TESTOWNER F65A7B",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "STONINGTON",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04681",
+   "OBJECTID": 18,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 507000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 428000,
+   "PRC_TTL_ASSESS_LND": 79000,
+   "REM_OWN_NAME": "TESTOWNER 8F5A34 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 85607F",
+   "SLH_BOOK": "42157",
+   "SLH_PAGE": "38"
+  },
+  {
+   "CamaFullNumber": "U13-56",
+   "LND_USE_CODE": "0322",
+   "LND_USE_DESC": "Store/Shop",
+   "MAD_MAIL_ADDR1": "TESTOWNER 30E1FE",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 19,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 715000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 543000,
+   "PRC_TTL_ASSESS_LND": 172000,
+   "REM_OWN_NAME": "TESTOWNER EB3147 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 3C2193",
+   "SLH_BOOK": "33869",
+   "SLH_PAGE": "40"
+  },
+  {
+   "CamaFullNumber": "22-23A",
+   "LND_USE_CODE": "1010",
+   "LND_USE_DESC": "Single Family",
+   "MAD_MAIL_ADDR1": "TESTOWNER 22B31A",
+   "MAD_MAIL_ADDR2": "TESTOWNER 61EC59",
+   "MAD_MAIL_CITY": "KENNEBUNK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04043",
+   "OBJECTID": 20,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 600000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 480000,
+   "PRC_TTL_ASSESS_LND": 120000,
+   "REM_OWN_NAME": "TESTOWNER 7F2F5C LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 0376AA",
+   "SLH_BOOK": "32014",
+   "SLH_PAGE": "111"
+  },
+  {
+   "CamaFullNumber": "U23-47",
+   "LND_USE_CODE": "3220",
+   "LND_USE_DESC": "Store/Shop",
+   "MAD_MAIL_ADDR1": "TESTOWNER 5E1A95",
+   "MAD_MAIL_ADDR2": "TESTOWNER 90A61E",
+   "MAD_MAIL_CITY": "WESTFIELD",
+   "MAD_MAIL_STATE": "MA",
+   "MAD_MAIL_ZIP": "01085",
+   "OBJECTID": 21,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 2102000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 1357000,
+   "PRC_TTL_ASSESS_LND": 745000,
+   "REM_OWN_NAME": "TESTOWNER FE6A2B LLC",
+   "REM_PRCL_LOCN": "TESTOWNER E0A7E7",
+   "SLH_BOOK": "21500",
+   "SLH_PAGE": "304"
+  },
+  {
+   "CamaFullNumber": "U23-48",
+   "LND_USE_CODE": "1110",
+   "LND_USE_DESC": "4-7 Units MDL-03",
+   "MAD_MAIL_ADDR1": "TESTOWNER 5E1A95",
+   "MAD_MAIL_ADDR2": "TESTOWNER 90A61E",
+   "MAD_MAIL_CITY": "WESTFIELD",
+   "MAD_MAIL_STATE": "MA",
+   "MAD_MAIL_ZIP": "01085",
+   "OBJECTID": 22,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 853000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 765000,
+   "PRC_TTL_ASSESS_LND": 88000,
+   "REM_OWN_NAME": "TESTOWNER FE6A2B LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 2A035C",
+   "SLH_BOOK": "22008",
+   "SLH_PAGE": "317"
+  },
+  {
+   "CamaFullNumber": "U13-126",
+   "LND_USE_CODE": "1050",
+   "LND_USE_DESC": "3 Unit",
+   "MAD_MAIL_ADDR1": "TESTOWNER DB03FA",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 23,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 426000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 357000,
+   "PRC_TTL_ASSESS_LND": 69000,
+   "REM_OWN_NAME": "TESTOWNER 6511CE LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 0AF0E8",
+   "SLH_BOOK": "34502",
+   "SLH_PAGE": "254"
+  },
+  {
+   "CamaFullNumber": "U13-72",
+   "LND_USE_CODE": "0340",
+   "LND_USE_DESC": "Office Building",
+   "MAD_MAIL_ADDR1": "TESTOWNER B7C2D9",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "BRUNSWICK",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04011",
+   "OBJECTID": 24,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 618000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 410000,
+   "PRC_TTL_ASSESS_LND": 208000,
+   "REM_OWN_NAME": "TESTOWNER B435A3 LLC",
+   "REM_PRCL_LOCN": "TESTOWNER ACF470",
+   "SLH_BOOK": "25040",
+   "SLH_PAGE": "300"
+  },
+  {
+   "CamaFullNumber": "U26-11",
+   "LND_USE_CODE": "1010",
+   "LND_USE_DESC": "Single Family",
+   "MAD_MAIL_ADDR1": "TESTOWNER 6896D8",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "PORTLAND",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04101",
+   "OBJECTID": 25,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 231000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 150000,
+   "PRC_TTL_ASSESS_LND": 81000,
+   "REM_OWN_NAME": "TESTOWNER 7ACE7E LLC",
+   "REM_PRCL_LOCN": "TESTOWNER 2B8530",
+   "SLH_BOOK": "37645",
+   "SLH_PAGE": "260"
+  },
+  {
+   "CamaFullNumber": "U26-12",
+   "LND_USE_CODE": "4000",
+   "LND_USE_DESC": "Factory",
+   "MAD_MAIL_ADDR1": "TESTOWNER 6896D8",
+   "MAD_MAIL_ADDR2": null,
+   "MAD_MAIL_CITY": "PORTLAND",
+   "MAD_MAIL_STATE": "ME",
+   "MAD_MAIL_ZIP": "04101",
+   "OBJECTID": 26,
+   "OWN_NAME2": null,
+   "PRC_TTL_ASSESS": 1003000,
+   "PRC_TTL_ASSESS_IMPROVEMENTS": 731000,
+   "PRC_TTL_ASSESS_LND": 272000,
+   "REM_OWN_NAME": "TESTOWNER 7ACE7E LLC",
+   "REM_PRCL_LOCN": "TESTOWNER C9EE40",
+   "SLH_BOOK": "37645",
+   "SLH_PAGE": "228"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/WTosIGSFx8SISAaB/arcgis/rest/services/Parcels_Full_Assessor_Data2/FeatureServer/25",
+ "shapes": [
+  {
+   "centroid": [
+    -69.9285954,
+    43.9021182
+   ]
+  },
+  {
+   "centroid": [
+    -70.0084749,
+    43.8788971
+   ]
+  },
+  {
+   "centroid": [
+    -69.9688898,
+    43.9159863
+   ]
+  },
+  {
+   "centroid": [
+    -69.9733112,
+    43.9103488
+   ]
+  },
+  {
+   "centroid": [
+    -69.9674519,
+    43.9167444
+   ]
+  },
+  {
+   "centroid": [
+    -69.9110098,
+    43.9072258
+   ]
+  },
+  {
+   "centroid": [
+    -70.0090422,
+    43.8388297
+   ]
+  },
+  {
+   "centroid": [
+    -69.9837292,
+    43.9019248
+   ]
+  },
+  {
+   "centroid": [
+    -69.983951,
+    43.901934
+   ]
+  },
+  {
+   "centroid": [
+    -69.9683389,
+    43.9050624
+   ]
+  },
+  {
+   "centroid": [
+    -69.9608162,
+    43.9145556
+   ]
+  },
+  {
+   "centroid": [
+    -69.9645801,
+    43.9105629
+   ]
+  },
+  {
+   "centroid": [
+    -69.9661664,
+    43.9138944
+   ]
+  },
+  {
+   "centroid": [
+    -69.9650027,
+    43.9156702
+   ]
+  },
+  {
+   "centroid": [
+    -69.9738341,
+    43.910287
+   ]
+  },
+  {
+   "centroid": [
+    -70.0017481,
+    43.9089235
+   ]
+  },
+  {
+   "centroid": [
+    -69.9600781,
+    43.9133075
+   ]
+  },
+  {
+   "centroid": [
+    -69.9663314,
+    43.9145449
+   ]
+  },
+  {
+   "centroid": [
+    -69.982935,
+    43.8925753
+   ]
+  },
+  {
+   "centroid": [
+    -69.9822019,
+    43.9117337
+   ]
+  },
+  {
+   "centroid": [
+    -69.9827879,
+    43.9122292
+   ]
+  },
+  {
+   "centroid": [
+    -69.9649405,
+    43.9173791
+   ]
+  },
+  {
+   "centroid": [
+    -69.9664642,
+    43.9139225
+   ]
+  },
+  {
+   "centroid": [
+    -69.9868109,
+    43.9114671
+   ]
+  },
+  {
+   "centroid": [
+    -69.9869369,
+    43.9111196
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND REM_OWN_NAME > ' ') AND (1=1)"
+}

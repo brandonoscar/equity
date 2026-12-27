@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address_2": "1852 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71292",
+   "FID": 1,
+   "Owner": "TESTOWNER B1D3C6 LLC",
+   "PIN": 30683,
+   "Situs_City": "EROS",
+   "Situs_Numb": 4879,
+   "Situs_Stre": "TESTOWNER FC86D5",
+   "Situs_Zip": 71238
+  },
+  {
+   "Address_2": "2765 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 2,
+   "Owner": "TESTOWNER EF7292",
+   "PIN": 131572,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 401,
+   "Situs_Stre": "TESTOWNER 35EA14",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "7664 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 3,
+   "Owner": "TESTOWNER 7B92EA",
+   "PIN": 70570,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 203,
+   "Situs_Stre": "TESTOWNER CC1E0C",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "846 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 4,
+   "Owner": "TESTOWNER 3DAD41",
+   "PIN": 113096,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 107,
+   "Situs_Stre": "TESTOWNER AB69E0",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "2906 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71292",
+   "FID": 5,
+   "Owner": "TESTOWNER 5AA77F",
+   "PIN": 113566,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 0,
+   "Situs_Stre": "TESTOWNER 61009B",
+   "Situs_Zip": 71292
+  },
+  {
+   "Address_2": "7136 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "CALHOUN LA 71225",
+   "FID": 6,
+   "Owner": "TESTOWNER C27420",
+   "PIN": 125323,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 200,
+   "Situs_Stre": "TESTOWNER E731A5",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "2518 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 7,
+   "Owner": "TESTOWNER D17ADF",
+   "PIN": 25786,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 0,
+   "Situs_Stre": "TESTOWNER 6806E7",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "3436 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "CALHOUN LA 71225",
+   "FID": 8,
+   "Owner": "TESTOWNER 062110",
+   "PIN": 119177,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 1115,
+   "Situs_Stre": "TESTOWNER 271B33",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "8801 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 9,
+   "Owner": "TESTOWNER AF569A",
+   "PIN": 27887,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 173,
+   "Situs_Stre": "TESTOWNER 35C0FE",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "8801 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 10,
+   "Owner": "TESTOWNER AF569A",
+   "PIN": 27890,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 173,
+   "Situs_Stre": "TESTOWNER 35C0FE",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "1475 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "DOWNSVILLE LA 71234-5111",
+   "FID": 11,
+   "Owner": "TESTOWNER 49FD73",
+   "PIN": 28399,
+   "Situs_City": "DOWNSVILLE",
+   "Situs_Numb": 2889,
+   "Situs_Stre": "TESTOWNER C0F1BF",
+   "Situs_Zip": 71234
+  },
+  {
+   "Address_2": "4555 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71294",
+   "FID": 12,
+   "Owner": "TESTOWNER 4473E6 LLC",
+   "PIN": 28427,
+   "Situs_City": "DOWNSVILLE",
+   "Situs_Numb": 138,
+   "Situs_Stre": "TESTOWNER 3471D9",
+   "Situs_Zip": 71234
+  },
+  {
+   "Address_2": "858 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "CALHOUN LA 71225",
+   "FID": 13,
+   "Owner": "TESTOWNER 24605B",
+   "PIN": 28618,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 1922,
+   "Situs_Stre": "TESTOWNER 271B33",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "1304 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71294",
+   "FID": 14,
+   "Owner": "TESTOWNER CD7850 INC",
+   "PIN": 28913,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 0,
+   "Situs_Stre": "TESTOWNER 9DE714",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "7147 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "CALHOUN LA 71225",
+   "FID": 15,
+   "Owner": "TESTOWNER 9D8AEB",
+   "PIN": 28917,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 0,
+   "Situs_Stre": "TESTOWNER 497D8F",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "770 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "CALHOUN LA 71225",
+   "FID": 16,
+   "Owner": "TESTOWNER A34854",
+   "PIN": 29324,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 220,
+   "Situs_Stre": "TESTOWNER 1FF035",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "1034 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "MINDEN LA 71055",
+   "FID": 17,
+   "Owner": "TESTOWNER 4EE1A1",
+   "PIN": 29737,
+   "Situs_City": "DOWNSVILLE",
+   "Situs_Numb": 0,
+   "Situs_Stre": "TESTOWNER 65A36A",
+   "Situs_Zip": 71234
+  },
+  {
+   "Address_2": "7804 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "DOWNSVILLE LA 71234-9802",
+   "FID": 18,
+   "Owner": "TESTOWNER 7BC514",
+   "PIN": 29894,
+   "Situs_City": "DOWNSVILLE",
+   "Situs_Numb": 2779,
+   "Situs_Stre": "TESTOWNER C0F1BF",
+   "Situs_Zip": 71234
+  },
+  {
+   "Address_2": "1244 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 19,
+   "Owner": "TESTOWNER BDBD87",
+   "PIN": 56864,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 0,
+   "Situs_Stre": " ",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "5193 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 20,
+   "Owner": "TESTOWNER 4A46DE",
+   "PIN": 117209,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 0,
+   "Situs_Stre": " ",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "4718 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "CALHOUN LA 71225",
+   "FID": 21,
+   "Owner": "TESTOWNER 79AE41",
+   "PIN": 66725,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 190,
+   "Situs_Stre": "TESTOWNER FF4F71",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "1182 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "SHREVEPORT LA 71107-2301",
+   "FID": 22,
+   "Owner": "TESTOWNER 28D360",
+   "PIN": 70524,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 0,
+   "Situs_Stre": " ",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "1244 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71291",
+   "FID": 23,
+   "Owner": "TESTOWNER 024BA9",
+   "PIN": 72455,
+   "Situs_City": "WEST MONROE",
+   "Situs_Numb": 950,
+   "Situs_Stre": "TESTOWNER 7D93DD",
+   "Situs_Zip": 71291
+  },
+  {
+   "Address_2": "4649 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "WEST MONROE LA 71292",
+   "FID": 24,
+   "Owner": "TESTOWNER 49EFCE",
+   "PIN": 75917,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 160,
+   "Situs_Stre": "TESTOWNER EF1A6A",
+   "Situs_Zip": 71225
+  },
+  {
+   "Address_2": "1566 TEST ST",
+   "Address_3": " ",
+   "CityStZip": "CALHOUN LA 71225",
+   "FID": 25,
+   "Owner": "TESTOWNER 6A847E",
+   "PIN": 102849,
+   "Situs_City": "CALHOUN",
+   "Situs_Numb": 0,
+   "Situs_Stre": "TESTOWNER D60CED",
+   "Situs_Zip": 71225
+  }
+ ],
+ "layer": "https://services7.arcgis.com/MwglueBMxIOHOjKe/arcgis/rest/services/MGO_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -92.3355586,
+    32.4306095
+   ]
+  },
+  {
+   "centroid": [
+    -92.1724405,
+    32.560843
+   ]
+  },
+  {
+   "centroid": [
+    -92.2109352,
+    32.5486298
+   ]
+  },
+  {
+   "centroid": [
+    -92.1765684,
+    32.5607461
+   ]
+  },
+  {
+   "centroid": [
+    -92.1922942,
+    32.3644236
+   ]
+  },
+  {
+   "centroid": [
+    -92.2898263,
+    32.5223928
+   ]
+  },
+  {
+   "centroid": [
+    -92.2369406,
+    32.5733432
+   ]
+  },
+  {
+   "centroid": [
+    -92.3201098,
+    32.5242707
+   ]
+  },
+  {
+   "centroid": [
+    -92.3475654,
+    32.5348448
+   ]
+  },
+  {
+   "centroid": [
+    -92.3490304,
+    32.5329749
+   ]
+  },
+  {
+   "centroid": [
+    -92.3951065,
+    32.5600151
+   ]
+  },
+  {
+   "centroid": [
+    -92.3911392,
+    32.5604663
+   ]
+  },
+  {
+   "centroid": [
+    -92.2778724,
+    32.5253307
+   ]
+  },
+  {
+   "centroid": [
+    -92.4025755,
+    32.5193633
+   ]
+  },
+  {
+   "centroid": [
+    -92.3644698,
+    32.5388236
+   ]
+  },
+  {
+   "centroid": [
+    -92.3985169,
+    32.5175078
+   ]
+  },
+  {
+   "centroid": [
+    -92.3916909,
+    32.5807818
+   ]
+  },
+  {
+   "centroid": [
+    -92.3900489,
+    32.5599332
+   ]
+  },
+  {
+   "centroid": [
+    -92.2459263,
+    32.5634136
+   ]
+  },
+  {
+   "centroid": [
+    -92.2251338,
+    32.5650007
+   ]
+  },
+  {
+   "centroid": [
+    -92.2895059,
+    32.5695107
+   ]
+  },
+  {
+   "centroid": [
+    -92.3015999,
+    32.5685586
+   ]
+  },
+  {
+   "centroid": [
+    -92.2471559,
+    32.5634208
+   ]
+  },
+  {
+   "centroid": [
+    -92.2816116,
+    32.5274782
+   ]
+  },
+  {
+   "centroid": [
+    -92.3592693,
+    32.5157054
+   ]
+  }
+ ],
+ "where": "(PIN IS NOT NULL AND PIN <> 0) AND (1=1)"
+}

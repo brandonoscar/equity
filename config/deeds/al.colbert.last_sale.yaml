@@ -1,0 +1,26 @@
+source_id: al.colbert.last_sale
+state: AL
+county_fips: "01033"
+# Colbert County AL parcel layer (the layer al.colbert.parcels reads; 43,381 rows, 24,100 with
+# DeedRecorded on 2026-12-23): each parcel's latest sale as the layer carries it. DeedBook /
+# DeedPage are the deed book and page. No price is published. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, linked to 01033-<PARCEL_NO>: the
+# al.colbert.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://al20portal.kcsgis.com/al20server/rest/services/Internal/Colbert_Parcels/FeatureServer/1
+where: "DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NO, DeedRecorded, DeedBook, DeedPage]
+date_field: DeedRecorded
+single_partition: true
+uid: [PARCEL_NO, DeedRecorded]
+doc_type: DEED
+doc_type_raw: Colbert County AL assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_NO, county_fips: "01033"}   # = al.colbert.parcels parcel_id
+terms:
+  url: https://al20portal.kcsgis.com/al20server/rest/services/Internal/Colbert_Parcels/FeatureServer
+  summary: "Colbert County (AL) Revenue Commissioner tax-parcel feature service on the county's ArcGIS Server hosted by its mapping contractor KCS (al20portal.kcsgis.com; copyrightText 'KCS'), public, no login, token or fee. The service sits in a folder named 'Internal' (the 'Mapping' folder needs a token); owner approved building from it 2026-12-14 despite the folder name (research notes county_check11.md, entry 01033). No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-14); no resale, redistribution or mailing-list clause found. al20portal.kcsgis.com/robots.txt and /llms.txt answer 404 (no rules). The vendor's public viewer host isv.kcsgis.com disallows ClaudeBot in robots.txt and is never requested."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

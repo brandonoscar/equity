@@ -1,0 +1,256 @@
+{
+ "layer": "https://services3.arcgis.com/wCWf4EGMg4PzHwzA/ArcGIS/rest/services/parcel_joined/FeatureServer/0",
+ "rows": [
+  {
+   "Delinquency": 3815.92,
+   "OBJECTID": 96,
+   "PARCEL": "A01-085210",
+   "PPOwner": "TESTOWNER 9DC6D7",
+   "TaxPAddr": "TESTOWNER BF366A",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 1280.37,
+   "OBJECTID": 318,
+   "PARCEL": "A01-027700",
+   "PPOwner": "TESTOWNER B79B3D",
+   "TaxPAddr": "TESTOWNER 1F46AC",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "Delinquency": 4180.62,
+   "OBJECTID": 544,
+   "PARCEL": "A01-068000",
+   "PPOwner": "TESTOWNER BDB780",
+   "TaxPAddr": "TESTOWNER BBE3A3",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 2981.2,
+   "OBJECTID": 663,
+   "PARCEL": "A01-026100",
+   "PPOwner": "TESTOWNER 584939 LLC",
+   "TaxPAddr": "TESTOWNER 774FFF",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "Delinquency": 3910,
+   "OBJECTID": 889,
+   "PARCEL": "A01-087395",
+   "PPOwner": "TESTOWNER 8E324B",
+   "TaxPAddr": "TESTOWNER 605E83",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 1989.24,
+   "OBJECTID": 1024,
+   "PARCEL": "A01-084500",
+   "PPOwner": "TESTOWNER C28FDF",
+   "TaxPAddr": "TESTOWNER C516D9",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "Delinquency": 295,
+   "OBJECTID": 1136,
+   "PARCEL": "A01-084398",
+   "PPOwner": "TESTOWNER FDF2D6",
+   "TaxPAddr": "TESTOWNER D028C7",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 181.72,
+   "OBJECTID": 1202,
+   "PARCEL": "A01-084525",
+   "PPOwner": "TESTOWNER D31962",
+   "TaxPAddr": "TESTOWNER 895475",
+   "TaxPCity": "TAYLORSVILLE",
+   "TaxPState": "NC",
+   "TaxPZip": 28681
+  },
+  {
+   "Delinquency": 169.09,
+   "OBJECTID": 1206,
+   "PARCEL": "A01-084526",
+   "PPOwner": "TESTOWNER D31962",
+   "TaxPAddr": "TESTOWNER 895475",
+   "TaxPCity": "TAYLORSVILLE",
+   "TaxPState": "NC",
+   "TaxPZip": 28681
+  },
+  {
+   "Delinquency": 2293.75,
+   "OBJECTID": 1384,
+   "PARCEL": "A01-041600",
+   "PPOwner": "TESTOWNER 1B5D33",
+   "TaxPAddr": "TESTOWNER FDEE08",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 6628.02,
+   "OBJECTID": 1489,
+   "PARCEL": "A01-087458",
+   "PPOwner": "TESTOWNER D11684",
+   "TaxPAddr": "TESTOWNER D58A13",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "Delinquency": 1141.18,
+   "OBJECTID": 1628,
+   "PARCEL": "A01-086009",
+   "PPOwner": "TESTOWNER E857CE",
+   "TaxPAddr": "TESTOWNER AC8221",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 1039.35,
+   "OBJECTID": 1663,
+   "PARCEL": "A01-086078",
+   "PPOwner": "TESTOWNER DD3E36",
+   "TaxPAddr": "TESTOWNER 24E02A",
+   "TaxPCity": "PERRYSBURG",
+   "TaxPState": "OH",
+   "TaxPZip": 43551
+  },
+  {
+   "Delinquency": 306.26,
+   "OBJECTID": 1739,
+   "PARCEL": "A01-086008",
+   "PPOwner": "TESTOWNER E857CE",
+   "TaxPAddr": "TESTOWNER AC8221",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 333.98,
+   "OBJECTID": 2243,
+   "PARCEL": "A03-250010",
+   "PPOwner": "TESTOWNER 1EA5CE INC",
+   "TaxPAddr": "TESTOWNER D76915",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "Delinquency": 1349.38,
+   "OBJECTID": 2635,
+   "PARCEL": "A01-084210",
+   "PPOwner": "TESTOWNER 38C0AA",
+   "TaxPAddr": "TESTOWNER 7BAC6C",
+   "TaxPCity": "DAYTON",
+   "TaxPState": "OH",
+   "TaxPZip": 45424
+  },
+  {
+   "Delinquency": 1302.29,
+   "OBJECTID": 2732,
+   "PARCEL": "A03-002100",
+   "PPOwner": "TESTOWNER 503A9B",
+   "TaxPAddr": "TESTOWNER 0784F7",
+   "TaxPCity": "NEW CARLISLE",
+   "TaxPState": "OH",
+   "TaxPZip": 45344
+  },
+  {
+   "Delinquency": 3569.71,
+   "OBJECTID": 2858,
+   "PARCEL": "A01-084260",
+   "PPOwner": "TESTOWNER 2B56CC",
+   "TaxPAddr": "TESTOWNER 5E360A",
+   "TaxPCity": "VANDALIA",
+   "TaxPState": "OH",
+   "TaxPZip": 45377
+  },
+  {
+   "Delinquency": 842.43,
+   "OBJECTID": 3082,
+   "PARCEL": "P48-000265",
+   "PPOwner": "TESTOWNER D8F626",
+   "TaxPAddr": "TESTOWNER 7E7D9E",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 1270.31,
+   "OBJECTID": 3136,
+   "PARCEL": "A01-008360",
+   "PPOwner": "TESTOWNER 8F3DA2",
+   "TaxPAddr": "TESTOWNER 44230F",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 1491.62,
+   "OBJECTID": 3164,
+   "PARCEL": "A01-087237",
+   "PPOwner": "TESTOWNER 199016",
+   "TaxPAddr": "TESTOWNER 414D94",
+   "TaxPCity": "DAYTON",
+   "TaxPState": "OH",
+   "TaxPZip": 45424
+  },
+  {
+   "Delinquency": 360.53,
+   "OBJECTID": 3374,
+   "PARCEL": "P48-000139",
+   "PPOwner": "TESTOWNER A11D66",
+   "TaxPAddr": "TESTOWNER 1F831D",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  },
+  {
+   "Delinquency": 899.4,
+   "OBJECTID": 3534,
+   "PARCEL": "A01-009359",
+   "PPOwner": "TESTOWNER ECCFEB",
+   "TaxPAddr": "TESTOWNER 47C94D",
+   "TaxPCity": "DAYTON",
+   "TaxPState": "OH",
+   "TaxPZip": 45424
+  },
+  {
+   "Delinquency": 2730.58,
+   "OBJECTID": 3555,
+   "PARCEL": "A01-020270",
+   "PPOwner": "TESTOWNER 7644BE",
+   "TaxPAddr": "TESTOWNER D31C54",
+   "TaxPCity": "HUBER HEIGHTS",
+   "TaxPState": "OH",
+   "TaxPZip": 45424
+  },
+  {
+   "Delinquency": 5597.32,
+   "OBJECTID": 3847,
+   "PARCEL": "A29-003100",
+   "PPOwner": "TESTOWNER 1C4A0D",
+   "TaxPAddr": "TESTOWNER 92B0B9",
+   "TaxPCity": "TIPP CITY",
+   "TaxPState": "OH",
+   "TaxPZip": 45371
+  }
+ ],
+ "where": "(Delinquency > 0)"
+}

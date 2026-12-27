@@ -1,0 +1,26 @@
+source_id: va.fredericksburg.last_sale
+state: VA
+county_fips: "51630"
+# City of Fredericksburg VA parcel layer (the layer va.fredericksburg.parcels reads; 9,315 rows,
+# 9,301 with MostRecentSaleDate on 2026-12-23): each parcel's latest sale as the layer carries
+# it. No price is published. No seller or buyer is published. One DEED instrument per parcel and
+# sale date, no parties, linked to 51630-<PARID>: the va.fredericksburg.parcels key. Read whole
+# in one pass.
+api: arcgis
+layer_url: https://maps.fredericksburgva.gov/arcgis/rest/services/Tax_Parcels/MapServer/0
+where: "MostRecentSaleDate >= DATE '1901-01-01' AND MostRecentSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARID, MostRecentSaleDate]
+date_field: MostRecentSaleDate
+single_partition: true
+uid: [PARID, MostRecentSaleDate]
+doc_type: DEED
+doc_type_raw: City of Fredericksburg VA assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARID, county_fips: "51630"}   # = va.fredericksburg.parcels parcel_id
+terms:
+  url: https://maps.fredericksburgva.gov/arcgis/rest/services/Tax_Parcels/MapServer
+  summary: "City of Fredericksburg, Virginia public ArcGIS Server map service Tax_Parcels on the city's own server (also used by the city's ParcelViewer app on the same host), query only, free, no login, token or fee. No license, copyrightText, resale or use-constraint text on the service or layer (read 2026-12-14); the portal item describes it as 'CAMA Parcels for IasWorld Rest service integration'. No llms.txt or AI-access policy on maps.fredericksburgva.gov; not a CivQuest site. maps.fredericksburgva.gov/robots.txt answers 404 (no rules); www.fredericksburgva.gov/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

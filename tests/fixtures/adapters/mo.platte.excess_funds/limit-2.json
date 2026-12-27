@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "buyer": "TESTOWNER F0A82E",
+   "excess_paid": "750.88",
+   "legal": "PART OF THE SW 1/4 SEC 12 BEG 1536.7 F MOL OF S 1/4 COR TH N 91.5 F TH",
+   "owner": "TESTOWNER B3B988",
+   "parcel_no": "06-1.0-12-000-000-026.000",
+   "publication_no": "2024-3",
+   "sale_date": "2024-08-26"
+  },
+  {
+   "buyer": "TESTOWNER 3BE3F7",
+   "excess_paid": "99.43",
+   "legal": "THE N 1/2 OF NW SEC 20 T51 R33 EXCEPT PARTS PLATTE N",
+   "owner": "TESTOWNER A3299A",
+   "parcel_no": "19-4.0-20-200-001-001.000",
+   "publication_no": "2024-42",
+   "sale_date": "2024-08-26"
+  }
+ ],
+ "url": "https://www.co.platte.mo.us/media/Department%20Documents/Treasurer/Platte%20County%20Tax%20Sale%20Surplus%20Funds%20List_2026.pdf"
+}

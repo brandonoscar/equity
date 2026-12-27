@@ -1,0 +1,24 @@
+source_id: or.benton.parcel_sales
+state: OR
+county_fips: "41003"
+# Benton County OR Assessor sales layer (7,640 rows on 2026-12-23): sale date, price and the
+# recorded deed number. One DEED instrument per deed number and account. ACCT is the
+# or.benton.parcels key (Account_Num).
+api: arcgis
+layer_url: https://gis.co.benton.or.us/arcgis/rest/services/Public/Appraisal/MapServer/1
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, ACCT, DEED, SALE_PRICE, DATE_SALE]
+date_field: DATE_SALE
+uid: [DEED, ACCT]
+doc_type: DEED
+doc_type_raw: Benton County OR assessor sale
+consideration: SALE_PRICE
+parties: []   # no seller or buyer is published
+parcel: {kind: pin, field: ACCT, county_fips: "41003"}   # = or.benton.parcels parcel_id
+terms:
+  url: https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/FeatureServer
+  summary: "Benton County, Oregon public ArcGIS feature service 'Public/TaxlotOwners' on the County's own server (service description 'Benton County Tax Lots with Account Information', copyright 'Benton County, Oregon'), query only, no login, token or fee. No license, resale, mailing-list or use-constraint text on the service or layer (read 2026-12-14 and again 2026-12-18); the related TaxlotService description is an informational-use disclaimer only ('This product is for informational purposes and may not have been prepared for, or be suitable for legal, engineering, or surveying purposes'). gis.co.benton.or.us/robots.txt redirects (301) to the ArcGIS services directory, an HTML page with no robots rules (allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

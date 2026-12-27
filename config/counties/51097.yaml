@@ -1,0 +1,42 @@
+source_id: va.king_and_queen.parcels
+state: VA
+# King and Queen County (VA) WebLogistics parcel layer ('KingAndQueen_WL_P', layer 11 'Parcels')
+# on the County's ArcGIS Online organization (item owner timmons_kqva, the account of the
+# County's GIS contractor Timmons Group and the only owner of the organization's 9 public items;
+# WebLogistics is Timmons Group's county GIS viewer; 7,914 rows on 2026-12-18, data last edited
+# 2026-11-06; AMNAME on 7,864): tax map polygons joined to the Commissioner of the Revenue's real
+# estate record: owner, owner mailing address, property address, land and total values, zoning.
+# A multi-part parcel is published as several rows with the same account (AMACT_, up to 7 rows,
+# each with the account's values): AMACT_ is the parcel id, so an account is one parcel (its
+# lowest OBJECTID row is used) and its value is counted once; Parcel_ID ('23 131L 386') is the
+# tax map number. 50 rows without an account are left out by the filter.
+# ParcelAddress2 ('KING AND QUEEN, VA 23156') has no situs field that takes city, state and ZIP
+# in one string: not mapped. DeedBookPage ('0158 644') and Instrument ('18 0 762') are padded
+# codes whose parts are not documented ('0000 0' / '0 0' when empty): not mapped. AMOSE (Yes/No)
+# is undocumented: not mapped.
+layer_url: https://services5.arcgis.com/3nxbJkEr3Ec1aN0g/arcgis/rest/services/KingAndQueen_WL_P/FeatureServer/11
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "097"}
+filter: "AMACT_ IS NOT NULL AND AMACT_ <> '' AND AMACT_ <> '0'"
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: AMACT_      # real estate account number ('7276')
+  owner1: AMNAME
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'KING AND QUEEN COURTHOUSE VA 23156'
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_value: SumLandValue
+  total_value: SumTotalValue
+  zoning: AMZONE
+extra_pii: [ParcelAddress2, PLATLINK_1]
+value_basis: "SumLandValue = land value and SumTotalValue = total value (land + SumBuildingValue + SumImprovementValue + SumCommercialValue on sampled rows) of the Commissioner of the Revenue's current real estate assessment (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); SumTotalValue is above 0 on 7,850 rows. The building, improvement and commercial parts are not mapped separately. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2f89d361689342b98d11f1af4e02ce4e
+  summary: "ArcGIS Online organization of King and Queen County's WebLogistics viewer (item owner timmons_kqva; the organization's name is not public), item 'KingAndQueen_WL_P' ('GIS Mapping for King and Queen County, VA'), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18) and none of the organization's 9 public items states a licence, resale, redistribution or mailing-list restriction. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

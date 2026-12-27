@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "Class": "A",
+   "FID": 1,
+   "Owner": "TESTOWNER 9DA38E LLC",
+   "PIN": "001    001"
+  },
+  {
+   "Class": "V",
+   "FID": 2,
+   "Owner": "TESTOWNER 65FE0D INC",
+   "PIN": "001    002"
+  },
+  {
+   "Class": "V",
+   "FID": 3,
+   "Owner": "TESTOWNER 65FE0D INC",
+   "PIN": "001    003"
+  },
+  {
+   "Class": "V",
+   "FID": 4,
+   "Owner": "TESTOWNER 6D074F",
+   "PIN": "001    004"
+  },
+  {
+   "Class": "R",
+   "FID": 5,
+   "Owner": "TESTOWNER 970756",
+   "PIN": "001    005"
+  },
+  {
+   "Class": "V",
+   "FID": 6,
+   "Owner": "TESTOWNER 8712DE",
+   "PIN": "001    006"
+  },
+  {
+   "Class": "R",
+   "FID": 7,
+   "Owner": "TESTOWNER 456D44",
+   "PIN": "001    006A"
+  },
+  {
+   "Class": "V",
+   "FID": 8,
+   "Owner": "TESTOWNER 0659E5",
+   "PIN": "001    007"
+  },
+  {
+   "Class": "V",
+   "FID": 9,
+   "Owner": "TESTOWNER B728F1",
+   "PIN": "001    008"
+  },
+  {
+   "Class": "J",
+   "FID": 10,
+   "Owner": "TESTOWNER 6D074F",
+   "PIN": "001    009"
+  },
+  {
+   "Class": "V",
+   "FID": 11,
+   "Owner": "TESTOWNER 1E9964",
+   "PIN": "001    009A"
+  },
+  {
+   "Class": "V",
+   "FID": 12,
+   "Owner": "TESTOWNER F5000B",
+   "PIN": "001    009C"
+  },
+  {
+   "Class": "V",
+   "FID": 13,
+   "Owner": "TESTOWNER CB0867",
+   "PIN": "001    009F"
+  },
+  {
+   "Class": "J",
+   "FID": 14,
+   "Owner": "TESTOWNER 6D074F",
+   "PIN": "001    010"
+  },
+  {
+   "Class": "V",
+   "FID": 15,
+   "Owner": "TESTOWNER 8CC43D",
+   "PIN": "001    010A"
+  },
+  {
+   "Class": "V",
+   "FID": 16,
+   "Owner": "TESTOWNER 17727A",
+   "PIN": "001    010C"
+  },
+  {
+   "Class": "A",
+   "FID": 17,
+   "Owner": "TESTOWNER A138A0",
+   "PIN": "001    010E"
+  },
+  {
+   "Class": "R",
+   "FID": 18,
+   "Owner": "TESTOWNER 60C85C",
+   "PIN": "001    010F"
+  },
+  {
+   "Class": "V",
+   "FID": 19,
+   "Owner": "TESTOWNER 8712DE",
+   "PIN": "001    012"
+  },
+  {
+   "Class": "V",
+   "FID": 20,
+   "Owner": "TESTOWNER 6D074F",
+   "PIN": "001    013"
+  },
+  {
+   "Class": "A",
+   "FID": 21,
+   "Owner": "TESTOWNER B2E08E",
+   "PIN": "001    014"
+  },
+  {
+   "Class": "V",
+   "FID": 22,
+   "Owner": "TESTOWNER 65FE0D INC",
+   "PIN": "001    015"
+  },
+  {
+   "Class": "V",
+   "FID": 23,
+   "Owner": "TESTOWNER 65FE0D INC",
+   "PIN": "001    016"
+  },
+  {
+   "Class": "R",
+   "FID": 24,
+   "Owner": "TESTOWNER 411C83",
+   "PIN": "001    017"
+  },
+  {
+   "Class": "V",
+   "FID": 25,
+   "Owner": "TESTOWNER E1E16D",
+   "PIN": "001    018"
+  }
+ ],
+ "layer": "https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Turner_Webmap_2025_WFL1/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.7998521,
+    31.8031544
+   ]
+  },
+  {
+   "centroid": [
+    -83.7941575,
+    31.7999368
+   ]
+  },
+  {
+   "centroid": [
+    -83.7872,
+    31.7998945
+   ]
+  },
+  {
+   "centroid": [
+    -83.7796085,
+    31.798412
+   ]
+  },
+  {
+   "centroid": [
+    -83.7745443,
+    31.7994606
+   ]
+  },
+  {
+   "centroid": [
+    -83.77458,
+    31.8012442
+   ]
+  },
+  {
+   "centroid": [
+    -83.7705985,
+    31.7967302
+   ]
+  },
+  {
+   "centroid": [
+    -83.7678595,
+    31.8031769
+   ]
+  },
+  {
+   "centroid": [
+    -83.758318,
+    31.7997495
+   ]
+  },
+  {
+   "centroid": [
+    -83.7642959,
+    31.793703
+   ]
+  },
+  {
+   "centroid": [
+    -83.7689456,
+    31.7956818
+   ]
+  },
+  {
+   "centroid": [
+    -83.7638747,
+    31.788809
+   ]
+  },
+  {
+   "centroid": [
+    -83.7663184,
+    31.7903933
+   ]
+  },
+  {
+   "centroid": [
+    -83.773992,
+    31.7906033
+   ]
+  },
+  {
+   "centroid": [
+    -83.7766035,
+    31.7948498
+   ]
+  },
+  {
+   "centroid": [
+    -83.7785399,
+    31.7902572
+   ]
+  },
+  {
+   "centroid": [
+    -83.7711384,
+    31.7945742
+   ]
+  },
+  {
+   "centroid": [
+    -83.7712206,
+    31.7936054
+   ]
+  },
+  {
+   "centroid": [
+    -83.7848488,
+    31.7898625
+   ]
+  },
+  {
+   "centroid": [
+    -83.7847831,
+    31.7931613
+   ]
+  },
+  {
+   "centroid": [
+    -83.7846801,
+    31.7948666
+   ]
+  },
+  {
+   "centroid": [
+    -83.7944058,
+    31.7916823
+   ]
+  },
+  {
+   "centroid": [
+    -83.7946258,
+    31.7853558
+   ]
+  },
+  {
+   "centroid": [
+    -83.7987509,
+    31.7794946
+   ]
+  },
+  {
+   "centroid": [
+    -83.7946826,
+    31.7810818
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "Address_1": "1165 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 1,
+   "Owner_Name_1": "TESTOWNER C9E685",
+   "PIN": "13000001995000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "5577 TEST ST",
+   "Address_2": "",
+   "City": "BISMARCK",
+   "OBJECTID": 2,
+   "Owner_Name_1": "TESTOWNER 31AC03",
+   "PIN": "01000000114100",
+   "ST": "ND",
+   "Zip_Code": "58503"
+  },
+  {
+   "Address_1": "2597 TEST ST",
+   "Address_2": "",
+   "City": "DICKINSON",
+   "OBJECTID": 3,
+   "Owner_Name_1": "TESTOWNER 8D784E",
+   "PIN": "01000000079000",
+   "ST": "ND",
+   "Zip_Code": "58601"
+  },
+  {
+   "Address_1": "6547 TEST ST",
+   "Address_2": "",
+   "City": "DICKINSON",
+   "OBJECTID": 4,
+   "Owner_Name_1": "TESTOWNER F3EFA8",
+   "PIN": "13000001997000",
+   "ST": "ND",
+   "Zip_Code": "58601"
+  },
+  {
+   "Address_1": "1889 TEST ST",
+   "Address_2": "",
+   "City": "GLEN ULLIN",
+   "OBJECTID": 5,
+   "Owner_Name_1": "TESTOWNER 215BA1",
+   "PIN": "01000000001000",
+   "ST": "ND",
+   "Zip_Code": "58631"
+  },
+  {
+   "Address_1": "4786 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 6,
+   "Owner_Name_1": "TESTOWNER 16B5BA",
+   "PIN": "13000001996000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "1537 TEST ST",
+   "Address_2": "",
+   "City": "GLEN ULLIN",
+   "OBJECTID": 7,
+   "Owner_Name_1": "TESTOWNER 3FDC3C",
+   "PIN": "01000000003000",
+   "ST": "ND",
+   "Zip_Code": "58631"
+  },
+  {
+   "Address_1": "4786 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 8,
+   "Owner_Name_1": "TESTOWNER 16B5BA",
+   "PIN": "13000001998000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "1537 TEST ST",
+   "Address_2": "",
+   "City": "GLEN ULLIN",
+   "OBJECTID": 9,
+   "Owner_Name_1": "TESTOWNER 3FDC3C",
+   "PIN": "01000000004000",
+   "ST": "ND",
+   "Zip_Code": "58631"
+  },
+  {
+   "Address_1": "7806 TEST ST",
+   "Address_2": "6287 TEST ST",
+   "City": "BISMARCK",
+   "OBJECTID": 10,
+   "Owner_Name_1": "TESTOWNER A1A500",
+   "PIN": "13000002000000",
+   "ST": "ND",
+   "Zip_Code": "58503"
+  },
+  {
+   "Address_1": "8298 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 11,
+   "Owner_Name_1": "TESTOWNER 18BA48",
+   "PIN": "13000001999000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "4714 TEST ST",
+   "Address_2": "",
+   "City": "WHITE BEAR LAKE",
+   "OBJECTID": 12,
+   "Owner_Name_1": "TESTOWNER 762ADD",
+   "PIN": "13000002001000",
+   "ST": "MN",
+   "Zip_Code": "55110"
+  },
+  {
+   "Address_1": "4773 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 13,
+   "Owner_Name_1": "TESTOWNER FA5663",
+   "PIN": "13000002003000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "4773 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 14,
+   "Owner_Name_1": "TESTOWNER FA5663",
+   "PIN": "13000002004000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "4773 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 15,
+   "Owner_Name_1": "TESTOWNER FA5663",
+   "PIN": "13000002005000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "2206 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 16,
+   "Owner_Name_1": "TESTOWNER 5CE2E5",
+   "PIN": "13000002006000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "4358 TEST ST",
+   "Address_2": "",
+   "City": "DICKINSON",
+   "OBJECTID": 17,
+   "Owner_Name_1": "TESTOWNER 76BBD4",
+   "PIN": "13000002007000",
+   "ST": "ND",
+   "Zip_Code": "58601"
+  },
+  {
+   "Address_1": "4358 TEST ST",
+   "Address_2": "",
+   "City": "DICKINSON",
+   "OBJECTID": 18,
+   "Owner_Name_1": "TESTOWNER 76BBD4",
+   "PIN": "13000002008000",
+   "ST": "ND",
+   "Zip_Code": "58601"
+  },
+  {
+   "Address_1": "4358 TEST ST",
+   "Address_2": "",
+   "City": "DICKINSON",
+   "OBJECTID": 19,
+   "Owner_Name_1": "TESTOWNER 76BBD4",
+   "PIN": "13000002009000",
+   "ST": "ND",
+   "Zip_Code": "58601"
+  },
+  {
+   "Address_1": "4358 TEST ST",
+   "Address_2": "",
+   "City": "DICKINSON",
+   "OBJECTID": 20,
+   "Owner_Name_1": "TESTOWNER 76BBD4",
+   "PIN": "13000002010000",
+   "ST": "ND",
+   "Zip_Code": "58601"
+  },
+  {
+   "Address_1": "1644 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 21,
+   "Owner_Name_1": "TESTOWNER A339CC",
+   "PIN": "13000002012000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "3666 TEST ST",
+   "Address_2": "",
+   "City": "BISMARCK",
+   "OBJECTID": 22,
+   "Owner_Name_1": "TESTOWNER 5DBDA4",
+   "PIN": "13000002011000",
+   "ST": "ND",
+   "Zip_Code": "58501"
+  },
+  {
+   "Address_1": "3666 TEST ST",
+   "Address_2": "",
+   "City": "BISMARCK",
+   "OBJECTID": 23,
+   "Owner_Name_1": "TESTOWNER 5DBDA4",
+   "PIN": "13000002014000",
+   "ST": "ND",
+   "Zip_Code": "58501"
+  },
+  {
+   "Address_1": "1644 TEST ST",
+   "Address_2": "",
+   "City": "MOTT",
+   "OBJECTID": 24,
+   "Owner_Name_1": "TESTOWNER A339CC",
+   "PIN": "13000002013000",
+   "ST": "ND",
+   "Zip_Code": "58646"
+  },
+  {
+   "Address_1": "2127 TEST ST",
+   "Address_2": "",
+   "City": "MANHATTAN",
+   "OBJECTID": 25,
+   "Owner_Name_1": "TESTOWNER B71343",
+   "PIN": "13000002016000",
+   "ST": "KS",
+   "Zip_Code": "66502"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_HettingerND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.1779933,
+    46.5368426
+   ]
+  },
+  {
+   "centroid": [
+    -102.1260846,
+    46.5641443
+   ]
+  },
+  {
+   "centroid": [
+    -102.1733737,
+    46.574826
+   ]
+  },
+  {
+   "centroid": [
+    -102.1832667,
+    46.5368892
+   ]
+  },
+  {
+   "centroid": [
+    -102.0563752,
+    46.6275617
+   ]
+  },
+  {
+   "centroid": [
+    -102.1911859,
+    46.5406158
+   ]
+  },
+  {
+   "centroid": [
+    -102.066907,
+    46.6275672
+   ]
+  },
+  {
+   "centroid": [
+    -102.1910781,
+    46.5333674
+   ]
+  },
+  {
+   "centroid": [
+    -102.0667556,
+    46.6203953
+   ]
+  },
+  {
+   "centroid": [
+    -102.2016493,
+    46.5424974
+   ]
+  },
+  {
+   "centroid": [
+    -102.2068187,
+    46.5389232
+   ]
+  },
+  {
+   "centroid": [
+    -102.2067604,
+    46.5353035
+   ]
+  },
+  {
+   "centroid": [
+    -102.2225599,
+    46.540926
+   ]
+  },
+  {
+   "centroid": [
+    -102.2332002,
+    46.541044
+   ]
+  },
+  {
+   "centroid": [
+    -102.2224683,
+    46.5336744
+   ]
+  },
+  {
+   "centroid": [
+    -102.2330052,
+    46.5337882
+   ]
+  },
+  {
+   "centroid": [
+    -102.2437015,
+    46.5411579
+   ]
+  },
+  {
+   "centroid": [
+    -102.2540712,
+    46.5412869
+   ]
+  },
+  {
+   "centroid": [
+    -102.2539748,
+    46.534032
+   ]
+  },
+  {
+   "centroid": [
+    -102.2435354,
+    46.5338895
+   ]
+  },
+  {
+   "centroid": [
+    -102.2646206,
+    46.5413875
+   ]
+  },
+  {
+   "centroid": [
+    -102.2752222,
+    46.5414526
+   ]
+  },
+  {
+   "centroid": [
+    -102.2750712,
+    46.5342036
+   ]
+  },
+  {
+   "centroid": [
+    -102.2644816,
+    46.5341357
+   ]
+  },
+  {
+   "centroid": [
+    -102.2830332,
+    46.5379017
+   ]
+  }
+ ],
+ "where": "1=1"
+}

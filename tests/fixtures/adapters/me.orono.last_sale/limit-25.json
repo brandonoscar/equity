@@ -1,0 +1,231 @@
+{
+ "layer": "https://services.arcgis.com/42HL8w3LvBbvPLB3/arcgis/rest/services/OronoCurrentParcels2023/FeatureServer/0",
+ "rows": [
+  {
+   "MAP_LOT": "004-004-018",
+   "OBJECTID": 2,
+   "SLH_BOOK": "15971",
+   "SLH_PAGE": "238",
+   "SLH_PRICE": 59000,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2021/04/08 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-020",
+   "OBJECTID": 3,
+   "SLH_BOOK": "13659",
+   "SLH_PAGE": "92",
+   "SLH_PRICE": 99000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2014/09/30 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-017",
+   "OBJECTID": 4,
+   "SLH_BOOK": "17581",
+   "SLH_PAGE": "21",
+   "SLH_PRICE": 310000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2025/08/01 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-015",
+   "OBJECTID": 6,
+   "SLH_BOOK": "16869",
+   "SLH_PAGE": "74",
+   "SLH_PRICE": 280000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2023/07/05 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-007",
+   "OBJECTID": 7,
+   "SLH_BOOK": "11032",
+   "SLH_PAGE": "25",
+   "SLH_PRICE": 125000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2007/06/27 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-004",
+   "OBJECTID": 10,
+   "SLH_BOOK": "17185",
+   "SLH_PAGE": "315",
+   "SLH_PRICE": 345000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2024/06/27 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-021",
+   "OBJECTID": 14,
+   "SLH_BOOK": "17367",
+   "SLH_PAGE": "21",
+   "SLH_PRICE": 335000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2024/12/20 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-002",
+   "OBJECTID": 15,
+   "SLH_BOOK": "11552",
+   "SLH_PAGE": "295",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2008/09/24 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-022",
+   "OBJECTID": 16,
+   "SLH_BOOK": "15521",
+   "SLH_PAGE": "173",
+   "SLH_PRICE": 170000,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2020/05/11 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-001",
+   "OBJECTID": 18,
+   "SLH_BOOK": "13885",
+   "SLH_PAGE": "117",
+   "SLH_PRICE": 165000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2015/07/06 00:00:00"
+  },
+  {
+   "MAP_LOT": "011-002-005",
+   "OBJECTID": 20,
+   "SLH_BOOK": "15590",
+   "SLH_PAGE": "1",
+   "SLH_PRICE": 179900,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2020/06/30 00:00:00"
+  },
+  {
+   "MAP_LOT": "011-000-073",
+   "OBJECTID": 21,
+   "SLH_BOOK": "14199",
+   "SLH_PAGE": "1",
+   "SLH_PRICE": 420000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2016/06/30 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-004-023",
+   "OBJECTID": 22,
+   "SLH_BOOK": "17640",
+   "SLH_PAGE": "248",
+   "SLH_PRICE": null,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2025/09/25 00:00:00"
+  },
+  {
+   "MAP_LOT": "011-002-003",
+   "OBJECTID": 23,
+   "SLH_BOOK": "15704",
+   "SLH_PAGE": "54",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2021/01/24 00:00:00"
+  },
+  {
+   "MAP_LOT": "011-000-062",
+   "OBJECTID": 24,
+   "SLH_BOOK": "13121",
+   "SLH_PAGE": "204",
+   "SLH_PRICE": 1120448,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2013/03/06 00:00:00"
+  },
+  {
+   "MAP_LOT": "011-002-006",
+   "OBJECTID": 26,
+   "SLH_BOOK": "17196",
+   "SLH_PAGE": "181",
+   "SLH_PRICE": 350000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2024/07/09 00:00:00"
+  },
+  {
+   "MAP_LOT": "011-000-074",
+   "OBJECTID": 27,
+   "SLH_BOOK": "11552",
+   "SLH_PAGE": "295",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2008/09/24 00:00:00"
+  },
+  {
+   "MAP_LOT": "011-000-018",
+   "OBJECTID": 28,
+   "SLH_BOOK": "11468",
+   "SLH_PAGE": "210",
+   "SLH_PRICE": 170000,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2008/07/17 00:00:00"
+  },
+  {
+   "MAP_LOT": "002-000-001",
+   "OBJECTID": 29,
+   "SLH_BOOK": "13109",
+   "SLH_PAGE": "350",
+   "SLH_PRICE": 210250,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2013/03/05 00:00:00"
+  },
+  {
+   "MAP_LOT": "003-000-001",
+   "OBJECTID": 30,
+   "SLH_BOOK": "13109",
+   "SLH_PAGE": "350",
+   "SLH_PRICE": 210250,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2013/03/05 00:00:00"
+  },
+  {
+   "MAP_LOT": "009-000-004-A",
+   "OBJECTID": 31,
+   "SLH_BOOK": "7643",
+   "SLH_PAGE": "282",
+   "SLH_PRICE": null,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2001/03/30 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-000-009",
+   "OBJECTID": 32,
+   "SLH_BOOK": "17682",
+   "SLH_PAGE": "123",
+   "SLH_PRICE": null,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2025/10/30 00:00:00"
+  },
+  {
+   "MAP_LOT": "009-000-002",
+   "OBJECTID": 33,
+   "SLH_BOOK": "14858",
+   "SLH_PAGE": "247",
+   "SLH_PRICE": null,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2018/06/29 00:00:00"
+  },
+  {
+   "MAP_LOT": "010-000-002",
+   "OBJECTID": 35,
+   "SLH_BOOK": "13109",
+   "SLH_PAGE": "350",
+   "SLH_PRICE": 210250,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2013/03/05 00:00:00"
+  },
+  {
+   "MAP_LOT": "004-000-006",
+   "OBJECTID": 37,
+   "SLH_BOOK": "8255",
+   "SLH_PAGE": "47",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2019/09/05 00:00:00"
+  }
+ ],
+ "where": "(SLH_SALE_DATE > '1902')"
+}

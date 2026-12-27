@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Owner1Name": "TESTOWNER 79D33C",
+   "Owner2Name": "TESTOWNER D67B52",
+   "PARCELID": "14-27-100-003",
+   "PropertyCl": "0030 - Residential Vacant Land",
+   "SiteAddres": "TESTOWNER C10D24",
+   "TaxBillAdd": "TESTOWNER 39649E",
+   "TotalAsses": "$26250"
+  },
+  {
+   "FID": 2,
+   "Owner1Name": "TESTOWNER 3220F5 LLC",
+   "Owner2Name": " ",
+   "PARCELID": "14-29-200-006",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER A34596",
+   "TaxBillAdd": "TESTOWNER EECCF5",
+   "TotalAsses": "$200"
+  },
+  {
+   "FID": 3,
+   "Owner1Name": "TESTOWNER 123284",
+   "Owner2Name": "TESTOWNER 58D474",
+   "PARCELID": "14-27-100-002",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": " ",
+   "TaxBillAdd": "TESTOWNER 39649E",
+   "TotalAsses": "$2920"
+  },
+  {
+   "FID": 4,
+   "Owner1Name": "TESTOWNER 336654",
+   "Owner2Name": " ",
+   "PARCELID": "14-28-200-006",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": " ",
+   "TaxBillAdd": "TESTOWNER C167FB",
+   "TotalAsses": "$490"
+  },
+  {
+   "FID": 5,
+   "Owner1Name": "TESTOWNER 336654",
+   "Owner2Name": " ",
+   "PARCELID": "14-28-200-005",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": " ",
+   "TaxBillAdd": "TESTOWNER C167FB",
+   "TotalAsses": "$480"
+  },
+  {
+   "FID": 6,
+   "Owner1Name": "TESTOWNER 93A7E5",
+   "Owner2Name": "TESTOWNER CB7B8B",
+   "PARCELID": "14-28-200-004",
+   "PropertyCl": "0029 - Wooded Transition",
+   "SiteAddres": " ",
+   "TaxBillAdd": "TESTOWNER CA6CA6",
+   "TotalAsses": "$26250"
+  },
+  {
+   "FID": 7,
+   "Owner1Name": "TESTOWNER 36E725",
+   "Owner2Name": "TESTOWNER 853BFF",
+   "PARCELID": "14-28-200-003",
+   "PropertyCl": "0011 - Rural Land Improved",
+   "SiteAddres": "TESTOWNER BCBCC8",
+   "TaxBillAdd": "TESTOWNER F1F6F4",
+   "TotalAsses": "$69230"
+  },
+  {
+   "FID": 8,
+   "Owner1Name": "TESTOWNER 4C39C6",
+   "Owner2Name": "TESTOWNER 3A69BE",
+   "PARCELID": "14-30-200-003",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER F7C28C",
+   "TaxBillAdd": "TESTOWNER 9C3E91",
+   "TotalAsses": "$6320"
+  },
+  {
+   "FID": 9,
+   "Owner1Name": "TESTOWNER CCC426 INC",
+   "Owner2Name": " ",
+   "PARCELID": "15-26-100-006",
+   "PropertyCl": "0040 - Residential Improved",
+   "SiteAddres": "TESTOWNER B65A24",
+   "TaxBillAdd": "TESTOWNER 9A5971",
+   "TotalAsses": "$121040"
+  },
+  {
+   "FID": 10,
+   "Owner1Name": "TESTOWNER 22F414",
+   "Owner2Name": " ",
+   "PARCELID": "15-25-100-003",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER DD3398",
+   "TaxBillAdd": "TESTOWNER 3C48B5",
+   "TotalAsses": "$31940"
+  },
+  {
+   "FID": 11,
+   "Owner1Name": "TESTOWNER A6A67A",
+   "Owner2Name": "TESTOWNER 74222C",
+   "PARCELID": "15-24-300-008",
+   "PropertyCl": "0040 - Residential Improved",
+   "SiteAddres": "TESTOWNER ABDF38",
+   "TaxBillAdd": "TESTOWNER 3109A4",
+   "TotalAsses": "$37170"
+  },
+  {
+   "FID": 12,
+   "Owner1Name": "TESTOWNER 4B4DEE",
+   "Owner2Name": " ",
+   "PARCELID": "15-24-400-005",
+   "PropertyCl": "0030 - Residential Vacant Land",
+   "SiteAddres": "TESTOWNER DD3398",
+   "TaxBillAdd": "TESTOWNER B1719D",
+   "TotalAsses": "$2440"
+  },
+  {
+   "FID": 13,
+   "Owner1Name": "TESTOWNER 7209CD",
+   "Owner2Name": " ",
+   "PARCELID": "15-24-400-003",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER DD3398",
+   "TaxBillAdd": "TESTOWNER E59E12",
+   "TotalAsses": "$5640"
+  },
+  {
+   "FID": 14,
+   "Owner1Name": "TESTOWNER 322746",
+   "Owner2Name": " ",
+   "PARCELID": "15-26-200-003",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER A126AA",
+   "TaxBillAdd": "TESTOWNER 7B72C2",
+   "TotalAsses": "$16570"
+  },
+  {
+   "FID": 15,
+   "Owner1Name": "TESTOWNER 336654",
+   "Owner2Name": " ",
+   "PARCELID": "15-24-300-007",
+   "PropertyCl": "0040 - Residential Improved",
+   "SiteAddres": "TESTOWNER EC3650",
+   "TaxBillAdd": "TESTOWNER C0BC1B",
+   "TotalAsses": "$55040"
+  },
+  {
+   "FID": 16,
+   "Owner1Name": "TESTOWNER B8D47B",
+   "Owner2Name": "TESTOWNER D6B84D",
+   "PARCELID": "15-26-200-005",
+   "PropertyCl": "0040 - Residential Improved",
+   "SiteAddres": "TESTOWNER DBD893",
+   "TaxBillAdd": "TESTOWNER 3F5ADF",
+   "TotalAsses": "$37230"
+  },
+  {
+   "FID": 17,
+   "Owner1Name": "TESTOWNER 1A86A6",
+   "Owner2Name": "TESTOWNER 178E13",
+   "PARCELID": "15-24-400-004",
+   "PropertyCl": "0011 - Rural Land Improved",
+   "SiteAddres": "TESTOWNER B29501",
+   "TaxBillAdd": "TESTOWNER 3109A4",
+   "TotalAsses": "$104060"
+  },
+  {
+   "FID": 18,
+   "Owner1Name": "TESTOWNER 2A5AEA",
+   "Owner2Name": " ",
+   "PARCELID": "14-30-200-001",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER F7C28C",
+   "TaxBillAdd": "TESTOWNER B1D4EB",
+   "TotalAsses": "$210"
+  },
+  {
+   "FID": 19,
+   "Owner1Name": "TESTOWNER C4F337",
+   "Owner2Name": "TESTOWNER CE6A83",
+   "PARCELID": "15-26-200-002",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER DD3398",
+   "TaxBillAdd": "TESTOWNER 328D4A",
+   "TotalAsses": "$33550"
+  },
+  {
+   "FID": 20,
+   "Owner1Name": "TESTOWNER C4F337",
+   "Owner2Name": "TESTOWNER CE6A83",
+   "PARCELID": "15-26-200-001",
+   "PropertyCl": "0011 - Rural Land Improved",
+   "SiteAddres": "TESTOWNER 0B6B07",
+   "TaxBillAdd": "TESTOWNER 328D4A",
+   "TotalAsses": "$92720"
+  },
+  {
+   "FID": 21,
+   "Owner1Name": "TESTOWNER FFA75E",
+   "Owner2Name": " ",
+   "PARCELID": "15-28-100-005",
+   "PropertyCl": "0011 - Rural Land Improved",
+   "SiteAddres": "TESTOWNER 820F82",
+   "TaxBillAdd": "TESTOWNER 878914",
+   "TotalAsses": "$14300"
+  },
+  {
+   "FID": 22,
+   "Owner1Name": "TESTOWNER FB3761",
+   "Owner2Name": "TESTOWNER 73E11F",
+   "PARCELID": "15-23-400-005",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER DD3398",
+   "TaxBillAdd": "TESTOWNER 0B61B2",
+   "TotalAsses": "$27350"
+  },
+  {
+   "FID": 23,
+   "Owner1Name": "TESTOWNER FB3761",
+   "Owner2Name": "TESTOWNER 73E11F",
+   "PARCELID": "15-23-400-004",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER DD3398",
+   "TaxBillAdd": "TESTOWNER 0B61B2",
+   "TotalAsses": "$3230"
+  },
+  {
+   "FID": 24,
+   "Owner1Name": "TESTOWNER FB3761",
+   "Owner2Name": "TESTOWNER 73E11F",
+   "PARCELID": "15-23-300-003",
+   "PropertyCl": "0021 - Rural Unimproved",
+   "SiteAddres": "TESTOWNER DD3398",
+   "TaxBillAdd": "TESTOWNER 0B61B2",
+   "TotalAsses": "$30770"
+  },
+  {
+   "FID": 25,
+   "Owner1Name": "TESTOWNER CCC426 INC",
+   "Owner2Name": " ",
+   "PARCELID": "15-26-100-003",
+   "PropertyCl": "0011 - Rural Land Improved",
+   "SiteAddres": "TESTOWNER 3460CE",
+   "TaxBillAdd": "TESTOWNER 00BC5A",
+   "TotalAsses": "$105340"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/4aeqJB5xSs86LgEv/arcgis/rest/services/parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -88.5222755,
+    38.9378337
+   ]
+  },
+  {
+   "centroid": [
+    -88.5486056,
+    38.9394382
+   ]
+  },
+  {
+   "centroid": [
+    -88.5246216,
+    38.9378889
+   ]
+  },
+  {
+   "centroid": [
+    -88.526231,
+    38.9379272
+   ]
+  },
+  {
+   "centroid": [
+    -88.5271036,
+    38.937951
+   ]
+  },
+  {
+   "centroid": [
+    -88.5289944,
+    38.9380024
+   ]
+  },
+  {
+   "centroid": [
+    -88.5327822,
+    38.9380986
+   ]
+  },
+  {
+   "centroid": [
+    -88.5655132,
+    38.9389551
+   ]
+  },
+  {
+   "centroid": [
+    -88.3959626,
+    38.9410387
+   ]
+  },
+  {
+   "centroid": [
+    -88.3715347,
+    38.9389792
+   ]
+  },
+  {
+   "centroid": [
+    -88.3723279,
+    38.9409116
+   ]
+  },
+  {
+   "centroid": [
+    -88.3645111,
+    38.9408223
+   ]
+  },
+  {
+   "centroid": [
+    -88.3681729,
+    38.9423229
+   ]
+  },
+  {
+   "centroid": [
+    -88.3832107,
+    38.9390686
+   ]
+  },
+  {
+   "centroid": [
+    -88.3743829,
+    38.9410807
+   ]
+  },
+  {
+   "centroid": [
+    -88.3849117,
+    38.9407701
+   ]
+  },
+  {
+   "centroid": [
+    -88.3660634,
+    38.9416637
+   ]
+  },
+  {
+   "centroid": [
+    -88.5687094,
+    38.9404802
+   ]
+  },
+  {
+   "centroid": [
+    -88.388583,
+    38.9373219
+   ]
+  },
+  {
+   "centroid": [
+    -88.3884318,
+    38.9403609
+   ]
+  },
+  {
+   "centroid": [
+    -88.4363703,
+    38.9405086
+   ]
+  },
+  {
+   "centroid": [
+    -88.387784,
+    38.944794
+   ]
+  },
+  {
+   "centroid": [
+    -88.388788,
+    38.9449462
+   ]
+  },
+  {
+   "centroid": [
+    -88.3925296,
+    38.9448833
+   ]
+  },
+  {
+   "centroid": [
+    -88.3960956,
+    38.9403199
+   ]
+  }
+ ],
+ "where": "(PARCELID IS NOT NULL AND PARCELID <> '') AND (FID>=1 AND FID<50001)"
+}

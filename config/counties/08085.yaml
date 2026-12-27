@@ -1,0 +1,34 @@
+source_id: co.montrose.parcels
+state: CO
+# Montrose County (CO) public ArcGIS Server (mcmap.montrosecounty.net), service
+# MontroseCounty, layer 47 'Parcel Line' (copyright 'Montrose County Assessor's Office & GIS
+# Department'): parcel polygons with the Assessor's account attributes. 29,216 rows on
+# 2026-12-18, one per parcel number; 25,380 joined to an account (visible 'Y'), 3,836 without
+# owner or account (visible 'R'). Owner name, mailing address, situs; no value fields.
+layer_url: https://mcmap.montrosecounty.net/server/rest/services/MontroseCounty/FeatureServer/47
+order_by: objectid
+page_size: 100           # maxRecordCount 100; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "085"}
+fields:
+  parcel_id: assessorsi     # 12-digit assessor parcel number; accountno = 'R' account
+  owner1: name
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zipcode         # '92078-5494': the first 5 digits are kept
+  situs_line1: full_add     # street line ('35691  GG48 RD'); blank on 9,198 rows
+  situs_city: loccity
+  situs_zip: zipcode_1
+  situs_state: {const: CO}
+  land_use_desc: accttype   # 'SFR', 'AGLAND', ...
+  lat: inside_y             # decimal degrees: the interior point the county publishes
+  lon: inside_x
+value_basis: "No value fields in this layer (account type, mill levy, tax area, legal description, owner, mailing and situs, district representatives). careof, legal, zoning and the district / representative fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ef12c57772164c61b2d6f447b49aee08
+  summary: "Montrose County, Colorado public ArcGIS Server (mcmap.montrosecounty.net/server), service MontroseCounty (FeatureServer), anonymous access, no login, token or fee. The county's ArcGIS Online item for this layer ('Montrose County Parcels', owner GISAdmin_Montrose, credit 'Montrose County Assessor and GIS') states licenseInfo 'OPEN DISTRIBUTION ... This data may be displayed publicly, and may be shared publicly. It is intended for INTERNAL or EXTERNAL use.' No resale, commercial-use or consent clause (read 2026-12-18). mcmap.montrosecounty.net/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,255 @@
+{
+ "rows": [
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 7D23F0",
+   "parcel_id": "01.0089.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "614.18",
+   "zip": ""
+  },
+  {
+   "city": "PIERZ",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 7D23F0",
+   "parcel_id": "01.0090.004",
+   "payment_plan": "",
+   "situs": "TESTOWNER D5931B",
+   "total": "3,495.67",
+   "zip": "56364"
+  },
+  {
+   "city": "PIERZ",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 7D23F0",
+   "parcel_id": "01.0090.005",
+   "payment_plan": "",
+   "situs": "TESTOWNER EB3138",
+   "total": "2,258.10",
+   "zip": "56364"
+  },
+  {
+   "city": "PIERZ",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER AACA43",
+   "parcel_id": "01.0342.000",
+   "payment_plan": "",
+   "situs": "TESTOWNER 99C014",
+   "total": "4,243.79",
+   "zip": "56364"
+  },
+  {
+   "city": "LITTLE FALLS",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 9BFEFA",
+   "parcel_id": "02.0118.000",
+   "payment_plan": "**COJ**",
+   "situs": "TESTOWNER 3140A3",
+   "total": "823.13",
+   "zip": "56345"
+  },
+  {
+   "city": "PIERZ",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 3238DC",
+   "parcel_id": "02.0215.000",
+   "payment_plan": "**COJ**",
+   "situs": "TESTOWNER 7A79C3",
+   "total": "4,784.01",
+   "zip": "56364"
+  },
+  {
+   "city": "LITTLE FALLS",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 7824CB",
+   "parcel_id": "02.0356.000",
+   "payment_plan": "",
+   "situs": "TESTOWNER 4565CB",
+   "total": "585.29",
+   "zip": "56345"
+  },
+  {
+   "city": "ROYALTON",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 0CE1F6",
+   "parcel_id": "03.0026.001",
+   "payment_plan": "",
+   "situs": "TESTOWNER C473E0",
+   "total": "4,082.61",
+   "zip": "56373"
+  },
+  {
+   "city": "PIERZ",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER B9E5CF",
+   "parcel_id": "04.0102.001",
+   "payment_plan": "",
+   "situs": "TESTOWNER 92B8FB",
+   "total": "1,726.87",
+   "zip": "56364"
+  },
+  {
+   "city": "ROYALTON",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 754773",
+   "parcel_id": "04.0174.000",
+   "payment_plan": "",
+   "situs": "TESTOWNER E88922",
+   "total": "2,016.66",
+   "zip": "56373"
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 754773",
+   "parcel_id": "04.0174.002",
+   "payment_plan": "",
+   "situs": "",
+   "total": "841.91",
+   "zip": ""
+  },
+  {
+   "city": "PIERZ",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 355ACA",
+   "parcel_id": "05.0220.000",
+   "payment_plan": "**COJ**",
+   "situs": "TESTOWNER 1B8EC0",
+   "total": "4,754.36",
+   "zip": "56364"
+  },
+  {
+   "city": "PIERZ",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 95B87D",
+   "parcel_id": "05.0239.001",
+   "payment_plan": "**COJ**",
+   "situs": "TESTOWNER 15AA4B",
+   "total": "2,698.18",
+   "zip": "56364"
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 5B32FA",
+   "parcel_id": "06.0028.801",
+   "payment_plan": "",
+   "situs": "",
+   "total": "124.34",
+   "zip": ""
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER BB1DE0",
+   "parcel_id": "06.0040.800",
+   "payment_plan": "",
+   "situs": "",
+   "total": "46.49",
+   "zip": ""
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 3DE19B",
+   "parcel_id": "06.0109.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "151.73",
+   "zip": ""
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 83B052",
+   "parcel_id": "06.0187.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "104.19",
+   "zip": ""
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 334FE5",
+   "parcel_id": "06.0244.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "69.12",
+   "zip": ""
+  },
+  {
+   "city": "RANDALL",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 5AD93C",
+   "parcel_id": "06.0267.000",
+   "payment_plan": "",
+   "situs": "TESTOWNER 3F19CB",
+   "total": "78.54",
+   "zip": "56475"
+  },
+  {
+   "city": "RANDALL",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 5AD93C",
+   "parcel_id": "06.0268.000",
+   "payment_plan": "",
+   "situs": "TESTOWNER 87EBB2",
+   "total": "80.13",
+   "zip": "56475"
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 3CA44C",
+   "parcel_id": "06.0311.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "96.00",
+   "zip": ""
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER C65699",
+   "parcel_id": "06.0312.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "159.43",
+   "zip": ""
+  },
+  {
+   "city": "RANDALL",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER 0AA805",
+   "parcel_id": "06.0419.000",
+   "payment_plan": "",
+   "situs": "TESTOWNER F8EC0E",
+   "total": "50.69",
+   "zip": "56475"
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER D76071",
+   "parcel_id": "06.0433.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "78.54",
+   "zip": ""
+  },
+  {
+   "city": "",
+   "homestead": "Non-Homestead",
+   "owner": "TESTOWNER C65699",
+   "parcel_id": "06.0436.000",
+   "payment_plan": "",
+   "situs": "",
+   "total": "103.59",
+   "zip": ""
+  }
+ ],
+ "url": "https://morrisoncountymn.gov/DocumentCenter/View/1204"
+}

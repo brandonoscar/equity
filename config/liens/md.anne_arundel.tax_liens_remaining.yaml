@@ -1,0 +1,43 @@
+source_id: md.anne_arundel.tax_liens_remaining
+state: MD
+county_fips: "24003"   # Anne Arundel County
+# Anne Arundel County Office of Finance, tax sale liens remaining from the June 3, 2026 tax sale:
+# the liens nobody bought, which the county holds, as estimated at 10/23/2026. 82 liens,
+# $737,477.66 (our sum: no total is printed). Each row has the list number, 12-digit tax account,
+# owner, assessment, sale amount, interest and total due (the amount loaded). None is in
+# md.anne_arundel.tax_sale_2026. Unpaid Maryland property taxes are a lien on the property, sold at
+# the county's tax sale (MD Tax-Property 14-804, 14-808), as in md.washington.tax_sale_2026.
+api: pdf
+url: https://www.aacounty.org/sites/default/files/2026-05/list-of-liens.pdf
+header: ACCOUNT
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '^\s*[0-9]{1,4} [0-9]{12}'
+  drop: 'LIST#|ESTIMATED|TAX SALE LIENS|^\s*[0-9]+ of [0-9]+\s*$'
+  run_sep: ' '
+  regions: {account: [30, 135], owner: [135, 325], assessment: [325, 400], sale: [460, 535], total: [690, 900]}
+  fields:
+    account: {region: account, pattern: '([0-9]{12})'}
+    owner: {region: owner, pattern: '^\s*(\S.*?)\s*$'}
+    assessment: {region: assessment, pattern: '([0-9,]+)'}
+    sale_amount: {region: sale, pattern: '([0-9,]+\.[0-9]{2})'}
+    total_due: {region: total, pattern: '([0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: '([0-9]{1,2}/[0-9]{1,2}/2026)'
+  require: [account, owner, total_due]
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Anne Arundel County tax sale lien held by the county
+amount: total_due
+parties:
+  - {role: debtor, name: owner}
+  - {role: creditor, const: Anne Arundel County Office of Finance, person_names: false}
+parcel: {kind: pin, field: account, county_fips: "24003"}
+terms:
+  url: https://www.aacounty.org/terms-and-conditions-use
+  summary: "Anne Arundel County MD 2026 tax sale remaining liens, free PDF linked from the county's tax sale page, no login, CAPTCHA or fee; robots.txt allows the path. The county's terms and conditions of use (read 2026-12-23) cover accuracy, links and comments; no clause on automated access, scraping, data mining, bulk copying or non-commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

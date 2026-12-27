@@ -1,0 +1,44 @@
+source_id: ak.yakutat.parcels
+state: AK
+# City and Borough of Yakutat 'Yakutat Tax Parcels' (ArcGIS Online item owner yakutatGIS; parcel
+# ids from the Borough Tax Parcel Book, 'attributes related to source plat, legal description,
+# zoning, ownership and assessed values'; layer 0, 1,394 rows on 2026-12-18, data edited
+# 2026-10-22): owners, mailing address, physical address, zoning, land use, Borough assessed
+# land/improvement/total value by TaxYear.
+# ParcelID is book + page + parcel ('40401'); 37 public-land rows share the placeholder ids
+# '19999' (32) and '29999' (5) and are left out by the filter; the other ids are unique.
+# Owner is an ownership category ('Private' on 646 rows, agency names otherwise), not a name, and
+# is not mapped; FirstOwner (filled on 1,171 rows) and SecondOwner (485) are the owner names.
+# MailingAddress with City/State/Zip is filled on about 975 rows, PhysicalAddress on 592.
+# DeedDocNum (State Recorder's Office number, 233 rows) has no recording date, so no deed is
+# mapped. Company, ExemptValue, TaxableValue and legal-description columns are not mapped.
+layer_url: https://services2.arcgis.com/gRKiTtxkoTx0gERB/arcgis/rest/services/ParcelsOnline/FeatureServer/0
+filter: "ParcelID IS NOT NULL AND ParcelID NOT LIKE '%9999'"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "282"}
+fields:
+  parcel_id: ParcelID    # '40401'
+  owner1: FirstOwner
+  owner2: SecondOwner
+  mail_line1: MailingAddress
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: PhysicalAddress
+  situs_state: {const: AK}
+  land_value: LandValue
+  bldg_value: ImprovedValue
+  total_value: TotalValue
+  tax_year: TaxYear
+  zoning: Zoning
+  land_use_desc: Landuse
+value_basis: "LandValue / ImprovedValue / TotalValue = City and Borough of Yakutat assessed land, improvement and total value for TaxYear (2026 on 1,351 rows, 2022 on 39, 2025 on 1); Alaska assesses at full and true value as of Jan 1 (AS 29.45.110). TotalValue is above 0 on 1,101 rows; 0 on public land, recorded as the source gives it. ExemptValue and TaxableValue (net of exemptions, not documented as homestead) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=00e38183c1c24830a170cc80916f66f6
+  summary: "City and Borough of Yakutat Planning Department public hosted feature service on ArcGIS Online, no login, token or fee. Item licenseInfo 'Public Domain' (read 2026-12-18); the description carries a preliminary-data disclaimer only. services2.arcgis.com/robots.txt answers HTTP 4xx (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

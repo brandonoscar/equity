@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerAddr1": "TESTOWNER 2364B8",
+   "OwnerAddr2": null,
+   "OwnerCity": "INDEPENDENCE",
+   "OwnerName": "TESTOWNER 5501A3",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50644",
+   "PIN": "1005400010",
+   "PropertyClass": "A",
+   "SitusAddress": "6146 TEST ST",
+   "Situs_City": "INDEPENDENCE"
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerAddr1": "TESTOWNER EB125C",
+   "OwnerAddr2": null,
+   "OwnerCity": "LONG GROVE",
+   "OwnerName": "TESTOWNER AE0169 LLP",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52756",
+   "PIN": "0526100007",
+   "PropertyClass": "A",
+   "SitusAddress": "1118 TEST ST",
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerAddr1": "TESTOWNER 75307C",
+   "OwnerAddr2": null,
+   "OwnerCity": "BRANDON",
+   "OwnerName": "TESTOWNER B298F2",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52210",
+   "PIN": "1332300005",
+   "PropertyClass": "R",
+   "SitusAddress": "8684 TEST ST",
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerAddr1": "TESTOWNER E5BDFA",
+   "OwnerAddr2": null,
+   "OwnerCity": "LA PORTE CITY",
+   "OwnerName": "TESTOWNER 508168",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50651",
+   "PIN": "1331300008",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerAddr1": "TESTOWNER 40433C",
+   "OwnerAddr2": null,
+   "OwnerCity": "HAYWARD",
+   "OwnerName": "TESTOWNER B59E25",
+   "OwnerState": "WI",
+   "OwnerType": "Deed",
+   "OwnerZip": "54843",
+   "PIN": "1332300004",
+   "PropertyClass": "A, AD",
+   "SitusAddress": "2030 TEST ST",
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerAddr1": "TESTOWNER F3F29E",
+   "OwnerAddr2": null,
+   "OwnerCity": "JESUP",
+   "OwnerName": "TESTOWNER BE0A68",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50648",
+   "PIN": "1431400006",
+   "PropertyClass": "A",
+   "SitusAddress": "8290 TEST ST",
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerAddr1": "TESTOWNER E5BDFA",
+   "OwnerAddr2": null,
+   "OwnerCity": "LA PORTE CITY",
+   "OwnerName": "TESTOWNER 508168",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50651",
+   "PIN": "1331300009",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerAddr1": "TESTOWNER 3079FF",
+   "OwnerAddr2": null,
+   "OwnerCity": "WATERLOO",
+   "OwnerName": "TESTOWNER CC3FBA LLC",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50701",
+   "PIN": "1331300007",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerAddr1": "TESTOWNER 40433C",
+   "OwnerAddr2": null,
+   "OwnerCity": "HAYWARD",
+   "OwnerName": "TESTOWNER B59E25",
+   "OwnerState": "WI",
+   "OwnerType": "Deed",
+   "OwnerZip": "54843",
+   "PIN": "1331400002",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerAddr1": "TESTOWNER 40433C",
+   "OwnerAddr2": null,
+   "OwnerCity": "HAYWARD",
+   "OwnerName": "TESTOWNER B59E25",
+   "OwnerState": "WI",
+   "OwnerType": "Deed",
+   "OwnerZip": "54843",
+   "PIN": "1331400005",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerAddr1": "TESTOWNER 349589",
+   "OwnerAddr2": null,
+   "OwnerCity": "INDEPENDENCE",
+   "OwnerName": "TESTOWNER 05EF05 LLC",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50644",
+   "PIN": "1336300003",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerAddr1": "TESTOWNER 3079FF",
+   "OwnerAddr2": null,
+   "OwnerCity": "WATERLOO",
+   "OwnerName": "TESTOWNER CC3FBA LLC",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50701",
+   "PIN": "1331300004",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerAddr1": "TESTOWNER 3079FF",
+   "OwnerAddr2": null,
+   "OwnerCity": "WATERLOO",
+   "OwnerName": "TESTOWNER CC3FBA LLC",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50701",
+   "PIN": "1331300004",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerAddr1": "TESTOWNER 098BC8",
+   "OwnerAddr2": null,
+   "OwnerCity": "BRANDON",
+   "OwnerName": "TESTOWNER C16016",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52210",
+   "PIN": "1332300003",
+   "PropertyClass": "A, AD",
+   "SitusAddress": "1931 TEST ST",
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerAddr1": "TESTOWNER 3079FF",
+   "OwnerAddr2": null,
+   "OwnerCity": "WATERLOO",
+   "OwnerName": "TESTOWNER CC3FBA LLC",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50701",
+   "PIN": "1331300007",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerAddr1": "TESTOWNER E5BDFA",
+   "OwnerAddr2": null,
+   "OwnerCity": "LA PORTE CITY",
+   "OwnerName": "TESTOWNER 508168",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50651",
+   "PIN": "1331300009",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerAddr1": "TESTOWNER 40433C",
+   "OwnerAddr2": null,
+   "OwnerCity": "HAYWARD",
+   "OwnerName": "TESTOWNER B59E25",
+   "OwnerState": "WI",
+   "OwnerType": "Deed",
+   "OwnerZip": "54843",
+   "PIN": "1331400002",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerAddr1": "TESTOWNER 40433C",
+   "OwnerAddr2": null,
+   "OwnerCity": "HAYWARD",
+   "OwnerName": "TESTOWNER B59E25",
+   "OwnerState": "WI",
+   "OwnerType": "Deed",
+   "OwnerZip": "54843",
+   "PIN": "1331400005",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerAddr1": null,
+   "OwnerAddr2": null,
+   "OwnerCity": "WATERLOO",
+   "OwnerName": "TESTOWNER 525941",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50700",
+   "PIN": "1331400004",
+   "PropertyClass": "C",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerAddr1": "TESTOWNER F90DDA",
+   "OwnerAddr2": null,
+   "OwnerCity": "BRANDON",
+   "OwnerName": "TESTOWNER 5FC5A4",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52210",
+   "PIN": "1332300006",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerAddr1": "TESTOWNER EB1195",
+   "OwnerAddr2": null,
+   "OwnerCity": "BRANDON",
+   "OwnerName": "TESTOWNER 2EB01A INC",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52210",
+   "PIN": "1334400013",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerAddr1": "TESTOWNER 600E69",
+   "OwnerAddr2": null,
+   "OwnerCity": "VINTON",
+   "OwnerName": "TESTOWNER 848FF1",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52349",
+   "PIN": "1334400012",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerAddr1": "TESTOWNER F90DDA",
+   "OwnerAddr2": null,
+   "OwnerCity": "BRANDON",
+   "OwnerName": "TESTOWNER 5FC5A4",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52210",
+   "PIN": "1332400003",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerAddr1": "TESTOWNER CA58E5",
+   "OwnerAddr2": null,
+   "OwnerCity": "INDEPENDENCE",
+   "OwnerName": "TESTOWNER 763F61",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "50644",
+   "PIN": "1332400001",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerAddr1": "TESTOWNER F90DDA",
+   "OwnerAddr2": null,
+   "OwnerCity": "BRANDON",
+   "OwnerName": "TESTOWNER 5FC5A4",
+   "OwnerState": "IA",
+   "OwnerType": "Deed",
+   "OwnerZip": "52210",
+   "PIN": "1333300005",
+   "PropertyClass": "A",
+   "SitusAddress": null,
+   "Situs_City": null
+  }
+ ],
+ "layer": "https://services2.arcgis.com/tYzMC5F5v21mpREX/arcgis/rest/services/Buchanan_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -91.9186272,
+    42.461094
+   ]
+  },
+  {
+   "centroid": [
+    -91.996041,
+    42.4916686
+   ]
+  },
+  {
+   "centroid": [
+    -92.0412721,
+    42.2981689
+   ]
+  },
+  {
+   "centroid": [
+    -92.059636,
+    42.2980877
+   ]
+  },
+  {
+   "centroid": [
+    -92.0437014,
+    42.2984446
+   ]
+  },
+  {
+   "centroid": [
+    -91.9373076,
+    42.2979217
+   ]
+  },
+  {
+   "centroid": [
+    -92.0571876,
+    42.2984415
+   ]
+  },
+  {
+   "centroid": [
+    -92.0596844,
+    42.299463
+   ]
+  },
+  {
+   "centroid": [
+    -92.0530324,
+    42.2985921
+   ]
+  },
+  {
+   "centroid": [
+    -92.048196,
+    42.2987783
+   ]
+  },
+  {
+   "centroid": [
+    -91.9621614,
+    42.2981843
+   ]
+  },
+  {
+   "centroid": [
+    -92.0625724,
+    42.2989064
+   ]
+  },
+  {
+   "centroid": [
+    -92.0606068,
+    42.3006583
+   ]
+  },
+  {
+   "centroid": [
+    -92.0430992,
+    42.2998734
+   ]
+  },
+  {
+   "centroid": [
+    -92.0596119,
+    42.3004879
+   ]
+  },
+  {
+   "centroid": [
+    -92.057284,
+    42.3004445
+   ]
+  },
+  {
+   "centroid": [
+    -92.0532047,
+    42.3005482
+   ]
+  },
+  {
+   "centroid": [
+    -92.0484844,
+    42.3006713
+   ]
+  },
+  {
+   "centroid": [
+    -92.0457929,
+    42.3004838
+   ]
+  },
+  {
+   "centroid": [
+    -92.0381858,
+    42.2991057
+   ]
+  },
+  {
+   "centroid": [
+    -91.9945466,
+    42.2990698
+   ]
+  },
+  {
+   "centroid": [
+    -91.9897364,
+    42.2990653
+   ]
+  },
+  {
+   "centroid": [
+    -92.0334598,
+    42.2992132
+   ]
+  },
+  {
+   "centroid": [
+    -92.0320217,
+    42.3009906
+   ]
+  },
+  {
+   "centroid": [
+    -92.0246891,
+    42.2992552
+   ]
+  }
+ ],
+ "where": "(OwnerType = 'Deed') AND (1=1)"
+}

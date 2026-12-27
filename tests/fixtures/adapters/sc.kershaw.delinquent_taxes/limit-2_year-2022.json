@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "amount_due": "377.45",
+   "bill": "2022-000037223",
+   "cost": "150.00",
+   "description": "TESTOWNER B0D547",
+   "issue_date": "2022-10-04",
+   "lien_date": "2021-12-31",
+   "mail_city": "LUGOFF",
+   "mail_state": "SC",
+   "mail_street": "TESTOWNER 26F2FA",
+   "mail_zip": "29078",
+   "map_number": "386-01-00-017-SBA",
+   "market_value": "1200",
+   "notice": "000037223",
+   "owner": "TESTOWNER 540E60",
+   "penalty": "3.19",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  },
+  {
+   "amount_due": "437.03",
+   "bill": "2022-000210223",
+   "cost": "150.00",
+   "description": "TESTOWNER 239A42",
+   "issue_date": "2022-10-04",
+   "lien_date": "2021-12-31",
+   "mail_city": "CAMDEN",
+   "mail_state": "SC",
+   "mail_street": "TESTOWNER 2CDE28",
+   "mail_zip": "29020",
+   "map_number": "356-00-00-060",
+   "market_value": "4000",
+   "notice": "000210223",
+   "owner": "TESTOWNER 788E25",
+   "penalty": "10.96",
+   "property_address": "",
+   "status": "Unpaid",
+   "tax_id": "",
+   "tax_year": "2022"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "year": "2022"
+ },
+ "url": "https://kershawcounty.qpaybill.com"
+}

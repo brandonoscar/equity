@@ -1,0 +1,29 @@
+source_id: sc.hampton.last_sale
+state: SC
+county_fips: "45049"
+# Hampton County SC parcel layer (the layer sc.hampton.parcels reads; 15,985 rows, 14,031 with
+# Instrmnt_Dt on 2026-12-23): each parcel's latest sale as the layer carries it. Instrmnt_Dt is
+# the deed's date as YYYYMMDD text; Deed_Book / Deed_Page are the deed reference, True_Sale (Y/N,
+# the assessor's sale test) is kept as doc_type_raw. No price is published. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, linked to 45049-<TMS>: the
+# sc.hampton.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services8.arcgis.com/6eabNhFouHU5vuYk/arcgis/rest/services/AGOL_gdb/FeatureServer/1
+where: "Curr_Next = 'C' AND Instrmnt_Dt >= '19010101'"
+order_by: [OBJECTID]
+select: [OBJECTID, TMS, Instrmnt_Dt, Deed_Book, Deed_Page, True_Sale]
+date_field: Instrmnt_Dt
+date_format: {Instrmnt_Dt: ymd}
+date_is_text: true
+single_partition: true
+uid: [TMS, Instrmnt_Dt]
+doc_type: DEED
+doc_type_raw: {field: True_Sale}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TMS, county_fips: "45049"}   # = sc.hampton.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=99871365fa1b4937976260a6db7c7209
+  summary: "Hampton County (SC) GIS ArcGIS Online organization (owner hamptoncountyscgis), public hosted feature service, no login, token or fee. Item licenseInfo and accessInformation empty; no licence, use constraint, copyright or disclaimer on the item, service or layer, and none on the org's other public items (parcel web map and app, base data, timber/soils), read 2026-12-22. No resale, redistribution, commercial-use, consent or mailing-list clause found. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

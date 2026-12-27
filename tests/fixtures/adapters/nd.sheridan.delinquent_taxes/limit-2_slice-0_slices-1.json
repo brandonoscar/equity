@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "30-0103-04226-000",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "HARVEY",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER CA6CE6",
+   "mail_zip": "58341",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER D09DE4 LLP",
+   "past_due": "2851.28",
+   "penalty": "299.54",
+   "real_account": "30-0103-04226-000",
+   "site_address": "4155 TEST ST",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2551.74",
+   "tax_years": "2025",
+   "type": "RE"
+  },
+  {
+   "account": "16-0010-00155-030",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "MARTIN",
+   "mail_state": "ND",
+   "mail_street": "TESTOWNER 2F3F77",
+   "mail_zip": "58758",
+   "oldest_due_date": "2026-03-01",
+   "owner": "TESTOWNER 0F0383",
+   "past_due": "2.18",
+   "penalty": "0.18",
+   "real_account": "16-0010-00155-030",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "2.00",
+   "tax_years": "2025",
+   "type": "RE"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/SheridanND"
+}

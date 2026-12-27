@@ -1,0 +1,30 @@
+source_id: mo.barry.parcels
+state: MO
+# Barry County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Barry_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (27,208 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address. SITUS_ADDRESS and CITY are blank and ZIP_CODE is blank or '00000-0000' on
+# sampled rows, so no situs is mapped.
+layer_url: https://barrygis.integritygis.com/Geocortex/Essentials/REST/sites/Barry_County_MO/map/mapservices/0/rest/services/x/MapServer/9
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "009"}
+fields:
+  parcel_id: PIN
+  owner1: DEED_HOLDER
+  mail_line1: MAILTO_ADD
+  mail_line2: MAILTO_ADD2
+  mail_city: MAILTO_CITY
+  mail_state: MAILTO_STATE
+  mail_zip: MAILTO_ZIP
+value_basis: "No value fields on this public layer."
+terms:
+  url: https://barrygis.integritygis.com/Geocortex/Essentials/REST/sites/Barry_County_MO
+  summary: "Barry County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Barry_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. The county's viewer links a $200/year subscription for fields hidden from public view; its disclaimer (barryco_website_disclaimer_application.pdf, read 2026-12-18) is a no-warranty / hold-harmless notice and says 'Derived information can only be used for unofficial purposes'; no ban on automated access, redistribution or commercial use. Only the free public layer is read. barrygis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

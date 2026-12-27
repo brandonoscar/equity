@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "Parcel_No": "08 055 001 002",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 3C5D9B",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 0D959F",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 8DE7D0",
+   "propzip": "49242"
+  },
+  {
+   "FID": 2,
+   "Parcel_No": "08 016 200 019 16 6 2",
+   "ownercity": "JEROME",
+   "ownername1": "TESTOWNER A8B438",
+   "ownername2": "TESTOWNER 8694D2",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 8C1883",
+   "ownerzip": "49249-9710",
+   "propcity": "HILLSDALE",
+   "propclass": "102",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER DCD79F",
+   "propzip": "49242"
+  },
+  {
+   "FID": 3,
+   "Parcel_No": "08 055 001 026",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 22CAD8",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 617A06",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER AB24DA",
+   "propzip": "49242"
+  },
+  {
+   "FID": 4,
+   "Parcel_No": "08 055 001 019",
+   "ownercity": "WEST BLOOMFIELD",
+   "ownername1": "TESTOWNER A49E01",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 370ECF",
+   "ownerzip": "48322-2963",
+   "propcity": "HILLSDALE",
+   "propclass": "402",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER F11D13",
+   "propzip": "49242"
+  },
+  {
+   "FID": 5,
+   "Parcel_No": "08 027 300 009 27 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 504BE8",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 128873",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER CF4E03",
+   "propzip": "49242"
+  },
+  {
+   "FID": 6,
+   "Parcel_No": "08 055 001 025",
+   "ownercity": "ALLEN PARK",
+   "ownername1": "TESTOWNER 4A05DD",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 9979DB",
+   "ownerzip": "48101-1330",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER F697BF",
+   "propzip": "49242"
+  },
+  {
+   "FID": 7,
+   "Parcel_No": "08 029 300 011 29 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER E2A879",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER A2E2C1",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER FF9C1A",
+   "propzip": "49242"
+  },
+  {
+   "FID": 8,
+   "Parcel_No": "08 055 001 024",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER C840EF",
+   "ownername2": "TESTOWNER E8864E",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 9D1516",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 51B5AE",
+   "propzip": "49242"
+  },
+  {
+   "FID": 9,
+   "Parcel_No": "08 029 300 033 29 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 46CAA6",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 16A05D",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 9C29F4",
+   "propzip": "49242"
+  },
+  {
+   "FID": 10,
+   "Parcel_No": "08 015 100 008 15 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 5685CF",
+   "ownername2": "TESTOWNER 383D17",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 406DC6",
+   "ownerzip": "49242",
+   "propcity": "NORTH ADAMS",
+   "propclass": "102",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 2DC5CA",
+   "propzip": "49262"
+  },
+  {
+   "FID": 11,
+   "Parcel_No": "08 028 400 016 28 6 2",
+   "ownercity": "TROY",
+   "ownername1": "TESTOWNER F75D90",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER B991B4",
+   "ownerzip": "48098-2909",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER A2FCBE",
+   "propzip": "49242"
+  },
+  {
+   "FID": 12,
+   "Parcel_No": "08 055 001 023",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 1F952C",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER C5A1A1",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 1F801A",
+   "propzip": "49242"
+  },
+  {
+   "FID": 13,
+   "Parcel_No": "08 027 300 012 27 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 2B86C0",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER EA8EF7",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER D8C934",
+   "propzip": "49242"
+  },
+  {
+   "FID": 14,
+   "Parcel_No": "08 021 200 004 21 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER C02A7F",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 4CE349",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "101",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 928AC7",
+   "propzip": "49242"
+  },
+  {
+   "FID": 15,
+   "Parcel_No": "08 028 300 003 28 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 6BFBD9 LLC",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER C8AA25",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER C731F7",
+   "propzip": "49242"
+  },
+  {
+   "FID": 16,
+   "Parcel_No": "08 023 200 014 23 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 353D74",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 19D4B3",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "101",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER A9F22F",
+   "propzip": "49242"
+  },
+  {
+   "FID": 17,
+   "Parcel_No": "08 021 100 022 21 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 66DFB2",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 399EE8",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "402",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER DCD79F",
+   "propzip": "49242"
+  },
+  {
+   "FID": 18,
+   "Parcel_No": "08 021 200 015 21 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 99ECA2",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 8AA9A9",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 4BDC5F",
+   "propzip": "49242"
+  },
+  {
+   "FID": 19,
+   "Parcel_No": "08 022 100 002 22 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER F4087C",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER C492E6",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 940149",
+   "propzip": "49242"
+  },
+  {
+   "FID": 20,
+   "Parcel_No": "08 021 100 002 21 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 2C3634",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER 4AE458",
+   "ownerzip": "49242-9712",
+   "propcity": "HILLSDALE",
+   "propclass": "101",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER F6320A",
+   "propzip": "49242"
+  },
+  {
+   "FID": 21,
+   "Parcel_No": "08 021 100 004 21 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER EBD5A6",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER DBA994",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "402",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 09834D",
+   "propzip": "49242"
+  },
+  {
+   "FID": 22,
+   "Parcel_No": "08 022 200 009 22 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 2CD374",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER AA7041",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 2F9825",
+   "propzip": "49242"
+  },
+  {
+   "FID": 23,
+   "Parcel_No": "08 021 100 021 21 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER 0003DB",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER A8B7AA",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "401",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 6DC30B",
+   "propzip": "49242"
+  },
+  {
+   "FID": 24,
+   "Parcel_No": "08 022 100 014 22 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER BF9DB0",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER C09003",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "102",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER A49B5C",
+   "propzip": "49242"
+  },
+  {
+   "FID": 25,
+   "Parcel_No": "08 020 200 004 20 6 2",
+   "ownercity": "HILLSDALE",
+   "ownername1": "TESTOWNER A26AB6",
+   "ownername2": " ",
+   "ownerstate": "MI",
+   "ownerstree": "TESTOWNER D99453",
+   "ownerzip": "49242",
+   "propcity": "HILLSDALE",
+   "propclass": "101",
+   "propstate": "MI",
+   "propstre_1": "TESTOWNER 280FEB",
+   "propzip": "49242"
+  }
+ ],
+ "layer": "https://services.arcgis.com/OeX2IGuO6RXdWbJX/arcgis/rest/services/County_Parcels___20241031/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.5735371,
+    41.9517628
+   ]
+  },
+  {
+   "centroid": [
+    -84.5406681,
+    41.9503531
+   ]
+  },
+  {
+   "centroid": [
+    -84.5668725,
+    41.9517861
+   ]
+  },
+  {
+   "centroid": [
+    -84.5688994,
+    41.9517169
+   ]
+  },
+  {
+   "centroid": [
+    -84.5253835,
+    41.9131431
+   ]
+  },
+  {
+   "centroid": [
+    -84.5671653,
+    41.9517256
+   ]
+  },
+  {
+   "centroid": [
+    -84.5656517,
+    41.9131505
+   ]
+  },
+  {
+   "centroid": [
+    -84.5674371,
+    41.9517358
+   ]
+  },
+  {
+   "centroid": [
+    -84.5701079,
+    41.9131151
+   ]
+  },
+  {
+   "centroid": [
+    -84.5283721,
+    41.950579
+   ]
+  },
+  {
+   "centroid": [
+    -84.5438052,
+    41.9131243
+   ]
+  },
+  {
+   "centroid": [
+    -84.567746,
+    41.9517665
+   ]
+  },
+  {
+   "centroid": [
+    -84.5342173,
+    41.9130899
+   ]
+  },
+  {
+   "centroid": [
+    -84.5373824,
+    41.9391405
+   ]
+  },
+  {
+   "centroid": [
+    -84.5475917,
+    41.9130871
+   ]
+  },
+  {
+   "centroid": [
+    -84.4989509,
+    41.9371027
+   ]
+  },
+  {
+   "centroid": [
+    -84.5527705,
+    41.9392422
+   ]
+  },
+  {
+   "centroid": [
+    -84.5440231,
+    41.9374063
+   ]
+  },
+  {
+   "centroid": [
+    -84.5341968,
+    41.9392488
+   ]
+  },
+  {
+   "centroid": [
+    -84.5496241,
+    41.9378861
+   ]
+  },
+  {
+   "centroid": [
+    -84.5456595,
+    41.9386391
+   ]
+  },
+  {
+   "centroid": [
+    -84.5161833,
+    41.9391733
+   ]
+  },
+  {
+   "centroid": [
+    -84.5534098,
+    41.9384492
+   ]
+  },
+  {
+   "centroid": [
+    -84.5321807,
+    41.9377661
+   ]
+  },
+  {
+   "centroid": [
+    -84.5592902,
+    41.9364659
+   ]
+  }
+ ],
+ "where": "1=1"
+}

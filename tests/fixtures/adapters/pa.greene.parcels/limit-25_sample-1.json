@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "Address": "5920 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "577/1120",
+   "FID": 1,
+   "Name": "TESTOWNER A9AF0B",
+   "State": "PA",
+   "Tax_ID_Num": "20-06-165",
+   "Zip": "15349"
+  },
+  {
+   "Address": "987 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "0204/0612",
+   "FID": 2,
+   "Name": "TESTOWNER 053D77",
+   "State": "PA",
+   "Tax_ID_Num": "06-03-116-A",
+   "Zip": "15349"
+  },
+  {
+   "Address": "3753 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "442/ 522",
+   "FID": 3,
+   "Name": "TESTOWNER 88F3DD",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-248",
+   "Zip": "15349"
+  },
+  {
+   "Address": "1510 TEST ST",
+   "City": "BLACKSVILLE",
+   "Deed_Book_": "0191/1187",
+   "FID": 4,
+   "Name": "TESTOWNER 6A5A22",
+   "State": "WV",
+   "Tax_ID_Num": "25-05-119",
+   "Zip": "26521"
+  },
+  {
+   "Address": "3753 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "442/ 522",
+   "FID": 5,
+   "Name": "TESTOWNER 88F3DD",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-264-A",
+   "Zip": "15349"
+  },
+  {
+   "Address": "1236 TEST ST",
+   "City": "WASHINGTON",
+   "Deed_Book_": "439/2412",
+   "FID": 6,
+   "Name": "TESTOWNER F1128E",
+   "State": "PA",
+   "Tax_ID_Num": "09-03-121-C",
+   "Zip": "15301"
+  },
+  {
+   "Address": "5645 TEST ST",
+   "City": "BLACKSVILLE",
+   "Deed_Book_": "424/ 582",
+   "FID": 7,
+   "Name": "TESTOWNER B0EAED",
+   "State": "WV",
+   "Tax_ID_Num": "25-09-144",
+   "Zip": "26521"
+  },
+  {
+   "Address": "6529 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "379/ 447",
+   "FID": 8,
+   "Name": "TESTOWNER 753FF0",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-305",
+   "Zip": "15349"
+  },
+  {
+   "Address": "2720 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "426/ 188",
+   "FID": 9,
+   "Name": "TESTOWNER 4AB3CC LLC",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-262",
+   "Zip": "15349"
+  },
+  {
+   "Address": "1510 TEST ST",
+   "City": "BLACKSVILLE",
+   "Deed_Book_": "0191/1187",
+   "FID": 10,
+   "Name": "TESTOWNER 6A5A22",
+   "State": "WV",
+   "Tax_ID_Num": "25-05-119",
+   "Zip": "26521"
+  },
+  {
+   "Address": "7689 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "574/ 683",
+   "FID": 11,
+   "Name": "TESTOWNER E4407E",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-234",
+   "Zip": "15349"
+  },
+  {
+   "Address": "2461 TEST ST",
+   "City": "ROANOKE",
+   "Deed_Book_": "0207/0662",
+   "FID": 12,
+   "Name": "TESTOWNER 16FDE3 LLC",
+   "State": "VA",
+   "Tax_ID_Num": "25-04-174",
+   "Zip": "24042"
+  },
+  {
+   "Address": "3620 TEST ST",
+   "City": "FREDERICKSBURG",
+   "Deed_Book_": "435/2514",
+   "FID": 13,
+   "Name": "TESTOWNER C0022B LLC",
+   "State": "VA",
+   "Tax_ID_Num": "20-07-301",
+   "Zip": "22406"
+  },
+  {
+   "Address": "5710 TEST ST",
+   "City": "BRAVE",
+   "Deed_Book_": "355/ 431",
+   "FID": 14,
+   "Name": "TESTOWNER 1E5160",
+   "State": "PA",
+   "Tax_ID_Num": "25-09-121",
+   "Zip": "15316"
+  },
+  {
+   "Address": "2720 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "426/ 188",
+   "FID": 15,
+   "Name": "TESTOWNER 4AB3CC LLC",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-263",
+   "Zip": "15349"
+  },
+  {
+   "Address": "1510 TEST ST",
+   "City": "BLACKSVILLE",
+   "Deed_Book_": "0191/1187",
+   "FID": 16,
+   "Name": "TESTOWNER 6A5A22",
+   "State": "WV",
+   "Tax_ID_Num": "25-05-119",
+   "Zip": "26521"
+  },
+  {
+   "Address": "8925 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "513/1628",
+   "FID": 17,
+   "Name": "TESTOWNER BFB340 LLC",
+   "State": "PA",
+   "Tax_ID_Num": "20-05-193-F",
+   "Zip": "15349"
+  },
+  {
+   "Address": "8019 TEST ST",
+   "City": "BURTON",
+   "Deed_Book_": "0046/0940",
+   "FID": 18,
+   "Name": "TESTOWNER B58394",
+   "State": "WV",
+   "Tax_ID_Num": "09-04-107",
+   "Zip": "26562-9614"
+  },
+  {
+   "Address": "3753 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "442/ 522",
+   "FID": 19,
+   "Name": "TESTOWNER 88F3DD",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-250",
+   "Zip": "15349"
+  },
+  {
+   "Address": "793 TEST ST",
+   "City": "NEW FREEPORT",
+   "Deed_Book_": "0208/0756",
+   "FID": 20,
+   "Name": "TESTOWNER F54EBD",
+   "State": "PA",
+   "Tax_ID_Num": "08-02-112",
+   "Zip": "15352"
+  },
+  {
+   "Address": "1510 TEST ST",
+   "City": "BLACKSVILLE",
+   "Deed_Book_": "0191/1187",
+   "FID": 21,
+   "Name": "TESTOWNER 6A5A22",
+   "State": "WV",
+   "Tax_ID_Num": "25-05-119",
+   "Zip": "26521"
+  },
+  {
+   "Address": "4508 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "454/2058",
+   "FID": 22,
+   "Name": "TESTOWNER F23C07",
+   "State": "PA",
+   "Tax_ID_Num": "25-05-138",
+   "Zip": "15349"
+  },
+  {
+   "Address": "285 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "0269/1109",
+   "FID": 23,
+   "Name": "TESTOWNER 9C3AF1",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-294",
+   "Zip": "15349"
+  },
+  {
+   "Address": "1159 TEST ST",
+   "City": "NEW FREEPORT",
+   "Deed_Book_": "469/2565",
+   "FID": 24,
+   "Name": "TESTOWNER 52DAAE",
+   "State": "PA",
+   "Tax_ID_Num": "09-03-121-B",
+   "Zip": "15352"
+  },
+  {
+   "Address": "7268 TEST ST",
+   "City": "MT MORRIS",
+   "Deed_Book_": "0068/1090",
+   "FID": 25,
+   "Name": "TESTOWNER BF9590",
+   "State": "PA",
+   "Tax_ID_Num": "20-07-268",
+   "Zip": "15349"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/0JhPFgxDlwicqVHq/arcgis/rest/services/GreeneParcels111423/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -80.0698284,
+    39.735521
+   ]
+  },
+  {
+   "centroid": [
+    -80.0346489,
+    39.735616
+   ]
+  },
+  {
+   "centroid": [
+    -80.0638272,
+    39.735795
+   ]
+  },
+  {
+   "centroid": [
+    -80.2103173,
+    39.7249502
+   ]
+  },
+  {
+   "centroid": [
+    -80.0646187,
+    39.7359102
+   ]
+  },
+  {
+   "centroid": [
+    -80.3850376,
+    39.7260787
+   ]
+  },
+  {
+   "centroid": [
+    -80.2589098,
+    39.7238011
+   ]
+  },
+  {
+   "centroid": [
+    -80.0615056,
+    39.7358059
+   ]
+  },
+  {
+   "centroid": [
+    -80.065002,
+    39.7358455
+   ]
+  },
+  {
+   "centroid": [
+    -80.2105242,
+    39.7249626
+   ]
+  },
+  {
+   "centroid": [
+    -80.0631195,
+    39.7359052
+   ]
+  },
+  {
+   "centroid": [
+    -80.247698,
+    39.7221423
+   ]
+  },
+  {
+   "centroid": [
+    -80.0606245,
+    39.7359568
+   ]
+  },
+  {
+   "centroid": [
+    -80.2595549,
+    39.7237657
+   ]
+  },
+  {
+   "centroid": [
+    -80.0654601,
+    39.735874
+   ]
+  },
+  {
+   "centroid": [
+    -80.2108095,
+    39.724976
+   ]
+  },
+  {
+   "centroid": [
+    -80.076335,
+    39.735358
+   ]
+  },
+  {
+   "centroid": [
+    -80.3376167,
+    39.7215853
+   ]
+  },
+  {
+   "centroid": [
+    -80.0636992,
+    39.7359713
+   ]
+  },
+  {
+   "centroid": [
+    -80.4293899,
+    39.7269189
+   ]
+  },
+  {
+   "centroid": [
+    -80.2110172,
+    39.7249862
+   ]
+  },
+  {
+   "centroid": [
+    -80.1976157,
+    39.7329772
+   ]
+  },
+  {
+   "centroid": [
+    -80.0598711,
+    39.7360738
+   ]
+  },
+  {
+   "centroid": [
+    -80.3888912,
+    39.7252366
+   ]
+  },
+  {
+   "centroid": [
+    -80.0624832,
+    39.735902
+   ]
+  }
+ ],
+ "where": "(Tax_ID_Num > ' ' AND Tax_ID_Num <> 'NULL' AND Name > ' ') AND (1=1)"
+}

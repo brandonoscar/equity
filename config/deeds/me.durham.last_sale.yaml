@@ -1,0 +1,29 @@
+source_id: me.durham.last_sale
+state: ME
+county_fips: "23001"
+# Durham ME parcel layer (the layer me.durham.parcels reads; 2,176 rows, 1,633 with a real
+# Sale_Date on 2026-12-23): each parcel's latest sale as the assessor carries it, with its price.
+# No seller is published. One DEED instrument per parcel and sale date, linked to
+# 23001-01020_<MapLot>: the me.durham.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/wo5fW92fw29t7IR3/arcgis/rest/services/TaxParcels2026/FeatureServer/47
+where: "Sale_Date IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, MapLot, Sale_Date, Sale_Price, BookPage]
+date_field: Sale_Date
+partition: year
+first_year: 1976
+rewrite:   # me.durham.parcels parcel_id_prefix
+  MapLot: {pattern: "^", replace: "01020_"}
+uid: [MapLot, Sale_Date]
+doc_type: DEED
+doc_type_raw: Durham ME assessor last sale
+consideration: Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MapLot, county_fips: "23001"}   # = me.durham.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ec789823a5ed4a91a7e4556371c49892
+  summary: "Town of Durham, ME ArcGIS Online item 'TaxParcels2026', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,272 @@
+{
+ "attributes": [
+  {
+   "DEED_PAGE": "DB 987 PG 489",
+   "F911_ADDR2": "TESTOWNER 436D6F",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 1,
+   "MAIL_ADDR1": "TESTOWNER 146C54",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "6A-1-40",
+   "NAME1": "TESTOWNER 6FFA06 LLC",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": " ",
+   "F911_ADDR2": "TESTOWNER 92A381",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 2,
+   "MAIL_ADDR1": "TESTOWNER 592EF3",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "FAIRFAX STATION",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "6A-1-41",
+   "NAME1": "TESTOWNER FA535F",
+   "NAME2": " ",
+   "ZIP": "22039",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 867 PG 240",
+   "F911_ADDR2": "TESTOWNER 80134E",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 3,
+   "MAIL_ADDR1": "TESTOWNER 23EE62",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10C-18-1-15",
+   "NAME1": "TESTOWNER 7600DF",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 900 PG 1652",
+   "F911_ADDR2": " ",
+   "F911_ADDR3": " ",
+   "F911_ADDR5": " ",
+   "FID": 4,
+   "MAIL_ADDR1": "TESTOWNER 5587EC",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "WALDORF",
+   "MAIL_ADDR4": "MD",
+   "MAP_ID": "10A-2-T-1A",
+   "NAME1": "TESTOWNER 6C03F1",
+   "NAME2": " ",
+   "ZIP": "20602",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 900 PG 320",
+   "F911_ADDR2": "TESTOWNER F59322",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 5,
+   "MAIL_ADDR1": "TESTOWNER FCCC40",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-1",
+   "NAME1": "TESTOWNER 4E3583",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 863 PG 974",
+   "F911_ADDR2": "TESTOWNER 914866",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 6,
+   "MAIL_ADDR1": "TESTOWNER A1B85E",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-2",
+   "NAME1": "TESTOWNER 6A10A3",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 923 PG 1472",
+   "F911_ADDR2": "TESTOWNER 23C683",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 7,
+   "MAIL_ADDR1": "TESTOWNER 018E94",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-3",
+   "NAME1": "TESTOWNER 2C722D",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 809 PG 765",
+   "F911_ADDR2": "TESTOWNER 11E90E",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 8,
+   "MAIL_ADDR1": "TESTOWNER 2B9B51",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-4",
+   "NAME1": "TESTOWNER 73BA8A",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 867 PG 460",
+   "F911_ADDR2": "TESTOWNER BF937E",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 9,
+   "MAIL_ADDR1": "TESTOWNER 1A09DB",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-5",
+   "NAME1": "TESTOWNER 80DBE0",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 918 PG 1070",
+   "F911_ADDR2": " ",
+   "F911_ADDR3": " ",
+   "F911_ADDR5": " ",
+   "FID": 10,
+   "MAIL_ADDR1": "TESTOWNER 1A09DB",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-6",
+   "NAME1": "TESTOWNER E44EBC",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 924 PG 1800",
+   "F911_ADDR2": "TESTOWNER 5D2ADF",
+   "F911_ADDR3": "COLONIAL BEACH",
+   "F911_ADDR5": "22443",
+   "FID": 11,
+   "MAIL_ADDR1": "TESTOWNER EE60D9",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-7",
+   "NAME1": "TESTOWNER A2FE69",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  },
+  {
+   "DEED_PAGE": "DB 855 PG 612",
+   "F911_ADDR2": " ",
+   "F911_ADDR3": " ",
+   "F911_ADDR5": " ",
+   "FID": 12,
+   "MAIL_ADDR1": "TESTOWNER 1A8418",
+   "MAIL_ADDR2": " ",
+   "MAIL_ADDR3": "COLONIAL BEACH",
+   "MAIL_ADDR4": "VA",
+   "MAP_ID": "10A-2-T-19",
+   "NAME1": "TESTOWNER DBADA6",
+   "NAME2": " ",
+   "ZIP": "22443",
+   "ZONE": "R2"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/uEb6ucnhLOwh4rfI/arcgis/rest/services/PARCELS/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -76.9777801,
+    38.2093174
+   ]
+  },
+  {
+   "centroid": [
+    -76.9780124,
+    38.2092096
+   ]
+  },
+  {
+   "centroid": [
+    -76.9909826,
+    38.2014872
+   ]
+  },
+  {
+   "centroid": [
+    -76.9612046,
+    38.2008657
+   ]
+  },
+  {
+   "centroid": [
+    -76.9612049,
+    38.2005835
+   ]
+  },
+  {
+   "centroid": [
+    -76.9612335,
+    38.2003822
+   ]
+  },
+  {
+   "centroid": [
+    -76.9612618,
+    38.2001704
+   ]
+  },
+  {
+   "centroid": [
+    -76.9612897,
+    38.1999659
+   ]
+  },
+  {
+   "centroid": [
+    -76.9613155,
+    38.1997607
+   ]
+  },
+  {
+   "centroid": [
+    -76.961346,
+    38.1995511
+   ]
+  },
+  {
+   "centroid": [
+    -76.96137,
+    38.1993531
+   ]
+  },
+  {
+   "centroid": [
+    -76.9616911,
+    38.2005852
+   ]
+  }
+ ],
+ "where": "FID>=0 AND FID<500"
+}

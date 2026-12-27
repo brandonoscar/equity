@@ -1,0 +1,19 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,404.92",
+   "apn": "026-154-004-000",
+   "assessee": "TESTOWNER 22838A LLC",
+   "heading": "Parcel Number",
+   "list_on": "2026-08-11"
+  },
+  {
+   "amount_due": "1,736.32",
+   "apn": "040-201-018-000",
+   "assessee": "TESTOWNER 0CA434",
+   "heading": "Parcel Number",
+   "list_on": "2026-08-11"
+  }
+ ],
+ "url": "https://www.countyofmodoc.gov/DocumentCenter/View/1676/2026-08-11-TAX-DEFAULT-LIST---AUG-SEPT-PUB-PDF"
+}

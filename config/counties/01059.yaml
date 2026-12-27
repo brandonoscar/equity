@@ -1,0 +1,42 @@
+source_id: al.franklin.parcels
+state: AL
+# Franklin County (AL) Revenue Commission tax parcels joined to the CAMA roll (KCS-hosted county
+# map service, layer 105 'Parcels'; 23,536 rows on 2026-12-18, Owner filled on 23,536; TaxYearDue 2027 on 23,387 rows, 2028 on 149):
+# owner, owner mailing address, appraised and assessed values, homestead exemption, deed book/page and recording date.
+# DeedRecorded is filled on 23,134 rows (1,227 recorded 2026-01-01..2026-12-18); 59 rows carry 1900-01-01 (or 1899-12-30), a placeholder,
+# skipped by deed_date_min; 7 dates after the fetch day are dropped by the adapter.
+layer_url: https://web6.kcsgis.com/kcsgis/rest/services/Franklin/Franklin_Public_ISV/MapServer/105
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "059"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCELID   # '14010200000170000'; ParcelNo is the 16-digit form, PIN the account key
+  owner1: Owner
+  mail_line1: MailAdd1
+  mail_line2: MailAdd2
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip1
+  land_value: CLandValue
+  bldg_value: CImpValue
+  total_value: TTV
+  assessed_value: TAV
+  # Alabama homestead exemption types (Department of Revenue, revenue.alabama.gov/property-tax/
+  # homestead-exemptions): H1 regular, H2 / H3 age 65 or disabled with income limits, H4 age 65
+  # over the income limit. AB (no published meaning) and blank give nothing (unknown, not 'no').
+  homestead: {lookup: [exemption], codes: {H1: "Y", H2: "Y", H3: "Y", H4: "Y"}}
+  deed_book: DeedBook
+  deed_page: DeedPage
+  deed_date: {date_of: DeedRecorded}   # stored as 06:00 UTC (midnight CST): the date is exact
+deed_date_min: 1900-01-02
+extra_pii: [MailAdd3]
+value_basis: "CLandValue / CImpValue / TTV = Revenue Commission appraised (market) land, improvement and total value (CLandValue + CImpValue = TTV on sampled rows); TAV = assessed value (Alabama classes: 10% residential, 20% other). The only year field is TaxYearDue (2027 on 23,387 rows, 2028 on 149), which does not say which roll year the values belong to (Alabama lien date is Oct 1), so tax_year is {as_retrieved: true} (as in al.jefferson.parcels): values are recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. homestead = the exemption code (H1 5,859, H3 2,983, H4 1,261, H2 188 rows; AB 15 rows): H1-H4 are the Department of Revenue's homestead exemption types and set homestead Y; other or blank codes are unknown, never 'not homestead'. DeedBook / DeedPage (as published; some books are plat or other books, e.g. 'PB115', 'CV87') with DeedRecorded are written as the last deed of record, an instrument linked to the parcel (no parties, no price); DeedSigned is not mapped. PreviousOwner, TotalTaxDue, UserValue (current-use value) and MailAdd3 (a third mailing line) are not mapped. The site address (SitusAddNumber + SitusAddName) is not mapped: SitusAddNumber is 0 on 9,667 rows that have a street name, which would put a false house number on the line (as in md.washington.parcels)."
+terms:
+  url: https://web6.kcsgis.com/kcsgis/rest/services/Franklin/Franklin_Public_ISV/MapServer
+  summary: "Layer 105 'Parcels' of the Revenue Commission's public interactive viewer service (Franklin_Public_ISV, document title 'Franklin County Revenue GIS (Public)'). Franklin County (AL) Revenue Commission tax-parcel map service on the public ArcGIS Server of its mapping contractor KCS (web6.kcsgis.com; copyrightText 'KCS'; keywords 'Franklin,County,Alabama,Revenue,GIS'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-18); no resale, redistribution or mailing-list clause found. No other service in the county's KCS folders carries licence, use-restriction or redistribution text (read 2026-12-18). web6.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

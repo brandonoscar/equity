@@ -1,0 +1,50 @@
+source_id: va.colonial_heights.delinquent_real_estate
+state: VA
+county_fips: "51570"   # City of Colonial Heights (independent city)
+# City of Colonial Heights Billing & Collections, Delinquent Real Estate Tax List: an account
+# statement report printed as fixed-width text, replaced each month (as of 11/24/2026 when read
+# on 2026-12-22): 235 taxpayers, 383 parcels, tax years 2019 to 2026, $424,538.88 (the report's
+# own totals). One block a taxpayer: account number, then the name and mailing address lines on
+# the left and, on the right, each parcel, year, bill and amount, ending in 'TAXPAYER TOTAL'
+# (taxes, penalty and interest: the amount loaded). Unpaid Virginia real estate tax is a lien
+# on the parcel (Va. Code 58.1-3340). The parcel number is loaded only as text: no parcel layer
+# of the city is loaded. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.colonialheightsva.gov/DocumentCenter/View/15233
+header: City of Colonial Heights
+pdf_blocks:
+  start: '^[0-9]+ {5,}\S+ +20[0-9]{2} RE'
+  drop: '^(City of Colonial Heights$|DELINQUENT TAXPAYERS REPORT|TOP 999|YEAR\(S\):|INCLUDES BILLS|EXCLUDES:|CUSTOMER {5}|ACCOUNT {5}|Report generated|Program ID|User:|RE Total|-{20}| +-{10})'
+  keep_spaces: true
+  line_sep: "\n"
+  fields:
+    account: '^([0-9]+)'
+    # the one parcel the account owes on; blank when it lists more than one
+    parcel_number: '^[0-9]+ +([0-9A-Z]+) +20[0-9]{2} RE(?![\s\S]*? {3}(?!\1 )[0-9A-Z]{8,14} +20[0-9]{2} RE)'
+    name: '^[^\n]*\n([^\n]{1,40}?)(?: {3,}[^\n]*)?\n'
+    street: '\n([^\n]{1,40}?)(?: {3,}[^\n]*)?\n[^\n,]{2,30}, [A-Z]{2}(?: {3,}[^\n]*)?\n'
+    city: '\n([^\n,]{2,30}), [A-Z]{2}(?: {3,}[^\n]*)?\n'
+    state: '\n[^\n,]{2,30}, ([A-Z]{2})(?: {3,}[^\n]*)?\n'
+    zip: '\nZIP ([0-9]{5})'
+    total_due: 'ACCOUNT TOTAL: +[0-9,]*\.[0-9]{2} +([0-9,]*\.[0-9]{2})'
+  doc_fields:
+    list_as_of: 'ACCOUNTS AS OF ([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [account, name, total_due]
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: account
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Colonial Heights delinquent real estate tax
+amount: total_due
+parties:
+  - role: debtor
+    name: name
+    address: {line1: street, city: city, state: state, zip: zip}
+  - {role: creditor, const: City of Colonial Heights, person_names: false}
+extra_pii: [street]
+terms:
+  url: https://www.colonialheightsva.gov/602/Delinquent-Taxes
+  summary: "City of Colonial Heights VA delinquent real estate tax list, free PDF, no login or CAPTCHA; the page's disclaimer only says how often the list is updated and where to ask for a current balance."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,206 @@
+{
+ "layer": "https://gis.cowlitzwa.gov/ccserver/rest/services/Assessor/Sales_By_Parcel/MapServer/0",
+ "rows": [
+  {
+   "ExciseNumber": 30466,
+   "OBJECTID": 1,
+   "PARCNO": "WJ0510001",
+   "SaleDate": "01/13/2022",
+   "SalePrice": 0,
+   "SaleType": "DEATH CERTIFICATE"
+  },
+  {
+   "ExciseNumber": 28411,
+   "OBJECTID": 2,
+   "PARCNO": "WD0604011",
+   "SaleDate": "05/10/2022",
+   "SalePrice": 450000,
+   "SaleType": "STATUTORY WARRANTY DEED"
+  },
+  {
+   "ExciseNumber": 20987,
+   "OBJECTID": 3,
+   "PARCNO": "00291",
+   "SaleDate": "02/02/2021",
+   "SalePrice": 0,
+   "SaleType": "PERSONAL REPRESENTATIVE DEED"
+  },
+  {
+   "ExciseNumber": 22842,
+   "OBJECTID": 4,
+   "PARCNO": "WE1906002",
+   "SaleDate": "05/27/2021",
+   "SalePrice": 0,
+   "SaleType": "QUIT CLAIM DEED"
+  },
+  {
+   "ExciseNumber": 27818,
+   "OBJECTID": 5,
+   "PARCNO": "8100304",
+   "SaleDate": "04/05/2022",
+   "SalePrice": 148000,
+   "SaleType": "MOBILE HOME AFFDVT"
+  },
+  {
+   "ExciseNumber": 34059,
+   "OBJECTID": 6,
+   "PARCNO": "8100304",
+   "SaleDate": "09/22/2023",
+   "SalePrice": 160000,
+   "SaleType": "MOBILE HOME AFFDVT"
+  },
+  {
+   "ExciseNumber": 25113,
+   "OBJECTID": 7,
+   "PARCNO": "8100304",
+   "SaleDate": "08/25/2021",
+   "SalePrice": 8334,
+   "SaleType": "MOBILE HOME AFFDVT"
+  },
+  {
+   "ExciseNumber": 25112,
+   "OBJECTID": 8,
+   "PARCNO": "8100304",
+   "SaleDate": "08/25/2021",
+   "SalePrice": 0,
+   "SaleType": "MOBILE HOME AFFDVT"
+  },
+  {
+   "ExciseNumber": 34390,
+   "OBJECTID": 9,
+   "PARCNO": "WG2201010",
+   "SaleDate": "12/28/2022",
+   "SalePrice": 0,
+   "SaleType": null
+  },
+  {
+   "ExciseNumber": 35042,
+   "OBJECTID": 10,
+   "PARCNO": "WG2201010",
+   "SaleDate": "12/01/2023",
+   "SalePrice": 0,
+   "SaleType": null
+  },
+  {
+   "ExciseNumber": 29207,
+   "OBJECTID": 11,
+   "PARCNO": "WD0814017",
+   "SaleDate": "07/08/2022",
+   "SalePrice": 0,
+   "SaleType": "QUIT CLAIM DEED"
+  },
+  {
+   "ExciseNumber": 42272,
+   "OBJECTID": 12,
+   "PARCNO": "WD0814017",
+   "SaleDate": "10/14/2025",
+   "SalePrice": 0,
+   "SaleType": "QUIT CLAIM DEED"
+  },
+  {
+   "ExciseNumber": 42273,
+   "OBJECTID": 13,
+   "PARCNO": "WD0814017",
+   "SaleDate": "10/14/2025",
+   "SalePrice": 0,
+   "SaleType": "QUIT CLAIM DEED"
+  },
+  {
+   "ExciseNumber": 42275,
+   "OBJECTID": 14,
+   "PARCNO": "WD0814017",
+   "SaleDate": "10/14/2025",
+   "SalePrice": 0,
+   "SaleType": "QUIT CLAIM DEED"
+  },
+  {
+   "ExciseNumber": 42274,
+   "OBJECTID": 15,
+   "PARCNO": "WD0814017",
+   "SaleDate": "10/14/2025",
+   "SalePrice": 0,
+   "SaleType": "QUIT CLAIM DEED"
+  },
+  {
+   "ExciseNumber": 29470,
+   "OBJECTID": 16,
+   "PARCNO": "WJ0104007",
+   "SaleDate": "07/23/2022",
+   "SalePrice": 565000,
+   "SaleType": "STATUTORY WARRANTY DEED"
+  },
+  {
+   "ExciseNumber": 26817,
+   "OBJECTID": 17,
+   "PARCNO": "EO2201001",
+   "SaleDate": "01/01/2022",
+   "SalePrice": 0,
+   "SaleType": "BARGAIN AND SALE DEED"
+  },
+  {
+   "ExciseNumber": 23943,
+   "OBJECTID": 18,
+   "PARCNO": "60540011",
+   "SaleDate": "06/22/2021",
+   "SalePrice": 0,
+   "SaleType": "PERSONAL REPRESENTATIVE DEED"
+  },
+  {
+   "ExciseNumber": 23108,
+   "OBJECTID": 19,
+   "PARCNO": "6067017",
+   "SaleDate": "05/05/2021",
+   "SalePrice": 6000,
+   "SaleType": "STATUTORY WARRANTY DEED"
+  },
+  {
+   "ExciseNumber": 31567,
+   "OBJECTID": 20,
+   "PARCNO": "23095",
+   "SaleDate": "02/01/2023",
+   "SalePrice": 324900,
+   "SaleType": "STATUTORY WARRANTY DEED"
+  },
+  {
+   "ExciseNumber": 22318,
+   "OBJECTID": 21,
+   "PARCNO": "024000401",
+   "SaleDate": "04/27/2021",
+   "SalePrice": 205186,
+   "SaleType": "BARGAIN AND SALE DEED"
+  },
+  {
+   "ExciseNumber": 37144,
+   "OBJECTID": 22,
+   "PARCNO": "WG2705003",
+   "SaleDate": "07/17/2024",
+   "SalePrice": 400000,
+   "SaleType": "STATUTORY WARRANTY DEED"
+  },
+  {
+   "ExciseNumber": 35045,
+   "OBJECTID": 23,
+   "PARCNO": "WG2705003",
+   "SaleDate": "12/13/2023",
+   "SalePrice": 0,
+   "SaleType": null
+  },
+  {
+   "ExciseNumber": 34390,
+   "OBJECTID": 24,
+   "PARCNO": "WG2705003",
+   "SaleDate": "12/28/2022",
+   "SalePrice": 0,
+   "SaleType": null
+  },
+  {
+   "ExciseNumber": 37200,
+   "OBJECTID": 25,
+   "PARCNO": "EF3212002",
+   "SaleDate": "07/09/2024",
+   "SalePrice": 0,
+   "SaleType": "QUIT CLAIM DEED"
+  }
+ ],
+ "where": "1=1"
+}

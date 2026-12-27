@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "account": "1 P",
+   "amount": "0.55",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2014",
+   "taxpayer": "TESTOWNER 5C4CFF LLC"
+  },
+  {
+   "account": "6 P",
+   "amount": "20.26",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2014",
+   "taxpayer": "TESTOWNER 7B56F4"
+  },
+  {
+   "account": "6 P",
+   "amount": "22.15",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2015",
+   "taxpayer": "TESTOWNER 7B56F4"
+  },
+  {
+   "account": "6 P",
+   "amount": "26.40",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2016",
+   "taxpayer": "TESTOWNER 7B56F4"
+  },
+  {
+   "account": "6 P",
+   "amount": "30.07",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2017",
+   "taxpayer": "TESTOWNER 7B56F4"
+  },
+  {
+   "account": "6 P",
+   "amount": "34.36",
+   "list_as_of": "2025-06-30",
+   "tax_year": "2018",
+   "taxpayer": "TESTOWNER 7B56F4"
+  }
+ ],
+ "url": "https://thomastonmaine.gov/vertical/sites/%7B96E8F1E7-2E12-4DA6-B00A-A7D31940B917%7D/uploads/FINAL_REPORT_COMPRESSED.pdf"
+}

@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "APN": "00100110010000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "AN028A",
+   "LU_SPECIF": "Motel",
+   "OBJECTID": 1,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER BFE2B5",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100110030000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "BFA0BA",
+   "LU_SPECIF": "Vehicle Oriented",
+   "OBJECTID": 2,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER 306930",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100110040000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "AN105A",
+   "LU_SPECIF": "Motel",
+   "OBJECTID": 3,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER A231C6",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100110050000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "AN000A",
+   "LU_SPECIF": "Motel",
+   "OBJECTID": 4,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER F5E64D",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120010000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 5,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER 874C1E",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120020000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 6,
+   "STREET_NAM": "TESTOWNER 7C198B",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120080000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 7,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120090000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 8,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120120000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 9,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120130000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 10,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER AE53BC",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120150000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "AJ052A",
+   "LU_SPECIF": "Hotel",
+   "OBJECTID": 11,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER 0D7F1F",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120160000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "BFA0BA",
+   "LU_SPECIF": "Vehicle Oriented",
+   "OBJECTID": 12,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER 9143EC",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120180000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "AN070A",
+   "LU_SPECIF": "Motel",
+   "OBJECTID": 13,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER 2CA213",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120200000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "BCA00A",
+   "LU_SPECIF": "Restaurant",
+   "OBJECTID": 14,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER A1CC31",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120210000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "AN110A",
+   "LU_SPECIF": "Motel",
+   "OBJECTID": 15,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER 78BD8F",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120220000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 16,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120230000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MPARKA",
+   "LU_SPECIF": "Park / Greenbelt",
+   "OBJECTID": 17,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120240000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "IBEBAB",
+   "LU_SPECIF": "",
+   "OBJECTID": 18,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100120250000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "AN165A",
+   "LU_SPECIF": "Motel",
+   "OBJECTID": 19,
+   "STREET_NAM": "TESTOWNER B84BC3",
+   "STREET_NBR": "TESTOWNER 21FE15",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100200080000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "GCAB0A",
+   "LU_SPECIF": "Warehouse",
+   "OBJECTID": 20,
+   "STREET_NAM": "TESTOWNER 57D95F",
+   "STREET_NBR": "TESTOWNER E5E1AD",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100200090000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "CBB00E",
+   "LU_SPECIF": "Large Single Tenant",
+   "OBJECTID": 21,
+   "STREET_NAM": "TESTOWNER 57D95F",
+   "STREET_NBR": "TESTOWNER 97587C",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100200100000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "MSMALA",
+   "LU_SPECIF": "Too Small / Too Irregular",
+   "OBJECTID": 22,
+   "STREET_NAM": "TESTOWNER 57D95F",
+   "STREET_NBR": null,
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100200110000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "IGEAAB",
+   "LU_SPECIF": "",
+   "OBJECTID": 23,
+   "STREET_NAM": "TESTOWNER 27CD20",
+   "STREET_NBR": "TESTOWNER 3524E9",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100200120000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "GCAB0A",
+   "LU_SPECIF": "Warehouse",
+   "OBJECTID": 24,
+   "STREET_NAM": "TESTOWNER 3F90CA",
+   "STREET_NBR": "TESTOWNER 586DB8",
+   "ZIP": 95811
+  },
+  {
+   "APN": "00100200130000",
+   "CITY": "SACRAMENTO",
+   "LANDUSE": "GCJABA",
+   "LU_SPECIF": "Warehouse",
+   "OBJECTID": 25,
+   "STREET_NAM": "TESTOWNER 3F90CA",
+   "STREET_NBR": "TESTOWNER 3524E9",
+   "ZIP": 95811
+  }
+ ],
+ "layer": "https://services1.arcgis.com/5NARefyPVtAeuJPU/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.5051082,
+    38.5965404
+   ]
+  },
+  {
+   "centroid": [
+    -121.5053181,
+    38.5961708
+   ]
+  },
+  {
+   "centroid": [
+    -121.5049672,
+    38.5959402
+   ]
+  },
+  {
+   "centroid": [
+    -121.504901,
+    38.5952029
+   ]
+  },
+  {
+   "centroid": [
+    -121.5050506,
+    38.599559
+   ]
+  },
+  {
+   "centroid": [
+    -121.5048679,
+    38.5988819
+   ]
+  },
+  {
+   "centroid": [
+    -121.5075833,
+    38.5974835
+   ]
+  },
+  {
+   "centroid": [
+    -121.5069553,
+    38.5977877
+   ]
+  },
+  {
+   "centroid": [
+    -121.5056257,
+    38.5998906
+   ]
+  },
+  {
+   "centroid": [
+    -121.5062503,
+    38.5988134
+   ]
+  },
+  {
+   "centroid": [
+    -121.5061245,
+    38.5959186
+   ]
+  },
+  {
+   "centroid": [
+    -121.5060767,
+    38.5962438
+   ]
+  },
+  {
+   "centroid": [
+    -121.5059345,
+    38.5953978
+   ]
+  },
+  {
+   "centroid": [
+    -121.5054641,
+    38.5947974
+   ]
+  },
+  {
+   "centroid": [
+    -121.5057157,
+    38.5945041
+   ]
+  },
+  {
+   "centroid": [
+    -121.5064104,
+    38.5953718
+   ]
+  },
+  {
+   "centroid": [
+    -121.5068498,
+    38.5953123
+   ]
+  },
+  {
+   "centroid": [
+    -121.5052322,
+    38.598541
+   ]
+  },
+  {
+   "centroid": [
+    -121.5058321,
+    38.5973471
+   ]
+  },
+  {
+   "centroid": [
+    -121.4862507,
+    38.5997034
+   ]
+  },
+  {
+   "centroid": [
+    -121.4871476,
+    38.5974376
+   ]
+  },
+  {
+   "centroid": [
+    -121.488034,
+    38.5960203
+   ]
+  },
+  {
+   "centroid": [
+    -121.4885547,
+    38.5961558
+   ]
+  },
+  {
+   "centroid": [
+    -121.4875968,
+    38.5955551
+   ]
+  },
+  {
+   "centroid": [
+    -121.4884466,
+    38.5956786
+   ]
+  }
+ ],
+ "where": "1=1"
+}

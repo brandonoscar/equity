@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "amount_due": "99",
+   "care_of": null,
+   "list_as_of": "2026-10-07",
+   "map": "39C    A  32",
+   "name": "TESTOWNER B8F2B3",
+   "type": "RE",
+   "years": "2018-2018"
+  },
+  {
+   "amount_due": "15.37",
+   "care_of": "TESTOWNER 7C6A82",
+   "list_as_of": "2026-10-07",
+   "map": "23A  1 3  31",
+   "name": "TESTOWNER 50D573 LLC",
+   "type": "RE",
+   "years": "2024-2024"
+  },
+  {
+   "amount_due": "378.28",
+   "care_of": null,
+   "list_as_of": "2026-10-07",
+   "map": "15E  1 1 283A",
+   "name": "TESTOWNER 66C0C0",
+   "type": "RE",
+   "years": "2023-2025"
+  },
+  {
+   "amount_due": "411.94",
+   "care_of": null,
+   "list_as_of": "2026-10-07",
+   "map": "28A  1    83A",
+   "name": "TESTOWNER 174E54 LLC",
+   "type": "RE",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "180.56",
+   "care_of": null,
+   "list_as_of": "2026-10-07",
+   "map": "20A3 2 A   1",
+   "name": "TESTOWNER 72F140",
+   "type": "RE",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "2487.2",
+   "care_of": null,
+   "list_as_of": "2026-10-07",
+   "map": "20A3 2 A   2",
+   "name": "TESTOWNER 55520F",
+   "type": "RE",
+   "years": "2024-2025"
+  }
+ ],
+ "url": "https://warrencountyva.gov/DocumentCenter/View/3230"
+}

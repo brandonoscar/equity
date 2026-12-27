@@ -1,0 +1,206 @@
+{
+ "layer": "https://gis.dentoncounty.gov/arcgis/rest/services/Parcels_FC/MapServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "deedDt": 20050723,
+   "deedType": "GN",
+   "instrumentNum": "05-90419",
+   "page": null,
+   "pid": 260954
+  },
+  {
+   "OBJECTID": 2,
+   "deedDt": 20260416,
+   "deedType": "SWD",
+   "instrumentNum": "2026-47368",
+   "page": null,
+   "pid": 260958
+  },
+  {
+   "OBJECTID": 3,
+   "deedDt": 20210825,
+   "deedType": "KO",
+   "instrumentNum": "2021-155514",
+   "page": null,
+   "pid": 260959
+  },
+  {
+   "OBJECTID": 4,
+   "deedDt": 20111012,
+   "deedType": "WD",
+   "instrumentNum": "2011-105064",
+   "page": null,
+   "pid": 260960
+  },
+  {
+   "OBJECTID": 5,
+   "deedDt": 20200720,
+   "deedType": "GNV",
+   "instrumentNum": "2020-106931",
+   "page": null,
+   "pid": 260965
+  },
+  {
+   "OBJECTID": 6,
+   "deedDt": 20171207,
+   "deedType": "KO",
+   "instrumentNum": "2017-150838",
+   "page": null,
+   "pid": 262675
+  },
+  {
+   "OBJECTID": 7,
+   "deedDt": 20180307,
+   "deedType": "KO",
+   "instrumentNum": "2018-26675",
+   "page": null,
+   "pid": 262676
+  },
+  {
+   "OBJECTID": 8,
+   "deedDt": 20260925,
+   "deedType": "GN",
+   "instrumentNum": "2026-113495",
+   "page": null,
+   "pid": 263758
+  },
+  {
+   "OBJECTID": 9,
+   "deedDt": 20200924,
+   "deedType": "GNV",
+   "instrumentNum": "2020-151795",
+   "page": null,
+   "pid": 263765
+  },
+  {
+   "OBJECTID": 10,
+   "deedDt": 20230523,
+   "deedType": "KO",
+   "instrumentNum": "2023-53693",
+   "page": null,
+   "pid": 262201
+  },
+  {
+   "OBJECTID": 11,
+   "deedDt": 20160311,
+   "deedType": "SWD",
+   "instrumentNum": "2016-27590",
+   "page": null,
+   "pid": 260966
+  },
+  {
+   "OBJECTID": 12,
+   "deedDt": 20160331,
+   "deedType": "SWD",
+   "instrumentNum": "2016-37076",
+   "page": null,
+   "pid": 260968
+  },
+  {
+   "OBJECTID": 13,
+   "deedDt": 20120126,
+   "deedType": "SWD",
+   "instrumentNum": "2012-8275",
+   "page": null,
+   "pid": 262202
+  },
+  {
+   "OBJECTID": 14,
+   "deedDt": 20120610,
+   "deedType": "WD",
+   "instrumentNum": "2012-67103",
+   "page": null,
+   "pid": 262210
+  },
+  {
+   "OBJECTID": 15,
+   "deedDt": 20120524,
+   "deedType": "GNV",
+   "instrumentNum": "2012-58326",
+   "page": null,
+   "pid": 263088
+  },
+  {
+   "OBJECTID": 16,
+   "deedDt": 20190225,
+   "deedType": "GNV",
+   "instrumentNum": "2019-19165",
+   "page": null,
+   "pid": 260970
+  },
+  {
+   "OBJECTID": 17,
+   "deedDt": 20200401,
+   "deedType": "GNV",
+   "instrumentNum": "2020-45951",
+   "page": null,
+   "pid": 260973
+  },
+  {
+   "OBJECTID": 18,
+   "deedDt": 20050302,
+   "deedType": "SW",
+   "instrumentNum": "05-24226",
+   "page": null,
+   "pid": 263760
+  },
+  {
+   "OBJECTID": 19,
+   "deedDt": 20240927,
+   "deedType": "NC",
+   "instrumentNum": "See File ",
+   "page": null,
+   "pid": 263763
+  },
+  {
+   "OBJECTID": 20,
+   "deedDt": 20130620,
+   "deedType": "GN",
+   "instrumentNum": "2013-79149",
+   "page": null,
+   "pid": 263091
+  },
+  {
+   "OBJECTID": 21,
+   "deedDt": 19980127,
+   "deedType": "KO",
+   "instrumentNum": "98-6324",
+   "page": null,
+   "pid": 260957
+  },
+  {
+   "OBJECTID": 22,
+   "deedDt": 20201202,
+   "deedType": "GNV",
+   "instrumentNum": "2020-198139",
+   "page": null,
+   "pid": 260963
+  },
+  {
+   "OBJECTID": 23,
+   "deedDt": 20250705,
+   "deedType": "CD",
+   "instrumentNum": "142-25-121166",
+   "page": null,
+   "pid": 262673
+  },
+  {
+   "OBJECTID": 24,
+   "deedDt": 20180503,
+   "deedType": "KO",
+   "instrumentNum": "2018-50861",
+   "page": null,
+   "pid": 262674
+  },
+  {
+   "OBJECTID": 25,
+   "deedDt": 20100301,
+   "deedType": "GN",
+   "instrumentNum": "2010-19965",
+   "page": null,
+   "pid": 261531
+  }
+ ],
+ "where": "(deedDt >= 19010101)"
+}

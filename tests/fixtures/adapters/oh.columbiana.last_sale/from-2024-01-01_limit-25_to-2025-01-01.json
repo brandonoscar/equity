@@ -1,0 +1,156 @@
+{
+ "layer": "https://services8.arcgis.com/234WKrCI77bh5yOY/arcgis/rest/services/Parcels_Public/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 187,
+   "ParcelNumber": "37-05161.000",
+   "SaleDate": 1720396800000,
+   "ValidSale": "Y"
+  },
+  {
+   "OBJECTID": 190,
+   "ParcelNumber": "37-02447.000",
+   "SaleDate": 1731888000000,
+   "ValidSale": "Y"
+  },
+  {
+   "OBJECTID": 200,
+   "ParcelNumber": "37-08270.000",
+   "SaleDate": 1731888000000,
+   "ValidSale": "Y"
+  },
+  {
+   "OBJECTID": 222,
+   "ParcelNumber": "37-03862.000",
+   "SaleDate": 1730851200000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 226,
+   "ParcelNumber": "37-05360.000",
+   "SaleDate": 1732492800000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 232,
+   "ParcelNumber": "37-05361.000",
+   "SaleDate": 1732492800000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 248,
+   "ParcelNumber": "37-11559.000",
+   "SaleDate": 1730851200000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 255,
+   "ParcelNumber": "37-03271.000",
+   "SaleDate": 1730851200000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 291,
+   "ParcelNumber": "37-07510.000",
+   "SaleDate": 1723507200000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 317,
+   "ParcelNumber": "37-07026.000",
+   "SaleDate": 1717545600000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 364,
+   "ParcelNumber": "37-09109.000",
+   "SaleDate": 1718236800000,
+   "ValidSale": "Y"
+  },
+  {
+   "OBJECTID": 368,
+   "ParcelNumber": "37-06523.000",
+   "SaleDate": 1732233600000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 380,
+   "ParcelNumber": "37-06399.000",
+   "SaleDate": 1705536000000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 403,
+   "ParcelNumber": "37-04646.000",
+   "SaleDate": 1711497600000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 415,
+   "ParcelNumber": "37-06117.000",
+   "SaleDate": 1705536000000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 448,
+   "ParcelNumber": "37-03897.000",
+   "SaleDate": 1711497600000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 449,
+   "ParcelNumber": "37-09175.000",
+   "SaleDate": 1724112000000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 454,
+   "ParcelNumber": "37-11743.000",
+   "SaleDate": 1724112000000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 457,
+   "ParcelNumber": "37-03589.000",
+   "SaleDate": 1711497600000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 458,
+   "ParcelNumber": "37-11742.000",
+   "SaleDate": 1724112000000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 468,
+   "ParcelNumber": "37-05043.000",
+   "SaleDate": 1711497600000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 470,
+   "ParcelNumber": "37-06592.000",
+   "SaleDate": 1724112000000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 516,
+   "ParcelNumber": "37-06593.000",
+   "SaleDate": 1709164800000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 524,
+   "ParcelNumber": "37-06594.000",
+   "SaleDate": 1709164800000,
+   "ValidSale": "N"
+  },
+  {
+   "OBJECTID": 539,
+   "ParcelNumber": "37-05908.000",
+   "SaleDate": 1725494400000,
+   "ValidSale": "N"
+  }
+ ],
+ "where": "SaleDate >= DATE '2024-01-01' AND SaleDate < DATE '2025-01-01'"
+}

@@ -284,6 +284,14 @@ fields:
   bldg_value: IMPRV_LV
   total_value: REAL_FLV
   tax_year: GLYEAR
+  # HSDECL: VCGI metadata (terms url) "From Grand List. Homestead Declared (Y/N)": whether
+  # the owner filed a Vermont homestead declaration (32 V.S.A. § 5410, the owner's principal
+  # dwelling) for the grand list year. 2026-12-22: Y 169,258, N 157,237, null 17,754 (mostly
+  # polygons without a Grand List match). Consistent with HSTED_FLV (Homestead Listed Value):
+  # above 0 on 169,236 of the Y rows and on none of the N rows. Null stays unknown.
+  homestead:
+    lookup: [HSDECL]
+    codes: {Y: "Y", N: "N"}
 value_basis: "Grand List listed values (full): REAL_FLV = 'Listed Real Value (Full)', LAND_LV/IMPRV_LV = listed land/improvements; GLYEAR = grand list year (owner of record as of April 1)"
 terms:
   url: https://maps.vcgi.vermont.gov/gisdata/metadata/CadastralParcels_VTPARCELS.htm

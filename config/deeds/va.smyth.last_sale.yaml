@@ -1,0 +1,31 @@
+source_id: va.smyth.last_sale
+state: VA
+county_fips: "51173"
+# Smyth County VA parcel layer (the layer va.smyth.parcels reads; 35,841 rows, 35,365 with
+# Sale_Date on 2026-12-23): each parcel's latest sale as the layer carries it. INSTRUMENT or
+# Deed_Book / Deed_Page is the deed reference. A 'GRANTOR: ' prefix is cut from the seller. One
+# DEED instrument per parcel and sale date, the seller as grantor, the price as consideration (0
+# or blank = none), linked to 51173-<Account_1>: the va.smyth.parcels key. Read whole in one
+# pass.
+api: arcgis
+layer_url: https://services6.arcgis.com/dpVElcy1ZsZ6el3f/arcgis/rest/services/Parcels/FeatureServer/0
+where: "Sale_Date >= DATE '1901-01-01' AND Sale_Date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Account_1, Sale_Date, Sale_Price, INSTRUMENT, Deed_Book, Deed_Page, Grantor]
+date_field: Sale_Date
+rewrite:
+  Grantor: {pattern: '^GRANTOR: *', replace: ''}
+single_partition: true
+uid: [Account_1, Sale_Date]
+doc_type: DEED
+doc_type_raw: Smyth County VA assessor last sale
+consideration: Sale_Price
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: Account_1, county_fips: "51173"}   # = va.smyth.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4e09a760fe3544ae94969144ae889bab
+  summary: "Smyth County, Virginia parcels: public ArcGIS Online hosted feature service 'Parcels' (layer Smyth_Parcels, item snippet 'Authoritative - Most up to date layer'), query only, free, no login, token or fee. The county's official parcel viewer at www.webgis.net/va/smyth/ (linked from the county site) reads this layer. The item and layer have no copyrightText, licenseInfo or accessInformation (read 2026-12-14); no resale, redistribution, mailing-list or commercial-use restriction found. No llms.txt or AI-access policy on the viewer or service hosts; not a CivQuest site. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.webgis.net/robots.txt disallows only /arcgis/ on that host, which is not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

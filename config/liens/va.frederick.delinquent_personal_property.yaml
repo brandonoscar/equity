@@ -1,0 +1,39 @@
+source_id: va.frederick.delinquent_personal_property
+state: VA
+county_fips: "51069"   # Frederick County
+# Frederick County Treasurer, 'Delinquent Personal Property Taxes', a list regenerated each night
+# (run date 12/23/2026 when read): one row an account with the taxpayer's name and the tax due.
+# "This list of delinquent Personal Property accounts is subject to correction in so far as
+# payment made subsequent to its preparation." No account number, address or total is printed,
+# so two rows with the same name and amount load once. A personal property tax is a debt of the
+# taxpayer, not a lien on land. Debt kind: tax_delinquency.
+api: pdf
+url: https://frdnet.fcva.us/PPDLQTAXES.pdf
+header: DELINQUENT PERSONAL PROPERTY TAXES
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '\$[0-9,]+\.[0-9]{2}\s*$'
+  run_sep: ' '
+  doc_run_sep: ''
+  require: [name, amount_due]
+  regions: {name: [0, 400], amount: [400, 900]}
+  fields:
+    name: {region: name, pattern: '^\s*(\S.*?)\s*$'}
+    amount_due: {region: amount, pattern: '\$([0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: 'DATE: *([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: [name, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Frederick County delinquent personal property tax
+amount: amount_due
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: Frederick County Treasurer, person_names: false}
+terms:
+  url: https://frdnet.fcva.us/PPDLQTAXES.pdf
+  summary: "Frederick County VA Treasurer's delinquent personal property tax list, free PDF, no login, CAPTCHA or fee; robots.txt of frdnet.fcva.us allows the path. The county's main site (www.fcva.us) answers 403 to the declared user agent, so its terms of use could not be read."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
