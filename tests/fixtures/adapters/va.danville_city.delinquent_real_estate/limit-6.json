@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "84810",
+   "amount_due": "514.65",
+   "list_as_of": "2026-11-30",
+   "location": "TESTOWNER 730CB8",
+   "name": "TESTOWNER 3B340E LLC",
+   "parcel_number": "21709"
+  },
+  {
+   "account": "87597",
+   "amount_due": "24.25",
+   "list_as_of": "2026-11-30",
+   "location": "TESTOWNER 001268",
+   "name": "TESTOWNER 1D66BF LLC",
+   "parcel_number": "20958"
+  },
+  {
+   "account": "2657",
+   "amount_due": "296.93",
+   "list_as_of": "2026-11-30",
+   "location": "TESTOWNER 1234B0",
+   "name": "TESTOWNER E75DF3 LLC",
+   "parcel_number": "04099"
+  },
+  {
+   "account": "3049",
+   "amount_due": "222.07",
+   "list_as_of": "2026-11-30",
+   "location": "TESTOWNER 93D5F4",
+   "name": "TESTOWNER 38F3D9 LLC",
+   "parcel_number": "04741"
+  },
+  {
+   "account": "986",
+   "amount_due": "281.45",
+   "list_as_of": "2026-11-30",
+   "location": "TESTOWNER C9ECD4",
+   "name": "TESTOWNER 01C457 LLC",
+   "parcel_number": "01401"
+  },
+  {
+   "account": "77824",
+   "amount_due": "139.24",
+   "list_as_of": "2026-11-30",
+   "location": "TESTOWNER 4CB285",
+   "name": "TESTOWNER A50264 LLC",
+   "parcel_number": "23349"
+  }
+ ],
+ "url": "https://danvilleva.gov/DocumentCenter/View/12410/Real-Estate-Delinquent-Taxes-Tax-Report-PDF"
+}

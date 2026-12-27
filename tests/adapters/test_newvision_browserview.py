@@ -36,6 +36,7 @@ from equity.schema.load import load_rows
 
 SID = "ny.erie.clerk_index"
 OSC = "fl.osceola.recorder_index"
+CUMB = "ri.cumberland.recorder_index"
 AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
 FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
 FIX = FIXTURES / SID
@@ -181,7 +182,7 @@ def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any
 
 def test_config_and_registration() -> None:
     classes = {c.source_id: c for c in browserview_adapters()}
-    assert set(classes) == {SID, OSC}
+    assert set(classes) == {SID, OSC, CUMB}
     cls = by_source_id(SID)
     assert issubclass(cls, NewVisionBrowserView)
     cfg = cls.config  # type: ignore[attr-defined]
@@ -470,7 +471,61 @@ def test_doc_key() -> None:
     assert doc_key(None, "104", None, 1) is None
 
 
-@pytest.mark.parametrize("sid", [SID, OSC])
+def test_cumberland_reads_the_parcel_column() -> None:
+    cls = by_source_id(CUMB)
+    assert issubclass(cls, NewVisionBrowserView)
+    cfg = cls.config
+    assert cfg.county_fips == "44007" and cfg.first_day == date(2016, 12, 11)
+    assert cfg.row_fields[-1] == "legal_2"
+    assert "legal_2" not in by_source_id(SID).config.row_fields  # type: ignore[attr-defined]
+    # both sides keep their place on a lien and on its release
+    assert cfg.codes["EXEC"].mapping == ("EXECUTION", "debtor", "creditor")
+    assert cfg.codes["DISCHEXE"].mapping == ("RELEASE", "debtor", "creditor")
+    assert cfg.codes["DISCHEXE"].ref == "releases"
+    # a code that mixes the State and the IRS says neither
+    assert cfg.codes["TAXLIEN"].doc_type == "OTHER"
+    # military, vital, family-court and certificate records are never searched
+    for code in ("DD214", "DD256", "NGB22", "DEATHCER", "WILL", "DECREE", "ORDER", "MNILEN"):
+        assert code not in cfg.codes
+
+    def row(party: str, name: str, parcel: str | None) -> dict[str, Any]:
+        return {**_row(41, "EXEC", party, name, "100001"), "consid_1": None, "legal_2": parcel}
+
+    body = {
+        "day": "2026-12-01",
+        "verify_date": None,
+        "searches": [],
+        "details": {},
+        "rows": [
+            row("*", "DOE JANE", "004-0323-000"),
+            row("", "TEST FINANCE LLC", "004-0323-000"),
+            row("*", "DOE JOHN", "054-0032-K04/1104"),
+            row("*", "ROE RICHARD", None),
+        ],
+    }
+    out = _norm(body, sid=CUMB)
+    assert [(p["parcel_uid"], p["method"]) for p in _of(out, "instrument_parcel")] == [
+        ("44007-CU004-0323-000", "index_parcel_id")
+    ]
+    issues = [(i["issue_code"], i["detail"]["number"]) for i in _of(out, "data_issue")]
+    assert issues == [("unparsable_parcel_number", "054-0032-K04/1104")]
+
+
+def test_scrub_replaces_parcel_numbers() -> None:
+    row = {**_row(41, "EXEC", "*", "DOE JANE", "100001"), "legal_1": "1 REAL RD"}
+    rows = [{**row, "legal_2": n} for n in ("004-0323-000", "054-0032-K04/1104", None)]
+    body = {"day": "2026-12-01", "rows": rows, "details": {}}
+    cls = by_source_id(CUMB)
+    assert issubclass(cls, NewVisionBrowserView)
+    text = cls.scrub_fixture(canonical_json(body)).decode()
+    assert "004-0323-000" not in text and "K04/1104" not in text and "REAL RD" not in text
+    first, second, third = json.loads(text)["rows"]
+    assert cls.config.parcel is not None
+    assert cls.config.parcel.parcel_uid("44007", first["legal_2"]) is not None
+    assert second["legal_2"] == "1 TEST ST" and third["legal_2"] is None
+
+
+@pytest.mark.parametrize("sid", [SID, OSC, CUMB])
 def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyConnection) -> None:
     clock = fixed_clock(datetime(2026, 12, 11, 13, tzinfo=UTC))
     paths = sorted((FIXTURES / sid).glob("*.json"))
@@ -512,9 +567,10 @@ def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyC
         for table, rows in by_table.items():
             load_rows(empty_db, table, rows, clock)
     n = empty_db.execute(
-        "SELECT count(*), count(*) FILTER (WHERE doc_type = 'JUDGMENT_LIEN') FROM instrument"
+        "SELECT count(*), count(*) FILTER (WHERE doc_type IN ('JUDGMENT_LIEN', 'EXECUTION'))"
+        " FROM instrument"
     ).fetchone()
-    assert n is not None and n[0] > 20 and n[1] > 0
+    assert n is not None and n[0] > (10 if sid == CUMB else 20) and n[1] > 0
     refs = empty_db.execute("SELECT count(*) FROM instrument_ref").fetchone()
     assert refs is not None and refs[0] > 0
     assert provenance_violations(empty_db) == []

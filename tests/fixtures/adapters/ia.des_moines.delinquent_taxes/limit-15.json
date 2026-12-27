@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "427.00",
+   "entry": "2",
+   "owner": "TESTOWNER 7CD6D1 LLC",
+   "parcel_number": "11-32-484-005"
+  },
+  {
+   "amount_due": "2,572.00",
+   "entry": "3",
+   "owner": "TESTOWNER 7CD6D1 LLC",
+   "parcel_number": "11-32-484-011"
+  },
+  {
+   "amount_due": "5,045.00",
+   "entry": "4",
+   "owner": "TESTOWNER DA13C1 LLC",
+   "parcel_number": "16-05-107-012"
+  },
+  {
+   "amount_due": "782.00",
+   "entry": "5",
+   "owner": "TESTOWNER 5ABA9E LLC",
+   "parcel_number": "16-08-431-024"
+  },
+  {
+   "amount_due": "711.00",
+   "entry": "6",
+   "owner": "TESTOWNER AA1F9F LLC",
+   "parcel_number": "16-05-429-011"
+  },
+  {
+   "amount_due": "4,276.00",
+   "entry": "7",
+   "owner": "TESTOWNER E4A66B LLC",
+   "parcel_number": "16-05-331-030"
+  },
+  {
+   "amount_due": "678.00",
+   "entry": "8",
+   "owner": "TESTOWNER 2B456B LLC",
+   "parcel_number": "16-05-132-001"
+  },
+  {
+   "amount_due": "307.00",
+   "entry": "9",
+   "owner": "TESTOWNER BDCFE8 LLC",
+   "parcel_number": "16-05-380-013"
+  },
+  {
+   "amount_due": "1,172.00",
+   "entry": "10",
+   "owner": "TESTOWNER 3CA997 LLC",
+   "parcel_number": "16-05-240-016"
+  },
+  {
+   "amount_due": "381.00",
+   "entry": "11",
+   "owner": "TESTOWNER 926157",
+   "parcel_number": "16-05-265-015"
+  },
+  {
+   "amount_due": "587.00",
+   "entry": "13",
+   "owner": "TESTOWNER 02E887",
+   "parcel_number": "16-06-429-011"
+  },
+  {
+   "amount_due": "1,030.00",
+   "entry": "14",
+   "owner": "TESTOWNER 16D06B",
+   "parcel_number": "11-30-485-002"
+  },
+  {
+   "amount_due": "2,029.00",
+   "entry": "15",
+   "owner": "TESTOWNER 092CBB",
+   "parcel_number": "16-08-263-015"
+  },
+  {
+   "amount_due": "1,753.00",
+   "entry": "16",
+   "owner": "TESTOWNER 319945",
+   "parcel_number": "16-08-378-014"
+  },
+  {
+   "amount_due": "375.00",
+   "entry": "17",
+   "owner": "TESTOWNER 3AB0A4",
+   "parcel_number": "16-05-255-014"
+  }
+ ],
+ "url": "https://desmoinescounty.iowa.gov/files/treasurer/tax_sale_delq_list_40918.pdf"
+}

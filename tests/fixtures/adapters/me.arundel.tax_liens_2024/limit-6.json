@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "amount": "272.85",
+   "map_lot": "004-029-T3",
+   "taxpayer": "TESTOWNER E8A518"
+  },
+  {
+   "amount": "2,888.30",
+   "map_lot": "029-020L",
+   "taxpayer": "TESTOWNER 0274CC"
+  },
+  {
+   "amount": "22.57",
+   "map_lot": "003-018D",
+   "taxpayer": "TESTOWNER C60224"
+  },
+  {
+   "amount": "2,146.06",
+   "map_lot": "027-013",
+   "taxpayer": "TESTOWNER FC97F3"
+  },
+  {
+   "amount": "1,454.26",
+   "map_lot": "029-014C",
+   "taxpayer": "TESTOWNER 980EC2"
+  },
+  {
+   "amount": "3,726.40",
+   "map_lot": "009-012",
+   "taxpayer": "TESTOWNER 5A23D4"
+  }
+ ],
+ "url": "https://arundelmaine.org/vertical/sites/%7BD63E0E70-9926-49A9-AFBA-B7C340B02A1F%7D/uploads/Town_of_Arundel_Annual_Report_2024-2025.pdf"
+}

@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "offering": "1ST OFFERING",
+   "owner": "TESTOWNER 9E1644",
+   "parcel_number": "03 90 32 308 001001",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 743810",
+   "total": "2,117.87"
+  },
+  {
+   "offering": "1ST OFFERING",
+   "owner": "TESTOWNER F68AC8",
+   "parcel_number": "08 80 33 000 009000",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER 661192",
+   "total": "878.00"
+  },
+  {
+   "offering": "1ST OFFERING",
+   "owner": "TESTOWNER 58151D",
+   "parcel_number": "10 10 02 000 011000",
+   "sale_date": "2026-08-24",
+   "situs": "TESTOWNER B41C86",
+   "total": "3,983.45"
+  }
+ ],
+ "url": "https://pettiscomo.gov/wp-content/uploads/2026/08/2026_-_delinquent_tax_sale_publication_08-21-2026_pm.pdf"
+}

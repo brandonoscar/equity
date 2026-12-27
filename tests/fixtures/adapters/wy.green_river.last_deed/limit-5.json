@@ -1,0 +1,41 @@
+{
+ "layer": "https://services7.arcgis.com/KuLOZPy3lKDA07LB/arcgis/rest/services/Tax_Parcel/FeatureServer/910619",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "accountno": "R0110554",
+   "bookpage": "1235 WD 5258",
+   "deed_date": 1597795200000,
+   "pidn": "1707-01-1-00-016-00"
+  },
+  {
+   "OBJECTID": 2,
+   "accountno": "R0157530",
+   "bookpage": " ",
+   "deed_date": 1749513600000,
+   "pidn": "1807-08-2-11-010-00"
+  },
+  {
+   "OBJECTID": 7,
+   "accountno": "R0157624",
+   "bookpage": "1257 WD 1861",
+   "deed_date": 1750809600000,
+   "pidn": "1807-22-3-26-011-00"
+  },
+  {
+   "OBJECTID": 8,
+   "accountno": "R0157625",
+   "bookpage": "1257 WD 1862",
+   "deed_date": 1750809600000,
+   "pidn": "1807-22-3-26-012-00"
+  },
+  {
+   "OBJECTID": 11,
+   "accountno": "R0113704",
+   "bookpage": "0725 CONV 1472",
+   "deed_date": 373680000000,
+   "pidn": "1807-26-3-01-070-00"
+  }
+ ],
+ "where": "(deed_date > DATE '1901-01-01')"
+}

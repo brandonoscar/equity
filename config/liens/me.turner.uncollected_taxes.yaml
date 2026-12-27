@@ -1,0 +1,40 @@
+source_id: me.turner.uncollected_taxes
+state: ME
+county_fips: "23001"   # Androscoggin County (Turner)
+# Town of Turner 2026 annual report, 'Tax Collector's List of Uncollected Taxes As of June 30,
+# 2025': 144 lines of name and amount, $58,700.68 under '2024 Tax Liens' and $183,737.42 under
+# '2025 Tax Liens', the report's own totals. The list is a snapshot of its date: a debt on it may have been paid since. Debt kind:
+# tax_delinquency.
+api: pdf
+url: https://www.turnermaine.com/wp-content/uploads/2026/03/Town-Report-2026.pdf
+header: Name
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: '2024 Tax Liens|Name Map/Lot'
+  columns: '^\s*(?!Name|Map|Total|Val|Exempt|Assess|Amount)[A-Z]'   # the names' left edges
+  start: '^(?!\s*Total).*[^\s$].*\$[0-9,]+\.[0-9]{2}'
+  drop: '[0-9]{3}[A-Z]?-[0-9]{3}|^\s*Total'   # the exempt-property table beside the last column
+  carry:
+    tax_year: '^\s*(20[0-9]{2}) Tax Liens'
+  runs_on: '^\s*\$[0-9,]+\.[0-9]{2}\s*$'   # one amount is printed a hair above its name
+  run_sep: ' '
+  fields:
+    taxpayer: '^\s*(?:\$[0-9.,]+\s+(\S.*?)\s*$|([^\s$].*?)\s*\$[0-9])'
+    balance: '\$([0-9][0-9,]*\.[0-9]{2})'
+  doc_fields:
+    list_as_of: 'Uncollected Taxes\s+As of ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+text_dates: [list_as_of]
+date_field: list_as_of
+uid: [tax_year, taxpayer, balance]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Turner tax lien
+amount: balance
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Turner, person_names: false}
+terms:
+  url: https://www.turnermaine.com/home/website-disclaimer/
+  summary: "Town of Turner ME annual report, free PDF on the town's site, no login, CAPTCHA or fee; robots.txt allows the path. The town's website disclaimer (read 2026-12-23) covers accuracy, links and events; no clause on automated access, scraping, data mining, bulk copying or non-commercial use."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

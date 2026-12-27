@@ -1,0 +1,46 @@
+source_id: sd.dor.property_sales
+state: SD
+min_interval_s: 2.0
+# South Dakota Department of Revenue, every property sale the 66 counties report for the yearly
+# sales ratio study, one CSV per assessment year (November to October), 2023 on: 38,892 rows in
+# 2023, 39,740 in 2024 and 37,960 in 2025, one row per sale. The page's list of files is
+# read on every run, so a new year is picked up by itself. The files name no seller or buyer.
+# The kind of document is not stated. The state's verdict on the sale is: a blank one is a sale
+# it accepted. In the 2021 and 2022 files, which do state the document, 97% of the accepted
+# sales are deeds of some kind and 1% contracts for deed, so an accepted sale loads as DEED;
+# every other row (no money exchanged, terminating joint tenancy, plats and so on) loads as OTHER
+# with the state's reason kept. The 2021 and 2022 files are sd.dor.property_sales_2021_2022.
+# Recording dates mistyped by a county (a few) are kept as printed.
+api: csv
+url: https://sdproptax.info/DataLink/3/Download?filename=2025_SD_SALES.csv
+link_from:
+  page: https://sdproptax.info/dh/Data
+  pattern: 'filename=(202[3-9]|20[3-9]\d)_SD_SALES\.csv'
+  all: true
+date_field: recordingdate
+rewrite:
+  rejectstatus: {pattern: '^NULL$', replace: ''}
+  statepid: {pattern: '^(NULL|.*[&*].*)$', replace: ''}
+  verdict: {from: rejectstatus, pattern: '^NULL$', replace: 'accepted'}
+uid: [jurisdictionfips, sequence, document, statepid]
+doc_type:
+  field: verdict
+  default: OTHER
+  map: {"ACCEPTED": DEED}
+doc_type_raw: property sale, document type not stated
+consideration: saleprice
+# what the state says about the sale, as an instrument_fact row (V0048)
+facts: {sale_validity: rejectstatus}
+parties: []
+county_name_field: jurisdictionname
+county_aliases: {Mc Cook: McCook, Mc Pherson: McPherson}
+# the county's own parcel number in Beadle, Deuel, Edmunds, Grant, Hamlin, Hand, Kingsbury and
+# Lincoln; another number, with five digits, in Minnehaha and Pennington
+# One field lists every parcel of the sale ('1345, 1376, 669'), on about 18% of the rows.
+parcel: {kind: pin, field: statepid, split: ","}
+terms:
+  url: https://sdproptax.info/dh/Data
+  summary: "South Dakota Department of Revenue, Property Tax Portal, 'Sales Ratio: Sales Detail Reports (CSV)', compiled from the reports each county submits: free public files, no login, key or CAPTCHA. The portal and dor.sd.gov state no licence and link no terms of use, only an sd.gov privacy page that is drawn by script and could not be read (2026-12-23). sdproptax.info/robots.txt answers 404 (no rules); dor.sd.gov allows all."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

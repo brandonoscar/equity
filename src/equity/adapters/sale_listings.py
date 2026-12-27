@@ -319,7 +319,9 @@ class _SaleBlocks(HTMLParser):
 
 def _first_number(text: str | None) -> str | None:
     """The first money figure in text, digits only: '71,942.76 plus interest' -> '71942.76';
-    a bare '$' -> None."""
+    a bare '$' or a figure with a misplaced point ('$123.456.78') -> None."""
+    if re.search(r"[0-9]\.[0-9]{3}\.[0-9]", text or ""):
+        return None
     m = re.search(r"[0-9][0-9,]*(?:\.[0-9]{1,2})?", text or "")
     return m.group(0).replace(",", "") if m else None
 
@@ -378,6 +380,8 @@ def county_sales(content: bytes) -> list[dict[str, Any]]:
                        if m), None)  # fmt: skip
         result = " ".join(f.get("result") or [])
         date_iso = first_date(" ".join(date_lines)) or first_date(" ".join(b["strike"]))
+        if date_iso and date_iso >= "2060":  # Mahaska: 12/31/2069 stands for no date set
+            date_iso = None
         cancelled = re.search(r"cancel", text + " " + " ".join(b["strike"]), re.IGNORECASE)
         key = case or (re.sub(r".*/", "", notice) if notice else None)
         out.append({
@@ -471,10 +475,15 @@ def _defendants(lines: list[str]) -> list[str]:
     return [n for n in joined if n and not ZIP.search(n) and not re.match(r"[0-9]", n)]
 
 
-def json_rows(content: bytes, rows_key: str | None = None) -> list[dict[str, Any]]:
-    """The list of objects under rows_key (or the document itself when it is a list)."""
+def json_rows(
+    content: bytes, rows_key: str | None = None, key_field: str | None = None
+) -> list[dict[str, Any]]:
+    """The list of objects under rows_key (or the document itself when it is a list). With
+    key_field, an object of objects ({"<parcel>": {...}}): each key goes in that field."""
     data = json.loads(content)
     rows = data.get(rows_key) if isinstance(data, dict) and rows_key else data
+    if key_field and isinstance(rows, dict):
+        rows = [{**v, key_field: k} for k, v in rows.items() if isinstance(v, dict)]
     return [dict(r) for r in rows or [] if isinstance(r, dict)]
 
 

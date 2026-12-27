@@ -416,10 +416,12 @@ def test_a_site_that_is_down_is_not_a_day_without_records() -> None:
 # Platforms whose "total" is their own count of what they read: search_rows_missing can never
 # fire for them, so a day cut short looks whole. Some sites show no count to compare with. Take a
 # name off when the site's own number is read; before adding one, look for that number.
+# clerktrack: the site prints its number of pages, no count; a missing page is refused.
 # bristol_north: the site shows no count; its search refuses a missing, repeated or short page.
 OWN_COUNT = {
-    "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "cogov_index",
-    "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research", "mtcounty_webx",
+    "bis_davidson", "bristol_north", "burlington_press", "clatsop_records", "clerktrack",
+    "cogov_index", "computer_arts", "dutchess_clerk", "edoctec_webforms", "missoula_research",
+    "mtcounty_webx",
 }  # fmt: skip
 
 
@@ -518,7 +520,9 @@ def test_a_recorded_day_holds_only_its_own_documents() -> None:
             dates = {r.row["recorded_on"] for r in rows if r.table == "instrument"}
             issues = {r.row["issue_code"] for r in rows if r.table == "data_issue"}
             checked += bool(dates)
-            if dates - {day} and "recorded_date_mismatch" not in issues:
+            # A search of several days holds the days up to its last one.
+            last = date.fromisoformat(str(body.get("last") or day))
+            if any(not day <= d <= last for d in dates) and "recorded_date_mismatch" not in issues:
                 other.add(cls.source_id)
     assert checked > 60, "the samples are no longer read"
     assert other == set()
@@ -565,23 +569,23 @@ def test_party_rows_that_disagree_on_a_numbers_type_are_reported() -> None:
     assert "number_repeated" in loaded(cls, {**body, "docs": [doc]})[1]
 
 
-def test_a_part_remade_without_a_table_is_not_read_from_storage(
+def test_a_stored_file_is_read_even_when_its_marker_counts_no_rows(
     machine: Callable[..., Path],
 ) -> None:
-    """A push adds and replaces files but deletes none, so the old one stays in storage."""
+    """Stored markers can be of an older build than the files: skipping by them hid 4.7 million
+    current addresses. The price: a part made again with no rows still brings its old file."""
     where = machine("a", Planned)
     build(where)
-    bucket = FakeBucket()
-    push(make_store(bucket), where)
     marker = where / SID / "_parts" / "00001.json"
     made = json.loads(marker.read_text())
     del made["counts"]["parcel"]
     marker.write_text(json.dumps(made))
-    (where / SID / "parcel" / "00001.parquet").unlink()
+    bucket = FakeBucket()
     push(make_store(bucket), where)
-    reader = where.parent / "reader"
-    pull_parts(make_store(bucket), reader, [SID])
-    assert parcels(reader) == ["1"]
+    for tables in (None, ["parcel"]):
+        reader = where.parent / f"reader-{tables}"
+        pull_parts(make_store(bucket), reader, [SID], tables)
+        assert parcels(reader) == parcels(where) != ["1"]
 
 
 def test_keys_of_old_polls_without_a_time_still_drop_what_is_known(

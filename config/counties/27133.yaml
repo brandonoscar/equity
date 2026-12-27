@@ -1,0 +1,28 @@
+source_id: mn.rock.parcels
+state: MN
+# City of Luverne MN parcels (Rock County; item snippet 'City of Luverne Parcels. 2025-04'), 3,030
+# rows on 2026-12-23: the city only, a dated copy of 2025-04. Owner and address, class code,
+# market value. Rock County is not in mn.statewide.parcels (no Rock rows on 2026-12-23).
+layer_url: https://services7.arcgis.com/oCC7QpfowpTga37A/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 2.0
+county: {constant: "133"}
+filter: "PIN IS NOT NULL AND PIN <> ''"
+fields:
+  parcel_id: PIN            # '20-0001-000' form
+  owner1: OWNAME            # 'LAST/FIRST' form
+  mail_line1: OWADR2
+  mail_line2: OWADR3
+  mail_city: OWCITY
+  mail_state: OWSTATE
+  mail_zip: OWZIPF
+  land_use_code: AVCLAS
+value_basis: "The value columns (AVLAND, AVBLDG, AVTMKT) carry no description or year, so no values are mapped. OWADR1 is a second name or care-of line and is not mapped, nor are the site address parts (ADPH is 0 where there is no number) or AVHSTC (homestead code, no code table)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=89e03ad8f3494e3a8c59ed9b00ead8e7
+  summary: "City of Luverne (MN) parcel item on ArcGIS Online, public hosted feature service, no login, token or fee. Item licence and credit are empty (read 2026-12-23): no reuse or automation clause found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

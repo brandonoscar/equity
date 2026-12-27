@@ -1,0 +1,31 @@
+source_id: mo.greene.last_sale
+state: MO
+min_interval_s: 2.0
+county_fips: "29077"
+# Greene County MO (Springfield) parcels as the City of Republic's GIS office republishes them,
+# credited to Greene County GIS (last edited 2026-07-20; 123,863 rows, 120,025 with SALEDT on
+# 2026-12-23, 71,185 of them since 2016-12-11): the last sale of each parcel with the year and
+# number of its recorded instrument. No price, document type, seller or buyer. It covers the whole
+# county. The assessor's own layer (mo.greene.parcels) has the same columns but refuses paged queries.
+# BOOK is the recording year (the year of SALEDT on 1,983 of 1,986 rows sampled) and PAGE the
+# instrument number. Rows dated before 1901 or after today (14, mistyped) are not read.
+# One DEED instrument per parcel and sale.
+api: arcgis
+layer_url: https://services7.arcgis.com/FoNeaE7T0zfL3Ub1/arcgis/rest/services/Boundaries/FeatureServer/5
+where: "SALEDT >= DATE '1901-01-01' AND SALEDT <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SALEDT, BOOK, PAGE]
+date_field: SALEDT
+date_format: {SALEDT: epoch_ms}   # sales of 1966 to 1973 are small numbers
+single_partition: true
+uid: [PIN, SALEDT, BOOK, PAGE]
+doc_type: DEED
+doc_type_raw: Greene County MO assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "29077"}   # = mo.greene.parcels PIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=784a88e3559f49b399fcca1b1e7649e0
+  summary: "Public hosted feature service 'Boundaries' of the City of Republic, MO GIS office (credits: Republic GIS, Greene County GIS, City of Springfield GIS), free, no login, token or CAPTCHA. The item states no licence, terms or access note, so none was found that bars automated reading (read 2026-12-23). services7.arcgis.com/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

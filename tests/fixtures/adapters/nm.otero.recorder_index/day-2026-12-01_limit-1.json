@@ -1,0 +1,312 @@
+{
+ "cap": null,
+ "day": "2026-12-01",
+ "docs": [
+  {
+   "amount": null,
+   "book": null,
+   "code": "AGREEMENT",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 27DCFC",
+    "TESTOWNER 64A7D9"
+   ],
+   "grantors": [
+    "TESTOWNER 4AE4F9"
+   ],
+   "legal": [],
+   "number": "202610381",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "MORTGAGE",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER A9782D"
+   ],
+   "grantors": [
+    "TESTOWNER 63C8C9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610382",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "UCC TERMINATION",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER C3831B"
+   ],
+   "grantors": [
+    "TESTOWNER A2E772",
+    "TESTOWNER 8B7CA9"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610383",
+   "page": null,
+   "refs": [
+    "202504600"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "REL ASSGN",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER A36EC1 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 84BBA0"
+   ],
+   "legal": [],
+   "number": "202610384",
+   "page": null,
+   "refs": [
+    "20208665"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "WAR. DEED",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 8E562C",
+    "TESTOWNER 418927"
+   ],
+   "grantors": [
+    "TESTOWNER 8335CF",
+    "TESTOWNER F6DA22"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610385",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "SUBORDINATION OF MORTGAGE",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER BB3375"
+   ],
+   "grantors": [
+    "TESTOWNER 12D2E0",
+    "TESTOWNER 2F572B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610390",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": "$510,464.44",
+   "book": null,
+   "code": "FD TX LIEN",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER A70010",
+    "TESTOWNER 3EDAC8"
+   ],
+   "grantors": [
+    "TESTOWNER 2C2121"
+   ],
+   "legal": [],
+   "number": "202610391",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "REL FED TX LN",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 386D57",
+    "TESTOWNER 9515B2"
+   ],
+   "grantors": [
+    "TESTOWNER 2C2121"
+   ],
+   "legal": [],
+   "number": "202610393",
+   "page": null,
+   "refs": [
+    "201701309"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "REL LIS PEN",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 1A5683",
+    "TESTOWNER EA861A"
+   ],
+   "grantors": [
+    "TESTOWNER 9B4673"
+   ],
+   "legal": [],
+   "number": "202610394",
+   "page": null,
+   "refs": [
+    "202502642"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "SEPARATE PROPERTY AGREEMENT",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 4606B8"
+   ],
+   "grantors": [
+    "TESTOWNER CBBBB7"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610396",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "REL MTG",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER 0169A8",
+    "TESTOWNER FA15D2",
+    "TESTOWNER 4F1D19"
+   ],
+   "grantors": [
+    "TESTOWNER 2C9176"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610398",
+   "page": null,
+   "refs": [
+    "201503219"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "REL LIEN",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER F21637"
+   ],
+   "grantors": [
+    "TESTOWNER 673D97",
+    "TESTOWNER B1D04A"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610399",
+   "page": null,
+   "refs": [
+    "202510132"
+   ]
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "DEED OF TRUST",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER CF67DF"
+   ],
+   "grantors": [
+    "TESTOWNER 863E53"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610400",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "ASSIGNMENT OF RENTS",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER CF67DF"
+   ],
+   "grantors": [
+    "TESTOWNER 863E53"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610401",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "REL DEED OF TRUST",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER EC72D5"
+   ],
+   "grantors": [
+    "TESTOWNER CF67DF",
+    "TESTOWNER 2CCF78"
+   ],
+   "legal": [],
+   "number": "202610402",
+   "page": null,
+   "refs": []
+  },
+  {
+   "amount": null,
+   "book": null,
+   "code": "QC DEED",
+   "filed": "12/1/2026",
+   "grantees": [
+    "TESTOWNER A2F571"
+   ],
+   "grantors": [
+    "TESTOWNER 6CEC38",
+    "TESTOWNER 386B8D"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "202610405",
+   "page": null,
+   "refs": []
+  }
+ ],
+ "pages": 1,
+ "partial": true,
+ "read": 25,
+ "total": 25,
+ "unit": "documents"
+}

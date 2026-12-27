@@ -1,0 +1,54 @@
+{
+ "layer": "https://arcgisserver.cranstonri.org/arcgis/rest/services/Parcels/FeatureServer/54",
+ "rows": [
+  {
+   "CAMAExtract_LastBook": "6940",
+   "CAMAExtract_LastPage": "25",
+   "CAMAExtract_LastSaleDate": 1747312531000,
+   "CAMAExtract_LastSalePrice": 0.0,
+   "CAMAExtract_PropID": "15-990-0",
+   "OBJECTID": 7
+  },
+  {
+   "CAMAExtract_LastBook": "7020",
+   "CAMAExtract_LastPage": "152",
+   "CAMAExtract_LastSaleDate": 1762270878000,
+   "CAMAExtract_LastSalePrice": 0.0,
+   "CAMAExtract_PropID": "2-3150-0",
+   "OBJECTID": 28
+  },
+  {
+   "CAMAExtract_LastBook": "6948",
+   "CAMAExtract_LastPage": "140",
+   "CAMAExtract_LastSaleDate": 1748632603000,
+   "CAMAExtract_LastSalePrice": 829900.0,
+   "CAMAExtract_PropID": "22-304-0",
+   "OBJECTID": 33
+  },
+  {
+   "CAMAExtract_LastBook": "6978",
+   "CAMAExtract_LastPage": "345",
+   "CAMAExtract_LastSaleDate": 1754508149000,
+   "CAMAExtract_LastSalePrice": 0.0,
+   "CAMAExtract_PropID": "9-2820-0",
+   "OBJECTID": 37
+  },
+  {
+   "CAMAExtract_LastBook": "6924",
+   "CAMAExtract_LastPage": "348",
+   "CAMAExtract_LastSaleDate": 1744290220000,
+   "CAMAExtract_LastSalePrice": 0.0,
+   "CAMAExtract_PropID": "18-1603-0",
+   "OBJECTID": 54
+  },
+  {
+   "CAMAExtract_LastBook": "",
+   "CAMAExtract_LastPage": "",
+   "CAMAExtract_LastSaleDate": 1757217600000,
+   "CAMAExtract_LastSalePrice": 0.0,
+   "CAMAExtract_PropID": "36-92-0",
+   "OBJECTID": 75
+  }
+ ],
+ "where": "(CAMAExtract_LastSaleDate >= DATE '2016-12-11' AND CAMAExtract_PropID IS NOT NULL) AND CAMAExtract_LastSaleDate >= DATE '2025-01-01' AND CAMAExtract_LastSaleDate < DATE '2026-01-01'"
+}

@@ -1,0 +1,75 @@
+{
+ "rows": [
+  {
+   "address": "501 TEST ST",
+   "attorney": "TESTOWNER 430159",
+   "caption": "TESTOWNER F3FE55",
+   "case_number": "21CV231",
+   "listing": "01/04/2027 11:00 a.m.",
+   "posting": "View Notice of Sale",
+   "prop_city": "Poynette",
+   "prop_line1": "TESTOWNER F81D16",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-01-04",
+   "tax_link": "View Tax Information"
+  },
+  {
+   "address": "7546 TEST ST",
+   "attorney": "TESTOWNER 8EBDD6",
+   "caption": "TESTOWNER DBADD9",
+   "case_number": "26CV172",
+   "listing": "01/04/2027 11:00 a.m. Canceled 12/17/26",
+   "posting": "View Notice of Sale",
+   "prop_city": "Pardeeville",
+   "prop_line1": "TESTOWNER 15D9E7",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-01-04",
+   "tax_link": "View Tax Information"
+  },
+  {
+   "address": "2667 TEST ST",
+   "attorney": "TESTOWNER 430159",
+   "caption": "TESTOWNER A2BC86",
+   "case_number": "26CV79",
+   "listing": "01/25/2027 11:00 a.m.",
+   "posting": "View Notice of Sale",
+   "prop_city": "Portage",
+   "prop_line1": "TESTOWNER 89949C",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-01-25",
+   "tax_link": "View Tax Information"
+  },
+  {
+   "address": "464 TEST ST",
+   "attorney": "TESTOWNER E8E7AC",
+   "caption": "TESTOWNER 8DC1FC",
+   "case_number": "26CV128",
+   "listing": "02/08/2027 11:00 a.m.",
+   "posting": "View Notice of Sale",
+   "prop_city": "Poynette",
+   "prop_line1": "TESTOWNER D1D4C0",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-02-08",
+   "tax_link": "View Tax Information"
+  },
+  {
+   "address": "7692 TEST ST",
+   "attorney": "TESTOWNER 430159",
+   "caption": "TESTOWNER 4F0885",
+   "case_number": "22CV91",
+   "listing": "02/22/2027 11:00 a.m.",
+   "posting": "",
+   "prop_city": "Portage",
+   "prop_line1": "TESTOWNER 45FBDD",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_date": "2027-02-22",
+   "tax_link": "View Tax Information"
+  }
+ ],
+ "url": "https://www.co.columbia.wi.us/columbiacounty/sheriff/Sheriffs-Office/Foreclosures"
+}

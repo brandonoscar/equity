@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "assessment": "6800",
+   "legal_1": "TESTOWNER 1AABFB",
+   "legal_2": "TESTOWNER 9C06D6",
+   "legal_3": "",
+   "list_as_of": "2026-12-18",
+   "name": "TESTOWNER FE2273",
+   "open_bid": "369.74",
+   "parcel": "02010372"
+  },
+  {
+   "assessment": "116967",
+   "legal_1": "TESTOWNER 89B2B1",
+   "legal_2": "TESTOWNER 7EAA2A",
+   "legal_3": "",
+   "list_as_of": "2026-12-18",
+   "name": "TESTOWNER AA5A8D INC",
+   "open_bid": "4588.26",
+   "parcel": "03008789"
+  },
+  {
+   "assessment": "15300",
+   "legal_1": "TESTOWNER B32AE5",
+   "legal_2": "TESTOWNER 2E17EE",
+   "legal_3": "TESTOWNER E8E2EA",
+   "list_as_of": "2026-12-18",
+   "name": "TESTOWNER 39D406",
+   "open_bid": "17242.13",
+   "parcel": "04006860"
+  },
+  {
+   "assessment": "56133",
+   "legal_1": "TESTOWNER 7063DE",
+   "legal_2": "TESTOWNER 56268D",
+   "legal_3": "TESTOWNER C3262E",
+   "list_as_of": "2026-12-18",
+   "name": "TESTOWNER AB5A0C",
+   "open_bid": "4067.64",
+   "parcel": "04045289"
+  },
+  {
+   "assessment": "6000",
+   "legal_1": "TESTOWNER 5E4EE5",
+   "legal_2": "TESTOWNER F160FF",
+   "legal_3": "TESTOWNER 171561",
+   "list_as_of": "2026-12-18",
+   "name": "TESTOWNER 9F7BA1",
+   "open_bid": "327.34000000000003",
+   "parcel": "05011167"
+  },
+  {
+   "assessment": "15000",
+   "legal_1": "TESTOWNER 77F6D2",
+   "legal_2": "TESTOWNER 4989F9",
+   "legal_3": "",
+   "list_as_of": "2026-12-18",
+   "name": "TESTOWNER 4997FB",
+   "open_bid": "902.33",
+   "parcel": "06001424"
+  }
+ ],
+ "url": "https://gov.allconet.org/DocumentCenter/View/10955"
+}
