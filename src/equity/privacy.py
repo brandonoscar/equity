@@ -12,6 +12,12 @@ adapter has to remember to do this. What is cut, from every free-text column:
 In the name columns also a bare 000-00-0000. Elsewhere that shape can be a parcel or case number,
 so it is kept. Bare dates ('TRUST DATED 1/2/2003') and four bare digits are kept too: nothing says
 they are private. An adapter that knows its source prints them bare cuts them itself.
+
+Document pages (equity.documents) are scrubbed with strip_private(prose=True): running court text
+writes these out in sentences ('Social Security Number is 000-12-3456', 'born on the 2nd day of
+January, 1970'), a bare 000-00-0000 is cut as in a name, and line breaks are kept. The version of
+this filter that scrubbed a page is stored with it (FILTER_VERSION), so a later, stricter filter
+can re-scrub the pages it needs to.
 """
 
 from __future__ import annotations
@@ -19,6 +25,9 @@ from __future__ import annotations
 import re
 from collections.abc import Mapping
 from typing import Any
+
+# Bump when the filter's rules change, so stored pages can be found and re-scrubbed.
+FILTER_VERSION = "p16-r1"
 
 _MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
 _DATE = (
