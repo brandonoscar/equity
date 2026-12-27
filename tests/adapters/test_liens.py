@@ -2697,3 +2697,33 @@ def test_pdf_costs_keeps_only_lines_that_add_up(monkeypatch: pytest.MonkeyPatch)
         ["file", "id", "parcel", "address", "amount"],
         ["s1", "HLTH-2022-000001", "782305131024", "12 TEST ST", "1485.00"],
     ]
+
+
+def test_closed_on_keeps_the_reason_a_source_gives(tmp_path: Path) -> None:
+    closed = [{"field": "vacated", "reason": "vacated"}, {"field": "expires", "reason": "expired"}]
+    cls = lien_adapter_for(load_lien_config(_cfg(tmp_path, closed_on=closed)))
+    rows = [
+        {"ticket": "V1", "docketed": "2020-01-05T00:00:00.000", "last": "TESTOWNER ONE",
+         "vacated": "2021-02-01T00:00:00.000"},
+        {"ticket": "E1", "docketed": "2010-01-05T00:00:00.000", "last": "TESTOWNER TWO",
+         "expires": "2020-01-05T00:00:00.000"},
+        {"ticket": "F1", "docketed": "2020-01-05T00:00:00.000", "last": "TESTOWNER THREE",
+         "expires": "2030-01-05T00:00:00.000"},  # not yet expired on the day it was read
+        {"ticket": "B1", "docketed": "2020-01-05T00:00:00.000", "last": "TESTOWNER FOUR",
+         "vacated": "2019-01-01T00:00:00.000"},  # a date before filing closes nothing
+    ]  # fmt: skip
+    body = json.dumps({"dataset": "abcd-1234", "where": "1=1", "rows": rows}).encode()
+    out = [(r.table, dict(r.row)) for r in cls().normalize(Fetched(cls.source_id, "x", AT, 200,
+                                                                   body, ""))]  # fmt: skip
+    inst = {r["instrument_number"]: r for t, r in out if t == "instrument"}
+    assert set(inst) == {"V1", "V1-VACATED", "E1", "E1-EXPIRED", "F1", "B1"}
+    assert (inst["V1-VACATED"]["doc_type"], inst["V1-VACATED"]["doc_type_raw"],
+            str(inst["V1-VACATED"]["recorded_on"])) == ("RELEASE", "test judgment vacated",
+                                                       "2021-02-01")  # fmt: skip
+    assert inst["E1-EXPIRED"]["doc_type_raw"] == "test judgment expired"
+    refs = {(r["from_uid"], r["to_uid"], r["ref_type"]) for t, r in out if t == "instrument_ref"}
+    uid = {k: v["instrument_uid"] for k, v in inst.items()}
+    assert refs == {(uid["V1-VACATED"], uid["V1"], "releases"),
+                    (uid["E1-EXPIRED"], uid["E1"], "releases")}  # fmt: skip
+    with pytest.raises(LienConfigError, match="closed_on"):
+        load_lien_config(_cfg(tmp_path, closed_on=[{"field": "x", "reason": "Not A Word"}]))

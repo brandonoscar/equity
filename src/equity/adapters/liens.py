@@ -387,6 +387,12 @@ Config keys:
                       when}]: the tax-sale stages the list prints, as tax_sale_event rows on
                       the lien's parcels (equity.adapters.tax_sale_events)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
+  closed_on           optional [{field, reason}]: other dates the source prints that close the
+                      lien, each with the reason it gives (a NYS tax warrant's vacate and
+                      expiration dates): one RELEASE instrument per reason with the earliest
+                      such date on or after filing and not after retrieval, its doc_type_raw
+                      '<doc_type_raw> <reason>' (the reason kept, not turned into 'satisfied'),
+                      its number '<uid>-<REASON>', and a releases instrument_ref
   lapse_date          optional field: the filing's lapse date as the filing office states it
                       (a UCC financing statement's), loaded as maturity_date; a year-9999 date
                       means none (ct.sots.liens). When a filing's rows print different dates
@@ -761,6 +767,10 @@ def load_lien_config(path: Path) -> LienConfig:
     missing = [k for k in need if k not in data]
     if missing:
         raise LienConfigError(f"{path.name}: missing {missing}")
+    for spec in data.get("closed_on") or []:
+        if not (isinstance(spec, dict) and spec.get("field")
+                and re.fullmatch(r"[a-z_]+", str(spec.get("reason") or ""))):  # fmt: skip
+            raise LienConfigError(f"{path.name}: closed_on needs a field and a lower-case reason")
     if data.get("partition", "year") not in ("year", "month", "none", "oid"):
         raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
     if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
@@ -3044,8 +3054,33 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+            yield from self._closings(ctx, uid, uid_raw, rows, recorded, doc_raw,
+                                      fetched.retrieved_at.date())  # fmt: skip
         for number in sorted(amended):
             yield from self._amendment(fetched, number, amended[number])
+
+    def _closings(self, ctx: RecordContext, uid: str, uid_raw: str,
+                  rows: list[Mapping[str, Any]], recorded: date, doc_raw: str,
+                  today: date) -> Iterator[NormalizedRow]:  # fmt: skip
+        """Config closed_on: each closing date the source prints, as a release that keeps its
+        reason (module docstring)."""
+        for spec in self.config.get("closed_on") or []:
+            reason = str(spec["reason"])
+            days = [d for d in (_date(r.get(spec["field"])) for r in rows)
+                    if d is not None and recorded <= d <= today]  # fmt: skip
+            if not days:
+                continue
+            rel_uid = stable_id(self.source_id, reason, uid_raw)
+            yield ctx.fact(
+                "instrument", instrument_uid=rel_uid,
+                instrument_number=f"{uid_raw}-{reason.upper()}", book_type=None, book=None,
+                page=None, doc_type_raw=f"{doc_raw} {reason}", doc_type="RELEASE",
+                recorded_on=min(days), recorded_seq=None, executed_on=None, consideration=None,
+                principal_amount=None, max_secured_amount=None, maturity_date=None,
+                amount_source=None, legal_desc_raw=None,
+            )  # fmt: skip
+            yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid, ref_type="releases",
+                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
 
     def _link_evidence(
         self, rows: list[Mapping[str, Any]], parcel_uid: str | None
