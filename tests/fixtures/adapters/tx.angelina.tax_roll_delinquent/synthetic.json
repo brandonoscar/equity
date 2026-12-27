@@ -1,0 +1,68 @@
+{
+ "file": "https://example.org/made-up-export.zip",
+ "rows": [
+  {
+   "account": "42",
+   "addr1": "1 TEST ST",
+   "addr2": "",
+   "amount": "140.50",
+   "city": "LUFKIN",
+   "codes": [],
+   "deferred": true,
+   "installment": false,
+   "judged": null,
+   "lawsuits": [
+    "J T-1"
+   ],
+   "owner1": "TESTOWNER ONE",
+   "prop_type": "R",
+   "state": "TX",
+   "years": [
+    2019,
+    2024
+   ],
+   "zip": "759010000"
+  },
+  {
+   "account": "43",
+   "addr1": "1 TEST ST",
+   "addr2": "",
+   "amount": "5.00",
+   "bankruptcies": [
+    "B-1"
+   ],
+   "city": "LUFKIN",
+   "codes": [],
+   "deferred": false,
+   "installment": false,
+   "judged": null,
+   "lawsuits": [],
+   "owner1": "TESTOWNER ONE",
+   "prop_type": "M",
+   "state": "TX",
+   "years": [
+    2024
+   ],
+   "zip": "759010000"
+  },
+  {
+   "account": "44",
+   "addr1": "1 TEST ST",
+   "addr2": "",
+   "amount": "3.00",
+   "city": "LUFKIN",
+   "codes": [],
+   "deferred": false,
+   "installment": true,
+   "judged": null,
+   "lawsuits": [],
+   "owner1": "TESTOWNER ONE",
+   "prop_type": "N",
+   "state": "TX",
+   "years": [
+    2024
+   ],
+   "zip": "759010000"
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "control_number": "00018",
+   "deed_ref": "2014-255996",
+   "municipality": "ARMAGH BOROUGH",
+   "owner": "TESTOWNER A1CD40",
+   "parcel_id": "01-002-100.00..-000",
+   "printed_id": "01-002-100.00..-000#00018",
+   "property_desc": "0.50 AC COMMERCIAL",
+   "starting_bid": "21,791.94"
+  },
+  {
+   "control_number": "00250",
+   "deed_ref": "0603-000257",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 2E8776",
+   "parcel_id": "02-017-107.00..-000",
+   "printed_id": "02-017-107.00..-000#00250",
+   "property_desc": "1.00 AC RESIDENTIAL",
+   "starting_bid": "7,193.64"
+  },
+  {
+   "control_number": "00375",
+   "deed_ref": "2010-209021",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 65B853",
+   "parcel_id": "02-017-103.00..-000",
+   "printed_id": "02-017-103.00..-000#00375",
+   "property_desc": "4.03 AC MANUF. HOME",
+   "starting_bid": "6,892.85"
+  },
+  {
+   "control_number": "00160",
+   "deed_ref": "2021-322726",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 4F759E",
+   "parcel_id": "02-025-206.00..-000",
+   "printed_id": "02-025-206.00..-000#00160",
+   "property_desc": "0.80 AC RESIDENTIAL",
+   "starting_bid": "11,235.39"
+  },
+  {
+   "control_number": "00978",
+   "deed_ref": "",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 65C942",
+   "parcel_id": "02-001-119.00..-001",
+   "printed_id": "02-001-119.00..-001#00978",
+   "property_desc": "MANUF. HOME",
+   "starting_bid": "443.44"
+  },
+  {
+   "control_number": "00471",
+   "deed_ref": "2024-345727",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 27914C",
+   "parcel_id": "02-017-109.00..-000",
+   "printed_id": "02-017-109.00..-000#00471",
+   "property_desc": "0.88 AC MANUF. HOME",
+   "starting_bid": "6,965.05"
+  },
+  {
+   "control_number": "00726",
+   "deed_ref": "2019-300611",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER DAE251",
+   "parcel_id": "02-006-138.00..-000",
+   "printed_id": "02-006-138.00..-000#00726",
+   "property_desc": "0.93 AC MANUF. HOME",
+   "starting_bid": "2,686.41"
+  },
+  {
+   "control_number": "01384",
+   "deed_ref": "1628-000228",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER D2501B",
+   "parcel_id": "02-023-119.00..-000",
+   "printed_id": "02-023-119.00..-000#01384",
+   "property_desc": "2.00 AC RESIDENTIAL",
+   "starting_bid": "4,889.50"
+  },
+  {
+   "control_number": "01150",
+   "deed_ref": "2021-322194",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 857A4F",
+   "parcel_id": "02-017-132.00..-000",
+   "printed_id": "02-017-132.00..-000#01150",
+   "property_desc": "22.00 AC RESIDENTIAL",
+   "starting_bid": "13,267.51"
+  },
+  {
+   "control_number": "00826",
+   "deed_ref": "2024-342678",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 33D7A0",
+   "parcel_id": "02-016-103.04A1-000",
+   "printed_id": "02-016-103.04A1-000#00826",
+   "property_desc": "1.88 AC MANUF. HOME",
+   "starting_bid": "2,321.28"
+  },
+  {
+   "control_number": "01519",
+   "deed_ref": "2016-274275",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER B1F222",
+   "parcel_id": "02-027-506.00..-000",
+   "printed_id": "02-027-506.00..-000#01519",
+   "property_desc": "1.26 AC RESIDENTIAL",
+   "starting_bid": "7,915.29"
+  },
+  {
+   "control_number": "52451",
+   "deed_ref": "2012-237007",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 7856DB",
+   "parcel_id": "02-031-110.00..-000",
+   "printed_id": "02-031-110.00..-000#52451",
+   "property_desc": "MANUF. HOME",
+   "starting_bid": "4,466.42"
+  },
+  {
+   "control_number": "01607",
+   "deed_ref": "0797-000260",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 33A422",
+   "parcel_id": "02-017-110.03..-000",
+   "printed_id": "02-017-110.03..-000#01607",
+   "property_desc": "0.92 AC RESIDENTIAL",
+   "starting_bid": "4,725.55"
+  },
+  {
+   "control_number": "01608",
+   "deed_ref": "0765-000542",
+   "municipality": "ARMSTRONG TOWNSHIP",
+   "owner": "TESTOWNER 57ADEB",
+   "parcel_id": "02-017-110.06..-000",
+   "printed_id": "02-017-110.06..-000#01608",
+   "property_desc": "3.49 AC RESIDENTIAL",
+   "starting_bid": "6,697.00"
+  },
+  {
+   "control_number": "01950",
+   "deed_ref": "1611-000050",
+   "municipality": "BANKS TOWNSHIP",
+   "owner": "TESTOWNER 5D74AE",
+   "parcel_id": "03-010-121.02..-000",
+   "printed_id": "03-010-121.02..-000#01950",
+   "property_desc": "1.68 AC OUTBUILDING",
+   "starting_bid": "2,109.55"
+  },
+  {
+   "control_number": "02002",
+   "deed_ref": "2022-330438",
+   "municipality": "BANKS TOWNSHIP",
+   "owner": "TESTOWNER 78DA50",
+   "parcel_id": "03-004-102.00..-000",
+   "printed_id": "03-004-102.00..-000#02002",
+   "property_desc": "85.69 AC RESIDENTIAL",
+   "starting_bid": "5,988.95"
+  },
+  {
+   "control_number": "50861",
+   "deed_ref": "2010-214292",
+   "municipality": "BANKS TOWNSHIP",
+   "owner": "TESTOWNER A0F7F4",
+   "parcel_id": "03-010-109.04..-000",
+   "printed_id": "03-010-109.04..-000#50861",
+   "property_desc": "1.98 AC RESIDENTIAL",
+   "starting_bid": "1,082.35"
+  },
+  {
+   "control_number": "01749",
+   "deed_ref": "1564-000341",
+   "municipality": "BANKS TOWNSHIP",
+   "owner": "TESTOWNER 3E124C",
+   "parcel_id": "03-010-109.01A.-000",
+   "printed_id": "03-010-109.01A.-000#01749",
+   "property_desc": "1.59 AC RESIDENTIAL",
+   "starting_bid": "4,754.63"
+  },
+  {
+   "control_number": "02231",
+   "deed_ref": "2022-326339",
+   "municipality": "BANKS TOWNSHIP",
+   "owner": "TESTOWNER 01C175",
+   "parcel_id": "03-010-120.00..-000",
+   "printed_id": "03-010-120.00..-000#02231",
+   "property_desc": "61.83 AC RESIDENTIAL",
+   "starting_bid": "7,138.18"
+  },
+  {
+   "control_number": "49435",
+   "deed_ref": "1196-000297",
+   "municipality": "BANKS TOWNSHIP",
+   "owner": "TESTOWNER 513329",
+   "parcel_id": "03-008-148.00..-000",
+   "printed_id": "03-008-148.00..-000#49435",
+   "property_desc": "3.31 AC MANUF. HOME",
+   "starting_bid": "3,171.15"
+  }
+ ],
+ "url": "https://www.indianacountypa.gov/wp-content/uploads/Website-Public-Listing.pdf"
+}

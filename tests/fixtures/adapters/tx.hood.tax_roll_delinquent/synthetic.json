@@ -1,0 +1,46 @@
+{
+ "file": "https://example.org/made-up-export.zip",
+ "rows": [
+  {
+   "account": "R000000002",
+   "addr1": "1 TEST ST",
+   "addr2": "",
+   "amount": "100.00",
+   "city": "GRANBURY",
+   "codes": [],
+   "deferred": false,
+   "installment": false,
+   "judged": null,
+   "lawsuits": [],
+   "owner1": "TESTOWNER A",
+   "prop_type": "R",
+   "state": "TX",
+   "years": [
+    2020
+   ],
+   "zip": "76048"
+  },
+  {
+   "account": "R000012345",
+   "addr1": "1 TEST ST",
+   "addr2": "",
+   "amount": "65.50",
+   "city": "GRANBURY",
+   "codes": [],
+   "deferred": false,
+   "installment": false,
+   "judged": "2022-03-02",
+   "lawsuits": [
+    "T2021001"
+   ],
+   "owner1": "TESTOWNER A",
+   "prop_type": "R",
+   "state": "TX",
+   "years": [
+    2020,
+    2021
+   ],
+   "zip": "76048"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "export": "https://example.org/made-up-export.zip",
+ "file_date": null,
+ "rows": [
+  {
+   "account": "10",
+   "assessed": "90000",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2021-08-04",
+     "number": "202100050148",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "80000",
+   "land": "20000",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TEMPLE",
+   "mail_state": "TX",
+   "mail_zip": "76501",
+   "market": "100000",
+   "owners": [
+    {
+     "name": "TESTOWNER, NEW",
+     "seq": 1
+    }
+   ],
+   "situs_address": "1 TEST ST",
+   "situs_city": "TEMPLE",
+   "situs_zip": null,
+   "state_class": "A1",
+   "tax_year": 2026
+  },
+  {
+   "account": "11",
+   "assessed": "90000",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "80000",
+   "land": "20000",
+   "mail_address1": "1 TEST ST",
+   "mail_address2": "",
+   "mail_city": "TEMPLE",
+   "mail_state": "TX",
+   "mail_zip": "76501",
+   "market": "100000",
+   "owners": [
+    {
+     "name": "TESTOWNER, NEW",
+     "seq": 1
+    }
+   ],
+   "situs_address": "1 TEST ST",
+   "situs_city": "TEMPLE",
+   "situs_zip": null,
+   "state_class": "A1",
+   "tax_year": 2026
+  }
+ ],
+ "slice": [
+  0,
+  1
+ ]
+}
