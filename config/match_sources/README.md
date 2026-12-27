@@ -1,7 +1,7 @@
 # Extra sources for the weekly match
 
 One file per run, named after its key in `STATES` (`src/equity/matching/resolve.py`), such as
-`debtors/FL.yaml` or `owners/PA-ALLEGHENY.yaml`. Each is added to that run's own list when the
+`debtors/FL.yaml`, `courts/UT.yaml` or `owners/PA-ALLEGHENY.yaml`. Each is added to that run's own list when the
 matcher starts. A mistake (an unknown run, a source the run already reads, a missing
 `doc_types`) stops the matcher with the file's name.
 
@@ -17,9 +17,12 @@ A recorder index also holds deeds, mortgages and releases, and a release names a
 name the document types that are debts. Use `all` only for a list that holds nothing but debts.
 Every debtor source also needs its kind in `config/debt_kinds.yaml`.
 
-`owners/<RUN>.yaml`:
+`courts/<RUN>.yaml` (sources stored as court cases and judgments) and `owners/<RUN>.yaml`:
 
 ```yaml
 sources:
   - xx.county.parcels
 ```
+
+A source named here is also built by the hosted loader (`equity.lake.match_run_sources`) until its
+load is finished, so do not add one that a session is still loading.
