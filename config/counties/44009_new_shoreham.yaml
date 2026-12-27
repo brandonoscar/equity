@@ -1,0 +1,30 @@
+source_id: ri.new_shoreham.parcels
+state: RI
+# Town of New Shoreham (Block Island) (RI, Washington County) parcels with the assessor's records
+# (2,229 rows with an owner on 2026-12-23, edited 2026-07-07): owner, co-owner, mailing address.
+# 'parcels current through 12/31/2025; ownership extract 7/7/2026'. ri.statewide.parcels has no
+# owner names.
+layer_url: https://services2.arcgis.com/sM9etn5CxYxjHglg/arcgis/rest/services/Parcels2018/FeatureServer/0
+filter: "PLATLOTSUB IS NOT NULL AND OWN_NAME1 > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "009"}
+# PLATLOTSUB is unique only within the town: 'BI ' is its code in RIDEM's ids.
+parcel_id_prefix: "BI "
+fields:
+  parcel_id: PLATLOTSUB
+  owner1: OWN_NAME1
+  owner2: OWN_NAME2
+  mail_line1: MAD_MAIL_A
+  mail_city: MAD_MAIL_C
+  mail_state: MAD_MAIL_S
+  mail_zip: MAD_MAIL_Z
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=083a569d6de24960bb53998461b223f0
+  summary: "Town of New Shoreham (Block Island), RI ArcGIS Online account, item 'Parcels', credit 'Town of New Shoreham', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

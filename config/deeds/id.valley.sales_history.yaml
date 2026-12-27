@@ -1,0 +1,35 @@
+source_id: id.valley.sales_history
+state: ID
+county_fips: "16085"
+# Valley County, Idaho 'ParcelsForReporting' (the layer id.valley.parcels reads): each parcel's
+# last three transfers side by side, newest first, with the seller and the recorder's instrument
+# number. No buyer and no price is published (Idaho does not disclose sale prices).
+api: arcgis
+layer_url: https://services6.arcgis.com/ikurHvtarxfN6u3u/arcgis/rest/services/ParcelsForReporting/FeatureServer/0
+where: "Sale1D > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELNO, Sale1D, GrantorName1, Doc1Num, Sale2D, GrantorName2, Doc2Num,
+         Sale3D, GrantorName3, Doc3Num]
+partition: none
+first_year: 1901
+sales_per_row:
+  count: 3
+  fields:
+    SALE_DATE: "Sale{n}D"
+    SELLER: "GrantorName{n}"
+    DOC_NUMBER: "Doc{n}Num"
+date_field: SALE_DATE
+date_format: {SALE_DATE: mdy}
+uid: [PARCELNO, SALE_DATE, DOC_NUMBER]
+doc_type: DEED
+doc_type_raw: Valley County ID assessor transfer
+parties:
+  - {role: grantor, name: SELLER}
+parcel: {kind: pin, field: PARCELNO, county_fips: "16085"}   # = id.valley.parcels parcel_id
+use_restrictions: [no_mailing_list]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3be67ea08de9420bb106b921d58f25d6
+  summary: "Same layer and terms as id.valley.parcels: Valley County, Idaho GIS, public, no login, token or fee, licenseInfo empty (read 2026-12-24), no use, resale or redistribution clause. Idaho Code 74-120 (lists of persons prepared by any Idaho public agency): no such list may be used as a mailing list or telephone list unless Idaho law expressly permits it; recorded as no_mailing_list, as for id.statewide.parcels. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

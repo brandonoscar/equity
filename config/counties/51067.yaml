@@ -1,0 +1,43 @@
+source_id: va.franklin_county.parcels
+state: VA
+# Franklin County (VA) 'Franklin Co VA - Tax Parcels' on the County's ArcGIS Online organization
+# (item owner FC.GIS, the County GIS Office; 49,475 rows on 2026-12-18, data last edited
+# 2026-06-17; owner_name on 48,990): tax parcel polygons with the Commissioner of the Revenue's
+# owner, owner mailing address, site address, land / improvement / total assessed values, land
+# use, zoning and the deed book and page of the last transfer. 326 rows without a PIN (rights
+# of way, water) are skipped. Site address (FULLADDR) is filled on 34,459 rows.
+# owner_zip_ (ZIP+4, 628 rows), legal description, grantor, plat, will and instrument fields
+# and the consideration (sale price and date) are not mapped.
+layer_url: https://services9.arcgis.com/AzdpqVmJ5GjGWCoI/arcgis/rest/services/FranklinCoVA_TaxParcels_View/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "067"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN         # '0050009900'
+  owner1: owner_name
+  mail_line1: owner_addr
+  mail_city: owner_city
+  mail_state: owner_stat
+  mail_zip: owner_zip
+  situs_line1: FULLADDR
+  situs_state: {const: VA}
+  situs_zip: ZipCode
+  land_value: land_value
+  bldg_value: improvemen
+  total_value: total_asse
+  land_use_code: land_use_c   # '20'
+  land_use_desc: land_use_1   # 'SINGLE FAMILY SUBURB - RES'
+  zoning: zoning
+  deed_book: deed_book
+  deed_page: deed_page
+extra_pii: [legal_desc, legal_de_1, legal_de_2, legal_de_3, grantor, descriptio]
+value_basis: "land_value / improvemen / total_asse = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); total_asse is above 0 on 48,649 rows. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year (the hosted data was last edited 2026-06-17). deed_book / deed_page = the Circuit Court book and page of the last transfer (filled on 45,315 rows), carried on owner rows; the date beside it (consider_1) is the consideration (sale) date, not a recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4becd764cf9f4471a2ee35e1152a8558
+  summary: "Franklin County, VA ArcGIS Online organization (item owner FC.GIS), item 'Franklin Co VA - Tax Parcels' ('A shapefile view of Tax Parcels created for public distribution via the county's Open Data Hub'), public hosted feature service, no login, token or fee. licenseInfo (read 2026-12-18): 'compiled from various sources ... for the primary use of Franklin County ... provided for reference purposes only ... provided \"as is\" and neither Franklin County nor its employees shall be held responsible for their inappropriate use'; no resale, redistribution, commercial-use or mailing-list clause, and none on the organization's other public items (the VGIN imagery items quote only the Va. Code 54.1-402 survey disclaimer). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

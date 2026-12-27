@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "amount": "7,199.33",
+   "deed_book": "10501",
+   "deed_page": "326",
+   "fiscal_year": "2025",
+   "location": "TESTOWNER ED31DA",
+   "owner": "TESTOWNER CEDCB4 LLC",
+   "parcel_number": "093-054-00-00"
+  },
+  {
+   "amount": "893.79",
+   "deed_book": "8865",
+   "deed_page": "181",
+   "fiscal_year": "2025",
+   "location": "TESTOWNER 6BE23C",
+   "owner": "TESTOWNER 393973",
+   "parcel_number": "098-020-00-00"
+  },
+  {
+   "amount": "1,594.29",
+   "deed_book": "3704",
+   "deed_page": "168",
+   "fiscal_year": "2025",
+   "location": "TESTOWNER 1299A7",
+   "owner": "TESTOWNER F129D2",
+   "parcel_number": "098-010-00-00"
+  },
+  {
+   "amount": "2,067.84",
+   "deed_book": "3704",
+   "deed_page": "168",
+   "fiscal_year": "2025",
+   "location": "TESTOWNER FC674A",
+   "owner": "TESTOWNER F129D2",
+   "parcel_number": "098-010-00-02"
+  },
+  {
+   "amount": "2,049.17",
+   "deed_book": "3704",
+   "deed_page": "168",
+   "fiscal_year": "2025",
+   "location": "TESTOWNER 39B23A",
+   "owner": "TESTOWNER F129D2",
+   "parcel_number": "098-010-00-03"
+  },
+  {
+   "amount": "4,237.64",
+   "deed_book": "9079",
+   "deed_page": "234",
+   "fiscal_year": "2025",
+   "location": "TESTOWNER 454B68",
+   "owner": "TESTOWNER 5B3E7F",
+   "parcel_number": "115-051-00-00"
+  }
+ ],
+ "url": "https://www.lunenburgma.gov/DocumentCenter/View/4306/FY2025-NOTICE-OF-TAX-TAKING"
+}

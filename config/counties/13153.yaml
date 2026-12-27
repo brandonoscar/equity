@@ -1,0 +1,24 @@
+source_id: ga.houston.parcels
+state: GA
+# Houston County (GA) parcels with the Tax Assessors' owner name, published by the Middle Georgia
+# Regional Commission on the Georgia Association of Regional Commissions' ArcGIS Online
+# organization (item HoustonCoParcels_withOwner, owner nwilliams_MGRC; 68,166 rows on
+# 2026-12-18, data edited 2025-03-20; LASTNAME empty on 275, PARCEL_NO empty on 218): owner name
+# only. The layer has no owner mailing address.
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/HoustonCoParcels_withOwner/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "153"}
+fields:
+  parcel_id: PARCEL_NO   # '00044A    190000' (whitespace removed in the key); PIN '44A-190' is the map label
+  owner1: LASTNAME       # the full owner string despite the name
+  zoning: ZONINGCODE
+value_basis: "CURR_VAL (the WinGAP current value) is present but the layer has no tax-year field and its data were last edited 2025-03-20, so it is not a current value and no values or tax_year are mapped; no assessment facts are emitted. The property address (ADDRESS, ParcelCity, ZIP_CODE) is not mapped: ADDRESS starts with a 0 house number on 3,830 rows, which would put a false house number on the line. LAT and LON hold map labels, not coordinates, and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c40c689d43ea401bbecee7ea70f9d05f
+  summary: "Middle Georgia Regional Commission item 'HoustonCoParcels_withOwner' (owner nwilliams_MGRC) on the Georgia Association of Regional Commissions' ArcGIS Online organization (GARC), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

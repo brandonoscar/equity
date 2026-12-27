@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 2F94B2",
+   "OBJECTID": 1,
+   "PRCLID": " 29D  8    61",
+   "ZIP": "22554-6833"
+  },
+  {
+   "CITY": "FREDERICKSBURG",
+   "FULLADD": "TESTOWNER 333F05",
+   "OBJECTID": 2,
+   "PRCLID": " 36A  2    57",
+   "ZIP": "22406-4335"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER AE4518",
+   "OBJECTID": 3,
+   "PRCLID": " 29H       61",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 103A59",
+   "OBJECTID": 4,
+   "PRCLID": " 29H       48",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 360777",
+   "OBJECTID": 5,
+   "PRCLID": " 29D  4   142",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 4592D9",
+   "OBJECTID": 6,
+   "PRCLID": " 29D  8    11",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "Fredericksburg",
+   "FULLADD": "TESTOWNER C1C5A7",
+   "OBJECTID": 7,
+   "PRCLID": " 38        53",
+   "ZIP": "22406-4539"
+  },
+  {
+   "CITY": " ",
+   "FULLADD": "",
+   "OBJECTID": 8,
+   "PRCLID": " 38        11L",
+   "ZIP": " "
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 576FEE",
+   "OBJECTID": 9,
+   "PRCLID": " 29G  1     H",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER E3B070",
+   "OBJECTID": 10,
+   "PRCLID": " 29D  2   102",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER B2A4DF",
+   "OBJECTID": 11,
+   "PRCLID": " 28        98",
+   "ZIP": "22554-6915"
+  },
+  {
+   "CITY": "FREDERICKSBURG",
+   "FULLADD": "TESTOWNER 88D89A",
+   "OBJECTID": 12,
+   "PRCLID": " 37        49K",
+   "ZIP": "22406-4411"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 1D01CE",
+   "OBJECTID": 13,
+   "PRCLID": " 29D  5   149",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 6917CD",
+   "OBJECTID": 14,
+   "PRCLID": " 29        20A",
+   "ZIP": "22554-6830"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 4E3045",
+   "OBJECTID": 15,
+   "PRCLID": " 29D  4   195",
+   "ZIP": "22554-7916"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 46FFAA",
+   "OBJECTID": 16,
+   "PRCLID": " 29D  8   216",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER BE1F6A",
+   "OBJECTID": 17,
+   "PRCLID": " 29D  2   231",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 563780",
+   "OBJECTID": 18,
+   "PRCLID": " 29D  7    97",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER ACCE56",
+   "OBJECTID": 19,
+   "PRCLID": " 29        60B",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER C4748B",
+   "OBJECTID": 20,
+   "PRCLID": " 29D  3   135",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER EBEE2B",
+   "OBJECTID": 21,
+   "PRCLID": " 29D  2   263",
+   "ZIP": "22554-7916"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 6EB6D6",
+   "OBJECTID": 22,
+   "PRCLID": " 29D  4   192",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "STAFFORD",
+   "FULLADD": "TESTOWNER 57AA6B",
+   "OBJECTID": 23,
+   "PRCLID": " 29D  8    57",
+   "ZIP": "22554"
+  },
+  {
+   "CITY": "FREDERICKSBURG",
+   "FULLADD": "TESTOWNER BA3ECE",
+   "OBJECTID": 24,
+   "PRCLID": " 37        60B",
+   "ZIP": "22406"
+  },
+  {
+   "CITY": "FREDERICKSBURG",
+   "FULLADD": "TESTOWNER 0A0E3E",
+   "OBJECTID": 25,
+   "PRCLID": " 37        65A",
+   "ZIP": "22406-4514"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/qKiA6JuCrE2l72iL/arcgis/rest/services/Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -77.441712,
+    38.4488568
+   ]
+  },
+  {
+   "centroid": [
+    -77.5051754,
+    38.4091384
+   ]
+  },
+  {
+   "centroid": [
+    -77.4445094,
+    38.441198
+   ]
+  },
+  {
+   "centroid": [
+    -77.446509,
+    38.4418396
+   ]
+  },
+  {
+   "centroid": [
+    -77.4463036,
+    38.453797
+   ]
+  },
+  {
+   "centroid": [
+    -77.444491,
+    38.4481157
+   ]
+  },
+  {
+   "centroid": [
+    -77.4357277,
+    38.4013576
+   ]
+  },
+  {
+   "centroid": [
+    -77.4482377,
+    38.4020224
+   ]
+  },
+  {
+   "centroid": [
+    -77.4271877,
+    38.4340616
+   ]
+  },
+  {
+   "centroid": [
+    -77.4418418,
+    38.452221
+   ]
+  },
+  {
+   "centroid": [
+    -77.4677678,
+    38.4282014
+   ]
+  },
+  {
+   "centroid": [
+    -77.4793861,
+    38.4136461
+   ]
+  },
+  {
+   "centroid": [
+    -77.4473006,
+    38.4547946
+   ]
+  },
+  {
+   "centroid": [
+    -77.4476505,
+    38.4440182
+   ]
+  },
+  {
+   "centroid": [
+    -77.4463196,
+    38.4564285
+   ]
+  },
+  {
+   "centroid": [
+    -77.4426032,
+    38.4473894
+   ]
+  },
+  {
+   "centroid": [
+    -77.443398,
+    38.4530878
+   ]
+  },
+  {
+   "centroid": [
+    -77.4414552,
+    38.4514529
+   ]
+  },
+  {
+   "centroid": [
+    -77.4154054,
+    38.4399675
+   ]
+  },
+  {
+   "centroid": [
+    -77.4453457,
+    38.4528166
+   ]
+  },
+  {
+   "centroid": [
+    -77.4414435,
+    38.4527983
+   ]
+  },
+  {
+   "centroid": [
+    -77.4464792,
+    38.4559974
+   ]
+  },
+  {
+   "centroid": [
+    -77.4406861,
+    38.4488194
+   ]
+  },
+  {
+   "centroid": [
+    -77.465511,
+    38.4153608
+   ]
+  },
+  {
+   "centroid": [
+    -77.4621785,
+    38.410067
+   ]
+  }
+ ],
+ "where": "1=1"
+}

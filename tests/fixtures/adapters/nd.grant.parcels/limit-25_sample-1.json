@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "Address1": "2547 TEST ST",
+   "Address2": null,
+   "City": "NEW LEIPZIG",
+   "OBJECTID": 1,
+   "PIN": "15590900",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 4E139E",
+   "Zip": 58562
+  },
+  {
+   "Address1": "328 TEST ST",
+   "Address2": null,
+   "City": "RALEIGH",
+   "OBJECTID": 2,
+   "PIN": "24313000-RES",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER C0D81D",
+   "Zip": 58564
+  },
+  {
+   "Address1": "8270 TEST ST",
+   "Address2": null,
+   "City": "CARSON",
+   "OBJECTID": 3,
+   "PIN": "47001000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 2825AD",
+   "Zip": 58529
+  },
+  {
+   "Address1": "2735 TEST ST",
+   "Address2": null,
+   "City": "MORRISTOWN",
+   "OBJECTID": 4,
+   "PIN": "45028400",
+   "State": "SD",
+   "TAXPAYER": "TESTOWNER 60F4B4",
+   "Zip": 57645
+  },
+  {
+   "Address1": "6616 TEST ST",
+   "Address2": null,
+   "City": "CARSON",
+   "OBJECTID": 5,
+   "PIN": "11524101-RD",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 4E8D0F",
+   "Zip": 58529
+  },
+  {
+   "Address1": "8688 TEST ST",
+   "Address2": null,
+   "City": "BISMARCK",
+   "OBJECTID": 6,
+   "PIN": "06641000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 05AA4B",
+   "Zip": 58504
+  },
+  {
+   "Address1": "3291 TEST ST",
+   "Address2": null,
+   "City": "ELGIN",
+   "OBJECTID": 7,
+   "PIN": "61063701",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 861B0E",
+   "Zip": 58533
+  },
+  {
+   "Address1": "1383 TEST ST",
+   "Address2": null,
+   "City": "ALMONT",
+   "OBJECTID": 8,
+   "PIN": "08619100",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER DFCE4D",
+   "Zip": 58520
+  },
+  {
+   "Address1": "7530 TEST ST",
+   "Address2": null,
+   "City": "ELGIN",
+   "OBJECTID": 9,
+   "PIN": "18460100",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER C15ECE",
+   "Zip": 58533
+  },
+  {
+   "Address1": "7086 TEST ST",
+   "Address2": null,
+   "City": "BISMARCK",
+   "OBJECTID": 10,
+   "PIN": "14570000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 2B6F89",
+   "Zip": 58503
+  },
+  {
+   "Address1": "1201 TEST ST",
+   "Address2": null,
+   "City": "MORRISTOWN",
+   "OBJECTID": 11,
+   "PIN": "44043200",
+   "State": "SD",
+   "TAXPAYER": "TESTOWNER 9CAAFC",
+   "Zip": 57645
+  },
+  {
+   "Address1": "6413 TEST ST",
+   "Address2": null,
+   "City": "NEW LEIPZIG",
+   "OBJECTID": 12,
+   "PIN": "42148400",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 4AEE10",
+   "Zip": 58562
+  },
+  {
+   "Address1": "403 TEST ST",
+   "Address2": null,
+   "City": "CARSON",
+   "OBJECTID": 13,
+   "PIN": "11525200",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 042E29",
+   "Zip": 58529
+  },
+  {
+   "Address1": "1719 TEST ST",
+   "Address2": null,
+   "City": "SHIELDS",
+   "OBJECTID": 14,
+   "PIN": "35193000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 93E900",
+   "Zip": 58569
+  },
+  {
+   "Address1": "4802 TEST ST",
+   "Address2": null,
+   "City": "VALLEY CITY",
+   "OBJECTID": 15,
+   "PIN": "42147000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 54F3E8",
+   "Zip": 58072
+  },
+  {
+   "Address1": "374 TEST ST",
+   "Address2": null,
+   "City": "LEITH",
+   "OBJECTID": 16,
+   "PIN": "32231000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 453BC4",
+   "Zip": 58529
+  },
+  {
+   "Address1": "5598 TEST ST",
+   "Address2": null,
+   "City": "MANDAN",
+   "OBJECTID": 17,
+   "PIN": "02722800",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER CBAA42",
+   "Zip": 58554
+  },
+  {
+   "Address1": "2283 TEST ST",
+   "Address2": null,
+   "City": "CARSON",
+   "OBJECTID": 18,
+   "PIN": "60031200-RD",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER BE8F49",
+   "Zip": 58529
+  },
+  {
+   "Address1": "4483 TEST ST",
+   "Address2": null,
+   "City": "MANDAN",
+   "OBJECTID": 19,
+   "PIN": "36160400",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 74ABB7",
+   "Zip": 58554
+  },
+  {
+   "Address1": "3161 TEST ST",
+   "Address2": null,
+   "City": "SHIELDS",
+   "OBJECTID": 20,
+   "PIN": "22281000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 9FDA06",
+   "Zip": 58569
+  },
+  {
+   "Address1": "328 TEST ST",
+   "Address2": null,
+   "City": "RALEIGH",
+   "OBJECTID": 21,
+   "PIN": "35189100-RD",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER C0D81D",
+   "Zip": 58564
+  },
+  {
+   "Address1": "3432 TEST ST",
+   "Address2": null,
+   "City": "FLASHER",
+   "OBJECTID": 22,
+   "PIN": "38105400",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 7CE066",
+   "Zip": 58535
+  },
+  {
+   "Address1": "4668 TEST ST",
+   "Address2": null,
+   "City": "PLAIN CITY",
+   "OBJECTID": 23,
+   "PIN": "45027900",
+   "State": "UT",
+   "TAXPAYER": "TESTOWNER 56F0BA",
+   "Zip": 84404
+  },
+  {
+   "Address1": "4225 TEST ST",
+   "Address2": "3847 TEST ST",
+   "City": "GLEN ULLIN",
+   "OBJECTID": 24,
+   "PIN": "03730000",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER FBA05F",
+   "Zip": 58631
+  },
+  {
+   "Address1": "7452 TEST ST",
+   "Address2": null,
+   "City": "ELGIN",
+   "OBJECTID": 25,
+   "PIN": "19442400",
+   "State": "ND",
+   "TAXPAYER": "TESTOWNER 2EF837",
+   "Zip": 58533
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_GrantND/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -102.0328062,
+    46.4610924
+   ]
+  },
+  {
+   "centroid": [
+    -101.3311421,
+    46.2847404
+   ]
+  },
+  {
+   "centroid": [
+    -101.4222971,
+    46.1143236
+   ]
+  },
+  {
+   "centroid": [
+    -101.6613399,
+    46.0143876
+   ]
+  },
+  {
+   "centroid": [
+    -101.5497069,
+    46.5009357
+   ]
+  },
+  {
+   "centroid": [
+    -101.7197799,
+    46.577913
+   ]
+  },
+  {
+   "centroid": [
+    -101.8423452,
+    46.3942122
+   ]
+  },
+  {
+   "centroid": [
+    -101.4292328,
+    46.5705368
+   ]
+  },
+  {
+   "centroid": [
+    -101.7535027,
+    46.3828839
+   ]
+  },
+  {
+   "centroid": [
+    -101.8868362,
+    46.4975279
+   ]
+  },
+  {
+   "centroid": [
+    -101.8116461,
+    46.0275682
+   ]
+  },
+  {
+   "centroid": [
+    -101.9217699,
+    46.1860968
+   ]
+  },
+  {
+   "centroid": [
+    -101.5028317,
+    46.4983128
+   ]
+  },
+  {
+   "centroid": [
+    -101.2765691,
+    46.2445418
+   ]
+  },
+  {
+   "centroid": [
+    -101.9932902,
+    46.1873225
+   ]
+  },
+  {
+   "centroid": [
+    -101.6610966,
+    46.2732928
+   ]
+  },
+  {
+   "centroid": [
+    -101.8913466,
+    46.670647
+   ]
+  },
+  {
+   "centroid": [
+    -101.5698803,
+    46.4150803
+   ]
+  },
+  {
+   "centroid": [
+    -101.2453007,
+    46.1938711
+   ]
+  },
+  {
+   "centroid": [
+    -101.1163506,
+    46.2881223
+   ]
+  },
+  {
+   "centroid": [
+    -101.3336999,
+    46.2659944
+   ]
+  },
+  {
+   "centroid": [
+    -101.5003562,
+    46.1614677
+   ]
+  },
+  {
+   "centroid": [
+    -101.6974405,
+    46.0293818
+   ]
+  },
+  {
+   "centroid": [
+    -101.9860637,
+    46.6923874
+   ]
+  },
+  {
+   "centroid": [
+    -101.6697649,
+    46.390288
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -5,6 +5,7 @@ list; sites with pages, row keys and the instruments they become."""
 from __future__ import annotations
 
 import json
+import urllib.parse
 import zlib
 from collections.abc import Mapping
 from pathlib import Path
@@ -14,6 +15,7 @@ import pytest
 import yaml
 
 from equity.adapters.base import FetchRequest
+from equity.adapters.http import PoliteClient
 from equity.adapters.liens import (
     LienConfigError,
     lien_adapter_for,
@@ -24,8 +26,11 @@ from equity.adapters.sale_listings import (
     caption_from_file,
     county_sales,
     first_date,
+    in_tax_sale,
     jcso_pdf,
     json_rows,
+    ks_tax_notice,
+    ks_tax_petition,
     okcounties,
     volusia_surplus,
 )
@@ -135,6 +140,9 @@ def test_small_helpers() -> None:
     assert first_date("2/30/26") is None and first_date("soon") is None
     assert json_rows(b'{"allSales": [{"case": "CJ-1"}, 3]}', "allSales") == [{"case": "CJ-1"}]
     assert json_rows(b'[{"a": 1}]') == [{"a": 1}]
+    # An object of objects keyed by parcel (mo.st_louis_city.vacant_buildings).
+    keyed = json_rows(b'{"0117": {"mo": 3}, "note": 1}', None, "handle")
+    assert keyed == [{"mo": 3, "handle": "0117"}]
     assert split_address("1831 Hale Ave. 40210", "street_zip") == {
         "line1": "1831 Hale Ave.", "city": None, "state": None, "zip": "40210"}  # fmt: skip
     assert split_address("No zip here", "street_zip")["line1"] == "No zip here"
@@ -253,8 +261,6 @@ def _cfg(tmp_path: Path, **over: Any) -> Path:
 
 
 def _client(routes: Mapping[str, bytes], seen: list[str] | None = None) -> Any:
-    from equity.adapters.http import PoliteClient
-
     def transport(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
         if url.endswith("robots.txt"):
             return 404, b"", ""
@@ -310,6 +316,29 @@ def test_listing_sites_pages_and_instruments(tmp_path: Path) -> None:
         a.fetch(FetchRequest({"site": "nowhere"}))
 
 
+def test_listing_reads_a_form_post() -> None:
+    """The Massachusetts DOR lists: one form POST answers with the whole list as JSON."""
+    from equity.adapters.http import PoliteClient
+    from equity.adapters.registry import by_source_id
+
+    posts: list[bytes] = []
+
+    def post(url: str, headers: Mapping[str, str], body: bytes, timeout: float) -> Any:
+        posts.append(body)
+        doc = {"typeId": "B", "businessList": [{"name": "TEST CO INC", "city": "BOSTON",
+               "state": "MA", "zip": "021110000", "amount": 25001}]}  # fmt: skip
+        return 200, json.dumps(doc).encode(), "application/json"
+
+    a = by_source_id("ma.dor.tax_delinquent_businesses")(PoliteClient(  # type: ignore[call-arg]
+        min_interval_s=0, transport=lambda u, h, t: (404, b"", ""), post_transport=post,
+        sleep=lambda s: None))  # fmt: skip
+    out = [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest({"site": "all"})))]
+    assert posts == [b"TypeId=B&Name=&CityName=&IsHomePage=false"]
+    (inst,) = [r for t, r in out if t == "instrument"]
+    assert inst["principal_amount"] == 25001
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"debtor", "creditor"}
+
+
 def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, parser="json", rows_key="allSales", url="https://j.test/Read.php",
                sites=None, site_urls=None, row_key=None, county_name_field=None,
@@ -335,3 +364,186 @@ def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
         bad(_client({"https://delaware.sites.test/sales": b"x"})).fetch(
             FetchRequest({"site": "delaware"})
         )
+
+
+IN_NOTICE = """<html><style>p</style><p>NOTICE OF REAL PROPERTY TAX SALE Bidders must provide a
+Certificate of Existence or Foreign Registration Statement. Dated: 09/09/2026
+182600001 27-07-08-301- 008.000-001 $7,886.92 Doe, Jane E 1804 S Elm St Marion IN 46953
+182600002 27-07-09-400-020.001-001 $687.93 Doe, Ann & John Wolf Creek Rd Marion IN 46953
+182600004 27-07-09-400-020.002-001 $90.10 Acme Homes LLC Elm Resort Marion IN 46953 27-07-09-400-
+020.002-001 and 27-07-09-400-020.003-001 are to be sold and redeemed together.
+182600005 002-00186-00 $811.60 Roe Mary Lou adj to 648 N Pond Rd
+182600006 002-00187-00 $811.60 Ro er, Mary Lou 14th St
+182600007 002-00188-00 $811.60 Doe, Al 22% & Ann 78% 9 Elm St
+182600008 002-00189-00 $811.60 Doe-Roe, Charles E W 14th St
+Total Properties: {n} I hereby certify that the foregoing is a true list.</p></html>"""
+
+
+def test_in_tax_sale_notice() -> None:
+    """One dict per property; the owner only where the text shows where the name ends."""
+    rows = in_tax_sale(IN_NOTICE.format(n=7).encode())
+    assert [r["sale_no"][-1] for r in rows] == ["1", "2", "4", "5", "6", "7", "8"]
+    assert [r["owner"] for r in rows] == [
+        "Doe, Jane E",
+        None,  # a road without a house number
+        "Acme Homes LLC",
+        "Roe Mary Lou",
+        None,  # a word the file broke
+        None,  # shares
+        "Doe-Roe, Charles E",
+    ]
+    first, third = rows[0], rows[2]
+    assert first["parcel"] == first["state_parcel"] == "27-07-08-301-008.000-001"
+    assert (first["amount"], first["prop_zip"]) == ("7,886.92", "46953")
+    assert first["listed_on"] == "2026-09-09"
+    assert third["prop_zip"] == "46953" and third["together"].endswith("redeemed together.")
+    assert rows[3]["state_parcel"] is None and rows[3]["parcel"] == "002-00186-00"
+    assert rows[-1]["description"] == "Doe-Roe, Charles E W 14th St"
+    # A file that garbles the words every notice prints garbles the names too.
+    garbled = IN_NOTICE.format(n=7).replace("Certificate", "CerNficate")
+    assert {r["owner"] for r in in_tax_sale(garbled.encode())} == {None}
+    with pytest.raises(ValueError, match="lists 40 properties, 7 read"):
+        in_tax_sale(IN_NOTICE.format(n=40).encode())
+
+
+def test_ks_tax_notice() -> None:
+    """One dict per amount, from after the treasurer's signature to the grand total."""
+    page = """<style>p</style><p>BID OFF BY ME, AS COUNTY TREASURER TO TEST COUNTY FOR TAXES.
+    THIS PUBLICATION IS RECORD AS OF JULY 31, 2026. A STATUTORY SALE BETWEEN THE COUNTY TREASURER
+    AND THE COMMISSION.<br>A. CLERK<br>TEST COUNTY TREASURER</p><p>DOE, ANN/AL NC3231 FALLS
+    BLK11 LTS13\u201116<br>200.41</p><p>ROE TRUST C/O AL POE VA4912 VA49121 BLK4 $1,044.44</p>
+    <p>ROE, AL CN5009M1 MN 1/8 INT S7 T25 R16 1.76</p><p>Grand Totals: 1,246.61</p>"""
+    base = {"care_of": None, "listed_on": "2026-07-31"}
+    assert ks_tax_notice(page.encode()) == [
+        {**base, "owner": "DOE, ANN/AL", "parcels": "NC3231",
+         "legal": "FALLS BLK11 LTS13-16", "amount": "200.41"},
+        {**base, "owner": "ROE TRUST", "care_of": "AL POE", "parcels": "VA4912 VA49121",
+         "legal": "BLK4", "amount": "1,044.44"},
+        {**base, "owner": "ROE, AL", "parcels": "CN5009M1", "legal": "MN 1/8 INT S7 T25 R16",
+         "amount": "1.76"},
+    ]  # fmt: skip
+    assert ks_tax_notice(b"<p>nothing listed</p>") == []
+
+
+def _ks_petition(*pages: str) -> bytes:
+    """The pages' lines one under another (on one page: _pdf makes no more)."""
+    lines = [line.strip() for page in pages for line in page.strip().split("\n")]
+    return _pdf([[(40, 780 - 14 * i, line)] for i, line in enumerate(lines)])
+
+
+KS_STAMP = """ELECTRONICALLY FILED
+    2026 May 21 PM 3:22
+    CASE NUMBER: {case}
+    Parcel No. 9
+    Tax ID No. 1-00001
+    Al Roe, 1 Main St"""
+KS_NOTE = """EXIBIT A
+    (All amounts shown are estimates at the time of filing. Please contact the County
+    Treasurer for exact amount due.)"""
+
+
+def test_ks_tax_petition() -> None:
+    """Exhibit A only: one dict per parcel still owing, across page breaks and label variants."""
+    first = f"""{KS_NOTE}
+    Parcel No. 1
+    Tax ID No. 2041904045004000
+    Legal Description: PARK ADDTN, LOT 1, Test
+    County, KS
+    Approximate Location: 604 W 4TH, PITTSBURG, KS 66762
+    Delinquent Years: 2020-2024; Redemption Amount: $4,001.4
+    Current Owners: DOE, ANN &
+    BO ROE
+    Parcel No. 2
+    Tax ID No. 1073603008005000
+    REDEEMED
+    Parcel No: 3
+    Tax ID #: CC2607
+    Legal Description: TRACT SW4NE4 02-32-28 45% INT, Test County, KS
+    Approximate Address: MEADE TWP, KS"""
+    second = f"""{KS_NOTE}
+    Years Delinquent: 2020, 2021
+    Delinquent Amount: 793.35
+    Owner(s): ROE TRUST C/O AL POE
+    The United States of America may have an interest in the following parcels:"""
+    rows = ks_tax_petition(_ks_petition(KS_STAMP.format(case="CRG-2026-CV-000002"), first, second))
+    assert [r["parcel_no"] for r in rows] == ["1", "3"]
+    assert rows[0] == {
+        "case_no": "CRG-2026-CV-000002",
+        "parcel_no": "1",
+        "tax_id": "2041904045004000",
+        "state_parcel": "019-204-19-0-40-45-004.00-0",  # as Crawford County's layer writes it
+        "legal": "PARK ADDTN, LOT 1, Test County, KS",
+        "location": "604 W 4TH, PITTSBURG, KS 66762",
+        "line1": "604 W 4TH",
+        "city": "PITTSBURG",
+        "zip": "66762",
+        "years": "2020-2024",
+        "amount": "4,001.4",
+        "owner": "DOE, ANN & BO ROE",
+        "care_of": None,
+        "listed_on": "2026-05-21",
+    }
+    third = rows[1]
+    assert (third["tax_id"], third["state_parcel"]) == ("CC2607", None)
+    assert third["legal"] == "TRACT SW4NE4 02-32-28 45% INT, Test County, KS"
+    assert (third["years"], third["amount"]) == ("2020, 2021", "793.35")
+    assert (third["owner"], third["care_of"]) == ("ROE TRUST", "AL POE")
+
+    # Another county's layer writes the 16 digits; Harper prints them dashed, with a '-01' more.
+    harper = first.replace("2041904045004000", "074-19-040-07-00600-0-01")
+    stamp = KS_STAMP.format(case="HP-2026-CV-000029")
+    assert ks_tax_petition(_ks_petition(stamp, harper, second))[0]["state_parcel"] == (
+        "0741904007006000"
+    )
+    # A parcel whose amount is not where it should be is an error, not a paid parcel.
+    with pytest.raises(ValueError, match="parcel 3: no amount"):
+        ks_tax_petition(_ks_petition(stamp, first))
+
+
+def test_county_sales_typo_amount_and_placeholder_date() -> None:
+    """Benton County IA's '$123.456.78' is not read as $123.45, and Mahaska's 12/31/2069 is no
+    date."""
+    page = b"".join(
+        b'<div class="sheriffSalesRow"><div class="salesDate">%s</div>'
+        b'<div class="salesAddress">1 Main St<br>Vinton, IA 52349</div>'
+        b'<div class="salesAmount">%s</div></div>' % (d, a)
+        for d, a in ((b"1/5/2027", b"$123.456.78"), (b"12/31/2069", b"$1,234.56"))
+    )
+    assert [(r["sale_date"], r["judgment_amount"]) for r in county_sales(page)] == [
+        ("2027-01-05", None), (None, "1234.56")]  # fmt: skip
+
+
+def test_aspnet_grid_pages(tmp_path: Path) -> None:
+    """Config gridview: page links are followed by their own form post to the last page."""
+
+    def page(rows: list[str], link: int) -> bytes:
+        body = "".join(f"<tr><td>{r}</td><td>1 Main St</td></tr>" for r in rows)
+        return (
+            '<input type="hidden" name="__VIEWSTATE" value="a&amp;b" /><table>'
+            "<tr><th>Cited</th><th>Address</th></tr>" + body + "</table>"
+            f'<a href="javascript:__doPostBack(&#39;grid&#39;,&#39;Page${link}&#39;)">{link}</a>'
+        ).encode()
+
+    # The last page links back only; asking for the page after it is an HTTP 500 there.
+    pages = {"Page$2": page(["12-20-2026"], 3), "Page$3": page(["12-19-2026"], 2)}
+    posted: list[dict[str, str]] = []
+
+    def post(url: str, hdrs: Any, body: bytes, timeout: float) -> tuple[int, bytes, str]:
+        posted.append(dict(urllib.parse.parse_qsl(body.decode())))
+        return 200, pages[posted[-1]["__EVENTARGUMENT"]], "text/html"
+
+    def get(url: str, hdrs: Any, timeout: float) -> tuple[int, bytes, str]:
+        return (404, b"", "") if url.endswith("robots.txt") else (
+            200, page(["12-21-2026", "12-21-2026"], 2), "text/html")  # fmt: skip
+
+    cls = lien_adapter_for(load_lien_config(_cfg(
+        tmp_path, api="html", parser=None, url="https://c.test/list", sites=None, site_urls=None,
+        row_key=None, county_name_field=None, county_fips="46099", uid="cited", parties=[],
+        us_dates=["cited"], date_field="cited", consideration=None, amount=None, parcel=None,
+        address_split=None, gridview="grid")))  # fmt: skip
+    a = cls(PoliteClient(min_interval_s=0, transport=get, post_transport=post))
+    rows = json.loads(a.fetch(FetchRequest({"file": "all"})).content)["rows"]
+    assert [r["cited"] for r in rows] == ["2026-12-21", "2026-12-21", "2026-12-20", "2026-12-19"]
+    assert len(posted) == 2
+    assert posted[0] == {"__VIEWSTATE": "a&b", "__EVENTTARGET": "grid",
+                         "__EVENTARGUMENT": "Page$2"}  # fmt: skip

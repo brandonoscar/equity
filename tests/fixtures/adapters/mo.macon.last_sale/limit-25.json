@@ -1,0 +1,231 @@
+{
+ "layer": "https://maconcountygis.integritygis.com/Geocortex/Essentials/REST/sites/Macon_County_MO/map/mapservices/0/rest/services/x/MapServer/5",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PARCELPIN": "0000-05-07-35-00-000-000600",
+   "RECORDING": "1055                     ~205",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1559260800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER AA2EB5"
+  },
+  {
+   "OBJECTID": 2,
+   "PARCELPIN": "0000-05-09-32-00-000-000901",
+   "RECORDING": "1118                     ~199QC",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1727222400000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 66DE62"
+  },
+  {
+   "OBJECTID": 3,
+   "PARCELPIN": "0000-05-08-33-00-000-000101",
+   "RECORDING": "1109                     ~019",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1701734400000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER B40682"
+  },
+  {
+   "OBJECTID": 4,
+   "PARCELPIN": "0000-05-08-34-00-000-000600",
+   "RECORDING": "451                      ~472",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1176768000000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER D39766"
+  },
+  {
+   "OBJECTID": 5,
+   "PARCELPIN": "0000-05-08-33-00-000-000500",
+   "RECORDING": "1109                     ~019",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1701734400000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER B40682"
+  },
+  {
+   "OBJECTID": 6,
+   "PARCELPIN": "0000-05-08-33-00-000-000600",
+   "RECORDING": "1100                     ~001",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1677628800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER E1D8BB"
+  },
+  {
+   "OBJECTID": 7,
+   "PARCELPIN": "0000-05-07-36-00-000-000500",
+   "RECORDING": "1055                     ~205",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1559260800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER AA2EB5"
+  },
+  {
+   "OBJECTID": 8,
+   "PARCELPIN": "0000-05-07-35-00-000-000500",
+   "RECORDING": "1121                     ~113SE",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1663891200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 7E6950"
+  },
+  {
+   "OBJECTID": 9,
+   "PARCELPIN": "0000-05-09-32-00-000-000600",
+   "RECORDING": "1017                     ~039",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1457308800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 68D7A2"
+  },
+  {
+   "OBJECTID": 10,
+   "PARCELPIN": "0000-05-08-33-00-000-000201",
+   "RECORDING": "1112                     ~115",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1711065600000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 8B2AEF"
+  },
+  {
+   "OBJECTID": 11,
+   "PARCELPIN": "0000-05-07-36-00-000-000400",
+   "RECORDING": "455                      ~692",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1198713600000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 78D71B LLC"
+  },
+  {
+   "OBJECTID": 12,
+   "PARCELPIN": "0000-05-08-34-00-000-000400",
+   "RECORDING": "1121                     ~113SE",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1663891200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 7E6950"
+  },
+  {
+   "OBJECTID": 13,
+   "PARCELPIN": "0000-05-08-34-00-000-000402",
+   "RECORDING": "1050                     ~083",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1544659200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 2AB5E3"
+  },
+  {
+   "OBJECTID": 14,
+   "PARCELPIN": "0000-05-09-32-00-000-000100",
+   "RECORDING": "858                      ~619",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1118793600000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 5A7AB2"
+  },
+  {
+   "OBJECTID": 15,
+   "PARCELPIN": "0000-05-08-33-00-000-000400",
+   "RECORDING": "858                      ~619",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1118793600000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 5A7AB2"
+  },
+  {
+   "OBJECTID": 16,
+   "PARCELPIN": "0000-05-09-31-00-000-000600",
+   "RECORDING": "1070                     ~250",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1601251200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 47E251"
+  },
+  {
+   "OBJECTID": 17,
+   "PARCELPIN": "0000-05-09-31-00-000-000500",
+   "RECORDING": "983                      ~056",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1367539200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 17EE36"
+  },
+  {
+   "OBJECTID": 18,
+   "PARCELPIN": "0000-05-07-36-00-000-000100",
+   "RECORDING": "460                      ~445",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1195084800000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 78D71B LLC"
+  },
+  {
+   "OBJECTID": 19,
+   "PARCELPIN": "0000-05-07-36-00-000-000200",
+   "RECORDING": "1112                     ~109",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1710979200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 79F62E"
+  },
+  {
+   "OBJECTID": 20,
+   "PARCELPIN": "0000-05-07-36-00-000-000300",
+   "RECORDING": "740                      ~421",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 936144000000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 78D71B LLC"
+  },
+  {
+   "OBJECTID": 21,
+   "PARCELPIN": "0000-05-09-32-00-000-000700",
+   "RECORDING": "1072                     ~181",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1606262400000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 3DF973 LLC"
+  },
+  {
+   "OBJECTID": 22,
+   "PARCELPIN": "0000-05-09-32-00-000-000101",
+   "RECORDING": "984                      ~070",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1370822400000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER E722BE"
+  },
+  {
+   "OBJECTID": 23,
+   "PARCELPIN": "0000-05-07-35-00-000-000900",
+   "RECORDING": "1074                     ~065",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1610409600000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER 931D39"
+  },
+  {
+   "OBJECTID": 24,
+   "PARCELPIN": "0000-05-07-35-00-000-000800",
+   "RECORDING": "716                      ~266",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 886291200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER D4C8C6"
+  },
+  {
+   "OBJECTID": 26,
+   "PARCELPIN": "0000-05-07-35-00-000-000100",
+   "RECORDING": "1108                     ~167",
+   "SALE_AMOUNT": 0.0,
+   "SALE_DATE": 1701043200000,
+   "SALE_TYPE": "N/A",
+   "SELLER": "TESTOWNER EBF0A4"
+  }
+ ],
+ "where": "(SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP)"
+}

@@ -1,0 +1,35 @@
+source_id: ga.harris.parcels
+state: GA
+# Harris County (GA) parcels joined to the Tax Assessors' WinGAP roll, published by the River
+# Valley Regional Commission on the Georgia Association of Regional Commissions' ArcGIS Online
+# organization (item Parcels10_2026, owner RVRC_ELA; 21,059 rows on 2026-12-18, data edited
+# 2026-11-20; Owner empty on 122): owner name, owner mailing address, property address, total
+# fair market value. Owner-mailing ZIPs are the county's (Hamilton 31811, Fortson 31808, West
+# Point 31833). Earlier copies on the same organization (Parcels4_2026_HUB, Parcels9_2025HUB2,
+# Parcels4_2025, Parcels5_2024, Parcels_7_2023) are not used.
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Parcels10_2026/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "145"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCEL_NO   # '007 021' (whitespace removed in the key)
+  owner1: Owner
+  mail_line1: ADDRESS2   # the street or PO box line (ADDRESS1 holds a care-of line on ~11% of rows)
+  mail_line2: ADDRESS3   # suite or second line, mostly blank
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP_1        # mailing ZIP (ZIP is blank on nearly every row)
+  situs_line1: PisicAddre  # 'PhysicalAddress': filled on 15,618 rows, never with a 0 house number
+  situs_state: {const: GA}
+  total_value: AssessValu
+  land_use_code: DIGCLASS  # digest class: R, A, V, E, C...
+value_basis: "AssessValu (alias 'Value') is the parcel's total fair market value: on every one of the first 2,000 rows it equals FLBASEVAL + FMVRES + FMVACC (land, residential and accessory fair market values), and the layer sums to $5.56 billion over 21,059 parcels (mean $263,807), the scale of 100% value, not Georgia's 40% assessed value. The component columns are not mapped (no land/building split the service defines). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (data edited 2026-11-20), not a guessed roll year. MailingAdd (one-string mailing address) and ADDRESS1 (care-of line) are not mapped; ORIGHSVAL2 (homestead base value) is 0 on every sampled row and not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e8bc3f30f4024b68b1479797eaea1497
+  summary: "River Valley Regional Commission (GA) item 'Parcels10_2026' (owner RVRC_ELA) on the Georgia Association of Regional Commissions' ArcGIS Online organization (GARC), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

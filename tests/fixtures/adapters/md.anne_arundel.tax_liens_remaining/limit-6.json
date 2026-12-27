@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "174707270925",
+   "assessment": "10,000",
+   "list_as_of": "2026-10-23",
+   "owner": "TESTOWNER D8617E",
+   "sale_amount": "14,169.30",
+   "total_due": "17,265.86"
+  },
+  {
+   "account": "188090034122",
+   "assessment": "28,700",
+   "list_as_of": "2026-10-23",
+   "owner": "TESTOWNER 59A41C",
+   "sale_amount": "424.26",
+   "total_due": "456.08"
+  },
+  {
+   "account": "200090031256",
+   "assessment": "185,400",
+   "list_as_of": "2026-10-23",
+   "owner": "TESTOWNER A71A7E",
+   "sale_amount": "2,270.72",
+   "total_due": "2,441.02"
+  },
+  {
+   "account": "200090067729",
+   "assessment": "2,100",
+   "list_as_of": "2026-10-23",
+   "owner": "TESTOWNER 60BF15 CORP",
+   "sale_amount": "978.06",
+   "total_due": "1,079.02"
+  },
+  {
+   "account": "200090069317",
+   "assessment": "3,500",
+   "list_as_of": "2026-10-23",
+   "owner": "TESTOWNER 08DD38 INC",
+   "sale_amount": "1,490.62",
+   "total_due": "1,620.54"
+  },
+  {
+   "account": "238890069778",
+   "assessment": "11,200",
+   "list_as_of": "2026-10-23",
+   "owner": "TESTOWNER 135D51 LLC",
+   "sale_amount": "4,036.97",
+   "total_due": "4,339.74"
+  }
+ ],
+ "url": "https://www.aacounty.org/sites/default/files/2026-05/list-of-liens.pdf"
+}

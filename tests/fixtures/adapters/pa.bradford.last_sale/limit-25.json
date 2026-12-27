@@ -1,0 +1,231 @@
+{
+ "layer": "https://bcmaps.bradfordco.org/arcgis/rest/services/Parcel/MapServer/2",
+ "rows": [
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2016119250",
+   "OBJECTID": 1,
+   "PRICE": 10000.0,
+   "ParcelJoin": "1809800016000000",
+   "SALEDATE": "8/31/2016"
+  },
+  {
+   "DEEDBOOK": " 200709024",
+   "DEEDPAGE": "0",
+   "Instrument": " 200709024",
+   "OBJECTID": 2,
+   "PRICE": 1.0,
+   "ParcelJoin": "1809800015000000",
+   "SALEDATE": "8/9/2007"
+  },
+  {
+   "DEEDBOOK": " 199812961",
+   "DEEDPAGE": "0",
+   "Instrument": " 199812961",
+   "OBJECTID": 3,
+   "PRICE": 46200.0,
+   "ParcelJoin": "5410400047000000",
+   "SALEDATE": "12/3/1998"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2024066720",
+   "OBJECTID": 4,
+   "PRICE": 155500.0,
+   "ParcelJoin": "5410400047002000",
+   "SALEDATE": "7/3/2024"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2024070330",
+   "OBJECTID": 5,
+   "PRICE": 1.0,
+   "ParcelJoin": "4612600084000000",
+   "SALEDATE": "7/15/2024"
+  },
+  {
+   "DEEDBOOK": "0008",
+   "DEEDPAGE": "00090",
+   "Instrument": " ",
+   "OBJECTID": 6,
+   "PRICE": 49500.0,
+   "ParcelJoin": "3903300007000000",
+   "SALEDATE": "3/24/1988"
+  },
+  {
+   "DEEDBOOK": " 199718888",
+   "DEEDPAGE": "0",
+   "Instrument": " 199718888",
+   "OBJECTID": 7,
+   "PRICE": 301000.0,
+   "ParcelJoin": "1809800014000000",
+   "SALEDATE": "9/17/1997"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2022019730",
+   "OBJECTID": 8,
+   "PRICE": 1.0,
+   "ParcelJoin": "1809800029000000",
+   "SALEDATE": "2/23/2022"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2021045580",
+   "OBJECTID": 9,
+   "PRICE": 34560.0,
+   "ParcelJoin": "3000500116000000",
+   "SALEDATE": "4/26/2021"
+  },
+  {
+   "DEEDBOOK": "0602",
+   "DEEDPAGE": "1132",
+   "Instrument": " ",
+   "OBJECTID": 10,
+   "PRICE": 1.0,
+   "ParcelJoin": "1510504006000000",
+   "SALEDATE": "1/1/1970"
+  },
+  {
+   "DEEDBOOK": " 200303595",
+   "DEEDPAGE": "0",
+   "Instrument": " 200303595",
+   "OBJECTID": 11,
+   "PRICE": 506000.0,
+   "ParcelJoin": "1309700064000000",
+   "SALEDATE": "3/26/2003"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2011018450",
+   "OBJECTID": 12,
+   "PRICE": 1.0,
+   "ParcelJoin": "2907800113000000",
+   "SALEDATE": "1/20/2011"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2019058840",
+   "OBJECTID": 13,
+   "PRICE": 1.0,
+   "ParcelJoin": "2706300010000000",
+   "SALEDATE": "7/2/2019"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2013094710",
+   "OBJECTID": 14,
+   "PRICE": 1.0,
+   "ParcelJoin": "3106204002000000",
+   "SALEDATE": "5/28/2013"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2021062820",
+   "OBJECTID": 15,
+   "PRICE": 1.0,
+   "ParcelJoin": "3106203032000000",
+   "SALEDATE": "6/7/2021"
+  },
+  {
+   "DEEDBOOK": " 199909978",
+   "DEEDPAGE": "0",
+   "Instrument": " 199909978",
+   "OBJECTID": 16,
+   "PRICE": 14000.0,
+   "ParcelJoin": "5411500127000000",
+   "SALEDATE": "9/8/1999"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2023094390",
+   "OBJECTID": 17,
+   "PRICE": 1.0,
+   "ParcelJoin": "6110300041000000",
+   "SALEDATE": "9/20/2023"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2018098710",
+   "OBJECTID": 18,
+   "PRICE": 1.0,
+   "ParcelJoin": "2510000080000000",
+   "SALEDATE": "7/12/2018"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2025082970",
+   "OBJECTID": 19,
+   "PRICE": 340000.0,
+   "ParcelJoin": "5410300008000000",
+   "SALEDATE": "8/18/2025"
+  },
+  {
+   "DEEDBOOK": " 200616558",
+   "DEEDPAGE": "0",
+   "Instrument": " 200616558",
+   "OBJECTID": 20,
+   "PRICE": 171900.0,
+   "ParcelJoin": "6110200126000000",
+   "SALEDATE": "12/29/2006"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2026070110",
+   "OBJECTID": 21,
+   "PRICE": 1.0,
+   "ParcelJoin": "5410400095001000",
+   "SALEDATE": "2/16/2026"
+  },
+  {
+   "DEEDBOOK": "0662",
+   "DEEDPAGE": "0525",
+   "Instrument": " ",
+   "OBJECTID": 22,
+   "PRICE": 20000.0,
+   "ParcelJoin": "0410100096000000",
+   "SALEDATE": "6/22/1979"
+  },
+  {
+   "DEEDBOOK": " 199715257",
+   "DEEDPAGE": "0",
+   "Instrument": " 199715257",
+   "OBJECTID": 23,
+   "PRICE": 1.0,
+   "ParcelJoin": "0410100051000000",
+   "SALEDATE": "6/4/1997"
+  },
+  {
+   "DEEDBOOK": " 200204318",
+   "DEEDPAGE": "0",
+   "Instrument": " 200204318",
+   "OBJECTID": 24,
+   "PRICE": 59000.0,
+   "ParcelJoin": "6110200144001000",
+   "SALEDATE": "4/4/2002"
+  },
+  {
+   "DEEDBOOK": " ",
+   "DEEDPAGE": " ",
+   "Instrument": "2024101850",
+   "OBJECTID": 25,
+   "PRICE": 680000.0,
+   "ParcelJoin": "5410400040001000",
+   "SALEDATE": "10/9/2024"
+  }
+ ],
+ "where": "(SALEDATE > ' ')"
+}

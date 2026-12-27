@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "ADDRESS2": "7573 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 174608,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "V",
+   "FID": 1,
+   "Owner": "TESTOWNER 315CCD",
+   "PARCEL_NO": "007 016",
+   "PisicAddre": " ",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "7573 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 62211,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 2,
+   "Owner": "TESTOWNER 315CCD",
+   "PARCEL_NO": "007 017",
+   "PisicAddre": "TESTOWNER AD2E2B",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "591 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 293624,
+   "CITY": "PACE",
+   "DIGCLASS": "A",
+   "FID": 3,
+   "Owner": "TESTOWNER E33882",
+   "PARCEL_NO": "007 018",
+   "PisicAddre": "TESTOWNER 2B3D50",
+   "STATE": "FL",
+   "ZIP_1": "32571"
+  },
+  {
+   "ADDRESS2": "5457 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 106084,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 4,
+   "Owner": "TESTOWNER 4BFA76",
+   "PARCEL_NO": "007 019",
+   "PisicAddre": "TESTOWNER FF726B",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "1876 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 129075,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 5,
+   "Owner": "TESTOWNER DC7BB8",
+   "PARCEL_NO": "007 020",
+   "PisicAddre": "TESTOWNER 193881",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "383 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 150824,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "A",
+   "FID": 6,
+   "Owner": "TESTOWNER 95E5BC",
+   "PARCEL_NO": "007 021",
+   "PisicAddre": "TESTOWNER 737065",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "9084 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 174689,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "A",
+   "FID": 7,
+   "Owner": "TESTOWNER 7E7FA5",
+   "PARCEL_NO": "007 022",
+   "PisicAddre": "TESTOWNER A42377",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "5638 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 199067,
+   "CITY": "FORTSON",
+   "DIGCLASS": "R",
+   "FID": 8,
+   "Owner": "TESTOWNER 142A93",
+   "PARCEL_NO": "007 023",
+   "PisicAddre": "TESTOWNER 0988BB",
+   "STATE": "GA",
+   "ZIP_1": "31808"
+  },
+  {
+   "ADDRESS2": "4938 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 70261,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 9,
+   "Owner": "TESTOWNER 5BC434",
+   "PARCEL_NO": "007 024",
+   "PisicAddre": "TESTOWNER 3CA0DC",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "2943 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 389169,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 10,
+   "Owner": "TESTOWNER 620CF5",
+   "PARCEL_NO": "007 025A",
+   "PisicAddre": "TESTOWNER EF57D6",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "7047 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 325320,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "V",
+   "FID": 11,
+   "Owner": "TESTOWNER 3017E3",
+   "PARCEL_NO": "007 026",
+   "PisicAddre": "TESTOWNER F7C043",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "2584 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 107165,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 12,
+   "Owner": "TESTOWNER 742310",
+   "PARCEL_NO": "007 027",
+   "PisicAddre": "TESTOWNER A3BBA3",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "3939 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 141892,
+   "CITY": "LAGRANGE",
+   "DIGCLASS": "R",
+   "FID": 13,
+   "Owner": "TESTOWNER E9E81A",
+   "PARCEL_NO": "007 027A",
+   "PisicAddre": "TESTOWNER 77BD0D",
+   "STATE": "GA",
+   "ZIP_1": "30240"
+  },
+  {
+   "ADDRESS2": "2109 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 96989,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 14,
+   "Owner": "TESTOWNER 3C0245",
+   "PARCEL_NO": "007 028",
+   "PisicAddre": "TESTOWNER 2123A2",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "813 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 253019,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "V",
+   "FID": 15,
+   "Owner": "TESTOWNER 3BD72A",
+   "PARCEL_NO": "007 029",
+   "PisicAddre": " ",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "230 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 381982,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "V",
+   "FID": 16,
+   "Owner": "TESTOWNER AAE426",
+   "PARCEL_NO": "007 029A",
+   "PisicAddre": "TESTOWNER 29CCDB",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "5492 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 136039,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "V",
+   "FID": 17,
+   "Owner": "TESTOWNER D5E0C3",
+   "PARCEL_NO": "007 029B",
+   "PisicAddre": " ",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "5386 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 106086,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "A",
+   "FID": 18,
+   "Owner": "TESTOWNER 8A4E2E",
+   "PARCEL_NO": "007 029C",
+   "PisicAddre": "TESTOWNER E4B617",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "2908 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 26524,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 19,
+   "Owner": "TESTOWNER BC99A0",
+   "PARCEL_NO": "007 030",
+   "PisicAddre": " ",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "1097 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 120297,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "V",
+   "FID": 20,
+   "Owner": "TESTOWNER D5E0C3",
+   "PARCEL_NO": "007 031",
+   "PisicAddre": " ",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  },
+  {
+   "ADDRESS2": "591 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 141408,
+   "CITY": "PACE",
+   "DIGCLASS": "V",
+   "FID": 21,
+   "Owner": "TESTOWNER E33882",
+   "PARCEL_NO": "007 032",
+   "PisicAddre": " ",
+   "STATE": "FL",
+   "ZIP_1": "32571"
+  },
+  {
+   "ADDRESS2": "784 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 141175,
+   "CITY": "PACE",
+   "DIGCLASS": "V",
+   "FID": 22,
+   "Owner": "TESTOWNER E33882",
+   "PARCEL_NO": "007 033",
+   "PisicAddre": " ",
+   "STATE": "FL",
+   "ZIP_1": "32571"
+  },
+  {
+   "ADDRESS2": "1909 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 379997,
+   "CITY": "GREENVILLE",
+   "DIGCLASS": "V",
+   "FID": 23,
+   "Owner": "TESTOWNER 0C1690 LLC",
+   "PARCEL_NO": "007 034",
+   "PisicAddre": " ",
+   "STATE": "GA",
+   "ZIP_1": "30222"
+  },
+  {
+   "ADDRESS2": "3899 TEST ST",
+   "ADDRESS3": "8076 TEST ST",
+   "AssessValu": 58559,
+   "CITY": "ATLANTA",
+   "DIGCLASS": "V",
+   "FID": 24,
+   "Owner": "TESTOWNER 43B403",
+   "PARCEL_NO": "007 036",
+   "PisicAddre": " ",
+   "STATE": "GA",
+   "ZIP_1": "30339"
+  },
+  {
+   "ADDRESS2": "230 TEST ST",
+   "ADDRESS3": " ",
+   "AssessValu": 38716,
+   "CITY": "WEST POINT",
+   "DIGCLASS": "R",
+   "FID": 25,
+   "Owner": "TESTOWNER AAE426",
+   "PARCEL_NO": "007 037",
+   "PisicAddre": "TESTOWNER 3AD13B",
+   "STATE": "GA",
+   "ZIP_1": "31833"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Parcels10_2026/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.1056892,
+    32.8585905
+   ]
+  },
+  {
+   "centroid": [
+    -85.110928,
+    32.8623735
+   ]
+  },
+  {
+   "centroid": [
+    -85.1093646,
+    32.8627093
+   ]
+  },
+  {
+   "centroid": [
+    -85.1128323,
+    32.8653951
+   ]
+  },
+  {
+   "centroid": [
+    -85.113956,
+    32.8664719
+   ]
+  },
+  {
+   "centroid": [
+    -85.1155541,
+    32.8673271
+   ]
+  },
+  {
+   "centroid": [
+    -85.1168642,
+    32.8678325
+   ]
+  },
+  {
+   "centroid": [
+    -85.1169115,
+    32.8691664
+   ]
+  },
+  {
+   "centroid": [
+    -85.1177058,
+    32.8691514
+   ]
+  },
+  {
+   "centroid": [
+    -85.114673,
+    32.8698087
+   ]
+  },
+  {
+   "centroid": [
+    -85.1108921,
+    32.8688489
+   ]
+  },
+  {
+   "centroid": [
+    -85.1141228,
+    32.8673181
+   ]
+  },
+  {
+   "centroid": [
+    -85.114019,
+    32.8679999
+   ]
+  },
+  {
+   "centroid": [
+    -85.1127877,
+    32.867813
+   ]
+  },
+  {
+   "centroid": [
+    -85.1152796,
+    32.8638605
+   ]
+  },
+  {
+   "centroid": [
+    -85.1097804,
+    32.8644953
+   ]
+  },
+  {
+   "centroid": [
+    -85.1101479,
+    32.866636
+   ]
+  },
+  {
+   "centroid": [
+    -85.1124061,
+    32.8633855
+   ]
+  },
+  {
+   "centroid": [
+    -85.1082372,
+    32.869404
+   ]
+  },
+  {
+   "centroid": [
+    -85.101623,
+    32.8661681
+   ]
+  },
+  {
+   "centroid": [
+    -85.1028724,
+    32.864514
+   ]
+  },
+  {
+   "centroid": [
+    -85.1033424,
+    32.8624126
+   ]
+  },
+  {
+   "centroid": [
+    -85.0948154,
+    32.8611038
+   ]
+  },
+  {
+   "centroid": [
+    -85.0940858,
+    32.8695686
+   ]
+  },
+  {
+   "centroid": [
+    -85.1105298,
+    32.8637134
+   ]
+  }
+ ],
+ "where": "1=1"
+}

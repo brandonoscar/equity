@@ -1,0 +1,34 @@
+source_id: nh.windham.parcels
+state: NH
+# Town of Windham (NH, Rockingham County) parcels with the assessor's records (7,068 rows with an
+# owner on 2026-12-23, edited 2026-06-15): owner, co-owner, mailing address, property address.
+# nh.statewide.parcels has no owner names.
+layer_url: https://services9.arcgis.com/ITGtxjR1jhiilHwY/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+filter: "CamaFullNumber IS NOT NULL AND OwnerName > ' '"
+order_by: OBJECTID1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "015"}
+# CamaFullNumber is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "WINDHAM "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName
+  owner2: CoOwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_state: {const: NH}
+  land_use_code: USE_CODE
+  land_use_desc: USE_DESCRIPT
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=78fedcc61a374cd29857b29e782417f4
+  summary: "Town of Windham, NH ArcGIS Online account, item 'AxisGISDataSync', credit 'CAI Technologies', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

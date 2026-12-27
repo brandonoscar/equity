@@ -1,0 +1,39 @@
+source_id: me.cornish.unpaid_taxes
+state: ME
+county_fips: "23031"   # York County (Cornish)
+# Town of Cornish 2026 annual report, 'Unpaid Real Estate Taxes as of 01/31/2026': name, tax
+# year (2024 or 2025) and total amount due. The report marks with '*' the 23 lines of 2025 paid
+# after that date: they are not read. The other 77 come to $139,234.74 (all 100: $165,360.52, the
+# report's own totals). The list is a snapshot of its date: a debt on it may have
+# been paid since. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.cornishme.com/wp-content/uploads/2026/03/TOWN-REPORT-2026.pdf
+header: Name
+pdf_engine: pdfminer
+pdf_blocks:
+  pages: 'UNPAID REAL ESTATE TAXES AS OF|\s2025\s.*\s2025\s.*\s2025\s.*\s2025\s.*\s2025\s'
+  start: '^\s*[^$\s].*\$[0-9,]+\.[0-9]{2}\s*$'
+  drop: '(?i)^\s*total'
+  run_sep: ' '
+  regions: {taxpayer: [40, 318], year: [318, 410], due: [470, 612]}
+  fields:
+    taxpayer: {region: taxpayer, pattern: '^\s*([^*\s].*?)\s*$'}
+    tax_year: {region: year, pattern: '(20[0-9]{2})'}
+    total_due: {region: due, pattern: '\$([0-9][0-9,]*\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: 'UNPAID REAL ESTATE TAXES AS OF\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: [tax_year, taxpayer, total_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Cornish unpaid real estate tax
+amount: total_due
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Cornish, person_names: false}
+terms:
+  url: https://www.cornishme.com/privacy-policy/
+  summary: "Town of Cornish ME annual report, free PDF on the town's site, no login, CAPTCHA or fee; robots.txt allows the path. The town site's privacy policy (read 2026-12-23) has no clause on automated access, scraping, data mining, bulk copying or non-commercial use; no terms of use were found."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

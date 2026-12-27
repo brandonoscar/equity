@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/b7ay1OgWNo9QMMMz/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "ACCOUNT": "75633",
+   "BOOK": "D 24",
+   "FID": 53,
+   "PAGE": "367",
+   "SALEDATE": "1/31/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75632",
+   "BOOK": "D 24",
+   "FID": 58,
+   "PAGE": "2779",
+   "SALEDATE": "8/5/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75893",
+   "BOOK": "D 24",
+   "FID": 69,
+   "PAGE": "1931",
+   "SALEDATE": "5/29/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75892",
+   "BOOK": "D 24",
+   "FID": 70,
+   "PAGE": "1932",
+   "SALEDATE": "5/29/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75890",
+   "BOOK": "D 24",
+   "FID": 71,
+   "PAGE": "1931",
+   "SALEDATE": "5/29/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75891",
+   "BOOK": "D 24",
+   "FID": 73,
+   "PAGE": "1932",
+   "SALEDATE": "5/29/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75573",
+   "BOOK": "D 24",
+   "FID": 98,
+   "PAGE": "3355",
+   "SALEDATE": "9/24/2024",
+   "SALEPRICE": 60000
+  },
+  {
+   "ACCOUNT": "75548",
+   "BOOK": "D 24",
+   "FID": 103,
+   "PAGE": "2202",
+   "SALEDATE": "6/18/2024",
+   "SALEPRICE": 125000
+  },
+  {
+   "ACCOUNT": "75547",
+   "BOOK": "D 24",
+   "FID": 126,
+   "PAGE": "2202",
+   "SALEDATE": "6/18/2024",
+   "SALEPRICE": 125000
+  },
+  {
+   "ACCOUNT": "75395",
+   "BOOK": "W 24",
+   "FID": 155,
+   "PAGE": "389",
+   "SALEDATE": "12/17/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75617",
+   "BOOK": "D 24",
+   "FID": 202,
+   "PAGE": "688",
+   "SALEDATE": "2/26/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75620",
+   "BOOK": "D 24",
+   "FID": 208,
+   "PAGE": "688",
+   "SALEDATE": "2/26/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75622",
+   "BOOK": "D 24",
+   "FID": 214,
+   "PAGE": "688",
+   "SALEDATE": "2/26/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "51365",
+   "BOOK": "D 24",
+   "FID": 230,
+   "PAGE": "2009",
+   "SALEDATE": "6/3/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "50385",
+   "BOOK": "D 24",
+   "FID": 286,
+   "PAGE": "2821",
+   "SALEDATE": "8/8/2024",
+   "SALEPRICE": 60000
+  },
+  {
+   "ACCOUNT": "75948",
+   "BOOK": "D 24",
+   "FID": 309,
+   "PAGE": "1708",
+   "SALEDATE": "5/10/2024",
+   "SALEPRICE": 46000
+  },
+  {
+   "ACCOUNT": "77422",
+   "BOOK": "D 24",
+   "FID": 323,
+   "PAGE": "2207",
+   "SALEDATE": "6/18/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "51762",
+   "BOOK": "D 24",
+   "FID": 332,
+   "PAGE": "1696",
+   "SALEDATE": "5/10/2024",
+   "SALEPRICE": 130000
+  },
+  {
+   "ACCOUNT": "75947",
+   "BOOK": "D 24",
+   "FID": 336,
+   "PAGE": "1708",
+   "SALEDATE": "5/10/2024",
+   "SALEPRICE": 46000
+  },
+  {
+   "ACCOUNT": "55137",
+   "BOOK": "D 24",
+   "FID": 341,
+   "PAGE": "2878",
+   "SALEDATE": "8/13/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "55138",
+   "BOOK": "D 24",
+   "FID": 342,
+   "PAGE": "1112",
+   "SALEDATE": "3/27/2024",
+   "SALEPRICE": 289000
+  },
+  {
+   "ACCOUNT": "77421",
+   "BOOK": "D 24",
+   "FID": 347,
+   "PAGE": "2207",
+   "SALEDATE": "6/18/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75942",
+   "BOOK": "D 24",
+   "FID": 382,
+   "PAGE": "2207",
+   "SALEDATE": "6/18/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "77420",
+   "BOOK": "D 24",
+   "FID": 390,
+   "PAGE": "2207",
+   "SALEDATE": "6/18/2024",
+   "SALEPRICE": 0
+  },
+  {
+   "ACCOUNT": "75819",
+   "BOOK": "D 24",
+   "FID": 431,
+   "PAGE": "3891",
+   "SALEDATE": "11/8/2024",
+   "SALEPRICE": 58000
+  }
+ ],
+ "where": "(SALEDATE LIKE '%/2024 %' OR SALEDATE LIKE '%/2024')"
+}

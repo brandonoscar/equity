@@ -1,0 +1,60 @@
+source_id: mn.west_st_paul.abatement_charges
+state: MN
+county_fips: "27037"   # Dakota County
+# City of West St. Paul MN: unpaid invoices for abatements (mowing, snow, clean-up) and other
+# miscellaneous charges put to the City Council to be certified to the Dakota County auditor and
+# collected with the property tax. Exhibits of the council's October hearings; 2019's list is a scan
+# and is not read, and no list was found for other years.
+# They are the lists the council was asked to certify: lines marked paid (one in 2021, one in 2023)
+# are left out, and a later payment is not read. Each list adds up to its printed total. The 2018
+# list is the one proposed on October 8; two of its charges were appealed on October 22, and
+# the result is not read. The 2026 amount includes the city's certification fee. The 2021 list gives
+# an address and no parcel number.
+# The name is who the city billed, who may not be the owner: loaded as `other`.
+# Debt kind: code_enforcement_charge.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://www.wspmn.gov/AgendaCenter
+files:
+  "2018-10-08": https://www.wspmn.gov/AgendaCenter/ViewFile/Item/6816?fileID=13070
+  "2020-10-26": https://www.wspmn.gov/AgendaCenter/ViewFile/Item/10365?fileID=17228
+  "2021-10-25": https://www.wspmn.gov/AgendaCenter/ViewFile/Item/12063?fileID=18929
+  "2023-10-23": https://www.wspmn.gov/AgendaCenter/ViewFile/Item/15234?fileID=22433
+  "2026-10-26": https://www.wspmn.gov/AgendaCenter/ViewFile/Item/19072?fileID=30347
+header: INVOICE
+pdf_blocks:
+  start: '^\s*(?:[A-Z]*\s*[0-9]{2,4}[-‐][0-9]{3,8}|[A-Za-z]+[\s‐-]*[0-9]{4}|[0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4}\s).*[0-9]\.[0-9]{2}(?![0-9])'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    invoice_number: '^\s*([A-Z]*\s*[0-9]{2,4}[-‐][0-9]{3,8}|[A-Za-z]+[\s‐-]*[0-9]{4})(?=\s*\|)'
+    invoice_date: '^(?:[^|]*\|)?\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4})'
+    billed_to: '^(?:[^|/]*\|)?\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{2,4}[\s|]+([^|]*?[A-Za-z][^|]*?)[\s|]*\|\s*[0-9]+(?:\([0-9]+\))? '
+    service_address: '^[^/]*?/[0-9]{1,2}/[0-9]{2,4}(?:(?! // ).)*?[\s|]([0-9]{2,5}(?:\([0-9]+\))? [^|]*?[A-Za-z][^|]*?)\s*(?:\||[0-9]{2}-[0-9]{5}-)'
+    parcel_number: '([0-9]{2}-[0-9]{5}-[0-9]{2}-[0-9]{3})(?![0-9])'
+    reason: '(?:[0-9]{2}-[0-9]{5}-[0-9]{2}-[0-9]{3}|(?<![/0-9])[0-9]{2,5} [^|]*?)\s*\|(?:[^|]*\|)?\s*((?:(?! // )[^|])*?[A-Za-z](?:(?! // )[^|])*?)\s*\|\s*\$?\s*[0-9,]+\.[0-9]{2}'
+    charged: '^(?:(?! // ).)*?\|[\s$]*(?:[0-9,]+\.[0-9]{2}[\s|$]+[0-9,]+\.[0-9]{2}[\s|$]+)?([0-9,]+\.[0-9]{2})(?![0-9])'
+    paid: '^((?:(?! // ).)*?[0-9]\.[0-9]{2}(?:(?! // ).)*?(?:PAID|PD|WAIVED)\s*[0-9]|\s*[0-9]{2}-[0-9]{4}\s*\|(?:(?! // ).)*[0-9]\.[0-9]{2}[\s|]+[0-9]+/[0-9]+/[0-9]+(?=\s*(?: // |$)))'
+  require: [charged]
+skip_rows: {paid: '.'}   # marked paid or waived on the list
+date_field: file
+uid: [file, invoice_number, invoice_date, parcel_number, service_address, reason, charged]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of West St. Paul unpaid abatement and miscellaneous invoices for certification to property taxes
+amount: charged
+parties:
+  - {role: other, name: billed_to}
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: West St. Paul, state_const: MN}
+  - {role: creditor, const: City of West St. Paul, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27037"}
+extra_pii: [service_address, billed_to]
+terms:
+  url: https://www.wspmn.gov/copyright
+  summary: "City of West St. Paul MN council agenda exhibits, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy pages (read 2026-12-23) do not bar automated access, copying or reuse; no separate terms of use were found. www.wspmn.gov/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

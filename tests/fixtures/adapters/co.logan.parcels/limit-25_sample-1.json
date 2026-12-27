@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "ownernme1": "TESTOWNER 15D0F7",
+   "ownernme2": null,
+   "parcelid": "38077904200118",
+   "pstladdress": "5781 TEST ST",
+   "pstlcity": "MERINO",
+   "pstlstate": "CO",
+   "pstlzip5": "80741",
+   "siteaddress": "8703 TEST ST"
+  },
+  {
+   "OBJECTID": 2,
+   "ownernme1": "TESTOWNER 60BF66 LLC",
+   "ownernme2": null,
+   "parcelid": "38077904100281",
+   "pstladdress": "5326 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "4068 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "ownernme1": "TESTOWNER 4B19A7",
+   "ownernme2": null,
+   "parcelid": "63000",
+   "pstladdress": "5647 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "5608 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "ownernme1": "TESTOWNER E1C35F LLC",
+   "ownernme2": null,
+   "parcelid": "38077903100012",
+   "pstladdress": "4205 TEST ST",
+   "pstlcity": "MERINO",
+   "pstlstate": "CO",
+   "pstlzip5": "80741",
+   "siteaddress": "4966 TEST ST"
+  },
+  {
+   "OBJECTID": 5,
+   "ownernme1": "TESTOWNER D6024C",
+   "ownernme2": null,
+   "parcelid": "38077903100011",
+   "pstladdress": "2201 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "7695 TEST ST"
+  },
+  {
+   "OBJECTID": 6,
+   "ownernme1": "TESTOWNER 87EDCC LLC",
+   "ownernme2": null,
+   "parcelid": "9136200",
+   "pstladdress": "596 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "1993 TEST ST"
+  },
+  {
+   "OBJECTID": 7,
+   "ownernme1": "TESTOWNER 48F818",
+   "ownernme2": null,
+   "parcelid": "38077503400170",
+   "pstladdress": "3184 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "2130 TEST ST"
+  },
+  {
+   "OBJECTID": 8,
+   "ownernme1": "TESTOWNER 87EDCC LLC",
+   "ownernme2": null,
+   "parcelid": "9136100",
+   "pstladdress": "596 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "4493 TEST ST"
+  },
+  {
+   "OBJECTID": 9,
+   "ownernme1": "TESTOWNER B6451E",
+   "ownernme2": null,
+   "parcelid": "87820000",
+   "pstladdress": "6159 TEST ST",
+   "pstlcity": "MERINO",
+   "pstlstate": "CO",
+   "pstlzip5": "80741",
+   "siteaddress": "372 TEST ST"
+  },
+  {
+   "OBJECTID": 10,
+   "ownernme1": "TESTOWNER 87EDCC LLC",
+   "ownernme2": null,
+   "parcelid": "9171002",
+   "pstladdress": "596 TEST ST",
+   "pstlcity": "STERLING",
+   "pstlstate": "CO",
+   "pstlzip5": "80751",
+   "siteaddress": "5140 TEST ST"
+  },
+  {
+   "OBJECTID": 11,
+   "ownernme1": "TESTOWNER A42ECC",
+   "ownernme2": null,
+   "parcelid": "9131003",
+   "pstladdress": "6740 TEST ST",
+   "pstlcity": "MERINO",
+   "pstlstate": "CO",
+   "pstlzip5": "80741",
+   "siteaddress": "412 TEST ST"
+  },
+  {
+   "OBJECTID": 12,
+   "ownernme1": "TESTOWNER 60BF66 LLC",
+   "ownernme2": null,
+   "parcelid": "38077903200282",
+   "pstladdress": "3953 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "4068 TEST ST"
+  },
+  {
+   "OBJECTID": 13,
+   "ownernme1": "TESTOWNER A3BA44",
+   "ownernme2": null,
+   "parcelid": "7646000",
+   "pstladdress": "3434 TEST ST",
+   "pstlcity": "FLEMING",
+   "pstlstate": "CO",
+   "pstlzip5": "80728",
+   "siteaddress": "5182 TEST ST"
+  },
+  {
+   "OBJECTID": 14,
+   "ownernme1": "TESTOWNER 29C815 LLP",
+   "ownernme2": null,
+   "parcelid": "38077902200004",
+   "pstladdress": "4973 TEST ST",
+   "pstlcity": "MERINO",
+   "pstlstate": "CO",
+   "pstlzip5": "80741",
+   "siteaddress": "4831 TEST ST"
+  },
+  {
+   "OBJECTID": 15,
+   "ownernme1": "TESTOWNER 2FB6D5",
+   "ownernme2": null,
+   "parcelid": "38077105400003",
+   "pstladdress": "7252 TEST ST",
+   "pstlcity": "FLEMING",
+   "pstlstate": "CO",
+   "pstlzip5": "80728",
+   "siteaddress": "4107 TEST ST"
+  },
+  {
+   "OBJECTID": 16,
+   "ownernme1": "TESTOWNER A3BA44",
+   "ownernme2": null,
+   "parcelid": "7556000",
+   "pstladdress": "3434 TEST ST",
+   "pstlcity": "FLEMING",
+   "pstlstate": "CO",
+   "pstlzip5": "80728",
+   "siteaddress": "5182 TEST ST"
+  },
+  {
+   "OBJECTID": 17,
+   "ownernme1": "TESTOWNER AD594C",
+   "ownernme2": null,
+   "parcelid": "38076909100127",
+   "pstladdress": "5783 TEST ST",
+   "pstlcity": "HAXTUN",
+   "pstlstate": "CO",
+   "pstlzip5": "80731",
+   "siteaddress": "2824 TEST ST"
+  },
+  {
+   "OBJECTID": 18,
+   "ownernme1": "TESTOWNER E36A11 INC",
+   "ownernme2": null,
+   "parcelid": null,
+   "pstladdress": "2972 TEST ST",
+   "pstlcity": "STERLING",
+   "pstlstate": "CO",
+   "pstlzip5": "80751",
+   "siteaddress": "1412 TEST ST"
+  },
+  {
+   "OBJECTID": 19,
+   "ownernme1": "TESTOWNER 50FA3A",
+   "ownernme2": null,
+   "parcelid": "38076909100026",
+   "pstladdress": "4638 TEST ST",
+   "pstlcity": "FLEMING",
+   "pstlstate": "CO",
+   "pstlzip5": "80728",
+   "siteaddress": "8889 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "ownernme1": "TESTOWNER 00C511",
+   "ownernme2": null,
+   "parcelid": "38077502300169",
+   "pstladdress": "2972 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "5220 TEST ST"
+  },
+  {
+   "OBJECTID": 21,
+   "ownernme1": "TESTOWNER 56F6DB",
+   "ownernme2": null,
+   "parcelid": "38076910200032",
+   "pstladdress": "4000 TEST ST",
+   "pstlcity": "HAXTUN",
+   "pstlstate": "CO",
+   "pstlzip5": "80731",
+   "siteaddress": "4586 TEST ST"
+  },
+  {
+   "OBJECTID": 22,
+   "ownernme1": "TESTOWNER FC66EB",
+   "ownernme2": null,
+   "parcelid": "7547001",
+   "pstladdress": "8849 TEST ST",
+   "pstlcity": "HAXTUN",
+   "pstlstate": "CO",
+   "pstlzip5": "80731",
+   "siteaddress": "7778 TEST ST"
+  },
+  {
+   "OBJECTID": 23,
+   "ownernme1": "TESTOWNER 34EFFA",
+   "ownernme2": null,
+   "parcelid": "999912700",
+   "pstladdress": "8664 TEST ST",
+   "pstlcity": null,
+   "pstlstate": null,
+   "pstlzip5": null,
+   "siteaddress": "3689 TEST ST"
+  },
+  {
+   "OBJECTID": 24,
+   "ownernme1": "TESTOWNER 86B442 LLC",
+   "ownernme2": null,
+   "parcelid": "387200",
+   "pstladdress": "6858 TEST ST",
+   "pstlcity": null,
+   "pstlstate": null,
+   "pstlzip5": null,
+   "siteaddress": "3689 TEST ST"
+  },
+  {
+   "OBJECTID": 25,
+   "ownernme1": "TESTOWNER AAB6CD",
+   "ownernme2": null,
+   "parcelid": "38073335400220",
+   "pstladdress": "3881 TEST ST",
+   "pstlcity": "ATWOOD",
+   "pstlstate": "CO",
+   "pstlzip5": "80722",
+   "siteaddress": "4885 TEST ST"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/TaxParcel_public_7618b62ab58b4faba819d7df4ba65ca5/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -103.309389,
+    40.519429
+   ]
+  },
+  {
+   "centroid": [
+    -103.2984617,
+    40.519573
+   ]
+  },
+  {
+   "centroid": [
+    -103.0597337,
+    40.5172554
+   ]
+  },
+  {
+   "centroid": [
+    -103.2775808,
+    40.5185786
+   ]
+  },
+  {
+   "centroid": [
+    -103.2812294,
+    40.5208724
+   ]
+  },
+  {
+   "centroid": [
+    -103.2750637,
+    40.5220079
+   ]
+  },
+  {
+   "centroid": [
+    -103.0512861,
+    40.5141937
+   ]
+  },
+  {
+   "centroid": [
+    -103.2729377,
+    40.5193963
+   ]
+  },
+  {
+   "centroid": [
+    -103.4379882,
+    40.4381389
+   ]
+  },
+  {
+   "centroid": [
+    -103.2701376,
+    40.5219945
+   ]
+  },
+  {
+   "centroid": [
+    -103.3274513,
+    40.5229806
+   ]
+  },
+  {
+   "centroid": [
+    -103.292453,
+    40.5184181
+   ]
+  },
+  {
+   "centroid": [
+    -102.7551285,
+    40.5078548
+   ]
+  },
+  {
+   "centroid": [
+    -103.2682534,
+    40.515818
+   ]
+  },
+  {
+   "centroid": [
+    -102.8647937,
+    40.5128312
+   ]
+  },
+  {
+   "centroid": [
+    -102.7456606,
+    40.5078356
+   ]
+  },
+  {
+   "centroid": [
+    -102.7310181,
+    40.5105533
+   ]
+  },
+  {
+   "centroid": [
+    -103.0442899,
+    40.5182732
+   ]
+  },
+  {
+   "centroid": [
+    -102.731316,
+    40.5077106
+   ]
+  },
+  {
+   "centroid": [
+    -103.0369569,
+    40.5143899
+   ]
+  },
+  {
+   "centroid": [
+    -102.7169134,
+    40.5096431
+   ]
+  },
+  {
+   "centroid": [
+    -102.7077477,
+    40.5076687
+   ]
+  },
+  {
+   "centroid": [
+    -103.2420496,
+    40.515176
+   ]
+  },
+  {
+   "centroid": [
+    -103.2393736,
+    40.5209337
+   ]
+  },
+  {
+   "centroid": [
+    -103.2653565,
+    40.5230706
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "CURR_VAL": 856938,
+   "DIGCLASS": "V",
+   "FID": 1,
+   "Owner": "TESTOWNER D2AAAF",
+   "Owner_Add1": " ",
+   "Owner_Add2": "TESTOWNER 7BA828",
+   "Owner_Add3": " ",
+   "Owner_City": "BISHOP",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30621",
+   "PARCEL_NO": "001    001"
+  },
+  {
+   "CURR_VAL": 6700,
+   "DIGCLASS": "R",
+   "FID": 2,
+   "Owner": "TESTOWNER BA383A",
+   "Owner_Add1": "TESTOWNER 2252E3",
+   "Owner_Add2": "TESTOWNER B2B121",
+   "Owner_Add3": "TESTOWNER 726D62",
+   "Owner_City": "BISHOP",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30621",
+   "PARCEL_NO": "001    001 A"
+  },
+  {
+   "CURR_VAL": 41636,
+   "DIGCLASS": "C",
+   "FID": 3,
+   "Owner": "TESTOWNER 9759E6",
+   "Owner_Add1": "TESTOWNER 1708AF",
+   "Owner_Add2": "TESTOWNER 85CF4A",
+   "Owner_Add3": " ",
+   "Owner_City": "BOGART",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30622",
+   "PARCEL_NO": "001    002"
+  },
+  {
+   "CURR_VAL": 43941,
+   "DIGCLASS": "R",
+   "FID": 4,
+   "Owner": "TESTOWNER 9759E6",
+   "Owner_Add1": "TESTOWNER 1708AF",
+   "Owner_Add2": "TESTOWNER 85CF4A",
+   "Owner_Add3": " ",
+   "Owner_City": "BOGART",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30622",
+   "PARCEL_NO": "001    002 A"
+  },
+  {
+   "CURR_VAL": 202725,
+   "DIGCLASS": "R",
+   "FID": 5,
+   "Owner": "TESTOWNER 27EAC5",
+   "Owner_Add1": "TESTOWNER 18461C",
+   "Owner_Add2": "TESTOWNER 84B62B",
+   "Owner_Add3": " ",
+   "Owner_City": "WINDER",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30680",
+   "PARCEL_NO": "001    003"
+  },
+  {
+   "CURR_VAL": 127931,
+   "DIGCLASS": "R",
+   "FID": 6,
+   "Owner": "TESTOWNER ED98D5",
+   "Owner_Add1": "TESTOWNER FB44E2",
+   "Owner_Add2": "TESTOWNER 74BD48",
+   "Owner_Add3": " ",
+   "Owner_City": "HIGH SHOALS",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30645",
+   "PARCEL_NO": "001    004"
+  },
+  {
+   "CURR_VAL": 1160,
+   "DIGCLASS": "R",
+   "FID": 7,
+   "Owner": "TESTOWNER 04ABB5",
+   "Owner_Add1": "TESTOWNER 80F8B2",
+   "Owner_Add2": "TESTOWNER C4707A",
+   "Owner_Add3": "TESTOWNER 37E02D",
+   "Owner_City": "GAINESVILLE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30504",
+   "PARCEL_NO": "001    004 A"
+  },
+  {
+   "CURR_VAL": 110778,
+   "DIGCLASS": "R",
+   "FID": 8,
+   "Owner": "TESTOWNER D31E39",
+   "Owner_Add1": "TESTOWNER DA087A",
+   "Owner_Add2": "TESTOWNER C1C263",
+   "Owner_Add3": " ",
+   "Owner_City": "GAINESVILLE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30504",
+   "PARCEL_NO": "001    005"
+  },
+  {
+   "CURR_VAL": 113217,
+   "DIGCLASS": "C",
+   "FID": 9,
+   "Owner": "TESTOWNER B2FB43",
+   "Owner_Add1": "TESTOWNER 3C8D00",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "HIGH SHOALS",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30645",
+   "PARCEL_NO": "001    006"
+  },
+  {
+   "CURR_VAL": 22000,
+   "DIGCLASS": "E",
+   "FID": 10,
+   "Owner": "TESTOWNER B2FB43",
+   "Owner_Add1": "TESTOWNER 3C8D00",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "HIGH SHOALS",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30645",
+   "PARCEL_NO": "001    006 A"
+  },
+  {
+   "CURR_VAL": 409615,
+   "DIGCLASS": "R",
+   "FID": 11,
+   "Owner": "TESTOWNER B13617",
+   "Owner_Add1": " ",
+   "Owner_Add2": "TESTOWNER 7EDE0D",
+   "Owner_Add3": " ",
+   "Owner_City": "GOOD HOPE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30641",
+   "PARCEL_NO": "001    007"
+  },
+  {
+   "CURR_VAL": 287752,
+   "DIGCLASS": "R",
+   "FID": 12,
+   "Owner": "TESTOWNER 9E3999",
+   "Owner_Add1": "TESTOWNER 67F1E2",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "ATHENS",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30606",
+   "PARCEL_NO": "001    008"
+  },
+  {
+   "CURR_VAL": 382491,
+   "DIGCLASS": "R",
+   "FID": 13,
+   "Owner": "TESTOWNER 7BDB65",
+   "Owner_Add1": "TESTOWNER A99CEC",
+   "Owner_Add2": "TESTOWNER AF67A7",
+   "Owner_Add3": " ",
+   "Owner_City": "HIGH SHOALS",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30645",
+   "PARCEL_NO": "001    008 A"
+  },
+  {
+   "CURR_VAL": 135312,
+   "DIGCLASS": "R",
+   "FID": 14,
+   "Owner": "TESTOWNER 9E3999",
+   "Owner_Add1": "TESTOWNER 67F1E2",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "ATHENS",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30606",
+   "PARCEL_NO": "001    008 B"
+  },
+  {
+   "CURR_VAL": 76116,
+   "DIGCLASS": "R",
+   "FID": 15,
+   "Owner": "TESTOWNER E77D76",
+   "Owner_Add1": "TESTOWNER 56D355",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "BISHOP",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30621",
+   "PARCEL_NO": "001    008 C"
+  },
+  {
+   "CURR_VAL": 686795,
+   "DIGCLASS": "R",
+   "FID": 16,
+   "Owner": "TESTOWNER B82BAA",
+   "Owner_Add1": "TESTOWNER 1FC14C",
+   "Owner_Add2": "TESTOWNER F964D8",
+   "Owner_Add3": " ",
+   "Owner_City": "ATLANTA",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30319",
+   "PARCEL_NO": "001    009"
+  },
+  {
+   "CURR_VAL": 474719,
+   "DIGCLASS": "A",
+   "FID": 17,
+   "Owner": "TESTOWNER 36FDCC",
+   "Owner_Add1": "TESTOWNER E0276B",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "BISHOP",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30621",
+   "PARCEL_NO": "001    010"
+  },
+  {
+   "CURR_VAL": 851268,
+   "DIGCLASS": "V",
+   "FID": 18,
+   "Owner": "TESTOWNER E06061",
+   "Owner_Add1": "TESTOWNER AD2F6C",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "BISHOP",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30621",
+   "PARCEL_NO": "001    010 A"
+  },
+  {
+   "CURR_VAL": 667233,
+   "DIGCLASS": "V",
+   "FID": 19,
+   "Owner": "TESTOWNER 0F1AED LLC",
+   "Owner_Add1": "TESTOWNER 79DA16",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "GOOD HOPE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30641",
+   "PARCEL_NO": "001    010 B"
+  },
+  {
+   "CURR_VAL": 766505,
+   "DIGCLASS": "V",
+   "FID": 20,
+   "Owner": "TESTOWNER 36FDCC",
+   "Owner_Add1": "TESTOWNER E0276B",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "BISHOP",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30621",
+   "PARCEL_NO": "001    010 C"
+  },
+  {
+   "CURR_VAL": 881401,
+   "DIGCLASS": "V",
+   "FID": 21,
+   "Owner": "TESTOWNER 6EF5B7",
+   "Owner_Add1": "TESTOWNER 1A8571",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "GOOD HOPE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30641",
+   "PARCEL_NO": "001    010 D"
+  },
+  {
+   "CURR_VAL": 1295212,
+   "DIGCLASS": "V",
+   "FID": 22,
+   "Owner": "TESTOWNER 5D86C2",
+   "Owner_Add1": "TESTOWNER 2FD6AE",
+   "Owner_Add2": "TESTOWNER 8FC655",
+   "Owner_Add3": " ",
+   "Owner_City": "BISHOP",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30621",
+   "PARCEL_NO": "001    010 E"
+  },
+  {
+   "CURR_VAL": 582340,
+   "DIGCLASS": "A",
+   "FID": 23,
+   "Owner": "TESTOWNER 0A01F7",
+   "Owner_Add1": "TESTOWNER C48E38",
+   "Owner_Add2": " ",
+   "Owner_Add3": " ",
+   "Owner_City": "GOOD HOPE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30641",
+   "PARCEL_NO": "001    011"
+  },
+  {
+   "CURR_VAL": 335834,
+   "DIGCLASS": "R",
+   "FID": 24,
+   "Owner": "TESTOWNER 2F378A",
+   "Owner_Add1": "TESTOWNER 406327",
+   "Owner_Add2": "TESTOWNER 8E5436",
+   "Owner_Add3": " ",
+   "Owner_City": "GOOD HOPE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30641",
+   "PARCEL_NO": "001    011 A"
+  },
+  {
+   "CURR_VAL": 295101,
+   "DIGCLASS": "R",
+   "FID": 25,
+   "Owner": "TESTOWNER ED3B88",
+   "Owner_Add1": " ",
+   "Owner_Add2": "TESTOWNER 740C7D",
+   "Owner_Add3": " ",
+   "Owner_City": "GOOD HOPE",
+   "Owner_Stat": "GA",
+   "Owner_Zip": "30641",
+   "PARCEL_NO": "001    011 B"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/mr2xH531NAL4tt7e/arcgis/rest/services/Parcels_Wingap/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -83.5048244,
+    33.813795
+   ]
+  },
+  {
+   "centroid": [
+    -83.5053053,
+    33.8170146
+   ]
+  },
+  {
+   "centroid": [
+    -83.508099,
+    33.8149117
+   ]
+  },
+  {
+   "centroid": [
+    -83.5081081,
+    33.8147029
+   ]
+  },
+  {
+   "centroid": [
+    -83.5082258,
+    33.8144854
+   ]
+  },
+  {
+   "centroid": [
+    -83.5085394,
+    33.8141641
+   ]
+  },
+  {
+   "centroid": [
+    -83.5086496,
+    33.8139239
+   ]
+  },
+  {
+   "centroid": [
+    -83.5088056,
+    33.8136681
+   ]
+  },
+  {
+   "centroid": [
+    -83.5090162,
+    33.8132118
+   ]
+  },
+  {
+   "centroid": [
+    -83.5092464,
+    33.8131708
+   ]
+  },
+  {
+   "centroid": [
+    -83.5077561,
+    33.8110981
+   ]
+  },
+  {
+   "centroid": [
+    -83.5104266,
+    33.810707
+   ]
+  },
+  {
+   "centroid": [
+    -83.5108358,
+    33.810334
+   ]
+  },
+  {
+   "centroid": [
+    -83.5099844,
+    33.8112177
+   ]
+  },
+  {
+   "centroid": [
+    -83.509582,
+    33.8119507
+   ]
+  },
+  {
+   "centroid": [
+    -83.5098284,
+    33.8099819
+   ]
+  },
+  {
+   "centroid": [
+    -83.5113359,
+    33.8084781
+   ]
+  },
+  {
+   "centroid": [
+    -83.5138728,
+    33.7985635
+   ]
+  },
+  {
+   "centroid": [
+    -83.5149337,
+    33.8028728
+   ]
+  },
+  {
+   "centroid": [
+    -83.5055293,
+    33.8093919
+   ]
+  },
+  {
+   "centroid": [
+    -83.5030303,
+    33.8080643
+   ]
+  },
+  {
+   "centroid": [
+    -83.5029702,
+    33.8044522
+   ]
+  },
+  {
+   "centroid": [
+    -83.507834,
+    33.7976567
+   ]
+  },
+  {
+   "centroid": [
+    -83.5082693,
+    33.7968918
+   ]
+  },
+  {
+   "centroid": [
+    -83.5095746,
+    33.7994018
+   ]
+  }
+ ],
+ "where": "1=1"
+}

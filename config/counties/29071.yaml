@@ -1,0 +1,33 @@
+source_id: mo.franklin.parcels
+state: MO
+# Franklin County (MO) hosted 'FRANKLIN_CO_LAND_LAYERS' feature service (AGOL org of Franklin
+# County MO, item f068c115966f4609bd2275b8604f5f97), layer 37 'PARCELS_WITH_OWNER_DATA_3'
+# (71,923 rows on 2026-12-18; data last edited 2025-04-30): parcel number, owner names, owner
+# mailing address, situs. This is a snapshot: owners are as of the last edit, not live.
+# SITUS_ADDRESS is one 'NUMBER STREET CITY ZIP' string with no commas (situs_form
+# line_city_zip). OWNER_ATTN (care-of), DEED_DOC_NUMBER (mixed '2314737' / '1091-00860' forms),
+# subdivision, lot and legal fields are not mapped.
+layer_url: https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/FRANKLIN_CO_LAND_LAYERS/FeatureServer/37
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "071"}
+situs_form: line_city_zip
+fields:
+  parcel_id: PID_NUMBER__MASTER_   # '04-7-36.0-2-005-149.000'
+  owner1: OWNER_NAME_1
+  owner2: OWNER_NAME_2
+  mail_line1: MAILING_ADDRESS_1
+  mail_city: MAILING_CITY
+  mail_state: MAILING_STATE
+  mail_zip: MAILING_ZIP_CODE
+  situs_full: SITUS_ADDRESS
+  situs_state: {const: MO}
+value_basis: "No value fields on this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f068c115966f4609bd2275b8604f5f97
+  summary: "Franklin County (MO) (item owner rjbailey_FCMO; org accounts *_FCMO), public hosted FeatureServer, no login, token or fee. Item licenseInfo, accessInformation and service copyrightText are empty; none of the 35 services in the org (or their items) carries a no-reproduction, no-redistribution, commercial-use or consent clause (read 2026-12-18). The same service feeds the county's public camavision map (maps.camavision.com/franklinmo). services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

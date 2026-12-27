@@ -1,0 +1,40 @@
+{
+ "layer": "https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Parcels_Hosted/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 207,
+   "ParcelID": "003.00-01-01.00-0000",
+   "SaleDateYMD1": 1793232000000,
+   "SaleDateYMD2": 1592438400000,
+   "SaleDateYMD3": 1499731200000,
+   "SaleDateYMD4": 1088121600000,
+   "SaleDateYMD5": 1087257600000,
+   "SaleDateYMD6": 1087257600000,
+   "SaleInstrumentType1": "DEED",
+   "SaleInstrumentType2": "DEED",
+   "SaleInstrumentType3": "PLAT",
+   "SaleInstrumentType4": "DEED",
+   "SaleInstrumentType5": "PLAT",
+   "SaleInstrumentType6": "PLAT",
+   "SaleLegalReference1": "DB202609891",
+   "SaleLegalReference2": "DB202006404",
+   "SaleLegalReference3": "PB201707029",
+   "SaleLegalReference4": "DB0200411745",
+   "SaleLegalReference5": "PB0200410967",
+   "SaleLegalReference6": "PB0200410967",
+   "SalePrice1": 0,
+   "SalePrice2": 0,
+   "SalePrice3": 0,
+   "SalePrice4": 0,
+   "SalePrice5": 0,
+   "SalePrice6": 0,
+   "SaleValidityDescription1": "FAMILY / RELATED PARTIES / TRUST",
+   "SaleValidityDescription2": "CHANGE/DEED OF CORRECTION",
+   "SaleValidityDescription3": "PLAT",
+   "SaleValidityDescription4": "UNKNOWN REASON",
+   "SaleValidityDescription5": "PLAT",
+   "SaleValidityDescription6": "PLAT"
+  }
+ ],
+ "where": "(SaleDateYMD1 >= date '1901-01-01')"
+}

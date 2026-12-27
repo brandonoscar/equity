@@ -1,0 +1,27 @@
+source_id: mo.st_louis_city.last_sale
+state: MO
+county_fips: "29510"
+# City of St. Louis MO parcel layer (the layer mo.st_louis_city.parcels reads;
+# 134,290 rows, 70,741 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, residential sales only, with the price.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 29510-<Handle>: the mo.st_louis_city.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/11
+where: "ResSaleDate > DATE '1900-01-02' AND ResSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Handle, ResSaleDate, ResSalePrice, RecBookNum, RecPageNum]
+date_field: ResSaleDate
+single_partition: true
+uid: [Handle, ResSaleDate]
+doc_type: DEED
+doc_type_raw: City of St. Louis MO assessor last sale
+consideration: ResSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Handle, county_fips: "29510"}   # = mo.st_louis_city.parcels parcel_id
+terms:
+  url: https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=82
+  summary: 'The mo.st_louis_city.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). maps8.stlouis-mo.gov/robots.txt answers 404 (no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

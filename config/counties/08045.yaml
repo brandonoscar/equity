@@ -1,0 +1,38 @@
+source_id: co.garfield.parcels
+state: CO
+# Garfield County (CO) parcels with the Assessor's roll joined, county ArcGIS Server
+# (maps.garfield-county.com, FeatureServer 'webmaps/parcels' layer 0; ArcGIS Online item
+# 'Garfield County Parcels', accessInformation 'Garfield County Assessor and Garfield County
+# IT/GIS', 'updated daily'; 28,713 rows on 2026-12-19, OWNER blank on 621, PARCELNB blank on 19):
+# owner, owner mailing address, Colorado actual (market) and assessed values for TAXYEAR 2025
+# (28,227 rows; 486 have no tax year).
+# The county's CAMA vendor (GSA, gis11.cama.io) serves only Garfield aerials, no parcel layer.
+# Not mapped: the physical address (PHYSADDRESS is the placeholder 'Not available' on 5,046 rows,
+# and PHYSFULL carries the same text), CAREOFNAME (1,695 rows), SALEDATE / SALEPRICE (no
+# reception number or book and page, so no instrument can be written), legal description and
+# PLSS / lot / block columns.
+# co.statewide.parcels (OIT, annual) covers the same county.
+layer_url: https://maps.garfield-county.com/arcgis/rest/services/webmaps/parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 30000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "045"}
+fields:
+  parcel_id: PARCELNB       # '217902231059' (ACCOUNTNB 'R351112' is the Assessor account)
+  owner1: OWNER
+  mail_line1: OWNERADDRESS
+  mail_city: OWNERCITY
+  mail_state: OWNERSTATE
+  mail_zip: OWNERZIP
+  total_value: SCHOOLACTVALUE
+  land_value: LANDACTVALUE
+  assessed_value: SCHOOLASSESSED
+  tax_year: TAXYEAR
+value_basis: "SCHOOLACTVALUE = total actual value (Colorado's statutory market value, C.R.S. 39-1-103); it equals NONSCHOOLACTVALUE on every row (2026-12-19). LANDACTVALUE = land actual value. SCHOOLASSESSED = total assessed value for school levies (actual value x the school assessment rate: 7.05% of actual on sampled residential rows). TAXYEAR = 2025 on 28,227 rows (roll year; valid_from is the project default Jan 1 of that year); 486 rows with no tax year write no assessment. SCHOOLACTVALUE is 0 or empty on 1,139 rows (exempt and unvalued parcels). LANDASSESSED, MILLLEVY and the tax-area columns are not mapped. No exemption column, so homestead is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=43b3c123ae9d4dbbafefc765a7e5115f
+  summary: "Garfield County, Colorado public ArcGIS Server feature service (maps.garfield-county.com), ArcGIS Online item 'Garfield County Parcels' (owner agrygo_GarCo, accessInformation 'Garfield County Assessor and Garfield County IT/GIS'), no login, token or fee. Item licenseInfo is a disclaimer: 'Garfield County, Colorado parcel data is intended primarily for the purpose of assisting in the assessment of property taxes. It is provided here as a service to the public to be used for general reference only. The GIS datasets and the maps composed from them are neither surveys nor legal recorded documents ... All information is provided as-is, with all faults, and without warranty of any kind ... No liability is assumed by Garfield County as to the accuracy of the data delineated herein.' (read 2026-12-19). No resale, redistribution, commercial-use, consent or mailing-list clause. maps.garfield-county.com/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

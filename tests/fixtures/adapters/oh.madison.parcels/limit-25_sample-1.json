@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "City": "",
+   "NAME": "TESTOWNER 8C9A59 CO",
+   "OBJECTID": 11895834,
+   "Owner_Co_1": "DAYTON",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "45432",
+   "Owner_Cont": "TESTOWNER 1FF364",
+   "PPAddress": "6844 TEST ST",
+   "TAXPIN": "15-00175.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER A56094",
+   "OBJECTID": 11895835,
+   "Owner_Co_1": "SPRINGFIELD",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "45502-7305",
+   "Owner_Cont": "TESTOWNER 8556B5",
+   "PPAddress": "6470 TEST ST",
+   "TAXPIN": "15-00130.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER 2498B0",
+   "OBJECTID": 11895836,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029",
+   "Owner_Cont": "TESTOWNER B67DE7",
+   "PPAddress": "6766 TEST ST",
+   "TAXPIN": "15-00111.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER C8BBFC",
+   "OBJECTID": 11895837,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9610",
+   "Owner_Cont": "TESTOWNER 131CE1",
+   "PPAddress": "6766 TEST ST",
+   "TAXPIN": "15-00114.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER C8BBFC",
+   "OBJECTID": 11895838,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9610",
+   "Owner_Cont": "TESTOWNER 131CE1",
+   "PPAddress": "8309 TEST ST",
+   "TAXPIN": "15-00113.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER B6CB31",
+   "OBJECTID": 11895839,
+   "Owner_Co_1": "PLAIN CITY",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43064-9180",
+   "Owner_Cont": "TESTOWNER 859D60",
+   "PPAddress": "6766 TEST ST",
+   "TAXPIN": "15-00013.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER C8BBFC",
+   "OBJECTID": 11895840,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9610",
+   "Owner_Cont": "TESTOWNER 131CE1",
+   "PPAddress": "8309 TEST ST",
+   "TAXPIN": "15-00113.001",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER C8BBFC",
+   "OBJECTID": 11895841,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9610",
+   "Owner_Cont": "TESTOWNER 131CE1",
+   "PPAddress": "6766 TEST ST",
+   "TAXPIN": "15-00114.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER 8051C2 INC",
+   "OBJECTID": 11895842,
+   "Owner_Co_1": "DUBLIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43017",
+   "Owner_Cont": "TESTOWNER D65715",
+   "PPAddress": "6019 TEST ST",
+   "TAXPIN": "15-00161.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER B1F00D",
+   "OBJECTID": 11895843,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029",
+   "Owner_Cont": "TESTOWNER A839D4",
+   "PPAddress": "896 TEST ST",
+   "TAXPIN": "15-00058.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER 053C0C LLC",
+   "OBJECTID": 11895844,
+   "Owner_Co_1": "MILFORD CENTER",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43045-9760",
+   "Owner_Cont": "TESTOWNER FA0929",
+   "PPAddress": "6093 TEST ST",
+   "TAXPIN": "15-00110.001",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER A49C2F LLC",
+   "OBJECTID": 11895845,
+   "Owner_Co_1": "MILFORD CENTER",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43045-9760",
+   "Owner_Cont": "TESTOWNER FA0929",
+   "PPAddress": "3694 TEST ST",
+   "TAXPIN": "15-00228.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER A97224",
+   "OBJECTID": 11895846,
+   "Owner_Co_1": "PLAIN CITY",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43064",
+   "Owner_Cont": "TESTOWNER 939181",
+   "PPAddress": "4859 TEST ST",
+   "TAXPIN": "15-00155.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER A97224",
+   "OBJECTID": 11895847,
+   "Owner_Co_1": "PLAIN CITY",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43064",
+   "Owner_Cont": "TESTOWNER 939181",
+   "PPAddress": "4859 TEST ST",
+   "TAXPIN": "15-00155.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER 0978CB",
+   "OBJECTID": 11895848,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029",
+   "Owner_Cont": "TESTOWNER B87A85",
+   "PPAddress": "2384 TEST ST",
+   "TAXPIN": "15-00029.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "IRWIN",
+   "NAME": "TESTOWNER F18E14",
+   "OBJECTID": 11895849,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9501",
+   "Owner_Cont": "TESTOWNER C4B8C4",
+   "PPAddress": "3858 TEST ST",
+   "TAXPIN": "15-00105.000",
+   "ZipCode": "43029"
+  },
+  {
+   "City": "IRWIN",
+   "NAME": "TESTOWNER 31BF3F",
+   "OBJECTID": 11895850,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9507",
+   "Owner_Cont": "TESTOWNER E4A068",
+   "PPAddress": "1739 TEST ST",
+   "TAXPIN": "15-00158.000",
+   "ZipCode": "43029"
+  },
+  {
+   "City": "IRWIN",
+   "NAME": "TESTOWNER 756BBE",
+   "OBJECTID": 11895851,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029",
+   "Owner_Cont": "TESTOWNER CF24BF",
+   "PPAddress": "965 TEST ST",
+   "TAXPIN": "15-00038.000",
+   "ZipCode": "43029"
+  },
+  {
+   "City": "IRWIN",
+   "NAME": "TESTOWNER BFA24A",
+   "OBJECTID": 11895852,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029",
+   "Owner_Cont": "TESTOWNER 675791",
+   "PPAddress": "6137 TEST ST",
+   "TAXPIN": "15-00066.000",
+   "ZipCode": "43029"
+  },
+  {
+   "City": "IRWIN",
+   "NAME": "TESTOWNER CEEE09",
+   "OBJECTID": 11895853,
+   "Owner_Co_1": "KENTON",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43326",
+   "Owner_Cont": "TESTOWNER 4043DF",
+   "PPAddress": "530 TEST ST",
+   "TAXPIN": "15-00026.000",
+   "ZipCode": "43029"
+  },
+  {
+   "City": "IRWIN",
+   "NAME": "TESTOWNER 48352E",
+   "OBJECTID": 11895854,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9507",
+   "Owner_Cont": "TESTOWNER A0D239",
+   "PPAddress": "3959 TEST ST",
+   "TAXPIN": "15-00137.000",
+   "ZipCode": "43029"
+  },
+  {
+   "City": "IRWIN",
+   "NAME": "TESTOWNER 48352E",
+   "OBJECTID": 11895855,
+   "Owner_Co_1": "IRWIN",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43029-9507",
+   "Owner_Cont": "TESTOWNER A0D239",
+   "PPAddress": "3959 TEST ST",
+   "TAXPIN": "15-00137.000",
+   "ZipCode": "43029"
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER AFF1A6 LLC",
+   "OBJECTID": 11895856,
+   "Owner_Co_1": "DAYTON",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "45426",
+   "Owner_Cont": "TESTOWNER 425379",
+   "PPAddress": "6383 TEST ST",
+   "TAXPIN": "15-00170.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER AE0376 LLC",
+   "OBJECTID": 11895857,
+   "Owner_Co_1": "WEST JEFFERSON",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43162",
+   "Owner_Cont": "TESTOWNER 8CFA18",
+   "PPAddress": "7851 TEST ST",
+   "TAXPIN": "15-00023.000",
+   "ZipCode": ""
+  },
+  {
+   "City": "",
+   "NAME": "TESTOWNER 487DB3",
+   "OBJECTID": 11895858,
+   "Owner_Co_1": "MT STERLING",
+   "Owner_Co_4": "OH",
+   "Owner_Co_5": "43143",
+   "Owner_Cont": "TESTOWNER 43A4C8",
+   "PPAddress": "7231 TEST ST",
+   "TAXPIN": "15-00045.000",
+   "ZipCode": ""
+  }
+ ],
+ "layer": "https://services8.arcgis.com/HCOT30BFUWvevW8A/arcgis/rest/services/Parcels_Engineer/FeatureServer/13",
+ "shapes": [
+  {
+   "centroid": [
+    -83.5018763,
+    40.108455
+   ]
+  },
+  {
+   "centroid": [
+    -83.4869814,
+    40.1110627
+   ]
+  },
+  {
+   "centroid": [
+    -83.4249097,
+    40.1078388
+   ]
+  },
+  {
+   "centroid": [
+    -83.409152,
+    40.1080022
+   ]
+  },
+  {
+   "centroid": [
+    -83.4048165,
+    40.1075572
+   ]
+  },
+  {
+   "centroid": [
+    -83.3837294,
+    40.1088703
+   ]
+  },
+  {
+   "centroid": [
+    -83.4003981,
+    40.1096448
+   ]
+  },
+  {
+   "centroid": [
+    -83.4122802,
+    40.1062467
+   ]
+  },
+  {
+   "centroid": [
+    -83.4771425,
+    40.1041536
+   ]
+  },
+  {
+   "centroid": [
+    -83.4095845,
+    40.104843
+   ]
+  },
+  {
+   "centroid": [
+    -83.3938476,
+    40.0970835
+   ]
+  },
+  {
+   "centroid": [
+    -83.3842871,
+    40.0956952
+   ]
+  },
+  {
+   "centroid": [
+    -83.3853158,
+    40.0938023
+   ]
+  },
+  {
+   "centroid": [
+    -83.3904516,
+    40.0919902
+   ]
+  },
+  {
+   "centroid": [
+    -83.4570595,
+    40.0791411
+   ]
+  },
+  {
+   "centroid": [
+    -83.4527324,
+    40.0786166
+   ]
+  },
+  {
+   "centroid": [
+    -83.4530641,
+    40.0784048
+   ]
+  },
+  {
+   "centroid": [
+    -83.4532739,
+    40.0783221
+   ]
+  },
+  {
+   "centroid": [
+    -83.4534872,
+    40.0781788
+   ]
+  },
+  {
+   "centroid": [
+    -83.4536763,
+    40.0780704
+   ]
+  },
+  {
+   "centroid": [
+    -83.4539125,
+    40.077935
+   ]
+  },
+  {
+   "centroid": [
+    -83.4541015,
+    40.0778266
+   ]
+  },
+  {
+   "centroid": [
+    -83.4468898,
+    40.0764036
+   ]
+  },
+  {
+   "centroid": [
+    -83.4508101,
+    40.0708355
+   ]
+  },
+  {
+   "centroid": [
+    -83.508648,
+    40.0691228
+   ]
+  }
+ ],
+ "where": "(NAME IS NOT NULL) AND (1=1)"
+}

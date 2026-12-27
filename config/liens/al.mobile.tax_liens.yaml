@@ -1,0 +1,48 @@
+source_id: al.mobile.tax_liens
+state: AL
+county_fips: "01097"   # Mobile County
+# Mobile County Revenue Commissioner's 'Tax Year 2025 Official Tax Lien Auction list' (Ala. Code
+# 40-10-180 ff.; the workbook's sheet is stamped 2026-03-31): every parcel whose 2025 property tax
+# was unpaid when the lien list closed: owner, mailing address, property address, parcel number,
+# legal description, values and the amount due. 10,506 parcels on 2026-12-23, $10,677,867.56 in
+# all. For 1,987 of them soldtoyr1 (an earlier year's lien buyer) is filled. A parcel paid or its
+# lien sold since March stays on the list. The list pads the parcel number with X where
+# al.mobile.parcels does not: '52 01 00 0 022 034.XXX' is '5201000022034.000' and
+# '29 06 39 0 004 058.01X' is '2906390004058.01'. Read so, 10,461 of the 10,506 are in the layer,
+# and the owner names agree on 99.4 percent or more. One file a year at a new address
+# (https://mobilecopropertytax.com/taxliensale/).
+# Debt kind: tax_delinquency.
+api: xlsx
+url: https://mobilecopropertytax.com/wp-content/uploads/TY-2025-Official-Tax-Lien-List-alphabetical-3.31.2026.xlsx
+sheet: 0
+select: [recordyear, liennum, parcelno, ownername, owneraddress1, owneraddress2, ownercity,
+         ownerstate, ownerzip, finalvalue, propertyaddress, legal1, soldtoyr1, amtdue,
+         redemptionyears]
+listed_on: list_date
+list_date: "2026-03-31"
+date_field: list_date
+uid: [recordyear, parcelno]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Mobile County official tax lien auction list, tax year 2025
+amount: amtdue
+parties:
+  - role: debtor
+    name: ownername
+    address: {line1: [owneraddress1, owneraddress2], city: ownercity, state: ownerstate, zip: ownerzip}
+  - {role: creditor, const: Mobile County Revenue Commissioner, person_names: false}
+parcel:
+  kind: pin
+  field: parcelno
+  county_fips: "01097"
+  strip: ' '
+  rewrite:
+    - {pattern: '\.XXX$', replace: '.000'}
+    - {pattern: 'X$', replace: ''}
+extra_pii: [propertyaddress, legal1]
+min_interval_s: 5.0
+terms:
+  url: https://mobilecopropertytax.com/taxliensale/
+  summary: "Mobile County AL Revenue Commissioner's official list, a free workbook linked from the county's tax lien page, no login, CAPTCHA or fee; robots.txt allows the path; the page states no terms of use (a privacy policy only)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

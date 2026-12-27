@@ -1,0 +1,181 @@
+{
+ "layer": "https://services7.arcgis.com/TU3PYSEKN2lZWCyH/arcgis/rest/services/EnerGov_CSS/FeatureServer/6",
+ "rows": [
+  {
+   "DEED_BOOK": "2484",
+   "DEED_DATE": 20020401,
+   "DEED_PAGE": "797",
+   "ESRI_OID": 1,
+   "PID": "01001-000000"
+  },
+  {
+   "DEED_BOOK": "3630",
+   "DEED_DATE": 20080401,
+   "DEED_PAGE": "334",
+   "ESRI_OID": 2,
+   "PID": "01002-000000"
+  },
+  {
+   "DEED_BOOK": "3630",
+   "DEED_DATE": 20080401,
+   "DEED_PAGE": "334",
+   "ESRI_OID": 3,
+   "PID": "01003-000000"
+  },
+  {
+   "DEED_BOOK": "2310",
+   "DEED_DATE": 20010511,
+   "DEED_PAGE": "222",
+   "ESRI_OID": 4,
+   "PID": "01008-009000"
+  },
+  {
+   "DEED_BOOK": "4455",
+   "DEED_DATE": 20170209,
+   "DEED_PAGE": "624",
+   "ESRI_OID": 5,
+   "PID": "01010-000000"
+  },
+  {
+   "DEED_BOOK": "5270",
+   "DEED_DATE": 20250616,
+   "DEED_PAGE": "965",
+   "ESRI_OID": 6,
+   "PID": "01011-000000"
+  },
+  {
+   "DEED_BOOK": "5115",
+   "DEED_DATE": 20230606,
+   "DEED_PAGE": "531",
+   "ESRI_OID": 7,
+   "PID": "01012-000000"
+  },
+  {
+   "DEED_BOOK": "4438",
+   "DEED_DATE": 20161202,
+   "DEED_PAGE": "575",
+   "ESRI_OID": 8,
+   "PID": "01013-000000"
+  },
+  {
+   "DEED_BOOK": "2487",
+   "DEED_DATE": 20020403,
+   "DEED_PAGE": "001",
+   "ESRI_OID": 9,
+   "PID": "01014-000000"
+  },
+  {
+   "DEED_BOOK": "5043",
+   "DEED_DATE": 20220627,
+   "DEED_PAGE": "558",
+   "ESRI_OID": 10,
+   "PID": "01020-000000"
+  },
+  {
+   "DEED_BOOK": "4771",
+   "DEED_DATE": 20200615,
+   "DEED_PAGE": "125",
+   "ESRI_OID": 11,
+   "PID": "01022-000000"
+  },
+  {
+   "DEED_BOOK": "5163",
+   "DEED_DATE": 20240201,
+   "DEED_PAGE": "695",
+   "ESRI_OID": 12,
+   "PID": "01023-000000"
+  },
+  {
+   "DEED_BOOK": "1070",
+   "DEED_DATE": 19810922,
+   "DEED_PAGE": "792",
+   "ESRI_OID": 14,
+   "PID": "01037-000000"
+  },
+  {
+   "DEED_BOOK": "3653",
+   "DEED_DATE": 20080616,
+   "DEED_PAGE": "960",
+   "ESRI_OID": 17,
+   "PID": "01041-000000"
+  },
+  {
+   "DEED_BOOK": "4343",
+   "DEED_DATE": 20151207,
+   "DEED_PAGE": "381",
+   "ESRI_OID": 19,
+   "PID": "01043-000000"
+  },
+  {
+   "DEED_BOOK": "4451",
+   "DEED_DATE": 20170123,
+   "DEED_PAGE": "291",
+   "ESRI_OID": 22,
+   "PID": "02004-000000"
+  },
+  {
+   "DEED_BOOK": "1545",
+   "DEED_DATE": 19910306,
+   "DEED_PAGE": "748",
+   "ESRI_OID": 23,
+   "PID": "02011-000000"
+  },
+  {
+   "DEED_BOOK": "1759",
+   "DEED_DATE": 19940722,
+   "DEED_PAGE": "60",
+   "ESRI_OID": 24,
+   "PID": "02012-000000"
+  },
+  {
+   "DEED_BOOK": "2031",
+   "DEED_DATE": 19980814,
+   "DEED_PAGE": "680",
+   "ESRI_OID": 26,
+   "PID": "02014-000000"
+  },
+  {
+   "DEED_BOOK": "1759",
+   "DEED_DATE": 19940722,
+   "DEED_PAGE": "63",
+   "ESRI_OID": 28,
+   "PID": "02016-000000"
+  },
+  {
+   "DEED_BOOK": "1079",
+   "DEED_DATE": 19910320,
+   "DEED_PAGE": "599",
+   "ESRI_OID": 29,
+   "PID": "02017-000000"
+  },
+  {
+   "DEED_BOOK": "4523",
+   "DEED_DATE": 20171031,
+   "DEED_PAGE": "235",
+   "ESRI_OID": 30,
+   "PID": "02019-000000"
+  },
+  {
+   "DEED_BOOK": "5152",
+   "DEED_DATE": 20231130,
+   "DEED_PAGE": "215",
+   "ESRI_OID": 31,
+   "PID": "02020-000000"
+  },
+  {
+   "DEED_BOOK": "5370",
+   "DEED_DATE": 20260715,
+   "DEED_PAGE": "1018",
+   "ESRI_OID": 32,
+   "PID": "02021-000000"
+  },
+  {
+   "DEED_BOOK": "4686",
+   "DEED_DATE": 20190906,
+   "DEED_PAGE": "798",
+   "ESRI_OID": 33,
+   "PID": "02022-000000"
+  }
+ ],
+ "where": "(DEED_DATE > 19010101)"
+}

@@ -1,0 +1,208 @@
+{
+ "rows": [
+  {
+   "location": "TESTOWNER EE7170",
+   "owner": "TESTOWNER D68172 LLC",
+   "parcel_id": "81-0-105",
+   "subsequent_owner": "",
+   "tax_due": "6,190.40"
+  },
+  {
+   "location": "TESTOWNER 600D5E",
+   "owner": "TESTOWNER 477015",
+   "parcel_id": "34-0-63",
+   "subsequent_owner": "",
+   "tax_due": "5,954.25"
+  },
+  {
+   "location": "TESTOWNER 9B157F",
+   "owner": "TESTOWNER F6BFFD LLC",
+   "parcel_id": "35-0-174",
+   "subsequent_owner": "TESTOWNER 0377E0 LLC",
+   "tax_due": "1,456.17"
+  },
+  {
+   "location": "TESTOWNER 9BE064",
+   "owner": "TESTOWNER 12D0BA",
+   "parcel_id": "55-0-44",
+   "subsequent_owner": "",
+   "tax_due": "993.76"
+  },
+  {
+   "location": "TESTOWNER 0B0E2E",
+   "owner": "TESTOWNER AC92EC",
+   "parcel_id": "26-212-83",
+   "subsequent_owner": "",
+   "tax_due": "1,445.25"
+  },
+  {
+   "location": "TESTOWNER D09EEE",
+   "owner": "TESTOWNER 28BD52",
+   "parcel_id": "36-0-57",
+   "subsequent_owner": "",
+   "tax_due": "1,200.00"
+  },
+  {
+   "location": "TESTOWNER 289C1D",
+   "owner": "TESTOWNER E07868",
+   "parcel_id": "83-1142-9B",
+   "subsequent_owner": "",
+   "tax_due": "2,354.16"
+  },
+  {
+   "location": "TESTOWNER FEDBB7",
+   "owner": "TESTOWNER FA7223",
+   "parcel_id": "41-0-276",
+   "subsequent_owner": "",
+   "tax_due": "9,693.86"
+  },
+  {
+   "location": "TESTOWNER 8807DC",
+   "owner": "TESTOWNER 332D88 LLC",
+   "parcel_id": "27-0-120",
+   "subsequent_owner": "",
+   "tax_due": "2,088.86"
+  },
+  {
+   "location": "TESTOWNER 8FAA1B",
+   "owner": "TESTOWNER E10AAB",
+   "parcel_id": "74-0-11",
+   "subsequent_owner": "",
+   "tax_due": "3,419.95"
+  },
+  {
+   "location": "TESTOWNER 2FFD3A",
+   "owner": "TESTOWNER 94D76A LLC",
+   "parcel_id": "41-0-280",
+   "subsequent_owner": "",
+   "tax_due": "191.34"
+  },
+  {
+   "location": "TESTOWNER DF1093",
+   "owner": "TESTOWNER 21E986",
+   "parcel_id": "19-0-98",
+   "subsequent_owner": "",
+   "tax_due": "3,206.70"
+  },
+  {
+   "location": "TESTOWNER 1E02FA",
+   "owner": "TESTOWNER F71189",
+   "parcel_id": "114-0-91",
+   "subsequent_owner": "",
+   "tax_due": "1,807.56"
+  },
+  {
+   "location": "TESTOWNER 630BA8",
+   "owner": "TESTOWNER B1F479",
+   "parcel_id": "63-0-10",
+   "subsequent_owner": "",
+   "tax_due": "4,491.49"
+  },
+  {
+   "location": "TESTOWNER 6DBFC9",
+   "owner": "TESTOWNER ACE5FC",
+   "parcel_id": "63-0-29",
+   "subsequent_owner": "",
+   "tax_due": "58.50"
+  },
+  {
+   "location": "TESTOWNER 0087BA",
+   "owner": "TESTOWNER F64E1A",
+   "parcel_id": "27-0-35",
+   "subsequent_owner": "",
+   "tax_due": "40.57"
+  },
+  {
+   "location": "TESTOWNER 675FC4",
+   "owner": "TESTOWNER 812978",
+   "parcel_id": "27-0-9",
+   "subsequent_owner": "",
+   "tax_due": "306.15"
+  },
+  {
+   "location": "TESTOWNER E08C34",
+   "owner": "TESTOWNER 2A84C1",
+   "parcel_id": "13-0-3",
+   "subsequent_owner": "TESTOWNER 182632",
+   "tax_due": "4,127.69"
+  },
+  {
+   "location": "TESTOWNER 50A631",
+   "owner": "TESTOWNER 497302",
+   "parcel_id": "93-0-17",
+   "subsequent_owner": "TESTOWNER 0E41AE",
+   "tax_due": "1,869.98"
+  },
+  {
+   "location": "TESTOWNER 776347",
+   "owner": "TESTOWNER 111DF0",
+   "parcel_id": "93-0-18",
+   "subsequent_owner": "TESTOWNER 0E41AE",
+   "tax_due": "447.56"
+  },
+  {
+   "location": "TESTOWNER A3746F",
+   "owner": "TESTOWNER 9F3595 INC",
+   "parcel_id": "94-0-4",
+   "subsequent_owner": "",
+   "tax_due": "2,032.36"
+  },
+  {
+   "location": "TESTOWNER 284624",
+   "owner": "TESTOWNER 45D28B",
+   "parcel_id": "57-0-16",
+   "subsequent_owner": "",
+   "tax_due": "5,831.78"
+  },
+  {
+   "location": "TESTOWNER 81C6D5",
+   "owner": "TESTOWNER E59AE0 LLC",
+   "parcel_id": "36-0-134",
+   "subsequent_owner": "",
+   "tax_due": "482.42"
+  },
+  {
+   "location": "TESTOWNER D7FDF7",
+   "owner": "TESTOWNER 2F6286",
+   "parcel_id": "66-0-88",
+   "subsequent_owner": "",
+   "tax_due": "1,473.64"
+  },
+  {
+   "location": "TESTOWNER 105DEA",
+   "owner": "TESTOWNER 87ADC7 LLC",
+   "parcel_id": "46-0-72",
+   "subsequent_owner": "TESTOWNER 797A36 LLC",
+   "tax_due": "8,330.15"
+  },
+  {
+   "location": "TESTOWNER 8BFC9F",
+   "owner": "TESTOWNER B924BD",
+   "parcel_id": "133-4649-2",
+   "subsequent_owner": "",
+   "tax_due": "222.19"
+  },
+  {
+   "location": "TESTOWNER 46E2AB",
+   "owner": "TESTOWNER 617025",
+   "parcel_id": "113-0-94A",
+   "subsequent_owner": "TESTOWNER E36029",
+   "tax_due": "2,496.84"
+  },
+  {
+   "location": "TESTOWNER F6834F",
+   "owner": "TESTOWNER C3C34D LLC",
+   "parcel_id": "12-2101-22A",
+   "subsequent_owner": "TESTOWNER 3E65BC",
+   "tax_due": "6,629.17"
+  },
+  {
+   "location": "TESTOWNER 12C2FA",
+   "owner": "TESTOWNER C3C34D LLC",
+   "parcel_id": "12-2111-22A",
+   "subsequent_owner": "TESTOWNER 3E65BC",
+   "tax_due": "5,405.27"
+  }
+ ],
+ "url": "https://grafton-ma.gov/DocumentCenter/View/19940"
+}

@@ -1,0 +1,41 @@
+source_id: va.mathews.parcels
+state: VA
+# Mathews County (VA) WebLogistics / MapInsights parcel layer ('Mathews_WL_P', layer 6 'Parcels')
+# on the County's ArcGIS Online organization 'Mathews County GIS' (item owner kbassfordmathews;
+# the County's MapInsights viewer, built by its GIS contractor Timmons Group, reads this
+# service). 12,163 rows on 2026-12-18, data last edited 2026-05-13: tax map polygons joined to
+# the Commissioner of the Revenue's real estate record: owner, owner mailing address, property
+# address, land, dwelling and total values with the date of the assessment.
+# 144 rows carry no account (LRSN null, no owner or values) and are left out by the filter. A
+# multi-part parcel is published as several rows with the same MapID and LRSN (12,019 rows,
+# 11,352 parcels; MapID and LRSN are one-to-one): MapID is the parcel id, its lowest OBJECTID
+# row is used and its value is counted once.
+# Owner2 is not mapped: it holds a second owner on some rows and the continuation of Owner1 on
+# others (Owner1 ending in '&', Owner2 starting with '&'). Sale1D / Sale1Amt (last sale date and
+# price as text, no deed reference) are not mapped. ParcelAddress1 is blank on 5,730 rows; the
+# layer has no site city or ZIP.
+layer_url: https://services5.arcgis.com/DvUHhhcJDK6FHDIv/arcgis/rest/services/Mathews_WL_P/FeatureServer/6
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "115"}
+filter: "LRSN IS NOT NULL"
+fields:
+  tax_year: {year_of: Assmnt1D}   # date of the current assessment: 2023-01-01 on 11,539 rows
+  parcel_id: MapID       # tax map number ('10-10-A')
+  owner1: Owner1         # 'LAST, FIRST M.' (a trailing '&' where Owner2 continues the name)
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'CITY, ST 99999' (',' alone on rows with no address)
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_value: LandVal1
+  bldg_value: DwlgVal1
+  total_value: TotVal1
+value_basis: "LandVal1 / DwlgVal1 / TotVal1 = the Commissioner of the Revenue's current real estate assessment of land, dwelling (improvements) and total (TotVal1 = LandVal1 + DwlgVal1 on sampled rows; published as text); Virginia assesses real estate at 100% of fair market value (Va. Code 58.1-3201). TotVal1 is above 0 on 11,985 rows. tax_year is the year of Assmnt1D, the date the current assessment took effect, as published: 2023-01-01 (the County's last general reassessment) on 11,539 of 12,019 rows, 2024, 2025 or 2026 dates on the rest (changes after that reassessment). The value is not moved to a later tax year. Assmnt2D..5D and LandVal2..5 / DwlgVal2..5 / TotVal2..5 (earlier assessments) and TaxTot1..5 are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cff75ca5fbae47d6b67c093dd6b33088
+  summary: "Mathews County, Virginia ArcGIS Online organization 'Mathews County GIS' (urlKey mathewscountygis), item 'Mathews_WL_P' ('Mathews County, VA'), public hosted feature service, no login, token or fee. The item's description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18). The County's MapInsights viewer (linked from mathewscountyva.gov as 'GIS and Search Property Records') shows this disclaimer: 'The maps and data are for illustration purposes and should not be used for making financial or other commitments. The data contained herein are a matter of public record. ... Mathews County, Virginia and Timmons Group assume no responsibility for errors or omissions.' No resale, redistribution, commercial-use or mailing-list clause. Of the organization's 12 public items, only two Esri-derived layers ('Hydrologic soil groups', 'Wetlands') carry Esri's own licence ('cannot be sold or used for marketing without the express written consent of Environmental Systems Research Institute'): that is Esri's term for Esri's data, not the County's for its parcels. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

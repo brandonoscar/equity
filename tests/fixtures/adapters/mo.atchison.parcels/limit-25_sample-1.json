@@ -1,0 +1,1788 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PARCEL_PID": "10-11-05-16-01-017-000501",
+   "REALDATA_ADDRESS": "",
+   "REALDATA_CITY": "",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 8CBBD0",
+   "REALDATA_MAILTO_ADDRESS2": "4540 TEST ST",
+   "REALDATA_MAILTO_CITY": "HUDSON",
+   "REALDATA_MAILTO_STATE": "SD",
+   "REALDATA_MAILTO_ZIP": "57034-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 344.0,
+   "REALDATA_PY_TOTAL_VAL": 1810.0
+  },
+  {
+   "OBJECTID": 2,
+   "PARCEL_PID": "10-10-06-24-00-000-000401",
+   "REALDATA_ADDRESS": "",
+   "REALDATA_CITY": "",
+   "REALDATA_DEEDHOLDER": "TESTOWNER F93702",
+   "REALDATA_MAILTO_ADDRESS2": "2569 TEST ST",
+   "REALDATA_MAILTO_CITY": "FRUITA",
+   "REALDATA_MAILTO_STATE": "CO",
+   "REALDATA_MAILTO_ZIP": "81521-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 516.0,
+   "REALDATA_PY_TOTAL_VAL": 4300.0
+  },
+  {
+   "OBJECTID": 3,
+   "PARCEL_PID": "10-16-04-17-00-000-000607",
+   "REALDATA_ADDRESS": "",
+   "REALDATA_CITY": "",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 75FE92",
+   "REALDATA_MAILTO_ADDRESS2": "8646 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 216.0,
+   "REALDATA_PY_TOTAL_VAL": 1800.0
+  },
+  {
+   "OBJECTID": 4,
+   "PARCEL_PID": "10-16-04-17-00-000-000604",
+   "REALDATA_ADDRESS": "8150 TEST ST",
+   "REALDATA_CITY": "ROCK PORT",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 9FD5D3",
+   "REALDATA_MAILTO_ADDRESS2": "5003 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 46764.0,
+   "REALDATA_PY_TOTAL_VAL": 247780.0
+  },
+  {
+   "OBJECTID": 5,
+   "PARCEL_PID": "10-15-08-28-00-000-000400",
+   "REALDATA_ADDRESS": "4038 TEST ST",
+   "REALDATA_CITY": "",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 548108",
+   "REALDATA_MAILTO_ADDRESS2": "553 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 5352.0,
+   "REALDATA_PY_TOTAL_VAL": 44600.0
+  },
+  {
+   "OBJECTID": 6,
+   "PARCEL_PID": "10-12-04-20-00-000-000500",
+   "REALDATA_ADDRESS": "",
+   "REALDATA_CITY": "",
+   "REALDATA_DEEDHOLDER": "TESTOWNER F97040",
+   "REALDATA_MAILTO_ADDRESS2": "",
+   "REALDATA_MAILTO_CITY": "BLANCHARD",
+   "REALDATA_MAILTO_STATE": "IA",
+   "REALDATA_MAILTO_ZIP": "51630-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 0.0,
+   "REALDATA_PY_TOTAL_VAL": 0.0
+  },
+  {
+   "OBJECTID": 7,
+   "PARCEL_PID": "10-15-06-14-03-047-000800",
+   "REALDATA_ADDRESS": "6078 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 42D931",
+   "REALDATA_MAILTO_ADDRESS2": "7777 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 19044.0,
+   "REALDATA_PY_TOTAL_VAL": 100230.0
+  },
+  {
+   "OBJECTID": 8,
+   "PARCEL_PID": "10-15-06-14-04-008-000600",
+   "REALDATA_ADDRESS": "8557 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 022E12",
+   "REALDATA_MAILTO_ADDRESS2": "4412 TEST ST",
+   "REALDATA_MAILTO_CITY": "KEARNEY",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64060-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 8825.0,
+   "REALDATA_PY_TOTAL_VAL": 46450.0
+  },
+  {
+   "OBJECTID": 9,
+   "PARCEL_PID": "10-15-06-14-04-008-000500",
+   "REALDATA_ADDRESS": "7876 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER B11D9A",
+   "REALDATA_MAILTO_ADDRESS2": "4625 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 10070.0,
+   "REALDATA_PY_TOTAL_VAL": 53000.0
+  },
+  {
+   "OBJECTID": 10,
+   "PARCEL_PID": "10-15-06-14-04-008-000400",
+   "REALDATA_ADDRESS": "5286 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 67DB6A",
+   "REALDATA_MAILTO_ADDRESS2": "255 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 0.0,
+   "REALDATA_PY_TOTAL_VAL": 0.0
+  },
+  {
+   "OBJECTID": 11,
+   "PARCEL_PID": "10-08-02-03-00-000-000400",
+   "REALDATA_ADDRESS": "",
+   "REALDATA_CITY": "",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 52DBBF",
+   "REALDATA_MAILTO_ADDRESS2": "5257 TEST ST",
+   "REALDATA_MAILTO_CITY": "HAMBURG",
+   "REALDATA_MAILTO_STATE": "IA",
+   "REALDATA_MAILTO_ZIP": "51640-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 4140.0,
+   "REALDATA_PY_TOTAL_VAL": 34500.0
+  },
+  {
+   "OBJECTID": 12,
+   "PARCEL_PID": "10-11-05-16-01-015-000101",
+   "REALDATA_ADDRESS": "6719 TEST ST",
+   "REALDATA_CITY": "WESTBORO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER A4462F",
+   "REALDATA_MAILTO_ADDRESS2": "3063 TEST ST",
+   "REALDATA_MAILTO_CITY": "WESTBORO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64498-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 2426.0,
+   "REALDATA_PY_TOTAL_VAL": 12770.0
+  },
+  {
+   "OBJECTID": 13,
+   "PARCEL_PID": "10-11-05-16-01-015-000200",
+   "REALDATA_ADDRESS": "5603 TEST ST",
+   "REALDATA_CITY": "WESTBORO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER A3766D",
+   "REALDATA_MAILTO_ADDRESS2": "5452 TEST ST",
+   "REALDATA_MAILTO_CITY": "WESTBORO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64498-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 773.0,
+   "REALDATA_PY_TOTAL_VAL": 4070.0
+  },
+  {
+   "OBJECTID": 14,
+   "PARCEL_PID": "10-16-08-33-00-000-000402",
+   "REALDATA_ADDRESS": "4392 TEST ST",
+   "REALDATA_CITY": "",
+   "REALDATA_DEEDHOLDER": "TESTOWNER F01B45",
+   "REALDATA_MAILTO_ADDRESS2": "5558 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 23361.0,
+   "REALDATA_PY_TOTAL_VAL": 122950.0
+  },
+  {
+   "OBJECTID": 15,
+   "PARCEL_PID": "10-16-08-34-00-000-001700",
+   "REALDATA_ADDRESS": "3321 TEST ST",
+   "REALDATA_CITY": "ROCK PORT",
+   "REALDATA_DEEDHOLDER": "TESTOWNER E99F08",
+   "REALDATA_MAILTO_ADDRESS2": "8176 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 28096.0,
+   "REALDATA_PY_TOTAL_VAL": 87800.0
+  },
+  {
+   "OBJECTID": 16,
+   "PARCEL_PID": "10-16-08-27-03-035-000200",
+   "REALDATA_ADDRESS": "1300 TEST ST",
+   "REALDATA_CITY": "ROCK PORT",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 896088 LLC",
+   "REALDATA_MAILTO_ADDRESS2": "686 TEST ST",
+   "REALDATA_MAILTO_CITY": "AUBURN",
+   "REALDATA_MAILTO_STATE": "NE",
+   "REALDATA_MAILTO_ZIP": "68305-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 60416.0,
+   "REALDATA_PY_TOTAL_VAL": 317980.0
+  },
+  {
+   "OBJECTID": 17,
+   "PARCEL_PID": "10-16-08-27-02-002-002000",
+   "REALDATA_ADDRESS": "7312 TEST ST",
+   "REALDATA_CITY": "ROCK PORT",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 63C1C8",
+   "REALDATA_MAILTO_ADDRESS2": "539 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 9941.0,
+   "REALDATA_PY_TOTAL_VAL": 52320.0
+  },
+  {
+   "OBJECTID": 18,
+   "PARCEL_PID": "10-16-08-27-02-001-000501",
+   "REALDATA_ADDRESS": "7784 TEST ST",
+   "REALDATA_CITY": "ROCK PORT",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 531A91",
+   "REALDATA_MAILTO_ADDRESS2": "1441 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 0.0,
+   "REALDATA_PY_TOTAL_VAL": 0.0
+  },
+  {
+   "OBJECTID": 19,
+   "PARCEL_PID": "10-15-05-15-04-002-001000",
+   "REALDATA_ADDRESS": "5288 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER AE818F",
+   "REALDATA_MAILTO_ADDRESS2": "7330 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO ",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 19730.0,
+   "REALDATA_PY_TOTAL_VAL": 103840.0
+  },
+  {
+   "OBJECTID": 20,
+   "PARCEL_PID": "10-16-08-27-03-021-000600",
+   "REALDATA_ADDRESS": "4748 TEST ST",
+   "REALDATA_CITY": "ROCK PORT",
+   "REALDATA_DEEDHOLDER": "TESTOWNER D1A2DD",
+   "REALDATA_MAILTO_ADDRESS2": "4817 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 19258.0,
+   "REALDATA_PY_TOTAL_VAL": 101360.0
+  },
+  {
+   "OBJECTID": 21,
+   "PARCEL_PID": "10-16-08-27-03-019-000300",
+   "REALDATA_ADDRESS": "8965 TEST ST",
+   "REALDATA_CITY": "ROCK PORT",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 592DFD",
+   "REALDATA_MAILTO_ADDRESS2": "7162 TEST ST",
+   "REALDATA_MAILTO_CITY": "ROCK PORT",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64482-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 6420.0,
+   "REALDATA_PY_TOTAL_VAL": 33790.0
+  },
+  {
+   "OBJECTID": 22,
+   "PARCEL_PID": "10-15-06-14-03-046-000400",
+   "REALDATA_ADDRESS": "3357 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 7B1BB1",
+   "REALDATA_MAILTO_ADDRESS2": "1732 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 37917.0,
+   "REALDATA_PY_TOTAL_VAL": 199560.0
+  },
+  {
+   "OBJECTID": 23,
+   "PARCEL_PID": "10-15-06-14-02-002-001601",
+   "REALDATA_ADDRESS": "3225 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 19EB05",
+   "REALDATA_MAILTO_ADDRESS2": "866 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 3050.0,
+   "REALDATA_PY_TOTAL_VAL": 16050.0
+  },
+  {
+   "OBJECTID": 24,
+   "PARCEL_PID": "10-15-06-14-03-056-000100",
+   "REALDATA_ADDRESS": "2739 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER 5C91D5 LLC",
+   "REALDATA_MAILTO_ADDRESS2": "6905 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 6656.0,
+   "REALDATA_PY_TOTAL_VAL": 35030.0
+  },
+  {
+   "OBJECTID": 25,
+   "PARCEL_PID": "10-15-06-14-03-059-000500",
+   "REALDATA_ADDRESS": "6814 TEST ST",
+   "REALDATA_CITY": "TARKIO",
+   "REALDATA_DEEDHOLDER": "TESTOWNER BD1A14",
+   "REALDATA_MAILTO_ADDRESS2": "5359 TEST ST",
+   "REALDATA_MAILTO_CITY": "TARKIO",
+   "REALDATA_MAILTO_STATE": "MO",
+   "REALDATA_MAILTO_ZIP": "64491-0000",
+   "REALDATA_PRIOR_YEAR": 2026,
+   "REALDATA_PY_TOTAL_ASSESSED_VAL": 13032.0,
+   "REALDATA_PY_TOTAL_VAL": 68590.0
+  }
+ ],
+ "layer": "https://atchisongis.integritygis.com/Geocortex/Essentials/REST/sites/Atchison_County_MO/map/mapservices/5/rest/services/x/MapServer/11",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -95.3224311,
+      40.5340319
+     ],
+     [
+      -95.3224295,
+      40.5337025
+     ],
+     [
+      -95.3226094,
+      40.5337037
+     ],
+     [
+      -95.322611,
+      40.5340331
+     ],
+     [
+      -95.3224311,
+      40.5340319
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3833426,
+      40.5167366
+     ],
+     [
+      -95.3871902,
+      40.5167469
+     ],
+     [
+      -95.3871914,
+      40.517286
+     ],
+     [
+      -95.3833438,
+      40.5172757
+     ],
+     [
+      -95.3833426,
+      40.5167366
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.5560962,
+      40.4453139
+     ],
+     [
+      -95.5578956,
+      40.4460297
+     ],
+     [
+      -95.5578949,
+      40.446147
+     ],
+     [
+      -95.5578948,
+      40.4461727
+     ],
+     [
+      -95.5578905,
+      40.4469107
+     ],
+     [
+      -95.5578861,
+      40.4476472
+     ],
+     [
+      -95.5578861,
+      40.4476544
+     ],
+     [
+      -95.5542824,
+      40.4476862
+     ],
+     [
+      -95.554238,
+      40.4474967
+     ],
+     [
+      -95.5542223,
+      40.4474297
+     ],
+     [
+      -95.5546298,
+      40.4474244
+     ],
+     [
+      -95.5547748,
+      40.4474225
+     ],
+     [
+      -95.5548523,
+      40.4474215
+     ],
+     [
+      -95.5551256,
+      40.4471951
+     ],
+     [
+      -95.555624,
+      40.4465225
+     ],
+     [
+      -95.5556629,
+      40.44647
+     ],
+     [
+      -95.5552117,
+      40.4462519
+     ],
+     [
+      -95.5553415,
+      40.4460598
+     ],
+     [
+      -95.5553941,
+      40.445974
+     ],
+     [
+      -95.5554517,
+      40.4458914
+     ],
+     [
+      -95.5555139,
+      40.4458123
+     ],
+     [
+      -95.5555173,
+      40.4458082
+     ],
+     [
+      -95.5555419,
+      40.4457794
+     ],
+     [
+      -95.5556091,
+      40.4457065
+     ],
+     [
+      -95.5556797,
+      40.4456369
+     ],
+     [
+      -95.5557535,
+      40.4455708
+     ],
+     [
+      -95.5558305,
+      40.4455083
+     ],
+     [
+      -95.5559103,
+      40.4454496
+     ],
+     [
+      -95.5559861,
+      40.4453973
+     ],
+     [
+      -95.5560341,
+      40.445362
+     ],
+     [
+      -95.5560365,
+      40.4453603
+     ],
+     [
+      -95.5560391,
+      40.4453583
+     ],
+     [
+      -95.5560962,
+      40.4453139
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.5539685,
+      40.4469228
+     ],
+     [
+      -95.5547341,
+      40.4467147
+     ],
+     [
+      -95.5548641,
+      40.4467614
+     ],
+     [
+      -95.554898,
+      40.4467102
+     ],
+     [
+      -95.5549352,
+      40.4466613
+     ],
+     [
+      -95.5551714,
+      40.4463117
+     ],
+     [
+      -95.5551757,
+      40.4463053
+     ],
+     [
+      -95.5552117,
+      40.4462519
+     ],
+     [
+      -95.5556629,
+      40.44647
+     ],
+     [
+      -95.555624,
+      40.4465225
+     ],
+     [
+      -95.5551256,
+      40.4471951
+     ],
+     [
+      -95.5548523,
+      40.4474215
+     ],
+     [
+      -95.5547748,
+      40.4474225
+     ],
+     [
+      -95.5546298,
+      40.4474244
+     ],
+     [
+      -95.5542223,
+      40.4474297
+     ],
+     [
+      -95.5539685,
+      40.4469228
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.4246562,
+      40.4233195
+     ],
+     [
+      -95.4246631,
+      40.4226621
+     ],
+     [
+      -95.423522,
+      40.4226628
+     ],
+     [
+      -95.4235089,
+      40.4233095
+     ],
+     [
+      -95.4208622,
+      40.4232863
+     ],
+     [
+      -95.4208589,
+      40.4232863
+     ],
+     [
+      -95.420824,
+      40.4160988
+     ],
+     [
+      -95.4254611,
+      40.4161383
+     ],
+     [
+      -95.4254768,
+      40.4233267
+     ],
+     [
+      -95.4246562,
+      40.4233195
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.2401805,
+      40.5086212
+     ],
+     [
+      -95.240181,
+      40.5099799
+     ],
+     [
+      -95.2394685,
+      40.5099725
+     ],
+     [
+      -95.2394685,
+      40.5086141
+     ],
+     [
+      -95.2401805,
+      40.5086212
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3865197,
+      40.4390688
+     ],
+     [
+      -95.3865041,
+      40.4390688
+     ],
+     [
+      -95.38634,
+      40.4390695
+     ],
+     [
+      -95.386335,
+      40.4387401
+     ],
+     [
+      -95.3864991,
+      40.4387395
+     ],
+     [
+      -95.3865146,
+      40.4387394
+     ],
+     [
+      -95.3866787,
+      40.4387387
+     ],
+     [
+      -95.3866837,
+      40.4390681
+     ],
+     [
+      -95.3865197,
+      40.4390688
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3774045,
+      40.4416114
+     ],
+     [
+      -95.3774943,
+      40.4416108
+     ],
+     [
+      -95.3774984,
+      40.4419401
+     ],
+     [
+      -95.3774086,
+      40.4419407
+     ],
+     [
+      -95.3773188,
+      40.4419413
+     ],
+     [
+      -95.3772289,
+      40.4419419
+     ],
+     [
+      -95.3771391,
+      40.4419424
+     ],
+     [
+      -95.377135,
+      40.4416131
+     ],
+     [
+      -95.3772248,
+      40.4416125
+     ],
+     [
+      -95.3773147,
+      40.4416119
+     ],
+     [
+      -95.3774045,
+      40.4416114
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3777637,
+      40.4416091
+     ],
+     [
+      -95.3778086,
+      40.4416088
+     ],
+     [
+      -95.3778127,
+      40.4419381
+     ],
+     [
+      -95.3777678,
+      40.4419384
+     ],
+     [
+      -95.377678,
+      40.441939
+     ],
+     [
+      -95.3775882,
+      40.4419396
+     ],
+     [
+      -95.3774984,
+      40.4419401
+     ],
+     [
+      -95.3774943,
+      40.4416108
+     ],
+     [
+      -95.3775841,
+      40.4416102
+     ],
+     [
+      -95.3776739,
+      40.4416096
+     ],
+     [
+      -95.3777637,
+      40.4416091
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3778127,
+      40.4419381
+     ],
+     [
+      -95.3778086,
+      40.4416088
+     ],
+     [
+      -95.3778535,
+      40.4416085
+     ],
+     [
+      -95.3779433,
+      40.4416079
+     ],
+     [
+      -95.3780331,
+      40.4416073
+     ],
+     [
+      -95.378123,
+      40.4416068
+     ],
+     [
+      -95.3782194,
+      40.4416062
+     ],
+     [
+      -95.3782195,
+      40.4416061
+     ],
+     [
+      -95.378223,
+      40.4416061
+     ],
+     [
+      -95.3782272,
+      40.4419355
+     ],
+     [
+      -95.3782229,
+      40.4419355
+     ],
+     [
+      -95.3782228,
+      40.4419355
+     ],
+     [
+      -95.3781271,
+      40.4419361
+     ],
+     [
+      -95.3780373,
+      40.4419367
+     ],
+     [
+      -95.3779474,
+      40.4419373
+     ],
+     [
+      -95.3778576,
+      40.4419379
+     ],
+     [
+      -95.3778127,
+      40.4419381
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.6530714,
+      40.5712088
+     ],
+     [
+      -95.6518675,
+      40.5675893
+     ],
+     [
+      -95.6524987,
+      40.5676122
+     ],
+     [
+      -95.6582627,
+      40.5676834
+     ],
+     [
+      -95.6583169,
+      40.5676808
+     ],
+     [
+      -95.6583711,
+      40.567685
+     ],
+     [
+      -95.6584243,
+      40.5676959
+     ],
+     [
+      -95.6584757,
+      40.5677134
+     ],
+     [
+      -95.6585246,
+      40.5677371
+     ],
+     [
+      -95.6585701,
+      40.5677667
+     ],
+     [
+      -95.6586003,
+      40.5677925
+     ],
+     [
+      -95.6586259,
+      40.5678229
+     ],
+     [
+      -95.6586463,
+      40.567857
+     ],
+     [
+      -95.6586608,
+      40.5678939
+     ],
+     [
+      -95.6586692,
+      40.5679328
+     ],
+     [
+      -95.6586712,
+      40.5679725
+     ],
+     [
+      -95.6586431,
+      40.5712853
+     ],
+     [
+      -95.6530714,
+      40.5712088
+     ],
+     [
+      -95.6530714,
+      40.5712088
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3219865,
+      40.5350502
+     ],
+     [
+      -95.3220764,
+      40.5350508
+     ],
+     [
+      -95.3222563,
+      40.5350519
+     ],
+     [
+      -95.3222579,
+      40.5353813
+     ],
+     [
+      -95.322078,
+      40.5353802
+     ],
+     [
+      -95.3219881,
+      40.5353796
+     ],
+     [
+      -95.3219865,
+      40.5350502
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3224362,
+      40.5350531
+     ],
+     [
+      -95.3226161,
+      40.5350542
+     ],
+     [
+      -95.3226177,
+      40.5353836
+     ],
+     [
+      -95.3224378,
+      40.5353825
+     ],
+     [
+      -95.3222579,
+      40.5353813
+     ],
+     [
+      -95.3222563,
+      40.5350519
+     ],
+     [
+      -95.3224362,
+      40.5350531
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.5321423,
+      40.406602
+     ],
+     [
+      -95.532161,
+      40.4062417
+     ],
+     [
+      -95.5332199,
+      40.4062595
+     ],
+     [
+      -95.5332178,
+      40.4066169
+     ],
+     [
+      -95.5321423,
+      40.406602
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.5052956,
+      40.4069563
+     ],
+     [
+      -95.5053103,
+      40.4062091
+     ],
+     [
+      -95.5058846,
+      40.4062187
+     ],
+     [
+      -95.50587,
+      40.4069658
+     ],
+     [
+      -95.5052956,
+      40.4069563
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.519429,
+      40.4143507
+     ],
+     [
+      -95.5194305,
+      40.4142685
+     ],
+     [
+      -95.5193371,
+      40.4142675
+     ],
+     [
+      -95.519215,
+      40.4142663
+     ],
+     [
+      -95.5189852,
+      40.4142639
+     ],
+     [
+      -95.5187842,
+      40.4142619
+     ],
+     [
+      -95.5187862,
+      40.4141521
+     ],
+     [
+      -95.5187882,
+      40.4140423
+     ],
+     [
+      -95.5187901,
+      40.4139325
+     ],
+     [
+      -95.5187921,
+      40.4138227
+     ],
+     [
+      -95.5187941,
+      40.4137129
+     ],
+     [
+      -95.5187961,
+      40.4136032
+     ],
+     [
+      -95.5187981,
+      40.4134934
+     ],
+     [
+      -95.5189992,
+      40.4134954
+     ],
+     [
+      -95.519229,
+      40.4134977
+     ],
+     [
+      -95.5193511,
+      40.413499
+     ],
+     [
+      -95.5194444,
+      40.4134999
+     ],
+     [
+      -95.5196312,
+      40.4135018
+     ],
+     [
+      -95.5196292,
+      40.4136116
+     ],
+     [
+      -95.5196272,
+      40.4137214
+     ],
+     [
+      -95.5196252,
+      40.4138312
+     ],
+     [
+      -95.5196232,
+      40.4139409
+     ],
+     [
+      -95.5196212,
+      40.4140507
+     ],
+     [
+      -95.5196192,
+      40.4141605
+     ],
+     [
+      -95.5196157,
+      40.4143526
+     ],
+     [
+      -95.519429,
+      40.4143507
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.5165062,
+      40.4201411
+     ],
+     [
+      -95.5169938,
+      40.4199952
+     ],
+     [
+      -95.5170015,
+      40.4203932
+     ],
+     [
+      -95.5166678,
+      40.420397
+     ],
+     [
+      -95.5166325,
+      40.4203419
+     ],
+     [
+      -95.5165062,
+      40.4201411
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.5125468,
+      40.4172931
+     ],
+     [
+      -95.5125474,
+      40.4172671
+     ],
+     [
+      -95.5127484,
+      40.4172694
+     ],
+     [
+      -95.5129783,
+      40.4172721
+     ],
+     [
+      -95.5129793,
+      40.4172266
+     ],
+     [
+      -95.5129855,
+      40.416942
+     ],
+     [
+      -95.5134954,
+      40.4169485
+     ],
+     [
+      -95.5136081,
+      40.4169499
+     ],
+     [
+      -95.5135987,
+      40.4172372
+     ],
+     [
+      -95.5135963,
+      40.417312
+     ],
+     [
+      -95.5135961,
+      40.4173169
+     ],
+     [
+      -95.5135911,
+      40.4174686
+     ],
+     [
+      -95.5135927,
+      40.4174988
+     ],
+     [
+      -95.5136861,
+      40.4193014
+     ],
+     [
+      -95.5136861,
+      40.4193026
+     ],
+     [
+      -95.5137326,
+      40.4201995
+     ],
+     [
+      -95.5137698,
+      40.420918
+     ],
+     [
+      -95.5132291,
+      40.4209068
+     ],
+     [
+      -95.5132226,
+      40.4208889
+     ],
+     [
+      -95.5131689,
+      40.4207419
+     ],
+     [
+      -95.5131387,
+      40.4206484
+     ],
+     [
+      -95.5130506,
+      40.42055
+     ],
+     [
+      -95.512948,
+      40.4204461
+     ],
+     [
+      -95.512853,
+      40.4203642
+     ],
+     [
+      -95.5127653,
+      40.4202878
+     ],
+     [
+      -95.5127058,
+      40.420167
+     ],
+     [
+      -95.51266,
+      40.420002
+     ],
+     [
+      -95.5126657,
+      40.4198972
+     ],
+     [
+      -95.512665,
+      40.419889
+     ],
+     [
+      -95.5126566,
+      40.4197759
+     ],
+     [
+      -95.5127271,
+      40.4196651
+     ],
+     [
+      -95.5127617,
+      40.4195655
+     ],
+     [
+      -95.5127601,
+      40.4194607
+     ],
+     [
+      -95.5127011,
+      40.419373
+     ],
+     [
+      -95.5126998,
+      40.4192848
+     ],
+     [
+      -95.5126048,
+      40.4192085
+     ],
+     [
+      -95.5125531,
+      40.4191262
+     ],
+     [
+      -95.5124945,
+      40.4190661
+     ],
+     [
+      -95.5123706,
+      40.4189844
+     ],
+     [
+      -95.5122543,
+      40.4189248
+     ],
+     [
+      -95.5121812,
+      40.4188648
+     ],
+     [
+      -95.5121079,
+      40.4187827
+     ],
+     [
+      -95.5120923,
+      40.4187057
+     ],
+     [
+      -95.5121339,
+      40.418595
+     ],
+     [
+      -95.512183,
+      40.4185009
+     ],
+     [
+      -95.5122327,
+      40.4184508
+     ],
+     [
+      -95.5123411,
+      40.4184006
+     ],
+     [
+      -95.5124906,
+      40.4183272
+     ],
+     [
+      -95.5126472,
+      40.4181825
+     ],
+     [
+      -95.5127257,
+      40.4173252
+     ],
+     [
+      -95.5125462,
+      40.417322
+     ],
+     [
+      -95.5125468,
+      40.4172931
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3906898,
+      40.443619
+     ],
+     [
+      -95.3906,
+      40.4436193
+     ],
+     [
+      -95.3905101,
+      40.4436196
+     ],
+     [
+      -95.3904203,
+      40.4436199
+     ],
+     [
+      -95.3904154,
+      40.4432906
+     ],
+     [
+      -95.3905052,
+      40.4432902
+     ],
+     [
+      -95.390595,
+      40.4432899
+     ],
+     [
+      -95.3906849,
+      40.4432896
+     ],
+     [
+      -95.3907747,
+      40.4432893
+     ],
+     [
+      -95.3907796,
+      40.4436186
+     ],
+     [
+      -95.3906898,
+      40.443619
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.5175988,
+      40.4154577
+     ],
+     [
+      -95.517597,
+      40.4155538
+     ],
+     [
+      -95.5175968,
+      40.4155675
+     ],
+     [
+      -95.5175948,
+      40.4156773
+     ],
+     [
+      -95.5175928,
+      40.415787
+     ],
+     [
+      -95.5171619,
+      40.4157827
+     ],
+     [
+      -95.5171639,
+      40.4156729
+     ],
+     [
+      -95.5171659,
+      40.4155631
+     ],
+     [
+      -95.5171662,
+      40.4155494
+     ],
+     [
+      -95.5171679,
+      40.4154533
+     ],
+     [
+      -95.5171686,
+      40.4154167
+     ],
+     [
+      -95.5175995,
+      40.4154211
+     ],
+     [
+      -95.5175988,
+      40.4154577
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.51583,
+      40.4155495
+     ],
+     [
+      -95.5158286,
+      40.4156264
+     ],
+     [
+      -95.515828,
+      40.4156593
+     ],
+     [
+      -95.5156126,
+      40.4156571
+     ],
+     [
+      -95.5153971,
+      40.4156549
+     ],
+     [
+      -95.5153977,
+      40.415622
+     ],
+     [
+      -95.5153991,
+      40.4155451
+     ],
+     [
+      -95.5154012,
+      40.4154354
+     ],
+     [
+      -95.5156166,
+      40.4154376
+     ],
+     [
+      -95.515832,
+      40.4154398
+     ],
+     [
+      -95.51583,
+      40.4155495
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3859456,
+      40.439117
+     ],
+     [
+      -95.3861252,
+      40.4391143
+     ],
+     [
+      -95.3861302,
+      40.4394436
+     ],
+     [
+      -95.3859507,
+      40.4394463
+     ],
+     [
+      -95.3859281,
+      40.4394466
+     ],
+     [
+      -95.3858286,
+      40.4394481
+     ],
+     [
+      -95.385806,
+      40.4394485
+     ],
+     [
+      -95.385801,
+      40.4391191
+     ],
+     [
+      -95.3858235,
+      40.4391188
+     ],
+     [
+      -95.3859231,
+      40.4391173
+     ],
+     [
+      -95.3859456,
+      40.439117
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3852839,
+      40.4463262
+     ],
+     [
+      -95.3852732,
+      40.4456234
+     ],
+     [
+      -95.3858121,
+      40.445622
+     ],
+     [
+      -95.3858077,
+      40.4463247
+     ],
+     [
+      -95.3852839,
+      40.4463262
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.379658,
+      40.4377131
+     ],
+     [
+      -95.3796527,
+      40.4373837
+     ],
+     [
+      -95.3798323,
+      40.4373835
+     ],
+     [
+      -95.380012,
+      40.4373833
+     ],
+     [
+      -95.3800173,
+      40.4377127
+     ],
+     [
+      -95.3798377,
+      40.4377129
+     ],
+     [
+      -95.379658,
+      40.4377131
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -95.3844562,
+      40.4373463
+     ],
+     [
+      -95.3846078,
+      40.4373443
+     ],
+     [
+      -95.3846129,
+      40.4376763
+     ],
+     [
+      -95.3844604,
+      40.4376786
+     ],
+     [
+      -95.3844412,
+      40.4376789
+     ],
+     [
+      -95.3842808,
+      40.4376813
+     ],
+     [
+      -95.3842616,
+      40.4376815
+     ],
+     [
+      -95.3842608,
+      40.4376148
+     ],
+     [
+      -95.3842585,
+      40.4374341
+     ],
+     [
+      -95.3842574,
+      40.4373489
+     ],
+     [
+      -95.3842766,
+      40.4373487
+     ],
+     [
+      -95.384437,
+      40.4373466
+     ],
+     [
+      -95.3844562,
+      40.4373463
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "1=1"
+}

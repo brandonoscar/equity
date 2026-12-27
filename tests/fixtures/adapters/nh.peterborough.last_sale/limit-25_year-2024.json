@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/TBWWZRJoZeMDaqgb/arcgis/rest/services/Parcels_Current_PNH/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PIN": "R012-015-055",
+   "SLH_BOOK": "8523",
+   "SLH_PAGE": "1783",
+   "SLH_PRICE": 232300,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2013-01-30"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "R012-015-054",
+   "SLH_BOOK": "8165",
+   "SLH_PAGE": "2855",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2009-12-29"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "R012-034-000",
+   "SLH_BOOK": "7647",
+   "SLH_PAGE": "2415",
+   "SLH_PRICE": 212000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2006-03-24"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "R012-028-001",
+   "SLH_BOOK": "4731",
+   "SLH_PAGE": "0099",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1998-04-29"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "R012-015-049",
+   "SLH_BOOK": "9208",
+   "SLH_PAGE": "1174",
+   "SLH_PRICE": 306000,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2019-09-11"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "R012-015-056",
+   "SLH_BOOK": "8491",
+   "SLH_PAGE": "1171",
+   "SLH_PRICE": 222500,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2012-10-26"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "R012-031-100",
+   "SLH_BOOK": "8399",
+   "SLH_PAGE": "1516",
+   "SLH_PRICE": 280000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2012-02-23"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "R012-031-000",
+   "SLH_BOOK": "9744",
+   "SLH_PAGE": "140",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2023-11-22"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "R012-028-002",
+   "SLH_BOOK": "4731",
+   "SLH_PAGE": "0099",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1998-04-29"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "R012-015-057",
+   "SLH_BOOK": "9202",
+   "SLH_PAGE": "0768",
+   "SLH_PRICE": 285000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2019-08-23"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "R012-015-048",
+   "SLH_BOOK": "8879",
+   "SLH_PAGE": "0580",
+   "SLH_PRICE": 270000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2016-07-26"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "R012-036-000",
+   "SLH_BOOK": "5415",
+   "SLH_PAGE": "0184",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1993-03-16"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "R012-027-100",
+   "SLH_BOOK": "9030",
+   "SLH_PAGE": "2700",
+   "SLH_PRICE": 192000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2017-11-17"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "R012-031-200",
+   "SLH_BOOK": "9963",
+   "SLH_PAGE": "2062",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2026-06-23"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "R012-025-000",
+   "SLH_BOOK": "5760",
+   "SLH_PAGE": "0620",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1996-10-16"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "R012-015-058",
+   "SLH_BOOK": "8306",
+   "SLH_PAGE": "2840",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2011-03-22"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "R012-039-000",
+   "SLH_BOOK": "8997",
+   "SLH_PAGE": "0121",
+   "SLH_PRICE": 215000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2017-08-11"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "R012-040-100",
+   "SLH_BOOK": "9826",
+   "SLH_PAGE": "2186",
+   "SLH_PRICE": 360000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2024-12-20"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "R012-028-100",
+   "SLH_BOOK": "9014",
+   "SLH_PAGE": "0304",
+   "SLH_PRICE": 333300,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2017-10-03"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "R012-043-100",
+   "SLH_BOOK": "4808",
+   "SLH_PAGE": "0176",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1999-01-01"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "R012-029-001",
+   "SLH_BOOK": "9361",
+   "SLH_PAGE": "551",
+   "SLH_PRICE": 325000,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "2020-10-02"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "R012-043-000",
+   "SLH_BOOK": "4808",
+   "SLH_PAGE": "0176",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1988-06-15"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "R012-029-000",
+   "SLH_BOOK": "5823",
+   "SLH_PAGE": "0479",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1997-06-17"
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "R012-028-000",
+   "SLH_BOOK": "8611",
+   "SLH_PAGE": "2029",
+   "SLH_PRICE": 77500,
+   "SLH_QUALIFIED": "U",
+   "SLH_SALE_DATE": "2013-10-08"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "R012-031-300",
+   "SLH_BOOK": "4417",
+   "SLH_PAGE": "0164",
+   "SLH_PRICE": 0,
+   "SLH_QUALIFIED": "Q",
+   "SLH_SALE_DATE": "1987-09-30"
+  }
+ ],
+ "where": "(SLH_SALE_DATE > '1800')"
+}

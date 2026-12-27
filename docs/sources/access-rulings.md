@@ -38,6 +38,11 @@ These stay out under every ruling above. An adapter that meets one raises (`Acce
 - robots.txt that disallows the paths used, including a group naming Claude crawlers that
   disallows them (2026-12-17 ruling above).
 - Disclaimers or terms that ban automated access, scraping, data mining or mass downloading.
+- `gis.districtiii.org` (Planning & Development District III, the South Dakota counties' map
+  server): its Terms of Use (`/DOCS/Disclaimer.pdf`, "Last updated Dec 2026", linked from the
+  Hughes County viewer, read 2026-12-24) bar scripts and bulk queries of its map services, any
+  for-profit use and any copying without written permission. Its parcel layers carry 8 to 12
+  past sales each; not to be read, and no adapter for it should be merged or refreshed.
 - OCR of scanned images (an ML model under the no-AI rule).
 
 ## Open questions for the owner
@@ -60,7 +65,9 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   another gate applies: robots.txt disallows the search (Barbour, Calhoun, McDowell, Morgan,
   Upshur, Wyoming WV); login (Hampshire, Kanawha, Mercer, Raleigh WV); paid subscription
   (Berkeley WV); no recording-date search offered (Monroe, Wetzel WV, and Harrison and
-  Monongalia WV behind a reCAPTCHA slider); Cloudflare (Gallia OH).
+  Monongalia WV behind a reCAPTCHA slider). Gallia OH was held here for Cloudflare; rechecked
+  2026-12-24 it serves no challenge (robots.txt 404), so it is built under the "serves no
+  challenge" ruling above and stops if one appears.
 - **Judgment liens in Ohio and West Virginia.** The IDX indexes carry judgment types
   (WV: JUDGMENT, JUDGEMENT, JUDGMENT NO FEE, STATE JUDGEMENTS, JUDG/LN, ABSTRACT OF EXECUTION,
   EXECUTION, EXECUTION LIEN, IRS JUDGMNT, JUDGEMENT ORDER; Meigs OH: JUDGMENT, JUDGE ENTRY,

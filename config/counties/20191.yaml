@@ -1,0 +1,28 @@
+source_id: ks.sumner.parcels
+state: KS
+# Sumner County (KS) appraiser's parcels as the City of Mulvane publishes them ('Sumner County
+# Assessor Data (Public)'): owner, mailing and property address, total value (18,119 rows on
+# 2026-12-23, data last edited 2026-06).
+layer_url: https://services6.arcgis.com/oXYiywfeFWIPu8JL/arcgis/rest/services/Sumner_County_Assessor_Data_(Public)/FeatureServer/1
+filter: "PID IS NOT NULL AND PID <> '' AND OwnerName > ' ' AND TaxYear > 0"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "191"}
+fields:
+  tax_year: TaxYear       # 2025
+  parcel_id: PID           # Kansas PIN, '0130502001011000'
+  owner1: OwnerName
+  mail_full: MailAddr      # 'STREET' newline 'CITY, KS 67120'
+  situs_full: PropAddr      # '618 E MAIN ST, Mulvane, KS 67110'
+  total_value: TotalValue
+  land_use_code: PropType
+value_basis: "TotalValue is the county appraiser's total appraised value for TaxYear (Kansas assesses a class share of it)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=46b84558be8f4278911a36b08ad965dd
+  summary: "City of Mulvane (KS) ArcGIS Online organization (owner Mulvane), item 'Sumner County Assessor Data (Public)', public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or solicit: no mailing lists and no resale. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: [no_mailing_list, no_resale]

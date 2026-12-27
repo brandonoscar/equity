@@ -1,0 +1,231 @@
+{
+ "layer": "https://saludacountysc.net/arcgis/rest/services/ParcelViewers/PublicWebsite_Pro/MapServer/4",
+ "rows": [
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "993",
+   "SDE.DBO.AssessorData.Deed_Page": "131",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20210201,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER DF441A",
+   "SDE.DBO.Parcels.OBJECTID": 1,
+   "SDE.DBO.Parcels.TaxMapNumber": "001-00-00-001"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "599",
+   "SDE.DBO.AssessorData.Deed_Page": "303",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 19980520,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER F10331",
+   "SDE.DBO.Parcels.OBJECTID": 2,
+   "SDE.DBO.Parcels.TaxMapNumber": "001-00-00-002"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 66000,
+   "SDE.DBO.AssessorData.Deed_Book": "1322",
+   "SDE.DBO.AssessorData.Deed_Page": "134",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20080626,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 3D91EA",
+   "SDE.DBO.Parcels.OBJECTID": 5,
+   "SDE.DBO.Parcels.TaxMapNumber": "002-00-00-001"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 0,
+   "SDE.DBO.AssessorData.Deed_Book": "599",
+   "SDE.DBO.AssessorData.Deed_Page": "303",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20020729,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER F10331",
+   "SDE.DBO.Parcels.OBJECTID": 6,
+   "SDE.DBO.Parcels.TaxMapNumber": "002-00-00-003"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "1417",
+   "SDE.DBO.AssessorData.Deed_Page": "24",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 19991231,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 750DE3",
+   "SDE.DBO.Parcels.OBJECTID": 7,
+   "SDE.DBO.Parcels.TaxMapNumber": "002-00-00-005"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 10,
+   "SDE.DBO.AssessorData.Deed_Book": "1143",
+   "SDE.DBO.AssessorData.Deed_Page": "84",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20101231,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER ED2824 LLC",
+   "SDE.DBO.Parcels.OBJECTID": 8,
+   "SDE.DBO.Parcels.TaxMapNumber": "002-00-00-006"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 3600,
+   "SDE.DBO.AssessorData.Deed_Book": "991",
+   "SDE.DBO.AssessorData.Deed_Page": "5",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20011231,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER D10498 LLC",
+   "SDE.DBO.Parcels.OBJECTID": 9,
+   "SDE.DBO.Parcels.TaxMapNumber": "002-00-00-007"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 156000,
+   "SDE.DBO.AssessorData.Deed_Book": "718",
+   "SDE.DBO.AssessorData.Deed_Page": "234",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 19900725,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER E2A339",
+   "SDE.DBO.Parcels.OBJECTID": 10,
+   "SDE.DBO.Parcels.TaxMapNumber": "002-00-00-008"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 10,
+   "SDE.DBO.AssessorData.Deed_Book": "1109",
+   "SDE.DBO.AssessorData.Deed_Page": "29",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20040331,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 5B46A9 LP",
+   "SDE.DBO.Parcels.OBJECTID": 13,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-001"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "912",
+   "SDE.DBO.AssessorData.Deed_Page": "112",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 19980219,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER C4C125",
+   "SDE.DBO.Parcels.OBJECTID": 14,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-002"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "1273",
+   "SDE.DBO.AssessorData.Deed_Page": "145",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20091230,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 8E6AF7",
+   "SDE.DBO.Parcels.OBJECTID": 17,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-005"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 34000,
+   "SDE.DBO.AssessorData.Deed_Book": "261",
+   "SDE.DBO.AssessorData.Deed_Page": "302",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 19890620,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 5AB07A",
+   "SDE.DBO.Parcels.OBJECTID": 18,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-006"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 10,
+   "SDE.DBO.AssessorData.Deed_Book": "1431",
+   "SDE.DBO.AssessorData.Deed_Page": "274",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20041229,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER CA452F",
+   "SDE.DBO.Parcels.OBJECTID": 19,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-007"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 1,
+   "SDE.DBO.AssessorData.Deed_Book": "633",
+   "SDE.DBO.AssessorData.Deed_Page": "191",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 19920421,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER F4E9A0",
+   "SDE.DBO.Parcels.OBJECTID": 20,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-008"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "531",
+   "SDE.DBO.AssessorData.Deed_Page": "61",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 19930921,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 2945F9",
+   "SDE.DBO.Parcels.OBJECTID": 21,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-009"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 40000,
+   "SDE.DBO.AssessorData.Deed_Book": "900",
+   "SDE.DBO.AssessorData.Deed_Page": "26",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20050103,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 13FBE5",
+   "SDE.DBO.Parcels.OBJECTID": 24,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-012"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "681",
+   "SDE.DBO.AssessorData.Deed_Page": "237",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20011220,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER EF0A70",
+   "SDE.DBO.Parcels.OBJECTID": 25,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-013"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 0,
+   "SDE.DBO.AssessorData.Deed_Book": "1424",
+   "SDE.DBO.AssessorData.Deed_Page": "250",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20230320,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 8E8157",
+   "SDE.DBO.Parcels.OBJECTID": 26,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-014"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "1457",
+   "SDE.DBO.AssessorData.Deed_Page": "49",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20201229,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 2945F9",
+   "SDE.DBO.Parcels.OBJECTID": 27,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-015"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "1457",
+   "SDE.DBO.AssessorData.Deed_Page": "49",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20231231,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 4F81B2",
+   "SDE.DBO.Parcels.OBJECTID": 28,
+   "SDE.DBO.Parcels.TaxMapNumber": "003-00-00-016"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 105028,
+   "SDE.DBO.AssessorData.Deed_Book": "968",
+   "SDE.DBO.AssessorData.Deed_Page": "290",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20061106,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 65DDA0",
+   "SDE.DBO.Parcels.OBJECTID": 31,
+   "SDE.DBO.Parcels.TaxMapNumber": "004-00-00-001"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "1358",
+   "SDE.DBO.AssessorData.Deed_Page": "139",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20180311,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 438439",
+   "SDE.DBO.Parcels.OBJECTID": 32,
+   "SDE.DBO.Parcels.TaxMapNumber": "004-00-00-002"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 182366,
+   "SDE.DBO.AssessorData.Deed_Book": "1230",
+   "SDE.DBO.AssessorData.Deed_Page": "149",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20161031,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 29C047",
+   "SDE.DBO.Parcels.OBJECTID": 33,
+   "SDE.DBO.Parcels.TaxMapNumber": "004-00-00-003"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 54516,
+   "SDE.DBO.AssessorData.Deed_Book": "958",
+   "SDE.DBO.AssessorData.Deed_Page": "300",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20061106,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER 65DDA0",
+   "SDE.DBO.Parcels.OBJECTID": 34,
+   "SDE.DBO.Parcels.TaxMapNumber": "004-00-00-004"
+  },
+  {
+   "SDE.DBO.AssessorData.Consideration__": 5,
+   "SDE.DBO.AssessorData.Deed_Book": "1202",
+   "SDE.DBO.AssessorData.Deed_Page": "161",
+   "SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD": 20180710,
+   "SDE.DBO.AssessorData.Prev_Owner": "TESTOWNER BEA444",
+   "SDE.DBO.Parcels.OBJECTID": 35,
+   "SDE.DBO.Parcels.TaxMapNumber": "005-00-00-001"
+  }
+ ],
+ "where": "(SDE.DBO.AssessorData.Deed_Ref_Dt_YYYYMMDD > 19000102)"
+}

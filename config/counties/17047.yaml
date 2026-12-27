@@ -1,0 +1,30 @@
+source_id: il.edwards.parcels
+state: IL
+# Edwards County (IL) parcels with the county tax-system (DEVNET TSC) roll joined, published in the
+# county's own ArcGIS Online org ('EDWARDS COUNTY ILLINOIS', item 'PARCELS'; 7,574 rows on
+# 2026-12-18; data last edited 2023-07-10, so owners are as of mid-2023; owner1_name on 5,320):
+# owner name, tax-bill (mail-to) address, property street address (2,295 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_address* is not.
+layer_url: https://services5.arcgis.com/anr3PwUmzQdlCbyr/arcgis/rest/services/PARCELS/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "047"}
+fields:
+  parcel_id: PIN   # '01-23-456-789' style (PIN_NoDash is the 10-digit form)
+  owner1: owner1_name
+  owner2: owner2_name
+  mail_line1: mailto_address1
+  mail_line2: mailto_address2
+  mail_city_state_zip: mailto_csz   # 'WEST SALEM IL 62476'
+  situs_line1: site_address   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value field with a roll year: farm_land, farm_building, non_farm_land and non_farm_building (assessed values) are present, with no total column and no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0fa684d45f9c4217a9ec219249f7c58d
+  summary: "Public hosted feature service in the EDWARDS COUNTY ILLINOIS ArcGIS Online org (urlKey edwardscounty, item owner SheilaEC), no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18); no item in the org carries a licence or use restriction. No licence, redistribution, commercial-use or consent clause found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

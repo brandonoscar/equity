@@ -1,0 +1,25 @@
+source_id: ca.trinity.parcels
+state: CA
+# Trinity County 'Parcel Service' (ArcGIS Online, item owner Trinity County Resource Conservation
+# District, data from the county Planning Department and Assessor): 16,620 polygons for 16,592 APNs
+# on 2026-12-23, with situs address. NO OWNER NAMES, MAILING ADDRESS or VALUES.
+layer_url: https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Parcel_Service/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "105"}
+fields:
+  parcel_id: APN             # '014-370-16-00'
+  situs_line1: [STREET_NUMBER, STREET_NAME, STREET_TYPE]
+  situs_city: POST_OFFICE
+  situs_state: {const: CA}
+  situs_zip: ZIP_CODE
+  land_use_desc: ZONING
+value_basis: "No values are emitted: the layer has none. OWNERSHIP_TYPE (public or private) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=89895041f9ec4beaa91243a33d0eded6
+  summary: "Public hosted feature service credited to the Trinity County Planning Department, Assessor's Office and Resource Conservation District; free, no login, token or fee, no licenseInfo (read 2026-12-23), so no use restriction was found. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

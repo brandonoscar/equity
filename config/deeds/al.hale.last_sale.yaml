@@ -1,0 +1,26 @@
+source_id: al.hale.last_sale
+state: AL
+county_fips: "01065"
+# Hale County AL parcel layer (the layer al.hale.parcels reads; 16,418 rows, 15,576 with
+# DEED_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. DEED_BOOK /
+# DEED_PAGE are the deed book and page. No price is published. No seller or buyer is published.
+# One DEED instrument per parcel and sale date, no parties, linked to 01065-<PARCEL_ID>: the
+# al.hale.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services9.arcgis.com/AhiZvN2uMZkZVfSu/arcgis/rest/services/Hale_Web_Service/FeatureServer/10
+where: "DEED_DATE >= DATE '1901-01-01' AND DEED_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, DEED_DATE, DEED_BOOK, DEED_PAGE]
+date_field: DEED_DATE
+single_partition: true
+uid: [PARCEL_ID, DEED_DATE]
+doc_type: DEED
+doc_type_raw: Hale County AL assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "01065"}   # = al.hale.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f13060bc7f444414bb283202e40ab6f2
+  summary: "Hale County (AL) ArcGIS Online organization (item owner HaleCounty, the County's account since 2019), public hosted feature service 'Hale_Web_Service', item access 'public', no login, token or fee. Item description 'Hale_Service_New (use this one)'; licenseInfo and accessInformation empty, no copyrightText or layer description (read 2026-12-18); no resale, redistribution, mailing-list or automated-access clause found. None of the org's 7 public items carries a use-restriction or redistribution clause (read 2026-12-18). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

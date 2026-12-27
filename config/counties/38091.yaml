@@ -1,0 +1,29 @@
+source_id: nd.steele.parcels
+state: ND
+# Steele County (ND) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service SteeleND_Parcels1; 6,155
+# rows on 2026-12-18, last edited 2026-12-18).
+# Tax-list name and mailing address, roll values.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/SteeleND_Parcels1/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "091"}
+fields:
+  parcel_id: ParcelNumb     # '24000005408000' style
+  owner1: Tax_List_Name
+  mail_line1: Address_1
+  mail_line2: Address_2
+  mail_city: City_Mailing
+  mail_state: State
+  mail_zip: Zip
+  total_value: TL
+  tax_year: Year
+value_basis: "TL = the roll's total value, the sum of FM (farm), RL/RS (residential land/structure) and CL/CS (commercial land/structure) on rows checked; the layer does not label the basis (North Dakota assessors list true and full value); Year = roll year (2025 on rows checked 2026-12-18). Taxable is empty and not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=58d07d6eabd042e7aeb4bde2496f8047
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'SteeleND_Parcels1', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 744f9f11a91648ffb8239623a463ca63) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,40 @@
+source_id: tx.tarrant.parcels
+state: TX
+# Tarrant Appraisal District open-data 'OD_ParcelView' (hosted feature layer published through
+# the district's ArcGIS Hub, gis-tad.opendata.arcgis.com; a database view with one row per
+# account, several accounts sharing a TAXPIN polygon; 758,709 rows on 2026-12-19, Owner_Name
+# blank on 5,860): owner, situs, 2026 land / improvement / market / appraised value, state
+# use code, last deed (instrument number or volume / page, date), year built, living area.
+# tx.statewide.parcels (StratMap, annual) covers the same county once a year.
+# Owner_Address is published as a Python bytes literal on 758,680 rows ("b'1234 MAIN ST'"), so
+# no owner mailing address is mapped (Owner_CityState / OWNER_ZIP alone are not mapped either).
+layer_url: https://services2.arcgis.com/5S5T6XdxjqI5BK2Y/arcgis/rest/services/OD_ParcelView/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "439"}
+fields:
+  tax_year: Appraisal_Year   # 2026 on every row on 2026-12-19 (Appraisal_Date 2026-01-01)
+  parcel_id: Account_Num # TAD account, e.g. 1711164 (TAXPIN '25425-1-16' is the map parcel)
+  owner1: Owner_Name
+  situs_line1: Situs_Address   # '5012  MAIN ST' (double space as published); no situs city or ZIP
+  situs_state: {const: TX}
+  land_value: Land_Value
+  bldg_value: Improvement_Value
+  total_value: Total_Value
+  land_use_code: State_Use_Code   # Comptroller state category letter (A, B, C ...)
+  deed_number: Instrument_No   # 'D214057123'; pre-electronic deeds read as zero-padded volume + page
+  deed_book: DEED_BOOK   # '0000000' on electronic-era deeds (an all-zero reference writes nothing)
+  deed_page: DEED_PAGE
+  deed_date: Deed_Date   # ISO text 'YYYY-MM-DD'
+  year_built: Year_Built
+  living_sqft: Living_Area
+extra_pii: [Owner_Address, Owner_CityState, OWNER_ZIP, OWNER_ZIP4]
+value_basis: "Land_Value / Improvement_Value / Total_Value = Tarrant Appraisal District land, improvement and market value for Appraisal_Year (2026 on every row on 2026-12-19); Appraised_Value (after the homestead cap) and Ag_Value are not mapped. Total_Value is 0 on 891 rows. No exemption field, so homestead is not mapped. Deed_Date with Instrument_No or DEED_BOOK / DEED_PAGE = the district's last deed of record, written as an instrument linked to the account (no parties, no price)."
+terms:
+  url: https://gis-tad.opendata.arcgis.com
+  summary: "Tarrant Appraisal District ArcGIS Online org (item owner TADAdmin), item 'OD_ParcelView' (3d4b184d70a049f09761a52c085b28fd), public hosted feature layer published for download through the district's open data portal, no login, token or fee. The portal's Hub site item ('Tarrant Appraisal District's Open Data Portal', b7574a93dbac49e5be5287bcc0dd4e1c) states licenseInfo 'CC-BY' (attribution: Tarrant Appraisal District). The layer item's licenseInfo is a disclaimer only: 'This product is for informational purposes only and may not have been prepared for or be suitable for legal, engineering, or surveying purposes ... approximate relative location of property boundaries' (read 2026-12-19). The district's EagleView imagery items say the imagery 'is the property of the Tarrant Appraisal District and is not to be used without permission'; that is other data (aerial imagery licensed from Pictometry), not the parcel layer. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

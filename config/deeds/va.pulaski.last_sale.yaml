@@ -1,0 +1,28 @@
+source_id: va.pulaski.last_sale
+state: VA
+county_fips: "51155"
+# Pulaski County VA parcel layer (the layer va.pulaski.parcels reads; 26,954 rows, 22,401 with
+# pxfer_date on 2026-12-23): each parcel's latest sale as the layer carries it. deed_type is kept
+# as doc_type_raw; deed_book / deed_page are the deed reference. One DEED instrument per parcel
+# and sale date, the seller as grantor, the price as consideration (0 or blank = none), linked to
+# 51155-<parcel_id>: the va.pulaski.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services5.arcgis.com/cnJiyVVCFyUslPPa/arcgis/rest/services/ParcelUpdate_2026/FeatureServer/2
+where: "pxfer_date >= DATE '1901-01-01' AND pxfer_date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, parcel_id, pxfer_date, considerat, deed_type, deed_book, deed_page, grantor]
+date_field: pxfer_date
+single_partition: true
+uid: [parcel_id, pxfer_date]
+doc_type: DEED
+doc_type_raw: {field: deed_type}
+consideration: considerat
+parties:
+  - {role: grantor, name: grantor}
+parcel: {kind: pin, field: parcel_id, county_fips: "51155"}   # = va.pulaski.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ae783025981e4f94a99652ca971c0bfc
+  summary: "Pulaski County, VA ArcGIS Online organization (item owner PulaskiCountyVA; the organization's name is not public), item 'ParcelUpdate_2026' ('Parcel Update Map'), public hosted feature service, no login, token or fee. The item has no description beyond its title, no licenseInfo and no accessInformation (read 2026-12-18), and none of the organization's 254 public items states a licence, resale, redistribution or mailing-list restriction. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

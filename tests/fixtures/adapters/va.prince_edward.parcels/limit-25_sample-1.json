@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerAddress1": "",
+   "OwnerAddress2": " 0",
+   "ParcelAddress1": null,
+   "REACCT": 22169,
+   "REIMP": 0,
+   "RELAND": 275000,
+   "RENAME": "TESTOWNER 37C1C9",
+   "TotalValue": 275000
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerAddress1": "",
+   "OwnerAddress2": " 0",
+   "ParcelAddress1": null,
+   "REACCT": 22170,
+   "REIMP": 0,
+   "RELAND": 122500,
+   "RENAME": "TESTOWNER 37C1C9",
+   "TotalValue": 122500
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerAddress1": "",
+   "OwnerAddress2": " 0",
+   "ParcelAddress1": null,
+   "REACCT": 22171,
+   "REIMP": 0,
+   "RELAND": 125000,
+   "RENAME": "TESTOWNER 37C1C9",
+   "TotalValue": 125000
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerAddress1": "7124 TEST ST",
+   "OwnerAddress2": "PROSPECT, VA 23960",
+   "ParcelAddress1": "8848 TEST ST",
+   "REACCT": 23103,
+   "REIMP": 309300,
+   "RELAND": 59800,
+   "RENAME": "TESTOWNER 3E454B",
+   "TotalValue": 369100
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerAddress1": "7715 TEST ST",
+   "OwnerAddress2": "FARMVILLE VA 23901",
+   "ParcelAddress1": null,
+   "REACCT": 12228,
+   "REIMP": 0,
+   "RELAND": 36300,
+   "RENAME": "TESTOWNER 8096EA",
+   "TotalValue": 36300
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerAddress1": "7124 TEST ST",
+   "OwnerAddress2": "PROSPECT, VA 23960",
+   "ParcelAddress1": null,
+   "REACCT": 11894,
+   "REIMP": 0,
+   "RELAND": 53200,
+   "RENAME": "TESTOWNER 03B229",
+   "TotalValue": 53200
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerAddress1": "7824 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "5312 TEST ST",
+   "REACCT": 15313,
+   "REIMP": 241200,
+   "RELAND": 38500,
+   "RENAME": "TESTOWNER 5CF38C",
+   "TotalValue": 279700
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerAddress1": "7824 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": null,
+   "REACCT": 15314,
+   "REIMP": 0,
+   "RELAND": 34800,
+   "RENAME": "TESTOWNER FC992D",
+   "TotalValue": 34800
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerAddress1": "7346 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "5376 TEST ST",
+   "REACCT": 17162,
+   "REIMP": 219200,
+   "RELAND": 43000,
+   "RENAME": "TESTOWNER 7BB3BE",
+   "TotalValue": 262200
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerAddress1": "4112 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "906 TEST ST",
+   "REACCT": 11287,
+   "REIMP": 321800,
+   "RELAND": 38200,
+   "RENAME": "TESTOWNER CBA848",
+   "TotalValue": 360000
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerAddress1": "7715 TEST ST",
+   "OwnerAddress2": "FARMVILLE VA 23901",
+   "ParcelAddress1": null,
+   "REACCT": 17023,
+   "REIMP": 0,
+   "RELAND": 53900,
+   "RENAME": "TESTOWNER 0543ED",
+   "TotalValue": 53900
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerAddress1": "7715 TEST ST",
+   "OwnerAddress2": "FARMVILLE VA 23901",
+   "ParcelAddress1": null,
+   "REACCT": 17024,
+   "REIMP": 0,
+   "RELAND": 43100,
+   "RENAME": "TESTOWNER 0543ED",
+   "TotalValue": 43100
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerAddress1": "7715 TEST ST",
+   "OwnerAddress2": "FARMVILLE VA 23901",
+   "ParcelAddress1": null,
+   "REACCT": 17021,
+   "REIMP": 0,
+   "RELAND": 28600,
+   "RENAME": "TESTOWNER 8096EA",
+   "TotalValue": 28600
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerAddress1": "1002 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "1722 TEST ST",
+   "REACCT": 17022,
+   "REIMP": 418300,
+   "RELAND": 51100,
+   "RENAME": "TESTOWNER 7C68A9",
+   "TotalValue": 469400
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerAddress1": "9035 TEST ST",
+   "OwnerAddress2": "FARMVILLE VA 23901",
+   "ParcelAddress1": "8333 TEST ST",
+   "REACCT": 15299,
+   "REIMP": 239700,
+   "RELAND": 48500,
+   "RENAME": "TESTOWNER EC45E2",
+   "TotalValue": 288200
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerAddress1": "8183 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "6767 TEST ST",
+   "REACCT": 15300,
+   "REIMP": 342500,
+   "RELAND": 47800,
+   "RENAME": "TESTOWNER D2566E",
+   "TotalValue": 390300
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerAddress1": "661 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "4371 TEST ST",
+   "REACCT": 15808,
+   "REIMP": 291700,
+   "RELAND": 47400,
+   "RENAME": "TESTOWNER 40FAA0",
+   "TotalValue": 339100
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerAddress1": "661 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "8895 TEST ST",
+   "REACCT": 15808,
+   "REIMP": 291700,
+   "RELAND": 47400,
+   "RENAME": "TESTOWNER 40FAA0",
+   "TotalValue": 339100
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerAddress1": "5113 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "5337 TEST ST",
+   "REACCT": 14411,
+   "REIMP": 203900,
+   "RELAND": 74900,
+   "RENAME": "TESTOWNER E87CF6",
+   "TotalValue": 278800
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerAddress1": "2610 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "8358 TEST ST",
+   "REACCT": 16396,
+   "REIMP": 393800,
+   "RELAND": 132000,
+   "RENAME": "TESTOWNER 2C83E8",
+   "TotalValue": 525800
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerAddress1": "2610 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "7162 TEST ST",
+   "REACCT": 16396,
+   "REIMP": 393800,
+   "RELAND": 132000,
+   "RENAME": "TESTOWNER 2C83E8",
+   "TotalValue": 525800
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerAddress1": "7450 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "5790 TEST ST",
+   "REACCT": 14183,
+   "REIMP": 299800,
+   "RELAND": 33300,
+   "RENAME": "TESTOWNER DFD09C",
+   "TotalValue": 333100
+  },
+  {
+   "OBJECTID": 26,
+   "OwnerAddress1": "417 TEST ST",
+   "OwnerAddress2": "PROSPECT, VA 23960",
+   "ParcelAddress1": "3135 TEST ST",
+   "REACCT": 14568,
+   "REIMP": 265200,
+   "RELAND": 130400,
+   "RENAME": "TESTOWNER E51A0C",
+   "TotalValue": 395600
+  },
+  {
+   "OBJECTID": 27,
+   "OwnerAddress1": "4821 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": "8381 TEST ST",
+   "REACCT": 24539,
+   "REIMP": 441000,
+   "RELAND": 55300,
+   "RENAME": "TESTOWNER EB1930",
+   "TotalValue": 496300
+  },
+  {
+   "OBJECTID": 28,
+   "OwnerAddress1": "652 TEST ST",
+   "OwnerAddress2": "PROSPECT VA 23960",
+   "ParcelAddress1": null,
+   "REACCT": 19152,
+   "REIMP": 0,
+   "RELAND": 182000,
+   "RENAME": "TESTOWNER 0617D8",
+   "TotalValue": 182000
+  }
+ ],
+ "layer": "https://services7.arcgis.com/7uRcISB6fkHAMbyM/arcgis/rest/services/PrinceEdward_WL_P/FeatureServer/4",
+ "shapes": [
+  {
+   "centroid": [
+    -78.587116,
+    37.390429
+   ]
+  },
+  {
+   "centroid": [
+    -78.5912264,
+    37.3849561
+   ]
+  },
+  {
+   "centroid": [
+    -78.5936274,
+    37.3810247
+   ]
+  },
+  {
+   "centroid": [
+    -78.5860902,
+    37.3623813
+   ]
+  },
+  {
+   "centroid": [
+    -78.5885355,
+    37.363976
+   ]
+  },
+  {
+   "centroid": [
+    -78.587097,
+    37.3621155
+   ]
+  },
+  {
+   "centroid": [
+    -78.5875454,
+    37.3612286
+   ]
+  },
+  {
+   "centroid": [
+    -78.5884357,
+    37.3612212
+   ]
+  },
+  {
+   "centroid": [
+    -78.597058,
+    37.3648533
+   ]
+  },
+  {
+   "centroid": [
+    -78.5984128,
+    37.3648839
+   ]
+  },
+  {
+   "centroid": [
+    -78.592769,
+    37.3664435
+   ]
+  },
+  {
+   "centroid": [
+    -78.5909128,
+    37.3651399
+   ]
+  },
+  {
+   "centroid": [
+    -78.5919405,
+    37.3630568
+   ]
+  },
+  {
+   "centroid": [
+    -78.5931856,
+    37.3633416
+   ]
+  },
+  {
+   "centroid": [
+    -78.5938952,
+    37.3640911
+   ]
+  },
+  {
+   "centroid": [
+    -78.594851,
+    37.3645877
+   ]
+  },
+  {
+   "centroid": [
+    -78.5959147,
+    37.3647761
+   ]
+  },
+  {
+   "centroid": [
+    -78.5883325,
+    37.3600462
+   ]
+  },
+  {
+   "centroid": [
+    -78.5907524,
+    37.3615809
+   ]
+  },
+  {
+   "centroid": [
+    -78.5918007,
+    37.3593206
+   ]
+  },
+  {
+   "centroid": [
+    -78.5918007,
+    37.3593206
+   ]
+  },
+  {
+   "centroid": [
+    -78.6003827,
+    37.3646117
+   ]
+  },
+  {
+   "centroid": [
+    -78.5985013,
+    37.3616328
+   ]
+  },
+  {
+   "centroid": [
+    -78.5956791,
+    37.3621116
+   ]
+  },
+  {
+   "centroid": [
+    -78.5877305,
+    37.3544567
+   ]
+  }
+ ],
+ "where": "(REACCT > 0) AND (1=1)"
+}

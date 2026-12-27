@@ -1,0 +1,40 @@
+source_id: tx.rockwall.parcels
+state: TX
+# Rockwall County 'CAD Data' (hosted feature layer CAD_Data_to_Address_Lookup in the county's
+# ArcGIS Online org, item owner iramirez_rockwallcounty; Rockwall Central Appraisal District
+# properties joined to parcel polygons, 'updated monthly, with downloads from the CAD website';
+# 56,963 rows for 56,647 property ids on 2026-12-22, item modified 2026-12): owner, situs,
+# 2026 land / improvement / market value, last deed (instrument number or volume / page, date).
+# tx.statewide.parcels (StratMap, annual) covers the same county once a year.
+# owneraddr holds the owner's mailing street line only (ownercity / ownerstate / ownerzip /
+# ownersuite are blank on every row), so no mailing address is mapped. secondname is blank on
+# every row.
+layer_url: https://services9.arcgis.com/9RjmpzvuPPeYSNdf/arcgis/rest/services/CAD_Data_to_Address_Lookup/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "397"}
+fields:
+  parcel_id: pid           # RCAD property id, e.g. 48052 (refid2 'R48052', geoid is the map id)
+  owner1: fileasname
+  situs_line1: {join: [streetnum, streetpre, streetnam, streetsuf]}
+  situs_city: streetcity   # filled on 19,913 rows
+  situs_state: {const: TX}
+  situs_zip: streetzip     # filled on 16,073 rows
+  tax_year: valueyear      # 2026 on 52,887 rows; 0 (no values) on 4,076
+  land_value: ownerland
+  bldg_value: ownerimpro
+  total_value: ownermarke
+  deed_number: instrument  # county clerk instrument number, e.g. '20240000021079'; '0' / blank = none
+  deed_book: volume
+  deed_page: page
+  deed_date: {date_of: deeddt}
+extra_pii: [owneraddr, ownersuite, secondname, streetnum, streetnam]
+value_basis: "ownerland / ownerimpro / ownermarke = the owner's land, improvement and market value as the Rockwall Central Appraisal District roll gives them for valueyear (2026 on 52,887 rows on 2026-12-22; valueyear 0 with all values 0 on 4,076 rows, which write no assessment). pyear (2027, the working year) is not mapped. No exemption field, so homestead is not mapped. instrument or volume + page with deeddt = the district's last deed of record (deedorder 1 on 52,539 rows, 2 or more on 1,074, 0 with no deed on 3,350), written as an instrument linked to the account (no parties, no price, no document type)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e69ba04c5360483daa93f2e97995d35a
+  summary: "Public hosted feature service in Rockwall County's ArcGIS Online org (item 'CAD Data', owner iramirez_rockwallcounty, snippet 'Central Appraisal District properties and parcels in Rockwall County. This data is updated monthly, with downloads from the CAD website'), no login, token or fee. Item licenseInfo and accessInformation empty; the county's Hub site item ('County of Rockwall', ae5ad2a2f7144b17a341f5df02e42de7, where the county site's 'GIS Data' page redirects) has no licence text (read 2026-12-22). The Rockwall Central Appraisal District's site (rockwallcad.com) is a script-only property portal with no readable terms page; nothing found bars reuse. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,40 @@
+source_id: ia.cerro_gordo.parcels
+state: IA
+# Cerro Gordo County (IA) tax parcels joined to the county's Tyler CAMA and tax systems, as
+# published by the county GIS office in its own ArcGIS Online org (item owner Cerro_Gordo_GIS,
+# accessInformation 'Cerro Gordo County, Iowa'), hosted feature service
+# 'Tax_Parcels_Feature_Service' layer 0 'ago_parcels' (32,852 rows on 2026-12-18; layer last
+# edited 2026-12-14; PARCELID unique and Tyler_OwnerName filled on sampled rows). Condominium
+# units on one tax parcel are published as separate rows with the same geometry.
+# Mapped: parcel id, owner name, owner mailing address, property address, assessed land and
+# total value. Tyler_FullSitus is the street line only (filled on about 37% of sampled rows,
+# rural parcels have none), with the situs city and ZIP in their own fields.
+layer_url: https://services7.arcgis.com/qyyoWTywHfayX67L/arcgis/rest/services/Tax_Parcels_Feature_Service/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "033"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PARCELID    # '010110000100' (12-digit Iowa parcel number)
+  owner1: Tyler_OwnerName
+  mail_line1: Tyler_MailLine1
+  mail_line2: Tyler_MailLine2
+  mail_city: Tyler_MailCity
+  mail_state: Tyler_MailState
+  mail_zip: Tyler_MailPostalCode
+  situs_line1: Tyler_FullSitus
+  situs_city: Tyler_SitusCityName
+  situs_zip: Tyler_SitusPostalCode
+  situs_state: {const: IA}
+  land_value: Tyler_AssessedLandValue
+  total_value: Tyler_AssessedTotalValue
+extra_pii: [Tyler_Deed_Holder, Tyler_Deed_Holder_2, Tyler_Deed_Holder_3, Tyler_Deed_Holder_4, Tyler_Deed_Holder_5, Tyler_Contract_To, Tyler_Contract_To_2, Tyler_Contract_To_3, Tyler_Contract_To_4, Tyler_Contract_To_5, Tyler_MailOwnerName, Tyler_MailAttentionLine, Tyler_Legal]
+value_basis: "Tyler_AssessedLandValue / Tyler_AssessedTotalValue = the County Assessor's assessed land and total value (Iowa assesses at 100% of market value before the state rollback; about 5% of sampled rows, exempt and public land, read 0 and are kept as published). Building value is split into Tyler_AssessedDwellingValue and Tyler_AssessedBuildingValue, so bldg_value is not mapped. The layer has no roll-year field, so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date (layer last edited 2026-12-14), not assigned to a guessed roll year. Tyler_DeededBook / Tyler_DeededPage read as recording year + document number on most rows ('2026' / '9478') mixed with older book/page pairs, so no deed is mapped. Deed holders 2-5, contract buyers, the mail-to name, attention line, legal description and tax / TIF districts are not mapped. No exemption field, so homestead is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=929d7ec7dbe447339d03821589af3fe0
+  summary: "Cerro Gordo County (IA) GIS ArcGIS Online item 'Tax Parcels Feature Service' (owner Cerro_Gordo_GIS, accessInformation 'Cerro Gordo County, Iowa'), public hosted feature service, no login, token or fee. Item licenseInfo (read 2026-12-18) is a disclaimer only: the data 'does not represent a survey', 'No warranties, expressed or implied, are provided for the data herein, its use or its interpretation', 'Any person that relies on any information obtained from this site does so at her or her own risk'; no licence, resale, redistribution, mailing-list or consent clause. The org's companion item 'Parcel Points Feature Service' carries the same disclaimer. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

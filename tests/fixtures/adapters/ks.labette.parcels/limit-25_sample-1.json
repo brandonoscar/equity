@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "Address1": "8092 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-16-0-00-00-003.01-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 1,
+   "PartyName": "TESTOWNER 7C23E3",
+   "PropAdd": "TESTOWNER C66482",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "2732 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-15-0-00-00-002.01-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 2,
+   "PartyName": "TESTOWNER B97115",
+   "PropAdd": "TESTOWNER 3BA127",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "8092 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-16-0-00-00-003.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 3,
+   "PartyName": "TESTOWNER 7C23E3",
+   "PropAdd": "TESTOWNER 440020",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "1444 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-16-0-00-00-004.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 4,
+   "PartyName": "TESTOWNER 783CB9",
+   "PropAdd": "TESTOWNER 8BF93A",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "4853 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "256-14-0-00-00-001.00-0",
+   "City": "OWASSO",
+   "OBJECTID": 5,
+   "PartyName": "TESTOWNER 59A7C6",
+   "PropAdd": "TESTOWNER FD2684",
+   "State": "OK",
+   "ZIP": 74055
+  },
+  {
+   "Address1": "8615 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "256-13-0-00-00-001.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 6,
+   "PartyName": "TESTOWNER AD8392",
+   "PropAdd": "TESTOWNER 2B5F77",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "2726 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "246-13-0-00-00-002.00-0",
+   "City": "EDNA",
+   "OBJECTID": 7,
+   "PartyName": "TESTOWNER 53E51C",
+   "PropAdd": "TESTOWNER 4C3351",
+   "State": "KS",
+   "ZIP": 67342
+  },
+  {
+   "Address1": "6842 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "234-17-0-00-00-003.00-0",
+   "City": "PONCA CITY",
+   "OBJECTID": 8,
+   "PartyName": "TESTOWNER 9BC6A8",
+   "PropAdd": "TESTOWNER 9B0713",
+   "State": "OK",
+   "ZIP": 74604
+  },
+  {
+   "Address1": "8519 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "244-18-0-00-00-001.01-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 9,
+   "PartyName": "TESTOWNER 504084",
+   "PropAdd": "TESTOWNER 73E903",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "7355 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "251-11-0-00-00-004.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 10,
+   "PartyName": "TESTOWNER 162BCA",
+   "PropAdd": "TESTOWNER 62EA3A",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "5158 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "244-17-0-00-00-001.00-0",
+   "City": "SOUTH COFFEYVILLE",
+   "OBJECTID": 11,
+   "PartyName": "TESTOWNER E55D28",
+   "PropAdd": "TESTOWNER 75B3F8",
+   "State": "OK",
+   "ZIP": 74072
+  },
+  {
+   "Address1": "1435 TEST ST",
+   "Address2": "5773 TEST ST",
+   "CAMANUM": "251-12-0-00-00-003.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 12,
+   "PartyName": "TESTOWNER 0DF548",
+   "PropAdd": "TESTOWNER 7CE86B",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "886 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-16-0-00-00-002.01-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 13,
+   "PartyName": "TESTOWNER D64560",
+   "PropAdd": "TESTOWNER 877584",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "8615 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-16-0-00-00-002.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 14,
+   "PartyName": "TESTOWNER AD8392",
+   "PropAdd": "TESTOWNER 8B8BB4",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "2948 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-16-0-00-00-001.00-0",
+   "City": "MANSFIELD",
+   "OBJECTID": 15,
+   "PartyName": "TESTOWNER 378CEF",
+   "PropAdd": "TESTOWNER B7DE18",
+   "State": "MO",
+   "ZIP": 65704
+  },
+  {
+   "Address1": "4622 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "243-07-0-00-00-004.01-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 16,
+   "PartyName": "TESTOWNER 5A1A36",
+   "PropAdd": "TESTOWNER 363E27",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "2732 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-15-0-00-00-002.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 17,
+   "PartyName": "TESTOWNER B97115",
+   "PropAdd": "TESTOWNER 75F8DD",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "2948 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "245-15-0-00-00-001.00-0",
+   "City": "MANSFIELD",
+   "OBJECTID": 18,
+   "PartyName": "TESTOWNER 378CEF",
+   "PropAdd": "TESTOWNER 60559F",
+   "State": "MO",
+   "ZIP": 65704
+  },
+  {
+   "Address1": "4016 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "246-14-0-00-00-005.00-0",
+   "City": "EDNA",
+   "OBJECTID": 19,
+   "PartyName": "TESTOWNER 71C73D",
+   "PropAdd": "TESTOWNER BB0E70",
+   "State": "KS",
+   "ZIP": 67342
+  },
+  {
+   "Address1": "2949 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "246-14-0-00-00-004.00-0",
+   "City": "EDNA",
+   "OBJECTID": 20,
+   "PartyName": "TESTOWNER 09C1C6",
+   "PropAdd": "TESTOWNER 35479E",
+   "State": "KS",
+   "ZIP": 67342
+  },
+  {
+   "Address1": "1252 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "243-08-0-00-00-005.00-0",
+   "City": "COFFEYVILLE",
+   "OBJECTID": 21,
+   "PartyName": "TESTOWNER 472FAA",
+   "PropAdd": "TESTOWNER 7B80E5",
+   "State": "KS",
+   "ZIP": 67337
+  },
+  {
+   "Address1": "2949 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "246-14-0-00-00-003.00-0",
+   "City": "EDNA",
+   "OBJECTID": 22,
+   "PartyName": "TESTOWNER 09C1C6",
+   "PropAdd": "TESTOWNER CA7513",
+   "State": "KS",
+   "ZIP": 67342
+  },
+  {
+   "Address1": "2949 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "246-14-0-00-00-002.00-0",
+   "City": "EDNA",
+   "OBJECTID": 23,
+   "PartyName": "TESTOWNER 09C1C6",
+   "PropAdd": "TESTOWNER D118AF",
+   "State": "KS",
+   "ZIP": 67342
+  },
+  {
+   "Address1": "1996 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "246-14-0-00-00-001.00-0",
+   "City": "EDNA",
+   "OBJECTID": 24,
+   "PartyName": "TESTOWNER 1A9294",
+   "PropAdd": "TESTOWNER 3AF955",
+   "State": "KS",
+   "ZIP": 67342
+  },
+  {
+   "Address1": "7610 TEST ST",
+   "Address2": " ",
+   "CAMANUM": "246-13-0-00-00-003.00-0",
+   "City": "EDNA",
+   "OBJECTID": 25,
+   "PartyName": "TESTOWNER F85E5C",
+   "PropAdd": "TESTOWNER 120EA9",
+   "State": "KS",
+   "ZIP": 67342
+  }
+ ],
+ "layer": "https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/LabetteCountyGIS/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -95.4422476,
+    36.9996518
+   ]
+  },
+  {
+   "centroid": [
+    -95.4305373,
+    37.0002534
+   ]
+  },
+  {
+   "centroid": [
+    -95.4452474,
+    37.0005869
+   ]
+  },
+  {
+   "centroid": [
+    -95.4400857,
+    37.001195
+   ]
+  },
+  {
+   "centroid": [
+    -95.5134341,
+    37.0023839
+   ]
+  },
+  {
+   "centroid": [
+    -95.495325,
+    37.0024224
+   ]
+  },
+  {
+   "centroid": [
+    -95.3846465,
+    37.0009716
+   ]
+  },
+  {
+   "centroid": [
+    -95.3556434,
+    37.0008649
+   ]
+  },
+  {
+   "centroid": [
+    -95.4769367,
+    36.9997831
+   ]
+  },
+  {
+   "centroid": [
+    -95.5171294,
+    37.0060935
+   ]
+  },
+  {
+   "centroid": [
+    -95.4588389,
+    37.0023527
+   ]
+  },
+  {
+   "centroid": [
+    -95.4865952,
+    37.0059525
+   ]
+  },
+  {
+   "centroid": [
+    -95.4485801,
+    37.0035415
+   ]
+  },
+  {
+   "centroid": [
+    -95.4440918,
+    37.0035252
+   ]
+  },
+  {
+   "centroid": [
+    -95.4358728,
+    37.0024358
+   ]
+  },
+  {
+   "centroid": [
+    -95.476071,
+    37.0059849
+   ]
+  },
+  {
+   "centroid": [
+    -95.4268322,
+    37.0024695
+   ]
+  },
+  {
+   "centroid": [
+    -95.418081,
+    37.0023143
+   ]
+  },
+  {
+   "centroid": [
+    -95.4127036,
+    37.0022822
+   ]
+  },
+  {
+   "centroid": [
+    -95.4096061,
+    37.0022988
+   ]
+  },
+  {
+   "centroid": [
+    -95.4517592,
+    37.0059321
+   ]
+  },
+  {
+   "centroid": [
+    -95.4046039,
+    37.0022977
+   ]
+  },
+  {
+   "centroid": [
+    -95.4009847,
+    37.002307
+   ]
+  },
+  {
+   "centroid": [
+    -95.3976062,
+    37.0023276
+   ]
+  },
+  {
+   "centroid": [
+    -95.3908528,
+    37.002283
+   ]
+  }
+ ],
+ "where": "1=1"
+}

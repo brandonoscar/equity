@@ -1,0 +1,181 @@
+{
+ "layer": "https://web6.kcsgis.com/kcsgis/rest/services/Lawrence/Lawrence_Public_ISV/MapServer/49",
+ "rows": [
+  {
+   "DeedBook": "163",
+   "DeedPage": "311",
+   "DeedRecorded": 931500000000,
+   "OBJECTID": 2,
+   "PID": "02083400000010000"
+  },
+  {
+   "DeedBook": "256",
+   "DeedPage": "717",
+   "DeedRecorded": 1755496800000,
+   "OBJECTID": 3,
+   "PID": "02083400000010020"
+  },
+  {
+   "DeedBook": "257",
+   "DeedPage": "896",
+   "DeedRecorded": 1765173600000,
+   "OBJECTID": 7,
+   "PID": "03041900000020020"
+  },
+  {
+   "DeedBook": "256",
+   "DeedPage": "844",
+   "DeedRecorded": 1756447200000,
+   "OBJECTID": 8,
+   "PID": "03041900000020070"
+  },
+  {
+   "DeedBook": "254",
+   "DeedPage": "556",
+   "DeedRecorded": 1738648800000,
+   "OBJECTID": 9,
+   "PID": "03041900000020140"
+  },
+  {
+   "DeedBook": "196",
+   "DeedPage": "435",
+   "DeedRecorded": 1242367200000,
+   "OBJECTID": 12,
+   "PID": "03042000000050000"
+  },
+  {
+   "DeedBook": "237",
+   "DeedPage": "232",
+   "DeedRecorded": 1606888800000,
+   "OBJECTID": 14,
+   "PID": "03042000000210000"
+  },
+  {
+   "DeedBook": "171",
+   "DeedPage": "473",
+   "DeedRecorded": 999583200000,
+   "OBJECTID": 15,
+   "PID": "03042000000250030"
+  },
+  {
+   "DeedBook": "246",
+   "DeedPage": "736",
+   "DeedRecorded": 1675836000000,
+   "OBJECTID": 17,
+   "PID": "03042000000300010"
+  },
+  {
+   "DeedBook": "250",
+   "DeedPage": "435",
+   "DeedRecorded": 1703656800000,
+   "OBJECTID": 18,
+   "PID": "03042000000380000"
+  },
+  {
+   "DeedBook": "187",
+   "DeedPage": "473",
+   "DeedRecorded": 1152079200000,
+   "OBJECTID": 19,
+   "PID": "03042000000390000"
+  },
+  {
+   "DeedBook": "236",
+   "DeedPage": "177",
+   "DeedRecorded": 1599544800000,
+   "OBJECTID": 22,
+   "PID": "03051502000040000"
+  },
+  {
+   "DeedBook": "202",
+   "DeedPage": "182",
+   "DeedRecorded": 1308636000000,
+   "OBJECTID": 23,
+   "PID": "03051502000060000"
+  },
+  {
+   "DeedBook": "232",
+   "DeedPage": "47",
+   "DeedRecorded": 1566540000000,
+   "OBJECTID": 25,
+   "PID": "03051502000180000"
+  },
+  {
+   "DeedBook": "189",
+   "DeedPage": "612",
+   "DeedRecorded": 1173074400000,
+   "OBJECTID": 26,
+   "PID": "03051502000230000"
+  },
+  {
+   "DeedBook": "247",
+   "DeedPage": "665",
+   "DeedRecorded": 1683612000000,
+   "OBJECTID": 27,
+   "PID": "03051502000280000"
+  },
+  {
+   "DeedBook": "257",
+   "DeedPage": "422",
+   "DeedRecorded": 1761717600000,
+   "OBJECTID": 28,
+   "PID": "03051502000300000"
+  },
+  {
+   "DeedBook": "234",
+   "DeedPage": "552",
+   "DeedRecorded": 1586757600000,
+   "OBJECTID": 29,
+   "PID": "03051502000330010"
+  },
+  {
+   "DeedBook": "234",
+   "DeedPage": "226",
+   "DeedRecorded": 1584943200000,
+   "OBJECTID": 30,
+   "PID": "03051502000360020"
+  },
+  {
+   "DeedBook": "244",
+   "DeedPage": "916",
+   "DeedRecorded": 1661925600000,
+   "OBJECTID": 31,
+   "PID": "03051502000440000"
+  },
+  {
+   "DeedBook": "251",
+   "DeedPage": "325",
+   "DeedRecorded": 1710309600000,
+   "OBJECTID": 32,
+   "PID": "03051502000460010"
+  },
+  {
+   "DeedBook": "159",
+   "DeedPage": "179",
+   "DeedRecorded": 896421600000,
+   "OBJECTID": 34,
+   "PID": "03051600000030040"
+  },
+  {
+   "DeedBook": "180",
+   "DeedPage": "864",
+   "DeedRecorded": 1094018400000,
+   "OBJECTID": 35,
+   "PID": "03051600000040020"
+  },
+  {
+   "DeedBook": "152",
+   "DeedPage": "750",
+   "DeedRecorded": 841903200000,
+   "OBJECTID": 36,
+   "PID": "03051600000060000"
+  },
+  {
+   "DeedBook": "244",
+   "DeedPage": "381",
+   "DeedRecorded": 1658728800000,
+   "OBJECTID": 37,
+   "PID": "03052200000040020"
+  }
+ ],
+ "where": "(DeedRecorded >= DATE '1901-01-01' AND DeedRecorded <= CURRENT_TIMESTAMP)"
+}

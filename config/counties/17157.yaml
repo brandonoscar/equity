@@ -1,0 +1,30 @@
+source_id: il.randolph.parcels
+state: IL
+# Randolph County (IL) tax parcels from the county's published parcel fabric with the DEVNET wEdge
+# roll columns joined (county ArcGIS Online item 'PublishedFabric', layer 'ParcelPubTaxParcels',
+# owner arice_randolphco; 26,124 rows on 2026-12-18, data last edited 2026-12-14; owner1_nam on
+# 25,439): owner name, tax-bill (mail-to) address, property street address (on 13,517 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_add* and
+# owner2_* are not.
+layer_url: https://services5.arcgis.com/pweYHqdOby1TE9DD/arcgis/rest/services/PublishedFabric/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "157"}
+fields:
+  parcel_id: parcel_num   # 10-digit PIN, e.g. '1300100700' (MapNumber is the map-sheet form)
+  owner1: owner1_nam
+  mail_line1: mailto_add
+  mail_line2: mailto_a_1
+  mail_city_state_zip: mailto_csz   # 'CHESTER IL 622331234'
+  situs_line1: site_addre   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No value field with a roll year: farm_land, farm_build(ing), non_farm_land and non_farm_build(ing) (assessed values) are present, with no total column and no roll-year field, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8f6f46f00ed541fd80d4c16f651fd19d
+  summary: "Randolph County (IL) ArcGIS Online item 'PublishedFabric' (owner arice_randolphco), public hosted feature service, no login, token or fee. The item's licenseInfo and accessInformation hold only the ArcGIS template placeholders 'My Use Limitations' / 'My Credits' (read 2026-12-18); no licence, redistribution, commercial-use or consent clause found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

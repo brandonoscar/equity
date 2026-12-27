@@ -1,0 +1,131 @@
+{
+ "layer": "https://maps.fredericksburgva.gov/arcgis/rest/services/Tax_Parcels/MapServer/0",
+ "rows": [
+  {
+   "MostRecentSaleDate": 1221537600000,
+   "OBJECTID": 1,
+   "PARID": "7768774573"
+  },
+  {
+   "MostRecentSaleDate": 1120536000000,
+   "OBJECTID": 2,
+   "PARID": "7768774620"
+  },
+  {
+   "MostRecentSaleDate": 1566532800000,
+   "OBJECTID": 3,
+   "PARID": "7768774637"
+  },
+  {
+   "MostRecentSaleDate": 1485320400000,
+   "OBJECTID": 4,
+   "PARID": "7768774742"
+  },
+  {
+   "MostRecentSaleDate": 1592193600000,
+   "OBJECTID": 5,
+   "PARID": "7768774759"
+  },
+  {
+   "MostRecentSaleDate": 1764565200000,
+   "OBJECTID": 6,
+   "PARID": "7768774864"
+  },
+  {
+   "MostRecentSaleDate": 1117598400000,
+   "OBJECTID": 7,
+   "PARID": "7768774879"
+  },
+  {
+   "MostRecentSaleDate": 1778558400000,
+   "OBJECTID": 8,
+   "PARID": "7768774985"
+  },
+  {
+   "MostRecentSaleDate": 1122264000000,
+   "OBJECTID": 9,
+   "PARID": "7768775419"
+  },
+  {
+   "MostRecentSaleDate": 1728360000000,
+   "OBJECTID": 10,
+   "PARID": "7768775430"
+  },
+  {
+   "MostRecentSaleDate": 1148616000000,
+   "OBJECTID": 11,
+   "PARID": "7768775678"
+  },
+  {
+   "MostRecentSaleDate": 1588651200000,
+   "OBJECTID": 12,
+   "PARID": "7768776405"
+  },
+  {
+   "MostRecentSaleDate": 1224475200000,
+   "OBJECTID": 13,
+   "PARID": "7768776551"
+  },
+  {
+   "MostRecentSaleDate": 1323666000000,
+   "OBJECTID": 14,
+   "PARID": "7768776567"
+  },
+  {
+   "MostRecentSaleDate": 1221451200000,
+   "OBJECTID": 15,
+   "PARID": "7768776825"
+  },
+  {
+   "MostRecentSaleDate": 1254974400000,
+   "OBJECTID": 16,
+   "PARID": "7768776942"
+  },
+  {
+   "MostRecentSaleDate": 1660881600000,
+   "OBJECTID": 17,
+   "PARID": "7768776958"
+  },
+  {
+   "MostRecentSaleDate": 1516942800000,
+   "OBJECTID": 18,
+   "PARID": "7768777243"
+  },
+  {
+   "MostRecentSaleDate": 1121140800000,
+   "OBJECTID": 19,
+   "PARID": "7768777608"
+  },
+  {
+   "MostRecentSaleDate": 1413518400000,
+   "OBJECTID": 20,
+   "PARID": "7768777656"
+  },
+  {
+   "MostRecentSaleDate": 1532404800000,
+   "OBJECTID": 21,
+   "PARID": "7768777810"
+  },
+  {
+   "MostRecentSaleDate": 1110517200000,
+   "OBJECTID": 22,
+   "PARID": "7768777833"
+  },
+  {
+   "MostRecentSaleDate": 1509422400000,
+   "OBJECTID": 23,
+   "PARID": "7768777835"
+  },
+  {
+   "MostRecentSaleDate": 1155700800000,
+   "OBJECTID": 24,
+   "PARID": "7768777847"
+  },
+  {
+   "MostRecentSaleDate": 1434945600000,
+   "OBJECTID": 25,
+   "PARID": "7768777940"
+  }
+ ],
+ "where": "(MostRecentSaleDate >= DATE '1901-01-01' AND MostRecentSaleDate <= CURRENT_TIMESTAMP)"
+}

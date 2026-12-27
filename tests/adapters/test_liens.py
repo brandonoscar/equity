@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import io
 import json
 import urllib.parse
+import zipfile
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import InvalidOperation
 from pathlib import Path
 from typing import Any
@@ -13,7 +15,9 @@ from typing import Any
 import pytest
 import yaml
 
+from equity.adapters import liens
 from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.liens import (
     LienConfigError,
     all_lien_adapters,
@@ -21,7 +25,11 @@ from equity.adapters.liens import (
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
+    pdf_block_rows,
+    us_short_date,
+    xml_table,
 )
+from equity.adapters.pdf_table import Text
 
 AT = datetime(2026, 11, 21, tzinfo=UTC)
 
@@ -545,7 +553,7 @@ def test_pdf_blocks_end_reads_a_name_that_starts_above(monkeypatch: pytest.Monke
         ["TESTOWNER C", "6.00", "Assessee Name"],
     ]
     with pytest.raises(ValueError, match="either start or end"):
-        liens.pdf_block_rows(b"", {**spec, "start": "x"})
+        liens.pdf_block_rows(b"", {**spec, "end": None})
 
 
 def test_xlsx_tabs_reads_one_tab_per_county() -> None:
@@ -831,6 +839,26 @@ def test_xlsx_banner_date_header_row_and_county_alias(tmp_path: Path) -> None:
     assert addrs["2 ELM ST MIAMI"]["city"] is None and addrs["2 ELM ST MIAMI"]["zip5"] == "33101"
 
 
+def test_csv_title_row_above_the_header_dates_every_row(tmp_path: Path) -> None:
+    """as_of on a csv: the date printed in the title row, above header_row, is every row's date."""
+    cfg = _cfg(tmp_path, api="csv", url="https://f.test/list.csv", portal=None, dataset=None,
+               parcel=None, county_fips="51187", state="VA", released_on=None, header_row=1,
+               as_of={"field": "listed", "after": "as of"}, date_field="listed",
+               uid="account", amount="owed",
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    body = b'"Delinquent list as of 10/07/2026",,\nAccount,Owner,Owed\nA1,DOE JANE,5.00\n'
+    inst = [r for t, r in _rows_of(cls, {"list.csv": body}) if t == "instrument"]
+    assert [(r["instrument_number"], str(r["recorded_on"])) for r in inst] == [
+        ("A1", "2026-10-07")]  # fmt: skip
+
+
+def test_us_short_date_reads_dots_like_slashes() -> None:
+    today = date(2026, 12, 23)
+    assert us_short_date("11.30.26", today) == us_short_date("11/30/26", today) == "2026-11-30"
+    assert us_short_date("13.30.26", today) is None and us_short_date("1130.26", today) is None
+
+
 def test_csv_source_with_us_dates_and_city_only_addresses(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="csv", url="https://f.test/list.txt", delimiter="\t",
                portal=None, dataset=None, parcel=None, county_fips="06", state="CA",
@@ -991,6 +1019,74 @@ def test_pin_rewrite_and_backslash_links(tmp_path: Path) -> None:
     ]
 
 
+def test_pin_rewrites_in_turn(tmp_path: Path) -> None:
+    """A list of rewrites is applied one after another; a blank id stays blank."""
+    cfg = _cfg(tmp_path, api="xlsx", url="https://f.test/list.xlsx", portal=None, dataset=None,
+               county_fips="01097", state="AL", released_on=None, listed_on="listed",
+               date_field="listed", uid="lien",
+               parcel={"kind": "pin", "field": "pin", "county_fips": "01097", "strip": " ",
+                       "rewrite": [{"pattern": "\\.XXX$|^$", "replace": ".000"},
+                                   {"pattern": "X$", "replace": ""}]},
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Lien", "Pin", "Owner"], ["1", "52 01 00 0 022 034.XXX", "A SMITH LLC"],
+                  ["2", "29 06 39 0 004 058.01X", "B ROE"], ["3", "", "C DOE"]])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"list.xlsx": book})
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "01097-5201000022034.000", "01097-2906390004058.01"
+    ]  # fmt: skip
+
+
+def test_broken_words_and_numbers_are_rejoined(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Newspaper columns: 'WIL-' over 'LIAMS' is one word, '432-' over '174' keeps its hyphen."""
+    lines = ["#TESTOWNER WIL-", "LIAMS 432- ", "174/2025 1 - ", "TOTAL $5.00"]
+    monkeypatch.setattr(liens, "_block_lines", lambda *a: [
+        [liens.Text(0.0, -float(i), ln, 0)] for i, ln in enumerate(lines)])  # fmt: skip
+    spec = {"start": "^#", "join_hyphens": True, "fields": {"all": "(.*)"}}
+    assert pdf_block_rows(b"", spec)[1] == ["#TESTOWNER WILLIAMS 432-174/2025 1 - TOTAL $5.00"]
+
+
+def test_a_stream_block_list_reads_in_drawing_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A hidden copy drawn 1.5 rows lower does not mix into the rows it lies under."""
+    row = [(0.0, "TESTOWNER ONE"), (200.0, "11-1"), (700.0, "$5.00"),
+           (0.0, "TESTOWNER TWO"), (200.0, "22-2"), (700.0, "$6.00")]  # fmt: skip
+    drawn = [liens.Text(x, 100.0 - 9 * (i // 3) - down, s, 0)
+             for down in (0.0, 9.4) for i, (x, s) in enumerate(row)]  # fmt: skip
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: drawn)
+    spec = {"stream": True, "end": r"^\$", "fields": {
+        "who": {"region": "a", "pattern": "(.+)"}, "pin": {"region": "b", "pattern": "(.+)"}},
+        "regions": {"a": [0, 100], "b": [200, 300]}}  # fmt: skip
+    want = [["TESTOWNER ONE", "11-1"], ["TESTOWNER TWO", "22-2"]]
+    assert pdf_block_rows(b"", spec)[1:] == want * 2
+
+
+def test_a_list_of_rewrites_pads_a_parcel_id(tmp_path: Path) -> None:
+    """Grafton MA prints '81-0-105' for the state layer's '081.0-0000-0105.0'."""
+    cfg = load_lien_config(Path("config/liens/ma.grafton.tax_takings.yaml"))
+    adapter = lien_adapter_for(cfg)(_client({}))
+    uids = [adapter._parcel({"parcel_id": p})[0]
+            for p in ("81-0-105", "12-2101-22A", "133-4649-2")]  # fmt: skip
+    assert uids == ["25027-110-081.0-0000-0105.0", "25027-110-012.0-2101-0022.A",
+                    "25027-110-133.0-4649-0002.0"]  # fmt: skip
+
+
+def test_pin_rewrites_apply_in_turn(tmp_path: Path) -> None:
+    """Mobile AL prints '.XXX' for the layer's '.000' and '.01X' for its '.01'."""
+    cfg = _cfg(tmp_path, api="xlsx", url="https://f.test/l.xlsx", portal=None, dataset=None,
+               county_fips="01097", state="AL", released_on=None, listed_on="listed",
+               date_field="listed", uid="pin",
+               parcel={"kind": "pin", "field": "pin", "county_fips": "01097",
+                       "rewrite": [{"pattern": "\\.XXX$", "replace": ".000"},
+                                   {"pattern": "X$", "replace": ""}]},
+               parties=[{"role": "debtor", "name": "owner"}])  # fmt: skip
+    book = _xlsx([["Pin", "Owner"], ["0208280000002.XXX", "A SMITH PROPERTIES LLC"],
+                  ["0208280000002.01X", "B JONES PROPERTIES LLC"]])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"l.xlsx": book})
+    assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
+        "01097-0208280000002.000",
+        "01097-0208280000002.01",
+    ]
+
+
 def test_links_resolve_against_the_page_base_href(tmp_path: Path) -> None:
     cfg = _cfg(tmp_path, api="xlsx", url="https://c.test/p/d/index.php", portal=None,
                dataset=None, county_fips="13067", state="GA", released_on=None,
@@ -1134,6 +1230,42 @@ def test_link_from_text_picks_a_link_by_its_words(tmp_path: Path) -> None:
     assert cls(_client({"d.test/tax/": page})).file_url() == "https://d.test/View/2"
     with pytest.raises(LienConfigError, match="no link"):
         cls(_client({"d.test/tax/": b'<a href="/View/1">Bidder rules</a>'})).file_url()
+
+
+def test_search_export_reads_each_search_and_refuses_a_cut_off_one(tmp_path: Path) -> None:
+    from equity.adapters.http import PoliteClient
+
+    cfg = _cfg(tmp_path, api="csv", url="https://d.test/list/", portal=None, dataset=None,
+               parcel=None, county_fips="39049", released_on=None, date_field="y", uid="name",
+               wide_first=True,
+               search_export={"field": "q", "submit": {"go": "GO"}, "target": "lbExport",
+                              "values": ["A", "B"], "max_rows": 3},
+               parties=[{"role": "debtor", "name": "name"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    page = b'<input type="hidden" name="__VIEWSTATE" id="v" value="a&amp;b" />'
+    files = {"A": b"Name,Amount,Y,\nACME, INC, THE,5.0,2026\nABLE CO,6.0,2025\n",
+             "B": b"Name,Amount,Y,\n" + b"BEE,1.0,2026\n" * 3}  # fmt: skip
+    posts: list[dict[str, str]] = []
+
+    def get(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        return (404, b"", "") if url.endswith("robots.txt") else (200, page, "text/html")
+
+    def post(
+        url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        form = dict(urllib.parse.parse_qsl(body.decode(), keep_blank_values=True))
+        posts.append(form)
+        return 200, files[form["q"]] if "__EVENTTARGET" in form else page, ""
+
+    a = cls(PoliteClient(transport=get, post_transport=post, sleep=lambda s: None))
+    assert list(a.partitions()) == [{"file": "A"}, {"file": "B"}]
+    rows = json.loads(a.fetch(FetchRequest({"file": "A"})).content)["rows"]
+    assert [(r["name"], r["amount"], r["y"]) for r in rows] == [
+        ("ACME, INC, THE", "5.0", "2026"), ("ABLE CO", "6.0", "2025")]  # fmt: skip
+    assert posts[0] == {"__VIEWSTATE": "a&b", "q": "A", "go": "GO"}
+    assert posts[1]["__EVENTTARGET"] == "lbExport" and "go" not in posts[1]
+    with pytest.raises(LienConfigError, match="limit"):
+        a.fetch(FetchRequest({"file": "B"}))
 
 
 def test_link_from_all_makes_one_partition_per_file(tmp_path: Path) -> None:
@@ -1641,6 +1773,11 @@ def test_epoch_milliseconds_before_1970_are_read() -> None:
     assert _date(-2208988800000) == date(1900, 1, 1)
     assert _date(-631152000000) == date(1950, 1, 1)
     assert _date(1700000000000) == date(2023, 11, 14)
+    assert _date(46587600000) == date(1971, 6, 24)  # 1966 to 1973 has fewer digits
+    assert _date(-46587600000) == date(1968, 7, 10)
+    assert _date(5288400000) == date(1970, 3, 3)
+    assert _date(1700000000) is None  # epoch seconds
+    assert _date(20240131) is None  # yyyymmdd is read by date_format
     assert _date(-5) is None  # a small number is neither a year nor epoch milliseconds
 
 
@@ -1925,6 +2062,21 @@ def test_pdfminer_engine_reads_the_same_table() -> None:
         pass
 
 
+def test_pdfminer_reads_only_the_pages_asked_for() -> None:
+    from equity.adapters.pdf_table import page_texts, pdf_engine
+
+    pdf = _trailed(_pdf([(36, 680, "ONE")]))
+    with pdf_engine("pdfminer", [1]):
+        assert [(t.text, t.page) for t in page_texts(pdf)] == [("ONE", 0)]
+    with pdf_engine("pdfminer", [2, 3]):
+        assert page_texts(pdf) == []
+    with pdf_engine("pdfminer"):  # the choice ends with its block
+        assert len(page_texts(pdf)) == 1
+    for name, pages in (("builtin", [1]), ("pdfminer", [0]), ("pdfminer", [])):
+        with pytest.raises(ValueError, match="pages"), pdf_engine(name, pages):
+            pass
+
+
 def test_glyph_runs_split_at_gaps_and_add_spaces() -> None:
     from types import SimpleNamespace
 
@@ -2032,6 +2184,14 @@ def test_a_csv_with_carriage_return_line_ends_is_read_row_by_row() -> None:
     rows = csv_table(b'"A","B"\r"1","x\ny"\r"2","z"\r')
     assert rows == [["A", "B"], ["1", "x\ny"], ["2", "z"]]
     assert csv_table(b"A,B\r\n1,2\r\n") == csv_table(b"A,B\n1,2\n") == [["A", "B"], ["1", "2"]]
+
+
+def test_csv_table_selects_columns_and_keeps_matching_rows() -> None:
+    data = b'"A"|"B"|"D"\r\n"1"|"x"|"2009-10-01"\r\n"2"|"y"|"2010-01-04"\r\n"short"\r\n'
+    assert csv_table(data, "|", ["D", "A"], {"D": "^20[1-9]"}) == [["D", "A"], ["2010-01-04", "2"]]
+    assert csv_table(data, "|", keep={"A": "1"}) == [["A", "B", "D"], ["1", "x", "2009-10-01"]]
+    with pytest.raises(LienConfigError, match="columns missing"):
+        csv_table(data, "|", ["Z"])
 
 
 def _ucc_cfg(tmp_path: Path, **over: Any) -> Path:
@@ -2207,6 +2367,27 @@ def test_also_datasets_rows_join_the_fetch_renamed(tmp_path: Path) -> None:
         inst["100-4"]["instrument_uid"], inst["100"]["instrument_uid"], "modifies")  # fmt: skip
 
 
+def test_an_excluded_dataset_drops_the_rows_it_still_lists(tmp_path: Path) -> None:
+    """Norfolk: past years' sales files, less the sales the current file (its own source) lists."""
+    same = {"ticket": "ticket", "docketed": "docketed"}
+    also = [{"dataset": "wxyz-9999", "rename": same},
+            {"dataset": "curr-0001", "rename": same, "exclude": True}]  # fmt: skip
+    cfg = _cfg(tmp_path, parties=[], parcel=None, county_fips="51710", released_on=None,
+               amount=None, uid=["ticket", "docketed"], single_partition=True,
+               also_datasets=also)  # fmt: skip
+
+    def rows(*pairs: tuple[str, str]) -> bytes:
+        return json.dumps([{"ticket": t, "docketed": d} for t, d in pairs]).encode()
+
+    a = lien_adapter_for(load_lien_config(cfg))(_client({
+        "/resource/abcd-1234": rows(("1", "2015-01-01"), ("2", "2016-01-01")),
+        "/resource/wxyz-9999": rows(("1", "2018-01-01"), ("2", "2016-01-01")),
+        "/resource/curr-0001": rows(("1", "2020-01-01"), ("2", "2016-01-01"))}))  # fmt: skip
+    fetched = a.fetch(FetchRequest({"file": "all"}))
+    kept = [(r["ticket"], r["docketed"]) for r in json.loads(fetched.content)["rows"]]
+    assert kept == [("1", "2015-01-01"), ("1", "2018-01-01")]
+
+
 def _land_use_cfg(tmp_path: Path, **over: Any) -> Path:
     """A land-use case list keyed by an appraisal district's map id (Austin's shape): the id
     is looked up in the county's parcel layer for the roll's property id."""
@@ -2280,6 +2461,30 @@ def test_enrich_without_unique_keeps_the_first_match(tmp_path: Path) -> None:
     assert ("3", "48453-700001") in lots
 
 
+def test_enrich_where_looks_up_only_the_rows_it_names(tmp_path: Path) -> None:
+    """One county of a statewide layer: its account numbers repeat from county to county."""
+    from urllib.parse import parse_qs, urlsplit
+
+    from equity.adapters.http import PoliteClient
+
+    spec = {"arcgis": "https://e.test/MapServer/0", "key": "geo_id", "field": "tcad",
+            "columns": ["PROP_ID"], "where": "county='PARK'"}  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(_land_use_cfg(tmp_path, enrich=spec)))
+    asked: list[str] = []
+
+    def transport(url: str, headers: Mapping[str, str], timeout: float) -> Any:
+        if url.endswith("robots.txt"):
+            return 404, b"", ""
+        if "resource/abcd-1234" in url:
+            return 200, json.dumps(LAND_USE_ROWS).encode(), ""
+        asked.append(parse_qs(urlsplit(url).query)["where"][0])
+        return 200, json.dumps(CROSSWALK).encode(), ""
+
+    a = cls(PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None))
+    a.fetch(FetchRequest({"file": "all"}))
+    assert asked and all(w.startswith("(county='PARK') AND geo_id IN (") for w in asked)
+
+
 def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -2323,9 +2528,172 @@ def test_enrich_whole_layer_reads_the_crosswalk_once_per_process(
         ({"enrich": {"arcgis": "https://e.test/0", "key": "k", "field": "f", "columns": ["c"],
                      "unique": "yes"}}, "true/false"),
         ({"enrich": {"carto": "https://c.test/sql", "table": "t", "key": "k", "field": "f",
-                     "columns": ["c"], "whole_layer": True}}, "whole_layer needs an arcgis"),
+                     "columns": ["c"], "whole_layer": True}}, "need an arcgis"),
+        ({"enrich": {"carto": "https://c.test/sql", "table": "t", "key": "k", "field": "f",
+                     "columns": ["c"], "where": "x=1"}}, "need an arcgis"),
     ],
 )  # fmt: skip
 def test_land_use_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
     with pytest.raises(LienConfigError, match=message):
         load_lien_config(_land_use_cfg(tmp_path, **over))
+
+
+def test_pdf_blocks_end_opens_the_next_record_on_the_next_line() -> None:
+    """A list whose records end with their amount: an owner printed over two lines stays whole
+    though the account number that `start` looks for is on the second."""
+    pdf = _pdf([
+        (30, 700, "NOTICE OF SALE"), (30, 690, "OWNER, ACCOUNT, AMOUNT"),
+        (30, 680, "DOE, ANN;R0000001;LOT 1;"), (30, 670, "---- $10.00"),
+        (30, 660, "LONG FAMILY REVOCABLE TRUST AND"), (30, 650, "ROE;R0000002;LOT 2; $1,020.50"),
+        (30, 640, "POE, AL;R0000003;LOT 3; $3.00"), (30, 630, "CALL THE OFFICE"),
+    ])  # fmt: skip
+    spec = {"start": ";R[0-9]{7};", "end": r"\$[0-9,]+\.[0-9]{2}\s*$",
+            "fields": {"owner": "^(.+?);R", "account": ";(R[0-9]{7});",
+                       "amount": r"\$([0-9,.]+)$"}}  # fmt: skip
+    assert pdf_block_rows(pdf, spec)[1:] == [
+        ["DOE, ANN", "R0000001", "10.00"],
+        ["LONG FAMILY REVOCABLE TRUST AND ROE", "R0000002", "1,020.50"],
+        ["POE, AL", "R0000003", "3.00"],
+    ]
+    del spec["end"]
+    assert [r[0] for r in pdf_block_rows(pdf, spec)[1:]] == ["ROE"]
+
+
+def _zip_member(name: str, content: bytes) -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr(name, content)
+    return buf.getvalue()
+
+
+def _fixture_rows(source_id: str) -> list[dict[str, Any]]:
+    """The instrument rows of a source's recorded fixture."""
+    cls = next(c for c in [*all_lien_adapters(), *all_deed_adapters()] if c.source_id == source_id)
+    raw = (
+        Path(__file__).parents[1] / "fixtures" / "adapters" / source_id / "limit-25.json"
+    ).read_bytes()
+    a = cls()
+    fetched = Fetched(source_id, "u", datetime(2026, 12, 23, tzinfo=UTC), 200, raw,
+                      "application/json")  # fmt: skip
+    return [dict(r.row) for r in a.normalize(fetched) if r.table == "instrument"]
+
+
+def test_xml_table_reads_attributes_and_refuses_a_dtd() -> None:
+    xml = (b'<?xml version="1.0"?><Rows><Row Parcel_No="1" Name="A &amp; B" />'
+           b'<Other Parcel_No="9" /><Row Parcel_No="2" Tax_Year="2025" /></Rows>')  # fmt: skip
+    assert xml_table(xml, "Row") == [["Parcel_No", "Name", "Tax_Year"], ["1", "A & B", ""],
+                                     ["2", "", "2025"]]  # fmt: skip
+    assert xml_table(xml, "Row", ["name"]) == [["Name"], ["A & B"], [""]]
+    assert xml_table(xml, "Nope") == []
+    with pytest.raises(LienConfigError, match="DTD"):
+        xml_table(b'<!DOCTYPE x [<!ENTITY a "b">]><Rows/>', "Row")
+
+
+def test_latest_only_drops_earlier_years_lists() -> None:
+    """Clinton's file prints the 2023, 2024 and 2025 delinquent lists; only 2025's is owed."""
+    cls = next(c for c in all_lien_adapters() if c.source_id == "oh.clinton.delinquent_taxes")
+    row = ('<Parcel_Delinquent_List Parcel_Number="{p}" Tax_Year="{y}" Owner_Name="LEE ANN" '
+           'Polsub_Name="{t}" Amount="{a}" />')  # fmt: skip
+    rows = [("1", "2024", "X", "10.00"), ("1", "2025", "X", "12.00"), ("1", "2025", "Y", "12.00"),
+            ("2", "2024", "X", "99.00")]  # fmt: skip
+    xml = "<L>" + "".join(row.format(p=p, y=y, t=t, a=a) for p, y, t, a in rows) + "</L>"
+    kept = cls()._file_rows(_zip_member("Parcel Delinquent List.xml", xml.encode()))
+    assert [(r["parcel_number"], r["tax_year"], r["amount"]) for r in kept] == [
+        ("1", "2025", "12.00"), ("1", "2025", "12.00")]  # fmt: skip
+
+
+def test_auditor_transfers_carry_book_and_page_and_drop_filler_dates() -> None:
+    cls = next(c for c in all_deed_adapters() if c.source_id == "oh.logan.auditor_transfers")
+    row = ('<Parcel_Transfer Property_ID="{i}" Parcel_Number_U="01" Conveyance_ID="7" '
+           'Date_Conveyed="{d} 12:00:00 AM" Instrument="{k}" />')  # fmt: skip
+    rows = [("1", "1/1/1990", "WARRANTY DEED"), ("2", "11/1/1990", "AFFIDAVIT"),
+            ("3", "6/11/0309", "WARRANTY DEED")]  # fmt: skip
+    xml = "<L>" + "".join(row.format(i=i, d=d, k=k) for i, d, k in rows) + "</L>"
+    kept = cls()._file_rows(_zip_member("Parcel Transfer.xml", xml.encode()))
+    assert [(r["property_id"], r["date_conveyed"]) for r in kept] == [("2", "1990-11-01")]
+    deeds = _fixture_rows("oh.logan.auditor_transfers")
+    assert deeds
+    assert all(d["book_type"] == ("DEED" if d["book"] else None) for d in deeds)
+    assert any(d["book"] and d["page"] for d in deeds)
+    assert not any(d["book"] == "0" for d in deeds)  # '0' is the file's blank
+
+
+def test_a_recording_number_in_the_volume_column_is_the_instrument_number() -> None:
+    """Huron's volume column holds '284' (with a page) on old rows and '201703140001432' on new."""
+    cls = next(c for c in all_deed_adapters() if c.source_id == "oh.huron.auditor_transfers")
+    rows = json.loads((Path(__file__).parents[1] / "fixtures" / "adapters" / cls.source_id
+                       / "limit-25.json").read_text())["rows"]  # fmt: skip
+    rows = [
+        {**rows[0], "conveyance_id": "1", "deed_volume": "201703140001432", "deed_page": ""},
+        {**rows[0], "conveyance_id": "2", "deed_volume": "284", "deed_page": "95"},
+        {**rows[0], "conveyance_id": "3", "deed_volume": "", "deed_page": "",
+         "consideration": "270032703000100"},
+    ]  # fmt: skip
+    fetched = Fetched(cls.source_id, "u", datetime(2026, 12, 23, tzinfo=UTC), 200,
+                      json.dumps({"rows": rows}).encode(), "application/json")  # fmt: skip
+    deeds = [r.row for r in cls().normalize(fetched) if r.table == "instrument"]
+    seen = [(d["instrument_number"], d["book"], d["page"]) for d in deeds]
+    assert ("201703140001432", None, None) in seen
+    assert [(book, page) for _, book, page in seen if book] == [("284", "95")]
+    assert len({d["instrument_uid"] for d in deeds}) == 3
+    assert deeds[-1]["consideration"] is None  # a parcel number typed into the price
+
+
+def test_a_workbook_keeps_only_the_selected_columns() -> None:
+    """Ottawa's sheet also names contacts the config does not map: they are never read."""
+    raw = Path(__file__).parents[1] / "fixtures" / "adapters" / "oh.ottawa.auditor_transfers"
+    cls = next(c for c in all_deed_adapters() if c.source_id == "oh.ottawa.auditor_transfers")
+    for row in json.loads((raw / "limit-25.json").read_text())["rows"]:
+        assert set(row) <= set(cls.config["select"])
+
+
+def test_mailing_address_lines_shift_down_under_a_care_of_line(tmp_path: Path) -> None:
+    from equity.adapters.liens import mail_lines
+
+    assert mail_lines(["1 MAIN ST", "SUSANVILLE CA 96130", "", None]) == (
+        "1 MAIN ST",
+        "SUSANVILLE CA 96130",
+    )
+    assert mail_lines(["C/O TESTOWNER", "2 OAK AVE", "RENO NV 89501-1234", ""]) == (
+        "2 OAK AVE",
+        "RENO NV 89501-1234",
+    )
+    assert mail_lines(["C/O TESTOWNER", "RENO NV 89501"]) == (None, "RENO NV 89501")
+    assert mail_lines(["RENO NV 89501"]) == (None, "RENO NV 89501")
+    assert mail_lines(["", None]) == (None, None)
+
+
+def test_an_unindented_line_continues_the_name_above(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A report that starts each name with a space prints a long name's overrun without one."""
+    names = [" TESTOWNER REVOCABLE LIVING ", "TRUST ", " TESTOWNER TWO  "]
+    drawn = [liens.Text(0.0, 100.0 - 10 * i, s, 0) for i, s in enumerate(["2026000001 ", *names])]
+    monkeypatch.setattr(liens, "page_texts", lambda _pdf: drawn)
+    spec = {"start": "^[0-9]{10}", "line_sep": "~", "join_unindented": True,
+            "fields": {"who": "^[0-9]{10}~(.+)"}}  # fmt: skip
+    assert pdf_block_rows(b"", spec)[1:] == [["TESTOWNER REVOCABLE LIVING TRUST~TESTOWNER TWO"]]
+
+
+def test_pdf_costs_keeps_only_lines_that_add_up(monkeypatch: pytest.MonkeyPatch) -> None:
+    from equity.adapters import liens
+
+    def line(y: float, lot: str, case: str, *money: str) -> list[Text]:
+        xs = (566.0, 631.0, 693.0)
+        return [Text(35.0, y - 9, lot, 0), Text(181.0, y, f"{case} 12 TEST ST", 0),
+                Text(448.0, y, "Cleanup", 0),
+                *(Text(x, y + 1, m, 0) for x, m in zip(xs, money, strict=True))]  # fmt: skip
+
+    runs = [
+        *line(500, "782305131024", "HLTH-2022-000001", "$1,450.00", "$35.00", "$1,485.00"),
+        # a misread digit: the costs do not add up to the total
+        *line(450, "782305131025", "HLTH-2022-000002", "$150.00", "$35.00", "$195.00"),
+        # a parcel number the scan garbled
+        *line(400, "7823O5131026", "HLTH-2022-000003", "$150.00", "$35.00", "$185.00"),
+        Text(693.0, 300.0, "$2,000.00", 0),  # the schedule's total: no case, no parcel
+    ]
+    monkeypatch.setattr(liens, "page_texts", lambda pdf: runs)
+    spec = {"id": r"[A-Z]{4}-\d{4}-\d{6}", "parcel": r"(?<!\d)\d{12}(?!\d)", "parcel_max_x": 130,
+            "address_max_x": 395, "cost_min_x": 540, "total_min_x": 665}  # fmt: skip
+    assert liens.pdf_cost_rows(b"", spec, "s1") == [
+        ["file", "id", "parcel", "address", "amount"],
+        ["s1", "HLTH-2022-000001", "782305131024", "12 TEST ST", "1485.00"],
+    ]

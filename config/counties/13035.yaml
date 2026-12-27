@@ -1,0 +1,29 @@
+source_id: ga.butts.parcels
+state: GA
+# Butts County (GA) parcels joined to the Tax Assessors' WinGAP file, as published in the
+# assessment web map 'Butts_Web_Map_2025_WFL1' layer 'Butts_Parcels_2025' on the ArcGIS Online
+# organization that publishes the GMASS_* (Georgia mass-appraisal project) layers (13,525 rows on
+# 2026-12-18, last edited 2026-11-11; OWNER blank on 222): owner name, digest class, current fair
+# market value. Values are text such as '$223,494.00' (the adapter strips '$' and ','; a bare '$'
+# is no value). Butts is a GMASS revaluation project for the 2026 digest (GMASS_2026_Projects
+# layer): CURR_VAL differs from PREV_VAL on 5,585 rows, and the layer does not say whether CURR_VAL
+# is adopted or proposed.
+layer_url: https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Butts_Web_Map_2025_WFL1/FeatureServer/7
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "035"}
+fields:
+  parcel_id: PARCEL_NO   # '00010001'; blank on the 222 unjoined rows, which are skipped
+  owner1: OWNER          # all owners in one string
+  total_value: CURR_VAL  # '$223,494.00'
+  tax_year: {as_retrieved: true}
+  land_use_code: DIGCLASS  # WinGAP digest class ('R', 'A', 'C', 'V', ...)
+value_basis: "CURR_VAL = current value from the county's WinGAP appraisal file (Georgia appraises at 100% of fair market value; the 40% assessed value is not in the layer); blank or '$' on 4 rows. No land or building split is published. PREV_VAL (prior value), A_VALUE and P_VALUE are not mapped: the layer does not define A_VALUE and P_VALUE. The layer has no roll-year field (layer last edited 2026-11-11): tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No owner mailing address is published. The site address (ADDRESS) is not mapped: it starts with house number 0 on 2,462 rows, which would put a false house number on the line. No homestead field is published."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=950580f14cac45c39d592ebaf2c025d8
+  summary: "ArcGIS Online item 'Butts_Web_Map_2025_WFL1' (owner Trudy_Umfuhrer), a public hosted feature service in the organization that also publishes the GMASS_* project and rural-land layers for Georgia county assessment offices; no login, token or fee. Item description, licenseInfo and accessInformation are empty on this item and on every other public item of the organization (110 items), and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

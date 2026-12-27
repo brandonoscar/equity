@@ -1,0 +1,25 @@
+source_id: ks.dickinson.parcels
+state: KS
+# Dickinson County (Abilene) 'Dickinson County Geographic Data Layers', layer 15: 14,525 parcels on
+# 2026-12-23, owner (PartyName) filled on all but 8, mailing and site address, acres and class. No
+# values.
+layer_url: https://services6.arcgis.com/XBUaJ9z59sKeDhyY/arcgis/rest/services/Data_Dictionary/FeatureServer/15
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 0.5
+county: {constant: "041"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PIN         # '2393100000002000'; KSPID is the same with the county code 021 first
+  owner1: PartyName
+  mail_full: PartyAddress    # 'PO BOX 1<line break>HOPE, KS  67449'
+  situs_full: SitusAddress   # '100 SOME AVE, ABILENE, KS  67410'
+  land_use_desc: PropTypeDesc   # 'Agricultural Use'
+value_basis: "No value fields in this layer (owner, mailing and site address, property type, acres)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d1605938082a42e8add4df2852a5d744
+  summary: "Dickinson County, Kansas (GIS) public ArcGIS Online item, no login, token or fee. licenseInfo (read 2026-12-23): 'You may view, download, and use this data for lawful purposes', credit Dickinson County, Kansas (GIS) with the date accessed; lists of names and addresses may be restricted for solicitation under K.S.A. 45-220(c)(2) and 45-230: recorded as no_mailing_list and no_resale."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

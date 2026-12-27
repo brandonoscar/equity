@@ -1,0 +1,33 @@
+source_id: ia.monroe.parcels
+state: IA
+# Monroe County IA parcels (ArcGIS Online item 'Monroe_Features', last updated 2026-12): 16,602
+# polygons for 15,268 parcel numbers on 2026-12-23, 16,235 with an owner; owner, mailing address,
+# situs, assessed values and the book and page of the latest recorded documents.
+layer_url: https://services3.arcgis.com/rPGIngGsuNJl5jbk/arcgis/rest/services/Monroe_Features/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "135"}
+fields:
+  parcel_id: PIN             # twelve digits, '721721239003'
+  owner1: PRIMARY_NAME1
+  owner2: PRIMARY_NAME2
+  mail_line1: PRIMARY_ADDR1
+  mail_line2: PRIMARY_ADDR2
+  mail_city_state_zip: PRIMARY_CTYSTZP
+  situs_line1: ADDRESS
+  situs_state: {const: IA}
+  land_value: TOTAL_LNDVAL
+  total_value: TOTAL_VALUE
+  tax_year: {as_retrieved: true}
+  land_use_desc: CLASS
+  deed_book: RECDOC1_BOOK
+  deed_page: RECDOC1_PAGE
+value_basis: "TOTAL_VALUE / TOTAL_LNDVAL = the county Assessor's total and land value (Iowa assesses residential property at market value and farm land at productivity value, Iowa Code 441.21). The dwelling and building parts (TOTAL_DWLVAL, TOTAL_BLDVAL) are separate and not mapped. No roll year is published: values are recorded as observed on the retrieval date. RECDOC1_BOOK / PAGE = the first recorded document listed; documents carry no date, so no instrument row is written. The credit codes (APPLICATION1..4) have no published list and are not read as homestead."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=db817f481d7847e697aa48cb58624fb4
+  summary: "Public hosted feature service of Monroe County, Iowa parcels on ArcGIS Online (item owner pfreshwater; the organization publishes no name), no login, token or fee, no licenseInfo or accessInformation (read 2026-12-23), so no use restriction was found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

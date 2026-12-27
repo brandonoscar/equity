@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 4457C3",
+   "ImprovedValue": null,
+   "LandUse": "V - Vacant Land",
+   "LandValue": 81500,
+   "LastName": "TESTOWNER B9B334",
+   "MailingAddress": "7775 TEST ST",
+   "OBJECTID": 1,
+   "ParcelID": "1-020-140",
+   "StreetAddress": "7852 TEST ST",
+   "TotalValue": 81500
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER EA62FD",
+   "ImprovedValue": 348300,
+   "LandUse": "R - Residential",
+   "LandValue": 85700,
+   "LastName": "TESTOWNER EA2B0C",
+   "MailingAddress": "1547 TEST ST",
+   "OBJECTID": 2,
+   "ParcelID": "1-020-130",
+   "StreetAddress": "8544 TEST ST",
+   "TotalValue": 434000
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 1BBFC6",
+   "ImprovedValue": 212900,
+   "LandUse": "R - Residential",
+   "LandValue": 100200,
+   "LastName": "TESTOWNER F9CF7E",
+   "MailingAddress": "7028 TEST ST",
+   "OBJECTID": 3,
+   "ParcelID": "1-020-260",
+   "StreetAddress": "2318 TEST ST",
+   "TotalValue": 313100
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 4E16DD",
+   "ImprovedValue": 330300,
+   "LandUse": "R - Residential",
+   "LandValue": 51200,
+   "LastName": "TESTOWNER 3EC804",
+   "MailingAddress": "3700 TEST ST",
+   "OBJECTID": 4,
+   "ParcelID": "1-020-200",
+   "StreetAddress": "8433 TEST ST",
+   "TotalValue": 381500
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 7152E5",
+   "ImprovedValue": 355100,
+   "LandUse": "R - Residential",
+   "LandValue": 39400,
+   "LastName": "TESTOWNER F9056E",
+   "MailingAddress": "123 TEST ST",
+   "OBJECTID": 5,
+   "ParcelID": "1-020-210",
+   "StreetAddress": "6175 TEST ST",
+   "TotalValue": 394500
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER D7955D",
+   "ImprovedValue": 213800,
+   "LandUse": "R - Residential",
+   "LandValue": 68200,
+   "LastName": "TESTOWNER 0F111B",
+   "MailingAddress": "567 TEST ST",
+   "OBJECTID": 6,
+   "ParcelID": "1-020-190",
+   "StreetAddress": "7799 TEST ST",
+   "TotalValue": 282000
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER AB2C66",
+   "ImprovedValue": 169400,
+   "LandUse": "R - Residential",
+   "LandValue": 58800,
+   "LastName": "TESTOWNER EB7579",
+   "MailingAddress": "1522 TEST ST",
+   "OBJECTID": 7,
+   "ParcelID": "1-020-370",
+   "StreetAddress": "1649 TEST ST",
+   "TotalValue": 228200
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 05DBBD",
+   "ImprovedValue": 339800,
+   "LandUse": "R - Residential",
+   "LandValue": 58800,
+   "LastName": "TESTOWNER A7BDD2",
+   "MailingAddress": "7014 TEST ST",
+   "OBJECTID": 8,
+   "ParcelID": "1-020-390",
+   "StreetAddress": "1198 TEST ST",
+   "TotalValue": 398600
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 6BFC9F",
+   "ImprovedValue": 394400,
+   "LandUse": "R - Residential",
+   "LandValue": 36800,
+   "LastName": "TESTOWNER B6EA8E",
+   "MailingAddress": "3934 TEST ST",
+   "OBJECTID": 9,
+   "ParcelID": "1-020-415",
+   "StreetAddress": "4634 TEST ST",
+   "TotalValue": 431200
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 4D92A8",
+   "ImprovedValue": null,
+   "LandUse": "V - Vacant Land",
+   "LandValue": 34400,
+   "LastName": "TESTOWNER 8A8377",
+   "MailingAddress": "4626 TEST ST",
+   "OBJECTID": 10,
+   "ParcelID": "2-212-320",
+   "StreetAddress": "9073 TEST ST",
+   "TotalValue": 34400
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 800008",
+   "ImprovedValue": 136000,
+   "LandUse": "R - Residential",
+   "LandValue": 24600,
+   "LastName": "TESTOWNER EB1CE2",
+   "MailingAddress": "4958 TEST ST",
+   "OBJECTID": 11,
+   "ParcelID": "2-212-330",
+   "StreetAddress": "5171 TEST ST",
+   "TotalValue": 160600
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 356180",
+   "ImprovedValue": 101100,
+   "LandUse": "R - Residential",
+   "LandValue": 30000,
+   "LastName": "TESTOWNER 5F0F2E",
+   "MailingAddress": null,
+   "OBJECTID": 12,
+   "ParcelID": "2-212-341",
+   "StreetAddress": "6027 TEST ST",
+   "TotalValue": 131100
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER EE5664",
+   "ImprovedValue": 72300,
+   "LandUse": "R - Residential",
+   "LandValue": 25900,
+   "LastName": "TESTOWNER 32D8DB",
+   "MailingAddress": "396 TEST ST",
+   "OBJECTID": 13,
+   "ParcelID": "2-212-351",
+   "StreetAddress": "507 TEST ST",
+   "TotalValue": 98200
+  },
+  {
+   "Company": "TESTOWNER CEBDAF",
+   "FirstName": null,
+   "ImprovedValue": null,
+   "LandUse": "V - Vacant Land",
+   "LandValue": 92900,
+   "LastName": null,
+   "MailingAddress": "7469 TEST ST",
+   "OBJECTID": 14,
+   "ParcelID": "2-212-371",
+   "StreetAddress": "6676 TEST ST",
+   "TotalValue": 92900
+  },
+  {
+   "Company": "TESTOWNER 462F46 LLC",
+   "FirstName": null,
+   "ImprovedValue": 139600,
+   "LandUse": "C - Commercial",
+   "LandValue": 48300,
+   "LastName": null,
+   "MailingAddress": "2078 TEST ST",
+   "OBJECTID": 15,
+   "ParcelID": "1-020-580",
+   "StreetAddress": "6922 TEST ST",
+   "TotalValue": 187900
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 376188",
+   "ImprovedValue": 333000,
+   "LandUse": "R - Residential",
+   "LandValue": 49600,
+   "LastName": "TESTOWNER C740C0",
+   "MailingAddress": "8313 TEST ST",
+   "OBJECTID": 16,
+   "ParcelID": "1-020-570",
+   "StreetAddress": "8006 TEST ST",
+   "TotalValue": 382600
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 376188",
+   "ImprovedValue": null,
+   "LandUse": "V - Vacant Land",
+   "LandValue": 27000,
+   "LastName": "TESTOWNER C740C0",
+   "MailingAddress": "8313 TEST ST",
+   "OBJECTID": 17,
+   "ParcelID": "1-020-560",
+   "StreetAddress": "7116 TEST ST",
+   "TotalValue": 27000
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 27037A",
+   "ImprovedValue": null,
+   "LandUse": "V - Vacant Land",
+   "LandValue": 54200,
+   "LastName": "TESTOWNER B6324F",
+   "MailingAddress": "4710 TEST ST",
+   "OBJECTID": 18,
+   "ParcelID": "1-020-550",
+   "StreetAddress": "2937 TEST ST",
+   "TotalValue": 54200
+  },
+  {
+   "Company": "TESTOWNER 5F31EB LTD",
+   "FirstName": null,
+   "ImprovedValue": null,
+   "LandUse": "V - Vacant Land",
+   "LandValue": null,
+   "LastName": null,
+   "MailingAddress": "4012 TEST ST",
+   "OBJECTID": 19,
+   "ParcelID": "1-100-010",
+   "StreetAddress": null,
+   "TotalValue": null
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 05F7EA",
+   "ImprovedValue": 272900,
+   "LandUse": "R - Residential",
+   "LandValue": 43000,
+   "LastName": "TESTOWNER 6D76D5",
+   "MailingAddress": "9006 TEST ST",
+   "OBJECTID": 20,
+   "ParcelID": "1-020-540",
+   "StreetAddress": "3081 TEST ST",
+   "TotalValue": 315900
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 05F7EA",
+   "ImprovedValue": 57100,
+   "LandUse": "R - Residential",
+   "LandValue": 36600,
+   "LastName": "TESTOWNER 6D76D5",
+   "MailingAddress": "9006 TEST ST",
+   "OBJECTID": 21,
+   "ParcelID": "1-020-530",
+   "StreetAddress": "4222 TEST ST",
+   "TotalValue": 93700
+  },
+  {
+   "Company": "TESTOWNER 462F46 LLC",
+   "FirstName": null,
+   "ImprovedValue": 249700,
+   "LandUse": "C - Commercial",
+   "LandValue": 54400,
+   "LastName": null,
+   "MailingAddress": "2078 TEST ST",
+   "OBJECTID": 22,
+   "ParcelID": "1-020-520",
+   "StreetAddress": "5840 TEST ST",
+   "TotalValue": 304100
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER 1F70BE",
+   "ImprovedValue": 95800,
+   "LandUse": "V - Vacant Land",
+   "LandValue": 38200,
+   "LastName": "TESTOWNER 402927",
+   "MailingAddress": "4216 TEST ST",
+   "OBJECTID": 23,
+   "ParcelID": "1-020-620",
+   "StreetAddress": "8536 TEST ST",
+   "TotalValue": 134000
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER D95579",
+   "ImprovedValue": null,
+   "LandUse": "V - Vacant Land",
+   "LandValue": 36500,
+   "LastName": "TESTOWNER A7BDD2",
+   "MailingAddress": "3921 TEST ST",
+   "OBJECTID": 24,
+   "ParcelID": "1-020-610",
+   "StreetAddress": "238 TEST ST",
+   "TotalValue": 36500
+  },
+  {
+   "Company": null,
+   "FirstName": "TESTOWNER D95579",
+   "ImprovedValue": 314400,
+   "LandUse": "R - Residential",
+   "LandValue": 52900,
+   "LastName": "TESTOWNER A7BDD2",
+   "MailingAddress": "3921 TEST ST",
+   "OBJECTID": 25,
+   "ParcelID": "1-020-600",
+   "StreetAddress": "2043 TEST ST",
+   "TotalValue": 367300
+  }
+ ],
+ "layer": "https://services3.arcgis.com/gdLTz4xpy5IxwbSz/arcgis/rest/services/ParcelsOnline/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -158.5819885,
+    59.0839981
+   ]
+  },
+  {
+   "centroid": [
+    -158.5829972,
+    59.0836052
+   ]
+  },
+  {
+   "centroid": [
+    -158.5783892,
+    59.0820391
+   ]
+  },
+  {
+   "centroid": [
+    -158.5852001,
+    59.0823406
+   ]
+  },
+  {
+   "centroid": [
+    -158.5851439,
+    59.0814949
+   ]
+  },
+  {
+   "centroid": [
+    -158.5868402,
+    59.0820538
+   ]
+  },
+  {
+   "centroid": [
+    -158.5767026,
+    59.0806555
+   ]
+  },
+  {
+   "centroid": [
+    -158.5748414,
+    59.0806635
+   ]
+  },
+  {
+   "centroid": [
+    -158.5878988,
+    59.0796658
+   ]
+  },
+  {
+   "centroid": [
+    -158.4602179,
+    59.0386355
+   ]
+  },
+  {
+   "centroid": [
+    -158.4597984,
+    59.0386265
+   ]
+  },
+  {
+   "centroid": [
+    -158.4606491,
+    59.0386748
+   ]
+  },
+  {
+   "centroid": [
+    -158.4614923,
+    59.0386774
+   ]
+  },
+  {
+   "centroid": [
+    -158.4611683,
+    59.0389918
+   ]
+  },
+  {
+   "centroid": [
+    -158.5869346,
+    59.0746712
+   ]
+  },
+  {
+   "centroid": [
+    -158.5880256,
+    59.0747359
+   ]
+  },
+  {
+   "centroid": [
+    -158.5887157,
+    59.0745409
+   ]
+  },
+  {
+   "centroid": [
+    -158.5888553,
+    59.0739681
+   ]
+  },
+  {
+   "centroid": [
+    -158.6073861,
+    59.0644698
+   ]
+  },
+  {
+   "centroid": [
+    -158.5878932,
+    59.0736794
+   ]
+  },
+  {
+   "centroid": [
+    -158.5870422,
+    59.073713
+   ]
+  },
+  {
+   "centroid": [
+    -158.586259,
+    59.0739624
+   ]
+  },
+  {
+   "centroid": [
+    -158.5856051,
+    59.0733305
+   ]
+  },
+  {
+   "centroid": [
+    -158.5864646,
+    59.0731265
+   ]
+  },
+  {
+   "centroid": [
+    -158.5868399,
+    59.0725949
+   ]
+  }
+ ],
+ "where": "1=1"
+}

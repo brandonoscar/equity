@@ -1,0 +1,38 @@
+source_id: me.old_orchard_beach.parcels
+state: ME
+# Town of Old Orchard Beach (ME, York County) parcels with the assessor's records (7,072 rows
+# with an owner on 2026-12-23, data edited 2026-07-09): owner, mailing address, property address,
+# values. me.statewide.parcels also names owners, but as each town last sent them in, years ago
+# for most towns; this is the town's own current list.
+layer_url: https://services5.arcgis.com/RZTrYQP8JmfsPLQG/arcgis/rest/services/Parcels_-_Forerunner/FeatureServer/0
+filter: "CamaFullNumber IS NOT NULL AND OWNER_S_NAME > ' '"
+order_by: ObjectId
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "031"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "31200_"
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OWNER_S_NAME
+  owner2: CO_GRANTEE_S_NAME
+  mail_line1: MAILING_ADDRESS
+  mail_line2: MAILING_ADDRESS_2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: LOCATION
+  situs_state: {const: ME}
+  land_value: TOTAL_ASSESSED_LAND_VALUE
+  bldg_value: TOTAL_ASSESSED_IMPROVEMENTS
+  total_value: TOTAL_ASSESSED_PARCEL_VALUE
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=95b4f0ef849e49feac5d28957eca3faa
+  summary: "Town of Old Orchard Beach, ME ArcGIS Online item 'Parcels - Forerunner', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

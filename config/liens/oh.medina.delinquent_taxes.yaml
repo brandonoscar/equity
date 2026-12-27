@@ -5,9 +5,9 @@ county_fips: "39103"   # Medina County
 # edited 2026-11-24): 454 parcels certified delinquent (CertDelqYear) with the owner, situs
 # address, city and ZIP, the delinquent amount, current half charges, current owed taxes and
 # a contract (payment plan) flag. Certified delinquent taxes are a lien on the parcel (ORC
-# 5721.10); a senior lien, not a judgment. The date is Jan 1 of the certification year. No
-# Medina County owner layer is installed; IdentificationNumber ('001-02A-01-015') is the
-# LocalParcelID of the Ohio statewide layer (oh.statewide.parcels). Debt kind:
+# 5721.10); a senior lien, not a judgment. The date is Jan 1 of the certification year. IdentificationNumber
+# ('001-02A-01-015') is the parcel id of oh.medina.parcels and the LocalParcelID of the Ohio
+# statewide layer (oh.statewide.parcels). Debt kind:
 # tax_delinquency.
 api: arcgis
 layer_url: https://services5.arcgis.com/m37BbrYBtVXq1nb8/arcgis/rest/services/Medina_Delinquent_Parcels/FeatureServer/0

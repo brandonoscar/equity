@@ -1,0 +1,30 @@
+source_id: pa.butler.parcels
+state: PA
+# Butler County (PA) parcels with the assessment record as republished on PASDA ('Butler County
+# Parcels 202304', an April 2023 release; 96,584 rows on 2026-12-18; owner on 95,470): owner,
+# mailing address, property address, assessed land / building / total values (total mapped). The release is
+# not refreshed: owners and values are those of spring 2023.
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "019"}
+fields:
+  parcel_id: PIN           # '010-S1-A1-0000' padded with spaces in the source (collapsed)
+  owner1: Own1
+  mail_line1: Paddr1
+  mail_line2: Paddr2       # blank on most rows
+  mail_city_state_zip: Paddr3   # 'EVANS CITY PA 16033'
+  situs_line1: Legal2      # the property address ('1256 MARS EVANS CITY RD'); Legal1 is the legal text
+  situs_state: {const: PA}
+  tax_year: {const: "2023"}   # the PASDA release 202304 (April 2023): the 2023 roll values
+  assessed_value: AssessedVa
+  land_use_code: luc
+value_basis: "Asmtland / Asmtbldg / AssessedVa = Butler County assessed land, building and total values (not market value) in the April 2023 release; there is no roll-year field, so tax_year is the constant 2023 (the release year), not the retrieval year. Instruno mixes 15-digit instrument numbers with book-page forms and its only date is the sale date (LastSaleDa), so no deed reference is mapped; LastSalePr is not mapped. Only the total is mapped, as assessed_value: the adapter's land_value / bldg_value / total_value columns are appraised (market) values, so the assessed land and building parts are left out (as the Berks, Bucks and Chester configs do)."
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ButlerCounty/MapServer/0
+  summary: "Butler County PA parcels served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 96,584 polygons on 2026-12-18. No description, licence or use-restriction text on the service or layer (read 2026-12-18). The county's own server (gis.co.butler.pa.us) could not be reached from this environment. mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

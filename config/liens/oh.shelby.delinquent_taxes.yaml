@@ -1,0 +1,32 @@
+source_id: oh.shelby.delinquent_taxes
+state: OH
+county_fips: "39149"
+# Shelby County, OH Auditor full real estate extract, table 'Parcel Delinquent List': the parcels
+# on the delinquent land list (ORC 5721.03) with owner and amount owed. Checked 2026-12-23:
+# 88 parcels for tax year 2025, $0.30M. A parcel is printed once per taxing subdivision it
+# lies in, each time with the same whole amount: one lien per parcel and tax year.
+# Delinquent taxes are a lien on the parcel (ORC 5721.10); the file has no date per row, so the
+# date is the day the list was read. Debt kind: tax_delinquency.
+api: xml
+url: https://shelby-auditor-public.issg.io/api/Document/ExtractXML.zip
+zip_member: Parcel Delinquent List.xml
+xml_row: Parcel_Delinquent_List
+latest_only: tax_year
+single_partition: true
+listed_on: listed_on
+date_field: listed_on
+uid: [parcel_number_u, tax_year]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Shelby County delinquent real property tax (delinquent land list)
+amount: amount
+positive_amount: true
+parties:
+  - {role: debtor, name: owner_name}
+  - {role: creditor, const: Shelby County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number_u, county_fips: "39149"}   # = oh.shelby.parcels
+terms:
+  url: https://realestate.shelbycountyauditors.com/property-data-downloads
+  summary: "Shelby County, OH Auditor (ISSG platform), full real estate data download (CAMA and tax), free, no login, fee or captcha. The site's /Disclaimer and Terms of Service (read 2026-12-23): information 'as is' and for reference only, no warranties; no licence, resale, redistribution, commercial-use or automated-access clause. robots.txt (read 2026-12-23) disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance, not the download path."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

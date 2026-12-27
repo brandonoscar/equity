@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "assessment": "RA000150",
+   "owner": "TESTOWNER 595DC7 INC",
+   "owner2": "",
+   "taxes": "32.28"
+  },
+  {
+   "assessment": "RK001750",
+   "owner": "TESTOWNER F099EA",
+   "owner2": "",
+   "taxes": "276.30"
+  },
+  {
+   "assessment": "R5008000",
+   "owner": "TESTOWNER 4F828B",
+   "owner2": "",
+   "taxes": "30.65"
+  },
+  {
+   "assessment": "R9008975",
+   "owner": "TESTOWNER 084A6B",
+   "owner2": "",
+   "taxes": "68.26"
+  },
+  {
+   "assessment": "RA441757",
+   "owner": "TESTOWNER 4CB11F",
+   "owner2": "",
+   "taxes": "20.18"
+  },
+  {
+   "assessment": "RA441756",
+   "owner": "TESTOWNER 4CB11F",
+   "owner2": "TESTOWNER DF66DC",
+   "taxes": "80.70"
+  },
+  {
+   "assessment": "R9014590C",
+   "owner": "TESTOWNER F8757D",
+   "owner2": "",
+   "taxes": "59.41"
+  },
+  {
+   "assessment": "R3376525",
+   "owner": "TESTOWNER 111FFC",
+   "owner2": "TESTOWNER 06381C",
+   "taxes": "115.88"
+  },
+  {
+   "assessment": "RE028250",
+   "owner": "TESTOWNER 389474",
+   "owner2": "",
+   "taxes": "778.99"
+  },
+  {
+   "assessment": "R2016050",
+   "owner": "TESTOWNER DEBEA6",
+   "owner2": "",
+   "taxes": "19.69"
+  },
+  {
+   "assessment": "RA044450",
+   "owner": "TESTOWNER B7AF9A",
+   "owner2": "",
+   "taxes": "141.95"
+  },
+  {
+   "assessment": "R9008200",
+   "owner": "TESTOWNER D7E774",
+   "owner2": "",
+   "taxes": "374.22"
+  }
+ ],
+ "url": "https://vermilionsheriff.gov/files/delinquent-tax-list-2026.pdf"
+}

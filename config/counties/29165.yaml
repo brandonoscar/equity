@@ -1,0 +1,34 @@
+source_id: mo.platte.parcels
+state: MO
+# Platte County MO parcels for tax year 2024, published on the City of Parkville's open-data portal
+# ('Parkville Parcels 2024'; the layer covers the whole county): 45,056 polygons on 2026-12-23 with
+# owner, mailing address, situs and values. A 2024 copy: owners may have changed since.
+layer_url: https://services.arcgis.com/KP64F8Xif9MkUwD4/arcgis/rest/services/Parkville_Parcels_2024/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "165"}
+fields:
+  parcel_id: Parcel_PIN      # '19-9.0-29-300-005-005.020'
+  owner1: DEEDHOLDER
+  owner2: DEEDHOLD_1
+  mail_line1: Mailing_ad
+  mail_line2: Mailing__1
+  mail_city: Mailing__2
+  mail_state: Mailing__3
+  mail_zip: Mailing__4
+  situs_line1: [HOUSENUM, ADDRESS]
+  situs_state: {const: MO}
+  total_value: Curr_Total
+  assessed_value: Curr_Tot_1
+  tax_year: {const: 2024}
+  land_use_desc: Parcel_Cla
+value_basis: "Curr_Total = the Assessor's total market value, Curr_Tot_1 = total assessed value (19 percent of market for residential, 32 commercial, 12 farm; RSMo 137.115), both for tax year 2024 (the layer is named DBO_ParcelsTaxed2024). The class parts are not mapped. Recording ('923-947', book and page in one field) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0ef0d612f9a14424ab63f91f91615ea6
+  summary: "City of Parkville, MO open-data portal, public hosted feature service, free, no login, token or fee. Item licence (read 2026-12-23): informational purposes only, no warranty; 'Users are granted permission to use, copy, and distribute the data for personal, educational, or commercial purposes', with attribution. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free
+use_restrictions: [attribution_required]

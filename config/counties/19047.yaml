@@ -1,0 +1,28 @@
+source_id: ia.crawford.parcels
+state: IA
+# Crawford County (IA) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcel_CrawfordIA; 22,787
+# rows on 2026-12-18, last edited 2026-03-31).
+# Owner name and assessed values; no mailing address. SiteAddress is blank on rural rows.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_CrawfordIA/FeatureServer/0
+order_by: ObjectId2
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "047"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN            # '2022200003' style
+  owner1: OwnerName
+  situs_line1: [SitusStreetNumber, SitusStreetName]
+  situs_city: SitusCityName
+  situs_zip: SitusPostalCode
+  land_value: AssessedLandValue
+  assessed_value: AssessedTotalValue
+value_basis: "AssessedLandValue and AssessedTotalValue = the assessor's assessed values (Iowa assesses at 100% of market value before the state rollback); no roll-year field, so they are recorded as observed on the retrieval date (layer last edited 2026-03-31). AssessedBuildingValue and AssessedDwellingValue are the other parts and are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a455f2cd62f347a9b83a4dd4f80299c3
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcel_CrawfordIA', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 21eb1dc427c147f7abf59cadcba4c118) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

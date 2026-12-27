@@ -1,0 +1,78 @@
+{
+ "layer": "https://www.1stdistrict.org/arcgis/rest/services/Edmunds/edmundsmapnetpro/FeatureServer/2",
+ "rows": [
+  {
+   "BOOK": "122",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "12/26/2012",
+   "INSTRUMENT": "12/21/2012",
+   "OBJECTID": 1,
+   "PAGE": "1027",
+   "RECORD": "4892",
+   "SALE_SEQUE": "394",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2013"
+  },
+  {
+   "BOOK": "124",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "06/06/2017",
+   "INSTRUMENT": "06/06/2017",
+   "OBJECTID": 2,
+   "PAGE": "428",
+   "RECORD": "4903",
+   "SALE_SEQUE": "17-0129",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2017"
+  },
+  {
+   "BOOK": "125",
+   "DEED_TYPE": "QD",
+   "FILED_DATE": "10/17/2022",
+   "INSTRUMENT": "10/14/2022",
+   "OBJECTID": 3,
+   "PAGE": "829",
+   "RECORD": "2279",
+   "SALE_SEQUE": "22-0274",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2022"
+  },
+  {
+   "BOOK": "122",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "10/04/2010",
+   "INSTRUMENT": "09/30/2010",
+   "OBJECTID": 5,
+   "PAGE": "225",
+   "RECORD": "2234",
+   "SALE_SEQUE": " ",
+   "SALE_TYPE": "0",
+   "SALE_YEAR": "0"
+  },
+  {
+   "BOOK": "124",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "12/06/2016",
+   "INSTRUMENT": "08/25/2015",
+   "OBJECTID": 6,
+   "PAGE": "300",
+   "RECORD": "2319",
+   "SALE_SEQUE": "15-0354",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2015"
+  },
+  {
+   "BOOK": "124",
+   "DEED_TYPE": "WD",
+   "FILED_DATE": "06/03/2019",
+   "INSTRUMENT": "05/20/2019",
+   "OBJECTID": 7,
+   "PAGE": "993",
+   "RECORD": "2324",
+   "SALE_SEQUE": "19-0121",
+   "SALE_TYPE": "2",
+   "SALE_YEAR": "2019"
+  }
+ ],
+ "where": "(FILED_DATE LIKE '%/19__' OR FILED_DATE LIKE '%/20__') AND OBJECTID >= 1 AND OBJECTID < 2001"
+}

@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "fromdeededowner": "TESTOWNER 0D6A1E",
+   "mconveyancenumber": "01-0007412",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "4",
+   "msalesamount": "0",
+   "mtransferdate": "2001-12-20 12:00:00",
+   "sourceparcel": "001-02A-13-205",
+   "todeededowner": "TESTOWNER 95DF0A"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 6CBE5A",
+   "mconveyancenumber": "07-0002671",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "8",
+   "msalesamount": "0",
+   "mtransferdate": "2007-06-04 12:00:00",
+   "sourceparcel": "016-03D-10-091",
+   "todeededowner": "TESTOWNER 4D43F7"
+  },
+  {
+   "fromdeededowner": "TESTOWNER CCBA84 CO",
+   "mconveyancenumber": "02-0003604",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "224875",
+   "mtransferdate": "2002-06-25 12:00:00",
+   "sourceparcel": "028-19C-24-219",
+   "todeededowner": "TESTOWNER B447C8"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 5F104E",
+   "mconveyancenumber": "6245",
+   "minstrumentnumber": "138553",
+   "minstrumenttype": "20495",
+   "mnumofproperties": "1",
+   "msalesamount": "415000",
+   "mtransferdate": "2022-12-16 08:40:00",
+   "sourceparcel": "026-06B-18-007",
+   "todeededowner": "TESTOWNER 1DF0A0"
+  },
+  {
+   "fromdeededowner": "TESTOWNER CBF671",
+   "mconveyancenumber": "2847",
+   "minstrumentnumber": "64506",
+   "minstrumenttype": "19288",
+   "mnumofproperties": "1",
+   "msalesamount": "0",
+   "mtransferdate": "2012-07-16 10:41:00",
+   "sourceparcel": "025-01D-42-001",
+   "todeededowner": "TESTOWNER 912100"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 31F66B",
+   "mconveyancenumber": "0126",
+   "minstrumentnumber": "125010",
+   "minstrumenttype": "20495",
+   "mnumofproperties": "5",
+   "msalesamount": "300000",
+   "mtransferdate": "2021-01-11 11:47:00",
+   "sourceparcel": "040-20A-05-192",
+   "todeededowner": "TESTOWNER A07DC6"
+  },
+  {
+   "fromdeededowner": "TESTOWNER DDA230",
+   "mconveyancenumber": "3649",
+   "minstrumentnumber": "84620",
+   "minstrumenttype": "26741",
+   "mnumofproperties": "1",
+   "msalesamount": "59200",
+   "mtransferdate": "2015-07-28 14:56:00",
+   "sourceparcel": "013-14B-13-028",
+   "todeededowner": "TESTOWNER E53D14"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 76D4C9",
+   "mconveyancenumber": "5502",
+   "minstrumentnumber": "67344",
+   "minstrumenttype": "26741",
+   "mnumofproperties": "1",
+   "msalesamount": "309400",
+   "mtransferdate": "2012-12-26 10:47:00",
+   "sourceparcel": "017-03A-03-042",
+   "todeededowner": "TESTOWNER EAACD4"
+  },
+  {
+   "fromdeededowner": "TESTOWNER E847C7",
+   "mconveyancenumber": "01-0006653",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "58000",
+   "mtransferdate": "2001-11-09 12:00:00",
+   "sourceparcel": "003-18B-12-098",
+   "todeededowner": "TESTOWNER 181056"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 1A40B5",
+   "mconveyancenumber": "04-0004576",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "0",
+   "mtransferdate": "2004-07-22 12:00:00",
+   "sourceparcel": "020-10A-04-036",
+   "todeededowner": "TESTOWNER 47ED93"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 05D6C3",
+   "mconveyancenumber": "1267",
+   "minstrumentnumber": "146354",
+   "minstrumenttype": "11699",
+   "mnumofproperties": "1",
+   "msalesamount": "0",
+   "mtransferdate": "2024-03-27 12:19:00",
+   "sourceparcel": "028-19D-13-071",
+   "todeededowner": "TESTOWNER 5C58CD"
+  },
+  {
+   "fromdeededowner": "TESTOWNER B8328D",
+   "mconveyancenumber": "5680",
+   "minstrumentnumber": "130259",
+   "minstrumenttype": "15228",
+   "mnumofproperties": "1",
+   "msalesamount": "0",
+   "mtransferdate": "2021-10-15 12:35:00",
+   "sourceparcel": "003-18B-07-291",
+   "todeededowner": "TESTOWNER 4C7E32"
+  },
+  {
+   "fromdeededowner": "TESTOWNER A77C46",
+   "mconveyancenumber": "1129",
+   "minstrumentnumber": "62661",
+   "minstrumenttype": "26389",
+   "mnumofproperties": "1",
+   "msalesamount": "0",
+   "mtransferdate": "2012-03-28 10:46:00",
+   "sourceparcel": "003-18A-04-175",
+   "todeededowner": "TESTOWNER AF3FDC"
+  },
+  {
+   "fromdeededowner": "TESTOWNER E89B1E",
+   "mconveyancenumber": "5748",
+   "minstrumentnumber": "101374",
+   "minstrumenttype": "20495",
+   "mnumofproperties": "1",
+   "msalesamount": "169900",
+   "mtransferdate": "2017-10-27 12:22:00",
+   "sourceparcel": "030-11C-12-019",
+   "todeededowner": "TESTOWNER FFF6DA"
+  },
+  {
+   "fromdeededowner": "TESTOWNER BBCFC7 INC",
+   "mconveyancenumber": "1565",
+   "minstrumentnumber": "41037",
+   "minstrumenttype": "20495",
+   "mnumofproperties": "1",
+   "msalesamount": "145500",
+   "mtransferdate": "2008-04-23 14:54:00",
+   "sourceparcel": "012-21A-10-176",
+   "todeededowner": "TESTOWNER 938BE0"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 9CD563",
+   "mconveyancenumber": "4812",
+   "minstrumentnumber": "79423",
+   "minstrumenttype": "15228",
+   "mnumofproperties": "1",
+   "msalesamount": "0",
+   "mtransferdate": "2014-10-28 12:51:00",
+   "sourceparcel": "003-18D-10-196",
+   "todeededowner": "TESTOWNER 1F4B30"
+  },
+  {
+   "fromdeededowner": "",
+   "mconveyancenumber": "05-0001028",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "151000",
+   "mtransferdate": "2005-02-28 12:00:00",
+   "sourceparcel": "001-02A-17-032",
+   "todeededowner": "TESTOWNER 3A4A6C"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 3E4DD2",
+   "mconveyancenumber": "02-0002590",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "315000",
+   "mtransferdate": "2002-05-10 12:00:00",
+   "sourceparcel": "001-02C-24-004",
+   "todeededowner": "TESTOWNER 7997B2"
+  },
+  {
+   "fromdeededowner": "TESTOWNER C978FA",
+   "mconveyancenumber": "2722",
+   "minstrumentnumber": "141718",
+   "minstrumenttype": "26741",
+   "mnumofproperties": "1",
+   "msalesamount": "620000",
+   "mtransferdate": "2023-06-29 14:22:00",
+   "sourceparcel": "030-11A-17-023",
+   "todeededowner": "TESTOWNER 1C1230"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 95E775",
+   "mconveyancenumber": "5192",
+   "minstrumentnumber": "122467",
+   "minstrumenttype": "20495",
+   "mnumofproperties": "1",
+   "msalesamount": "325000",
+   "mtransferdate": "2020-10-16 10:57:00",
+   "sourceparcel": "045-05D-09-021",
+   "todeededowner": "TESTOWNER F68D86"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 1A5BA0 INC",
+   "mconveyancenumber": "02-0002790",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "263440",
+   "mtransferdate": "2002-05-21 12:00:00",
+   "sourceparcel": "040-20B-15-085",
+   "todeededowner": "TESTOWNER C70223"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 5DC779",
+   "mconveyancenumber": "5522",
+   "minstrumentnumber": "157620",
+   "minstrumenttype": "20495",
+   "mnumofproperties": "1",
+   "msalesamount": "216500",
+   "mtransferdate": "2025-11-21 14:19:00",
+   "sourceparcel": "009-16B-23-007",
+   "todeededowner": "TESTOWNER 847875"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 9D9BCE",
+   "mconveyancenumber": "5870",
+   "minstrumentnumber": "109055",
+   "minstrumenttype": "26741",
+   "mnumofproperties": "1",
+   "msalesamount": "345000",
+   "mtransferdate": "2018-11-09 14:56:00",
+   "sourceparcel": "001-02C-17-038",
+   "todeededowner": "TESTOWNER 280EDB"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 9C7136",
+   "mconveyancenumber": "04-0000165",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "240025",
+   "mtransferdate": "2004-01-13 12:00:00",
+   "sourceparcel": "001-02A-27-056",
+   "todeededowner": "TESTOWNER C58E39"
+  },
+  {
+   "fromdeededowner": "TESTOWNER 0D529D INC",
+   "mconveyancenumber": "01-0004055",
+   "minstrumentnumber": "",
+   "minstrumenttype": "0",
+   "mnumofproperties": "1",
+   "msalesamount": "217698",
+   "mtransferdate": "2001-07-17 12:00:00",
+   "sourceparcel": "003-18A-01-085",
+   "todeededowner": "TESTOWNER 3D1458"
+  }
+ ],
+ "url": "https://www.arcgis.com/sharing/rest/content/items/c67767123691444ab4a4f8629ac3263f/data"
+}

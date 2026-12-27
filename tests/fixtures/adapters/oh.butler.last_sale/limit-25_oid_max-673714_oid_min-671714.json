@@ -1,0 +1,206 @@
+{
+ "layer": "https://gismaps.bceo.org/server/rest/services/ReadOnly/AccelaMobile/MapServer/3",
+ "rows": [
+  {
+   "OBJECTID": 671714,
+   "PIN": "D2010001000095",
+   "PRICE": 319900,
+   "SALEDT": "30-JUN-22",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671715,
+   "PIN": "M5620302000024",
+   "PRICE": 256500,
+   "SALEDT": "05-APR-07",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671716,
+   "PIN": "M5620277000005",
+   "PRICE": 170000,
+   "SALEDT": "01-JUN-92",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671717,
+   "PIN": "M5620210000018",
+   "PRICE": 230000,
+   "SALEDT": "01-SEP-93",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671718,
+   "PIN": "M5620240000027",
+   "PRICE": 380000,
+   "SALEDT": "13-APR-23",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671720,
+   "PIN": "P6441023000011",
+   "PRICE": null,
+   "SALEDT": "28-SEP-26",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671721,
+   "PIN": "P6441023000012",
+   "PRICE": null,
+   "SALEDT": "21-JUL-21",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671722,
+   "PIN": "P6441023000010",
+   "PRICE": null,
+   "SALEDT": "28-SEP-26",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671723,
+   "PIN": "P6441016000053",
+   "PRICE": null,
+   "SALEDT": "19-JUN-12",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671724,
+   "PIN": "P6441023000005",
+   "PRICE": 30000,
+   "SALEDT": "17-JUN-19",
+   "SALETYPE": "2",
+   "SALEVAL": "1"
+  },
+  {
+   "OBJECTID": 671725,
+   "PIN": "M5620150000033",
+   "PRICE": null,
+   "SALEDT": "13-MAR-19",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671726,
+   "PIN": "M5620150000004",
+   "PRICE": null,
+   "SALEDT": "01-SEP-16",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671727,
+   "PIN": "A0700111000053",
+   "PRICE": 133500,
+   "SALEDT": "07-JUL-04",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671728,
+   "PIN": "M5620185000075",
+   "PRICE": 363000,
+   "SALEDT": "03-NOV-20",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671729,
+   "PIN": "M5620185000070",
+   "PRICE": 130000,
+   "SALEDT": "01-AUG-85",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671730,
+   "PIN": "M5620184000036",
+   "PRICE": 96080,
+   "SALEDT": "28-AUG-06",
+   "SALETYPE": "2",
+   "SALEVAL": "4"
+  },
+  {
+   "OBJECTID": 671731,
+   "PIN": "M5620184000002",
+   "PRICE": 10000,
+   "SALEDT": "01-JUL-85",
+   "SALETYPE": "1",
+   "SALEVAL": "1"
+  },
+  {
+   "OBJECTID": 671732,
+   "PIN": "D2020035000054",
+   "PRICE": 250000,
+   "SALEDT": "27-JUL-16",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671733,
+   "PIN": "D2020262000005",
+   "PRICE": 0,
+   "SALEDT": "06-OCT-03",
+   "SALETYPE": "2",
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671734,
+   "PIN": "M5620083000029",
+   "PRICE": 176500,
+   "SALEDT": "29-MAR-05",
+   "SALETYPE": "2",
+   "SALEVAL": "B"
+  },
+  {
+   "OBJECTID": 671735,
+   "PIN": "M5620409000012",
+   "PRICE": 235900,
+   "SALEDT": "24-OCT-03",
+   "SALETYPE": "2",
+   "SALEVAL": "0"
+  },
+  {
+   "OBJECTID": 671736,
+   "PIN": "M5620409000050",
+   "PRICE": 0,
+   "SALEDT": "02-OCT-98",
+   "SALETYPE": "2",
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671737,
+   "PIN": "A0700153000024",
+   "PRICE": null,
+   "SALEDT": "24-APR-18",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671738,
+   "PIN": "A0700111000020",
+   "PRICE": null,
+   "SALEDT": "27-AUG-20",
+   "SALETYPE": null,
+   "SALEVAL": "8"
+  },
+  {
+   "OBJECTID": 671740,
+   "PIN": "A0700111000138",
+   "PRICE": 75000,
+   "SALEDT": "01-MAY-87",
+   "SALETYPE": "2",
+   "SALEVAL": "8"
+  }
+ ],
+ "where": "(SALEDT > ' ') AND OBJECTID >= 671714 AND OBJECTID < 673714"
+}

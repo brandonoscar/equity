@@ -1,0 +1,32 @@
+source_id: il.henderson.parcels
+state: IL
+# Henderson County (IL) parcels with the county tax-system (DEVNET TSC) roll joined, as published
+# on the Western Illinois University GIS Center ArcGIS Server (gis.wiu.edu, map service
+# 'Henderson_basemap_online' layer 6 'Parcels'; 8,105 rows on 2026-12-18; owner1_nam on 7,932):
+# owner name, tax-bill (mail-to) address, property street address (4,192 rows).
+# The mail-to address (mailto_*) is mapped as the owner's mailing address; owner1_add* is not.
+# The service refuses resultOffset paging, so it is read in object-id windows.
+layer_url: https://gis.wiu.edu/arcgis/rest/services/Henderson_basemap_online/MapServer/6
+order_by: FID
+location: rings             # MapServer without returnCentroid: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000; supportsPagination false (id windows of 1,000 instead)
+paginate: false
+min_interval_s: 1.0
+county: {constant: "071"}
+fields:
+  parcel_id: PIN_Dash   # '12-34-567-890' style
+  owner1: owner1_nam
+  owner2: owner2_nam
+  mail_line1: mailto_add
+  mail_line2: mailto_a_1
+  mail_city_state_zip: mailto_csz   # 'OQUAWKA IL 61469'
+  situs_line1: site_addre   # street only; site_csz is not split into the site address
+  situs_state: {const: IL}
+  land_use_code: class
+value_basis: "No total value field: farm_land, farm_build(ing), non_farm_l(and) and non_farm_b(uilding) (assessed values for current_as, 2026 at the township-assessor level 'TA' on 2026-12-18) are present but no total column, and the adapter does not add columns, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://gis.wiu.edu/arcgis/rest/services/Henderson_basemap_online/MapServer
+  summary: "Western Illinois University GIS Center ArcGIS Server (gis.wiu.edu), which hosts the parcel maps of Hancock, McDonough, Mercer and Henderson counties; map service 'Henderson_basemap_online' (the county's public GIS viewer gis.wiu.edu/js/henderson), public, no login, token or fee. No copyright, licence or use-constraint text on the service or layer (read 2026-12-18). gis.wiu.edu/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

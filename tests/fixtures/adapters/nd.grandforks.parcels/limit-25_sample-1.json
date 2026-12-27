@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "CountyPropNumberWithDashes": "08-1203-00002-006",
+   "LandUse": null,
+   "LandValue": "0",
+   "OBJECTID": 1,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "8625 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 8E1543 INC",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "2003 TEST ST",
+   "PhysicalAddressCity": "BRENNA TWSHP",
+   "PhysicalAddressZip": "58201",
+   "PropYear": null,
+   "TotalValue": "0"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00023-000",
+   "LandUse": "Residential",
+   "LandValue": "109000",
+   "OBJECTID": 2,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "8045 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 9D29AD",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "4331 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "525000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00022-000",
+   "LandUse": "Residential",
+   "LandValue": "109000",
+   "OBJECTID": 3,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "6002 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER DAB8A1",
+   "OwnerState": "ND",
+   "OwnerZip": "58208",
+   "PhysicalAddress": "6642 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "644000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00021-000",
+   "LandUse": "Residential",
+   "LandValue": "109000",
+   "OBJECTID": 4,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "6858 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 56604E",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "2626 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "532000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00020-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 5,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "7583 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 82973F",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "1861 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "636000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00019-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 6,
+   "OwnerAddress1": "2932 TEST ST",
+   "OwnerAddress2": "8259 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 310B66",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "4369 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "607000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00018-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 7,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "1598 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 600EC6",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "5852 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "784000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00017-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 8,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "6590 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 73BC17",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "7755 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "742000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00016-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 9,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "3662 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 78B5E0",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "2488 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "525000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00015-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 10,
+   "OwnerAddress1": "430 TEST ST",
+   "OwnerAddress2": "1379 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER FD2C50",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "6983 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "654000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00014-000",
+   "LandUse": "Residential",
+   "LandValue": "130000",
+   "OBJECTID": 11,
+   "OwnerAddress1": "315 TEST ST",
+   "OwnerAddress2": "6473 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER C3AF16",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "2334 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "686000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00012-000",
+   "LandUse": "Residential",
+   "LandValue": "127000",
+   "OBJECTID": 12,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "5116 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER C6C09C",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "8254 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "574000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00008-000",
+   "LandUse": "Residential",
+   "LandValue": "122000",
+   "OBJECTID": 13,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "4049 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 95AF3B",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "3517 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "443000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00007-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 14,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "5143 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 6F8896",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "8363 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "493000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00006-000",
+   "LandUse": "Residential",
+   "LandValue": "108000",
+   "OBJECTID": 15,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "4706 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 74FC26",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "2140 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "455000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00005-000",
+   "LandUse": "Residential",
+   "LandValue": "132000",
+   "OBJECTID": 16,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "2060 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 23ED8C",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "1470 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "660000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00004-000",
+   "LandUse": "Residential",
+   "LandValue": "133000",
+   "OBJECTID": 17,
+   "OwnerAddress1": "5846 TEST ST",
+   "OwnerAddress2": "5354 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 455CF7",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "8691 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "540000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00003-000",
+   "LandUse": "Residential",
+   "LandValue": "119000",
+   "OBJECTID": 18,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "1448 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 94CDCC",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "4040 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "485000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00002-000",
+   "LandUse": "Residential",
+   "LandValue": "119000",
+   "OBJECTID": 19,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "492 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 8E3B91",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "7186 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "465000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00001-000",
+   "LandUse": "Residential",
+   "LandValue": "113000",
+   "OBJECTID": 20,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "3698 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 6ABEB0",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "7760 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "576000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00061-000",
+   "LandUse": "Residential",
+   "LandValue": "90000",
+   "OBJECTID": 21,
+   "OwnerAddress1": "5846 TEST ST",
+   "OwnerAddress2": "520 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 58274D",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "3713 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "400000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00060-000",
+   "LandUse": "Residential",
+   "LandValue": "114000",
+   "OBJECTID": 22,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "8544 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 3C5588",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "8478 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "451000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00062-000",
+   "LandUse": "Residential",
+   "LandValue": "90000",
+   "OBJECTID": 23,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "6577 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 92E62C",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "5345 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "410000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00063-000",
+   "LandUse": "Residential",
+   "LandValue": "90000",
+   "OBJECTID": 24,
+   "OwnerAddress1": "3907 TEST ST",
+   "OwnerAddress2": "7571 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER DBEE39",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "1917 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "418000"
+  },
+  {
+   "CountyPropNumberWithDashes": "44-2622-00064-000",
+   "LandUse": "Residential",
+   "LandValue": "90000",
+   "OBJECTID": 25,
+   "OwnerAddress1": null,
+   "OwnerAddress2": "3837 TEST ST",
+   "OwnerCity": "GRAND FORKS",
+   "OwnerName1": "TESTOWNER 55B627",
+   "OwnerState": "ND",
+   "OwnerZip": "58201",
+   "PhysicalAddress": "3974 TEST ST",
+   "PhysicalAddressCity": "GRAND FORKS",
+   "PhysicalAddressZip": "58201",
+   "PropYear": "2024",
+   "TotalValue": "456000"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/tEvkdB384rqq9Ook/arcgis/rest/services/OpenDataLayers/FeatureServer/50",
+ "shapes": [
+  {
+   "centroid": [
+    -97.1281898,
+    47.906624
+   ]
+  },
+  {
+   "centroid": [
+    -97.0244839,
+    47.8646123
+   ]
+  },
+  {
+   "centroid": [
+    -97.0244867,
+    47.8648728
+   ]
+  },
+  {
+   "centroid": [
+    -97.0244895,
+    47.8651332
+   ]
+  },
+  {
+   "centroid": [
+    -97.0244922,
+    47.8653936
+   ]
+  },
+  {
+   "centroid": [
+    -97.024495,
+    47.8656541
+   ]
+  },
+  {
+   "centroid": [
+    -97.0244978,
+    47.8659145
+   ]
+  },
+  {
+   "centroid": [
+    -97.0245006,
+    47.8661749
+   ]
+  },
+  {
+   "centroid": [
+    -97.0245034,
+    47.8664354
+   ]
+  },
+  {
+   "centroid": [
+    -97.0245062,
+    47.8666958
+   ]
+  },
+  {
+   "centroid": [
+    -97.0245428,
+    47.867013
+   ]
+  },
+  {
+   "centroid": [
+    -97.0250358,
+    47.8673063
+   ]
+  },
+  {
+   "centroid": [
+    -97.026942,
+    47.8673133
+   ]
+  },
+  {
+   "centroid": [
+    -97.0273543,
+    47.8673123
+   ]
+  },
+  {
+   "centroid": [
+    -97.0277415,
+    47.8673111
+   ]
+  },
+  {
+   "centroid": [
+    -97.0282792,
+    47.8673372
+   ]
+  },
+  {
+   "centroid": [
+    -97.0286164,
+    47.8670744
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285829,
+    47.8666638
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285801,
+    47.8663732
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285775,
+    47.8660893
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285703,
+    47.865315
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285726,
+    47.8655644
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285682,
+    47.8650957
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285662,
+    47.8648764
+   ]
+  },
+  {
+   "centroid": [
+    -97.0285642,
+    47.8646571
+   ]
+  }
+ ],
+ "where": "1=1"
+}

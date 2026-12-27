@@ -1,0 +1,633 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 9FCA8E",
+   "GOCIT": "LAS CRUCES",
+   "GONAM": "TESTOWNER 6E7CB6",
+   "GOST": "NM",
+   "GOZP5": "88012",
+   "GPBK": "2020",
+   "GPPG": 3694,
+   "GSTNAM": " ",
+   "GTFULL": 11124,
+   "GTTXBL": 3708,
+   "GTVALI": 0,
+   "GTVALL": 11124,
+   "Name": "4059017525102000000"
+  },
+  {
+   "FID": 2,
+   "GADIR": " ",
+   "GANUM": "TESTOWNER 1E921D",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 793365",
+   "GOCIT": "CORONA",
+   "GONAM": "TESTOWNER 14D29A CO",
+   "GOST": "NM",
+   "GOZP5": "88318",
+   "GPBK": " 369",
+   "GPPG": 373,
+   "GSTNAM": "TESTOWNER 3ED28A",
+   "GTFULL": 109788,
+   "GTTXBL": 36596,
+   "GTVALI": 103650,
+   "GTVALL": 6138,
+   "Name": "4057012253279000000"
+  },
+  {
+   "FID": 3,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 793365",
+   "GOCIT": "CORONA",
+   "GONAM": "TESTOWNER 14D29A CO",
+   "GOST": "NM",
+   "GOZP5": "88318",
+   "GPBK": " 369",
+   "GPPG": 373,
+   "GSTNAM": " ",
+   "GTFULL": 109788,
+   "GTTXBL": 36596,
+   "GTVALI": 103650,
+   "GTVALL": 6138,
+   "Name": "4056011266265000000"
+  },
+  {
+   "FID": 4,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 793365",
+   "GOCIT": "CORONA",
+   "GONAM": "TESTOWNER FC9129 CO",
+   "GOST": "NM",
+   "GOZP5": "88318",
+   "GPBK": " 369",
+   "GPPG": 373,
+   "GSTNAM": " ",
+   "GTFULL": 6804,
+   "GTTXBL": 2268,
+   "GTVALI": 405,
+   "GTVALL": 6399,
+   "Name": "4056013265267000000"
+  },
+  {
+   "FID": 5,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 521760,
+   "GTTXBL": 173920,
+   "GTVALI": 0,
+   "GTVALL": 521760,
+   "Name": "4057015264265000000"
+  },
+  {
+   "FID": 6,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 521760,
+   "GTTXBL": 173920,
+   "GTVALI": 0,
+   "GTVALL": 521760,
+   "Name": "4059013264268000000"
+  },
+  {
+   "FID": 7,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 521760,
+   "GTTXBL": 173920,
+   "GTVALI": 0,
+   "GTVALL": 521760,
+   "Name": "4060013140136000000"
+  },
+  {
+   "FID": 8,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 530382,
+   "GTTXBL": 176794,
+   "GTVALI": 0,
+   "GTVALL": 530382,
+   "Name": "4060016272132000000"
+  },
+  {
+   "FID": 9,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 530382,
+   "GTTXBL": 176794,
+   "GTVALI": 0,
+   "GTVALL": 530382,
+   "Name": "4056016264398000000"
+  },
+  {
+   "FID": 10,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 530382,
+   "GTTXBL": 176794,
+   "GTVALI": 0,
+   "GTVALL": 530382,
+   "Name": "4056016132133000000"
+  },
+  {
+   "FID": 11,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 530382,
+   "GTTXBL": 176794,
+   "GTVALI": 0,
+   "GTVALL": 530382,
+   "Name": "4056015264263000000"
+  },
+  {
+   "FID": 12,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 1154526,
+   "GTTXBL": 384842,
+   "GTVALI": 0,
+   "GTVALL": 1154526,
+   "Name": "4059012400132000000"
+  },
+  {
+   "FID": 13,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 1154526,
+   "GTTXBL": 384842,
+   "GTVALI": 0,
+   "GTVALL": 1154526,
+   "Name": "4058012461067000000"
+  },
+  {
+   "FID": 14,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 1154526,
+   "GTTXBL": 384842,
+   "GTVALI": 0,
+   "GTVALL": 1154526,
+   "Name": "4058012123239000000"
+  },
+  {
+   "FID": 15,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 1154526,
+   "GTTXBL": 384842,
+   "GTVALI": 0,
+   "GTVALL": 1154526,
+   "Name": "4060009199198000000"
+  },
+  {
+   "FID": 16,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 43A430",
+   "GOCIT": "ROSWELL",
+   "GONAM": "TESTOWNER AC0707",
+   "GOST": "NM",
+   "GOZP5": "88201",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 1154526,
+   "GTTXBL": 384842,
+   "GTVALI": 0,
+   "GTVALL": 1154526,
+   "Name": "4060008203400000000"
+  },
+  {
+   "FID": 17,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4057012462067000000"
+  },
+  {
+   "FID": 18,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 28F811",
+   "GOCIT": "ANCHO",
+   "GONAM": "TESTOWNER 0D3E77 CO",
+   "GOST": "NM",
+   "GOZP5": "88301",
+   "GPBK": " 000",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 33189,
+   "GTTXBL": 11063,
+   "GTVALI": 3687,
+   "GTVALL": 29502,
+   "Name": "4057010265265000000"
+  },
+  {
+   "FID": 19,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4060012265264000000"
+  },
+  {
+   "FID": 20,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4056012267265000000"
+  },
+  {
+   "FID": 21,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4057009264264000000"
+  },
+  {
+   "FID": 22,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4059009465329000000"
+  },
+  {
+   "FID": 23,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4060009110111000000"
+  },
+  {
+   "FID": 24,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4060008071400000000"
+  },
+  {
+   "FID": 25,
+   "GADIR": " ",
+   "GANUM": " ",
+   "GOAD1": " ",
+   "GOAD2": "TESTOWNER 3C7F1F",
+   "GOCIT": "SANTA FE",
+   "GONAM": "TESTOWNER EE17F1",
+   "GOST": "NM",
+   "GOZP5": "87504",
+   "GPBK": " ",
+   "GPPG": 0,
+   "GSTNAM": " ",
+   "GTFULL": 971355,
+   "GTTXBL": 323785,
+   "GTVALI": 88671,
+   "GTVALL": 882684,
+   "Name": "4059007266276000000"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/4LbiazNcRaSJw3X0/arcgis/rest/services/Lincoln_County__New_Mexico_Property_Map_WFL1/FeatureServer/8",
+ "shapes": [
+  {
+   "centroid": [
+    -105.8561262,
+    34.0242473
+   ]
+  },
+  {
+   "centroid": [
+    -105.8989538,
+    34.0921092
+   ]
+  },
+  {
+   "centroid": [
+    -105.9161159,
+    34.1069885
+   ]
+  },
+  {
+   "centroid": [
+    -105.9168678,
+    34.0778689
+   ]
+  },
+  {
+   "centroid": [
+    -105.8994792,
+    34.0487762
+   ]
+  },
+  {
+   "centroid": [
+    -105.8646205,
+    34.0778117
+   ]
+  },
+  {
+   "centroid": [
+    -105.851326,
+    34.081447
+   ]
+  },
+  {
+   "centroid": [
+    -105.8469696,
+    34.0378657
+   ]
+  },
+  {
+   "centroid": [
+    -105.9168724,
+    34.0306962
+   ]
+  },
+  {
+   "centroid": [
+    -105.9212176,
+    34.0380015
+   ]
+  },
+  {
+   "centroid": [
+    -105.9168741,
+    34.0488411
+   ]
+  },
+  {
+   "centroid": [
+    -105.8592763,
+    34.0961285
+   ]
+  },
+  {
+   "centroid": [
+    -105.8745376,
+    34.0979412
+   ]
+  },
+  {
+   "centroid": [
+    -105.8856951,
+    34.0932331
+   ]
+  },
+  {
+   "centroid": [
+    -105.848616,
+    34.1378435
+   ]
+  },
+  {
+   "centroid": [
+    -105.8486673,
+    34.1468714
+   ]
+  },
+  {
+   "centroid": [
+    -105.8919448,
+    34.0979032
+   ]
+  },
+  {
+   "centroid": [
+    -105.8986799,
+    34.1215274
+   ]
+  },
+  {
+   "centroid": [
+    -105.84628,
+    34.0924415
+   ]
+  },
+  {
+   "centroid": [
+    -105.9160423,
+    34.0924431
+   ]
+  },
+  {
+   "centroid": [
+    -105.8987344,
+    34.1359946
+   ]
+  },
+  {
+   "centroid": [
+    -105.8572924,
+    34.1342026
+   ]
+  },
+  {
+   "centroid": [
+    -105.8515363,
+    34.140258
+   ]
+  },
+  {
+   "centroid": [
+    -105.8530249,
+    34.1468765
+   ]
+  },
+  {
+   "centroid": [
+    -105.8640719,
+    34.1652196
+   ]
+  }
+ ],
+ "where": "1=1"
+}

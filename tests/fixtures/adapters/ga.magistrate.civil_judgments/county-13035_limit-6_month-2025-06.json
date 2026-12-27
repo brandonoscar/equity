@@ -1,0 +1,99 @@
+{
+ "cases": [
+  {
+   "amount": "$1,806.45",
+   "case_number": "25-775CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 03BD89"
+   ],
+   "filed": "6/17/2025",
+   "judged": "6/23/2025",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER 188200 CORP"
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "amount": "$727.53",
+   "case_number": "25-773CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 6E1B79"
+   ],
+   "filed": "6/17/2025",
+   "judged": "6/24/2025",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER 188200 CORP"
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "amount": "$2,362.66",
+   "case_number": "25-755CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER D1E750"
+   ],
+   "filed": "6/12/2025",
+   "judged": "6/23/2025",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER 188200 CORP"
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "amount": "$2,242.72",
+   "case_number": "25-753CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER C07B30"
+   ],
+   "filed": "6/12/2025",
+   "judged": "6/13/2025",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER 188200 CORP"
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "amount": "$2,556.43",
+   "case_number": "25-645CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 29E348"
+   ],
+   "filed": "5/14/2025",
+   "judged": "6/6/2025",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER 188200 CORP"
+   ],
+   "status": "CLOSED"
+  },
+  {
+   "amount": "$2,791.64",
+   "case_number": "25-644CS",
+   "case_type": "STATEMENT OF CLAIM",
+   "defendants": [
+    "TESTOWNER 6B77C4"
+   ],
+   "filed": "5/14/2025",
+   "judged": "6/23/2025",
+   "judgment_type": "CONSENT",
+   "plaintiffs": [
+    "TESTOWNER 188200 CORP"
+   ],
+   "status": "CLOSED"
+  }
+ ],
+ "county": "13035",
+ "listed": 20,
+ "month": "2025-06",
+ "partial": true,
+ "total": 51
+}

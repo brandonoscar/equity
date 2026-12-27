@@ -1,0 +1,36 @@
+source_id: ut.iron.delinquent_taxes
+state: UT
+county_fips: "49021"
+# Iron County UT tax roll layer ('Gradient Parcels' on the county's own server; 53,215 rows, 7,223
+# with Balance_Due > 0 on 2026-12-23): the taxes still unpaid on each parcel, with the owner and
+# mailing address. Utah property tax is due November 30 and delinquent after it (Utah Code
+# 59-2-1331), and the balance already carries the late penalty (it runs above Total_Taxes by 1% or
+# $10), so a balance here is past due. The tax is a lien on the parcel (59-2-1325); senior, not a
+# judgment. Reloaded in January to November it would also hold bills not yet due: check Year. No
+# delinquency date is published, so the date is the day the list was read. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://gis.ironcounty.net/server/rest/services/Plat_Map/Gradient_Parcels/MapServer/44
+where: "Balance_Due > 0"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, Account, Parcel, Year, Name, InCareOf, Mailing_Address, PO, City, State, Zip,
+         Total_Taxes, Balance_Due]
+extra_pii: [InCareOf, PO]
+listed_on: listed_on
+date_field: listed_on
+uid: Parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Iron County unpaid property tax
+amount: Balance_Due
+parties:
+  - role: debtor
+    name: Name
+    address: {line1: Mailing_Address, city: City, state: State, zip: Zip}
+  - {role: creditor, const: Iron County Treasurer}
+parcel: {kind: pin, field: Parcel, county_fips: "49021"}   # = ut.iron.parcels parcel_id
+terms:
+  url: https://gis.ironcounty.net/server/rest/services/Plat_Map/Gradient_Parcels/MapServer
+  summary: "Iron County, UT ArcGIS server, public map service, no login, token or fee. The service, layer and iteminfo carry no licence, copyright or use-restriction text (read 2026-12-23). gis.ironcounty.net/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -90,6 +90,30 @@ def test_links_need_one_document_at_the_same_county_book_and_page(lake: Path) ->
         "parcel_observed_on": "2026-12-01"}  # fmt: skip
 
 
+def test_a_clerk_who_numbers_deeds_links_by_year_and_number(tmp_path: Path) -> None:
+    """The roll prints deed 2022-1234 as book 22022, page 1234 (Dutchess NY); a mortgage may
+    carry the same number, and other book forms are not a deed number."""
+    lake = tmp_path / "lake"
+    docs = [("d1", "2022-1234", "DEED"), ("m1", "2022-1234", "MORTGAGE"),
+            ("d2", "2022-77", "DEED"), ("m2", "2022-88", "MORTGAGE"),
+            ("d3", "2022-99T", "DEED")]  # fmt: skip
+    rows = [{**_doc(uid, None, None, kind), "instrument_number": no} for uid, no, kind in docs]
+    _part(lake, REC, "instrument", rows)
+    _part(lake, ROLL, "owner_snapshot", [
+        _ref("99001-A", "22022", "1234"), _ref("99001-B", "22022", "0077"),
+        _ref("99001-C", "22022", "88"),  # the number of a mortgage only
+        _ref("99001-D", "2022", "1234"), _ref("99001-E", "12022", "1234"),
+        _ref("99001-F", "22022", "99")])  # fmt: skip
+    spec = deed_links.parse({"recorders": {REC: {
+        "parcels": ROLL, "doc_types": ["DEED"], "number": "(20[0-9]{2})-([0-9]+)",
+        "roll_book": "2(20[0-9]{2})"}}})[REC]  # fmt: skip
+    rows = deed_links.links(lake, REC, spec)
+    assert [(r["instrument_uid"], r["parcel_uid"]) for r in rows] == [
+        ("d1", "99001-A"), ("d2", "99001-B")]  # fmt: skip
+    assert rows[0]["evidence"]["rule"] == "deed_link.deed_number@1"
+    assert (rows[0]["evidence"]["book"], rows[0]["evidence"]["page"]) == ("2022", "1234")
+
+
 def test_write_passes_the_schema_and_counts_a_finished_build(lake: Path) -> None:
     src = lake / REC
     rows = deed_links.links(lake, REC, SPEC)
@@ -135,6 +159,13 @@ def test_config_is_checked() -> None:
 
     for source_id, spec in deed_links.load().items():
         assert by_source_id(source_id) and by_source_id(spec.parcels)
-    for bad in ({}, {"r": {"doc_types": ["DEED"]}}, {"r": {"parcels": "p", "doc_types": ["X"]}}):
+    for bad in (
+        {},
+        {"r": {"doc_types": ["DEED"]}},
+        {"r": {"parcels": "p", "doc_types": ["X"]}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "number": "(a)-(b)"}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "number": "(a", "roll_book": "(a)"}},
+        {"r": {"parcels": "p", "doc_types": ["DEED"], "number": "(a)", "roll_book": "(a)"}},
+    ):
         with pytest.raises(ValueError, match=r"deed_links\.yaml"):
             deed_links.parse({"recorders": bad})

@@ -22,6 +22,13 @@ Rule deed_link.book_page, version 1 (config/deed_links.yaml):
   * The roll prints one deed per parcel, its latest: an earlier deed has no link here, which
     says nothing about the parcel it conveyed.
 
+Rule deed_link.deed_number, version 1 (a recorder with `number` and `roll_book`): the clerk's
+index has no book and page but numbers each document in a series per kind (Dutchess NY deed
+'2022-1234'), and the roll prints that number as book and page ('22022' / '1234'). `number` is
+matched on the whole instrument_number and `roll_book` on the whole deed_book; the groups they
+capture stand for the book and page above. Another kind of document may carry the same number,
+so only documents of the listed doc_types are looked at. Everything else is as above.
+
 Output: data/lake/<recorder source>/instrument_parcel/deed_links.parquet (rewritten each run;
 no rows, no file). When the recorder's build is finished, _counts.json counts these rows, which
 is how the search index learns the table is there: run this again after each build.
@@ -31,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -50,6 +58,7 @@ TABLE = "instrument_parcel"
 FILE = "deed_links.parquet"
 METHOD = "book_page_xref"
 RULE_ID = "deed_link.book_page"
+NUMBER_RULE_ID = "deed_link.deed_number"
 RULE_VERSION = "1"
 PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "source_uri",
               "retrieved_at", "content_sha256")  # fmt: skip
@@ -59,6 +68,25 @@ PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "so
 class RecorderSpec:
     parcels: str
     doc_types: tuple[str, ...]
+    number: str | None = None  # regex on instrument_number: (book group)(page group)
+    roll_book: str | None = None  # regex on the roll's deed_book: (book group)
+
+    @property
+    def rule_id(self) -> str:
+        return NUMBER_RULE_ID if self.number else RULE_ID
+
+
+def _regex(source_id: str, d: Mapping[str, Any], key: str, groups: int) -> str | None:
+    text = d.get(key)
+    if text is None:
+        return None
+    try:
+        ok = isinstance(text, str) and re.compile(text).groups == groups
+    except re.error:
+        ok = False
+    if not ok:
+        raise ValueError(f"{CONFIG}: {source_id}: {key} must be a regex with {groups} group(s)")
+    return f"^(?:{text})$"
 
 
 def parse(data: Mapping[str, Any]) -> dict[str, RecorderSpec]:
@@ -73,7 +101,11 @@ def parse(data: Mapping[str, Any]) -> dict[str, RecorderSpec]:
         if not isinstance(types, list) or not types or not set(types) <= set(DOC_TYPES):
             raise ValueError(f"{CONFIG}: {source_id}: doc_types must be a non-empty list of "
                              "instrument doc_types")  # fmt: skip
-        out[str(source_id)] = RecorderSpec(d["parcels"], tuple(str(t) for t in types))
+        number, roll = _regex(source_id, d, "number", 2), _regex(source_id, d, "roll_book", 1)
+        if (number is None) != (roll is None):
+            raise ValueError(f"{CONFIG}: {source_id}: number and roll_book go together")
+        out[str(source_id)] = RecorderSpec(d["parcels"], tuple(str(t) for t in types), number,
+                                           roll)  # fmt: skip
     return out
 
 
@@ -112,22 +144,33 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
                            f"({absent[0]} first); pull them first")  # fmt: skip
     if not owners:
         raise RuntimeError(f"{spec.parcels}: no owner_snapshot parts in {lake}; pull them first")
+    bk, pg, roll_bk, wanted = "book", "page", "deed_book", "true"
+    if spec.number and spec.roll_book:
+        number, roll = (r.replace("'", "''") for r in (spec.number, spec.roll_book))
+        bk, pg = (f"regexp_extract(trim(instrument_number), '{number}', {i})" for i in (1, 2))
+        roll_bk = f"regexp_extract(trim(deed_book), '{roll}', 1)"
+        wanted = "doc_type IN (SELECT unnest(?))"
     con = duckdb.connect()
     try:
         con.execute("CREATE MACRO dl_ref(v) AS nullif(ltrim(trim(v), '0'), '')")
-        con.execute(f"""CREATE TEMP TABLE dl_docs AS
+        listed = [list(spec.doc_types)] if spec.number else []
+        con.execute(
+            f"""CREATE TEMP TABLE dl_docs AS
             SELECT instrument_uid, doc_type, recorded_on, {", ".join(PROVENANCE)},
-                   dl_ref(book) AS bk, dl_ref(page) AS pg,
-                   count(*) OVER (PARTITION BY jurisdiction, dl_ref(book), dl_ref(page)) AS n
+                   dl_ref({bk}) AS bk, dl_ref({pg}) AS pg,
+                   count(*) OVER (PARTITION BY jurisdiction, dl_ref({bk}), dl_ref({pg})) AS n
             FROM {_current(con, docs)}
-            WHERE dl_ref(book) IS NOT NULL AND dl_ref(page) IS NOT NULL""")  # noqa: S608
+            WHERE dl_ref({bk}) IS NOT NULL AND dl_ref({pg}) IS NOT NULL
+              AND {wanted}""",  # noqa: S608
+            listed,
+        )
         con.execute(f"""CREATE TEMP TABLE dl_refs AS
-            SELECT parcel_uid, left(parcel_uid, 5) AS county, dl_ref(deed_book) AS bk,
+            SELECT parcel_uid, left(parcel_uid, 5) AS county, dl_ref({roll_bk}) AS bk,
                    dl_ref(deed_page) AS pg, min(source_record_id) AS roll_record,
                    min(observed_on) AS observed_on
             FROM {_current(con, owners)}
             WHERE left(parcel_uid, 5) IN (SELECT DISTINCT jurisdiction FROM dl_docs)
-              AND dl_ref(deed_book) IS NOT NULL AND dl_ref(deed_page) IS NOT NULL
+              AND dl_ref({roll_bk}) IS NOT NULL AND dl_ref(deed_page) IS NOT NULL
             GROUP BY ALL""")  # noqa: S608
         missing = con.execute("""SELECT DISTINCT jurisdiction FROM dl_docs
             WHERE jurisdiction NOT IN (SELECT county FROM dl_refs) ORDER BY 1""").fetchall()
@@ -146,7 +189,7 @@ def links(lake: Path, source_id: str, spec: RecorderSpec) -> list[dict[str, Any]
     finally:
         con.close()
     return [{"instrument_uid": uid, "parcel_uid": parcel, "method": METHOD,
-             "evidence": {"rule": f"{RULE_ID}@{RULE_VERSION}", "book": book, "page": page,
+             "evidence": {"rule": f"{spec.rule_id}@{RULE_VERSION}", "book": book, "page": page,
                           "parcel_source_id": spec.parcels, "parcel_source_record_id": record,
                           "parcel_observed_on": seen.isoformat()},
              **dict(zip(PROVENANCE, own, strict=True))}

@@ -86,7 +86,7 @@ from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
 
 PLATFORM = "ctrack_judgments"
-LOCAL = ZoneInfo("America/New_York")
+ZONE = "America/New_York"  # looked up when used: Windows has no zone data at import
 # 500 is the portal's most (1,000 answers HTTP 500), and a search counts at most SEARCH_CAP.
 PAGE_SIZE = 500
 SEARCH_CAP = 10_000
@@ -178,7 +178,7 @@ def local_day(v: Any) -> date | None:
     """A filing's moment in UTC -> the day in Pennsylvania."""
     if not v:
         return None
-    return datetime.fromisoformat(str(v)).astimezone(LOCAL).date()
+    return datetime.fromisoformat(str(v)).astimezone(ZoneInfo(ZONE)).date()
 
 
 def names(parties: Any) -> list[str]:
@@ -295,7 +295,7 @@ class CTrackJudgments(Adapter):
     # -- fetching -------------------------------------------------------------------------
     def partitions(self) -> Iterator[dict[str, str]]:
         """One partition per seven days from first_day, through today, newest first."""
-        today = self.client.now().astimezone(LOCAL).date()
+        today = self.client.now().astimezone(ZoneInfo(ZONE)).date()
         weeks = (today - self.config.first_day) // WEEK
         for n in range(weeks, -1, -1):
             yield {"week": (self.config.first_day + n * WEEK).isoformat()}
@@ -421,7 +421,7 @@ class CTrackJudgments(Adapter):
         return canonical_json(data)
 
     def health(self) -> HealthReport:
-        last = self.client.now().astimezone(LOCAL).date()
+        last = self.client.now().astimezone(ZoneInfo(ZONE)).date()
         try:
             rows = self.entries(last - WEEK, last)
         except (RuntimeError, OSError, ValueError) as exc:

@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "MailingAddress1": "8263 TEST ST",
+   "MailingCity": "MC LEANSBORO",
+   "MailingPostalCode": "62859",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER FDEA23",
+   "Name2": "TESTOWNER 327BDF",
+   "OBJECTID": 1,
+   "ParcelNumber": "12-22-36-400-004",
+   "SitusAddress1": "3193 TEST ST",
+   "SitusCity": "PATOKA",
+   "SitusPostalCode": 62875,
+   "StateCodeClass": 40,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 35332
+  },
+  {
+   "MailingAddress1": "",
+   "MailingCity": "",
+   "MailingPostalCode": "",
+   "MailingState": "",
+   "Name1": "",
+   "Name2": "",
+   "OBJECTID": 2,
+   "ParcelNumber": "12-22-34-400-005",
+   "SitusAddress1": "",
+   "SitusCity": "",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 0,
+   "TaxYear": 0,
+   "TotalAssessedValue": 0
+  },
+  {
+   "MailingAddress1": "1259 TEST ST",
+   "MailingCity": "VANDALIA",
+   "MailingPostalCode": "62471",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 36C731",
+   "Name2": "TESTOWNER 6DDFBC",
+   "OBJECTID": 3,
+   "ParcelNumber": "12-22-36-400-003",
+   "SitusAddress1": "8988 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 14510
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 4,
+   "ParcelNumber": "12-22-36-400-002",
+   "SitusAddress1": "7318 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 14843
+  },
+  {
+   "MailingAddress1": "8215 TEST ST",
+   "MailingCity": "CENTRALIA",
+   "MailingPostalCode": "62801",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4E8B2C",
+   "Name2": "",
+   "OBJECTID": 5,
+   "ParcelNumber": "12-22-33-400-001",
+   "SitusAddress1": "934 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 11,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 2787
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 6,
+   "ParcelNumber": "12-22-35-300-006",
+   "SitusAddress1": "4805 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 7667
+  },
+  {
+   "MailingAddress1": "2650 TEST ST",
+   "MailingCity": "ROXANA",
+   "MailingPostalCode": "62084",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 0F7C51",
+   "Name2": "TESTOWNER F5F54A",
+   "OBJECTID": 7,
+   "ParcelNumber": "12-22-34-300-003",
+   "SitusAddress1": "7751 TEST ST",
+   "SitusCity": "PATOKA",
+   "SitusPostalCode": 62875,
+   "StateCodeClass": 29,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 3309
+  },
+  {
+   "MailingAddress1": "2298 TEST ST",
+   "MailingCity": "SANDOVAL",
+   "MailingPostalCode": "62882",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 3C7503",
+   "Name2": "",
+   "OBJECTID": 8,
+   "ParcelNumber": "12-22-35-400-002",
+   "SitusAddress1": "6407 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 13015
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 9,
+   "ParcelNumber": "12-22-35-300-003",
+   "SitusAddress1": "4153 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 12351
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 10,
+   "ParcelNumber": "12-22-35-300-005",
+   "SitusAddress1": "5278 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 11,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 8094
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 11,
+   "ParcelNumber": "12-22-34-400-004",
+   "SitusAddress1": "7857 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 6084
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 12,
+   "ParcelNumber": "12-22-34-300-005",
+   "SitusAddress1": "1004 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 3596
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 2F5B8A",
+   "Name2": "TESTOWNER 427A65",
+   "OBJECTID": 13,
+   "ParcelNumber": "12-22-34-300-004",
+   "SitusAddress1": "3429 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 20,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 3776
+  },
+  {
+   "MailingAddress1": "1259 TEST ST",
+   "MailingCity": "VANDALIA",
+   "MailingPostalCode": "62471",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 36C731",
+   "Name2": "TESTOWNER 6DDFBC",
+   "OBJECTID": 14,
+   "ParcelNumber": "12-22-36-400-001",
+   "SitusAddress1": "3812 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 30106
+  },
+  {
+   "MailingAddress1": "1943 TEST ST",
+   "MailingCity": "STERLING",
+   "MailingPostalCode": "61081",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER B2E895",
+   "Name2": "",
+   "OBJECTID": 15,
+   "ParcelNumber": "12-22-36-300-003",
+   "SitusAddress1": "4363 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 15560
+  },
+  {
+   "MailingAddress1": "7148 TEST ST",
+   "MailingCity": "SPRINGFIELD",
+   "MailingPostalCode": "62711",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 76A4BD",
+   "Name2": "",
+   "OBJECTID": 16,
+   "ParcelNumber": "12-22-36-300-002",
+   "SitusAddress1": "5474 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 15157
+  },
+  {
+   "MailingAddress1": "2233 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 347151",
+   "Name2": "",
+   "OBJECTID": 17,
+   "ParcelNumber": "12-22-36-300-001",
+   "SitusAddress1": "1358 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 31703
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 18,
+   "ParcelNumber": "12-22-34-400-003",
+   "SitusAddress1": "6709 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 4240
+  },
+  {
+   "MailingAddress1": "",
+   "MailingCity": "",
+   "MailingPostalCode": "",
+   "MailingState": "",
+   "Name1": "",
+   "Name2": "",
+   "OBJECTID": 19,
+   "ParcelNumber": "12-22-31-400-001",
+   "SitusAddress1": "",
+   "SitusCity": "",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 0,
+   "TaxYear": 0,
+   "TotalAssessedValue": 0
+  },
+  {
+   "MailingAddress1": "9000 TEST ST",
+   "MailingCity": "HOYLETON",
+   "MailingPostalCode": "62803",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER A5D15C",
+   "Name2": "",
+   "OBJECTID": 20,
+   "ParcelNumber": "12-22-35-400-003",
+   "SitusAddress1": "5566 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 29342
+  },
+  {
+   "MailingAddress1": "8213 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 347151",
+   "Name2": "",
+   "OBJECTID": 21,
+   "ParcelNumber": "12-22-35-400-001",
+   "SitusAddress1": "4626 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 16885
+  },
+  {
+   "MailingAddress1": "6574 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 57C23E",
+   "Name2": "",
+   "OBJECTID": 22,
+   "ParcelNumber": "12-22-36-200-004",
+   "SitusAddress1": "2528 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 8530
+  },
+  {
+   "MailingAddress1": "2818 TEST ST",
+   "MailingCity": "VANDALIA",
+   "MailingPostalCode": "62471",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 844B0B CO",
+   "Name2": "",
+   "OBJECTID": 23,
+   "ParcelNumber": "12-22-35-300-004",
+   "SitusAddress1": "8983 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 11509
+  },
+  {
+   "MailingAddress1": "2818 TEST ST",
+   "MailingCity": "VANDALIA",
+   "MailingPostalCode": "62471",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 844B0B CO",
+   "Name2": "",
+   "OBJECTID": 24,
+   "ParcelNumber": "12-22-35-300-002",
+   "SitusAddress1": "5876 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 7344
+  },
+  {
+   "MailingAddress1": "7191 TEST ST",
+   "MailingCity": "PATOKA",
+   "MailingPostalCode": "62875",
+   "MailingState": "IL",
+   "Name1": "TESTOWNER 4288B4",
+   "Name2": "",
+   "OBJECTID": 25,
+   "ParcelNumber": "12-22-35-300-001",
+   "SitusAddress1": "2037 TEST ST",
+   "SitusCity": "POPE TOWNSHIP",
+   "SitusPostalCode": 0,
+   "StateCodeClass": 21,
+   "TaxYear": 2026,
+   "TotalAssessedValue": 6629
+  }
+ ],
+ "layer": "https://services6.arcgis.com/Z4Q9ZsVmYEJy5ct5/arcgis/rest/services/Parcels_Fayette2/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.1387429,
+    38.7391139
+   ]
+  },
+  {
+   "centroid": [
+    -89.1824728,
+    38.7390901
+   ]
+  },
+  {
+   "centroid": [
+    -89.1407443,
+    38.7382438
+   ]
+  },
+  {
+   "centroid": [
+    -89.145323,
+    38.7385019
+   ]
+  },
+  {
+   "centroid": [
+    -89.2002859,
+    38.7446706
+   ]
+  },
+  {
+   "centroid": [
+    -89.1685816,
+    38.7392826
+   ]
+  },
+  {
+   "centroid": [
+    -89.1920923,
+    38.7395862
+   ]
+  },
+  {
+   "centroid": [
+    -89.1639264,
+    38.7394084
+   ]
+  },
+  {
+   "centroid": [
+    -89.1732187,
+    38.7398688
+   ]
+  },
+  {
+   "centroid": [
+    -89.1685627,
+    38.741464
+   ]
+  },
+  {
+   "centroid": [
+    -89.1825459,
+    38.7408777
+   ]
+  },
+  {
+   "centroid": [
+    -89.1866007,
+    38.7412365
+   ]
+  },
+  {
+   "centroid": [
+    -89.1889432,
+    38.7416926
+   ]
+  },
+  {
+   "centroid": [
+    -89.1430053,
+    38.7420411
+   ]
+  },
+  {
+   "centroid": [
+    -89.1488031,
+    38.7405065
+   ]
+  },
+  {
+   "centroid": [
+    -89.1511303,
+    38.7406198
+   ]
+  },
+  {
+   "centroid": [
+    -89.1546115,
+    38.7407751
+   ]
+  },
+  {
+   "centroid": [
+    -89.1821145,
+    38.7430843
+   ]
+  },
+  {
+   "centroid": [
+    -89.2324455,
+    38.743727
+   ]
+  },
+  {
+   "centroid": [
+    -89.1592576,
+    38.7410036
+   ]
+  },
+  {
+   "centroid": [
+    -89.1638949,
+    38.7430519
+   ]
+  },
+  {
+   "centroid": [
+    -89.142992,
+    38.7444739
+   ]
+  },
+  {
+   "centroid": [
+    -89.1685439,
+    38.7436455
+   ]
+  },
+  {
+   "centroid": [
+    -89.172024,
+    38.7434364
+   ]
+  },
+  {
+   "centroid": [
+    -89.1743169,
+    38.7435392
+   ]
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.arcgis.com/wo5fW92fw29t7IR3/arcgis/rest/services/TaxParcels2026/FeatureServer/47",
+ "rows": [
+  {
+   "BookPage": "B8737 P296     ",
+   "MapLot": "010-040-D",
+   "OBJECTID": 2,
+   "Sale_Date": 1240358400000,
+   "Sale_Price": 0
+  },
+  {
+   "BookPage": "B8112 P118         ",
+   "MapLot": "005-041-00G",
+   "OBJECTID": 3,
+   "Sale_Date": 1297123200000,
+   "Sale_Price": 1633
+  },
+  {
+   "BookPage": "B3502P293   ",
+   "MapLot": "013-001",
+   "OBJECTID": 4,
+   "Sale_Date": 812505600000,
+   "Sale_Price": 30000
+  },
+  {
+   "BookPage": "B9768 P239            ",
+   "MapLot": "004-157-00B",
+   "OBJECTID": 5,
+   "Sale_Date": 1700524800000,
+   "Sale_Price": 77500
+  },
+  {
+   "BookPage": "B9492 P336 B9969 P317          ",
+   "MapLot": "007-028",
+   "OBJECTID": 8,
+   "Sale_Date": 1478736000000,
+   "Sale_Price": 100300
+  },
+  {
+   "BookPage": "B4182P145 ",
+   "MapLot": "004-071-A",
+   "OBJECTID": 9,
+   "Sale_Date": 917827200000,
+   "Sale_Price": 36000
+  },
+  {
+   "BookPage": "B4461P139 ",
+   "MapLot": "009-017",
+   "OBJECTID": 10,
+   "Sale_Date": 954547200000,
+   "Sale_Price": 80000
+  },
+  {
+   "BookPage": "B9005 P267  ",
+   "MapLot": "014-006",
+   "OBJECTID": 11,
+   "Sale_Date": 1412035200000,
+   "Sale_Price": 0
+  },
+  {
+   "BookPage": "B6386P164      ",
+   "MapLot": "004-028-F",
+   "OBJECTID": 12,
+   "Sale_Date": 1117584000000,
+   "Sale_Price": 230000
+  },
+  {
+   "BookPage": "B1280P0317 B5001P191      ",
+   "MapLot": "007-054",
+   "OBJECTID": 13,
+   "Sale_Date": 1689897600000,
+   "Sale_Price": 0
+  },
+  {
+   "BookPage": "B9575 P25-27 ",
+   "MapLot": "004-095",
+   "OBJECTID": 14,
+   "Sale_Date": 1582675200000,
+   "Sale_Price": 0
+  },
+  {
+   "BookPage": "B1105P350 B0973P120 B3750P242",
+   "MapLot": "009-010",
+   "OBJECTID": 17,
+   "Sale_Date": 1310342400000,
+   "Sale_Price": 0
+  },
+  {
+   "BookPage": "B3408P001 ",
+   "MapLot": "003-068",
+   "OBJECTID": 18,
+   "Sale_Date": 796694400000,
+   "Sale_Price": 50000
+  },
+  {
+   "BookPage": "B8949 P291",
+   "MapLot": "002-005-00B",
+   "OBJECTID": 19,
+   "Sale_Date": 1404864000000,
+   "Sale_Price": 112500
+  },
+  {
+   "BookPage": "B2649P0182  ",
+   "MapLot": "002-009",
+   "OBJECTID": 21,
+   "Sale_Date": 662688000000,
+   "Sale_Price": 42175
+  },
+  {
+   "BookPage": "B4226P224 ",
+   "MapLot": "009-030",
+   "OBJECTID": 22,
+   "Sale_Date": 925516800000,
+   "Sale_Price": 11500
+  },
+  {
+   "BookPage": "B8276 P280 ",
+   "MapLot": "002-042",
+   "OBJECTID": 23,
+   "Sale_Date": 1751241600000,
+   "Sale_Price": 0
+  },
+  {
+   "BookPage": "B4147P298",
+   "MapLot": "001-033-A",
+   "OBJECTID": 24,
+   "Sale_Date": 912470400000,
+   "Sale_Price": 106000
+  },
+  {
+   "BookPage": "B9036 P137         ",
+   "MapLot": "001-002",
+   "OBJECTID": 27,
+   "Sale_Date": 1416182400000,
+   "Sale_Price": 0
+  },
+  {
+   "BookPage": "B7881 P184 ",
+   "MapLot": "001-002-C",
+   "OBJECTID": 28,
+   "Sale_Date": 1265932800000,
+   "Sale_Price": 12000
+  },
+  {
+   "BookPage": "B4831P036",
+   "MapLot": "001-002-A",
+   "OBJECTID": 29,
+   "Sale_Date": 1004572800000,
+   "Sale_Price": 55000
+  },
+  {
+   "BookPage": "B10357 P349",
+   "MapLot": "001-002-B",
+   "OBJECTID": 30,
+   "Sale_Date": 1588204800000,
+   "Sale_Price": 540000
+  },
+  {
+   "BookPage": "B7669 P99 ",
+   "MapLot": "001-002-002",
+   "OBJECTID": 31,
+   "Sale_Date": 1239840000000,
+   "Sale_Price": 72000
+  },
+  {
+   "BookPage": "B9970 P246",
+   "MapLot": "001-002-003",
+   "OBJECTID": 32,
+   "Sale_Date": 1541030400000,
+   "Sale_Price": 381000
+  },
+  {
+   "BookPage": "B4824P317",
+   "MapLot": "001-002-004",
+   "OBJECTID": 33,
+   "Sale_Date": 1193616000000,
+   "Sale_Price": 83000
+  }
+ ],
+ "where": "(Sale_Date IS NOT NULL)"
+}

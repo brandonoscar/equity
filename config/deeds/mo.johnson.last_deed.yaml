@@ -1,0 +1,30 @@
+source_id: mo.johnson.last_deed
+state: MO
+min_interval_s: 2.1
+county_fips: "29101"
+# Johnson County MO parcel layer on IntegrityGIS (the Assessor's public map; 28,087 rows, 26,556
+# with date_acquire on 2026-12-23, 17,641 of them since 2016-12-11, the newest of late 2026): the last
+# deed the Assessor holds for each parcel with the day the owner acquired it. deed_bkpg is
+# the deed book and page.
+# No price, seller or buyer is labelled. prev_owner, the owner before, is not loaded: the layer does not
+# say that this is the seller.
+# Rows dated before 1901 or after today (mistyped) are not read.
+api: arcgis
+layer_url: https://johnsongis.integritygis.com/Geocortex/Essentials/REST/sites/Johnson_County_MO/map/mapservices/2/rest/services/x/MapServer/8
+where: "PID IS NOT NULL AND date_acquire >= DATE '1901-01-01' AND date_acquire <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PID, date_acquire, deed_bkpg]
+date_field: date_acquire
+date_format: {date_acquire: epoch_ms}   # deeds of 1966 to 1973 are small numbers
+single_partition: true
+uid: [PID, date_acquire, deed_bkpg]   # a parcel drawn as several shapes repeats
+doc_type: DEED
+doc_type_raw: Johnson County MO assessor last deed
+parties: []   # the layer names the current owner, not the parties to the deed
+parcel: {kind: pin, field: PID, county_fips: "29101"}
+terms:
+  url: https://johnsongis.integritygis.com/Geocortex/Essentials/REST/sites/Johnson_County_MO
+  summary: "Johnson County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Johnson_County_MO; public, no login, token, CAPTCHA or fee. Map service copyrightText and description are empty (read 2026-12-23); no licence, copyright, redistribution or automated-access text was found for the site. johnsongis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,29 @@
+source_id: ks.montgomery.last_sale
+state: KS
+county_fips: "20125"
+# Montgomery County KS parcel layer (the layer ks.montgomery.parcels reads; 23,124 rows, 5,468
+# with SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Only sales
+# since 2016 are published. Book / Page are the deed reference; ValidSale (the appraiser's sale
+# test) is kept as doc_type_raw. No seller or buyer is published. One DEED instrument per parcel
+# and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 20125-<ParcelID>: the ks.montgomery.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services8.arcgis.com/NlV1tPHJ1eShmjwO/arcgis/rest/services/MontgomeryCountyKS_BeaconUpdated/FeatureServer/2
+where: "SaleDate >= DATE '1901-01-01' AND SaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, SaleDate, SalePrice, Book, Page, ValidSale]
+date_field: SaleDate
+single_partition: true
+uid: [ParcelID, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: ValidSale}
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelID, county_fips: "20125"}   # = ks.montgomery.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2a10226efdb64c6484270318d29f7512
+  summary: "Montgomery County, Kansas ArcGIS Online organization (urlKey mgcoks2), public hosted feature service, no login, token or fee. Item description, licenseInfo and accessInformation empty (read 2026-12-18); none of the org's 6 public items states a licence or use restriction. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free
+use_restrictions: [no_mailing_list, no_resale]

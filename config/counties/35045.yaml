@@ -1,0 +1,37 @@
+source_id: nm.san_juan.parcels
+state: NM
+# San Juan County (Aztec) parcels joined to the Assessor's account data, on the County's ArcGIS
+# Server (webmaps.sjcounty.net, map service Parcel_Data_with_Child, layer 0
+# 'Smart_Gov_Parcel_Data_20261215'; 44,737 rows for 43,811 UPCs on 2026-12-18, NAME1 filled on
+# 44,677, data last edited 2026-12): owner names, mailing address, location address (filled on
+# 37,117 rows) and the last deed's book/page. The same owner and address data is published in the
+# County's public vector map (PublicMaps/SJCNM_VectorMap layer 30 'Parcels', a join with dotted
+# field names). No values.
+# A UPC with several rows (CHILDPARCEL / PARENTPARCEL splits) uses the lowest OBJECTID row.
+layer_url: https://webmaps.sjcounty.net/arcgis/rest/services/Parcel_Data_with_Child/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "045"}
+fields:
+  parcel_id: PARCELNB    # the 13-digit UPC ('2051174006150'); ACCOUNTNO ('R0072769') is the tax account
+  owner1: NAME1
+  owner2: NAME2
+  mail_line1: ADDRESS
+  mail_city: OWNERADDRESS_CITY
+  mail_state: OWNERADDRESS_STATE
+  mail_zip: OWNERADDRESS_ZIP   # 5 or 9 digits; the first 5 are read
+  situs_line1: LocationAddress
+  situs_city: LocationCity
+  situs_state: {const: NM}
+  situs_zip: LocationZip
+  deed_book: BOOK
+  deed_page: PAGE
+value_basis: "No value or tax-year fields in this layer. BOOK / PAGE = book and page of the last deed; RECEPTNO is its reception number ('202008606' or '2014-00512') with no recording date, so no instrument row is written. CITYSTATEZIP repeats the split mailing columns and is not mapped; ACCTTYPE, legal description and subdivision columns are not mapped."
+terms:
+  url: https://webmaps.sjcounty.net/arcgis/rest/services/Parcel_Data_with_Child/MapServer
+  summary: "San Juan County, NM ArcGIS Server (webmaps.sjcounty.net), public map service, no login, token or fee; the same parcel owner data is in the County's PublicMaps folder (SJCNM_VectorMap, SJCNM_ParcelMap 'SJC Counter Map Assessors Office'). No copyrightText, licenseInfo or use-constraint text on the services (read 2026-12-18); the service description is the unfilled template text. No GIS terms of use were found for the County. webmaps.sjcounty.net/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

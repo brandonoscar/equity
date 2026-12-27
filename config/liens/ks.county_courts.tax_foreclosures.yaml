@@ -1,0 +1,109 @@
+source_id: ks.county_courts.tax_foreclosures
+state: KS
+county_fips: "20"   # 16 counties; each row's county comes from its site
+# Kansas tax foreclosure cases of 2026 (K.S.A. 79-2801 ff.), read 2026-12-23: the county sues the
+# owners of parcels whose real estate taxes went unpaid for years (three or more, by the years
+# printed) and sells what is not redeemed. Klenda Austerman LLC, the counties' lawyer in these
+# cases, posts each petition and notice of judicial sale, stamped by the court clerk. Exhibit A
+# lists, for every parcel still in the case, its number, legal description, address, delinquent
+# years, the amount to redeem (an estimate at filing) and the owner of record. One form for all
+# counties, so one parser (equity.adapters.sale_listings.ks_tax_petition).
+# Dated by the filing stamp: a parcel redeemed or sold since stays. The latest document is read
+# where there are several: the notice of sale for Bourbon (sold, awaiting confirmation when read),
+# Kingman (sale December 22, 2026) and Ottawa (December 28, 2026), the petition for the others.
+# The parcel number is the state's 16-digit one in Bourbon, Clark, Crawford, Dickinson, Harper,
+# Linn and Miami and in part of Kingman; 278 of 280 in Crawford, Dickinson and Harper are in those
+# counties' parcel layers. The other counties print a local tax number, which is not linked.
+# Not read: Seward's notice (2 parcels, no owner printed). A parcel marked REDEEMED or DROPPED is
+# left out by the parser. Linn's 2025 sale is also ks.linn.tax_sale, an older case. New files get
+# new addresses on https://klendalaw.com/taxsales/: update `sites`. Debt kind: tax_delinquency.
+api: listing
+parser: ks_tax_petition
+url: https://klendalaw.com/taxsales/
+sites:
+  bourbon:
+    county: Bourbon
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/10/BB-Notice-of-Sale.pdf
+  brown:
+    county: Brown
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/08/2026-BR-Amended-Petition.pdf
+  clark:
+    county: Clark
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/09/CA-Amended-Petition.pdf
+  cloud:
+    county: Cloud
+    urls:
+      - https://staging.klendalaw.com/wp-content/uploads/2026/06/CD-Amended-Petition.pdf
+  crawford:
+    county: Crawford
+    urls:
+      - https://staging.klendalaw.com/wp-content/uploads/2026/05/CR-1st-Amd-Petition.pdf
+  dickinson:
+    county: Dickinson
+    urls:
+      - https://staging.klendalaw.com/wp-content/uploads/2026/05/DK-Petition.pdf
+  harper:
+    county: Harper
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/10/HP-Petition.pdf
+  jewell:
+    county: Jewell
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/12/JW-Amended-Petition.pdf
+  kingman:
+    county: Kingman
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/11/KM-Notice-of-Judicial-Sale.pdf
+  linn:
+    county: Linn
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/07/LN-Petition-Case-1.pdf
+      - https://klendalaw.com/wp-content/uploads/2026/07/LN-Petition-Case-2.pdf
+  meade:
+    county: Meade
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/09/ME-Amended-Petition.pdf
+  miami:
+    county: Miami
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/11/MI-Petition.pdf
+  mitchell:
+    county: Mitchell
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/11/MC-Petition.pdf
+  ottawa:
+    county: Ottawa
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/11/2026-11-16-Notice-of-Judical-Sale.pdf
+  washington:
+    county: Washington
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/08/WS-Amended-Petition.pdf
+  woodson:
+    county: Woodson
+    urls:
+      - https://klendalaw.com/wp-content/uploads/2026/09/WO-Amended-Petition.pdf
+county_name_field: county
+date_field: listed_on
+uid: [case_no, parcel_no]   # 'CD-2026-CV-000012', '2'
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Kansas county tax foreclosure case (delinquent real estate tax)
+amount: amount
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: line1, city: city, state_const: KS, zip: zip}   # the property
+  - {role: creditor, const: Kansas county treasurer (delinquent real estate tax), person_names: false}
+parcel: {kind: pin, field: state_parcel}   # county from the row (county_name_field)
+extra_pii: [legal, location, line1, care_of]
+use_restrictions: [no_commercial_name_address_lists]
+min_interval_s: 5.0
+terms:
+  url: https://klendalaw.com/legal-disclaimer/
+  summary: "Court filings the counties' lawyer posts for bidders on its public site, no login, CAPTCHA or fee; robots.txt of klendalaw.com and staging.klendalaw.com (where the page links some files) disallows nothing. The legal disclaimer (read 2026-12-23) says only that the site is general information, not legal advice; no term bars automated reading or reuse. K.S.A. 45-230 bars using names and addresses from public records to sell to the people listed: see use_restrictions."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

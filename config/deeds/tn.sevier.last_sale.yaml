@@ -1,0 +1,28 @@
+source_id: tn.sevier.last_sale
+state: TN
+county_fips: "47155"
+# Sevier County TN parcel layer (the layer tn.sevier.parcels reads; 86,193 rows, 84,257 with
+# SALEDATE on 2026-12-23): each parcel's latest sale as the layer carries it. DEED_BOOK /
+# DEED_PAGE are the deed reference, TYPEINSTR (the kind of instrument) is kept as doc_type_raw.
+# No seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 47155-<GISLINK>: the tn.sevier.parcels
+# key. Read whole in one pass.
+api: arcgis
+layer_url: https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/Parcel_Sevier_County/FeatureServer/0
+where: "SALEDATE >= DATE '1901-01-01' AND SALEDATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, GISLINK, SALEDATE, PRICE, DEED_BOOK, DEED_PAGE, TYPEINSTR]
+date_field: SALEDATE
+single_partition: true
+uid: [GISLINK, SALEDATE]
+doc_type: DEED
+doc_type_raw: {field: TYPEINSTR}
+consideration: PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GISLINK, county_fips: "47155"}   # = tn.sevier.parcels parcel_id
+terms:
+  url: https://services1.arcgis.com/Qu4yM4JJvNoC2GKw/arcgis/rest/services/Parcel_Sevier_County/FeatureServer
+  summary: "Public hosted feature layer of the Sevier County GIS (TN) ArcGIS Online organization (SC-GIS; item 954b296e00bf455b83240160c95df42c 'Parcel_Sevier_County', owner a county GIS account, modified 2026-09), no login, token or fee. Service description 'Sevier County Parcels'; copyrightText, item licenseInfo and accessInformation are empty, and the county's other parcel items and public GIS map carry no licence or use-constraint text (read 2026-12-22); the only licence in the org is Esri's Apache-2.0 notice on the Hub site template (Esri's software, not the parcel data). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

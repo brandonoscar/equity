@@ -1,0 +1,358 @@
+{
+ "attributes": [
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": null,
+   "OBJECTID": 1,
+   "OWNER_NAME": "TESTOWNER 4E2566 LLC",
+   "PARCEL_ID": "001-01001000",
+   "STREET_ADDRESS": "7888 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 2,
+   "OWNER_NAME": "TESTOWNER 4E2566 LLC",
+   "PARCEL_ID": "001-01003000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 3,
+   "OWNER_NAME": "TESTOWNER 0EEC5B LLC",
+   "PARCEL_ID": "001-01003008",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 4,
+   "OWNER_NAME": "TESTOWNER 0EEC5B LLC",
+   "PARCEL_ID": "001-01007000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 5,
+   "OWNER_NAME": "TESTOWNER 1F495C",
+   "PARCEL_ID": "002-01001000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 6,
+   "OWNER_NAME": "TESTOWNER 1A9EDC",
+   "PARCEL_ID": "002-01002000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 7,
+   "OWNER_NAME": "TESTOWNER C7A255",
+   "PARCEL_ID": "002-01005000",
+   "STREET_ADDRESS": "3947 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 8,
+   "OWNER_NAME": "TESTOWNER 1A9EDC",
+   "PARCEL_ID": "002-01006000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 9,
+   "OWNER_NAME": "TESTOWNER 1A9EDC",
+   "PARCEL_ID": "002-01007000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 10,
+   "OWNER_NAME": "TESTOWNER 8DC85E",
+   "PARCEL_ID": "002-01008000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 11,
+   "OWNER_NAME": "TESTOWNER 1A7B0A",
+   "PARCEL_ID": "002-01009000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 12,
+   "OWNER_NAME": "TESTOWNER 38D07A",
+   "PARCEL_ID": "002-01010000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 13,
+   "OWNER_NAME": "TESTOWNER 155BEA",
+   "PARCEL_ID": "003-01001001",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 14,
+   "OWNER_NAME": "TESTOWNER F8EE27 LLC",
+   "PARCEL_ID": "003-01001002",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": null,
+   "OBJECTID": 15,
+   "OWNER_NAME": "TESTOWNER 92C221",
+   "PARCEL_ID": "003-01002000",
+   "STREET_ADDRESS": "8721 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 16,
+   "OWNER_NAME": "TESTOWNER F17298",
+   "PARCEL_ID": "003-01003000",
+   "STREET_ADDRESS": "6501 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 17,
+   "OWNER_NAME": "TESTOWNER 7B9371",
+   "PARCEL_ID": "003-01004000",
+   "STREET_ADDRESS": "6304 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 18,
+   "OWNER_NAME": "TESTOWNER CDA359",
+   "PARCEL_ID": "003-01005000",
+   "STREET_ADDRESS": "5076 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 19,
+   "OWNER_NAME": "TESTOWNER 1F5742",
+   "PARCEL_ID": "003-01006000",
+   "STREET_ADDRESS": "5451 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 20,
+   "OWNER_NAME": "TESTOWNER 02DBCB",
+   "PARCEL_ID": "003-01008000",
+   "STREET_ADDRESS": "3120 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 21,
+   "OWNER_NAME": "TESTOWNER 86F919",
+   "PARCEL_ID": "003-01009000",
+   "STREET_ADDRESS": "8507 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 22,
+   "OWNER_NAME": "TESTOWNER 72A5FB",
+   "PARCEL_ID": "003-01010000",
+   "STREET_ADDRESS": "1656 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 23,
+   "OWNER_NAME": "TESTOWNER D035B2",
+   "PARCEL_ID": "003-01011000",
+   "STREET_ADDRESS": "6358 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "RA",
+   "OBJECTID": 24,
+   "OWNER_NAME": "TESTOWNER B31C3D",
+   "PARCEL_ID": "003-01012000",
+   "STREET_ADDRESS": "807 TEST ST"
+  },
+  {
+   "BldgActualYearBuilt": null,
+   "LAND_USE_CODE": "M1",
+   "OBJECTID": 25,
+   "OWNER_NAME": "TESTOWNER 30409D LLC",
+   "PARCEL_ID": "003-01016000",
+   "STREET_ADDRESS": "4032 TEST ST"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/W8nsWsU3ZKxVPuk7/arcgis/rest/services/HenryCountyParcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -84.3271989,
+    33.4346752
+   ]
+  },
+  {
+   "centroid": [
+    -84.3369249,
+    33.427578
+   ]
+  },
+  {
+   "centroid": [
+    -84.3508872,
+    33.4354318
+   ]
+  },
+  {
+   "centroid": [
+    -84.3514236,
+    33.433546
+   ]
+  },
+  {
+   "centroid": [
+    -84.3479081,
+    33.4166452
+   ]
+  },
+  {
+   "centroid": [
+    -84.3474191,
+    33.41327
+   ]
+  },
+  {
+   "centroid": [
+    -84.3242939,
+    33.403748
+   ]
+  },
+  {
+   "centroid": [
+    -84.3272532,
+    33.4133036
+   ]
+  },
+  {
+   "centroid": [
+    -84.3339055,
+    33.413933
+   ]
+  },
+  {
+   "centroid": [
+    -84.3444945,
+    33.4064957
+   ]
+  },
+  {
+   "centroid": [
+    -84.3288913,
+    33.4074916
+   ]
+  },
+  {
+   "centroid": [
+    -84.3413751,
+    33.4176274
+   ]
+  },
+  {
+   "centroid": [
+    -84.3515551,
+    33.4000517
+   ]
+  },
+  {
+   "centroid": [
+    -84.3536064,
+    33.3980495
+   ]
+  },
+  {
+   "centroid": [
+    -84.3506483,
+    33.4001892
+   ]
+  },
+  {
+   "centroid": [
+    -84.3497744,
+    33.4003686
+   ]
+  },
+  {
+   "centroid": [
+    -84.3250332,
+    33.4029422
+   ]
+  },
+  {
+   "centroid": [
+    -84.3252415,
+    33.4019716
+   ]
+  },
+  {
+   "centroid": [
+    -84.3260742,
+    33.4015415
+   ]
+  },
+  {
+   "centroid": [
+    -84.32525,
+    33.4003751
+   ]
+  },
+  {
+   "centroid": [
+    -84.3249858,
+    33.3994838
+   ]
+  },
+  {
+   "centroid": [
+    -84.3249391,
+    33.3986836
+   ]
+  },
+  {
+   "centroid": [
+    -84.3244466,
+    33.3975522
+   ]
+  },
+  {
+   "centroid": [
+    -84.324444,
+    33.3964432
+   ]
+  },
+  {
+   "centroid": [
+    -84.3252473,
+    33.3881046
+   ]
+  }
+ ],
+ "where": "(PARCEL_ID IS NOT NULL AND PARCEL_ID <> '' AND OWNER_NAME > ' ') AND (1=1)"
+}

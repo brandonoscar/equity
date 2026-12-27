@@ -1,0 +1,46 @@
+source_id: md.frederick.excess_proceeds
+state: MD
+county_fips: "24021"   # Frederick County
+# Frederick County (MD) Treasury 'Excess Tax Sale Proceeds as of 11-10-2026' (PDF, 6 pages, 66
+# accounts on 2026-12-23): money left over after a tax sale certificate holder foreclosed and
+# paid the balance of the bid, held for the owner at the time of the sale (MD Tax-Property
+# 14-818): that owner and the owner's address, the account number, the tax sale date and the
+# property. The list prints NO AMOUNT. Each row is OTHER with the owner as role 'other' (a
+# possible claimant, not a debtor). An owner's second account is printed on the address line,
+# so that row names no owner. Accounts are rewritten to SDAT's ACCTID (county code 11).
+api: pdf
+url: https://www.frederickcountymd.gov/DocumentCenter/View/339056
+pdf_engine: pdfminer
+header: (every line)
+pdf_blocks:
+  start: '[0-9]{2}-[0-9]{6}\s*[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}'
+  drop: 'NAME & ADDRESS|LOCATION OF|ACCOUNT #|TAX SALE'
+  run_sep: " | "
+  line_sep: " ;; "
+  fields:
+    owner_at_sale: '^(?!P\.? ?O\.? BOX|C/O)([^|;]+?)[ |]+[0-9]{2}-[0-9]{6}'
+    account_no: '([0-9]{2}-[0-9]{6})[ |]*[0-9]{1,2}/'
+    tax_sale_date: '[0-9]{2}-[0-9]{6}[ |]*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+    property_text: '[0-9]{2}-[0-9]{6}[ |]*[0-9/]{8,10}[ |]+([^|;]+?)(?: [|;]|$)'
+    own_line1: ';; ((?:[0-9]+|P\.? ?O\.? BOX)[^|;]*?) ;; [^;,|]+, *[A-Z]{2} +[0-9]{5}'
+    own_city: ';; ([^;,|0-9]+), *[A-Z]{2} +[0-9]{5}'
+    own_state: ';; [^;,|0-9]+, *([A-Z]{2}) +[0-9]{5}'
+    own_zip: ';; [^;,|0-9]+, *[A-Z]{2} +([0-9]{5}(?:-[0-9]{4})?)'
+  require: [account_no, tax_sale_date]
+us_dates: [tax_sale_date]
+date_field: tax_sale_date
+uid: [account_no, tax_sale_date]
+doc_type: OTHER
+doc_type_raw: Frederick County excess tax sale proceeds
+surplus: {sale_type: tax_lien_certificate, holder: county}
+parties:
+  - {role: other, name: owner_at_sale, address: {line1: own_line1, city: own_city, state: own_state, zip: own_zip}}
+  - {role: other, const: "Treasury Department, Frederick County, Maryland", person_names: false}
+parcel: {kind: pin, field: account_no, county_fips: "24021", rewrite: {pattern: '^([0-9]{2})-([0-9]{6})$', replace: '11\1\2'}}
+extra_pii: [owner_at_sale, property_text, own_line1]
+terms:
+  url: https://www.frederickcountymd.gov/2005/Tax-Sale
+  summary: "Frederick County MD Treasury excess tax sale proceeds list, a free PDF linked from the county's Tax Sale page, no login, CAPTCHA or fee; no licence or reuse restriction on the page or in the file (read 2026-12-23). frederickcountymd.gov/robots.txt allows the page and the file with a 10 second crawl delay."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

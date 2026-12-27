@@ -1,0 +1,205 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,572.25",
+   "owner": "TESTOWNER 5253AE LLC",
+   "property": "TESTOWNER E53952",
+   "property_address": "1934 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "563.82",
+   "owner": "TESTOWNER 206971 LLC",
+   "property": "TESTOWNER C2382A",
+   "property_address": "2875 TEST ST",
+   "property_city": "Victoria",
+   "property_zip": "67671"
+  },
+  {
+   "amount_due": "5,637.09",
+   "owner": "TESTOWNER ED82A1 LLC",
+   "property": "TESTOWNER FCF305",
+   "property_address": "2812 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "5,223.18",
+   "owner": "TESTOWNER ED82A1 LLC",
+   "property": "TESTOWNER 3F5354",
+   "property_address": "",
+   "property_city": "HAYS",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "2,718.33",
+   "owner": "TESTOWNER DEABA9 LLC",
+   "property": "TESTOWNER 0704FF",
+   "property_address": "2307 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "3,298.45",
+   "owner": "TESTOWNER AB056B",
+   "property": "TESTOWNER 5B3545",
+   "property_address": "4847 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "393.05",
+   "owner": "TESTOWNER 8AC535",
+   "property": "TESTOWNER EB5396",
+   "property_address": "2227 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "1,009.28",
+   "owner": "TESTOWNER 8AC535",
+   "property": "TESTOWNER 44F89C",
+   "property_address": "7990 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "3,913.34",
+   "owner": "TESTOWNER 3A02E1 LLC",
+   "property": "TESTOWNER F240EF",
+   "property_address": "3624 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "159.11",
+   "owner": "TESTOWNER 3E62F2",
+   "property": "TESTOWNER 525A6F",
+   "property_address": "1502 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "2,208.50",
+   "owner": "TESTOWNER 58ECEF LLC",
+   "property": "TESTOWNER 487D36",
+   "property_address": "1105 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "14,960.52",
+   "owner": "TESTOWNER 58ECEF LLC",
+   "property": "TESTOWNER D2094C",
+   "property_address": "4476 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "1,573.51",
+   "owner": "TESTOWNER 6F977D",
+   "property": "TESTOWNER F45C7B",
+   "property_address": "8586 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "469.38",
+   "owner": "TESTOWNER 6F977D",
+   "property": "TESTOWNER 9978EB",
+   "property_address": "",
+   "property_city": "",
+   "property_zip": ""
+  },
+  {
+   "amount_due": "7,912.18",
+   "owner": "TESTOWNER 581B27",
+   "property": "TESTOWNER 54B064",
+   "property_address": "7561 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "66.11",
+   "owner": "TESTOWNER 581B27",
+   "property": "TESTOWNER 40F4A1",
+   "property_address": "2443 TEST ST",
+   "property_city": "Catharine",
+   "property_zip": "67627"
+  },
+  {
+   "amount_due": "509.11",
+   "owner": "TESTOWNER 581B27",
+   "property": "TESTOWNER 0468A7",
+   "property_address": "",
+   "property_city": "",
+   "property_zip": ""
+  },
+  {
+   "amount_due": "3,323.08",
+   "owner": "TESTOWNER 581B27",
+   "property": "TESTOWNER E448A4",
+   "property_address": "4997 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "1,350.44",
+   "owner": "TESTOWNER 8F72EE",
+   "property": "TESTOWNER 59A540",
+   "property_address": "1080 TEST ST",
+   "property_city": "Victoria",
+   "property_zip": "67671"
+  },
+  {
+   "amount_due": "528.05",
+   "owner": "TESTOWNER 460988",
+   "property": "TESTOWNER 661748",
+   "property_address": "1228 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "24,570.74",
+   "owner": "TESTOWNER A0EB30 LLC",
+   "property": "TESTOWNER B2D91D",
+   "property_address": "6977 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "984.54",
+   "owner": "TESTOWNER FA48A0",
+   "property": "TESTOWNER 896D33",
+   "property_address": "2569 TEST ST",
+   "property_city": "Ellis",
+   "property_zip": "67637"
+  },
+  {
+   "amount_due": "3,842.90",
+   "owner": "TESTOWNER 85C2DC",
+   "property": "TESTOWNER CD6261",
+   "property_address": "5954 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "1,246.94",
+   "owner": "TESTOWNER 8013A0",
+   "property": "TESTOWNER 84E682",
+   "property_address": "3308 TEST ST",
+   "property_city": "Hays",
+   "property_zip": "67601"
+  },
+  {
+   "amount_due": "1,786.33",
+   "owner": "TESTOWNER 698A49",
+   "property": "TESTOWNER BA979B",
+   "property_address": "",
+   "property_city": "",
+   "property_zip": ""
+  }
+ ],
+ "url": "https://www.ellisco.net/DocumentCenter/View/6093/2025-Delinquent-Real-Estate"
+}

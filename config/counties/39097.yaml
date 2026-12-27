@@ -1,0 +1,29 @@
+source_id: oh.madison.parcels
+state: OH
+# Madison County (OH) Engineer's parcels (26,176 rows on 2026-12-23, data last edited 2026-12): owner and address, site
+# address.
+# Ohio's statewide layer (oh.statewide.parcels) has no owner names.
+layer_url: https://services8.arcgis.com/HCOT30BFUWvevW8A/arcgis/rest/services/Parcels_Engineer/FeatureServer/13
+filter: "NAME IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "097"}
+fields:
+  parcel_id: {undashed: TAXPIN}   # '05-00184.000' -> '0500184000', the statewide layer's form
+  owner1: NAME               # 'LAST, FIRST M & FIRST M JTLV', the tax map's name
+  mail_line1: Owner_Cont     # the export's column order is street, city, country, name, state, ZIP
+  mail_city: Owner_Co_1
+  mail_state: Owner_Co_4
+  mail_zip: Owner_Co_5
+  situs_line1: PPAddress
+  situs_city: City
+  situs_zip: ZipCode
+value_basis: "The layer has no value fields; no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9264b400772c4c76969da85ef49b1c4e
+  summary: "Madison County (OH) Engineer ArcGIS Online account, item 'Parcels Engineer', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,30 @@
+source_id: ca.santaclara.parcels
+state: CA
+# Santa Clara County (CA) 'Parcels Public View' (County of Santa Clara Department of Planning and
+# Development, ArcGIS Online org SCC.Planning.Office; layer copyright 'County of Santa Clara',
+# description 'land information ... in the Santa Clara County Region as April 2026'; 505,060
+# rows for 496,633 APNs on 2026-12-22, data last edited 2026-12): APN, situs address, tax rate
+# area, year built, the latest recorded document number. NO owner names, mailing address or
+# values. Rows sharing an APN (stacked or multipart parcels) keep the lowest OBJECTID.
+layer_url: https://services2.arcgis.com/tcv2cMrq63AgvbHF/arcgis/rest/services/Parcels_Public_View/FeatureServer/0
+order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "085"}
+# Situs_Address_Full is one string, '<no> <street> <suffix> <CITY> CA <zip>-<zip4>', with no
+# comma: read with the line/city/ZIP rule. The line and ZIP split cleanly; the city part keeps
+# the trailing state token ('SAN JOSE CA'), since the rule takes everything after the street
+# suffix as the city. Blank on 16,247 rows (no situs written).
+situs_form: line_city_zip
+fields:
+  parcel_id: APN           # '09201021' (APNdashed '092-01-021' is not used)
+  situs_full: Situs_Address_Full
+  year_built: Year_Built   # '1996'; '0' or blank on 8,456 rows (no year written)
+value_basis: "NO OWNER NAMES, MAILING ADDRESS OR VALUES: the public layer has none, so no owner or assessment facts are emitted. Document_Number (the latest recorded document, e.g. '23499904') is not mapped: the layer carries no recording date, and a document number without a date writes no instrument. TRA, Previous_APN, Acres_Rec and Sq_Ft_Rec are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=beb8b2e587d1450792e66cf07d831616
+  summary: "County of Santa Clara Department of Planning and Development, ArcGIS Online item 'Parcels Public View' (owner SCC.Planning.Office), public hosted feature service, free, no login, token or fee. Item licenseInfo (read 2026-12-22): 'There are no Use Constraints. The user must be familiar with GIS software and web maps to use these data. No support on the use of software or webmaps is provided.' followed by an informational-purposes-only and no-liability disclaimer; no resale, redistribution, commercial-use or mailing-list clause. The county's own GIS servers (gis.sccgov.org, services.sccgov.org) answered 403 on 2026-12-22 and are not used. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

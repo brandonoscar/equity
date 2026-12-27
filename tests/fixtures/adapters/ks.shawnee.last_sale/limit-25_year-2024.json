@@ -1,0 +1,131 @@
+{
+ "layer": "https://maps.topeka.gov/arcgis/rest/services/ParcelPublishing/ParcelsWithCAMA/MapServer/0",
+ "rows": [
+  {
+   "OBJECTID": 34858121,
+   "PIN": "1773600001008000",
+   "recordeddate": 1788480000000
+  },
+  {
+   "OBJECTID": 34858123,
+   "PIN": "1893100001008010",
+   "recordeddate": 1729209600000
+  },
+  {
+   "OBJECTID": 34858125,
+   "PIN": "1873600001012000",
+   "recordeddate": 1391126400000
+  },
+  {
+   "OBJECTID": 34858126,
+   "PIN": "1873500001002040",
+   "recordeddate": 1475193600000
+  },
+  {
+   "OBJECTID": 34858127,
+   "PIN": "1873500001002030",
+   "recordeddate": 1656979200000
+  },
+  {
+   "OBJECTID": 34858128,
+   "PIN": "1883300001011000",
+   "recordeddate": 1456272000000
+  },
+  {
+   "OBJECTID": 34858129,
+   "PIN": "1883300001008010",
+   "recordeddate": 1565136000000
+  },
+  {
+   "OBJECTID": 34858130,
+   "PIN": "1883300001009000",
+   "recordeddate": 1524182400000
+  },
+  {
+   "OBJECTID": 34858132,
+   "PIN": "1773500001002000",
+   "recordeddate": 1192752000000
+  },
+  {
+   "OBJECTID": 34858133,
+   "PIN": "1773600001006000",
+   "recordeddate": 1379635200000
+  },
+  {
+   "OBJECTID": 34858134,
+   "PIN": "1983400002006010",
+   "recordeddate": 1780272000000
+  },
+  {
+   "OBJECTID": 34858135,
+   "PIN": "1883400001005010",
+   "recordeddate": 1354579200000
+  },
+  {
+   "OBJECTID": 34858137,
+   "PIN": "1893200001003000",
+   "recordeddate": 1753228800000
+  },
+  {
+   "OBJECTID": 34858138,
+   "PIN": "1983400001006010",
+   "recordeddate": 1408320000000
+  },
+  {
+   "OBJECTID": 34858140,
+   "PIN": "1883300001006000",
+   "recordeddate": 1778630400000
+  },
+  {
+   "OBJECTID": 34858141,
+   "PIN": "1983400002007000",
+   "recordeddate": 1728864000000
+  },
+  {
+   "OBJECTID": 34858142,
+   "PIN": "1773600001009010",
+   "recordeddate": 1611100800000
+  },
+  {
+   "OBJECTID": 34858143,
+   "PIN": "1873500001002050",
+   "recordeddate": 1475193600000
+  },
+  {
+   "OBJECTID": 34858144,
+   "PIN": "1873500001002060",
+   "recordeddate": 1756425600000
+  },
+  {
+   "OBJECTID": 34858145,
+   "PIN": "1873500001002000",
+   "recordeddate": 1793318400000
+  },
+  {
+   "OBJECTID": 34858146,
+   "PIN": "1873600001010000",
+   "recordeddate": 1762732800000
+  },
+  {
+   "OBJECTID": 34858147,
+   "PIN": "1873600001011000",
+   "recordeddate": 1316131200000
+  },
+  {
+   "OBJECTID": 34858148,
+   "PIN": "1983300001006020",
+   "recordeddate": 1635811200000
+  },
+  {
+   "OBJECTID": 34858149,
+   "PIN": "1993100001006000",
+   "recordeddate": 1581033600000
+  },
+  {
+   "OBJECTID": 34858150,
+   "PIN": "1883300001012000",
+   "recordeddate": 1775001600000
+  }
+ ],
+ "where": "(recordeddate > DATE '1900-01-02' AND recordeddate <= CURRENT_TIMESTAMP)"
+}

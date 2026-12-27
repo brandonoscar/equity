@@ -1,0 +1,156 @@
+{
+ "layer": "https://services2.arcgis.com/axfQw4ze2yV2XAgg/arcgis/rest/services/parcel_joinedPutOH/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "PIN": "010301700200",
+   "PPAmount": 165000,
+   "PPSaleDate": 1709683200000
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "120240100000",
+   "PPAmount": 2437421,
+   "PPSaleDate": 1716508800000
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "180141500000",
+   "PPAmount": 625000,
+   "PPSaleDate": 1714953600000
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "120231100000",
+   "PPAmount": 625000,
+   "PPSaleDate": 1733184000000
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "120240300000",
+   "PPAmount": 625000,
+   "PPSaleDate": 1733184000000
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "120241100000",
+   "PPAmount": 150000,
+   "PPSaleDate": 1706659200000
+  },
+  {
+   "OBJECTID": 309,
+   "PIN": "640030400100",
+   "PPAmount": 181350,
+   "PPSaleDate": 1707091200000
+  },
+  {
+   "OBJECTID": 313,
+   "PIN": "140040600000",
+   "PPAmount": 218000,
+   "PPSaleDate": 1729209600000
+  },
+  {
+   "OBJECTID": 314,
+   "PIN": "140041000000",
+   "PPAmount": 140000,
+   "PPSaleDate": 1706832000000
+  },
+  {
+   "OBJECTID": 331,
+   "PIN": "140021700100",
+   "PPAmount": 5000,
+   "PPSaleDate": 1726185600000
+  },
+  {
+   "OBJECTID": 332,
+   "PIN": "140021900100",
+   "PPAmount": 5000,
+   "PPSaleDate": 1726185600000
+  },
+  {
+   "OBJECTID": 333,
+   "PIN": "140041100000",
+   "PPAmount": 140000,
+   "PPSaleDate": 1706832000000
+  },
+  {
+   "OBJECTID": 806,
+   "PIN": "140061300000",
+   "PPAmount": 115000,
+   "PPSaleDate": 1732492800000
+  },
+  {
+   "OBJECTID": 809,
+   "PIN": "140081310300",
+   "PPAmount": 495000,
+   "PPSaleDate": 1709251200000
+  },
+  {
+   "OBJECTID": 810,
+   "PIN": "140091100300",
+   "PPAmount": 120000,
+   "PPSaleDate": 1725321600000
+  },
+  {
+   "OBJECTID": 812,
+   "PIN": "140101500000",
+   "PPAmount": 10000,
+   "PPSaleDate": 1722470400000
+  },
+  {
+   "OBJECTID": 816,
+   "PIN": "240810600000",
+   "PPAmount": 118000,
+   "PPSaleDate": 1704672000000
+  },
+  {
+   "OBJECTID": 829,
+   "PIN": "140101500200",
+   "PPAmount": 107690,
+   "PPSaleDate": 1722470400000
+  },
+  {
+   "OBJECTID": 833,
+   "PIN": "140141400000",
+   "PPAmount": 307152,
+   "PPSaleDate": 1716940800000
+  },
+  {
+   "OBJECTID": 834,
+   "PIN": "140141410000",
+   "PPAmount": 243400,
+   "PPSaleDate": 1716940800000
+  },
+  {
+   "OBJECTID": 835,
+   "PIN": "140141410100",
+   "PPAmount": 307152,
+   "PPSaleDate": 1716940800000
+  },
+  {
+   "OBJECTID": 836,
+   "PIN": "140141420000",
+   "PPAmount": 243400,
+   "PPSaleDate": 1716940800000
+  },
+  {
+   "OBJECTID": 1306,
+   "PIN": "140151300300",
+   "PPAmount": 345000,
+   "PPSaleDate": 1710892800000
+  },
+  {
+   "OBJECTID": 1309,
+   "PIN": "140161200000",
+   "PPAmount": 128327,
+   "PPSaleDate": 1724976000000
+  },
+  {
+   "OBJECTID": 1310,
+   "PIN": "140181300000",
+   "PPAmount": 135000,
+   "PPSaleDate": 1718928000000
+  }
+ ],
+ "where": "PPSaleDate >= DATE '2024-01-01' AND PPSaleDate < DATE '2025-01-01'"
+}

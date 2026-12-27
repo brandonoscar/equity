@@ -1,0 +1,38 @@
+source_id: or.baker.parcels
+state: OR
+# Baker County (OR) Assessor's ArcGIS Online item 'OWNERSHIP BAKER COUNTY OREGON_Source view'
+# (adcb89521dd44191b76d7d30469b8332, owner Assessor_BakerCo, snippet 'Tax Lot Ownership for
+# Baker County, Oregon (Baker County Assessor's Office)'), layer 0 (16,682 rows on 2026-12-18,
+# layer last edited 2026-07-09): taxlot polygons joined to the Assessor's roll: owner, mailing
+# address, property class, zoning, market and assessed land / improvement values, roll year.
+# 15,008 rows carry an account (REFNO, one row each); 1,670 polygons have no account, owner or
+# year and are skipped. ADDLINE_1 is a care-of or second name line on 1,289 rows (691 start
+# 'C/O') and is not mapped; ADDLINE_2 is the street line. CITYSTATE ('VANCOUVER, WA') holds city
+# and state with no ZIP, which the adapter cannot split, so the mailing address is the street
+# line and ZIP only. The situs fields (HSENO, DIRECTN, STRDNAME, STTYPE) are blank on 8,096
+# rows and HSENO is 0 where no number is assigned, so situs is not mapped. SALEDATE (YYYYMMDD
+# number) and SALEPRICE ('1' on non-market transfers) are not mapped.
+layer_url: https://services3.arcgis.com/QNL6ESLaMOiSE2DQ/arcgis/rest/services/OWNERSHIP_BAKER_COUNTY_OREGON_Source_view/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+extra_pii: [ADDLINE_1, CONTRACTBU, STRDNAME]
+fields:
+  tax_year: YEAR_1       # 2025 on every row with an account (0 on the 1,670 without)
+  parcel_id: REFNO       # tax account '10300'; GISKEY '06S38E00300' is the map/taxlot
+  owner1: OWNER
+  mail_line1: ADDLINE_2
+  mail_zip: ZIP
+  land_use_code: PROPCL  # Oregon property class, '550'
+  zoning: ZONE_1
+  land_value: MKTLAND
+  bldg_value: MKTIMP
+value_basis: "MKTLAND / MKTIMP = Assessor's real market value of land and improvements of the account for roll year YEAR_1 (2025). No total RMV and no total assessed value field: AVLAND / AVIMP (Oregon assessed value, land and improvements) are not mapped, and total_value is not mapped. The T_* fields (T_MKT_LND, T_AV_LND, ...) equal the per-account fields except on the 624 rows with split code SPLT_CDE_Y = 'Y', where they are larger group totals the layer does not document; they are not mapped. Oregon values property as of January 1 of the roll year; tax_year_jan1 dates the 2025 values 2025-01-01."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=adcb89521dd44191b76d7d30469b8332
+  summary: "Baker County Assessor's ArcGIS Online account (Assessor_BakerCo), public hosted feature layer view, no login, token or fee. Item description, licenseInfo and accessInformation are empty (read 2026-12-18); no use-constraint, resale, redistribution or automated-access text found on the item or the service. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

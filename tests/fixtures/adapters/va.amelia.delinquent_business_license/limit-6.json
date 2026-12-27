@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "amount_due": "151.90",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 0E0E42 LLC",
+   "other_name": "TESTOWNER 975E4A",
+   "years": "2025-2025"
+  },
+  {
+   "amount_due": "66.00",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 757F22",
+   "other_name": "TESTOWNER 96E6AB LLC",
+   "years": "2023-2024"
+  },
+  {
+   "amount_due": "656.06",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER 0F23C4",
+   "other_name": "TESTOWNER 184986",
+   "years": "2026-2026"
+  },
+  {
+   "amount_due": "66.00",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER D97CC5",
+   "other_name": "",
+   "years": "2025-2026"
+  },
+  {
+   "amount_due": "60.72",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER B15AC5",
+   "other_name": "TESTOWNER FED160",
+   "years": "2026-2026"
+  },
+  {
+   "amount_due": "66.00",
+   "list_as_of": "2026-10-01",
+   "name": "TESTOWNER B40790",
+   "other_name": "",
+   "years": "2025-2026"
+  }
+ ],
+ "url": "https://www.ameliacova.com/Document%20Center/Department/Treasurer/BL%20delinquent%20list%209.30.2026.pdf?t=202610011402500"
+}

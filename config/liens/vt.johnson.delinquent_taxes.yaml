@@ -1,0 +1,40 @@
+source_id: vt.johnson.delinquent_taxes
+state: VT
+county_fips: "50015"   # Lamoille County (Johnson)
+# Town of Johnson annual report for the year ended June 30, 2025, 'Delinquent Taxes as of
+# 12/31/2025': 109 lines of tax year, name, parcel number and total due, $206,145.28, the sum of
+# the subtotals the report prints by year. The parcel number is the town's own and is kept as
+# printed. The list is a snapshot of its date: a debt on it may have been paid since. Debt kind:
+# tax_delinquency.
+api: pdf
+url: https://storage.googleapis.com/juniper-media-library/237/2026/02/Town%20Report%202025.pdf
+header: PARCEL
+pdf_engine: pdfminer
+pdf_blocks:
+  start: '[0-9]{3}-[0-9]{3}-\s*\$'
+  drop: '^\s*\$[0-9,.]+\s*$'
+  run_sep: ' '
+  regions: {taxpayer: [40, 232], parcel: [232, 288], due: [288, 360]}
+  fields:
+    taxpayer: {region: taxpayer, pattern: '^\s*(\S.*?)\s*$'}
+    parcel_no: {region: parcel, pattern: '([0-9]{3}-[0-9]{3})'}
+    total_due: {region: due, pattern: '\$([0-9,]+\.[0-9]{2})'}
+  carry:
+    tax_year: '([0-9]{4}-[0-9]{4})\s*DELINQUENT TAXES'
+  doc_fields:
+    list_as_of: 'DELINQUENT TAXES AS OF ([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: [tax_year, parcel_no, taxpayer, total_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Johnson delinquent property tax
+amount: total_due
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Town of Johnson, person_names: false}
+terms:
+  url: https://townofjohnson.com/privacy-policy
+  summary: "Town of Johnson VT annual report, free PDF, no login, CAPTCHA or fee; robots.txt allows the path. The town site's privacy policy (read 2026-12-23) has no clause on automated access, scraping, data mining or bulk copying, and no terms of use were found."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

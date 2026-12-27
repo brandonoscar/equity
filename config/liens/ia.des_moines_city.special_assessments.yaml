@@ -1,0 +1,235 @@
+source_id: ia.des_moines_city.special_assessments
+state: IA
+county_fips: "19153"
+# City of Des Moines IA special assessments: the schedules the City Council levies by
+# resolution for nuisance abatement (emergency clean-ups) and for unpaid rental-code fees and
+# penalties, certified to the Polk County Treasurer and collected as a tax lien on the parcel
+# (Iowa Code 364.12, 384). Read from the city's council archive: 241 levies on the agendas from
+# 2016-12-12 to 2026-08-03 (read 2026-12-23), of which 177 schedules are read here. Left out:
+# 8 files the archive does not hold, 27 sewer repairs and other single-parcel levies printed in
+# another layout, and about 25 scans with no text or no row that can be checked (18 of 2025's).
+# The files are scans with a text layer that can misread a digit, so a line is kept only when its
+# cost and incidentals add up to its total (pdf_costs), about nine lines in ten. Owner names are
+# in the scans but run together, so none is read.
+# Parcel: from 2022 the schedules print the 12-digit parcel number of ia.polk.parcels. A number
+# is linked only when that layer has it with the same house number (2,551 of 2,752 lines on
+# 2026-12-23); the 105 numbers that failed are listed in parcel.match. Schedules to 2021 print the
+# older district/parcel number, which the layer does not carry: they have the address only.
+# One lien per schedule, case, parcel and amount, dated by the council meeting. Later payments and
+# the council's deletions of an assessment are not read. Debt kind special_assessment.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 2.0
+url: https://councildocs.dsm.city/resolutions/
+files:
+  2016-12-19_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20161219/12.pdf
+  2017-01-09_17_rental-code: https://councildocs.dsm.city/resolutions/20170109/17.pdf
+  2017-02-06_14_rental-code: https://councildocs.dsm.city/resolutions/20170206/14.pdf
+  2017-02-20_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20170220/11.pdf
+  2017-03-06_14_rental-code: https://councildocs.dsm.city/resolutions/20170306/14.pdf
+  2017-03-20_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20170320/13.pdf
+  2017-04-17_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20170417/12.pdf
+  2017-05-08_19_rental-code: https://councildocs.dsm.city/resolutions/20170508/19.pdf
+  2017-05-22_10_nuisance-abatement: https://councildocs.dsm.city/resolutions/20170522/10.pdf
+  2017-06-12_12_rental-code: https://councildocs.dsm.city/resolutions/20170612/12.pdf
+  2017-06-26_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20170626/14.pdf
+  2017-07-10_12_rental-code: https://councildocs.dsm.city/resolutions/20170710/12.pdf
+  2017-07-24_18_nuisance-abatement: https://councildocs.dsm.city/resolutions/20170724/18.pdf
+  2017-08-14_17_rental-code: https://councildocs.dsm.city/resolutions/20170814/17.pdf
+  2017-08-28_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20170828/13.pdf
+  2017-10-23_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20171023/11.pdf
+  2017-11-06_10_rental-code: https://councildocs.dsm.city/resolutions/20171106/10.pdf
+  2017-12-04_15_rental-code: https://councildocs.dsm.city/resolutions/20171204/15.pdf
+  2017-12-18_15_nuisance-abatement: https://councildocs.dsm.city/resolutions/20171218/15.pdf
+  2018-01-08_11_rental-code: https://councildocs.dsm.city/resolutions/20180108/11.pdf
+  2018-01-22_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20180122/11.pdf
+  2018-02-05_8_rental-code: https://councildocs.dsm.city/resolutions/20180205/8.pdf
+  2018-02-19_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20180219/13.pdf
+  2018-03-08_10_rental-code: https://councildocs.dsm.city/resolutions/20180308/10.pdf
+  2018-03-19_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20180319/13.pdf
+  2018-04-09_13_rental-code: https://councildocs.dsm.city/resolutions/20180409/13.pdf
+  2018-04-23_10_nuisance-abatement: https://councildocs.dsm.city/resolutions/20180423/10.pdf
+  2018-05-07_12_rental-code: https://councildocs.dsm.city/resolutions/20180507/12.pdf
+  2018-05-21_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20180521/14.pdf
+  2018-06-11_12_rental-code: https://councildocs.dsm.city/resolutions/20180611/12.pdf
+  2018-08-20_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20180820/11.pdf
+  2018-09-24_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20180924/11.pdf
+  2018-10-08_10_rental-code: https://councildocs.dsm.city/resolutions/20181008/10.pdf
+  2018-10-22_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20181022/13.pdf
+  2018-11-05_11_rental-code: https://councildocs.dsm.city/resolutions/20181105/11.pdf
+  2018-11-19_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20181119/16.pdf
+  2018-12-03_15_rental-code: https://councildocs.dsm.city/resolutions/20181203/15.pdf
+  2018-12-17_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20181217/16.pdf
+  2018-12-17_17_rental-code: https://councildocs.dsm.city/resolutions/20181217/17.pdf
+  2019-01-28_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20190128/13.pdf
+  2019-02-11_12_rental-code: https://councildocs.dsm.city/resolutions/20190211/12.pdf
+  2019-03-11_13_rental-code: https://councildocs.dsm.city/resolutions/20190311/13.pdf
+  2019-03-25_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20190325/11.pdf
+  2019-05-06_8_rental-code: https://councildocs.dsm.city/resolutions/20190506/8.pdf
+  2019-05-20_17_nuisance-abatement: https://councildocs.dsm.city/resolutions/20190520/17.pdf
+  2019-06-03_12_rental-code: https://councildocs.dsm.city/resolutions/20190603/12.pdf
+  2019-06-24_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20190624/12.pdf
+  2019-07-15_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20190715/11.pdf
+  2019-07-15_12_rental-code: https://councildocs.dsm.city/resolutions/20190715/12.pdf
+  2019-08-05_9_rental-code: https://councildocs.dsm.city/resolutions/20190805/9.pdf
+  2019-08-19_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20190819/14.pdf
+  2019-09-09_14_rental-code: https://councildocs.dsm.city/resolutions/20190909/14.pdf
+  2019-09-23_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20190923/14.pdf
+  2019-10-14_15_nuisance-abatement: https://councildocs.dsm.city/resolutions/20191014/15.pdf
+  2019-10-14_16_rental-code: https://councildocs.dsm.city/resolutions/20191014/16.pdf
+  2019-11-18_13_rental-code: https://councildocs.dsm.city/resolutions/20191118/13.pdf
+  2019-11-18_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20191118/14.pdf
+  2019-12-02_14_rental-code: https://councildocs.dsm.city/resolutions/20191202/14.pdf
+  2019-12-16_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20191216/14.pdf
+  2020-01-13_15_rental-code: https://councildocs.dsm.city/resolutions/20200113/15.pdf
+  2020-01-27_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20200127/11.pdf
+  2020-02-10_9_rental-code: https://councildocs.dsm.city/resolutions/20200210/9.pdf
+  2020-02-24_9_nuisance-abatement: https://councildocs.dsm.city/resolutions/20200224/9.pdf
+  2020-03-09_14_rental-code: https://councildocs.dsm.city/resolutions/20200309/14.pdf
+  2020-03-23_10_nuisance-abatement: https://councildocs.dsm.city/resolutions/20200323/10.pdf
+  2020-05-04_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20200504/16.pdf
+  2020-05-04_17_rental-code: https://councildocs.dsm.city/resolutions/20200504/17.pdf
+  2020-06-08_17_rental-code: https://councildocs.dsm.city/resolutions/20200608/17.pdf
+  2020-06-22_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20200622/12.pdf
+  2020-07-13_13_rental-code: https://councildocs.dsm.city/resolutions/20200713/13.pdf
+  2020-08-03_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20200803/11.pdf
+  2020-08-03_12_rental-code: https://councildocs.dsm.city/resolutions/20200803/12.pdf
+  2020-09-14_20_nuisance-abatement: https://councildocs.dsm.city/resolutions/20200914/20.pdf
+  2020-09-14_21_rental-code: https://councildocs.dsm.city/resolutions/20200914/21.pdf
+  2020-10-19_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20201019/14.pdf
+  2020-11-09_12_rental-code: https://councildocs.dsm.city/resolutions/20201109/12.pdf
+  2020-11-23_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20201123/11.pdf
+  2020-12-21_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20201221/16.pdf
+  2020-12-21_17_rental-code: https://councildocs.dsm.city/resolutions/20201221/17.pdf
+  2021-01-11_8_rental-code: https://councildocs.dsm.city/resolutions/20210111/8.pdf
+  2021-01-25_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20210125/14.pdf
+  2021-02-08_11_rental-code: https://councildocs.dsm.city/resolutions/20210208/11.pdf
+  2021-02-22_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20210222/12.pdf
+  2021-03-08_16_rental-code: https://councildocs.dsm.city/resolutions/20210308/16.pdf
+  2021-04-05_10_rental-code: https://councildocs.dsm.city/resolutions/20210405/10.pdf
+  2021-04-05_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20210405/11.pdf
+  2021-04-19_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20210419/11.pdf
+  2021-05-10_14_rental-code: https://councildocs.dsm.city/resolutions/20210510/14.pdf
+  2021-05-24_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20210524/14.pdf
+  2021-07-19_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20210719/16.pdf
+  2022-03-21_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220321/12.pdf
+  2022-04-04_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220404/12.pdf
+  2022-04-18_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220418/13.pdf
+  2022-05-09_15_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220509/15.pdf
+  2022-06-13_17_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220613/17.pdf
+  2022-07-18_18_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220718/18.pdf
+  2022-08-08_20_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220808/20.pdf
+  2022-09-12_14_rental-code: https://councildocs.dsm.city/resolutions/20220912/14.pdf
+  2022-09-12_15_nuisance-abatement: https://councildocs.dsm.city/resolutions/20220912/15.pdf
+  2022-10-03_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20221003/12.pdf
+  2022-10-24_12_rental-code: https://councildocs.dsm.city/resolutions/20221024/12.pdf
+  2022-10-24_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20221024/13.pdf
+  2022-11-07_9_nuisance-abatement: https://councildocs.dsm.city/resolutions/20221107/9.pdf
+  2022-11-21_14_rental-code: https://councildocs.dsm.city/resolutions/20221121/14.pdf
+  2022-11-21_15_nuisance-abatement: https://councildocs.dsm.city/resolutions/20221121/15.pdf
+  2022-12-12_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20221212/14.pdf
+  2022-12-12_15_rental-code: https://councildocs.dsm.city/resolutions/20221212/15.pdf
+  2023-01-09_12_rental-code: https://councildocs.dsm.city/resolutions/20230109/12.pdf
+  2023-01-23_9_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230123/9.pdf
+  2023-02-06_13_rental-code: https://councildocs.dsm.city/resolutions/20230206/13.pdf
+  2023-03-27_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230327/13.pdf
+  2023-03-27_14_rental-code: https://councildocs.dsm.city/resolutions/20230327/14.pdf
+  2023-04-10_8_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230410/8.pdf
+  2023-04-24_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230424/12.pdf
+  2023-05-08_12_rental-code: https://councildocs.dsm.city/resolutions/20230508/12.pdf
+  2023-05-22_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230522/14.pdf
+  2023-06-12_15_rental-code: https://councildocs.dsm.city/resolutions/20230612/15.pdf
+  2023-06-26_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230626/14.pdf
+  2023-08-07_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230807/16.pdf
+  2023-08-07_17_rental-code: https://councildocs.dsm.city/resolutions/20230807/17.pdf
+  2023-08-21_9_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230821/9.pdf
+  2023-09-11_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20230911/11.pdf
+  2023-09-11_12_rental-code: https://councildocs.dsm.city/resolutions/20230911/12.pdf
+  2023-10-02_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20231002/16.pdf
+  2023-10-23_17_rental-code: https://councildocs.dsm.city/resolutions/20231023/17.pdf
+  2023-11-06_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20231106/14.pdf
+  2023-11-20_10_nuisance-abatement: https://councildocs.dsm.city/resolutions/20231120/10.pdf
+  2023-12-04_9_rental-code: https://councildocs.dsm.city/resolutions/20231204/9.pdf
+  2023-12-18_11_rental-code: https://councildocs.dsm.city/resolutions/20231218/11.pdf
+  2023-12-18_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20231218/12.pdf
+  2024-01-08_11_rental-code: https://councildocs.dsm.city/resolutions/20240108/11.pdf
+  2024-01-22_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240122/11.pdf
+  2024-02-05_12_rental-code: https://councildocs.dsm.city/resolutions/20240205/12.pdf
+  2024-02-19_17_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240219/17.pdf
+  2024-03-04_14_rental-code: https://councildocs.dsm.city/resolutions/20240304/14.pdf
+  2024-03-18_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/240318/14.pdf
+  2024-04-01_11_rental-code: https://councildocs.dsm.city/resolutions/240401/11.pdf
+  2024-04-15_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240415/12.pdf
+  2024-05-06_15_rental-code: https://councildocs.dsm.city/resolutions/20240506/15.pdf
+  2024-05-20_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240520/16.pdf
+  2024-06-03_11_rental-code: https://councildocs.dsm.city/resolutions/20240603/11.pdf
+  2024-06-17_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240617/11.pdf
+  2024-07-15_14_rental-code: https://councildocs.dsm.city/resolutions/20240715/14.pdf
+  2024-07-15_15_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240715/15.pdf
+  2024-08-05_12_rental-code: https://councildocs.dsm.city/resolutions/20240805/12.pdf
+  2024-08-19_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240819/11.pdf
+  2024-09-16_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20240916/16.pdf
+  2024-09-16_17_rental-code: https://councildocs.dsm.city/resolutions/20240916/17.pdf
+  2024-10-07_12_rental-code: https://councildocs.dsm.city/resolutions/20241007/12.pdf
+  2024-10-21_10_nuisance-abatement: https://councildocs.dsm.city/resolutions/20241021/10.pdf
+  2024-11-04_12_rental-code: https://councildocs.dsm.city/resolutions/20241104/12.pdf
+  2024-11-18_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20241118/12.pdf
+  2024-12-09_13_rental-code: https://councildocs.dsm.city/resolutions/20241209/13.pdf
+  2024-12-23_16_nuisance-abatement: https://councildocs.dsm.city/resolutions/20241223/16.pdf
+  2025-01-13_11_rental-code: https://councildocs.dsm.city/resolutions/20250113/11.pdf
+  2025-01-27_14_nuisance-abatement: https://councildocs.dsm.city/resolutions/20250127/14.pdf
+  2025-02-10_12_rental-code: https://councildocs.dsm.city/resolutions/20250210/12.pdf
+  2025-10-20_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20251020/13.pdf
+  2025-10-20_14_rental-code: https://councildocs.dsm.city/resolutions/20251020/14.pdf
+  2025-11-17_10_nuisance-abatement: https://councildocs.dsm.city/resolutions/20251117/10.pdf
+  2025-12-08_11_rental-code: https://councildocs.dsm.city/resolutions/20251208/11.pdf
+  2025-12-22_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20251222/11.pdf
+  2026-01-12_11_rental-code: https://councildocs.dsm.city/resolutions/20260112/11.pdf
+  2026-01-26_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20260126/11.pdf
+  2026-02-09_14_rental-code: https://councildocs.dsm.city/resolutions/20260209/14.pdf
+  2026-02-23_12_nuisance-abatement: https://councildocs.dsm.city/resolutions/20260223/12.pdf
+  2026-03-09_9_rental-code: https://councildocs.dsm.city/resolutions/20260309/9.pdf
+  2026-03-23_9_nuisance-abatement: https://councildocs.dsm.city/resolutions/20260323/9.pdf
+  2026-04-06_9_rental-code: https://councildocs.dsm.city/resolutions/20260406/9.pdf
+  2026-04-20_9_nuisance-abatement: https://councildocs.dsm.city/resolutions/20260420/9.pdf
+  2026-05-04_12_rental-code: https://councildocs.dsm.city/resolutions/20260504/12.pdf
+  2026-06-08_13_nuisance-abatement: https://councildocs.dsm.city/resolutions/20260608/13.pdf
+  2026-06-08_14_rental-code: https://councildocs.dsm.city/resolutions/20260608/14.pdf
+  2026-06-29_17_nuisance-abatement: https://councildocs.dsm.city/resolutions/20260629/17.pdf
+  2026-07-13_10_rental-code: https://councildocs.dsm.city/resolutions/20260713/10.pdf
+  2026-07-13_11_nuisance-abatement: https://councildocs.dsm.city/resolutions/20260713/11.pdf
+  2026-08-03_14_rental-code: https://councildocs.dsm.city/resolutions/20260803/14.pdf
+header: "ASSESSMENT SCHEDULE"   # required for api pdf; pdf_costs does not use it
+pdf_costs:
+  id: '(?<![\w-])(?:[A-Z]{4}-\d{4}-\d{6}|\d{2}-\d{5}-\d{2})(?!\d)'
+  parcel: '(?<!\d)(?:\d{12}|\d{3}/\d{5}-\d{3}-\d{3})(?!\d)'
+  parcel_max_x: 130
+  address_max_x: 395
+  cost_min_x: 540
+  total_min_x: 665
+regex_fields:
+  levied_on: {field: file, pattern: '^(\d{4}-\d\d-\d\d)'}
+  program: {field: file, pattern: '_([a-z-]+)$'}
+date_field: levied_on
+uid: [file, id, parcel, amount]
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: program}
+amount: amount
+parties:
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: address, city_const: Des Moines, state_const: IA}
+  - {role: creditor, const: City of Des Moines}
+extra_pii: [address]
+parcel:
+  kind: pin
+  field: parcel
+  county_fips: "19153"
+  match: '^(?!(?:782305105000|782305134013|782401253008|782401452007|782402131013|782402151001|782402153006|782402252012|782403102000|782403202011|782403356001|782403364005|782404127001|782404462088|782405109017|782405180003|782405232006|782405407009|782405426014|782406108007|782406130013|782406182025|782406230022|782406426010|782406454005|782406454025|782406478013|782406483000|782410214015|782410258001|782410258002|782410456011|782411156001|782411156008|782414426002|782415328027|782415479054|782416202002|782416403008|782419402004|782420376016|782420376022|782421255085|782421451004|782421451005|782422226021|782422306009|782422306010|782423301005|782423426040|782427151027|782427151028|782427427011|782427452021|782427452029|782428226012|782428251010|782433178018|782434251002|782501482000|782511429002|792316351014|792321326004|792321402050|792322102014|792327377010|792331451014|792419126002|792419126003|792420252031|792421376009|792422406022|792423308013|792423476042|792423476049|792425176002|792425226004|792427101021|792427103008|792428126009|792428180001|792428452005|792429226007|792432451004|792432452013|792433256051|792433378012|792433378013|792433426012|792433429028|792434204022|792434206001|792434260019|792434260020|792434277011|792434355033|792434377024|792434407022|792434427017|792434427023|792434453001|792435228021|792436426044|792436476002|792525479018)$)\d{12}$'
+terms:
+  url: https://www.dsm.city/privacy_policy/index.php
+  summary: "City of Des Moines public council archive (councildocs.dsm.city), no login, CAPTCHA, token or fee. The archive prints only a copyright line; the city's privacy policy (read 2026-12-23) has no bar on automated access, copying or reuse, and no separate terms of use were found. councildocs.dsm.city/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

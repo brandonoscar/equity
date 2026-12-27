@@ -1,0 +1,53 @@
+source_id: ma.littleton.tax_title
+state: MA
+county_fips: "25017"   # Middlesex County (Littleton)
+# Town of Littleton Treasurer, 'Tax Title Account Listing' as of 1/31/2026: 13 titles, $205,073.41 (the list's
+# own total). The town says an
+# Instrument of Taking is recorded at the Registry of Deeds for each, and that the list is a
+# snapshot of the amounts owed on the report date. Each row is the tax title number, owner,
+# assessor's parcel, location, principal, interest, fees, total (loaded as the amount) and per
+# diem. A newer list gets a new address, found through the page. Debt kind: tax_lien.
+api: pdf
+url: https://www.littletonma.org/DocumentCenter/View/11030/Tax-Title-1-31-26
+link_from:
+  page: https://www.littletonma.org/339/Tax-Title
+  pattern: '/DocumentCenter/View/[0-9]+/Tax-Title-[0-9]+-[0-9]+-[0-9]+'
+header: TT#
+pdf_blocks:
+  start: '^\s*[0-9]{2,4}\s*\S.*[0-9]\.[0-9]{2}'
+  drop: '^\s*(TT#|.{0,12}[0-9]+\s*Tax [A-Z]|.{0,40}as of)'
+  regions:
+    number_column: [30, 60]
+    owner_column: [60, 230]
+    parcel_column: [230, 280]
+    location_column: [280, 395]
+    total_column: [560, 630]
+  fields:
+    title_number: {region: number_column, pattern: '([0-9]+)'}
+    owner: {region: owner_column, pattern: '^\s*(\S.*?)\s*$'}
+    parcel_number: {region: parcel_column, pattern: '^\s*(\S+)'}
+    location: {region: location_column, pattern: '^\s*(\S.*?)\s*$'}
+    total_due: {region: total_column, pattern: '([0-9][0-9,]*\.[0-9]{2})'}
+  doc_fields:
+    list_as_of: 'as of\s*([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [title_number, owner, total_due]
+us_dates: [list_as_of]
+date_field: list_as_of
+uid: title_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Town of Littleton tax title
+amount: total_due
+parties:
+  - role: debtor
+    name: owner
+    split: " / "
+    address: {line1: location, city_const: LITTLETON, state_const: MA}   # the parcel
+  - {role: creditor, const: Town of Littleton, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "25017", strip: "-", rewrite: {pattern: '^', replace: '158-'}}
+extra_pii: [location]
+terms:
+  url: https://www.littletonma.org/339/Tax-Title
+  summary: "Town of Littleton MA tax title account listing, free PDF linked from the Tax Title page, no login or CAPTCHA; the page says it is a snapshot; no reuse terms."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

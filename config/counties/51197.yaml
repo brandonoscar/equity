@@ -1,0 +1,37 @@
+source_id: va.wythe.parcels
+state: VA
+# Wythe County (VA) parcels joined to the county's assessment records: owner, mailing address,
+# building, land, other and total value, last sale (28,460 rows on 2026-12-23, data last edited
+# 2026-11).
+layer_url: https://services3.arcgis.com/QoaW7St2YeQIjL6d/arcgis/rest/services/Wythe_County_VA_WFL1/FeatureServer/6
+filter: "OWNER1 IS NOT NULL AND SMAPNUM IS NOT NULL"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "197"}
+fields:
+  tax_year: FY            # the assessment's fiscal year (2026)
+  parcel_id: SMAPNUM     # '12-1-22'
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_line1: OWN_ADDR1
+  mail_line2: OWN_ADDR2
+  mail_city: OWN_CITY
+  mail_state: OWN_STATE
+  mail_zip: OWN_ZIP
+  situs_line1: SITE_ADDR
+  situs_state: {const: VA}
+  situs_zip: SITE_ZIP
+  land_value: LAND_VAL
+  bldg_value: BLDG_VAL
+  total_value: TOTAL_VAL
+  year_built: YEAR_BUILT
+  land_use_code: USE_CODE
+value_basis: "TOTAL_VAL is the assessor's total for fiscal year FY (Virginia assesses at 100%; land under use taxation is at its use value, so TOTAL_VAL can be below the parts' sum). LS_DATE and LS_PRICE are read by va.wythe.last_sale."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=35ab033d3d8247459ba1238c532c0e32
+  summary: "Wythe County (VA) GIS ArcGIS Online organization, item 'Wythe County VA_WFL1' (the 'Wythe County VA' web map's layers), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,33 @@
+source_id: ca.santa_barbara.parcels
+state: CA
+# County of Santa Barbara Clerk-Recorder-Assessor 'Assessor Parcels Public' (ArcGIS Online):
+# 133,602 parcels, one row per APN, roll year 2026 (read 2026-12-23), with situs, assessed values
+# and the homeowners' exemption. NO OWNER NAMES and NO MAILING ADDRESS: the public layer carries
+# none.
+layer_url: https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/Assessor_Parcels_Public1/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "083"}
+fields:
+  parcel_id: APN             # '067-261-006'
+  situs_line1: Situs1
+  situs_city: SCity
+  situs_state: {const: CA}
+  situs_zip: SZip
+  land_value: LandValue
+  bldg_value: StrImpr
+  assessed_value: NetSecVal
+  tax_year: RollYear
+  land_use_desc: LandUse
+  # California homeowners' exemption (R&T Code 218): only on an owner's principal residence. A 0
+  # says only that none is on file.
+  homestead: {positive: HomeOwEx}
+value_basis: "LandValue / StrImpr = Proposition 13 assessed land and structure values, NetSecVal = net secured assessed value (after exemptions); none is a market value. Fixtures, mobile home and personal property values are not mapped. RollYear = the roll. DocNum / DocDate (last recorded document, date as text 'MM/DD/YYYY') are not mapped: the adapter does not read that date form yet."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7a87bfc7a4cd4f98a039bd62c757e849
+  summary: "County of Santa Barbara ArcGIS Online organization, item 'Assessor Parcels Public' (Clerk-Recorder-Assessor Mapping Department), public hosted feature service, free, no login, token or fee. Item licence (read 2026-12-23): no liability for errors, representational purposes only; no redistribution, commercial-use or automated-access clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

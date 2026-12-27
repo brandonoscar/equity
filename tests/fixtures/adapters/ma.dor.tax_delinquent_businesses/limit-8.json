@@ -1,0 +1,80 @@
+{
+ "rows": [
+  {
+   "amount": 26000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER BFA868",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 27000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 6A4C8C INC",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 28000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 79BE96 LLC",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 29000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER A4E341 INC",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 30000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER DBA371 INC",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 31000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 1ACFB9 LLC",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 32000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER E473B5 INC",
+   "state": "MA",
+   "zip": "021110000"
+  },
+  {
+   "amount": 33000,
+   "city": "BOSTON",
+   "indicator": "B",
+   "listing_url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search",
+   "name": "TESTOWNER 29BFED",
+   "state": "MA",
+   "zip": "021110000"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://web.dor.state.ma.us/dorportal/TaxDelinquents/Search"
+ ]
+}

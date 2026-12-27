@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "APN": "06-580-052",
+   "OBJECTID": 1150360,
+   "SITUS_ADD": "TESTOWNER CFD5DC",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-580-068",
+   "OBJECTID": 1150361,
+   "SITUS_ADD": "TESTOWNER FDCBA3",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-570-015",
+   "OBJECTID": 1150362,
+   "SITUS_ADD": "TESTOWNER C0FAF1",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-580-024",
+   "OBJECTID": 1150363,
+   "SITUS_ADD": "TESTOWNER 1313F4",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-580-061",
+   "OBJECTID": 1150364,
+   "SITUS_ADD": "TESTOWNER 08C5CE",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-570-018",
+   "OBJECTID": 1150365,
+   "SITUS_ADD": "TESTOWNER F8E085",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-580-063",
+   "OBJECTID": 1150366,
+   "SITUS_ADD": "TESTOWNER B2FD75",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-660-043",
+   "OBJECTID": 1150367,
+   "SITUS_ADD": "TESTOWNER 0AEF67",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-580-023",
+   "OBJECTID": 1150368,
+   "SITUS_ADD": "TESTOWNER 2AB512",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-580-081",
+   "OBJECTID": 1150369,
+   "SITUS_ADD": "TESTOWNER A42C05",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-670-021",
+   "OBJECTID": 1150370,
+   "SITUS_ADD": "TESTOWNER 4AC862",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-670-022",
+   "OBJECTID": 1150371,
+   "SITUS_ADD": "TESTOWNER 47EA46",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-590-007",
+   "OBJECTID": 1150372,
+   "SITUS_ADD": "TESTOWNER 72F026",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-660-052",
+   "OBJECTID": 1150373,
+   "SITUS_ADD": "TESTOWNER EE0221",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-590-001",
+   "OBJECTID": 1150374,
+   "SITUS_ADD": "TESTOWNER CB323F",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-660-057",
+   "OBJECTID": 1150375,
+   "SITUS_ADD": "TESTOWNER 1A9415",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-670-037",
+   "OBJECTID": 1150376,
+   "SITUS_ADD": "TESTOWNER BC46D3",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-670-052",
+   "OBJECTID": 1150377,
+   "SITUS_ADD": "TESTOWNER D3A994",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-690-008",
+   "OBJECTID": 1150378,
+   "SITUS_ADD": "TESTOWNER 6A1FA0",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-670-030",
+   "OBJECTID": 1150379,
+   "SITUS_ADD": "TESTOWNER A9983B",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-660-073",
+   "OBJECTID": 1150380,
+   "SITUS_ADD": "TESTOWNER 29692A",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-670-033",
+   "OBJECTID": 1150381,
+   "SITUS_ADD": "TESTOWNER E1FF3C",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "13-060-043",
+   "OBJECTID": 1150382,
+   "SITUS_ADD": "TESTOWNER 4D97BA",
+   "ZONING": "AG"
+  },
+  {
+   "APN": "06-690-040",
+   "OBJECTID": 1150383,
+   "SITUS_ADD": "TESTOWNER 69E324",
+   "ZONING": "LIVE OAK"
+  },
+  {
+   "APN": "06-690-002",
+   "OBJECTID": 1150384,
+   "SITUS_ADD": "TESTOWNER 77854A",
+   "ZONING": "LIVE OAK"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Tax_Parcels_DS/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.6619906,
+    39.2878678
+   ]
+  },
+  {
+   "centroid": [
+    -121.6607859,
+    39.2869575
+   ]
+  },
+  {
+   "centroid": [
+    -121.6517394,
+    39.2766038
+   ]
+  },
+  {
+   "centroid": [
+    -121.6609215,
+    39.2862158
+   ]
+  },
+  {
+   "centroid": [
+    -121.6602329,
+    39.2873071
+   ]
+  },
+  {
+   "centroid": [
+    -121.6522616,
+    39.2765055
+   ]
+  },
+  {
+   "centroid": [
+    -121.6602339,
+    39.2869565
+   ]
+  },
+  {
+   "centroid": [
+    -121.6746525,
+    39.2738186
+   ]
+  },
+  {
+   "centroid": [
+    -121.6606918,
+    39.2862157
+   ]
+  },
+  {
+   "centroid": [
+    -121.662007,
+    39.2873111
+   ]
+  },
+  {
+   "centroid": [
+    -121.6735627,
+    39.2721584
+   ]
+  },
+  {
+   "centroid": [
+    -121.6735629,
+    39.2723396
+   ]
+  },
+  {
+   "centroid": [
+    -121.6549538,
+    39.2798555
+   ]
+  },
+  {
+   "centroid": [
+    -121.6754025,
+    39.2730641
+   ]
+  },
+  {
+   "centroid": [
+    -121.6546913,
+    39.2793923
+   ]
+  },
+  {
+   "centroid": [
+    -121.6754014,
+    39.2739005
+   ]
+  },
+  {
+   "centroid": [
+    -121.6739122,
+    39.2707041
+   ]
+  },
+  {
+   "centroid": [
+    -121.6748347,
+    39.2725199
+   ]
+  },
+  {
+   "centroid": [
+    -121.6782514,
+    39.2715375
+   ]
+  },
+  {
+   "centroid": [
+    -121.6739156,
+    39.2718699
+   ]
+  },
+  {
+   "centroid": [
+    -121.674854,
+    39.2755268
+   ]
+  },
+  {
+   "centroid": [
+    -121.673915,
+    39.2713757
+   ]
+  },
+  {
+   "centroid": [
+    -121.9180462,
+    39.1234081
+   ]
+  },
+  {
+   "centroid": [
+    -121.677306,
+    39.272149
+   ]
+  },
+  {
+   "centroid": [
+    -121.6782533,
+    39.2725258
+   ]
+  }
+ ],
+ "where": "1=1"
+}

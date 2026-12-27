@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "ImprovAsmt": 552300,
+   "LandAsmt": 157800,
+   "OBJECTID": 1,
+   "PropClass": 512,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 10-19.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-23-277-013.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER C5C408"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 1400,
+   "OBJECTID": 2,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-16-20-251-002.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER AF9B63"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 17700,
+   "OBJECTID": 3,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-16-20-251-003.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER AF9B63"
+  },
+  {
+   "ImprovAsmt": 200500,
+   "LandAsmt": 78100,
+   "OBJECTID": 4,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-16-23-100-006.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 7BF4B7"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 60700,
+   "OBJECTID": 5,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-14-22-151-002.000-001",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER C744DD"
+  },
+  {
+   "ImprovAsmt": 95900,
+   "LandAsmt": 46500,
+   "OBJECTID": 6,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-23-277-014.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 2E1150"
+  },
+  {
+   "ImprovAsmt": 239700,
+   "LandAsmt": 56200,
+   "OBJECTID": 7,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-22-251-004.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 112023"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 4600,
+   "OBJECTID": 8,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-15-22-100-007.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER 9BCFDB"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 28000,
+   "OBJECTID": 9,
+   "PropClass": 500,
+   "PropDscr": "RESIDENTIAL VACANT PLATTED LOT",
+   "TSC_Alternate_Parcel_Number": "64-15-22-252-002.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER 8FCDE6"
+  },
+  {
+   "ImprovAsmt": 339800,
+   "LandAsmt": 157900,
+   "OBJECTID": 10,
+   "PropClass": 512,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 10-19.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-22-252-006.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 1E86F8"
+  },
+  {
+   "ImprovAsmt": 167900,
+   "LandAsmt": 56200,
+   "OBJECTID": 11,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-22-251-003.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 93E413"
+  },
+  {
+   "ImprovAsmt": 383100,
+   "LandAsmt": 64300,
+   "OBJECTID": 12,
+   "PropClass": 510,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON A PLATTED LOT",
+   "TSC_Alternate_Parcel_Number": "64-15-14-426-001.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 17B4A7"
+  },
+  {
+   "ImprovAsmt": 249000,
+   "LandAsmt": 111500,
+   "OBJECTID": 13,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-16-23-100-014.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 41FC91"
+  },
+  {
+   "ImprovAsmt": 271500,
+   "LandAsmt": 78700,
+   "OBJECTID": 14,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-23-276-002.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER 7D93F6"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 62700,
+   "OBJECTID": 15,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-16-22-200-004.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER 99FEA8 LLC"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 79800,
+   "OBJECTID": 16,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-16-23-100-013.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER DC3F12"
+  },
+  {
+   "ImprovAsmt": 224900,
+   "LandAsmt": 78100,
+   "OBJECTID": 17,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-16-23-100-003.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER F37945"
+  },
+  {
+   "ImprovAsmt": 409400,
+   "LandAsmt": 60600,
+   "OBJECTID": 18,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-22-251-002.000-013",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 30E2CB"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 80500,
+   "OBJECTID": 19,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-14-24-100-006.000-001",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER 00A136"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 82500,
+   "OBJECTID": 20,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-16-21-200-002.000-013",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER E1C38F"
+  },
+  {
+   "ImprovAsmt": 0,
+   "LandAsmt": 45900,
+   "OBJECTID": 21,
+   "PropClass": 100,
+   "PropDscr": "AGRICULTURAL - VACANT LAND",
+   "TSC_Alternate_Parcel_Number": "64-14-24-200-004.000-001",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER CD16D7 LLC"
+  },
+  {
+   "ImprovAsmt": 654400,
+   "LandAsmt": 62900,
+   "OBJECTID": 22,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-15-19-151-003.000-001",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 3F0325"
+  },
+  {
+   "ImprovAsmt": 306600,
+   "LandAsmt": 33500,
+   "OBJECTID": 23,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-14-13-476-001.000-001",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER 1D136E"
+  },
+  {
+   "ImprovAsmt": 286600,
+   "LandAsmt": 32800,
+   "OBJECTID": 24,
+   "PropClass": 511,
+   "PropDscr": "RESIDENTIAL ONE FAMILY DWELLING ON UNPLATTED LAND OF 0-9.99 ACRES",
+   "TSC_Alternate_Parcel_Number": "64-14-22-276-003.000-001",
+   "TSC_Homestead_Filed": "True",
+   "TSC_Owner1": "TESTOWNER A6F12C"
+  },
+  {
+   "ImprovAsmt": 54500,
+   "LandAsmt": 342400,
+   "OBJECTID": 25,
+   "PropClass": 199,
+   "PropDscr": "AGRICULTURAL - OTHER AGRICULTURAL USE",
+   "TSC_Alternate_Parcel_Number": "64-15-20-300-001.000-001",
+   "TSC_Homestead_Filed": "False",
+   "TSC_Owner1": "TESTOWNER A33331"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Porter/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -87.0657187,
+    41.2975186
+   ]
+  },
+  {
+   "centroid": [
+    -87.0116099,
+    41.2981413
+   ]
+  },
+  {
+   "centroid": [
+    -87.0138973,
+    41.2979767
+   ]
+  },
+  {
+   "centroid": [
+    -86.9662391,
+    41.2983154
+   ]
+  },
+  {
+   "centroid": [
+    -87.2144387,
+    41.2976182
+   ]
+  },
+  {
+   "centroid": [
+    -87.0674263,
+    41.2986383
+   ]
+  },
+  {
+   "centroid": [
+    -87.0927098,
+    41.298579
+   ]
+  },
+  {
+   "centroid": [
+    -87.0939136,
+    41.297739
+   ]
+  },
+  {
+   "centroid": [
+    -87.0913497,
+    41.2986761
+   ]
+  },
+  {
+   "centroid": [
+    -87.0897688,
+    41.2976982
+   ]
+  },
+  {
+   "centroid": [
+    -87.092722,
+    41.2990278
+   ]
+  },
+  {
+   "centroid": [
+    -87.0668835,
+    41.3109203
+   ]
+  },
+  {
+   "centroid": [
+    -86.9662428,
+    41.2988507
+   ]
+  },
+  {
+   "centroid": [
+    -87.0686055,
+    41.2989119
+   ]
+  },
+  {
+   "centroid": [
+    -86.9754832,
+    41.2973895
+   ]
+  },
+  {
+   "centroid": [
+    -86.9614656,
+    41.2977212
+   ]
+  },
+  {
+   "centroid": [
+    -86.9662465,
+    41.2993859
+   ]
+  },
+  {
+   "centroid": [
+    -87.0927341,
+    41.2994766
+   ]
+  },
+  {
+   "centroid": [
+    -87.1781369,
+    41.2978298
+   ]
+  },
+  {
+   "centroid": [
+    -86.9895514,
+    41.29794
+   ]
+  },
+  {
+   "centroid": [
+    -87.1634815,
+    41.2987596
+   ]
+  },
+  {
+   "centroid": [
+    -87.1566567,
+    41.2971942
+   ]
+  },
+  {
+   "centroid": [
+    -87.1654855,
+    41.3068688
+   ]
+  },
+  {
+   "centroid": [
+    -87.2002902,
+    41.2996631
+   ]
+  },
+  {
+   "centroid": [
+    -87.1361605,
+    41.2951002
+   ]
+  }
+ ],
+ "where": "1=1"
+}

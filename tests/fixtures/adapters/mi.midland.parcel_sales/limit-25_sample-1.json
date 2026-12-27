@@ -1,0 +1,281 @@
+{
+ "layer": "https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/ParcelSalesFinalPublic/FeatureServer/0",
+ "rows": [
+  {
+   "Confidential": 0,
+   "Grantee": "",
+   "Grantor": "",
+   "Instrument": "WD",
+   "LiberPage": "768/0642",
+   "OBJECTID": 1,
+   "ParcelNumber": "040-390-500-120-00",
+   "SaleDate": 773038800000,
+   "SalePrice": 68000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "",
+   "Grantor": "",
+   "Instrument": "WD",
+   "LiberPage": "684/1139",
+   "OBJECTID": 2,
+   "ParcelNumber": "040-014-300-090-00",
+   "SaleDate": 702104400000,
+   "SalePrice": 50000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 6847F6",
+   "Grantor": "TESTOWNER 6CD7C9",
+   "Instrument": "WD",
+   "LiberPage": "1512/918",
+   "OBJECTID": 3,
+   "ParcelNumber": "040-014-300-090-00",
+   "SaleDate": 1275627600000,
+   "SalePrice": 113000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 321398",
+   "Grantor": "TESTOWNER CD0F57",
+   "Instrument": "WD",
+   "LiberPage": "992-464",
+   "OBJECTID": 4,
+   "ParcelNumber": "140-015-200-001-00",
+   "SaleDate": 991285200000,
+   "SalePrice": 126500
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 10BD97",
+   "Grantor": "TESTOWNER DED7BE",
+   "Instrument": "WD",
+   "LiberPage": "1619/1107",
+   "OBJECTID": 5,
+   "ParcelNumber": "140-015-200-001-00",
+   "SaleDate": 1539752400000,
+   "SalePrice": 165000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER A02AF6",
+   "Grantor": "TESTOWNER C258F0",
+   "Instrument": "WD",
+   "LiberPage": "747/0472",
+   "OBJECTID": 6,
+   "ParcelNumber": "120-029-100-820-00",
+   "SaleDate": 753685200000,
+   "SalePrice": 31300
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER A98CA6",
+   "Grantor": "TESTOWNER 56208E",
+   "Instrument": "LC",
+   "LiberPage": "0917/754",
+   "OBJECTID": 7,
+   "ParcelNumber": "120-029-100-820-00",
+   "SaleDate": 775371600000,
+   "SalePrice": 26500
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER A0CC39",
+   "Grantor": "TESTOWNER 39BC7A LLC",
+   "Instrument": "WD",
+   "LiberPage": "2025R-05513",
+   "OBJECTID": 8,
+   "ParcelNumber": "120-029-100-820-00",
+   "SaleDate": 1749445200000,
+   "SalePrice": 135000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER C4BD3A",
+   "Grantor": "TESTOWNER D52BBE",
+   "Instrument": "WD",
+   "LiberPage": "0841/105",
+   "OBJECTID": 9,
+   "ParcelNumber": "030-007-200-220-00",
+   "SaleDate": 867906000000,
+   "SalePrice": 89900
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 3491A2",
+   "Grantor": "TESTOWNER D093E9",
+   "Instrument": "WD",
+   "LiberPage": "1669/754",
+   "OBJECTID": 10,
+   "ParcelNumber": "030-007-200-220-00",
+   "SaleDate": 1702616400000,
+   "SalePrice": 299000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER C4BD3A",
+   "Grantor": "TESTOWNER D52BBE",
+   "Instrument": "WD",
+   "LiberPage": "0841/105",
+   "OBJECTID": 11,
+   "ParcelNumber": "030-007-200-220-00",
+   "SaleDate": 867906000000,
+   "SalePrice": 89900
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 3491A2",
+   "Grantor": "TESTOWNER D093E9",
+   "Instrument": "WD",
+   "LiberPage": "1669/754",
+   "OBJECTID": 12,
+   "ParcelNumber": "030-007-200-220-00",
+   "SaleDate": 1702616400000,
+   "SalePrice": 299000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 0AE7D0",
+   "Grantor": "TESTOWNER 306617",
+   "Instrument": "WD",
+   "LiberPage": "1600/578",
+   "OBJECTID": 13,
+   "ParcelNumber": "010-001-300-090-00",
+   "SaleDate": 1476248400000,
+   "SalePrice": 120000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 7E9259",
+   "Grantor": "TESTOWNER 7FF71A",
+   "Instrument": "WD",
+   "LiberPage": "623/1164",
+   "OBJECTID": 14,
+   "ParcelNumber": "080-320-500-110-00",
+   "SaleDate": 624690000000,
+   "SalePrice": 48500
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 342A0F",
+   "Grantor": "TESTOWNER FF01EC",
+   "Instrument": "WD",
+   "LiberPage": "1641/1445",
+   "OBJECTID": 15,
+   "ParcelNumber": "080-320-500-110-00",
+   "SaleDate": 1611118800000,
+   "SalePrice": 115000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER FA8FFF",
+   "Grantor": "TESTOWNER ECF787",
+   "Instrument": "WD",
+   "LiberPage": "2026R-10385",
+   "OBJECTID": 16,
+   "ParcelNumber": "080-320-500-110-00",
+   "SaleDate": 1792731600000,
+   "SalePrice": 170000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 1E6B4D",
+   "Grantor": "TESTOWNER 27AF00",
+   "Instrument": "WD",
+   "LiberPage": "1135/0640",
+   "OBJECTID": 17,
+   "ParcelNumber": "120-032-300-315-00",
+   "SaleDate": 1048827600000,
+   "SalePrice": 131948
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "",
+   "Grantor": "",
+   "Instrument": "WD",
+   "LiberPage": "705/1302",
+   "OBJECTID": 18,
+   "ParcelNumber": "120-032-300-315-00",
+   "SaleDate": 717915600000,
+   "SalePrice": 77000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 8A5B70",
+   "Grantor": "TESTOWNER 85784E LLC",
+   "Instrument": "WD",
+   "LiberPage": "1550-545",
+   "OBJECTID": 19,
+   "ParcelNumber": "120-032-300-315-00",
+   "SaleDate": 1327035600000,
+   "SalePrice": 138000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER FD8626",
+   "Grantor": "TESTOWNER 18E452",
+   "Instrument": "WD",
+   "LiberPage": "1624/160",
+   "OBJECTID": 20,
+   "ParcelNumber": "120-032-300-315-00",
+   "SaleDate": 1556859600000,
+   "SalePrice": 159700
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "",
+   "Grantor": "",
+   "Instrument": "WD",
+   "LiberPage": "568/885",
+   "OBJECTID": 21,
+   "ParcelNumber": "060-075-500-100-00",
+   "SaleDate": 525934800000,
+   "SalePrice": 25000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER 2AB7FE",
+   "Grantor": "TESTOWNER 478D83",
+   "Instrument": "WD",
+   "LiberPage": "1087-348",
+   "OBJECTID": 22,
+   "ParcelNumber": "060-075-500-100-00",
+   "SaleDate": 1034139600000,
+   "SalePrice": 82900
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER CA7ABA",
+   "Grantor": "TESTOWNER A32699",
+   "Instrument": "WD",
+   "LiberPage": "1629/111",
+   "OBJECTID": 23,
+   "ParcelNumber": "060-075-500-100-00",
+   "SaleDate": 1573102800000,
+   "SalePrice": 94000
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER BE5755",
+   "Grantor": "TESTOWNER AD5D68",
+   "Instrument": "WD",
+   "LiberPage": "1656/1248",
+   "OBJECTID": 24,
+   "ParcelNumber": "060-075-500-100-00",
+   "SaleDate": 1651554000000,
+   "SalePrice": 129900
+  },
+  {
+   "Confidential": 0,
+   "Grantee": "TESTOWNER F1574C",
+   "Grantor": "TESTOWNER 89F361 INC",
+   "Instrument": "LC",
+   "LiberPage": "1085-722",
+   "OBJECTID": 25,
+   "ParcelNumber": "040-026-400-350-00",
+   "SaleDate": 1033534800000,
+   "SalePrice": 40000
+  }
+ ],
+ "where": "(Confidential = 0)"
+}

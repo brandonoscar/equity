@@ -1,0 +1,231 @@
+{
+ "layer": "https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/Parcels_Current/FeatureServer/1",
+ "rows": [
+  {
+   "OBJECTID": 4,
+   "parcelnumber": "538712400002",
+   "saledate": 1627516800000,
+   "saledocumentnumber": "22105758",
+   "saledocumenttype": "SW_F",
+   "salegrantor": "TESTOWNER ED3CF5",
+   "saleprice": 1600000
+  },
+  {
+   "OBJECTID": 5,
+   "parcelnumber": "538713200004",
+   "saledate": 1327622400000,
+   "saledocumentnumber": "21200513",
+   "saledocumenttype": "QD",
+   "salegrantor": "TESTOWNER AC8BBB",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 7,
+   "parcelnumber": "557706200001",
+   "saledate": 1271203200000,
+   "saledocumentnumber": "21002613",
+   "saledocumenttype": "SW",
+   "salegrantor": "TESTOWNER F4F525 LLC",
+   "saleprice": 5274000
+  },
+  {
+   "OBJECTID": 10,
+   "parcelnumber": "557731300002",
+   "saledate": 1179705600000,
+   "saledocumentnumber": "20704425",
+   "saledocumenttype": "QCJ_F",
+   "salegrantor": "TESTOWNER ED1BE4",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 11,
+   "parcelnumber": "557901200001",
+   "saledate": 1271203200000,
+   "saledocumentnumber": "21002613",
+   "saledocumenttype": "SW",
+   "salegrantor": "",
+   "saleprice": 5274000
+  },
+  {
+   "OBJECTID": 12,
+   "parcelnumber": "557901200001",
+   "saledate": 1271203200000,
+   "saledocumentnumber": "21002613",
+   "saledocumenttype": "SW",
+   "salegrantor": "",
+   "saleprice": 5274000
+  },
+  {
+   "OBJECTID": 14,
+   "parcelnumber": "557908200002",
+   "saledate": 1156377600000,
+   "saledocumentnumber": "20608156",
+   "saledocumenttype": "WD",
+   "salegrantor": "TESTOWNER E11AF5 INC",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 15,
+   "parcelnumber": "557908200002",
+   "saledate": 1156377600000,
+   "saledocumentnumber": "20608156",
+   "saledocumenttype": "WD",
+   "salegrantor": "TESTOWNER E11AF5 INC",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 16,
+   "parcelnumber": "557909100004",
+   "saledate": 1614211200000,
+   "saledocumentnumber": "22101488",
+   "saledocumenttype": "BD",
+   "salegrantor": "TESTOWNER C70ED5",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 22,
+   "parcelnumber": "557910200044",
+   "saledate": 1302825600000,
+   "saledocumentnumber": "21102488",
+   "saledocumenttype": "BD",
+   "salegrantor": "TESTOWNER F8640B LLC",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 23,
+   "parcelnumber": "557910200045",
+   "saledate": 1388016000000,
+   "saledocumentnumber": "21400738",
+   "saledocumenttype": "QD",
+   "salegrantor": "TESTOWNER C0C8D1",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 26,
+   "parcelnumber": "557912400010",
+   "saledate": 1405382400000,
+   "saledocumentnumber": "21403926",
+   "saledocumenttype": "SW",
+   "salegrantor": "TESTOWNER D13BB6 LLC",
+   "saleprice": 8800000
+  },
+  {
+   "OBJECTID": 27,
+   "parcelnumber": "557913200023",
+   "saledate": 525484800000,
+   "saledocumentnumber": "141858",
+   "saledocumenttype": "WD",
+   "salegrantor": "TESTOWNER 5485AD",
+   "saleprice": 1650
+  },
+  {
+   "OBJECTID": 28,
+   "parcelnumber": "557913200038",
+   "saledate": 1155168000000,
+   "saledocumentnumber": "20607653",
+   "saledocumenttype": "QD",
+   "salegrantor": "TESTOWNER 84CCFE",
+   "saleprice": 35000
+  },
+  {
+   "OBJECTID": 29,
+   "parcelnumber": "557913300037",
+   "saledate": 1477526400000,
+   "saledocumentnumber": "21607222",
+   "saledocumenttype": "QD",
+   "salegrantor": "TESTOWNER AC13E2",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 30,
+   "parcelnumber": "557913300038",
+   "saledate": 1598572800000,
+   "saledocumentnumber": "22005053",
+   "saledocumenttype": "WJ",
+   "salegrantor": "TESTOWNER B3841E LLC",
+   "saleprice": 3700000
+  },
+  {
+   "OBJECTID": 31,
+   "parcelnumber": "557913300039",
+   "saledate": 1575331200000,
+   "saledocumentnumber": "21907648",
+   "saledocumenttype": "BENEDEED",
+   "salegrantor": "TESTOWNER BCD4E2",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 32,
+   "parcelnumber": "557913313001",
+   "saledate": 1687910400000,
+   "saledocumentnumber": "22302693",
+   "saledocumenttype": "WD_F",
+   "salegrantor": "TESTOWNER 49AEB1 LLC",
+   "saleprice": 1999900
+  },
+  {
+   "OBJECTID": 33,
+   "parcelnumber": "557913313002",
+   "saledate": 1436400000000,
+   "saledocumentnumber": "21504555",
+   "saledocumenttype": "WJ",
+   "salegrantor": "TESTOWNER B20025 LLC",
+   "saleprice": 1300000
+  },
+  {
+   "OBJECTID": 34,
+   "parcelnumber": "557914300053",
+   "saledate": 1613088000000,
+   "saledocumentnumber": "22101239",
+   "saledocumenttype": "QD",
+   "salegrantor": "TESTOWNER B80355",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 35,
+   "parcelnumber": "557914400041",
+   "saledate": 1575331200000,
+   "saledocumentnumber": "21907647",
+   "saledocumenttype": "BENEDEED",
+   "salegrantor": "TESTOWNER BCD4E2",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 37,
+   "parcelnumber": "557914400050",
+   "saledate": 1617840000000,
+   "saledocumentnumber": "22102579",
+   "saledocumenttype": "WD",
+   "salegrantor": "TESTOWNER 6A50ED",
+   "saleprice": 2930000
+  },
+  {
+   "OBJECTID": 39,
+   "parcelnumber": "557914400054",
+   "saledate": 1613088000000,
+   "saledocumentnumber": "22101239",
+   "saledocumenttype": "QD",
+   "salegrantor": "TESTOWNER B80355",
+   "saleprice": 0
+  },
+  {
+   "OBJECTID": 40,
+   "parcelnumber": "557914413003",
+   "saledate": 1480377600000,
+   "saledocumentnumber": "21608134",
+   "saledocumenttype": "WD",
+   "salegrantor": "TESTOWNER D3D1AD",
+   "saleprice": 700000
+  },
+  {
+   "OBJECTID": 41,
+   "parcelnumber": "557916300010",
+   "saledate": 1363824000000,
+   "saledocumentnumber": "21301969",
+   "saledocumenttype": "WD",
+   "salegrantor": "TESTOWNER 2D103A",
+   "saleprice": 1840
+  }
+ ],
+ "where": "(saledate > DATE '1900-01-02' AND saledate <= CURRENT_TIMESTAMP)"
+}

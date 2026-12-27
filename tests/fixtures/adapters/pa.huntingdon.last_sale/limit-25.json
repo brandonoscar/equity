@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1",
+ "rows": [
+  {
+   "Deed_Book": "2025",
+   "Deed_Page": "4629",
+   "OBJECTID": 15018307,
+   "SaleDate2": 1764892800000,
+   "Sale_Price": 77500,
+   "TAXIDNUM": "37-02-04"
+  },
+  {
+   "Deed_Book": "2012",
+   "Deed_Page": "2141",
+   "OBJECTID": 15018308,
+   "SaleDate2": 1332547200000,
+   "Sale_Price": 80000,
+   "TAXIDNUM": "18-01-72"
+  },
+  {
+   "Deed_Book": "2012",
+   "Deed_Page": "499",
+   "OBJECTID": 15018309,
+   "SaleDate2": 1328054400000,
+   "Sale_Price": 6500,
+   "TAXIDNUM": "28-03-81.3"
+  },
+  {
+   "Deed_Book": "432",
+   "Deed_Page": "639",
+   "OBJECTID": 15018310,
+   "SaleDate2": 858729600000,
+   "Sale_Price": 0,
+   "TAXIDNUM": "28-01-43"
+  },
+  {
+   "Deed_Book": "58",
+   "Deed_Page": "714",
+   "OBJECTID": 15018311,
+   "SaleDate2": 892080000000,
+   "Sale_Price": 0,
+   "TAXIDNUM": "28-01-43.1"
+  },
+  {
+   "Deed_Book": "2017",
+   "Deed_Page": "2396",
+   "OBJECTID": 15018312,
+   "SaleDate2": 1495756800000,
+   "Sale_Price": 1,
+   "TAXIDNUM": "28-01-20"
+  },
+  {
+   "Deed_Book": "99",
+   "Deed_Page": "47",
+   "OBJECTID": 15018313,
+   "SaleDate2": 53913600000,
+   "Sale_Price": 0,
+   "TAXIDNUM": "28-01-04"
+  },
+  {
+   "Deed_Book": "98",
+   "Deed_Page": "687",
+   "OBJECTID": 15018314,
+   "SaleDate2": 52531200000,
+   "Sale_Price": 6500,
+   "TAXIDNUM": "28-01-12.4"
+  },
+  {
+   "Deed_Book": "141",
+   "Deed_Page": "330",
+   "OBJECTID": 15018315,
+   "SaleDate2": 251337600000,
+   "Sale_Price": 78,
+   "TAXIDNUM": "28-01-12"
+  },
+  {
+   "Deed_Book": "97",
+   "Deed_Page": "321",
+   "OBJECTID": 15018316,
+   "SaleDate2": 20044800000,
+   "Sale_Price": 50,
+   "TAXIDNUM": "28-01-12.9"
+  },
+  {
+   "Deed_Book": "527",
+   "Deed_Page": "554",
+   "OBJECTID": 15018317,
+   "SaleDate2": 951350400000,
+   "Sale_Price": 1,
+   "TAXIDNUM": "28-01-12.8"
+  },
+  {
+   "Deed_Book": "527",
+   "Deed_Page": "554",
+   "OBJECTID": 15018318,
+   "SaleDate2": 951350400000,
+   "Sale_Price": 1,
+   "TAXIDNUM": "28-01-12.6"
+  },
+  {
+   "Deed_Book": "527",
+   "Deed_Page": "554",
+   "OBJECTID": 15018319,
+   "SaleDate2": 951350400000,
+   "Sale_Price": 1,
+   "TAXIDNUM": "28-01-12.3"
+  },
+  {
+   "Deed_Book": "328",
+   "Deed_Page": "407",
+   "OBJECTID": 15018320,
+   "SaleDate2": 740361600000,
+   "Sale_Price": 40000,
+   "TAXIDNUM": "28-01-22"
+  },
+  {
+   "Deed_Book": "2024",
+   "Deed_Page": "2861",
+   "OBJECTID": 15018321,
+   "SaleDate2": 1722384000000,
+   "Sale_Price": 1,
+   "TAXIDNUM": "17-01-02"
+  },
+  {
+   "Deed_Book": "2026",
+   "Deed_Page": "4359",
+   "OBJECTID": 15018322,
+   "SaleDate2": 1793232000000,
+   "Sale_Price": 185000,
+   "TAXIDNUM": "17-01-01"
+  },
+  {
+   "Deed_Book": "2012",
+   "Deed_Page": "290",
+   "OBJECTID": 15018323,
+   "SaleDate2": 1327276800000,
+   "Sale_Price": 68000,
+   "TAXIDNUM": "17-01-13"
+  },
+  {
+   "Deed_Book": "436",
+   "Deed_Page": "157",
+   "OBJECTID": 15018324,
+   "SaleDate2": 861235200000,
+   "Sale_Price": 102000,
+   "TAXIDNUM": "17-01-31"
+  },
+  {
+   "Deed_Book": "60",
+   "Deed_Page": "556",
+   "OBJECTID": 15018325,
+   "SaleDate2": 891907200000,
+   "Sale_Price": 0,
+   "TAXIDNUM": "17-01-24"
+  },
+  {
+   "Deed_Book": "2017",
+   "Deed_Page": "2730",
+   "OBJECTID": 15018326,
+   "SaleDate2": 1497916800000,
+   "Sale_Price": 1,
+   "TAXIDNUM": "17-01-28"
+  },
+  {
+   "Deed_Book": "2017",
+   "Deed_Page": "2730",
+   "OBJECTID": 15018327,
+   "SaleDate2": 1497916800000,
+   "Sale_Price": 1,
+   "TAXIDNUM": "17-01-29"
+  },
+  {
+   "Deed_Book": "627",
+   "Deed_Page": "389",
+   "OBJECTID": 15018328,
+   "SaleDate2": 1030060800000,
+   "Sale_Price": 89500,
+   "TAXIDNUM": "17-03-111"
+  },
+  {
+   "Deed_Book": "2025",
+   "Deed_Page": "3668",
+   "OBJECTID": 15018329,
+   "SaleDate2": 1758758400000,
+   "Sale_Price": 40000,
+   "TAXIDNUM": "17-03-110"
+  },
+  {
+   "Deed_Book": "2016",
+   "Deed_Page": "1391",
+   "OBJECTID": 15018330,
+   "SaleDate2": 1459123200000,
+   "Sale_Price": 20000,
+   "TAXIDNUM": "17-03-109"
+  },
+  {
+   "Deed_Book": "2017",
+   "Deed_Page": "1390",
+   "OBJECTID": 15018331,
+   "SaleDate2": 1490918400000,
+   "Sale_Price": 50000,
+   "TAXIDNUM": "17-03-113"
+  }
+ ],
+ "where": "(SaleDate2 >= DATE '1901-01-01' AND SaleDate2 <= CURRENT_TIMESTAMP)"
+}

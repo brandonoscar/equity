@@ -1,0 +1,41 @@
+source_id: il.vermilion.delinquent_taxes
+state: IL
+county_fips: "17183"   # Vermilion County (Danville)
+# Vermilion County, IL Collector's Unpaid Real Estate Tax List (35 ILCS 200/21-110), as printed in
+# The Sidell Reporter of October 22, 2026: every parcel whose 2025 taxes (or forfeited taxes of
+# earlier years, marked in the print) were unpaid on October 16, 2026, before the November 4 tax
+# sale: parcel number, name and amount due. The notice says the names come from the mailing
+# addresses owners gave for billing and may not be the actual owner. Unpaid tax is a lien on the
+# parcel. 'X' marks a partial payment and 'F' an open forfeiture. Which parcels were paid or sold since is not marked. The mobile home tax list at the end
+# has no parcel numbers and is not read. One-off: next year's list is a new file.
+# Debt kind: tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://thesidellreporter.com/text/archives/2026/DelinquentTaxList2026.pdf
+header: (every line)
+pdf_blocks:
+  columns: '^ *[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}'
+  start: '^ *[0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3}'
+  fields:
+    parcel_id: '^ ?([0-9]{2}-[0-9]{2}-[0-9]{3}-[0-9]{3})'
+    taxpayer: '^ ?[0-9-]{13} *(.+?)(?: +(?:F|X|F X))? *\$'
+    mark: '^[^$]*? ((?:F )?X|F) *\$'
+    total: '\$ ?([0-9,]+\.[0-9]{2})'
+  require: [parcel_id, taxpayer, total]
+listed_on: list_on
+list_date: 2026-10-16   # unpaid as of this day, says the notice
+date_field: list_on
+uid: [parcel_id, list_on]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Vermilion County unpaid real estate tax list
+amount: total
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Vermilion County Collector, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "17183"}
+terms:
+  url: https://thesidellreporter.com/text/archives/2026/DelinquentTaxList2026.pdf
+  summary: "Vermilion County IL Collector's statutory public notice, a free PDF the printing newspaper posts as 'a public service provided by The Sidell Reporter, Illinois Newspapers & the Illinois Press Association'; no login, CAPTCHA or fee, no terms of use on the site (read 2026-12-23). thesidellreporter.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

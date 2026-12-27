@@ -1,0 +1,31 @@
+source_id: la.calcasieu.parcels
+state: LA
+# Calcasieu Parish Police Jury 'HubLayers/Parcels' on its own ArcGIS Server (portal item
+# 569fd92b26b54edaab1b4e6f573906db, 'Representation of property boundary lines of all properties
+# for the entirety of Calcasieu Parish'; 168,029 polygons on 2026-12-18, item modified 2026-06):
+# assessor owner name, mailing address, physical address (111,382 rows), joined to parish zoning.
+# One row per polygon (PIN); an assessment can span several polygons, so an ASSESSMENT repeats.
+# NAME is cut at the field width and some end in '*' (kept as published). The layer carries no
+# edit dates (DATE_ is blank on sampled rows), so the owner data's as-of date is not published.
+layer_url: https://lak-dc-arcgis2.cppj.net/arcgis/rest/services/HubLayers/Parcels/FeatureServer/0
+order_by: OBJECTID_12
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "019"}
+filter: "ASSESSMENT IS NOT NULL AND ASSESSMENT <> ' '"   # 166,448 rows remain
+fields:
+  parcel_id: ASSESSMENT  # assessment number, '00240575'; PIN ('201113-0000-440-0001') is the polygon
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_city_state_zip: ADDRESS2   # 'LAKE CHARLES, LA 70601-0000'
+  situs_line1: PHYSICALAD         # street only, no city or ZIP
+  situs_state: {const: LA}
+  zoning: ZONE           # parish zoning district, 'A1'
+value_basis: "The layer has no value fields. DESCRIPTIO (legal description), WARD and the zoning ordinance columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=569fd92b26b54edaab1b4e6f573906db
+  summary: "Calcasieu Parish Police Jury (ArcGIS Online org CPPJ) public feature service on the parish's own ArcGIS Server (lak-dc-arcgis2.cppj.net), shared on its open-data hub; no login, token or fee. Item licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no use-constraint text found. lak-dc-arcgis2.cppj.net/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

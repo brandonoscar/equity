@@ -1,0 +1,37 @@
+source_id: oh.trumbull.transfers
+state: OH
+county_fips: "39155"
+# Trumbull County OH Auditor transfer history ('Governmax Transfer History Extract', a 365 MB
+# pipe-delimited file in an 85 MB zip on the county GIS hub; file of 2026-09-22, 655,906 rows):
+# parcel, transfer date and time, from and to owner, price, conveyance number and recorder
+# instrument number. Loaded as DEED instruments on 39155-<parcel>, the oh.trumbull.parcels id.
+#
+# Only 'Change Owner' transfers dated 2010 or later (164,717 rows) are read; plats, splits and
+# annexations are not deeds. Before the Auditor changed systems
+# in October 2009 the dates cannot be trusted as the day of each deed: 139,702 rows carry the
+# filler date 1990-01-01, and about 50,000 transfer numbers give a parcel's whole chain of
+# earlier owners one single date, one second apart. From 2010 on 25 do.
+api: csv
+url: https://www.arcgis.com/sharing/rest/content/items/b6f09af01ce3404b931097ea7b4ce70d/data
+zip_member: GovernmaxTransferHistoryExtract.txt
+delimiter: "|"
+keep_rows: {mtransferDate: '^20[1-9][0-9]-', mTransferTypeCode: '^Change Owner$'}
+# keep_rows and select name the file's columns; the fields below are their lower-case form.
+select: [SourceParcel, mtransferNumber, mtransferDate, minstrumentNumber, FromDeededOwner,
+         ToDeededOwner, msalesAmount, mInstrumentType, mconveyanceNumber, mnumOfProperties]
+date_field: mtransferdate
+uid: [mtransfernumber, sourceparcel, mtransferdate]
+doc_type: DEED
+doc_type_raw: Trumbull County Auditor transfer
+consideration: msalesamount    # 0 = an exempt or unpriced transfer
+facts: {parcels_in_sale: mnumofproperties}
+parties:
+  - {role: grantor, name: fromdeededowner, split: " J/S "}   # J/S = joint with survivorship
+  - {role: grantee, name: todeededowner, split: " J/S "}
+parcel: {kind: pin, field: sourceparcel, county_fips: "39155"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b6f09af01ce3404b931097ea7b4ce70d
+  summary: "Trumbull County OH GIS Hub (share-tcohgis.hub.arcgis.com), public CSV Collection item 'GovernmaxTransferHistoryExtract', free, no login. No licenseInfo on the item; the hub's disclaimer (read 2026-12-23) says the information is provided 'as is' and for reference only, with no redistribution, commercial-use or automated-access clause. www.arcgis.com/robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

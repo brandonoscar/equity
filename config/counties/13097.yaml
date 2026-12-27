@@ -1,0 +1,35 @@
+source_id: ga.douglas.parcels
+state: GA
+# Douglas County (GA) parcels joined to the Tax Assessors' WinGAP roll, on the county GIS
+# department's ArcGIS Online organization (item Parcels_County, owner amcintosh0; 55,769 rows on
+# 2026-12-18; OWNER empty on 156): owner name, owner mailing address, property address.
+# NOTE the data were last edited 2024-02-13 (the item itself was touched 2026-09-30): owner rows
+# are a 2024 roll snapshot recorded with the retrieval date. The county's own server
+# maps.douglascountyga.gov (which carries a live copy) disallows /arcgis/* in robots.txt and is
+# not used.
+layer_url: https://services.arcgis.com/S5A11uZvQ48OH97O/arcgis/rest/services/Parcels_County/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "097"}
+fields:
+  parcel_id: PIN         # 11-digit PIN '01330150144' (PARCEL is the parcel part only)
+  owner1: OWNER
+  mail_line1: MAILADD2   # the street or PO box line (MAILADD1 holds a care-of line on ~9% of rows)
+  mail_line2: MAILADD3   # suite or second line
+  mail_city: MCITY
+  mail_state: MSTATE
+  mail_zip: MZIP
+  situs_line1: ADDRESS   # '4020 ...' (never a 0 house number; blank on vacant land)
+  situs_city: CITY
+  situs_state: {const: GA}
+  situs_zip: ZIPCODE
+  zoning: ZONING_COD
+value_basis: "CURR_VAL and PREV_VAL (WinGAP current and previous value) are present but the layer has no tax-year field and its data date from 2024-02, so no values or tax_year are mapped and no assessment facts are emitted. DEED_DATE is text like 'Aug  8 2018' (a form the adapter does not read) and SALEPRICE has no canonical field, so the last sale is not mapped. HOME_EXEMP (exemption codes S0, S1, L7...) is not mapped: the layer publishes no code table. MAILADD1 (care-of line) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=611c656c5a344b88b7165eeeceafff28
+  summary: "Douglas County (GA) GIS ArcGIS Online organization (douglasgis; also publishes the county's TaxRevenue and Occupational Tax views), item 'Parcels_County' (owner amcintosh0), public hosted feature service, no login, token or fee. The item's description, accessInformation and licenseInfo are empty (read 2026-12-18): no copyright, resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,113 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "4574 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "MILAN",
+   "LOCCITY": "GRANTS",
+   "NAME": "TESTOWNER DF7CDF LLC",
+   "ObjectID": 1,
+   "PARCELID": "2056063465110",
+   "STATE": "NM",
+   "SiteAddress": "7341 TEST ST",
+   "TAXYEAR": 2026,
+   "TotalCurrentValue": 105785,
+   "TotalTaxableValue": 35262,
+   "ZIPCODE": "87021"
+  },
+  {
+   "ADDRESS1": "8075 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "GRANTS",
+   "LOCCITY": "GRANTS",
+   "NAME": "TESTOWNER 1A6607",
+   "ObjectID": 2,
+   "PARCELID": "2053060081386",
+   "STATE": "NM",
+   "SiteAddress": "3017 TEST ST",
+   "TAXYEAR": 2026,
+   "TotalCurrentValue": 2739,
+   "TotalTaxableValue": 913,
+   "ZIPCODE": "87020"
+  },
+  {
+   "ADDRESS1": "6644 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BENSON",
+   "LOCCITY": "",
+   "NAME": "TESTOWNER 7591EB",
+   "ObjectID": 3,
+   "PARCELID": "2068051260355",
+   "STATE": "AZ",
+   "SiteAddress": "",
+   "TAXYEAR": 2026,
+   "TotalCurrentValue": 6983,
+   "TotalTaxableValue": 2328,
+   "ZIPCODE": "85602"
+  },
+  {
+   "ADDRESS1": "9029 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "GRANTS",
+   "LOCCITY": "GRANTS",
+   "NAME": "TESTOWNER 33ADF1",
+   "ObjectID": 4,
+   "PARCELID": "2053060093375",
+   "STATE": "NM",
+   "SiteAddress": "4616 TEST ST",
+   "TAXYEAR": 2026,
+   "TotalCurrentValue": 39720,
+   "TotalTaxableValue": 13240,
+   "ZIPCODE": "87020"
+  },
+  {
+   "ADDRESS1": "5444 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "GRANTS",
+   "LOCCITY": "",
+   "NAME": "TESTOWNER CDC634 CO",
+   "ObjectID": 5,
+   "PARCELID": "2068053495350",
+   "STATE": "NM",
+   "SiteAddress": "2063 TEST ST",
+   "TAXYEAR": 2026,
+   "TotalCurrentValue": 66874,
+   "TotalTaxableValue": 22291,
+   "ZIPCODE": "87020"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/ParcelPoly_CibolaNM/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -107.8692213,
+    35.1636924
+   ]
+  },
+  {
+   "centroid": [
+    -107.8036896,
+    35.1283907
+   ]
+  },
+  {
+   "centroid": [
+    -108.0906137,
+    35.012063
+   ]
+  },
+  {
+   "centroid": [
+    -107.8040434,
+    35.12805
+   ]
+  },
+  {
+   "centroid": [
+    -108.0810346,
+    35.0282821
+   ]
+  }
+ ],
+ "where": "1=1"
+}

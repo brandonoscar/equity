@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "CamaFullNumber": "002-050-000",
+   "CoOwnerName": "TESTOWNER 83D07E",
+   "OBJECTID": 1,
+   "OwnerAddress": "4361 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE BEACH",
+   "OwnerName": "TESTOWNER AC5F14",
+   "OwnerState": "NH",
+   "OwnerZip": "03871",
+   "PropertyAddress": "155 TEST ST"
+  },
+  {
+   "CamaFullNumber": "002-057-000",
+   "CoOwnerName": "",
+   "OBJECTID": 2,
+   "OwnerAddress": "6273 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "SAN FRANCISCO",
+   "OwnerName": "TESTOWNER 18F79B LLC",
+   "OwnerState": "CA",
+   "OwnerZip": "94111",
+   "PropertyAddress": "5482 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-009-000",
+   "CoOwnerName": "TESTOWNER 16685A",
+   "OBJECTID": 3,
+   "OwnerAddress": "7575 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER 919CA7",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "5600 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-060-000",
+   "CoOwnerName": "TESTOWNER 532723",
+   "OBJECTID": 4,
+   "OwnerAddress": "1028 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER BF5B3D",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "3597 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-058-000",
+   "CoOwnerName": "",
+   "OBJECTID": 5,
+   "OwnerAddress": "7807 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER 4EC0A7",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "6945 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-059-000",
+   "CoOwnerName": "",
+   "OBJECTID": 6,
+   "OwnerAddress": "3902 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER E29D94",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "2947 TEST ST"
+  },
+  {
+   "CamaFullNumber": "011-117-000",
+   "CoOwnerName": "TESTOWNER 2873D4",
+   "OBJECTID": 7,
+   "OwnerAddress": "3762 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER 880F1D",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "8031 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-048-000",
+   "CoOwnerName": "",
+   "OBJECTID": 8,
+   "OwnerAddress": "8353 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "PORTSMOUTH",
+   "OwnerName": "TESTOWNER 708BC8 LLC",
+   "OwnerState": "NH",
+   "OwnerZip": "03801",
+   "PropertyAddress": "2462 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-074-002",
+   "CoOwnerName": "TESTOWNER 54A15B",
+   "OBJECTID": 9,
+   "OwnerAddress": "4968 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER 45A8AD",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "2727 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-099-000",
+   "CoOwnerName": "",
+   "OBJECTID": 10,
+   "OwnerAddress": "6950 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER 355E8E",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "5298 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-081-000",
+   "CoOwnerName": "TESTOWNER C6746B",
+   "OBJECTID": 11,
+   "OwnerAddress": "6216 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER 1B82F8",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "4250 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-004-000",
+   "CoOwnerName": "TESTOWNER D52E92",
+   "OBJECTID": 12,
+   "OwnerAddress": "2038 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER 7D8FDC",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "4527 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-086-000",
+   "CoOwnerName": "TESTOWNER 06F3EE",
+   "OBJECTID": 13,
+   "OwnerAddress": "3476 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER C03937",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "2462 TEST ST"
+  },
+  {
+   "CamaFullNumber": "004-026-000",
+   "CoOwnerName": "TESTOWNER 06F3EE",
+   "OBJECTID": 14,
+   "OwnerAddress": "3476 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER C03937",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "8328 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-021-000",
+   "CoOwnerName": "TESTOWNER 1C569A",
+   "OBJECTID": 15,
+   "OwnerAddress": "3903 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "BEVERLY",
+   "OwnerName": "TESTOWNER 3E1F8A",
+   "OwnerState": "MA",
+   "OwnerZip": "01915",
+   "PropertyAddress": "3605 TEST ST"
+  },
+  {
+   "CamaFullNumber": "007-022-000",
+   "CoOwnerName": "TESTOWNER 131275",
+   "OBJECTID": 16,
+   "OwnerAddress": "1069 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER CFC9A5",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "2932 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-053-000",
+   "CoOwnerName": "TESTOWNER 6441DA",
+   "OBJECTID": 17,
+   "OwnerAddress": "5444 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "DOVER",
+   "OwnerName": "TESTOWNER C912CB",
+   "OwnerState": "NH",
+   "OwnerZip": "03820",
+   "PropertyAddress": "6305 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-054-000",
+   "CoOwnerName": "TESTOWNER B59F96",
+   "OBJECTID": 18,
+   "OwnerAddress": "8301 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER E5B78B",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "6305 TEST ST"
+  },
+  {
+   "CamaFullNumber": "012-002-000",
+   "CoOwnerName": "TESTOWNER 06F3EE",
+   "OBJECTID": 19,
+   "OwnerAddress": "3476 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER C03937",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "876 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-024-000",
+   "CoOwnerName": "TESTOWNER 5AC35D",
+   "OBJECTID": 20,
+   "OwnerAddress": "8345 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER DD823F",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "4250 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-044-000",
+   "CoOwnerName": "",
+   "OBJECTID": 21,
+   "OwnerAddress": "1883 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER EB2B99",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "2862 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-052-000",
+   "CoOwnerName": "",
+   "OBJECTID": 22,
+   "OwnerAddress": "8102 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "NASHUA",
+   "OwnerName": "TESTOWNER EDFA5B",
+   "OwnerState": "NH",
+   "OwnerZip": "03060",
+   "PropertyAddress": "4517 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-055-000",
+   "CoOwnerName": "TESTOWNER 06F3EE",
+   "OBJECTID": 23,
+   "OwnerAddress": "3476 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "RYE",
+   "OwnerName": "TESTOWNER C03937",
+   "OwnerState": "NH",
+   "OwnerZip": "03870",
+   "PropertyAddress": "4517 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-035-000",
+   "CoOwnerName": "",
+   "OBJECTID": 24,
+   "OwnerAddress": "1196 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "OSSIPEE",
+   "OwnerName": "TESTOWNER CE93F5",
+   "OwnerState": "NH",
+   "OwnerZip": "03814",
+   "PropertyAddress": "876 TEST ST"
+  },
+  {
+   "CamaFullNumber": "008-035-00A",
+   "CoOwnerName": "",
+   "OBJECTID": 25,
+   "OwnerAddress": "6319 TEST ST",
+   "OwnerAddress2": "",
+   "OwnerCity": "CENTER OSSIPEE",
+   "OwnerName": "TESTOWNER CE93F5",
+   "OwnerState": "NH",
+   "OwnerZip": "03814",
+   "PropertyAddress": "876 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/2nktOy3cshtdkiPg/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -70.7702295,
+    42.9761844
+   ]
+  },
+  {
+   "centroid": [
+    -70.7706719,
+    42.9750459
+   ]
+  },
+  {
+   "centroid": [
+    -70.7751564,
+    43.0004972
+   ]
+  },
+  {
+   "centroid": [
+    -70.7785144,
+    43.0014367
+   ]
+  },
+  {
+   "centroid": [
+    -70.780387,
+    43.0009335
+   ]
+  },
+  {
+   "centroid": [
+    -70.7806166,
+    43.0012578
+   ]
+  },
+  {
+   "centroid": [
+    -70.781043,
+    43.0015621
+   ]
+  },
+  {
+   "centroid": [
+    -70.7829651,
+    43.0012107
+   ]
+  },
+  {
+   "centroid": [
+    -70.7773763,
+    42.9988123
+   ]
+  },
+  {
+   "centroid": [
+    -70.7856071,
+    42.9935141
+   ]
+  },
+  {
+   "centroid": [
+    -70.7764929,
+    42.9913936
+   ]
+  },
+  {
+   "centroid": [
+    -70.7743351,
+    42.9932107
+   ]
+  },
+  {
+   "centroid": [
+    -70.7796712,
+    42.9911672
+   ]
+  },
+  {
+   "centroid": [
+    -70.782265,
+    42.9905977
+   ]
+  },
+  {
+   "centroid": [
+    -70.7862665,
+    43.0007305
+   ]
+  },
+  {
+   "centroid": [
+    -70.7869908,
+    43.0008878
+   ]
+  },
+  {
+   "centroid": [
+    -70.7537225,
+    42.999793
+   ]
+  },
+  {
+   "centroid": [
+    -70.7539885,
+    42.9972261
+   ]
+  },
+  {
+   "centroid": [
+    -70.7627034,
+    43.0002333
+   ]
+  },
+  {
+   "centroid": [
+    -70.765744,
+    42.9986968
+   ]
+  },
+  {
+   "centroid": [
+    -70.7617791,
+    42.9993854
+   ]
+  },
+  {
+   "centroid": [
+    -70.7523415,
+    42.9988327
+   ]
+  },
+  {
+   "centroid": [
+    -70.7522211,
+    42.9977383
+   ]
+  },
+  {
+   "centroid": [
+    -70.7601379,
+    42.9973898
+   ]
+  },
+  {
+   "centroid": [
+    -70.7601379,
+    42.9973898
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND OwnerName > ' ') AND (1=1)"
+}

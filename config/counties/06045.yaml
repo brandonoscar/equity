@@ -1,0 +1,28 @@
+source_id: ca.mendocino.parcels
+state: CA
+# Mendocino County (CA) 'Parcels Public' (ArcGIS Online item owner gis@mendocinocounty.gov,
+# accessInformation 'Mendocino County Information Services Department, GIS Office'; 62,051 rows
+# on 2026-12-18, data last edited 2026-05): Assessor parcel polygons with attributes from the
+# County property system: APN, site address and community, use code. NO owner names, mailing
+# addresses or values. SITUS_ADD is filled on 60,775 rows; SITUS_CITY is blank on 18,521.
+# SITUS_ZIP holds a ZIP on only 51 rows and is not mapped. GEN_PLAN (general plan designation,
+# blank on 11,891 rows) is not zoning and is not mapped.
+layer_url: https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Parcels_Public_/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "045"}
+fields:
+  parcel_id: APN         # '04608040' (APNFULL '0460804000')
+  situs_line1: SITUS_ADD
+  situs_city: SITUS_CITY
+  situs_state: {const: CA}
+  land_use_code: CLASS_CD
+value_basis: "No values: the layer carries no assessed or market values, so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=210b9da409d641c9b441fb62775922b4
+  summary: "Mendocino County GIS ArcGIS Online item 'Parcels Public' (owner gis@mendocinocounty.gov), public hosted feature service, no login, token or fee. Item licence (read 2026-12-18): 'Mendocino County's GIS parcel file is not a survey product and cannot be used to determine legal boundaries ... The user will not seek to hold the County or the Executive Office liable'; no resale, redistribution, commercial-use or automated-access clause. No owner names are in this layer. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

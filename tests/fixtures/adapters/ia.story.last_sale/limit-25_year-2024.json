@@ -1,0 +1,181 @@
+{
+ "layer": "https://apps.storycounty.com/arcgis/rest/services/parcels/MapServer/0",
+ "rows": [
+  {
+   "DeededBook": "2008 ",
+   "DeededDate": 1209081600000,
+   "DeededPage": "04445",
+   "OBJECTID": 1,
+   "PARCELID": "1606100205"
+  },
+  {
+   "DeededBook": "1996 ",
+   "DeededDate": 822268800000,
+   "DeededPage": "00809",
+   "OBJECTID": 2,
+   "PARCELID": "1606100230"
+  },
+  {
+   "DeededBook": "2015",
+   "DeededDate": 1447804800000,
+   "DeededPage": "11218",
+   "OBJECTID": 4,
+   "PARCELID": "1605200126"
+  },
+  {
+   "DeededBook": "2016",
+   "DeededDate": 1465171200000,
+   "DeededPage": "04902",
+   "OBJECTID": 6,
+   "PARCELID": "1606200300"
+  },
+  {
+   "DeededBook": "2001 ",
+   "DeededDate": 985132800000,
+   "DeededPage": "03280",
+   "OBJECTID": 7,
+   "PARCELID": "1606400205"
+  },
+  {
+   "DeededBook": "2024",
+   "DeededDate": 1727395200000,
+   "DeededPage": "07013",
+   "OBJECTID": 8,
+   "PARCELID": "1603400100"
+  },
+  {
+   "DeededBook": "2024",
+   "DeededDate": 1727395200000,
+   "DeededPage": "07013",
+   "OBJECTID": 9,
+   "PARCELID": "1603400205"
+  },
+  {
+   "DeededBook": "20190",
+   "DeededDate": 1577059200000,
+   "DeededPage": "12375",
+   "OBJECTID": 10,
+   "PARCELID": "1602300100"
+  },
+  {
+   "DeededBook": "20190",
+   "DeededDate": 1577059200000,
+   "DeededPage": "12375",
+   "OBJECTID": 11,
+   "PARCELID": "1602300200"
+  },
+  {
+   "DeededBook": "2013",
+   "DeededDate": 1384387200000,
+   "DeededPage": "13451",
+   "OBJECTID": 12,
+   "PARCELID": "1606300410"
+  },
+  {
+   "DeededBook": "2013",
+   "DeededDate": 1384387200000,
+   "DeededPage": "13451",
+   "OBJECTID": 13,
+   "PARCELID": "1606300300"
+  },
+  {
+   "DeededBook": "2001 ",
+   "DeededDate": 991353600000,
+   "DeededPage": "07526",
+   "OBJECTID": 14,
+   "PARCELID": "1604300400"
+  },
+  {
+   "DeededBook": "2022",
+   "DeededDate": 1664409600000,
+   "DeededPage": "09598",
+   "OBJECTID": 15,
+   "PARCELID": "1604400300"
+  },
+  {
+   "DeededBook": "2019",
+   "DeededDate": 1572480000000,
+   "DeededPage": "10315",
+   "OBJECTID": 16,
+   "PARCELID": "1606400480"
+  },
+  {
+   "DeededBook": "2016",
+   "DeededDate": 1472083200000,
+   "DeededPage": "08303",
+   "OBJECTID": 17,
+   "PARCELID": "1608100100"
+  },
+  {
+   "DeededBook": "2008 ",
+   "DeededDate": 1209081600000,
+   "DeededPage": "04445",
+   "OBJECTID": 18,
+   "PARCELID": "1606100100"
+  },
+  {
+   "DeededBook": "2016",
+   "DeededDate": 1465171200000,
+   "DeededPage": "04902",
+   "OBJECTID": 19,
+   "PARCELID": "1606200100"
+  },
+  {
+   "DeededBook": "2016",
+   "DeededDate": 1465171200000,
+   "DeededPage": "04902",
+   "OBJECTID": 20,
+   "PARCELID": "1606200205"
+  },
+  {
+   "DeededBook": "2016",
+   "DeededDate": 1462233600000,
+   "DeededPage": "03632",
+   "OBJECTID": 21,
+   "PARCELID": "1605100210"
+  },
+  {
+   "DeededBook": " 2010",
+   "DeededDate": 1280361600000,
+   "DeededPage": "07295",
+   "OBJECTID": 22,
+   "PARCELID": "1605100235"
+  },
+  {
+   "DeededBook": "2023",
+   "DeededDate": 1676937600000,
+   "DeededPage": "00945",
+   "OBJECTID": 23,
+   "PARCELID": "1604100205"
+  },
+  {
+   "DeededBook": "2010 ",
+   "DeededDate": 1262563200000,
+   "DeededPage": "00910",
+   "OBJECTID": 24,
+   "PARCELID": "1604200200"
+  },
+  {
+   "DeededBook": "2006 ",
+   "DeededDate": 1139529600000,
+   "DeededPage": "01876",
+   "OBJECTID": 26,
+   "PARCELID": "1606100300"
+  },
+  {
+   "DeededBook": " 2012",
+   "DeededDate": 1338336000000,
+   "DeededPage": "06066",
+   "OBJECTID": 27,
+   "PARCELID": "1604200300"
+  },
+  {
+   "DeededBook": "2025",
+   "DeededDate": 1762387200000,
+   "DeededPage": "09377",
+   "OBJECTID": 28,
+   "PARCELID": "1602100400"
+  }
+ ],
+ "where": "(DeededDate > DATE '1900-01-02' AND DeededDate <= CURRENT_TIMESTAMP)"
+}

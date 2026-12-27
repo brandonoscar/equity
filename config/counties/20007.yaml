@@ -1,0 +1,31 @@
+source_id: ks.barber.parcels
+state: KS
+# Barber County (KS) parcels as published for the county's public map by its appraisal and GIS
+# contractor Allied Technical Consultants, Inc. (ATCi, ArcGIS Online item owner ATCiMaps,
+# atci.maps.arcgis.com; the same org hosts the county GIS maps of about 35 Kansas counties),
+# hosted feature service 'BarberCountyGIS' layer 0 'Parcels' (6,929 rows on 2026-12-18; every
+# row last reloaded 2025-03-24, so owners are as of that load, not current; OwnerName on 6,926):
+# parcel polygons joined to the Appraiser's roll: owner name, situs street line, property class.
+# No values (CIC / CIC_TAX are links to the county's appraiser and tax search, not fetched).
+# SitusAddr is the street line only (no city or ZIP). OwnerAddr is a single street line with no
+# city, state or ZIP (a care-of name on some rows) and is not mapped.
+layer_url: https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/BarberCountyGIS/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "007"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PIN         # '004-341-11-0-20-28-009.00-0' (dashed 19-digit Kansas PIN; OLD_PIN the 21-digit form)
+  owner1: OwnerName
+  situs_line1: SitusAddr
+  situs_state: {const: KS}
+  land_use_code: PROPCLASS   # 'R', 'A', 'C' ...
+value_basis: "No value fields in this layer (owner, street lines, class, tax unit and appraiser / tax search links only)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=56807cc56c3349da95a4c8ad97036cc0
+  summary: "ATCi (Allied Technical Consultants, Inc.) ArcGIS Online organization (item owner ATCiMaps), the hosting behind Barber County's public GIS map; public hosted feature service, no login, token or fee. Service description 'Barber County GIS' only; item licenseInfo, accessInformation and description empty, and no layer copyright text (read 2026-12-18). None of the org's 145 public items states a no-reproduction, redistribution or consent-required licence (only Esri basemap 'Master License Agreement' notes on the counties' 911 web maps). The vendor's own site (www.atcimaps.com, not fetched for data) carries a site copyright footer only. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

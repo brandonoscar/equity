@@ -1,0 +1,30 @@
+source_id: co.yuma.parcels
+state: CO
+# Yuma County (CO) parcels with the tax roll joined, as published for the county's
+# Sidwell-built parcel site (Sidwell Company ArcGIS Online org, service Parcels_Yuma; 11,945
+# rows on 2026-12-18, last edited 2026-06-08).
+# Owner names and mailing address. PropertyAddress is a bare word on many rural rows and is not
+# mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_Yuma/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "125"}
+fields:
+  parcel_id: PIN            # 'R523123' style (the account number)
+  owner1: Name1
+  owner2: Name2
+  mail_line1: Mailaddress1
+  mail_line2: Mailaddress2
+  mail_city: Mailcity
+  mail_state: Mailstate
+  mail_zip: Mailzipcode
+  land_use_desc: Accttype
+value_basis: "No values mapped: Actualvalue and Assessedvalue have no roll-year field (Builddateid is the CAMA extract's build id, 2022 on rows checked, not a stated roll year), so no tax_year can be given."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0a8bb665f3b44ddeb419cdc86d72b7df
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcels_Yuma', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item 511ea80f68984e4bb2f9f284697e0bc8) shows only its own disclaimer. The Sidwell sites' disclaimer (Archuleta County text: 'This site was created and is hosted by Sidwell on behalf of ... County. Disclaimer: This site should not be used for any legal purpose. The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell county sites' configurations read on 2026-12-18 contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

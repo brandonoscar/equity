@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "as_of": "2025-05-16",
+   "taxpayer": "TESTOWNER 43ECAF LLC",
+   "unpaid": "4,822.88"
+  },
+  {
+   "as_of": "2025-05-16",
+   "taxpayer": "TESTOWNER D56350",
+   "unpaid": "835.92"
+  },
+  {
+   "as_of": "2025-05-16",
+   "taxpayer": "TESTOWNER AE8CDC",
+   "unpaid": "401.62"
+  },
+  {
+   "as_of": "2025-05-16",
+   "taxpayer": "TESTOWNER 3EC59F",
+   "unpaid": "1,078.44"
+  },
+  {
+   "as_of": "2025-05-16",
+   "taxpayer": "TESTOWNER AD30B8",
+   "unpaid": "944.28"
+  },
+  {
+   "as_of": "2025-05-16",
+   "taxpayer": "TESTOWNER 1A93C7",
+   "unpaid": "2,910.24"
+  }
+ ],
+ "url": "https://www.union.maine.gov/vertical/sites/%7B45C83186-1E71-4F7C-A6A6-4C9EBBC99C05%7D/uploads/2024-2025_Annual_Town_Report.pdf"
+}

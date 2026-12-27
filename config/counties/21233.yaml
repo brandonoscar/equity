@@ -1,0 +1,34 @@
+source_id: ky.webster.parcels
+state: KY
+# Webster County Property Valuation Administrator's parcels, served by the Kentucky state GIS office:
+# 13,255 polygons, 2026 roll, owner on all but 10, with mailing and property address, class and the
+# deed book and page ('303-468 ROS'; no date). It is the only county the office publishes this way.
+# PARCEL_ID (11,196 of them) is the PVA's number for the lot; a lot of several polygons repeats it.
+# No values are published.
+layer_url: https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_PVA_Webster_Parcels_WGS84WM/MapServer/1
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000
+min_interval_s: 0.5
+county: {constant: "233"}
+fields:
+  parcel_id: PARCEL_ID       # '035-045-001'
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: LOCATION
+  situs_state: {const: KY}
+  deed_ref: DEED             # '309-196', '324-403 ROS'
+  tax_year: YEAR
+  land_use_desc: CLASS       # RESIDENTIAL, FARM, COMMERCIAL
+deed_ref_pattern: '^\s*(?P<book>\d+)-(?P<page>\d+)\b'
+value_basis: "No values are published."
+terms:
+  url: https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_PVA_Webster_Parcels_WGS84WM/MapServer
+  summary: "Kentucky Division of Geographic Information public map service, no login, token or fee; the site's text is a liability disclaimer (no warranty). No robots.txt (404)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

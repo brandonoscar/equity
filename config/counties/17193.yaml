@@ -1,0 +1,29 @@
+source_id: il.white.parcels
+state: IL
+# White County (IL) tax parcels with the county's DEVNET wEdge roll columns joined, as published
+# for the county's Sidwell-hosted parcel site (Sidwell Company ArcGIS Online org, service
+# Parcels_WhiteIL2, layer 'Staging'; 20,937 rows on 2026-12-18, data last edited 2026-12-15;
+# Primary_Owner on 20,671): owner name, owner mailing address, property street address. The
+# Mail_To_* and Secondary_Owner_* columns and the exemption flags are not mapped.
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcels_WhiteIL2/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "193"}
+fields:
+  parcel_id: PIN        # 10-digit PIN
+  owner1: Primary_Owner
+  mail_line1: Primary_Owner_Address_1
+  mail_line2: Primary_Owner_Address_2
+  mail_city_state_zip: Primary_Owner_City_State_Zip   # 'CARMI IL 62821'
+  situs_line1: site_address   # street only (on 8,328 rows); Site_City_State_Zip is not split into it
+  situs_state: {const: IL}
+  land_use_code: Property_Class
+value_basis: "No value field with a roll year: farm_land, farm_building, non_farm_land and non_farm_building (assessed values) are present, with no total column, and assessed_last is not a roll year, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e91d601ea93b4b3494866b7d3b0a39ea
+  summary: "Public hosted feature service on the Sidwell Company ArcGIS Online org (urlKey Sidwell; Sidwell hosts the county's parcel site), item 'Parcels_WhiteIL2', no login, token or fee. Item licenseInfo and accessInformation empty (read 2026-12-18). The county's Sidwell parcel site (Experience item f893acf6d54a4db9b4411827c18b39dd) shows only 'Disclaimer (White County, IL)'; the Sidwell sites' disclaimer (Henry County text: 'This site was created and is hosted by Sidwell on behalf of ... County, IL. Disclaimer: The data on this website is provided as is without warranty ... No liability is assumed for this data') has no licence, redistribution, commercial-use or consent clause; none of the Sidwell-hosted Illinois county sites' configurations contains one. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

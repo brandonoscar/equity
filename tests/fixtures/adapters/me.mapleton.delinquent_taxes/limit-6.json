@@ -1,0 +1,41 @@
+{
+ "rows": [
+  {
+   "tax_2024": "",
+   "tax_2025": "1,085.94",
+   "taxpayer": "TESTOWNER B6CD4C",
+   "town": "MAPLETON"
+  },
+  {
+   "tax_2024": "",
+   "tax_2025": "1,357.62",
+   "taxpayer": "TESTOWNER 22756A",
+   "town": "MAPLETON"
+  },
+  {
+   "tax_2024": "",
+   "tax_2025": "2,112.50",
+   "taxpayer": "TESTOWNER 83EDC1",
+   "town": "MAPLETON"
+  },
+  {
+   "tax_2024": "2,281.28",
+   "tax_2025": "2,119.23",
+   "taxpayer": "TESTOWNER 1A19A4",
+   "town": "MAPLETON"
+  },
+  {
+   "tax_2024": "652.09",
+   "tax_2025": "564.69",
+   "taxpayer": "TESTOWNER 9E6324",
+   "town": "MAPLETON"
+  },
+  {
+   "tax_2024": "3,124.16",
+   "tax_2025": "2,923.49",
+   "taxpayer": "TESTOWNER 9E6324",
+   "town": "MAPLETON"
+  }
+ ],
+ "url": "https://mapletonmaine.gov/wp-content/uploads/2026/03/Color_Annual_Town_Report_2025.pdf"
+}

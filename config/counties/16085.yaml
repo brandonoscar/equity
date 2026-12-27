@@ -1,0 +1,34 @@
+source_id: id.valley.parcels
+state: ID
+# Valley County, Idaho ArcGIS Online item 'ParcelsForReporting' (26,326 rows, 26,291 parcel
+# numbers on 2026-12-24, last edited 2026-12-17), built for the Assessor's parcel report: owner,
+# mailing address, property address, assessed values and the homeowner's exemption flag.
+# id.statewide.parcels carries the same parcel ids as of April 2025 (25,626 shared), so an owner
+# who sold since then still shows there; id.valley.sales_history has the transfer.
+layer_url: https://services6.arcgis.com/ikurHvtarxfN6u3u/arcgis/rest/services/ParcelsForReporting/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000
+min_interval_s: 1.0
+county: {constant: "085"}
+fields:
+  parcel_id: PARCELNO
+  owner1: OwnerName1
+  owner2: OwnerName2
+  mail_line1: MailingAddress
+  mail_city_state_zip: MailingCityStZip   # 'BOISE ID 83702'
+  situs_line1: SitusAddress
+  land_value: LandVal1
+  bldg_value: DwlgVal1
+  total_value: TotVal1
+  tax_year: {year_of: Assmnt1D}   # '01/01/2026'
+  homestead: HOE_yn        # homeowner's exemption: 'Yes' / 'No'
+extra_pii: [AddlAddrLine]
+value_basis: "LandVal1 / DwlgVal1 / TotVal1 = the Assessor's latest assessed value (Idaho assesses at market value) before the homeowner's exemption, dated Assmnt1D (1 January 2026 on nearly every row). LandVal2-5 and later are earlier years and are not mapped."
+use_restrictions: [no_mailing_list]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3be67ea08de9420bb106b921d58f25d6
+  summary: "Valley County, Idaho GIS ArcGIS Online item 'ParcelsForReporting', public, no login, token or fee. licenseInfo is empty and the item says only that the layer feeds the Assessor's internal and external maps (read 2026-12-24): no use, resale or redistribution clause. Idaho Code 74-120 (lists of persons prepared by any Idaho public agency): no such list may be used as a mailing list or telephone list unless Idaho law expressly permits it; recorded as no_mailing_list, as for id.statewide.parcels. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

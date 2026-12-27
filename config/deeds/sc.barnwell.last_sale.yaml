@@ -1,0 +1,28 @@
+source_id: sc.barnwell.last_sale
+state: SC
+county_fips: "45011"
+# Barnwell County SC parcel layer (the layer sc.barnwell.parcels reads; 16,761 rows, 16,586 with
+# Instrmnt_Dt_YYYYMMDD on 2026-12-23): each parcel's latest sale as the layer carries it.
+# Instrmnt_Dt_YYYYMMDD is the deed's date as a number; Deed_Book / Deed_Page are the deed
+# reference, True_Sale_Code (the assessor's sale test) is kept as doc_type_raw. No price is
+# published. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, linked to 45011-<Map_Number>: the sc.barnwell.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services8.arcgis.com/qqnlHdXochyJPfSY/arcgis/rest/services/Parcel_Data_Cama/FeatureServer/0
+where: "Real_MH = 'R' AND Name IS NOT NULL AND Name <> '' AND Name <> ' ' AND Instrmnt_Dt_YYYYMMDD >= 19010101"
+order_by: [OBJECTID]
+select: [OBJECTID, Map_Number, Instrmnt_Dt_YYYYMMDD, Deed_Book, Deed_Page, True_Sale_Code]
+date_field: Instrmnt_Dt_YYYYMMDD
+date_format: {Instrmnt_Dt_YYYYMMDD: ymd}
+single_partition: true
+uid: [Map_Number, Instrmnt_Dt_YYYYMMDD]
+doc_type: DEED
+doc_type_raw: {field: True_Sale_Code}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Map_Number, county_fips: "45011"}   # = sc.barnwell.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1c9d56a2b0ed44d2b0177e90e1c5a164
+  summary: "Barnwell County, South Carolina ArcGIS Online organization (BarnwellCountySC), hosted feature service Parcel_Data_Cama (item 1c9d56a2b0ed44d2b0177e90e1c5a164, snippet 'Output generated from Join Features'), public, query only, free, no login, token or fee. barnwellcountysc.us 'Barnwell County GIS' (/250) links the instant app (41016e97) whose web map (21166e10) shows this layer. No licenseInfo, accessInformation or tags on the item and no description or copyrightText on the layer (read 2026-12-15); the app splash disclaims warranties only (no agree button) and the county site footer is the generic CivicPlus copyright line, with no data-sale, redistribution or bulk-use wording (research notes county_check31.md). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

@@ -1,0 +1,27 @@
+source_id: ak.anchorage.last_sale
+state: AK
+county_fips: "02020"
+# Anchorage Municipality AK parcel layer (the layer ak.anchorage.parcels reads; 99,809 rows,
+# 94,160 with Deed_Date on 2026-12-23): each parcel's latest sale as the layer carries it.
+# Deed_Book / Deed_Page are the deed's recording reference (since 2001 the year and document
+# number). No price is published. No seller or buyer is published. One DEED instrument per parcel
+# and sale date, no parties, linked to 02020-<Parcel_ID>: the ak.anchorage.parcels key. Read
+# whole in one pass.
+api: arcgis
+layer_url: https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/PropertyInformation_Hosted/FeatureServer/0
+where: "Deed_Date >= DATE '1901-01-01' AND Deed_Date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_ID, Deed_Date, Deed_Book, Deed_Page]
+date_field: Deed_Date
+single_partition: true
+uid: [Parcel_ID, Deed_Date]
+doc_type: DEED
+doc_type_raw: Anchorage Municipality AK assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_ID, county_fips: "02020"}   # = ak.anchorage.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=57d6ff611f444d75a1bf2b4a1d340163
+  summary: "Municipality of Anchorage, public hosted FeatureServer, no token. Free, no login, 99,793 rows on 2026-11-18. Item licenseInfo: 'for public use'; accessInformation: Municipality of Anchorage. No copyright text on the service. robots.txt on services2.arcgis.com returns 403 (4xx = allowed per RFC 9309)."
+  checked_on: 2026-11-18
+  robots_checked_on: 2026-11-18
+  cost_model: free

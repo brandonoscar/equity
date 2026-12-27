@@ -1,0 +1,433 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PPAddress": "5593 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 74870,
+   "PPLandValue": 5400,
+   "PPMailingAddress": "4857 TEST ST",
+   "PPOwner": "TESTOWNER 5BACCF",
+   "PPTotalValue": 80270,
+   "Parcel": "360000090000"
+  },
+  {
+   "OBJECTID": 2,
+   "PPAddress": "161 TEST ST",
+   "PPClassNumber": 599,
+   "PPImprValue": 3770,
+   "PPLandValue": 5400,
+   "PPMailingAddress": "5375 TEST ST",
+   "PPOwner": "TESTOWNER D21C7C",
+   "PPTotalValue": 9170,
+   "Parcel": "360000650000"
+  },
+  {
+   "OBJECTID": 3,
+   "PPAddress": "4171 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 67100,
+   "PPLandValue": 1830,
+   "PPMailingAddress": "4224 TEST ST",
+   "PPOwner": "TESTOWNER 6A269F",
+   "PPTotalValue": 68930,
+   "Parcel": "360004970000"
+  },
+  {
+   "OBJECTID": 4,
+   "PPAddress": "161 TEST ST",
+   "PPClassNumber": 500,
+   "PPImprValue": 0,
+   "PPLandValue": 2990,
+   "PPMailingAddress": "5375 TEST ST",
+   "PPOwner": "TESTOWNER D21C7C",
+   "PPTotalValue": 2990,
+   "Parcel": "360000640000"
+  },
+  {
+   "OBJECTID": 5,
+   "PPAddress": "5759 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 32590,
+   "PPLandValue": 10970,
+   "PPMailingAddress": "2284 TEST ST",
+   "PPOwner": "TESTOWNER C82CA0",
+   "PPTotalValue": 43560,
+   "Parcel": "360003410000"
+  },
+  {
+   "OBJECTID": 6,
+   "PPAddress": "5759 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 32590,
+   "PPLandValue": 10970,
+   "PPMailingAddress": "2284 TEST ST",
+   "PPOwner": "TESTOWNER C82CA0",
+   "PPTotalValue": 43560,
+   "Parcel": "360003410000"
+  },
+  {
+   "OBJECTID": 7,
+   "PPAddress": "5759 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 32590,
+   "PPLandValue": 10970,
+   "PPMailingAddress": "2284 TEST ST",
+   "PPOwner": "TESTOWNER C82CA0",
+   "PPTotalValue": 43560,
+   "Parcel": "360003410000"
+  },
+  {
+   "OBJECTID": 8,
+   "PPAddress": "3467 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 94260,
+   "PPLandValue": 4750,
+   "PPMailingAddress": "6173 TEST ST",
+   "PPOwner": "TESTOWNER D96771",
+   "PPTotalValue": 99010,
+   "Parcel": "360000110000"
+  },
+  {
+   "OBJECTID": 9,
+   "PPAddress": "1133 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 39370,
+   "PPLandValue": 5400,
+   "PPMailingAddress": "1412 TEST ST",
+   "PPOwner": "TESTOWNER 4BA110",
+   "PPTotalValue": 44770,
+   "Parcel": "360005930000"
+  },
+  {
+   "OBJECTID": 10,
+   "PPAddress": "8283 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 17640,
+   "PPLandValue": 5980,
+   "PPMailingAddress": "6173 TEST ST",
+   "PPOwner": "TESTOWNER F9DA6D",
+   "PPTotalValue": 23620,
+   "Parcel": "360001350000"
+  },
+  {
+   "OBJECTID": 11,
+   "PPAddress": "8069 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 10500,
+   "PPLandValue": 6640,
+   "PPMailingAddress": "8048 TEST ST",
+   "PPOwner": "TESTOWNER E9C700",
+   "PPTotalValue": 17140,
+   "Parcel": "360003550000"
+  },
+  {
+   "OBJECTID": 12,
+   "PPAddress": "395 TEST ST",
+   "PPClassNumber": 511,
+   "PPImprValue": 214440,
+   "PPLandValue": 49800,
+   "PPMailingAddress": "6540 TEST ST",
+   "PPOwner": "TESTOWNER 14DA2D",
+   "PPTotalValue": 264240,
+   "Parcel": "190000060100"
+  },
+  {
+   "OBJECTID": 13,
+   "PPAddress": "2014 TEST ST",
+   "PPClassNumber": 560,
+   "PPImprValue": 9330,
+   "PPLandValue": 5400,
+   "PPMailingAddress": "1012 TEST ST",
+   "PPOwner": "TESTOWNER 7E458E",
+   "PPTotalValue": 14730,
+   "Parcel": "360002530000"
+  },
+  {
+   "OBJECTID": 14,
+   "PPAddress": "1029 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 32800,
+   "PPLandValue": 4730,
+   "PPMailingAddress": "8695 TEST ST",
+   "PPOwner": "TESTOWNER C5D2D0",
+   "PPTotalValue": 37530,
+   "Parcel": "360004350000"
+  },
+  {
+   "OBJECTID": 15,
+   "PPAddress": "6413 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 55250,
+   "PPLandValue": 3450,
+   "PPMailingAddress": "6367 TEST ST",
+   "PPOwner": "TESTOWNER B9E8AF",
+   "PPTotalValue": 58700,
+   "Parcel": "360004800000"
+  },
+  {
+   "OBJECTID": 16,
+   "PPAddress": "7941 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 66750,
+   "PPLandValue": 3950,
+   "PPMailingAddress": "6173 TEST ST",
+   "PPOwner": "TESTOWNER 321251",
+   "PPTotalValue": 70700,
+   "Parcel": "360001950000"
+  },
+  {
+   "OBJECTID": 17,
+   "PPAddress": "4820 TEST ST",
+   "PPClassNumber": 510,
+   "PPImprValue": 3830,
+   "PPLandValue": 3050,
+   "PPMailingAddress": "6173 TEST ST",
+   "PPOwner": "TESTOWNER EFF915",
+   "PPTotalValue": 6880,
+   "Parcel": "360005900000"
+  },
+  {
+   "OBJECTID": 18,
+   "PPAddress": "5696 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 3270,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 3270,
+   "Parcel": "360090090000"
+  },
+  {
+   "OBJECTID": 19,
+   "PPAddress": "6432 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 19550,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 19550,
+   "Parcel": "330090650000"
+  },
+  {
+   "OBJECTID": 20,
+   "PPAddress": "6432 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 19550,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 19550,
+   "Parcel": "330090650000"
+  },
+  {
+   "OBJECTID": 21,
+   "PPAddress": "6432 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 19550,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 19550,
+   "Parcel": "330090650000"
+  },
+  {
+   "OBJECTID": 22,
+   "PPAddress": "6432 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 19550,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 19550,
+   "Parcel": "330090650000"
+  },
+  {
+   "OBJECTID": 23,
+   "PPAddress": "6432 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 19550,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 19550,
+   "Parcel": "330090650000"
+  },
+  {
+   "OBJECTID": 24,
+   "PPAddress": "6432 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 19550,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 19550,
+   "Parcel": "330090650000"
+  },
+  {
+   "OBJECTID": 25,
+   "PPAddress": "6432 TEST ST",
+   "PPClassNumber": 600,
+   "PPImprValue": 0,
+   "PPLandValue": 19550,
+   "PPMailingAddress": "4962 TEST ST",
+   "PPOwner": "TESTOWNER BB529E",
+   "PPTotalValue": 19550,
+   "Parcel": "330090650000"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/ylngF8J34qHBNpSY/arcgis/rest/services/parcel_joinedPerOH/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.2150902,
+    39.6030934
+   ]
+  },
+  {
+   "centroid": [
+    -82.1982965,
+    39.6078365
+   ]
+  },
+  {
+   "centroid": [
+    -82.2136768,
+    39.6060077
+   ]
+  },
+  {
+   "centroid": [
+    -82.1983092,
+    39.607648
+   ]
+  },
+  {
+   "centroid": [
+    -82.2137739,
+    39.6026247
+   ]
+  },
+  {
+   "centroid": [
+    -82.2138296,
+    39.602456
+   ]
+  },
+  {
+   "centroid": [
+    -82.2138868,
+    39.6023242
+   ]
+  },
+  {
+   "centroid": [
+    -82.2142629,
+    39.6026975
+   ]
+  },
+  {
+   "centroid": [
+    -82.2149129,
+    39.6029733
+   ]
+  },
+  {
+   "centroid": [
+    -82.1983318,
+    39.6073121
+   ]
+  },
+  {
+   "centroid": [
+    -82.1995233,
+    39.605476
+   ]
+  },
+  {
+   "centroid": [
+    -82.2610377,
+    39.6454667
+   ]
+  },
+  {
+   "centroid": [
+    -82.1984044,
+    39.6062326
+   ]
+  },
+  {
+   "centroid": [
+    -82.1989579,
+    39.6054535
+   ]
+  },
+  {
+   "centroid": [
+    -82.2168367,
+    39.6059708
+   ]
+  },
+  {
+   "centroid": [
+    -82.2173298,
+    39.606527
+   ]
+  },
+  {
+   "centroid": [
+    -82.2120171,
+    39.6056883
+   ]
+  },
+  {
+   "centroid": [
+    -82.2178215,
+    39.6040708
+   ]
+  },
+  {
+   "centroid": [
+    -82.2109931,
+    39.5993912
+   ]
+  },
+  {
+   "centroid": [
+    -82.2111748,
+    39.599627
+   ]
+  },
+  {
+   "centroid": [
+    -82.2113565,
+    39.5998629
+   ]
+  },
+  {
+   "centroid": [
+    -82.2115382,
+    39.6000987
+   ]
+  },
+  {
+   "centroid": [
+    -82.2117199,
+    39.6003345
+   ]
+  },
+  {
+   "centroid": [
+    -82.2119057,
+    39.600567
+   ]
+  },
+  {
+   "centroid": [
+    -82.212185,
+    39.6020588
+   ]
+  }
+ ],
+ "where": "(Parcel > ' ' AND PPOwner > ' ') AND (1=1)"
+}

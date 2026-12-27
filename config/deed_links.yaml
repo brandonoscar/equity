@@ -5,6 +5,9 @@
 # recorders: {recorder source_id: spec}
 #   parcels    the parcel source whose owner_snapshot carries deed_book and deed_page
 #   doc_types  the recorded documents that can be a parcel's deed
+#   number, roll_book   (optional, together) for a clerk who numbers documents and prints no book
+#              and page: regexes on the whole instrument_number (two groups: book, page) and on
+#              the roll's whole deed_book (one group). Rule deed_link.deed_number.
 # A link needs: the same county, the same book and the same page (leading zeros ignored), the
 # only document of the recorder source at that book and page, and a recording date on or before
 # the day the parcel roll was read.
@@ -14,15 +17,52 @@
 #   county (recorded dates loaded)              deed and parcel pairs  agree   random
 #   Surry 37171 (2016-12-12 .. 2026-12-08)                     19,113  97.1%     0.2%
 #   Forsyth 37067 (2016-12-12 .. 2017-01-30)                      658  99.5%     1.4%
+#   DeSoto MS 28033 (2016-12-12 .. 2026-12-08; read 2026-12-23) 41,808  99.2%     3.1%
 #   Avery 37011 (2016-12-12 .. 2017-07-06; read 2026-12-23)       307  96.1%     1.6%
 #   Columbus 37047 (2016-12-12 .. 2016-12-30)                     123  100%      3.3%
 #   McDowell 37111 (2016-12-12 .. 2016-12-16)                      27  100%      4.3%
 #   Transylvania 37175 (2016-12-12 .. 2016-12-19)                  23  100%      4.3%
-# No two documents loaded for these counties share a book and page.
+#   Dutchess NY 36027 (2016-12-12 .. 2026-12-08)               44,102  91.9%     0.9%
+#   DeKalb AL 01049 (2017-01-03 .. 2026)                       24,969  99.2%     1.5%
+#   Chester PA 42029 (2016-12-12 .. 2026)                      33,726  99.7%     1.3%
+#   Brevard FL 12009                                           43,020  92.8%     0.4%
+#   Duval FL 12031                                             43,681  89.3%     1.0%
+#   Gadsden FL 12039                                            2,206  94.3%     0.4%
+#   Santa Rosa FL 12113                                        15,115  92.2%     0.7%
+#   Wakulla FL 12129                                            3,461  93.6%     0.8%
+# (These seven: up to 6,000 pairs of 60 recorded days each, read 2026-12-23.) Florida's roll
+# prints a deed for sales since 2025 only; buyer or seller agrees on 92.8% (Duval) to 96.7%.
+#   30 West Virginia counties (2016-12 .. 2026-12)            217,139  91-100%   1-7%
+# West Virginia: buyer or seller agrees on 94.7% or more in each county. Not listed: Marion
+# 54049 (83 pairs, no name agrees) and Marshall 54051 (no pair): their assessors number the deed
+# books differently from the county clerk.
+# Dutchess: 97% to 99% agree for deeds of 2016 to 2024. For 2025 deeds 49% do, because the roll
+# prints the owner of spring 2025 beside a later deed: buyer or seller agrees on 97.7% of them.
+# Linked and stored, not listed yet: DeKalb AL (al.dekalb.parcels) and Gadsden FL
+# (fl.statewide.parcels); add them when their recorder adapters are merged.
+# No two documents loaded for the North Carolina counties share a book and page. DeSoto numbers
+# each book type on its own, so 6,151 of its documents do (a deed book against another book);
+# those are not linked. Its roll is the state's August 2024 release: a parcel sold since then
+# links to the deed the roll cites, not to its latest one.
 # Avery's count leaves out 10 pairs whose grantee was not loaded yet.
 # Not listed: Yancey 37199 (5 pairs from 329 deeds), until enough of its deeds match to test;
 # Robeson 37155, whose roll prints the parcel id, not the deed.
 recorders:
+  fl.brevard.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+  fl.duval.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+  fl.santa_rosa.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+  fl.wakulla.recorder_index:
+    parcels: fl.statewide.parcels
+    doc_types: [DEED]
+  ms.desoto.recorder_index:
+    parcels: ms.statewide.parcels
+    doc_types: [DEED]
   nc.avery.recorder_index:
     parcels: nc.statewide.parcels
     doc_types: [DEED]
@@ -40,4 +80,102 @@ recorders:
     doc_types: [DEED]
   nc.transylvania.recorder_index:
     parcels: nc.statewide.parcels
+    doc_types: [DEED]
+  ny.dutchess.clerk_index:
+    parcels: ny.local_rolls.parcels
+    doc_types: [DEED]
+    number: '(20[0-9]{2})-([0-9]+)'   # deed '2022-1234'; a mortgage may carry the same number
+    roll_book: '2(20[0-9]{2})'        # the roll's book '22022', page '1234'
+  pa.chester.recorder_index:
+    parcels: pa.chester.parcels
+    doc_types: [DEED]
+  wv.boone.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.brooke.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.cabell.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.doddridge.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.fayette.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.grant.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.greenbrier.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.hancock.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.jefferson.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.lewis.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.lincoln.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.logan.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.mineral.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.mingo.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.nicholas.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.ohio.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.pendleton.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.pleasants.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.pocahontas.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.preston.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.randolph.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.ritchie.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.roane.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.summers.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.taylor.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.tucker.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.tyler.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.wayne.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.wirt.recorder_index:
+    parcels: wv.statewide.parcels
+    doc_types: [DEED]
+  wv.wood.recorder_index:
+    parcels: wv.statewide.parcels
     doc_types: [DEED]

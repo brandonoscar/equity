@@ -1,0 +1,31 @@
+source_id: me.warren.parcels
+state: ME
+# Town of Warren (ME, Knox County) parcels with the assessor's records (2,635 rows with an owner
+# on 2026-12-23, data edited 2026-10-21): owner, values. me.statewide.parcels also names owners,
+# but as each town last sent them in, years ago for most towns; this is the town's own current
+# list. No mailing address and no house number are published.
+layer_url: https://services8.arcgis.com/EvllkkFm8v8CygAm/arcgis/rest/services/Warren_Tax_Parcels/FeatureServer/0
+filter: "MapLot IS NOT NULL AND OwnrName > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "013"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "13170_"
+fields:
+  parcel_id: MapLot
+  owner1: OwnrName
+  owner2: ScndOwner
+  land_value: Bllng_Land
+  bldg_value: Bllng_Bldg
+  total_value: Bllng_TOTAL
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+value_basis: "Assessor's values; the layer has no tax-year field, so they are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c69966975d654638a886a6e32131a252
+  summary: "Town of Warren, ME ArcGIS Online item 'Warren Tax Parcels', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

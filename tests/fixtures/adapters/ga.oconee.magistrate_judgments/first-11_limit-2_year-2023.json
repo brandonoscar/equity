@@ -1,0 +1,114 @@
+{
+ "cases": [
+  {
+   "case_number": "MGCC2023000014",
+   "docket": [
+    {
+     "code": "SOC",
+     "description": "STATEMENT OF CLAIM",
+     "on": "2023-01-18",
+     "party": null
+    },
+    {
+     "code": "SVC",
+     "description": "SERVICE",
+     "on": "2023-01-20",
+     "party": null
+    },
+    {
+     "code": "DSP",
+     "description": "DISPOSITION",
+     "on": "2023-02-08",
+     "party": null
+    },
+    {
+     "code": "REQ",
+     "description": "REQUEST",
+     "on": "2024-01-02",
+     "party": null
+    },
+    {
+     "code": "DJ",
+     "description": "DEFAULT JUDGMENT",
+     "on": "2024-01-08",
+     "party": null
+    },
+    {
+     "code": "FIF",
+     "description": "FI FA",
+     "on": "2024-01-08",
+     "party": null
+    }
+   ],
+   "filed": "1/18/2023",
+   "parties": [
+    {
+     "code": "PL",
+     "name": "TESTOWNER 70F58C LLC"
+    },
+    {
+     "code": "DF",
+     "name": "TESTOWNER 5DDEBD"
+    }
+   ]
+  },
+  {
+   "case_number": "MGCC2023000020",
+   "docket": [
+    {
+     "code": "SOC",
+     "description": "STATEMENT OF CLAIM",
+     "on": "2023-01-27",
+     "party": null
+    },
+    {
+     "code": "SVC",
+     "description": "SERVICE",
+     "on": "2023-01-30",
+     "party": null
+    },
+    {
+     "code": "RES",
+     "description": "RESPONSE",
+     "on": "2023-02-15",
+     "party": null
+    },
+    {
+     "code": "DSP",
+     "description": "DISPOSITION",
+     "on": "2023-05-15",
+     "party": null
+    },
+    {
+     "code": "AFF",
+     "description": "AFFIDAVIT",
+     "on": "2023-08-24",
+     "party": null
+    },
+    {
+     "code": "DJ",
+     "description": "DEFAULT JUDGMENT",
+     "on": "2023-08-28",
+     "party": null
+    }
+   ],
+   "filed": "1/27/2023",
+   "parties": [
+    {
+     "code": "PL",
+     "name": "TESTOWNER D38D31 LLC"
+    },
+    {
+     "code": "DF",
+     "name": "TESTOWNER BFA4F6"
+    }
+   ]
+  }
+ ],
+ "dockets_cut": 0,
+ "first": 11,
+ "other_judgment_codes": {},
+ "with_docket": 10,
+ "writ_without_judgment_entry": 2,
+ "year": "2023"
+}

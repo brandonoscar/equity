@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "interest_date": "2026-12-01",
+   "location": "TESTOWNER D28D36",
+   "owner": "TESTOWNER B38741",
+   "parcel_number": "X99001",
+   "principal_due": "900.25",
+   "title_due": "1000.25",
+   "title_number": "9001",
+   "title_year": "1995"
+  },
+  {
+   "interest_date": "2026-12-01",
+   "location": "TESTOWNER E90380",
+   "owner": "TESTOWNER B38741",
+   "parcel_number": "X99002",
+   "principal_due": "901.25",
+   "title_due": "1001.25",
+   "title_number": "9002",
+   "title_year": "1995"
+  },
+  {
+   "interest_date": "2026-12-01",
+   "location": "TESTOWNER 0F2DA1",
+   "owner": "TESTOWNER 352CC6",
+   "parcel_number": "X99003",
+   "principal_due": "902.25",
+   "title_due": "1002.25",
+   "title_number": "9003",
+   "title_year": "2003"
+  },
+  {
+   "interest_date": "2026-12-01",
+   "location": "TESTOWNER 549C85",
+   "owner": "TESTOWNER BEE476",
+   "parcel_number": "X99004",
+   "principal_due": "903.25",
+   "title_due": "1003.25",
+   "title_number": "9004",
+   "title_year": "1995"
+  },
+  {
+   "interest_date": "2026-12-01",
+   "location": "TESTOWNER 46992B",
+   "owner": "TESTOWNER 86A3EF",
+   "parcel_number": "X99005",
+   "principal_due": "904.25",
+   "title_due": "1004.25",
+   "title_number": "9005",
+   "title_year": "1995"
+  },
+  {
+   "interest_date": "2026-12-01",
+   "location": "TESTOWNER ED3C8F",
+   "owner": "TESTOWNER 39DD10",
+   "parcel_number": "X99006",
+   "principal_due": "905.25",
+   "title_due": "1005.25",
+   "title_number": "9006",
+   "title_year": "1996"
+  }
+ ],
+ "url": "https://lowellma.gov/DocumentCenter/View/37252"
+}

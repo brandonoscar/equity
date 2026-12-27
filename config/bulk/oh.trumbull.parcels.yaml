@@ -1,0 +1,49 @@
+# Trumbull County, OH (Warren, Niles) parcels: the Auditor's tax-roll extract ('Governmax
+# Extract', one pipe-delimited text file in a zip) on the county GIS department's open-data hub.
+# Read by src/equity/adapters/csv_parcels.py. The county re-uploads the item under the same id.
+#
+# Checked 2026-12-23 (file of 2026-11-23): 144,181 rows, 143,675 not marked deleted; owner on
+# 144,166, tax mailing street on 138,723, market value above 0 on 138,257, homestead on 16,803.
+# About 3,100 13-character ids ('99-nnnnnn.0000', no value) are utility accounts, kept as
+# published. The county's parcel shapes (OwnershipParcels, 136,275) carry the same id and no
+# attributes, so no coordinates here.
+source_id: oh.trumbull.parcels
+state: OH
+layer_url: https://www.arcgis.com/sharing/rest/content/items/5b1221b766c44f4bbf8631a086a1443b/data
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "155"}      # FIPS 39155
+csv:
+  member: GovernmaxExtract.txt
+  encoding: latin-1
+  delimiter: "|"
+  exclude_prefix: {Par_Deleted: [Y]}
+  # 'JOHN DOE J/S JANE DOE' = joint with survivorship. OwnName + OwnAttentionline split the same
+  # text by width, so a long company name would break in two there; used only when it is empty.
+  split: {columns: [DeededOwner, OwnName], at: " J/S ", into: [Owner_1, Owner_2]}
+fields:
+  parcel_id: mpropertyNumber   # '39-059260', the parcel_id of the delinquent-tax layer
+  owner1: Owner_1
+  owner2: Owner_2
+  # The tax bill's address; the Own* address columns are filled on only 170 rows.
+  mail_line1: [TaxpStreetNumber, TaxpStreetDirection, TaxpStreetName, TaxpStreetSuffix,
+               TaxpStreetSuffixDir]
+  mail_line2: TaxpSecondaryAddress
+  mail_city: TaxpCity
+  mail_state: TaxpState
+  mail_zip: TaxpZipcode
+  situs_line1: [mlocStrNo, mlocStrDir, mlocStrName, mlocStrSuffix, mlocStrSuffixDir]
+  situs_state: {const: OH}     # mlocCity is blank on all but 19 rows
+  land_value: MKT_Land_Value
+  bldg_value: MKT_Impr_Value
+  total_value: MKT_Total_Value
+  tax_year: {as_retrieved: true}
+  homestead: Hmstd_Flag        # Y / N: the homestead exemption (ORC 323.152)
+  land_use_code: mClassificationId   # state use code, '510' = one-family dwelling
+value_basis: "MKT_Land_Value / MKT_Impr_Value / MKT_Total_Value = the Auditor's appraised market value (100 percent); farm land in the CAUV program is in MKT_Total_Value at its CAUV value (3,878 parcels). LandVal / ImproveVal are the 35 percent taxable values, not mapped. No roll year is published: values are recorded as observed on the retrieval date."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5b1221b766c44f4bbf8631a086a1443b
+  summary: "Trumbull County OH GIS Hub (share-tcohgis.hub.arcgis.com), public CSV Collection item 'governmaxextract' (tag 'cama data'), free, no login. No licenseInfo on the item; the hub's disclaimer (read 2026-12-23) says the information is provided 'as is' and for reference only, with no redistribution, commercial-use or automated-access clause. www.arcgis.com/robots.txt disallows nothing."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

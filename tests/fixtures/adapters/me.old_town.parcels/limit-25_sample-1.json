@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "Address_1": "427 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-145",
+   "City": "Burnham",
+   "OBJECTID": 1,
+   "Owner_s_Name": "TESTOWNER 1D9100",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER 1866CA",
+   "Zip": "04922"
+  },
+  {
+   "Address_1": "378 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-146",
+   "City": "Baileyville",
+   "OBJECTID": 2,
+   "Owner_s_Name": "TESTOWNER C87F0F",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER 132750",
+   "Zip": "04694-0645"
+  },
+  {
+   "Address_1": "3453 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-150",
+   "City": "OLD TOWN",
+   "OBJECTID": 3,
+   "Owner_s_Name": "TESTOWNER E4B20A",
+   "State": "ME",
+   "Street_Name": "TESTOWNER AF6511",
+   "Street_Number": "TESTOWNER A6A47F",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "6845 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-148",
+   "City": "OLD TOWN",
+   "OBJECTID": 4,
+   "Owner_s_Name": "TESTOWNER 2B07F7",
+   "State": "ME",
+   "Street_Name": "TESTOWNER AF6511",
+   "Street_Number": "TESTOWNER 0A7256",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "723 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-149",
+   "City": "Howland",
+   "OBJECTID": 5,
+   "Owner_s_Name": "TESTOWNER 005002",
+   "State": "ME",
+   "Street_Name": "TESTOWNER AF6511",
+   "Street_Number": "TESTOWNER 358DCF",
+   "Zip": "04448"
+  },
+  {
+   "Address_1": "3771 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-217",
+   "City": "OLD TOWN",
+   "OBJECTID": 6,
+   "Owner_s_Name": "TESTOWNER 251490",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 38254D",
+   "Street_Number": "TESTOWNER 5130BB",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "639 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-209",
+   "City": "OLD TOWN",
+   "OBJECTID": 7,
+   "Owner_s_Name": "TESTOWNER BD8189",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER 9B4C14",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "5337 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-207",
+   "City": "BROOKS",
+   "OBJECTID": 8,
+   "Owner_s_Name": "TESTOWNER 3C21B2",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 6271E3",
+   "Street_Number": "TESTOWNER 8E1C94",
+   "Zip": "04921"
+  },
+  {
+   "Address_1": "7715 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-210",
+   "City": "ORRINGTON",
+   "OBJECTID": 9,
+   "Owner_s_Name": "TESTOWNER 107305",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER 42F3B3",
+   "Zip": "04474"
+  },
+  {
+   "Address_1": "5663 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-208",
+   "City": "OLD TOWN",
+   "OBJECTID": 10,
+   "Owner_s_Name": "TESTOWNER 2B7D00",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 6271E3",
+   "Street_Number": "TESTOWNER D2EF33",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "3453 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-215",
+   "City": "OLD TOWN",
+   "OBJECTID": 11,
+   "Owner_s_Name": "TESTOWNER 235541",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 38254D",
+   "Street_Number": null,
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "269 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-212",
+   "City": "OLD TOWN",
+   "OBJECTID": 12,
+   "Owner_s_Name": "TESTOWNER 76A280",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER E38FB4",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "4253 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-214",
+   "City": "Old Town",
+   "OBJECTID": 13,
+   "Owner_s_Name": "TESTOWNER BB4B67",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER 059DDF",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "4331 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-211",
+   "City": "Old Town",
+   "OBJECTID": 14,
+   "Owner_s_Name": "TESTOWNER 216835 CORP",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER 8E76E2",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "8463 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-063",
+   "City": "OLD TOWN",
+   "OBJECTID": 15,
+   "Owner_s_Name": "TESTOWNER E4DF1E",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 4DAD88",
+   "Street_Number": "TESTOWNER FC16C8",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "5799 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-062",
+   "City": "OLD TOWN",
+   "OBJECTID": 16,
+   "Owner_s_Name": "TESTOWNER 0FEAB0",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 4DAD88",
+   "Street_Number": "TESTOWNER 75AB4E",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "4774 TEST ST",
+   "Address_2": "852 TEST ST",
+   "CamaFullNumber": "031-064",
+   "City": "Old Town",
+   "OBJECTID": 17,
+   "Owner_s_Name": "TESTOWNER 813AC8 LLC",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 4DAD88",
+   "Street_Number": "TESTOWNER C7C4D1",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "4183 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-061",
+   "City": "Orono",
+   "OBJECTID": 18,
+   "Owner_s_Name": "TESTOWNER ABB9FE",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 6AF256",
+   "Street_Number": "TESTOWNER 6F3331",
+   "Zip": "04473"
+  },
+  {
+   "Address_1": "9052 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-154",
+   "City": "Old Town",
+   "OBJECTID": 19,
+   "Owner_s_Name": "TESTOWNER A00FE4",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 79D3D8",
+   "Street_Number": "TESTOWNER AEB1DF",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "1895 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-156",
+   "City": "Bangor",
+   "OBJECTID": 20,
+   "Owner_s_Name": "TESTOWNER B7799C",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 4DAD88",
+   "Street_Number": "TESTOWNER 8E76E2",
+   "Zip": "04401"
+  },
+  {
+   "Address_1": "8953 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-157",
+   "City": "Old Town",
+   "OBJECTID": 21,
+   "Owner_s_Name": "TESTOWNER 3076BD LLC",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 4DAD88",
+   "Street_Number": "TESTOWNER B7BA5B",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "641 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-155",
+   "City": "OLD TOWN",
+   "OBJECTID": 22,
+   "Owner_s_Name": "TESTOWNER C8D69C",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 79D3D8",
+   "Street_Number": "TESTOWNER 43BEEE",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "2554 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-181",
+   "City": "OLD TOWN",
+   "OBJECTID": 23,
+   "Owner_s_Name": "TESTOWNER 2B7D00",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 1C9700",
+   "Street_Number": "TESTOWNER D3822A",
+   "Zip": "04468"
+  },
+  {
+   "Address_1": "7544 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-176",
+   "City": "Terrell",
+   "OBJECTID": 24,
+   "Owner_s_Name": "TESTOWNER 109F23",
+   "State": "TX",
+   "Street_Name": "TESTOWNER 9A02EE",
+   "Street_Number": "TESTOWNER 43BEEE",
+   "Zip": "75160"
+  },
+  {
+   "Address_1": "6619 TEST ST",
+   "Address_2": null,
+   "CamaFullNumber": "031-151",
+   "City": "Old Town",
+   "OBJECTID": 25,
+   "Owner_s_Name": "TESTOWNER 8668B9",
+   "State": "ME",
+   "Street_Name": "TESTOWNER 79D3D8",
+   "Street_Number": "TESTOWNER 58C225",
+   "Zip": "04468"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/bdvsLmHshQjM8hN0/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -68.6414155,
+    44.9337069
+   ]
+  },
+  {
+   "centroid": [
+    -68.641449,
+    44.9335839
+   ]
+  },
+  {
+   "centroid": [
+    -68.6410617,
+    44.9337502
+   ]
+  },
+  {
+   "centroid": [
+    -68.6409105,
+    44.9335348
+   ]
+  },
+  {
+   "centroid": [
+    -68.6409932,
+    44.9336218
+   ]
+  },
+  {
+   "centroid": [
+    -68.6426106,
+    44.9338548
+   ]
+  },
+  {
+   "centroid": [
+    -68.6419798,
+    44.9336643
+   ]
+  },
+  {
+   "centroid": [
+    -68.6423962,
+    44.9336491
+   ]
+  },
+  {
+   "centroid": [
+    -68.6420713,
+    44.9337824
+   ]
+  },
+  {
+   "centroid": [
+    -68.6418085,
+    44.9335869
+   ]
+  },
+  {
+   "centroid": [
+    -68.6426617,
+    44.9341276
+   ]
+  },
+  {
+   "centroid": [
+    -68.642245,
+    44.9340164
+   ]
+  },
+  {
+   "centroid": [
+    -68.6424091,
+    44.9343529
+   ]
+  },
+  {
+   "centroid": [
+    -68.6421609,
+    44.9338932
+   ]
+  },
+  {
+   "centroid": [
+    -68.6406389,
+    44.9345803
+   ]
+  },
+  {
+   "centroid": [
+    -68.6407301,
+    44.9347219
+   ]
+  },
+  {
+   "centroid": [
+    -68.640491,
+    44.9344681
+   ]
+  },
+  {
+   "centroid": [
+    -68.6404371,
+    44.9346478
+   ]
+  },
+  {
+   "centroid": [
+    -68.6412466,
+    44.9343604
+   ]
+  },
+  {
+   "centroid": [
+    -68.6410326,
+    44.9344984
+   ]
+  },
+  {
+   "centroid": [
+    -68.6410951,
+    44.9346591
+   ]
+  },
+  {
+   "centroid": [
+    -68.6409549,
+    44.9343437
+   ]
+  },
+  {
+   "centroid": [
+    -68.64187,
+    44.9344763
+   ]
+  },
+  {
+   "centroid": [
+    -68.6414304,
+    44.9345798
+   ]
+  },
+  {
+   "centroid": [
+    -68.6416415,
+    44.9342007
+   ]
+  }
+ ],
+ "where": "(CamaFullNumber IS NOT NULL AND Owner_s_Name > ' ') AND (1=1)"
+}

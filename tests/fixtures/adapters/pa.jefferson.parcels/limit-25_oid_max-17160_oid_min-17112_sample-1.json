@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "AdrLabel": "TESTOWNER 178995",
+   "MailingAd1": "TESTOWNER 2DE281",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17112,
+   "OwnerName": "TESTOWNER B07901",
+   "ParcelId": "18-323-0206 B38"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER F22743",
+   "MailingAd2": " ",
+   "MailingCty": "CLARION",
+   "MailingSt": "PA",
+   "OBJECTID": 17113,
+   "OwnerName": "TESTOWNER 38A230",
+   "ParcelId": "18-323-0206 B42"
+  },
+  {
+   "AdrLabel": "TESTOWNER DEE472",
+   "MailingAd1": "TESTOWNER B87F38",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17114,
+   "OwnerName": "TESTOWNER 663653",
+   "ParcelId": "18-345-0135 B"
+  },
+  {
+   "AdrLabel": "TESTOWNER B1FEFF",
+   "MailingAd1": "TESTOWNER FF7B8F",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17115,
+   "OwnerName": "TESTOWNER 76BBCB",
+   "ParcelId": "18-323-0201 A"
+  },
+  {
+   "AdrLabel": "TESTOWNER D73BCA",
+   "MailingAd1": "TESTOWNER 6CA8A8",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17116,
+   "OwnerName": "TESTOWNER 79A687",
+   "ParcelId": "18-001-0208 A"
+  },
+  {
+   "AdrLabel": "TESTOWNER E894FD",
+   "MailingAd1": "TESTOWNER BD2A0C",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17117,
+   "OwnerName": "TESTOWNER C3ECEA",
+   "ParcelId": "18-323-0206 B40"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER B619FD",
+   "MailingAd2": " ",
+   "MailingCty": "VALDOSTA",
+   "MailingSt": "GA",
+   "OBJECTID": 17118,
+   "OwnerName": "TESTOWNER 683965",
+   "ParcelId": "18-385-0207 A"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER B619FD",
+   "MailingAd2": " ",
+   "MailingCty": "VALDOSTA",
+   "MailingSt": "GA",
+   "OBJECTID": 17119,
+   "OwnerName": "TESTOWNER 683965",
+   "ParcelId": "18-366-0105 CA"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER AF7862",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17120,
+   "OwnerName": "TESTOWNER 7773AA",
+   "ParcelId": "18-324-0135 A1"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER AD0B2B",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17121,
+   "OwnerName": "TESTOWNER 934265",
+   "ParcelId": "18-366-0130 A"
+  },
+  {
+   "AdrLabel": "TESTOWNER 185F20",
+   "MailingAd1": "TESTOWNER A6847A",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17122,
+   "OwnerName": "TESTOWNER EB7B22",
+   "ParcelId": "18-366-0130 B"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER 76FC09",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17123,
+   "OwnerName": "TESTOWNER EB7B22",
+   "ParcelId": "18-366-0130 C"
+  },
+  {
+   "AdrLabel": "TESTOWNER 5A3E93",
+   "MailingAd1": "TESTOWNER 26E982",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17124,
+   "OwnerName": "TESTOWNER 204B34",
+   "ParcelId": "18-324-0100 EC"
+  },
+  {
+   "AdrLabel": "TESTOWNER 29F97E",
+   "MailingAd1": "TESTOWNER 21FDA3",
+   "MailingAd2": " ",
+   "MailingCty": "SAXONBURG",
+   "MailingSt": "PA",
+   "OBJECTID": 17125,
+   "OwnerName": "TESTOWNER 02ACB1",
+   "ParcelId": "18-324-0121 B"
+  },
+  {
+   "AdrLabel": "TESTOWNER 70D657",
+   "MailingAd1": "TESTOWNER E74664",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17126,
+   "OwnerName": "TESTOWNER 8F46A3",
+   "ParcelId": "18-323-0206 B44"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER 67358E",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17127,
+   "OwnerName": "TESTOWNER 9E3AD1",
+   "ParcelId": "18-365-0147 H"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER 53BCC5",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17128,
+   "OwnerName": "TESTOWNER 4BCDB7",
+   "ParcelId": "18-365-0147 G"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER B87E52",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17129,
+   "OwnerName": "TESTOWNER E9FF40",
+   "ParcelId": "18-324-0104 A"
+  },
+  {
+   "AdrLabel": "TESTOWNER 63E042",
+   "MailingAd1": "TESTOWNER 574BBD",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17130,
+   "OwnerName": "TESTOWNER A0D382",
+   "ParcelId": "18-345-0148 AB"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER 6380F4",
+   "MailingAd2": " ",
+   "MailingCty": "GLEN BURNIE",
+   "MailingSt": "MD",
+   "OBJECTID": 17131,
+   "OwnerName": "TESTOWNER DE5889",
+   "ParcelId": "18-345-0148 AA"
+  },
+  {
+   "AdrLabel": "TESTOWNER A9E405",
+   "MailingAd1": "TESTOWNER 53E52F",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17132,
+   "OwnerName": "TESTOWNER 5B4815",
+   "ParcelId": "18-346-0106 C"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER 4BC7D3",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17133,
+   "OwnerName": "TESTOWNER C1AC18 LLC",
+   "ParcelId": "18-326-0105 A"
+  },
+  {
+   "AdrLabel": "TESTOWNER 7B71A2",
+   "MailingAd1": "TESTOWNER A81F91",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17134,
+   "OwnerName": "TESTOWNER 693546",
+   "ParcelId": "18-323-0206 B25"
+  },
+  {
+   "AdrLabel": " ",
+   "MailingAd1": "TESTOWNER EC2A68",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17135,
+   "OwnerName": "TESTOWNER 3FD0E1",
+   "ParcelId": "18-001-0111 EA"
+  },
+  {
+   "AdrLabel": "TESTOWNER 167368",
+   "MailingAd1": "TESTOWNER 4B428A",
+   "MailingAd2": " ",
+   "MailingCty": "BROOKVILLE",
+   "MailingSt": "PA",
+   "OBJECTID": 17136,
+   "OwnerName": "TESTOWNER 76EA22",
+   "ParcelId": "18-304-0118 B"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/Jefferson_County_Parcels_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -79.0578995,
+    41.1645936
+   ]
+  },
+  {
+   "centroid": [
+    -79.0562263,
+    41.1645838
+   ]
+  },
+  {
+   "centroid": [
+    -78.9804921,
+    41.1368489
+   ]
+  },
+  {
+   "centroid": [
+    -79.0607721,
+    41.1674026
+   ]
+  },
+  {
+   "centroid": [
+    -79.0597522,
+    41.1600049
+   ]
+  },
+  {
+   "centroid": [
+    -79.0571228,
+    41.1646057
+   ]
+  },
+  {
+   "centroid": [
+    -78.9711562,
+    41.112875
+   ]
+  },
+  {
+   "centroid": [
+    -78.9708921,
+    41.1139709
+   ]
+  },
+  {
+   "centroid": [
+    -79.0448572,
+    41.1670925
+   ]
+  },
+  {
+   "centroid": [
+    -78.9549153,
+    41.1330882
+   ]
+  },
+  {
+   "centroid": [
+    -78.9524151,
+    41.1325905
+   ]
+  },
+  {
+   "centroid": [
+    -78.9537708,
+    41.129302
+   ]
+  },
+  {
+   "centroid": [
+    -79.0535759,
+    41.1602448
+   ]
+  },
+  {
+   "centroid": [
+    -79.0313032,
+    41.1682353
+   ]
+  },
+  {
+   "centroid": [
+    -79.0558719,
+    41.1641911
+   ]
+  },
+  {
+   "centroid": [
+    -78.9824666,
+    41.1290088
+   ]
+  },
+  {
+   "centroid": [
+    -78.9828438,
+    41.129315
+   ]
+  },
+  {
+   "centroid": [
+    -79.0520221,
+    41.1604391
+   ]
+  },
+  {
+   "centroid": [
+    -78.9858109,
+    41.1485704
+   ]
+  },
+  {
+   "centroid": [
+    -78.9858365,
+    41.1497661
+   ]
+  },
+  {
+   "centroid": [
+    -78.9630058,
+    41.1428452
+   ]
+  },
+  {
+   "centroid": [
+    -78.9687089,
+    41.1572836
+   ]
+  },
+  {
+   "centroid": [
+    -79.0578516,
+    41.1630917
+   ]
+  },
+  {
+   "centroid": [
+    -79.061364,
+    41.1578182
+   ]
+  },
+  {
+   "centroid": [
+    -79.0301951,
+    41.183054
+   ]
+  }
+ ],
+ "where": "OBJECTID>=17112 AND OBJECTID<17160"
+}

@@ -1,0 +1,558 @@
+{
+ "attributes": [
+  {
+   "Address": "838 TEST ST",
+   "CoOwner_Fi": "TESTOWNER 98CF4A",
+   "FID": 1,
+   "MailingAdd": "TESTOWNER ACEB3A",
+   "MailingCit": "MECHANICSVILLE",
+   "MailingSta": "VA",
+   "MailingZip": "23111",
+   "OwnerName": "TESTOWNER 2DF530",
+   "PID": "8678",
+   "PrimaryUse": "200R",
+   "TotalImp": 221100,
+   "TotalLand": 86000,
+   "TotalParc": 307100,
+   "Zoning": "A-2"
+  },
+  {
+   "Address": "4662 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 2,
+   "MailingAdd": "TESTOWNER 1A3778",
+   "MailingCit": "LORETTO",
+   "MailingSta": "VA",
+   "MailingZip": "22509",
+   "OwnerName": "TESTOWNER 8C5417",
+   "PID": "1172",
+   "PrimaryUse": "600V",
+   "TotalImp": 6200,
+   "TotalLand": 2371890,
+   "TotalParc": 2378090,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "2200 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 3,
+   "MailingAdd": "TESTOWNER 5AEE09",
+   "MailingCit": "LORETTO",
+   "MailingSta": "VA",
+   "MailingZip": "22509",
+   "OwnerName": "TESTOWNER 134CEF",
+   "PID": "9306",
+   "PrimaryUse": "200R",
+   "TotalImp": 167600,
+   "TotalLand": 159100,
+   "TotalParc": 326700,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "8509 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 4,
+   "MailingAdd": "TESTOWNER 3064BC",
+   "MailingCit": "MIDDLEBURG",
+   "MailingSta": "VA",
+   "MailingZip": "20118",
+   "OwnerName": "TESTOWNER D05F4E LLC",
+   "PID": "918",
+   "PrimaryUse": "600V",
+   "TotalImp": 8400,
+   "TotalLand": 574700,
+   "TotalParc": 583100,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "354 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 5,
+   "MailingAdd": "TESTOWNER 55C784",
+   "MailingCit": "WASHINGTON",
+   "MailingSta": "DC",
+   "MailingZip": "20016",
+   "OwnerName": "TESTOWNER 733B9A",
+   "PID": "2162",
+   "PrimaryUse": "200R",
+   "TotalImp": 469200,
+   "TotalLand": 269600,
+   "TotalParc": 738800,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "1247 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 6,
+   "MailingAdd": "TESTOWNER 105D0A",
+   "MailingCit": "PORT ROYAL",
+   "MailingSta": "VA",
+   "MailingZip": "22535",
+   "OwnerName": "TESTOWNER BFADD6",
+   "PID": "2132",
+   "PrimaryUse": "200R",
+   "TotalImp": 717900,
+   "TotalLand": 269600,
+   "TotalParc": 987500,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "7315 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 7,
+   "MailingAdd": "TESTOWNER 05E86F",
+   "MailingCit": "CHAMPLAIN",
+   "MailingSta": "VA",
+   "MailingZip": "22438",
+   "OwnerName": "TESTOWNER C761E3",
+   "PID": "10137",
+   "PrimaryUse": "200R",
+   "TotalImp": 272200,
+   "TotalLand": 269600,
+   "TotalParc": 541800,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "4304 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 8,
+   "MailingAdd": "TESTOWNER 3EF906",
+   "MailingCit": "CHAMPLAIN",
+   "MailingSta": "VA",
+   "MailingZip": "22438",
+   "OwnerName": "TESTOWNER 962C95",
+   "PID": "2753",
+   "PrimaryUse": "200V",
+   "TotalImp": 0,
+   "TotalLand": 5783,
+   "TotalParc": 5783,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "4304 TEST ST",
+   "CoOwner_Fi": "TESTOWNER C14244",
+   "FID": 9,
+   "MailingAdd": "TESTOWNER 975F7A",
+   "MailingCit": "LORETTO",
+   "MailingSta": "VA",
+   "MailingZip": "22509",
+   "OwnerName": "TESTOWNER 271936",
+   "PID": "4953",
+   "PrimaryUse": "500V",
+   "TotalImp": 0,
+   "TotalLand": 65700,
+   "TotalParc": 65700,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "1470 TEST ST",
+   "CoOwner_Fi": "TESTOWNER C14244",
+   "FID": 10,
+   "MailingAdd": "TESTOWNER 975F7A",
+   "MailingCit": "LORETTO",
+   "MailingSta": "VA",
+   "MailingZip": "22509",
+   "OwnerName": "TESTOWNER 271936",
+   "PID": "4964",
+   "PrimaryUse": "200R",
+   "TotalImp": 277700,
+   "TotalLand": 42400,
+   "TotalParc": 320100,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "4304 TEST ST",
+   "CoOwner_Fi": "TESTOWNER C14244",
+   "FID": 11,
+   "MailingAdd": "TESTOWNER 975F7A",
+   "MailingCit": "LORETTO",
+   "MailingSta": "VA",
+   "MailingZip": "22509",
+   "OwnerName": "TESTOWNER 271936",
+   "PID": "4995",
+   "PrimaryUse": "200V",
+   "TotalImp": 10800,
+   "TotalLand": 41200,
+   "TotalParc": 52000,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "7875 TEST ST",
+   "CoOwner_Fi": "TESTOWNER C14244",
+   "FID": 12,
+   "MailingAdd": "TESTOWNER 975F7A",
+   "MailingCit": "LORETTO",
+   "MailingSta": "VA",
+   "MailingZip": "22509",
+   "OwnerName": "TESTOWNER 271936",
+   "PID": "4985",
+   "PrimaryUse": "200V",
+   "TotalImp": 0,
+   "TotalLand": 13900,
+   "TotalParc": 13900,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "8509 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 13,
+   "MailingAdd": "TESTOWNER 5D121E",
+   "MailingCit": "CARET",
+   "MailingSta": "VA",
+   "MailingZip": "22436",
+   "OwnerName": "TESTOWNER BF798A",
+   "PID": "2151",
+   "PrimaryUse": "500V",
+   "TotalImp": 0,
+   "TotalLand": 67680,
+   "TotalParc": 67680,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "8860 TEST ST",
+   "CoOwner_Fi": "TESTOWNER 97298E",
+   "FID": 14,
+   "MailingAdd": "TESTOWNER A597B0",
+   "MailingCit": "MANASSAS",
+   "MailingSta": "VA",
+   "MailingZip": "20112",
+   "OwnerName": "TESTOWNER 5A1439",
+   "PID": "981",
+   "PrimaryUse": "600V",
+   "TotalImp": 0,
+   "TotalLand": 700600,
+   "TotalParc": 700600,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "7881 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 15,
+   "MailingAdd": "TESTOWNER 3EF906",
+   "MailingCit": "CHAMPLAIN",
+   "MailingSta": "VA",
+   "MailingZip": "22438",
+   "OwnerName": "TESTOWNER 962C95",
+   "PID": "2743",
+   "PrimaryUse": "200V",
+   "TotalImp": 54100,
+   "TotalLand": 9500,
+   "TotalParc": 63600,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "4304 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 16,
+   "MailingAdd": "TESTOWNER 3EF906",
+   "MailingCit": "CHAMPLAIN",
+   "MailingSta": "VA",
+   "MailingZip": "22438",
+   "OwnerName": "TESTOWNER 962C95",
+   "PID": "2688",
+   "PrimaryUse": "600V",
+   "TotalImp": 0,
+   "TotalLand": 823300,
+   "TotalParc": 823300,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "9029 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 17,
+   "MailingAdd": "TESTOWNER 3EF906",
+   "MailingCit": "CHAMPLAIN",
+   "MailingSta": "VA",
+   "MailingZip": "22438",
+   "OwnerName": "TESTOWNER 962C95",
+   "PID": "2710",
+   "PrimaryUse": "500R",
+   "TotalImp": 129400,
+   "TotalLand": 183180,
+   "TotalParc": 312580,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "4304 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 18,
+   "MailingAdd": "TESTOWNER 395F0C",
+   "MailingCit": "WARSAW",
+   "MailingSta": "VA",
+   "MailingZip": "22572",
+   "OwnerName": "TESTOWNER DDAB44",
+   "PID": "507",
+   "PrimaryUse": "600V",
+   "TotalImp": 53600,
+   "TotalLand": 2967300,
+   "TotalParc": 3020900,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "946 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 19,
+   "MailingAdd": "TESTOWNER 4CB2C2",
+   "MailingCit": "WOODBRIDGE",
+   "MailingSta": "VA",
+   "MailingZip": "22193",
+   "OwnerName": "TESTOWNER E65C32",
+   "PID": "6946",
+   "PrimaryUse": "200R",
+   "TotalImp": 0,
+   "TotalLand": 75400,
+   "TotalParc": 75400,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "946 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 20,
+   "MailingAdd": "TESTOWNER 4CB2C2",
+   "MailingCit": "WOODBRIDGE",
+   "MailingSta": "VA",
+   "MailingZip": "22193",
+   "OwnerName": "TESTOWNER 16E0DB",
+   "PID": "6967",
+   "PrimaryUse": "200V",
+   "TotalImp": 0,
+   "TotalLand": 63400,
+   "TotalParc": 63400,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "946 TEST ST",
+   "CoOwner_Fi": "TESTOWNER 97298E",
+   "FID": 21,
+   "MailingAdd": "TESTOWNER A597B0",
+   "MailingCit": "MANASSAS",
+   "MailingSta": "VA",
+   "MailingZip": "20112",
+   "OwnerName": "TESTOWNER 5A1439",
+   "PID": "468",
+   "PrimaryUse": "200V",
+   "TotalImp": 0,
+   "TotalLand": 19800,
+   "TotalParc": 19800,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "946 TEST ST",
+   "CoOwner_Fi": "TESTOWNER F4249B",
+   "FID": 22,
+   "MailingAdd": "TESTOWNER 4CB2C2",
+   "MailingCit": "WOODBRIDGE",
+   "MailingSta": "VA",
+   "MailingZip": "22193",
+   "OwnerName": "TESTOWNER 73A04F",
+   "PID": "7010",
+   "PrimaryUse": "200V",
+   "TotalImp": 10300,
+   "TotalLand": 74400,
+   "TotalParc": 84700,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "946 TEST ST",
+   "CoOwner_Fi": "TESTOWNER 97298E",
+   "FID": 23,
+   "MailingAdd": "TESTOWNER A597B0",
+   "MailingCit": "MANASSAS",
+   "MailingSta": "VA",
+   "MailingZip": "20112",
+   "OwnerName": "TESTOWNER 5A1439",
+   "PID": "8",
+   "PrimaryUse": "200V",
+   "TotalImp": 0,
+   "TotalLand": 107900,
+   "TotalParc": 107900,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "7786 TEST ST",
+   "CoOwner_Fi": "TESTOWNER 487350",
+   "FID": 24,
+   "MailingAdd": "TESTOWNER 17E004",
+   "MailingCit": "CARET",
+   "MailingSta": "VA",
+   "MailingZip": "22436",
+   "OwnerName": "TESTOWNER A38EAD",
+   "PID": "879",
+   "PrimaryUse": "200R",
+   "TotalImp": 129000,
+   "TotalLand": 29200,
+   "TotalParc": 158200,
+   "Zoning": "A-1"
+  },
+  {
+   "Address": "946 TEST ST",
+   "CoOwner_Fi": " ",
+   "FID": 25,
+   "MailingAdd": "TESTOWNER 8A87FE",
+   "MailingCit": "CARET",
+   "MailingSta": "VA",
+   "MailingZip": "22436-2103",
+   "OwnerName": "TESTOWNER 536A01",
+   "PID": "8052",
+   "PrimaryUse": "200V",
+   "TotalImp": 0,
+   "TotalLand": 31900,
+   "TotalParc": 31900,
+   "Zoning": "A-1"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/hPGyuBCaFm583AVs/arcgis/rest/services/Tax_Parcels_20230726/FeatureServer/5",
+ "shapes": [
+  {
+   "centroid": [
+    -76.7298806,
+    37.7885936
+   ]
+  },
+  {
+   "centroid": [
+    -77.097388,
+    38.1365904
+   ]
+  },
+  {
+   "centroid": [
+    -77.1120278,
+    38.1346173
+   ]
+  },
+  {
+   "centroid": [
+    -77.0653104,
+    38.1437653
+   ]
+  },
+  {
+   "centroid": [
+    -77.0569428,
+    38.1188838
+   ]
+  },
+  {
+   "centroid": [
+    -77.058148,
+    38.1171503
+   ]
+  },
+  {
+   "centroid": [
+    -77.0587508,
+    38.1155154
+   ]
+  },
+  {
+   "centroid": [
+    -77.1133626,
+    38.1226335
+   ]
+  },
+  {
+   "centroid": [
+    -77.0988033,
+    38.1157456
+   ]
+  },
+  {
+   "centroid": [
+    -77.1022527,
+    38.1151526
+   ]
+  },
+  {
+   "centroid": [
+    -77.0986442,
+    38.1171487
+   ]
+  },
+  {
+   "centroid": [
+    -77.0998658,
+    38.1159761
+   ]
+  },
+  {
+   "centroid": [
+    -77.0930379,
+    38.1211242
+   ]
+  },
+  {
+   "centroid": [
+    -77.1240679,
+    38.1155683
+   ]
+  },
+  {
+   "centroid": [
+    -77.1113049,
+    38.1101929
+   ]
+  },
+  {
+   "centroid": [
+    -77.1095563,
+    38.1106948
+   ]
+  },
+  {
+   "centroid": [
+    -77.1122975,
+    38.1166605
+   ]
+  },
+  {
+   "centroid": [
+    -77.0881644,
+    38.1130612
+   ]
+  },
+  {
+   "centroid": [
+    -77.1337037,
+    38.1111636
+   ]
+  },
+  {
+   "centroid": [
+    -77.132886,
+    38.1095161
+   ]
+  },
+  {
+   "centroid": [
+    -77.1311453,
+    38.1102506
+   ]
+  },
+  {
+   "centroid": [
+    -77.1358533,
+    38.1111953
+   ]
+  },
+  {
+   "centroid": [
+    -77.1378892,
+    38.1112041
+   ]
+  },
+  {
+   "centroid": [
+    -77.1340533,
+    38.1093267
+   ]
+  },
+  {
+   "centroid": [
+    -77.1307561,
+    38.108814
+   ]
+  }
+ ],
+ "where": "1=1"
+}

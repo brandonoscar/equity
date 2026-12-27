@@ -1,0 +1,181 @@
+{
+ "layer": "https://services2.arcgis.com/oUXiR7ziAPAzGw6X/arcgis/rest/services/ParcelTaxRollWithMainAreaYearBuilt/FeatureServer/6",
+ "rows": [
+  {
+   "CURRENT_DOC": "2004033786",
+   "OBJECTID": 1,
+   "PROP_ID": 128629,
+   "deed_dt": 1091491200000,
+   "deed_type_cd_1": "WD        "
+  },
+  {
+   "CURRENT_DOC": "2022041466",
+   "OBJECTID": 2,
+   "PROP_ID": 129084,
+   "deed_dt": 1666051200000,
+   "deed_type_cd_1": "WD        "
+  },
+  {
+   "CURRENT_DOC": "2020012062",
+   "OBJECTID": 3,
+   "PROP_ID": 184186,
+   "deed_dt": 1586736000000,
+   "deed_type_cd_1": "CD        "
+  },
+  {
+   "CURRENT_DOC": "2014026884",
+   "OBJECTID": 4,
+   "PROP_ID": 150211,
+   "deed_dt": 1409702400000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "1801/347",
+   "OBJECTID": 5,
+   "PROP_ID": 157067,
+   "deed_dt": 759024000000,
+   "deed_type_cd_1": "OT        "
+  },
+  {
+   "CURRENT_DOC": "2022048402",
+   "OBJECTID": 6,
+   "PROP_ID": 130907,
+   "deed_dt": 1672185600000,
+   "deed_type_cd_1": "WD        "
+  },
+  {
+   "CURRENT_DOC": "0",
+   "OBJECTID": 8,
+   "PROP_ID": 190535,
+   "deed_dt": 631152000000,
+   "deed_type_cd_1": "OT        "
+  },
+  {
+   "CURRENT_DOC": "2019042787",
+   "OBJECTID": 9,
+   "PROP_ID": 118706,
+   "deed_dt": 1575158400000,
+   "deed_type_cd_1": "WD        "
+  },
+  {
+   "CURRENT_DOC": "2021041019",
+   "OBJECTID": 10,
+   "PROP_ID": 148292,
+   "deed_dt": 1632960000000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "1649/651",
+   "OBJECTID": 11,
+   "PROP_ID": 190683,
+   "deed_dt": 596246400000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2018013820",
+   "OBJECTID": 12,
+   "PROP_ID": 143696,
+   "deed_dt": 1524700800000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2023016335",
+   "OBJECTID": 13,
+   "PROP_ID": 112337,
+   "deed_dt": 1684886400000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2018003827",
+   "OBJECTID": 14,
+   "PROP_ID": 148711,
+   "deed_dt": 1517788800000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2004035159",
+   "OBJECTID": 15,
+   "PROP_ID": 187837,
+   "deed_dt": 1093564800000,
+   "deed_type_cd_1": "WD        "
+  },
+  {
+   "CURRENT_DOC": "2022035083",
+   "OBJECTID": 16,
+   "PROP_ID": 128809,
+   "deed_dt": 1661472000000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2017032378",
+   "OBJECTID": 17,
+   "PROP_ID": 149464,
+   "deed_dt": 1506643200000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "1841/410 ",
+   "OBJECTID": 18,
+   "PROP_ID": 104747,
+   "deed_dt": 801446400000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2015027159",
+   "OBJECTID": 19,
+   "PROP_ID": 177514,
+   "deed_dt": 1440979200000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2022048183",
+   "OBJECTID": 20,
+   "PROP_ID": 148670,
+   "deed_dt": 1671667200000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2020000197",
+   "OBJECTID": 21,
+   "PROP_ID": 139202,
+   "deed_dt": 1577836800000,
+   "deed_type_cd_1": "WD        "
+  },
+  {
+   "CURRENT_DOC": "2012009262",
+   "OBJECTID": 22,
+   "PROP_ID": 189832,
+   "deed_dt": 1331251200000,
+   "deed_type_cd_1": "AFFID     "
+  },
+  {
+   "CURRENT_DOC": "2018004975",
+   "OBJECTID": 23,
+   "PROP_ID": 136367,
+   "deed_dt": 1518652800000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2021009416",
+   "OBJECTID": 24,
+   "PROP_ID": 155669,
+   "deed_dt": 1615507200000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "2013017418",
+   "OBJECTID": 25,
+   "PROP_ID": 136458,
+   "deed_dt": 1368576000000,
+   "deed_type_cd_1": "DL        "
+  },
+  {
+   "CURRENT_DOC": "20140200PR1",
+   "OBJECTID": 26,
+   "PROP_ID": 148906,
+   "deed_dt": 1393804800000,
+   "deed_type_cd_1": "CP        "
+  }
+ ],
+ "where": "((PROP_ID IS NOT NULL) AND deed_dt > DATE '1900-01-02' AND deed_dt <= CURRENT_TIMESTAMP)"
+}

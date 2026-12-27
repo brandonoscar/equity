@@ -1,0 +1,23 @@
+source_id: ga.turner.parcels
+state: GA
+# Turner County (GA) parcels joined to the Tax Assessors' WinGAP file, as published in the
+# assessment web map 'Turner_Webmap_2025_WFL1' layer 'Turner_Parcels_Webmap' on the ArcGIS Online organization that
+# publishes the GMASS_* (Georgia mass-appraisal project) layers (5,732 rows on 2026-12-18, last
+# edited 2025-07-23; Owner blank on 27): owner name, digest class.
+layer_url: https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Turner_Webmap_2025_WFL1/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "287"}
+fields:
+  parcel_id: PIN
+  owner1: Owner          # all owners in one string
+  land_use_code: Class   # WinGAP digest class ('R', 'A', 'C', 'E', ...)
+value_basis: "The layer publishes no value fields, so no assessment facts are emitted. No owner mailing address is published. The site address (House_No/HOUSE_NO, Road, Rd_Type) is not mapped: the house number is 0 or null on 2,095 rows, which would put a false house number on the line. Homestead (WinGAP exemption codes such as 'S0', 'S1', 'L1') is not mapped: the layer does not define the codes."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=932e5c98a1914b969b401d5a00bc0566
+  summary: "ArcGIS Online item 'Turner_Webmap_2025_WFL1' (owner Trudy_Umfuhrer), a public hosted feature service in the organization that also publishes the GMASS_* project and rural-land layers for Georgia county assessment offices; no login, token or fee. Item description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

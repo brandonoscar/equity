@@ -1,0 +1,28 @@
+source_id: mi.st_clair.last_sale
+state: MI
+county_fips: "26147"
+# St. Clair County MI parcel layer (the layer mi.st_clair.parcels reads; 88,522 rows, 88,410 with
+# lastSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. liberpage is
+# the deed's liber and page. 1899-12-31 is a placeholder, not read. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as consideration
+# (0 or blank = none), linked to 26147-<PARCEL_NUMBER>: the mi.st_clair.parcels key. Read whole
+# in one pass.
+api: arcgis
+layer_url: https://maps.stclaircounty.org/GeoCortex_wa/rest/services/Public_GISweb/TaxParcels_History/MapServer/17
+where: "lastSaleDate >= DATE '1901-01-01' AND lastSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NUMBER, lastSaleDate, lastSalePrice, liberpage]
+date_field: lastSaleDate
+single_partition: true
+uid: [PARCEL_NUMBER, lastSaleDate]
+doc_type: DEED
+doc_type_raw: St. Clair County MI assessor last sale
+consideration: lastSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_NUMBER, county_fips: "26147"}   # = mi.st_clair.parcels parcel_id
+terms:
+  url: https://maps.stclaircounty.org/GeoCortex_wa/rest/services/Public_GISweb/TaxParcels_History/MapServer
+  summary: "St. Clair County, Michigan public ArcGIS Server map service Public_GISweb/TaxParcels_History (layer 17 'Parcels: Tax Year 2026'), free, no login, token or fee; no copyright, license or use-constraint text on the layer (read 2026-12-14). maps.stclaircounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

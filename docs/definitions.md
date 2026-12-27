@@ -632,7 +632,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
-| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
+| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043). A name with more than 100,000 debtor-and-record pairs in the run (a national bank) has one row per debtor instead: `value_num` = how many records name it, no related record |
 | `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0043) |
 | `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0043) |
 | `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044). Mortgages in the same gap are listed at index level, not as a fact: the stack's `mortgages_between_recordings` (`equity.forensic`, `docs/search.md` "Forensic tracing") |
@@ -727,6 +727,12 @@ Provenance is the instrument's; `evidence` holds `rule`, `book`, `page`, `parcel
 `parcel_source_record_id` and `parcel_observed_on`. The roll prints one deed per parcel, its
 latest, so an earlier deed (or a mortgage, lien or release) has no such link: that says nothing
 about the parcel it concerns. Rewritten by each run; run it again after each recorder build.
+
+Rule `deed_link.deed_number` v1 is the same comparison for a clerk who numbers documents in a
+series per kind and prints no book and page: Dutchess NY's deed `2022-1234` is book `22022`,
+page `1234` on the state's assessment roll. The recorder's `number` and `roll_book` patterns
+say which parts are compared, and only documents of the listed doc_types are looked at (a
+mortgage may carry the same number).
 
 ### Federal judgment registrations (source `us.courtlistener.judgment_registrations`)
 

@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PPClassNumber": 511,
+   "PPImprValue": 82480,
+   "PPLandValue": 25230,
+   "PPOwner": "TESTOWNER 77E004",
+   "PPOwnerAddress1": "7482 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 107710,
+   "Parcel": "01200408400"
+  },
+  {
+   "OBJECTID": 2,
+   "PPClassNumber": 510,
+   "PPImprValue": 199000,
+   "PPLandValue": 3440,
+   "PPOwner": "TESTOWNER 1786C2",
+   "PPOwnerAddress1": "2187 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 202440,
+   "Parcel": "01200500500"
+  },
+  {
+   "OBJECTID": 3,
+   "PPClassNumber": 511,
+   "PPImprValue": 153670,
+   "PPLandValue": 15480,
+   "PPOwner": "TESTOWNER 59B925",
+   "PPOwnerAddress1": "4011 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 169150,
+   "Parcel": "01200400506"
+  },
+  {
+   "OBJECTID": 4,
+   "PPClassNumber": 100,
+   "PPImprValue": 0,
+   "PPLandValue": 9140,
+   "PPOwner": "TESTOWNER F5D77A LLC",
+   "PPOwnerAddress1": "406 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "THE PLAINS OH 45780",
+   "PPTotalValue": 9140,
+   "Parcel": "00300119800"
+  },
+  {
+   "OBJECTID": 5,
+   "PPClassNumber": 501,
+   "PPImprValue": 600,
+   "PPLandValue": 64740,
+   "PPOwner": "TESTOWNER 4E5F98",
+   "PPOwnerAddress1": "6621 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "ONONDAGA MI 49264",
+   "PPTotalValue": 65340,
+   "Parcel": "00300218215"
+  },
+  {
+   "OBJECTID": 6,
+   "PPClassNumber": 599,
+   "PPImprValue": 15310,
+   "PPLandValue": 1840,
+   "PPOwner": "TESTOWNER 03B897",
+   "PPOwnerAddress1": "8255 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "GROVE CITY OH 43123",
+   "PPTotalValue": 17150,
+   "Parcel": "01200106700"
+  },
+  {
+   "OBJECTID": 7,
+   "PPClassNumber": 500,
+   "PPImprValue": 0,
+   "PPLandValue": 1810,
+   "PPOwner": "TESTOWNER 03B897",
+   "PPOwnerAddress1": "8255 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "GROVE CITY OH 43123",
+   "PPTotalValue": 1810,
+   "Parcel": "01200106800"
+  },
+  {
+   "OBJECTID": 8,
+   "PPClassNumber": 500,
+   "PPImprValue": 0,
+   "PPLandValue": 1500,
+   "PPOwner": "TESTOWNER D6917F",
+   "PPOwnerAddress1": "8247 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 1500,
+   "Parcel": "01200107400"
+  },
+  {
+   "OBJECTID": 9,
+   "PPClassNumber": 511,
+   "PPImprValue": 84110,
+   "PPLandValue": 22740,
+   "PPOwner": "TESTOWNER 831652 INC",
+   "PPOwnerAddress1": "2534 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "GALLIPOLIS OH 45631",
+   "PPTotalValue": 106850,
+   "Parcel": "00100176800"
+  },
+  {
+   "OBJECTID": 10,
+   "PPClassNumber": 511,
+   "PPImprValue": 361970,
+   "PPLandValue": 31670,
+   "PPOwner": "TESTOWNER FF01A1",
+   "PPOwnerAddress1": "6781 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CHESHIRE OH 45620",
+   "PPTotalValue": 393640,
+   "Parcel": "00400110401"
+  },
+  {
+   "OBJECTID": 11,
+   "PPClassNumber": 511,
+   "PPImprValue": 108310,
+   "PPLandValue": 24180,
+   "PPOwner": "TESTOWNER FF01A1",
+   "PPOwnerAddress1": "6781 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CHESHIRE OH 45620",
+   "PPTotalValue": 132490,
+   "Parcel": "00400110600"
+  },
+  {
+   "OBJECTID": 12,
+   "PPClassNumber": 511,
+   "PPImprValue": 71770,
+   "PPLandValue": 22930,
+   "PPOwner": "TESTOWNER B01EF5",
+   "PPOwnerAddress1": "8588 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CHESHIRE OH 45620",
+   "PPTotalValue": 94700,
+   "Parcel": "00400110702"
+  },
+  {
+   "OBJECTID": 13,
+   "PPClassNumber": 511,
+   "PPImprValue": 120260,
+   "PPLandValue": 28560,
+   "PPOwner": "TESTOWNER F4DBB2",
+   "PPOwnerAddress1": "2014 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CHESHIRE OH 45620",
+   "PPTotalValue": 148820,
+   "Parcel": "00400110801"
+  },
+  {
+   "OBJECTID": 14,
+   "PPClassNumber": 101,
+   "PPImprValue": 7560,
+   "PPLandValue": 16130,
+   "PPOwner": "TESTOWNER 331B17",
+   "PPOwnerAddress1": "8681 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 23690,
+   "Parcel": "01200400300"
+  },
+  {
+   "OBJECTID": 15,
+   "PPClassNumber": 511,
+   "PPImprValue": 90850,
+   "PPLandValue": 24240,
+   "PPOwner": "TESTOWNER A48654",
+   "PPOwnerAddress1": "4426 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": null,
+   "PPTotalValue": 115090,
+   "Parcel": "01200400200"
+  },
+  {
+   "OBJECTID": 16,
+   "PPClassNumber": 511,
+   "PPImprValue": 79500,
+   "PPLandValue": 7280,
+   "PPOwner": "TESTOWNER 44AEA8",
+   "PPOwnerAddress1": "1494 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 86780,
+   "Parcel": "01200400603"
+  },
+  {
+   "OBJECTID": 17,
+   "PPClassNumber": 511,
+   "PPImprValue": 76590,
+   "PPLandValue": 7630,
+   "PPOwner": "TESTOWNER F7C82F",
+   "PPOwnerAddress1": "2291 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "GALLIPOLIS OH 45631",
+   "PPTotalValue": 84220,
+   "Parcel": "01200400602"
+  },
+  {
+   "OBJECTID": 18,
+   "PPClassNumber": 510,
+   "PPImprValue": 85710,
+   "PPLandValue": 11320,
+   "PPOwner": "TESTOWNER 432D9F",
+   "PPOwnerAddress1": "4083 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 97030,
+   "Parcel": "01200402501"
+  },
+  {
+   "OBJECTID": 19,
+   "PPClassNumber": 511,
+   "PPImprValue": 130290,
+   "PPLandValue": 15500,
+   "PPOwner": "TESTOWNER 4A7FEC",
+   "PPOwnerAddress1": "1290 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 145790,
+   "Parcel": "01200401006"
+  },
+  {
+   "OBJECTID": 20,
+   "PPClassNumber": 101,
+   "PPImprValue": 52770,
+   "PPLandValue": 31740,
+   "PPOwner": "TESTOWNER E1B954",
+   "PPOwnerAddress1": "3763 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 84510,
+   "Parcel": "01100127000"
+  },
+  {
+   "OBJECTID": 21,
+   "PPClassNumber": 511,
+   "PPImprValue": 89760,
+   "PPLandValue": 11700,
+   "PPOwner": "TESTOWNER 78683C",
+   "PPOwnerAddress1": "2352 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 101460,
+   "Parcel": "01200401003"
+  },
+  {
+   "OBJECTID": 22,
+   "PPClassNumber": 511,
+   "PPImprValue": 84070,
+   "PPLandValue": 5040,
+   "PPOwner": "TESTOWNER 0260BF",
+   "PPOwnerAddress1": "6922 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 89110,
+   "Parcel": "01200401001"
+  },
+  {
+   "OBJECTID": 23,
+   "PPClassNumber": 511,
+   "PPImprValue": 74190,
+   "PPLandValue": 9850,
+   "PPOwner": "TESTOWNER 87580F",
+   "PPOwnerAddress1": "3801 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 84040,
+   "Parcel": "01200401007"
+  },
+  {
+   "OBJECTID": 24,
+   "PPClassNumber": 511,
+   "PPImprValue": 72130,
+   "PPLandValue": 37530,
+   "PPOwner": "TESTOWNER 7CB834",
+   "PPOwnerAddress1": "7250 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "CROWN CITY OH 45623",
+   "PPTotalValue": 109660,
+   "Parcel": "01200400703"
+  },
+  {
+   "OBJECTID": 25,
+   "PPClassNumber": 101,
+   "PPImprValue": 107360,
+   "PPLandValue": 147280,
+   "PPOwner": "TESTOWNER 04D297",
+   "PPOwnerAddress1": "5368 TEST ST",
+   "PPOwnerAddress2": null,
+   "PPOwnerAddress3": "SCOTTOWN OH 45678",
+   "PPTotalValue": 254640,
+   "Parcel": "01100137500"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/nJzXnCkeUS4LIi0Q/arcgis/rest/services/parcel_joined/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -82.290057,
+    38.5856932
+   ]
+  },
+  {
+   "centroid": [
+    -82.2841002,
+    38.5879352
+   ]
+  },
+  {
+   "centroid": [
+    -82.282594,
+    38.5883195
+   ]
+  },
+  {
+   "centroid": [
+    -82.1027228,
+    38.9722543
+   ]
+  },
+  {
+   "centroid": [
+    -82.1720271,
+    38.9973905
+   ]
+  },
+  {
+   "centroid": [
+    -82.2878479,
+    38.5880265
+   ]
+  },
+  {
+   "centroid": [
+    -82.2877662,
+    38.5881151
+   ]
+  },
+  {
+   "centroid": [
+    -82.2883319,
+    38.5882197
+   ]
+  },
+  {
+   "centroid": [
+    -82.1887801,
+    38.9098889
+   ]
+  },
+  {
+   "centroid": [
+    -82.105894,
+    38.9542173
+   ]
+  },
+  {
+   "centroid": [
+    -82.1050789,
+    38.9547584
+   ]
+  },
+  {
+   "centroid": [
+    -82.1057352,
+    38.9549294
+   ]
+  },
+  {
+   "centroid": [
+    -82.1052899,
+    38.9555629
+   ]
+  },
+  {
+   "centroid": [
+    -82.3018609,
+    38.5838598
+   ]
+  },
+  {
+   "centroid": [
+    -82.2937942,
+    38.584171
+   ]
+  },
+  {
+   "centroid": [
+    -82.3010303,
+    38.5844707
+   ]
+  },
+  {
+   "centroid": [
+    -82.3007765,
+    38.5845734
+   ]
+  },
+  {
+   "centroid": [
+    -82.3011566,
+    38.5847563
+   ]
+  },
+  {
+   "centroid": [
+    -82.3006616,
+    38.5849889
+   ]
+  },
+  {
+   "centroid": [
+    -82.3107193,
+    38.5841488
+   ]
+  },
+  {
+   "centroid": [
+    -82.3002967,
+    38.5851877
+   ]
+  },
+  {
+   "centroid": [
+    -82.3005321,
+    38.5854871
+   ]
+  },
+  {
+   "centroid": [
+    -82.3007411,
+    38.5857418
+   ]
+  },
+  {
+   "centroid": [
+    -82.3015294,
+    38.5854275
+   ]
+  },
+  {
+   "centroid": [
+    -82.3378671,
+    38.5854578
+   ]
+  }
+ ],
+ "where": "(PPOwner IS NOT NULL) AND (1=1)"
+}

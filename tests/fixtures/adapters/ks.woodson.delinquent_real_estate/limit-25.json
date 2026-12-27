@@ -1,0 +1,233 @@
+{
+ "rows": [
+  {
+   "amount": "127.74",
+   "care_of": null,
+   "legal": "TESTOWNER 560E1B",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 67470A",
+   "parcels": "NC3230"
+  },
+  {
+   "amount": "200.41",
+   "care_of": null,
+   "legal": "TESTOWNER 386853",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 99C952",
+   "parcels": "NC3231"
+  },
+  {
+   "amount": "37.38",
+   "care_of": "TESTOWNER 87C011",
+   "legal": "TESTOWNER 170838",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 12E782",
+   "parcels": "VA4909 VA9091"
+  },
+  {
+   "amount": "23.08",
+   "care_of": "TESTOWNER 87C011",
+   "legal": "TESTOWNER B5B6D7",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 12E782",
+   "parcels": "VA4910"
+  },
+  {
+   "amount": "27.67",
+   "care_of": "TESTOWNER 87C011",
+   "legal": "TESTOWNER 2F08BE",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 12E782",
+   "parcels": "VA4911"
+  },
+  {
+   "amount": "44.44",
+   "care_of": "TESTOWNER 87C011",
+   "legal": "TESTOWNER DC6DE9",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 12E782",
+   "parcels": "VA4912 VA49121"
+  },
+  {
+   "amount": "3,812.17",
+   "care_of": "TESTOWNER 87C011",
+   "legal": "TESTOWNER 39BA7B",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 12E782",
+   "parcels": "VA4913 VA49131"
+  },
+  {
+   "amount": "212.14",
+   "care_of": "TESTOWNER 87C011",
+   "legal": "TESTOWNER 0220BE",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 12E782",
+   "parcels": "VA4914"
+  },
+  {
+   "amount": "249.13",
+   "care_of": null,
+   "legal": "TESTOWNER 192D01",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 69847D",
+   "parcels": "VA4916 VA4918"
+  },
+  {
+   "amount": "3,143.29",
+   "care_of": null,
+   "legal": "TESTOWNER 00CCD9",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 25029B",
+   "parcels": "VA4631"
+  },
+  {
+   "amount": "566.80",
+   "care_of": null,
+   "legal": "TESTOWNER F4B2F2",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 342726",
+   "parcels": "NB4396 NB4397"
+  },
+  {
+   "amount": "1,126.51",
+   "care_of": null,
+   "legal": "TESTOWNER D6DC09",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER ABD1FF",
+   "parcels": "NB4526"
+  },
+  {
+   "amount": "1,330.77",
+   "care_of": null,
+   "legal": "TESTOWNER 4A8319",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER D1B475",
+   "parcels": "PE2407"
+  },
+  {
+   "amount": "6,631.14",
+   "care_of": null,
+   "legal": "TESTOWNER CB3DFF",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER A45FA6 LLC",
+   "parcels": "CN0391"
+  },
+  {
+   "amount": "412.90",
+   "care_of": null,
+   "legal": "TESTOWNER 771475",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER A45FA6 LLC",
+   "parcels": "CN0438"
+  },
+  {
+   "amount": "192.49",
+   "care_of": "TESTOWNER A38A58",
+   "legal": "TESTOWNER 89585E",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER B2A96F",
+   "parcels": "NC3243"
+  },
+  {
+   "amount": "6.97",
+   "care_of": "TESTOWNER A38A58",
+   "legal": "TESTOWNER 9BB718",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 4638F6",
+   "parcels": "NC3244"
+  },
+  {
+   "amount": "541.74",
+   "care_of": null,
+   "legal": "TESTOWNER 210E8F",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 61ACCB",
+   "parcels": "PE2266"
+  },
+  {
+   "amount": "125.56",
+   "care_of": "TESTOWNER 3A5F38",
+   "legal": "TESTOWNER 92F004",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER A547A0",
+   "parcels": "CN0947"
+  },
+  {
+   "amount": "1,914.09",
+   "care_of": null,
+   "legal": "TESTOWNER 3869AE",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 1FDCB0 LLC",
+   "parcels": "CN0225"
+  },
+  {
+   "amount": "690.46",
+   "care_of": "TESTOWNER 414E99",
+   "legal": "TESTOWNER 9BE517",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER CEC27D",
+   "parcels": "NC33811"
+  },
+  {
+   "amount": "1,074.69",
+   "care_of": null,
+   "legal": "TESTOWNER 2A171C",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER 2BBA56",
+   "parcels": "NB4314"
+  },
+  {
+   "amount": "173.17",
+   "care_of": null,
+   "legal": "TESTOWNER F506AA",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER E9506B",
+   "parcels": "TC3696"
+  },
+  {
+   "amount": "970.78",
+   "care_of": null,
+   "legal": "TESTOWNER D09593",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER B02037",
+   "parcels": "TC3635"
+  },
+  {
+   "amount": "1,724.09",
+   "care_of": null,
+   "legal": "TESTOWNER E73873",
+   "listed_on": "2026-07-31",
+   "listing_url": "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication",
+   "owner": "TESTOWNER C0DB63",
+   "parcels": "YC4175"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://woodson-county.cichosting.com/main/departments/treasurer/property-tax/2025-delinquent-real-estate-publication"
+ ]
+}

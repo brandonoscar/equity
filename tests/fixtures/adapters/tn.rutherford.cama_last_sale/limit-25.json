@@ -1,0 +1,256 @@
+{
+ "layer": "https://services.arcgis.com/36I6IHIdr660pAyH/arcgis/rest/services/GISCamaCurrentYear/FeatureServer/0",
+ "rows": [
+  {
+   "Grantee": "TESTOWNER 781553",
+   "Grantor": "TESTOWNER E4C678",
+   "LegalReference": "1420-3292",
+   "OBJECTID": 1,
+   "ParcelID": "002-004.11-000",
+   "PropertyID": 14,
+   "SaleDate": 1446681600000,
+   "SalePrice": 202000
+  },
+  {
+   "Grantee": "TESTOWNER 1FD882",
+   "Grantor": "TESTOWNER FF6A13",
+   "LegalReference": "2706 1302",
+   "OBJECTID": 2,
+   "ParcelID": "002-005.01-000",
+   "PropertyID": 16,
+   "SaleDate": 1797379200000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 9987AE",
+   "Grantor": "TESTOWNER 506DD2",
+   "LegalReference": "2485 2750",
+   "OBJECTID": 3,
+   "ParcelID": "002-010.04-000",
+   "PropertyID": 31,
+   "SaleDate": 1730764800000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 2B69C0",
+   "Grantor": "TESTOWNER CF4BA6",
+   "LegalReference": "WB 91-530",
+   "OBJECTID": 4,
+   "ParcelID": "002-011.00-000",
+   "PropertyID": 33,
+   "SaleDate": 1784073600000,
+   "SalePrice": null
+  },
+  {
+   "Grantee": "TESTOWNER E21197",
+   "Grantor": "TESTOWNER F8367B",
+   "LegalReference": "1024-1612",
+   "OBJECTID": 5,
+   "ParcelID": "003-005.00-000",
+   "PropertyID": 46,
+   "SaleDate": 1287532800000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 58C8EA",
+   "Grantor": "TESTOWNER 66F59B",
+   "LegalReference": "2549 2822",
+   "OBJECTID": 6,
+   "ParcelID": "003-006.01-000",
+   "PropertyID": 48,
+   "SaleDate": 1750982400000,
+   "SalePrice": 601520
+  },
+  {
+   "Grantee": "TESTOWNER 98E862",
+   "Grantor": "TESTOWNER D3D17D",
+   "LegalReference": "1040-2439",
+   "OBJECTID": 7,
+   "ParcelID": "003-006.04-000",
+   "PropertyID": 50,
+   "SaleDate": 1294704000000,
+   "SalePrice": 127500
+  },
+  {
+   "Grantee": "TESTOWNER EACBA2",
+   "Grantor": null,
+   "LegalReference": "238-633",
+   "OBJECTID": 8,
+   "ParcelID": "003-008.00-000",
+   "PropertyID": 63,
+   "SaleDate": 1113264000000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 88833D",
+   "Grantor": "TESTOWNER A5E7FA LLC",
+   "LegalReference": "2705 2008",
+   "OBJECTID": 9,
+   "ParcelID": "003-011.00-000",
+   "PropertyID": 65,
+   "SaleDate": 1796774400000,
+   "SalePrice": 80000
+  },
+  {
+   "Grantee": "TESTOWNER CDE6B3",
+   "Grantor": "TESTOWNER 5DE2A3",
+   "LegalReference": "2012-2677",
+   "OBJECTID": 10,
+   "ParcelID": "003-018.06-000",
+   "PropertyID": 80,
+   "SaleDate": 1606953600000,
+   "SalePrice": 319000
+  },
+  {
+   "Grantee": "TESTOWNER 3EC066",
+   "Grantor": "TESTOWNER 29443B",
+   "LegalReference": "810-1248",
+   "OBJECTID": 11,
+   "ParcelID": "003-018.08-000",
+   "PropertyID": 82,
+   "SaleDate": 1198800000000,
+   "SalePrice": 342000
+  },
+  {
+   "Grantee": "TESTOWNER 258A6D",
+   "Grantor": "TESTOWNER D01564",
+   "LegalReference": "826-3779",
+   "OBJECTID": 12,
+   "ParcelID": "003-024.00-000",
+   "PropertyID": 97,
+   "SaleDate": 1204761600000,
+   "SalePrice": 107000
+  },
+  {
+   "Grantee": "TESTOWNER 795310",
+   "Grantor": "TESTOWNER AAC1E9",
+   "LegalReference": "2574-1684",
+   "OBJECTID": 14,
+   "ParcelID": "004-006.00-000",
+   "PropertyID": 114,
+   "SaleDate": 1758240000000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 168289",
+   "Grantor": "TESTOWNER B78B32",
+   "LegalReference": "2697 3110",
+   "OBJECTID": 15,
+   "ParcelID": "004-006.02-000",
+   "PropertyID": 116,
+   "SaleDate": 1794355200000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 3849EC",
+   "Grantor": "TESTOWNER 36E1DB",
+   "LegalReference": "1084-3512",
+   "OBJECTID": 16,
+   "ParcelID": "004-012.00-000",
+   "PropertyID": 131,
+   "SaleDate": 1316131200000,
+   "SalePrice": 70000
+  },
+  {
+   "Grantee": "TESTOWNER 011F21",
+   "Grantor": "TESTOWNER 2AA211",
+   "LegalReference": "WB-22-445",
+   "OBJECTID": 17,
+   "ParcelID": "004-014.00-000",
+   "PropertyID": 133,
+   "SaleDate": 631152000000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER B12D00",
+   "Grantor": "",
+   "LegalReference": "1904-2537",
+   "OBJECTID": 18,
+   "ParcelID": "004-020.00-000",
+   "PropertyID": 148,
+   "SaleDate": 1589414400000,
+   "SalePrice": null
+  },
+  {
+   "Grantee": "TESTOWNER 2CB84C",
+   "Grantor": "TESTOWNER ED793C",
+   "LegalReference": "1647-3637",
+   "OBJECTID": 19,
+   "ParcelID": "004-022.00-000",
+   "PropertyID": 150,
+   "SaleDate": 1518480000000,
+   "SalePrice": null
+  },
+  {
+   "Grantee": "TESTOWNER 5AA879",
+   "Grantor": null,
+   "LegalReference": "10-2049",
+   "OBJECTID": 20,
+   "ParcelID": "004-028.04-000",
+   "PropertyID": 163,
+   "SaleDate": 961027200000,
+   "SalePrice": 14000
+  },
+  {
+   "Grantee": "TESTOWNER B4B269",
+   "Grantor": "TESTOWNER B2FE47",
+   "LegalReference": "1037-3646",
+   "OBJECTID": 21,
+   "ParcelID": "004-028.06-000",
+   "PropertyID": 165,
+   "SaleDate": 1284422400000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 7350E9",
+   "Grantor": null,
+   "LegalReference": "467-831",
+   "OBJECTID": 22,
+   "ParcelID": "004-028.08-000",
+   "PropertyID": 167,
+   "SaleDate": 683251200000,
+   "SalePrice": 0
+  },
+  {
+   "Grantee": "TESTOWNER 9E5D23",
+   "Grantor": "TESTOWNER B5063D",
+   "LegalReference": "WB 83-93",
+   "OBJECTID": 23,
+   "ParcelID": "004-034.03-000",
+   "PropertyID": 180,
+   "SaleDate": 1742774400000,
+   "SalePrice": null
+  },
+  {
+   "Grantee": "TESTOWNER 21F51E",
+   "Grantor": "TESTOWNER E78B34",
+   "LegalReference": "2407 1285",
+   "OBJECTID": 24,
+   "ParcelID": "004-034.05-000",
+   "PropertyID": 182,
+   "SaleDate": 1705881600000,
+   "SalePrice": 448250
+  },
+  {
+   "Grantee": "TESTOWNER B2CCA7",
+   "Grantor": "TESTOWNER 310061",
+   "LegalReference": "2020-3960",
+   "OBJECTID": 25,
+   "ParcelID": "004-039.00-000",
+   "PropertyID": 197,
+   "SaleDate": 1608681600000,
+   "SalePrice": 150000
+  },
+  {
+   "Grantee": "TESTOWNER 476376",
+   "Grantor": "TESTOWNER 0C975E",
+   "LegalReference": "1570-1610",
+   "OBJECTID": 26,
+   "ParcelID": "004-041.00-000",
+   "PropertyID": 199,
+   "SaleDate": 1494288000000,
+   "SalePrice": null
+  }
+ ],
+ "where": "(SaleDate IS NOT NULL)"
+}

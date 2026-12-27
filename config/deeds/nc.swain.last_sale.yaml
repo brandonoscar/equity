@@ -1,0 +1,27 @@
+source_id: nc.swain.last_sale
+state: NC
+county_fips: "37173"
+# Swain County NC parcel layer (the layer nc.swain.parcels reads; 13,588 rows, 12,351 with
+# Deed_Date on 2026-12-23): each parcel's latest sale as the layer carries it. Deed_Date is
+# M/D/YYYY text. Deed_Book / Deed_Page are the deed reference. No price is published. No seller
+# or buyer is published. One DEED instrument per parcel and sale date, no parties, linked to
+# 37173-<PARCEL_ID>: the nc.swain.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services3.arcgis.com/bAaHaqP9BvQhS7eE/arcgis/rest/services/Swain_County_Parcels/FeatureServer/0
+where: "Deed_Date > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, Deed_Date, Deed_Book, Deed_Page]
+date_field: Deed_Date
+date_format: {Deed_Date: mdy}
+single_partition: true
+uid: [PARCEL_ID, Deed_Date]
+doc_type: DEED
+doc_type_raw: Swain County NC assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "37173"}   # = nc.swain.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c54162e603a64ac59f56de41e97ac8d8
+  summary: "Swain County, NC ArcGIS Online item 'Swain County Parcels' (Swain County GIS), public, no token; 13,569 rows on 2026-11-25. Item licenseInfo: provided for informational and general mapping purposes, no warranty of accuracy or suitability, boundaries approximate and not for determining legal boundaries, ownership, acreage or property rights; no commercial-use, resale or mailing-list restriction. services3.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules, allowed; PoliteClient treats 4xx the same way)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

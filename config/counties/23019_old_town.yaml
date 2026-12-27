@@ -1,0 +1,33 @@
+source_id: me.old_town.parcels
+state: ME
+# City of Old Town (ME, Penobscot County) parcels with the assessor's records (3,447 rows with an
+# owner on 2026-12-23, data edited 2026-12-20): owner, mailing address, property address.
+# me.statewide.parcels also names owners, but as each town last sent them in, years ago for most
+# towns; this is the city's own current list.
+layer_url: https://services5.arcgis.com/bdvsLmHshQjM8hN0/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+filter: "CamaFullNumber IS NOT NULL AND Owner_s_Name > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "019"}
+# The state's id is the town geocode, '_' and the map-lot: the prefix makes the two sources
+# meet on the same parcel (me.statewide.parcels STATE_ID).
+parcel_id_prefix: "19480_"
+fields:
+  parcel_id: CamaFullNumber
+  owner1: Owner_s_Name
+  mail_line1: Address_1
+  mail_line2: Address_2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: [Street_Number, Street_Name]
+  situs_state: {const: ME}
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=9e8d342cc4664a5888d3f7ad5a21e3c1
+  summary: "City of Old Town, ME ArcGIS Online item 'AxisGISDataSync', public feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

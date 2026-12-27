@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "APN": "001-011-001-000",
+   "FID": 1,
+   "LAND_USE_1": "R1",
+   "LAND_USE_D": "RESIDENTIAL - SINGLE FAM RESIDENCE",
+   "SITUS_1": "TESTOWNER BE266F"
+  },
+  {
+   "APN": "001-011-002-000",
+   "FID": 2,
+   "LAND_USE_1": "R1",
+   "LAND_USE_D": "RESIDENTIAL - SINGLE FAM RESIDENCE",
+   "SITUS_1": "TESTOWNER 59103A"
+  },
+  {
+   "APN": "001-011-003-000",
+   "FID": 3,
+   "LAND_USE_1": "R1",
+   "LAND_USE_D": "RESIDENTIAL - SINGLE FAM RESIDENCE",
+   "SITUS_1": "TESTOWNER 1247A4"
+  },
+  {
+   "APN": "001-011-004-000",
+   "FID": 4,
+   "LAND_USE_1": "R1",
+   "LAND_USE_D": "RESIDENTIAL - SINGLE FAM RESIDENCE",
+   "SITUS_1": "TESTOWNER 29F378"
+  },
+  {
+   "APN": "001-011-005-000",
+   "FID": 5,
+   "LAND_USE_1": "R5",
+   "LAND_USE_D": "RESIDENTIAL - MULTIPLE SINGLE",
+   "SITUS_1": "TESTOWNER A15EF6"
+  },
+  {
+   "APN": "001-011-006-000",
+   "FID": 6,
+   "LAND_USE_1": "R1",
+   "LAND_USE_D": "RESIDENTIAL - SINGLE FAM RESIDENCE",
+   "SITUS_1": "TESTOWNER 0C0E27"
+  },
+  {
+   "APN": "001-011-007-000",
+   "FID": 7,
+   "LAND_USE_1": "RV",
+   "LAND_USE_D": "RESIDENTIAL - VACANT",
+   "SITUS_1": " "
+  },
+  {
+   "APN": "001-011-008-000",
+   "FID": 8,
+   "LAND_USE_1": "R1",
+   "LAND_USE_D": "RESIDENTIAL - SINGLE FAM RESIDENCE",
+   "SITUS_1": "TESTOWNER 3B6A4C"
+  },
+  {
+   "APN": "001-011-009-000",
+   "FID": 9,
+   "LAND_USE_1": "RV",
+   "LAND_USE_D": "RESIDENTIAL - VACANT",
+   "SITUS_1": "TESTOWNER 3B6A4C"
+  },
+  {
+   "APN": "001-012-001-000",
+   "FID": 10,
+   "LAND_USE_1": "GV",
+   "LAND_USE_D": "GOV. - VACANT",
+   "SITUS_1": " "
+  },
+  {
+   "APN": "001-012-002-000",
+   "FID": 11,
+   "LAND_USE_1": "CF",
+   "LAND_USE_D": "COMMERCIAL - FOOD SERVICE (BAR,RESTAURANT)",
+   "SITUS_1": "TESTOWNER 89FA71"
+  },
+  {
+   "APN": "001-012-003-000",
+   "FID": 12,
+   "LAND_USE_1": "CE",
+   "LAND_USE_D": "COMMERCIAL - RETAIL OUTLET",
+   "SITUS_1": "TESTOWNER 1686A3"
+  },
+  {
+   "APN": "001-012-004-000",
+   "FID": 13,
+   "LAND_USE_1": "CF",
+   "LAND_USE_D": "COMMERCIAL - FOOD SERVICE (BAR,RESTAURANT)",
+   "SITUS_1": "TESTOWNER FA7EB0"
+  },
+  {
+   "APN": "001-012-005-000",
+   "FID": 14,
+   "LAND_USE_1": "CV",
+   "LAND_USE_D": "COMMERCIAL - VACANT",
+   "SITUS_1": "TESTOWNER B98A78"
+  },
+  {
+   "APN": "001-012-006-000",
+   "FID": 15,
+   "LAND_USE_1": "G",
+   "LAND_USE_D": "GOVERNMENT",
+   "SITUS_1": " "
+  },
+  {
+   "APN": "001-021-001-000",
+   "FID": 16,
+   "LAND_USE_1": "G9",
+   "LAND_USE_D": "GOV. - SPECIAL (ALL OTHERS)",
+   "SITUS_1": " "
+  },
+  {
+   "APN": "001-021-002-000",
+   "FID": 17,
+   "LAND_USE_1": "CN",
+   "LAND_USE_D": "COMMERCIAL - DIVERSIFIED",
+   "SITUS_1": " "
+  },
+  {
+   "APN": "001-021-003-000",
+   "FID": 18,
+   "LAND_USE_1": "C9",
+   "LAND_USE_D": "COMMERCIAL - SPECIAL (ALL OTHERS)",
+   "SITUS_1": "TESTOWNER 32F4F0"
+  },
+  {
+   "APN": "001-021-004-000",
+   "FID": 19,
+   "LAND_USE_1": "CN",
+   "LAND_USE_D": "COMMERCIAL - DIVERSIFIED",
+   "SITUS_1": " "
+  },
+  {
+   "APN": "001-022-001-000",
+   "FID": 20,
+   "LAND_USE_1": "G9",
+   "LAND_USE_D": "GOV. - SPECIAL (ALL OTHERS)",
+   "SITUS_1": " "
+  },
+  {
+   "APN": "001-022-002-000",
+   "FID": 21,
+   "LAND_USE_1": "RU",
+   "LAND_USE_D": "RESIDENTIAL - MOBILE HOME PARK",
+   "SITUS_1": "TESTOWNER 1D683F"
+  },
+  {
+   "APN": "001-022-003-000",
+   "FID": 22,
+   "LAND_USE_1": "CN",
+   "LAND_USE_D": "COMMERCIAL - DIVERSIFIED",
+   "SITUS_1": "TESTOWNER FBB14D"
+  },
+  {
+   "APN": "001-022-004-000",
+   "FID": 23,
+   "LAND_USE_1": "RU",
+   "LAND_USE_D": "RESIDENTIAL - MOBILE HOME PARK",
+   "SITUS_1": "TESTOWNER FF11C0"
+  },
+  {
+   "APN": "001-023-001-000",
+   "FID": 24,
+   "LAND_USE_1": "IT",
+   "LAND_USE_D": "INDUSTRIAL - GRAIN STORAGE DRYING",
+   "SITUS_1": "TESTOWNER 3302CC"
+  },
+  {
+   "APN": "001-024-006-000",
+   "FID": 25,
+   "LAND_USE_1": "CN",
+   "LAND_USE_D": "COMMERCIAL - DIVERSIFIED",
+   "SITUS_1": "TESTOWNER DECA2B"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -122.0179648,
+    39.2180342
+   ]
+  },
+  {
+   "centroid": [
+    -122.0177007,
+    39.2179662
+   ]
+  },
+  {
+   "centroid": [
+    -122.0174578,
+    39.2180074
+   ]
+  },
+  {
+   "centroid": [
+    -122.0174452,
+    39.2178354
+   ]
+  },
+  {
+   "centroid": [
+    -122.0171711,
+    39.217864
+   ]
+  },
+  {
+   "centroid": [
+    -122.0172597,
+    39.2175555
+   ]
+  },
+  {
+   "centroid": [
+    -122.0173198,
+    39.2173976
+   ]
+  },
+  {
+   "centroid": [
+    -122.0175605,
+    39.2175389
+   ]
+  },
+  {
+   "centroid": [
+    -122.0179669,
+    39.2176328
+   ]
+  },
+  {
+   "centroid": [
+    -122.0178943,
+    39.2170432
+   ]
+  },
+  {
+   "centroid": [
+    -122.0176305,
+    39.2165815
+   ]
+  },
+  {
+   "centroid": [
+    -122.0179012,
+    39.2166439
+   ]
+  },
+  {
+   "centroid": [
+    -122.0181712,
+    39.2167068
+   ]
+  },
+  {
+   "centroid": [
+    -122.0183877,
+    39.2168057
+   ]
+  },
+  {
+   "centroid": [
+    -122.0185142,
+    39.2167182
+   ]
+  },
+  {
+   "centroid": [
+    -122.0159797,
+    39.2177184
+   ]
+  },
+  {
+   "centroid": [
+    -122.016229,
+    39.2176154
+   ]
+  },
+  {
+   "centroid": [
+    -122.0159666,
+    39.2171715
+   ]
+  },
+  {
+   "centroid": [
+    -122.016508,
+    39.2172963
+   ]
+  },
+  {
+   "centroid": [
+    -122.0148613,
+    39.2174358
+   ]
+  },
+  {
+   "centroid": [
+    -122.0148425,
+    39.2172619
+   ]
+  },
+  {
+   "centroid": [
+    -122.0147178,
+    39.2168836
+   ]
+  },
+  {
+   "centroid": [
+    -122.0152593,
+    39.2170084
+   ]
+  },
+  {
+   "centroid": [
+    -122.0136741,
+    39.2167177
+   ]
+  },
+  {
+   "centroid": [
+    -122.0166829,
+    39.216363
+   ]
+  }
+ ],
+ "where": "1=1"
+}
