@@ -1,0 +1,53 @@
+{
+ "rows": [
+  {
+   "account": "TT38",
+   "list_as_of": "2026-08-03",
+   "location": "TESTOWNER 0A9D91",
+   "owner": "TESTOWNER 086DAB",
+   "parcel_number": "12W/199",
+   "total_due": "31,195.62"
+  },
+  {
+   "account": "TT66",
+   "list_as_of": "2026-08-03",
+   "location": "TESTOWNER 3F89A4",
+   "owner": "TESTOWNER 3E9CE5 INC",
+   "parcel_number": "12W/399",
+   "total_due": "4,527.00"
+  },
+  {
+   "account": "TT65",
+   "list_as_of": "2026-08-03",
+   "location": "TESTOWNER 438BDA",
+   "owner": "TESTOWNER 3E9CE5 INC",
+   "parcel_number": "12W/116",
+   "total_due": "12,506.42"
+  },
+  {
+   "account": "TT245",
+   "list_as_of": "2026-08-03",
+   "location": "TESTOWNER 272D54",
+   "owner": "TESTOWNER 47017C",
+   "parcel_number": "12W/459",
+   "total_due": "1,851.55"
+  },
+  {
+   "account": "TT246",
+   "list_as_of": "2026-08-03",
+   "location": "TESTOWNER 0ABF6B",
+   "owner": "TESTOWNER 887F65",
+   "parcel_number": "12W/427",
+   "total_due": "21,718.19"
+  },
+  {
+   "account": "TT253",
+   "list_as_of": "2026-08-03",
+   "location": "TESTOWNER CF5A06",
+   "owner": "TESTOWNER 6541A3",
+   "parcel_number": "12W/356",
+   "total_due": "1,569.53"
+  }
+ ],
+ "url": "https://hubbardstonma.gov/DocumentCenter/View/1568/TT-8326?bidId="
+}

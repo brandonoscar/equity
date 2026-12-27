@@ -1,0 +1,26 @@
+source_id: ga.taylor.parcels
+state: GA
+# Taylor County (GA) parcels joined to the Tax Assessors' WinGAP file, as published in the
+# assessment web map 'Taylor_Web_Map_2025_WFL1' layer 'Taylor_Parcels' on the ArcGIS Online organization that
+# publishes the GMASS_* (Georgia mass-appraisal project) layers (6,417 rows on 2026-12-18, last
+# edited 2025-07-16; Owner blank on 138): owner name, digest class, current fair market value.
+layer_url: https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Taylor_Web_Map_2025_WFL1/FeatureServer/6
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "269"}
+fields:
+  parcel_id: PARCEL_NO
+  owner1: Owner          # all owners in one string
+  land_value: Land_Val
+  total_value: CURR_VAL
+  tax_year: {as_retrieved: true}
+  land_use_code: Class   # WinGAP digest class ('R', 'A', 'C', 'E', ...)
+value_basis: "CURR_VAL = current value from the county's WinGAP appraisal file (Georgia appraises at 100% of fair market value; the 40% assessed value is not in the layer); Land_Val = its land part. PREV_VAL (prior value) is not mapped. The layer has no roll-year field (layer last edited 2025-07-16): tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. No owner mailing address is published. The site address (House_No/HOUSE_NO, Road, Rd_Type) is not mapped: the house number is 0 or null on 2,484 rows, which would put a false house number on the line. Homestead (WinGAP exemption codes such as 'S0', 'S1', 'L1') is not mapped: the layer does not define the codes."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7155c3f2f71545208b20f035bfee3c7a
+  summary: "ArcGIS Online item 'Taylor_Web_Map_2025_WFL1' (owner graham_ghorley), a public hosted feature service in the organization that also publishes the GMASS_* project and rural-land layers for Georgia county assessment offices; no login, token or fee. Item description, licenseInfo and accessInformation are empty and the service has no copyright text (read 2026-12-18); no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

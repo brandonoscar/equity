@@ -1,0 +1,156 @@
+{
+ "layer": "https://services1.arcgis.com/2acJNyF3661WaEz8/arcgis/rest/services/AxisGISDataSync/FeatureServer/20",
+ "rows": [
+  {
+   "CamaFullNumber": "101-006",
+   "OBJECTID": 9,
+   "SALEDATE": "2005-08-16",
+   "SALEPRICE": 306000
+  },
+  {
+   "CamaFullNumber": "101-016",
+   "OBJECTID": 19,
+   "SALEDATE": "2025-10-20",
+   "SALEPRICE": 1105000
+  },
+  {
+   "CamaFullNumber": "102-001",
+   "OBJECTID": 24,
+   "SALEDATE": "2005-04-15",
+   "SALEPRICE": 3599933
+  },
+  {
+   "CamaFullNumber": "102-001-004",
+   "OBJECTID": 28,
+   "SALEDATE": "2013-07-22",
+   "SALEPRICE": 65000
+  },
+  {
+   "CamaFullNumber": "102-001-035",
+   "OBJECTID": 56,
+   "SALEDATE": "2013-07-24",
+   "SALEPRICE": 50000
+  },
+  {
+   "CamaFullNumber": "102-001-039",
+   "OBJECTID": 60,
+   "SALEDATE": "2008-09-09",
+   "SALEPRICE": 44428
+  },
+  {
+   "CamaFullNumber": "102-001-041",
+   "OBJECTID": 62,
+   "SALEDATE": "2014-05-12",
+   "SALEPRICE": 50000
+  },
+  {
+   "CamaFullNumber": "102-001-042",
+   "OBJECTID": 63,
+   "SALEDATE": "2015-07-27",
+   "SALEPRICE": 48000
+  },
+  {
+   "CamaFullNumber": "102-001-044",
+   "OBJECTID": 64,
+   "SALEDATE": "2016-07-26",
+   "SALEPRICE": 58000
+  },
+  {
+   "CamaFullNumber": "102-001-055",
+   "OBJECTID": 73,
+   "SALEDATE": "2010-07-02",
+   "SALEPRICE": 89000
+  },
+  {
+   "CamaFullNumber": "102-001-056",
+   "OBJECTID": 74,
+   "SALEDATE": "2014-08-08",
+   "SALEPRICE": 53111
+  },
+  {
+   "CamaFullNumber": "102-001-058",
+   "OBJECTID": 76,
+   "SALEDATE": "2024-03-29",
+   "SALEPRICE": 129933
+  },
+  {
+   "CamaFullNumber": "102-001-064",
+   "OBJECTID": 82,
+   "SALEDATE": "2018-09-05",
+   "SALEPRICE": 57533
+  },
+  {
+   "CamaFullNumber": "102-001-087",
+   "OBJECTID": 104,
+   "SALEDATE": "2018-11-05",
+   "SALEPRICE": 110000
+  },
+  {
+   "CamaFullNumber": "102-001-089",
+   "OBJECTID": 106,
+   "SALEDATE": "2014-08-01",
+   "SALEPRICE": 50000
+  },
+  {
+   "CamaFullNumber": "102-001-091",
+   "OBJECTID": 108,
+   "SALEDATE": "2012-08-20",
+   "SALEPRICE": 61000
+  },
+  {
+   "CamaFullNumber": "102-001-097",
+   "OBJECTID": 113,
+   "SALEDATE": "2017-10-13",
+   "SALEPRICE": 56000
+  },
+  {
+   "CamaFullNumber": "102-001-106",
+   "OBJECTID": 122,
+   "SALEDATE": "2014-08-15",
+   "SALEPRICE": 55000
+  },
+  {
+   "CamaFullNumber": "102-001-108",
+   "OBJECTID": 124,
+   "SALEDATE": "2011-10-03",
+   "SALEPRICE": 62000
+  },
+  {
+   "CamaFullNumber": "102-001-114",
+   "OBJECTID": 130,
+   "SALEDATE": "2014-09-19",
+   "SALEPRICE": 70000
+  },
+  {
+   "CamaFullNumber": "102-001-133",
+   "OBJECTID": 149,
+   "SALEDATE": "2017-08-28",
+   "SALEPRICE": 64000
+  },
+  {
+   "CamaFullNumber": "102-001-182",
+   "OBJECTID": 195,
+   "SALEDATE": "2011-07-19",
+   "SALEPRICE": 182000
+  },
+  {
+   "CamaFullNumber": "102-001-187",
+   "OBJECTID": 200,
+   "SALEDATE": "2017-09-07",
+   "SALEPRICE": 63000
+  },
+  {
+   "CamaFullNumber": "102-005",
+   "OBJECTID": 212,
+   "SALEDATE": "2018-11-13",
+   "SALEPRICE": 239933
+  },
+  {
+   "CamaFullNumber": "102-006",
+   "OBJECTID": 213,
+   "SALEDATE": "2010-02-16",
+   "SALEPRICE": 260000
+  }
+ ],
+ "where": "(SALEDATE IS NOT NULL)"
+}

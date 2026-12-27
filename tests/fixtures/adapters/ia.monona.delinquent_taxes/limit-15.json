@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "282.00",
+   "entry": "1",
+   "owner": "TESTOWNER 298DEE",
+   "parcel_number": "844527150002"
+  },
+  {
+   "amount_due": "2,332.00",
+   "entry": "2",
+   "owner": "TESTOWNER 340A6E",
+   "parcel_number": "844601175001"
+  },
+  {
+   "amount_due": "1,323.00",
+   "entry": "3",
+   "owner": "TESTOWNER 218574",
+   "parcel_number": "824509177001"
+  },
+  {
+   "amount_due": "1,051.00",
+   "entry": "4",
+   "owner": "TESTOWNER ADDCF0",
+   "parcel_number": "824510326004"
+  },
+  {
+   "amount_due": "10.00",
+   "entry": "5",
+   "owner": "TESTOWNER 7CEE4F",
+   "parcel_number": "824509175003"
+  },
+  {
+   "amount_due": "31.00",
+   "entry": "7",
+   "owner": "TESTOWNER B015EE",
+   "parcel_number": "844301350003"
+  },
+  {
+   "amount_due": "48.00",
+   "entry": "8",
+   "owner": "TESTOWNER B015EE",
+   "parcel_number": "844312225002"
+  },
+  {
+   "amount_due": "680.00",
+   "entry": "9",
+   "owner": "TESTOWNER 9988F0",
+   "parcel_number": "844306100001"
+  },
+  {
+   "amount_due": "956.00",
+   "entry": "10",
+   "owner": "TESTOWNER 7B8B17 LLC",
+   "parcel_number": "854202225003"
+  },
+  {
+   "amount_due": "67.00",
+   "entry": "11",
+   "owner": "TESTOWNER C14845",
+   "parcel_number": "844424425054"
+  },
+  {
+   "amount_due": "51.00",
+   "entry": "12",
+   "owner": "TESTOWNER C14845",
+   "parcel_number": "844424425055"
+  },
+  {
+   "amount_due": "73.00",
+   "entry": "13",
+   "owner": "TESTOWNER 1BB776",
+   "parcel_number": "844424425022"
+  },
+  {
+   "amount_due": "21.00",
+   "entry": "15",
+   "owner": "TESTOWNER A6110C",
+   "parcel_number": "844319250002"
+  },
+  {
+   "amount_due": "360.00",
+   "entry": "16",
+   "owner": "TESTOWNER A6110C",
+   "parcel_number": "844319250011"
+  },
+  {
+   "amount_due": "19.00",
+   "entry": "17",
+   "owner": "TESTOWNER C3F407",
+   "parcel_number": "844424175056"
+  }
+ ],
+ "url": "https://mononacountyiowa.gov/files/treasurer/2026_tax_sale_publication_listing_234_parcels_18908334_in_delq_taxesdoc_002pdf_48322.pdf"
+}

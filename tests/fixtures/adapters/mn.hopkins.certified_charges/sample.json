@@ -1,0 +1,141 @@
+{
+ "rows": [
+  {
+   "certified": "238.71",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722330014",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "8056 TEST ST"
+  },
+  {
+   "certified": "155.61",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721210008",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "6780 TEST ST"
+  },
+  {
+   "certified": "234.70",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240007",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "5733 TEST ST"
+  },
+  {
+   "certified": "266.47",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240094",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "4039 TEST ST"
+  },
+  {
+   "certified": "174.49",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2311722410118",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "762 TEST ST"
+  },
+  {
+   "certified": "209.42",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722230049",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "4709 TEST ST"
+  },
+  {
+   "certified": "207.80",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722410059",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "1281 TEST ST"
+  },
+  {
+   "certified": "153.06",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722420062",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "5242 TEST ST"
+  },
+  {
+   "certified": "154.78",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722430235",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "3645 TEST ST"
+  },
+  {
+   "certified": "154.78",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722430235",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "2376 TEST ST"
+  },
+  {
+   "certified": "154.78",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2411722430235",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "7220 TEST ST"
+  },
+  {
+   "certified": "182.06",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722310404",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "5931 TEST ST"
+  },
+  {
+   "certified": "315.50",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722340331",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "3034 TEST ST"
+  },
+  {
+   "certified": "234.70",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722430151",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "5653 TEST ST"
+  },
+  {
+   "certified": "234.70",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "2511722430272",
+   "section": "DELINQUENT INVOICES",
+   "service_address": "425 TEST ST"
+  },
+  {
+   "certified": "950.00",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1311722330014",
+   "section": "DELINQUENT CITATIONS",
+   "service_address": "8056 TEST ST"
+  },
+  {
+   "certified": "2,600.00",
+   "file": "2019-10-15",
+   "paid": "",
+   "parcel_number": "1911721240094",
+   "section": "DELINQUENT CITATIONS",
+   "service_address": "4039 TEST ST"
+  }
+ ],
+ "url": "https://www.hopkinsmn.com/AgendaCenter/ViewFile/Agenda/_10152019-141"
+}

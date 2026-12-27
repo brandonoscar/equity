@@ -224,3 +224,46 @@ def test_registered_polled_daily_and_kept_out_of_matching() -> None:
     raw = (CONFIG_DIR / "courts_state" / f"{SOURCE_ID}.yaml").read_text()
     assert "TODO(Brandon)" in raw and "fedfiled.pdf" in raw  # the eviction report: not built
     assert AlaskaGeneralCivilFiled().source_row()["kind"] == "court"
+
+
+def test_birth_dates_and_ssns_are_cut_from_party_names() -> None:
+    pdf = _pdf([
+        [(18, 713, "Anchorage")],
+        [(CASE, 680, "3AN-26-00009CI"), (PTYPE, 680, "Plaintiff"),
+         (NAME, 680, "TESTOWNER, ANN (DOB 1/2/1900)"), (FILED, 680, "12/03/2026")],
+        [(CASE, 669, "Debt Collection"), (PTYPE, 669, "Defendant"), (NAME, 669, "TESTOWNER, BOB")],
+        [(NAME, 658, "(DOB 1/2/1900)")],  # on the next line
+        [(PTYPE, 647, "Defendant"), (NAME, 647, "(DOB 1/2/1900)")],  # nothing but the date
+        [(PTYPE, 636, "Defendant"), (NAME, 636, "TESTOWNER, CAL SSN 000-00-0000")],
+        [(PTYPE, 625, "Defendant"), (NAME, 625, "TESTOWNER 2019 TRUST NO. 12345678")],
+        [(PTYPE, 614, "Defendant"), (NAME, 614, "DOBSON TESTOWNER, BORN FREE LLC")],
+    ])  # fmt: skip
+    (case,) = parse_report(pdf)["cases"]
+    assert [p["name"] for p in case["parties"]] == [
+        "TESTOWNER, ANN", "TESTOWNER, BOB", "TESTOWNER, CAL",
+        "TESTOWNER 2019 TRUST NO. 12345678", "DOBSON TESTOWNER, BORN FREE LLC",
+    ]  # fmt: skip
+
+
+def test_a_birth_date_in_an_older_stored_report_is_not_normalized() -> None:
+    body = json.dumps(
+        {
+            "cases": [
+                {
+                    "location": "Anchorage",
+                    "case_number": "3AN-26-00009CI",
+                    "case_type": "Debt Collection",
+                    "filed": "12/03/2026",
+                    "parties": [
+                        {"type": "Defendant", "name": "(DOB 1/2/1900)"},
+                        {"type": "Defendant", "name": "TESTOWNER, BOB"},
+                    ],
+                }
+            ]
+        }
+    )
+    fetched = Fetched(SOURCE_ID, URL, datetime(2026, 12, 10, tzinfo=UTC), 200, body.encode(),
+                      "application/json")  # fmt: skip
+    rows = list(AlaskaGeneralCivilFiled().normalize(fetched))
+    assert "1900" not in repr(rows)
+    assert sum(r.table == "party" for r in rows) == 1

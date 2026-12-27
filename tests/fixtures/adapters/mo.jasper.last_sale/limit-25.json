@@ -1,0 +1,206 @@
+{
+ "layer": "https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Parcels/FeatureServer/1",
+ "rows": [
+  {
+   "FullPin": "11-9.0-31-00-000-005.000",
+   "OBJECTID": 1,
+   "Price": null,
+   "SaleBook": "2178",
+   "SaleDt": "24-SEP-10",
+   "SalePage": "1920"
+  },
+  {
+   "FullPin": "05-7.0-26-00-000-002.001",
+   "OBJECTID": 2,
+   "Price": null,
+   "SaleBook": "2329",
+   "SaleDt": "30-JUN-14",
+   "SalePage": "607"
+  },
+  {
+   "FullPin": "08-1.2-12-00-000-004.002",
+   "OBJECTID": 3,
+   "Price": null,
+   "SaleBook": "2329",
+   "SaleDt": "30-JUN-14",
+   "SalePage": "232"
+  },
+  {
+   "FullPin": "19-2.0-10-30-033-008.000",
+   "OBJECTID": 4,
+   "Price": null,
+   "SaleBook": "2563",
+   "SaleDt": "30-OCT-20",
+   "SalePage": "407"
+  },
+  {
+   "FullPin": "19-2.0-10-30-033-009.000",
+   "OBJECTID": 5,
+   "Price": null,
+   "SaleBook": "2335",
+   "SaleDt": "28-AUG-14",
+   "SalePage": "81"
+  },
+  {
+   "FullPin": "20-1.0-11-00-000-017.000",
+   "OBJECTID": 6,
+   "Price": null,
+   "SaleBook": "2329",
+   "SaleDt": "02-JUL-14",
+   "SalePage": "1389"
+  },
+  {
+   "FullPin": "04-6.0-23-00-000-003.002",
+   "OBJECTID": 7,
+   "Price": null,
+   "SaleBook": "1486",
+   "SaleDt": "20-SEP-95",
+   "SalePage": "171"
+  },
+  {
+   "FullPin": "15-4.0-18-40-011-002.002",
+   "OBJECTID": 8,
+   "Price": null,
+   "SaleBook": "2425",
+   "SaleDt": "17-MAR-17",
+   "SalePage": "399"
+  },
+  {
+   "FullPin": "15-5.0-16-00-000-005.002",
+   "OBJECTID": 10,
+   "Price": null,
+   "SaleBook": "",
+   "SaleDt": "13-MAY-14",
+   "SalePage": ""
+  },
+  {
+   "FullPin": "09-8.0-27-00-000-013.000",
+   "OBJECTID": 11,
+   "Price": null,
+   "SaleBook": "2498",
+   "SaleDt": "01-APR-19",
+   "SalePage": "3"
+  },
+  {
+   "FullPin": "09-8.0-27-00-000-013.001",
+   "OBJECTID": 12,
+   "Price": "75000",
+   "SaleBook": "2575",
+   "SaleDt": "22-JAN-21",
+   "SalePage": "37"
+  },
+  {
+   "FullPin": "18-1.0-11-00-000-018.001",
+   "OBJECTID": 13,
+   "Price": null,
+   "SaleBook": "2419",
+   "SaleDt": "22-DEC-16",
+   "SalePage": "67"
+  },
+  {
+   "FullPin": "07-6.0-13-00-000-011.001",
+   "OBJECTID": 14,
+   "Price": null,
+   "SaleBook": "2607",
+   "SaleDt": "03-SEP-21",
+   "SalePage": "238"
+  },
+  {
+   "FullPin": "07-6.0-24-00-000-001.001",
+   "OBJECTID": 15,
+   "Price": null,
+   "SaleBook": "2607",
+   "SaleDt": "03-SEP-21",
+   "SalePage": "238"
+  },
+  {
+   "FullPin": "07-2.1-04-00-000-008.004",
+   "OBJECTID": 16,
+   "Price": null,
+   "SaleBook": "2332",
+   "SaleDt": "05-AUG-14",
+   "SalePage": "1441"
+  },
+  {
+   "FullPin": "20-1.0-12-00-000-028.000",
+   "OBJECTID": 17,
+   "Price": null,
+   "SaleBook": "1212",
+   "SaleDt": "26-MAY-78",
+   "SalePage": "1112"
+  },
+  {
+   "FullPin": "19-3.0-05-00-000-009.001",
+   "OBJECTID": 18,
+   "Price": null,
+   "SaleBook": "2272",
+   "SaleDt": "01-FEB-13",
+   "SalePage": "1824"
+  },
+  {
+   "FullPin": "19-5.0-15-30-003-001.001",
+   "OBJECTID": 19,
+   "Price": null,
+   "SaleBook": "2421",
+   "SaleDt": "17-JAN-17",
+   "SalePage": "317"
+  },
+  {
+   "FullPin": "21-4.0-17-00-000-005.003",
+   "OBJECTID": 20,
+   "Price": null,
+   "SaleBook": "2338",
+   "SaleDt": "26-SEP-14",
+   "SalePage": "1046"
+  },
+  {
+   "FullPin": "21-4.0-17-00-000-005.004",
+   "OBJECTID": 21,
+   "Price": null,
+   "SaleBook": "2338",
+   "SaleDt": "26-SEP-14",
+   "SalePage": "1046"
+  },
+  {
+   "FullPin": "07-2.1-03-00-000-023.001",
+   "OBJECTID": 22,
+   "Price": null,
+   "SaleBook": "2344",
+   "SaleDt": "02-DEC-14",
+   "SalePage": "1491"
+  },
+  {
+   "FullPin": "19-3.0-06-00-000-009.004",
+   "OBJECTID": 23,
+   "Price": null,
+   "SaleBook": "2637",
+   "SaleDt": "11-APR-22",
+   "SalePage": "236"
+  },
+  {
+   "FullPin": "15-3.0-08-00-000-150.000",
+   "OBJECTID": 24,
+   "Price": "100000",
+   "SaleBook": "2511",
+   "SaleDt": "13-AUG-19",
+   "SalePage": "353"
+  },
+  {
+   "FullPin": "19-5.0-15-10-027-009.003",
+   "OBJECTID": 25,
+   "Price": "170400",
+   "SaleBook": "2542",
+   "SaleDt": "29-MAY-20",
+   "SalePage": "290"
+  },
+  {
+   "FullPin": "19-5.0-15-20-045-005-001",
+   "OBJECTID": 26,
+   "Price": "78845",
+   "SaleBook": "2359",
+   "SaleDt": "04-MAY-15",
+   "SalePage": "1023"
+  }
+ ],
+ "where": "(SaleDt > ' ')"
+}

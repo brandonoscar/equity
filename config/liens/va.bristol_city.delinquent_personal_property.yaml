@@ -1,0 +1,32 @@
+source_id: va.bristol_city.delinquent_personal_property
+state: VA
+county_fips: "51520"   # City of Bristol (independent city)
+# City of Bristol VA Treasurer, delinquent personal property list published each year under Va.
+# Code 58.1-3924, "delinquent as of June 30, 2026": 12,940 bills of tax years 2017 to 2025,
+# $1,028,211.45, of type PP (personal property) or ST (not spelled out by the city) (sums of the
+# rows). One row per bill: owner (printed on the first bill only), type and tax year, ticket
+# number, tax, penalty, interest and total due, loaded as the amount. Payments after June 30 are
+# not shown and collection fees are not included. Personal property tax is owed by the person
+# named; it is not a lien on real estate by itself. Two rows with no ticket are dropped. The page
+# links the newest list last under a new number, so `url` is moved by hand each year. Debt kind:
+# tax_delinquency.
+api: xlsx
+url: https://www.bristolva.gov/DocumentCenter/View/6827/260630-Delinquent-Personal-Property
+header_row: 3   # blank rows are not counted
+fill_down: [name]
+skip_rows: {ticket: '^$'}
+as_of: {field: list_as_of, after: delinquent as of}
+date_field: list_as_of
+uid: [type_year, ticket]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: City of Bristol delinquent personal property tax
+amount: total_due
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: City of Bristol, person_names: false}
+terms:
+  url: https://www.bristolva.gov/545/City-Treasurers-Office
+  summary: "City of Bristol VA Treasurer's delinquent personal property list, free workbook linked from the Treasurer's page, no login or CAPTCHA; no license or reuse terms stated."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

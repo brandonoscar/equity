@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-016-200-0004-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "5132 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 2,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-003-100-0006-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "",
+   "Property_Address_Combined": "8030 TEST ST",
+   "Property_Address_State": "",
+   "Property_Address_ZipCode": "",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 3,
+   "Owner_Address": "7273 TEST ST",
+   "Owner_Address_City": "MUSKEGON",
+   "Owner_Address_State": "MI",
+   "Owner_Address_ZipCode": "49442",
+   "Owner_Name1": "TESTOWNER 512B53",
+   "PIN": "61-11-025-200-0014-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "RAVENNA",
+   "Property_Address_Combined": "6858 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49451",
+   "Property_Class_Code": 402,
+   "Property_Class_Description": "Residential - Vacant ",
+   "State_Equalized_Value": 21600.0
+  },
+  {
+   "OBJECTID": 4,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-029-100-0001-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "1666 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 5,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-018-200-0005-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "257 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 6,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-008-200-0001-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "6773 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 7,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-008-200-0002-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "6773 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 8,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-008-200-0007-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "6773 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 9,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-008-300-0001-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "6773 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 10,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-008-300-0002-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "6773 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 11,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-021-100-0001-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "2208 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 12,
+   "Owner_Address": "5881 TEST ST",
+   "Owner_Address_City": "MUSKEGON",
+   "Owner_Address_State": "MI",
+   "Owner_Address_ZipCode": "49445",
+   "Owner_Name1": "TESTOWNER 8F7CBD",
+   "PIN": "61-07-507-019-0007-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "219 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 402,
+   "Property_Class_Description": "Residential - Vacant ",
+   "State_Equalized_Value": 9000.0
+  },
+  {
+   "OBJECTID": 13,
+   "Owner_Address": "6373 TEST ST",
+   "Owner_Address_City": "PORTAGE",
+   "Owner_Address_State": "MI",
+   "Owner_Address_ZipCode": "49024-1267",
+   "Owner_Name1": "TESTOWNER 8B16FF",
+   "PIN": "61-21-161-023-0003-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "MONTAGUE",
+   "Property_Address_Combined": "5506 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49437",
+   "Property_Class_Code": 201,
+   "Property_Class_Description": "Commercial - Improved ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 14,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-009-100-0001-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "1407 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 15,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-031-200-0008-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "1666 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 16,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-021-200-0001-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "4157 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 17,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-007-400-0005-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "3588 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 18,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-007-400-0003-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "3588 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 19,
+   "Owner_Address": "807 TEST ST",
+   "Owner_Address_City": "MONTAGUE",
+   "Owner_Address_State": "MI",
+   "Owner_Address_ZipCode": "49437",
+   "Owner_Name1": "TESTOWNER BC1A65",
+   "PIN": "61-21-185-001-0014-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "MONTAGUE",
+   "Property_Address_Combined": "5495 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49437",
+   "Property_Class_Code": 202,
+   "Property_Class_Description": "Commercial - Vacant ",
+   "State_Equalized_Value": 6400.0
+  },
+  {
+   "OBJECTID": 20,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-003-200-0005-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "HOLTON",
+   "Property_Address_Combined": "6099 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49425",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 21,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-022-100-0003-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "4157 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 22,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-018-300-0009-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "257 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 23,
+   "Owner_Address": "",
+   "Owner_Address_City": "",
+   "Owner_Address_State": "",
+   "Owner_Address_ZipCode": "",
+   "Owner_Name1": "TESTOWNER F68A6B",
+   "PIN": "61-08-018-400-0001-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "TWIN LAKE",
+   "Property_Address_Combined": "257 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49457",
+   "Property_Class_Code": 102,
+   "Property_Class_Description": "Agricultural - Vacant ",
+   "State_Equalized_Value": 0.0
+  },
+  {
+   "OBJECTID": 24,
+   "Owner_Address": "5879 TEST ST",
+   "Owner_Address_City": "MUSKEGON",
+   "Owner_Address_State": "MI",
+   "Owner_Address_ZipCode": "49442",
+   "Owner_Name1": "TESTOWNER D4DCC0",
+   "PIN": "61-10-720-001-0012-00",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "MUSKEGON",
+   "Property_Address_Combined": "236 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49445",
+   "Property_Class_Code": 401,
+   "Property_Class_Description": "Residential - Improved ",
+   "State_Equalized_Value": 47400.0
+  },
+  {
+   "OBJECTID": 25,
+   "Owner_Address": "1319 TEST ST",
+   "Owner_Address_City": "WHITEHALL",
+   "Owner_Address_State": "MI",
+   "Owner_Address_ZipCode": "49461",
+   "Owner_Name1": "TESTOWNER 92834F",
+   "PIN": "61-22-220-010-0005-10",
+   "PRE_Homestead_Pct": 0,
+   "Property_Address_City": "WHITEHALL",
+   "Property_Address_Combined": "8340 TEST ST",
+   "Property_Address_State": "MI",
+   "Property_Address_ZipCode": "49461",
+   "Property_Class_Code": 201,
+   "Property_Class_Description": "Commercial - Improved ",
+   "State_Equalized_Value": 0.0
+  }
+ ],
+ "layer": "https://gis.muskegoncountygis.com/arcgis/rest/services/Layers/Parcels_Base/FeatureServer/9",
+ "shapes": [
+  {
+   "point": [
+    -86.1014127,
+    43.3464768
+   ]
+  },
+  {
+   "point": [
+    -86.0936271,
+    43.3753389
+   ]
+  },
+  {
+   "point": [
+    -86.0323629,
+    43.2334408
+   ]
+  },
+  {
+   "point": [
+    -86.1305389,
+    43.3218284
+   ]
+  },
+  {
+   "point": [
+    -86.1404638,
+    43.3489526
+   ]
+  },
+  {
+   "point": [
+    -86.1261317,
+    43.3649655
+   ]
+  },
+  {
+   "point": [
+    -86.1213305,
+    43.3648469
+   ]
+  },
+  {
+   "point": [
+    -86.1212461,
+    43.3612543
+   ]
+  },
+  {
+   "point": [
+    -86.1307682,
+    43.357848
+   ]
+  },
+  {
+   "point": [
+    -86.128348,
+    43.356048
+   ]
+  },
+  {
+   "point": [
+    -86.1085641,
+    43.3307237
+   ]
+  },
+  {
+   "point": [
+    -86.2303033,
+    43.3778134
+   ]
+  },
+  {
+   "point": [
+    -86.3567356,
+    43.4163718
+   ]
+  },
+  {
+   "point": [
+    -86.1087718,
+    43.3626288
+   ]
+  },
+  {
+   "point": [
+    -86.1427606,
+    43.3035572
+   ]
+  },
+  {
+   "point": [
+    -86.1037104,
+    43.3358026
+   ]
+  },
+  {
+   "point": [
+    -86.144322,
+    43.3543935
+   ]
+  },
+  {
+   "point": [
+    -86.1404535,
+    43.3561831
+   ]
+  },
+  {
+   "point": [
+    -86.3525698,
+    43.420154
+   ]
+  },
+  {
+   "point": [
+    -86.0862627,
+    43.3752702
+   ]
+  },
+  {
+   "point": [
+    -86.0962816,
+    43.3320948
+   ]
+  },
+  {
+   "point": [
+    -86.1504972,
+    43.3399936
+   ]
+  },
+  {
+   "point": [
+    -86.1429656,
+    43.34179
+   ]
+  },
+  {
+   "point": [
+    -86.2417515,
+    43.2884816
+   ]
+  },
+  {
+   "point": [
+    -86.3473581,
+    43.4099928
+   ]
+  }
+ ],
+ "where": "1=1"
+}

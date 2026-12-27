@@ -1,0 +1,49 @@
+source_id: la.st_john_the_baptist.delinquent_taxes
+state: LA
+county_fips: "22095"   # St. John the Baptist Parish (LaPlace)
+# St. John the Baptist Parish Sheriff's 'Delinquent Tax and Statutory Impositions List' (first
+# advertisement, May 18, 2026, 35 pages) for the tax lien auction of June 25, 2026: tax debtor,
+# parcel number, notice number and the 2025 taxes and statutory impositions due, prior years'
+# included; 562 parcels, $1,205,458.20. The debtor's name runs into the legal description, so it
+# is read up to the first word that begins one (LOT, BD BY, C/O...); an entry with none of those
+# words keeps its parcel and amount and names no debtor. 'NOW: name' on 54 entries is the
+# owner since the assessment. What was paid, or whose lien sold, since May is not marked. The
+# parish's parcels are not in the lake, so an entry links to none yet. Debt kind:
+# tax_delinquency.
+api: pdf
+pdf_engine: pdfminer
+url: https://stjohnsheriff.org/wp-content/uploads/2026/05/St-John-the-Baptist_NewsAd_05_18_2026.pdf
+header: (every line)
+pdf_blocks:
+  end: 'added\.\s*$'
+  carry: {head: '(are as\s*$|^\s*follows: *$)'}
+  fields:
+    debtor: "^ *(.+?),? +(?:(?:LOTS?|SQ|C/O|PARCEL|TRACTS?|TRAILER|BD|BND|To Be|INVENTORY,?|MACH|BF&F|LANDS? OF|UNIT|COB|SEC|IMPROVEMENTS?|HOUSE ON|[12][0-9]{3})(?= )|(?:NOW|ATTN|DBA|BLDG|LAND|LOCATION) ?:|LOI?T ?[0-9]).*Parcel #"
+    now_owner: '\bNOW: *(.+?),? +(?:(?:LOTS?|SQ|C/O|PARCEL|TRACTS?|BD|UNIT)(?= )|ATTN:).*Parcel #'
+    parcel: '.*Parcel *# *([0-9]{8,12}) *Notice'
+    notice: 'Notice *# *([0-9]+) *taxes'
+    amount_due: 'impositions *due *\$ *([0-9,]+\.[0-9]{2})'
+  doc_fields:   # 'the 25th day of June, 2026' -> 'June 25 2026'
+    sale_date: 'on [A-Z][a-z]+, *the (?=[0-9]+[a-z]* day of ([A-Z][a-z]+))([0-9]+)[a-z]* day of [A-Z][a-z]+, *(20[0-9]{2})'
+  require: [parcel, notice, amount_due]
+text_dates: [sale_date]
+date_field: sale_date
+uid: [parcel, sale_date]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: St. John the Baptist Parish delinquent tax list
+amount: amount_due
+parties:
+  - {role: debtor, name: debtor}
+  - {role: owner, name: now_owner}
+  - {role: creditor, const: St. John the Baptist Parish Tax Collector, person_names: false}
+parcel: {kind: pin, field: parcel, county_fips: "22095"}
+tax_sale_events:
+  - {stage: offered, date: sale_date, amount: amount_due, certificate: notice}
+append_polls: true   # one list a year
+min_interval_s: 5.0
+terms:
+  url: https://stjohnsheriff.org/about-us/taxes/
+  summary: "St. John the Baptist Parish LA Sheriff's (ex-officio tax collector) statutory notice, a free PDF linked from the sheriff's tax sale page, no login, CAPTCHA or fee; the tax pages state no terms or limit on reuse (read 2026-12-23). stjohnsheriff.org/robots.txt disallows only /wp-admin/. The sheriff's stjohnsheriff.com address answers with a bot challenge and is not used."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

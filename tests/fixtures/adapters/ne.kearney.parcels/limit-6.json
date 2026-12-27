@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 39C1E8",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 0CCAC2",
+   "Owner 2": "",
+   "Parcel": "0001545.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 6AC36D",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 578C78",
+   "Owner 2": "",
+   "Parcel": "0001878.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 6AC36D",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 578C78",
+   "Owner 2": "",
+   "Parcel": "0001882.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER 3F3511",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 93B43D",
+   "Owner 2": "",
+   "Parcel": "0001932.00",
+   "Site Address": "4694 TEST ST",
+   "Site City": "AXTELL",
+   "Site Zip": "68924",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER 6AC36D",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 578C78",
+   "Owner 2": "",
+   "Parcel": "0001962.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 6AC36D",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 578C78",
+   "Owner 2": "",
+   "Parcel": "0001966.00",
+   "Site Address": "",
+   "Site City": "",
+   "Site Zip": "",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

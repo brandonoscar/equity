@@ -1,0 +1,608 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "9067 TEST ST",
+   "ADDRESS2": "4690 TEST ST",
+   "CITY": "CHICAGO",
+   "CONAME": "TESTOWNER A9868B",
+   "DEED_BOOK": "100",
+   "DEED_PAGE": "287",
+   "IMP_VAL": 21880,
+   "LAND_VAL": 19560,
+   "OBJECTID": 171956,
+   "OWNERNAME": "TESTOWNER AA4A6D",
+   "PARCEL_ID": "2008340000028000",
+   "SITUS_ADDR": null,
+   "STATE": "IL",
+   "TOTALVALUE": 41440,
+   "YEAR_BLT": 2026,
+   "ZIP": "60619"
+  },
+  {
+   "ADDRESS1": "6432 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "HURTSBORO",
+   "CONAME": "TESTOWNER E14683",
+   "DEED_BOOK": "100",
+   "DEED_PAGE": "287",
+   "IMP_VAL": 32900,
+   "LAND_VAL": 19080,
+   "OBJECTID": 171957,
+   "OWNERNAME": "TESTOWNER B4F39D",
+   "PARCEL_ID": "2008340000029000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 51980,
+   "YEAR_BLT": 2000,
+   "ZIP": null
+  },
+  {
+   "ADDRESS1": "8813 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "OPELIKA",
+   "CONAME": "",
+   "DEED_BOOK": "217",
+   "DEED_PAGE": "222",
+   "IMP_VAL": 0,
+   "LAND_VAL": 9820,
+   "OBJECTID": 171958,
+   "OWNERNAME": "TESTOWNER 06C164",
+   "PARCEL_ID": "1908330000021000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 9820,
+   "YEAR_BLT": null,
+   "ZIP": "36804"
+  },
+  {
+   "ADDRESS1": "3024 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "HURTSBORO",
+   "CONAME": "",
+   "DEED_BOOK": "75",
+   "DEED_PAGE": "438",
+   "IMP_VAL": 0,
+   "LAND_VAL": 9820,
+   "OBJECTID": 171959,
+   "OWNERNAME": "TESTOWNER 39E436",
+   "PARCEL_ID": "1908330000020000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 9820,
+   "YEAR_BLT": null,
+   "ZIP": "36860"
+  },
+  {
+   "ADDRESS1": "4528 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "PENSACOLA",
+   "CONAME": "TESTOWNER C8D94E",
+   "DEED_BOOK": "87",
+   "DEED_PAGE": "730",
+   "IMP_VAL": 0,
+   "LAND_VAL": 14760,
+   "OBJECTID": 171960,
+   "OWNERNAME": "TESTOWNER 3812AA",
+   "PARCEL_ID": "1908330000022000",
+   "SITUS_ADDR": null,
+   "STATE": "FL",
+   "TOTALVALUE": 14760,
+   "YEAR_BLT": null,
+   "ZIP": "32514"
+  },
+  {
+   "ADDRESS1": "7122 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "FT DAVIS",
+   "CONAME": "",
+   "DEED_BOOK": "199",
+   "DEED_PAGE": "722",
+   "IMP_VAL": 44760,
+   "LAND_VAL": 15220,
+   "OBJECTID": 171961,
+   "OWNERNAME": "TESTOWNER 386A3A LLC",
+   "PARCEL_ID": "2207360001032000",
+   "SITUS_ADDR": "TESTOWNER FC3365",
+   "STATE": "AL",
+   "TOTALVALUE": 46060,
+   "YEAR_BLT": 0,
+   "ZIP": "36031"
+  },
+  {
+   "ADDRESS1": "3319 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "SMITH STATION",
+   "CONAME": "",
+   "DEED_BOOK": "205",
+   "DEED_PAGE": "650",
+   "IMP_VAL": 0,
+   "LAND_VAL": 8260,
+   "OBJECTID": 171962,
+   "OWNERNAME": "TESTOWNER F18E43",
+   "PARCEL_ID": "1908330000029000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 8260,
+   "YEAR_BLT": null,
+   "ZIP": "36877"
+  },
+  {
+   "ADDRESS1": "5539 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "HURTSBORO",
+   "CONAME": "TESTOWNER 622160",
+   "DEED_BOOK": "87",
+   "DEED_PAGE": "539",
+   "IMP_VAL": 42680,
+   "LAND_VAL": 3520,
+   "OBJECTID": 171963,
+   "OWNERNAME": "TESTOWNER 685843",
+   "PARCEL_ID": "1908330000019000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 46200,
+   "YEAR_BLT": 1950,
+   "ZIP": "36860"
+  },
+  {
+   "ADDRESS1": "8813 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "OPELIKA",
+   "CONAME": "",
+   "DEED_BOOK": "217",
+   "DEED_PAGE": "225",
+   "IMP_VAL": 0,
+   "LAND_VAL": 9820,
+   "OBJECTID": 171964,
+   "OWNERNAME": "TESTOWNER 06C164",
+   "PARCEL_ID": "1908330000023000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 9820,
+   "YEAR_BLT": null,
+   "ZIP": "36804"
+  },
+  {
+   "ADDRESS1": "8826 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "PHENIX CITY",
+   "CONAME": "",
+   "DEED_BOOK": "229",
+   "DEED_PAGE": "329",
+   "IMP_VAL": 0,
+   "LAND_VAL": 13040,
+   "OBJECTID": 171965,
+   "OWNERNAME": "TESTOWNER 0712D9",
+   "PARCEL_ID": "1908330000030000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 13040,
+   "YEAR_BLT": null,
+   "ZIP": "36867"
+  },
+  {
+   "ADDRESS1": "6657 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "RICKWALL",
+   "CONAME": "TESTOWNER 5B6B7D",
+   "DEED_BOOK": "215",
+   "DEED_PAGE": "691",
+   "IMP_VAL": 0,
+   "LAND_VAL": 33580,
+   "OBJECTID": 171966,
+   "OWNERNAME": "TESTOWNER 1AAD92 CO",
+   "PARCEL_ID": "1908330000028000",
+   "SITUS_ADDR": null,
+   "STATE": "TX",
+   "TOTALVALUE": 33580,
+   "YEAR_BLT": null,
+   "ZIP": "75087"
+  },
+  {
+   "ADDRESS1": "357 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "COLUMBUS",
+   "CONAME": "TESTOWNER BFC039",
+   "DEED_BOOK": "70",
+   "DEED_PAGE": "280",
+   "IMP_VAL": 0,
+   "LAND_VAL": 9820,
+   "OBJECTID": 171967,
+   "OWNERNAME": "TESTOWNER E56FCA",
+   "PARCEL_ID": "1908330000024000",
+   "SITUS_ADDR": null,
+   "STATE": "GA",
+   "TOTALVALUE": 9820,
+   "YEAR_BLT": null,
+   "ZIP": null
+  },
+  {
+   "ADDRESS1": "8035 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "PHENIX CITY",
+   "CONAME": "TESTOWNER 978910",
+   "DEED_BOOK": "70",
+   "DEED_PAGE": "277",
+   "IMP_VAL": 0,
+   "LAND_VAL": 9820,
+   "OBJECTID": 171968,
+   "OWNERNAME": "TESTOWNER 6858A7",
+   "PARCEL_ID": "1908330000018000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 9820,
+   "YEAR_BLT": null,
+   "ZIP": "36869"
+  },
+  {
+   "ADDRESS1": "2531 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "TALLASSEE",
+   "CONAME": "",
+   "DEED_BOOK": "220",
+   "DEED_PAGE": "588",
+   "IMP_VAL": 0,
+   "LAND_VAL": 22420,
+   "OBJECTID": 171969,
+   "OWNERNAME": "TESTOWNER 049203 LLC",
+   "PARCEL_ID": "1908330000013000",
+   "SITUS_ADDR": "TESTOWNER B3E672",
+   "STATE": "AL",
+   "TOTALVALUE": 9100,
+   "YEAR_BLT": null,
+   "ZIP": "36078"
+  },
+  {
+   "ADDRESS1": "5072 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "CONAME": "TESTOWNER 5DC3FE",
+   "DEED_BOOK": "100",
+   "DEED_PAGE": "189",
+   "IMP_VAL": 0,
+   "LAND_VAL": 50340,
+   "OBJECTID": 171970,
+   "OWNERNAME": "TESTOWNER 7CA61B",
+   "PARCEL_ID": "1908330000014000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 50340,
+   "YEAR_BLT": null,
+   "ZIP": "35211"
+  },
+  {
+   "ADDRESS1": "2274 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "HARDAWAY",
+   "CONAME": "",
+   "DEED_BOOK": "200",
+   "DEED_PAGE": null,
+   "IMP_VAL": 51460,
+   "LAND_VAL": 12820,
+   "OBJECTID": 171971,
+   "OWNERNAME": "TESTOWNER C802F8",
+   "PARCEL_ID": "2307360000003000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 64280,
+   "YEAR_BLT": 1952,
+   "ZIP": "36039"
+  },
+  {
+   "ADDRESS1": "8053 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "HURTSBORO",
+   "CONAME": "",
+   "DEED_BOOK": "224",
+   "DEED_PAGE": "166",
+   "IMP_VAL": 0,
+   "LAND_VAL": 7240,
+   "OBJECTID": 171972,
+   "OWNERNAME": "TESTOWNER DB4534",
+   "PARCEL_ID": "1908330000012000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 7240,
+   "YEAR_BLT": null,
+   "ZIP": "36860"
+  },
+  {
+   "ADDRESS1": "7009 TEST ST",
+   "ADDRESS2": "1964 TEST ST",
+   "CITY": "HOUSTON",
+   "CONAME": "TESTOWNER 3320C1",
+   "DEED_BOOK": "226",
+   "DEED_PAGE": "234",
+   "IMP_VAL": 41340,
+   "LAND_VAL": 33080,
+   "OBJECTID": 171973,
+   "OWNERNAME": "TESTOWNER 40C966",
+   "PARCEL_ID": "2108330000006003",
+   "SITUS_ADDR": null,
+   "STATE": "TX",
+   "TOTALVALUE": 74420,
+   "YEAR_BLT": 1998,
+   "ZIP": "77056"
+  },
+  {
+   "ADDRESS1": "7970 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "HURTSBORO",
+   "CONAME": "TESTOWNER 987D92",
+   "DEED_BOOK": "29",
+   "DEED_PAGE": "149",
+   "IMP_VAL": 0,
+   "LAND_VAL": 4900,
+   "OBJECTID": 171974,
+   "OWNERNAME": "TESTOWNER 0FA537",
+   "PARCEL_ID": "1908330000011000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 700,
+   "YEAR_BLT": null,
+   "ZIP": "36860"
+  },
+  {
+   "ADDRESS1": "7607 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "PHENIX CITY",
+   "CONAME": "",
+   "DEED_BOOK": "227",
+   "DEED_PAGE": "441",
+   "IMP_VAL": 40100,
+   "LAND_VAL": 8320,
+   "OBJECTID": 171975,
+   "OWNERNAME": "TESTOWNER ADC201",
+   "PARCEL_ID": "1908330000026002",
+   "SITUS_ADDR": "TESTOWNER D71088",
+   "STATE": "AL",
+   "TOTALVALUE": 48420,
+   "YEAR_BLT": 1988,
+   "ZIP": "36867"
+  },
+  {
+   "ADDRESS1": "2531 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "TALLASSEE",
+   "CONAME": "",
+   "DEED_BOOK": "224",
+   "DEED_PAGE": "269",
+   "IMP_VAL": 4000,
+   "LAND_VAL": 8320,
+   "OBJECTID": 171976,
+   "OWNERNAME": "TESTOWNER B4AF17",
+   "PARCEL_ID": "1908330000026001",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 12320,
+   "YEAR_BLT": 1994,
+   "ZIP": "36078"
+  },
+  {
+   "ADDRESS1": "5072 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "CONAME": "TESTOWNER 5DC3FE",
+   "DEED_BOOK": "100",
+   "DEED_PAGE": "189",
+   "IMP_VAL": 0,
+   "LAND_VAL": 10320,
+   "OBJECTID": 171977,
+   "OWNERNAME": "TESTOWNER 7CA61B",
+   "PARCEL_ID": "1908330000010000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 10320,
+   "YEAR_BLT": null,
+   "ZIP": "35211"
+  },
+  {
+   "ADDRESS1": "2274 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "HARDAWAY",
+   "CONAME": "",
+   "DEED_BOOK": "128",
+   "DEED_PAGE": "38",
+   "IMP_VAL": 0,
+   "LAND_VAL": 513860,
+   "OBJECTID": 171978,
+   "OWNERNAME": "TESTOWNER C802F8",
+   "PARCEL_ID": "2307350000003000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 80700,
+   "YEAR_BLT": null,
+   "ZIP": "36039"
+  },
+  {
+   "ADDRESS1": "4734 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "MIDLAND",
+   "CONAME": "TESTOWNER 451DA5",
+   "DEED_BOOK": "87",
+   "DEED_PAGE": "444",
+   "IMP_VAL": 0,
+   "LAND_VAL": 10320,
+   "OBJECTID": 171979,
+   "OWNERNAME": "TESTOWNER AB0AA4",
+   "PARCEL_ID": "1908330000009000",
+   "SITUS_ADDR": null,
+   "STATE": "GA",
+   "TOTALVALUE": 10320,
+   "YEAR_BLT": null,
+   "ZIP": "31820"
+  },
+  {
+   "ADDRESS1": "5515 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "FORT DAVIS",
+   "CONAME": "TESTOWNER 69C2EC",
+   "DEED_BOOK": "209",
+   "DEED_PAGE": "722",
+   "IMP_VAL": 0,
+   "LAND_VAL": 143320,
+   "OBJECTID": 171980,
+   "OWNERNAME": "TESTOWNER 386A3A LLC",
+   "PARCEL_ID": "2109310000004000",
+   "SITUS_ADDR": null,
+   "STATE": "AL",
+   "TOTALVALUE": 33400,
+   "YEAR_BLT": null,
+   "ZIP": "36031"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/THz1mnjmEtkl0fFw/arcgis/rest/services/MaconAL_Service/FeatureServer/13",
+ "shapes": [
+  {
+   "centroid": [
+    -85.5310237,
+    32.234332
+   ]
+  },
+  {
+   "centroid": [
+    -85.5296161,
+    32.2343357
+   ]
+  },
+  {
+   "centroid": [
+    -85.4460385,
+    32.2343051
+   ]
+  },
+  {
+   "centroid": [
+    -85.4460463,
+    32.2347309
+   ]
+  },
+  {
+   "centroid": [
+    -85.444872,
+    32.2345337
+   ]
+  },
+  {
+   "centroid": [
+    -85.708469,
+    32.235449
+   ]
+  },
+  {
+   "centroid": [
+    -85.4342472,
+    32.2346396
+   ]
+  },
+  {
+   "centroid": [
+    -85.446044,
+    32.2351678
+   ]
+  },
+  {
+   "centroid": [
+    -85.4448603,
+    32.2351765
+   ]
+  },
+  {
+   "centroid": [
+    -85.4336208,
+    32.234831
+   ]
+  },
+  {
+   "centroid": [
+    -85.4377332,
+    32.2347725
+   ]
+  },
+  {
+   "centroid": [
+    -85.4448603,
+    32.2356114
+   ]
+  },
+  {
+   "centroid": [
+    -85.446051,
+    32.2356046
+   ]
+  },
+  {
+   "centroid": [
+    -85.4499159,
+    32.2350059
+   ]
+  },
+  {
+   "centroid": [
+    -85.4477002,
+    32.2350166
+   ]
+  },
+  {
+   "centroid": [
+    -85.798604,
+    32.2361104
+   ]
+  },
+  {
+   "centroid": [
+    -85.4499159,
+    32.2360742
+   ]
+  },
+  {
+   "centroid": [
+    -85.6545368,
+    32.2358806
+   ]
+  },
+  {
+   "centroid": [
+    -85.4499051,
+    32.2363282
+   ]
+  },
+  {
+   "centroid": [
+    -85.4431118,
+    32.2362655
+   ]
+  },
+  {
+   "centroid": [
+    -85.4424277,
+    32.2362759
+   ]
+  },
+  {
+   "centroid": [
+    -85.4498965,
+    32.236587
+   ]
+  },
+  {
+   "centroid": [
+    -85.8205898,
+    32.2348702
+   ]
+  },
+  {
+   "centroid": [
+    -85.449899,
+    32.236854
+   ]
+  },
+  {
+   "centroid": [
+    -85.6805455,
+    32.2356777
+   ]
+  }
+ ],
+ "where": "(OWNERNAME IS NOT NULL AND PARCEL_ID IS NOT NULL) AND (1=1)"
+}

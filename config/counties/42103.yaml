@@ -1,0 +1,31 @@
+source_id: pa.pike.parcels
+state: PA
+# Pike County (PA) parcels with the assessment record (PikeCo_Parcels layer 1, 72,496 rows on
+# 2026-12-18, ChangeDate 2026-12-15; owner on 72,416, map number on 61,597): owner, mailing
+# address, 911 address, land and improvement assessments (not mapped).
+layer_url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "103"}
+fields:
+  # MAP_JOIN (alias 'Map Number') is the tax map number; it is empty on 10,899 assessment rows
+  # with no mapped polygon, which are skipped. Control (8-digit control number) is not the key.
+  parcel_id: MAP_JOIN
+  owner1: Name
+  mail_line1: Addr1
+  mail_line2: Addr2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zipcode
+  situs_line1: Situs       # alias '911 / Physical Address'; filled on 41,509 rows
+  situs_state: {const: PA}
+  land_use_code: InfoCode
+value_basis: "AssLand / AssImpr = 'Land Assessed Value' and 'Improved Assessed Value' (Pike County assessed values, not market value); no total field is published, so no total is mapped or computed. No roll-year field (ChangeDate is the extract date, 2026-12-15 on sampled rows), so tax_year is {as_retrieved: true}: values are recorded as observed on the retrieval date. DeedBook / DeedPage hold mostly letter codes on sampled rows (not book and page), so no deed reference is mapped; Grantor and the STEB fields are not mapped. These are not mapped: the adapter's land_value / bldg_value columns are appraised (market) values and there is no total assessment to map as assessed_value, so no values or tax_year are mapped."
+terms:
+  url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1
+  summary: "Pike County (PA) GIS ArcGIS Server, service PikeCo_Parcels. Public REST, no login, token or fee; 72,496 rows on 2026-12-18. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). The same county's parcels are also on PASDA ('Pike County Parcels 202611'). gis.pikepa.org/robots.txt redirects (302) to the county's parcel viewer page, not a robots file (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

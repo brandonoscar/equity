@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "Deedhold": "TESTOWNER 51CF22 CORP",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "361700",
+   "LocationCity": null,
+   "LocationState": "SD",
+   "LocationZip": null,
+   "OBJECTID": 1,
+   "Zone": "R-1D",
+   "address": "3162 TEST ST",
+   "buildingva": "0",
+   "cumulative": "361700",
+   "location": null,
+   "parcelid": "409701105034205"
+  },
+  {
+   "Deedhold": "TESTOWNER DDF4FC",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "66500",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 6,
+   "Zone": "R-1B",
+   "address": "2548 TEST ST",
+   "buildingva": "556000",
+   "cumulative": "622500",
+   "location": "TESTOWNER 06FC93",
+   "parcelid": "404730160014700"
+  },
+  {
+   "Deedhold": "TESTOWNER 0139E9",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "65500",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 7,
+   "Zone": "R-1B",
+   "address": "6154 TEST ST",
+   "buildingva": "538700",
+   "cumulative": "604200",
+   "location": "TESTOWNER 2B5DAB",
+   "parcelid": "404730160014600"
+  },
+  {
+   "Deedhold": "TESTOWNER E07C40",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "62400",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 8,
+   "Zone": "R-1B",
+   "address": "430 TEST ST",
+   "buildingva": "598500",
+   "cumulative": "660900",
+   "location": "TESTOWNER 18100E",
+   "parcelid": "404730160014500"
+  },
+  {
+   "Deedhold": "TESTOWNER CA6825",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "68700",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 9,
+   "Zone": "R-1B",
+   "address": "8121 TEST ST",
+   "buildingva": "451100",
+   "cumulative": "519800",
+   "location": "TESTOWNER A1E59C",
+   "parcelid": "404730160014200"
+  },
+  {
+   "Deedhold": "TESTOWNER A880AB",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "50000",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 10,
+   "Zone": "R-3",
+   "address": "4934 TEST ST",
+   "buildingva": "354800",
+   "cumulative": "404800",
+   "location": "TESTOWNER 4A6870",
+   "parcelid": "404730050003800"
+  },
+  {
+   "Deedhold": "TESTOWNER 5DEA1A LTD",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "0",
+   "LocationCity": null,
+   "LocationState": "SD",
+   "LocationZip": null,
+   "OBJECTID": 11,
+   "Zone": "A",
+   "address": "1184 TEST ST",
+   "buildingva": "0",
+   "cumulative": "0",
+   "location": null,
+   "parcelid": "403410000000000"
+  },
+  {
+   "Deedhold": "TESTOWNER 41854D",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "27000",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 12,
+   "Zone": "R-3",
+   "address": "5602 TEST ST",
+   "buildingva": "245400",
+   "cumulative": "272400",
+   "location": "TESTOWNER CB6D34",
+   "parcelid": "401780010000005"
+  },
+  {
+   "Deedhold": "TESTOWNER CA858D",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "29700",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 13,
+   "Zone": "R-3",
+   "address": "4574 TEST ST",
+   "buildingva": "244800",
+   "cumulative": "274500",
+   "location": "TESTOWNER CC6F93",
+   "parcelid": "401780010000015"
+  },
+  {
+   "Deedhold": "TESTOWNER 4A4392 LLC",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "28600",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 14,
+   "Zone": "R-3",
+   "address": "7486 TEST ST",
+   "buildingva": "281700",
+   "cumulative": "310300",
+   "location": "TESTOWNER 740E49",
+   "parcelid": "401780010000030"
+  },
+  {
+   "Deedhold": "TESTOWNER B61D42",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57105",
+   "Deedholder": "SIOUX FALLS",
+   "Landvalue": "54600",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 15,
+   "Zone": "R-3",
+   "address": "6664 TEST ST",
+   "buildingva": "272500",
+   "cumulative": "327100",
+   "location": "TESTOWNER 9E4E62",
+   "parcelid": "401780010000040"
+  },
+  {
+   "Deedhold": "TESTOWNER 4B512C",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "56400",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 16,
+   "Zone": "R-3",
+   "address": "7484 TEST ST",
+   "buildingva": "339000",
+   "cumulative": "395400",
+   "location": "TESTOWNER C8FF2E",
+   "parcelid": "401780020000900"
+  },
+  {
+   "Deedhold": "TESTOWNER AB7049",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "42800",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 17,
+   "Zone": "R-3",
+   "address": "7371 TEST ST",
+   "buildingva": "359700",
+   "cumulative": "402500",
+   "location": "TESTOWNER 96A212",
+   "parcelid": "401780020000800"
+  },
+  {
+   "Deedhold": "TESTOWNER 262814",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "42800",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 18,
+   "Zone": "R-3",
+   "address": "4712 TEST ST",
+   "buildingva": "400300",
+   "cumulative": "443100",
+   "location": "TESTOWNER AF2BC7",
+   "parcelid": "401780020000700"
+  },
+  {
+   "Deedhold": "TESTOWNER DDDBB6",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "42800",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 19,
+   "Zone": "R-3",
+   "address": "4895 TEST ST",
+   "buildingva": "405300",
+   "cumulative": "448100",
+   "location": "TESTOWNER 1DB727",
+   "parcelid": "401780020000600"
+  },
+  {
+   "Deedhold": "TESTOWNER B1E14B",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "42800",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 20,
+   "Zone": "R-3",
+   "address": "6903 TEST ST",
+   "buildingva": "309700",
+   "cumulative": "352500",
+   "location": "TESTOWNER AC0ECE",
+   "parcelid": "401780020000500"
+  },
+  {
+   "Deedhold": "TESTOWNER B1E14B",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "41900",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 21,
+   "Zone": "R-3",
+   "address": "6903 TEST ST",
+   "buildingva": "297300",
+   "cumulative": "339200",
+   "location": "TESTOWNER C25605",
+   "parcelid": "401780020000400"
+  },
+  {
+   "Deedhold": "TESTOWNER 219B74",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "40200",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 22,
+   "Zone": "R-3",
+   "address": "6903 TEST ST",
+   "buildingva": "248400",
+   "cumulative": "288600",
+   "location": "TESTOWNER B0B358",
+   "parcelid": "401780020000300"
+  },
+  {
+   "Deedhold": "TESTOWNER B1E14B",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "37100",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 23,
+   "Zone": "R-3",
+   "address": "6903 TEST ST",
+   "buildingva": "299300",
+   "cumulative": "336400",
+   "location": "TESTOWNER 3F1737",
+   "parcelid": "401780020000200"
+  },
+  {
+   "Deedhold": "TESTOWNER B1E14B",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "48500",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 24,
+   "Zone": "R-3",
+   "address": "6903 TEST ST",
+   "buildingva": "287900",
+   "cumulative": "336400",
+   "location": "TESTOWNER E5828A",
+   "parcelid": "401780020000100"
+  },
+  {
+   "Deedhold": "TESTOWNER 066F86",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "50000",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 25,
+   "Zone": "R-3",
+   "address": "2800 TEST ST",
+   "buildingva": "379100",
+   "cumulative": "429100",
+   "location": "TESTOWNER 2E9141",
+   "parcelid": "405040020000700"
+  },
+  {
+   "Deedhold": "TESTOWNER 09D284",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "50000",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 26,
+   "Zone": "R-3",
+   "address": "616 TEST ST",
+   "buildingva": "479500",
+   "cumulative": "529500",
+   "location": "TESTOWNER 85B876",
+   "parcelid": "405040030001200"
+  },
+  {
+   "Deedhold": "TESTOWNER 3F29B6",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "50000",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 27,
+   "Zone": "R-3",
+   "address": "1937 TEST ST",
+   "buildingva": "389300",
+   "cumulative": "439300",
+   "location": "TESTOWNER F49364",
+   "parcelid": "405040010000200"
+  },
+  {
+   "Deedhold": "TESTOWNER FEC625",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "50000",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 28,
+   "Zone": "R-3",
+   "address": "3833 TEST ST",
+   "buildingva": "477500",
+   "cumulative": "527500",
+   "location": "TESTOWNER 864ADF",
+   "parcelid": "405040010000300"
+  },
+  {
+   "Deedhold": "TESTOWNER 00AF09",
+   "Deedhold_1": "SD  ",
+   "Deedhold_2": "57006",
+   "Deedholder": "BROOKINGS",
+   "Landvalue": "50000",
+   "LocationCity": "BROOKINGS",
+   "LocationState": "SD",
+   "LocationZip": "57006",
+   "OBJECTID": 29,
+   "Zone": "R-3",
+   "address": "6553 TEST ST",
+   "buildingva": "299300",
+   "cumulative": "349300",
+   "location": "TESTOWNER 761E7A",
+   "parcelid": "404730050003500"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/ghMlwLxET54qDmAf/arcgis/rest/services/Parcels/FeatureServer/121",
+ "shapes": [
+  {
+   "centroid": [
+    -96.8234358,
+    44.2906952
+   ]
+  },
+  {
+   "centroid": [
+    -96.7954828,
+    44.2737244
+   ]
+  },
+  {
+   "centroid": [
+    -96.7956727,
+    44.274028
+   ]
+  },
+  {
+   "centroid": [
+    -96.7959221,
+    44.2742599
+   ]
+  },
+  {
+   "centroid": [
+    -96.7963531,
+    44.2736994
+   ]
+  },
+  {
+   "centroid": [
+    -96.7907899,
+    44.279807
+   ]
+  },
+  {
+   "centroid": [
+    -96.7707181,
+    44.2756081
+   ]
+  },
+  {
+   "centroid": [
+    -96.7998874,
+    44.2800154
+   ]
+  },
+  {
+   "centroid": [
+    -96.8001984,
+    44.2801477
+   ]
+  },
+  {
+   "centroid": [
+    -96.8007078,
+    44.2803444
+   ]
+  },
+  {
+   "centroid": [
+    -96.8011047,
+    44.2805183
+   ]
+  },
+  {
+   "centroid": [
+    -96.8010993,
+    44.2799527
+   ]
+  },
+  {
+   "centroid": [
+    -96.8008126,
+    44.2798219
+   ]
+  },
+  {
+   "centroid": [
+    -96.8005604,
+    44.2797245
+   ]
+  },
+  {
+   "centroid": [
+    -96.800308,
+    44.2796271
+   ]
+  },
+  {
+   "centroid": [
+    -96.8000557,
+    44.2795297
+   ]
+  },
+  {
+   "centroid": [
+    -96.7998101,
+    44.2794253
+   ]
+  },
+  {
+   "centroid": [
+    -96.7995532,
+    44.2793761
+   ]
+  },
+  {
+   "centroid": [
+    -96.7992943,
+    44.279385
+   ]
+  },
+  {
+   "centroid": [
+    -96.7990076,
+    44.2793843
+   ]
+  },
+  {
+   "centroid": [
+    -96.7821572,
+    44.2870801
+   ]
+  },
+  {
+   "centroid": [
+    -96.7825857,
+    44.286307
+   ]
+  },
+  {
+   "centroid": [
+    -96.78359,
+    44.2873073
+   ]
+  },
+  {
+   "centroid": [
+    -96.7833325,
+    44.2873026
+   ]
+  },
+  {
+   "centroid": [
+    -96.7903071,
+    44.2795176
+   ]
+  }
+ ],
+ "where": "1=1"
+}

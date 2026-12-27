@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "GIS_Parcel_Number": "1615400006",
+   "OBJECTID": 1,
+   "TSC_Owner1": "TESTOWNER 548165",
+   "TSC_Owner1_Address": "3635 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "5787 TEST ST",
+   "owner_csz": "CLAY CITY IL 62824"
+  },
+  {
+   "GIS_Parcel_Number": "1614400005",
+   "OBJECTID": 2,
+   "TSC_Owner1": "TESTOWNER 510E4D",
+   "TSC_Owner1_Address": "583 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "629 TEST ST",
+   "owner_csz": "CARTERVILLE IL 62918"
+  },
+  {
+   "GIS_Parcel_Number": "1617400002",
+   "OBJECTID": 3,
+   "TSC_Owner1": "TESTOWNER 6EC671",
+   "TSC_Owner1_Address": "955 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "629 TEST ST",
+   "owner_csz": "CLAY CITY IL 62824"
+  },
+  {
+   "GIS_Parcel_Number": "1220400012",
+   "OBJECTID": 4,
+   "TSC_Owner1": "TESTOWNER 9842F4",
+   "TSC_Owner1_Address": "1922 TEST ST",
+   "TSC_Property_Class": 11,
+   "TSC_Site_Address": "3762 TEST ST",
+   "owner_csz": "CLAY CITY IL 62824"
+  },
+  {
+   "GIS_Parcel_Number": "1026206024",
+   "OBJECTID": 5,
+   "TSC_Owner1": "TESTOWNER 851478",
+   "TSC_Owner1_Address": "6244 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "3137 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1614400004",
+   "OBJECTID": 6,
+   "TSC_Owner1": "TESTOWNER 69AC6C LLC",
+   "TSC_Owner1_Address": "5689 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "6802 TEST ST",
+   "owner_csz": "CLAY CITY IL 62824"
+  },
+  {
+   "GIS_Parcel_Number": "1024309018",
+   "OBJECTID": 7,
+   "TSC_Owner1": "TESTOWNER CABF2B",
+   "TSC_Owner1_Address": "1084 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "1558 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1026206023",
+   "OBJECTID": 8,
+   "TSC_Owner1": "TESTOWNER CDA4F2",
+   "TSC_Owner1_Address": "273 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "6202 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1024306014",
+   "OBJECTID": 9,
+   "TSC_Owner1": "TESTOWNER 169FBC",
+   "TSC_Owner1_Address": "3855 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "7758 TEST ST",
+   "owner_csz": "ROCKWOOD IL 62280"
+  },
+  {
+   "GIS_Parcel_Number": "1618300005",
+   "OBJECTID": 10,
+   "TSC_Owner1": "TESTOWNER 5679C4",
+   "TSC_Owner1_Address": "3120 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "3361 TEST ST",
+   "owner_csz": "DWIGHT IL 60420"
+  },
+  {
+   "GIS_Parcel_Number": "1024309017",
+   "OBJECTID": 11,
+   "TSC_Owner1": "TESTOWNER 9E84B1",
+   "TSC_Owner1_Address": "6872 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "1147 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1718300003",
+   "OBJECTID": 12,
+   "TSC_Owner1": "TESTOWNER 4856E1",
+   "TSC_Owner1_Address": "1410 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "629 TEST ST",
+   "owner_csz": "MORRISTOWN TN 37813"
+  },
+  {
+   "GIS_Parcel_Number": "1024309016",
+   "OBJECTID": 13,
+   "TSC_Owner1": "TESTOWNER 791D0B",
+   "TSC_Owner1_Address": "3331 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "978 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1219403005",
+   "OBJECTID": 14,
+   "TSC_Owner1": "TESTOWNER 440E32",
+   "TSC_Owner1_Address": "1696 TEST ST",
+   "TSC_Property_Class": 30,
+   "TSC_Site_Address": "3288 TEST ST",
+   "owner_csz": "CLAY CITY IL 62824"
+  },
+  {
+   "GIS_Parcel_Number": "1026100024",
+   "OBJECTID": 15,
+   "TSC_Owner1": "TESTOWNER 407FAB",
+   "TSC_Owner1_Address": "8319 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "3029 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1026100021",
+   "OBJECTID": 16,
+   "TSC_Owner1": "TESTOWNER 407FAB",
+   "TSC_Owner1_Address": "8319 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "6468 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1026100022",
+   "OBJECTID": 17,
+   "TSC_Owner1": "TESTOWNER 354BDF",
+   "TSC_Owner1_Address": "583 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "3546 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1024306026",
+   "OBJECTID": 18,
+   "TSC_Owner1": "TESTOWNER BC3FEE",
+   "TSC_Owner1_Address": "4928 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "6814 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1026100030",
+   "OBJECTID": 19,
+   "TSC_Owner1": "TESTOWNER AFA4B6",
+   "TSC_Owner1_Address": "2872 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "1391 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1026100028",
+   "OBJECTID": 20,
+   "TSC_Owner1": "TESTOWNER CA8D22",
+   "TSC_Owner1_Address": "2631 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "7208 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1026100018",
+   "OBJECTID": 21,
+   "TSC_Owner1": "TESTOWNER D2BAF8",
+   "TSC_Owner1_Address": "4825 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "491 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1024306018",
+   "OBJECTID": 22,
+   "TSC_Owner1": "TESTOWNER 1331DB",
+   "TSC_Owner1_Address": "3264 TEST ST",
+   "TSC_Property_Class": 40,
+   "TSC_Site_Address": "385 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1219403004",
+   "OBJECTID": 23,
+   "TSC_Owner1": "TESTOWNER 689DB7",
+   "TSC_Owner1_Address": "8215 TEST ST",
+   "TSC_Property_Class": 30,
+   "TSC_Site_Address": "3288 TEST ST",
+   "owner_csz": "FLORA IL 62839"
+  },
+  {
+   "GIS_Parcel_Number": "1027200014",
+   "OBJECTID": 24,
+   "TSC_Owner1": "TESTOWNER 7CF256",
+   "TSC_Owner1_Address": "6125 TEST ST",
+   "TSC_Property_Class": 20,
+   "TSC_Site_Address": "8475 TEST ST",
+   "owner_csz": "JERSEYVILLE IL 62052"
+  },
+  {
+   "GIS_Parcel_Number": "0926200006",
+   "OBJECTID": 25,
+   "TSC_Owner1": "TESTOWNER 05DA7A",
+   "TSC_Owner1_Address": "2221 TEST ST",
+   "TSC_Property_Class": 21,
+   "TSC_Site_Address": "7758 TEST ST",
+   "owner_csz": "XENIA IL 62899"
+  }
+ ],
+ "layer": "https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Alldata_Clay/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -88.2981637,
+    38.6005674
+   ]
+  },
+  {
+   "centroid": [
+    -88.278208,
+    38.6006242
+   ]
+  },
+  {
+   "centroid": [
+    -88.3331897,
+    38.6017614
+   ]
+  },
+  {
+   "centroid": [
+    -88.3379682,
+    38.6777404
+   ]
+  },
+  {
+   "centroid": [
+    -88.4953372,
+    38.6780816
+   ]
+  },
+  {
+   "centroid": [
+    -88.2782116,
+    38.6019867
+   ]
+  },
+  {
+   "centroid": [
+    -88.4828345,
+    38.6783324
+   ]
+  },
+  {
+   "centroid": [
+    -88.4959223,
+    38.6780976
+   ]
+  },
+  {
+   "centroid": [
+    -88.4883029,
+    38.6784046
+   ]
+  },
+  {
+   "centroid": [
+    -88.3613493,
+    38.6024788
+   ]
+  },
+  {
+   "centroid": [
+    -88.4833148,
+    38.6783449
+   ]
+  },
+  {
+   "centroid": [
+    -88.2517662,
+    38.6011286
+   ]
+  },
+  {
+   "centroid": [
+    -88.4839723,
+    38.6783625
+   ]
+  },
+  {
+   "centroid": [
+    -88.3503453,
+    38.6784094
+   ]
+  },
+  {
+   "centroid": [
+    -88.503159,
+    38.6767435
+   ]
+  },
+  {
+   "centroid": [
+    -88.5043874,
+    38.6775316
+   ]
+  },
+  {
+   "centroid": [
+    -88.5036778,
+    38.6782803
+   ]
+  },
+  {
+   "centroid": [
+    -88.4876642,
+    38.6785164
+   ]
+  },
+  {
+   "centroid": [
+    -88.4988699,
+    38.6781253
+   ]
+  },
+  {
+   "centroid": [
+    -88.502175,
+    38.6783115
+   ]
+  },
+  {
+   "centroid": [
+    -88.4995796,
+    38.6767042
+   ]
+  },
+  {
+   "centroid": [
+    -88.4871731,
+    38.6784425
+   ]
+  },
+  {
+   "centroid": [
+    -88.3508689,
+    38.6784441
+   ]
+  },
+  {
+   "centroid": [
+    -88.5096802,
+    38.6781382
+   ]
+  },
+  {
+   "centroid": [
+    -88.6046306,
+    38.6774655
+   ]
+  }
+ ],
+ "where": "1=1"
+}

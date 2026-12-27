@@ -1,0 +1,44 @@
+source_id: nc.edgecombe.tax_liens_2025
+state: NC
+county_fips: "37065"   # Edgecombe County (Tarboro)
+# Edgecombe County Tax Collector, '2025 Delinquent Tax Liens' (G.S. 105-369): real property
+# accounts unpaid as of June 1, 2026. 3,369 lines, $1,773,876.27 as added from the file; it
+# prints no total. Three columns a page: 'OWNER; PROPERTY DESCRIPTION $AMOUNT', the owner on
+# January 6, 2026, the description (a street address or a lot) and the amount due without
+# interest or costs. One line repeats another in full and is read once. No parcel number is
+# printed, so rows match by name and, where the description is one, the street address.
+# Debt kind: tax_delinquency.
+api: pdf
+url: https://cms5.revize.com/revize/edgecombecountync/Departments/Tax%20Assessor/179165_ECTC_2025%20Delinquent%20Tax%20Listings.pdf
+header: (every line)
+pdf_blocks:
+  end: '\$ ?[0-9,]+\.[0-9]{2}\s*$'
+  columns: '^\s*\S.*;'
+  drop: '^\s*(?:PAGE [0-9]+|CURRENT OWNER .*AMOUNT DUE)\s*$'
+  run_sep: ' '
+  fields:
+    owner: '^(?:.*Tax Collector )?(.*?) *;'
+    property: '; *(.*?) *\$'
+    street: '; *([0-9]+ (?!BLK|SEC|PT|LT|LOT|AC|&)[^;$&]*? (?:ST|AVE|RD|DR|LN|CIR|CT|PL|BLVD|HWY|WAY|TRL|LOOP)) *\$'
+    amount_due: '\$ ?([0-9,]+\.[0-9]{2})\s*$'
+  doc_fields:
+    unpaid_as_of: 'unpaid as of ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [owner, amount_due]
+text_dates: [unpaid_as_of]
+date_field: unpaid_as_of
+uid: [owner, property, amount_due]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Edgecombe County 2025 delinquent real estate tax lien
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner
+    address: {line1: street, state_const: NC}   # the property
+  - {role: creditor, const: Edgecombe County Tax Collector, person_names: false}
+extra_pii: [owner, property, street]
+terms:
+  url: https://cms5.revize.com/revize/edgecombecountync/Departments/Tax%20Assessor/179165_ECTC_2025%20Delinquent%20Tax%20Listings.pdf
+  summary: "Edgecombe County NC Tax Collector's statutory tax lien advertisement, a free PDF; no login, CAPTCHA or fee; no reuse restriction stated in the file. The file host's robots.txt allows PDF files and bars the rest."
+  checked_on: 2026-12-24
+  robots_checked_on: 2026-12-24
+  cost_model: free

@@ -1,0 +1,32 @@
+{
+ "rows": [
+  {
+   "amount_due": "1,645.03",
+   "co_owner": null,
+   "owner": "TESTOWNER 60605E",
+   "run_on": "2026-08-14",
+   "swis": "460300",
+   "tax_map": "299.15-01-010.000",
+   "town": "Corning City"
+  },
+  {
+   "amount_due": "3,557.78",
+   "co_owner": null,
+   "owner": "TESTOWNER D1F917",
+   "run_on": "2026-08-14",
+   "swis": "460300",
+   "tax_map": "299.15-01-015.000",
+   "town": "Corning City"
+  },
+  {
+   "amount_due": "2,313.19",
+   "co_owner": null,
+   "owner": "TESTOWNER 2BF224",
+   "run_on": "2026-08-14",
+   "swis": "460300",
+   "tax_map": "299.15-01-035.000",
+   "town": "Corning City"
+  }
+ ],
+ "url": "https://www.steubencountyny.gov/DocumentCenter/View/9471/August-Courtesy-Advertising-PDF"
+}

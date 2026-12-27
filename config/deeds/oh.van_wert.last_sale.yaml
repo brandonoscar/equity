@@ -1,0 +1,27 @@
+source_id: oh.van_wert.last_sale
+state: OH
+county_fips: "39161"
+# Van Wert County OH parcel layer (the layer oh.van_wert.parcels reads; 20,011 rows, 2,018 with
+# PPSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Only sales since
+# late December 2023 are published (the auditor's recent-sales columns), each with its price. No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 39161-<PIN>: the oh.van_wert.parcels key.
+api: arcgis
+layer_url: https://services8.arcgis.com/G5sGKRBVtJMunpVA/arcgis/rest/services/parcel_joinedVWOH/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, PPSaleDate, PPAmount]
+date_field: PPSaleDate
+partition: year
+first_year: 2023
+uid: [PIN, PPSaleDate]
+doc_type: DEED
+doc_type_raw: Van Wert County OH assessor last sale
+consideration: PPAmount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "39161"}   # = oh.van_wert.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2485e0177d9e423f98162eacb18daddf
+  summary: "Van Wert County (OH) ArcGIS Online organization, item 'parcel_joinedVWOH', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

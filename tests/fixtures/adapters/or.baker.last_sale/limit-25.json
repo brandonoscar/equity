@@ -1,0 +1,156 @@
+{
+ "layer": "https://services3.arcgis.com/QNL6ESLaMOiSE2DQ/arcgis/rest/services/OWNERSHIP_BAKER_COUNTY_OREGON_Source_view/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1,
+   "REFNO": 10300,
+   "SALEDATE": 20131211,
+   "SALEPRICE": 1
+  },
+  {
+   "FID": 2,
+   "REFNO": 13913,
+   "SALEDATE": 20201015,
+   "SALEPRICE": 2337660
+  },
+  {
+   "FID": 3,
+   "REFNO": 16261,
+   "SALEDATE": 20250716,
+   "SALEPRICE": 1
+  },
+  {
+   "FID": 4,
+   "REFNO": 10437,
+   "SALEDATE": 19991220,
+   "SALEPRICE": 260000
+  },
+  {
+   "FID": 5,
+   "REFNO": 10435,
+   "SALEDATE": 19990301,
+   "SALEPRICE": 655000
+  },
+  {
+   "FID": 7,
+   "REFNO": 10343,
+   "SALEDATE": 20201015,
+   "SALEPRICE": 2337660
+  },
+  {
+   "FID": 8,
+   "REFNO": 10341,
+   "SALEDATE": 20201015,
+   "SALEPRICE": 2337660
+  },
+  {
+   "FID": 9,
+   "REFNO": 10307,
+   "SALEDATE": 19940810,
+   "SALEPRICE": 70000
+  },
+  {
+   "FID": 12,
+   "REFNO": 10344,
+   "SALEDATE": 20181129,
+   "SALEPRICE": 2400000
+  },
+  {
+   "FID": 14,
+   "REFNO": 10442,
+   "SALEDATE": 19940108,
+   "SALEPRICE": 60000
+  },
+  {
+   "FID": 19,
+   "REFNO": 7663,
+   "SALEDATE": 20000406,
+   "SALEPRICE": 2200000
+  },
+  {
+   "FID": 23,
+   "REFNO": 10354,
+   "SALEDATE": 20161107,
+   "SALEPRICE": 127500
+  },
+  {
+   "FID": 26,
+   "REFNO": 10369,
+   "SALEDATE": 20130506,
+   "SALEPRICE": 425000
+  },
+  {
+   "FID": 27,
+   "REFNO": 10371,
+   "SALEDATE": 20120420,
+   "SALEPRICE": 870000
+  },
+  {
+   "FID": 28,
+   "REFNO": 10368,
+   "SALEDATE": 19950420,
+   "SALEPRICE": 16000
+  },
+  {
+   "FID": 29,
+   "REFNO": 10370,
+   "SALEDATE": 20120420,
+   "SALEPRICE": 870000
+  },
+  {
+   "FID": 30,
+   "REFNO": 15291,
+   "SALEDATE": 20120420,
+   "SALEPRICE": 870000
+  },
+  {
+   "FID": 33,
+   "REFNO": 15330,
+   "SALEDATE": 20210414,
+   "SALEPRICE": 0
+  },
+  {
+   "FID": 37,
+   "REFNO": 15336,
+   "SALEDATE": 19940630,
+   "SALEPRICE": 165000
+  },
+  {
+   "FID": 38,
+   "REFNO": 10379,
+   "SALEDATE": 20060511,
+   "SALEPRICE": 629299
+  },
+  {
+   "FID": 40,
+   "REFNO": 10391,
+   "SALEDATE": 20060511,
+   "SALEPRICE": 629299
+  },
+  {
+   "FID": 41,
+   "REFNO": 17272,
+   "SALEDATE": 20060511,
+   "SALEPRICE": 629299
+  },
+  {
+   "FID": 42,
+   "REFNO": 10389,
+   "SALEDATE": 20010420,
+   "SALEPRICE": 195000
+  },
+  {
+   "FID": 44,
+   "REFNO": 10384,
+   "SALEDATE": 19920531,
+   "SALEPRICE": 400000
+  },
+  {
+   "FID": 45,
+   "REFNO": 10381,
+   "SALEDATE": 20190102,
+   "SALEPRICE": 0
+  }
+ ],
+ "where": "(SALEDATE >= 19010101)"
+}

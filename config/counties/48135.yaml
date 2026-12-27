@@ -1,0 +1,28 @@
+source_id: tx.ector.parcels
+state: TX
+# Ector County Appraisal District parcel fabric ('Ector County Basemap' MapServer layer 0
+# 'ParcelFabric' on the district's CAMA vendor's ArcGIS Server gis11.cama.io, which also serves
+# Florida, Colorado, Nevada and California counties; 77,042 rows on 2026-12-19, owner_name blank
+# on 263, conf_flg 0 and deleted_flg 0 on every row): owner, owner mailing address as one
+# string, state use code.
+# tx.statewide.parcels (StratMap, annual) covers the same county once a year.
+layer_url: https://gis11.cama.io/arcgis/rest/services/Ector/EctorCounty_Basemap/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "135"}
+fields:
+  parcel_id: PIN         # '00050-00401-00100' (gis_parcel_id holds the same value)
+  owner1: owner_name
+  mail_full: owner_addr  # '1234 N MAIN AVE  ODESSA TX 79761-1234': no commas, so kept whole as the line
+  land_use_code: use_cd  # Comptroller state property category (A1, F1 ...); use_dscr is its label
+  land_use_desc: use_dscr
+extra_pii: [strap, dsp_strap]
+value_basis: "No values are mapped: the layer's value columns (bxcm_val, land_val, cap_val, adj_cap_val, ex_val, tax_val, tax) carry no published definitions or tax year, so which is market and which is capped or taxable value cannot be read from the source. No assessment facts are emitted, so the homestead column (1 on 30,939 rows) is not emitted either. dos / price (last sale date and price) are blank on sampled rows and are not mapped. The layer has no situs address field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=220ce79f19f94de9bed27c580002cc87
+  summary: "ArcGIS Online item 'Parcels (ECAD)' (220ce79f19f94de9bed27c580002cc87, owner p_berry6): 'Feature Service from the Ector County Appraisal District'; public map service, anonymous access, no login, token or fee. licenseInfo is a disclaimer only: 'It is the user's responsibility to verify any information with the Ector County Appraisal District before making any decisions or taking any actions based on this data. Ector County is not liable for any errors in the data and assumes no legal responsibility for this information.' No copyright or use constraint on the service (serviceDescription 'Ector County Basemap') or layer (read 2026-12-19); no resale, redistribution, commercial-use or mailing-list clause found. gis11.cama.io/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-19
+  robots_checked_on: 2026-12-19
+  cost_model: free

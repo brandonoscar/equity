@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER D701F5",
+   "FID": 1,
+   "MAILTO_ADD": "TESTOWNER E1CBEE",
+   "MAILTO_CIT": "BENNINGTON",
+   "MAILTO_STA": "NE",
+   "MAILTO_ZIP": "68007-0000",
+   "pin": "010G18100002"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 8E1326",
+   "FID": 2,
+   "MAILTO_ADD": "TESTOWNER B1A369",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010G18200002"
+  },
+  {
+   "CLASS": "Ag Dwelling",
+   "DEEDHOLDER": "TESTOWNER AE4AC0",
+   "FID": 3,
+   "MAILTO_ADD": "TESTOWNER 9073D4",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010O29200005"
+  },
+  {
+   "CLASS": "Residential",
+   "DEEDHOLDER": "TESTOWNER 71FC0F",
+   "FID": 4,
+   "MAILTO_ADD": "TESTOWNER 417603",
+   "MAILTO_CIT": "SOUTH HOLLAND",
+   "MAILTO_STA": "IL",
+   "MAILTO_ZIP": "60473-0000",
+   "pin": "010J16300005"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 43AFF7 LLC",
+   "FID": 5,
+   "MAILTO_ADD": "TESTOWNER 0E4549",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-8017",
+   "pin": "010J21200009"
+  },
+  {
+   "CLASS": "Ag Dwelling",
+   "DEEDHOLDER": "TESTOWNER 521EA3",
+   "FID": 6,
+   "MAILTO_ADD": "TESTOWNER 0BDEAC",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010P33300005"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 43AFF7 LLC",
+   "FID": 7,
+   "MAILTO_ADD": "TESTOWNER 0E4549",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-8017",
+   "pin": "010J21400005"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 43AFF7 LLC",
+   "FID": 8,
+   "MAILTO_ADD": "TESTOWNER 0E4549",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-8017",
+   "pin": "010K22100008"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 7CA9A6",
+   "FID": 9,
+   "MAILTO_ADD": "TESTOWNER 49E7E5",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010K22100003"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 64C111 LP",
+   "FID": 10,
+   "MAILTO_ADD": "TESTOWNER A15DE5",
+   "MAILTO_CIT": "ANKENY",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50021-0000",
+   "pin": "010Q34200005"
+  },
+  {
+   "CLASS": "Ag Dwelling",
+   "DEEDHOLDER": "TESTOWNER A18ED0",
+   "FID": 11,
+   "MAILTO_ADD": "TESTOWNER DA8F20",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010N30300005"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER F514E8",
+   "FID": 12,
+   "MAILTO_ADD": "TESTOWNER 698E99",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010L14300005"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER F514E8",
+   "FID": 13,
+   "MAILTO_ADD": "TESTOWNER 698E99",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010L14300004"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER EFCD8E",
+   "FID": 14,
+   "MAILTO_ADD": "TESTOWNER 698E99",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010H17200005"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER D77420",
+   "FID": 15,
+   "MAILTO_ADD": "TESTOWNER E03135",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010B08200002"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 2C5D67",
+   "FID": 16,
+   "MAILTO_ADD": "TESTOWNER D6D806",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010J21400001"
+  },
+  {
+   "CLASS": "Ag Dwelling",
+   "DEEDHOLDER": "TESTOWNER 47D4AF",
+   "FID": 17,
+   "MAILTO_ADD": "TESTOWNER DBF7BE",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010G18300001"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 13F6E4",
+   "FID": 18,
+   "MAILTO_ADD": "TESTOWNER ED3FD6",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010A07200001"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 4BD20F",
+   "FID": 19,
+   "MAILTO_ADD": "TESTOWNER 855EC3",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010D10100002"
+  },
+  {
+   "CLASS": "Commercial",
+   "DEEDHOLDER": "TESTOWNER 86470A",
+   "FID": 20,
+   "MAILTO_ADD": "TESTOWNER A05BA7",
+   "MAILTO_CIT": "FORT DODGE",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50501-0000",
+   "pin": "01160H477001"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 7CA9A6",
+   "FID": 21,
+   "MAILTO_ADD": "TESTOWNER 49E7E5",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010K22100004"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 2C5D67",
+   "FID": 22,
+   "MAILTO_ADD": "TESTOWNER D6D806",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010H20200004"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 2C5D67",
+   "FID": 23,
+   "MAILTO_ADD": "TESTOWNER D6D806",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010H20200005"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 292719",
+   "FID": 24,
+   "MAILTO_ADD": "TESTOWNER 260FF8",
+   "MAILTO_CIT": "PALM CITY",
+   "MAILTO_STA": "FL",
+   "MAILTO_ZIP": "34990-0000",
+   "pin": "010A07200003"
+  },
+  {
+   "CLASS": "Ag Land",
+   "DEEDHOLDER": "TESTOWNER 8E1326",
+   "FID": 25,
+   "MAILTO_ADD": "TESTOWNER B1A369",
+   "MAILTO_CIT": "HUMESTON",
+   "MAILTO_STA": "IA",
+   "MAILTO_ZIP": "50123-0000",
+   "pin": "010N30400003"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/JzjHkPYdZx3hBL2l/arcgis/rest/services/WayneCoParcelsJan2023_view/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -93.5496962,
+    40.8706066
+   ]
+  },
+  {
+   "centroid": [
+    -93.5423428,
+    40.8687286
+   ]
+  },
+  {
+   "centroid": [
+    -93.5272618,
+    40.8374751
+   ]
+  },
+  {
+   "centroid": [
+    -93.5101782,
+    40.8562852
+   ]
+  },
+  {
+   "centroid": [
+    -93.5046037,
+    40.8514186
+   ]
+  },
+  {
+   "centroid": [
+    -93.5101458,
+    40.8127749
+   ]
+  },
+  {
+   "centroid": [
+    -93.5085604,
+    40.84481
+   ]
+  },
+  {
+   "centroid": [
+    -93.4957342,
+    40.8485831
+   ]
+  },
+  {
+   "centroid": [
+    -93.4921522,
+    40.8527087
+   ]
+  },
+  {
+   "centroid": [
+    -93.4828061,
+    40.820334
+   ]
+  },
+  {
+   "centroid": [
+    -93.5553774,
+    40.8278721
+   ]
+  },
+  {
+   "centroid": [
+    -93.4783488,
+    40.8568156
+   ]
+  },
+  {
+   "centroid": [
+    -93.4745266,
+    40.8577385
+   ]
+  },
+  {
+   "centroid": [
+    -93.5234053,
+    40.8632758
+   ]
+  },
+  {
+   "centroid": [
+    -93.5258321,
+    40.8817302
+   ]
+  },
+  {
+   "centroid": [
+    -93.5082701,
+    40.847002
+   ]
+  },
+  {
+   "centroid": [
+    -93.5557051,
+    40.8620457
+   ]
+  },
+  {
+   "centroid": [
+    -93.5470594,
+    40.8814769
+   ]
+  },
+  {
+   "centroid": [
+    -93.4944956,
+    40.8775338
+   ]
+  },
+  {
+   "centroid": [
+    -93.5028962,
+    40.8569946
+   ]
+  },
+  {
+   "centroid": [
+    -93.4904595,
+    40.8508548
+   ]
+  },
+  {
+   "centroid": [
+    -93.52583,
+    40.85143
+   ]
+  },
+  {
+   "centroid": [
+    -93.5211331,
+    40.8513673
+   ]
+  },
+  {
+   "centroid": [
+    -93.5421926,
+    40.8814091
+   ]
+  },
+  {
+   "centroid": [
+    -93.5384357,
+    40.8306113
+   ]
+  }
+ ],
+ "where": "1=1"
+}

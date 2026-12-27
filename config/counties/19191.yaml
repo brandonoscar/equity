@@ -1,0 +1,31 @@
+source_id: ia.winneshiek.parcels
+state: IA
+# Winneshiek County (IA) land parcels as published by the county in its own ArcGIS Online org
+# (item 'WinneshiekParcels', owner rgibson@co.winneshiek.ia.us, snippet 'Winneshiek County land
+# parcels.'), hosted feature service layer 3 'WinnParcels' (21,394 rows on 2026-12-18; data last
+# edited 2026-12-17). Owner-less layer: parcel number, property street line and city, property
+# class. No owner, mailing address or value fields.
+# location is the street line ('224 MAIN ST', or a road name only on rural parcels), filled on
+# 10,578 rows, with the city in city; there is no situs ZIP. The filter leaves out 50 rows whose
+# PIN is the placeholder 'RR' (railroad) or 'UNK', or empty. About 400 PINs are published on more
+# than one row (split polygons); the adapter keeps the attributes of the first.
+layer_url: https://services2.arcgis.com/IwgfhtT0PgoXVtxM/arcgis/rest/services/WinneshiekParcels/FeatureServer/3
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "191"}
+filter: "PIN IS NOT NULL AND PIN NOT IN ('RR','UNK')"
+fields:
+  parcel_id: PIN         # '191040301000' (12-digit Iowa parcel number)
+  situs_line1: location
+  situs_city: city
+  situs_state: {const: IA}
+  land_use_code: class   # 'A', 'R', 'C', 'L' (Iowa property class)
+value_basis: "No value or owner fields in this layer: parcel number, property street line and city, class, tax district, acres, the legal description and recording book/page only. recbook / recpage are filled on about 4% of rows with no recording date and are not mapped; taxdist, acres and legaldesc are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cada944e22844b719b1b6e465af8ea7a
+  summary: "Winneshiek County (IA) ArcGIS Online item 'WinneshiekParcels' (owner rgibson@co.winneshiek.ia.us, a county account), public hosted feature service, no login, token or fee. Item licenseInfo, accessInformation and description empty (read 2026-12-18). Of the owner's 290 public items, the parcel-related ones carry no licence or use restriction; the address-points view carries a no-warranty note only. The 'Winneshiek County Damage Assessment Photos' item (field photos from the County Engineer, different data) says it is 'not to be used for commercial solicitation or engineering design'; that applies to those photos, not to the parcel layer. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

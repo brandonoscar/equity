@@ -1,0 +1,472 @@
+{
+ "also": [
+  "pdf2-gh9c",
+  "8bfx-a5g8",
+  "7tu9-2ytx",
+  "yvpm-8aid",
+  "9gmp-9x4c",
+  "g7sg-tivf",
+  "m5ya-5grb",
+  "qva7-tzrf"
+ ],
+ "dataset": "th3n-jr9u",
+ "rows": [
+  {
+   "gpin": "148298894"
+  },
+  {
+   "consideration": "0",
+   "extension": "C01",
+   "gpin": "1419983978",
+   "grantee": "TESTOWNER 9A5E07",
+   "transfer_date": "1985-05-16T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "extension": "C01",
+   "gpin": "1419983978",
+   "grantee": "TESTOWNER 2DEFDA",
+   "transfer_date": "1987-10-01T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "extension": "C02",
+   "gpin": "1419983978",
+   "grantee": "TESTOWNER 2DEFDA",
+   "transfer_date": "1987-10-01T00:00:00.000"
+  },
+  {
+   "consideration": "260000",
+   "document_number": "190021137",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER ED4401",
+   "grantor": "TESTOWNER AA8EA8",
+   "transfer_date": "2019-10-25T00:00:00.000"
+  },
+  {
+   "consideration": "369000",
+   "document_number": "180023337",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER EDA1A7",
+   "grantor": "TESTOWNER 10C62C",
+   "transfer_date": "2018-11-19T00:00:00.000"
+  },
+  {
+   "consideration": "385000",
+   "document_number": "190014019",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER E90A85",
+   "grantor": "TESTOWNER 9B5165",
+   "transfer_date": "2019-07-23T00:00:00.000"
+  },
+  {
+   "consideration": "365000",
+   "document_number": "200002370",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 5572D5",
+   "grantor": "TESTOWNER 3EC7E9",
+   "transfer_date": "2020-02-03T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "190000693",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 5466AF",
+   "grantor": "TESTOWNER DDD89D",
+   "transfer_date": "2019-01-11T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "190000405",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER FEFFD0",
+   "grantor": "TESTOWNER 2A2ED0",
+   "transfer_date": "2019-01-08T00:00:00.000"
+  },
+  {
+   "consideration": "210000",
+   "document_number": "200001505",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 5E1FB5",
+   "grantor": "TESTOWNER 762E0F",
+   "transfer_date": "2020-01-16T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "190023077",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 37078F",
+   "grantor": "TESTOWNER F144E0",
+   "transfer_date": "2019-11-18T00:00:00.000"
+  },
+  {
+   "consideration": "950000",
+   "document_number": "190014546",
+   "extension": "R01",
+   "gpin": "1427697036",
+   "grantee": "TESTOWNER E61E11",
+   "grantor": "TESTOWNER 9109C5",
+   "transfer_date": "2019-07-31T00:00:00.000"
+  },
+  {
+   "consideration": "367000",
+   "document_number": "200005984",
+   "extension": "R01",
+   "gpin": "1427767341",
+   "grantee": "TESTOWNER 4F22BF",
+   "grantor": "TESTOWNER F59C04",
+   "transfer_date": "2020-03-12T00:00:00.000"
+  },
+  {
+   "consideration": "399000",
+   "document_number": "180025147",
+   "extension": "R01",
+   "gpin": "1427767341",
+   "grantee": "TESTOWNER 45D7E7",
+   "grantor": "TESTOWNER DD3D7C LLC",
+   "transfer_date": "2018-12-18T00:00:00.000"
+  },
+  {
+   "consideration": "390000",
+   "document_number": "190019362",
+   "extension": "R01",
+   "gpin": "1427767341",
+   "grantee": "TESTOWNER FD48EC",
+   "grantor": "TESTOWNER 26820C",
+   "transfer_date": "2019-10-02T00:00:00.000"
+  },
+  {
+   "consideration": "426000",
+   "document_number": "190023386",
+   "extension": "R01",
+   "gpin": "1427767341",
+   "grantee": "TESTOWNER 3D6724",
+   "grantor": "TESTOWNER 7C2D53",
+   "transfer_date": "2019-11-21T00:00:00.000"
+  },
+  {
+   "consideration": "179000",
+   "document_number": "200023913 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER E93F55",
+   "grantor": "TESTOWNER 50BE61",
+   "transfer_date": "2020-10-02T00:00:00.000"
+  },
+  {
+   "consideration": "389000",
+   "document_number": "200020257 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER DD0582",
+   "grantor": "TESTOWNER 1979E6",
+   "transfer_date": "2020-08-27T00:00:00.000"
+  },
+  {
+   "consideration": "187000",
+   "document_number": "200013415 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 035760",
+   "grantor": "TESTOWNER 66175F",
+   "transfer_date": "2020-06-16T00:00:00.000"
+  },
+  {
+   "consideration": "260000",
+   "document_number": "190021137 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER ED4401",
+   "grantor": "TESTOWNER AA8EA8",
+   "transfer_date": "2019-10-25T00:00:00.000"
+  },
+  {
+   "consideration": "365000",
+   "document_number": "200002370 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 5572D5",
+   "grantor": "TESTOWNER 3EC7E9",
+   "transfer_date": "2020-02-03T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "200019811 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 46CB09",
+   "grantor": "TESTOWNER 6F73B3",
+   "transfer_date": "2020-08-20T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "200016002 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 8AE6F9",
+   "grantor": "TESTOWNER 4074F2",
+   "transfer_date": "2020-07-16T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "200011948 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 17AFEA",
+   "grantor": "TESTOWNER D7A917",
+   "transfer_date": "2020-05-29T00:00:00.000"
+  },
+  {
+   "consideration": "275000",
+   "document_number": "200029098 ",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER C82956",
+   "grantor": "TESTOWNER 2047DE",
+   "transfer_date": "2020-11-23T00:00:00.000"
+  },
+  {
+   "consideration": "285000",
+   "document_number": "200016206 ",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 7A1431",
+   "grantor": "TESTOWNER F144E0",
+   "transfer_date": "2020-07-20T00:00:00.000"
+  },
+  {
+   "consideration": "950000",
+   "document_number": "190014546 ",
+   "extension": "R01",
+   "gpin": "1427697036",
+   "grantee": "TESTOWNER E61E11",
+   "grantor": "TESTOWNER 9109C5",
+   "transfer_date": "2019-07-31T00:00:00.000"
+  },
+  {
+   "consideration": "300000",
+   "document_number": "210017684 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 1BBD2A",
+   "grantor": "TESTOWNER 428CA8",
+   "transfer_date": "2021-06-08T00:00:00.000"
+  },
+  {
+   "consideration": "179000",
+   "document_number": "200023913 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER E93F55",
+   "grantor": "TESTOWNER 50BE61",
+   "transfer_date": "2020-10-02T00:00:00.000"
+  },
+  {
+   "consideration": "389000",
+   "document_number": "200020257 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER DD0582",
+   "grantor": "TESTOWNER 1979E6",
+   "transfer_date": "2020-08-27T00:00:00.000"
+  },
+  {
+   "consideration": "187000",
+   "document_number": "200013415 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 035760",
+   "grantor": "TESTOWNER 66175F",
+   "transfer_date": "2020-06-16T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "200019811 ",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 46CB09",
+   "grantor": "TESTOWNER 6F73B3",
+   "transfer_date": "2020-08-20T00:00:00.000"
+  },
+  {
+   "consideration": "305000",
+   "document_number": "210030945 ",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 805A45",
+   "grantor": "TESTOWNER 1B118A",
+   "transfer_date": "2021-10-04T00:00:00.000"
+  },
+  {
+   "consideration": "285000",
+   "document_number": "200016206 ",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 7A1431",
+   "grantor": "TESTOWNER F144E0",
+   "transfer_date": "2020-07-20T00:00:00.000"
+  },
+  {
+   "consideration": "525000",
+   "document_number": "220006222 ",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER C416AD",
+   "grantor": "TESTOWNER 77C904",
+   "transfer_date": "2022-03-09T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "210023246 ",
+   "extension": "R01",
+   "gpin": "1427688751",
+   "grantee": "TESTOWNER 31C661",
+   "grantor": "TESTOWNER 3321C8",
+   "transfer_date": "2021-07-27T00:00:00.000"
+  },
+  {
+   "consideration": "300000",
+   "document_number": "210017684",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 1BBD2A",
+   "grantor": "TESTOWNER 428CA8",
+   "transfer_date": "2021-06-08T00:00:00.000"
+  },
+  {
+   "consideration": "259000",
+   "document_number": "220011497",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER BED854",
+   "grantor": "TESTOWNER DA97FF",
+   "transfer_date": "2022-05-04T00:00:00.000"
+  },
+  {
+   "consideration": "305000",
+   "document_number": "210030945",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER 805A45",
+   "grantor": "TESTOWNER 1B118A",
+   "transfer_date": "2021-10-04T00:00:00.000"
+  },
+  {
+   "consideration": "525000",
+   "document_number": "220006222",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER C416AD",
+   "grantor": "TESTOWNER 77C904",
+   "transfer_date": "2022-03-09T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "220019186",
+   "extension": "R01",
+   "gpin": "1427688751",
+   "grantee": "TESTOWNER EB6113",
+   "grantor": "TESTOWNER 275555",
+   "transfer_date": "2022-08-03T00:00:00.000"
+  },
+  {
+   "consideration": "715555",
+   "document_number": "220013849",
+   "extension": "R01",
+   "gpin": "1427689599",
+   "grantee": "TESTOWNER 669C6D",
+   "grantor": "TESTOWNER F87BCD",
+   "transfer_date": "2022-06-01T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "220010676",
+   "extension": "R01",
+   "gpin": "1427697036",
+   "grantee": "TESTOWNER 6252F8",
+   "grantor": "TESTOWNER F72F97",
+   "transfer_date": "2022-04-25T00:00:00.000"
+  },
+  {
+   "consideration": "259000",
+   "document_number": "220011497",
+   "extension": "R01",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER BED854",
+   "grantor": "TESTOWNER DA97FF",
+   "transfer_date": "2022-05-04T00:00:00.000"
+  },
+  {
+   "consideration": "800000",
+   "document_number": "230005484",
+   "extension": "R01",
+   "gpin": "1427688751",
+   "grantee": "TESTOWNER C1DAA8",
+   "grantor": "TESTOWNER 2A673C",
+   "transfer_date": "2023-04-05T00:00:00.000"
+  },
+  {
+   "consideration": "715555",
+   "document_number": "220013849",
+   "extension": "R01",
+   "gpin": "1427689599",
+   "grantee": "TESTOWNER 669C6D",
+   "grantor": "TESTOWNER F87BCD",
+   "transfer_date": "2022-06-01T00:00:00.000"
+  },
+  {
+   "consideration": "725000",
+   "document_number": "240005126",
+   "extension": "R01",
+   "gpin": "1427687954",
+   "grantee": "TESTOWNER 059DC1",
+   "grantor": "TESTOWNER C12735",
+   "transfer_date": "2024-04-01T00:00:00.000"
+  },
+  {
+   "consideration": "800000",
+   "document_number": "230005484",
+   "extension": "R01",
+   "gpin": "1427688751",
+   "grantee": "TESTOWNER C1DAA8",
+   "grantor": "TESTOWNER 2A673C",
+   "transfer_date": "2023-04-05T00:00:00.000"
+  },
+  {
+   "consideration": "956000",
+   "document_number": "250000215",
+   "extension": "R01",
+   "gpin": "1427699441",
+   "grantee": "TESTOWNER 10E5C7",
+   "grantor": "TESTOWNER 14FDE1",
+   "transfer_date": "2025-01-06T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "250000564",
+   "extension": "R02",
+   "gpin": "1427673405",
+   "grantee": "TESTOWNER CE6A9A",
+   "grantor": "TESTOWNER 264A82",
+   "transfer_date": "2025-06-16T00:00:00.000"
+  },
+  {
+   "consideration": "0",
+   "document_number": "250022207",
+   "extension": "R01",
+   "gpin": "1427766699",
+   "grantee": "TESTOWNER 74F8B1",
+   "grantor": "TESTOWNER 35D568",
+   "transfer_date": "2025-12-04T00:00:00.000"
+  }
+ ],
+ "where": "1=1"
+}

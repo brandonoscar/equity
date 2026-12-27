@@ -1,0 +1,36 @@
+source_id: or.gilliam.parcels
+state: OR
+# Gilliam County (OR) tax lots on Harney County GIS's ArcGIS Online organization (org 'Harney
+# County', item owner harneycounty), which also publishes the 'Gilliam County' web map and web
+# experience built on this layer, as it does for Wheeler, Grant, Lake and Union counties. Item
+# 'Gilliam01_TL' (03bb07508b5244448d7881eb5690e084, accessInformation 'Gilliam'), layer 6 'Tax
+# Lot Own' (3,171 rows on 2026-12-18, layer last edited 2026-11-19; ACCNUM and OWNERSHIP on
+# 3,125, 2,965 accounts): taxlot polygons joined to the Assessor's account: owner, mailing
+# address, property class. An account on several taxlots keeps its lowest OBJECTID row.
+# NO VALUES: RMV / SAV / MSAV, YEAR_BUILT and TOTAL_SQFT describe one improvement per row (the
+# STAT_CLASS building), not the account, and the layer has no land or total value, so nothing
+# is mapped as a value. SITUS is not mapped: 1,794 rows hold 'UNDETERMINED SITUS ADDRESS' (and
+# the street fields 'UNDETERMINED'). AGENT and IN_CARE_OF are not mapped. Document_Reference
+# ('TAX OFFICE 2020-69') is the Assessor's file reference, not a recording number.
+layer_url: https://services3.arcgis.com/e3KSI9Py4B7m3xu6/arcgis/rest/services/Gilliam01_TL/FeatureServer/6
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "021"}
+extra_pii: [AGENT, IN_CARE_OF, SITUS, HOUSE_NUMBER, STREET_NAME, Name]
+fields:
+  parcel_id: ACCNUM      # tax account '1119'; MapTaxlot '01N19E0000-01100' is the map/taxlot
+  owner1: OWNERSHIP
+  mail_line1: M_ADDRESS
+  mail_city: M_CITY
+  mail_state: M_STATE
+  mail_zip: M_ZIP
+  land_use_code: PROPERTY_CLASS   # Oregon property class, '551'
+value_basis: "No account value fields: RMV, SAV and MSAV are the value of the single improvement (STAT_CLASS building) on each row, and land and total values are not in the layer, so no values, tax_year or assessment facts are mapped. No deed fields."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=03bb07508b5244448d7881eb5690e084
+  summary: "Harney County GIS's ArcGIS Online organization (org 'Harney County', item owner harneycounty), which hosts the Gilliam County maps; public hosted feature service, no login, token or fee. Item snippet and description 'Gilliam'; licenseInfo empty (read 2026-12-18); no resale, redistribution, commercial-use or automated-access clause on the item, the service or the org's other parcel items. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

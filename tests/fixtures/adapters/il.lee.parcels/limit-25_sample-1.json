@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "dbo_gis_data_assess_total": 20412,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "684 TEST ST",
+   "dbo_gis_data_mailto_csz": "OHIO IL 61349    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER CA585A",
+   "dbo_gis_data_owner2_name": "TESTOWNER E897BB",
+   "dbo_gis_data_parcel_number": "082028300002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 2,
+   "dbo_gis_data_assess_total": 69455,
+   "dbo_gis_data_class": "0011",
+   "dbo_gis_data_land_use_descr": "Improved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "1330 TEST ST",
+   "dbo_gis_data_mailto_csz": "OHIO IL 613490000",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 9781F1",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "082028400005",
+   "dbo_gis_data_site_address": "2679 TEST ST"
+  },
+  {
+   "OBJECTID": 3,
+   "dbo_gis_data_assess_total": 53236,
+   "dbo_gis_data_class": "0011",
+   "dbo_gis_data_land_use_descr": "Improved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "3845 TEST ST",
+   "dbo_gis_data_mailto_csz": "OHIO IL 61349    ",
+   "dbo_gis_data_owner1_address1": "477 TEST ST",
+   "dbo_gis_data_owner1_csz": "OHIO IL 61349    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER C442A7",
+   "dbo_gis_data_owner2_name": "TESTOWNER 0BEB1F",
+   "dbo_gis_data_parcel_number": "082028400006",
+   "dbo_gis_data_site_address": "3416 TEST ST"
+  },
+  {
+   "OBJECTID": 4,
+   "dbo_gis_data_assess_total": 29668,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "155 TEST ST",
+   "dbo_gis_data_mailto_csz": "OHIO IL 613490000",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 44CCF4",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "082027300001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 5,
+   "dbo_gis_data_assess_total": 19117,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "7124 TEST ST",
+   "dbo_gis_data_mailto_csz": "OHIO IL 61349    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 977701",
+   "dbo_gis_data_owner2_name": "TESTOWNER 2E0797",
+   "dbo_gis_data_parcel_number": "082026400002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 6,
+   "dbo_gis_data_assess_total": 14712,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "2319 TEST ST",
+   "dbo_gis_data_mailto_csz": "SARASOTA FL 34241    ",
+   "dbo_gis_data_owner1_address1": "7318 TEST ST",
+   "dbo_gis_data_owner1_csz": "DIXON IL 61021    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 7BFEE1",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "082025300002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 7,
+   "dbo_gis_data_assess_total": 33132,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "3566 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_address1": "3050 TEST ST",
+   "dbo_gis_data_owner1_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER E99E55 LLC",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "132130300006",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 8,
+   "dbo_gis_data_assess_total": 62064,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "891 TEST ST",
+   "dbo_gis_data_mailto_csz": "LA MOILLE IL 61330    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER CAC877 LLC",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "132127400002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 9,
+   "dbo_gis_data_assess_total": 82751,
+   "dbo_gis_data_class": "0011",
+   "dbo_gis_data_land_use_descr": "Improved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "1704 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 67D1BE",
+   "dbo_gis_data_owner2_name": "TESTOWNER AEC9ED",
+   "dbo_gis_data_parcel_number": "132126300001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 10,
+   "dbo_gis_data_assess_total": 29911,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "6075 TEST ST",
+   "dbo_gis_data_mailto_csz": "AMBOY IL 61310    ",
+   "dbo_gis_data_owner1_address1": "6474 TEST ST",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 011E28",
+   "dbo_gis_data_owner2_name": "TESTOWNER 656A74",
+   "dbo_gis_data_parcel_number": "132126300002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 11,
+   "dbo_gis_data_assess_total": 33914,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "6075 TEST ST",
+   "dbo_gis_data_mailto_csz": "AMBOY IL 61310    ",
+   "dbo_gis_data_owner1_address1": "6474 TEST ST",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 011E28",
+   "dbo_gis_data_owner2_name": "TESTOWNER 656A74",
+   "dbo_gis_data_parcel_number": "132126400001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 12,
+   "dbo_gis_data_assess_total": 124378,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "2417 TEST ST",
+   "dbo_gis_data_mailto_csz": "LA MOILLE IL 61330    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER B25727",
+   "dbo_gis_data_owner2_name": "TESTOWNER B84464",
+   "dbo_gis_data_parcel_number": "132125400002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 13,
+   "dbo_gis_data_assess_total": 33631,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "756 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_address1": "3078 TEST ST",
+   "dbo_gis_data_owner1_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER C275B3",
+   "dbo_gis_data_owner2_name": "TESTOWNER 091DD0",
+   "dbo_gis_data_parcel_number": "192230300001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 14,
+   "dbo_gis_data_assess_total": 34520,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "3154 TEST ST",
+   "dbo_gis_data_mailto_csz": "MENDOTA IL 61342    ",
+   "dbo_gis_data_owner1_address1": "6564 TEST ST",
+   "dbo_gis_data_owner1_csz": "MENDOTA IL 61342    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 117F74",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "192230300002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 15,
+   "dbo_gis_data_assess_total": 36125,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "7673 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE  61367    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER D7B5DF",
+   "dbo_gis_data_owner2_name": "TESTOWNER 8FCA87",
+   "dbo_gis_data_parcel_number": "192230400001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 16,
+   "dbo_gis_data_assess_total": 27688,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "3183 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_address1": "2473 TEST ST",
+   "dbo_gis_data_owner1_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER E2D69E",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "192230400002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 17,
+   "dbo_gis_data_assess_total": 63581,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "583 TEST ST",
+   "dbo_gis_data_mailto_csz": "LA MOILLE IL 61330    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 342C3D",
+   "dbo_gis_data_owner2_name": "TESTOWNER 6ADF0B",
+   "dbo_gis_data_parcel_number": "192233100001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 18,
+   "dbo_gis_data_assess_total": 14923,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "5873 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_address1": "7875 TEST ST",
+   "dbo_gis_data_owner1_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER EAFFB6",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "192234200001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 19,
+   "dbo_gis_data_assess_total": 66790,
+   "dbo_gis_data_class": "0040",
+   "dbo_gis_data_land_use_descr": "Improved Residential",
+   "dbo_gis_data_mailto_address1": "6630 TEST ST",
+   "dbo_gis_data_mailto_csz": "LAMOILLE IL 613300000",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER B377EE",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "192230300008",
+   "dbo_gis_data_site_address": "5704 TEST ST"
+  },
+  {
+   "OBJECTID": 20,
+   "dbo_gis_data_assess_total": 21289,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "5873 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_address1": "7875 TEST ST",
+   "dbo_gis_data_owner1_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_name": "TESTOWNER EAFFB6",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "192234200002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 21,
+   "dbo_gis_data_assess_total": 4816,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "301 TEST ST",
+   "dbo_gis_data_mailto_csz": "AMBOY IL 61310    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER AA89F4",
+   "dbo_gis_data_owner2_name": "TESTOWNER 583BDF",
+   "dbo_gis_data_parcel_number": "192235100002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 22,
+   "dbo_gis_data_assess_total": 17296,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "5965 TEST ST",
+   "dbo_gis_data_mailto_csz": "SUBLETTE IL 61367    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 6AF048",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "192235200001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 23,
+   "dbo_gis_data_assess_total": 66951,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "4263 TEST ST",
+   "dbo_gis_data_mailto_csz": "OAK BROOK TERRACE IL 60181    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 8AB01C INC",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "091928300002",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 24,
+   "dbo_gis_data_assess_total": 160,
+   "dbo_gis_data_class": "0021",
+   "dbo_gis_data_land_use_descr": "Unimproved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "301 TEST ST",
+   "dbo_gis_data_mailto_csz": "AMBOY IL 61310    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER AA89F4",
+   "dbo_gis_data_owner2_name": "TESTOWNER 583BDF",
+   "dbo_gis_data_parcel_number": "192236100001",
+   "dbo_gis_data_site_address": ""
+  },
+  {
+   "OBJECTID": 25,
+   "dbo_gis_data_assess_total": 172508,
+   "dbo_gis_data_class": "0011",
+   "dbo_gis_data_land_use_descr": "Improved Rural - Farm",
+   "dbo_gis_data_mailto_address1": "1602 TEST ST",
+   "dbo_gis_data_mailto_csz": "OHIO IL 61349    ",
+   "dbo_gis_data_owner1_address1": "",
+   "dbo_gis_data_owner1_csz": "  ",
+   "dbo_gis_data_owner1_name": "TESTOWNER 262449",
+   "dbo_gis_data_owner2_name": "",
+   "dbo_gis_data_parcel_number": "082030300006",
+   "dbo_gis_data_site_address": "4952 TEST ST"
+  }
+ ],
+ "layer": "https://services5.arcgis.com/JWj1A2PtNVQG9vfS/arcgis/rest/services/Parcel_Polygons_122326/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -89.4704595,
+    41.6048439
+   ]
+  },
+  {
+   "centroid": [
+    -89.4631056,
+    41.605694
+   ]
+  },
+  {
+   "centroid": [
+    -89.4590813,
+    41.6061616
+   ]
+  },
+  {
+   "centroid": [
+    -89.4535991,
+    41.6048024
+   ]
+  },
+  {
+   "centroid": [
+    -89.4223952,
+    41.6048542
+   ]
+  },
+  {
+   "centroid": [
+    -89.4128546,
+    41.6048309
+   ]
+  },
+  {
+   "centroid": [
+    -89.3957264,
+    41.6048925
+   ]
+  },
+  {
+   "centroid": [
+    -89.326482,
+    41.6030451
+   ]
+  },
+  {
+   "centroid": [
+    -89.3204761,
+    41.6030459
+   ]
+  },
+  {
+   "centroid": [
+    -89.315663,
+    41.6030601
+   ]
+  },
+  {
+   "centroid": [
+    -89.3132633,
+    41.6030601
+   ]
+  },
+  {
+   "centroid": [
+    -89.2907598,
+    41.603316
+   ]
+  },
+  {
+   "centroid": [
+    -89.2834752,
+    41.6048749
+   ]
+  },
+  {
+   "centroid": [
+    -89.2786803,
+    41.604997
+   ]
+  },
+  {
+   "centroid": [
+    -89.2738736,
+    41.6050454
+   ]
+  },
+  {
+   "centroid": [
+    -89.2697269,
+    41.6050996
+   ]
+  },
+  {
+   "centroid": [
+    -89.2447834,
+    41.5961184
+   ]
+  },
+  {
+   "centroid": [
+    -89.2152169,
+    41.5979758
+   ]
+  },
+  {
+   "centroid": [
+    -89.276826,
+    41.5999581
+   ]
+  },
+  {
+   "centroid": [
+    -89.2110557,
+    41.5979947
+   ]
+  },
+  {
+   "centroid": [
+    -89.1995825,
+    41.5986557
+   ]
+  },
+  {
+   "centroid": [
+    -89.1941735,
+    41.5993615
+   ]
+  },
+  {
+   "centroid": [
+    -89.5834081,
+    41.6009754
+   ]
+  },
+  {
+   "centroid": [
+    -89.1891379,
+    41.5995561
+   ]
+  },
+  {
+   "centroid": [
+    -89.5113485,
+    41.6007861
+   ]
+  }
+ ],
+ "where": "(dbo_gis_data_parcel_number IS NOT NULL) AND (1=1)"
+}

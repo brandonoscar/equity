@@ -1,0 +1,27 @@
+source_id: mo.audrain.parcels
+state: MO
+# Audrain County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Audrain_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (15,460 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, site
+# address. No owner mailing address on this layer; ADDRESS is the property location (no site
+# city or ZIP).
+layer_url: https://audraingis.integritygis.com/Geocortex/Essentials/REST/sites/Audrain_County_MO/map/mapservices/4/rest/services/x/MapServer/15
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "007"}
+fields:
+  parcel_id: PID
+  owner1: DEEDNAME
+  situs_line1: ADDRESS
+  situs_state: {const: MO}
+value_basis: "No value fields on this public layer (SALEAMT, a sale price, is not mapped)."
+terms:
+  url: https://audraingis.integritygis.com/Geocortex/Essentials/REST/sites/Audrain_County_MO
+  summary: "Audrain County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Audrain_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. audraingis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

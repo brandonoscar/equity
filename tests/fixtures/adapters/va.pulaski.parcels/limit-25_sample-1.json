@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "current_im": 0,
+   "current_la": 193100,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0001",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 2,
+   "current_im": 0,
+   "current_la": 40000,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0002",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 3,
+   "current_im": 36100,
+   "current_la": 25500,
+   "own_city": "WALLBURG",
+   "own_state": "NC",
+   "own_street": "TESTOWNER 52D5F2",
+   "own_zip": "27373",
+   "owner1": "TESTOWNER 5014F2",
+   "parcel_id": "003-001-0000-0004",
+   "prop_city": "PARROTT",
+   "prop_stree": "TESTOWNER 1FBDBB"
+  },
+  {
+   "OBJECTID": 4,
+   "current_im": 0,
+   "current_la": 13600,
+   "own_city": "ATLANTA",
+   "own_state": "GA",
+   "own_street": "TESTOWNER 54C2CD",
+   "own_zip": "30308",
+   "owner1": "TESTOWNER BD63E1 CORP",
+   "parcel_id": "003-001-0000-0005",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 5,
+   "current_im": 36200,
+   "current_la": 20000,
+   "own_city": "PARROTT",
+   "own_state": "VA",
+   "own_street": "TESTOWNER 80ECDC",
+   "own_zip": "24132",
+   "owner1": "TESTOWNER AEB5EF",
+   "parcel_id": "003-001-0000-0006",
+   "prop_city": "PARROTT",
+   "prop_stree": "TESTOWNER D5A80A"
+  },
+  {
+   "OBJECTID": 6,
+   "current_im": 0,
+   "current_la": 20000,
+   "own_city": "DUBLIN",
+   "own_state": "VA",
+   "own_street": "TESTOWNER 19B614",
+   "own_zip": "24084",
+   "owner1": "TESTOWNER ABBF61",
+   "parcel_id": "003-001-0000-0007",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 7,
+   "current_im": 0,
+   "current_la": 20000,
+   "own_city": "DUBLIN",
+   "own_state": "VA",
+   "own_street": "TESTOWNER 19B614",
+   "own_zip": "24084",
+   "owner1": "TESTOWNER ABBF61",
+   "parcel_id": "003-001-0000-0008",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 8,
+   "current_im": 27500,
+   "current_la": 15000,
+   "own_city": "BELSPRING",
+   "own_state": "VA",
+   "own_street": "TESTOWNER D99F51",
+   "own_zip": "24058",
+   "owner1": "TESTOWNER 13587A",
+   "parcel_id": "003-001-0000-0009",
+   "prop_city": "PARROTT",
+   "prop_stree": "TESTOWNER ABBCBA"
+  },
+  {
+   "OBJECTID": 9,
+   "current_im": 0,
+   "current_la": 36000,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0010",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 10,
+   "current_im": 0,
+   "current_la": 88500,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0011",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 11,
+   "current_im": 0,
+   "current_la": 16600,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0012",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 12,
+   "current_im": 0,
+   "current_la": 4300,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER 79CB7A",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 2E45A9",
+   "parcel_id": "003-001-0000-0013",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 13,
+   "current_im": 0,
+   "current_la": 80000,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0014",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 14,
+   "current_im": 0,
+   "current_la": 18300,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0015",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 15,
+   "current_im": 0,
+   "current_la": 13700,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0016",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 16,
+   "current_im": 0,
+   "current_la": 75400,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0017",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 17,
+   "current_im": 0,
+   "current_la": 39400,
+   "own_city": "DURHAM",
+   "own_state": "NC",
+   "own_street": "TESTOWNER CDA95C",
+   "own_zip": "27705",
+   "owner1": "TESTOWNER 58EAD9",
+   "parcel_id": "003-001-0000-0018",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 18,
+   "current_im": 0,
+   "current_la": 2900,
+   "own_city": "DO NOT MAIL",
+   "own_state": "VA",
+   "own_street": "TESTOWNER 9F2811",
+   "own_zip": "99999",
+   "owner1": "TESTOWNER C8133A",
+   "parcel_id": "003-001-0000-001A",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 19,
+   "current_im": 0,
+   "current_la": 100,
+   "own_city": "WALLBURG",
+   "own_state": "NC",
+   "own_street": "TESTOWNER 52D5F2",
+   "own_zip": "27373",
+   "owner1": "TESTOWNER 5A2FB0",
+   "parcel_id": "003-001-0000-004A",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 20,
+   "current_im": 0,
+   "current_la": 1000,
+   "own_city": "DUBLIN",
+   "own_state": "VA",
+   "own_street": "TESTOWNER 19B614",
+   "own_zip": "24084",
+   "owner1": "TESTOWNER ABBF61",
+   "parcel_id": "003-001-0000-006A",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 21,
+   "current_im": 16600,
+   "current_la": 20000,
+   "own_city": "PILOT",
+   "own_state": "VA",
+   "own_street": "TESTOWNER 2D3016",
+   "own_zip": "24138",
+   "owner1": "TESTOWNER 25A109",
+   "parcel_id": "003-001-0000-010A",
+   "prop_city": "PARROTT",
+   "prop_stree": "TESTOWNER BF287A"
+  },
+  {
+   "OBJECTID": 22,
+   "current_im": 0,
+   "current_la": 26400,
+   "own_city": "SALEM",
+   "own_state": "VA",
+   "own_street": "TESTOWNER D6BB20",
+   "own_zip": "24153",
+   "owner1": "TESTOWNER 1ABF46",
+   "parcel_id": "003-001-0000-010B",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 23,
+   "current_im": 0,
+   "current_la": 2493100,
+   "own_city": "RADFORD",
+   "own_state": "VA",
+   "own_street": "TESTOWNER CF1F38",
+   "own_zip": "24141",
+   "owner1": "TESTOWNER 7E641B",
+   "parcel_id": "006-001-0000-0001",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 24,
+   "current_im": 0,
+   "current_la": 14600,
+   "own_city": "RADFORD",
+   "own_state": "VA",
+   "own_street": "TESTOWNER B0ED90",
+   "own_zip": "24141",
+   "owner1": "TESTOWNER 45C357",
+   "parcel_id": "006-001-0000-0002",
+   "prop_city": " ",
+   "prop_stree": " "
+  },
+  {
+   "OBJECTID": 25,
+   "current_im": 0,
+   "current_la": 20000,
+   "own_city": "RADFORD",
+   "own_state": "VA",
+   "own_street": "TESTOWNER B0ED90",
+   "own_zip": "24141",
+   "owner1": "TESTOWNER 45C357",
+   "parcel_id": "006-001-0000-0003",
+   "prop_city": " ",
+   "prop_stree": " "
+  }
+ ],
+ "layer": "https://services5.arcgis.com/cnJiyVVCFyUslPPa/arcgis/rest/services/ParcelUpdate_2026/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -80.6208386,
+    37.2376795
+   ]
+  },
+  {
+   "centroid": [
+    -80.6205014,
+    37.2368437
+   ]
+  },
+  {
+   "centroid": [
+    -80.6177229,
+    37.234462
+   ]
+  },
+  {
+   "centroid": [
+    -80.6150367,
+    37.2355508
+   ]
+  },
+  {
+   "centroid": [
+    -80.6152046,
+    37.2361741
+   ]
+  },
+  {
+   "centroid": [
+    -80.6130636,
+    37.2371628
+   ]
+  },
+  {
+   "centroid": [
+    -80.6143834,
+    37.2372891
+   ]
+  },
+  {
+   "centroid": [
+    -80.6139545,
+    37.2368196
+   ]
+  },
+  {
+   "centroid": [
+    -80.6161041,
+    37.2371837
+   ]
+  },
+  {
+   "centroid": [
+    -80.61422,
+    37.2395026
+   ]
+  },
+  {
+   "centroid": [
+    -80.6108707,
+    37.2405302
+   ]
+  },
+  {
+   "centroid": [
+    -80.610444,
+    37.2414958
+   ]
+  },
+  {
+   "centroid": [
+    -80.6092946,
+    37.2423517
+   ]
+  },
+  {
+   "centroid": [
+    -80.6121996,
+    37.2397636
+   ]
+  },
+  {
+   "centroid": [
+    -80.612225,
+    37.2419764
+   ]
+  },
+  {
+   "centroid": [
+    -80.6189615,
+    37.2379508
+   ]
+  },
+  {
+   "centroid": [
+    -80.6170612,
+    37.2393197
+   ]
+  },
+  {
+   "centroid": [
+    -80.6162484,
+    37.2355235
+   ]
+  },
+  {
+   "centroid": [
+    -80.6172876,
+    37.2345304
+   ]
+  },
+  {
+   "centroid": [
+    -80.6149417,
+    37.2368072
+   ]
+  },
+  {
+   "centroid": [
+    -80.6169319,
+    37.2358361
+   ]
+  },
+  {
+   "centroid": [
+    -80.6170337,
+    37.2367526
+   ]
+  },
+  {
+   "centroid": [
+    -80.6658792,
+    37.2144807
+   ]
+  },
+  {
+   "centroid": [
+    -80.6414841,
+    37.2224838
+   ]
+  },
+  {
+   "centroid": [
+    -80.6441377,
+    37.2267155
+   ]
+  }
+ ],
+ "where": "1=1"
+}

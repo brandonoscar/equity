@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "amount_due": "$1178.77",
+   "parcel_number": "06-260-0440",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER EA7F60"
+  },
+  {
+   "amount_due": "$865.16",
+   "parcel_number": "06-275-0020",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER BB1EE1 LLC"
+  },
+  {
+   "amount_due": "$7001.32",
+   "parcel_number": "06-275-0040",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER BB1EE1 LLC"
+  },
+  {
+   "amount_due": "$6339.02",
+   "parcel_number": "06-275-1840",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 3FDB3F LLC"
+  },
+  {
+   "amount_due": "$1093.83",
+   "parcel_number": "06-280-0160",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 92A7A3"
+  },
+  {
+   "amount_due": "$246.60",
+   "parcel_number": "06-290-1805",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER D46B7F LLC"
+  },
+  {
+   "amount_due": "$1815.22",
+   "parcel_number": "06-290-2000",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 2CA361"
+  },
+  {
+   "amount_due": "$283.63",
+   "parcel_number": "06-295-0400",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER F4A742"
+  },
+  {
+   "amount_due": "$1110.16",
+   "parcel_number": "06-295-0780",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER C00940"
+  },
+  {
+   "amount_due": "$368.74",
+   "parcel_number": "06-300-0960",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 52993A"
+  },
+  {
+   "amount_due": "$1440.04",
+   "parcel_number": "06-300-1300",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 68B126"
+  },
+  {
+   "amount_due": "$2363.01",
+   "parcel_number": "06-320-0820",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER D1820B"
+  },
+  {
+   "amount_due": "$331.67",
+   "parcel_number": "06-340-0700",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 67690E"
+  },
+  {
+   "amount_due": "$157.71",
+   "parcel_number": "06-345-0360",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 329BBF LLC"
+  },
+  {
+   "amount_due": "$920.07",
+   "parcel_number": "06-345-0380",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 329BBF LLC"
+  }
+ ],
+ "url": "https://www.carltoncountymn.gov/DocumentCenter/View/5927"
+}

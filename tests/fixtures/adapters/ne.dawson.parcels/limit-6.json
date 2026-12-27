@@ -1,0 +1,76 @@
+{
+ "attributes": [
+  {
+   "Mail Street": "TESTOWNER 920C98",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 072652",
+   "Owner 2": "",
+   "Parcel": "240008375",
+   "Site Address": "1750 TEST ST",
+   "Site City": "LEXINGTON",
+   "Site Zip": "68850",
+   "_row": "0"
+  },
+  {
+   "Mail Street": "TESTOWNER 920C98",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 072652",
+   "Owner 2": "",
+   "Parcel": "240015126",
+   "Site Address": "3239 TEST ST",
+   "Site City": "LEXINGTON",
+   "Site Zip": "68850",
+   "_row": "1"
+  },
+  {
+   "Mail Street": "TESTOWNER 589456",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 5C7E76",
+   "Owner 2": "",
+   "Parcel": "240065204",
+   "Site Address": "614 TEST ST",
+   "Site City": "COZAD",
+   "Site Zip": "69130",
+   "_row": "2"
+  },
+  {
+   "Mail Street": "TESTOWNER FD7A2F",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER AE148A",
+   "Owner 2": "",
+   "Parcel": "240080971",
+   "Site Address": "643 TEST ST",
+   "Site City": "COZAD",
+   "Site Zip": "69130",
+   "_row": "3"
+  },
+  {
+   "Mail Street": "TESTOWNER E72529",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 77E107",
+   "Owner 2": "",
+   "Parcel": "240083083",
+   "Site Address": "8744 TEST ST",
+   "Site City": "GOTHENBURG",
+   "Site Zip": "69138",
+   "_row": "4"
+  },
+  {
+   "Mail Street": "TESTOWNER 920C98",
+   "Mail Street 2": "",
+   "Owner": "TESTOWNER 072652",
+   "Owner 2": "",
+   "Parcel": "240085655",
+   "Site Address": "6444 TEST ST",
+   "Site City": "COZAD",
+   "Site Zip": "69130",
+   "_row": "5"
+  }
+ ],
+ "layer": "https://nebraskaassessorsonline.us",
+ "member": null,
+ "rows": [
+  0,
+  6
+ ]
+}

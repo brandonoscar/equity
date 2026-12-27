@@ -1,0 +1,32 @@
+source_id: ga.meriwether.parcels
+state: GA
+# Meriwether County (GA) parcels joined to the Tax Assessors' WinGAP roll, ArcGIS Online item
+# 'MeriwetherParcels' (owner mbrown619; snippet 'Meriwether County Georgia Parcels', access
+# information 'Meriwether County Georgia'; the organization publishes no other service).
+# 16,511 rows on 2026-12-22, item last modified 2023-06-11 (latest WinGAP datenow 2023-05-15;
+# lastname empty on 30): owner name, owner mailing address, current value. A mid-2023
+# snapshot: owners and values may have changed since.
+layer_url: https://services9.arcgis.com/Xv8vRekQ4FVHSSIe/arcgis/rest/services/MeriwetherParcels/FeatureServer/0
+order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "199"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: Parcel_No
+  owner1: lastname       # the full owner string despite the name
+  mail_line1: address1   # the mailing lines as published: address1 is a care-of line on some
+  mail_line2: address2   # rows, with the street in address2 (address3 not mapped)
+  mail_city: city
+  mail_state: state
+  mail_zip: zip_code     # mailing ZIP (zip is the property ZIP)
+  total_value: curr_val
+  land_use_code: digclass  # digest class: R, V, A, C, E...
+value_basis: "curr_val = the WinGAP current value (total fair market value, 100%; Georgia assesses at 40% of it); histyr1, the latest year in the value history, is 2021 (or 0) on every row, and the latest datenow is 2023-05-15. curr_val is 0, 1 or null on 78 rows (kept as published). No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date, not a guessed roll year (the layer is a mid-2023 snapshot). prev_val, the land/improvement components (a_value, p_value) and homeexempt (exemption codes, no code table published) are not mapped. The site address (house_no, street_nam) is not mapped: house_no is 0 or null on 6,147 rows, which would put a false house number on the line."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=20c26b48afd342708ebdbee8cd88a2b0
+  summary: "ArcGIS Online item 'MeriwetherParcels' (owner mbrown619; access information 'Meriwether County Georgia'), public hosted feature service, no login, token or fee. licenseInfo is empty and the service and layer have no copyright text (read 2026-12-22): no resale, redistribution or mailing-list clause. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

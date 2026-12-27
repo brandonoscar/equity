@@ -1,0 +1,39 @@
+source_id: va.staunton_city.parcels
+state: VA
+# City of Staunton (VA) 'Tax Parcels' on the City's ArcGIS Online organization (item owner
+# StauntonGIS; 11,897 rows on 2026-12-18, data last edited 2026-12-17; one row per parcel
+# number, OWNER_N on 11,893): parcel polygons with the Commissioner of the Revenue's owner,
+# owner mailing address, property address, use and zoning. NO VALUES: the layer carries no
+# assessment fields (TaxDue is a Y/N flag, not mapped).
+# OWNER_A is the mailing address in one string; its parts (STREET, CITY, STATE, ZIP) are
+# mapped. P_ADDRESS is the property address padded to a fixed width with the unit at the end
+# ('117 N CENTRAL AV ... 1'), mapped as published (whitespace collapsed). TRANSFER_D (last
+# transfer date) has no deed reference beside it and is not mapped; LOC_DESC / LEGAL_DESC are
+# not mapped.
+layer_url: https://services.arcgis.com/bp3MWUdz4OBPF6xz/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "790"}
+fields:
+  parcel_id: PARCEL_IDA  # '6183' (City parcel number)
+  owner1: OWNER_N
+  mail_line1: STREET
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  situs_line1: P_ADDRESS
+  situs_city: P_City
+  situs_state: P_State
+  situs_zip: P_Zip
+  land_use_desc: USE_CODE   # 'Dwelling - 1 Fam'
+  zoning: ZONING
+extra_pii: [OWNER_A, MAP_INFO, STREET_NO, LOC_DESC, LEGAL_DESC]
+value_basis: "NO VALUES: the layer has no assessment fields, so no assessment facts are emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=42b4fb128af74188895a9d463b39eaa0
+  summary: "City of Staunton, VA ArcGIS Online organization (item owner StauntonGIS), item 'Tax Parcels' ('Displays the parcels located within the City of Staunton, VA'), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18). Other items of the organization carry the City's disclaimer 'Information Purposes Only. Shall not be used to modify, create, or maintain property.'; no resale, redistribution, consent or mailing-list clause on any of its 210 public items. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,27 @@
+source_id: va.orange.last_sale
+state: VA
+county_fips: "51137"
+# Orange County VA parcel layer (the layer va.orange.parcels reads; 22,632 rows, 17,973 with
+# LatestSaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. Deed is the
+# deed reference. No seller or buyer is published. One DEED instrument per parcel and sale date,
+# no parties, the price as consideration (0 or blank = none), linked to 51137-<PIN>: the
+# va.orange.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://gis.orangecountyva.gov/arcgis/rest/services/WebLogistics/Orange_WL_Concise/MapServer/41
+where: "LatestSaleDate >= DATE '1901-01-01' AND LatestSaleDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, LatestSaleDate, LatestSalePrice, Deed]
+date_field: LatestSaleDate
+single_partition: true
+uid: [PIN, LatestSaleDate]
+doc_type: DEED
+doc_type_raw: Orange County VA assessor last sale
+consideration: LatestSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "51137"}   # = va.orange.parcels parcel_id
+terms:
+  url: https://gis.orangecountyva.gov/arcgis/rest/services/WebLogistics/Orange_WL_Concise/MapServer
+  summary: "Orange County, Virginia public ArcGIS Server map service WebLogistics/Orange_WL_Concise (layer 41 'Tax Parcel'), free, no login, token or fee; no description, copyright, license or use-constraint text on the service or layer (read 2026-12-14), and no sale or redistribution wording found (a 2023 county newsletter describes the county Open Data Portal as offering 'free datasets'). gis.orangecountyva.gov/robots.txt answers 404 (no rules); orangecountyva.gov/robots.txt (200, Crawl-delay 20) allows the county website, which this source does not use."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

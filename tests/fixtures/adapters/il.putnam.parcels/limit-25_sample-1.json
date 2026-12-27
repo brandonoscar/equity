@@ -1,0 +1,333 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER 8CFEFF",
+   "ParcelNumber": "0425223000",
+   "SiteAddress": "2511 TEST ST",
+   "class": 30
+  },
+  {
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER 981F60",
+   "ParcelNumber": "0426261000",
+   "SiteAddress": "901 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 31DE2D",
+   "ParcelNumber": "0426181002",
+   "SiteAddress": null,
+   "class": 90
+  },
+  {
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER E34A72",
+   "ParcelNumber": "0419040000",
+   "SiteAddress": "3760 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER B07B4F",
+   "ParcelNumber": "0426180001",
+   "SiteAddress": "7698 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 2B82C6",
+   "ParcelNumber": "0426170000",
+   "SiteAddress": "7598 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER 0FF1C8",
+   "ParcelNumber": "0426259000",
+   "SiteAddress": "8875 TEST ST",
+   "class": 11
+  },
+  {
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER 28EBB7",
+   "ParcelNumber": "0424260000",
+   "SiteAddress": null,
+   "class": 90
+  },
+  {
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER 092600",
+   "ParcelNumber": "0421132000",
+   "SiteAddress": "3312 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER E34A72",
+   "ParcelNumber": "0419110000",
+   "SiteAddress": "3214 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER 8B41ED",
+   "ParcelNumber": "0419252000",
+   "SiteAddress": "4111 TEST ST",
+   "class": 30
+  },
+  {
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER 5F6F60",
+   "ParcelNumber": "0419072000",
+   "SiteAddress": "8097 TEST ST",
+   "class": 40
+  },
+  {
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER 097880",
+   "ParcelNumber": "0420175000",
+   "SiteAddress": "7777 TEST ST",
+   "class": 40
+  },
+  {
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER ABFB4E LLC",
+   "ParcelNumber": "0419222000",
+   "SiteAddress": "4443 TEST ST",
+   "class": 11
+  },
+  {
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER 0BF7E3",
+   "ParcelNumber": "0426260000",
+   "SiteAddress": "6991 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 946DBF",
+   "ParcelNumber": "0426258000",
+   "SiteAddress": "5929 TEST ST",
+   "class": 11
+  },
+  {
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER 092600",
+   "ParcelNumber": "0421131000",
+   "SiteAddress": "1624 TEST ST",
+   "class": 11
+  },
+  {
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 28EBB7",
+   "ParcelNumber": "0424250000",
+   "SiteAddress": null,
+   "class": 90
+  },
+  {
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER 8D5419",
+   "ParcelNumber": "0421190001",
+   "SiteAddress": "2342 TEST ST",
+   "class": 40
+  },
+  {
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER 2978DF",
+   "ParcelNumber": "0421141000",
+   "SiteAddress": "7161 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER 2978DF",
+   "ParcelNumber": "0419200000",
+   "SiteAddress": "8824 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER 75D1AF",
+   "ParcelNumber": "0426262000",
+   "SiteAddress": "901 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 1F6361",
+   "ParcelNumber": "0426253000",
+   "SiteAddress": "7799 TEST ST",
+   "class": 40
+  },
+  {
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER B7DCB3",
+   "ParcelNumber": "0426254000",
+   "SiteAddress": "2311 TEST ST",
+   "class": 21
+  },
+  {
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER 504E45",
+   "ParcelNumber": "0425210000",
+   "SiteAddress": "5745 TEST ST",
+   "class": 21
+  }
+ ],
+ "layer": "https://services6.arcgis.com/Z2F3lckKXNBvWQZU/arcgis/rest/services/Parcel/FeatureServer/1",
+ "shapes": [
+  {
+   "centroid": [
+    -89.319824,
+    41.1040065
+   ]
+  },
+  {
+   "centroid": [
+    -89.2928742,
+    41.104278
+   ]
+  },
+  {
+   "centroid": [
+    -89.3164987,
+    41.104579
+   ]
+  },
+  {
+   "centroid": [
+    -89.2498497,
+    41.1042962
+   ]
+  },
+  {
+   "centroid": [
+    -89.3164982,
+    41.1046499
+   ]
+  },
+  {
+   "centroid": [
+    -89.3115089,
+    41.1046661
+   ]
+  },
+  {
+   "centroid": [
+    -89.2928801,
+    41.1051048
+   ]
+  },
+  {
+   "centroid": [
+    -89.3525655,
+    41.1055942
+   ]
+  },
+  {
+   "centroid": [
+    -89.1944115,
+    41.1048924
+   ]
+  },
+  {
+   "centroid": [
+    -89.25738,
+    41.1048257
+   ]
+  },
+  {
+   "centroid": [
+    -89.2230557,
+    41.1047675
+   ]
+  },
+  {
+   "centroid": [
+    -89.2508246,
+    41.1056923
+   ]
+  },
+  {
+   "centroid": [
+    -89.2199695,
+    41.1047965
+   ]
+  },
+  {
+   "centroid": [
+    -89.2403396,
+    41.1051108
+   ]
+  },
+  {
+   "centroid": [
+    -89.2966356,
+    41.1052181
+   ]
+  },
+  {
+   "centroid": [
+    -89.293049,
+    41.1059441
+   ]
+  },
+  {
+   "centroid": [
+    -89.1954135,
+    41.1046983
+   ]
+  },
+  {
+   "centroid": [
+    -89.3527266,
+    41.1050674
+   ]
+  },
+  {
+   "centroid": [
+    -89.1966909,
+    41.1059109
+   ]
+  },
+  {
+   "centroid": [
+    -89.1949418,
+    41.1051
+   ]
+  },
+  {
+   "centroid": [
+    -89.2329892,
+    41.1053268
+   ]
+  },
+  {
+   "centroid": [
+    -89.2882535,
+    41.1048262
+   ]
+  },
+  {
+   "centroid": [
+    -89.2865355,
+    41.1063359
+   ]
+  },
+  {
+   "centroid": [
+    -89.2878851,
+    41.1063826
+   ]
+  },
+  {
+   "centroid": [
+    -89.321375,
+    41.1070335
+   ]
+  }
+ ],
+ "where": "1=1"
+}

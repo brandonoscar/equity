@@ -1,0 +1,1122 @@
+{
+ "attributes": [
+  {
+   "AISAddress": "5299 TEST ST",
+   "AISAssesse": 39090.0,
+   "AISBook": "479",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER B6AC90",
+   "AISOwnerAd": "TESTOWNER C70140",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "11",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1199318400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 1,
+   "ParcelNumb": "053500003400"
+  },
+  {
+   "AISAddress": "5187 TEST ST",
+   "AISAssesse": 45570.0,
+   "AISBook": "479",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER FC352B",
+   "AISOwnerAd": "TESTOWNER CEC8B1",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "11",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1199318400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 2,
+   "ParcelNumb": "053500003500"
+  },
+  {
+   "AISAddress": "8291 TEST ST",
+   "AISAssesse": 43600.0,
+   "AISBook": "438",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER D7BC94",
+   "AISOwnerAd": "TESTOWNER 30039E",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "127",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1036713600000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 3,
+   "ParcelNumb": "053500003600"
+  },
+  {
+   "AISAddress": "4072 TEST ST",
+   "AISAssesse": 8000.0,
+   "AISBook": "488",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER 449F68",
+   "AISOwnerAd": "TESTOWNER B34D8B",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "96",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1243382400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 4,
+   "ParcelNumb": "053500003700"
+  },
+  {
+   "AISAddress": "1291 TEST ST",
+   "AISAssesse": 27900.0,
+   "AISBook": "610",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER 25A9EE",
+   "AISOwnerAd": "TESTOWNER 9E44A6",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "295",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1651795200000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 5,
+   "ParcelNumb": "053500003800"
+  },
+  {
+   "AISAddress": "1601 TEST ST",
+   "AISAssesse": 8000.0,
+   "AISBook": "478",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER E8BE20",
+   "AISOwnerAd": "TESTOWNER 71352B",
+   "AISOwnerCi": "BAKER LA 70714-0000",
+   "AISPage": "102",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1198627200000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 6,
+   "ParcelNumb": "053500003900"
+  },
+  {
+   "AISAddress": "4294 TEST ST",
+   "AISAssesse": 45810.0,
+   "AISBook": "443",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER E5EF10",
+   "AISOwnerAd": "TESTOWNER 749D10",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "99",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1058486400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 7,
+   "ParcelNumb": "053500004000"
+  },
+  {
+   "AISAddress": "860 TEST ST",
+   "AISAssesse": 41170.0,
+   "AISBook": "469",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER BF1BA9",
+   "AISOwnerAd": "TESTOWNER 65920E",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "20",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1160092800000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 8,
+   "ParcelNumb": "053500004100"
+  },
+  {
+   "AISAddress": "6498 TEST ST",
+   "AISAssesse": 8000.0,
+   "AISBook": "509",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER F052D9",
+   "AISOwnerAd": "TESTOWNER 89F662",
+   "AISOwnerCi": "ADDIS LA 70710-0000",
+   "AISPage": "348",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1326758400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 9,
+   "ParcelNumb": "053500004200"
+  },
+  {
+   "AISAddress": "5516 TEST ST",
+   "AISAssesse": 49470.0,
+   "AISBook": "443",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER AFCFEF",
+   "AISOwnerAd": "TESTOWNER E78150",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "99",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1058486400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 10,
+   "ParcelNumb": "053500004300"
+  },
+  {
+   "AISAddress": "3153 TEST ST",
+   "AISAssesse": 53330.0,
+   "AISBook": "615",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER F250D9",
+   "AISOwnerAd": "TESTOWNER 9077FC",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "318",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1669593600000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 11,
+   "ParcelNumb": "053500004400"
+  },
+  {
+   "AISAddress": "547 TEST ST",
+   "AISAssesse": 39860.0,
+   "AISBook": "443",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER 51FD3B",
+   "AISOwnerAd": "TESTOWNER 8B455A",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "99",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1058486400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 12,
+   "ParcelNumb": "053500004500"
+  },
+  {
+   "AISAddress": "4296 TEST ST",
+   "AISAssesse": 8000.0,
+   "AISBook": "438",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER 44754F",
+   "AISOwnerAd": "TESTOWNER 7FEA9B",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "127",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1036713600000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 13,
+   "ParcelNumb": "053500004600"
+  },
+  {
+   "AISAddress": "7928 TEST ST",
+   "AISAssesse": 44290.0,
+   "AISBook": "443",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER E2A74F",
+   "AISOwnerAd": "TESTOWNER 9ACF16",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "99",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1058486400000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER AE27C8",
+   "OBJECTID": 14,
+   "ParcelNumb": "053500004700"
+  },
+  {
+   "AISAddress": "2197 TEST ST",
+   "AISAssesse": 6910.0,
+   "AISBook": "477",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER 8869C0",
+   "AISOwnerAd": "TESTOWNER 1B6994",
+   "AISOwnerCi": "BRUSLY LA 70719-0000",
+   "AISPage": "47",
+   "AISPhysCit": "BRUSLY",
+   "AISSaleDat": 1193097600000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 17E93A",
+   "OBJECTID": 15,
+   "ParcelNumb": "204730009800"
+  },
+  {
+   "AISAddress": "5825 TEST ST",
+   "AISAssesse": 9540.0,
+   "AISBook": "549",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER C45361",
+   "AISOwnerAd": "TESTOWNER 51EBB3",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "659",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1446681600000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 6E42BA",
+   "OBJECTID": 16,
+   "ParcelNumb": "052610001700"
+  },
+  {
+   "AISAddress": "7148 TEST ST",
+   "AISAssesse": 21070.0,
+   "AISBook": "557",
+   "AISHomeste": "N",
+   "AISName": "TESTOWNER C2E17F",
+   "AISOwnerAd": "TESTOWNER 787F8B",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "277",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1473811200000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 17,
+   "ParcelNumb": "305300010100"
+  },
+  {
+   "AISAddress": "1709 TEST ST",
+   "AISAssesse": 25900.0,
+   "AISBook": "518",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER D56E82",
+   "AISOwnerAd": "TESTOWNER B9AC16",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "475",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1351555200000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 18,
+   "ParcelNumb": "305300010200"
+  },
+  {
+   "AISAddress": "5728 TEST ST",
+   "AISAssesse": 21870.0,
+   "AISBook": "567",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER E21F31",
+   "AISOwnerAd": "TESTOWNER EC376A",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "104",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1504137600000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 19,
+   "ParcelNumb": "305300010300"
+  },
+  {
+   "AISAddress": "333 TEST ST",
+   "AISAssesse": 25860.0,
+   "AISBook": "457",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER A1EDE2",
+   "AISOwnerAd": "TESTOWNER A8474A",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "134",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1116460800000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 20,
+   "ParcelNumb": "305300010400"
+  },
+  {
+   "AISAddress": "3199 TEST ST",
+   "AISAssesse": 22460.0,
+   "AISBook": "457",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER 6750B1",
+   "AISOwnerAd": "TESTOWNER D309E3",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "134",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1116460800000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 21,
+   "ParcelNumb": "305300010500"
+  },
+  {
+   "AISAddress": "2405 TEST ST",
+   "AISAssesse": 26000.0,
+   "AISBook": "459",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER E34D90",
+   "AISOwnerAd": "TESTOWNER F48C83",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "208",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1127260800000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 22,
+   "ParcelNumb": "305300010600"
+  },
+  {
+   "AISAddress": "5752 TEST ST",
+   "AISAssesse": 21930.0,
+   "AISBook": "516",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER 64AE9C",
+   "AISOwnerAd": "TESTOWNER 43E733",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "669",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1346803200000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 23,
+   "ParcelNumb": "305300010700"
+  },
+  {
+   "AISAddress": "2563 TEST ST",
+   "AISAssesse": 30630.0,
+   "AISBook": "500",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER 7EBB35",
+   "AISOwnerAd": "TESTOWNER E3C063",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "549",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1295395200000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 24,
+   "ParcelNumb": "305300010800"
+  },
+  {
+   "AISAddress": "7590 TEST ST",
+   "AISAssesse": 23530.0,
+   "AISBook": "459",
+   "AISHomeste": "Y",
+   "AISName": "TESTOWNER 707A82",
+   "AISOwnerAd": "TESTOWNER EE3FB0",
+   "AISOwnerCi": "PORT ALLEN LA 70767-0000",
+   "AISPage": "208",
+   "AISPhysCit": "PORT ALLEN",
+   "AISSaleDat": 1127260800000,
+   "AISStreetD": " ",
+   "AISStreetN": "TESTOWNER 197B1A",
+   "OBJECTID": 25,
+   "ParcelNumb": "305300010900"
+  }
+ ],
+ "layer": "https://gis3.totaland.com/arcgis/rest/services/WestBatonRougeTaxAssessor/WestBatonRouge/MapServer/1",
+ "shapes": [
+  {
+   "rings": [
+    [
+     [
+      -91.2994937,
+      30.4729447
+     ],
+     [
+      -91.2996726,
+      30.4726379
+     ],
+     [
+      -91.3007511,
+      30.4730139
+     ],
+     [
+      -91.3006019,
+      30.473331
+     ],
+     [
+      -91.2994937,
+      30.4729447
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2998514,
+      30.4723311
+     ],
+     [
+      -91.3009003,
+      30.4726967
+     ],
+     [
+      -91.3007511,
+      30.4730139
+     ],
+     [
+      -91.2996726,
+      30.4726379
+     ],
+     [
+      -91.2998514,
+      30.4723311
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3000302,
+      30.4720243
+     ],
+     [
+      -91.3010494,
+      30.4723796
+     ],
+     [
+      -91.3009003,
+      30.4726967
+     ],
+     [
+      -91.2998514,
+      30.4723311
+     ],
+     [
+      -91.3000302,
+      30.4720243
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3000302,
+      30.4720243
+     ],
+     [
+      -91.3002158,
+      30.471706
+     ],
+     [
+      -91.3012043,
+      30.4720505
+     ],
+     [
+      -91.3010494,
+      30.4723796
+     ],
+     [
+      -91.3000302,
+      30.4720243
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3002158,
+      30.471706
+     ],
+     [
+      -91.3004038,
+      30.4713834
+     ],
+     [
+      -91.3013956,
+      30.4717291
+     ],
+     [
+      -91.3012715,
+      30.4719124
+     ],
+     [
+      -91.301247,
+      30.4719596
+     ],
+     [
+      -91.3012043,
+      30.4720505
+     ],
+     [
+      -91.3002158,
+      30.471706
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3005876,
+      30.4710682
+     ],
+     [
+      -91.3016036,
+      30.4714224
+     ],
+     [
+      -91.3013956,
+      30.4717291
+     ],
+     [
+      -91.3004038,
+      30.4713834
+     ],
+     [
+      -91.3005876,
+      30.4710682
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3007664,
+      30.4707614
+     ],
+     [
+      -91.3018059,
+      30.4711238
+     ],
+     [
+      -91.3016036,
+      30.4714224
+     ],
+     [
+      -91.3005876,
+      30.4710682
+     ],
+     [
+      -91.3007664,
+      30.4707614
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3008525,
+      30.4706136
+     ],
+     [
+      -91.3010291,
+      30.4703107
+     ],
+     [
+      -91.3020585,
+      30.4706695
+     ],
+     [
+      -91.3019476,
+      30.4709047
+     ],
+     [
+      -91.3019035,
+      30.47098
+     ],
+     [
+      -91.3008523,
+      30.4706141
+     ],
+     [
+      -91.3008525,
+      30.4706136
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3010291,
+      30.4703107
+     ],
+     [
+      -91.3012102,
+      30.47
+     ],
+     [
+      -91.3022099,
+      30.4703485
+     ],
+     [
+      -91.3020585,
+      30.4706695
+     ],
+     [
+      -91.3010291,
+      30.4703107
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3012102,
+      30.47
+     ],
+     [
+      -91.3013969,
+      30.4696796
+     ],
+     [
+      -91.302366,
+      30.4700174
+     ],
+     [
+      -91.3022099,
+      30.4703485
+     ],
+     [
+      -91.3012102,
+      30.47
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3013969,
+      30.4696796
+     ],
+     [
+      -91.3015899,
+      30.4693486
+     ],
+     [
+      -91.3025273,
+      30.4696753
+     ],
+     [
+      -91.302366,
+      30.4700174
+     ],
+     [
+      -91.3013969,
+      30.4696796
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3015899,
+      30.4693486
+     ],
+     [
+      -91.3017898,
+      30.4690056
+     ],
+     [
+      -91.3026944,
+      30.4693209
+     ],
+     [
+      -91.3025273,
+      30.4696753
+     ],
+     [
+      -91.3015899,
+      30.4693486
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3017898,
+      30.4690056
+     ],
+     [
+      -91.3019976,
+      30.468649
+     ],
+     [
+      -91.3028681,
+      30.4689525
+     ],
+     [
+      -91.3026944,
+      30.4693209
+     ],
+     [
+      -91.3017898,
+      30.4690056
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3019976,
+      30.468649
+     ],
+     [
+      -91.3021385,
+      30.4684072
+     ],
+     [
+      -91.3030617,
+      30.4684327
+     ],
+     [
+      -91.3030623,
+      30.4685406
+     ],
+     [
+      -91.3028681,
+      30.4689525
+     ],
+     [
+      -91.3019976,
+      30.468649
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.276461,
+      30.3886811
+     ],
+     [
+      -91.2764507,
+      30.3886774
+     ],
+     [
+      -91.2766104,
+      30.3883823
+     ],
+     [
+      -91.2766166,
+      30.3883709
+     ],
+     [
+      -91.2768428,
+      30.3884688
+     ],
+     [
+      -91.2766839,
+      30.388764
+     ],
+     [
+      -91.276461,
+      30.3886811
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.3189,
+      30.5043767
+     ],
+     [
+      -91.3199122,
+      30.503953
+     ],
+     [
+      -91.3214514,
+      30.5044766
+     ],
+     [
+      -91.3214545,
+      30.5047498
+     ],
+     [
+      -91.3213616,
+      30.5047507
+     ],
+     [
+      -91.3209385,
+      30.5047542
+     ],
+     [
+      -91.3192199,
+      30.5047694
+     ],
+     [
+      -91.3189,
+      30.5043767
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2169584,
+      30.4136911
+     ],
+     [
+      -91.217158,
+      30.413296
+     ],
+     [
+      -91.2173609,
+      30.4133732
+     ],
+     [
+      -91.2171616,
+      30.4137677
+     ],
+     [
+      -91.2169584,
+      30.4136911
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2167504,
+      30.4136128
+     ],
+     [
+      -91.2169503,
+      30.413217
+     ],
+     [
+      -91.217158,
+      30.413296
+     ],
+     [
+      -91.2169584,
+      30.4136911
+     ],
+     [
+      -91.2168572,
+      30.413653
+     ],
+     [
+      -91.2167504,
+      30.4136128
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2166677,
+      30.4135817
+     ],
+     [
+      -91.2165471,
+      30.4135363
+     ],
+     [
+      -91.2167474,
+      30.4131398
+     ],
+     [
+      -91.2169503,
+      30.413217
+     ],
+     [
+      -91.2167504,
+      30.4136128
+     ],
+     [
+      -91.2166677,
+      30.4135817
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2163439,
+      30.4134598
+     ],
+     [
+      -91.2165445,
+      30.4130627
+     ],
+     [
+      -91.2167474,
+      30.4131398
+     ],
+     [
+      -91.2165471,
+      30.4135363
+     ],
+     [
+      -91.2163439,
+      30.4134598
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.216173,
+      30.4133955
+     ],
+     [
+      -91.2161359,
+      30.4133815
+     ],
+     [
+      -91.2161359,
+      30.4133814
+     ],
+     [
+      -91.2163368,
+      30.4129837
+     ],
+     [
+      -91.2165445,
+      30.4130627
+     ],
+     [
+      -91.2163439,
+      30.4134598
+     ],
+     [
+      -91.216173,
+      30.4133955
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2159278,
+      30.413303
+     ],
+     [
+      -91.2161291,
+      30.4129046
+     ],
+     [
+      -91.2163368,
+      30.4129837
+     ],
+     [
+      -91.2161359,
+      30.4133814
+     ],
+     [
+      -91.2161359,
+      30.4133815
+     ],
+     [
+      -91.2159278,
+      30.413303
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2157246,
+      30.4132264
+     ],
+     [
+      -91.2159262,
+      30.4128275
+     ],
+     [
+      -91.2161291,
+      30.4129046
+     ],
+     [
+      -91.2159278,
+      30.413303
+     ],
+     [
+      -91.2157246,
+      30.4132264
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2156498,
+      30.4131982
+     ],
+     [
+      -91.2155214,
+      30.4131499
+     ],
+     [
+      -91.2157233,
+      30.4127503
+     ],
+     [
+      -91.2159262,
+      30.4128275
+     ],
+     [
+      -91.2157246,
+      30.4132264
+     ],
+     [
+      -91.2156498,
+      30.4131982
+     ]
+    ]
+   ]
+  },
+  {
+   "rings": [
+    [
+     [
+      -91.2153134,
+      30.4130715
+     ],
+     [
+      -91.2155156,
+      30.4126713
+     ],
+     [
+      -91.2157233,
+      30.4127503
+     ],
+     [
+      -91.2155214,
+      30.4131499
+     ],
+     [
+      -91.2153134,
+      30.4130715
+     ]
+    ]
+   ]
+  }
+ ],
+ "where": "(ParcelNumb IS NOT NULL AND ParcelNumb <> ' ') AND (1=1)"
+}

@@ -1,0 +1,33 @@
+source_id: nh.somersworth.parcels
+state: NH
+# City of Somersworth (NH, Strafford County) parcels with the assessor's records (4,427 rows with
+# an owner on 2026-12-23, edited 2026-12-20): owner, co-owner, mailing address, property address.
+# nh.statewide.parcels has no owner names.
+layer_url: https://services6.arcgis.com/XkdDZYW8NX3K6bNb/arcgis/rest/services/AxisGISDataSync/FeatureServer/26
+filter: "CamaFullNumber IS NOT NULL AND Owner_Name > ' '"
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000
+min_interval_s: 1.0
+county: {constant: "017"}
+# CamaFullNumber is unique only within the town, so the prefix keeps it apart from other towns.
+parcel_id_prefix: "SOMERSWORTH "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: Owner_Name
+  owner2: CoOwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress
+  situs_state: {const: NH}
+  land_use_code: PRIM_LUC
+value_basis: "No value fields mapped from this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f9acc9d1b7e5402fa3e7570fb9ccea96
+  summary: "City of Somersworth, NH ArcGIS Online account, item 'AxisGISDataSync', credit 'CAI Technologies', public hosted feature service, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

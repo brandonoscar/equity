@@ -1,0 +1,32 @@
+source_id: ia.linn.delinquent_special_assessments
+state: IA
+county_fips: "19113"
+# Linn County IA Treasurer's special assessments (table TreasurerTaxDetail__SA, updated about
+# daily) marked delinquent: 813 on 2026-12-23, $1,013,811.52, of which 693 ($782,952.90) fell due
+# in the data window and are loaded. City charges certified to the
+# parcel: weed cutting, sidewalk repair, nuisance abatement, unpaid water. ProjectName is the
+# city's own label. The table names no owner: the parcel links to ia.linn.parcels.
+# Debt kind special_assessment.
+api: arcgis
+min_interval_s: 2.0
+layer_url: https://services.arcgis.com/i14SLLmXo7Hn9vNc/arcgis/rest/services/TreasurerTaxDetail/FeatureServer/6
+order_by: [OBJECTID]
+select: [OBJECTID, GPN, TaxYear, SAIndex, ProjectName, BillNumber, AmountTotal, DateDue,
+         DateLastPaid, IsFuture, IsDelinquent, IsSuspended]
+where: "IsDelinquent = 'Y' AND DateDue >= DATE '2016-12-11'"
+date_field: DateDue
+partition: oid
+oid_window: 1000000
+uid: [GPN, TaxYear, SAIndex]
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: ProjectName}
+amount: AmountTotal
+parties: []
+parcel: {kind: pin, field: GPN, county_fips: "19113"}   # = ia.linn.parcels GPN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1b9a081644a6419b8ece6d6f5918d2e8
+  summary: "Linn County, Iowa GIS public hosted layer of the Treasurer's tax detail ('Update Frequency Approximately daily'), no login, token or fee. licenseInfo read 2026-12-23: a no-liability, no-warranty disclaimer only. Read 2026-11-25 (ia.linn.tax_sale_certificates) it also barred selling the data, so that restriction is kept. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  use_restrictions: [no_resale, no_redistribution]
+  cost_model: free

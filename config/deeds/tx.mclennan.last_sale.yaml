@@ -1,0 +1,26 @@
+source_id: tx.mclennan.last_sale
+state: TX
+county_fips: "48309"
+# McLennan County TX parcel layer (the layer tx.mclennan.parcels reads;
+# 143,753 rows, 128,220 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with the document number and deed type.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 48309-<PROP_ID>: the tx.mclennan.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services2.arcgis.com/oUXiR7ziAPAzGw6X/arcgis/rest/services/ParcelTaxRollWithMainAreaYearBuilt/FeatureServer/6
+where: "(PROP_ID IS NOT NULL) AND deed_dt > DATE '1900-01-02' AND deed_dt <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PROP_ID, deed_dt, CURRENT_DOC, deed_type_cd_1]
+date_field: deed_dt
+single_partition: true
+uid: [PROP_ID, deed_dt]
+doc_type: DEED
+doc_type_raw: McLennan County TX assessor last sale
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PROP_ID, county_fips: "48309"}   # = tx.mclennan.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f0f71b615cfa4cfdafdb73c4927f46b6
+  summary: 'The tx.mclennan.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

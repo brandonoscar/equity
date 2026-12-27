@@ -1,0 +1,34 @@
+source_id: mi.huron.parcels
+state: MI
+# Huron County (MI) current parcels (ArcGIS Online item 'HuronParcelsCurrent', owner HuronGIS, the
+# county GIS org that also publishes the yearly HuronParcels20xx layers, zoning, address-
+# correction and emergency-district apps; layer 1 'ParcelsInProgress', 33,024 rows on
+# 2026-12-18, data last edited 2025-05-06; OWNER1 on 32,459): owner(s), owner mailing address,
+# property city / ZIP, zoning. No value fields.
+# The situs house number (STNUM) is 0 on 11,811 rows (9,028 of them with a street name), and a
+# list join would keep that '0' on the street line, so no situs street line is mapped. The
+# owner mailing address has no state field (OWNADDR / OWNCITY / OWNZIP).
+layer_url: https://services5.arcgis.com/bxGiocAXHsIv3mRb/arcgis/rest/services/HuronParcelsCurrent/FeatureServer/1
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "063"}
+fields:
+  parcel_id: PIN         # '40-021-033-00'
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_line1: OWNADDR
+  mail_city: OWNCITY
+  mail_zip: OWNZIP
+  situs_city: CITY
+  situs_state: STATE
+  situs_zip: ZIP
+  zoning: Zoning
+value_basis: "The layer has no value or tax-year fields; no assessment facts are emitted. LEGAL is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8f7af5484dfc44c09cfcdb4e54c9e23d
+  summary: "Huron County GIS ArcGIS Online org (items by HuronGIS: HuronParcels2016-2025, Huron County Address Correction App, Zoning Status App, Huron County Emergency Districts) item 'HuronParcelsCurrent', public hosted feature service, no login, token or fee. No description, licenseInfo or accessInformation (read 2026-12-18); no use restriction found. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

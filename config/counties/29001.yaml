@@ -1,0 +1,33 @@
+source_id: mo.adair.parcels
+state: MO
+# Adair County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Adair_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel_Public' (14,900 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address. MAILTO_ADD1 is blank on sampled rows; NAME1-NAME3 hold constant
+# labels, not names (not mapped).
+layer_url: https://adairgis.integritygis.com/Geocortex/Essentials/REST/sites/Adair_County_MO/map/mapservices/3/rest/services/x/MapServer/5
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "001"}
+filter: "PID LIKE '%[1-9]%'"   # drops 9 rows whose parcel id is only zeros (placeholder; SQL Server LIKE class)
+fields:
+  parcel_id: PID
+  owner1: DEEDHOLDER
+  mail_line1: MAILTO_ADD
+  mail_city: MAILTO_CIT
+  mail_state: MAILTO_STA
+  mail_zip: MAILTO_ZIP
+  situs_line1: ADDRESS
+  situs_city: CITY
+  situs_zip: ZIP
+value_basis: "No value fields on this public layer."
+terms:
+  url: https://adairgis.integritygis.com/Geocortex/Essentials/REST/sites/Adair_County_MO
+  summary: "Adair County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Adair_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. adairgis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

@@ -1,0 +1,283 @@
+{
+ "attributes": [
+  {
+   "ADDRESS": "4873 TEST ST",
+   "FID": 1,
+   "PARCEL_NO": "075A010040"
+  },
+  {
+   "ADDRESS": "3163 TEST ST",
+   "FID": 2,
+   "PARCEL_NO": "046A010119"
+  },
+  {
+   "ADDRESS": "5601 TEST ST",
+   "FID": 3,
+   "PARCEL_NO": "093B010021"
+  },
+  {
+   "ADDRESS": "5530 TEST ST",
+   "FID": 4,
+   "PARCEL_NO": "093B010081"
+  },
+  {
+   "ADDRESS": "5351 TEST ST",
+   "FID": 5,
+   "PARCEL_NO": "093B010099"
+  },
+  {
+   "ADDRESS": "5289 TEST ST",
+   "FID": 6,
+   "PARCEL_NO": "049A010428"
+  },
+  {
+   "ADDRESS": "2930 TEST ST",
+   "FID": 7,
+   "PARCEL_NO": "046B010584"
+  },
+  {
+   "ADDRESS": "5671 TEST ST",
+   "FID": 8,
+   "PARCEL_NO": "051B010501"
+  },
+  {
+   "ADDRESS": "2943 TEST ST",
+   "FID": 9,
+   "PARCEL_NO": "032A010198"
+  },
+  {
+   "ADDRESS": "8049 TEST ST",
+   "FID": 10,
+   "PARCEL_NO": "051C010184"
+  },
+  {
+   "ADDRESS": "8566 TEST ST",
+   "FID": 11,
+   "PARCEL_NO": "015003001C"
+  },
+  {
+   "ADDRESS": "305 TEST ST",
+   "FID": 12,
+   "PARCEL_NO": "049A010013"
+  },
+  {
+   "ADDRESS": "2474 TEST ST",
+   "FID": 13,
+   "PARCEL_NO": "013001002A"
+  },
+  {
+   "ADDRESS": "566 TEST ST",
+   "FID": 14,
+   "PARCEL_NO": "051B010286"
+  },
+  {
+   "ADDRESS": "8253 TEST ST",
+   "FID": 15,
+   "PARCEL_NO": "080A010180"
+  },
+  {
+   "ADDRESS": "7625 TEST ST",
+   "FID": 16,
+   "PARCEL_NO": "050A010183"
+  },
+  {
+   "ADDRESS": "5990 TEST ST",
+   "FID": 17,
+   "PARCEL_NO": "080C010218"
+  },
+  {
+   "ADDRESS": "1592 TEST ST",
+   "FID": 18,
+   "PARCEL_NO": "030001006G"
+  },
+  {
+   "ADDRESS": "7932 TEST ST",
+   "FID": 19,
+   "PARCEL_NO": "008A010029"
+  },
+  {
+   "ADDRESS": "4798 TEST ST",
+   "FID": 20,
+   "PARCEL_NO": "0050020010"
+  },
+  {
+   "ADDRESS": "8500 TEST ST",
+   "FID": 21,
+   "PARCEL_NO": "032A010021"
+  },
+  {
+   "ADDRESS": "5099 TEST ST",
+   "FID": 22,
+   "PARCEL_NO": "0510010071"
+  },
+  {
+   "ADDRESS": "6428 TEST ST",
+   "FID": 23,
+   "PARCEL_NO": "079C010086"
+  },
+  {
+   "ADDRESS": "6319 TEST ST",
+   "FID": 24,
+   "PARCEL_NO": "0140020079"
+  },
+  {
+   "ADDRESS": null,
+   "FID": 25,
+   "PARCEL_NO": "077C010060"
+  }
+ ],
+ "layer": "https://services.arcgis.com/Tbke9ca9DhtF4VIx/arcgis/rest/services/Rockdale_Parcels/FeatureServer/39",
+ "shapes": [
+  {
+   "centroid": [
+    -84.0043739,
+    33.6469395
+   ]
+  },
+  {
+   "centroid": [
+    -84.0347694,
+    33.6293157
+   ]
+  },
+  {
+   "centroid": [
+    -83.9659634,
+    33.6230645
+   ]
+  },
+  {
+   "centroid": [
+    -83.963534,
+    33.6230807
+   ]
+  },
+  {
+   "centroid": [
+    -83.9610972,
+    33.6225475
+   ]
+  },
+  {
+   "centroid": [
+    -84.0309303,
+    33.5913433
+   ]
+  },
+  {
+   "centroid": [
+    -84.0258086,
+    33.6231573
+   ]
+  },
+  {
+   "centroid": [
+    -84.0311125,
+    33.5596393
+   ]
+  },
+  {
+   "centroid": [
+    -84.0367518,
+    33.5634729
+   ]
+  },
+  {
+   "centroid": [
+    -84.0251134,
+    33.5556854
+   ]
+  },
+  {
+   "centroid": [
+    -84.1043844,
+    33.5877013
+   ]
+  },
+  {
+   "centroid": [
+    -84.0193068,
+    33.5884087
+   ]
+  },
+  {
+   "centroid": [
+    -84.1086156,
+    33.621401
+   ]
+  },
+  {
+   "centroid": [
+    -84.0264791,
+    33.5648636
+   ]
+  },
+  {
+   "centroid": [
+    -84.0022962,
+    33.5768168
+   ]
+  },
+  {
+   "centroid": [
+    -84.0378205,
+    33.5700938
+   ]
+  },
+  {
+   "centroid": [
+    -83.9992012,
+    33.5920315
+   ]
+  },
+  {
+   "centroid": [
+    -84.0526703,
+    33.5912471
+   ]
+  },
+  {
+   "centroid": [
+    -84.1131692,
+    33.5923458
+   ]
+  },
+  {
+   "centroid": [
+    -84.1428697,
+    33.5921885
+   ]
+  },
+  {
+   "centroid": [
+    -84.0405142,
+    33.5611828
+   ]
+  },
+  {
+   "centroid": [
+    -84.0092396,
+    33.561285
+   ]
+  },
+  {
+   "centroid": [
+    -83.9751508,
+    33.6026464
+   ]
+  },
+  {
+   "centroid": [
+    -84.0898851,
+    33.6028955
+   ]
+  },
+  {
+   "centroid": [
+    -83.9988997,
+    33.6275043
+   ]
+  }
+ ],
+ "where": "1=1"
+}

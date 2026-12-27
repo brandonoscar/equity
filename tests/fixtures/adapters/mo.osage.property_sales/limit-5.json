@@ -1,0 +1,56 @@
+{
+ "layer": "https://services2.arcgis.com/bHCR7EW2rtRWmtnn/arcgis/rest/services/Parcels_9_2026/FeatureServer/0",
+ "rows": [
+  {
+   "BUYER": "TESTOWNER 15C687",
+   "FID": 1,
+   "PARCELPIN": "22-50-15-03-026-0011.00",
+   "RECORDING": "591~129",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 1690329600000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 896C3E"
+  },
+  {
+   "BUYER": "TESTOWNER 1EBD9E",
+   "FID": 14,
+   "PARCELPIN": "19-50-16-03-008-0027.00",
+   "RECORDING": "621~175",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 1770595200000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER F5E912 INC"
+  },
+  {
+   "BUYER": "TESTOWNER 22ED48",
+   "FID": 23,
+   "PARCELPIN": "19-40-17-04-000-0010.00",
+   "RECORDING": "608~132",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 1738800000000,
+   "SALE_TYPE": "Quit Claim Deed",
+   "SELLER": "TESTOWNER F5D3B5"
+  },
+  {
+   "BUYER": "TESTOWNER 01C689",
+   "FID": 32,
+   "PARCELPIN": "19-40-17-04-000-0006.03",
+   "RECORDING": "617~152",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 1760918400000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER 220CD0"
+  },
+  {
+   "BUYER": "TESTOWNER 1D3BE0",
+   "FID": 47,
+   "PARCELPIN": "19-50-16-03-005-0008.00",
+   "RECORDING": "626~170",
+   "SALE_AMOUN": 0,
+   "SALE_DATE": 1781481600000,
+   "SALE_TYPE": "Warranty Deed",
+   "SELLER": "TESTOWNER D3F6D3"
+  }
+ ],
+ "where": "(BUYER <> '' AND SALE_DATE >= DATE '1901-01-01' AND SALE_DATE <= CURRENT_TIMESTAMP)"
+}

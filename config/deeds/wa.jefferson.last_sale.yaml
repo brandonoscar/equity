@@ -1,0 +1,28 @@
+source_id: wa.jefferson.last_sale
+state: WA
+county_fips: "53031"
+# Jefferson County WA parcel layer (the layer wa.jefferson.parcels reads;
+# 32,832 rows, 15,565 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price, excise tax number, deed type and the assessor's sale code.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 53031-<PIN_STRING>: the wa.jefferson.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer/4
+where: "Sale_Date > DATE '1900-01-02' AND Sale_Date <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN_STRING, Sale_Date, Sale_Price, Sale_Reet, Sale_Deed, Sale_RCode, Sale_RDesc]
+date_field: Sale_Date
+single_partition: true
+uid: [PIN_STRING, Sale_Date]
+doc_type: DEED
+doc_type_raw: Jefferson County WA assessor last sale
+consideration: Sale_Price
+use_restrictions: [attribution_required, no_commercial_name_address_lists, no_resale]
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN_STRING, county_fips: "53031"}   # = wa.jefferson.parcels parcel_id
+terms:
+  url: https://gisdata-jeffcowa.opendata.arcgis.com/
+  summary: 'The wa.jefferson.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). gisweb.jeffcowa.us/robots.txt answers 404 (no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

@@ -1,0 +1,57 @@
+source_id: mn.maple_grove.unpaid_utility_charges
+state: MN
+county_fips: "27053"   # Hennepin County
+# City of Maple Grove MN: unpaid water, sewer and other utility accounts put to the City Council to be
+# certified to the Hennepin County auditor and collected with the property tax (Minn. Stat. 444.075).
+# Exhibits of the council's agenda items, one file per council date. They are the lists the
+# council was asked to certify: an account paid before the county's cut-off is not marked, and
+# later payments are not read.
+# The amount is the total with the city's certification fee. Five of the six
+# lists add up to their printed totals (2026: 1,040 accounts, $609,662.92); the 2024 list is
+# $1,108.45 under, from two lines with no parcel number that are left out.
+# The lists of 2021 to 2023 give an account number and no parcel; those from 2024 the parcel.
+# The name is the billing customer, who may be a tenant, not the owner: loaded as `other`.
+# Debt kind: utility_lien.
+# Not in a match run: past rolls, with no record of what was paid since.
+api: pdf
+pdf_engine: pdfminer
+min_interval_s: 10.0   # robots.txt Crawl-delay: 10
+url: https://maplegrovemn.gov/AgendaCenter
+files:
+  "2021-10-18": https://maplegrovemn.gov/AgendaCenter/ViewFile/Item/416?fileID=18544
+  "2022-10-17": https://maplegrovemn.gov/AgendaCenter/ViewFile/Item/2904?fileID=9780
+  "2023-10-16": https://maplegrovemn.gov/AgendaCenter/ViewFile/Item/4955?fileID=18085
+  "2024-10-21": https://maplegrovemn.gov/AgendaCenter/ViewFile/Item/6629?fileID=23004
+  "2025-10-20": https://maplegrovemn.gov/AgendaCenter/ViewFile/Item/8998?fileID=27422
+  "2026-10-19": https://maplegrovemn.gov/AgendaCenter/ViewFile/Item/10995?fileID=31447
+header: Account
+pdf_blocks:
+  start: '^\s*(?:[0-9]{8}\s*[0-9]{10}|[0-9]{13})(?![0-9])'
+  run_sep: " | "
+  line_sep: " // "
+  fields:
+    parcel_number: '^\s*([0-9]{13})(?![0-9])'
+    account: '^\s*[0-9]{8}\s*(?:\|\s*)?([0-9]{10})(?![0-9])'
+    customer: '^\s*(?:[0-9]{13}|[0-9]{8}\s*(?:\|\s*)?[0-9]{10})\s*(?:\|\s*)?([^|0-9\s][^|]*?)\s*\|'
+    service_address: '\|\s*([0-9]{1,6} [^|]*?)\s*\|'
+    certified: '^(?:(?! // ).)*[ $]([0-9,]+\.[0-9]{2})(?=[\s|]*(?: // |$))'
+  require: [certified]
+date_field: file
+uid: [file, parcel_number, account, customer, service_address, certified]
+doc_type: STATUTORY_LIEN
+doc_type_raw: City of Maple Grove delinquent utility accounts for certification to property taxes
+amount: certified
+parties:
+  - {role: other, name: customer}
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: service_address, city_const: Maple Grove, state_const: MN}
+  - {role: creditor, const: City of Maple Grove, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "27053", strip: "-"}
+extra_pii: [service_address, customer]
+terms:
+  url: https://maplegrovemn.gov/copyright
+  summary: "City of Maple Grove MN council agenda exhibits, free PDFs on the city's site, no login, CAPTCHA or fee. Its copyright notice and privacy page (read 2026-12-23) do not bar automated access, copying or reuse; no separate terms of use were found. maplegrovemn.gov/robots.txt (read 2026-12-23): neither the wildcard group nor the one naming Claude crawlers disallows /AgendaCenter/; Crawl-delay 10 kept."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

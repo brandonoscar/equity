@@ -1,0 +1,25 @@
+source_id: mn.traverse.parcels
+state: MN
+# Traverse County (MN) parcels on the county's own server (6,247 rows, taxpayer on 5,974, on 2026-12-23, tax
+# year 2026): taxpayer name and address, property address. The statewide layer (mn.statewide.parcels) carries this county's parcels under the same ids, without owner names.
+layer_url: https://gis.co.traverse.mn.us/arcgis/rest/services/Parcels/MapServer/0
+filter: "PARCEL_NUMBER IS NOT NULL"
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "155"}
+fields:
+  parcel_id: PARCEL_NUMBER   # '11-0010000'
+  owner1: TAXPAYER_NAME      # 'LAST/FIRST & SPOUSE'
+  mail_full: {lines: [TAXPAYER_ADDRESS, TAXPAYER_ADDRESS_2, TAXPAYER_ADDRESS_3, TAXPAYER_ADDRESS_4]}
+  situs_line1: PROPERTY_ADDRESS
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_ZIP
+value_basis: "No values are mapped: the statewide layer already gives this county's estimated market values. owner1 is the taxpayer of record; the county leaves the separate OWNER_* (fee owner, mostly contracts for deed) block blank on most rows, and it is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3f5e11bfbf9f4a1da077f960b1b667d7
+  summary: "Traverse County (MN) public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). gis.co.traverse.mn.us/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

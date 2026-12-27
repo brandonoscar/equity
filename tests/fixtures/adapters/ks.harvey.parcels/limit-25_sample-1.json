@@ -1,0 +1,483 @@
+{
+ "attributes": [
+  {
+   "FBV": 216870,
+   "FID": 1,
+   "FLV": 18210,
+   "FTV": 235080,
+   "MailAddr1": "TESTOWNER BDF00F",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-5702",
+   "PriOwnerNa": "TESTOWNER B533CC INC",
+   "PropertyNu": "040-094-18-0-20-24-003.00-0",
+   "PropertyTy": "Exempt",
+   "SitusAddre": "TESTOWNER 8F20AC"
+  },
+  {
+   "FBV": 168860,
+   "FID": 2,
+   "FLV": 11640,
+   "FTV": 180500,
+   "MailAddr1": "TESTOWNER BBDB4E",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER FB73C9",
+   "PropertyNu": "040-094-18-0-20-02-003.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER FF55FA"
+  },
+  {
+   "FBV": 216580,
+   "FID": 3,
+   "FLV": 16220,
+   "FTV": 232800,
+   "MailAddr1": "TESTOWNER 617312",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER 58CA3A",
+   "PropertyNu": "040-094-18-0-20-02-002.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 05B9AF"
+  },
+  {
+   "FBV": 182910,
+   "FID": 4,
+   "FLV": 12690,
+   "FTV": 195600,
+   "MailAddr1": "TESTOWNER C06684",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER 6F7BB3",
+   "PropertyNu": "040-094-18-0-20-02-004.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER E2A571"
+  },
+  {
+   "FBV": 205370,
+   "FID": 5,
+   "FLV": 13430,
+   "FTV": 218800,
+   "MailAddr1": "TESTOWNER 1EA3E0",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER 202F76",
+   "PropertyNu": "040-094-18-0-20-02-005.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER B4CFF8"
+  },
+  {
+   "FBV": 208310,
+   "FID": 6,
+   "FLV": 15590,
+   "FTV": 223900,
+   "MailAddr1": "TESTOWNER 624C56",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER 107E55",
+   "PropertyNu": "040-094-18-0-20-02-006.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 6079F3"
+  },
+  {
+   "FBV": 181420,
+   "FID": 7,
+   "FLV": 16980,
+   "FTV": 198400,
+   "MailAddr1": "TESTOWNER 223DB0",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1644",
+   "PriOwnerNa": "TESTOWNER 96D27E",
+   "PropertyNu": "040-094-18-0-20-24-024.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 5F872A"
+  },
+  {
+   "FBV": 176840,
+   "FID": 8,
+   "FLV": 13360,
+   "FTV": 190200,
+   "MailAddr1": "TESTOWNER 3C3AC7",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-3710",
+   "PriOwnerNa": "TESTOWNER 85BF76",
+   "PropertyNu": "040-094-18-0-20-02-020.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 925B71"
+  },
+  {
+   "FBV": 170030,
+   "FID": 9,
+   "FLV": 12670,
+   "FTV": 182700,
+   "MailAddr1": "TESTOWNER DE77ED",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER 9C55F3",
+   "PropertyNu": "040-094-18-0-20-02-021.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 84B33A"
+  },
+  {
+   "FBV": 251890,
+   "FID": 10,
+   "FLV": 15310,
+   "FTV": 267200,
+   "MailAddr1": "TESTOWNER 1C8330",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1644",
+   "PriOwnerNa": "TESTOWNER 6ECA92",
+   "PropertyNu": "040-094-18-0-20-24-023.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER A81BCC"
+  },
+  {
+   "FBV": 187480,
+   "FID": 11,
+   "FLV": 14520,
+   "FTV": 202000,
+   "MailAddr1": "TESTOWNER 783F6C",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1574",
+   "PriOwnerNa": "TESTOWNER DE679F",
+   "PropertyNu": "040-094-18-0-20-02-019.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 2E1C66"
+  },
+  {
+   "FBV": 215860,
+   "FID": 12,
+   "FLV": 14240,
+   "FTV": 230100,
+   "MailAddr1": "TESTOWNER A47121",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER 09AA2F",
+   "PropertyNu": "040-094-18-0-20-02-023.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 1B6AB6"
+  },
+  {
+   "FBV": 223330,
+   "FID": 13,
+   "FLV": 15370,
+   "FTV": 238700,
+   "MailAddr1": "TESTOWNER FD9ED0",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER 788461",
+   "PropertyNu": "040-094-18-0-20-02-024.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 6AC268"
+  },
+  {
+   "FBV": 159080,
+   "FID": 14,
+   "FLV": 14220,
+   "FTV": 173300,
+   "MailAddr1": "TESTOWNER 95BBCA",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1636",
+   "PriOwnerNa": "TESTOWNER A6271E",
+   "PropertyNu": "040-094-18-0-20-03-001.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 0CA551"
+  },
+  {
+   "FBV": 196020,
+   "FID": 15,
+   "FLV": 12980,
+   "FTV": 209000,
+   "MailAddr1": "TESTOWNER 063398",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-9687",
+   "PriOwnerNa": "TESTOWNER 47C71E INC",
+   "PropertyNu": "040-094-18-0-20-03-002.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 9F26B6"
+  },
+  {
+   "FBV": 196950,
+   "FID": 16,
+   "FLV": 13350,
+   "FTV": 210300,
+   "MailAddr1": "TESTOWNER 0DA7C8",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1633",
+   "PriOwnerNa": "TESTOWNER C9C603",
+   "PropertyNu": "040-094-18-0-20-02-022.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 5BF4AC"
+  },
+  {
+   "FBV": 246510,
+   "FID": 17,
+   "FLV": 15690,
+   "FTV": 262200,
+   "MailAddr1": "TESTOWNER 2A510D",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1561",
+   "PriOwnerNa": "TESTOWNER 25D10E",
+   "PropertyNu": "040-094-18-0-20-06-007.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 4B82CD"
+  },
+  {
+   "FBV": 219090,
+   "FID": 18,
+   "FLV": 14510,
+   "FTV": 233600,
+   "MailAddr1": "TESTOWNER DDAED1",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1561",
+   "PriOwnerNa": "TESTOWNER CE0396",
+   "PropertyNu": "040-094-18-0-20-06-006.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 2DF913"
+  },
+  {
+   "FBV": 227690,
+   "FID": 19,
+   "FLV": 14510,
+   "FTV": 242200,
+   "MailAddr1": "TESTOWNER 5B968F",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1561",
+   "PriOwnerNa": "TESTOWNER 1B879D",
+   "PropertyNu": "040-094-18-0-20-06-005.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 355E4B"
+  },
+  {
+   "FBV": 222560,
+   "FID": 20,
+   "FLV": 14240,
+   "FTV": 236800,
+   "MailAddr1": "TESTOWNER BC0BEF",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1561",
+   "PriOwnerNa": "TESTOWNER C0FEFE",
+   "PropertyNu": "040-094-18-0-20-06-004.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER FF55F9"
+  },
+  {
+   "FBV": 209780,
+   "FID": 21,
+   "FLV": 14220,
+   "FTV": 224000,
+   "MailAddr1": "TESTOWNER F13590",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1561",
+   "PriOwnerNa": "TESTOWNER 67BE12",
+   "PropertyNu": "040-094-18-0-20-06-003.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 0D0011"
+  },
+  {
+   "FBV": 250630,
+   "FID": 22,
+   "FLV": 15670,
+   "FTV": 266300,
+   "MailAddr1": "TESTOWNER 643BC5",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1561",
+   "PriOwnerNa": "TESTOWNER 600986",
+   "PropertyNu": "040-094-18-0-20-06-002.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER E2BFE3"
+  },
+  {
+   "FBV": 228760,
+   "FID": 23,
+   "FLV": 15840,
+   "FTV": 244600,
+   "MailAddr1": "TESTOWNER 6878D2",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1561",
+   "PriOwnerNa": "TESTOWNER C9F08C",
+   "PropertyNu": "040-094-18-0-20-06-001.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER 90C0EB"
+  },
+  {
+   "FBV": 237440,
+   "FID": 24,
+   "FLV": 16860,
+   "FTV": 254300,
+   "MailAddr1": "TESTOWNER 86E8D4",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1644",
+   "PriOwnerNa": "TESTOWNER 11D8D8",
+   "PropertyNu": "040-094-18-0-20-24-022.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER AEF3EE"
+  },
+  {
+   "FBV": 160650,
+   "FID": 25,
+   "FLV": 15250,
+   "FTV": 175900,
+   "MailAddr1": "TESTOWNER FD13AE",
+   "MailAddr2": " ",
+   "MailCitySt": "NEWTON, KS 67114-1574",
+   "PriOwnerNa": "TESTOWNER BF4A4C",
+   "PropertyNu": "040-094-18-0-20-02-018.00-0",
+   "PropertyTy": "Residential",
+   "SitusAddre": "TESTOWNER DFCC78"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/NYSVwQ7Ci1T1U8La/arcgis/rest/services/HV_Parcels_CRS2_view/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -97.3695681,
+    38.0571709
+   ]
+  },
+  {
+   "centroid": [
+    -97.3673768,
+    38.0571555
+   ]
+  },
+  {
+   "centroid": [
+    -97.3671478,
+    38.0570493
+   ]
+  },
+  {
+   "centroid": [
+    -97.3676602,
+    38.0571392
+   ]
+  },
+  {
+   "centroid": [
+    -97.3679246,
+    38.0571307
+   ]
+  },
+  {
+   "centroid": [
+    -97.368237,
+    38.057137
+   ]
+  },
+  {
+   "centroid": [
+    -97.3698195,
+    38.0570068
+   ]
+  },
+  {
+   "centroid": [
+    -97.3667858,
+    38.0568714
+   ]
+  },
+  {
+   "centroid": [
+    -97.367154,
+    38.0567432
+   ]
+  },
+  {
+   "centroid": [
+    -97.369783,
+    38.0567221
+   ]
+  },
+  {
+   "centroid": [
+    -97.3667811,
+    38.0566538
+   ]
+  },
+  {
+   "centroid": [
+    -97.3676557,
+    38.0565919
+   ]
+  },
+  {
+   "centroid": [
+    -97.3679366,
+    38.0565974
+   ]
+  },
+  {
+   "centroid": [
+    -97.3688227,
+    38.0566657
+   ]
+  },
+  {
+   "centroid": [
+    -97.3691693,
+    38.0566933
+   ]
+  },
+  {
+   "centroid": [
+    -97.3673289,
+    38.0565965
+   ]
+  },
+  {
+   "centroid": [
+    -97.3647172,
+    38.0564731
+   ]
+  },
+  {
+   "centroid": [
+    -97.3643928,
+    38.0564853
+   ]
+  },
+  {
+   "centroid": [
+    -97.3640803,
+    38.0564805
+   ]
+  },
+  {
+   "centroid": [
+    -97.3637729,
+    38.0564758
+   ]
+  },
+  {
+   "centroid": [
+    -97.363483,
+    38.056478
+   ]
+  },
+  {
+   "centroid": [
+    -97.3632046,
+    38.0564158
+   ]
+  },
+  {
+   "centroid": [
+    -97.3629516,
+    38.0563234
+   ]
+  },
+  {
+   "centroid": [
+    -97.3697823,
+    38.0564643
+   ]
+  },
+  {
+   "centroid": [
+    -97.3667189,
+    38.0564255
+   ]
+  }
+ ],
+ "where": "1=1"
+}

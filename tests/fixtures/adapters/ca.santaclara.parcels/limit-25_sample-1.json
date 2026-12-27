@@ -1,0 +1,308 @@
+{
+ "attributes": [
+  {
+   "APN": "09201021",
+   "OBJECTID_1": 1,
+   "Situs_Address_Full": "1887 TEST ST",
+   "Year_Built": "1996"
+  },
+  {
+   "APN": "09241108",
+   "OBJECTID_1": 2,
+   "Situs_Address_Full": "6858 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241109",
+   "OBJECTID_1": 3,
+   "Situs_Address_Full": "4378 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241017",
+   "OBJECTID_1": 4,
+   "Situs_Address_Full": "2385 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241107",
+   "OBJECTID_1": 5,
+   "Situs_Address_Full": "5507 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241016",
+   "OBJECTID_1": 6,
+   "Situs_Address_Full": "6080 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241018",
+   "OBJECTID_1": 7,
+   "Situs_Address_Full": "7937 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241004",
+   "OBJECTID_1": 8,
+   "Situs_Address_Full": "4381 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241015",
+   "OBJECTID_1": 9,
+   "Situs_Address_Full": "3545 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241019",
+   "OBJECTID_1": 10,
+   "Situs_Address_Full": "5930 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241005",
+   "OBJECTID_1": 11,
+   "Situs_Address_Full": "6801 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241014",
+   "OBJECTID_1": 12,
+   "Situs_Address_Full": "811 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241020",
+   "OBJECTID_1": 13,
+   "Situs_Address_Full": "8914 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241006",
+   "OBJECTID_1": 14,
+   "Situs_Address_Full": "8140 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241013",
+   "OBJECTID_1": 15,
+   "Situs_Address_Full": "7392 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241021",
+   "OBJECTID_1": 16,
+   "Situs_Address_Full": "5778 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09201018",
+   "OBJECTID_1": 17,
+   "Situs_Address_Full": "6292 TEST ST",
+   "Year_Built": "1988"
+  },
+  {
+   "APN": "09241007",
+   "OBJECTID_1": 18,
+   "Situs_Address_Full": "200 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241022",
+   "OBJECTID_1": 19,
+   "Situs_Address_Full": "720 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241012",
+   "OBJECTID_1": 20,
+   "Situs_Address_Full": "1601 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241023",
+   "OBJECTID_1": 21,
+   "Situs_Address_Full": "3888 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241011",
+   "OBJECTID_1": 22,
+   "Situs_Address_Full": "7433 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241110",
+   "OBJECTID_1": 23,
+   "Situs_Address_Full": "1688 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241032",
+   "OBJECTID_1": 24,
+   "Situs_Address_Full": "8663 TEST ST",
+   "Year_Built": "1973"
+  },
+  {
+   "APN": "09241024",
+   "OBJECTID_1": 25,
+   "Situs_Address_Full": "5818 TEST ST",
+   "Year_Built": "1973"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/tcv2cMrq63AgvbHF/arcgis/rest/services/Parcels_Public_View/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -121.8820629,
+    37.4037923
+   ]
+  },
+  {
+   "centroid": [
+    -121.8830242,
+    37.4043096
+   ]
+  },
+  {
+   "centroid": [
+    -121.8831922,
+    37.4044041
+   ]
+  },
+  {
+   "centroid": [
+    -121.8827473,
+    37.4044376
+   ]
+  },
+  {
+   "centroid": [
+    -121.88334,
+    37.4044938
+   ]
+  },
+  {
+   "centroid": [
+    -121.8828966,
+    37.4045316
+   ]
+  },
+  {
+   "centroid": [
+    -121.8825457,
+    37.404567
+   ]
+  },
+  {
+   "centroid": [
+    -121.8834892,
+    37.4045827
+   ]
+  },
+  {
+   "centroid": [
+    -121.8830297,
+    37.4046211
+   ]
+  },
+  {
+   "centroid": [
+    -121.8823825,
+    37.4046496
+   ]
+  },
+  {
+   "centroid": [
+    -121.8836372,
+    37.4046721
+   ]
+  },
+  {
+   "centroid": [
+    -121.8831667,
+    37.4047041
+   ]
+  },
+  {
+   "centroid": [
+    -121.8822269,
+    37.4047256
+   ]
+  },
+  {
+   "centroid": [
+    -121.8837872,
+    37.4047627
+   ]
+  },
+  {
+   "centroid": [
+    -121.8833039,
+    37.4047869
+   ]
+  },
+  {
+   "centroid": [
+    -121.8820712,
+    37.4048015
+   ]
+  },
+  {
+   "centroid": [
+    -121.8815135,
+    37.4044486
+   ]
+  },
+  {
+   "centroid": [
+    -121.8839353,
+    37.4048519
+   ]
+  },
+  {
+   "centroid": [
+    -121.8819156,
+    37.4048775
+   ]
+  },
+  {
+   "centroid": [
+    -121.8834412,
+    37.4048698
+   ]
+  },
+  {
+   "centroid": [
+    -121.8817599,
+    37.4049534
+   ]
+  },
+  {
+   "centroid": [
+    -121.8835784,
+    37.4049527
+   ]
+  },
+  {
+   "centroid": [
+    -121.8841043,
+    37.4049552
+   ]
+  },
+  {
+   "centroid": [
+    -121.8827382,
+    37.4049629
+   ]
+  },
+  {
+   "centroid": [
+    -121.8815938,
+    37.4050374
+   ]
+  }
+ ],
+ "where": "1=1"
+}

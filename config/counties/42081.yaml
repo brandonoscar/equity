@@ -1,0 +1,24 @@
+source_id: pa.lycoming.parcels
+state: PA
+# Lycoming County (PA) parcels as republished on PASDA ('Lycoming County - Parcels 202603', a March
+# 2026 release; 51,439 rows on 2026-12-18). NO owner names: tax id, municipality and situs
+# (street, city, ZIP) only.
+layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/LycomingCounty/MapServer/0
+order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "081"}
+fields:
+  parcel_id: TXID_NMBR     # '10-001-100'
+  situs_line1: SITUS
+  situs_city: SITUS_CITY
+  situs_state: SITUS_ST
+  situs_zip: SITUS_ZIP
+value_basis: "No value fields in this layer (tax id, parcel key, municipality, situs and deeded acres only)."
+terms:
+  url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/LycomingCounty/MapServer/0
+  summary: "Lycoming County PA parcels (copyright 'Lycoming County, Pennsylvania'; 'Property or Parcel Boundaries of all known properties in Lycoming County, PA') served by PASDA, Pennsylvania's public geospatial clearinghouse at Penn State. Free REST, no login; 51,439 polygons on 2026-12-18. No licence or use-restriction text on the service or layer (read 2026-12-18). The county's own server (gis.lyco.org) publishes parcel ids only and a 2011 owner layer. mapservices.pasda.psu.edu /robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

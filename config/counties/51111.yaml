@@ -1,0 +1,44 @@
+source_id: va.lunenburg.parcels
+state: VA
+# Lunenburg County (VA) 'Tax Parcels' (Lunenburg_WL_P layer 10), the data service of the
+# County's Timmons Group MapInsights / WebLogistics parcel viewer, hosted in Timmons Group's
+# ArcGIS Online organization (item owner mapinsights_Timmons_Group, snippet 'Updated Service on
+# VM for Lunenburg MapInsights Application'; 16,429 rows on 2026-12-22, data last edited
+# 2026-11-19; ParcelID on every row, Account_Name on 15,963): tax parcel polygons joined to the
+# Commissioner of the Revenue's real estate record: owner, owner mailing address, situs
+# address, current land / structure / total values with their assessment year, state class.
+# The 466 polygons without an account (no owner, values or address) are not read.
+# Situs_Full_Address reads 'NONE' on parcels without a 911 address (filled on 8,278 rows);
+# 'NONE' is read as no address. Care_Of, the legal description and Business_Name are not
+# mapped. Most_Recent_Sale_Date is text ('11/13/2023 12:00:00 AM', a sale date) and
+# Most_Recent_Instrument / Deed ('DB-23-0001250', 'DB-195-179') have no recording date, so no
+# instrument is written.
+layer_url: https://services.arcgis.com/4fG3YBzBoefRGq66/arcgis/rest/services/Lunenburg_WL_P/FeatureServer/10
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "111"}
+filter: "Account_Name IS NOT NULL"   # rows joined to an assessment account (15,963)
+fields:
+  parcel_id: ParcelID    # '001-0A-0-1'
+  owner1: Account_Name
+  mail_line1: Account_Address
+  mail_line2: Account_Address2
+  mail_city: Account_City
+  mail_state: Account_State
+  mail_zip: Account_Zip
+  situs_line1: Situs_Full_Address
+  situs_state: {const: VA}
+  land_value: Crt_Land
+  total_value: Crt_Total
+  tax_year: Assessment_Year   # 2024 on 15,972 rows
+  land_use_desc: State_Class
+extra_pii: [Care_Of, Business_Name, Legal_Description1, Legal_Description2, Most_Recent_Grantor]
+value_basis: "Crt_Land / Crt_Total = the Commissioner of the Revenue's current real estate assessment of land and the parcel total (Crt_Total = Crt_Land + Crt_Main_Structures + Crt_Other_Structures on sampled rows; Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); Crt_Total is above 0 on 15,961 rows. tax_year = Assessment_Year as published (2024 on every row with an account: the year of the County's current general reassessment); the value is not moved to a later year. The structure parts, Crt_Land_Use (land-use value), the previous assessment (Pre_*) and the last sale are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=71d36869ea4d41d1b2f840c50c8a799a
+  summary: "ArcGIS Online item 'Lunenburg_WL_P' in Timmons Group's organization (Timmons-Group; item owner mapinsights_Timmons_Group), the County's GIS vendor hosting the data service of Lunenburg County's MapInsights parcel viewer; public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-22); no use restriction found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

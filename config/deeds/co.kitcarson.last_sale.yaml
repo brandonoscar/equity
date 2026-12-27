@@ -1,0 +1,28 @@
+source_id: co.kitcarson.last_sale
+state: CO
+county_fips: "08063"
+# Kit Carson County CO parcel layer (the layer co.kitcarson.parcels reads;
+# 9,818 rows, 8,073 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price, deed type and reception number.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 08063-<PIN>: the co.kitcarson.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/KitCarson_ParcelPolyJoin/FeatureServer/0
+where: "SALEDT IS NOT NULL AND SALEDT <> ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SALEDT, SALEP, DEEDTYPE, RECEPTION_NO]
+date_field: SALEDT
+single_partition: true
+date_format: {SALEDT: us text}
+uid: [PIN, SALEDT]
+doc_type: DEED
+doc_type_raw: Kit Carson County CO assessor last sale
+consideration: SALEP
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "08063"}   # = co.kitcarson.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=60180a8ac41f4128a642380743200778
+  summary: 'The co.kitcarson.parcels layer: public ArcGIS REST, no login, token or fee; the item or service carries no licence or use-restriction text (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

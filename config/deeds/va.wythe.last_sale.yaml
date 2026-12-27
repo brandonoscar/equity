@@ -1,0 +1,27 @@
+source_id: va.wythe.last_sale
+state: VA
+county_fips: "51197"
+# Wythe County VA parcel layer (the layer va.wythe.parcels reads; 28,460 rows, 25,159 with
+# LS_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. LS_BOOK / LS_PAGE
+# are the deed book and page or instrument number. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 51197-<SMAPNUM>: the va.wythe.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://services3.arcgis.com/QoaW7St2YeQIjL6d/arcgis/rest/services/Wythe_County_VA_WFL1/FeatureServer/6
+where: "OWNER1 IS NOT NULL AND SMAPNUM IS NOT NULL AND LS_DATE >= DATE '1901-01-01' AND LS_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, SMAPNUM, LS_DATE, LS_PRICE, LS_BOOK, LS_PAGE]
+date_field: LS_DATE
+single_partition: true
+uid: [SMAPNUM, LS_DATE]
+doc_type: DEED
+doc_type_raw: Wythe County VA assessor last sale
+consideration: LS_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: SMAPNUM, county_fips: "51197"}   # = va.wythe.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=35ab033d3d8247459ba1238c532c0e32
+  summary: "Wythe County (VA) GIS ArcGIS Online organization, item 'Wythe County VA_WFL1' (the 'Wythe County VA' web map's layers), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

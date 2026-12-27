@@ -1,0 +1,533 @@
+{
+ "attributes": [
+  {
+   "DeedBook": "332",
+   "DeedPage": "101",
+   "ImprovedValue": 240400,
+   "LandUseCode": "2",
+   "LandValue": 77700,
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 7081C4",
+   "OwnerAddress1": "8351 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "PIN": "102 10 8",
+   "ParcelAddress1": "1546 TEST ST",
+   "TotalValue": 318100,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "563",
+   "DeedPage": "236",
+   "ImprovedValue": 355000,
+   "LandUseCode": "2",
+   "LandValue": 77300,
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER E30AF5",
+   "OwnerAddress1": "6961 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "PIN": "102 10 12",
+   "ParcelAddress1": "5739 TEST ST",
+   "TotalValue": 432300,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1281",
+   "DeedPage": "545",
+   "ImprovedValue": 351400,
+   "LandUseCode": "2",
+   "LandValue": 49000,
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 68905A",
+   "OwnerAddress1": "7206 TEST ST",
+   "OwnerAddress2": "CRIMORA, VA 24431",
+   "PIN": "16B 1 14",
+   "ParcelAddress1": "6760 TEST ST",
+   "TotalValue": 400400,
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": null,
+   "DeedPage": null,
+   "ImprovedValue": 0,
+   "LandUseCode": "19",
+   "LandValue": 100,
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 1BEA65",
+   "OwnerAddress1": null,
+   "OwnerAddress2": ", 0",
+   "PIN": "41 212",
+   "ParcelAddress1": null,
+   "TotalValue": 100,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "439",
+   "DeedPage": "423",
+   "ImprovedValue": 500,
+   "LandUseCode": "2",
+   "LandValue": 66800,
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 209E10",
+   "OwnerAddress1": "8802 TEST ST",
+   "OwnerAddress2": "SPOTSYLVANIA, VA 22553",
+   "PIN": "16 1 1",
+   "ParcelAddress1": null,
+   "TotalValue": 67300,
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "93",
+   "DeedPage": "179",
+   "ImprovedValue": 181600,
+   "LandUseCode": "2",
+   "LandValue": 46600,
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 714379",
+   "OwnerAddress1": "8677 TEST ST",
+   "OwnerAddress2": "Louisa, VA 23093",
+   "PIN": "43 148",
+   "ParcelAddress1": "3148 TEST ST",
+   "TotalValue": 228200,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1018",
+   "DeedPage": "105",
+   "ImprovedValue": 168300,
+   "LandUseCode": "1",
+   "LandValue": 39000,
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 88A4A1",
+   "OwnerAddress1": "8422 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "PIN": "40A2 3 63",
+   "ParcelAddress1": "1065 TEST ST",
+   "TotalValue": 207300,
+   "ZONING": "TOWN"
+  },
+  {
+   "DeedBook": "1050",
+   "DeedPage": "137",
+   "ImprovedValue": 277500,
+   "LandUseCode": "2",
+   "LandValue": 59300,
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER B38EAD",
+   "OwnerAddress1": "3990 TEST ST",
+   "OwnerAddress2": "MIDLOTHIAN, VA 23113",
+   "PIN": "13A318 1",
+   "ParcelAddress1": "6521 TEST ST",
+   "TotalValue": 336800,
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1465",
+   "DeedPage": "156",
+   "ImprovedValue": 473100,
+   "LandUseCode": "2",
+   "LandValue": 82800,
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 61E22A",
+   "OwnerAddress1": "2888 TEST ST",
+   "OwnerAddress2": "MONTPELIER, VA 23192",
+   "PIN": "93 16 11",
+   "ParcelAddress1": "7309 TEST ST",
+   "TotalValue": 555900,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1504",
+   "DeedPage": "928",
+   "ImprovedValue": 108800,
+   "LandUseCode": "2",
+   "LandValue": 80100,
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER E77C83",
+   "OwnerAddress1": "1041 TEST ST",
+   "OwnerAddress2": "MINERAL, VA 23117",
+   "PIN": "38 12 D",
+   "ParcelAddress1": "6430 TEST ST",
+   "TotalValue": 188900,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1591",
+   "DeedPage": "454",
+   "ImprovedValue": 114300,
+   "LandUseCode": "1",
+   "LandValue": 20000,
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 8D4133",
+   "OwnerAddress1": "6986 TEST ST",
+   "OwnerAddress2": "MINERAL, VA 23117",
+   "PIN": "43B2 228 1",
+   "ParcelAddress1": "3687 TEST ST",
+   "TotalValue": 134300,
+   "ZONING": "TOWN"
+  },
+  {
+   "DeedBook": "1298",
+   "DeedPage": "747",
+   "ImprovedValue": 3400,
+   "LandUseCode": "7",
+   "LandValue": 205600,
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER F575A3",
+   "OwnerAddress1": "4376 TEST ST",
+   "OwnerAddress2": "FORK UNION, VA 23055",
+   "PIN": "40 217",
+   "ParcelAddress1": null,
+   "TotalValue": 53600,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "868",
+   "DeedPage": "629",
+   "ImprovedValue": 0,
+   "LandUseCode": "2",
+   "LandValue": 27500,
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER C8275A",
+   "OwnerAddress1": "5296 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "PIN": "24 1 1",
+   "ParcelAddress1": null,
+   "TotalValue": 27500,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1577",
+   "DeedPage": "550",
+   "ImprovedValue": 66600,
+   "LandUseCode": "2",
+   "LandValue": 53400,
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 63E5A7",
+   "OwnerAddress1": "1459 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "PIN": "98 9 A3B1B",
+   "ParcelAddress1": "3544 TEST ST",
+   "TotalValue": 120000,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "57",
+   "DeedPage": "194",
+   "ImprovedValue": 222900,
+   "LandUseCode": "2",
+   "LandValue": 67200,
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 3F48AD",
+   "OwnerAddress1": "2256 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "PIN": "63 39",
+   "ParcelAddress1": "358 TEST ST",
+   "TotalValue": 290100,
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "473",
+   "DeedPage": "834",
+   "ImprovedValue": 234400,
+   "LandUseCode": "2",
+   "LandValue": 42900,
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 5F97B4",
+   "OwnerAddress1": "6821 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "PIN": "40 9 2",
+   "ParcelAddress1": "4146 TEST ST",
+   "TotalValue": 277300,
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1942",
+   "DeedPage": "273",
+   "ImprovedValue": 0,
+   "LandUseCode": "2",
+   "LandValue": 108300,
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER F6B7BC",
+   "OwnerAddress1": "446 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "PIN": "34 31A1",
+   "ParcelAddress1": null,
+   "TotalValue": 7000,
+   "ZONING": "A1"
+  },
+  {
+   "DeedBook": "1867",
+   "DeedPage": "674",
+   "ImprovedValue": 150700,
+   "LandUseCode": "7",
+   "LandValue": 71300,
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER FD0B21",
+   "OwnerAddress1": "8838 TEST ST",
+   "OwnerAddress2": "MINERAL, VA 23117",
+   "PIN": "73 8 2",
+   "ParcelAddress1": "7383 TEST ST",
+   "TotalValue": 222000,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1864",
+   "DeedPage": "272",
+   "ImprovedValue": 122700,
+   "LandUseCode": "2",
+   "LandValue": 17400,
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 159489",
+   "OwnerAddress1": "7488 TEST ST",
+   "OwnerAddress2": "STAFFORD, VA 22554",
+   "PIN": "13A2 9 931",
+   "ParcelAddress1": "4849 TEST ST",
+   "TotalValue": 140100,
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1422",
+   "DeedPage": "602",
+   "ImprovedValue": 1013400,
+   "LandUseCode": "2",
+   "LandValue": 345800,
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER E5ADC7",
+   "OwnerAddress1": "4314 TEST ST",
+   "OwnerAddress2": "RAPIDAN, VA 22733",
+   "PIN": "17A 2 52",
+   "ParcelAddress1": "6316 TEST ST",
+   "TotalValue": 1359200,
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1568",
+   "DeedPage": "189",
+   "ImprovedValue": 335200,
+   "LandUseCode": "7",
+   "LandValue": 190400,
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER BF992B",
+   "OwnerAddress1": "7215 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "PIN": "69 49",
+   "ParcelAddress1": "6997 TEST ST",
+   "TotalValue": 407900,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1286",
+   "DeedPage": "15",
+   "ImprovedValue": 201300,
+   "LandUseCode": "2",
+   "LandValue": 49500,
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 41E500",
+   "OwnerAddress1": "2889 TEST ST",
+   "OwnerAddress2": "GORDONSVILLE, VA 22942",
+   "PIN": "9 144",
+   "ParcelAddress1": "1745 TEST ST",
+   "TotalValue": 250800,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1562",
+   "DeedPage": "90",
+   "ImprovedValue": 0,
+   "LandUseCode": "7",
+   "LandValue": 146300,
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER B2EEB2",
+   "OwnerAddress1": "1196 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG, VA 22407",
+   "PIN": "72 56",
+   "ParcelAddress1": null,
+   "TotalValue": 16800,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "2005",
+   "DeedPage": "372",
+   "ImprovedValue": 396600,
+   "LandUseCode": "2",
+   "LandValue": 46200,
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 37F67B INC",
+   "OwnerAddress1": "2044 TEST ST",
+   "OwnerAddress2": "Fredericksburg, VA 22407",
+   "PIN": "72 94",
+   "ParcelAddress1": "4116 TEST ST",
+   "TotalValue": 442800,
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1882",
+   "DeedPage": "143",
+   "ImprovedValue": 0,
+   "LandUseCode": "7",
+   "LandValue": 154000,
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER EE93A4",
+   "OwnerAddress1": "5464 TEST ST",
+   "OwnerAddress2": "MANASSAS, VA 20112",
+   "PIN": "59 14",
+   "ParcelAddress1": null,
+   "TotalValue": 16700,
+   "ZONING": "A2"
+  }
+ ],
+ "layer": "https://services.arcgis.com/JpCRGiMdPvzLX1GI/arcgis/rest/services/Louisa_WL_P/FeatureServer/25",
+ "shapes": [
+  {
+   "centroid": [
+    -77.8063546,
+    37.7851887
+   ]
+  },
+  {
+   "centroid": [
+    -77.8083197,
+    37.7860306
+   ]
+  },
+  {
+   "centroid": [
+    -77.8836897,
+    38.0993763
+   ]
+  },
+  {
+   "centroid": [
+    -77.9631639,
+    38.0160684
+   ]
+  },
+  {
+   "centroid": [
+    -77.8980099,
+    38.0876821
+   ]
+  },
+  {
+   "centroid": [
+    -77.8758527,
+    38.0034745
+   ]
+  },
+  {
+   "centroid": [
+    -78.0025906,
+    38.0274743
+   ]
+  },
+  {
+   "centroid": [
+    -78.009829,
+    38.1176671
+   ]
+  },
+  {
+   "centroid": [
+    -77.7646809,
+    37.8359322
+   ]
+  },
+  {
+   "centroid": [
+    -78.0909646,
+    38.0316086
+   ]
+  },
+  {
+   "centroid": [
+    -77.9034858,
+    38.0096276
+   ]
+  },
+  {
+   "centroid": [
+    -78.0163771,
+    38.0320412
+   ]
+  },
+  {
+   "centroid": [
+    -78.0570046,
+    38.0754508
+   ]
+  },
+  {
+   "centroid": [
+    -77.8253996,
+    37.8166535
+   ]
+  },
+  {
+   "centroid": [
+    -77.7371412,
+    37.9659905
+   ]
+  },
+  {
+   "centroid": [
+    -78.0149195,
+    38.0035911
+   ]
+  },
+  {
+   "centroid": [
+    -78.2730621,
+    38.0170247
+   ]
+  },
+  {
+   "centroid": [
+    -77.8683496,
+    37.9382159
+   ]
+  },
+  {
+   "centroid": [
+    -78.0225651,
+    38.1160464
+   ]
+  },
+  {
+   "centroid": [
+    -77.8393385,
+    38.0950015
+   ]
+  },
+  {
+   "centroid": [
+    -77.9971533,
+    37.9323425
+   ]
+  },
+  {
+   "centroid": [
+    -78.1816144,
+    38.1168746
+   ]
+  },
+  {
+   "centroid": [
+    -77.8879645,
+    37.9520866
+   ]
+  },
+  {
+   "centroid": [
+    -77.8764123,
+    37.9471338
+   ]
+  },
+  {
+   "centroid": [
+    -77.9096614,
+    37.9904779
+   ]
+  }
+ ],
+ "where": "1=1"
+}

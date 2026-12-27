@@ -1,0 +1,206 @@
+{
+ "layer": "https://services7.arcgis.com/RCWJhRS7e7htdepo/arcgis/rest/services/county_parcels/FeatureServer/0",
+ "rows": [
+  {
+   "FID": 1211,
+   "Grantor": "TESTOWNER C89F23",
+   "Parcel_Num": "14-010-250-005-00",
+   "SaleDate": 1706832000000,
+   "SaleLP": "1242/556",
+   "SalePrice": 110000
+  },
+  {
+   "FID": 1229,
+   "Grantor": "TESTOWNER 723AC3",
+   "Parcel_Num": "14-010-028-492-10",
+   "SaleDate": 1708905600000,
+   "SaleLP": "1242/2298",
+   "SalePrice": 25000
+  },
+  {
+   "FID": 2379,
+   "Grantor": "TESTOWNER EB8BFD",
+   "Parcel_Num": "14-020-021-112-00",
+   "SaleDate": 1708300800000,
+   "SaleLP": "1242/2190",
+   "SalePrice": 0
+  },
+  {
+   "FID": 2416,
+   "Grantor": "TESTOWNER 42668C",
+   "Parcel_Num": "14-020-021-147-00",
+   "SaleDate": 1705968000000,
+   "SaleLP": "1242/382",
+   "SalePrice": 125000
+  },
+  {
+   "FID": 2826,
+   "Grantor": "TESTOWNER 942E0D",
+   "Parcel_Num": "14-020-540-019-00",
+   "SaleDate": 1705536000000,
+   "SaleLP": "1241/1923",
+   "SalePrice": 152000
+  },
+  {
+   "FID": 3042,
+   "Grantor": "TESTOWNER F93863",
+   "Parcel_Num": "14-020-460-024-00",
+   "SaleDate": 1707436800000,
+   "SaleLP": "1242/1219",
+   "SalePrice": 170000
+  },
+  {
+   "FID": 5080,
+   "Grantor": "TESTOWNER 073276",
+   "Parcel_Num": "14-020-390-029-00",
+   "SaleDate": 1704153600000,
+   "SaleLP": "1241/936",
+   "SalePrice": 185000
+  },
+  {
+   "FID": 6390,
+   "Grantor": "TESTOWNER 4B43F7",
+   "Parcel_Num": "14-040-033-008-00",
+   "SaleDate": 1704758400000,
+   "SaleLP": "1241/1823",
+   "SalePrice": 227000
+  },
+  {
+   "FID": 6521,
+   "Grantor": "TESTOWNER 1829FE",
+   "Parcel_Num": "14-030-032-424-12",
+   "SaleDate": 1705622400000,
+   "SaleLP": "1241/2192",
+   "SalePrice": 204000
+  },
+  {
+   "FID": 8758,
+   "Grantor": "TESTOWNER 5EEB32",
+   "Parcel_Num": "14-040-033-005-14",
+   "SaleDate": 1706486400000,
+   "SaleLP": "1242/355",
+   "SalePrice": 60000
+  },
+  {
+   "FID": 9217,
+   "Grantor": "TESTOWNER 0AC534",
+   "Parcel_Num": "14-040-158-004-00",
+   "SaleDate": 1707350400000,
+   "SaleLP": "1242/2079",
+   "SalePrice": 0
+  },
+  {
+   "FID": 10016,
+   "Grantor": "TESTOWNER CD61B2",
+   "Parcel_Num": "14-051-562-010-00",
+   "SaleDate": 1707350400000,
+   "SaleLP": "1242/1036",
+   "SalePrice": 170000
+  },
+  {
+   "FID": 10055,
+   "Grantor": "TESTOWNER 0B15D6 LLC",
+   "Parcel_Num": "14-051-660-043-00",
+   "SaleDate": 1705017600000,
+   "SaleLP": "1241/1982",
+   "SalePrice": 145900
+  },
+  {
+   "FID": 10082,
+   "Grantor": "TESTOWNER 2E4028",
+   "Parcel_Num": "14-051-660-087-00",
+   "SaleDate": 1706832000000,
+   "SaleLP": "1242/1344",
+   "SalePrice": 147000
+  },
+  {
+   "FID": 10224,
+   "Grantor": "TESTOWNER 73A04C",
+   "Parcel_Num": "14-051-740-048-00",
+   "SaleDate": 1705536000000,
+   "SaleLP": "1241/2386",
+   "SalePrice": 174900
+  },
+  {
+   "FID": 12184,
+   "Grantor": "TESTOWNER CFDA3B",
+   "Parcel_Num": "14-070-011-020-00",
+   "SaleDate": 1706486400000,
+   "SaleLP": "1242/278",
+   "SalePrice": 170000
+  },
+  {
+   "FID": 12207,
+   "Grantor": "TESTOWNER 77BCA4",
+   "Parcel_Num": "14-070-011-005-31",
+   "SaleDate": 1708041600000,
+   "SaleLP": "1242/1678",
+   "SalePrice": 390000
+  },
+  {
+   "FID": 13203,
+   "Grantor": "TESTOWNER C4A242",
+   "Parcel_Num": "14-070-620-125-00",
+   "SaleDate": 1705622400000,
+   "SaleLP": "1241/2184",
+   "SalePrice": 640000
+  },
+  {
+   "FID": 14021,
+   "Grantor": "TESTOWNER C48DD2",
+   "Parcel_Num": "14-080-003-013-00",
+   "SaleDate": 1706140800000,
+   "SaleLP": "1242/174",
+   "SalePrice": 360000
+  },
+  {
+   "FID": 14139,
+   "Grantor": "TESTOWNER B82E36",
+   "Parcel_Num": "14-080-025-003-00",
+   "SaleDate": 1707091200000,
+   "SaleLP": "1242/492",
+   "SalePrice": 120000
+  },
+  {
+   "FID": 14149,
+   "Grantor": "TESTOWNER 539639",
+   "Parcel_Num": "14-080-026-018-00",
+   "SaleDate": 1705363200000,
+   "SaleLP": "1241/2288",
+   "SalePrice": 350000
+  },
+  {
+   "FID": 15216,
+   "Grantor": "TESTOWNER BFD8EA",
+   "Parcel_Num": "14-080-033-018-00",
+   "SaleDate": 1704326400000,
+   "SaleLP": "1241/749",
+   "SalePrice": 24000
+  },
+  {
+   "FID": 20557,
+   "Grantor": "TESTOWNER 2A120A",
+   "Parcel_Num": "14-100-300-006-00",
+   "SaleDate": 1704412800000,
+   "SaleLP": "1241/1188",
+   "SalePrice": 363900
+  },
+  {
+   "FID": 20856,
+   "Grantor": "TESTOWNER 6F8A03 INC",
+   "Parcel_Num": "14-100-450-006-00",
+   "SaleDate": 1705017600000,
+   "SaleLP": "1241/1694",
+   "SalePrice": 200000
+  },
+  {
+   "FID": 21533,
+   "Grantor": "TESTOWNER 798B65",
+   "Parcel_Num": "14-110-033-534-30",
+   "SaleDate": 1706745600000,
+   "SaleLP": "1242/524",
+   "SalePrice": 10000
+  }
+ ],
+ "where": "SaleDate >= DATE '2024-01-01' AND SaleDate < DATE '2025-01-01'"
+}

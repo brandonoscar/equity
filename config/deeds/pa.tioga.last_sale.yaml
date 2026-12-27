@@ -1,0 +1,29 @@
+source_id: pa.tioga.last_sale
+state: PA
+county_fips: "42117"
+# Tioga County PA parcel layer (the layer pa.tioga.parcels reads; 27,291 rows, 26,848 with
+# SLH_SALE_DATE on 2026-12-23): each parcel's latest sale as the layer carries it. SLH_INSTRUMENT
+# or SLH_BOOK_PG is the deed reference; SLH_QUALIFIED (the county's sale test) is kept as
+# doc_type_raw. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 42117-<REM_GIS_ID>: the
+# pa.tioga.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/01_Parcel_Fabric_CAMA_Lines_REG/MapServer/0
+where: "SLH_SALE_DATE >= DATE '1901-01-01' AND SLH_SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, REM_GIS_ID, SLH_SALE_DATE, SLH_PRICE, SLH_BOOK_PG, SLH_INSTRUMENT,
+         SLH_QUALIFIED]
+date_field: SLH_SALE_DATE
+single_partition: true
+uid: [REM_GIS_ID, SLH_SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: SLH_QUALIFIED}
+consideration: SLH_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: REM_GIS_ID, county_fips: "42117"}   # = pa.tioga.parcels parcel_id
+terms:
+  url: https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/01_Parcel_Fabric_CAMA_Lines_REG/MapServer/0
+  summary: "Tioga County (PA) GIS ArcGIS Server, service 01_Parcel_Fabric_CAMA_Lines_REG ('Parcel Fabric CAMA Lines Publishing'). Public REST, no login, token or fee; 27,289 rows on 2026-12-18. REM_INET_SUPPRESS (the CAMA's internet-suppress flag) is 0 on every row. No licence, copyright or use-restriction text on the service or layer (read 2026-12-18). tiogagis.tiogacountypa.us/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

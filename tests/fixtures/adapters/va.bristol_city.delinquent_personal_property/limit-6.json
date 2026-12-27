@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "name": "TESTOWNER 983CFC LLC",
+   "penalty_due": "90.00",
+   "tax_owed": "900.00",
+   "ticket": "990001",
+   "total_due": "1000.25",
+   "type_year": "PP  2025"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "name": "TESTOWNER 77B739",
+   "penalty_due": "90.00",
+   "tax_owed": "901.00",
+   "ticket": "990002",
+   "total_due": "1001.25",
+   "type_year": "PP  2025"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "name": "TESTOWNER 77B739",
+   "penalty_due": "90.00",
+   "tax_owed": "902.00",
+   "ticket": "990003",
+   "total_due": "1002.25",
+   "type_year": "PP  2025"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "name": "TESTOWNER 77B739",
+   "penalty_due": "90.00",
+   "tax_owed": "903.00",
+   "ticket": "990004",
+   "total_due": "1003.25",
+   "type_year": "ST  2025"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "name": "TESTOWNER 1399A7",
+   "penalty_due": "90.00",
+   "tax_owed": "904.00",
+   "ticket": "990005",
+   "total_due": "1004.25",
+   "type_year": "PP  2025"
+  },
+  {
+   "interest_due": "10.25",
+   "list_as_of": "2026-06-30",
+   "name": "TESTOWNER C0AB55",
+   "penalty_due": "90.00",
+   "tax_owed": "905.00",
+   "ticket": "990006",
+   "total_due": "1005.25",
+   "type_year": "PP  2025"
+  }
+ ],
+ "url": "https://www.bristolva.gov/DocumentCenter/View/6827/260630-Delinquent-Personal-Property"
+}

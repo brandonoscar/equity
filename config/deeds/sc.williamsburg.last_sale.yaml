@@ -1,0 +1,29 @@
+source_id: sc.williamsburg.last_sale
+state: SC
+county_fips: "45089"
+# Williamsburg County SC parcel layer (the layer sc.williamsburg.parcels reads; 28,824 rows,
+# 18,927 with taxSaleDat on 2026-12-23): each parcel's latest sale as the layer carries it.
+# taxSaleDat is M/D/YYYY text. taxDeedBoo / taxDeedPag are the deed book and page. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 45089-<MapNumber>: the sc.williamsburg.parcels
+# key. Read whole in one pass.
+api: arcgis
+layer_url: https://services9.arcgis.com/RvqSyw3diI7dTKo5/arcgis/rest/services/Georgetown_Williamsburg_Web_Map_WFL1/FeatureServer/4
+where: "MapNumber IS NOT NULL AND MapNumber <> '' AND taxName > ' ' AND taxSaleDat > ' ' AND taxSaleDat NOT LIKE '1/1/1900%'"
+order_by: [OBJECTID]
+select: [OBJECTID, MapNumber, taxSaleDat, taxSalesPr, taxDeedBoo, taxDeedPag]
+date_field: taxSaleDat
+date_format: {taxSaleDat: mdy}
+single_partition: true
+uid: [MapNumber, taxSaleDat]
+doc_type: DEED
+doc_type_raw: Williamsburg County SC assessor last sale
+consideration: taxSalesPr
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MapNumber, county_fips: "45089"}   # = sc.williamsburg.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=814624e3fafb491bb9641d4b668c4129
+  summary: "South Carolina Revenue and Fiscal Affairs Office ArcGIS Online organization (urlKey RFA), item 'Georgetown Williamsburg Web Map_WFL1' (its Williamsburg Parcels layer is the whole county), public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

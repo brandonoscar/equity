@@ -1,0 +1,23 @@
+source_id: mn.itasca.parcels
+state: MN
+# Itasca County (MN) tax parcels on the county's own server (80,788 rows on 2026-12-23): taxpayer name and
+# address. The statewide layer (mn.statewide.parcels) carries this county's parcels under the same ids, without owner names.
+layer_url: https://maps.co.itasca.mn.us/arcgis/rest/services/WAB_Maps/CornerCardOperationLayers/MapServer/1
+filter: "PRCL_NBR IS NOT NULL"
+order_by: OBJECTID
+location: rings   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000
+min_interval_s: 1.0
+county: {constant: "061"}
+fields:
+  parcel_id: PRCL_NBR        # '01-006-1101'
+  owner1: TAO_NAME           # 'LAST, FIRST & LAST, FIRST'
+  mail_full: {lines: [ADDR_1, ADDR_2, ADDR_3, ADDR_4]}
+  land_use_code: CLASS_CODE
+value_basis: "No values are mapped: LAND_EST, BUILDING and EMV are present without a year, and the statewide layer already gives this county's values. owner1 is the taxpayer of record; there is no owner field."
+terms:
+  url: https://maps.co.itasca.mn.us/arcgis/rest/services/WAB_Maps/CornerCardOperationLayers/MapServer
+  summary: "Itasca County (MN) public ArcGIS Server, no login, token or fee. No licence text or use restriction on the item or service (read 2026-12-23). maps.co.itasca.mn.us/robots.txt answers HTTP 404: no rules."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

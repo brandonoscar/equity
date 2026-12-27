@@ -1,0 +1,27 @@
+source_id: pa.crawford.last_sale
+state: PA
+county_fips: "42039"
+# Crawford County PA parcel layer (the layer pa.crawford.parcels reads;
+# 59,842 rows, 57,542 with a real date on 2026-12-23): each parcel's latest sale or deed
+# as the assessor carries it, with its price, book and page.
+# No seller or buyer is published. One DEED instrument per parcel and date, linked to
+# 42039-<CAMA_PIN>: the pa.crawford.parcels key. Placeholders (1900-01-01) and dates after today are left out.
+api: arcgis
+layer_url: https://services1.arcgis.com/CcJI8wbz22fo71LO/arcgis/rest/services/CivQuest_Core/FeatureServer/1
+where: "(PID IS NOT NULL) AND SLH_SALE_DATE > DATE '1900-01-02' AND SLH_SALE_DATE <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, CAMA_PIN, SLH_SALE_DATE, SLH_PRICE, SLH_BOOK, SLH_PAGE]
+date_field: SLH_SALE_DATE
+single_partition: true
+uid: [CAMA_PIN, SLH_SALE_DATE]
+doc_type: DEED
+doc_type_raw: Crawford County PA assessor last sale
+consideration: SLH_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CAMA_PIN, county_fips: "42039"}   # = pa.crawford.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=465fbb3560d743d9a4965711a75d6623
+  summary: 'The pa.crawford.parcels layer: public ArcGIS REST, no login, token or fee; item licence points to a county disclaimer PDF that answers 404 (dead link found for pa.crawford.parcels), so its text could not be read (read 2026-12-23). services*.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules). No names are read here.'
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

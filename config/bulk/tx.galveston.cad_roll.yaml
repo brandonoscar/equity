@@ -1,0 +1,103 @@
+# Galveston County, TX parcels: Galveston Central Appraisal District's 2026 certified appraisal
+# roll, a zip of True Automation PACS 8.0 appraisal export files (export of 2026-07-20, with the
+# 8.0.34 layout) on the district's 'Preliminary and Certified Roll Export' page
+# (https://galvestoncad.org/preliminary-and-certified-roll-export-data/, '2026 Certified Roll',
+# posted 2026-08). Point layer_url and csv.member at next year's file.
+#
+# Read by src/equity/adapters/csv_parcels.py like tx.guadalupe.parcels and tx.liberty.parcels
+# (same PACS 8.0 appraisal export, the same 9,714-character APPRAISAL_INFO.TXT record; positions
+# from the 'Appraisal Export Layout - 8.0.34' in the zip); the other members are not read. Owner
+# (the current appraisal owner block), mailing, situs, market value, homestead flag and state
+# category are mapped exactly as there. Confidential owners (Tax Code 25.025) have a blank
+# current-owner block, so they read as no owner (3 kept records have no name); parcel, value and
+# deed stay. prop_type_cd P, M and A rows and sup_action 'D' rows are dropped.
+#
+# Why a separate source: tx.galveston.parcels (config/counties/48167.yaml) and StratMap 2026
+# (tx.statewide.parcels) have Galveston's parcels with owners but no deed. The parcel id is
+# prop_id without its leading zeros, as StratMap writes PROP_ID, so parcel_uid (48167-<id>) is
+# the same: 175,870 of the 180,722 parcel ids here are StratMap PROP_IDs (StratMap has 184,864;
+# 2026-12-23). This source adds each parcel's deed of record, linked to the parcel.
+#
+# Checked 2026-12-23: 202,068 records, prop_val_yr 2026 on all but 3 fragments of a record cut
+# by a stray line break (prop_type_cd 'RK LL', no parcel id: they write nothing). Kept: R (real
+# property) 180,722, one per prop_id; dropped: P 15,198, MH 4,301, MN 1,844.
+# Deeds: deed_dt 'MMDDYYYY' on 159,279 kept records, blank on 21,446; no type column, so the
+# label is 'last deed of record'. deed_num is the clerk's instrument number 'YYYYNNNNNN' on
+# 140,958 (its first four digits are the deed year on 134,512): only that form is read. Not
+# read: blank 21,873; TODO(Brandon): '999-99-9999' film-code style references on 13,668 (1980s-
+# 1990s deeds; the district does not say what they are, so they are left out); words without a
+# number (about 3,000); 9- and 11-digit numbers (about 400, not the clerk's 10-digit form).
+# The volume and page columns mostly repeat the instrument number; a 1-4 digit volume and a 1-4
+# digit page together are read as volume/page (deed_ref_pattern; about 600 records). Written:
+# 140,966 deeds (140,774 by number, 192 by volume/page only), dated 1907-01-18 to 2026-12-18
+# (a few dates after the 2026-07-20 export are the district's typos; dates after the read are
+# dropped); dates before 1900-01-02 are left out. TODO(Brandon): 353 written deeds carry a
+# January 1 date (e.g. 1/1/2019 on a 2019 number), as in Guadalupe; kept as written, since the
+# district does not say they are placeholders.
+#
+# Not mapped: the land and improvement value parts, appraised_val, assessed_val, the
+# productivity values, the legal description, acreage, agents and the py_*/jan1_* owner blocks.
+source_id: tx.galveston.cad_roll
+state: TX
+layer_url: "https://galvestoncad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-WEB-EXPORT-W-EXPORT-LAYOUT.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "167"}      # FIPS 48167
+csv:
+  member: 2026-07-20_003459_APPRAISAL_INFO.TXT
+  encoding: cp1252           # one byte per character (the layout counts bytes); accented names
+  fixed_width:                 # [start, length], 1-based (Appraisal Export Layout 8.0.34)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_book_id: [1994, 20]
+    deed_book_page: [2014, 20]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: deed_num, pattern: "([0-9]{10})"}   # 'YYYYNNNNNN' clerk instrument number
+  deed_ref: [deed_book_id, deed_book_page]   # volume and page, both or neither (pattern below)
+  deed_date: {mmddyyyy: deed_dt}
+deed_ref_pattern: "^(?P<book>[0-9]{1,4})-(?P<page>[0-9]{1,4})$"
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Galveston Central Appraisal District 2026 certified market value (land, improvements, ag and timber market value; the layout's 'Property market value'), stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every kept record); Texas appraises as of January 1."
+terms:
+  url: https://galvestoncad.org/preliminary-and-certified-roll-export-data/
+  summary: "Galveston Central Appraisal District 'Preliminary and Certified Roll Export' page: zips of the PACS appraisal export for 2017-2026 ('2026 Certified Roll', with the export layout), free, no login, no form. No license, disclaimer, use, redistribution, commercial-use or automated-access clause on the page, the Public Data page or the home page, and no paid tier (read 2026-12-23); footer '© 2025 Copyright Galveston Central Appraisal District - Official Site'. galvestoncad.org/robots.txt: 'User-agent: * Disallow: /wp-admin/' (the wp-content files are allowed). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

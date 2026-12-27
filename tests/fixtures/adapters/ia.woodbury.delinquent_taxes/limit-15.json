@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "address": "",
+   "district": "0001 - GRANT/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "1",
+   "owner": "TESTOWNER 59AD67 LLC",
+   "parcel_number": "874428300002",
+   "published_amount": "348.00",
+   "sale_amount": "368.00"
+  },
+  {
+   "address": "",
+   "district": "0001 - GRANT/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "2",
+   "owner": "TESTOWNER 59AD67 LLC",
+   "parcel_number": "874428300003",
+   "published_amount": "585.00",
+   "sale_amount": "605.00"
+  },
+  {
+   "address": "",
+   "district": "0001 - GRANT/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "3",
+   "owner": "TESTOWNER 59AD67 LLC",
+   "parcel_number": "874429400001",
+   "published_amount": "586.00",
+   "sale_amount": "606.00"
+  },
+  {
+   "address": "",
+   "district": "0001 - GRANT/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "4",
+   "owner": "TESTOWNER 59AD67 LLC",
+   "parcel_number": "874429400004",
+   "published_amount": "171.00",
+   "sale_amount": "191.00"
+  },
+  {
+   "address": "",
+   "district": "0001 - GRANT/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "5",
+   "owner": "TESTOWNER 59AD67 LLC",
+   "parcel_number": "874429400005",
+   "published_amount": "413.00",
+   "sale_amount": "433.00"
+  },
+  {
+   "address": "2069 TEST ST",
+   "district": "0003 - LITTLE SX/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "6",
+   "owner": "TESTOWNER C7E12A",
+   "parcel_number": "864413200009",
+   "published_amount": "493.00",
+   "sale_amount": "513.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "7",
+   "owner": "TESTOWNER 3883C5",
+   "parcel_number": "874316300002",
+   "published_amount": "259.00",
+   "sale_amount": "279.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "8",
+   "owner": "TESTOWNER 3883C5",
+   "parcel_number": "874316300006",
+   "published_amount": "502.00",
+   "sale_amount": "522.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "9",
+   "owner": "TESTOWNER 3883C5",
+   "parcel_number": "874317400004",
+   "published_amount": "213.00",
+   "sale_amount": "233.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "10",
+   "owner": "TESTOWNER 3883C5",
+   "parcel_number": "874317400006",
+   "published_amount": "448.00",
+   "sale_amount": "468.00"
+  },
+  {
+   "address": "5859 TEST ST",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "11",
+   "owner": "TESTOWNER 68A81A",
+   "parcel_number": "874316200005",
+   "published_amount": "192.00",
+   "sale_amount": "212.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "12",
+   "owner": "TESTOWNER B84867",
+   "parcel_number": "874309400001",
+   "published_amount": "943.00",
+   "sale_amount": "963.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "13",
+   "owner": "TESTOWNER B84867",
+   "parcel_number": "874309400003",
+   "published_amount": "807.00",
+   "sale_amount": "827.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "14",
+   "owner": "TESTOWNER B84867",
+   "parcel_number": "874309400005",
+   "published_amount": "661.00",
+   "sale_amount": "681.00"
+  },
+  {
+   "address": "",
+   "district": "0004 - MILLER/MAPLE VALLEY ANTHON OTO SCH",
+   "item_number": "15",
+   "owner": "TESTOWNER B84867",
+   "parcel_number": "874316100004",
+   "published_amount": "185.00",
+   "sale_amount": "205.00"
+  }
+ ],
+ "url": "https://www.woodburycountyiowa.gov/files/treasurer/delinquent_tax_listing_2026_50422.pdf"
+}

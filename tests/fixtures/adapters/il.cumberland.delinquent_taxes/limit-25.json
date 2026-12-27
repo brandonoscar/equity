@@ -1,0 +1,256 @@
+{
+ "layer": "https://services3.arcgis.com/wLNQBWR5Fy6KPoGg/arcgis/rest/services/Parcel_CumberlandIL/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 61,
+   "mailto_address1": "2598 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TRILLA IL 62469",
+   "owner1_name": "TESTOWNER DC49A6",
+   "parcel_number": "02-30-201-004",
+   "tax_billed": 375.14,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 250,
+   "mailto_address1": "555 TEST ST",
+   "mailto_address2": "5060 TEST ST",
+   "mailto_csz": "LAKE OZARK MO 65049",
+   "owner1_name": "TESTOWNER BA9127",
+   "parcel_number": "03-26-100-003",
+   "tax_billed": 1711.76,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 252,
+   "mailto_address1": "555 TEST ST",
+   "mailto_address2": "5060 TEST ST",
+   "mailto_csz": "LAKE OZARK MO 65049",
+   "owner1_name": "TESTOWNER BA9127",
+   "parcel_number": "03-26-100-005",
+   "tax_billed": 862,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 256,
+   "mailto_address1": "555 TEST ST",
+   "mailto_address2": "5060 TEST ST",
+   "mailto_csz": "LAKE OZARK MO 65049",
+   "owner1_name": "TESTOWNER BA9127",
+   "parcel_number": "03-26-200-004",
+   "tax_billed": 234,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 260,
+   "mailto_address1": "555 TEST ST",
+   "mailto_address2": "5060 TEST ST",
+   "mailto_csz": "LAKE OZARK MO 65049",
+   "owner1_name": "TESTOWNER BA9127",
+   "parcel_number": "03-26-200-007",
+   "tax_billed": 237.84,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 288,
+   "mailto_address1": "555 TEST ST",
+   "mailto_address2": "5060 TEST ST",
+   "mailto_csz": "LAKE OZARK MO 65049",
+   "owner1_name": "TESTOWNER BA9127",
+   "parcel_number": "03-27-200-013",
+   "tax_billed": 129.92,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 346,
+   "mailto_address1": "9098 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "GREENUP IL 62428",
+   "owner1_name": "TESTOWNER 906028",
+   "parcel_number": "03-30-101-002",
+   "tax_billed": 98.8,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 348,
+   "mailto_address1": "4386 TEST ST",
+   "mailto_address2": "6938 TEST ST",
+   "mailto_csz": "JANESVILLE IL 624350000",
+   "owner1_name": "TESTOWNER F3BCC3",
+   "parcel_number": "03-30-101-004",
+   "tax_billed": 90.58,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 350,
+   "mailto_address1": "1271 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "MATTOON IL 61938",
+   "owner1_name": "TESTOWNER E9350A",
+   "parcel_number": "03-30-102-001",
+   "tax_billed": 62.36,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 354,
+   "mailto_address1": "6060 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "JANESVILLE IL 62435",
+   "owner1_name": "TESTOWNER 004A75",
+   "parcel_number": "03-30-102-005",
+   "tax_billed": 235.92,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 358,
+   "mailto_address1": "6060 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "JANESVILLE IL 62435",
+   "owner1_name": "TESTOWNER 004A75",
+   "parcel_number": "03-30-103-002",
+   "tax_billed": 156.24,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 360,
+   "mailto_address1": "6060 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "JANESVILLE IL 62435",
+   "owner1_name": "TESTOWNER 004A75",
+   "parcel_number": "03-30-103-004",
+   "tax_billed": 610.38,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 386,
+   "mailto_address1": "4622 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "BELLEVILLE IL 62222",
+   "owner1_name": "TESTOWNER CC85B3",
+   "parcel_number": "03-30-203-001",
+   "tax_billed": 429.4,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 461,
+   "mailto_address1": "1971 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TOLEDO IL 62468",
+   "owner1_name": "TESTOWNER 3DD43D",
+   "parcel_number": "08-30-310-002",
+   "tax_billed": 1924.3,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 481,
+   "mailto_address1": "1205 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "JEWETT IL 62436",
+   "owner1_name": "TESTOWNER 9E07CF",
+   "parcel_number": "08-30-312-003",
+   "tax_billed": 978.92,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 555,
+   "mailto_address1": "1205 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "JEWETT IL 62436",
+   "owner1_name": "TESTOWNER 9E07CF",
+   "parcel_number": "08-30-402-008",
+   "tax_billed": 163.72,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 576,
+   "mailto_address1": "6806 TEST ST",
+   "mailto_address2": "1264 TEST ST",
+   "mailto_csz": "SAINT LOUIS MO 63101",
+   "owner1_name": "TESTOWNER CBAB9E",
+   "parcel_number": "08-30-404-002",
+   "tax_billed": 327.42,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 591,
+   "mailto_address1": "2347 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "JEWETT IL 62436",
+   "owner1_name": "TESTOWNER B3CC41",
+   "parcel_number": "08-30-406-008",
+   "tax_billed": 561.96,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 592,
+   "mailto_address1": "6809 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TOLEDO IL 62468",
+   "owner1_name": "TESTOWNER BDBA95",
+   "parcel_number": "08-30-406-009",
+   "tax_billed": 218.58,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 766,
+   "mailto_address1": "6261 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "ASHMORE IL 61912",
+   "owner1_name": "TESTOWNER 6F69A8",
+   "parcel_number": "08-31-116-001",
+   "tax_billed": 192.06,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 778,
+   "mailto_address1": "3328 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TOLEDO IL 62468",
+   "owner1_name": "TESTOWNER 8CCBF5",
+   "parcel_number": "08-31-116-014",
+   "tax_billed": 584.2,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 804,
+   "mailto_address1": "4532 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "TOLEDO IL 62468",
+   "owner1_name": "TESTOWNER 09D427",
+   "parcel_number": "08-31-118-015",
+   "tax_billed": 228.68,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 964,
+   "mailto_address1": "7299 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "NEOGA IL 62447",
+   "owner1_name": "TESTOWNER A1A599",
+   "parcel_number": "06-08-341-007",
+   "tax_billed": 1010,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1455,
+   "mailto_address1": "6842 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "NEOGA IL 62447",
+   "owner1_name": "TESTOWNER EABBDA",
+   "parcel_number": "06-08-403-007",
+   "tax_billed": 128.22,
+   "taxbill_year": 2025
+  },
+  {
+   "OBJECTID": 1464,
+   "mailto_address1": "2648 TEST ST",
+   "mailto_address2": "",
+   "mailto_csz": "NEOGA IL 62447",
+   "owner1_name": "TESTOWNER 2E2931",
+   "parcel_number": "06-08-403-008",
+   "tax_billed": 128.22,
+   "taxbill_year": 2025
+  }
+ ],
+ "where": "(tax_billed > 0 AND install_1_paid_by = '' AND install_2_paid_by = '' AND install_2_paid_date = '')"
+}

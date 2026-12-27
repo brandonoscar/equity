@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "Addres2": null,
+   "Address1": "6088 TEST ST",
+   "BuildingValue": 571100,
+   "City": "GRAY",
+   "LandValue": 136300,
+   "Location_1": "TESTOWNER C5F0DC",
+   "MapLot": "015-026-045-006",
+   "OBJECTID": 1,
+   "Owner_Name": "TESTOWNER 54933C",
+   "State": "ME",
+   "TotalValue": 707400,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "2614 TEST ST",
+   "BuildingValue": 237300,
+   "City": "GRAY",
+   "LandValue": 124700,
+   "Location_1": "TESTOWNER 988006",
+   "MapLot": "017-003-013-001",
+   "OBJECTID": 2,
+   "Owner_Name": "TESTOWNER 1EC29C",
+   "State": "ME",
+   "TotalValue": 362000,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "6056 TEST ST",
+   "BuildingValue": 27900,
+   "City": "GRAY",
+   "LandValue": 122200,
+   "Location_1": "TESTOWNER A728CC",
+   "MapLot": "017-003-013-003",
+   "OBJECTID": 3,
+   "Owner_Name": "TESTOWNER 5A2A7F",
+   "State": "ME",
+   "TotalValue": 150100,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "1792 TEST ST",
+   "BuildingValue": 373500,
+   "City": "GRAY",
+   "LandValue": 125900,
+   "Location_1": "TESTOWNER 72F070",
+   "MapLot": "017-003-013-002",
+   "OBJECTID": 4,
+   "Owner_Name": "TESTOWNER 92DFD8",
+   "State": "ME",
+   "TotalValue": 499400,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "2873 TEST ST",
+   "BuildingValue": 227100,
+   "City": "AUBURN",
+   "LandValue": 124500,
+   "Location_1": "TESTOWNER 136046",
+   "MapLot": "017-003-007-000",
+   "OBJECTID": 5,
+   "Owner_Name": "TESTOWNER 9EE4D0",
+   "State": "ME",
+   "TotalValue": 351600,
+   "Zip": "04210"
+  },
+  {
+   "Addres2": null,
+   "Address1": "4733 TEST ST",
+   "BuildingValue": 0,
+   "City": "DEERFIELD",
+   "LandValue": 12900,
+   "Location_1": "TESTOWNER 009FE6",
+   "MapLot": "018-307-001-002",
+   "OBJECTID": 6,
+   "Owner_Name": "TESTOWNER BA54EB",
+   "State": "MA",
+   "TotalValue": 12900,
+   "Zip": "01342"
+  },
+  {
+   "Addres2": null,
+   "Address1": "8614 TEST ST",
+   "BuildingValue": 0,
+   "City": "AUBURN",
+   "LandValue": 28600,
+   "Location_1": "TESTOWNER 009FE6",
+   "MapLot": "018-307-001-000",
+   "OBJECTID": 7,
+   "Owner_Name": "TESTOWNER AACFB6",
+   "State": "ME",
+   "TotalValue": 28600,
+   "Zip": "04210"
+  },
+  {
+   "Addres2": null,
+   "Address1": "5870 TEST ST",
+   "BuildingValue": 1832400,
+   "City": "GRAY",
+   "LandValue": 169200,
+   "Location_1": "TESTOWNER 6F804D",
+   "MapLot": "021-026-005-000",
+   "OBJECTID": 8,
+   "Owner_Name": "TESTOWNER 0E220E LLC",
+   "State": "ME",
+   "TotalValue": 2001600,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "1190 TEST ST",
+   "BuildingValue": 401500,
+   "City": "GRAY",
+   "LandValue": 136400,
+   "Location_1": "TESTOWNER 044E09",
+   "MapLot": "026-045-040-006",
+   "OBJECTID": 9,
+   "Owner_Name": "TESTOWNER 16DB5D",
+   "State": "ME",
+   "TotalValue": 537900,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "1877 TEST ST",
+   "BuildingValue": 438100,
+   "City": "PORTLAND",
+   "LandValue": 319800,
+   "Location_1": "TESTOWNER 947408",
+   "MapLot": "027-020-009-002",
+   "OBJECTID": 10,
+   "Owner_Name": "TESTOWNER 9E000D LLC",
+   "State": "ME",
+   "TotalValue": 757900,
+   "Zip": "04102"
+  },
+  {
+   "Addres2": null,
+   "Address1": "8823 TEST ST",
+   "BuildingValue": 0,
+   "City": "GRAY",
+   "LandValue": 263000,
+   "Location_1": "TESTOWNER CD8ABE",
+   "MapLot": "030-039-032-000",
+   "OBJECTID": 11,
+   "Owner_Name": "TESTOWNER F9918E",
+   "State": "ME",
+   "TotalValue": 263000,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "5792 TEST ST",
+   "BuildingValue": 196200,
+   "City": "GRAY",
+   "LandValue": 137600,
+   "Location_1": "TESTOWNER C0EEEE",
+   "MapLot": "005-016-050-000",
+   "OBJECTID": 12,
+   "Owner_Name": "TESTOWNER F78D2E",
+   "State": "ME",
+   "TotalValue": 333800,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "658 TEST ST",
+   "BuildingValue": 187800,
+   "City": "GRAY",
+   "LandValue": 137500,
+   "Location_1": "TESTOWNER F1382E",
+   "MapLot": "005-016-085-000",
+   "OBJECTID": 13,
+   "Owner_Name": "TESTOWNER 1F1256",
+   "State": "ME",
+   "TotalValue": 325300,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "3257 TEST ST",
+   "BuildingValue": 0,
+   "City": "GRAY",
+   "LandValue": 105000,
+   "Location_1": "TESTOWNER 03EB3B",
+   "MapLot": "015-021-004-000",
+   "OBJECTID": 14,
+   "Owner_Name": "TESTOWNER 9442EF",
+   "State": "ME",
+   "TotalValue": 105000,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": "TESTOWNER EA6754",
+   "Address1": "4166 TEST ST",
+   "BuildingValue": 193100,
+   "City": "AUBURN",
+   "LandValue": 139400,
+   "Location_1": "TESTOWNER 0DD788",
+   "MapLot": "015-021-006-000",
+   "OBJECTID": 15,
+   "Owner_Name": "TESTOWNER D5D69E",
+   "State": "ME",
+   "TotalValue": 332500,
+   "Zip": "04210"
+  },
+  {
+   "Addres2": null,
+   "Address1": "6864 TEST ST",
+   "BuildingValue": 231400,
+   "City": "GRAY",
+   "LandValue": 174000,
+   "Location_1": "TESTOWNER 70B63F",
+   "MapLot": "015-021-005-000",
+   "OBJECTID": 16,
+   "Owner_Name": "TESTOWNER F6545F",
+   "State": "ME",
+   "TotalValue": 405400,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "7091 TEST ST",
+   "BuildingValue": 185200,
+   "City": "GRAY",
+   "LandValue": 137600,
+   "Location_1": "TESTOWNER 69C54F",
+   "MapLot": "005-016-032-000",
+   "OBJECTID": 17,
+   "Owner_Name": "TESTOWNER 9BDB91",
+   "State": "ME",
+   "TotalValue": 322800,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "7441 TEST ST",
+   "BuildingValue": 319000,
+   "City": "GRAY",
+   "LandValue": 121000,
+   "Location_1": "TESTOWNER B1C676",
+   "MapLot": "004-105-051-000",
+   "OBJECTID": 18,
+   "Owner_Name": "TESTOWNER E4669A",
+   "State": "ME",
+   "TotalValue": 440000,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "3310 TEST ST",
+   "BuildingValue": 454800,
+   "City": "GRAY",
+   "LandValue": 145200,
+   "Location_1": "TESTOWNER 714BFC",
+   "MapLot": "007-005-019-022",
+   "OBJECTID": 19,
+   "Owner_Name": "TESTOWNER EDAFDB",
+   "State": "ME",
+   "TotalValue": 600000,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "3357 TEST ST",
+   "BuildingValue": 256600,
+   "City": "GRAY",
+   "LandValue": 138400,
+   "Location_1": "TESTOWNER 93D145",
+   "MapLot": "005-016-064-000",
+   "OBJECTID": 20,
+   "Owner_Name": "TESTOWNER 95BE85",
+   "State": "ME",
+   "TotalValue": 395000,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "3996 TEST ST",
+   "BuildingValue": 363200,
+   "City": "GRAY",
+   "LandValue": 137500,
+   "Location_1": "TESTOWNER 5780D8",
+   "MapLot": "005-016-094-000",
+   "OBJECTID": 21,
+   "Owner_Name": "TESTOWNER F73D44",
+   "State": "ME",
+   "TotalValue": 500700,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "6091 TEST ST",
+   "BuildingValue": 412000,
+   "City": "GRAY",
+   "LandValue": 137500,
+   "Location_1": "TESTOWNER 015D3F",
+   "MapLot": "004-011-025-000",
+   "OBJECTID": 22,
+   "Owner_Name": "TESTOWNER C85E59",
+   "State": "ME",
+   "TotalValue": 549500,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "5511 TEST ST",
+   "BuildingValue": 127800,
+   "City": "GRAY",
+   "LandValue": 104200,
+   "Location_1": "TESTOWNER AEC44A",
+   "MapLot": "004-011-017-000",
+   "OBJECTID": 23,
+   "Owner_Name": "TESTOWNER 66A4E6",
+   "State": "ME",
+   "TotalValue": 232000,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "2234 TEST ST",
+   "BuildingValue": 256600,
+   "City": "GRAY",
+   "LandValue": 137800,
+   "Location_1": "TESTOWNER 0CB716",
+   "MapLot": "005-016-086-000",
+   "OBJECTID": 24,
+   "Owner_Name": "TESTOWNER C29F9E",
+   "State": "ME",
+   "TotalValue": 394400,
+   "Zip": "04039"
+  },
+  {
+   "Addres2": null,
+   "Address1": "128 TEST ST",
+   "BuildingValue": 182700,
+   "City": "GRAY",
+   "LandValue": 137600,
+   "Location_1": "TESTOWNER 646DFB",
+   "MapLot": "005-016-033-000",
+   "OBJECTID": 25,
+   "Owner_Name": "TESTOWNER 694F7F",
+   "State": "ME",
+   "TotalValue": 320300,
+   "Zip": "04039"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/6rdFM2yuFcLY3Shu/arcgis/rest/services/TaxParcels2026/FeatureServer/12",
+ "shapes": [
+  {
+   "centroid": [
+    -70.3119728,
+    43.919353
+   ]
+  },
+  {
+   "centroid": [
+    -70.4103199,
+    43.9117406
+   ]
+  },
+  {
+   "centroid": [
+    -70.410093,
+    43.9104836
+   ]
+  },
+  {
+   "centroid": [
+    -70.4105669,
+    43.9111096
+   ]
+  },
+  {
+   "centroid": [
+    -70.4109853,
+    43.9122491
+   ]
+  },
+  {
+   "centroid": [
+    -70.3873903,
+    43.9079098
+   ]
+  },
+  {
+   "centroid": [
+    -70.3815949,
+    43.9073363
+   ]
+  },
+  {
+   "centroid": [
+    -70.3233496,
+    43.9073085
+   ]
+  },
+  {
+   "centroid": [
+    -70.357856,
+    43.9032007
+   ]
+  },
+  {
+   "centroid": [
+    -70.3433236,
+    43.9016182
+   ]
+  },
+  {
+   "centroid": [
+    -70.2767543,
+    43.9022014
+   ]
+  },
+  {
+   "centroid": [
+    -70.3474608,
+    43.9370186
+   ]
+  },
+  {
+   "centroid": [
+    -70.3425564,
+    43.937128
+   ]
+  },
+  {
+   "centroid": [
+    -70.3215019,
+    43.9220991
+   ]
+  },
+  {
+   "centroid": [
+    -70.3253452,
+    43.9241761
+   ]
+  },
+  {
+   "centroid": [
+    -70.3226542,
+    43.9230472
+   ]
+  },
+  {
+   "centroid": [
+    -70.3503234,
+    43.9369716
+   ]
+  },
+  {
+   "centroid": [
+    -70.3573988,
+    43.9369087
+   ]
+  },
+  {
+   "centroid": [
+    -70.3762656,
+    43.9361523
+   ]
+  },
+  {
+   "centroid": [
+    -70.3401284,
+    43.9368305
+   ]
+  },
+  {
+   "centroid": [
+    -70.3447402,
+    43.9369357
+   ]
+  },
+  {
+   "centroid": [
+    -70.3535705,
+    43.9371372
+   ]
+  },
+  {
+   "centroid": [
+    -70.3507053,
+    43.9371976
+   ]
+  },
+  {
+   "centroid": [
+    -70.342003,
+    43.936833
+   ]
+  },
+  {
+   "centroid": [
+    -70.3494449,
+    43.9367532
+   ]
+  }
+ ],
+ "where": "(MapLot IS NOT NULL AND Owner_Name > ' ') AND (1=1)"
+}

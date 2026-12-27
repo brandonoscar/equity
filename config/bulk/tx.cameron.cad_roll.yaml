@@ -1,0 +1,103 @@
+# Cameron County, TX parcels: Cameron Appraisal District's 2026 certified appraisal roll, a zip
+# of True Automation PACS appraisal export files (export of 2026-07-23, 'Legacy 8.0.33' layout
+# in the zip) on the district's Downloads page (https://www.cameroncad.org/Pages/Data, '2026
+# Certified Appraisal Export', 196 MB). Point layer_url and csv.member at next year's file.
+#
+# Read by src/equity/adapters/csv_parcels.py like tx.guadalupe.parcels: the APPRAISAL_INFO.TXT
+# record is 9,922 characters here (the 8.0.33 layout has more trailing exemption fields), but
+# every mapped column sits where the 8.0.34 layout puts it (checked against the
+# Legacy8.0.33-AppraisalExportLayout.xlsx in the zip). The other members are not read. Owner
+# (the current appraisal owner block), mailing, situs, market value, homestead flag and state
+# category are mapped as in Guadalupe; prop_type_cd P, M and A rows and sup_action 'D' rows are
+# dropped. Confidential owners (Tax Code 25.025): the district writes the name as
+# 'CONFIDENTIAL' (15 records; appr_confidential_flag is 'T' on only 3), read as no owner by
+# null_values; their mailing address (12 carry one) is withheld too: csv_parcels drops the
+# mail fields of any record whose owner reads as a null value.
+#
+# Why a separate source: tx.cameron.parcels (config/counties/48061.yaml) and StratMap 2026
+# (tx.statewide.parcels) have no deed. The parcel id is prop_id without its leading zeros, as
+# StratMap writes PROP_ID, so parcel_uid (48061-<id>) is the same: 176,878 of the 198,692 parcel
+# ids here are StratMap PROP_IDs (StratMap has 178,258; 2026-12-23). This source adds each
+# parcel's deed of record, linked to the parcel.
+#
+# Checked 2026-12-23: 224,139 records, all prop_val_yr 2026. Kept: R (real property) 200,860
+# records for 198,692 prop_ids (a property held in undivided interests has a record per owner:
+# the first one wins); dropped: P 15,740, MH 7,539 (the file opens with the mobile homes, hence
+# fixture_bytes). sup_action is blank on all.
+# Deeds: deed_dt is 'MM-DD-YYYY' ({mdyyyy} reads the dashes) on 188,530 kept records, blank on
+# 12,330; no type column, so the label is 'last deed of record'. deed_book_id is blank on all
+# but 8, so no volume/page is read. deed_num is read only as the clerk's instrument number:
+# 9 digits 'YYYYNNNNN' on 101,335 (the first four digits are the deed year on 97,788) and 8
+# digits 'YYYYNNNN' on 25,561 (22,162). Not read: blank 59,634; TODO(Brandon): 4- and 5-digit
+# numbers on 6,348 (most with a page number in deed_book_page: possibly an older volume and
+# page, which the layout does not say), 6-, 7- and 11-digit numbers (2,869), and text, dashed
+# or court-style references (about 5,100). Written: 125,844 deeds, dated 1908-09-19 to
+# 2026-11-27 (a few dates after the 2026-07-23 export are the district's typos; dates after the
+# read are dropped); dates before 1900-01-02 (the 1/1/1900 placeholder) are left out.
+# TODO(Brandon): 435 written deeds carry a January 1 date, as in Guadalupe; kept as written,
+# since the district does not say they are placeholders.
+#
+# Not mapped: the land and improvement value parts, appraised_val, assessed_val, the
+# productivity values, the legal description, acreage, agents and the py_*/jan1_* owner blocks.
+source_id: tx.cameron.cad_roll
+state: TX
+layer_url: "https://www.cameroncad.org/cad/exports/certified/2026/cameron-2026-certified-appraisal-export-20260723.zip"
+order_by: _row
+min_interval_s: 1.0
+county: {constant: "061"}      # FIPS 48061
+csv:
+  member: 2026-07-23_2026_APPRAISAL_INFO.TXT
+  encoding: cp1252           # one byte per character (the layout counts bytes); accented names
+  null_values: ["CONFIDENTIAL"]   # Tax Code 25.025 owners: the district writes this as the name
+  fixture_bytes: 4194304     # the file starts with 3.8 MB of mobile-home records (dropped)
+  fixed_width:                 # [start, length], 1-based (Legacy 8.0.33 Appraisal Export Layout)
+    prop_id: [1, 12]
+    prop_type_cd: [13, 5]
+    prop_val_yr: [18, 5]
+    sup_action: [35, 2]
+    situs_street_prefx: [1040, 10]
+    situs_street: [1050, 50]
+    situs_street_suffix: [1100, 10]
+    situs_city: [1110, 30]
+    situs_zip: [1140, 10]
+    deed_dt: [2034, 25]
+    hs_exempt: [2609, 1]
+    land_state_cd: [2742, 10]
+    market_value: [4214, 14]
+    situs_num: [4460, 15]
+    appr_owner_name: [4492, 70]
+    appr_addr_line1: [4562, 60]
+    appr_addr_line2: [4622, 60]
+    appr_addr_line3: [4682, 60]
+    appr_addr_city: [4742, 50]
+    appr_addr_state: [4792, 50]
+    appr_addr_zip: [4847, 5]
+    deed_num: [5358, 50]
+  exclude_prefix:
+    prop_type_cd: [P, M, A]    # business personal, mobile home, mineral, automobile
+    sup_action: [D]            # deleted by a supplement
+fields:
+  parcel_id: {match: prop_id, pattern: "0*([1-9][0-9]*)"}   # = StratMap PROP_ID
+  owner1: appr_owner_name
+  mail_line1: appr_addr_line1
+  mail_line2: {join: [appr_addr_line2, appr_addr_line3]}
+  mail_city: appr_addr_city
+  mail_state: appr_addr_state
+  mail_zip: appr_addr_zip
+  situs_line1: [situs_num, situs_street_prefx, situs_street, situs_street_suffix]
+  situs_city: situs_city
+  situs_zip: situs_zip
+  total_value: market_value
+  tax_year: prop_val_yr        # '02026'
+  land_use_code: land_state_cd # Comptroller state property category (A1, C1, D1...)
+  homestead: {lookup: [hs_exempt], codes: {"T": "Y"}}   # 'T' = has the homestead exemption; 'F' = unknown, not 'no'
+  deed_number: {match: deed_num, pattern: "([0-9]{8,9})"}   # clerk instrument number, 'YYYYNNNNN' or 'YYYYNNNN'
+  deed_date: {mdyyyy: deed_dt}
+deed_date_min: "1900-01-02"
+value_basis: "market_value = Cameron Appraisal District 2026 certified market value (land, improvements, ag and timber market value; the layout's 'Property market value'), stored as appraised total. appraised_val, assessed_val (after the homestead cap) and the productivity values are not mapped. tax_year = prop_val_yr (2026 on every record); Texas appraises as of January 1."
+terms:
+  url: https://www.cameroncad.org/Pages/Data
+  summary: "Cameron Appraisal District Downloads page (Data Export): '2026 Certified Appraisal Export 7/23/2026 ... Multiple Text Files Record Layout Included', plus a JSON and a simplified export, free, no login, no form. The page's Data Disclaimer: 'All information contained herein, is considered in the public domain and is distributed without warranty of any kind, implied, expressed or statutory. The Cameron Appraisal District makes no claims, promises or guarantees about the accuracy, completeness, or adequacy of this information and expressly disclaims liability for any errors and omissions.' No license, use, redistribution, commercial-use or automated-access limit and no paid tier (read 2026-12-23). www.cameroncad.org/robots.txt answers 404 (no rules). The host serves byte ranges (only the one member is read)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

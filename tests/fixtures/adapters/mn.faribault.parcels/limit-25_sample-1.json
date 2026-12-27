@@ -1,0 +1,458 @@
+{
+ "attributes": [
+  {
+   "COUNTY_PIN": "050090511",
+   "OBJECTID": 1,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 0BFACF",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 5AF337"
+  },
+  {
+   "COUNTY_PIN": "050090512",
+   "OBJECTID": 2,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 246202",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER D7B932"
+  },
+  {
+   "COUNTY_PIN": "050090513",
+   "OBJECTID": 3,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER E75C60",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 0851C9"
+  },
+  {
+   "COUNTY_PIN": "050090516",
+   "OBJECTID": 4,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 2DFDC6",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 7DC072"
+  },
+  {
+   "COUNTY_PIN": "050090506",
+   "OBJECTID": 5,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER DB3BF5",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 9D4FBE"
+  },
+  {
+   "COUNTY_PIN": "050090514",
+   "OBJECTID": 6,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER CB7450",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER EF7DEF"
+  },
+  {
+   "COUNTY_PIN": "050090800",
+   "OBJECTID": 7,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 2EC068",
+   "TAX_ADD_L2": "TESTOWNER 038AFC",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER E794D0"
+  },
+  {
+   "COUNTY_PIN": "050090517",
+   "OBJECTID": 8,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 7D6EA0",
+   "TAX_ADD_L2": "TESTOWNER 0F30D9",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER EF2E60"
+  },
+  {
+   "COUNTY_PIN": "050090518",
+   "OBJECTID": 9,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER CF7DF6",
+   "TAX_ADD_L2": "TESTOWNER EAD235",
+   "TAX_ADD_L3": "TESTOWNER BAA604",
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 2D517B"
+  },
+  {
+   "COUNTY_PIN": "050090519",
+   "OBJECTID": 10,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER E75C60",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 0851C9"
+  },
+  {
+   "COUNTY_PIN": "050090520",
+   "OBJECTID": 11,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 6BDDD4",
+   "TAX_ADD_L2": "TESTOWNER 50B805",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER A19A1F"
+  },
+  {
+   "COUNTY_PIN": "050091700",
+   "OBJECTID": 12,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "WINNEBAGO",
+   "PropAddr": "TESTOWNER E615B6",
+   "TAX_ADD_L1": "TESTOWNER 7BC99E",
+   "TAX_ADD_L2": "TESTOWNER 666080",
+   "TAX_ADD_L3": "TESTOWNER C29999",
+   "TAX_ADD_L4": "TESTOWNER C3CE7A",
+   "TAX_NAME": "TESTOWNER 46D513"
+  },
+  {
+   "COUNTY_PIN": "050091300",
+   "OBJECTID": 13,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "WINNEBAGO",
+   "PropAddr": "TESTOWNER E6B3C3",
+   "TAX_ADD_L1": "TESTOWNER F4B3E3",
+   "TAX_ADD_L2": "TESTOWNER C42020",
+   "TAX_ADD_L3": "TESTOWNER E8EA36",
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 3B671C"
+  },
+  {
+   "COUNTY_PIN": "050091400",
+   "OBJECTID": 14,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": "TESTOWNER 2F2B6E",
+   "TAX_ADD_L1": "TESTOWNER C7E484",
+   "TAX_ADD_L2": "TESTOWNER A7BC37",
+   "TAX_ADD_L3": "TESTOWNER A6E13B",
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 22D2F8"
+  },
+  {
+   "COUNTY_PIN": "050091600",
+   "OBJECTID": 15,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER F4B3E3",
+   "TAX_ADD_L2": "TESTOWNER C42020",
+   "TAX_ADD_L3": "TESTOWNER E8EA36",
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 3B671C"
+  },
+  {
+   "COUNTY_PIN": "050090900",
+   "OBJECTID": 16,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER EC3C1A",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 6F9B1C"
+  },
+  {
+   "COUNTY_PIN": "050091000",
+   "OBJECTID": 17,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "WINNEBAGO",
+   "PropAddr": "TESTOWNER E5CE47",
+   "TAX_ADD_L1": "TESTOWNER EC3C1A",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 6F9B1C"
+  },
+  {
+   "COUNTY_PIN": "050100100",
+   "OBJECTID": 18,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 7BC99E",
+   "TAX_ADD_L2": "TESTOWNER 666080",
+   "TAX_ADD_L3": "TESTOWNER C29999",
+   "TAX_ADD_L4": "TESTOWNER C3CE7A",
+   "TAX_NAME": "TESTOWNER 46D513"
+  },
+  {
+   "COUNTY_PIN": "050100200",
+   "OBJECTID": 19,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "DELAVAN",
+   "PropAddr": "TESTOWNER 5A058D",
+   "TAX_ADD_L1": "TESTOWNER CF0736",
+   "TAX_ADD_L2": "TESTOWNER 038AFC",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 96FF00 LLC"
+  },
+  {
+   "COUNTY_PIN": "050100300",
+   "OBJECTID": 20,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "DELAVAN",
+   "PropAddr": "TESTOWNER F61EFF",
+   "TAX_ADD_L1": "TESTOWNER 6A0616",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 280BCA"
+  },
+  {
+   "COUNTY_PIN": "050100400",
+   "OBJECTID": 21,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 298CD6",
+   "TAX_ADD_L2": "TESTOWNER EFC84C",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 4051F3"
+  },
+  {
+   "COUNTY_PIN": "050100500",
+   "OBJECTID": 22,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 39F963",
+   "TAX_ADD_L2": "TESTOWNER 11C92D",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 7F8035"
+  },
+  {
+   "COUNTY_PIN": "050100600",
+   "OBJECTID": 23,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 6A0616",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 280BCA"
+  },
+  {
+   "COUNTY_PIN": "050110100",
+   "OBJECTID": 24,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER 6A0616",
+   "TAX_ADD_L2": "TESTOWNER 51CD80",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 280BCA"
+  },
+  {
+   "COUNTY_PIN": "050110200",
+   "OBJECTID": 25,
+   "OWNER_NAME": " ",
+   "POSTCOMM": "",
+   "PropAddr": null,
+   "TAX_ADD_L1": "TESTOWNER CF0736",
+   "TAX_ADD_L2": "TESTOWNER 038AFC",
+   "TAX_ADD_L3": null,
+   "TAX_ADD_L4": null,
+   "TAX_NAME": "TESTOWNER 96FF00 LLC"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/fxB2C8mQfjMb1848/arcgis/rest/services/TaxParcelsGAC/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -94.0848586,
+    43.8217843
+   ]
+  },
+  {
+   "centroid": [
+    -94.0854975,
+    43.8209072
+   ]
+  },
+  {
+   "centroid": [
+    -94.0864324,
+    43.8197583
+   ]
+  },
+  {
+   "centroid": [
+    -94.0853107,
+    43.8211959
+   ]
+  },
+  {
+   "centroid": [
+    -94.0831275,
+    43.8231143
+   ]
+  },
+  {
+   "centroid": [
+    -94.0837068,
+    43.8226742
+   ]
+  },
+  {
+   "centroid": [
+    -94.0826841,
+    43.8234663
+   ]
+  },
+  {
+   "centroid": [
+    -94.0867504,
+    43.8202085
+   ]
+  },
+  {
+   "centroid": [
+    -94.0866732,
+    43.820464
+   ]
+  },
+  {
+   "centroid": [
+    -94.0868337,
+    43.8199537
+   ]
+  },
+  {
+   "centroid": [
+    -94.0804074,
+    43.8248139
+   ]
+  },
+  {
+   "centroid": [
+    -94.0725187,
+    43.8216889
+   ]
+  },
+  {
+   "centroid": [
+    -94.0689307,
+    43.8218105
+   ]
+  },
+  {
+   "centroid": [
+    -94.0687739,
+    43.8214718
+   ]
+  },
+  {
+   "centroid": [
+    -94.0693973,
+    43.8217332
+   ]
+  },
+  {
+   "centroid": [
+    -94.0722267,
+    43.8194149
+   ]
+  },
+  {
+   "centroid": [
+    -94.0717839,
+    43.8207781
+   ]
+  },
+  {
+   "centroid": [
+    -94.0648467,
+    43.8294414
+   ]
+  },
+  {
+   "centroid": [
+    -94.0547995,
+    43.8276506
+   ]
+  },
+  {
+   "centroid": [
+    -94.0547931,
+    43.83129
+   ]
+  },
+  {
+   "centroid": [
+    -94.0523183,
+    43.8222171
+   ]
+  },
+  {
+   "centroid": [
+    -94.0616428,
+    43.8218031
+   ]
+  },
+  {
+   "centroid": [
+    -94.0655185,
+    43.8239945
+   ]
+  },
+  {
+   "centroid": [
+    -94.0447565,
+    43.8313297
+   ]
+  },
+  {
+   "centroid": [
+    -94.0447525,
+    43.8276717
+   ]
+  }
+ ],
+ "where": "(COUNTY_PIN IS NOT NULL) AND (1=1)"
+}

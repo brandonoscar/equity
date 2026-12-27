@@ -1,0 +1,25 @@
+source_id: ca.sutter.parcels
+state: CA
+# Sutter County (CA) 'Tax Parcels - DS' (ArcGIS Online org 'Sutter County', item 'Tax_Parcels_DS',
+# 'Assessor Tax Parcels with zoning, flood zone and address attached'; 36,143 rows on
+# 2026-12-22, data edited 2026-12-21): Assessor parcel id and situs address with zoning and
+# general plan. NO owner names or values. Found through the ArcGIS Online pointer item
+# 'Parcels - CA - Sutter County' (owner GDITAdmin), which links this service.
+layer_url: https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Tax_Parcels_DS/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "101"}
+fields:
+  parcel_id: APN         # '06-580-052' (PIN '006580052000' is the 12-digit form)
+  situs_line1: SITUS_ADD # '10785 <street>' (no city or ZIP); filled on 35,417 rows
+  situs_state: {const: CA}
+  zoning: ZONING
+value_basis: "The layer has no owner, value or roll-year fields, so no owner or assessment facts are emitted. ASSESSED_ACREAGE, GENERAL_PLAN, FLOOD, DEVELOP_RIGHTS and the assessor map page are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=210a34b3bff1483abb99300b38551f0f
+  summary: "Sutter County ArcGIS Online org (urlKey SutterCounty) public hosted feature service 'Tax_Parcels_DS', free, no login, token or fee; item modified 2026-12-21. licenseInfo and accessInformation are empty (read 2026-12-22); no resale, redistribution, commercial-use or mailing-list clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

@@ -1,0 +1,44 @@
+source_id: va.roanoke_county.delinquent_real_estate
+state: VA
+county_fips: "51161"   # Roanoke County
+# Roanoke County Treasurer, 'List of Lands Delinquent and Subject to Sale' (Va. Code 58.1-3924
+# and 58.1-3965): 77 rows, $109,900.30, unpaid for tax year 2023 on
+# 12/05/2025. Each row is the bill number, first owner, amount due and a short legal
+# description; no parcel number is printed. Being listed is not a sale: the county says owners
+# are notified first and may pay. Unpaid Virginia real estate tax is a lien on the parcel (Va.
+# Code 58.1-3340). Debt kind: tax_delinquency.
+api: pdf
+url: https://roanokecountyva.gov/DocumentCenter/View/33585
+header: COMMONWEALTH OF VIRGINIA
+pdf_blocks:
+  start: '^\s*[0-9]{8}\s*\S.*\$'
+  drop: '^\s*(Failure|COMMONWEALTH|List of|I HEREBY|COSTS DUE|STATE OF|This is|Above is listed|sale under the|F\.|Treasurer,)'
+  regions:
+    bill_column: [40, 105]
+    name_column: [105, 285]
+    amount_column: [285, 345]
+    legal_column: [345, 620]
+  fields:
+    bill_number: {region: bill_column, pattern: '([0-9]{8})'}
+    name: {region: name_column, pattern: '^\s*(\S.*?)\s*$'}
+    amount_due: {region: amount_column, pattern: '\$\s*([0-9][0-9,]*\.[0-9]{2})'}
+    legal: {region: legal_column, pattern: '^\s*(\S.*?)\s*$'}
+  doc_fields:
+    unpaid_on: 'UNPAID ON ([0-9]{1,2}/[0-9]{1,2}/[0-9]{2})\b'
+  require: [bill_number, name, amount_due]
+us_short_dates: [unpaid_on]
+date_field: unpaid_on
+uid: bill_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Roanoke County delinquent real estate tax
+amount: amount_due
+parties:
+  - {role: debtor, name: name}
+  - {role: creditor, const: County of Roanoke, person_names: false}
+extra_pii: [legal]
+terms:
+  url: https://roanokecountyva.gov/397/Judicial-Sales
+  summary: "Roanoke County VA Treasurer's list of lands delinquent and subject to sale, free PDF linked from the Judicial Sales page, no login or CAPTCHA; no license or reuse terms stated."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free

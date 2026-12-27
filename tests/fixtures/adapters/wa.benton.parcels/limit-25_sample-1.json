@@ -1,0 +1,583 @@
+{
+ "attributes": [
+  {
+   "ADDR_CITY": "RICHLAND",
+   "ADDR_LINE1": "TESTOWNER 7912E6",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99352",
+   "APPRAISED_": 85440,
+   "GEO_ID": "123083020000065",
+   "IMPRV_VAL": 85440,
+   "LANDVA": 0,
+   "OBJECTID": 1,
+   "OWNER_NAME": "TESTOWNER B2D1D8",
+   "PRIMARY_US": "62",
+   "SITUS_ADDR": "TESTOWNER 5621DC",
+   "YEAR_BLT": 2022
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 699B6E",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99337",
+   "APPRAISED_": 401700,
+   "GEO_ID": "124891060001010",
+   "IMPRV_VAL": 331700,
+   "LANDVA": 70000,
+   "OBJECTID": 2,
+   "OWNER_NAME": "TESTOWNER 57353C",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER C712A0",
+   "YEAR_BLT": 2001
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 279407",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99337",
+   "APPRAISED_": 432440,
+   "GEO_ID": "111892020017005",
+   "IMPRV_VAL": 362440,
+   "LANDVA": 70000,
+   "OBJECTID": 3,
+   "OWNER_NAME": "TESTOWNER FE4906",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER BA74E8",
+   "YEAR_BLT": 1956
+  },
+  {
+   "ADDR_CITY": "BENTON CITY",
+   "ADDR_LINE1": "TESTOWNER 00B23C",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99320",
+   "APPRAISED_": 45000,
+   "GEO_ID": "102964000015000",
+   "IMPRV_VAL": 0,
+   "LANDVA": 45000,
+   "OBJECTID": 4,
+   "OWNER_NAME": "TESTOWNER 79DA56",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 8089CC",
+   "YEAR_BLT": 0
+  },
+  {
+   "ADDR_CITY": "PORTLAND",
+   "ADDR_LINE1": "TESTOWNER E05664",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "OR",
+   "ADDR_ZIP": "97283",
+   "APPRAISED_": 2903940,
+   "GEO_ID": "116891013040006",
+   "IMPRV_VAL": 2111710,
+   "LANDVA": 792230,
+   "OBJECTID": 5,
+   "OWNER_NAME": "TESTOWNER 2952CA LLC",
+   "PRIMARY_US": "59",
+   "SITUS_ADDR": "TESTOWNER F40BD6",
+   "YEAR_BLT": 2009
+  },
+  {
+   "ADDR_CITY": "RICHLAND",
+   "ADDR_LINE1": "TESTOWNER 4C9848",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99354-2143",
+   "APPRAISED_": 418860,
+   "GEO_ID": "129081050000046",
+   "IMPRV_VAL": 323860,
+   "LANDVA": 95000,
+   "OBJECTID": 6,
+   "OWNER_NAME": "TESTOWNER B1F764",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 9F94B4",
+   "YEAR_BLT": 2005
+  },
+  {
+   "ADDR_CITY": "WEST RICHLAND",
+   "ADDR_LINE1": "TESTOWNER 3A2CF5",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99353",
+   "APPRAISED_": 417200,
+   "GEO_ID": "105984040003001",
+   "IMPRV_VAL": 317200,
+   "LANDVA": 100000,
+   "OBJECTID": 7,
+   "OWNER_NAME": "TESTOWNER 98487A",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 4B222C",
+   "YEAR_BLT": 2003
+  },
+  {
+   "ADDR_CITY": "RICHLAND",
+   "ADDR_LINE1": "TESTOWNER 4A6049",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99352",
+   "APPRAISED_": 556140,
+   "GEO_ID": "127981030007004",
+   "IMPRV_VAL": 471140,
+   "LANDVA": 85000,
+   "OBJECTID": 8,
+   "OWNER_NAME": "TESTOWNER 581840",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 3E59BB",
+   "YEAR_BLT": 2004
+  },
+  {
+   "ADDR_CITY": "RICHLAND",
+   "ADDR_LINE1": "TESTOWNER B05EC0",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99353",
+   "APPRAISED_": 230700,
+   "GEO_ID": "114982020537002",
+   "IMPRV_VAL": 180700,
+   "LANDVA": 50000,
+   "OBJECTID": 9,
+   "OWNER_NAME": "TESTOWNER 458054",
+   "PRIMARY_US": "12",
+   "SITUS_ADDR": "TESTOWNER 56AA69",
+   "YEAR_BLT": 1944
+  },
+  {
+   "ADDR_CITY": "LAKE STEVENS",
+   "ADDR_LINE1": "TESTOWNER A5C74F",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "98258",
+   "APPRAISED_": 422900,
+   "GEO_ID": "117894070000011",
+   "IMPRV_VAL": 327900,
+   "LANDVA": 95000,
+   "OBJECTID": 10,
+   "OWNER_NAME": "TESTOWNER 67107D",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER C5B8E5",
+   "YEAR_BLT": 2017
+  },
+  {
+   "ADDR_CITY": "PROSSER",
+   "ADDR_LINE1": "TESTOWNER 1B9D1E",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99350-1270",
+   "APPRAISED_": 69990,
+   "GEO_ID": "112842020018001",
+   "IMPRV_VAL": 0,
+   "LANDVA": 69990,
+   "OBJECTID": 11,
+   "OWNER_NAME": "TESTOWNER F3F13C",
+   "PRIMARY_US": "18",
+   "SITUS_ADDR": "TESTOWNER 14C275",
+   "YEAR_BLT": 0
+  },
+  {
+   "ADDR_CITY": "RICHLAND",
+   "ADDR_LINE1": "TESTOWNER CE74FA",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99354",
+   "APPRAISED_": 477340,
+   "GEO_ID": "126084080004002",
+   "IMPRV_VAL": 427340,
+   "LANDVA": 50000,
+   "OBJECTID": 12,
+   "OWNER_NAME": "TESTOWNER 34E81B",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 5457BB",
+   "YEAR_BLT": 1988
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 58F0B8",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99337",
+   "APPRAISED_": 125000,
+   "GEO_ID": "110881000003001",
+   "IMPRV_VAL": 0,
+   "LANDVA": 125000,
+   "OBJECTID": 13,
+   "OWNER_NAME": "TESTOWNER F15C82",
+   "PRIMARY_US": "59",
+   "SITUS_ADDR": "TESTOWNER 1AAB37",
+   "YEAR_BLT": 0
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 298E1F",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99338",
+   "APPRAISED_": 572850,
+   "GEO_ID": "109892100013003",
+   "IMPRV_VAL": 502850,
+   "LANDVA": 70000,
+   "OBJECTID": 14,
+   "OWNER_NAME": "TESTOWNER F06542",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 6DFB68",
+   "YEAR_BLT": 2010
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 92571D",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99337",
+   "APPRAISED_": 435120,
+   "GEO_ID": "113891080005004",
+   "IMPRV_VAL": 365120,
+   "LANDVA": 70000,
+   "OBJECTID": 15,
+   "OWNER_NAME": "TESTOWNER 61F408",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER FA4A3D",
+   "YEAR_BLT": 1972
+  },
+  {
+   "ADDR_CITY": "WEST RICHLAND",
+   "ADDR_LINE1": "TESTOWNER 9CEA3C",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99353",
+   "APPRAISED_": 510130,
+   "GEO_ID": "112971050000022",
+   "IMPRV_VAL": 410130,
+   "LANDVA": 100000,
+   "OBJECTID": 16,
+   "OWNER_NAME": "TESTOWNER E08798",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER CD1FA0",
+   "YEAR_BLT": 2010
+  },
+  {
+   "ADDR_CITY": "WEST RICHLAND",
+   "ADDR_LINE1": "TESTOWNER 3FCA6D",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99353",
+   "APPRAISED_": 325670,
+   "GEO_ID": "107981020000077",
+   "IMPRV_VAL": 225670,
+   "LANDVA": 100000,
+   "OBJECTID": 17,
+   "OWNER_NAME": "TESTOWNER 1893F8",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER D4AAF6",
+   "YEAR_BLT": 1977
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 880D47",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99337",
+   "APPRAISED_": 84590,
+   "GEO_ID": "123083020000067",
+   "IMPRV_VAL": 84590,
+   "LANDVA": 0,
+   "OBJECTID": 18,
+   "OWNER_NAME": "TESTOWNER 4B705A LLC",
+   "PRIMARY_US": "62",
+   "SITUS_ADDR": "TESTOWNER B8792D",
+   "YEAR_BLT": 2022
+  },
+  {
+   "ADDR_CITY": "PROSSER",
+   "ADDR_LINE1": "TESTOWNER 45A2E7",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99350",
+   "APPRAISED_": 288990,
+   "GEO_ID": "111841150000025",
+   "IMPRV_VAL": 198990,
+   "LANDVA": 90000,
+   "OBJECTID": 19,
+   "OWNER_NAME": "TESTOWNER 2AA973",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 0A4E58",
+   "YEAR_BLT": 1978
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER D0844F",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99336-3453",
+   "APPRAISED_": 263880,
+   "GEO_ID": "136993012247004",
+   "IMPRV_VAL": 193880,
+   "LANDVA": 70000,
+   "OBJECTID": 20,
+   "OWNER_NAME": "TESTOWNER E83FEB",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 676D2C",
+   "YEAR_BLT": 1997
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 0D020D",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99338",
+   "APPRAISED_": 1125590,
+   "GEO_ID": "109884060000085",
+   "IMPRV_VAL": 944790,
+   "LANDVA": 180800,
+   "OBJECTID": 21,
+   "OWNER_NAME": "TESTOWNER 9C38EE",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 8A02ED",
+   "YEAR_BLT": 2023
+  },
+  {
+   "ADDR_CITY": "BENTON CITY",
+   "ADDR_LINE1": "TESTOWNER 90CD0B",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99320",
+   "APPRAISED_": 588180,
+   "GEO_ID": "136061010872003",
+   "IMPRV_VAL": 413200,
+   "LANDVA": 174980,
+   "OBJECTID": 22,
+   "OWNER_NAME": "TESTOWNER 3E4815",
+   "PRIMARY_US": "18",
+   "SITUS_ADDR": "TESTOWNER 392036",
+   "YEAR_BLT": 1981
+  },
+  {
+   "ADDR_CITY": "RICHLAND",
+   "ADDR_LINE1": "TESTOWNER EE5844",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99352",
+   "APPRAISED_": 364100,
+   "GEO_ID": "101881080000005",
+   "IMPRV_VAL": 269100,
+   "LANDVA": 95000,
+   "OBJECTID": 23,
+   "OWNER_NAME": "TESTOWNER A4A637",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER B41658",
+   "YEAR_BLT": 2020
+  },
+  {
+   "ADDR_CITY": "KENNEWICK",
+   "ADDR_LINE1": "TESTOWNER 7E01E7",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99337",
+   "APPRAISED_": 355380,
+   "GEO_ID": "113892090002011",
+   "IMPRV_VAL": 285380,
+   "LANDVA": 70000,
+   "OBJECTID": 24,
+   "OWNER_NAME": "TESTOWNER 75C1E2",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER 3BCD40",
+   "YEAR_BLT": 2017
+  },
+  {
+   "ADDR_CITY": "RICHLANAD",
+   "ADDR_LINE1": "TESTOWNER 0FBEB1",
+   "ADDR_LINE2": " ",
+   "ADDR_LINE3": " ",
+   "ADDR_STATE": "WA",
+   "ADDR_ZIP": "99352",
+   "APPRAISED_": 377800,
+   "GEO_ID": "125982020002011",
+   "IMPRV_VAL": 327800,
+   "LANDVA": 50000,
+   "OBJECTID": 25,
+   "OWNER_NAME": "TESTOWNER 50D198",
+   "PRIMARY_US": "11",
+   "SITUS_ADDR": "TESTOWNER DC44DB",
+   "YEAR_BLT": 1993
+  }
+ ],
+ "layer": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/Benton_County_Parcels/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -119.282124,
+    46.329411
+   ]
+  },
+  {
+   "centroid": [
+    -119.1243499,
+    46.1673309
+   ]
+  },
+  {
+   "centroid": [
+    -119.148822,
+    46.1961672
+   ]
+  },
+  {
+   "centroid": [
+    -119.5157048,
+    46.28783
+   ]
+  },
+  {
+   "centroid": [
+    -119.1876293,
+    46.1782138
+   ]
+  },
+  {
+   "centroid": [
+    -119.3277218,
+    46.3220932
+   ]
+  },
+  {
+   "centroid": [
+    -119.33709,
+    46.2861007
+   ]
+  },
+  {
+   "centroid": [
+    -119.2891794,
+    46.2383859
+   ]
+  },
+  {
+   "centroid": [
+    -119.280398,
+    46.2673306
+   ]
+  },
+  {
+   "centroid": [
+    -119.2037517,
+    46.1740117
+   ]
+  },
+  {
+   "centroid": [
+    -119.7675651,
+    46.1938149
+   ]
+  },
+  {
+   "centroid": [
+    -119.272713,
+    46.3163284
+   ]
+  },
+  {
+   "centroid": [
+    -119.2871697,
+    46.1983365
+   ]
+  },
+  {
+   "centroid": [
+    -119.1910984,
+    46.195102
+   ]
+  },
+  {
+   "centroid": [
+    -119.1270016,
+    46.1812175
+   ]
+  },
+  {
+   "centroid": [
+    -119.3694397,
+    46.2858898
+   ]
+  },
+  {
+   "centroid": [
+    -119.3501965,
+    46.2837078
+   ]
+  },
+  {
+   "centroid": [
+    -119.2820053,
+    46.3294098
+   ]
+  },
+  {
+   "centroid": [
+    -119.7736165,
+    46.1933546
+   ]
+  },
+  {
+   "centroid": [
+    -119.1364228,
+    46.214205
+   ]
+  },
+  {
+   "centroid": [
+    -119.3137815,
+    46.1916258
+   ]
+  },
+  {
+   "centroid": [
+    -119.4954894,
+    46.3117715
+   ]
+  },
+  {
+   "centroid": [
+    -119.2549339,
+    46.2081335
+   ]
+  },
+  {
+   "centroid": [
+    -119.1283028,
+    46.1808381
+   ]
+  },
+  {
+   "centroid": [
+    -119.262345,
+    46.2357736
+   ]
+  }
+ ],
+ "where": "(GEO_ID > ' ' AND OWNER_NAME > ' ') AND (1=1)"
+}

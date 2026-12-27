@@ -1,0 +1,41 @@
+source_id: va.pulaski.parcels
+state: VA
+# Pulaski County (VA) 'ParcelUpdate_2026' ('Parcel Update Map') on the County's ArcGIS Online
+# organization (item owner PulaskiCountyVA, the only owner of the organization's 254 public
+# items, which include the County's zoning and parcel maps; 26,954 rows on 2026-12-18, data
+# last edited 2026-09-29; owner1 on 23,264): parcel polygons joined to the Commissioner of the
+# Revenue's real estate record: owner, owner mailing address, property address and city,
+# current land and improvement values, deed book and page. 127 rows without a parcel_id are
+# skipped.
+# owner2 (1,702 rows) holds care-of lines ('C/O ...'): not mapped as an owner. prop_zip is
+# '00000' wherever the property has no address: not mapped. deed_book / deed_page carry a
+# D (deed) or W (will) prefix and mix book/page with year/instrument forms ('D 0539' / 'D 0605'
+# beside 'D 2016' / 'D 2778'), and transfer_n is the prior transfer: no deed reference is mapped.
+# land_use is the land-use program value, not a code.
+layer_url: https://services5.arcgis.com/cnJiyVVCFyUslPPa/arcgis/rest/services/ParcelUpdate_2026/FeatureServer/2
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "155"}
+fields:
+  tax_year: {as_retrieved: true}   # current_ye is an effective date (20210101), not a roll year
+  parcel_id: parcel_id   # '003-001-0000-0001'
+  owner1: owner1
+  mail_line1: own_street
+  mail_city: own_city
+  mail_state: own_state
+  mail_zip: own_zip
+  situs_line1: prop_stree
+  situs_city: prop_city
+  situs_state: {const: VA}
+  land_value: current_la
+  bldg_value: current_im
+extra_pii: [owner2, grantor, leg_descri, tax_bill_i, Comments]
+value_basis: "current_la / current_im = the Commissioner of the Revenue's current real estate assessment of land and improvements (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); no total field (land + improvements is the assessment). current_la is above 0 on 23,159 rows. current_ye is the effective date of that assessment as a number (20210101 on 20,193 rows, 0 on 3,725), not a roll year, so tax_year is {as_retrieved: true}: values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not assigned to a guessed roll year. last_land / last_impro (the previous assessment) and considerat (sale price) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ae783025981e4f94a99652ca971c0bfc
+  summary: "Pulaski County, VA ArcGIS Online organization (item owner PulaskiCountyVA; the organization's name is not public), item 'ParcelUpdate_2026' ('Parcel Update Map'), public hosted feature service, no login, token or fee. The item has no description beyond its title, no licenseInfo and no accessInformation (read 2026-12-18), and none of the organization's 254 public items states a licence, resale, redistribution or mailing-list restriction. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

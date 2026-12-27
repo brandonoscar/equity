@@ -1,0 +1,42 @@
+source_id: ca.humboldt.tax_auction_results
+state: CA
+county_fips: "06023"   # Humboldt County
+# Humboldt County Tax Collector 'Humboldt County Auction Results 2026' (PDF, 3 pages, June 23,
+# 2026) for the May 29, 2026 auction of tax-defaulted property: parcel, assessee (the former
+# owner, whose title the sale ended) and purchase price. It names the owners that
+# ca.humboldt.excess_proceeds leaves out. A long name prints over several lines that end at its
+# parcel's line. Each row is OTHER (consideration = the price), dated by the auction; no deed
+# number is given. The parcel number prints without its last group, 000, added here.
+api: pdf
+pdf_engine: pdfminer
+url: https://humboldtgov.org/DocumentCenter/View/153678/Humboldt-County-Auction-results-2026
+header: (every line)
+pdf_blocks:
+  end: '^[0-9]{3}-[0-9]{3}-[0-9]{3} '
+  drop: '(?i)^\s*$|county auction|^results|^purchase|^price|^assess'
+  regions: {owner: [200, 420]}
+  fields:
+    apn: '([0-9]{3}-[0-9]{3}-[0-9]{3}) '
+    last_assessee: {region: owner, pattern: '^(.+)$'}
+    sale_price: '\$([0-9,]+\.[0-9]{2})'
+listed_on: auction_on
+list_date: 2026-05-29
+date_field: auction_on
+uid: [apn, auction_on]
+doc_type: OTHER
+doc_type_raw: Humboldt County tax-defaulted property auction result
+consideration: sale_price
+parties:
+  - {role: other, name: last_assessee}
+  - {role: other, const: Humboldt County Treasurer-Tax Collector, person_names: false}
+parcel:
+  kind: pin
+  field: apn
+  county_fips: "06023"
+  rewrite: {pattern: '^([0-9]{3}-[0-9]{3}-[0-9]{3})$', replace: '\1-000'}
+terms:
+  url: https://humboldtgov.org/295/Public-Auction-Information
+  summary: "Humboldt County CA Treasurer-Tax Collector's auction results, a free PDF linked from the Public Auction page, no login, CAPTCHA or fee; the page and the file state no license or limit on reuse (read 2026-12-23). humboldtgov.org/robots.txt lets general crawlers read /DocumentCenter/ and /295/ and asks for a crawl delay of 10 seconds."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

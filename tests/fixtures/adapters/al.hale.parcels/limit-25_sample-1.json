@@ -1,0 +1,508 @@
+{
+ "attributes": [
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 789100,
+   "OBJECTID": 48806,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0101010000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 770700,
+   "OBJECTID": 48807,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0101020000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "5164 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "MOUNDVILLE",
+   "DEED_BOOK": "2014",
+   "DEED_PAGE": "595",
+   "IMP_VAL": 0,
+   "LAND_VAL": 44000,
+   "OBJECTID": 48808,
+   "OWNERNAME": "TESTOWNER 8E4F5E",
+   "PARCEL_ID": "0101020000002000",
+   "STATE": "AL",
+   "ZIP": "35474"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 752700,
+   "OBJECTID": 48809,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0101110000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 828100,
+   "OBJECTID": 48810,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0101120000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 3010,
+   "OBJECTID": 48811,
+   "OWNERNAME": "TESTOWNER 96CE7E",
+   "PARCEL_ID": "0101120000001001",
+   "STATE": "AL",
+   "ZIP": ""
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 697400,
+   "OBJECTID": 48812,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0102030000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "5164 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "MOUNDVILLE",
+   "DEED_BOOK": "2014",
+   "DEED_PAGE": "595",
+   "IMP_VAL": 0,
+   "LAND_VAL": 1100,
+   "OBJECTID": 48813,
+   "OWNERNAME": "TESTOWNER 8E4F5E",
+   "PARCEL_ID": "0102030000001001",
+   "STATE": "AL",
+   "ZIP": "35474"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "000A75             ",
+   "DEED_PAGE": "346",
+   "IMP_VAL": 0,
+   "LAND_VAL": 698500,
+   "OBJECTID": 48814,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0102040000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "000A15             ",
+   "DEED_PAGE": "43",
+   "IMP_VAL": 0,
+   "LAND_VAL": 693000,
+   "OBJECTID": 48815,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0102090000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 693000,
+   "OBJECTID": 48816,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0102100000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 687500,
+   "OBJECTID": 48817,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0103050000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 470800,
+   "OBJECTID": 48818,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0103060000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "7883 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "TUSCALOOSA",
+   "DEED_BOOK": "000A81             ",
+   "DEED_PAGE": "375",
+   "IMP_VAL": 0,
+   "LAND_VAL": 22100,
+   "OBJECTID": 48819,
+   "OWNERNAME": "TESTOWNER F59E9D",
+   "PARCEL_ID": "0103060000002000",
+   "STATE": "AL",
+   "ZIP": "35406"
+  },
+  {
+   "ADDRESS1": "7205 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "MONTGOMERY",
+   "DEED_BOOK": "000A94             ",
+   "DEED_PAGE": "557",
+   "IMP_VAL": 0,
+   "LAND_VAL": 96200,
+   "OBJECTID": 48820,
+   "OWNERNAME": "TESTOWNER EAF6D2",
+   "PARCEL_ID": "0103060000003000",
+   "STATE": "AL",
+   "ZIP": "36107"
+  },
+  {
+   "ADDRESS1": "7205 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "MONTGOMERY",
+   "DEED_BOOK": "000A94             ",
+   "DEED_PAGE": "557",
+   "IMP_VAL": 0,
+   "LAND_VAL": 46800,
+   "OBJECTID": 48821,
+   "OWNERNAME": "TESTOWNER EAF6D2",
+   "PARCEL_ID": "0103060000004000",
+   "STATE": "AL",
+   "ZIP": "36107"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 497200,
+   "OBJECTID": 48822,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0103070000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "7205 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "MONTGOMERY",
+   "DEED_BOOK": "000A94             ",
+   "DEED_PAGE": "557",
+   "IMP_VAL": 0,
+   "LAND_VAL": 24700,
+   "OBJECTID": 48823,
+   "OWNERNAME": "TESTOWNER EAF6D2",
+   "PARCEL_ID": "0103070000002000",
+   "STATE": "AL",
+   "ZIP": "36107"
+  },
+  {
+   "ADDRESS1": "8353 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "000A57             ",
+   "DEED_PAGE": "486",
+   "IMP_VAL": 0,
+   "LAND_VAL": 169000,
+   "OBJECTID": 48824,
+   "OWNERNAME": "TESTOWNER D6A3C5",
+   "PARCEL_ID": "0103070000003000",
+   "STATE": "AL",
+   "ZIP": "35253"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 812500,
+   "OBJECTID": 48825,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0103080000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 725400,
+   "OBJECTID": 48826,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0104170000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "5772 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "LUMPKIN",
+   "DEED_BOOK": "2015",
+   "DEED_PAGE": "18",
+   "IMP_VAL": 0,
+   "LAND_VAL": 104000,
+   "OBJECTID": 48827,
+   "OWNERNAME": "TESTOWNER 83FACE INC",
+   "PARCEL_ID": "0104170000002000",
+   "STATE": "GA",
+   "ZIP": "31815"
+  },
+  {
+   "ADDRESS1": "1586 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "BIRMINGHAM",
+   "DEED_BOOK": "0",
+   "DEED_PAGE": "0",
+   "IMP_VAL": 0,
+   "LAND_VAL": 351000,
+   "OBJECTID": 48828,
+   "OWNERNAME": "TESTOWNER F8E1A8",
+   "PARCEL_ID": "0104180000001000",
+   "STATE": "AL",
+   "ZIP": "35203"
+  },
+  {
+   "ADDRESS1": "7936 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "TUSCALOOSA",
+   "DEED_BOOK": "00A145             ",
+   "DEED_PAGE": "912",
+   "IMP_VAL": 0,
+   "LAND_VAL": 46100,
+   "OBJECTID": 48829,
+   "OWNERNAME": "TESTOWNER FCC100",
+   "PARCEL_ID": "0104180000002000",
+   "STATE": "AL",
+   "ZIP": "35403"
+  },
+  {
+   "ADDRESS1": "7725 TEST ST",
+   "ADDRESS2": "",
+   "CITY": "CALEDONIA",
+   "DEED_BOOK": "00A105             ",
+   "DEED_PAGE": "941",
+   "IMP_VAL": 0,
+   "LAND_VAL": 91400,
+   "OBJECTID": 48830,
+   "OWNERNAME": "TESTOWNER 2599E0",
+   "PARCEL_ID": "0104180000003000",
+   "STATE": "MS",
+   "ZIP": "39740"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/AhiZvN2uMZkZVfSu/arcgis/rest/services/Hale_Web_Service/FeatureServer/10",
+ "shapes": [
+  {
+   "centroid": [
+    -87.4299863,
+    32.9969763
+   ]
+  },
+  {
+   "centroid": [
+    -87.4463446,
+    32.9973878
+   ]
+  },
+  {
+   "centroid": [
+    -87.4522907,
+    32.9916504
+   ]
+  },
+  {
+   "centroid": [
+    -87.4457763,
+    32.9824785
+   ]
+  },
+  {
+   "centroid": [
+    -87.4293263,
+    32.9824355
+   ]
+  },
+  {
+   "centroid": [
+    -87.4351319,
+    32.9784471
+   ]
+  },
+  {
+   "centroid": [
+    -87.4638964,
+    32.9971116
+   ]
+  },
+  {
+   "centroid": [
+    -87.4584577,
+    32.9949695
+   ]
+  },
+  {
+   "centroid": [
+    -87.4809887,
+    32.9971746
+   ]
+  },
+  {
+   "centroid": [
+    -87.4800222,
+    32.9826999
+   ]
+  },
+  {
+   "centroid": [
+    -87.4629608,
+    32.9825747
+   ]
+  },
+  {
+   "centroid": [
+    -87.4982124,
+    32.9972212
+   ]
+  },
+  {
+   "centroid": [
+    -87.5141656,
+    32.9980357
+   ]
+  },
+  {
+   "centroid": [
+    -87.5167343,
+    33.0033416
+   ]
+  },
+  {
+   "centroid": [
+    -87.5178378,
+    32.9915696
+   ]
+  },
+  {
+   "centroid": [
+    -87.5078203,
+    32.9916778
+   ]
+  },
+  {
+   "centroid": [
+    -87.5117408,
+    32.9825846
+   ]
+  },
+  {
+   "centroid": [
+    -87.5197702,
+    32.9888461
+   ]
+  },
+  {
+   "centroid": [
+    -87.5198894,
+    32.9816002
+   ]
+  },
+  {
+   "centroid": [
+    -87.4971722,
+    32.9826733
+   ]
+  },
+  {
+   "centroid": [
+    -87.4961472,
+    32.9687587
+   ]
+  },
+  {
+   "centroid": [
+    -87.5032694,
+    32.9645078
+   ]
+  },
+  {
+   "centroid": [
+    -87.5135309,
+    32.9719104
+   ]
+  },
+  {
+   "centroid": [
+    -87.5199342,
+    32.9661068
+   ]
+  },
+  {
+   "centroid": [
+    -87.5158312,
+    32.9680436
+   ]
+  }
+ ],
+ "where": "1=1"
+}

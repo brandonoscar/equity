@@ -12,10 +12,19 @@ Config keys (see config/states/README.md):
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
            [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
-           or {first_of: [fields]} (the first non-empty one);
+           or {first_of: [fields]} (the first non-empty one), or with {beside: [fields]} the
+           first whose column in the same place of `beside` is filled too, so a street and a
+           city are never taken from two different people's addresses;
            or {undouble: field} (a street line printing its house number twice, read once);
            or {part_of: field, pattern: regex} (the pattern's one group, for a column that
            holds a whole address: 'URB X, 5 CALLE 2, PR, Puerto Rico, 00956'; no match, no value);
+           mail_full may be {lines: [fields]}: address lines in print order, the last filled one
+           being 'CITY ST ZIP' whichever column it is in (Minnesota tax-roll exports);
+           mail_form / situs_form: line_city_state_zip splits a one-string address without
+           commas ('748 GEORGE ST BELPRE OH 45714') after its street suffix;
+           or {match: field, pattern: regex} (the regex's one group when the whole value
+           matches, else nothing: e.g. pattern 'R0*([1-9][0-9]*)' reads account 'R000012345'
+           as the id '12345' another source uses);
            tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
            publishes current values, so the values are recorded as observed on the retrieval
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
@@ -26,6 +35,8 @@ Config keys (see config/states/README.md):
            or {lookup: [fields], codes: {code: value}} (the publisher's code table: a listed
            code in any of the fields gives its value; an unlisted or blank code gives nothing,
            and listed codes that disagree across the fields give nothing)
+           or {undashed: field} (a parcel number without its punctuation, so it equals the
+           plain form the statewide layer or the county's tax lists use)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
   parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
@@ -39,17 +50,58 @@ The last recorded document (deed) of a parcel:
   number or a full book and page, or without a valid date, writes nothing. deed_date is one of
     field name           ISO text 'YYYY-MM-DD' (anything after the 10th character ignored)
     {date_of: field}     an ArcGIS date field (epoch milliseconds, UTC)
+    {ymd: field}         eight digits YYYYMMDD, number or text
     {mmddyy: field, century_pivot: P}
                          six-digit text MMDDYY. The two-digit year rule is fixed per config,
                          never chosen per row: YY < P is 20YY, YY >= P is 19YY (P = 40 reads
                          '122019' as 2019-12-20 and '081766' as 1966-08-17). A date that does
                          not exist, or is later than the day the row was fetched, is no date.
+    {yyyymmdd: field}    eight-digit text or number YYYYMMDD ('20220929')
+    {mmddyyyy: field}    eight-digit text MMDDYYYY ('09292022', True Automation PACS exports)
+    {yyyy_mmdd: field}   text 'YYYY-MMDD' ('2021-0817', Fayette PA's nine-character SALEDATE);
+                         anything else, or a date that does not exist, is no date
+    {yymmdd: field, century_pivot: P}
+                         six-digit text YYMMDD ('220929'), same fixed pivot rule as mmddyy.
+                         For both, all zeros, placeholders and dates that do not exist are no
+                         date.
+    {mdyyyy: field}      text 'M/D/YYYY' or 'MM/DD/YYYY' ('9/29/2022', '09/29/2022'; or with '-'
+                         for both separators, '09-29-2022'), with an
+                         optional time part that is ignored ('9/29/2022 12:00:00 AM'). A
+                         two-digit year, a date that does not exist or anything else is no date.
+    {mon_d_yyyy: field}  text 'Mon D YYYY' with an English three-letter month, as SQL Server
+                         prints a datetime ('Sep 11 2026 12:00AM', 'Nov  3 2008 12:00AM': Fort
+                         Bend CAD's DEEDDATE); runs of spaces count as one and a trailing time
+                         is ignored. Any other month word, a date that does not exist or a year
+                         before 1000 is no date.
+    {ymd_parts: [year, month, day]}
+                         three fields holding the year (four digits), month and day as whole
+                         numbers or digit text (Chatham GA's Sale_YY / Sale_MM / Sale_DD). A
+                         missing part, a year before 1000 or a date that does not exist is no date.
+                         The year may instead be [century, year_in_century], two fields read
+                         as century * 100 + year (Pennsylvania county CAMA layers' SaleCn 20 +
+                         SaleYr 16 = 2016); a year_in_century outside 0-99 is no date.
   deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
     (documented by the publisher) with the canonical doc_type and a label for doc_type_raw;
     a code that is not listed (unrecorded, blank) writes no instrument.
   deed_label: doc_type_raw for a config without deed_type (default 'last deed of record').
   deed_date_min: ISO date; earlier dates are the source's placeholder (Henrico's 1800-01-01)
     and write nothing. A number, book or page of only zeros ('0', '0000') is no reference.
+  deed_date_exclude: ISO dates the source writes for a year-only or unknown date (Winchester
+    VA's 2000-01-01 on sales known only by year); a deed on one of them writes nothing.
+  deed_number_pattern: regex the whole deed_number must match (e.g. the deed-type prefixes of a
+    number that carries the document type, 'WD 12345'); a row whose number does not match, or
+    that has none, writes no instrument (no number, no date).
+  One field holding both forms (book/page on older deeds, an instrument number on newer ones:
+    Tioga PA's SLH_BOOK_PG '1234/0567' or '202100228') maps to both: deed_ref with an anchored
+    deed_ref_pattern for the book/page form and deed_number as {match: field, pattern} for the
+    number form (or deed_book / deed_page as two match specs on the field). A value matching
+    neither writes nothing; leave deed_number_pattern out, since it drops every book/page row.
+  deed_number_from: ISO date the recorder moved from books to instrument numbers, read off the
+    source's own rows: a deed dated earlier reads only its book/page, one dated on or after it
+    only its number. For a field whose number-like values were another form before the switch
+    (Lancaster PA's DEED_BK_PG: book and page run together, '5626216', before 2001), and for a
+    book/page that cannot be the dated deed's (Clearfield PA's deed field still holds the
+    previous deed's book-page on rows sold after the switch, '0758-121' on a 2003 sale).
 
 Parcel location (one parcel_geometry row per parcel; methods in adapters/parcel_location.py,
 coverage in docs/sources/parcel-geometry.md). Either
@@ -181,6 +233,26 @@ def parse_full_address(text: str) -> tuple[str, str | None, str | None, str | No
             m.group("st").upper(), m.group("zip"))  # fmt: skip
 
 
+def parse_address_lines(text: str) -> tuple[str, str, str | None, str | None] | None:
+    """An address printed on separate lines, the last of them 'CITY, ST 12345[-6789]'
+    ('PO BOX 100 \\nALTO, NM 88312') -> (line, city, state, zip5). None for any other layout."""
+    lines = [" ".join(x.split()) for x in text.splitlines() if x.strip()]
+    if len(lines) < 2:
+        return None
+    city, st, zip5 = parse_city_state_zip(lines[-1])
+    return (" ".join(lines[:-1]), city, st, zip5) if city else None
+
+
+def parse_gap_address(text: str) -> tuple[str, str | None, str | None, str | None]:
+    """'12 OAK ST   BRADFORD PA 16701' -> (line, city, state, zip5), split at the last run of
+    two or more spaces. Text with no such run, or no 'CITY ST ZIP' after it, stays whole."""
+    line, gap, tail = text.strip().rpartition("  ")
+    city, st, zip5 = parse_city_state_zip(tail) if gap and line.strip() else (None, None, None)
+    if zip5 is None:
+        return " ".join(text.split()), None, None, None
+    return " ".join(line.split()), city, st, zip5
+
+
 _ZIP = re.compile(r"^\s*(\d{5})")
 _TRAILING_ZIP = re.compile(r"^(?P<rest>.*?)\s+(?P<zip>\d{5})(?:-\d{4})?\s*$")
 # USPS Publication 28 street suffixes (abbreviation and full word), and what may follow the
@@ -193,33 +265,80 @@ STREET_SUFFIXES = frozenset({
 })  # fmt: skip
 _DIRECTIONS = frozenset({"N", "S", "E", "W", "NE", "NW", "SE", "SW"})
 _UNITS = frozenset({"APT", "UNIT", "STE", "SUITE", "#", "LOT", "BLDG", "FL"})
+# A line that ends in a number, not a suffix: a numbered road ('1175 TWP RD 1996', '100 N US
+# ROUTE 23 S') or a post office box.
+_NUMBERED_LINE = re.compile(
+    r"^(?:\d\S*\s+)?(?:[NSEW]\.?\s+)?"
+    r"(?:(?:US|STATE|ST|COUNTY|CO|CTY|TOWNSHIP|TWP|TOWN)\.?\s+"
+    r"(?:ROUTE|RTE?|HWY|HIGHWAY|ROAD|RD)\.?|US|SR|CR|TR)"
+    r"\s+\d+[A-Z]?(?:\s+(?:[NSEW]|[NS][EW]))?(?=\s|$)"
+    r"|^P\.?\s*O\.?\s*BOX\s+\d+[A-Z]?(?=\s|$)", re.IGNORECASE)  # fmt: skip
+# Suffixes that follow another suffix word on one street name ('OAK VIEW RD') and start no city.
+_LAST_SUFFIXES = frozenset({"RD", "ROAD", "LN", "LANE", "DR", "DRIVE"})
 
 
 def parse_line_city_zip(text: str) -> tuple[str, str | None, str | None]:
     """'20 22 JACK ROUSH WY MANCHESTER 45144' -> ('20 22 JACK ROUSH WY', 'MANCHESTER', '45144').
     The street line ends at the first street suffix after the street name (a suffix right
     after the house number is the name: '12 COURT ST', '9 ST CLAIR AVE'); a direction and a
-    unit after it stay on the line, the rest is the city. With no trailing ZIP, or no suffix,
-    the text stays whole as the line (with the ZIP split off when there is one)."""
+    unit after it stay on the line, the rest is the city. A numbered road or a PO box ends at its
+    number ('1175 TWP RD 1996 ASHLAND 44805'), and no city starts with a digit. With no trailing
+    ZIP, or no suffix, the text stays whole as the line (with the ZIP split off if there is one)."""
     words = " ".join(text.split())
     m = _TRAILING_ZIP.match(words)
     if m is None:
         return words, None, None
-    tokens, zip5 = m.group("rest").split(" "), m.group("zip")
+    line, city = _split_line_city(m.group("rest"))
+    return line, city, m.group("zip")
+
+
+def _split_line_city(rest: str) -> tuple[str, str | None]:
+    """The street line and the city of one 'STREET CITY' text (rules: parse_line_city_zip)."""
+    tokens = rest.split(" ")
+    if numbered := _NUMBERED_LINE.match(rest):
+        end = len(numbered.group(0).split(" "))
+        if end + 1 < len(tokens) and tokens[end].upper() in _UNITS:
+            end += 2
+        return " ".join(tokens[:end]), " ".join(tokens[end:]) or None
     first = 1 if tokens and tokens[0][:1].isdigit() else 0
     while first < len(tokens) and tokens[first][:1].isdigit():  # '20 22 ...', '1/2'
         first += 1
     end = next((i for i in range(first + 1, len(tokens)) if tokens[i].upper() in STREET_SUFFIXES),
-               None)  # fmt: skip
-    if end is None:
-        return m.group("rest"), None, zip5
+               -1)  # fmt: skip
+    if end < 0:
+        return rest, None
     end += 1
+    if end + 1 < len(tokens) and tokens[end].upper() in _LAST_SUFFIXES:
+        end += 1
     if end < len(tokens) and tokens[end].upper() in _DIRECTIONS:
         end += 1
     if end + 1 < len(tokens) and tokens[end].upper() in _UNITS:
         end += 2
-    line, city = " ".join(tokens[:end]), " ".join(tokens[end:]) or None
-    return line, city, zip5
+    while end < len(tokens) and tokens[end][:1].isdigit():
+        end += 1
+    return " ".join(tokens[:end]), " ".join(tokens[end:]) or None
+
+
+_TRAILING_STATE_ZIP = re.compile(
+    r"^(?P<rest>.*\S)\s+(?P<st>[A-Za-z]{2})\s+(?P<zip>\d{5}(?:-\d{4})?)\s*$")  # fmt: skip
+
+
+def parse_line_city_state_zip(
+    text: str, state: str | None = None
+) -> tuple[str, str | None, str | None, str | None]:
+    """'748 GEORGE ST BELPRE OH 45714' -> ('748 GEORGE ST', 'BELPRE', 'OH', '45714'): the state
+    and ZIP come off the end, the rest is split like parse_line_city_zip. Without a trailing
+    state and ZIP the text stays whole as the line, unless it ends in the given state (a county
+    that prints no ZIP: '145 SCOTCH HILL RD OH')."""
+    words = " ".join(text.split())
+    m = _TRAILING_STATE_ZIP.match(words)
+    if m is None:
+        if state and words.upper().endswith(f" {state}"):
+            line, city = _split_line_city(words[: -len(state)].rstrip())
+            return line, city, state, None
+        return words, None, None, None
+    line, city, zip5 = parse_line_city_zip(f"{m.group('rest')} {m.group('zip')}")
+    return line, city, m.group("st").upper(), zip5
 
 
 _NULLS = {"", "NULL", "NONE", "N/A", "<NULL>"}
@@ -261,9 +380,17 @@ class StateConfig:
     base_filter: str | None = None
     # How a one-string situs is laid out when it is not 'LINE, CITY, ST ZIP':
     # line_city_zip = 'NUMBER STREET SUFFIX CITY ZIP' with no commas (Ohio's statewide view).
+    # line_city_state_zip = the same with a state before the ZIP (Ohio auditors' joined layers).
     situs_form: str | None = None
+    # How a one-string, comma-less mail_full is laid out: line_city_state_zip, or gap =
+    # 'STREET   CITY ST ZIP', a run of 2+ spaces between the street and the city (McKean PA).
+    mail_form: str | None = None
+    # Situs lines that are the source's word for no address ('UNASSIGNED'): not an address.
+    skip_situs: frozenset[str] = frozenset()
     # Regex with named groups `book` and `page` for a combined deed reference ("282 - 520").
     deed_ref_pattern: str | None = None
+    # Regex the whole deed_number must match for a row to write its last deed (see docstring).
+    deed_number_pattern: str | None = None
     # Split the layer into object-id windows of this many ids instead of one request per
     # county, for layers whose counties are too big to fetch in one go (Florida). The county
     # still comes from each row's county field.
@@ -279,6 +406,8 @@ class StateConfig:
     deed_types: Mapping[str, tuple[str, str]] = field(default_factory=dict)
     deed_label: str = "last deed of record"
     deed_date_min: date | None = None
+    deed_date_exclude: frozenset[date] = frozenset()
+    deed_number_from: date | None = None
     # Parcel location from the layer's geometry: server_centroid | rings | point (module
     # docstring); None = none requested (or lat/lon/point columns, which need no request).
     location: str | None = None
@@ -316,7 +445,10 @@ class StateConfig:
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "join" in v for x in v["join"]}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
-                  if isinstance(v, dict) and "first_of" in v for x in v["first_of"]}  # fmt: skip
+                  if isinstance(v, dict) and "first_of" in v
+                  for x in [*v["first_of"], *(v.get("beside") or [])]}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "lines" in v for x in v["lines"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
         names |= {str(v["present"]) for v in self.fields.values()
@@ -325,10 +457,14 @@ class StateConfig:
                   if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
         names |= {str(v["positive"]) for v in self.fields.values()
                   if isinstance(v, dict) and "positive" in v}  # fmt: skip
-        names |= {str(v["undouble"]) for v in self.fields.values()
-                  if isinstance(v, dict) and "undouble" in v}  # fmt: skip
+        names |= {str(x) for v in self.fields.values() if isinstance(v, dict) and "match" in v
+                  for x in _match_columns(v["match"])}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
-                  for k in ("date_of", "mmddyy", "part_of") if k in v}  # fmt: skip
+                  for k in ("undouble", "undashed", "part_of") if k in v}  # fmt: skip
+        names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
+                  for k in _DATE_FORMS if k in v}  # fmt: skip
+        names |= {str(y) for v in self.fields.values() if isinstance(v, dict) and "ymd_parts" in v
+                  for x in v["ymd_parts"] for y in (x if isinstance(x, list) else [x])}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -343,8 +479,9 @@ class StateConfig:
             if isinstance(spec, list):  # several columns joined, e.g. [PropAddr1, PropAddr2]
                 mapped |= {str(x) for x in spec}
             elif isinstance(spec, dict):
-                mapped |= {str(x) for k in ("join", "first_of") for x in spec.get(k) or ()}
+                mapped |= {str(x) for k in ("join", "first_of", "lines") for x in spec.get(k) or ()}
                 mapped |= {str(spec[k]) for k in ("undouble", "part_of") if k in spec}
+                mapped |= {str(x) for x in _match_columns(spec.get("match", []))}
         # a named "lender" is sometimes the owner or another person
         if self.lender_listing is not None and self.lender_listing.values == "names":
             mapped.add(self.lender_listing.field)
@@ -397,9 +534,23 @@ def load_config(path: Path) -> StateConfig:
             raise StateConfigError(f"{path.name}: fields.deed_ref needs deed_ref_pattern")
         if not {"book", "page"} <= set(re.compile(pattern).groupindex):
             raise StateConfigError(f"{path.name}: deed_ref_pattern needs named groups book, page")
+    number_pattern = data.get("deed_number_pattern")
+    if number_pattern is not None:
+        if "deed_number" not in data["fields"] or not isinstance(number_pattern, str):
+            raise StateConfigError(
+                f"{path.name}: deed_number_pattern is a regex for fields.deed_number"
+            )
+        try:
+            re.compile(number_pattern)
+        except re.error as exc:
+            raise StateConfigError(f"{path.name}: deed_number_pattern: {exc}") from exc
+    if "deed_number_from" in data and "deed_number" not in data["fields"]:
+        raise StateConfigError(f"{path.name}: deed_number_from needs fields.deed_number")
     for canonical, spec in data["fields"].items():
         if isinstance(spec, dict) and "lookup" in spec:
             _check_lookup(path.name, canonical, spec)
+        if isinstance(spec, dict) and "match" in spec:
+            _check_match(path.name, canonical, spec)
     deed_types = _deed_types(path.name, data)
     _check_location(path.name, data)
     _check_deed_date(path.name, data["fields"].get("deed_date"))
@@ -431,13 +582,18 @@ def load_config(path: Path) -> StateConfig:
         paginate=bool(data.get("paginate", True)),
         base_filter=data.get("filter"),
         situs_form=data.get("situs_form"),
+        mail_form=data.get("mail_form"),
+        skip_situs=frozenset(str(s).upper() for s in data.get("skip_situs", [])),
         deed_ref_pattern=data.get("deed_ref_pattern"),
+        deed_number_pattern=number_pattern,
         partition_window=int(data["partition_window"]) if "partition_window" in data else None,
         county_window=int(data["county_window"]) if "county_window" in data else None,
         parcel_id_prefix=str(data.get("parcel_id_prefix", "")),
         deed_types=deed_types,
         deed_label=str(data.get("deed_label", "last deed of record")),
         deed_date_min=_iso_date(path.name, data.get("deed_date_min")),
+        deed_date_exclude=_iso_dates(path.name, data.get("deed_date_exclude")),
+        deed_number_from=_iso_date(path.name, data.get("deed_number_from"), "deed_number_from"),
         location=data.get("location"),
         keep_polygon=bool(data.get("keep_polygon", False)),
         lender_listing=_lender_listing(path.name, data.get("lender_listing")),
@@ -484,42 +640,256 @@ def _deed_types(name: str, data: Mapping[str, Any]) -> dict[str, tuple[str, str]
     return out
 
 
-def _iso_date(name: str, value: Any) -> date | None:
+def _iso_date(name: str, value: Any, key: str = "deed_date_min") -> date | None:
     if value is None or isinstance(value, date):
         return value
     try:
         return date.fromisoformat(str(value))
     except ValueError as exc:
-        raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
+        raise StateConfigError(f"{name}: {key} must be an ISO date") from exc
+
+
+def _iso_dates(name: str, value: Any) -> frozenset[date]:
+    if value is None:
+        return frozenset()
+    if not isinstance(value, list):
+        raise StateConfigError(f"{name}: deed_date_exclude must be a list of ISO dates")
+    out: set[date] = set()
+    for x in value:
+        try:
+            out.add(x if isinstance(x, date) else date.fromisoformat(str(x)))
+        except ValueError as exc:
+            raise StateConfigError(f"{name}: deed_date_exclude must be ISO dates") from exc
+    return frozenset(out)
+
+
+_DATE_FORMS = (
+    "date_of", "ymd", "mmddyy", "yymmdd", "yyyymmdd", "mmddyyyy", "mdyyyy", "yyyy_mmdd",
+    "mon_d_yyyy",
+)  # fmt: skip
 
 
 def _check_deed_date(name: str, spec: Any) -> None:
     if spec is None or isinstance(spec, str):
         return
-    if isinstance(spec, dict) and "date_of" in spec:
+    if isinstance(spec, dict) and "ymd_parts" in spec:
+        parts = spec["ymd_parts"]
+        year_ok = isinstance(parts, list) and parts and (
+            isinstance(parts[0], str)
+            or (isinstance(parts[0], list) and len(parts[0]) == 2
+                and all(isinstance(x, str) for x in parts[0]))
+        )  # fmt: skip
+        if set(spec) != {"ymd_parts"} or not (
+            year_ok and len(parts) == 3 and all(isinstance(x, str) for x in parts[1:])
+        ):
+            raise StateConfigError(
+                f"{name}: deed_date ymd_parts is [year, month, day] fields (year may be "
+                "[century, year_in_century])"
+            )
         return
-    if isinstance(spec, dict) and "mmddyy" in spec:
+    forms = [k for k in _DATE_FORMS if isinstance(spec, dict) and k in spec]
+    if len(forms) != 1 or not isinstance(spec[forms[0]], str):
+        raise StateConfigError(
+            f"{name}: deed_date is a field, {{date_of}}, {{ymd}}, {{yyyymmdd}}, {{mmddyyyy}}, "
+            "{mdyyyy}, {yyyy_mmdd}, {mon_d_yyyy}, {ymd_parts}, {mmddyy, century_pivot} or "
+            "{yymmdd, century_pivot}"
+        )
+    form = forms[0]
+    pivoted = form in ("mmddyy", "yymmdd")
+    allowed = {form, "century_pivot"} if pivoted else {form}
+    if set(spec) - allowed:
+        raise StateConfigError(
+            f"{name}: deed_date {form} has unknown keys {sorted(set(spec) - allowed)}"
+        )
+    if pivoted:
         pivot = spec.get("century_pivot")
-        if isinstance(pivot, int) and not isinstance(pivot, bool) and 0 <= pivot <= 100:
-            return
-        raise StateConfigError(f"{name}: deed_date mmddyy needs century_pivot (0-100)")
-    raise StateConfigError(
-        f"{name}: deed_date is a field, {{date_of}} or {{mmddyy, century_pivot}}"
-    )
+        if not (isinstance(pivot, int) and not isinstance(pivot, bool) and 0 <= pivot <= 100):
+            raise StateConfigError(f"{name}: deed_date {form} needs century_pivot (0-100)")
+
+
+def _digits(value: Any, n: int) -> str | None:
+    """Exactly n digits from text or a whole number (20220929 or 20220929.0); else None."""
+    if isinstance(value, float) and not isinstance(value, bool) and value.is_integer():
+        value = int(value)
+    raw = _text(value)
+    return raw if raw is not None and re.fullmatch(rf"\d{{{n}}}", raw) else None
+
+
+def _ymd(year: int, month: int, day: int) -> date | None:
+    try:
+        return date(year, month, day)
+    except ValueError:
+        return None
+
+
+def parse_ymd(value: Any) -> date | None:
+    """20130410, number or text -> 2013-04-10. Anything but eight digits naming a real date is
+    None."""
+    text = _text(value) or ""
+    if not re.fullmatch(r"\d{8}", text):
+        return None
+    try:
+        return date(int(text[:4]), int(text[4:6]), int(text[6:]))
+    except ValueError:
+        return None
 
 
 def parse_mmddyy(text: Any, century_pivot: int) -> date | None:
     """'122019' -> 2019-12-20 with century_pivot 40 (YY < pivot is 20YY, else 19YY). Anything
     but six digits naming a real date is None."""
-    raw = _text(text)
-    if raw is None or not re.fullmatch(r"\d{6}", raw):
+    raw = _digits(text, 6)
+    if raw is None:
         return None
     yy = int(raw[4:])
-    year = (2000 if yy < century_pivot else 1900) + yy
-    try:
-        return date(year, int(raw[:2]), int(raw[2:4]))
-    except ValueError:
+    return _ymd((2000 if yy < century_pivot else 1900) + yy, int(raw[:2]), int(raw[2:4]))
+
+
+def parse_yymmdd(text: Any, century_pivot: int) -> date | None:
+    """'220929' -> 2022-09-29 with century_pivot 40 (the mmddyy pivot rule). Anything but six
+    digits naming a real date is None."""
+    raw = _digits(text, 6)
+    if raw is None:
         return None
+    yy = int(raw[:2])
+    return _ymd((2000 if yy < century_pivot else 1900) + yy, int(raw[2:4]), int(raw[4:]))
+
+
+def parse_yyyymmdd(text: Any) -> date | None:
+    """'20220929' (or the number 20220929) -> 2022-09-29. Anything but eight digits naming a
+    real date (year 1000 or later) is None."""
+    raw = _digits(text, 8)
+    if raw is None or int(raw[:4]) < 1000:
+        return None
+    return _ymd(int(raw[:4]), int(raw[4:6]), int(raw[6:]))
+
+
+def parse_mmddyyyy(text: Any) -> date | None:
+    """'09292022' -> 2022-09-29. Anything but eight digits naming a real date (year 1000 or
+    later) is None."""
+    raw = _digits(text, 8)
+    if raw is None or int(raw[4:]) < 1000:
+        return None
+    return _ymd(int(raw[4:]), int(raw[:2]), int(raw[2:4]))
+
+
+def parse_yyyy_mmdd(text: Any) -> date | None:
+    """'2021-0817' -> 2021-08-17. Anything but four digits, '-', four digits naming a real date
+    (year 1000 or later) is None."""
+    raw = _text(text)
+    m = re.fullmatch(r"(\d{4})-(\d{4})", raw) if raw is not None else None
+    return parse_yyyymmdd(m.group(1) + m.group(2)) if m else None
+
+
+# '/' or '-' between the parts, the same both times (PACS exports write '04-20-1997')
+_MDYYYY = re.compile(
+    r"(\d{1,2})([/-])(\d{1,2})\2(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
+)
+
+
+def parse_mdyyyy(text: Any) -> date | None:
+    """'9/29/2022', '09/29/2022' or '09-29-2022' (optionally followed by a time such as
+    ' 12:00:00 AM', ignored) -> 2022-09-29. Anything else (mixed separators, a two-digit year, a
+    year before 1000, a date that does not exist) is None."""
+    raw = _text(text)
+    m = _MDYYYY.fullmatch(raw) if raw is not None else None
+    if m is None or int(m.group(4)) < 1000:
+        return None
+    return _ymd(int(m.group(4)), int(m.group(1)), int(m.group(3)))
+
+
+_MONTHS = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+_MON_D_YYYY = re.compile(
+    r"([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?\s*[AP]M)?", re.IGNORECASE
+)
+
+
+def parse_mon_d_yyyy(text: Any) -> date | None:
+    """'Sep 11 2026 12:00AM' or 'Nov  3 2008' -> 2026-09-11 / 2008-11-03 (SQL Server's default
+    datetime text; the time is ignored). Any other month word, a year before 1000 or a date
+    that does not exist is None."""
+    raw = _text(text)
+    m = _MON_D_YYYY.fullmatch(raw) if raw is not None else None
+    if m is None or m.group(1).upper() not in _MONTHS or int(m.group(3)) < 1000:
+        return None
+    return _ymd(int(m.group(3)), _MONTHS.index(m.group(1).upper()) + 1, int(m.group(2)))
+
+
+def _whole(value: Any) -> int | None:
+    """A whole number from an int, an integral float or digit text; else None."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, int):
+        return value
+    raw = _text(value)
+    return int(raw) if raw is not None and raw.isdigit() else None
+
+
+def parse_ymd_parts(year: Any, month: Any, day: Any) -> date | None:
+    """(2022, 4, 11) or ('2022', '04', '11') -> 2022-04-11. A missing or non-numeric part, a
+    year before 1000 or a date that does not exist is None."""
+    y, m, d = _whole(year), _whole(month), _whole(day)
+    if y is None or m is None or d is None or y < 1000:
+        return None
+    return _ymd(y, m, d)
+
+
+def parse_deed_date(spec: Any, a: Mapping[str, Any]) -> date | None:
+    """The date a deed_date spec (a field name or one of the date forms above) reads from the
+    attributes `a`; None when it reads none."""
+    if isinstance(spec, str):
+        m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(a.get(spec) or ""))
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+        except ValueError:
+            return None
+    if isinstance(spec, dict) and "date_of" in spec:
+        ms = a.get(str(spec["date_of"]))
+        if not isinstance(ms, int | float) or isinstance(ms, bool):
+            return None
+        return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
+    if isinstance(spec, dict) and "ymd" in spec:
+        return parse_ymd(a.get(str(spec["ymd"])))
+    if isinstance(spec, dict) and "mmddyy" in spec:
+        return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
+    if isinstance(spec, dict) and "yymmdd" in spec:
+        return parse_yymmdd(a.get(str(spec["yymmdd"])), int(spec["century_pivot"]))
+    if isinstance(spec, dict) and "yyyymmdd" in spec:
+        return parse_yyyymmdd(a.get(str(spec["yyyymmdd"])))
+    if isinstance(spec, dict) and "mmddyyyy" in spec:
+        return parse_mmddyyyy(a.get(str(spec["mmddyyyy"])))
+    if isinstance(spec, dict) and "mdyyyy" in spec:
+        return parse_mdyyyy(a.get(str(spec["mdyyyy"])))
+    if isinstance(spec, dict) and "yyyy_mmdd" in spec:
+        return parse_yyyy_mmdd(a.get(str(spec["yyyy_mmdd"])))
+    if isinstance(spec, dict) and "mon_d_yyyy" in spec:
+        return parse_mon_d_yyyy(a.get(str(spec["mon_d_yyyy"])))
+    if isinstance(spec, dict) and "ymd_parts" in spec:
+        year_spec, month, day = spec["ymd_parts"]
+        if isinstance(year_spec, list):
+            year = century_year(a.get(str(year_spec[0])), a.get(str(year_spec[1])))
+        else:
+            year = a.get(str(year_spec))
+        return parse_ymd_parts(year, a.get(str(month)), a.get(str(day)))
+    return None
+
+
+def century_year(century: Any, year_in_century: Any) -> int | None:
+    """(20, 16) -> 2016; (19, 89) -> 1989. A missing or non-numeric part, or a year in the
+    century outside 0-99, is None (the four-digit check is parse_ymd_parts')."""
+    c, y = _whole(century), _whole(year_in_century)
+    if c is None or y is None or not 0 <= y <= 99:
+        return None
+    return c * 100 + y
+
+
+def with_date_column(spec: Any, column: str) -> Any:
+    """The same date form as `spec`, read from `column` instead."""
+    if isinstance(spec, dict):
+        form = next(k for k in _DATE_FORMS if k in spec)
+        return {**spec, form: column}
+    return column
 
 
 def _text(value: Any) -> str | None:
@@ -550,6 +920,24 @@ def _check_lookup(name: str, canonical: str, spec: Mapping[str, Any]) -> None:
     keys = [_code(k) for k in codes]
     if None in keys or len(set(keys)) != len(keys):
         raise StateConfigError(f"{name}: fields.{canonical}.codes has a blank or repeated code")
+
+
+def _match_columns(spec: Any) -> list[Any]:
+    """A match form's columns: one name, or a list tried in order."""
+    return spec if isinstance(spec, list) else [spec]
+
+
+def _check_match(name: str, canonical: str, spec: Mapping[str, Any]) -> None:
+    pattern = spec.get("pattern")
+    cols = _match_columns(spec["match"])
+    if not (cols and all(isinstance(c, str) and c for c in cols) and isinstance(pattern, str)):
+        raise StateConfigError(f"{name}: fields.{canonical}.match needs a field and a pattern")
+    try:
+        groups = re.compile(pattern).groups
+    except re.error as exc:
+        raise StateConfigError(f"{name}: fields.{canonical}.pattern: {exc}") from exc
+    if groups != 1:
+        raise StateConfigError(f"{name}: fields.{canonical}.pattern needs exactly one group")
 
 
 def _money(value: Any) -> str | None:
@@ -812,15 +1200,32 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         if isinstance(spec, dict) and "const" in spec:
             return spec["const"]
         if isinstance(spec, dict) and "year_of" in spec:
-            # Year of an ArcGIS date field (epoch milliseconds, UTC).
+            # Year of an ArcGIS date field (epoch milliseconds, UTC) or of 'MM/DD/YYYY' text.
             ms = attrs.get(str(spec["year_of"]))
+            if isinstance(ms, str):
+                m = re.fullmatch(r"\d{1,2}/\d{1,2}/(\d{4})", ms.strip())
+                return int(m.group(1)) if m else None
             if ms is None:
                 return None
             return datetime.fromtimestamp(int(ms) / 1000, tz=UTC).year
         if isinstance(spec, dict) and "first_of" in spec:
             # Fallback columns: the first non-empty one (e.g. a district id that a compiled
             # layer leaves blank in some counties and carries in another column).
-            return next((v for f in spec["first_of"] if _text(v := attrs.get(str(f)))), None)
+            beside = spec.get("beside") or spec["first_of"]
+            return next((v for f, b in zip(spec["first_of"], beside, strict=True)
+                         if _text(v := attrs.get(str(f))) and _text(attrs.get(str(b)))),
+                        None)  # fmt: skip
+        if isinstance(spec, dict) and "match" in spec:
+            # One source's id in another's form (Johnson CAD account 'R000012345' is StratMap
+            # PROP_ID '12345'): the pattern's group when the whole value matches, else None.
+            # A list of columns: the first whose whole value matches (Liberty CAD writes the
+            # instrument number in the deed number column or, on most rows, the volume column).
+            for col in _match_columns(spec["match"]):
+                raw = _text(attrs.get(str(col)))
+                m = re.fullmatch(str(spec["pattern"]), raw) if raw is not None else None
+                if m:
+                    return m.group(1)
+            return None
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
         if isinstance(spec, dict) and "present" in spec:
@@ -847,11 +1252,19 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             found = {table[c] for f in spec["lookup"]
                      if (c := _code(attrs.get(str(f)))) is not None and c in table}  # fmt: skip
             return found.pop() if len(found) == 1 else None
+        if isinstance(spec, dict) and "undashed" in spec:
+            # The same parcel number without its punctuation, where the state layer or the
+            # county's lists write it plain ('05-00184.000' -> '0500184000').
+            return (
+                re.sub(r"[^0-9A-Za-z]", "", _text(attrs.get(str(spec["undashed"]))) or "") or None
+            )
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.
             words = [t for f in spec["join"] if (t := _text(attrs.get(str(f))))]
             return " ".join(words) or None
+        if isinstance(spec, dict) and "lines" in spec:
+            return "\n".join(t for f in spec["lines"] if (t := _text(attrs.get(str(f))))) or None
         if isinstance(spec, str):
             return attrs.get(spec)
         if isinstance(spec, list):
@@ -1017,21 +1430,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         return book, page
 
     def _deed_date(self, a: Mapping[str, Any]) -> date | None:
-        spec = self.config.fields.get("deed_date")
-        if isinstance(spec, str):
-            m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(a.get(spec) or ""))
-            try:
-                return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
-            except ValueError:
-                return None
-        if isinstance(spec, dict) and "date_of" in spec:
-            ms = a.get(str(spec["date_of"]))
-            if not isinstance(ms, int | float) or isinstance(ms, bool):
-                return None
-            return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
-        if isinstance(spec, dict) and "mmddyy" in spec:
-            return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
-        return None
+        return parse_deed_date(self.config.fields.get("deed_date"), a)
 
     def _last_deed(
         self, ctx: RecordContext, a: Mapping[str, Any], uid: str, local_id: str, observed: date
@@ -1046,10 +1445,21 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return  # no date, or one the source cannot have recorded yet: not guessed
         if cfg.deed_date_min is not None and recorded < cfg.deed_date_min:
             return  # the source's placeholder date
-        raw = (_text(self._get(a, "deed_number")), *self._deed(a))
+        if recorded in cfg.deed_date_exclude:
+            return  # the source's stand-in for a year-only or unknown date
+        number_raw, (book_raw, page_raw) = _text(self._get(a, "deed_number")), self._deed(a)
+        if cfg.deed_number_from is not None:  # one form per era: books before, numbers after
+            if recorded < cfg.deed_number_from:
+                number_raw = None
+            else:
+                book_raw = page_raw = None
+        raw = (number_raw, book_raw, page_raw)
         number, book, page = (None if x is None or not x.strip("0") else x for x in raw)
         if not (number or (book and page)):
             return
+        pattern = cfg.deed_number_pattern
+        if pattern is not None and (number is None or not re.fullmatch(pattern, number)):
+            return  # not a document type the config counts as a deed
         doc_type, raw_type = "DEED", cfg.deed_label
         if "deed_type" in cfg.fields:
             code = _text(self._get(a, "deed_type"))
@@ -1077,9 +1487,13 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         'LINE, CITY, ST ZIP' layout; otherwise it is kept whole as the street line."""
         spec = self.config.fields.get("situs_line1")
         if isinstance(spec, list):  # house number, prefix, street, suffix: joined, gaps skipped
-            line = _text(" ".join(p for p in (_text(a.get(str(f))) for f in spec) if p))
+            # A numeric column gives 2106.0: the house number is '2106', never '21060'.
+            line = _text(" ".join(_WHOLE.sub(r"\1", p)
+                                  for p in (_text(a.get(str(f))) for f in spec) if p))  # fmt: skip
         else:
             line = _text(self._get(a, "situs_line1"))
+        if line and line.upper() in self.config.skip_situs:
+            line = None
         city, st = _text(self._get(a, "situs_city")), _text(self._get(a, "situs_state"))
         m = _ZIP.match(str(self._get(a, "situs_zip") or ""))
         zip5 = m.group(1) if m else None
@@ -1088,6 +1502,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             line, city, st, zip5 = parse_full_address(full)
             if city is None and self.config.situs_form == "line_city_zip":
                 line, city, zip5 = parse_line_city_zip(full)
+            elif city is None and self.config.situs_form == "line_city_state_zip":
+                line, city, st, zip5 = parse_line_city_state_zip(full, self.config.state)
         if not (line or city or zip5):
             return None
         return normalized_address(line, city, st or self.config.state, zip5)
@@ -1101,9 +1517,14 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         csz = _text(self._get(a, "mail_city_state_zip"))
         if csz and not (city or zip5):
             city, st, zip5 = parse_city_state_zip(csz)
-        full = _text(self._get(a, "mail_full"))
+        raw = self._get(a, "mail_full")
+        full = _text(raw)
         if full and not (lines or city or zip5):
-            line, city, st, zip5 = parse_full_address(full)
+            line, city, st, zip5 = parse_address_lines(str(raw)) or parse_full_address(full)
+            if city is None and self.config.mail_form == "line_city_state_zip":
+                line, city, st, zip5 = parse_line_city_state_zip(full)
+            elif city is None and self.config.mail_form == "gap":
+                line, city, st, zip5 = parse_gap_address(str(raw))
             lines = [line]
         if not (lines or city or zip5):
             return None

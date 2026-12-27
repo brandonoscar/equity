@@ -1,0 +1,34 @@
+source_id: mo.chariton.parcels
+state: MO
+# Chariton County (MO) Assessor parcels as published on the county's public IntegrityGIS web map
+# (Geocortex Essentials site Chariton_County_MO, hosted by Surveying And Mapping, LLC /
+# IntegrityGIS), layer 'Parcel Public' (11,912 rows on 2026-12-18). The layer is read through
+# Geocortex's public REST pass-through of the site's ArcGIS map service (the URL below), which
+# the public viewer itself uses; no login for this site. Mapped: parcel id, owner name, owner
+# mailing address, site address. PARCEL_NUMBER is the Assessor's account-style number
+# ('16-00267.0000'), not mapped; PID is the map parcel id. ATTENTION (care-of) is not mapped.
+layer_url: https://charitongis.integritygis.com/Geocortex/Essentials/REST/sites/Chariton_County_MO/map/mapservices/2/rest/services/x/MapServer/7
+order_by: OBJECTID
+location: rings             # MapServer layer (no returnCentroid): docs/sources/parcel-geometry.md
+page_size: 1000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.0   # 53 MO counties share the IntegrityGIS servers
+county: {constant: "041"}
+filter: "PID LIKE '%[1-9]%'"   # drops 3 rows whose parcel id is only zeros (placeholder; SQL Server LIKE class)
+fields:
+  parcel_id: PID
+  owner1: DEEDHOLDER
+  mail_line1: MAILING_ADDRESS_LINE1
+  mail_city: MAILING_ADDRESS_CITY
+  mail_state: MAILING_ADDRESS_STATE
+  mail_zip: MAILING_ADDRESS_POSTAL_CODE
+  situs_line1: [HOUSE_NUMBER, ADDRESS]
+  situs_city: CITY
+  situs_state: {const: MO}
+  situs_zip: POSTAL_CODE
+value_basis: "No value fields on this public layer; RECORDING (book-page) is not mapped."
+terms:
+  url: https://charitongis.integritygis.com/Geocortex/Essentials/REST/sites/Chariton_County_MO
+  summary: "Chariton County (MO) Assessor's public web map on IntegrityGIS / Surveying And Mapping (SAM), Geocortex site Chariton_County_MO; public, no login, token or fee (guest access; sibling county sites on the same servers that require login answer 403 to guests and are not used). Map service copyrightText and description are empty; the site's public viewer configuration (read 2026-12-18) carries no licence, copyright, redistribution or commercial-use text, and a scan of every public viewer configuration on the IntegrityGIS servers (2026-12-18) found no no-reproduction, no-redistribution or consent-required clause. charitongis.integritygis.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

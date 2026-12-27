@@ -1,0 +1,231 @@
+{
+ "layer": "https://services.arcgis.com/ZXAF35aJr7XcgDMv/arcgis/rest/services/Parcel_JeffersonCAD/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 1,
+   "deed_book_page": "",
+   "deed_dt": "2009-07-16 00:00:00",
+   "deed_num": "2009026896",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "TESTOWNER 375B69",
+   "prop_id": 4
+  },
+  {
+   "OBJECTID": 2,
+   "deed_book_page": "",
+   "deed_dt": "2018-04-16 00:00:00",
+   "deed_num": "2018013812",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 5
+  },
+  {
+   "OBJECTID": 3,
+   "deed_book_page": "",
+   "deed_dt": "2024-04-30 00:00:00",
+   "deed_num": "2024011594",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 6
+  },
+  {
+   "OBJECTID": 4,
+   "deed_book_page": "",
+   "deed_dt": "2012-10-22 00:00:00",
+   "deed_num": "2012035643",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 7
+  },
+  {
+   "OBJECTID": 5,
+   "deed_book_page": "",
+   "deed_dt": "2026-01-06 00:00:00",
+   "deed_num": "2026-331",
+   "deed_type_cd": "LED       ",
+   "grantor_cv": "",
+   "prop_id": 8
+  },
+  {
+   "OBJECTID": 6,
+   "deed_book_page": "",
+   "deed_dt": "2023-01-09 00:00:00",
+   "deed_num": "2025-9885",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 9
+  },
+  {
+   "OBJECTID": 7,
+   "deed_book_page": "",
+   "deed_dt": "2004-12-07 00:00:00",
+   "deed_num": "2004048431",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "TESTOWNER B96E33",
+   "prop_id": 10
+  },
+  {
+   "OBJECTID": 8,
+   "deed_book_page": "",
+   "deed_dt": "1993-11-30 00:00:00",
+   "deed_num": "104990128",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "                              ",
+   "prop_id": 11
+  },
+  {
+   "OBJECTID": 9,
+   "deed_book_page": "",
+   "deed_dt": "1992-04-30 00:00:00",
+   "deed_num": "104180144",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "                              ",
+   "prop_id": 12
+  },
+  {
+   "OBJECTID": 10,
+   "deed_book_page": "",
+   "deed_dt": "2020-01-01 00:00:00",
+   "deed_num": "2020022508",
+   "deed_type_cd": "TOD       ",
+   "grantor_cv": "",
+   "prop_id": 13
+  },
+  {
+   "OBJECTID": 11,
+   "deed_book_page": "",
+   "deed_dt": "2019-11-04 00:00:00",
+   "deed_num": "C-232903",
+   "deed_type_cd": "DIV       ",
+   "grantor_cv": "",
+   "prop_id": 14
+  },
+  {
+   "OBJECTID": 12,
+   "deed_book_page": "",
+   "deed_dt": "2021-05-11 00:00:00",
+   "deed_num": "2021016334",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 15
+  },
+  {
+   "OBJECTID": 13,
+   "deed_book_page": "",
+   "deed_dt": "2017-09-22 00:00:00",
+   "deed_num": "2017030555",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 16
+  },
+  {
+   "OBJECTID": 14,
+   "deed_book_page": "",
+   "deed_dt": "2019-06-12 00:00:00",
+   "deed_num": "2019019890",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 17
+  },
+  {
+   "OBJECTID": 16,
+   "deed_book_page": "",
+   "deed_dt": "2020-09-16 00:00:00",
+   "deed_num": "2020029528",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 19
+  },
+  {
+   "OBJECTID": 17,
+   "deed_book_page": "",
+   "deed_dt": "2002-08-20 00:00:00",
+   "deed_num": "2002032032",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "                              ",
+   "prop_id": 20
+  },
+  {
+   "OBJECTID": 18,
+   "deed_book_page": "",
+   "deed_dt": "2010-10-12 00:00:00",
+   "deed_num": "2010039108",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "TESTOWNER 4237C3",
+   "prop_id": 21
+  },
+  {
+   "OBJECTID": 19,
+   "deed_book_page": "",
+   "deed_dt": "2000-10-24 00:00:00",
+   "deed_num": "2001001731",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "                              ",
+   "prop_id": 5945
+  },
+  {
+   "OBJECTID": 20,
+   "deed_book_page": "",
+   "deed_dt": "2016-05-17 00:00:00",
+   "deed_num": "2016015362",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "",
+   "prop_id": 22
+  },
+  {
+   "OBJECTID": 21,
+   "deed_book_page": "",
+   "deed_dt": "2020-10-06 00:00:00",
+   "deed_num": "2020034611",
+   "deed_type_cd": "AFT       ",
+   "grantor_cv": "",
+   "prop_id": 7123
+  },
+  {
+   "OBJECTID": 22,
+   "deed_book_page": "",
+   "deed_dt": "2007-08-09 00:00:00",
+   "deed_num": "2007033221",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "TESTOWNER CBA3EF LP",
+   "prop_id": 38
+  },
+  {
+   "OBJECTID": 23,
+   "deed_book_page": "",
+   "deed_dt": "2006-04-28 00:00:00",
+   "deed_num": "2006017423",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "TESTOWNER 3A9DD9",
+   "prop_id": 39
+  },
+  {
+   "OBJECTID": 24,
+   "deed_book_page": "",
+   "deed_dt": "2006-11-09 00:00:00",
+   "deed_num": "2006045394",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "TESTOWNER 0DFE00",
+   "prop_id": 40
+  },
+  {
+   "OBJECTID": 25,
+   "deed_book_page": "",
+   "deed_dt": "2006-12-21 00:00:00",
+   "deed_num": "2006050222",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "TESTOWNER CBA3EF LP",
+   "prop_id": 41
+  },
+  {
+   "OBJECTID": 26,
+   "deed_book_page": "",
+   "deed_dt": "2001-08-09 00:00:00",
+   "deed_num": "2001014847",
+   "deed_type_cd": "WD        ",
+   "grantor_cv": "                              ",
+   "prop_id": 5254
+  }
+ ],
+ "where": "(deed_dt >= '1901-01-01' AND deed_dt < '2067-01-01')"
+}

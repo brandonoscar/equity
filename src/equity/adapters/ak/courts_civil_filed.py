@@ -15,8 +15,9 @@ addresses. Read with pdfminer-six through the text-layer helpers (no OCR):
 A case type that does not fit wraps under the case number ('Claim against Owner of Real' /
 'Property for Personal Injury'). Case types on the config's skip list (criminal
 post-conviction and habeas petitions, juror orders, impound appeals) are dropped at fetch time
-and never stored (data minimization). Forcible entry and detainer (eviction) and change of
-name cases are not in this report (the court reports them separately; not loaded).
+and never stored (data minimization). A birth date or Social Security number printed in a
+party's name is cut from it, also at fetch time. Forcible entry and detainer (eviction) and
+change of name cases are not in this report (the court reports them separately; not loaded).
 
 Each case becomes one court_case ('ak.courts:<case number>', court 'ak.trial_courts.<location>')
 with its parties as case_party rows (plaintiff / defendant / other, per the config). These are
@@ -54,6 +55,14 @@ PERIOD = re.compile(r"Cases Filed:\s*([0-9/]+)\s+to\s+([0-9/]+)")
 UPDATED = re.compile(r"Data updated\s+([0-9/]+)\s+at\s+([0-9: ]+[ap]m)", re.IGNORECASE)
 TITLES = ("Alaska Court System", "General Civil Cases Filed", "Listed by Court Location",
           "End of report")  # fmt: skip
+# A birth date or Social Security number printed in a party's name: never stored.
+PRIVATE = re.compile(
+    r"[\s,(\[]*(?:\b(?:DOB|D\.O\.B\.?|date of birth|born(?: on)?)\b[\s:.#-]*[0-9][0-9/.-]*"
+    r"|\b(?:SSN?|S\.S\.N\.?|social security(?: (?:number|no\.?))?)\b[\s:.#]*[0-9X*][0-9X*-]+"
+    r"|(?<![\w-])[0-9X*]{3}-[0-9X*]{2}-[0-9]{4}(?![\w-])"
+    r"|\b[0-9]{1,2}[/-][0-9]{1,2}[/-](?:[0-9]{4}|[0-9]{2})\b)[)\]]?",
+    re.IGNORECASE,
+)
 LOCATION_X = 25.0  # court location headings print at the left margin (x 18)
 
 
@@ -75,6 +84,12 @@ def load_config() -> CivilFiledConfig:
 
 def _clean(text: str) -> str:
     return " ".join(text.split())
+
+
+def _party_name(text: str) -> str:
+    """A party's name without a birth date or Social Security number printed in it."""
+    bare = PRIVATE.sub("", text)
+    return _clean(text) if bare == text else _clean(bare).strip(" ,;(")
 
 
 def us_date(value: str | None) -> date | None:
@@ -131,6 +146,8 @@ def parse_report(pdf: bytes) -> dict[str, Any]:
             last["name"] = _clean(f"{last['name']} {name}")
     for c in out["cases"]:
         c["case_type"] = c["case_type"] or None
+        for p in c["parties"]:  # after wrapped lines are joined: a date can be on its own line
+            p["name"] = _party_name(p["name"])
         c["parties"] = [p for p in c["parties"] if p["name"]]
     return out
 
@@ -147,7 +164,7 @@ def _slug(text: str | None) -> str:
 
 class AlaskaGeneralCivilFiled(Adapter):
     source_id: ClassVar[str] = SOURCE_ID
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = ("name",)
     # A rolling seven days, overwritten nightly: each daily poll is a new part, rows already
@@ -243,7 +260,7 @@ class AlaskaGeneralCivilFiled(Adapter):
             )  # fmt: skip
             seen: set[tuple[str, str]] = set()
             for p in c.get("parties") or []:
-                name = _clean(str(p.get("name") or ""))
+                name = _party_name(str(p.get("name") or ""))
                 role = roles.get(_clean(str(p.get("type") or "")), "other")
                 if not name or (role, clean(name)) in seen:
                     continue

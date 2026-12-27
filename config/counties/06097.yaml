@@ -1,0 +1,43 @@
+source_id: ca.sonoma.parcels
+state: CA
+# Sonoma County (CA) 'Parcels Public', the County's seamless parcel layer joined to a partial
+# view of the Assessor's Information Sales System extract from the Megabyte property tax system
+# (county ArcGIS Server socogis.sonomacounty.ca.gov, CRAPublic/ParcelsPublic; 189,308 rows on
+# 2026-12-18, published monthly, MegabyteUpdated 2026-12): APN, situs, use code, the 2026 roll's
+# enrolled land / structure / total values, homeowners' exemption, the Assessor's current
+# document number and date, lat/long. NO owner names or mailing addresses (the public view
+# leaves them out). 6,923 rows (gaps, common areas, roads, water: Type other than PCL, and
+# 6,476 PCL rows) carry no roll year or values.
+# SitusFormatted2 is city and state without a ZIP ('SANTA ROSA CA'); POCity (postal city) is
+# mapped as the situs city instead. Sale price, prior-sale, Williamson Act contract and
+# building columns are not mapped.
+layer_url: https://socogis.sonomacounty.ca.gov/map/rest/services/CRAPublic/ParcelsPublic/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "097"}
+fields:
+  parcel_id: APN         # '001-011-004' (Asmt '001011004000' is the assessment number)
+  situs_line1: SitusFormatted1
+  situs_city: POCity
+  situs_state: {const: CA}
+  land_value: Value601Land
+  bldg_value: Value601Structure
+  assessed_value: Value601TotalLI
+  tax_year: Value601RollYear
+  homestead: {positive: Value601ExemptionHomeowner}
+  land_use_code: UseCode
+  land_use_desc: UseCodeDescription
+  land_sqft: LandSizeSqft
+  deed_number: CurrentDocNum         # '2023R018668'
+  deed_date: {date_of: CurrentDocDate}
+  lat: Lat
+  lon: Long
+deed_label: "Assessor's current document"
+value_basis: "Value601Land / Value601Structure / Value601TotalLI = the Assessor's enrolled land, structure and total land + improvement values (Proposition 13 assessed values: base-year value plus at most 2% a year, or a lower Prop 8 value; not market value) for roll year Value601RollYear (2026 on every valued row; the California lien date is Jan 1, so valid_from is Jan 1 of that year). Fixtures, growing improvements, personal property and net value after exemptions are not mapped. Value601ExemptionHomeowner > 0 = homeowners' exemption (owner-occupied principal residence), mapped as homestead; 0 says nothing. CurrentDocNum / CurrentDocDate = the Assessor's current document of record for the parcel (recorder number as published, e.g. '2023R018668'), written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4b231e8ffbac47abb9a78296e550ffa1
+  summary: "County of Sonoma public ArcGIS Server feature service (item 'Parcels Public', owner SonomaMap), no login, token or fee. Item licence (read 2026-12-18): Creative Commons Attribution-ShareAlike 3.0 US: 'You are free to: Share - copy and redistribute the data in any medium or format. Adapt - ... for any purpose, even commercial', on attribution 'County of Sonoma' and share-alike for derivative data. accessInformation: 'County of Sonoma, Clerk Recorder Assessor (CRA), is the owner of this data; the County of Sonoma, ISD-GIS Central is the steward.' Disclaimer: for general reference and planning, not survey accuracy. No owner names are in this layer. socogis.sonomacounty.ca.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

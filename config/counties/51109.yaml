@@ -1,0 +1,43 @@
+source_id: va.louisa.parcels
+state: VA
+# Louisa County (VA) WebLogistics parcel layer ('Louisa_WL_P', layer 25 'Parcels') on the
+# County's ArcGIS Online organization ('County Of Louisa', item owner msmith1914, the only owner
+# of the organization's 7 public items; WebLogistics is Timmons Group's county GIS viewer; 34,327
+# rows on 2026-12-18, data last edited 2026-12-18; Owner on 33,194): tax map polygons joined to
+# the Commissioner of the Revenue's real estate record: owner, owner mailing address, property
+# address, land / improvement / total values, land-use code, zoning, deed book and page.
+# One account can cover several polygons (up to 24, all with the account's values): PIN is the
+# account's parcel number and LINK the polygon's ('43B3 187 13'), so PIN is the parcel id and an
+# account is one parcel (its lowest OBJECTID row is used). 10 rows without a PIN are skipped.
+# Owner2 (8,992 rows) mixes second owners and continuations of the first (trust names and
+# dates), so it is not mapped as an owner. ParcelAddress2 ('MINERAL, VA 23117') has no situs
+# field that takes city, state and ZIP in one string: not mapped.
+layer_url: https://services.arcgis.com/JpCRGiMdPvzLX1GI/arcgis/rest/services/Louisa_WL_P/FeatureServer/25
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "109"}
+fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  parcel_id: PIN         # '102 10 8'
+  owner1: Owner
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'MINERAL, VA 23117'
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_value: LandValue
+  bldg_value: ImprovedValue
+  total_value: TotalValue
+  land_use_code: LandUseCode   # '2'
+  zoning: ZONING
+  deed_book: DeedBook
+  deed_page: DeedPage
+extra_pii: [Owner2, Descr1, Descr2, Descr3, Descr4, ParcelAddress2, AssessLink]
+value_basis: "LandValue / ImprovedValue / TotalValue = the Commissioner of the Revenue's current real estate assessment of land, improvements and total (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); TotalValue is above 0 on 33,183 rows. LandUse (land-use program value, 0 on 28,777 rows) and LastSale (last sale price) are not mapped. No roll-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. DeedBook / DeedPage = the deed book and page of the last transfer (30,397 rows), carried on owner rows; no recording date, so no instrument is written."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6340865e6f934eb4bac7de9420f783df
+  summary: "ArcGIS Online organization 'County Of Louisa' (urlKey CountyOfLouisa, item owner msmith1914), item 'Louisa_WL_P' (snippet 'GIS Map'; the data service of the County's Timmons Group WebLogistics viewer), public hosted feature service, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-18) and no other item of the organization states a licence, resale, redistribution or mailing-list restriction. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

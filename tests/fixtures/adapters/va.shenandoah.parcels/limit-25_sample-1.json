@@ -1,0 +1,383 @@
+{
+ "attributes": [
+  {
+   "FULL_ADDRESS": "1811 TEST ST",
+   "MDBOOK": 70,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER C64E07",
+   "OBJECTID": 90,
+   "PIN": "2-((A))-7",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "6444 TEST ST",
+   "MDBOOK": 946,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER C0116C",
+   "OBJECTID": 91,
+   "PIN": "2-((A))-8A",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 656,
+   "MDPAGE": 236,
+   "MLNAM": "TESTOWNER AA8439",
+   "OBJECTID": 92,
+   "PIN": "2-((A))-9",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": "4191 TEST ST",
+   "MDBOOK": 893,
+   "MDPAGE": 588,
+   "MLNAM": "TESTOWNER B41DE9",
+   "OBJECTID": 93,
+   "PIN": "3-((A))-7A",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "5467 TEST ST",
+   "MDBOOK": 1317,
+   "MDPAGE": 959,
+   "MLNAM": "TESTOWNER E310D5",
+   "OBJECTID": 94,
+   "PIN": "3-((A))-7B",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "6946 TEST ST",
+   "MDBOOK": 816,
+   "MDPAGE": 564,
+   "MLNAM": "TESTOWNER 9AAFE4",
+   "OBJECTID": 95,
+   "PIN": "3-((A))-10",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "1440 TEST ST",
+   "MDBOOK": 1254,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER DB158E",
+   "OBJECTID": 96,
+   "PIN": "3-((A))-13",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 0,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER EBA701",
+   "OBJECTID": 97,
+   "PIN": "3-((A))-20",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 1281,
+   "MDPAGE": 360,
+   "MLNAM": "TESTOWNER 12B288",
+   "OBJECTID": 98,
+   "PIN": "3-((A))-21",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": "2250 TEST ST",
+   "MDBOOK": 413,
+   "MDPAGE": 451,
+   "MLNAM": "TESTOWNER 9F1EBB",
+   "OBJECTID": 99,
+   "PIN": "3-((A))-21B",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "6615 TEST ST",
+   "MDBOOK": 869,
+   "MDPAGE": 741,
+   "MLNAM": "TESTOWNER C7263B",
+   "OBJECTID": 100,
+   "PIN": "3-((A))-29",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 948,
+   "MDPAGE": 777,
+   "MLNAM": "TESTOWNER 21DE4A",
+   "OBJECTID": 101,
+   "PIN": "3-((A))-31A",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 948,
+   "MDPAGE": 773,
+   "MLNAM": "TESTOWNER 9697DD",
+   "OBJECTID": 102,
+   "PIN": "3-((A))-32",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": "3534 TEST ST",
+   "MDBOOK": 582,
+   "MDPAGE": 437,
+   "MLNAM": "TESTOWNER 133DDF",
+   "OBJECTID": 103,
+   "PIN": "3-((A))-34",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "3079 TEST ST",
+   "MDBOOK": 637,
+   "MDPAGE": 669,
+   "MLNAM": "TESTOWNER C15357",
+   "OBJECTID": 104,
+   "PIN": "3-((A))-36A",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "7799 TEST ST",
+   "MDBOOK": 637,
+   "MDPAGE": 669,
+   "MLNAM": "TESTOWNER C15357",
+   "OBJECTID": 105,
+   "PIN": "3-((A))-36A",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 906,
+   "MDPAGE": 23,
+   "MLNAM": "TESTOWNER 07258F",
+   "OBJECTID": 106,
+   "PIN": "3-((A))-42",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 58,
+   "MDPAGE": 11,
+   "MLNAM": "TESTOWNER FBC928",
+   "OBJECTID": 107,
+   "PIN": "3-((A))-47",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": "6910 TEST ST",
+   "MDBOOK": 4981,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER 20239F",
+   "OBJECTID": 108,
+   "PIN": "3-((A))-49K",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "3050 TEST ST",
+   "MDBOOK": 2332,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER BFA876",
+   "OBJECTID": 109,
+   "PIN": "3-((A))-49N",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "732 TEST ST",
+   "MDBOOK": 0,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER AD7259",
+   "OBJECTID": 110,
+   "PIN": "3-((A))-51",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "7119 TEST ST",
+   "MDBOOK": 1657,
+   "MDPAGE": 812,
+   "MLNAM": "TESTOWNER D3FCCD",
+   "OBJECTID": 111,
+   "PIN": "3-((A))-53",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": "2007 TEST ST",
+   "MDBOOK": 1274,
+   "MDPAGE": 790,
+   "MLNAM": "TESTOWNER 3F5BA6",
+   "OBJECTID": 112,
+   "PIN": "3-((A))-53A",
+   "ZIPCODE": "22657"
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 2080,
+   "MDPAGE": 0,
+   "MLNAM": "TESTOWNER E4284F",
+   "OBJECTID": 113,
+   "PIN": "3-((A))-58",
+   "ZIPCODE": null
+  },
+  {
+   "FULL_ADDRESS": null,
+   "MDBOOK": 1733,
+   "MDPAGE": 389,
+   "MLNAM": "TESTOWNER AD8419",
+   "OBJECTID": 114,
+   "PIN": "3-((A))-59",
+   "ZIPCODE": null
+  }
+ ],
+ "layer": "https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_WL_P/FeatureServer/29",
+ "shapes": [
+  {
+   "centroid": [
+    -78.3859493,
+    39.0861969
+   ]
+  },
+  {
+   "centroid": [
+    -78.3819039,
+    39.0856229
+   ]
+  },
+  {
+   "centroid": [
+    -78.380684,
+    39.0866196
+   ]
+  },
+  {
+   "centroid": [
+    -78.3616002,
+    39.0911615
+   ]
+  },
+  {
+   "centroid": [
+    -78.3635648,
+    39.0903592
+   ]
+  },
+  {
+   "centroid": [
+    -78.3606179,
+    39.0884256
+   ]
+  },
+  {
+   "centroid": [
+    -78.3582894,
+    39.0885931
+   ]
+  },
+  {
+   "centroid": [
+    -78.3543444,
+    39.0853957
+   ]
+  },
+  {
+   "centroid": [
+    -78.3510607,
+    39.0840597
+   ]
+  },
+  {
+   "centroid": [
+    -78.3515104,
+    39.0850803
+   ]
+  },
+  {
+   "centroid": [
+    -78.3420571,
+    39.086669
+   ]
+  },
+  {
+   "centroid": [
+    -78.3315594,
+    39.0896622
+   ]
+  },
+  {
+   "centroid": [
+    -78.3343932,
+    39.0868209
+   ]
+  },
+  {
+   "centroid": [
+    -78.3383774,
+    39.0938997
+   ]
+  },
+  {
+   "centroid": [
+    -78.3360375,
+    39.0960449
+   ]
+  },
+  {
+   "centroid": [
+    -78.3360375,
+    39.0960449
+   ]
+  },
+  {
+   "centroid": [
+    -78.3432696,
+    39.0952605
+   ]
+  },
+  {
+   "centroid": [
+    -78.3417386,
+    39.0927961
+   ]
+  },
+  {
+   "centroid": [
+    -78.3442862,
+    39.0890839
+   ]
+  },
+  {
+   "centroid": [
+    -78.3433226,
+    39.0909372
+   ]
+  },
+  {
+   "centroid": [
+    -78.346134,
+    39.0878643
+   ]
+  },
+  {
+   "centroid": [
+    -78.3468615,
+    39.0851686
+   ]
+  },
+  {
+   "centroid": [
+    -78.3475085,
+    39.0855042
+   ]
+  },
+  {
+   "centroid": [
+    -78.3531974,
+    39.0902267
+   ]
+  },
+  {
+   "centroid": [
+    -78.3485741,
+    39.0869748
+   ]
+  }
+ ],
+ "where": "(MRECNO IS NOT NULL) AND (1=1)"
+}

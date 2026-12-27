@@ -1,0 +1,683 @@
+{
+ "attributes": [
+  {
+   "ACCTID": "0708008051",
+   "FOLIOD1": "0153",
+   "LIBERD2": "10778",
+   "LU": "R",
+   "OBJECTID": 1,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER DA56A8",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER E951E6",
+   "OWNNAME2": "TESTOWNER 7CAC3A",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 144727",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER C0F753",
+   "PREMSTYPE": "TESTOWNER 877343",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708024944",
+   "FOLIOD1": "0623",
+   "LIBERD2": "04048",
+   "LU": "R",
+   "OBJECTID": 2,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 54AEE7",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 63F654",
+   "OWNNAME2": null,
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 8D4B01",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708008043",
+   "FOLIOD1": "0312",
+   "LIBERD2": "10769",
+   "LU": "R",
+   "OBJECTID": 3,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 27FA77",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 187BB1",
+   "OWNNAME2": "TESTOWNER BBB357",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 144727",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER C91DA6",
+   "PREMSTYPE": "TESTOWNER 877343",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025088",
+   "FOLIOD1": "0072",
+   "LIBERD2": "11891",
+   "LU": "R",
+   "OBJECTID": 4,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 29DFAF",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 5712A9",
+   "OWNNAME2": null,
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER C0F753",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708024952",
+   "FOLIOD1": "0091",
+   "LIBERD2": "05053",
+   "LU": "R",
+   "OBJECTID": 5,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 056C7E",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER F0A5AC",
+   "OWNNAME2": "TESTOWNER 21105D",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER BF5D85",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708017115",
+   "FOLIOD1": "0298",
+   "LIBERD2": "07189",
+   "LU": "R",
+   "OBJECTID": 6,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER A28587",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER ED3441",
+   "OWNNAME2": "TESTOWNER E6D3E5",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 144727",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER BF8B96",
+   "PREMSTYPE": "TESTOWNER 877343",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025061",
+   "FOLIOD1": "0436",
+   "LIBERD2": "08823",
+   "LU": "R",
+   "OBJECTID": 7,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 524692",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER CC720B",
+   "OWNNAME2": null,
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER C91DA6",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708024960",
+   "FOLIOD1": "0392",
+   "LIBERD2": "00648",
+   "LU": "R",
+   "OBJECTID": 8,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 685FC2",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 6C9891",
+   "OWNNAME2": "TESTOWNER BD2F34",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 2E5F98",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708008035",
+   "FOLIOD1": "0240",
+   "LIBERD2": "08084",
+   "LU": "R",
+   "OBJECTID": 9,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER A77015",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 55E08E",
+   "OWNNAME2": null,
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 144727",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 52B048",
+   "PREMSTYPE": "TESTOWNER 877343",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025053",
+   "FOLIOD1": "0342",
+   "LIBERD2": "01185",
+   "LU": "R",
+   "OBJECTID": 10,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 6A2D92",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 6292CC",
+   "OWNNAME2": "TESTOWNER 00EC29",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER BF8B96",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708024979",
+   "FOLIOD1": "0736",
+   "LIBERD2": "01762",
+   "LU": "R",
+   "OBJECTID": 11,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER DB64B2",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 5C8EF6",
+   "OWNNAME2": "TESTOWNER 98EEAA",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 840D93",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708021767",
+   "FOLIOD1": "0966",
+   "LIBERD2": "01372",
+   "LU": "R",
+   "OBJECTID": 12,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER F051AE",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 3CE643",
+   "OWNNAME2": "TESTOWNER 6E8586",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 144727",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 3257C7",
+   "PREMSTYPE": "TESTOWNER 877343",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025045",
+   "FOLIOD1": "0149",
+   "LIBERD2": "11027",
+   "LU": "R",
+   "OBJECTID": 13,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER D4F0EE",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER AA8928",
+   "OWNNAME2": "TESTOWNER BD917C",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 52B048",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708024987",
+   "FOLIOD1": "0688",
+   "LIBERD2": "04714",
+   "LU": "R",
+   "OBJECTID": 14,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER CAC6AB",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER EAE76D",
+   "OWNNAME2": "TESTOWNER F5DD38",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 7FCDCD",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708021759",
+   "FOLIOD1": "0603",
+   "LIBERD2": "01027",
+   "LU": "R",
+   "OBJECTID": 15,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER C4614D",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 757E5E",
+   "OWNNAME2": "TESTOWNER 50C5CB",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 144727",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 503E0A",
+   "PREMSTYPE": "TESTOWNER 877343",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025630",
+   "FOLIOD1": "0001",
+   "LIBERD2": "11453",
+   "LU": "R",
+   "OBJECTID": 16,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 879210",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 47CE4B",
+   "OWNNAME2": "TESTOWNER BADE6D",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 65EE64",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 8FAAAB",
+   "PREMSTYPE": "TESTOWNER BC1A2B",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025037",
+   "FOLIOD1": "0606",
+   "LIBERD2": "00920",
+   "LU": "R",
+   "OBJECTID": 17,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 54C469",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 199FD4",
+   "OWNNAME2": "TESTOWNER 726BA2",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 3257C7",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708021740",
+   "FOLIOD1": "0123",
+   "LIBERD2": "00774",
+   "LU": "R",
+   "OBJECTID": 18,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 7F08B8",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER AC4B98",
+   "OWNNAME2": "TESTOWNER FD18C5",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 144727",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 3037C1",
+   "PREMSTYPE": "TESTOWNER 877343",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708067414",
+   "FOLIOD1": "0293",
+   "LIBERD2": "03774",
+   "LU": "R",
+   "OBJECTID": 19,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER FE1476",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 739C06",
+   "OWNNAME2": "TESTOWNER 4BC3E3",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 6D0212",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 45E01B",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708067406",
+   "FOLIOD1": "0099",
+   "LIBERD2": "09031",
+   "LU": "R",
+   "OBJECTID": 20,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 18F838",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 47E759",
+   "OWNNAME2": "TESTOWNER E6CC8E",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 6D0212",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 490DDB",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708024995",
+   "FOLIOD1": "0466",
+   "LIBERD2": "01306",
+   "LU": "R",
+   "OBJECTID": 21,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER E3466E",
+   "OWNADD2": null,
+   "OWNCITY": "HAMPSTEAD",
+   "OWNNAME1": "TESTOWNER 45DAC1",
+   "OWNNAME2": "TESTOWNER 22FF66",
+   "OWNNERZIP": "21074",
+   "OWNSTATE": "MD",
+   "PREMCITY": "HAMPSTEAD",
+   "PREMNAM": "TESTOWNER 514BB3",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 2C99C6",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21074"
+  },
+  {
+   "ACCTID": "0708025614",
+   "FOLIOD1": "0330",
+   "LIBERD2": "04151",
+   "LU": "R",
+   "OBJECTID": 22,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER B3C48D",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 18F48B",
+   "OWNNAME2": "TESTOWNER 6D93A2",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 65EE64",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 8F5EDF",
+   "PREMSTYPE": "TESTOWNER BC1A2B",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708008205",
+   "FOLIOD1": "0190",
+   "LIBERD2": "00756",
+   "LU": "R",
+   "OBJECTID": 23,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER 140A5E",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER C142EE",
+   "OWNNAME2": "TESTOWNER 2D3CEC",
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 5E207C",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER 7FCDCD",
+   "PREMSTYPE": "TESTOWNER 1F6500",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025606",
+   "FOLIOD1": "0104",
+   "LIBERD2": "00669",
+   "LU": "R",
+   "OBJECTID": 24,
+   "OOI": "H",
+   "OWNADD1": "TESTOWNER F3D61E",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 5D631B",
+   "OWNNAME2": null,
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 65EE64",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER DE801B",
+   "PREMSTYPE": "TESTOWNER BC1A2B",
+   "PREMZIP": "21157"
+  },
+  {
+   "ACCTID": "0708025622",
+   "FOLIOD1": "0243",
+   "LIBERD2": "00795",
+   "LU": "R",
+   "OBJECTID": 25,
+   "OOI": "N",
+   "OWNADD1": "TESTOWNER 014E6A",
+   "OWNADD2": null,
+   "OWNCITY": "WESTMINSTER",
+   "OWNNAME1": "TESTOWNER 346203",
+   "OWNNAME2": null,
+   "OWNNERZIP": "21157",
+   "OWNSTATE": "MD",
+   "PREMCITY": "WESTMINSTER",
+   "PREMNAM": "TESTOWNER 65EE64",
+   "PREMSDIR": null,
+   "PREMSNUM": "TESTOWNER E01C75",
+   "PREMSTYPE": "TESTOWNER BC1A2B",
+   "PREMZIP": "21157"
+  }
+ ],
+ "layer": "https://services.arcgis.com/Uf0DiYpD9NOFO5YH/arcgis/rest/services/PermitsProAccela/FeatureServer/2",
+ "shapes": [
+  {
+   "centroid": [
+    -76.8967915,
+    39.5768466
+   ]
+  },
+  {
+   "centroid": [
+    -76.8961181,
+    39.5770721
+   ]
+  },
+  {
+   "centroid": [
+    -76.8968272,
+    39.5772047
+   ]
+  },
+  {
+   "centroid": [
+    -76.8952214,
+    39.5772128
+   ]
+  },
+  {
+   "centroid": [
+    -76.8961079,
+    39.5774271
+   ]
+  },
+  {
+   "centroid": [
+    -76.8968123,
+    39.5775614
+   ]
+  },
+  {
+   "centroid": [
+    -76.8952047,
+    39.5776106
+   ]
+  },
+  {
+   "centroid": [
+    -76.8960925,
+    39.5777975
+   ]
+  },
+  {
+   "centroid": [
+    -76.8967974,
+    39.5779181
+   ]
+  },
+  {
+   "centroid": [
+    -76.8951885,
+    39.5779947
+   ]
+  },
+  {
+   "centroid": [
+    -76.8960774,
+    39.5781611
+   ]
+  },
+  {
+   "centroid": [
+    -76.8967781,
+    39.5782808
+   ]
+  },
+  {
+   "centroid": [
+    -76.8951692,
+    39.5783633
+   ]
+  },
+  {
+   "centroid": [
+    -76.8960427,
+    39.57853
+   ]
+  },
+  {
+   "centroid": [
+    -76.8967858,
+    39.5786401
+   ]
+  },
+  {
+   "centroid": [
+    -76.9023399,
+    39.5786692
+   ]
+  },
+  {
+   "centroid": [
+    -76.8951445,
+    39.5788914
+   ]
+  },
+  {
+   "centroid": [
+    -76.8968564,
+    39.5789872
+   ]
+  },
+  {
+   "centroid": [
+    -76.8605946,
+    39.5790324
+   ]
+  },
+  {
+   "centroid": [
+    -76.8598903,
+    39.5790057
+   ]
+  },
+  {
+   "centroid": [
+    -76.8961046,
+    39.5790185
+   ]
+  },
+  {
+   "centroid": [
+    -76.9024646,
+    39.579136
+   ]
+  },
+  {
+   "centroid": [
+    -76.8986397,
+    39.5792665
+   ]
+  },
+  {
+   "centroid": [
+    -76.9017854,
+    39.5790885
+   ]
+  },
+  {
+   "centroid": [
+    -76.9035684,
+    39.5792438
+   ]
+  }
+ ],
+ "where": "(ACCTID > '0' AND OWNNAME1 > ' ') AND (1=1)"
+}

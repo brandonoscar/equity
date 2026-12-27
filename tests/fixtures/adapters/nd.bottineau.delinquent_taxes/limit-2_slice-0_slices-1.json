@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "account": "17-0000-07078-050",
+   "as_of": "2026-12-23",
+   "interest": "35.14",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2025-03-01",
+   "owner": "",
+   "past_due": "362.41",
+   "penalty": "26.94",
+   "real_account": "17-0000-07078-050",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "300.33",
+   "tax_years": "2024",
+   "type": "RE"
+  },
+  {
+   "account": "38-8000-13102-060",
+   "as_of": "2026-12-23",
+   "interest": "0.00",
+   "mail_city": "",
+   "mail_state": "",
+   "mail_street": "",
+   "mail_zip": "",
+   "oldest_due_date": "2023-06-30",
+   "owner": "",
+   "past_due": "2.00",
+   "penalty": "0.15",
+   "real_account": "",
+   "site_address": "",
+   "site_city": "",
+   "site_zip": "",
+   "status": "Delinquent",
+   "tax": "1.85",
+   "tax_years": "2023",
+   "type": "MH"
+  }
+ ],
+ "search": {
+  "limit": "2",
+  "slice": "0",
+  "slices": "1"
+ },
+ "url": "https://itax.tylertech.com/BottineauND"
+}

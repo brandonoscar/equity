@@ -1,0 +1,408 @@
+{
+ "attributes": [
+  {
+   "CountyParcels_PIN": "34-011-006-000-100-20",
+   "OBJECTID": 1,
+   "PROPERTYFULLADDR": "TESTOWNER 6B9060",
+   "Parcel_Data_OWNERADDRESS": "5832 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 085F95",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-035-00",
+   "OBJECTID": 2,
+   "PROPERTYFULLADDR": "TESTOWNER 7418CE",
+   "Parcel_Data_OWNERADDRESS": "2473 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 381367",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-004-000-020-10",
+   "OBJECTID": 3,
+   "PROPERTYFULLADDR": "TESTOWNER 586702",
+   "Parcel_Data_OWNERADDRESS": "3115 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER B3EE28",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-004-000-005-01",
+   "OBJECTID": 4,
+   "PROPERTYFULLADDR": "TESTOWNER 762B0E",
+   "Parcel_Data_OWNERADDRESS": "9057 TEST ST",
+   "Parcel_Data_OWNERCITY": "IONIA",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 2290C9",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48846"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-130-00",
+   "OBJECTID": 5,
+   "PROPERTYFULLADDR": "TESTOWNER 17D947",
+   "Parcel_Data_OWNERADDRESS": "4198 TEST ST",
+   "Parcel_Data_OWNERCITY": "WHEATON",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 36C558",
+   "Parcel_Data_OWNERSTATE": "IL",
+   "Parcel_Data_OWNERZIPCODE": "60187"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-120-21",
+   "OBJECTID": 6,
+   "PROPERTYFULLADDR": "TESTOWNER A85691",
+   "Parcel_Data_OWNERADDRESS": "7596 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 6B69E8",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-015-00",
+   "OBJECTID": 7,
+   "PROPERTYFULLADDR": "TESTOWNER 32CBCF",
+   "Parcel_Data_OWNERADDRESS": "9025 TEST ST",
+   "Parcel_Data_OWNERCITY": "LA PLACE",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 4B0DAA",
+   "Parcel_Data_OWNERSTATE": "LA",
+   "Parcel_Data_OWNERZIPCODE": "70068"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-020-10",
+   "OBJECTID": 8,
+   "PROPERTYFULLADDR": "TESTOWNER 12029C",
+   "Parcel_Data_OWNERADDRESS": "4251 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 34787E",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-025-11",
+   "OBJECTID": 9,
+   "PROPERTYFULLADDR": "TESTOWNER E121A1",
+   "Parcel_Data_OWNERADDRESS": "2473 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 381367",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-005-000-020-00",
+   "OBJECTID": 10,
+   "PROPERTYFULLADDR": "TESTOWNER A94AE3",
+   "Parcel_Data_OWNERADDRESS": "7765 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER F72DE0",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-005-000-015-00",
+   "OBJECTID": 11,
+   "PROPERTYFULLADDR": "TESTOWNER 479E86",
+   "Parcel_Data_OWNERADDRESS": "3588 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER E0AEEB",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-002-000-005-02",
+   "OBJECTID": 12,
+   "PROPERTYFULLADDR": "TESTOWNER B5E584",
+   "Parcel_Data_OWNERADDRESS": "576 TEST ST",
+   "Parcel_Data_OWNERCITY": "IONIA",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 987BD7",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48846"
+  },
+  {
+   "CountyParcels_PIN": "34-011-002-000-005-03",
+   "OBJECTID": 13,
+   "PROPERTYFULLADDR": "TESTOWNER F2FDEE",
+   "Parcel_Data_OWNERADDRESS": "576 TEST ST",
+   "Parcel_Data_OWNERCITY": "IONIA",
+   "Parcel_Data_OWNERNAME": "TESTOWNER D8D8D4",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48846"
+  },
+  {
+   "CountyParcels_PIN": "34-011-002-000-005-00",
+   "OBJECTID": 14,
+   "PROPERTYFULLADDR": "TESTOWNER CEA4F8",
+   "Parcel_Data_OWNERADDRESS": "5948 TEST ST",
+   "Parcel_Data_OWNERCITY": "IONIA",
+   "Parcel_Data_OWNERNAME": "TESTOWNER D89005",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48846"
+  },
+  {
+   "CountyParcels_PIN": "34-011-001-000-125-20",
+   "OBJECTID": 15,
+   "PROPERTYFULLADDR": "TESTOWNER F9F719",
+   "Parcel_Data_OWNERADDRESS": "8863 TEST ST",
+   "Parcel_Data_OWNERCITY": "DORR",
+   "Parcel_Data_OWNERNAME": "TESTOWNER F50DC7",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "49323"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-120-30",
+   "OBJECTID": 16,
+   "PROPERTYFULLADDR": "TESTOWNER 21ECF4",
+   "Parcel_Data_OWNERADDRESS": "2777 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 9059F4",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-004-000-015-01",
+   "OBJECTID": 17,
+   "PROPERTYFULLADDR": "TESTOWNER B4F6D1",
+   "Parcel_Data_OWNERADDRESS": "2459 TEST ST",
+   "Parcel_Data_OWNERCITY": "IONIA",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 402445",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48846"
+  },
+  {
+   "CountyParcels_PIN": "34-011-004-000-015-00",
+   "OBJECTID": 18,
+   "PROPERTYFULLADDR": "TESTOWNER A670CB",
+   "Parcel_Data_OWNERADDRESS": "8372 TEST ST",
+   "Parcel_Data_OWNERCITY": "IONIA",
+   "Parcel_Data_OWNERNAME": "TESTOWNER DF442D",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48846"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-115-00",
+   "OBJECTID": 19,
+   "PROPERTYFULLADDR": "TESTOWNER 0566E8",
+   "Parcel_Data_OWNERADDRESS": "2781 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 911AEA",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-005-000-065-00",
+   "OBJECTID": 20,
+   "PROPERTYFULLADDR": "TESTOWNER AE5A58",
+   "Parcel_Data_OWNERADDRESS": "8157 TEST ST",
+   "Parcel_Data_OWNERCITY": "IONIA",
+   "Parcel_Data_OWNERNAME": "TESTOWNER A90B82",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48846"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-025-03",
+   "OBJECTID": 21,
+   "PROPERTYFULLADDR": "TESTOWNER 20CB2B",
+   "Parcel_Data_OWNERADDRESS": "359 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER F558A5",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-025-02",
+   "OBJECTID": 22,
+   "PROPERTYFULLADDR": "TESTOWNER 89E652",
+   "Parcel_Data_OWNERADDRESS": "8436 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 7869A9",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-025-00",
+   "OBJECTID": 23,
+   "PROPERTYFULLADDR": "TESTOWNER 7BC8D7",
+   "Parcel_Data_OWNERADDRESS": "4696 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 424AC0",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-006-000-005-01",
+   "OBJECTID": 24,
+   "PROPERTYFULLADDR": "TESTOWNER 18EC65",
+   "Parcel_Data_OWNERADDRESS": "6706 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER 727900",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  },
+  {
+   "CountyParcels_PIN": "34-011-001-000-005-00",
+   "OBJECTID": 25,
+   "PROPERTYFULLADDR": "TESTOWNER 433B7A",
+   "Parcel_Data_OWNERADDRESS": "3116 TEST ST",
+   "Parcel_Data_OWNERCITY": "SARANAC",
+   "Parcel_Data_OWNERNAME": "TESTOWNER F26C8D INC",
+   "Parcel_Data_OWNERSTATE": "MI",
+   "Parcel_Data_OWNERZIPCODE": "48881"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/i2awudUyJK8gxxEe/arcgis/rest/services/Ionia_County_Tax_Parcels_Public/FeatureServer/0",
+ "shapes": [
+  {
+   "centroid": [
+    -85.1926901,
+    42.9343921
+   ]
+  },
+  {
+   "centroid": [
+    -85.1763259,
+    42.9340931
+   ]
+  },
+  {
+   "centroid": [
+    -85.1532298,
+    42.9314434
+   ]
+  },
+  {
+   "centroid": [
+    -85.1460659,
+    42.9331591
+   ]
+  },
+  {
+   "centroid": [
+    -85.1930763,
+    42.9334721
+   ]
+  },
+  {
+   "centroid": [
+    -85.1888358,
+    42.9300334
+   ]
+  },
+  {
+   "centroid": [
+    -85.1806518,
+    42.931402
+   ]
+  },
+  {
+   "centroid": [
+    -85.1794212,
+    42.9314114
+   ]
+  },
+  {
+   "centroid": [
+    -85.1763259,
+    42.9320693
+   ]
+  },
+  {
+   "centroid": [
+    -85.1625343,
+    42.9313703
+   ]
+  },
+  {
+   "centroid": [
+    -85.1600188,
+    42.931375
+   ]
+  },
+  {
+   "centroid": [
+    -85.1118891,
+    42.9314463
+   ]
+  },
+  {
+   "centroid": [
+    -85.10862,
+    42.931458
+   ]
+  },
+  {
+   "centroid": [
+    -85.1055345,
+    42.9314705
+   ]
+  },
+  {
+   "centroid": [
+    -85.0832055,
+    42.9321057
+   ]
+  },
+  {
+   "centroid": [
+    -85.1899478,
+    42.9313009
+   ]
+  },
+  {
+   "centroid": [
+    -85.1461822,
+    42.9310163
+   ]
+  },
+  {
+   "centroid": [
+    -85.1478358,
+    42.9310091
+   ]
+  },
+  {
+   "centroid": [
+    -85.1867636,
+    42.9307239
+   ]
+  },
+  {
+   "centroid": [
+    -85.165035,
+    42.9304706
+   ]
+  },
+  {
+   "centroid": [
+    -85.1779111,
+    42.9303392
+   ]
+  },
+  {
+   "centroid": [
+    -85.1769313,
+    42.9302676
+   ]
+  },
+  {
+   "centroid": [
+    -85.1752614,
+    42.9302612
+   ]
+  },
+  {
+   "centroid": [
+    -85.1834361,
+    42.930219
+   ]
+  },
+  {
+   "centroid": [
+    -85.0773418,
+    42.9305297
+   ]
+  }
+ ],
+ "where": "1=1"
+}

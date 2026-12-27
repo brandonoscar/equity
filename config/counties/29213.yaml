@@ -1,0 +1,33 @@
+source_id: mo.taney.parcels
+state: MO
+# Taney County (MO) NG911 tax parcels, data provided by the Taney County GIS Office and hosted
+# by the Missouri Spatial Data Information Service (MSDIS, University of Missouri; item
+# 7002789c164a4046b642d31f144f607f), layer 0 'Taney_County_NG911_Parcels' (49,862 rows on
+# 2026-12-18, data last edited 2026-12-02): owner name, owner mailing address, situs, assessed
+# total. SitusAddress is blank on about 27% of sampled rows. co_name (care-of), dba, deed_bkpg /
+# DeedType / DateRecord (last deed), legal and subdivision fields are not mapped.
+layer_url: https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "213"}
+fields:
+  parcel_id: PropertyNumber   # '19-5.0-22-000-000-001.000'
+  owner1: OwnerName
+  mail_line1: MAddress1
+  mail_line2: MAddress2
+  mail_city: MCity
+  mail_state: MState
+  mail_zip: MZip5
+  situs_line1: SitusAddress
+  situs_state: {const: MO}
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
+  assessed_value: AssessedTotal
+value_basis: "AssessedTotal = total assessed value (Missouri: 19% residential, 12% agricultural, 32% commercial of appraised; AssmtRes / AssmtAG / AssmtComm are the class parts, not mapped). No roll-year field, so it is recorded as observed on retrieval (tax_year: as_retrieved). No appraised value on this layer."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=7002789c164a4046b642d31f144f607f
+  summary: "MSDIS (item owner MSDISMizzou), public hosted FeatureServer, no login, token or fee. accessInformation: 'Data provided and managed by Taney County, Missouri GIS Office. Hosted out publicly through the Missouri Spatial Data Information Service'. Description: 'The data is provided for public mapping, data access, and download through MSDIS websites, data services, and related platforms, including the MSDIS Open Data website.' licenseInfo is a no-warranty notice ('provided for general reference, mapping, planning, and informational purposes only. They do not constitute a legal survey, establish property ownership ...'); no redistribution, commercial-use or consent clause. MSDIS org services and items checked for restrictive licence text on 2026-12-18 (see report). services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-18
+  robots_checked_on: 2026-12-18
+  cost_model: free

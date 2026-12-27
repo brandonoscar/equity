@@ -1,0 +1,31 @@
+source_id: ga.newton.last_sale
+state: GA
+county_fips: "13217"
+# Newton County GA parcel layer (the layer ga.newton.parcels reads; 47,860 rows, 47,858 with
+# SaleDate on 2026-12-23): each parcel's latest sale as the layer carries it. SaleDate is MM-DD-
+# YYYY text, so the layer is read in object id windows. Qualifying (the assessor's sale class,
+# e.g. a quitclaim under $1,000) is kept as doc_type_raw. No seller or buyer is published. One
+# DEED instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 13217-<PARCEL_NO>: the ga.newton.parcels key.
+api: arcgis
+layer_url: https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Walkability_Plan__DRAFT__WFL1/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NO, SaleDate, SalesPrice, DeedBook, DeedPage, Qualifying]
+date_field: SaleDate
+date_format: {SaleDate: mm-dd-yyyy}
+where: "SaleDate > ' '"
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [PARCEL_NO, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: Qualifying}
+consideration: SalesPrice
+facts: {sale_validity: Qualifying}
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_NO, county_fips: "13217"}   # = ga.newton.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=789415a451874ded8191baab27570540
+  summary: "Georgia Association of Regional Commissions ArcGIS Online organization; layer credits: Newton County Tax Assessors Office, public hosted feature service, no login, token or fee. The item has no licence text (read 2026-12-23); no use-restriction text found. services*.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-23
+  robots_checked_on: 2026-12-23
+  cost_model: free

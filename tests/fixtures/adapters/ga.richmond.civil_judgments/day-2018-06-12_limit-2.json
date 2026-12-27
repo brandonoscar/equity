@@ -1,0 +1,64 @@
+{
+ "cases": [
+  {
+   "code": "DEFJUD",
+   "court": "RCSC",
+   "disposed": "11/15/2018",
+   "entries": [
+    {
+     "date": "12/6/2018",
+     "kind": "judgment",
+     "value": "default"
+    },
+    {
+     "date": "2/26/2019",
+     "kind": "event",
+     "value": "execution_issued"
+    },
+    {
+     "date": "10/7/2019",
+     "kind": "event",
+     "value": "satisfied"
+    },
+    {
+     "date": "12/11/2019",
+     "kind": "cancelled_execution",
+     "value": "cancelled_execution"
+    }
+   ],
+   "filed": "6/12/2018",
+   "id": "9000001",
+   "number": "2018RCSCT0001",
+   "parties": [
+    {
+     "name": "TESTOWNER C80A5F LLC",
+     "type": "PLAINTIFF"
+    },
+    {
+     "name": "TESTOWNER F79FFF NA",
+     "type": "SUCCESSOR"
+    },
+    {
+     "name": "TESTOWNER 8696C1",
+     "type": "DEFENDANT"
+    }
+   ],
+   "stage": "NT",
+   "status": "CL",
+   "type": "CONTRACT",
+   "unread": 0
+  }
+ ],
+ "day": "2018-06-12",
+ "listed": {
+  "RCCV": 11,
+  "RCSC": 10
+ },
+ "no_judgment": 2,
+ "not_opened": {
+  "CONTEMPT - CUSTODY/VISITATION": 1,
+  "DISSOLUTION/DIVORCE/SEPARATE MAINTENANCE": 7,
+  "FAMILY VIOLENCE": 1,
+  "GARNISHMENT": 2
+ }
+}

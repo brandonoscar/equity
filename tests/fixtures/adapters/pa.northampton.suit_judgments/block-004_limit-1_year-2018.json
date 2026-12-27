@@ -1,0 +1,140 @@
+{
+ "capped": [],
+ "cases": [
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00406",
+   "CategoryName": "Civil: Real Property",
+   "EnteredDate": "2018-01-17T00:00:00",
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": "0.00",
+     "CaseJudgmentId": "2018-01-17:0.00",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 5107E2"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 407601"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER 5107E2"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 407601"
+    }
+   ],
+   "SubCategoryName": "Ejectment"
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00407",
+   "CategoryName": "Civil: Contract",
+   "EnteredDate": "2018-01-17T00:00:00",
+   "IsOpen": false,
+   "Judgments": [
+    {
+     "Amount": "0.00",
+     "CaseJudgmentId": "2018-01-17:0.00",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER 493D01"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER F88FF3 LLC"
+      }
+     ],
+     "DispositionCategoryName": "Closed",
+     "DispositionDate": "2018-08-17T00:00:00"
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER F88FF3 LLC"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 493D01"
+    }
+   ],
+   "SubCategoryName": "Debt Collection: Credit Card"
+  },
+  {
+   "CaseCaption": "TESTOWNER V TESTOWNER",
+   "CaseId": null,
+   "CaseNumber": "C-48-CV-2018-00464",
+   "CategoryName": "Civil: Miscellaneous",
+   "EnteredDate": "2018-01-18T00:00:00",
+   "Entries": [
+    {
+     "amount": "898.44",
+     "creditor": "TESTOWNER C6A02F",
+     "debtor": "TESTOWNER 8957E9",
+     "debtor_role": "Defendant",
+     "disposition": "",
+     "disposition_date": null,
+     "filed": "2018-04-11T00:00:00",
+     "note": "DEFAULT JUDGMENT INDEXED"
+    }
+   ],
+   "IsOpen": true,
+   "Judgments": [
+    {
+     "Amount": "898.44",
+     "CaseJudgmentId": "2018-04-11:898.44",
+     "Creditors": [
+      {
+       "Name": "TESTOWNER C6A02F"
+      }
+     ],
+     "Debtors": [
+      {
+       "Name": "TESTOWNER 8957E9"
+      }
+     ],
+     "DispositionCategoryName": null,
+     "DispositionDate": null,
+     "Record": {
+      "FilingDate": "2018-04-11T00:00:00"
+     }
+    }
+   ],
+   "Participants": [
+    {
+     "Category": "Plaintiff",
+     "CompanyName": null,
+     "Name": "TESTOWNER C6A02F"
+    },
+    {
+     "Category": "Defendant",
+     "CompanyName": null,
+     "Name": "TESTOWNER 8957E9"
+    }
+   ],
+   "SubCategoryName": "Replevin"
+  }
+ ],
+ "day": "2018-004",
+ "opened": 1,
+ "searches": 6
+}

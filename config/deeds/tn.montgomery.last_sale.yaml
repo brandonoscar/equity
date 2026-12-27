@@ -1,0 +1,29 @@
+source_id: tn.montgomery.last_sale
+state: TN
+county_fips: "47125"
+# Montgomery County TN parcel layer (the layer tn.montgomery.parcels reads; 99,962 rows, 99,945
+# with SalesDate on 2026-12-23): each parcel's latest sale as the layer carries it. DeedBook /
+# DeedPage and InstrumentNumber are the deed reference. One DEED instrument per parcel and sale
+# date, the seller as grantor, the price as consideration (0 or blank = none), linked to
+# 47125-<GISLINK>: the tn.montgomery.parcels key. Read whole in one pass.
+api: arcgis
+layer_url: https://gis.montgomerytn.gov/gisserver/rest/services/Parcels/MapServer/0
+where: "SalesDate >= DATE '1901-01-01' AND SalesDate <= CURRENT_TIMESTAMP"
+order_by: [OBJECTID]
+select: [OBJECTID, GISLINK, SalesDate, SalesPrice, DeedBook, DeedPage, InstrumentNumber,
+         InstrumentType, Grantor]
+date_field: SalesDate
+single_partition: true
+uid: [GISLINK, SalesDate]
+doc_type: DEED
+doc_type_raw: Montgomery County TN assessor last sale
+consideration: SalesPrice
+parties:
+  - {role: grantor, name: Grantor}
+parcel: {kind: pin, field: GISLINK, county_fips: "47125"}   # = tn.montgomery.parcels parcel_id
+terms:
+  url: https://gis.montgomerytn.gov/gisserver/rest/services/Parcels/MapServer
+  summary: "Montgomery County (TN) Government's own public ArcGIS Server (gis.montgomerytn.gov, linked from the Clarksville-Montgomery County Regional Planning Commission's ArcGIS Online item 'Parcels Parcel Numbers Acreages and Lot Numbers'), no login, token or fee. Service description, copyrightText and layer description are empty: no licence, use-constraint, redistribution or disclaimer text (read 2026-12-22); none found on montgomerytn.gov. gis.montgomerytn.gov/robots.txt holds only Cloudflare content-signal comments and no Disallow rule; montgomerytn.gov/robots.txt is 'Disallow:' (empty). The county's other parcel service (gis.mcgtn.org) requires a token and is not used."
+  checked_on: 2026-12-22
+  robots_checked_on: 2026-12-22
+  cost_model: free
