@@ -124,13 +124,16 @@ holder AS (
     UNION
     SELECT mortgage_uid, k, 'assignee' FROM rl_assignee),
 -- same lot, recorded on or before the release, a shared borrower
+-- each document's borrower keys as one list: pairs come from the lot first, then the lists are
+-- compared (a join on the names themselves filled the disk on New York, PR 318)
+bk AS (SELECT instrument_uid, list(DISTINCT k) AS ks FROM rl_names WHERE role = 'borrower'
+       GROUP BY instrument_uid),
 pair AS (
     SELECT DISTINCT r.instrument_uid AS release_uid, m.instrument_uid AS mortgage_uid
     FROM rel r JOIN mtg m ON m.lot_uid = r.lot_uid AND m.recorded_on <= r.recorded_on
-    WHERE EXISTS (
-        SELECT 1 FROM rl_names rb JOIN rl_names mb ON mb.k = rb.k
-        WHERE rb.instrument_uid = r.instrument_uid AND rb.role = 'borrower'
-          AND mb.instrument_uid = m.instrument_uid AND mb.role = 'borrower')),
+    JOIN bk rb ON rb.instrument_uid = r.instrument_uid
+    JOIN bk mb ON mb.instrument_uid = m.instrument_uid
+    WHERE list_has_any(rb.ks, mb.ks)),
 rk AS (SELECT instrument_uid AS release_uid, k FROM rl_names WHERE role = 'lender'),
 tie AS (
     SELECT p.release_uid, p.mortgage_uid,
