@@ -107,12 +107,14 @@ Brevard); `tests/test_mortgage_links.py` holds this. How the deed links were tes
 
 Not changed here. Until the first two are in, loading these links can make equity look wrong.
 
-1. `src/equity/matching/equity.py`, `recorder_county`: a county counts as searched for mortgages
-   (`mortgages_checked`) as soon as the recorder source ties *any* document to a parcel there.
-   Deeds alone already do that: Duval counts as checked while none of its mortgages is tied. It
-   should count MORTGAGE and DEED_OF_TRUST lots, and a county where only some mortgages are tied
-   should read "partly searched", never "no mortgage found".
-2. The same file, `party_release`: a payoff that cites nothing closes a mortgage only on a shared
+1. Which counties count as searched for mortgages. The weekly match reads mortgages only from the
+   recorder sources its state config names (New York City, Philadelphia, Utah County, Pend
+   Oreille WA), so none of the counties above is counted there today. The search index
+   (`search_index.py`, `v_parcel_equity`) reads every source, and counts a county as soon as one
+   mortgage or release there has a parcel: Horry SC, with 0.1% of its mortgages tied, already
+   gets an equity figure. Links by rule would add Duval at 38% and many more. Both places need a
+   minimum share of mortgages tied, and "partly searched" below it.
+2. `src/equity/matching/equity.py`, `party_release`: a payoff that cites nothing closes a mortgage only on a shared
    lot, and payoffs in these counties have no lot. A mortgage tied by rule would stay open after
    it was paid. For a lot whose method is `same_day_deed`, look for the payoff by borrower's
    name and lender in the county, or say "payoff not searched". (`cited` works as it is.)
