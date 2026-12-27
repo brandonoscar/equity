@@ -421,3 +421,20 @@ def test_finish_records_the_counts_it_replaced(
     assert not (src / refresh.BEFORE).exists()
     again = refresh.finish("test.tiny", tmp_path, NOW + timedelta(days=7), _rule())
     assert again is not None and again["previous"]["counts"]["instrument"] == 3
+
+
+def test_sources_whose_last_build_did_not_finish_go_in_the_second_lane(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    now = datetime(2026, 12, 27, tzinfo=UTC)
+    for sid in ("zz.slow", "zz.empty", "zz.new"):
+        (tmp_path / sid).mkdir()
+    refresh.record_failure(tmp_path / "zz.slow", now, "build not finished", "0 of 18 parts built")
+    refresh.record_failure(tmp_path / "zz.empty", now, "empty", "instrument: 104 -> 0 rows")
+    ids = ["zz.slow", "zz.empty", "zz.new"]
+    assert refresh.lanes(tmp_path, ids) == (["zz.empty", "zz.new"], ["zz.slow"])
+    args = ["--lake", str(tmp_path), "lane"]
+    assert refresh.main([*args, "first", *ids]) == 0
+    assert capsys.readouterr().out == "zz.empty zz.new\n"
+    assert refresh.main([*args, "retry", *ids]) == 0
+    assert capsys.readouterr().out == "zz.slow\n"

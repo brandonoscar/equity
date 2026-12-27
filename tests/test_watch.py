@@ -13,7 +13,7 @@ from typing import Any
 import duckdb
 import pytest
 
-from equity import lead_recheck, watch
+from equity import lead_recheck, source_dates, watch
 from equity.lead_export import add_contact, read_log
 from equity.search_index import connect
 
@@ -291,6 +291,13 @@ def test_recheck_lists_what_changed_since_the_export(
     assert any("no deadline alerts" in n for n in out["notes"])
     text = lead_recheck.render(out)
     assert "## transfer (1)" in text and "[zz.county.liens:dd]" in text
+    effects = {c["ref"]: c["effect"] for c in out["changes"]}
+    assert effects == {
+        "zz.county.liens:dd": "adds", "zz.county.liens:m1": "adds",
+        "zz.county.liens:r1": "both", "us.zzb.bk:bk1": "adds",
+        "zz.county.parcels:99001-1": "changes", "zz.county.parcels:o2": "adds",
+    }  # fmt: skip
+    assert "(adds a record and changes one we hold)" in text
     # an explicit date; a lead id; unknown targets
     later = lead_recheck.recheck(con, "c1", derived, log, since=date(2026, 11, 8))
     assert [c["group"] for c in later["changes"]] == ["bankruptcy", "value", "owner"]
@@ -302,3 +309,78 @@ def test_recheck_lists_what_changed_since_the_export(
     assert lead["kind"] == "lead" and len(lead["changes"]) == len(out["changes"]) - 1  # no claim
     with pytest.raises(LookupError):
         lead_recheck.recheck(con, "nope", derived, log)
+
+
+def _read_on(days: dict[str, str]) -> source_dates.StateReader:
+    """Sources last refreshed on these days; any other source has no state."""
+    return lambda sid: ({"_refreshed.json": json.dumps({"at": f"{days[sid]}T05:00:00+00:00"})}
+                        if sid in days else {})  # fmt: skip
+
+
+def test_recheck_never_says_nothing_changed_when_no_source_was_read_since(
+    con: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    derived, log = tmp_path / "derived", tmp_path / "derived" / "contact_log.jsonl"
+    _run_files(derived)
+    con.execute("UPDATE sources SET indexed_at = '2026-12-20 00:00:00+00'")
+    since = date(2026, 11, 1)
+    liens, parcels = "zz.county.liens", "zz.county.parcels"
+    unread = lead_recheck.recheck(con, "c1", derived, log, since,
+                                  read=_read_on({liens: "2026-10-01"}))  # fmt: skip
+    text = lead_recheck.render(unread)
+    assert unread["changes"] == [] and not unread["checked"]
+    assert lead_recheck.NOT_KNOWN in text and lead_recheck.NOTHING_NEW not in text
+    assert "- zz.county.liens: not checked since 2026-10-01" in text
+    assert "- zz.county.parcels: not checked since its first load" in text
+    assert "- county 99001: no recorder index here" in text
+    read = lead_recheck.recheck(
+        con, "c1", derived, log, since,
+        read=_read_on({liens: "2026-12-01", parcels: "2026-10-01"}))  # fmt: skip
+    text = lead_recheck.render(read)
+    assert lead_recheck.NOTHING_NEW in text and lead_recheck.NOT_KNOWN not in text
+    assert "- zz.county.liens: checked through 2026-12-01" in text
+
+
+def test_watch_report_says_what_was_read_and_what_each_change_does(
+    con: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    con.execute("UPDATE sources SET indexed_at = now()")
+    wl, out = tmp_path / "watchlist.yaml", tmp_path / "out"
+    wl.write_text("watch:\n  - parcel: 99001-1\n  - ref: zz.county.liens:d1\n  - parcel: 99003-9\n")
+
+    def run(read: source_dates.StateReader) -> str:
+        watch.run(tmp_path / "w.duckdb", wl, out, log=lambda _m: None, con=con, env={}, read=read)
+        return next(out.glob("alerts-*.md")).read_text()
+
+    assert "Sources behind" not in run(_read_on({}))  # a baseline compares nothing
+    assert watch.last_checked(tmp_path / "none.json") is None
+    text = run(_read_on({}))
+    assert "3 not known: none of their sources has been read since the last check" in text
+    assert text.count("- not known: none of its sources") == 3
+    today = datetime.now(UTC).date().isoformat()
+    text = run(_read_on({"zz.county.liens": today}))
+    assert "1 not known" in text and f"- zz.county.liens: checked through {today}" in text
+    _doc(con, "zz.county.liens", "r9", "RELEASE", "2026-12-02", parcel="99001-1")
+    text = run(_read_on({}))
+    assert "RELEASE recorded 2026-12-02 against 99001-1 (adds a record and changes one we" in text
+    # a snapshot from before the check time was stored: the file's own date
+    state = out / "state.json"
+    old = json.loads(state.read_text())
+    del old[watch.STATE_CHECKED]
+    state.write_text(json.dumps(old))
+    assert watch.last_checked(state) is not None
+
+
+@pytest.mark.parametrize(
+    ("item", "text", "effect"),
+    [
+        ("doc:zz.a:1", "DEED recorded 2026-01-01", "adds"),
+        ("doc:zz.a:1", "PARTIAL_RELEASE recorded 2026-01-01", "both"),
+        ("doc:zz.a:1", "SATISFACTION recorded 2026-01-01", "both"),
+        ("case:zz.a:c1", "case 1 filed 2026-01-01", "adds"),
+        ("case:zz.a:c1:judgment", "judgment entered", "changes"),  # in a case we held
+        ("case:zz.a:c2:judgment", "judgment entered", "adds"),
+    ],
+)
+def test_effect_of_a_new_item(item: str, text: str, effect: str) -> None:
+    assert watch.effect_of(item, text, {"case:zz.a:c1"}) == effect

@@ -267,6 +267,17 @@ def due(
     return [sid for _, sid in sorted(found)]
 
 
+def lanes(lake: Path, source_ids: list[str]) -> tuple[list[str], list[str]]:
+    """The sources to build, as (first, retry): those whose last try did not finish go in the
+    second lane. `lake run` orders by source kind, not by how a source behaves, and builds a
+    few at a time, so four lists that never finish once held every slot for the whole run
+    (2026-12-26 and 27: 2, 1 and 0 of about 300 sources refreshed). The workflow builds the
+    first lane, then gives what time is left to the second."""
+    tries = {s: failed_try(lake / s) or {} for s in source_ids}
+    slow = {s for s, rec in tries.items() if rec.get("reason") == "build not finished"}
+    return [s for s in source_ids if s not in slow], [s for s in source_ids if s in slow]
+
+
 def _clear_parts(src: Path) -> None:
     for marker in (src / "_parts").glob("*.json"):
         marker.unlink()
@@ -645,6 +656,9 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_parser(name).add_argument("source_ids", nargs="+")
     g = sub.add_parser("gate", help="print the due sources that changed; carry the others")
     g.add_argument("source_ids", nargs="*")
+    la = sub.add_parser("lane", help="print the sources of one build lane (see lanes())")
+    la.add_argument("lane", choices=("first", "retry"))
+    la.add_argument("source_ids", nargs="*")
     li = sub.add_parser("listings")
     li.add_argument("--out", type=Path, default=DERIVED / "sale_listings")
     args = ap.parse_args(argv)
@@ -662,6 +676,10 @@ def main(argv: list[str] | None = None) -> int:
         build = gate(args.source_ids, args.lake, now, rule_list, metadata_fetch(),
                      log=lambda m: print(m, file=sys.stderr))  # fmt: skip
         print(" ".join(build))
+        return 0
+    if args.cmd == "lane":
+        first, retry = lanes(args.lake, args.source_ids)
+        print(" ".join(first if args.lane == "first" else retry))
         return 0
     if args.cmd == "listings":
         print(json.dumps(listings(args.lake, rule_list, args.out), indent=1, sort_keys=True))
